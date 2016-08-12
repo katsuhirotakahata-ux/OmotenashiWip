@@ -1,0 +1,37 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Data.Common;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.Interface;
+
+namespace Lexus.Omotenashi.L0DbAccess
+{
+    public class L0DbAccessContext : BaseDbAccessContext
+    {
+        #region 変数定義
+        private IDummyLoginRepository _DummyLogin;
+        #endregion
+
+        #region コンストラクタ
+        public L0DbAccessContext()
+            : base()
+        {
+        }
+
+        public L0DbAccessContext(DbConnection dbConnection)
+            : base(dbConnection)
+        {
+        }
+        #endregion
+
+        #region リポジトリ
+        public IDummyLoginRepository DummyLogin
+        {
+            get { return _DummyLogin ?? (_DummyLogin = new DummyLoginRepository(_connection)); }
+        }
+        #endregion
+    }
+}

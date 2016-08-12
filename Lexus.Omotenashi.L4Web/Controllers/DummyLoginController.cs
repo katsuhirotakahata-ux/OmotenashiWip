@@ -1,0 +1,66 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using System.Web.Security;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.DTO;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.Common.Util;
+
+namespace Lexus.Omotenashi.L4Web.Controllers
+{
+    public class DummyLoginController : BaseController<LoginModel>
+    {
+        public DummyLoginController()
+            : base(new LoginModel())
+        {
+        }
+
+        //
+        // GET: /DummyLogin/
+        [HttpGet]
+        public ActionResult Login()
+        {
+            string returnUrl = Request.QueryString["ReturnUrl"];
+            if (returnUrl == null)
+            {
+                returnUrl = "";
+            }
+            Model.ReturnUrl = returnUrl;
+            return View(Model);
+        }
+
+        //
+        // ログインID、パスワードがPOSTされた
+        [HttpPost]
+        public ActionResult Login(string loginId, string password, string returnUrl)
+        {
+            Log.Info("Login start:id..{0}, password..{1}", loginId, password);
+            L0ServiceContext l0Context = new L0ServiceContext(this.Context);
+            LoginDTO dto = l0Context.Login.Authenticate(loginId, password);
+            if (dto == null)
+            {
+                Log.Info("Login end(Index1)");
+                return View("Index");
+            }
+            else
+            {
+                Response.Cookies["LOmotenashiUserId"].Value = loginId;
+                FormsAuthentication.SetAuthCookie(loginId, false);
+
+                if (returnUrl != null)
+                {
+                    Log.Info("Login end.", returnUrl);
+                    return Redirect(returnUrl);
+                }
+                else
+                {
+                    Log.Info("Login end(Index2)");
+                    return View("index");
+                }
+            }
+        }
+    }
+}

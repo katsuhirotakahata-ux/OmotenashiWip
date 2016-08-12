@@ -1,0 +1,71 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.Interface;
+
+namespace Lexus.Omotenashi.L0DbAccess
+{
+    class DummyLoginRepository : BaseRepository, IDummyLoginRepository
+    {
+        #region コンストラクタ
+        public DummyLoginRepository(DbConnection connection)
+            : base(connection)
+        {
+        }
+        #endregion
+
+        #region メソッド
+        public DataTable Authenticate(string syainCd, string dealerCd, string password)
+        {
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, CD_DEALER, MJ_PASSWORD");
+            sb.AppendLine("FROM TVWL001M");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("      CD_SYAIN = :CD_SYAIN");
+            sb.AppendLine("  AND CD_DEALER = :CD_DEALER");
+            sb.AppendLine("  AND MJ_PASSWORD = :MJ_PASSWORD");
+
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_SYAIN", syainCd);
+            command.Add(":CD_DEALER", dealerCd);
+            string pw = password.PadRight(20);
+            command.Add(":MJ_PASSWORD", password.PadRight(20));
+
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        public DataTable GetUserInfo(string syainCd, string dealerCd)
+        {
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, CD_DEALER, MJ_PASSWORD");
+            sb.AppendLine("FROM TVWL001M");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("      CD_SYAIN = :CD_SYAIN");
+            sb.AppendLine("  AND CD_DEALER = :CD_DEALER");
+
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_SYAIN", syainCd);
+            command.Add(":CD_DEALER", dealerCd);
+
+            this.Fill(dt, command);
+
+            return dt;
+        }
+        #endregion
+    }
+}

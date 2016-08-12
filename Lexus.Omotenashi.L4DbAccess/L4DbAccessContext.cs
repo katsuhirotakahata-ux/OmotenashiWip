@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Data.Common;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil;
+//using Lexus.Omotenashi.L4DbAccess.Interface;
+
+namespace Lexus.Omotenashi.L4DbAccess
+{
+    public class L4DbAccessContext : BaseDbAccessContext
+    {
+        #region 変数定義
+        #endregion
+
+        #region コンストラクタ
+        public L4DbAccessContext()
+            : base()
+        {
+        }
+        #endregion
+
+        #region リポジトリ
+        #endregion
+    }
+}
