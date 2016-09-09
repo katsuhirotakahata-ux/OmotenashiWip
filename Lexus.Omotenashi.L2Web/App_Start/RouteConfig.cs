@@ -13,6 +13,9 @@ namespace Lexus.Omotenashi.L2Web
         {
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
+            //Webサービスを使えるようにルーティングから、.asmxを除外する
+            routes.IgnoreRoute("{directory}/{resource}.asmx/{*pathInfo}");
+
             routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
