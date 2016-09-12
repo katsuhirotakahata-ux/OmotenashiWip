@@ -7,6 +7,9 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L2Biz.DTO
 {
+    /// <summary>
+    /// —ˆ“X’Ê’m_ŒÚ‹qDTO
+    /// </summary>
     public class TVWL203TDTO
     {
         /// <summary>

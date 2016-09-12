@@ -6,13 +6,15 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L2DbAccess;
-//using Lexus.Omotenashi.L2Biz.Service.Interface;
+using Lexus.Omotenashi.L2Biz.Service;
+using Lexus.Omotenashi.L2Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
     public class L2ServiceContext : BaseServiceContext
     {
         #region 変数定義
+        private INotifyVisitService _NotifyVisitService;
         #endregion
 
         public L2ServiceContext()
@@ -26,6 +28,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         #region サービスコンテキスト取得
+
+        /// <summary>
+        /// 来店通知サービスを取得する
+        /// </summary>
+        public INotifyVisitService NotifyVisitService
+        {
+            get { return _NotifyVisitService ?? (_NotifyVisitService = new NotifyVisitService((L2ServiceContext)this)); }
+        }
+
         #endregion
     }
 }
