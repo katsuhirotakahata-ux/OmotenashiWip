@@ -40,42 +40,27 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Log.Info("Login start:id..{0}, password..{1}", loginId, password);
             L0ServiceContext l0Context = new L0ServiceContext(this.Context);
             LoginDTO dto = l0Context.Login.Authenticate(loginId, password);
-            //if (dto == null)
-            //{
-            //    Log.Info("Login end(Index1)");
-            //    return View("../DummyLoginTest/Index");
-            //}
-            //else
-            //{
-            //    Response.Cookies["LOmotenashiUserId"].Value = loginId;
-            //    FormsAuthentication.SetAuthCookie(loginId, false);
-
-            //    if (returnUrl != null)
-            //    {
-            //        Log.Info("Login end.", returnUrl);
-            //        return Redirect(returnUrl);
-            //    }
-            //    else
-            //    {
-            //        Log.Info("Login end(Index2)");
-            //        return View("index");
-            //    }
-            //}
-
-            Response.Cookies["LOmotenashiUserId"].Value = loginId;
-            FormsAuthentication.SetAuthCookie(loginId, false);
-
-            if (returnUrl != null)
+            if (dto == null)
             {
-                Log.Info("Login end.", returnUrl);
-                return Redirect(returnUrl);
+                Log.Info("Login end(Index1)");
+                return View("../DummyLoginTest/Index");
             }
             else
             {
-                Log.Info("Login end(Index2)");
-                return View("index");
-            }
+                Response.Cookies["LOmotenashiUserId"].Value = loginId;
+                FormsAuthentication.SetAuthCookie(loginId, false);
 
+                if (returnUrl != null)
+                {
+                    Log.Info("Login end.", returnUrl);
+                    return Redirect(returnUrl);
+                }
+                else
+                {
+                    Log.Info("Login end(Index2)");
+                    return View("index");
+                }
+            }
         }
     }
 }
