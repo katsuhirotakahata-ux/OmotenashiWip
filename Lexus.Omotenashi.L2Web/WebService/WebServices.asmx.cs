@@ -1,4 +1,6 @@
 ﻿using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L2Biz.DTO;
+using Lexus.Omotenashi.L2Biz.Service;
 using System;
 using System.Configuration;
 using System.Globalization;
@@ -22,91 +24,99 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <summary>
         /// 終了コード(正常終了)
         /// </summary>
-        private const int NO_ERROR_CODE = 0;
+        private const string NO_ERROR_CODE = "0";
         /// <summary>
         /// 終了コード(XML不正)
         /// </summary>
-        private const int XML_ERROR = -1;
+        private const string XML_ERROR = "-1";
         /// <summary>
         /// 終了コード(項目必須エラー)
         /// </summary>
-        private const int FIELDREQUIRED_ERROR = 1000;
+        private const string FIELDREQUIRED_ERROR = "1";
         /// <summary>
         /// 終了コード(項目サイズエラー)
         /// </summary>
-        private const int ITEMSIZE_ERROR = 3000;
+        private const string ITEMSIZE_ERROR = "3";
         /// <summary>
         /// 終了コード(値チェックエラー)
         /// </summary>
-        private const int VALUE_EROR = 4000;
+        private const string VALUE_EROR = "4";
         /// <summary>
         /// 終了コード(モジュール固有エラー)
         /// </summary>
-        private const int MODULE_ERROR = 5000;
+        private const string MODULE_ERROR = "5";
         /// <summary>
         /// 終了コード(データ存在エラー)
         /// </summary>
-        private const int DATA_PRESENCE_ERROR = 1101;
+        private const string DATA_PRESENCE_ERROR = "1101";
         /// <summary>
         /// 終了コード(データ更新エラー)
         /// </summary>
-        private const int DATA_UPDATE_ERROR = 9000;
+        private const string DATA_UPDATE_ERROR = "90";
         /// <summary>
         /// 終了コード(データ重複エラー)
         /// </summary>
-        private const int DATA_OVERLAP_ERROR = 9100;
+        private const string DATA_OVERLAP_ERROR = "91";
         /// <summary>
         /// 終了コード(シーケンスチェックエラー)
         /// </summary>
-        private const int SEQUENCE_ERROR = 9300;
+        private const string SEQUENCE_ERROR = "93";
         /// <summary>
         /// 終了コード(送信日時)
         /// </summary>
-        private const int TRANSMISSION_DATE = 001;
+        private const string TRANSMISSION_DATE = "001";
         /// <summary>
         /// 終了コード(検知日時)
         /// </summary>
-        private const int DD_KENCHI = 002;
+        private const string DD_KENCHI = "002";
         /// <summary>
         /// 終了コード(会社コード)
         /// </summary>
-        private const int CD_KAISYA = 003;
+        private const string CD_KAISYA = "003";
         /// <summary>
         /// 終了コード(店舗コード)
         /// </summary>
-        private const int CD_TENPO = 004;
+        private const string CD_TENPO = "004";
         /// <summary>
         /// 終了コード(販売店コード)
         /// </summary>
-        private const int CD_HANBAITN = 005;
+        private const string CD_HANBAITN = "005";
         /// <summary>
         /// 終了コード(カメラコード)
         /// </summary>
-        private const int CD_KAMERA = 006;
+        private const string CD_KAMERA = "006";
         /// <summary>
         /// 終了コード(車番エンジン認識陸支名称)
         /// </summary>
-        private const int NO_RIKUSH = 007;
+        private const string NO_RIKUSH = "007";
         /// <summary>
         /// 終了コード(車番エンジン認識車種区分)
         /// </summary>
-        private const int NO_SYASYU = 008;
+        private const string NO_SYASYU = "008";
         /// <summary>
         /// 終了コード(車番エンジン認識業態コード)
         /// </summary>
-        private const int NO_GYOTAI = 009;
+        private const string NO_GYOTAI = "009";
         /// <summary>
         /// 終了コード(車番エンジン認識整理番号)
         /// </summary>
-        private const int NO_SEIRI = 010;
+        private const string NO_SEIRI = "010";
         /// <summary>
         /// 終了コード(車種区分)
         /// </summary>
-        private const int KB_SYASYU = 011;
+        private const string KB_SYASYU = "011";
         /// <summary>
         /// 終了コード(入出区分)
         /// </summary>
-        private const int KB_INOUT = 012;
+        private const string KB_INOUT = "012";
+        /// <summary>
+        /// 終了コード(車両情報登録)
+        /// </summary>
+        private const string CAR_INFO_INSERT = "01";
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FUNCTION_ID = "IC9L20101";
         #endregion
 
         #region プロパティ
@@ -196,7 +206,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         public string IC9L20101(string paraXml)
         {
             // 終了コード
-            int resultCode = NO_ERROR_CODE;
+            string resultCode = NO_ERROR_CODE;
 
             // 結果Xmlストリングビルダ
             StringBuilder sb = new StringBuilder();
@@ -210,7 +220,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             // エビデンスファイル名(共通箇所)
             string evidenceFileName = 
                 ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.FileLog.Path"]
-                + "\\evidence\\IC9L20101\\" + startDt.ToString("yyyyMMddhHHmmss");
+                + "\\evidence\\IC9L20101\\" + startDt.ToString("yyyyMMddHHmmss");
 
             try
             {
@@ -224,19 +234,50 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 xml.LoadXml(paraXml);
 
                 // 入力チェック
+                Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 入力チェック 開始");
                 resultCode = CheckInputData(xml);
                 if (resultCode != NO_ERROR_CODE)
                 {
                     // 処理を終了
+                    Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 入力チェック 失敗");
                     return null;
                 }
 
                 // 非通知設定のチェック
+                Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 非通知設定チェック 開始");
+                
+                // 受信データをデータモデルに格納する
+                TVWL201TDTO data = SetData(xml);
+
+                TVWL208TDTO dto = new L2ServiceContext().C9L20101Srvice.GetNonNotificationVehicleInfo(
+                    data.CdKaisya, data.CdTenpo, data.KjRikusim, data.KbSyasyu, data.CdNogyotai, data.NoNoseiri);
+                if (dto != null)
+                {
+                    // 来店通知_車両テーブルに登録する
+                    int result = new L2ServiceContext().C9L20101Srvice.CreateNonNotificationVehicleInfo(
+                        data.CdKaisya, data.CdTenpo, "0", data.DtKenti, new DateTime(0), data.KjRikusim, 
+                        data.KbNosyasyu, data.CdNogyotai, data.NoNoseiri, data.CdGkamera, data.KbSyasyu, 
+                        "1", "9", null, FUNCTION_ID, FUNCTION_ID, FUNCTION_ID, FUNCTION_ID); 
+
+                    // 登録に失敗
+                    if(result < 1)
+                    {
+                        resultCode = DATA_UPDATE_ERROR + CAR_INFO_INSERT;
+                        Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 非通知設定チェック 失敗");
+                    }
+                    // 処理を終了
+                    return null;
+                }
                 // 来店予定情報を取得
+                //Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 来店予定情報取得 開始");
                 // 車両情報を取得
+                //Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 車両情報取得 開始");
                 // 顧客情報を取得
+                //Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 顧客情報取得 開始");
                 // eケアウォーニング情報を取得
+                //Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] eケアウォーニング情報取得 開始");
                 // 「来店通知」APIを用いて情報登録と各種通知
+                //Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 情報登録及び各種通知 開始");
             }
             catch (Exception e)
             {
@@ -278,7 +319,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// </summary>
         /// <param name="xml">受信データ</param>
         /// <returns>終了コード</returns>
-        private int CheckInputData(XmlDocument xml)
+        private string CheckInputData(XmlDocument xml)
         {
             try
             {
@@ -597,8 +638,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 case ValueType.HALFWIDTHALPHANUMERIC:
                     // 半角英数字
                     if (System.Text.RegularExpressions.Regex.IsMatch(
-                        xml.GetElementsByTagName(dataItem)[0].InnerText,
-                        @"^[0-9a-zA-Z]+$"))
+                        xml.GetElementsByTagName(dataItem)[0].InnerText, @"^[0-9a-zA-Z]+$"))
                     {
                         break;
                     }
@@ -606,24 +646,21 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 case ValueType.HALFWIDTHNUMBERS:
                     // 半角数字(ゼロ埋め無)
                     if (System.Text.RegularExpressions.Regex.IsMatch(
-                        xml.GetElementsByTagName(dataItem)[0].InnerText,
-                        @"^[0-9]+$"))
+                        xml.GetElementsByTagName(dataItem)[0].InnerText, @"^[0-9]+$"))
                     {
                         break;
                     }
                     return false;
                 case ValueType.KBSYASYU:
                     // 車種区分
-                    if (Array.IndexOf(LIST_KB_SYASYU, xml.GetElementsByTagName(dataItem)[0].InnerText)
-                        < 0)
+                    if (Array.IndexOf(LIST_KB_SYASYU, xml.GetElementsByTagName(dataItem)[0].InnerText) < 0)
                     {
                         return false;
                     }
                     break;
                 case ValueType.KBINOUT:
                     // 入出区分
-                    if (Array.IndexOf(LIST_KB_INOUT, xml.GetElementsByTagName(dataItem)[0].InnerText)
-                        < 0)
+                    if (Array.IndexOf(LIST_KB_INOUT, xml.GetElementsByTagName(dataItem)[0].InnerText) < 0)
                     {
                         return false;
                     }
@@ -634,6 +671,27 @@ namespace Lexus.Omotenashi.L2Web.WebService
             }
             // 値に異常なし
             return true;
+        }
+
+        /// <summary>
+        /// データモデルに受信データを設定する
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <returns>データモデル</returns>
+        private TVWL201TDTO SetData(XmlDocument xml)
+        {
+            TVWL201TDTO result = new TVWL201TDTO();
+
+            result.CdKaisya = xml.GetElementsByTagName("CdKaisya")[0].InnerText;
+            result.CdTenpo = xml.GetElementsByTagName("CdTenpo")[0].InnerText;
+            result.KjRikusim = xml.GetElementsByTagName("NoRikush")[0].InnerText;
+            result.KbNosyasyu = xml.GetElementsByTagName("NoSyasyu")[0].InnerText; ;
+            result.CdNogyotai = xml.GetElementsByTagName("NoGyotai")[0].InnerText; ;
+            result.NoNoseiri = xml.GetElementsByTagName("NoSyasyu")[0].InnerText; ;
+            result.CdGkamera = xml.GetElementsByTagName("CdKamera")[0].InnerText; ;
+            result.KbSyasyu = xml.GetElementsByTagName("KbSyasyu")[0].InnerText; ;
+
+            return result;
         }
         #endregion
     }
