@@ -129,6 +129,7 @@
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
+    <Compile Include="Controllers\SC9L20124Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -225,6 +226,7 @@
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\DummyLogin\Login.cshtml" />
     <Content Include="Views\DummyLoginTest\Index.cshtml" />
+    <Content Include="Views\SC9L20124\SC9L20124.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
