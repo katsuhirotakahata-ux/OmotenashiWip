@@ -28,6 +28,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <summary>
         /// 非通知情報の登録
         /// </summary>
+        /// <param name="htsyaryoCd">非通知車両ID</param>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rikusim">登録ＮＯ陸支名称</param>
@@ -42,6 +43,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="userid">ユーザーID</param>
         /// <param name="appId">アプリID</param>
         /// <returns>処理結果</returns>
-        int GetNotifyVisitInfo(string kaisyaCd, string tenpoCd, string regNoRikusim, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string htSyubetuCd, string htMemo, DateTime httrDt, string htTrmei, DateTime nowDt, string userid, string appId);
+        int GetNotifyVisitInfo(decimal htsyaryoCd, string kaisyaCd, string tenpoCd, string regNoRikusim, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string htSyubetuCd, string htMemo, DateTime httrDt, string htTrmei, DateTime nowDt, string userid, string appId);
+
+        /// <summary>
+        /// 非通知車両IDを取得
+        /// </summary>
+        /// <returns>非通知車両ID</returns>
+        decimal GetHtsyaryoCd();
     }
 }
