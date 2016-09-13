@@ -13,6 +13,7 @@ namespace Lexus.Omotenashi.L2DbAccess
     {
         #region 変数定義
         private INotifyVisitRepository _NotifyVisitRepository;
+        private ISC9L20124Repository _SC9L20124Repository;
         #endregion
 
         #region コンストラクタ
@@ -26,6 +27,10 @@ namespace Lexus.Omotenashi.L2DbAccess
         public INotifyVisitRepository NotifyVisitRepository
         {
             get { return _NotifyVisitRepository ?? (_NotifyVisitRepository = new NotifyVisitRepository(_connection)); }
+        }
+        public ISC9L20124Repository SC9L20124Repository
+        {
+            get { return _SC9L20124Repository ?? (_SC9L20124Repository = new SC9L20124Repository(_connection)); }
         }
         #endregion
     }

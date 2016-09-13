@@ -40,15 +40,20 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTO\TVWL201TDTO.cs" />
+    <Compile Include="DTO\TVWL202MDTO.cs" />
     <Compile Include="DTO\TVWL202TDTO.cs" />
     <Compile Include="DTO\TVWL203TDTO.cs" />
     <Compile Include="DTO\TVWL204TDTO.cs" />
     <Compile Include="DTO\TVWL205TDTO.cs" />
+    <Compile Include="DTO\TVWL208TDTO.cs" />
     <Compile Include="Models\NotifyVisitInfo.cs" />
+    <Compile Include="Models\SC9L20124ViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\Interface\INotifyVisitService.cs" />
+    <Compile Include="Service\Interface\ISC9L20124Service.cs" />
     <Compile Include="Service\L2ServiceContext.cs" />
     <Compile Include="Service\NotifyVisitService.cs" />
+    <Compile Include="Service\SC9L20124Service.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

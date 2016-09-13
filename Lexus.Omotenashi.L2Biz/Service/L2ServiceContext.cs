@@ -15,6 +15,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
     {
         #region 変数定義
         private INotifyVisitService _NotifyVisitService;
+        private ISC9L20124Service _SC9L20124Service;
         #endregion
 
         public L2ServiceContext()
@@ -28,15 +29,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         #region サービスコンテキスト取得
-
-        /// <summary>
-        /// 来店通知サービスを取得する
-        /// </summary>
         public INotifyVisitService NotifyVisitService
         {
             get { return _NotifyVisitService ?? (_NotifyVisitService = new NotifyVisitService((L2ServiceContext)this)); }
         }
-
+        public ISC9L20124Service SC9L20124Service
+        {
+            get { return _SC9L20124Service ?? (_SC9L20124Service = new SC9L20124Service((L2ServiceContext)this)); }
+        }
         #endregion
     }
 }

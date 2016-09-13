@@ -40,9 +40,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Interface\INotifyVisitRepository.cs" />
+    <Compile Include="Interface\ISC9L20124Repository.cs" />
     <Compile Include="L2DbAccessContext.cs" />
     <Compile Include="NotifyVisitRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SC9L20124Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
