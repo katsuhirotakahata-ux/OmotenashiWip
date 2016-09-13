@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L2Biz.DTO;
@@ -37,7 +38,17 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>来店通知DTO</returns>
         public TVWL201TDTO GetNotifyVisitInfo(decimal notifyVisitId) 
         {
-            return new TVWL201TDTO();
+            // 来店通知情報を取得
+            DataTable dt = this.DbContext.SC9L20124Repository.GetNotifyVisitInfo(notifyVisitId);
+
+            if(dt.Rows.Count < 1){
+                return null;
+            }
+
+            TVWL201TDTO dto = new TVWL201TDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
         }
 
         /// <summary>
@@ -47,7 +58,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>非通知種別情報</returns>
         public List<TVWL202MDTO> GetNonNotificationTypeInfo(string kaisyaCd, string tenpoCd)
         {
-            return new List<TVWL202MDTO>();
+            // 非通知種別情報を取得
+            DataTable dt = this.DbContext.SC9L20124Repository.GetNonNotificationTypeInfo(kaisyaCd, tenpoCd);
+
+            if (dt.Rows.Count < 1)
+            {
+                return null;
+            }
+
+            List<TVWL202MDTO> list = new List<TVWL202MDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+            return list;
         }
 
         /// <summary>
@@ -71,6 +93,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                            , string regNoGyotai, string regNoSeiri, string htSyubetuCd, string htMemo
                                            , DateTime httrDt, string htTrmei, DateTime nowDt, string userid, string appId)
         {
+            // 非通知車両IDを取得
+            decimal htsyaryoId = this.DbContext.SC9L20124Repository.GetHtsyaryoCd();
+
+            // 非通知車両情報の登録
+            int result = this.DbContext.SC9L20124Repository.CreateNonNotificationInfo(htsyaryoId, kaisyaCd, tenpoCd, regNoRikusim, 
+                regNoSyasyu, regNoGyotai, regNoSeiri, htSyubetuCd, htMemo, httrDt, htTrmei, nowDt, userid, appId);
+
+
+
+
+
+
+
+
+
+
             return 0;
         }
 

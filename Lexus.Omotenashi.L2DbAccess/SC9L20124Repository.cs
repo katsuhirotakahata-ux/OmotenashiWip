@@ -168,72 +168,99 @@ namespace Lexus.Omotenashi.L2DbAccess
                                              string htMemo, DateTime httrDt, string htTrmei, DateTime nowDt, string userid, 
                                              string appId)
         {
-            DbCommand command = this.Connection.CreateCommand();
+            int ret;
 
-            // SQL構築
-            StringBuilder sql = new StringBuilder();
-            sql.AppendLine("INSERT ");
-            sql.AppendLine("  INTO TVWL208T ( ");
-            sql.AppendLine("       CD_HTSYARYO ");
-            sql.AppendLine("     , CD_KAISYA ");
-            sql.AppendLine("     , CD_TENPO ");
-            sql.AppendLine("     , KJ_RIKUSIM ");
-            sql.AppendLine("     , KB_NOSYASYU ");
-            sql.AppendLine("     , CD_NOGYOTAI ");
-            sql.AppendLine("     , NO_NOSEIRI ");
-            sql.AppendLine("     , CD_HTSYUBETU ");
-            sql.AppendLine("     , MJ_HTMEMO ");
-            sql.AppendLine("     , DT_HTTR ");
-            sql.AppendLine("     , KJ_HTTRMEI ");
-            sql.AppendLine("     , DT_SAKUSEI ");
-            sql.AppendLine("     , DT_KOSIN ");
-            sql.AppendLine("     , CD_SKSISYA ");
-            sql.AppendLine("     , CD_KSNSYA ");
-            sql.AppendLine("     , CD_SKSIKINO ");
-            sql.AppendLine("     , CD_KSNKINO ");
-            sql.AppendLine(") ");
-            sql.AppendLine("VALUES ( ");
-            sql.AppendLine("       :CD_HTSYARYO ");
-            sql.AppendLine("     , :CD_KAISYA ");
-            sql.AppendLine("     , :CD_TENPO ");
-            sql.AppendLine("     , :KJ_RIKUSIM ");
-            sql.AppendLine("     , :KB_NOSYASYU ");
-            sql.AppendLine("     , :CD_NOGYOTAI ");
-            sql.AppendLine("     , :NO_NOSEIRI ");
-            sql.AppendLine("     , :CD_HTSYUBETU ");
-            sql.AppendLine("     , :MJ_HTMEMO ");
-            sql.AppendLine("     , :DT_HTTR ");
-            sql.AppendLine("     , :KJ_HTTRMEI ");
-            sql.AppendLine("     , :DT_SAKUSEI ");
-            sql.AppendLine("     , :DT_KOSIN ");
-            sql.AppendLine("     , :CD_SKSISYA ");
-            sql.AppendLine("     , :CD_KSNSYA ");
-            sql.AppendLine("     , :CD_SKSIKINO ");
-            sql.AppendLine("     , :CD_KSNKINO ");
-            sql.AppendLine(") ");
+            try
+            {
+                this.Connection.Open();
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
 
-            command.CommandText = sql.ToString();
+                        // SQL構築
+                        StringBuilder sql = new StringBuilder();
+                        sql.AppendLine("INSERT ");
+                        sql.AppendLine("  INTO TVWL208T ( ");
+                        sql.AppendLine("       CD_HTSYARYO ");
+                        sql.AppendLine("     , CD_KAISYA ");
+                        sql.AppendLine("     , CD_TENPO ");
+                        sql.AppendLine("     , KJ_RIKUSIM ");
+                        sql.AppendLine("     , KB_NOSYASYU ");
+                        sql.AppendLine("     , CD_NOGYOTAI ");
+                        sql.AppendLine("     , NO_NOSEIRI ");
+                        sql.AppendLine("     , CD_HTSYUBETU ");
+                        sql.AppendLine("     , MJ_HTMEMO ");
+                        sql.AppendLine("     , DT_HTTR ");
+                        sql.AppendLine("     , KJ_HTTRMEI ");
+                        sql.AppendLine("     , DT_SAKUSEI ");
+                        sql.AppendLine("     , DT_KOSIN ");
+                        sql.AppendLine("     , CD_SKSISYA ");
+                        sql.AppendLine("     , CD_KSNSYA ");
+                        sql.AppendLine("     , CD_SKSIKINO ");
+                        sql.AppendLine("     , CD_KSNKINO ");
+                        sql.AppendLine(") ");
+                        sql.AppendLine("VALUES ( ");
+                        sql.AppendLine("       :CD_HTSYARYO ");
+                        sql.AppendLine("     , :CD_KAISYA ");
+                        sql.AppendLine("     , :CD_TENPO ");
+                        sql.AppendLine("     , :KJ_RIKUSIM ");
+                        sql.AppendLine("     , :KB_NOSYASYU ");
+                        sql.AppendLine("     , :CD_NOGYOTAI ");
+                        sql.AppendLine("     , :NO_NOSEIRI ");
+                        sql.AppendLine("     , :CD_HTSYUBETU ");
+                        sql.AppendLine("     , :MJ_HTMEMO ");
+                        sql.AppendLine("     , :DT_HTTR ");
+                        sql.AppendLine("     , :KJ_HTTRMEI ");
+                        sql.AppendLine("     , :DT_SAKUSEI ");
+                        sql.AppendLine("     , :DT_KOSIN ");
+                        sql.AppendLine("     , :CD_SKSISYA ");
+                        sql.AppendLine("     , :CD_KSNSYA ");
+                        sql.AppendLine("     , :CD_SKSIKINO ");
+                        sql.AppendLine("     , :CD_KSNKINO ");
+                        sql.AppendLine(") ");
 
-            // パラメータ構築
-            command.Add(":CD_HTSYARYO", kaisyaCd);
-            command.Add(":CD_KAISYA", kaisyaCd);
-            command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":KJ_RIKUSIM", regNoRikusim);
-            command.Add(":KB_NOSYASYU", regNoSyasyu);
-            command.Add(":CD_NOGYOTAI", regNoGyotai);
-            command.Add(":NO_NOSEIRI", regNoSeiri);
-            command.Add(":CD_HTSYUBETU", htSyubetuCd);
-            command.Add(":MJ_HTMEMO", htMemo);
-            command.Add(":DT_HTTR", httrDt);
-            command.Add(":KJ_HTTRMEI", htTrmei);
-            command.Add(":DT_SAKUSEI", nowDt);
-            command.Add(":DT_KOSIN", nowDt);
-            command.Add(":CD_SKSISYA", userid);
-            command.Add(":CD_KSNSYA", userid);
-            command.Add(":CD_SKSIKINO", appId);
-            command.Add(":CD_KSNKINO", appId);
+                        command.CommandText = sql.ToString();
 
-            return this.ExecuteNonQuery(command); ;
+                        // パラメータ構築
+                        command.Add(":CD_HTSYARYO", kaisyaCd);
+                        command.Add(":CD_KAISYA", kaisyaCd);
+                        command.Add(":CD_TENPO", tenpoCd);
+                        command.Add(":KJ_RIKUSIM", regNoRikusim);
+                        command.Add(":KB_NOSYASYU", regNoSyasyu);
+                        command.Add(":CD_NOGYOTAI", regNoGyotai);
+                        command.Add(":NO_NOSEIRI", regNoSeiri);
+                        command.Add(":CD_HTSYUBETU", htSyubetuCd);
+                        command.Add(":MJ_HTMEMO", htMemo);
+                        command.Add(":DT_HTTR", httrDt);
+                        command.Add(":KJ_HTTRMEI", htTrmei);
+                        command.Add(":DT_SAKUSEI", nowDt);
+                        command.Add(":DT_KOSIN", nowDt);
+                        command.Add(":CD_SKSISYA", userid);
+                        command.Add(":CD_KSNSYA", userid);
+                        command.Add(":CD_SKSIKINO", appId);
+                        command.Add(":CD_KSNKINO", appId);
+
+                        ret = this.ExecuteNonQuery(command);
+
+                        tx.Commit();
+                    }
+                    catch (Exception)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+
+            return ret;
         }
 
         #endregion
