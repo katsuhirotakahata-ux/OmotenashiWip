@@ -100,16 +100,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             int result = this.DbContext.SC9L20124Repository.CreateNonNotificationInfo(htsyaryoId, kaisyaCd, tenpoCd, regNoRikusim, 
                 regNoSyasyu, regNoGyotai, regNoSeiri, htSyubetuCd, htMemo, httrDt, htTrmei, nowDt, userid, appId);
 
-
-
-
-
-
-
-
-
-
-            return 0;
+            return result;
         }
 
         #endregion

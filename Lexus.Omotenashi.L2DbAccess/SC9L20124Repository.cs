@@ -107,7 +107,6 @@ namespace Lexus.Omotenashi.L2DbAccess
             return dt;
         }
 
-
         /// <summary>
         /// 非通知車両IDを取得
         /// </summary>
@@ -143,7 +142,6 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return htsyaryoCd;
         }
-
 
         /// <summary>
         /// 非通知情報の登録

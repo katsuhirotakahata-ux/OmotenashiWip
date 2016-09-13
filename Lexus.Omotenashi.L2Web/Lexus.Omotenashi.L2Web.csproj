@@ -129,6 +129,7 @@
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
+    <Compile Include="Controllers\SC9L20124Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -225,6 +226,7 @@
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\DummyLogin\Login.cshtml" />
     <Content Include="Views\DummyLoginTest\Index.cshtml" />
+    <Content Include="Views\SC9L20124\SC9L20124.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -244,6 +246,10 @@
     <ProjectReference Include="..\Lexus.Omotenashi.L2Biz\Lexus.Omotenashi.L2Biz.csproj">
       <Project>{1d4c6ebe-3513-472f-9da3-1a324035d564}</Project>
       <Name>Lexus.Omotenashi.L2Biz</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L2DbAccess\Lexus.Omotenashi.L2DbAccess.csproj">
+      <Project>{fb83ca23-7676-45a0-bc17-909c1c08c91b}</Project>
+      <Name>Lexus.Omotenashi.L2DbAccess</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
