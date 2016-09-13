@@ -39,6 +39,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="C9L20101Repository.cs" />
+    <Compile Include="Entity\TVWL201MEntity.cs" />
+    <Compile Include="Entity\TVWL201TEntity.cs" />
+    <Compile Include="Entity\TVWL202MEntity.cs" />
+    <Compile Include="Entity\TVWL202TEntity.cs" />
+    <Compile Include="Entity\TVWL203TEntity.cs" />
+    <Compile Include="Entity\TVWL204TEntity.cs" />
+    <Compile Include="Entity\TVWL205TEntity.cs" />
+    <Compile Include="Entity\TVWL208TEntity.cs" />
+    <Compile Include="Interface\IC9L20101Repository.cs" />
     <Compile Include="Interface\INotifyVisitRepository.cs" />
     <Compile Include="Interface\ISC9L20124Repository.cs" />
     <Compile Include="L2DbAccessContext.cs" />
