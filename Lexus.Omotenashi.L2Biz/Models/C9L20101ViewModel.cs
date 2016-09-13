@@ -1,0 +1,20 @@
+﻿using Lexus.Omotenashi.L2Biz.DTO;
+
+namespace Lexus.Omotenashi.L2Biz.Models
+{
+    /// <summary>
+    /// C9L20101_ナンバー通知APIのモデルクラス
+    /// </summary>
+    public class C9L20101ViewModel
+    {
+        /// <summary>
+        /// 受信ナンバーを来店通知_非通知車両と照合する
+        /// </summary>
+        public TVWL208TDTO GetNonNotificationVehicleInfo { get; set; }
+
+        /// <summary>
+        /// 来店通知情報の登録
+        /// </summary>
+        public int CreateNonNotificationVehicleInfo { get; set; }
+    }
+}
