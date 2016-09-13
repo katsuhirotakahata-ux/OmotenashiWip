@@ -39,6 +39,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="C9L20101Repository.cs" />
+    <Compile Include="Interface\IC9L20101Repository.cs" />
     <Compile Include="Interface\INotifyVisitRepository.cs" />
     <Compile Include="Interface\ISC9L20124Repository.cs" />
     <Compile Include="L2DbAccessContext.cs" />
