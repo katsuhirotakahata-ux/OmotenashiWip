@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L2Biz.DTO;
@@ -119,6 +120,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>終了コード</returns>
         private string RegistNotifyVisitinfo(NotifyVisitInfo info)
         {
+
+
 
 
 
