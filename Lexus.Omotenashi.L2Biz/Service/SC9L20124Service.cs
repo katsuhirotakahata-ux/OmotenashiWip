@@ -77,14 +77,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// 非通知情報の登録
         /// </summary>
         /// <param name="entity">TVWL208TテーブルEntity</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns>処理結果</returns>
-        public int CreateNonNotificationInfo(TVWL208TEntity entity)
+        public int CreateNonNotificationInfo(TVWL208TEntity entity, decimal rttCd)
         {
             // 非通知車両IDを取得
             entity.CdHtsyaryo = this.DbContext.SC9L20124Repository.GetHtsyaryoCd();
 
             // 非通知車両情報の登録
-            return this.DbContext.SC9L20124Repository.CreateNonNotificationInfo(entity);
+            return this.DbContext.SC9L20124Repository.CreateNonNotificationInfo(entity, rttCd);
         }
 
         /// <summary>

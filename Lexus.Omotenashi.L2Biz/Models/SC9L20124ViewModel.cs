@@ -13,7 +13,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
     public class SC9L20124ViewModel
     {
         #region 公開プロパティ
-        
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal RttCd { get; set; }
+
         /// <summary>
         /// 来店通知DTO
         /// </summary>
@@ -36,8 +41,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
             return NotifyVisitInfo.KjRikusim + " " + NotifyVisitInfo.KbNosyasyu + " " + NotifyVisitInfo.CdNogyotai + " " + NotifyVisitInfo.NoNoseiri;
         
         }
-
-
 
         #endregion
     }

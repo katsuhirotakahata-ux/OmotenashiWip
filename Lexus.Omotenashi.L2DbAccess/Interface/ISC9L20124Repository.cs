@@ -30,8 +30,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 非通知情報の登録
         /// </summary>
         /// <param name="entity">TVWL208TテーブルEntity</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns>処理結果</returns>
-        int CreateNonNotificationInfo(TVWL208TEntity entity);
+        int CreateNonNotificationInfo(TVWL208TEntity entity, decimal rttCd);
 
         /// <summary>
         /// 非通知車両IDを取得

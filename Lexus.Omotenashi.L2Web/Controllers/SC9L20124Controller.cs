@@ -57,6 +57,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "][" + FUNC_ID + "] 非通知追加確認画面表示 開始" + param);
 
                 // 表示用データ取得
+                this.Model.RttCd = notifyVisitId;
                 this.Model.NotifyVisitInfo = this.Context.SC9L20124Service.GetNotifyVisitInfo(notifyVisitId);
                 this.Model.NonNotificationTypeList = this.Context.SC9L20124Service.GetNonNotificationTypeInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
@@ -75,7 +76,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 非通知車両情報の登録処理
         /// </summary>
         /// <returns></returns>
-        public ActionResult Resister(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType, string nonNotifyMemo) 
+        public ActionResult Resister(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType, string nonNotifyMemo, decimal rttCd) 
         { 
             try
             {
@@ -101,7 +102,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 };
 
                 // 非通知車両情報を登録
-                this.Context.SC9L20124Service.CreateNonNotificationInfo(entity);
+                this.Context.SC9L20124Service.CreateNonNotificationInfo(entity, rttCd);
 
                 // Push通知
                 this.Context.SC9L20124Service.SendPush();
