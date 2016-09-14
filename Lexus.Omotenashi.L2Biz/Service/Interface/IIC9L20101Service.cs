@@ -27,7 +27,17 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>来店通知_非通知車両情報の有無</returns>
         /// <remarks>true:該当有, false:該当無</remarks>
-        bool GetNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+        bool CheckNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
+        /// 受信ナンバーから「車両位置情報取得」APIを用いて情報取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>車両位置情報の有無</returns>
+        /// <remarks>true:該当有, false:該当無</remarks>
+        bool CheckVisitVehicleInfo(string kaisyaCd, string tenpoCd, string rttCd);
 
         /// <summary>
         /// 来店通知情報の登録
