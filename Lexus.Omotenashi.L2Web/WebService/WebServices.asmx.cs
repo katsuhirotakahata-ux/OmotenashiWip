@@ -93,9 +93,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// </summary>
         private const string KB_INOUT = "012";
         /// <summary>
-        /// 終了コード(車両情報登録)
+        /// 終了コード(来店通知登録)
         /// </summary>
-        private const string CAR_INFO_INSERT = "01";
+        private const string NOTIFICATON_INSERT = "01";
         /// <summary>
         /// 機能ID
         /// </summary>
@@ -170,16 +170,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // 非通知設定のチェック
                 Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 非通知設定チェック 開始");
 
-                bool checkInfo = serviceContext.C9L20101Srvice.GetNonNotificationVehicleInfo(
+                bool checkInfo = serviceContext.C9L20101Srvice.CheckNonNotificationVehicleInfo(
                     xml.GetElementsByTagName("CdKaisya")[0].InnerText,
                     xml.GetElementsByTagName("CdTenpo")[0].InnerText,
                     xml.GetElementsByTagName("NoRikush")[0].InnerText,
                     xml.GetElementsByTagName("NoSyasyu")[0].InnerText,
                     xml.GetElementsByTagName("NoGyotai")[0].InnerText,
                     xml.GetElementsByTagName("NoSeiri")[0].InnerText);
-                if (!checkInfo)
+                if (checkInfo)
                 {
-                    // 来店通知_車両テーブルに登録する
+                    // 来店通知テーブルに登録する
                     int insert = serviceContext.C9L20101Srvice.CreateNonNotificationVehicleInfo(
                         xml.GetElementsByTagName("CdKaisya")[0].InnerText,
                         xml.GetElementsByTagName("CdTenpo")[0].InnerText,
@@ -204,8 +204,49 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     // 登録に失敗
                     if(insert < 1)
                     {
-                        resultCode = DATA_UPDATE_ERROR + CAR_INFO_INSERT;
+                        resultCode = DATA_UPDATE_ERROR + NOTIFICATON_INSERT;
                         Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 非通知設定チェック 失敗");
+                    }
+                    // 処理を終了
+                    return null;
+                }
+
+                // 来店中の車両のチェック
+                Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 来店中の車両のチェック 開始");
+
+                checkInfo = serviceContext.C9L20101Srvice.CheckVisitVehicleInfo(
+                    xml.GetElementsByTagName("CdKaisya")[0].InnerText,
+                    xml.GetElementsByTagName("CdTenpo")[0].InnerText,
+                    "通知ID");//TODO 通知IDどうするか
+                if (checkInfo)
+                {
+                    // 来店通知テーブルに登録する
+                    int insert = serviceContext.C9L20101Srvice.CreateNonNotificationVehicleInfo(
+                        xml.GetElementsByTagName("CdKaisya")[0].InnerText,
+                        xml.GetElementsByTagName("CdTenpo")[0].InnerText,
+                        "0",
+                        DateTime.ParseExact(xml.GetElementsByTagName("DdKenchi")[0].InnerText, FMT_DT,
+                            DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
+                        new DateTime(0),
+                        xml.GetElementsByTagName("NoRikush")[0].InnerText,
+                        xml.GetElementsByTagName("NoSyasyu")[0].InnerText,
+                        xml.GetElementsByTagName("NoGyotai")[0].InnerText,
+                        xml.GetElementsByTagName("NoSeiri")[0].InnerText,
+                        xml.GetElementsByTagName("CdKamera")[0].InnerText,
+                        xml.GetElementsByTagName("KbSyasyu")[0].InnerText,
+                        "2",
+                        "9",
+                        null,
+                        FUNCTION_ID,
+                        FUNCTION_ID,
+                        FUNCTION_ID,
+                        FUNCTION_ID);
+
+                    // 登録に失敗
+                    if (insert < 1)
+                    {
+                        resultCode = DATA_UPDATE_ERROR + NOTIFICATON_INSERT;
+                        Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 来店中の車両のチェック 失敗");
                     }
                     // 処理を終了
                     return null;
