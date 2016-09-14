@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.L2Biz.DTO;
 using System;
+using System.Xml;
 
 namespace Lexus.Omotenashi.L2Biz.Service.Interface
 {
@@ -9,6 +10,13 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
     public interface IIC9L20101Service
     {
         /// <summary>
+        /// 入力チェック
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <returns>終了コード</returns>
+        string CheckInputData(XmlDocument xml);
+
+        /// <summary>
         /// 受信ナンバーを来店通知_非通知車両と照合する
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -17,8 +25,9 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="noSyasyuKb">登録NO車種区分</param>
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>来店通知_非通知車両情報</returns>
-        TVWL208TDTO GetNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+        /// <returns>来店通知_非通知車両情報の有無</returns>
+        /// <remarks>true:該当有, false:該当無</remarks>
+        bool GetNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
 
         /// <summary>
         /// 来店通知情報の登録

@@ -8,9 +8,14 @@ namespace Lexus.Omotenashi.L2Biz.Models
     public class IC9L20101ViewModel
     {
         /// <summary>
+        /// 入力チェック
+        /// </summary>
+        public string CheckInputData { get; set; }
+
+        /// <summary>
         /// 受信ナンバーを来店通知_非通知車両と照合する
         /// </summary>
-        public TVWL208TDTO GetNonNotificationVehicleInfo { get; set; }
+        public bool GetNonNotificationVehicleInfo { get; set; }
 
         /// <summary>
         /// 来店通知情報の登録
