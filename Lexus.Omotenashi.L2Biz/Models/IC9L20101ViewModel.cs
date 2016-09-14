@@ -5,7 +5,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
     /// <summary>
     /// C9L20101_ナンバー通知APIのモデルクラス
     /// </summary>
-    public class C9L20101ViewModel
+    public class IC9L20101ViewModel
     {
         /// <summary>
         /// 受信ナンバーを来店通知_非通知車両と照合する

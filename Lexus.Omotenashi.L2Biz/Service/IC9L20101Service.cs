@@ -11,7 +11,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
     /// <summary>
     /// C9L20101_ナンバー通知API
     /// </summary>
-    class C9L20101Service : BaseService<L2ServiceContext, L2DbAccessContext>, IC9L20101Service
+    class IC9L20101Service : BaseService<L2ServiceContext, L2DbAccessContext>, IIC9L20101Service
     {
         #region コンストラクタ
 
@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// コンストラクタ
         /// </summary>
         /// <param name="serviceContext"></param>
-        public C9L20101Service(L2ServiceContext serviceContext)
+        public IC9L20101Service(L2ServiceContext serviceContext)
             : base(serviceContext)
         {
         }
