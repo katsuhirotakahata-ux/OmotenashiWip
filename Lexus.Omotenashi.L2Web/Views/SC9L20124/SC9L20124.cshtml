@@ -10,6 +10,13 @@
 <head>
     <meta name="viewport" content="width=device-width" />
     <title>SC9L20124</title>
+	<!-- css -->
+	<link rel="stylesheet" type="text/css" href="../Content/Common.css">
+	<link rel="stylesheet" type="text/css" href="../Content/SC9L20124.css">
+
+	<!-- script -->
+	<script type="text/javascript" src="../Scripts/jquery-1.8.2.min.js"></script>
+	<script type="text/javascript" src="../Scripts/SC9L20124.js"></script>
 </head>
 <body>
     <div class="popup">
@@ -23,7 +30,11 @@
                </ul>
                <ul class="inputRow">
                    <li>
-                       <div id="RegNoTxt" class="inputLabel">名古屋 500 な 1234</div>
+                       <div id="RegNoTxt" class="inputLabel">@Model.GetRegNumber()</div>
+                       <input type="hidden" id="KJ_RIKUSIM" value="@Model.NotifyVisitInfo.KjRikusim" />
+                       <input type="hidden" id="KB_NOSYASYU" value="@Model.NotifyVisitInfo.KbNosyasyu" />
+                       <input type="hidden" id="CD_NOGYOTAI" value="@Model.NotifyVisitInfo.CdNogyotai" />
+                       <input type="hidden" id="NO_NOSEIRI" value="@Model.NotifyVisitInfo.NoNoseiri" />
                    </li>
                </ul>
                <ul class="inputRow">
@@ -33,13 +44,12 @@
                </ul>
                <ul class="inputRow Reason">
                    <li>
-                       <div class="inputBtn">業者</div>
-                   </li>
-                   <li>
-                       <div class="inputBtn">社用車</div>
-                   </li>
-                   <li>
-                       <div class="inputBtn">その他</div>
+                        <select id="NonNotifyType" size="1">
+                            @foreach (var item in Model.NonNotificationTypeList)
+                            {
+                                <option value="@item.CdHtsyubetu">@item.MjHtnm</option>
+                            }
+                        </select>
                    </li>
                </ul>
                <ul class="inputRow">
@@ -49,7 +59,7 @@
                </ul>
                <ul class="inputRow">
                    <li>
-                       <input class="inputTxt" type="text" value="">
+                       <input id="NonNotifyMemo" class="inputTxt" type="text" maxlength="60" value="">
                    </li>
                </ul>
             </div>
@@ -63,3 +73,40 @@
     </div>
 </body>
 </html>
+
+<script type="text/javascript">
+    $(function () {
+        // Cancelボタン押下
+        $('#popupCancel').on('click', function (e) {
+            SC9L20124_ClosePopUp();
+        });
+
+        // 登録ボタン押下
+        $('#popupOk').on('click', function (e) {
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: "Resister",
+                data: {
+                    regNoRikusi: $('#KJ_RIKUSIM').val(),
+                    regNoSyasyu: $('#KB_NOSYASYU').val(),
+                    regNoGyotai: $('#CD_NOGYOTAI').val(),
+                    regNoSeiri: $('#NO_NOSEIRI').val(),
+                    nonNotifyType: $('#NonNotifyType').val(),
+                    nonNotifyMemo: $('#NonNotifyMemo').val()
+                },
+                success: function (data) {
+                    SC9L20124_ClosePopUp();
+                }
+            });
+        });
+
+        function SC9L20124_ClosePopUp() {
+
+            // TODO:親画面のPopUpを閉じるJavaScriptを実行
+            alert("Call SC9L20124_ClosePopUp");
+        }
+
+    });
+</script>

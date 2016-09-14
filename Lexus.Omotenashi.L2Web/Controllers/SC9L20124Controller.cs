@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.DTO;
+using Lexus.Omotenashi.L2DbAccess.Entity;
 using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
@@ -69,6 +70,47 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 throw;
             }
         }
+
+        /// <summary>
+        /// 非通知車両情報の登録処理
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult Resister(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType, string nonNotifyMemo) 
+        { 
+            try
+            {
+                DateTime nowDate = DateTime.Now;
+
+                TVWL208TEntity entity = new TVWL208TEntity() {
+                    CdKaisya = UserInfo.CdKaisya,
+                    CdTenpo = UserInfo.CdSyozoTen,
+                    KjRikusim = regNoRikusi,
+                    KbNosyasyu = regNoSyasyu,
+                    CdNogyotai = regNoGyotai,
+                    NoNoseiri = regNoSeiri,
+                    CdHtsyubetu = nonNotifyType,
+                    MjHtmemo = nonNotifyMemo,
+                    DtHttr = nowDate,
+                    KjHttrmei = UserInfo.KjSyainMei,
+                    DtSakusei = nowDate,
+                    DtKosin = nowDate,
+                    CdSksisya = UserInfo.CdSyain,
+                    CdKsnsya = UserInfo.CdSyain,
+                    CdSksikino = FUNC_ID,
+                    CdKsnkino = FUNC_ID
+                };
+
+                this.Context.SC9L20124Service.CreateNonNotificationInfo(entity);
+
+                return new EmptyResult();
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                throw;
+            }
+        }
+
 
         #endregion
     }

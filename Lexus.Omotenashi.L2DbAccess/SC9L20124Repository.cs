@@ -118,7 +118,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
-            sql.AppendLine("SELECT SEQ_VCD_HTSYARYO.NEXTVAL AS CD_HTSYARYO ");
+            sql.AppendLine("SELECT SEQ_CD_HTSYARYO.NEXTVAL AS CD_HTSYARYO ");
             sql.AppendLine("  FROM DUAL ");
 
             command.CommandText = sql.ToString();
