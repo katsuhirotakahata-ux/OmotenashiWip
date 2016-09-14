@@ -20,6 +20,7 @@
 </head>
 <body>
     <div class="popup">
+        <input type="hidden" id="RttCd" value="@Model.RttCd" />
         <div class="popupHeader">非通知ナンバー 追加</div>
         <div class="popupContentsArea">
             <div class="popupInputArea">
@@ -94,7 +95,8 @@
                     regNoGyotai: $('#CD_NOGYOTAI').val(),
                     regNoSeiri: $('#NO_NOSEIRI').val(),
                     nonNotifyType: $('#NonNotifyType').val(),
-                    nonNotifyMemo: $('#NonNotifyMemo').val()
+                    nonNotifyMemo: $('#NonNotifyMemo').val(),
+                    rttCd: $('#RttCd').val()
                 },
                 success: function (data) {
                     SC9L20124_ClosePopUp();
