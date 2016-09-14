@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
     /// <summary>
     /// IC9L20101_ナンバー通知APIデータアクセスクラスのインターフェイス
     /// </summary>
-    public interface IC9L20101Repository
+    public interface IIC9L20101Repository
     {
         /// <summary>
         /// 受信ナンバーを来店通知_非通知車両と照合する
