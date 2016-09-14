@@ -161,6 +161,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     try
                     {
                         DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
 
                         // SQL構築
                         StringBuilder sql = new StringBuilder();
