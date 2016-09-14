@@ -10,10 +10,10 @@ namespace Lexus.Omotenashi.L2DbAccess
     /// <summary>
     /// ナンバー通知APIデータアクセスクラスのインターフェイス
     /// </summary>
-    class C9L20101Repository : BaseRepository, IC9L20101Repository
+    class IC9L20101Repository : BaseRepository, IIC9L20101Repository
     {
         #region コンストラクタ
-        public C9L20101Repository(DbConnection connection)
+        public IC9L20101Repository(DbConnection connection)
             : base(connection)
         {
         }
