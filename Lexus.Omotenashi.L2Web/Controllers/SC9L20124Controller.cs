@@ -100,7 +100,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     CdKsnkino = FUNC_ID
                 };
 
+                // 非通知車両情報を登録
                 this.Context.SC9L20124Service.CreateNonNotificationInfo(entity);
+
+                // Push通知
+                this.Context.SC9L20124Service.SendPush();
 
                 return new EmptyResult();
             }

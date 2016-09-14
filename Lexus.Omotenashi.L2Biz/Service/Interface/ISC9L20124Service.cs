@@ -32,5 +32,10 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="entity">TVWL208TテーブルEntity</param>
         /// <returns>処理結果</returns>
         int CreateNonNotificationInfo(TVWL208TEntity entity);
+
+        /// <summary>
+        /// Push通知処理
+        /// </summary>
+        void SendPush();
     }
 }
