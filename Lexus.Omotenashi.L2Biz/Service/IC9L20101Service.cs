@@ -384,7 +384,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>来店通知_非通知車両情報の有無</returns>
         /// <remarks>true:該当有, false:該当無</remarks>
-        public bool GetNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, 
+        public bool CheckNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, 
             string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
             // データモデル作成
@@ -403,6 +403,29 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 // 該当無
                 return false;
+            }
+
+            // 該当有
+            return true;
+        }
+
+        /// <summary>
+        /// 受信ナンバーから「車両位置情報取得」APIを用いて情報取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>車両位置情報の有無</returns>
+        /// <remarks>true:該当有, false:該当無</remarks>
+        public bool CheckVisitVehicleInfo(string kaisyaCd, string tenpoCd, string rttCd)
+        {
+            // 車両位置情報取得APIを実行
+            //TODO L3に車両位置情報取得APIが実装されたら呼び出す(現在0になっている箇所)
+            int dt = 0;
+
+            if (dt < 1)
+            {
+                // 該当無
             }
 
             // 該当有
