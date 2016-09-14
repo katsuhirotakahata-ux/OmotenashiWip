@@ -49,10 +49,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             try
             {
-                string param = string.Format("(param:NotifyVisitId=[{0}])",　Request["NotifyVisitId"]);
+                // パラメータ受信
+                decimal notifyVisitId = decimal.Parse(Request["NotifyVisitId"]);
+
+                string param = string.Format("(param:NotifyVisitId=[{0}])", notifyVisitId);
                 Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "][" + FUNC_ID + "] 非通知追加確認画面表示 開始" + param);
 
-                this.Model.NotifyVisitInfo = this.Context.SC9L20124Service.GetNotifyVisitInfo(1);
+                // 表示用データ取得
+                this.Model.NotifyVisitInfo = this.Context.SC9L20124Service.GetNotifyVisitInfo(notifyVisitId);
                 this.Model.NonNotificationTypeList = this.Context.SC9L20124Service.GetNonNotificationTypeInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                 Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "][" + FUNC_ID + "] 非通知追加確認画面表示 終了");

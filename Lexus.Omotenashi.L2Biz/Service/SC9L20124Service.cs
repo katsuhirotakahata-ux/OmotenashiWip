@@ -7,9 +7,10 @@ using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L2Biz.DTO;
+using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
-using Lexus.Omotenashi.L2Biz.Models;
+using Lexus.Omotenashi.L2DbAccess.Entity;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -75,32 +76,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// 非通知情報の登録
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="rikusim">登録ＮＯ陸支名称</param>
-        /// <param name="syasyu">登録ＮＯ車種区分</param>
-        /// <param name="gyotai">登録ＮＯ業態コード</param>
-        /// <param name="seiri">登録ＮＯ整理番号</param>
-        /// <param name="htSyubetuCd">非通知種別コード</param>
-        /// <param name="htMemo">非通知メモ</param>
-        /// <param name="httrDt">非通知登録日時</param>
-        /// <param name="htTrmei">非通知登録社員名</param>
-        /// <param name="nowDt">現在日時</param>
-        /// <param name="userid">ユーザーID</param>
-        /// <param name="appId">アプリID</param>
+        /// <param name="entity">TVWL208TテーブルEntity</param>
         /// <returns>処理結果</returns>
-        public int CreateNonNotificationInfo(string kaisyaCd, string tenpoCd, string regNoRikusim, string regNoSyasyu
-                                           , string regNoGyotai, string regNoSeiri, string htSyubetuCd, string htMemo
-                                           , DateTime httrDt, string htTrmei, DateTime nowDt, string userid, string appId)
+        public int CreateNonNotificationInfo(TVWL208TEntity entity)
         {
             // 非通知車両IDを取得
-            decimal htsyaryoId = this.DbContext.SC9L20124Repository.GetHtsyaryoCd();
+            entity.CdHtsyaryo = this.DbContext.SC9L20124Repository.GetHtsyaryoCd();
 
             // 非通知車両情報の登録
-            int result = this.DbContext.SC9L20124Repository.CreateNonNotificationInfo(htsyaryoId, kaisyaCd, tenpoCd, regNoRikusim, 
-                regNoSyasyu, regNoGyotai, regNoSeiri, htSyubetuCd, htMemo, httrDt, htTrmei, nowDt, userid, appId);
-
-            return result;
+            return this.DbContext.SC9L20124Repository.CreateNonNotificationInfo(entity);
         }
 
         #endregion
