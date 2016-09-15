@@ -5,18 +5,18 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
-namespace Lexus.Omotenashi.L2DbAccess.Entity
+namespace Lexus.Omotenashi.L2DbAccess.DTO
 {
     /// <summary> 
-    /// —ˆ“X’Ê’m_”ñ’Ê’mÔ—¼Entity
+    /// —ˆ“X’Ê’m_Ô—¼DTO
     /// </summary> 
-    public class TVWL208TEntity
+    public class TVWL202TDTO
     {
         /// <summary>
-        /// ”ñ’Ê’mÔ—¼ID
+        /// —ˆ“X’Ê’mID
         /// </summary>
-        [Column("CD_HTSYARYO")]
-        public decimal CdHtsyaryo { get; set; }
+        [Column("CD_RTT")]
+        public decimal CdRtt { get; set; }
 
         /// <summary>
         /// ‰ïĞƒR[ƒh
@@ -31,52 +31,28 @@ namespace Lexus.Omotenashi.L2DbAccess.Entity
         public string CdTenpo { get; set; }
 
         /// <summary>
-        /// “o˜^‚m‚n—¤x–¼Ì
+        /// Ô—¼‚h‚c
         /// </summary>
-        [Column("KJ_RIKUSIM")]
-        public string KjRikusim { get; set; }
+        [Column("ID_VHC")]
+        public decimal IdVhc { get; set; }
 
         /// <summary>
-        /// “o˜^‚m‚nÔí‹æ•ª
+        /// Ôí
         /// </summary>
-        [Column("KB_NOSYASYU")]
-        public string KbNosyasyu { get; set; }
+        [Column("MJ_SYASYU")]
+        public string MjSyasyu { get; set; }
 
         /// <summary>
-        /// “o˜^‚m‚n‹Æ‘ÔƒR[ƒh
+        /// ƒJƒ‰[ƒR[ƒh
         /// </summary>
-        [Column("CD_NOGYOTAI")]
-        public string CdNogyotai { get; set; }
+        [Column("CD_COLOR")]
+        public string CdColor { get; set; }
 
         /// <summary>
-        /// “o˜^‚m‚n®—”Ô†
+        /// ƒJƒ‰[–¼Ì
         /// </summary>
-        [Column("NO_NOSEIRI")]
-        public string NoNoseiri { get; set; }
-
-        /// <summary>
-        /// ”ñ’Ê’mí•ÊƒR[ƒh
-        /// </summary>
-        [Column("CD_HTSYUBETU")]
-        public string CdHtsyubetu { get; set; }
-
-        /// <summary>
-        /// ”ñ’Ê’mƒƒ‚
-        /// </summary>
-        [Column("MJ_HTMEMO")]
-        public string MjHtmemo { get; set; }
-
-        /// <summary>
-        /// ”ñ’Ê’m“o˜^“ú
-        /// </summary>
-        [Column("DT_HTTR")]
-        public DateTime DtHttr { get; set; }
-
-        /// <summary>
-        /// ”ñ’Ê’m“o˜^Ğˆõ–¼
-        /// </summary>
-        [Column("KJ_HTTRMEI")]
-        public string KjHttrmei { get; set; }
+        [Column("MJ_COLOR")]
+        public string MjColor { get; set; }
 
         /// <summary>
         /// ƒf[ƒ^ì¬“ú

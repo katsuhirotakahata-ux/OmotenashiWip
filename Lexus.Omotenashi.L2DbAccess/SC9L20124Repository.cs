@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L2DbAccess.Entity;
+using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L2DbAccess
@@ -151,10 +151,10 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 非通知情報の登録
         /// </summary>
-        /// <param name="entity">TVWL208TテーブルEntity</param>
+        /// <param name="dto">TVWL208TテーブルDTO</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>処理結果</returns>
-        public int CreateNonNotificationInfo(TVWL208TEntity entity, decimal rttCd)
+        public int CreateNonNotificationInfo(TVWL208TDTO dto, decimal rttCd)
         {
             int ret;
 
@@ -166,10 +166,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                     try
                     {
                         // 来店通知_非通知車両を作成
-                        ret = InsertTVWL208T(tx, entity);
+                        ret = InsertTVWL208T(tx, dto);
 
                         // 来店通知を更新
-                        ret = UpdateTVWL201T(tx, entity, rttCd);
+                        ret = UpdateTVWL201T(tx, dto, rttCd);
 
                         // コミット
                         tx.Commit();
@@ -199,9 +199,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店通知_非通知車両を作成
         /// </summary>
         /// <param name="tx">トランザクション</param>
-        /// <param name="entity">TVWL208TテーブルEntity</param>
+        /// <param name="dto">TVWL208TテーブルDTO</param>
         /// <returns>処理結果</returns>
-        private int InsertTVWL208T(DbTransaction tx, TVWL208TEntity entity)
+        private int InsertTVWL208T(DbTransaction tx, TVWL208TDTO dto)
         {
             int ret = 0;
 
@@ -254,23 +254,23 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_HTSYARYO", entity.CdHtsyaryo);
-                command.Add(":CD_KAISYA", entity.CdKaisya);
-                command.Add(":CD_TENPO", entity.CdTenpo);
-                command.Add(":KJ_RIKUSIM", entity.KjRikusim);
-                command.Add(":KB_NOSYASYU", entity.KbNosyasyu);
-                command.Add(":CD_NOGYOTAI", entity.CdNogyotai);
-                command.Add(":NO_NOSEIRI", entity.NoNoseiri);
-                command.Add(":CD_HTSYUBETU", entity.CdHtsyubetu);
-                command.Add(":MJ_HTMEMO", entity.MjHtmemo);
-                command.Add(":DT_HTTR", entity.DtHttr);
-                command.Add(":KJ_HTTRMEI", entity.KjHttrmei);
-                command.Add(":DT_SAKUSEI", entity.DtSakusei);
-                command.Add(":DT_KOSIN", entity.DtKosin);
-                command.Add(":CD_SKSISYA", entity.CdSksisya);
-                command.Add(":CD_KSNSYA", entity.CdKsnsya);
-                command.Add(":CD_SKSIKINO", entity.CdSksikino);
-                command.Add(":CD_KSNKINO", entity.CdKsnkino);
+                command.Add(":CD_HTSYARYO", dto.CdHtsyaryo);
+                command.Add(":CD_KAISYA", dto.CdKaisya);
+                command.Add(":CD_TENPO", dto.CdTenpo);
+                command.Add(":KJ_RIKUSIM", dto.KjRikusim);
+                command.Add(":KB_NOSYASYU", dto.KbNosyasyu);
+                command.Add(":CD_NOGYOTAI", dto.CdNogyotai);
+                command.Add(":NO_NOSEIRI", dto.NoNoseiri);
+                command.Add(":CD_HTSYUBETU", dto.CdHtsyubetu);
+                command.Add(":MJ_HTMEMO", dto.MjHtmemo);
+                command.Add(":DT_HTTR", dto.DtHttr);
+                command.Add(":KJ_HTTRMEI", dto.KjHttrmei);
+                command.Add(":DT_SAKUSEI", dto.DtSakusei);
+                command.Add(":DT_KOSIN", dto.DtKosin);
+                command.Add(":CD_SKSISYA", dto.CdSksisya);
+                command.Add(":CD_KSNSYA", dto.CdKsnsya);
+                command.Add(":CD_SKSIKINO", dto.CdSksikino);
+                command.Add(":CD_KSNKINO", dto.CdKsnkino);
 
                 ret = this.ExecuteNonQuery(command);
             }
@@ -281,10 +281,10 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店通知を更新
         /// </summary>
         /// <param name="tx">トランザクション</param>
-        /// <param name="entity">TVWL208TテーブルEntity</param>
+        /// <param name="dto">TVWL208TテーブルDTO</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        private int UpdateTVWL201T(DbTransaction tx, TVWL208TEntity entity, decimal rttCd)
+        private int UpdateTVWL201T(DbTransaction tx, TVWL208TDTO dto, decimal rttCd)
         {
             int ret = 0;
 
@@ -307,10 +307,10 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 // パラメータ構築
                 command.Add(":CD_UKEST", "5");
-                command.Add(":CD_UKESYA", entity.CdKsnsya);
-                command.Add(":DT_KOSIN", entity.DtKosin);
-                command.Add(":CD_KSNSYA", entity.CdKsnsya);
-                command.Add(":CD_KSNKINO", entity.CdKsnkino);
+                command.Add(":CD_UKESYA", dto.CdKsnsya);
+                command.Add(":DT_KOSIN", dto.DtKosin);
+                command.Add(":CD_KSNSYA", dto.CdKsnsya);
+                command.Add(":CD_KSNKINO", dto.CdKsnkino);
                 command.Add(":CD_RTT", rttCd);
 
                 ret = this.ExecuteNonQuery(command);

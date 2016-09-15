@@ -5,25 +5,13 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
-namespace Lexus.Omotenashi.L2DbAccess.Entity
+namespace Lexus.Omotenashi.L2DbAccess.DTO
 {
     /// <summary> 
-    /// 来店通知_eケアEntity
+    /// 留意事項マスタDTO
     /// </summary> 
-    public class TVWL205TEntity
+    public class TVWL205MDTO
     {
-        /// <summary>
-        /// 来店通知ID
-        /// </summary>
-        [Column("CD_RTT")]
-        public decimal CdRtt { get; set; }
-
-        /// <summary>
-        /// eケア情報連番
-        /// </summary>
-        [Column("CD_ECARE")]
-        public decimal CdEcare { get; set; }
-
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -37,16 +25,46 @@ namespace Lexus.Omotenashi.L2DbAccess.Entity
         public string CdTenpo { get; set; }
 
         /// <summary>
-        /// ウォーニング名称
+        /// 留意事項コード
         /// </summary>
-        [Column("MJ_MEISYO")]
-        public string MjMeisyo { get; set; }
+        [Column("CD_RYUUI")]
+        public string CdRyuui { get; set; }
 
         /// <summary>
-        /// 顧客連絡済みフラグ
+        /// 留意事項対象区分
         /// </summary>
-        [Column("MJ_CSTREN")]
-        public string MjCstren { get; set; }
+        [Column("KB_RYUUI_TAISYO")]
+        public string KbRyuuiTaisyo { get; set; }
+
+        /// <summary>
+        /// 留意事項区分
+        /// </summary>
+        [Column("KB_RYUUI")]
+        public string KbRyuui { get; set; }
+
+        /// <summary>
+        /// 留意事項名称
+        /// </summary>
+        [Column("MJ_RYUUI")]
+        public string MjRyuui { get; set; }
+
+        /// <summary>
+        /// 表示アイコンファイル名
+        /// </summary>
+        [Column("MJ_PICMEI")]
+        public string MjPicmei { get; set; }
+
+        /// <summary>
+        /// 表示順
+        /// </summary>
+        [Column("CD_SORT")]
+        public decimal CdSort { get; set; }
+
+        /// <summary>
+        /// 使用フラグ
+        /// </summary>
+        [Column("MJ_SIYOU")]
+        public string MjSiyou { get; set; }
 
         /// <summary>
         /// データ作成日時

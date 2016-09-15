@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Lexus.Omotenashi.L2Biz.DTO;
+using Lexus.Omotenashi.L2DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {

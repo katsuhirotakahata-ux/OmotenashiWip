@@ -5,13 +5,25 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
-namespace Lexus.Omotenashi.L2DbAccess.Entity
+namespace Lexus.Omotenashi.L2DbAccess.DTO
 {
     /// <summary> 
-    /// 来店通知_非通知種別マスタEntity
+    /// 来店通知_eケアDTO
     /// </summary> 
-    public class TVWL202MEntity
+    public class TVWL205TDTO
     {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
+        /// eケア情報連番
+        /// </summary>
+        [Column("CD_ECARE")]
+        public decimal CdEcare { get; set; }
+
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -25,16 +37,16 @@ namespace Lexus.Omotenashi.L2DbAccess.Entity
         public string CdTenpo { get; set; }
 
         /// <summary>
-        /// 非通知種別コード
+        /// ウォーニング名称
         /// </summary>
-        [Column("CD_HTSYUBETU")]
-        public string CdHtsyubetu { get; set; }
+        [Column("MJ_MEISYO")]
+        public string MjMeisyo { get; set; }
 
         /// <summary>
-        /// 非通知種別名称
+        /// 顧客連絡済みフラグ
         /// </summary>
-        [Column("MJ_HTNM")]
-        public string MjHtnm { get; set; }
+        [Column("MJ_CSTREN")]
+        public string MjCstren { get; set; }
 
         /// <summary>
         /// データ作成日時

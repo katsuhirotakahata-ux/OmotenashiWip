@@ -32,10 +32,10 @@
                <ul class="inputRow">
                    <li>
                        <div id="RegNoTxt" class="inputLabel">@Model.GetRegNumber()</div>
-                       <input type="hidden" id="KJ_RIKUSIM" value="@Model.NotifyVisitInfo.KjRikusim" />
-                       <input type="hidden" id="KB_NOSYASYU" value="@Model.NotifyVisitInfo.KbNosyasyu" />
-                       <input type="hidden" id="CD_NOGYOTAI" value="@Model.NotifyVisitInfo.CdNogyotai" />
-                       <input type="hidden" id="NO_NOSEIRI" value="@Model.NotifyVisitInfo.NoNoseiri" />
+                       <input type="hidden" id="KJ_RIKUSIM" value="@Model.KjRikusim" />
+                       <input type="hidden" id="KB_NOSYASYU" value="@Model.KbNosyasyu" />
+                       <input type="hidden" id="CD_NOGYOTAI" value="@Model.CdNogyotai" />
+                       <input type="hidden" id="NO_NOSEIRI" value="@Model.NoNoseiri" />
                    </li>
                </ul>
                <ul class="inputRow">
@@ -48,7 +48,7 @@
                         <select id="NonNotifyType" size="1">
                             @foreach (var item in Model.NonNotificationTypeList)
                             {
-                                <option value="@item.CdHtsyubetu">@item.MjHtnm</option>
+                                <option value="@item.Key">@item.Value</option>
                             }
                         </select>
                    </li>

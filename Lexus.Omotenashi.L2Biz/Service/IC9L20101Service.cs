@@ -1,9 +1,13 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+﻿using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
-using Lexus.Omotenashi.L2DbAccess.Entity;
+using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
+using System.Collections.Generic;
+using System.Data;
 using System.Globalization;
+using System.IO;
 using System.Text;
 using System.Xml;
 
@@ -18,71 +22,77 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// 終了コード(正常終了)
         /// </summary>
-        private const string NO_ERROR_CODE = "0";
+        private const int NO_ERROR_CODE = 0;
         /// <summary>
         /// 終了コード(XML不正)
         /// </summary>
-        private const string XML_ERROR = "-1";
+        private const int XML_ERROR = -1;
         /// <summary>
         /// 終了コード(項目必須エラー)
         /// </summary>
-        private const string FIELDREQUIRED_ERROR = "1";
+        private const int FIELDREQUIRED_ERROR = 1000;
         /// <summary>
         /// 終了コード(項目サイズエラー)
         /// </summary>
-        private const string ITEMSIZE_ERROR = "3";
+        private const int ITEMSIZE_ERROR = 3000;
         /// <summary>
         /// 終了コード(値チェックエラー)
         /// </summary>
-        private const string VALUE_EROR = "4";
+        private const int VALUE_EROR = 4000;
         /// <summary>
-        /// 終了コード(送信日時)
+        /// 項目
         /// </summary>
-        private const string TRANSMISSION_DATE = "001";
-        /// <summary>
-        /// 終了コード(検知日時)
-        /// </summary>
-        private const string DD_KENCHI = "002";
-        /// <summary>
-        /// 終了コード(会社コード)
-        /// </summary>
-        private const string CD_KAISYA = "003";
-        /// <summary>
-        /// 終了コード(店舗コード)
-        /// </summary>
-        private const string CD_TENPO = "004";
-        /// <summary>
-        /// 終了コード(販売店コード)
-        /// </summary>
-        private const string CD_HANBAITN = "005";
-        /// <summary>
-        /// 終了コード(カメラコード)
-        /// </summary>
-        private const string CD_KAMERA = "006";
-        /// <summary>
-        /// 終了コード(車番エンジン認識陸支名称)
-        /// </summary>
-        private const string NO_RIKUSH = "007";
-        /// <summary>
-        /// 終了コード(車番エンジン認識車種区分)
-        /// </summary>
-        private const string NO_SYASYU = "008";
-        /// <summary>
-        /// 終了コード(車番エンジン認識業態コード)
-        /// </summary>
-        private const string NO_GYOTAI = "009";
-        /// <summary>
-        /// 終了コード(車番エンジン認識整理番号)
-        /// </summary>
-        private const string NO_SEIRI = "010";
-        /// <summary>
-        /// 終了コード(車種区分)
-        /// </summary>
-        private const string KB_SYASYU = "011";
-        /// <summary>
-        /// 終了コード(入出区分)
-        /// </summary>
-        private const string KB_INOUT = "012";
+        private enum Item : int
+        {
+            /// <summary>
+            /// 送信日時
+            /// </summary>
+            TransmissionDate = 1,
+            /// <summary>
+            /// 検知日時
+            /// </summary>
+            DdKenchi,
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            CdKaisya,
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            CdTenpo,
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            CdHanbaitn,
+            /// <summary>
+            /// カメラコード
+            /// </summary>
+            CdKamera,
+            /// <summary>
+            /// 車番エンジン認識陸支名称
+            /// </summary>
+            NoRikush,
+            /// <summary>
+            /// 車番エンジン認識車種区分
+            /// </summary>
+            NoSyasyu,
+            /// <summary>
+            /// 車番エンジン認識業態コード
+            /// </summary>
+            NoGyotai,
+            /// <summary>
+            /// 車番エンジン認識整理番号
+            /// </summary>
+            NoSeiri,
+            /// <summary>
+            /// 車種区分
+            /// </summary>
+            KbSyasyu,
+            /// <summary>
+            /// 入出区分
+            /// </summary>
+            KbInOut
+        }
         #endregion
 
         #region プロパティ
@@ -149,16 +159,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// <summary>
             /// 入出区分
             /// </summary>
-            KBINOUT
+            KBINOUT,
+            /// <summary>
+            /// その他
+            /// </summary>
+            OTHER
         }
         /// <summary>
         /// 車種区分
         /// </summary>
-        private string[] LIST_KB_SYASYU = { "0", "1", "2" };
+        private List<string> LIST_KB_SYASYU = new List<string>{ "0", "1", "2" };
         /// <summary>
         /// 入出区分
         /// </summary>
-        private string[] LIST_KB_INOUT = { "1", "2", "3" };
+        private List<string> LIST_KB_INOUT = new List<string> { "1", "2", "3" };
         #endregion
 
         #region コンストラクタ
@@ -171,206 +185,115 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
         }
         #endregion
+
         #region 公開関数
         /// <summary>
         /// 入力チェック
         /// </summary>
         /// <param name="xml">受信データ</param>
         /// <returns>終了コード</returns>
-        public string CheckInputData(XmlDocument xml)
+        public int CheckInputData(XmlDocument xml)
         {
-            try
+            int result = NO_ERROR_CODE;
+
+            // 送信日時
+            result = CheckData(xml, Item.TransmissionDate, DataMandatory.MANDATORY, 
+                DataSizeType.CHAR, 19, ValueType.DATE);
+            if (result != NO_ERROR_CODE)
             {
-                // 送信日時がない場合
-                if (!CheckFieldRequired(xml, "TransmissionDate", DataMandatory.MANDATORY))
-                {
-                    return FIELDREQUIRED_ERROR + TRANSMISSION_DATE;
-                }
-                // 送信日時が19桁でない場合
-                if (!CheckItemSize(xml, "TransmissionDate", DataSizeType.CHAR, 19))
-                {
-                    return ITEMSIZE_ERROR + TRANSMISSION_DATE;
-                }
-                // 送信日時のフォーマットが"yyyy/mm/dd hh24:mi:ss"でない場合
-                if (!CheckValue(xml, "TransmissionDate", ValueType.DATE))
-                {
-                    return VALUE_EROR + TRANSMISSION_DATE;
-                }
-
-                // 検知日時がない場合
-                if (!CheckFieldRequired(xml, "DdKenchi", DataMandatory.MANDATORY))
-                {
-                    return FIELDREQUIRED_ERROR + DD_KENCHI;
-                }
-                // 検知日時が19桁でない場合
-                if (!CheckItemSize(xml, "DdKenchi", DataSizeType.CHAR, 19))
-                {
-                    return ITEMSIZE_ERROR + DD_KENCHI;
-                }
-                // 検知日時のフォーマットが"yyyy/mm/dd hh24:mi:ss"でない場合
-                if (!CheckValue(xml, "DdKenchi", ValueType.DATE))
-                {
-                    return VALUE_EROR + DD_KENCHI;
-                }
-
-                // 会社コードがない場合
-                if (!CheckFieldRequired(xml, "CdKaisya", DataMandatory.MANDATORY))
-                {
-                    return FIELDREQUIRED_ERROR + CD_KAISYA;
-                }
-                // 会社コードが2桁でない場合
-                if (!CheckItemSize(xml, "CdKaisya", DataSizeType.CHAR, 2))
-                {
-                    return ITEMSIZE_ERROR + CD_KAISYA;
-                }
-
-                // 店舗コードがない場合
-                if (!CheckFieldRequired(xml, "CdTenpo", DataMandatory.MANDATORY))
-                {
-                    return FIELDREQUIRED_ERROR + CD_TENPO;
-                }
-                // 店舗コードが3桁でない場合
-                if (!CheckItemSize(xml, "CdTenpo", DataSizeType.CHAR, 3))
-                {
-                    return ITEMSIZE_ERROR + CD_TENPO;
-                }
-
-                // 販売店コードがない場合
-                if (!CheckFieldRequired(xml, "CdHanbaitn", DataMandatory.MANDATORY))
-                {
-                    return FIELDREQUIRED_ERROR + CD_HANBAITN;
-                }
-                // 販売店コードが5桁でない場合
-                if (!CheckItemSize(xml, "CdHanbaitn", DataSizeType.CHAR, 5))
-                {
-                    return ITEMSIZE_ERROR + CD_HANBAITN;
-                }
-
-                // カメラコードがない場合
-                if (!CheckFieldRequired(xml, "CdKamera", DataMandatory.MANDATORY))
-                {
-                    return FIELDREQUIRED_ERROR + CD_KAMERA;
-                }
-                // カメラコードが128桁より大きい場合
-                if (!CheckItemSize(xml, "CdKamera", DataSizeType.VARCHAR2, 128))
-                {
-                    return ITEMSIZE_ERROR + CD_KAMERA;
-                }
-
-                // 車番エンジン認識陸支名称がない場合
-                if (!CheckFieldRequired(xml, "NoRikush", DataMandatory.MANDATORY))
-                {
-                    return FIELDREQUIRED_ERROR + NO_RIKUSH;
-                }
-                // 車番エンジン認識陸支名称が5桁より大きい場合
-                if (!CheckItemSize(xml, "NoRikush", DataSizeType.VARCHAR2, 5))
-                {
-                    return ITEMSIZE_ERROR + NO_RIKUSH;
-                }
-                // 車番エンジン認識陸支名称が全角でない場合
-                if (!CheckValue(xml, "NoRikush", ValueType.FULLWIDTH))
-                {
-                    return VALUE_EROR + NO_RIKUSH;
-                }
-
-                // 車番エンジン認識車種区分がない場合
-                if (!CheckFieldRequired(xml, "NoSyasyu", DataMandatory.MANDATORY))
-                {
-                    return FIELDREQUIRED_ERROR + NO_SYASYU;
-                }
-                // 車番エンジン認識車種区分が3桁より大きい場合
-                if (!CheckItemSize(xml, "NoSyasyu", DataSizeType.VARCHAR2, 3))
-                {
-                    return ITEMSIZE_ERROR + NO_SYASYU;
-                }
-                // 車番エンジン認識車種区分が半角英数字(ゼロ埋め無)でない場合
-                if (!CheckValue(xml, "NoSyasyu", ValueType.HALFWIDTHALPHANUMERIC))
-                {
-                    return VALUE_EROR + NO_SYASYU;
-                }
-
-                // 車番エンジン認識業態コードがない場合
-                if (!CheckFieldRequired(xml, "NoGyotai", DataMandatory.MANDATORY))
-                {
-                    return FIELDREQUIRED_ERROR + NO_GYOTAI;
-                }
-                // 車番エンジン認識業態コードが3桁より大きい場合
-                if (!CheckItemSize(xml, "NoGyotai", DataSizeType.VARCHAR2, 3))
-                {
-                    return ITEMSIZE_ERROR + NO_GYOTAI;
-                }
-                // 車番エンジン認識業態コードが全角でない場合
-                if (!CheckValue(xml, "NoGyotai", ValueType.FULLWIDTH))
-                {
-                    return VALUE_EROR + NO_GYOTAI;
-                }
-
-                // 車番エンジン認識整理番号がない場合
-                if (!CheckFieldRequired(xml, "NoSeiri", DataMandatory.MANDATORY))
-                {
-                    return FIELDREQUIRED_ERROR + NO_SEIRI;
-                }
-                // 車番エンジン認識整理番号が4桁より大きい場合
-                if (!CheckItemSize(xml, "NoSeiri", DataSizeType.VARCHAR2, 4))
-                {
-                    return ITEMSIZE_ERROR + NO_SEIRI;
-                }
-                // 車番エンジン認識整理番号が半角数字(ゼロ埋め無)でない場合
-                if (!CheckValue(xml, "NoSyasyu", ValueType.HALFWIDTHNUMBERS))
-                {
-                    return VALUE_EROR + KB_SYASYU;
-                }
-
-                // 車種区分の存在エラー
-                if (!CheckFieldRequired(xml, "KbSyasyu", DataMandatory.OPTIONAL))
-                {
-                    return FIELDREQUIRED_ERROR + KB_SYASYU;
-                }
-                // 値が存在する場合のみ
-                if (xml.GetElementsByTagName("KbSyasyu").Count > 0 &&
-                    !string.IsNullOrEmpty(xml.GetElementsByTagName("KbSyasyu")[0].InnerText))
-                {
-                    // 車種区分が1桁でない場合
-                    if (!CheckItemSize(xml, "KbSyasyu", DataSizeType.CHAR, 1))
-                    {
-                        return ITEMSIZE_ERROR + KB_SYASYU;
-                    }
-                    // 車種区分が正しくない場合
-                    if (!CheckValue(xml, "KbSyasyu", ValueType.KBSYASYU))
-                    {
-                        return VALUE_EROR + KB_SYASYU;
-                    }
-                }
-
-                // 入出区分の存在エラー
-                if (!CheckFieldRequired(xml, "KbInOut", DataMandatory.OPTIONAL))
-                {
-                    return FIELDREQUIRED_ERROR + KB_INOUT;
-                }
-                // 値が存在する場合のみ
-                if (xml.GetElementsByTagName("KbInOut").Count > 0 &&
-                    !string.IsNullOrEmpty(xml.GetElementsByTagName("KbInOut")[0].InnerText))
-                {
-                    // 入出区分が1桁でない場合
-                    if (!CheckItemSize(xml, "KbInOut", DataSizeType.CHAR, 1))
-                    {
-                        return ITEMSIZE_ERROR + KB_INOUT;
-                    }
-                    // 入出区分が正しくない場合
-                    if (!CheckValue(xml, "KbInOut", ValueType.KBINOUT))
-                    {
-                        return VALUE_EROR + KB_INOUT;
-                    }
-                }
+                return result;
             }
-            catch
+
+            // 検知日時
+            result = CheckData(xml, Item.DdKenchi, DataMandatory.MANDATORY,
+                DataSizeType.CHAR, 19, ValueType.DATE);
+            if (result != NO_ERROR_CODE)
             {
-                // XML不正
-                return XML_ERROR;
+                return result;
+            }
+
+            // 会社コード
+            result = CheckData(xml, Item.CdKaisya, DataMandatory.MANDATORY,
+                DataSizeType.CHAR, 2, ValueType.OTHER);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 店舗コード
+            result = CheckData(xml, Item.CdTenpo, DataMandatory.MANDATORY,
+                DataSizeType.CHAR, 3, ValueType.OTHER);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 販売店コード
+            result = CheckData(xml, Item.CdHanbaitn, DataMandatory.MANDATORY,
+                DataSizeType.CHAR, 5, ValueType.OTHER);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // カメラコード
+            result = CheckData(xml, Item.CdKamera, DataMandatory.MANDATORY,
+                DataSizeType.VARCHAR2, 128, ValueType.OTHER);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 車番エンジン認識陸支名称
+            result = CheckData(xml, Item.NoRikush, DataMandatory.MANDATORY,
+                DataSizeType.VARCHAR2, 5, ValueType.FULLWIDTH);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 車番エンジン認識車種区分
+            result = CheckData(xml, Item.NoSyasyu, DataMandatory.MANDATORY,
+                DataSizeType.VARCHAR2, 3, ValueType.HALFWIDTHALPHANUMERIC);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 車番エンジン認識業態コード
+            result = CheckData(xml, Item.NoGyotai, DataMandatory.MANDATORY,
+                DataSizeType.VARCHAR2, 3, ValueType.FULLWIDTH);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 車番エンジン認識整理番号
+            result = CheckData(xml, Item.NoSeiri, DataMandatory.MANDATORY,
+                DataSizeType.VARCHAR2, 4, ValueType.HALFWIDTHNUMBERS);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 車種区分
+            result = CheckData(xml, Item.KbSyasyu, DataMandatory.OPTIONAL,
+                DataSizeType.CHAR, 1, ValueType.KBSYASYU);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 入出区分
+            result = CheckData(xml, Item.KbInOut, DataMandatory.OPTIONAL,
+                DataSizeType.CHAR, 1, ValueType.KBINOUT);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
             }
 
             // 正常終了
-            return NO_ERROR_CODE;
+            return result;
         }
 
         /// <summary>
@@ -388,16 +311,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
             string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
             // データモデル作成
-            TVWL208TEntity entity = new TVWL208TEntity();
-            entity.CdKaisya = kaisyaCd;
-            entity.CdTenpo = tenpoCd;
-            entity.KjRikusim = rikusimKj;
-            entity.KbNosyasyu = noSyasyuKb;
-            entity.CdNogyotai = noGyotaiCd;
-            entity.NoNoseiri = noSeiriNo;
+            TVWL208TDTO dto = new TVWL208TDTO();
+            dto.CdKaisya = kaisyaCd;
+            dto.CdTenpo = tenpoCd;
+            dto.KjRikusim = rikusimKj;
+            dto.KbNosyasyu = noSyasyuKb;
+            dto.CdNogyotai = noGyotaiCd;
+            dto.NoNoseiri = noSeiriNo;
 
             // 来店通知_非通知車両情報を取得
-            int dt = this.DbContext.C9L20101Repository.GetNonNotificationVehicle(entity);
+            int dt = this.DbContext.IC9L20101Repository.GetNonNotificationVehicle(dto);
 
             if (dt < 1)
             {
@@ -420,16 +343,75 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public bool CheckVisitVehicleInfo(string kaisyaCd, string tenpoCd, string rttCd)
         {
             // 車両位置情報取得APIを実行
-            //TODO L3に車両位置情報取得APIが実装されたら呼び出す(現在0になっている箇所)
-            int dt = 0;
+            //TODO L3に車両位置情報取得APIが実装されたら呼び出す
+            // 現在はrttCdに車両No_整理番号が入っている
+            int dt = int.Parse(rttCd) % 9;
 
             if (dt < 1)
             {
                 // 該当無
+                return false;
             }
 
             // 該当有
             return true;
+        }
+
+        /// <summary>
+        /// 来店予定情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="findDate">抽出したい年月日(YYYYMMDD)</param>
+        /// <param name="rikusimKj">陸支番号</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>来店予定リスト</returns>
+        public List<TVWL201TDTO> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate,
+            string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            // 「来店予定取得」APIを実行
+            //TODO L0に来店予定取得APIが実装されたら呼び出す
+            //TODO 本当は戻り値はList<ReservationDTO>
+            // 現在はとりあえず引き数をデータモデルに入れてる
+            List<TVWL201TDTO> result = new List<TVWL201TDTO>();
+            result.Add(new TVWL201TDTO() {
+                CdKaisya = kaisyaCd,
+                CdTenpo = tenpoCd,
+                KjRikusim = rikusimKj,
+                KbSyasyu = noSyasyuKb,
+                CdNogyotai = noGyotaiCd,
+                NoNoseiri = noSeiriNo
+            });
+
+            return result;
+        }
+
+        /// <summary>
+        /// 車両情報を取得する
+        /// </summary>
+        /// <param name="rikusimKj">登録NO陸支番号</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        public TVWL202TDTO GetNotificationCarInfo(string rikusimKj, string noSyasyuKb, 
+            string noGyotaiCd, string noSeiriNo)
+        {
+            DataTable dataTable = this.DbContext.IC9L20101Repository.GetNotificationCarInfo(
+                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
+
+            // 車両情報該当無の場合
+            if (dataTable.Rows.Count <= 0)
+            {
+                return null;
+            }
+
+            TVWL202TDTO dto = new TVWL202TDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dataTable);
+
+            return dto;
         }
 
         /// <summary>
@@ -460,37 +442,149 @@ namespace Lexus.Omotenashi.L2Biz.Service
             string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd)
         {
             // データモデル作成
-            TVWL201TEntity entity = new TVWL201TEntity();
-            entity.CdKaisya = kaisyaCd;
-            entity.CdTenpo = tenpoCd;
-            entity.FgToho = tohoFg;
-            entity.DtKenti = kentiDt;
-            entity.DtUketsike = uketsikeDt;
-            entity.KjRikusim = rikusimKj;
-            entity.KbNosyasyu = noSyasyuKb;
-            entity.CdNogyotai = noGyotaiCd;
-            entity.NoNoseiri = noSeiriNo;
-            entity.CdGkamera = gKameraCd;
-            entity.KbSyasyu = syasyuKb;
-            entity.KbRtt = rttKb;
-            entity.CdUkest = ukestCd;
-            entity.CdUkesya = ukesyaCd;
-            entity.CdSksisya = sksisyaCd;
-            entity.CdKsnsya = ksnsyaCd;
-            entity.CdKsnkino = sksikinoCd;
-            entity.CdKsnkino = ksnkinoCd;
+            TVWL201TDTO dto = new TVWL201TDTO();
+            dto.CdKaisya = kaisyaCd;
+            dto.CdTenpo = tenpoCd;
+            dto.FgToho = tohoFg;
+            dto.DtKenti = kentiDt;
+            dto.DtUketsike = uketsikeDt;
+            dto.KjRikusim = rikusimKj;
+            dto.KbNosyasyu = noSyasyuKb;
+            dto.CdNogyotai = noGyotaiCd;
+            dto.NoNoseiri = noSeiriNo;
+            dto.CdGkamera = gKameraCd;
+            dto.KbSyasyu = syasyuKb;
+            dto.KbRtt = rttKb;
+            dto.CdUkest = ukestCd;
+            dto.CdUkesya = ukesyaCd;
+            dto.CdSksisya = sksisyaCd;
+            dto.CdKsnsya = ksnsyaCd;
+            dto.CdKsnkino = sksikinoCd;
+            dto.CdKsnkino = ksnkinoCd;
 
             // 非通知車両IDを取得
-            entity.CdRtt = this.DbContext.C9L20101Repository.GetRttCd();
+            dto.CdRtt = this.DbContext.IC9L20101Repository.GetRttCd();
 
             // 非通知車両情報の登録
-            int result = this.DbContext.C9L20101Repository.GetNonNotificationVehicle(entity);
+            int result = this.DbContext.IC9L20101Repository.SetNonNotificationVehicle(dto);
             
             return result;
+        }
+
+        /// <summary>
+        /// エビデンスログ出力
+        /// </summary>
+        /// <param name="folderPath">フォルダパス名</param>
+        /// <param name="startDt">処理開始時間</param>
+        /// <param name="fileType">ファイル種類</param>
+        /// <remarks>true:受信データ出力, false:結果出力</remarks>
+        /// <param name="content">出力内容</param>
+        public void OutputEvidenceFile(string folderPath, DateTime startDt, bool fileType, string content)
+        {
+            StreamWriter evidence = null;
+
+            // ファイル名
+            string fileName = folderPath + "\\" + startDt.ToString("yyyyMMddHHmmss");
+            if (fileType)
+            {
+                // 受信データ出力
+                fileName = fileName + "_IN.txt";
+
+                if (!File.Exists(fileName))
+                {
+                    // フォルダがない場合は作成する
+                    Directory.CreateDirectory(@folderPath);
+                }
+            }
+            else
+            {
+                // 結果出力
+                fileName = fileName + "_OUT.txt";
+            }
+
+            try
+            {
+                // エビデンスファイル出力
+                evidence = new StreamWriter(fileName);
+                evidence.Write(content);
+            }
+            finally
+            {
+                if (evidence != null)
+                {
+                    evidence.Close();
+                }
+            }
+        }
+
+        /// <summary>
+        /// オプション項目の値の取得
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <param name="item">項目</param>
+        /// <returns>項目の値</returns>
+        /// <remarks>項目のタグがない場合は""を返す</remarks>
+        public string GetOptionalItem(XmlDocument xml, string item)
+        {
+            if (xml.GetElementsByTagName(item.ToString()).Count == 0)
+            {
+                // 項目タグがない場合
+                return "";
+            }
+
+            // 項目タグがある場合
+            return xml.GetElementsByTagName(item.ToString())[0].InnerText;
         }
         #endregion
 
         #region 非公開関数
+        /// <summary>
+        /// 項目ごとの入力チェック
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <param name="itemType">項目</param>
+        /// <param name="mandatory">必須項目種類</param>
+        /// <param name="sizeType">項目サイズタイプ</param>
+        /// <param name="size">項目サイズ</param>
+        /// <param name="valueType">値タイプ</param>
+        /// <returns>チェック結果</returns>
+        private int CheckData(XmlDocument xml, Item itemType, DataMandatory mandatory, DataSizeType sizeType,
+            int size, ValueType valueType)
+        {
+            try
+            {
+                // 項目必須チェック
+                if (!CheckFieldRequired(xml, itemType, mandatory))
+                {
+                    // 車種区分及び入出区分は値が存在しない場合はここでチェックを終了する
+                    if (itemType == Item.KbSyasyu || itemType == Item.KbInOut)
+                    {
+                        return NO_ERROR_CODE;
+                    }
+                    
+                    return FIELDREQUIRED_ERROR + (int)itemType;
+                }
+                // 項目サイズチェック
+                if (!CheckItemSize(xml, itemType, sizeType, size))
+                {
+                    return ITEMSIZE_ERROR + (int)itemType;
+                }
+                // 値チェック
+                if (!CheckValue(xml, itemType, valueType))
+                {
+                    return VALUE_EROR + (int)itemType;
+                }
+            }
+            catch
+            {
+                // XML不正
+                return XML_ERROR;
+            }
+
+            // 正常終了
+            return NO_ERROR_CODE;
+        }
+
         /// <summary>
         /// 項目必須チェック
         /// </summary>
@@ -498,15 +592,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="data">チェック項目</param>
         /// <param name="dataType">項目種類</param>
         /// <returns>チェック結果(true:項目あり, false:項目なし)</returns>
-        private bool CheckFieldRequired(XmlDocument xml, string data, DataMandatory dataType)
+        private bool CheckFieldRequired(XmlDocument xml, Item data, DataMandatory dataType)
         {
             switch (dataType)
             {
                 case DataMandatory.MANDATORY:
                     // 必須項目の場合
-                    if (xml.GetElementsByTagName(data).Count == 0 ||
-                        (xml.GetElementsByTagName(data).Count > 0 &&
-                        string.IsNullOrEmpty(xml.GetElementsByTagName(data)[0].InnerText)))
+                    if (xml.GetElementsByTagName(data.ToString()).Count == 0 ||
+                        (xml.GetElementsByTagName(data.ToString()).Count > 0 &&
+                        string.IsNullOrEmpty(xml.GetElementsByTagName(data.ToString())[0].InnerText)))
                     {
                         // 項目なしの場合
                         return false;
@@ -514,9 +608,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     break;
                 case DataMandatory.OPTIONAL:
                     // オプション項目の場合
-                    if (xml.GetElementsByTagName(data).Count == 0)
+                    if (xml.GetElementsByTagName(data.ToString()).Count == 0 ||
+                        string.IsNullOrEmpty(xml.GetElementsByTagName(data.ToString())[0].InnerText))
                     {
-                        // 項目タグなしの場合
+                        // 項目タグなしもしくは値なしの場合
                         return false;
                     }
                     break;
@@ -536,20 +631,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="dataType">チェック対象型</param>
         /// <param name="size">チェック対象サイズ</param>
         /// <returns>チェック結果(true:サイズ異常なし, false:サイズ異常あり)</returns>
-        private bool CheckItemSize(XmlDocument xml, string dataItem, DataSizeType dataType, int size)
+        private bool CheckItemSize(XmlDocument xml, Item dataItem, DataSizeType dataType, int size)
         {
             switch (dataType)
             {
                 case DataSizeType.CHAR:
                     // charの場合
-                    if (xml.GetElementsByTagName(dataItem)[0].InnerText.Length != size)
+                    if (xml.GetElementsByTagName(dataItem.ToString())[0].InnerText.Length != size)
                     {
                         return false;
                     }
                     break;
                 case DataSizeType.VARCHAR2:
                     // varchar2の場合
-                    if (xml.GetElementsByTagName(dataItem)[0].InnerText.Length > size)
+                    if (xml.GetElementsByTagName(dataItem.ToString())[0].InnerText.Length > size)
                     {
                         return false;
                     }
@@ -570,83 +665,47 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="dataItem">チェック項目</param>
         /// <param name="dataType">値チェックタイプ</param>
         /// <returns>チェック結果(true:値に異常なし, false:値に異常あり)</returns>
-        private bool CheckValue(XmlDocument xml, string dataItem, ValueType dataType)
+        private bool CheckValue(XmlDocument xml, Item dataItem, ValueType dataType)
         {
+            bool result;
             switch (dataType)
             {
                 case ValueType.DATE:
                     // 日付のフォーマット
-                    bool result;
                     DateTime date;
                     result = DateTime.TryParseExact(
-                        xml.GetElementsByTagName(dataItem)[0].InnerText, FMT_DT,
+                        xml.GetElementsByTagName(dataItem.ToString())[0].InnerText, FMT_DT,
                         DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None, out date);
-                    // 日付の有効性
-                    if (result)
-                    {
-                        if ((DateTime.MinValue.Year > date.Year) || (date.Year > DateTime.MaxValue.Year))
-                        {
-                            return false;
-                        }
-
-                        if ((DateTime.MinValue.Month > date.Month) || (date.Month > DateTime.MaxValue.Month))
-                        {
-                            return false;
-                        }
-
-                        int iLastDay = DateTime.DaysInMonth(date.Year, date.Month);
-
-                        if ((DateTime.MinValue.Day > date.Day) || (date.Day > iLastDay))
-                        {
-                            return false;
-                        }
-                    }
                     return result;
                 case ValueType.FULLWIDTH:
                     // 全角
-                    if ((xml.GetElementsByTagName(dataItem)[0].InnerText.Length * 2)
-                        != Encoding.GetEncoding("Shift-JIS")
-                        .GetByteCount(xml.GetElementsByTagName(dataItem)[0].InnerText))
-                    {
-                        return false;
-                    }
-                    break;
+                    result = (xml.GetElementsByTagName(dataItem.ToString())[0].InnerText.Length * 2)
+                                == (Encoding.GetEncoding("Shift-JIS")
+                                .GetByteCount(xml.GetElementsByTagName(dataItem.ToString())[0].InnerText));
+                    return result;
                 case ValueType.HALFWIDTHALPHANUMERIC:
                     // 半角英数字
-                    if (System.Text.RegularExpressions.Regex.IsMatch(
-                        xml.GetElementsByTagName(dataItem)[0].InnerText, @"^[0-9a-zA-Z]+$"))
-                    {
-                        break;
-                    }
-                    return false;
+                    result = System.Text.RegularExpressions.Regex.IsMatch(
+                        xml.GetElementsByTagName(dataItem.ToString())[0].InnerText, @"^[0-9a-zA-Z]+$");
+                    return result;
                 case ValueType.HALFWIDTHNUMBERS:
                     // 半角数字(ゼロ埋め無)
-                    if (System.Text.RegularExpressions.Regex.IsMatch(
-                        xml.GetElementsByTagName(dataItem)[0].InnerText, @"^[0-9]+$"))
-                    {
-                        break;
-                    }
-                    return false;
+                    result = System.Text.RegularExpressions.Regex.IsMatch(
+                        xml.GetElementsByTagName(dataItem.ToString())[0].InnerText, @"^[0-9]+$");
+                    return result;
                 case ValueType.KBSYASYU:
                     // 車種区分
-                    if (Array.IndexOf(LIST_KB_SYASYU, xml.GetElementsByTagName(dataItem)[0].InnerText) < 0)
-                    {
-                        return false;
-                    }
-                    break;
+                    return LIST_KB_SYASYU.Contains(xml.GetElementsByTagName(dataItem.ToString())[0].InnerText);
                 case ValueType.KBINOUT:
                     // 入出区分
-                    if (Array.IndexOf(LIST_KB_INOUT, xml.GetElementsByTagName(dataItem)[0].InnerText) < 0)
-                    {
-                        return false;
-                    }
-                    break;
+                    return LIST_KB_INOUT.Contains(xml.GetElementsByTagName(dataItem.ToString())[0].InnerText);
+                case ValueType.OTHER:
+                    // その他(チェック無)
+                    return true;
                 default:
                     // その他の場合
                     return false;
             }
-            // 値に異常なし
-            return true;
         }
         #endregion
     }

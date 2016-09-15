@@ -5,12 +5,12 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
-namespace Lexus.Omotenashi.L2DbAccess.Entity
+namespace Lexus.Omotenashi.L2DbAccess.DTO
 {
     /// <summary> 
-    /// —ˆ“X’Ê’m_—\’èEntity
+    /// —ˆ“X’Ê’mDTO
     /// </summary> 
-    public class TVWL204TEntity
+    public class TVWL201TDTO
     {
         /// <summary>
         /// —ˆ“X’Ê’mID
@@ -31,112 +31,76 @@ namespace Lexus.Omotenashi.L2DbAccess.Entity
         public string CdTenpo { get; set; }
 
         /// <summary>
-        /// —ˆ“X—\’èID
+        /// “k•à—ˆ“Xƒtƒ‰ƒO
         /// </summary>
-        [Column("CD_YOTEI")]
-        public string CdYotei { get; set; }
+        [Column("FG_TOHO")]
+        public string FgToho { get; set; }
 
         /// <summary>
-        /// —ˆ“X–Ú“IƒR[ƒh
+        /// ŒŸ’m“ú
         /// </summary>
-        [Column("CD_MOKUTEKI")]
-        public string CdMokuteki { get; set; }
+        [Column("DT_KENTI")]
+        public DateTime DtKenti { get; set; }
 
         /// <summary>
-        /// —ˆ“X–Ú“I
+        /// ó•t“ú
         /// </summary>
-        [Column("MJ_MOKUTEKI")]
-        public string MjMokuteki { get; set; }
+        [Column("DT_UKETSIKE")]
+        public DateTime DtUketsike { get; set; }
 
         /// <summary>
-        /// —ˆ“X—\’è“ú
+        /// “o˜^‚m‚n—¤x–¼Ì
         /// </summary>
-        [Column("DT_RTYOTEI")]
-        public DateTime DtRtyotei { get; set; }
+        [Column("KJ_RIKUSIM")]
+        public string KjRikusim { get; set; }
 
         /// <summary>
-        /// ì‹ÆŠJn—\’è
+        /// “o˜^‚m‚nÔí‹æ•ª
         /// </summary>
-        [Column("TM_WORKST")]
-        public string TmWorkst { get; set; }
+        [Column("KB_NOSYASYU")]
+        public string KbNosyasyu { get; set; }
 
         /// <summary>
-        /// ì‹ÆI—¹—\’è
+        /// “o˜^‚m‚n‹Æ‘ÔƒR[ƒh
         /// </summary>
-        [Column("TM_WORKED")]
-        public string TmWorked { get; set; }
+        [Column("CD_NOGYOTAI")]
+        public string CdNogyotai { get; set; }
 
         /// <summary>
-        /// ˆø“n—\’è“ú
+        /// “o˜^‚m‚n®—”Ô†
         /// </summary>
-        [Column("TM_OUT")]
-        public DateTime TmOut { get; set; }
+        [Column("NO_NOSEIRI")]
+        public string NoNoseiri { get; set; }
 
         /// <summary>
-        /// ‚»‚Ì‘¼‚²—p–½
+        /// ƒQ[ƒgƒJƒƒ‰ƒR[ƒh
         /// </summary>
-        [Column("MJ_GOYOUMEI")]
-        public string MjGoyoumei { get; set; }
+        [Column("CD_GKAMERA")]
+        public string CdGkamera { get; set; }
 
         /// <summary>
-        /// ’S“–Ò–¼
+        /// Ôí‹æ•ª
         /// </summary>
-        [Column("MJ_TNTMEI")]
-        public string MjTntmei { get; set; }
+        [Column("KB_SYASYU")]
+        public string KbSyasyu { get; set; }
 
         /// <summary>
-        /// êŠ
+        /// ’Ê’m‹æ•ª
         /// </summary>
-        [Column("MJ_BASYO")]
-        public string MjBasyo { get; set; }
+        [Column("KB_RTT")]
+        public string KbRtt { get; set; }
 
         /// <summary>
-        /// ’S“–ƒƒJ
+        /// ó•tƒXƒe[ƒ^ƒX
         /// </summary>
-        [Column("MJ_MEKA")]
-        public string MjMeka { get; set; }
+        [Column("CD_UKEST")]
+        public string CdUkest { get; set; }
 
         /// <summary>
-        /// Šˆ“®
+        /// ó•tƒ†[ƒU[ID
         /// </summary>
-        [Column("MJ_KATUDO")]
-        public string MjKatudo { get; set; }
-
-        /// <summary>
-        /// ‘ãÔ
-        /// </summary>
-        [Column("MJ_DAISHA")]
-        public string MjDaisha { get; set; }
-
-        /// <summary>
-        /// ’“ÔêˆÊ’u
-        /// </summary>
-        [Column("MJ_ITI")]
-        public string MjIti { get; set; }
-
-        /// <summary>
-        /// ‘Ò‚¿—a‚©‚è‹æ•ª
-        /// </summary>
-        [Column("KB_MATIAZUKARI")]
-        public string KbMatiazukari { get; set; }
-
-        /// <summary>
-        /// ‚²—p–½
-        /// </summary>
-        [Column("KB_SHSVC")]
-        public string KbShsvc { get; set; }
-
-        /// <summary>
-        /// ƒƒ‚
-        /// </summary>
-        [Column("MJ_MEMO")]
-        public string MjMemo { get; set; }
-
-        /// <summary>
-        /// ˆøæ“üŒÉƒtƒ‰ƒO
-        /// </summary>
-        [Column("MJ_HIKITORI")]
-        public string MjHikitori { get; set; }
+        [Column("CD_UKESYA")]
+        public string CdUkesya { get; set; }
 
         /// <summary>
         /// ƒf[ƒ^ì¬“ú

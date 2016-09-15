@@ -5,13 +5,19 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
-namespace Lexus.Omotenashi.L2DbAccess.Entity
+namespace Lexus.Omotenashi.L2DbAccess.DTO
 {
     /// <summary> 
-    /// ゲートカメラマスタEntity
+    /// 来店通知_留意事項DTO
     /// </summary> 
-    public class TVWL201MEntity
+    public class TVWL206TDTO
     {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal CdRtt { get; set; }
+
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -25,28 +31,22 @@ namespace Lexus.Omotenashi.L2DbAccess.Entity
         public string CdTenpo { get; set; }
 
         /// <summary>
-        /// ゲートカメラコード
+        /// 留意事項コード
         /// </summary>
-        [Column("CD_GKAMERA")]
-        public string CdGkamera { get; set; }
+        [Column("CD_RYUUI")]
+        public string CdRyuui { get; set; }
 
         /// <summary>
-        /// ゲートカメラ名称
+        /// 留意事項対象区分
         /// </summary>
-        [Column("MJ_GKAMERANM")]
-        public string MjGkameranm { get; set; }
+        [Column("KB_RYUUI_TAISYO")]
+        public string KbRyuuiTaisyo { get; set; }
 
         /// <summary>
-        /// 表示順
+        /// 留意事項区分
         /// </summary>
-        [Column("NO_DISPODR")]
-        public decimal NoDispodr { get; set; }
-
-        /// <summary>
-        /// 駐車場エリアコード
-        /// </summary>
-        [Column("CD_CHUSHAJO")]
-        public string CdChushajo { get; set; }
+        [Column("KB_RYUUI")]
+        public string KbRyuui { get; set; }
 
         /// <summary>
         /// データ作成日時

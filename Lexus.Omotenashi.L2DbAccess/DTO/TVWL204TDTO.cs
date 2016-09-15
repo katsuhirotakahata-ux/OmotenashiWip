@@ -5,12 +5,12 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
-namespace Lexus.Omotenashi.L2DbAccess.Entity
+namespace Lexus.Omotenashi.L2DbAccess.DTO
 {
     /// <summary> 
-    /// 来店通知_顧客Entity
+    /// 来店通知_予定DTO
     /// </summary> 
-    public class TVWL203TEntity
+    public class TVWL204TDTO
     {
         /// <summary>
         /// 来店通知ID
@@ -31,82 +31,112 @@ namespace Lexus.Omotenashi.L2DbAccess.Entity
         public string CdTenpo { get; set; }
 
         /// <summary>
-        /// 顧客ＩＤ
+        /// 来店予定ID
         /// </summary>
-        [Column("ID_CSTMR")]
-        public string IdCstmr { get; set; }
+        [Column("CD_YOTEI")]
+        public string CdYotei { get; set; }
 
         /// <summary>
-        /// 担当スタッフコード
+        /// 来店目的コード
         /// </summary>
-        [Column("CD_TNST")]
-        public string CdTnst { get; set; }
+        [Column("CD_MOKUTEKI")]
+        public string CdMokuteki { get; set; }
 
         /// <summary>
-        /// 担当スタッフ名称
+        /// 来店目的
         /// </summary>
-        [Column("KJ_TNSTNM")]
-        public string KjTnstnm { get; set; }
+        [Column("MJ_MOKUTEKI")]
+        public string MjMokuteki { get; set; }
 
         /// <summary>
-        /// 顔写真
+        /// 来店予定日時
         /// </summary>
-        [Column("MJ_SHASIN")]
-        public string MjShasin { get; set; }
+        [Column("DT_RTYOTEI")]
+        public DateTime DtRtyotei { get; set; }
 
         /// <summary>
-        /// お客様名カナ
+        /// 作業開始予定時刻
         /// </summary>
-        [Column("KN_MEIGIME")]
-        public string KnMeigime { get; set; }
+        [Column("TM_WORKST")]
+        public string TmWorkst { get; set; }
 
         /// <summary>
-        /// お客様名漢字
+        /// 作業終了予定時刻
         /// </summary>
-        [Column("KJ_MEIGIME")]
-        public string KjMeigime { get; set; }
+        [Column("TM_WORKED")]
+        public string TmWorked { get; set; }
 
         /// <summary>
-        /// 担当SC_拠点
+        /// 引渡予定日時
         /// </summary>
-        [Column("MJ_TNTSC_KYOTEN")]
-        public string MjTntscKyoten { get; set; }
+        [Column("TM_OUT")]
+        public DateTime TmOut { get; set; }
 
         /// <summary>
-        /// 担当SC名
+        /// その他ご用命
         /// </summary>
-        [Column("KJ_TNTSC")]
-        public string KjTntsc { get; set; }
+        [Column("MJ_GOYOUMEI")]
+        public string MjGoyoumei { get; set; }
 
         /// <summary>
-        /// 性別
+        /// 担当者名
         /// </summary>
-        [Column("CD_SEIBETU")]
-        public string CdSeibetu { get; set; }
+        [Column("MJ_TNTMEI")]
+        public string MjTntmei { get; set; }
 
         /// <summary>
-        /// 年代
+        /// 場所
         /// </summary>
-        [Column("NU_NENDAI")]
-        public decimal NuNendai { get; set; }
+        [Column("MJ_BASYO")]
+        public string MjBasyo { get; set; }
 
         /// <summary>
-        /// 同伴者数_男性
+        /// 担当メカ
         /// </summary>
-        [Column("NU_DHDANSEI")]
-        public decimal NuDhdansei { get; set; }
+        [Column("MJ_MEKA")]
+        public string MjMeka { get; set; }
 
         /// <summary>
-        /// 同伴者数_女性
+        /// 活動
         /// </summary>
-        [Column("NU_DHJOSEI")]
-        public decimal NuDhjosei { get; set; }
+        [Column("MJ_KATUDO")]
+        public string MjKatudo { get; set; }
 
         /// <summary>
-        /// 同伴者数_子供
+        /// 代車
         /// </summary>
-        [Column("NU_DHKODOMO")]
-        public decimal NuDhkodomo { get; set; }
+        [Column("MJ_DAISHA")]
+        public string MjDaisha { get; set; }
+
+        /// <summary>
+        /// 駐車場位置
+        /// </summary>
+        [Column("MJ_ITI")]
+        public string MjIti { get; set; }
+
+        /// <summary>
+        /// 待ち預かり区分
+        /// </summary>
+        [Column("KB_MATIAZUKARI")]
+        public string KbMatiazukari { get; set; }
+
+        /// <summary>
+        /// ご用命
+        /// </summary>
+        [Column("KB_SHSVC")]
+        public string KbShsvc { get; set; }
+
+        /// <summary>
+        /// メモ
+        /// </summary>
+        [Column("MJ_MEMO")]
+        public string MjMemo { get; set; }
+
+        /// <summary>
+        /// 引取入庫フラグ
+        /// </summary>
+        [Column("MJ_HIKITORI")]
+        public string MjHikitori { get; set; }
 
         /// <summary>
         /// データ作成日時

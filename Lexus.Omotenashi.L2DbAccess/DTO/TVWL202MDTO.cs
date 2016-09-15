@@ -5,19 +5,13 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
-namespace Lexus.Omotenashi.L2DbAccess.Entity
+namespace Lexus.Omotenashi.L2DbAccess.DTO
 {
     /// <summary> 
-    /// 来店通知_車両Entity
+    /// 来店通知_非通知種別マスタDTO
     /// </summary> 
-    public class TVWL202TEntity
+    public class TVWL202MDTO
     {
-        /// <summary>
-        /// 来店通知ID
-        /// </summary>
-        [Column("CD_RTT")]
-        public decimal CdRtt { get; set; }
-
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -31,28 +25,16 @@ namespace Lexus.Omotenashi.L2DbAccess.Entity
         public string CdTenpo { get; set; }
 
         /// <summary>
-        /// 車両ＩＤ
+        /// 非通知種別コード
         /// </summary>
-        [Column("ID_VHC")]
-        public decimal IdVhc { get; set; }
+        [Column("CD_HTSYUBETU")]
+        public string CdHtsyubetu { get; set; }
 
         /// <summary>
-        /// 車種
+        /// 非通知種別名称
         /// </summary>
-        [Column("MJ_SYASYU")]
-        public string MjSyasyu { get; set; }
-
-        /// <summary>
-        /// カラーコード
-        /// </summary>
-        [Column("CD_COLOR")]
-        public string CdColor { get; set; }
-
-        /// <summary>
-        /// カラー名称
-        /// </summary>
-        [Column("MJ_COLOR")]
-        public string MjColor { get; set; }
+        [Column("MJ_HTNM")]
+        public string MjHtnm { get; set; }
 
         /// <summary>
         /// データ作成日時

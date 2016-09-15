@@ -4,8 +4,6 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.L2Biz.Models;
-using Lexus.Omotenashi.L2Biz.DTO;
-using Lexus.Omotenashi.L2DbAccess.Entity;
 using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
@@ -54,16 +52,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 decimal notifyVisitId = decimal.Parse(Request["NotifyVisitId"]);
 
                 string param = string.Format("(param:NotifyVisitId=[{0}])", notifyVisitId);
-                Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "][" + FUNC_ID + "] 非通知追加確認画面表示 開始" + param);
+                Log.Info(" 非通知追加確認画面表示 開始" + param);
 
                 // 表示用データ取得
-                this.Model.RttCd = notifyVisitId;
-                this.Model.NotifyVisitInfo = this.Context.SC9L20124Service.GetNotifyVisitInfo(notifyVisitId);
-                this.Model.NonNotificationTypeList = this.Context.SC9L20124Service.GetNonNotificationTypeInfo(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                SC9L20124ViewModel model = this.Context.SC9L20124Service.GetViewModel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
 
-                Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "][" + FUNC_ID + "] 非通知追加確認画面表示 終了");
+                Log.Info(" 非通知追加確認画面表示 終了");
 
-                return View(this.Model);
+                return View(model);
             }
             catch (Exception e)
             {
@@ -80,29 +76,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         { 
             try
             {
-                DateTime nowDate = DateTime.Now;
-
-                TVWL208TEntity entity = new TVWL208TEntity() {
-                    CdKaisya = UserInfo.CdKaisya,
-                    CdTenpo = UserInfo.CdSyozoTen,
-                    KjRikusim = regNoRikusi,
-                    KbNosyasyu = regNoSyasyu,
-                    CdNogyotai = regNoGyotai,
-                    NoNoseiri = regNoSeiri,
-                    CdHtsyubetu = nonNotifyType,
-                    MjHtmemo = nonNotifyMemo,
-                    DtHttr = nowDate,
-                    KjHttrmei = UserInfo.KjSyainMei,
-                    DtSakusei = nowDate,
-                    DtKosin = nowDate,
-                    CdSksisya = UserInfo.CdSyain,
-                    CdKsnsya = UserInfo.CdSyain,
-                    CdSksikino = FUNC_ID,
-                    CdKsnkino = FUNC_ID
-                };
-
                 // 非通知車両情報を登録
-                this.Context.SC9L20124Service.CreateNonNotificationInfo(entity, rttCd);
+                this.Context.SC9L20124Service.CreateNonNotificationInfo(regNoRikusi, regNoSyasyu, regNoGyotai,  regNoSeiri,  nonNotifyType,  nonNotifyMemo,  rttCd
+                                            , UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain, UserInfo.KjSyainMei, FUNC_ID);
 
                 // Push通知
                 this.Context.SC9L20124Service.SendPush();

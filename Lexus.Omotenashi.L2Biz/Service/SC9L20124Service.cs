@@ -6,11 +6,10 @@ using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.L2Biz.DTO;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
-using Lexus.Omotenashi.L2DbAccess.Entity;
+using Lexus.Omotenashi.L2DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -33,16 +32,92 @@ namespace Lexus.Omotenashi.L2Biz.Service
         #endregion
 
         #region 公開関数
+
+        /// <summary>
+        /// 画面表示用ViewModelを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <returns>ViewModel</returns>
+        public SC9L20124ViewModel GetViewModel(string kaisyaCd, string tenpoCd, decimal notifyVisitId) 
+        {
+            SC9L20124ViewModel model = new SC9L20124ViewModel();
+
+            // 来店通知情報を取得
+            TVWL201TDTO dto = GetNotifyVisitInfo(notifyVisitId);
+            model.KjRikusim = dto.KjRikusim;
+            model.KbNosyasyu = dto.KbNosyasyu;
+            model.CdNogyotai = dto.CdNogyotai;
+            model.NoNoseiri = dto.NoNoseiri;
+
+            // 非通知種別を取得
+            model.NonNotificationTypeList = GetNonNotificationTypeInfo(kaisyaCd, tenpoCd);
+
+            return model;
+        }
+
+        /// <summary>
+        /// 非通知情報の登録
+        /// </summary>
+        /// <param name="entity">TVWL208TテーブルEntity</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        public int CreateNonNotificationInfo(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType
+                                    , string nonNotifyMemo, decimal rttCd, string kaisyaCd, string tenpoCd, string syainCd, string syainNm
+                                    , string appId)
+        {
+            
+            DateTime nowDate = DateTime.Now;
+
+            TVWL208TDTO dto = new TVWL208TDTO() {
+                CdKaisya = kaisyaCd,
+                CdTenpo = tenpoCd,
+                KjRikusim = regNoRikusi,
+                KbNosyasyu = regNoSyasyu,
+                CdNogyotai = regNoGyotai,
+                NoNoseiri = regNoSeiri,
+                CdHtsyubetu = nonNotifyType,
+                MjHtmemo = nonNotifyMemo,
+                DtHttr = nowDate,
+                KjHttrmei = syainNm,
+                DtSakusei = nowDate,
+                DtKosin = nowDate,
+                CdSksisya = syainCd,
+                CdKsnsya = syainCd,
+                CdSksikino = appId,
+                CdKsnkino = appId
+            };
+
+            // 非通知車両IDを取得
+            dto.CdHtsyaryo = this.DbContext.SC9L20124Repository.GetHtsyaryoCd();
+
+            // 非通知車両情報の登録
+            return this.DbContext.SC9L20124Repository.CreateNonNotificationInfo(dto, rttCd);
+        }
+
+        /// <summary>
+        /// Push通知処理
+        /// </summary>
+        public void SendPush() 
+        {
+            // TODO:Push処理を実装
+
+        }
+        #endregion
+
+        #region 非公開関数
         /// <summary>
         /// 来店通知情報を取得
         /// </summary>
         /// <returns>来店通知DTO</returns>
-        public TVWL201TDTO GetNotifyVisitInfo(decimal notifyVisitId) 
+        private TVWL201TDTO GetNotifyVisitInfo(decimal notifyVisitId)
         {
             // 来店通知情報を取得
             DataTable dt = this.DbContext.SC9L20124Repository.GetNotifyVisitInfo(notifyVisitId);
 
-            if(dt.Rows.Count < 1){
+            if (dt.Rows.Count < 1)
+            {
                 return null;
             }
 
@@ -57,7 +132,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>非通知種別情報</returns>
-        public List<TVWL202MDTO> GetNonNotificationTypeInfo(string kaisyaCd, string tenpoCd)
+        private Dictionary<string, string> GetNonNotificationTypeInfo(string kaisyaCd, string tenpoCd)
         {
             // 非通知種別情報を取得
             DataTable dt = this.DbContext.SC9L20124Repository.GetNonNotificationTypeInfo(kaisyaCd, tenpoCd);
@@ -70,32 +145,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
             List<TVWL202MDTO> list = new List<TVWL202MDTO>();
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
 
-            return list;
+            Dictionary<string, string> retList = new Dictionary<string, string>();
+            foreach (var item in list)
+            {
+                retList.Add(item.CdHtsyubetu, item.MjHtnm);
+            }
+
+            return retList;
         }
 
-        /// <summary>
-        /// 非通知情報の登録
-        /// </summary>
-        /// <param name="entity">TVWL208TテーブルEntity</param>
-        /// <param name="rttCd">来店通知ID</param>
-        /// <returns>処理結果</returns>
-        public int CreateNonNotificationInfo(TVWL208TEntity entity, decimal rttCd)
-        {
-            // 非通知車両IDを取得
-            entity.CdHtsyaryo = this.DbContext.SC9L20124Repository.GetHtsyaryoCd();
-
-            // 非通知車両情報の登録
-            return this.DbContext.SC9L20124Repository.CreateNonNotificationInfo(entity, rttCd);
-        }
-
-        /// <summary>
-        /// Push通知処理
-        /// </summary>
-        public void SendPush() 
-        {
-            // TODO:Push処理を実装
-
-        }
         #endregion
     }
 }

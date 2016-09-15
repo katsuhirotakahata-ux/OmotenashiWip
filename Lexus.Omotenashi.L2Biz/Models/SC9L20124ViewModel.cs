@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Lexus.Omotenashi.L2Biz.DTO;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {
@@ -20,15 +19,30 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public decimal RttCd { get; set; }
 
         /// <summary>
-        /// 来店通知DTO
+        /// 登録ＮＯ陸支名称
         /// </summary>
-        public TVWL201TDTO NotifyVisitInfo { get; set; }
+        public string KjRikusim { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ車種区分
+        /// </summary>
+        public string KbNosyasyu { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ業態コード
+        /// </summary>
+        public string CdNogyotai { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ整理番号
+        /// </summary>
+        public string NoNoseiri { get; set; }
 
         /// <summary>
         /// 非通知種別情報リスト
         /// </summary>
-        public List<TVWL202MDTO> NonNotificationTypeList { get; set; }
-
+        public Dictionary<string, string> NonNotificationTypeList { get; set; }
+        
         #endregion
 
         #region 公開関数
@@ -38,8 +52,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         /// <returns>車両登録番号</returns>
         public string GetRegNumber() {
-            return NotifyVisitInfo.KjRikusim + " " + NotifyVisitInfo.KbNosyasyu + " " + NotifyVisitInfo.CdNogyotai + " " + NotifyVisitInfo.NoNoseiri;
-        
+            return KjRikusim + " " + KbNosyasyu + " " + CdNogyotai + " " + NoNoseiri;
         }
 
         #endregion

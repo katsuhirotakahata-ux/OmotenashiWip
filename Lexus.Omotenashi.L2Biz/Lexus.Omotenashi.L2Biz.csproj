@@ -39,13 +39,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DTO\TVWL201TDTO.cs" />
-    <Compile Include="DTO\TVWL202MDTO.cs" />
-    <Compile Include="DTO\TVWL202TDTO.cs" />
-    <Compile Include="DTO\TVWL203TDTO.cs" />
-    <Compile Include="DTO\TVWL204TDTO.cs" />
-    <Compile Include="DTO\TVWL205TDTO.cs" />
-    <Compile Include="DTO\TVWL208TDTO.cs" />
     <Compile Include="Models\IC9L20101ViewModel.cs" />
     <Compile Include="Models\NotifyVisitInfo.cs" />
     <Compile Include="Models\SC9L20124ViewModel.cs" />

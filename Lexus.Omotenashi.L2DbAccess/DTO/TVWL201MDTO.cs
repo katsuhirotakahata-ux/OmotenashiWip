@@ -5,19 +5,13 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
-namespace Lexus.Omotenashi.L2DbAccess.Entity
+namespace Lexus.Omotenashi.L2DbAccess.DTO
 {
     /// <summary> 
-    /// 来店通知Entity
+    /// ゲートカメラマスタDTO
     /// </summary> 
-    public class TVWL201TEntity
+    public class TVWL201MDTO
     {
-        /// <summary>
-        /// 来店通知ID
-        /// </summary>
-        [Column("CD_RTT")]
-        public decimal CdRtt { get; set; }
-
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -31,76 +25,28 @@ namespace Lexus.Omotenashi.L2DbAccess.Entity
         public string CdTenpo { get; set; }
 
         /// <summary>
-        /// 徒歩来店フラグ
-        /// </summary>
-        [Column("FG_TOHO")]
-        public string FgToho { get; set; }
-
-        /// <summary>
-        /// 検知日時
-        /// </summary>
-        [Column("DT_KENTI")]
-        public DateTime DtKenti { get; set; }
-
-        /// <summary>
-        /// 受付日時
-        /// </summary>
-        [Column("DT_UKETSIKE")]
-        public DateTime DtUketsike { get; set; }
-
-        /// <summary>
-        /// 登録ＮＯ陸支名称
-        /// </summary>
-        [Column("KJ_RIKUSIM")]
-        public string KjRikusim { get; set; }
-
-        /// <summary>
-        /// 登録ＮＯ車種区分
-        /// </summary>
-        [Column("KB_NOSYASYU")]
-        public string KbNosyasyu { get; set; }
-
-        /// <summary>
-        /// 登録ＮＯ業態コード
-        /// </summary>
-        [Column("CD_NOGYOTAI")]
-        public string CdNogyotai { get; set; }
-
-        /// <summary>
-        /// 登録ＮＯ整理番号
-        /// </summary>
-        [Column("NO_NOSEIRI")]
-        public string NoNoseiri { get; set; }
-
-        /// <summary>
         /// ゲートカメラコード
         /// </summary>
         [Column("CD_GKAMERA")]
         public string CdGkamera { get; set; }
 
         /// <summary>
-        /// 車種区分
+        /// ゲートカメラ名称
         /// </summary>
-        [Column("KB_SYASYU")]
-        public string KbSyasyu { get; set; }
+        [Column("MJ_GKAMERANM")]
+        public string MjGkameranm { get; set; }
 
         /// <summary>
-        /// 通知区分
+        /// 表示順
         /// </summary>
-        [Column("KB_RTT")]
-        public string KbRtt { get; set; }
+        [Column("NO_DISPODR")]
+        public decimal NoDispodr { get; set; }
 
         /// <summary>
-        /// 受付ステータス
+        /// 駐車場エリアコード
         /// </summary>
-        [Column("CD_UKEST")]
-        public string CdUkest { get; set; }
-
-        /// <summary>
-        /// 受付ユーザーID
-        /// </summary>
-        [Column("CD_UKESYA")]
-        public string CdUkesya { get; set; }
+        [Column("CD_CHUSHAJO")]
+        public string CdChushajo { get; set; }
 
         /// <summary>
         /// データ作成日時

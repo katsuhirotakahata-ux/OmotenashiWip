@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
-using Lexus.Omotenashi.L2DbAccess.Entity;
+using Lexus.Omotenashi.L2DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L2DbAccess.Interface
 {
@@ -29,10 +29,10 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <summary>
         /// 非通知情報の登録
         /// </summary>
-        /// <param name="entity">TVWL208TテーブルEntity</param>
+        /// <param name="dto">TVWL208TテーブルDTO</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>処理結果</returns>
-        int CreateNonNotificationInfo(TVWL208TEntity entity, decimal rttCd);
+        int CreateNonNotificationInfo(TVWL208TDTO dto, decimal rttCd);
 
         /// <summary>
         /// 非通知車両IDを取得

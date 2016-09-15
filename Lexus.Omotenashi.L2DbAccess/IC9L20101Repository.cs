@@ -1,5 +1,5 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L2DbAccess.Entity;
+using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.Interface;
 using System;
 using System.Data;
@@ -23,9 +23,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 受信ナンバーを来店通知_非通知車両と照合する
         /// </summary>
-        /// <param name="entity">受信データ</param>
+        /// <param name="dto">受信データ</param>
         /// <returns>来店通知_非通知車両情報の数</returns>
-        public int GetNonNotificationVehicle(TVWL208TEntity entity)
+        public int GetNonNotificationVehicle(TVWL208TDTO dto)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -60,12 +60,12 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.CommandText = sql.ToString();
 
             // パラメータ構築
-            command.Add(":CD_KAISYA", entity.CdKaisya);
-            command.Add(":CD_TENPO", entity.CdTenpo);
-            command.Add(":KJ_RIKUSIM", entity.KjRikusim);
-            command.Add(":KB_NOSYASYU", entity.KbNosyasyu);
-            command.Add(":CD_NOGYOTAI", entity.CdNogyotai);
-            command.Add(":NO_NOSEIRI", entity.NoNoseiri);
+            command.Add(":CD_KAISYA", dto.CdKaisya);
+            command.Add(":CD_TENPO", dto.CdTenpo);
+            command.Add(":KJ_RIKUSIM", dto.KjRikusim);
+            command.Add(":KB_NOSYASYU", dto.KbNosyasyu);
+            command.Add(":CD_NOGYOTAI", dto.CdNogyotai);
+            command.Add(":NO_NOSEIRI", dto.NoNoseiri);
 
             // 実行
             DataTable dt = new DataTable();
@@ -75,11 +75,52 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
         /// <summary>
+        /// 受信ナンバーからai21の車両情報を取得する
+        /// </summary>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        public DataTable GetNotificationCarInfo(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT KJ_RIKUSIM");
+            sql.AppendLine("     , KB_NOSYASYU");
+            sql.AppendLine("     , CD_NOGYOTAI");
+            sql.AppendLine("     , NO_NOSEIRI");
+            sql.AppendLine("  FROM ");//TODO ai21のテーブル名
+            sql.AppendLine(" WHERE KJ_RIKUSIM = :KJ_RIKUSIM");
+            sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
+            sql.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
+            sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":KJ_RIKUSIM", rikusimKj);
+            command.Add(":KB_NOSYASYU", noSyasyuKb);
+            command.Add(":CD_NOGYOTAI", noGyotaiCd);
+            command.Add(":NO_NOSEIRI", noSeiriNo);
+
+            // 実行
+            DataTable dt = new DataTable();
+            //TODO ai21のDBに接続可能になったらコメントをはずす
+            //this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
         /// 来店通知情報の登録
         /// </summary>
-        /// <param name="entity">登録内容</param>
+        /// <param name="dto">登録内容</param>
         /// <returns>処理結果</returns>
-        public int GetNonNotificationVehicle(TVWL201TEntity entity)
+        public int SetNonNotificationVehicle(TVWL201TDTO dto)
         {
             int ret;
 
@@ -147,27 +188,27 @@ namespace Lexus.Omotenashi.L2DbAccess
                         command.CommandText = sql.ToString();
 
                         // パラメータ構築
-                        command.Add(":CD_RTT", entity.CdRtt);
-                        command.Add(":CD_KAISYA", entity.CdKaisya);
-                        command.Add(":CD_TENPO", entity.CdTenpo);
-                        command.Add(":FG_TOHO", entity.FgToho);
-                        command.Add(":DT_KENTI", entity.DtKenti);
-                        command.Add(":DT_UKETSIKE", entity.DtUketsike);
-                        command.Add(":KJ_RIKUSIM", entity.KjRikusim);
-                        command.Add(":KB_NOSYASYU", entity.KbNosyasyu);
-                        command.Add(":CD_NOGYOTAI", entity.CdNogyotai);
-                        command.Add(":NO_NOSEIRI", entity.NoNoseiri);
-                        command.Add(":CD_GKAMERA", entity.CdGkamera);
-                        command.Add(":KB_SYASYU", entity.KbSyasyu);
-                        command.Add(":KB_RTT", entity.KbRtt);
-                        command.Add(":CD_UKEST", entity.CdUkest);
-                        command.Add(":CD_UKESYA", entity.CdUkesya);
+                        command.Add(":CD_RTT", dto.CdRtt);
+                        command.Add(":CD_KAISYA", dto.CdKaisya);
+                        command.Add(":CD_TENPO", dto.CdTenpo);
+                        command.Add(":FG_TOHO", dto.FgToho);
+                        command.Add(":DT_KENTI", dto.DtKenti);
+                        command.Add(":DT_UKETSIKE", dto.DtUketsike);
+                        command.Add(":KJ_RIKUSIM", dto.KjRikusim);
+                        command.Add(":KB_NOSYASYU", dto.KbNosyasyu);
+                        command.Add(":CD_NOGYOTAI", dto.CdNogyotai);
+                        command.Add(":NO_NOSEIRI", dto.NoNoseiri);
+                        command.Add(":CD_GKAMERA", dto.CdGkamera);
+                        command.Add(":KB_SYASYU", dto.KbSyasyu);
+                        command.Add(":KB_RTT", dto.KbRtt);
+                        command.Add(":CD_UKEST", dto.CdUkest);
+                        command.Add(":CD_UKESYA", dto.CdUkesya);
                         command.Add(":DT_SAKUSEI", DateTime.Now);
                         command.Add(":DT_KOSIN", DateTime.Now);
-                        command.Add(":CD_SKSISYA", entity.CdSksisya);
-                        command.Add(":CD_KSNSYA", entity.CdKsnsya);
-                        command.Add(":CD_SKSIKINO", entity.CdKsnkino);
-                        command.Add(":CD_KSNKINO", entity.CdKsnkino);
+                        command.Add(":CD_SKSISYA", dto.CdSksisya);
+                        command.Add(":CD_KSNSYA", dto.CdKsnsya);
+                        command.Add(":CD_SKSIKINO", dto.CdKsnkino);
+                        command.Add(":CD_KSNKINO", dto.CdKsnkino);
 
                         ret = this.ExecuteNonQuery(command);
 

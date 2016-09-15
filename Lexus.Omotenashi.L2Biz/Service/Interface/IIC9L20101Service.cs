@@ -1,5 +1,7 @@
-﻿using Lexus.Omotenashi.L2Biz.DTO;
+﻿using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
+using System.Collections.Generic;
+using System.Data;
 using System.Xml;
 
 namespace Lexus.Omotenashi.L2Biz.Service.Interface
@@ -14,7 +16,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// </summary>
         /// <param name="xml">受信データ</param>
         /// <returns>終了コード</returns>
-        string CheckInputData(XmlDocument xml);
+        int CheckInputData(XmlDocument xml);
 
         /// <summary>
         /// 受信ナンバーを来店通知_非通知車両と照合する
@@ -40,6 +42,30 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         bool CheckVisitVehicleInfo(string kaisyaCd, string tenpoCd, string rttCd);
 
         /// <summary>
+        /// 来店予定情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="findDate">抽出したい年月日(YYYYMMDD)</param>
+        /// <param name="rikusimKj">陸支番号</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>来店予定リスト</returns>
+        List<TVWL201TDTO> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+        //TODO 本当は戻り値はList<ReservationDTO>
+
+        /// <summary>
+        /// 車両情報を取得する
+        /// </summary>
+        /// <param name="rikusimKj">登録NO陸支番号</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        TVWL202TDTO GetNotificationCarInfo(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
         /// 来店通知情報の登録
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -62,5 +88,24 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="ksnkinoCd">データ更新アプリID</param>
         /// <returns>処理結果</returns>
         int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string tohoFg, DateTime kentiDt, DateTime uketsikeDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string gKameraCd, string syasyuKb, string rttKb, string ukestCd, string ukesyaCd, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
+
+        /// <summary>
+        /// エビデンスログ出力
+        /// </summary>
+        /// <param name="folderPath">フォルダパス名</param>
+        /// <param name="startDt">処理開始時間</param>
+        /// <param name="fileType">ファイル種類</param>
+        /// <remarks>true:入力, false:出力</remarks>
+        /// <param name="content">出力内容</param>
+        void OutputEvidenceFile(string folderPath, DateTime startDt, bool fileType, string content);
+
+        /// <summary>
+        /// オプション項目の値の取得
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <param name="item">項目</param>
+        /// <returns>項目の値</returns>
+        /// <remarks>項目のタグがない場合は""を返す</remarks>
+        string GetOptionalItem(XmlDocument xml, string item);
     }
 }
