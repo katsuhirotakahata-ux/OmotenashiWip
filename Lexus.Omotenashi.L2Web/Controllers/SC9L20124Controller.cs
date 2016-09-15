@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 非通知追加確認画面表示
         /// </summary>
         /// <returns></returns>
-        public ActionResult SC9L20124()
+        public ActionResult Index()
         {
             try
             {

@@ -229,7 +229,7 @@
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\DummyLogin\Login.cshtml" />
     <Content Include="Views\DummyLoginTest\Index.cshtml" />
-    <Content Include="Views\SC9L20124\SC9L20124.cshtml" />
+    <Content Include="Views\SC9L20124\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
