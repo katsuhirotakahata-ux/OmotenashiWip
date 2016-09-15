@@ -12,11 +12,15 @@ using Lexus.Omotenashi.L2DbAccess.Interface;
 namespace Lexus.Omotenashi.L2DbAccess
 {
     /// <summary>
-    /// 来店通知APIデータアクセスクラスのInterface
+    /// SC9L20124_非通知追加確認画面のデータアクセスクラス
     /// </summary>
     class SC9L20124Repository : BaseRepository, ISC9L20124Repository
     {
         #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="connection">DbConnection</param>
         public SC9L20124Repository(DbConnection connection)
             : base(connection)
         {
