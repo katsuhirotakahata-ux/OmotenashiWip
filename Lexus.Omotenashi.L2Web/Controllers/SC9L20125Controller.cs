@@ -40,30 +40,84 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <summary>
         /// 非通知設定管理画面表示
         /// </summary>
-        /// <returns></returns>
+        /// <returns>ActionResult</returns>
         public ActionResult Index()
         {
-            return View();
+            try
+            {
+                Log.Info(" 初期表示処理 開始");
+
+                // モデル作成
+                this.Model = this.Context.SC9L20125Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+                Log.Info(" 初期表示処理 終了");
+
+                return View(this.Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                throw;
+            }
         }
 
         /// <summary>
         /// 検索処理
         /// </summary>
-        /// <returns></returns>
-        public ActionResult Search()
+        /// <param name="nonNotifyType">非通知種別</param>
+        /// <param name="memo">メモ</param>
+        /// <param name="regNumber">登録番号</param>
+        /// <returns>ActionResult</returns>
+        public ActionResult Search(string nonNotifyType, string memo, string regNumber)
         {
-            return View();
+            try
+            {
+                string logParam = string.Format("param:rttCdhtsyaryoCd=[{0}], rttCdhtsyaryoCd=[{1}], rttCdhtsyaryoCd=[{2}]", nonNotifyType, memo, regNumber);
+                Log.Info(" 検索処理 開始" + logParam);
+
+                // モデル作成
+                this.Model = this.Context.SC9L20125Service.GetSearchData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, nonNotifyType, memo, regNumber);
+
+                Log.Info(" 検索処理 終了");
+
+                return View(this.Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                throw;
+            }
         }
 
         /// <summary>
-        /// 削除処理
+        /// 非通知車両情報の削除処理
         /// </summary>
-        /// <returns></returns>
-        public ActionResult Delete()
+        /// <param name="htsyaryoCd">非通知車両ID</param>
+        /// <returns>ActionResult</returns>
+        public ActionResult Delete(decimal htsyaryoCd)
         {
-            return View();
-        }
+            try
+            {
+                string logParam = string.Format("param:rttCdhtsyaryoCd=[{0}]", htsyaryoCd);
 
+                Log.Info(" 非通知車両情報の削除処理 開始" + logParam);
+
+                // 非通知車両情報を登録
+                this.Context.SC9L20125Service.DeleteNonNotifyVcl(htsyaryoCd);
+
+                // Push通知
+                this.Context.SC9L20125Service.SendPush();
+
+                Log.Info(" 非通知車両情報の削除処理 終了");
+
+                return new EmptyResult();
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                throw;
+            }
+        }
 
         #endregion
     }

@@ -66,6 +66,32 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         TVWL202TDTO GetNotificationCarInfo(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
 
         /// <summary>
+        /// 未登録車両テーブルの車両情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        TVWL202TDTO GetUnRegisteredCarInfo(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
+        /// 顧客情報を取得する
+        /// </summary>
+        /// <param name="costomerID">顧客ID</param>
+        /// <returns>顧客情報</returns>
+        TVWL203TDTO GetCostomerInfo(string costomerID);
+
+        /// <summary>
+        /// 未登録顧客テーブルの顧客情報を取得する
+        /// </summary>
+        /// <param name="costomerID">顧客ID</param>
+        /// <returns>顧客情報</returns>
+        TVWL203TDTO GetUnRegisteredCostomerInfo(string costomerID);
+
+        /// <summary>
         /// 来店通知情報の登録
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -88,6 +114,34 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="ksnkinoCd">データ更新アプリID</param>
         /// <returns>処理結果</returns>
         int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string tohoFg, DateTime kentiDt, DateTime uketsikeDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string gKameraCd, string syasyuKb, string rttKb, string ukestCd, string ukesyaCd, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
+
+        /// <summary>
+        /// 来店通知_顧客の作成
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cstmrId">顧客ＩＤ</param>
+        /// <param name="tnstCd">担当スタッフコード</param>
+        /// <param name="tnstnmKj">担当スタッフ名称</param>
+        /// <param name="shasinMj">顔写真</param>
+        /// <param name="meigimeKn">お客様名カナ</param>
+        /// <param name="meigimeKj">お客様名漢字</param>
+        /// <param name="tntscKyotenMj">担当SC_拠点</param>
+        /// <param name="tntscKj">担当SC名</param>
+        /// <param name="seibetuCd">性別</param>
+        /// <param name="nendaiNu">年代</param>
+        /// <param name="dhdanseiNu">同伴者数_男性</param>
+        /// <param name="dhjoseiNu">同伴者数_女性</param>
+        /// <param name="dhkodomoNu">同伴者数_子供</param>
+        /// <param name="sakuseiDt">データ作成日時</param>
+        /// <param name="kosinDt">テータ更新日時</param>
+        /// <param name="sksisyaCd">データ作成ユーザーID</param>
+        /// <param name="ksnsyaCd">データ更新ユーザーID</param>
+        /// <param name="sksikinoCd">データ作成アプリID</param>
+        /// <param name="ksnkinoCd">データ更新アプリID</param>
+        /// <returns>作成した来店通知_顧客情報</returns>
+        TVWL203TDTO CreateCostomerInfo(decimal rttCd, string kaisyaCd, string tenpoCd, string cstmrId, string tnstCd, string tnstnmKj, string shasinMj, string meigimeKn, string meigimeKj, string tntscKyotenMj, string tntscKj, string seibetuCd, decimal nendaiNu, decimal dhdanseiNu, decimal dhjoseiNu, decimal dhkodomoNu, DateTime sakuseiDt, DateTime kosinDt, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
 
         /// <summary>
         /// エビデンスログ出力

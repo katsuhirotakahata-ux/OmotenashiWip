@@ -57,11 +57,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(" 非通知追加確認画面表示 開始" + param);
 
                 // 表示用データ取得
-                SC9L20124Model model = this.Context.SC9L20124Service.GetViewModel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
+                this.Model = this.Context.SC9L20124Service.GetViewModel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
 
                 Log.Info(" 非通知追加確認画面表示 終了");
 
-                return View(model);
+                return View(this.Model);
             }
             catch (Exception e)
             {

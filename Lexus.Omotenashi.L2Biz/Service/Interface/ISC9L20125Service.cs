@@ -13,22 +13,20 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
     public interface ISC9L20125Service
     {
         /// <summary>
-        /// 非通知種別情報リストを取得
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>非通知種別情報リスト</returns>
-        List<NonNotifyTypeData> GetNonNotifyTypeList(string kaisyaCd, string tenpoCd);
-
-        /// <summary>
-        /// 非通知車両情報リストを取得
+        /// 初期表示用の画面表示情報を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="nonNotifyType">非通知種別</param>
-        /// <param name="memo">メモ</param>
-        /// <param name="regNumber">登録No</param>
-        /// <returns>非通知車両情報リスト</returns>
-        List<SC9L20125ChipData> GetNonNotifyVclList(string kaisyaCd, string tenpoCd, string nonNotifyType, string memo, string regNumber);
+        /// <returns></returns>
+        SC9L20125Model GetInitData(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 検索時の画面表示情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        SC9L20125Model GetSearchData(string kaisyaCd, string tenpoCd, string nonNotifyType, string memo, string regNumber);
 
         /// <summary>
         /// 非通知車両情報を削除
@@ -36,5 +34,10 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="htsyaryoCd">非通知車両ID</param>
         /// <returns>処理結果</returns>
         int DeleteNonNotifyVcl(decimal htsyaryoCd);
+
+        /// <summary>
+        /// Push通知処理
+        /// </summary>
+        void SendPush();
     }
 }

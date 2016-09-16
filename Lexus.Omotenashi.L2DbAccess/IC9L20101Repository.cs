@@ -116,6 +116,158 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
         /// <summary>
+        /// 受信ナンバーから未登録車両テーブルの車両情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        public DataTable GetUnRegisteredCarInfo(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT ID_VHC");
+            sql.AppendLine("     , ID_CSTMR");
+            sql.AppendLine("     , CD_KAISYA");
+            sql.AppendLine("     , CD_TENPO");
+            sql.AppendLine("     , KJ_RIKUSIM");
+            sql.AppendLine("     , KB_NOSYASYU");
+            sql.AppendLine("     , CD_NOGYOTAI");
+            sql.AppendLine("     , NO_NOSEIRI");
+            sql.AppendLine("     , MJ_SYAMEI");
+            sql.AppendLine("     , CD_COLOR");
+            sql.AppendLine("     , DT_SAKUSEI");
+            sql.AppendLine("     , DT_KOSIN");
+            sql.AppendLine("     , CD_SKSISYA");
+            sql.AppendLine("     , CD_KSNSYA");
+            sql.AppendLine("     , CD_SKSIKINO");
+            sql.AppendLine("     , CD_KSNKINO");
+            sql.AppendLine("  FROM TVWL210T");
+            sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+            sql.AppendLine("   AND KJ_RIKUSIM = :KJ_RIKUSIM");
+            sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
+            sql.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
+            sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":KJ_RIKUSIM", rikusimKj);
+            command.Add(":KB_NOSYASYU", noSyasyuKb);
+            command.Add(":CD_NOGYOTAI", noGyotaiCd);
+            command.Add(":NO_NOSEIRI", noSeiriNo);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 車両情報からai21の顧客情報を取得する
+        /// </summary>
+        /// <param name="costumerID">顧客ID</param>
+        /// <returns>顧客情報</returns>
+        public DataTable GetCostomerInfo(string customerID)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT costomer.CD_KAISYA");
+            sql.AppendLine("     , costomer.CD_OKYAKU");
+            sql.AppendLine("     , costomer.CD_SETAI");
+            sql.AppendLine("     , costomer.KN_ASYUKUME");
+            sql.AppendLine("     , costomer.NO_KEYTEL2");
+            sql.AppendLine("     , costomer.NO_KEYTEL1");
+            sql.AppendLine("     , costomer.KN_OKYAKUSE");
+            sql.AppendLine("     , costomer.KN_OKYAKUME");
+            sql.AppendLine("     , costomer.KJ_OKYAKUM1");
+            sql.AppendLine("     , costomer.KJ_OKYAKUM2");
+            sql.AppendLine("     , costomer.MJ_TANSYUKU");
+            sql.AppendLine("     , costomer.NO_TEL");
+            sql.AppendLine("     , costomer.CD_NAYOSESA");
+            sql.AppendLine("     , costomer.KB_KYAMASYO");
+            sql.AppendLine("     , costomer.KB_KYAMRIYU");
+            sql.AppendLine("     , costomer.KB_KYASOBET");
+            sql.AppendLine("     , costomer.KB_KYAMLIST");
+            sql.AppendLine("     , costomer.DT_JOHOSAKU");
+            sql.AppendLine("     , costomer.CD_JOHOSAKU");
+            sql.AppendLine("     , costomer.CD_KOSINKAI");
+            sql.AppendLine("     , costomer.CD_KOSINSYA");
+            sql.AppendLine("     , costomer.DT_KOSIN");
+            sql.AppendLine("     , responsible.KB_TANTOBUN");
+            sql.AppendLine("     , responsible.CD_STAFFTEN");
+            sql.AppendLine("     , responsible.CD_STAFF");
+            sql.AppendLine("     , responsible.CD_SVTENPO");
+            sql.AppendLine("       FROM '何か' costomer");//TODO '何か'=ai21のテーブル名(顧客基本DB)
+            sql.AppendLine(" INNER JOIN '何か' responsible");//TODO '何か'=ai21のテーブル名(顧客担当DB)
+            sql.AppendLine("    ON costomer.CD_OKYAKU = responsible.CD_OKYAKU");
+            sql.AppendLine(" WHERE costomer.CD_OKYAKU = :CD_OKYAKU");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_OKYAKU", customerID);
+
+            // 実行
+            DataTable dt = new DataTable();
+            //TODO ai21のDBに接続可能になったらコメントをはずす
+            //this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 車両情報から未登録顧客テーブルの顧客情報を取得する
+        /// </summary>
+        /// <param name="costomerID">顧客ID</param>
+        /// <returns>顧客情報</returns>
+        public DataTable GetUnRegisteredCostomerInfo(string costomerID)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT ID_CSTMR");
+            sql.AppendLine("     , CD_KAISYA");
+            sql.AppendLine("     , CD_TENPO");
+            sql.AppendLine("     , KN_MEIGIME");
+            sql.AppendLine("     , KJ_MEIGIME");
+            sql.AppendLine("     , DT_SAKUSEI");
+            sql.AppendLine("     , DT_KOSIN");
+            sql.AppendLine("     , CD_SKSISYA");
+            sql.AppendLine("     , CD_KSNSYA");
+            sql.AppendLine("     , CD_SKSIKINO");
+            sql.AppendLine("     , CD_KSNKINO");
+            sql.AppendLine("  FROM TVWL209T");
+            sql.AppendLine(" WHERE ID_CSTMR = :ID_CSTMR");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":ID_CSTMR", costomerID);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
         /// 来店通知情報の登録
         /// </summary>
         /// <param name="dto">登録内容</param>

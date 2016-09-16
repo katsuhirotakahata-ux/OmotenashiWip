@@ -167,8 +167,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
             string message = null;
 
             // エビデンスフォルダパス(共通箇所)
-            string evidenceFolderPath = 
-                ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.FileLog.Path"] + FUNCTION_ID;
+            string evidenceFolderPath =
+                ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + FUNCTION_ID;
 
             try
             {
@@ -294,7 +294,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 foreach (TVWL201TDTO resInfo in resInfoList)
                 {
                     // 来店通知_顧客を作成
-                    customerEntity = new TVWL203TDTO();
+                    customerEntity = serviceContext.IC9L20101Srvice.CreateCostomerInfo(
+                        resInfo.CdRtt, resInfo.CdKaisya, resInfo.CdTenpo, "顧客ID", "担当スタッフコード",
+                        "担当スタッフ名称", "顔写真", "お客様名カナ", "お客様名漢字", "担当SC_拠点",
+                        "担当SC名", null, decimal.Zero, decimal.Zero, decimal.Zero, decimal.Zero,
+                        resInfo.DtSakusei, resInfo.DtKosin, resInfo.CdSksisya, resInfo.CdKsnsya,
+                        FUNCTION_ID, FUNCTION_ID);
                     // 来店通知_車両を作成
                     carEntity = new TVWL202TDTO();
                     // 来店通知_予定を作成
@@ -311,25 +316,60 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
                         xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
                         xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);
-                    // 該当無
+
+                    // 該当有
                     if (carEntity != null)
                     {
-                        // 未登録車両テーブルを検索
-                        // 該当有
                         // 車両情報を保持
-                        carEntity = new TVWL202TDTO();
+                        carEntity.CdKaisya = xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText;
+                        carEntity.CdTenpo = xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText;
+                        carEntity.DtSakusei = DateTime.Now;
+                        carEntity.DtKosin = DateTime.Now;
+                        carEntity.CdSksisya = FUNCTION_ID;
+                        carEntity.CdKsnsya = FUNCTION_ID;
+                        carEntity.CdSksikino = FUNCTION_ID;
+                        carEntity.CdKsnsya = FUNCTION_ID;
+                    }
+                    // 該当無
+                    else
+                    {
+                        // 未登録車両テーブルを検索
+                        // 車両情報を保持
+                        carEntity = serviceContext.IC9L20101Srvice.GetUnRegisteredCarInfo(
+                            xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
+                            xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
+                            xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
+                            xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
+                            xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
+                            xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);
                     }
 
                     // 顧客情報を取得
-                    //Log.Info("顧客情報取得 開始");
+                    Log.Info("顧客情報取得 開始");
+
+                    customerEntity = serviceContext.IC9L20101Srvice.GetCostomerInfo(
+                        carEntity.CdRtt.ToString());//TODO 顧客ID?
                     // 該当有
-                    // 顧客情報を保持
-                    customerEntity = new TVWL203TDTO();
-                    // 未登録顧客テーブルを検索
+                    if (customerEntity != null)
+                    {
+                        // 顧客情報を保持
+                    }
+                    // 該当無
+                    else
+                    {
+                        // 未登録顧客テーブルを検索
+                        customerEntity = serviceContext.IC9L20101Srvice.GetUnRegisteredCostomerInfo(
+                            carEntity.CdRtt.ToString());//TODO 顧客ID?
+                        // 該当有
+                        if (customerEntity != null)
+                        {
+                            // 顧客情報を保持
+                        }
+                    }
                 }
 
                 // eケアウォーニング情報を取得
-                //Log.Info("eケアウォーニング情報取得 開始");
+                Log.Info("eケアウォーニング情報取得 開始");
                 // 車両情報が取得できている場合のみ
                 if (carEntity != null)
                 {
@@ -340,7 +380,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 }
                 
                 // 「来店通知」APIを用いて情報登録と各種通知
-                //Log.Info("情報登録及び各種通知 開始");
+                Log.Info("情報登録及び各種通知 開始");
             }
             catch (Exception e)
             {
