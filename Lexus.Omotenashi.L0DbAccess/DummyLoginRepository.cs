@@ -7,6 +7,7 @@ using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.Interface;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -20,7 +21,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region メソッド
-        public DataTable Authenticate(string syainCd, string dealerCd, string password)
+        public LoginDTO Authenticate(string syainCd, string dealerCd, string password)
         {
             StringBuilder sb = new StringBuilder();
 
@@ -41,11 +42,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":MJ_PASSWORD", password.PadRight(20));
 
             this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
 
-            return dt;
+            LoginDTO dto = new LoginDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
         }
 
-        public DataTable GetUserInfo(string syainCd, string dealerCd)
+        public LoginDTO GetUserInfo(string syainCd, string dealerCd)
         {
             StringBuilder sb = new StringBuilder();
 
@@ -63,8 +71,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_DEALER", dealerCd);
 
             this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
 
-            return dt;
+            LoginDTO dto = new LoginDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
         }
         #endregion
     }

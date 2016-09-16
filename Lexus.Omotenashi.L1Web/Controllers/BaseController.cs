@@ -7,7 +7,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L1Biz.Service;
 //using Lexus.Omotenashi.L1Biz.DTO;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L0Biz.DTO;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L1Web.Controllers
 {
@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         #region 変数定義
         private TModel _model;                        // モデル
         private L1ServiceContext _context;            // サービスコンテキスト
-        private LoginDTO _loginDTO;
+        private UserInfo _userInfo;
         #endregion
 
         #region コンストラクタ
@@ -32,9 +32,13 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
         #region プロパティ
         /// <summary>
-        /// モデルを取得します。
+        /// モデルを取得または設定します。
         /// </summary>
-        protected TModel Model { get { return _model; } }
+        protected TModel Model
+        {
+            get { return _model; }
+            set { this._model = value; }
+        }
 
         /// <summary>
         /// サービスコンテキストを取得します。
@@ -44,22 +48,22 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// <summary>
         /// ログイン中のユーザ情報を取得します。
         /// </summary>
-        protected LoginDTO UserInfo
+        protected UserInfo UserInfo
         {
             get
             {
-                if (_loginDTO != null)
+                if (_userInfo != null)
                 {
-                    return _loginDTO;
+                    return _userInfo;
                 }
                 if (Request != null
                     && Request.Cookies["LOmotenashiUserId"] != null)
                 {
                     string userId = Request.Cookies["LOmotenashiUserId"].Value;
                     L0ServiceContext l0Context = new L0ServiceContext(this.Context);
-                    _loginDTO = l0Context.Login.GetUserInfo(userId);
+                    _userInfo = l0Context.Login.GetUserInfo(userId);
                 }
-                return _loginDTO;
+                return _userInfo;
             }
         }
         #endregion
