@@ -39,6 +39,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
     <Compile Include="L0DbAccessContext.cs" />

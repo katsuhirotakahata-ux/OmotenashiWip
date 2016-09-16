@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
-namespace Lexus.Omotenashi.L0Biz.DTO
+namespace Lexus.Omotenashi.L0DbAccess.DTO
 {
     public class LoginDTO
     {

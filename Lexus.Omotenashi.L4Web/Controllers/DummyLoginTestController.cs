@@ -4,7 +4,6 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.DTO;
 
 namespace Lexus.Omotenashi.L4Web.Controllers
 {
@@ -20,8 +19,8 @@ namespace Lexus.Omotenashi.L4Web.Controllers
 
         public ActionResult Index()
         {
-            Model.Login = this.UserInfo;
-            return View(Model);
+            this.Model = this.UserInfo;
+            return View(this.Model);
         }
     }
 }
