@@ -9,7 +9,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
     /// <summary>
     /// SC9L20124_非通知追加確認画面のモデルクラス
     /// </summary>
-    public class SC9L20124ViewModel
+    public class SC9L20124Model
     {
         #region 公開プロパティ
 

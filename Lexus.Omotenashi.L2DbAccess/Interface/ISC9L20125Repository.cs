@@ -9,7 +9,7 @@ using System.Data.Common;
 namespace Lexus.Omotenashi.L2DbAccess.Interface
 {
     /// <summary>
-    /// SC9L20124_非通知追加設定画面のデータアクセスInterface
+    /// SC9L20124_非通知設定管理画面のデータアクセスInterface
     /// </summary>
     public interface ISC9L20125Repository
     {

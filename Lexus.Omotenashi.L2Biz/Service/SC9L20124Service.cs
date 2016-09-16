@@ -40,9 +40,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="notifyVisitId">来店通知ID</param>
         /// <returns>ViewModel</returns>
-        public SC9L20124ViewModel GetViewModel(string kaisyaCd, string tenpoCd, decimal notifyVisitId) 
+        public SC9L20124Model GetViewModel(string kaisyaCd, string tenpoCd, decimal notifyVisitId) 
         {
-            SC9L20124ViewModel model = new SC9L20124ViewModel();
+            SC9L20124Model model = new SC9L20124Model();
 
             // 来店通知情報を取得
             TVWL201TDTO dto = GetNotifyVisitInfo(notifyVisitId);

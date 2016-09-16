@@ -8,7 +8,10 @@ using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
-    public class SC9L20124Controller : BaseController<SC9L20124ViewModel>
+    /// <summary>
+    /// 非通知追加確認画面 コントローラ
+    /// </summary>
+    public class SC9L20124Controller : BaseController<SC9L20124Model>
     {
         #region コンストラクタ
 
@@ -16,7 +19,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// コンストラクタ
         /// </summary>
         public SC9L20124Controller()
-            : base(new SC9L20124ViewModel())
+            : base(new SC9L20124Model())
         {
 
         }
@@ -37,7 +40,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
         #endregion
 
-
         #region 公開関数
 
         /// <summary>
@@ -55,7 +57,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(" 非通知追加確認画面表示 開始" + param);
 
                 // 表示用データ取得
-                SC9L20124ViewModel model = this.Context.SC9L20124Service.GetViewModel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
+                SC9L20124Model model = this.Context.SC9L20124Service.GetViewModel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
 
                 Log.Info(" 非通知追加確認画面表示 終了");
 
@@ -76,12 +78,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         { 
             try
             {
+                string logParam = string.Format("param:regNoRikusi=[{0}], regNoSyasyu=[{1}], regNoGyotai=[{2}], regNoSeiri=[{3}], nonNotifyType=[{4}], nonNotifyMemo=[{5}], rttCd=[{6}]"
+                                               , regNoRikusi, regNoSyasyu, regNoGyotai, regNoSeiri, nonNotifyType, nonNotifyMemo, rttCd);
+
+                Log.Info(" 非通知車両情報の登録処理 開始" + logParam);
+
                 // 非通知車両情報を登録
                 this.Context.SC9L20124Service.CreateNonNotificationInfo(regNoRikusi, regNoSyasyu, regNoGyotai,  regNoSeiri,  nonNotifyType,  nonNotifyMemo,  rttCd
                                             , UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain, UserInfo.KjSyainMei, FUNC_ID);
 
                 // Push通知
                 this.Context.SC9L20124Service.SendPush();
+
+
+                Log.Info(" 非通知車両情報の登録処理 終了");
 
                 return new EmptyResult();
             }

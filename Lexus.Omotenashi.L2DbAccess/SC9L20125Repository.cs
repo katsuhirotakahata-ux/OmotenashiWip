@@ -12,7 +12,7 @@ using Lexus.Omotenashi.L2DbAccess.Interface;
 namespace Lexus.Omotenashi.L2DbAccess
 {
     /// <summary>
-    /// SC9L20124_非通知追加設定画面のデータアクセスクラス
+    /// SC9L20124_非通知設定管理画面のデータアクセスクラス
     /// </summary>
     class SC9L20125Repository : BaseRepository, ISC9L20125Repository
     {

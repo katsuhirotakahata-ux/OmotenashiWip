@@ -1,4 +1,4 @@
-﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20124ViewModel
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20124Model
 
 @{
     Layout = null;
@@ -88,7 +88,7 @@
             $.ajax({
                 type: "POST",
                 cache: false,
-                url: "Resister",
+                url: "SC9L20124/Resister",
                 data: {
                     regNoRikusi: $('#KJ_RIKUSIM').val(),
                     regNoSyasyu: $('#KB_NOSYASYU').val(),

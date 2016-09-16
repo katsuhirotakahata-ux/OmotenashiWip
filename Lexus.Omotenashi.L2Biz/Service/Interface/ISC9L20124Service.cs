@@ -20,7 +20,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="notifyVisitId">来店通知ID</param>
         /// <returns>ViewModel</returns>
-        SC9L20124ViewModel GetViewModel(string kaisyaCd, string tenpoCd, decimal notifyVisitId);
+        SC9L20124Model GetViewModel(string kaisyaCd, string tenpoCd, decimal notifyVisitId);
 
         /// <summary>
         /// 非通知情報の登録
