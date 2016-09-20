@@ -24,7 +24,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         public BaseController(TModel model)
         {
             _model = model;
-            _context = new L0ServiceContext();
+            _context = new L0ServiceContext(FrameworkUtil.ClassNameToServiceName(this.GetType().Name));
         }
         #endregion
 

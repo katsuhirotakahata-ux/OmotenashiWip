@@ -9,6 +9,7 @@ namespace Lexus.Omotenashi.Common.DbUtil
 {
     public abstract class BaseDbAccessContext
     {
+        protected string _programId;
         protected DbConnection _connection;                                       // データベース接続
 
         #region コンストラクタ
@@ -16,8 +17,9 @@ namespace Lexus.Omotenashi.Common.DbUtil
         /// <summary>
         /// DBAccessContextを初期化する
         /// </summary>
-        public BaseDbAccessContext()
+        public BaseDbAccessContext(string programId)
         {
+            this._programId = programId;
             System.Configuration.ConnectionStringSettings settings = System.Configuration.ConfigurationManager.ConnectionStrings["ConnectionString"];
             DbProviderFactory factory = DbProviderFactories.GetFactory(settings.ProviderName);
             _connection = factory.CreateConnection();
@@ -27,8 +29,9 @@ namespace Lexus.Omotenashi.Common.DbUtil
         /// <summary>
         /// DBAccessContextを初期化する
         /// </summary>
-        public BaseDbAccessContext(DbConnection dbConnection)
+        public BaseDbAccessContext(string programId, DbConnection dbConnection)
         {
+            this._programId = programId;
             _connection = dbConnection;
         }
         #endregion

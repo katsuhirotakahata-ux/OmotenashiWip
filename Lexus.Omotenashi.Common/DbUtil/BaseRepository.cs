@@ -11,6 +11,7 @@ namespace Lexus.Omotenashi.Common.DbUtil
 {
     public abstract class BaseRepository
     {
+        private string _programId;
         private DbConnection _connection;
         private DbDataAdapter _adapter;
 
@@ -19,17 +20,25 @@ namespace Lexus.Omotenashi.Common.DbUtil
         /// 初期化する
         /// </summary>
         /// <param name="connection">データベース接続</param>
-        public BaseRepository(DbConnection connection)
+        public BaseRepository(string programId, DbConnection connection)
         {
             if (connection == null)
             {
                 throw new ArgumentNullException("connection == null");
             }
+            this._programId = programId;
             this._connection = connection;
         }
         #endregion
 
         #region プロパティ
+        /// <summary>
+        /// プログラムIDを取得する。
+        /// </summary>
+        protected string ProgramId
+        {
+            get { return _programId; }
+        }
 
         /// <summary>
         /// DB接続を取得する

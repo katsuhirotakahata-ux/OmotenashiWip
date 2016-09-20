@@ -16,13 +16,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region コンストラクタ
-        public L0DbAccessContext()
-            : base()
+        public L0DbAccessContext(string programId)
+            : base(programId)
         {
         }
 
-        public L0DbAccessContext(DbConnection dbConnection)
-            : base(dbConnection)
+        public L0DbAccessContext(string programId, DbConnection dbConnection)
+            : base(programId, dbConnection)
         {
         }
         #endregion
@@ -30,7 +30,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region リポジトリ
         public IDummyLoginRepository DummyLogin
         {
-            get { return _DummyLogin ?? (_DummyLogin = new DummyLoginRepository(_connection)); }
+            get { return _DummyLogin ?? (_DummyLogin = new DummyLoginRepository(_programId, _connection)); }
         }
         #endregion
     }

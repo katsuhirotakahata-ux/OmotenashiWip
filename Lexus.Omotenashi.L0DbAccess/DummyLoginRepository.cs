@@ -8,14 +8,15 @@ using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.Interface;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
     class DummyLoginRepository : BaseRepository, IDummyLoginRepository
     {
         #region コンストラクタ
-        public DummyLoginRepository(DbConnection connection)
-            : base(connection)
+        public DummyLoginRepository(string programId, DbConnection connection)
+            : base(programId, connection)
         {
         }
         #endregion
@@ -24,6 +25,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         public LoginDTO Authenticate(string syainCd, string dealerCd, string password)
         {
             StringBuilder sb = new StringBuilder();
+
+            Log.Trace("programId.." + this.ProgramId);
 
             sb.AppendLine("SELECT");
             sb.AppendLine("  CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, CD_DEALER, MJ_PASSWORD");
@@ -57,6 +60,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             StringBuilder sb = new StringBuilder();
 
+            Log.Trace("programId(2).." + this.ProgramId);
             sb.AppendLine("SELECT");
             sb.AppendLine("  CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, CD_DEALER, MJ_PASSWORD");
             sb.AppendLine("FROM TVWL001M");

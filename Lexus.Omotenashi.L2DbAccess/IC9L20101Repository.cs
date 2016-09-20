@@ -14,8 +14,8 @@ namespace Lexus.Omotenashi.L2DbAccess
     class IC9L20101Repository : BaseRepository, IIC9L20101Repository
     {
         #region コンストラクタ
-        public IC9L20101Repository(DbConnection connection)
-            : base(connection)
+        public IC9L20101Repository(string programId, DbConnection connection)
+            : base(programId, connection)
         {
         }
         #endregion

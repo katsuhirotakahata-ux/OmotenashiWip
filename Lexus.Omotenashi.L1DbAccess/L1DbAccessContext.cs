@@ -14,8 +14,8 @@ namespace Lexus.Omotenashi.L1DbAccess
         #endregion
 
         #region コンストラクタ
-        public L1DbAccessContext()
-            : base()
+        public L1DbAccessContext(string programId)
+            : base(programId)
         {
         }
         #endregion

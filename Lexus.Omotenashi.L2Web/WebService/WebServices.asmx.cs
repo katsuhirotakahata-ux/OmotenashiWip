@@ -155,7 +155,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 xml.LoadXml(paraXml);
 
                 // サービスコンテキスト
-                serviceContext = new L2ServiceContext();
+                serviceContext = new L2ServiceContext("IC9L20101");
 
                 // 入力チェック
                 Log.Info("[" + DateTime.Now.ToString(FMT_DT) + "] 入力チェック 開始");

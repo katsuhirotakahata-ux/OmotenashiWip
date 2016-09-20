@@ -11,9 +11,15 @@ namespace Lexus.Omotenashi.Common.MVCUtil
     {
         #region 変数定義
         private BaseDbAccessContext _context;
+        private string _programId;
         #endregion
 
-        public BaseServiceContext(BaseDbAccessContext context)
+        public BaseServiceContext(string programId)
+        {
+            this._programId = programId;
+        }
+
+        public BaseServiceContext(string programId, BaseDbAccessContext context)
         {
             this._context = context;
         }
@@ -21,6 +27,11 @@ namespace Lexus.Omotenashi.Common.MVCUtil
         public BaseDbAccessContext DbContext
         {
             get { return _context; }
+        }
+
+        public string ProgramId
+        {
+            get { return _programId; }
         }
     }
 }
