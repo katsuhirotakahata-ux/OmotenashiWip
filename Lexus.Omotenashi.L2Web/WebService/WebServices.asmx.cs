@@ -173,7 +173,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             try
             {
                 // サービスコンテキスト
-                serviceContext = new L2ServiceContext();
+                serviceContext = new L2ServiceContext("IC9L20101");
 
                 // 受信データをエビデンスフォルダに出力
                 serviceContext.IC9L20101Srvice.OutputEvidenceFile(evidenceFolderPath, startDt, true, paraXml);

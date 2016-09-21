@@ -19,8 +19,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         #endregion
 
         #region コンストラクタ
-        public L2DbAccessContext()
-            : base()
+        public L2DbAccessContext(string programId)
+            : base(programId)
         {
         }
         #endregion
@@ -28,19 +28,19 @@ namespace Lexus.Omotenashi.L2DbAccess
         #region リポジトリ
         public INotifyVisitRepository NotifyVisitRepository
         {
-            get { return _NotifyVisitRepository ?? (_NotifyVisitRepository = new NotifyVisitRepository(_connection)); }
+            get { return _NotifyVisitRepository ?? (_NotifyVisitRepository = new NotifyVisitRepository(_programId, _connection)); }
         }
         public ISC9L20124Repository SC9L20124Repository
         {
-            get { return _SC9L20124Repository ?? (_SC9L20124Repository = new SC9L20124Repository(_connection)); }
+            get { return _SC9L20124Repository ?? (_SC9L20124Repository = new SC9L20124Repository(_programId, _connection)); }
         }
         public IIC9L20101Repository IC9L20101Repository
         {
-            get { return _IC9L20101Repository ?? (_IC9L20101Repository = new IC9L20101Repository(_connection)); }
+            get { return _IC9L20101Repository ?? (_IC9L20101Repository = new IC9L20101Repository(_programId, _connection)); }
         }
         public ISC9L20125Repository SC9L20125Repository
         {
-            get { return _SC9L20125Repository ?? (_SC9L20125Repository = new SC9L20125Repository(_connection)); }
+            get { return _SC9L20125Repository ?? (_SC9L20125Repository = new SC9L20125Repository(_programId, _connection)); }
         }
         #endregion
     }

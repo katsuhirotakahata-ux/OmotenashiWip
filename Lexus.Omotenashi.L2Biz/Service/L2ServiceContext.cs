@@ -20,13 +20,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private ISC9L20125Service _SC9L20125Service;
         #endregion
 
-        public L2ServiceContext()
-            : base(new L2DbAccessContext())
+        public L2ServiceContext(string programId)
+            : base(programId, new L2DbAccessContext(programId))
         {
         }
 
-        public L2ServiceContext(BaseDbAccessContext dbContext)
-            : base(dbContext)
+        public L2ServiceContext(string programId, BaseDbAccessContext dbContext)
+            : base(programId, dbContext)
         {
         }
 

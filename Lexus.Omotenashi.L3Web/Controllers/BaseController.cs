@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public BaseController(TModel model)
         {
             _model = model;
-            _context = new L3ServiceContext();
+            _context = new L3ServiceContext(FrameworkUtil.ClassNameToServiceName(this.GetType().Name));
         }
         #endregion
 
@@ -59,7 +59,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     && Request.Cookies["LOmotenashiUserId"] != null)
                 {
                     string userId = Request.Cookies["LOmotenashiUserId"].Value;
-                    L0ServiceContext l0Context = new L0ServiceContext(this.Context);
+                    L0ServiceContext l0Context = new L0ServiceContext("DmyLogin", this.Context);
                     _userInfo = l0Context.Login.GetUserInfo(userId);
                 }
                 return _userInfo;

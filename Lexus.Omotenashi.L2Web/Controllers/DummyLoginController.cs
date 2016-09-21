@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         public ActionResult Login(string loginId, string password, string returnUrl)
         {
             Log.Info("Login start:id..{0}, password..{1}", loginId, password);
-            L0ServiceContext l0Context = new L0ServiceContext(this.Context);
+            L0ServiceContext l0Context = new L0ServiceContext("DmyLogin", this.Context);
             UserInfo userInfo = l0Context.Login.Authenticate(loginId, password);
             if (userInfo == null)
             {

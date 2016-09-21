@@ -16,18 +16,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ILoginService _loginService;
         #endregion
 
-        public L0ServiceContext()
-            : base(new L0DbAccessContext())
+        public L0ServiceContext(string programId)
+            : base(programId, new L0DbAccessContext(programId))
         {
         }
 
-        public L0ServiceContext(BaseDbAccessContext dbContext)
-            : base(dbContext)
+        public L0ServiceContext(string programId, BaseDbAccessContext dbContext)
+            : base(programId, dbContext)
         {
         }
 
-        public L0ServiceContext(BaseServiceContext serviceContext)
-            : base(new L0DbAccessContext(serviceContext.DbContext.Connection))
+        public L0ServiceContext(string programId, BaseServiceContext serviceContext)
+            : base(programId, new L0DbAccessContext(programId, serviceContext.DbContext.Connection))
         {
         }
 

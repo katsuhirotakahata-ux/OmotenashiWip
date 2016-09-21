@@ -15,13 +15,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         #region 変数定義
         #endregion
 
-        public L3ServiceContext()
-            : base(new L3DbAccessContext())
+        public L3ServiceContext(string programId)
+            : base(programId, new L3DbAccessContext(programId))
         {
         }
 
-        public L3ServiceContext(BaseDbAccessContext dbContext)
-            : base(dbContext)
+        public L3ServiceContext(string programId, BaseDbAccessContext dbContext)
+            : base(programId, dbContext)
         {
         }
 

@@ -16,8 +16,13 @@ namespace Lexus.Omotenashi.L2DbAccess
     class NotifyVisitRepository : BaseRepository, INotifyVisitRepository
     {
         #region コンストラクタ
-        public NotifyVisitRepository(DbConnection connection)
-            : base(connection)
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="programId">プログラムID</param>
+        /// <param name="connection">DbConnection</param>
+        public NotifyVisitRepository(string programId, DbConnection connection)
+            : base(programId, connection)
         {
         }
         #endregion

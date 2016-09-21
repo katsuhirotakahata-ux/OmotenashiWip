@@ -20,9 +20,10 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// コンストラクタ
         /// </summary>
+        /// <param name="programId">プログラムID</param>
         /// <param name="connection">DbConnection</param>
-        public SC9L20124Repository(DbConnection connection)
-            : base(connection)
+        public SC9L20124Repository(string programId, DbConnection connection)
+            : base(programId, connection)
         {
         }
         #endregion
