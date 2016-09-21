@@ -202,6 +202,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
                     xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
                     xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);
+
                 // 該当有
                 if (checkInfo)
                 {
