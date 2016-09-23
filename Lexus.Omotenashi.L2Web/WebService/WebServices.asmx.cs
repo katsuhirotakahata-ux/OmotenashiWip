@@ -9,6 +9,8 @@ using System.Text;
 using System.Web.Mvc;
 using System.Web.Services;
 using System.Xml;
+using System.Xml.Serialization;
+using System.IO;
 
 namespace Lexus.Omotenashi.L2Web.WebService
 {
@@ -152,13 +154,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <returns>実行結果Xml</returns>
         [WebMethod]
         [ValidateInput(false)]
-        public string IC9L20101(string paraXml)
+        public IC9L20101_Response IC9L20101(string paraXml)
         {
             // 終了コード
             string resultCode = NO_ERROR_CODE;
 
             // 結果Xmlストリングビルダ
-            StringBuilder sb = new StringBuilder();
+            //StringBuilder sb = new StringBuilder();
+            IC9L20101_Response res = new IC9L20101_Response();
 
             Log.Info("ナンバー通知処理 開始");
 
@@ -371,6 +374,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                 // eケアウォーニング情報を取得
                 Log.Info("eケアウォーニング情報取得 開始");
+
                 // 車両情報が取得できている場合のみ
                 if (carEntity != null)
                 {
@@ -391,32 +395,203 @@ namespace Lexus.Omotenashi.L2Web.WebService
             }
             finally
             {
-                // 結果Xmlストリングビルダ
-                sb.AppendLine("<Response>");
-                sb.AppendLine("<Head>");
-                sb.AppendLine(string.Format("<ReceivedDate>{0}</ReceivedDate>", 
-                    startDt.ToString(FMT_DT)));
-                sb.AppendLine(string.Format("<TransmissionDate>{0}</TransmissionDate>",
-                    DateTime.Now.ToString(FMT_DT)));
-                sb.AppendLine("</Head>");
-                sb.AppendLine("<Detail>");
-                sb.AppendLine(string.Format("<ResultCode>{0}</ResultCode>", resultCode));
-                if (!string.IsNullOrEmpty(message))
+                res = this.GetResponseXml(resultCode, message, startDt);
+
+                using (StringWriter writer = new StringWriter())
                 {
-                    sb.AppendLine(string.Format("<Message>{0}</Message>", message));
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20101_Response));
+                    outXml.Serialize(writer, res);
+
+                    // 結果XMLをエビデンスフォルダに出力
+                    serviceContext.IC9L20101Srvice.OutputEvidenceFile(
+                        evidenceFolderPath, startDt, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                    Log.Info("ナンバー通知処理 終了");
                 }
-                sb.AppendLine("</Detail>");
-                sb.AppendLine("</Response>");
-
-                Log.Info(sb.ToString());
-                Log.Info("ナンバー通知処理 終了");
-
-                // 結果XMLをエビデンスフォルダに出力
-                serviceContext.IC9L20101Srvice.OutputEvidenceFile(
-                    evidenceFolderPath, startDt, false, sb.ToString());
             }
-            return sb.ToString();
+            return res;
         }
+        #endregion
+
+        #region 非公開関数
+        /// <summary>
+        /// 応答用のXMLを生成する
+        /// </summary>
+        /// <param name="resultCode">終了コード</param>
+        /// <param name="message">メッセージ</param>
+        /// <param name="startDt">受信日時</param>
+        /// <returns></returns>
+        private IC9L20101_Response GetResponseXml(string resultCode, string message, DateTime startDt)
+        {
+            // Responseクラス生成
+            IC9L20101_Response createResponse = new IC9L20101_Response();
+
+            // Headerクラスに値をセット
+            IC9L20101_Response.RootHead createRespHead = new IC9L20101_Response.RootHead()
+            {
+                ReceivedDate = startDt.ToString(FMT_DT),
+                TransmissionDate = DateTime.Now.ToString(FMT_DT)
+            };
+
+            // Detailクラス生成
+            IC9L20101_Response.RootDetail createRespDetail = new IC9L20101_Response.RootDetail()
+            {
+                ResultCode = resultCode,
+                Message = message
+            };
+
+            //Header,Detailにセットした値をResponseに反映
+            createResponse.Head = createRespHead;
+            createResponse.Detail = createRespDetail;
+
+            //生成したResponseオブジェクトを返却
+            return createResponse;
+        }
+        #endregion
+
+        #region "Responseクラス"
+
+        /// <summary>
+        /// Responseクラス(応答用XMLのIFクラス)
+        /// </summary>
+        /// <remarks>応答用のXML情報を格納するクラス</remarks>
+        [System.Xml.Serialization.XmlRoot("Response", Namespace = "http://tempuri.org/Response.xsd")]
+        public class IC9L20101_Response
+        {
+            /// <summary>
+            /// Headタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Head", IsNullable = false)]
+            private RootHead outHead;
+
+            /// <summary>
+            /// Detailタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Detail", IsNullable = false)]
+            private RootDetail outDetail;
+
+            /// <summary>
+            /// Headerタグ用プロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            public RootHead Head
+            {
+                get { return outHead; }
+                set { outHead = value; }
+            }
+
+            /// <summary>
+            /// Detailタグ用プロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            public RootDetail Detail
+            {
+                get { return outDetail; }
+                set { outDetail = value; }
+            }
+
+            /// <summary>
+            /// Headタグ用クラス
+            /// </summary>
+            /// <remarks></remarks>
+            public class RootHead
+            {
+                /// <summary>
+                /// ReceivedDateタグの定義
+                /// </summary>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "ReceivedDate", IsNullable = false)]
+                private string outReceivedDate;
+
+                /// <summary>
+                /// TransmissionDateタグの定義
+                /// </summary>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
+                private string outTransmissionDate;
+
+                /// <summary>
+                /// ReceivedDateタグ用のプロパティ
+                /// </summary>
+                /// <value></value>
+                /// <returns></returns>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "ReceivedDate", IsNullable = false)]
+                public string ReceivedDate
+                {
+                    get { return outReceivedDate; }
+                    set { outReceivedDate = value; }
+                }
+
+                /// <summary>
+                /// TransmissionDateタグ用のプロパティ
+                /// </summary>
+                /// <value></value>
+                /// <returns></returns>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
+                public string TransmissionDate
+                {
+                    get { return outTransmissionDate; }
+                    set { outTransmissionDate = value; }
+                }
+            }
+
+            /// <summary>
+            /// Detailタグ用クラス
+            /// </summary>
+            /// <remarks></remarks>
+            public class RootDetail
+            {
+                /// <summary>
+                /// ResultCodeタグの定義
+                /// </summary>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultCode", IsNullable = false)]
+                private string outResultCode;
+
+                /// <summary>
+                /// Messageタグの定義
+                /// </summary>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = false)]
+                private string outMessage;
+
+                /// <summary>
+                /// ResultCodeタグ用のプロパティ
+                /// </summary>
+                /// <value></value>
+                /// <returns></returns>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultCode", IsNullable = false)]
+                public string ResultCode
+                {
+                    get { return outResultCode; }
+                    set { outResultCode = value; }
+                }
+
+                /// <summary>
+                /// Messageタグ用のプロパティ
+                /// </summary>
+                /// <value></value>
+                /// <returns></returns>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = false)]
+                public string Message
+                {
+                    get { return outMessage; }
+                    set { outMessage = value; }
+                }
+            }
+        }
+
         #endregion
     }
 }
