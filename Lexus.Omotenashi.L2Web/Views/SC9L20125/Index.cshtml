@@ -1,6 +1,7 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20125Model
 @{
     Layout = null;
+    ViewBag.Title = "ReceptionBoard";
 }
 
 <!DOCTYPE html>
@@ -8,11 +9,144 @@
 <html>
 <head>
     <meta name="viewport" content="width=device-width" />
-    <title>Index</title>
+    <title>ReceptonBoard</title>
+	<!-- CSS -->
+	<link rel="stylesheet" type="text/css" href="../Content/Common.css?201609230001">
+	<link rel="stylesheet" type="text/css" href="../Content/SC9L20125.css?201609230001">
+	<link rel="stylesheet" type="text/css" href="../Content/Management.css?201609230001">
+    
+	<!-- Script -->
+	<script type="text/javascript" src="~/Scripts/jquery-1.8.2.min.js?201609230001"></script>
+	<script type="text/javascript" src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+
 </head>
 <body>
-    <div>
-        
+    
+	<!-- 削除処理 -->
+    @using (Ajax.BeginForm("Delete", "SC9L20125", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "NonNotifyListArea", LoadingElementId = "divLoadingIcon" }))
+    {
+        @Html.Hidden("htsyaryoCd", "", new { id = "ParamHtsyaryoCd" })
+        @Html.Hidden("nonNotifyType", "", new { id = "ParamNonNotifyType" })
+        @Html.Hidden("memo", "", new { id = "ParamMemo" })
+        @Html.Hidden("regNumber", "", new { id = "ParamRegNumber" })
+        <input id="DeleteBtnDummy" type="submit" style="display:none;"/>
+    }
+
+	<!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="../Images/Common/animeicn-1.png">
     </div>
+	<!-- End Loading -->
+    
+	<!-- Header -->
+    <div id="headerArea" class="header">
+        <div class="log">
+            <img src="../Images/Common/log.png" alt="">
+        </div>
+        <div class="title">ReceptionBoard</div>
+    </div>
+	<!-- End Header -->
+    
+	<!-- MainArea -->
+    <div id="mainArea">
+        <div id="contentsArea">
+            <div id="contentsLeft">
+                <div class="section-col NonNotifyVclListArea">
+                    <div class="NonNotifyVclListHeader">非通知設定</div>
+                  
+                    @using (Ajax.BeginForm("Search", "SC9L20125", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "NonNotifyListArea", LoadingElementId = "divLoadingIcon" }))
+                    {
+                        <div>
+                            <ul class="searchArea">
+                            <li>
+                                <div class="searchType">種別</div>
+                            </li>
+                            <li>
+                                <select id="NonNofTypeSel" class="nonNofType" name ="nonNotifyType">
+                                    <option value="">未選択</option>
+                                    @if (Model.NonNotifyTypeList != null && Model.NonNotifyTypeList.Any())
+                                    {
+                                        foreach (var item in Model.NonNotifyTypeList)
+                                        {
+                                            <option value="@item.CdHtsyubetu">@item.MjHtnm</option>
+                                        }
+                                    }
+                                </select>
+                            </li>
+                            <li>
+                                <div class="searchType">メモ</div>
+                            </li>
+                            <li>
+                                <input id="memoTxt" name="memo" type="text" value="">
+                            </li>
+                            <li>
+                                <div class="searchType">ナンバー</div>
+                            </li>
+                            <li>
+                                <input id="regNoTxt" name="regNumber" type="text" value="">
+                            </li>
+                            <li>
+                                <input class="searchBtn" type="submit" value="検索"/>
+                            </li>
+                            <li>
+                                <input id="SearchClearBtn" class="searchBtn" type="button" value="条件クリア"/>
+                            </li>
+                            </ul>
+                        </div>
+                    }
+
+                    <div id="NonNotifyListArea">
+                        @Html.Partial("_NonNotifyList", Model)
+                    </div>
+              </div>
+           </div>
+        </div>
+        <div id="managementArea">
+           <div id="MngTitleArea">管理</div>
+           <div id="MngIconArea">
+               <div id="ReturnBtn" class="MngChip">
+                   <div class="MngChipTitle">戻る</div>
+                   <div class="MngChipIcon MngDspRet"></div>
+               </div>
+           </div>
+        </div>
+    </div>
+	<!-- End MainArea -->
+
 </body>
 </html>
+
+<script type="text/javascript">
+    $(function () {
+
+        // クリアボタン押下
+        $('#SearchClearBtn').on('click', function (e) {
+            // 検索条件を初期化
+            $("#NonNofTypeSel").val("");
+            $('#memoTxt').val("");
+            $('#regNoTxt').val("");
+        });
+
+        // 戻るボタン押下
+        $('#ReturnBtn').on('click', function (e) {
+
+            // TODO:戻り先の画面未実装の為あとから実装
+            window.location.href = "../SC9L20124/Index" + "?" + "NotifyVisitId=1"
+        });
+
+        // 管理エリア    
+        $('#MngTitleArea').on('click', function (e) {
+            if($("#managementArea").hasClass('open')){
+                $("#managementArea").animate({ 
+                    left: "1870px"
+                }, 500 );
+                $("#managementArea").removeClass('open');
+            } else {
+                $("#managementArea").animate({ 
+                    left: "1670px"
+                }, 500 );
+                $("#managementArea").addClass('open');
+            }
+        });
+    });
+</script>

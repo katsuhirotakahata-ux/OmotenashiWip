@@ -46,9 +46,12 @@
                <ul class="inputRow Reason">
                    <li>
                         <select id="NonNotifyType" size="1">
-                            @foreach (var item in Model.NonNotificationTypeList)
+                            @if (Model.NonNotificationTypeList != null && Model.NonNotificationTypeList.Any())
                             {
-                                <option value="@item.Key">@item.Value</option>
+                                foreach (var item in Model.NonNotificationTypeList)
+                                {
+                                    <option value="@item.Key">@item.Value</option>
+                                }
                             }
                         </select>
                    </li>

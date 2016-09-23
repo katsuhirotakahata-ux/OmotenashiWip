@@ -10,6 +10,7 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -22,6 +23,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         public UserInfo Authenticate(string userId, string password)
         {
+            Log.Info("ProgramId(before login).." + this.ProgramId);
+            Log.Info("UserId(before login).." + this.UserId);
             // ログインIDは「社員コード@ディーラーコードなので、分割する。
             string[] splited = userId.Split('@');
             if (splited.Length != 2)
@@ -42,6 +45,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         public UserInfo GetUserInfo(string userId)
         {
+            Log.Info("ProgramId(after login).." + this.ProgramId);
+            Log.Info("UserId(after login).." + this.UserId);
             // ログインIDは「社員コード@ディーラーコードなので、分割する。
             string[] splited = userId.Split('@');
             if (splited.Length != 2)

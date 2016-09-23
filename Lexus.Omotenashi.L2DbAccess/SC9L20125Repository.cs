@@ -22,8 +22,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="programId">プログラムID</param>
         /// <param name="connection">DbConnection</param>
-        public SC9L20125Repository(string programId, DbConnection connection)
-            : base(programId, connection)
+        public SC9L20125Repository(string programId, string userId, DbConnection connection)
+            : base(programId, userId, connection)
         {
         }
         #endregion
@@ -86,44 +86,51 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT CD_HTSYARYO ");
-                sql.AppendLine("     , CD_KAISYA ");
-                sql.AppendLine("     , CD_TENPO ");
-                sql.AppendLine("     , KJ_RIKUSIM ");
-                sql.AppendLine("     , KB_NOSYASYU ");
-                sql.AppendLine("     , CD_NOGYOTAI ");
-                sql.AppendLine("     , NO_NOSEIRI ");
-                sql.AppendLine("     , CD_HTSYUBETU ");
-                sql.AppendLine("     , MJ_HTMEMO ");
-                sql.AppendLine("     , DT_HTTR ");
-                sql.AppendLine("     , KJ_HTTRMEI ");
-                sql.AppendLine("     , DT_SAKUSEI ");
-                sql.AppendLine("     , DT_KOSIN ");
-                sql.AppendLine("     , CD_SKSISYA ");
-                sql.AppendLine("     , CD_KSNSYA ");
-                sql.AppendLine("     , CD_SKSIKINO ");
-                sql.AppendLine("     , CD_KSNKINO ");
-                sql.AppendLine("  FROM TVWL208T ");
-                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("   AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("SELECT T1.CD_HTSYARYO ");
+                sql.AppendLine("     , T1.CD_KAISYA ");
+                sql.AppendLine("     , T1.CD_TENPO ");
+                sql.AppendLine("     , T1.KJ_RIKUSIM ");
+                sql.AppendLine("     , T1.KB_NOSYASYU ");
+                sql.AppendLine("     , T1.CD_NOGYOTAI ");
+                sql.AppendLine("     , T1.NO_NOSEIRI ");
+                sql.AppendLine("     , T1.CD_HTSYUBETU ");
+                sql.AppendLine("     , T1.MJ_HTMEMO ");
+                sql.AppendLine("     , T1.DT_HTTR ");
+                sql.AppendLine("     , T1.KJ_HTTRMEI ");
+                sql.AppendLine("     , T1.DT_SAKUSEI ");
+                sql.AppendLine("     , T1.DT_KOSIN ");
+                sql.AppendLine("     , T1.CD_SKSISYA ");
+                sql.AppendLine("     , T1.CD_KSNSYA ");
+                sql.AppendLine("     , T1.CD_SKSIKINO ");
+                sql.AppendLine("     , T1.CD_KSNKINO ");
+                sql.AppendLine("     , T2.MJ_HTNM ");
+                sql.AppendLine("  FROM TVWL208T T1 ");
+                sql.AppendLine("     , TVWL202M T2 ");
+                sql.AppendLine(" WHERE T1.CD_KAISYA = T2.CD_KAISYA ");
+                sql.AppendLine("   AND T1.CD_TENPO = T2.CD_TENPO ");
+                sql.AppendLine("   AND T1.CD_HTSYUBETU = T2.CD_HTSYUBETU ");
+                sql.AppendLine("   AND T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   AND T1.CD_TENPO = :CD_TENPO ");
 
                 if (!string.IsNullOrEmpty(nonNotifyType))
                 {
-                    sql.AppendLine("   AND CD_HTSYUBETU = :CD_HTSYUBETU ");
+                    sql.AppendLine("   AND T1.CD_HTSYUBETU = :CD_HTSYUBETU ");
                     command.Add(":CD_HTSYUBETU", nonNotifyType);
                 }
 
                 if (!string.IsNullOrEmpty(memo))
                 {
-                    sql.AppendLine("   AND MJ_HTMEMO LIKE '%' || :MJ_HTMEMO || '%' ");
+                    sql.AppendLine("   AND T1.MJ_HTMEMO LIKE '%' || :MJ_HTMEMO || '%' ");
                     command.Add(":MJ_HTMEMO", memo);
                 }
 
                 if (!string.IsNullOrEmpty(regNumber))
                 {
-                    sql.AppendLine("   AND (KJ_RIKUSIM || KB_NOSYASYU || CD_NOGYOTAI || NO_NOSEIRI) LIKE '%' || :REGNUM || '%' ");
+                    sql.AppendLine("   AND (T1.KJ_RIKUSIM || T1.KB_NOSYASYU || T1.CD_NOGYOTAI || T1.NO_NOSEIRI) LIKE '%' || :REGNUM || '%' ");
                     command.Add(":REGNUM", regNumber);
                 }
+
+                sql.AppendLine(" ORDER BY T1.DT_HTTR DESC");
 
                 command.CommandText = sql.ToString();
 

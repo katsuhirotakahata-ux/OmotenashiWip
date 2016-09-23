@@ -78,6 +78,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         { 
             try
             {
+                // Ajax以外の場合、何もしない
+                if (!Request.IsAjaxRequest())
+                {
+                    Log.Info(" 非通知車両情報の削除処理 開始");
+                    return new EmptyResult();
+                }
+
                 string logParam = string.Format("param:regNoRikusi=[{0}], regNoSyasyu=[{1}], regNoGyotai=[{2}], regNoSeiri=[{3}], nonNotifyType=[{4}], nonNotifyMemo=[{5}], rttCd=[{6}]"
                                                , regNoRikusi, regNoSyasyu, regNoGyotai, regNoSeiri, nonNotifyType, nonNotifyMemo, rttCd);
 
