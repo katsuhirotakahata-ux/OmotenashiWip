@@ -59,6 +59,11 @@
     <Compile Include="Interface\INotifyVisitRepository.cs" />
     <Compile Include="Interface\ISC9L20124Repository.cs" />
     <Compile Include="Interface\ISC9L20125Repository.cs" />
+    <Compile Include="L2DataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>L2DataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="L2DbAccessContext.cs" />
     <Compile Include="NotifyVisitRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -71,7 +76,19 @@
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="L2DataSet.xsc">
+      <DependentUpon>L2DataSet.xsd</DependentUpon>
+    </None>
+    <None Include="L2DataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>L2DataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="L2DataSet.xss">
+      <DependentUpon>L2DataSet.xsd</DependentUpon>
+    </None>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
