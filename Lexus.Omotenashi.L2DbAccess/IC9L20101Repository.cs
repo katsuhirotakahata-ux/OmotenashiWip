@@ -82,27 +82,36 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 受信ナンバーからai21の車両情報を取得する
         /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
         /// <param name="rikusimKj">登録NO陸支名称</param>
         /// <param name="noSyasyuKb">登録NO車種番号</param>
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報</returns>
-        public DataTable GetNotificationCarInfo(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        public DataTable GetNotificationCarInfo(string cdKaisya, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
             DbCommand command = this.Connection.CreateCommand();
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
 
-            sql.AppendLine("SELECT KJ_RIKUSIM");
-            sql.AppendLine("     , KB_NOSYASYU");
-            sql.AppendLine("     , CD_NOGYOTAI");
-            sql.AppendLine("     , NO_NOSEIRI");
-            sql.AppendLine("  FROM ");//TODO ai21のテーブル名
-            sql.AppendLine(" WHERE KJ_RIKUSIM = :KJ_RIKUSIM");
-            sql.AppendLine("   AND KB_NOSYASYU = :KB_NOSYASYU");
-            sql.AppendLine("   AND CD_NOGYOTAI = :CD_NOGYOTAI");
-            sql.AppendLine("   AND NO_NOSEIRI = :NO_NOSEIRI");
+            sql.AppendLine("SELECT");
+            sql.AppendLine("  T1.CD_KAISYA");
+            sql.AppendLine("  , T1.CD_NORIKUSI");
+            sql.AppendLine("  , T1.KB_NOSYASYU");
+            sql.AppendLine("  , T1.CD_NOGYOTAI");
+            sql.AppendLine("  , T1.NO_NOSEIRI");
+            sql.AppendLine("  , T1.CD_OKYAKU");
+            sql.AppendLine("  , T1.MJ_SYAMEI");
+            sql.AppendLine("  , T1.CD_COLOR");
+            sql.AppendLine("FROM");
+            sql.AppendLine("  TBAZ017M@ai21j T1");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("  AND T1.CD_NORIKUSI = :CD_NORIKUSI");
+            sql.AppendLine("  AND T1.KB_NOSYASYU = :KB_NOSYASYU");
+            sql.AppendLine("  AND T1.CD_NOGYOTAI = :CD_NOGYOTAI");
+            sql.AppendLine("  AND T1.NO_NOSEIRI = :NO_NOSEIRI");
 
             command.CommandText = sql.ToString();
 
@@ -115,7 +124,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             // 実行
             DataTable dt = new DataTable();
             //TODO ai21のDBに接続可能になったらコメントをはずす
-            //this.Fill(dt, command);
+            this.Fill(dt, command);
 
             return dt;
         }
@@ -181,49 +190,48 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 車両情報からai21の顧客情報を取得する
         /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
         /// <param name="costumerID">顧客ID</param>
         /// <returns>顧客情報</returns>
-        public DataTable GetCostomerInfo(string customerID)
+        public DataTable GetCostomerInfo(string kaisyaCd, string customerID)
         {
             DbCommand command = this.Connection.CreateCommand();
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
 
-            sql.AppendLine("SELECT costomer.CD_KAISYA");
-            sql.AppendLine("     , costomer.CD_OKYAKU");
-            sql.AppendLine("     , costomer.CD_SETAI");
-            sql.AppendLine("     , costomer.KN_ASYUKUME");
-            sql.AppendLine("     , costomer.NO_KEYTEL2");
-            sql.AppendLine("     , costomer.NO_KEYTEL1");
-            sql.AppendLine("     , costomer.KN_OKYAKUSE");
-            sql.AppendLine("     , costomer.KN_OKYAKUME");
-            sql.AppendLine("     , costomer.KJ_OKYAKUM1");
-            sql.AppendLine("     , costomer.KJ_OKYAKUM2");
-            sql.AppendLine("     , costomer.MJ_TANSYUKU");
-            sql.AppendLine("     , costomer.NO_TEL");
-            sql.AppendLine("     , costomer.CD_NAYOSESA");
-            sql.AppendLine("     , costomer.KB_KYAMASYO");
-            sql.AppendLine("     , costomer.KB_KYAMRIYU");
-            sql.AppendLine("     , costomer.KB_KYASOBET");
-            sql.AppendLine("     , costomer.KB_KYAMLIST");
-            sql.AppendLine("     , costomer.DT_JOHOSAKU");
-            sql.AppendLine("     , costomer.CD_JOHOSAKU");
-            sql.AppendLine("     , costomer.CD_KOSINKAI");
-            sql.AppendLine("     , costomer.CD_KOSINSYA");
-            sql.AppendLine("     , costomer.DT_KOSIN");
-            sql.AppendLine("     , responsible.KB_TANTOBUN");
-            sql.AppendLine("     , responsible.CD_STAFFTEN");
-            sql.AppendLine("     , responsible.CD_STAFF");
-            sql.AppendLine("     , responsible.CD_SVTENPO");
-            sql.AppendLine("       FROM '何か' costomer");//TODO '何か'=ai21のテーブル名(顧客基本DB)
-            sql.AppendLine(" INNER JOIN '何か' responsible");//TODO '何か'=ai21のテーブル名(顧客担当DB)
-            sql.AppendLine("    ON costomer.CD_OKYAKU = responsible.CD_OKYAKU");
-            sql.AppendLine(" WHERE costomer.CD_OKYAKU = :CD_OKYAKU");
+            sql.AppendLine("SELECT");
+            sql.AppendLine("  P007.CD_OKYAKU AS ID_CSTMR");
+            sql.AppendLine("  , P008.CD_STAFF AS CD_TNST");
+            sql.AppendLine("  , P005.KJ_SYAINMEI AS KJ_TNSTNM");
+            //TODO:顔写真？
+            sql.AppendLine("  , P007.KN_OKYAKUSE || P007.KN_OKYAKUME AS KN_MEIGIME");
+            sql.AppendLine("  , P007.KJ_OKYAKUM1 || P007.KJ_OKYAKUM2 AS KJ_MEIGIME");
+            sql.AppendLine("  , P006.KJ_TENPOMEI AS MJ_TNTSC_KYOTEN");
+            sql.AppendLine("  , P040.KJ_SYAINSEI AS KJ_TNTSC");
+            sql.AppendLine("FROM");
+            sql.AppendLine("  TBAZ000M P007");
+            sql.AppendLine("  LEFT JOIN TBAZ006M P008");
+            sql.AppendLine("    ON P007.CD_KAISYA = P008.CD_KAISYA");
+            sql.AppendLine("    AND P007.CD_OKYAKU = P008.CD_OKYAKU");
+            sql.AppendLine("    AND P008.KB_TANTOBUN = '1'");
+            sql.AppendLine("  LEFT JOIN TBV0214M P005");
+            sql.AppendLine("    ON P008.CD_KAISYA = P005.CD_KAISYA");
+            sql.AppendLine("    AND P008.CD_STAFF = P005.CD_SYAIN");
+            sql.AppendLine("  LEFT JOIN TBV0201M P006");
+            sql.AppendLine("    ON P008.CD_KAISYA = P006.CD_KAISYA");
+            sql.AppendLine("    AND P008.CD_STAFFTEN = P006.CD_TENPO");
+            sql.AppendLine("  LEFT JOIN TVWC013M P040");//TODO:担当SC？
+            sql.AppendLine("    ON P008.CD_KAISYA = P040.CD_KAISYA");
+            sql.AppendLine("    AND P008.CD_STAFF = P040.CD_SYAIN");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("  P007.CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("  AND P007.CD_OKYAKU = :CD_OKYAKU");
 
             command.CommandText = sql.ToString();
 
             // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_OKYAKU", customerID);
 
             // 実行

@@ -197,15 +197,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     {
                         message = "項目必須エラー";
                     }
-                    else if (resultCode.StartsWith("1"))
+                    else if (resultCode.StartsWith("2"))
                     {
                         message = "項目型エラー";
                     }
-                    else if (resultCode.StartsWith("1"))
+                    else if (resultCode.StartsWith("3"))
                     {
                         message = "項目サイズエラー";
                     }
-                    else if (resultCode.StartsWith("1"))
+                    else if (resultCode.StartsWith("4"))
                     {
                         message = "値チェックエラー";
                     }
@@ -214,30 +214,39 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 {
                     Log.Info("非通知設定チェック 開始");
 
+                    var CdKaisya = xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText;
+                    var CdTenpo = xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText;
+                    var NoRikush = xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText;
+                    var NoSyasyu = xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText;
+                    var NoGyotai = xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText;
+                    var NoSeiri = xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText;
+                    var CdKamera = xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText;
+                    var DdKenchi = xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText;
+
                     bool checkInfo = serviceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
-                        xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);
+                        CdKaisya,
+                        CdTenpo,
+                        NoRikush,
+                        NoSyasyu,
+                        NoGyotai,
+                        NoSeiri);
 
                     // 該当有
                     if (checkInfo)
                     {
                         // 来店通知テーブルに登録する
                         int insert = serviceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
-                            xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
+                            CdKaisya,
+                            CdTenpo,
                             "0",
-                            DateTime.ParseExact(xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText,
+                            DateTime.ParseExact(DdKenchi,
                                 FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
                             new DateTime(0),
-                            xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText,
+                            NoRikush,
+                            NoSyasyu,
+                            NoGyotai,
+                            NoSeiri,
+                            CdKamera,
                             serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()), "1",
                             "9",
                             string.Empty,
@@ -261,25 +270,25 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         Log.Info("来店中の車両のチェック 開始");
 
                         checkInfo = serviceContext.IC9L20101Service.CheckVisitVehicleInfo(
-                            xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);//TODO 通知IDどうするか
+                            CdKaisya,
+                            CdTenpo,
+                            NoSeiri);//TODO 通知IDどうするか
                         // 該当有
                         if (checkInfo)
                         {
                             // 来店通知テーブルに登録する
                             int insert = serviceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
-                                xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                                xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
+                                CdKaisya,
+                                CdTenpo,
                                 "0",
-                                DateTime.ParseExact(xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText,
+                                DateTime.ParseExact(DdKenchi,
                                     FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
                                 new DateTime(0),
-                                xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                                xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                                xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                                xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText,
-                                xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText,
+                                NoRikush,
+                                NoSyasyu,
+                                NoGyotai,
+                                NoSeiri,
+                                CdKamera,
                                 serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
                                 "2",
                                 "9",
@@ -305,13 +314,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                             //TODO 本当は戻り値はList<ReservationDTO>
                             List<TVWL201TDTO> resInfoList = serviceContext.IC9L20101Service.GetReservationInfo(
-                                xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                                xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
+                                CdKaisya,
+                                CdTenpo,
                                 DateTime.Now.Date,
-                                xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                                xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                                xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                                xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);
+                                NoRikush,
+                                NoSyasyu,
+                                NoGyotai,
+                                NoSeiri);
+
                             // 該当有
                             foreach (TVWL201TDTO resInfo in resInfoList)
                             {
@@ -334,17 +344,18 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 Log.Info("車両情報取得 開始");
 
                                 carEntity = serviceContext.IC9L20101Service.GetNotificationCarInfo(
-                                    xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                                    xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                                    xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                                    xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);
+                                    CdKaisya,
+                                    NoRikush,
+                                    NoSyasyu,
+                                    NoGyotai,
+                                    NoSeiri);
 
                                 // 該当有
                                 if (carEntity != null)
                                 {
                                     // 車両情報を保持
-                                    carEntity.CdKaisya = xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText;
-                                    carEntity.CdTenpo = xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText;
+                                    carEntity.CdKaisya = CdKaisya;
+                                    carEntity.CdTenpo = CdTenpo;
                                     carEntity.DtSakusei = DateTime.Now;
                                     carEntity.DtKosin = DateTime.Now;
                                     carEntity.CdSksisya = FUNCTION_ID;
@@ -358,23 +369,31 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     // 未登録車両テーブルを検索
                                     // 車両情報を保持
                                     carEntity = serviceContext.IC9L20101Service.GetUnRegisteredCarInfo(
-                                        xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                                        xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
-                                        xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                                        xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                                        xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                                        xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);
+                                        CdKaisya,
+                                        CdTenpo,
+                                        NoRikush,
+                                        NoSyasyu,
+                                        NoGyotai,
+                                        NoSeiri);
                                 }
 
                                 // 顧客情報を取得
                                 Log.Info("顧客情報取得 開始");
 
-                                customerEntity = serviceContext.IC9L20101Service.GetCostomerInfo(
+                                customerEntity = serviceContext.IC9L20101Service.GetCostomerInfo(CdKaisya,
                                     carEntity.CdRtt.ToString());//TODO 顧客ID?
+
                                 // 該当有
                                 if (customerEntity != null)
                                 {
                                     // 顧客情報を保持
+                                    customerEntity.CdKaisya = CdKaisya;
+                                    customerEntity.DtSakusei = DateTime.Now;
+                                    customerEntity.DtKosin = DateTime.Now;
+                                    customerEntity.CdSksisya = FUNCTION_ID;
+                                    customerEntity.CdKsnsya = FUNCTION_ID;
+                                    customerEntity.CdSksikino = FUNCTION_ID;
+                                    customerEntity.CdKsnsya = FUNCTION_ID;
                                 }
                                 // 該当無
                                 else

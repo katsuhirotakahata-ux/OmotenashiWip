@@ -391,16 +391,17 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// 車両情報を取得する
         /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
         /// <param name="rikusimKj">登録NO陸支番号</param>
         /// <param name="noSyasyuKb">登録NO車種番号</param>
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報</returns>
-        public TVWL202TDTO GetNotificationCarInfo(string rikusimKj, string noSyasyuKb, 
+        public TVWL202TDTO GetNotificationCarInfo(string cdKaisya, string rikusimKj, string noSyasyuKb, 
             string noGyotaiCd, string noSeiriNo)
         {
             DataTable dataTable = this.DbContext.IC9L20101Repository.GetNotificationCarInfo(
-                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
+                    cdKaisya, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
 
             // 車両情報該当無の場合
             if (dataTable.Rows.Count <= 0)
@@ -445,11 +446,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// 顧客情報を取得する
         /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
         /// <param name="costomerID">顧客ID</param>
         /// <returns>顧客情報</returns>
-        public TVWL203TDTO GetCostomerInfo(string costomerID)
+        public TVWL203TDTO GetCostomerInfo(string kaisyaCd, string costomerID)
         {
-            DataTable dt = this.DbContext.IC9L20101Repository.GetCostomerInfo(costomerID);
+            DataTable dt = this.DbContext.IC9L20101Repository.GetCostomerInfo(kaisyaCd, costomerID);
 
             // 顧客情報該当無の場合
             if (dt.Rows.Count <= 0)

@@ -10,6 +10,7 @@ using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
+using Lexus.Omotenashi.L2DbAccess.L2DataSetTableAdapters;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -121,8 +122,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private string RegistNotifyVisitinfo(NotifyVisitInfo info)
         {
 
-
-
+            TVWP210MTableAdapter ap = new TVWP210MTableAdapter();
 
 
 
