@@ -41,6 +41,7 @@
   <ItemGroup>
     <Compile Include="Models\IC9L20101ViewModel.cs" />
     <Compile Include="Models\NonNotifyTypeData.cs" />
+    <Compile Include="Models\SC9L20115Model.cs" />
     <Compile Include="Models\SC9L20125ChipData.cs" />
     <Compile Include="Models\NotifyVisitInfo.cs" />
     <Compile Include="Models\SC9L20124Model.cs" />
@@ -49,10 +50,12 @@
     <Compile Include="Service\IC9L20101Service.cs" />
     <Compile Include="Service\Interface\IIC9L20101Service.cs" />
     <Compile Include="Service\Interface\INotifyVisitService.cs" />
+    <Compile Include="Service\Interface\ISC9L20115Service.cs" />
     <Compile Include="Service\Interface\ISC9L20124Service.cs" />
     <Compile Include="Service\Interface\ISC9L20125Service.cs" />
     <Compile Include="Service\L2ServiceContext.cs" />
     <Compile Include="Service\NotifyVisitService.cs" />
+    <Compile Include="Service\SC9L20115Service.cs" />
     <Compile Include="Service\SC9L20124Service.cs" />
     <Compile Include="Service\SC9L20125Service.cs" />
   </ItemGroup>
