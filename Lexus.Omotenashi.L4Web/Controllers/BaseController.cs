@@ -26,6 +26,17 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         {
             _model = model;
             _context = new L4ServiceContext(FrameworkUtil.ClassNameToServiceName(this.GetType().Name));
+
+            _context.SetUserIdFunc(() =>
+            {
+                string userId = "unknown";
+                if (Request != null
+                    && Request.Cookies["LOmotenashiUserId"] != null)
+                {
+                    userId = Request.Cookies["LOmotenashiUserId"].Value;
+                }
+                return userId;
+            });
         }
         #endregion
 

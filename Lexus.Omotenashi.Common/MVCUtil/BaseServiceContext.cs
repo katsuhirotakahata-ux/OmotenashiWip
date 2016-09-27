@@ -12,6 +12,7 @@ namespace Lexus.Omotenashi.Common.MVCUtil
         #region 変数定義
         private BaseDbAccessContext _context;
         private string _programId;
+        private Func<string> _userIdFunc;
         #endregion
 
         public BaseServiceContext(string programId)
@@ -19,7 +20,8 @@ namespace Lexus.Omotenashi.Common.MVCUtil
             this._programId = programId;
         }
 
-        public BaseServiceContext(string programId, BaseDbAccessContext context)
+        public BaseServiceContext(string programId,  BaseDbAccessContext context)
+            : this(programId)
         {
             this._context = context;
         }
@@ -32,6 +34,32 @@ namespace Lexus.Omotenashi.Common.MVCUtil
         public string ProgramId
         {
             get { return _programId; }
+        }
+
+        public string UserId
+        {
+            get
+            {
+                if (this._userIdFunc == null)
+                {
+                    return "unknown";
+                }
+                else
+                {
+                    return this._userIdFunc();
+                }
+            }
+        }
+
+        public void SetUserIdFunc(Func<string> func)
+        {
+            this._userIdFunc = func;
+            this._context.SetUserIdFunc(func);
+        }
+
+        public Func<string> UserIdFunc
+        {
+            get { return this._userIdFunc; }
         }
     }
 }

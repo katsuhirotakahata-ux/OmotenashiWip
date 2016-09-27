@@ -21,7 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
         }
 
-        public L0ServiceContext(string programId, BaseDbAccessContext dbContext)
+        public L0ServiceContext(string programId,  BaseDbAccessContext dbContext)
             : base(programId, dbContext)
         {
         }
@@ -29,6 +29,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public L0ServiceContext(string programId, BaseServiceContext serviceContext)
             : base(programId, new L0DbAccessContext(programId, serviceContext.DbContext.Connection))
         {
+            this.SetUserIdFunc(serviceContext.UserIdFunc);
         }
 
         #region サービスコンテキスト取得
