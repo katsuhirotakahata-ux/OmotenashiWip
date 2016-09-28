@@ -43,6 +43,8 @@
             <img id="Logo" src="../Image/log.png" alt="">
         </div>
         <div class="title">ReceptionBoard</div>
+        <input type="hidden" id="tanmatuCd" value="@Model.cdTanmatu" />
+        <input type="hidden" id="zyogaiCd" value="@Model.cdZyogai" />
     </div>
     <!-- End Header -->
 
@@ -89,14 +91,14 @@
                                             <div class="rcv_pic">
                                                 <div class="rcv_left">担当</div>
                                                 <div class="rcv_left2">SC:</div>
-                                                <div class="rcv_right">@item.MjTntscKyoten</div>
+                                                <div class="rcv_right">@item.KjTntsc</div>
                                                 <div class="rcv_left"></div>
                                                 <div class="rcv_left2">サービス:</div>
-                                                <div class="rcv_right">@item.KjTntsc</div>
+                                                <div class="rcv_right">@item.KjTntsv</div>
                                             </div>
                                             <div class="rcv_kounyu">
                                                 <div class="rcv_left">購入店舗</div>
-                                                <div class="rcv_right">@item.MjMokuteki</div>
+                                                <div class="rcv_right">@item.MjKonyutenpo</div>
                                             </div>
                                         </div>
                                         <div class="yykinfo">

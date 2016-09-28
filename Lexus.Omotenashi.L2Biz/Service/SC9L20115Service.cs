@@ -73,6 +73,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             if (dt.Rows.Count < 1)
             {
+                // 「AC9L20103_通知端末設定API」を実行する
                 return null;
             }
 

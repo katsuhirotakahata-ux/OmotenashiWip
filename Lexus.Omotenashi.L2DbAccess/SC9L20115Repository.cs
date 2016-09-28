@@ -132,8 +132,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , T204.MJ_DAISHA");
                 sql.AppendLine("     , T204.MJ_ITI");
                 //sql.AppendLine("     , TO_CHAR(T204.DT_RTYOTEI,'hh24:mi') AS DT_RTYOTEI");
-                sql.AppendLine("     , T203.MJ_TNTSC_KYOTEN");
                 sql.AppendLine("     , T203.KJ_TNTSC");
+                sql.AppendLine("     , T203.KJ_TNTSV");
+                sql.AppendLine("     , T203.MJ_KONYUTENPO");
                 sql.AppendLine("     , CASE WHEN T205.CD_RTT IS NULL THEN '0' else '1' END AS FLG_ECA");
                 sql.AppendLine("     , CASE WHEN T2061.CD_RYUUI IS NULL THEN '0' else '1' END AS FLG_VIP");
                 sql.AppendLine("     , CASE WHEN T2062.CD_RTT IS NULL THEN '0' else '1' END AS FLG_IMP");

@@ -73,10 +73,34 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string MjTntscKyoten { get; set; }
 
         /// <summary>
+        /// 担当SC名コード
+        /// </summary>
+        [Column("CD_TNTSC")]
+        public string CdTntsc { get; set; }
+
+        /// <summary>
         /// 担当SC名
         /// </summary>
         [Column("KJ_TNTSC")]
         public string KjTntsc { get; set; }
+
+        /// <summary>
+        /// 担当サービスコード
+        /// </summary>
+        [Column("CD_TNTSV")]
+        public string CdTntsv { get; set; }
+
+        /// <summary>
+        /// 担当サービス名
+        /// </summary>
+        [Column("KJ_TNTSV")]
+        public string KjTntsv { get; set; }
+
+        /// <summary>
+        /// 購入店舗
+        /// </summary>
+        [Column("MJ_KONYUTENPO")]
+        public string MjKonyutenpo { get; set; }
 
         /// <summary>
         /// 性別
