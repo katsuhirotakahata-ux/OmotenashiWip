@@ -132,6 +132,7 @@
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
     <Compile Include="Controllers\SC9L20115Controller.cs" />
+    <Compile Include="Controllers\SC9L20121Controller.cs" />
     <Compile Include="Controllers\SC9L20124Controller.cs" />
     <Compile Include="Controllers\SC9L20125Controller.cs" />
     <Compile Include="Global.asax.cs">
@@ -146,6 +147,7 @@
   <ItemGroup>
     <Content Include="Content\Common.css" />
     <Content Include="Content\SC9L20115.css" />
+    <Content Include="Content\SC9L20121.css" />
     <Content Include="Content\SC9L20124.css" />
     <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
     <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
@@ -206,6 +208,40 @@
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\log.png" />
     <Content Include="Image\log2.png" />
+    <Content Include="Image\SC9L20121\BtnBefore01.png" />
+    <Content Include="Image\SC9L20121\BtnBefore02.png" />
+    <Content Include="Image\SC9L20121\BtnNext01.png" />
+    <Content Include="Image\SC9L20121\BtnNext02.png" />
+    <Content Include="Image\SC9L20121\ChipIcon01.png" />
+    <Content Include="Image\SC9L20121\ChipIcon02.png" />
+    <Content Include="Image\SC9L20121\ChipIcon03.png" />
+    <Content Include="Image\SC9L20121\ChipIcon04.png" />
+    <Content Include="Image\SC9L20121\chip_bk.png" />
+    <Content Include="Image\SC9L20121\chip_bk2.png" />
+    <Content Include="Image\SC9L20121\chip_bk3.png" />
+    <Content Include="Image\SC9L20121\chip_bk4.png" />
+    <Content Include="Image\SC9L20121\cstface.png" />
+    <Content Include="Image\SC9L20121\delbtn.png" />
+    <Content Include="Image\SC9L20121\detail.png" />
+    <Content Include="Image\SC9L20121\idg_chip_gray_bg.png" />
+    <Content Include="Image\SC9L20121\idg_gradient_title.png" />
+    <Content Include="Image\SC9L20121\idg_sa_main_head.png" />
+    <Content Include="Image\SC9L20121\MngChip_bg.png" />
+    <Content Include="Image\SC9L20121\MngIcon01.png" />
+    <Content Include="Image\SC9L20121\MngIcon01_dis.png" />
+    <Content Include="Image\SC9L20121\MngIcon02.png" />
+    <Content Include="Image\SC9L20121\MngIcon02_dis.png" />
+    <Content Include="Image\SC9L20121\MngIcon03.png" />
+    <Content Include="Image\SC9L20121\MngIcon03_dis.png" />
+    <Content Include="Image\SC9L20121\MngIcon04.png" />
+    <Content Include="Image\SC9L20121\MngIcon04_dis.png" />
+    <Content Include="Image\SC9L20121\MngIcon05.png" />
+    <Content Include="Image\SC9L20121\MngIcon05_dis.png" />
+    <Content Include="Image\SC9L20121\MngIcon06.png" />
+    <Content Include="Image\SC9L20121\MngIcon06_dis.png" />
+    <Content Include="Image\SC9L20121\sc_chip_bk.png" />
+    <Content Include="Image\SC9L20121\sc_chip_bk2.png" />
+    <Content Include="Image\SC9L20121\sc_chip_bk3.png" />
     <Content Include="Image\SC9L20115\Car001.jpg" />
     <Content Include="Image\SC9L20115\Car002.jpg" />
     <Content Include="Image\SC9L20115\Car003.jpg" />
@@ -249,6 +285,7 @@
     <Content Include="Scripts\jquery-1.9.1.min.js" />
     <Content Include="Scripts\ReceptionBoardJson.js" />
     <Content Include="Scripts\SC9L20115.js" />
+    <Content Include="Scripts\SC9L20121.js" />
     <Content Include="Scripts\SC9L20124.js" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Scripts\jquery-1.8.2.intellisense.js" />
@@ -283,6 +320,7 @@
     <Content Include="Views\SC9L20124\Index.cshtml" />
     <Content Include="Views\SC9L20125\Index.cshtml" />
     <Content Include="Views\SC9L20115\Index.cshtml" />
+    <Content Include="Views\SC9L20121\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

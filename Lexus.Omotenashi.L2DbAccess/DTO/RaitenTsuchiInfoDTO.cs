@@ -52,7 +52,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// ó•t“ú
         /// </summary>
         [Column("DT_UKETSIKE")]
-        public DateTime DtUketsike { get; set; }
+        public string DtUketsike { get; set; }
 
         /// <summary>
         /// “o˜^‚m‚n—¤x–¼Ì

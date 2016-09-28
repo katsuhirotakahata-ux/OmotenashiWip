@@ -42,7 +42,7 @@ $(function(){
     $('#btnNofHis').on('click', function(e){
         $("#divLoadingIcon").show();
         setTimeout(function(){
-            location.href='../View/SC3AX0009.html';
+            location.href = '../SC9L20121';
         }, 300);
     });
     
@@ -586,106 +586,6 @@ function DelChip(){
             isOperation = false;
         }
     , 300);
-}
-
-/////////////////////////////////////////////////////////////////////////
-//  各種PopUp関連
-/////////////////////////////////////////////////////////////////////////
-
-// 各種PopUp表示処理
-function dispPopUp(type){
-    var html = "";
-    $('#overlay').show();
-    switch (type){
-        case "00":
-            // 来店目的 商談
-            html = '<iframe id="VisPulSelPop" class="popup" src="../View/SC3AX0006.html" scrolling="no" marginwidth="0" marginheight="0" frameborder="0"></iframe>';
-            break;
-        case "01":
-            // 来店目的 洗車
-            html = '<iframe id="VisPulWshPop" class="popup" src="../View/SC3AX0004.html" scrolling="no" marginwidth="0" marginheight="0" frameborder="0"></iframe>';
-            break;
-        case "02":
-            // 来店目的 サービス
-            html = '<iframe id="VisPulSvcPop" class="popup" src="../View/SC3AX0005.html" scrolling="no" marginwidth="0" marginheight="0" frameborder="0"></iframe>';
-            break;
-        case "03":
-            // 来店目的 その他
-            html = '<iframe id="VisPulOthPop" class="popup" src="../View/SC3AX0007.html" scrolling="no" marginwidth="0" marginheight="0" frameborder="0"></iframe>';
-            break;
-        case "04":
-            // チップ追加
-            html = '<iframe id="chipAddPop" class="popup" src="../View/SC3AX0010.html" scrolling="no" marginwidth="0" marginheight="0" frameborder="0"></iframe>';
-            break;
-        case "05":
-            // 非通知一覧
-            html = '<iframe id="NofSetPop" class="popup" src="../View/SC3AX0013.html" scrolling="no" marginwidth="0" marginheight="0" frameborder="0"></iframe>';
-            break;
-        case "06":
-            // 顧客車両検索
-            html = '<iframe id="CstVclPop" class="popup" src="../View/SC3AX0020.html" scrolling="no" marginwidth="0" marginheight="0" frameborder="0"></iframe>';
-            break;
-        case "07":
-            // 特徴入力
-            html = '<iframe id="FeatureInputPop" class="popup" src="../View/SC3AX0008.html" scrolling="no" marginwidth="0" marginheight="0" frameborder="0"></iframe>';
-            break;
-        case "08":
-            // 洗車待ち状況
-            html = '<iframe id="CarWashPop" class="popup" src="../View/SC3AX0018.html" scrolling="no" marginwidth="0" marginheight="0" frameborder="0"></iframe>';
-            break;
-        default:
-            break;
-    }
-    $("body").append(html);
-    isOperation = true;
-}
-
-// 各種PopUp非表示処理
-function closePopUp(type, isHideOverlay){
-    if(isHideOverlay){
-        $('#overlay').hide();
-        isOperation = false;
-    }
-    switch (type){
-        case "00":
-            // 来店目的 商談
-            $("#VisPulSelPop").remove();
-            break;
-        case "01":
-            // 来店目的 洗車
-            $("#VisPulWshPop").remove();
-            break;
-        case "02":
-            // 来店目的 サービス
-            $("#VisPulSvcPop").remove();
-            break;
-        case "03":
-            // 来店目的 その他
-            $("#VisPulOthPop").remove();
-            break;
-        case "04":
-            // チップ追加
-            $("#chipAddPop").remove();
-            break;
-        case "05":
-            // 非通知一覧
-            $("#NofSetPop").remove();
-            break;
-        case "06":
-            // 顧客車両検索
-            $("#CstVclPop").remove();
-            break;
-        case "07":
-            // 顧客車両検索
-            $("#FeatureInputPop").remove();
-            break;
-        case "08":
-            // 洗車待ち状況
-            $("#CarWashPop").remove();
-            break;
-        default:
-            break;
-    }
 }
 
 /////////////////////////////////////////////////////////////////////////

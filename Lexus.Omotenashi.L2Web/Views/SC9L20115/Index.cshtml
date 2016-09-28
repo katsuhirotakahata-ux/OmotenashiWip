@@ -1,7 +1,6 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
 @{
     Layout = null;
-    var i = 0;
 }
 
 <!DOCTYPE html>
@@ -59,12 +58,12 @@
                         {
                             foreach (var item in Model.raitenInfoList)
                             {
-                                i++;
                             <div class="VisitChip">
                                 <div class="VisitChipInner">
                                     <div class="visitChipLeft">
                                         <div class="cstface">
-                                            <img src="../Image/SC9L20115/Car001.jpg" style="width: 180px; height: 110px; margin-top: 10px;">
+                                            <img src="../Image/SC9L20115/Car000.png" style="width: 180px; height: 110px; margin-top: 10px; position: absolute; top: 0;">
+                                            <img src="@item.MjShasin" style="width: 180px; height: 110px; margin-top: 10px;position: absolute; top: 0;">
                                         </div>
                                         <div class="cstinfo">
                                             <div class="visit_time">@item.DtKenti</div>

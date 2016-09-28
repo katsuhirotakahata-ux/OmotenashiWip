@@ -20,11 +20,24 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
 
         }
-		 
-	    #endregion
-        //
-        // GET: /SC9L20115/
 
+        #endregion
+
+        #region 非公開定数
+
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FUNC_ID = "SC9L20115";
+
+        #endregion
+
+        #region 公開関数
+
+        /// <summary>
+        /// 来店表示(管理モニター)画面表示
+        /// </summary>
+        /// <returns></returns>
         public ActionResult Index()
         {
             try
@@ -33,9 +46,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // モデル作成
                 //this.Model = this.Context.SC9L20115Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-                this.Model = this.Context.SC9L20115Service.GetInitData("01", "085", "SC9L20115", "111111");
+                this.Model = this.Context.SC9L20115Service.GetInitData("01", "085", FUNC_ID, "111111");
 
-                List<SelectListItem> selectList = new List<SelectListItem>();
+                //List<SelectListItem> selectList = new List<SelectListItem>();
 
                 //foreach (var item in this.Model.raitenmokutekiList)
                 //{
@@ -66,90 +79,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
         }
 
-        //
-        // GET: /SC9L20115/Details/5
-
-        public ActionResult Details(int id)
-        {
-            return View();
-        }
-
-        //
-        // GET: /SC9L20115/Create
-
-        public ActionResult Create()
-        {
-            return View();
-        }
-
-        //
-        // POST: /SC9L20115/Create
-
-        [HttpPost]
-        public ActionResult Create(FormCollection collection)
-        {
-            try
-            {
-                // TODO: Add insert logic here
-
-                return RedirectToAction("Index");
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        //
-        // GET: /SC9L20115/Edit/5
-
-        public ActionResult Edit(int id)
-        {
-            return View();
-        }
-
-        //
-        // POST: /SC9L20115/Edit/5
-
-        [HttpPost]
-        public ActionResult Edit(int id, FormCollection collection)
-        {
-            try
-            {
-                // TODO: Add update logic here
-
-                return RedirectToAction("Index");
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        //
-        // GET: /SC9L20115/Delete/5
-
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        //
-        // POST: /SC9L20115/Delete/5
-
-        [HttpPost]
-        public ActionResult Delete(int id, FormCollection collection)
-        {
-            try
-            {
-                // TODO: Add delete logic here
-
-                return RedirectToAction("Index");
-            }
-            catch
-            {
-                return View();
-            }
-        }
+        #endregion
     }
 }
