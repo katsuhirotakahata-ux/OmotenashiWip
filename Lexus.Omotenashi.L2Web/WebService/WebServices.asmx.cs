@@ -1,4 +1,5 @@
 ﻿using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
@@ -54,6 +55,22 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// 終了コード(来店通知登録)
         /// </summary>
         private const string NOTIFICATON_INSERT = "01";
+        /// <summary>
+        /// 終了コード(来店通知_車両登録)
+        /// </summary>
+        private const string NOTIFICATON_VEHICLE_INSERT = "02";
+        /// <summary>
+        /// 終了コード(来店通知_顧客登録)
+        /// </summary>
+        private const string NOTIFICATON_CUSTOMER_INSERT = "03";
+        /// <summary>
+        /// 終了コード(来店通知_予定登録)
+        /// </summary>
+        private const string NOTIFICATON_PLAN_INSERT = "04";
+        /// <summary>
+        /// 終了コード(来店通知_eケア登録)
+        /// </summary>
+        private const string NOTIFICATON_ECARE_INSERT = "05";
         /// <summary>
         /// 機能ID
         /// </summary>
@@ -127,6 +144,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// </summary>
         private L2ServiceContext serviceContext;
         /// <summary>
+        /// 来店通知Entity
+        /// </summary>
+        private TVWL201TDTO notifyEntity;
+        /// <summary>
         /// 来店通知_車両Entity
         /// </summary>
         private TVWL202TDTO carEntity;
@@ -141,7 +162,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <summary>
         /// 来店通知_eケアEntity
         /// </summary>
-        private TVWL205TDTO ecareEntity;
+        private List<TVWL205TDTO> ecareEntity;
         #endregion
 
         #region メソッド
@@ -259,10 +280,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         if (insert < 1)
                         {
                             resultCode = DATA_UPDATE_ERROR + NOTIFICATON_INSERT;
+                            message = "来店通知_登録エラー";
                             Log.Info("非通知設定チェック 失敗");
                         }
-                        // 処理を終了
-                        message = "正常終了";
+                        else
+                        {
+                            // 処理を終了
+                            message = "正常終了";
+                        }
                     }
                     else
                     {
@@ -302,13 +327,41 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             if (insert < 1)
                             {
                                 resultCode = DATA_UPDATE_ERROR + NOTIFICATON_INSERT;
+                                message = "来店通知_登録エラー";
                                 Log.Info("来店中の車両のチェック 失敗");
                             }
-                            // 処理を終了
-                            message = "正常終了";
+                            else
+                            {
+                                // 処理を終了
+                                message = "正常終了";
+                            }
                         }
                         else
                         {
+                            //処理続き、来店通知データ保持
+                            notifyEntity = new TVWL201TDTO()
+                            {
+                                CdKaisya = CdKaisya,
+                                CdTenpo = CdTenpo,
+                                FgToho = "0",
+                                DtKenti = DateTime.ParseExact(DdKenchi,
+                                     FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
+                                DtUketsike = new DateTime(0),
+                                KjRikusim = NoRikush,
+                                KbNosyasyu = NoSyasyu,
+                                CdNogyotai = NoGyotai,
+                                NoNoseiri = NoSeiri,
+                                CdGkamera = CdKamera,
+                                KbSyasyu = serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                                KbRtt = "0",
+                                CdUkest = "0",
+                                CdUkesya = string.Empty,
+                                CdSksisya = FUNCTION_ID,
+                                CdKsnsya = FUNCTION_ID,
+                                CdSksikino = FUNCTION_ID,
+                                CdKsnkino = FUNCTION_ID
+                            };
+
                             // 来店予定情報を取得
                             Log.Info("来店予定情報取得 開始");
 
@@ -417,11 +470,43 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 // 「eケアウォーニング情報取得」APIを用いて受信ナンバーから情報を取得する
                                 // 該当有
                                 // ウォーニング情報を保持
-                                ecareEntity = new TVWL205TDTO();
+                                ecareEntity = new List<TVWL205TDTO>();
                             }
 
                             // 「来店通知」APIを用いて情報登録と各種通知
                             Log.Info("情報登録及び各種通知 開始");
+                            resultCode = serviceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+                            {
+                                Notification = notifyEntity,
+                                PlanInfo = reservationEntity,
+                                VehicleInfo = carEntity,
+                                CustomerInfo = customerEntity,
+                                EcareInfos = ecareEntity
+                            });
+
+                            if (resultCode != NO_ERROR_CODE)
+                            {
+                                switch (resultCode)
+                                {
+                                    case DATA_UPDATE_ERROR + NOTIFICATON_INSERT:
+                                        message = "来店通知_登録エラー";
+                                        break;
+                                    case DATA_UPDATE_ERROR + NOTIFICATON_VEHICLE_INSERT:
+                                        message = "来店通知_車両情報登録エラー";
+                                        break;
+                                    case DATA_UPDATE_ERROR + NOTIFICATON_CUSTOMER_INSERT:
+                                        message = "来店通知_顧客情報登録エラー";
+                                        break;
+                                    case DATA_UPDATE_ERROR + NOTIFICATON_PLAN_INSERT:
+                                        message = "来店通知_予定情報登録エラー";
+                                        break;
+                                    case DATA_UPDATE_ERROR + NOTIFICATON_ECARE_INSERT:
+                                        message = "来店通知_eケア情報登録エラー";
+                                        break;
+                                    default:
+                                        break;
+                                }
+                            }
                         }
                     }
                 }
