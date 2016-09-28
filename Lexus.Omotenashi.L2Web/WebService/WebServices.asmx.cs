@@ -1,10 +1,12 @@
-﻿using Lexus.Omotenashi.Common.Util;
+﻿using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
 using System.Globalization;
 using System.Text;
 using System.Web.Mvc;
@@ -375,7 +377,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 NoGyotai,
                                 NoSeiri);
 
-                            // 該当有
+                            // 該当有、
+                            //結果から来店通知_顧客、来店通知_車両、来店通知_予定を取得
                             foreach (TVWL201TDTO resInfo in resInfoList)
                             {
                                 // 来店通知_顧客を作成
@@ -393,51 +396,24 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             // 該当無
                             if (resInfoList.Count < 1)
                             {
+                                //一括取得
+                                Log.Info("車両情報顧客情報取得 開始");
+                                DataTable dt = serviceContext.IC9L20101Service.GetCarAndCostomerInfo(
+                                         CdKaisya,
+                                         CdTenpo,
+                                         NoRikush,
+                                         NoSyasyu,
+                                         NoGyotai,
+                                         NoSeiri);
+
                                 // 車両情報を取得
-                                Log.Info("車両情報取得 開始");
-
-                                carEntity = serviceContext.IC9L20101Service.GetNotificationCarInfo(
-                                    CdKaisya,
-                                    NoRikush,
-                                    NoSyasyu,
-                                    NoGyotai,
-                                    NoSeiri);
-
-                                // 該当有
-                                if (carEntity != null)
-                                {
-                                    // 車両情報を保持
-                                    carEntity.CdKaisya = CdKaisya;
-                                    carEntity.CdTenpo = CdTenpo;
-                                    carEntity.DtSakusei = DateTime.Now;
-                                    carEntity.DtKosin = DateTime.Now;
-                                    carEntity.CdSksisya = FUNCTION_ID;
-                                    carEntity.CdKsnsya = FUNCTION_ID;
-                                    carEntity.CdSksikino = FUNCTION_ID;
-                                    carEntity.CdKsnsya = FUNCTION_ID;
-                                }
-                                // 該当無
-                                else
-                                {
-                                    // 未登録車両テーブルを検索
-                                    // 車両情報を保持
-                                    carEntity = serviceContext.IC9L20101Service.GetUnRegisteredCarInfo(
-                                        CdKaisya,
-                                        CdTenpo,
-                                        NoRikush,
-                                        NoSyasyu,
-                                        NoGyotai,
-                                        NoSeiri);
-                                }
+                                CommonUtil.SetDTOValueFromDataTable(carEntity, dt);
 
                                 // 顧客情報を取得
-                                Log.Info("顧客情報取得 開始");
-
-                                customerEntity = serviceContext.IC9L20101Service.GetCostomerInfo(CdKaisya,
-                                    carEntity.CdRtt.ToString());//TODO 顧客ID?
+                                CommonUtil.SetDTOValueFromDataTable(customerEntity, dt);
 
                                 // 該当有
-                                if (customerEntity != null)
+                                if (customerEntity.IdCstmr != null)
                                 {
                                     // 顧客情報を保持
                                     customerEntity.CdKaisya = CdKaisya;
@@ -451,15 +427,23 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 // 該当無
                                 else
                                 {
-                                    // 未登録顧客テーブルを検索
+                                    // 車両情報から未登録顧客テーブルを検索
                                     customerEntity = serviceContext.IC9L20101Service.GetUnRegisteredCostomerInfo(
-                                        carEntity.CdRtt.ToString());//TODO 顧客ID?
+                                        dt.Rows[0]["CD_OKYAKU"].ToString());
                                     // 該当有
                                     if (customerEntity != null)
                                     {
                                         // 顧客情報を保持
+                                        customerEntity.DtSakusei = DateTime.Now;
+                                        customerEntity.DtKosin = DateTime.Now;
+                                        customerEntity.CdSksisya = FUNCTION_ID;
+                                        customerEntity.CdKsnsya = FUNCTION_ID;
+                                        customerEntity.CdSksikino = FUNCTION_ID;
+                                        customerEntity.CdKsnsya = FUNCTION_ID;
                                     }
                                 }
+                                Log.Info("車両情報顧客情報取得 終了");
+
                             }
 
                             // eケアウォーニング情報を取得
@@ -472,6 +456,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 // ウォーニング情報を保持
                                 ecareEntity = new List<TVWL205TDTO>();
                             }
+                            Log.Info("eケアウォーニング情報取得 終了");
 
                             // 「来店通知」APIを用いて情報登録と各種通知
                             Log.Info("情報登録及び各種通知 開始");
@@ -507,6 +492,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         break;
                                 }
                             }
+                            Log.Info("情報登録及び各種通知 終了（結果：" + resultCode + "）");
                         }
                     }
                 }

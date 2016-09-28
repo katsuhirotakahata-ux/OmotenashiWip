@@ -37,18 +37,6 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string IdCstmr { get; set; }
 
         /// <summary>
-        /// 担当スタッフコード
-        /// </summary>
-        [Column("CD_TNST")]
-        public string CdTnst { get; set; }
-
-        /// <summary>
-        /// 担当スタッフ名称
-        /// </summary>
-        [Column("KJ_TNSTNM")]
-        public string KjTnstnm { get; set; }
-
-        /// <summary>
         /// 顔写真
         /// </summary>
         [Column("MJ_SHASIN")]
@@ -67,16 +55,34 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string KjMeigime { get; set; }
 
         /// <summary>
-        /// 担当SC_拠点
+        /// 担当SCコード
         /// </summary>
-        [Column("MJ_TNTSC_KYOTEN")]
-        public string MjTntscKyoten { get; set; }
+        [Column("CD_TNTSC")]
+        public string CdTntsc { get; set; }
 
         /// <summary>
-        /// 担当SC名
+        /// 担当SC名称
         /// </summary>
         [Column("KJ_TNTSC")]
         public string KjTntsc { get; set; }
+
+        /// <summary>
+        /// 担当サービスコード
+        /// </summary>
+        [Column("CD_TNTSV")]
+        public string CdTntsv { get; set; }
+
+        /// <summary>
+        /// 担当サービス名
+        /// </summary>
+        [Column("KJ_TNTSV")]
+        public string KjTntsv { get; set; }
+
+        /// <summary>
+        /// 購入店舗
+        /// </summary>
+        [Column("MJ_KONYUTENPO")]
+        public string MjKonyutenpo { get; set; }
 
         /// <summary>
         /// 性別
