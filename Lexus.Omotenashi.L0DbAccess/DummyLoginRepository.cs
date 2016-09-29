@@ -15,8 +15,8 @@ namespace Lexus.Omotenashi.L0DbAccess
     class DummyLoginRepository : BaseRepository, IDummyLoginRepository
     {
         #region コンストラクタ
-        public DummyLoginRepository(string programId, DbConnection connection)
-            : base(programId, connection)
+        public DummyLoginRepository(string programId, string userId, DbConnection connection)
+            : base(programId, userId, connection)
         {
         }
         #endregion
@@ -27,6 +27,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
 
             Log.Trace("programId.." + this.ProgramId);
+            Log.Trace("userId.." + this.UserId);
 
             sb.AppendLine("SELECT");
             sb.AppendLine("  CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, CD_DEALER, MJ_PASSWORD");
@@ -61,6 +62,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
 
             Log.Trace("programId(2).." + this.ProgramId);
+            Log.Trace("userId(2).." + this.UserId);
+
             sb.AppendLine("SELECT");
             sb.AppendLine("  CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, CD_DEALER, MJ_PASSWORD");
             sb.AppendLine("FROM TVWL001M");

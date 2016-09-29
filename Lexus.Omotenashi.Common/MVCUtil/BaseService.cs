@@ -40,6 +40,22 @@ namespace Lexus.Omotenashi.Common.MVCUtil
         }
 
         /// <summary>
+        /// プログラムIDを取得する。
+        /// </summary>
+        protected string ProgramId
+        {
+            get { return _serviceContext.ProgramId; }
+        }
+
+        /// <summary>
+        /// ユーザIDを取得する。
+        /// </summary>
+        protected string UserId
+        {
+            get { return _serviceContext.UserId; }
+        }
+
+        /// <summary>
         /// DBアクセスコンテキスト
         /// </summary>
         protected DbT DbContext
