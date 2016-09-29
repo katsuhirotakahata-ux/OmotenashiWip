@@ -10,6 +10,7 @@ namespace Lexus.Omotenashi.Common.DbUtil
     public abstract class BaseDbAccessContext
     {
         protected string _programId;
+        private Func<string> _userIdFunc;
         protected DbConnection _connection;                                       // データベース接続
 
         #region コンストラクタ
@@ -35,6 +36,26 @@ namespace Lexus.Omotenashi.Common.DbUtil
             _connection = dbConnection;
         }
         #endregion
+
+        public void SetUserIdFunc(Func<string> func)
+        {
+            this._userIdFunc = func;
+        }
+
+        protected string UserId
+        {
+            get
+            {
+                if (_userIdFunc == null)
+                {
+                    return "unknown";
+                }
+                else
+                {
+                    return this._userIdFunc();
+                }
+            }
+        }
 
         public DbConnection Connection
         {

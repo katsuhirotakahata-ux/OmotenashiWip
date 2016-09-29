@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region リポジトリ
         public IDummyLoginRepository DummyLogin
         {
-            get { return _DummyLogin ?? (_DummyLogin = new DummyLoginRepository(_programId, _connection)); }
+            get { return _DummyLogin ?? (_DummyLogin = new DummyLoginRepository(_programId, UserId, _connection)); }
         }
         public ISC9L20115Repository SC9L20115Repository
         {
