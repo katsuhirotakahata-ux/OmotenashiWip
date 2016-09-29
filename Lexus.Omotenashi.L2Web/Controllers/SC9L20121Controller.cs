@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         sDate = sDate.AddDays(1);
                     } 
                     selectedDate = sDate.ToString(FMT_DT1);
-                    formatDate = sDate.ToString(FMT_DT2) + "(" + GetWeek((int)DateTime.Now.DayOfWeek) + ")";
+                    formatDate = sDate.ToString(FMT_DT2) + "(" + GetWeek((int)sDate.DayOfWeek) + ")";
                 }
 
                 this.Model = this.Context.SC9L20121Service.GetInitData("01", "085", selectedDate);

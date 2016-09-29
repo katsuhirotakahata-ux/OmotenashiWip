@@ -34,9 +34,7 @@ $(function(){
     // 戻るボタン押下
     $('#btnRet').on('click', function(e){
         $("#divLoadingIcon").show();
-        setTimeout(function(){
-            location.href = '../SC9L20115';
-        }, 300);
+        location.href = '../SC9L20115';
     });
 
     // 削除含むボタン
@@ -74,10 +72,12 @@ $(function(){
     });
 
     // 翌日ボタン
-    $("#btn-next").on('click', function(){
-        $("#divLoadingIcon").show();
-        $("#dateFlg").val("1");
-        $("form").submit();
+    $("#btn-next").on('click', function () {
+        if ($(this).hasClass("btn-next-active")) {
+            $("#divLoadingIcon").show();
+            $("#dateFlg").val("1");
+            $("form").submit();
+        }
         //setTimeout(function(){
         //      $(".today-area").text("2016年07月07日(木)");
         //      $(':hidden[name="selected-date"]').val("20160707");
@@ -140,8 +140,23 @@ function init(){
     // CSV読み込み
     //LoadJson();
     var date = new Date();
-    //var formatDate = date.getFullYear() + (date.getMonth() + 1) + date.getDate();
-    //alert(formatDate);
+    var year = date.getFullYear().toString();
+    var month = (date.getMonth() + 1).toString();
+    if (month.length == 1) {
+        month = "0" + month;
+    }
+    var day = date.getDate();
+    if (day.length == 1) {
+        day = "0" + day;
+    }
+    var formatDate = year + month + day;
+    if (formatDate == $("#selectedDate").val()) {
+        $("#btn-next").removeClass("btn-next-active")
+        $("#btn-next").addClass("btn-next-not-active")
+    } else {
+        $("#btn-next").removeClass("btn-next-not-active");
+        $("#btn-next").addClass("btn-next-active");
+    }
 
     
     // チップの表示非表示の設定

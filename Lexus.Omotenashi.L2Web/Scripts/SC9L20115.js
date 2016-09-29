@@ -41,9 +41,7 @@ $(function(){
     // 通知履歴ボタン押下
     $('#btnNofHis').on('click', function(e){
         $("#divLoadingIcon").show();
-        setTimeout(function(){
-            location.href = '../SC9L20121';
-        }, 300);
+        location.href = '../SC9L20121';
     });
     
     /////////////////////////////////////////////////////////////////////////
@@ -54,7 +52,7 @@ $(function(){
         if(isOperation){
             return;    
         }
-        
+        CheckChip();
         // 「A」押下時、予約ありチップ作成
         if(e.keyCode == 65){
             var data = new Object();
@@ -586,6 +584,12 @@ function DelChip(){
             isOperation = false;
         }
     , 300);
+}
+// チップ削除チェック
+function CheckChip() {
+    if ($(".VisitChip").length == 5) {
+        $(".VisitChip:first").remove();
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////

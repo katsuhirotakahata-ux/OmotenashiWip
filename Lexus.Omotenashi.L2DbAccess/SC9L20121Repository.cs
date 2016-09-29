@@ -70,8 +70,11 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , CASE WHEN T2061.CD_RYUUI IS NULL THEN '0' else '1' END AS FLG_VIP");
                 sql.AppendLine("     , CASE WHEN T2062.CD_RTT IS NULL THEN '0' else '1' END AS FLG_IMP");
                 sql.AppendLine("     , TO_CHAR(T201.DT_UKETSIKE,'hh24:mi') AS DT_UKETSIKE");
-                sql.AppendLine("     , T201.CD_UKESYA");
+                sql.AppendLine("     , M214.KJ_SYAINMEI");
                 sql.AppendLine("  FROM TVWL201T T201");
+                sql.AppendLine("  LEFT JOIN TBV0214M@ai21j M214");
+                sql.AppendLine("   ON T201.CD_KAISYA = M214.CD_KAISYA");
+                sql.AppendLine("   AND T201.CD_UKESYA = M214.CD_SYAIN");
                 sql.AppendLine("  LEFT JOIN TVWL201M M201");
                 sql.AppendLine("   ON T201.CD_KAISYA = M201.CD_KAISYA");
                 sql.AppendLine("   AND T201.CD_TENPO = M201.CD_TENPO");

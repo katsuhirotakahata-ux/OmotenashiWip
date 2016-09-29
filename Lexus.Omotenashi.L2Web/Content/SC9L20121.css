@@ -913,6 +913,16 @@ popup */
   background-size:contain;
 }
 
+.DisBtnKeyTag {
+  background: url('../Image/SC9L20121/ChipIcon03_dis.png') no-repeat center;
+  background-size:contain;
+}
+
+.DisBtnCstTag {
+  background: url('../Image/SC9L20121/ChipIcon04_dis.png') no-repeat center;
+  background-size:contain;
+}
+
 #InformationPop{
   position: absolute;
   width: 600px;

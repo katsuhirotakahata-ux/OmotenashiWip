@@ -222,6 +222,11 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         [Column("FLG_IMP")]
         public string FlgImp { get; set; }
 
+        /// <summary>
+        /// Žó•tŽÒ					
+        /// </summary>
+        [Column("KJ_SYAINMEI")]
+        public string KjSyainmei { get; set; }
     }
 }
 
