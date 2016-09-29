@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
         public ISC9L20115Repository SC9L20115Repository
         {
-            get { return _SC9L20115Repository ?? (_SC9L20115Repository = new SC9L20115Repository(_programId, _connection)); }
+            get { return _SC9L20115Repository ?? (_SC9L20115Repository = new SC9L20115Repository(_programId, UserId, _connection)); }
         }
         #endregion
     }

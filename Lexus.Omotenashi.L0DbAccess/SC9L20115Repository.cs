@@ -22,8 +22,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="programId">プログラムID</param>
         /// <param name="connection">DbConnection</param>
-        public SC9L20115Repository(string programId, DbConnection connection)
-            : base(programId, connection)
+        public SC9L20115Repository(string programId, string userId, DbConnection connection)
+            : base(programId, userId, connection)
         {
         }
         #endregion
