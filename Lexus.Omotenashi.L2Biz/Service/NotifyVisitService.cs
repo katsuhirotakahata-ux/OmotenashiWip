@@ -5,6 +5,7 @@ using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.L2DataSetTableAdapters;
 using Lexus.Omotenashi.Common.Util;
+using System.Text;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -32,6 +33,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// 終了コード：正常
         /// </summary>
         private const string ResultCodeSuccess = "0";
+
+        /// <summary>
+        /// 終了コード：データ更新エラー(来店通知)
+        /// </summary>
+        private const string ResultCodeCheckError = "1001";
 
         /// <summary>
         /// 終了コード：データ更新エラー(来店通知)
@@ -90,7 +96,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 1)	入力チェック	
             if (!InputCheck(info))
             {
-                return ResultCodeNotificationDbUpdate;
+                return ResultCodeCheckError;
             }
 
             //終了コード
@@ -117,7 +123,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var ukePc = deviceInfos.Select("CD_KINOU = " + FunctionCodeUkePc + "AND CD_ZYOGAI NOT LIKE '%|" + notifyEntity.CdGkamera + "|%'");
             foreach (var item in ukePc)
             {
-
+                Push_Ipad(item["CD_TANMATU"].ToString());
             }
 
             //3-2.	受付iPadへ来店通知する
@@ -125,13 +131,24 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var ukeiPad = deviceInfos.Select("CD_KINOU = " + FunctionCodeUkeiPad + "AND CD_ZYOGAI NOT LIKE '%|" + notifyEntity.CdGkamera + "|%'");
             foreach (var item in ukeiPad)
             {
-
+                Push_Ipad(item["CD_TANMATU"].ToString());
             }
 
             //3-4.	iPhone（SC用)へ来店通知する
             //Phone（SC用)端末情報
+            //送信先ID	=	引数.担当SCユーザーコード＠{引数.会社コード}{引数.店舗コード}	
+            if (info.CustomerInfo != null)
+            {
+                var iPhoneDevice = info.CustomerInfo.CdTntsc + "@" + notifyEntity.CdKaisya + notifyEntity.CdTenpo;
+            }
 
-
+            //3-5.	iPhone（AppleWatch用)へ来店通知する		
+            //Phone（SC用)端末情報
+            var appleWatch = deviceInfos.Select("CD_KINOU = " + FunctionCodeUkeAppleWatch + "AND CD_ZYOGAI NOT LIKE '%|" + notifyEntity.CdGkamera + "|%'");
+            foreach (var item in appleWatch)
+            {
+                Push_Ipad(item["CD_TANMATU"].ToString());
+            }
 
             return retResultCode;
         }
@@ -392,6 +409,36 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             Log.Info(" 来店通知IF 端末設定取得 終了");
             return dt;
+        }
+
+        /// <summary>
+        /// 通知共通（PC、IPAD）
+        /// </summary>
+        /// <param name="deviceId">端末</param>
+        private void Push_Ipad(string deviceId)
+        {
+            // 結果Xmlストリングビルダ
+            StringBuilder sbXml = new StringBuilder();
+            sbXml.AppendLine("<CommonCommunication>");
+            sbXml.AppendLine("    <Head>");
+            sbXml.AppendLine("        <Origin>");
+            sbXml.AppendLine(string.Format("            <UserID>{0}</UserID>", ProgramId));
+            sbXml.AppendLine("        </Origin>");
+            sbXml.AppendLine("        <Destination>");
+
+            // 受け側のユーザID  
+            sbXml.AppendLine(string.Format("            <UserID>{0}</UserID>", deviceId));
+            sbXml.AppendLine("        </Destination>");
+            sbXml.AppendLine("    </Head>");
+            sbXml.AppendLine("   <Detail>");
+            sbXml.AppendLine("   	<iCROPXML>");
+            sbXml.AppendLine("   	</iCROPXML>");
+            sbXml.AppendLine("   </Detail>");
+            sbXml.AppendLine("</CommonCommunication>");
+
+            // プッシュ送信処理
+            PushUtility send = new PushUtility();
+            send.SendPush(sbXml.ToString(), 0);
         }
 
         #endregion
