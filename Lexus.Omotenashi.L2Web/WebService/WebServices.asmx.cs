@@ -392,6 +392,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 carEntity = new TVWL202TDTO();
                                 // 来店通知_予定を作成
                                 reservationEntity = new TVWL204TDTO();
+                                // eケアウォーニング情報を取得
+                                ecareEntity = new List<TVWL205TDTO>();
                             }
                             // 該当無
                             if (resInfoList.Count < 1)
@@ -445,18 +447,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 Log.Info("車両情報顧客情報取得 終了");
 
                             }
-
-                            // eケアウォーニング情報を取得
-                            Log.Info("eケアウォーニング情報取得 開始");
-                            // 車両情報が取得できている場合のみ
-                            if (carEntity != null)
-                            {
-                                // 「eケアウォーニング情報取得」APIを用いて受信ナンバーから情報を取得する
-                                // 該当有
-                                // ウォーニング情報を保持
-                                ecareEntity = new List<TVWL205TDTO>();
-                            }
-                            Log.Info("eケアウォーニング情報取得 終了");
 
                             // 「来店通知」APIを用いて情報登録と各種通知
                             Log.Info("情報登録及び各種通知 開始");
