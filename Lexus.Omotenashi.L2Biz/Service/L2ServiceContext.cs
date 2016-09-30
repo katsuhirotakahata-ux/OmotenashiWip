@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             get { return _SC9L20124Service ?? (_SC9L20124Service = new SC9L20124Service((L2ServiceContext)this)); }
         }
-        public IIC9L20101Service IC9L20101Srvice
+        public IIC9L20101Service IC9L20101Service
         {
             get { return _IC9L20101Service ?? (_IC9L20101Service = new IC9L20101Service((L2ServiceContext)this)); }
         }

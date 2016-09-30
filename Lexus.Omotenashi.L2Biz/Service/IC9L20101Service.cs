@@ -389,33 +389,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
-        /// 車両情報を取得する
-        /// </summary>
-        /// <param name="rikusimKj">登録NO陸支番号</param>
-        /// <param name="noSyasyuKb">登録NO車種番号</param>
-        /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>車両情報</returns>
-        public TVWL202TDTO GetNotificationCarInfo(string rikusimKj, string noSyasyuKb, 
-            string noGyotaiCd, string noSeiriNo)
-        {
-            DataTable dataTable = this.DbContext.IC9L20101Repository.GetNotificationCarInfo(
-                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
-
-            // 車両情報該当無の場合
-            if (dataTable.Rows.Count <= 0)
-            {
-                return null;
-            }
-
-            TVWL202TDTO dto = new TVWL202TDTO();
-            CommonUtil.SetDTOValueFromDataTable(dto, dataTable);
-
-            return dto;
-        }
-
-        /// <summary>
-        /// 未登録車両テーブルの車両情報を取得する
+        /// 受信ナンバーからAi21の車両情報（※未登録の場合は未登録車両DB）と顧客情報を取得する
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -423,44 +397,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="noSyasyuKb">登録NO車種番号</param>
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>車両情報</returns>
-        public TVWL202TDTO GetUnRegisteredCarInfo(string kaisyaCd, string tenpoCd,
+        /// <returns>車両情報顧客情報</returns>
+        public DataTable GetCarAndCostomerInfo(string kaisyaCd, string tenpoCd,
             string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
-            DataTable dataTable = this.DbContext.IC9L20101Repository.GetUnRegisteredCarInfo(
+            DataTable dataTable = this.DbContext.IC9L20101Repository.GetCarAndCostomerInfo(
                 kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
 
-            // 車両情報該当無の場合
+            // 該当無の場合
             if (dataTable.Rows.Count <= 0)
             {
                 return null;
             }
 
-            TVWL202TDTO dto = new TVWL202TDTO();
-            CommonUtil.SetDTOValueFromDataTable(dto, dataTable);
-
-            return dto;
-        }
-
-        /// <summary>
-        /// 顧客情報を取得する
-        /// </summary>
-        /// <param name="costomerID">顧客ID</param>
-        /// <returns>顧客情報</returns>
-        public TVWL203TDTO GetCostomerInfo(string costomerID)
-        {
-            DataTable dt = this.DbContext.IC9L20101Repository.GetCostomerInfo(costomerID);
-
-            // 顧客情報該当無の場合
-            if (dt.Rows.Count <= 0)
-            {
-                return null;
-            }
-
-            TVWL203TDTO dto = new TVWL203TDTO();
-            CommonUtil.SetDTOValueFromDataTable(dto, dt);
-
-            return dto;
+            return dataTable;
         }
 
         /// <summary>
@@ -540,9 +490,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
             
             return result;
         }
-
+   
+        #region TODO
         /// <summary>
-        /// 来店通知_顧客の作成
+        /// 来店通知_顧客の作成 
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="kaisyaCd">会社コード</param>
@@ -579,12 +530,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
             dto.CdKaisya = kaisyaCd;
             dto.CdTenpo = tenpoCd;
             dto.IdCstmr = cstmrId;
-            dto.CdTnst = tnstCd;
-            dto.KjTnstnm = tnstnmKj;
+            //dto.CdTnst = tnstCd;
+            //dto.KjTnstnm = tnstnmKj;
             dto.MjShasin = shasinMj;
             dto.KnMeigime = meigimeKn;
             dto.KjMeigime = meigimeKj;
-            dto.MjTntscKyoten = tntscKyotenMj;
+            //dto.MjTntscKyoten = tntscKyotenMj;
             dto.KjTntsc = tntscKj;
             dto.CdSeibetu = seibetuCd;
             dto.NuNendai = nendaiNu;
@@ -600,6 +551,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return dto;
         }
+        #endregion
 
         /// <summary>
         /// エビデンスログ出力
