@@ -389,11 +389,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     IdCstmr = resInfo.CdOkyaku,
                                     KnMeigime = resInfo.KnOkyakuse + resInfo.KnOkyakume,
                                     KjMeigime = resInfo.KjOkyakum1 + resInfo.KjOkyakum2,
-                                    CdTntsc = "",//TODO
+                                    CdTntsc = "",//TODO取得できない
                                     KjTntsc = resInfo.KjTanto,
-                                    CdTntsv = "",//TODO
-                                    KjTntsv = "",//TODO
-                                    MjShasin ="",//TODO
+                                    CdTntsv = "",//TODO取得できない
+                                    KjTntsv = "",//TODO取得できない
+                                    MjShasin = "",//TODO取得できない
                                     DtSakusei = DateTime.Now,
                                     DtKosin = DateTime.Now,
                                     CdSksisya = FUNCTION_ID,
@@ -406,7 +406,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 carEntity = new TVWL202TDTO() {
                                     CdKaisya = resInfo.CdKaisya,
                                     CdTenpo = resInfo.CdTenpo,
-                                    IdVhc = decimal.Zero,//TODO
+                                    IdVhc = decimal.Zero,//TODO取得できない
                                     MjSyasyu=resInfo.MjSyamei,
                                     CdColor = resInfo.CdColor,
                                     MjColor = resInfo.KjColor,
@@ -422,21 +422,21 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 reservationEntity = new TVWL204TDTO() {
                                     CdKaisya = resInfo.CdKaisya,
                                     CdTenpo = resInfo.CdTenpo,
-                                    CdYotei = resInfo.Cdraitenid,//TODO
+                                    CdYotei = resInfo.Cdraitenid,//TODO取得できない
                                     CdMokuteki = resInfo.CdMokuteki,
                                     MjMokuteki = resInfo.KjMokuteki,
                                     DtRtyotei = DateTime.Parse( resInfo.DtYoyaku + resInfo.TmYotei),
-                                    TmWorkst="",             //TODO
-                                    TmWorked = "",           //TODO
-                                    TmOut = DateTime.Now,    //TODO
-                                    MjGoyoumei = "",         //TODO
-                                    MjTntmei = "",           //TODO
-                                    MjBasyo = "",            //TODO
-                                    MjMeka = "",             //TODO
-                                    MjKatudo = "",           //TODO
-                                    MjDaisha = "",           //TODO
-                                    MjIti = "",              //TODO
-                                    KbMatiazukari = "",      //TODO
+                                    TmWorkst = "",             //TODO取得できない
+                                    TmWorked = "",           //TODO取得できない
+                                    TmOut = DateTime.Now,    //TODO取得できない
+                                    MjGoyoumei = "",         //TODO取得できない
+                                    MjTntmei = "",           //TODO取得できない
+                                    MjBasyo = "",            //TODO取得できない
+                                    MjMeka = "",             //TODO取得できない
+                                    MjKatudo = "",           //TODO取得できない
+                                    MjDaisha = "",           //TODO取得できない
+                                    MjIti = "",              //TODO取得できない
+                                    KbMatiazukari = "",      //TODO取得できない
                                     DtSakusei = DateTime.Now,
                                     DtKosin = DateTime.Now,
                                     CdSksisya = FUNCTION_ID,
@@ -446,7 +446,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 };
 
                                 // eケアウォーニング情報を取得
-                                //来店予定情報結果からeケア情報を取得
+                                //TODO取得できない　来店予定情報結果からeケア情報を取得
                                 ecareEntity = new List<TVWL205TDTO>();
                             }
                             Log.Info("来店予定情報取得 終了　Count：" + resInfoList.Count);
