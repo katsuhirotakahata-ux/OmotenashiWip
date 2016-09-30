@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
         public IGeneralNotificationRepository GeneralPurposeNotification
         {
-            get { return _GeneralPurposeNotification ?? (_GeneralPurposeNotification = new GeneralNotificationRepository(_programId, _connection)); }
+            get { return _GeneralPurposeNotification ?? (_GeneralPurposeNotification = new GeneralNotificationRepository(_programId, UserId, _connection)); }
         }
         #endregion
     }
