@@ -115,7 +115,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
             //3)	各種端末に通知	
-            //全店舗端末設定情報を取得
+            //店舗全部端末設定情報を取得
             var deviceInfos = GetAllDeviceInfos(notifyEntity.CdKaisya, notifyEntity.CdTenpo);
 
             //3-1.	管理モニター（受付PC）へ来店通知する
