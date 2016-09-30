@@ -14,7 +14,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
     {
         #region 変数定義
         private ILoginService _loginService;
-        private ISC9L20115Service _SC9L20115Service;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -22,7 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
         }
 
-        public L0ServiceContext(string programId,  BaseDbAccessContext dbContext)
+        public L0ServiceContext(string programId, BaseDbAccessContext dbContext)
             : base(programId, dbContext)
         {
         }
@@ -30,7 +29,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public L0ServiceContext(string programId, BaseServiceContext serviceContext)
             : base(programId, new L0DbAccessContext(programId, serviceContext.DbContext.Connection))
         {
-            this.SetUserIdFunc(serviceContext.UserIdFunc);
         }
 
         #region サービスコンテキスト取得
@@ -41,10 +39,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ILoginService Login
         {
             get { return _loginService ?? (_loginService = new LoginService((L0ServiceContext)this)); }
-        }
-        public ISC9L20115Service SC9L20115Service
-        {
-            get { return _SC9L20115Service ?? (_SC9L20115Service = new SC9L20115Service((L0ServiceContext)this)); }
         }
 
         #endregion

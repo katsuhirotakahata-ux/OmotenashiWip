@@ -13,7 +13,6 @@ namespace Lexus.Omotenashi.L0DbAccess
     {
         #region 変数定義
         private IDummyLoginRepository _DummyLogin;
-        private ISC9L20115Repository _SC9L20115Repository;
         #endregion
 
         #region コンストラクタ
@@ -31,11 +30,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region リポジトリ
         public IDummyLoginRepository DummyLogin
         {
-            get { return _DummyLogin ?? (_DummyLogin = new DummyLoginRepository(_programId, UserId, _connection)); }
-        }
-        public ISC9L20115Repository SC9L20115Repository
-        {
-            get { return _SC9L20115Repository ?? (_SC9L20115Repository = new SC9L20115Repository(_programId, UserId, _connection)); }
+            get { return _DummyLogin ?? (_DummyLogin = new DummyLoginRepository(_programId, _connection)); }
         }
         #endregion
     }

@@ -40,13 +40,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTO\LoginDTO.cs" />
-    <Compile Include="DTO\TVWL201MDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
-    <Compile Include="Interface\ISC9L20115Repository.cs" />
     <Compile Include="L0DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SC9L20115Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
