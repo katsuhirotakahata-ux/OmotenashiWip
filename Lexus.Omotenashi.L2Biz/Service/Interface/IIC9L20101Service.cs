@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.L2DbAccess.DTO;
+﻿using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -52,8 +53,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>来店予定リスト</returns>
-        List<TVWL201TDTO> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
-        //TODO 本当は戻り値はList<ReservationDTO>
+        List<ReservationModel> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
 
         /// <summary>
         /// 受信ナンバーからAi21の車両情報（※未登録の場合は未登録車両DB）と顧客情報を取得する

@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 using Lexus.Omotenashi.L2DbAccess.DTO;
@@ -367,8 +368,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             // 来店予定情報を取得
                             Log.Info("来店予定情報取得 開始");
 
-                            //TODO 本当は戻り値はList<ReservationDTO>
-                            List<TVWL201TDTO> resInfoList = serviceContext.IC9L20101Service.GetReservationInfo(
+                            List<ReservationModel> resInfoList = serviceContext.IC9L20101Service.GetReservationInfo(
                                 CdKaisya,
                                 CdTenpo,
                                 DateTime.Now.Date,
@@ -379,20 +379,78 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                             // 該当有、
                             //結果から来店通知_顧客、来店通知_車両、来店通知_予定を取得
-                            foreach (TVWL201TDTO resInfo in resInfoList)
+                            foreach (ReservationModel resInfo in resInfoList)
                             {
                                 // 来店通知_顧客を作成
-                                customerEntity = serviceContext.IC9L20101Service.CreateCostomerInfo(
-                                    resInfo.CdRtt, resInfo.CdKaisya, resInfo.CdTenpo, "顧客ID", "担当スタッフコード",
-                                    "担当スタッフ名称", "顔写真", "お客様名カナ", "お客様名漢字", "担当SC_拠点",
-                                    "担当SC名", null, decimal.Zero, decimal.Zero, decimal.Zero, decimal.Zero,
-                                    resInfo.DtSakusei, resInfo.DtKosin, resInfo.CdSksisya, resInfo.CdKsnsya,
-                                    FUNCTION_ID, FUNCTION_ID);
+                                customerEntity = new TVWL203TDTO()
+                                {
+                                    CdKaisya = resInfo.CdKaisya,
+                                    CdTenpo = resInfo.CdTenpo,
+                                    IdCstmr = resInfo.CdOkyaku,
+                                    KnMeigime = resInfo.KnOkyakuse + resInfo.KnOkyakume,
+                                    KjMeigime = resInfo.KjOkyakum1 + resInfo.KjOkyakum2,
+                                    CdTntsc = "",//TODO
+                                    KjTntsc = resInfo.KjTanto,
+                                    CdTntsv = "",//TODO
+                                    KjTntsv = "",//TODO
+                                    MjShasin ="",//TODO
+                                    DtSakusei = DateTime.Now,
+                                    DtKosin = DateTime.Now,
+                                    CdSksisya = FUNCTION_ID,
+                                    CdKsnsya = FUNCTION_ID,
+                                    CdSksikino = FUNCTION_ID,
+                                    CdKsnkino = FUNCTION_ID
+                                };
+
                                 // 来店通知_車両を作成
-                                carEntity = new TVWL202TDTO();
+                                carEntity = new TVWL202TDTO() {
+                                    CdKaisya = resInfo.CdKaisya,
+                                    CdTenpo = resInfo.CdTenpo,
+                                    IdVhc = decimal.Zero,//TODO
+                                    MjSyasyu=resInfo.MjSyamei,
+                                    CdColor = resInfo.CdColor,
+                                    MjColor = resInfo.KjColor,
+                                    DtSakusei = DateTime.Now,
+                                    DtKosin = DateTime.Now,
+                                    CdSksisya = FUNCTION_ID,
+                                    CdKsnsya = FUNCTION_ID,
+                                    CdSksikino = FUNCTION_ID,
+                                    CdKsnkino = FUNCTION_ID
+                                };
+
                                 // 来店通知_予定を作成
-                                reservationEntity = new TVWL204TDTO();
+                                reservationEntity = new TVWL204TDTO() {
+                                    CdKaisya = resInfo.CdKaisya,
+                                    CdTenpo = resInfo.CdTenpo,
+                                    CdYotei = resInfo.Cdraitenid,//TODO
+                                    CdMokuteki = resInfo.CdMokuteki,
+                                    MjMokuteki = resInfo.KjMokuteki,
+                                    DtRtyotei = DateTime.Parse( resInfo.DtYoyaku + resInfo.TmYotei),
+                                    TmWorkst="",             //TODO
+                                    TmWorked = "",           //TODO
+                                    TmOut = DateTime.Now,    //TODO
+                                    MjGoyoumei = "",         //TODO
+                                    MjTntmei = "",           //TODO
+                                    MjBasyo = "",            //TODO
+                                    MjMeka = "",             //TODO
+                                    MjKatudo = "",           //TODO
+                                    MjDaisha = "",           //TODO
+                                    MjIti = "",              //TODO
+                                    KbMatiazukari = "",      //TODO
+                                    DtSakusei = DateTime.Now,
+                                    DtKosin = DateTime.Now,
+                                    CdSksisya = FUNCTION_ID,
+                                    CdKsnsya = FUNCTION_ID,
+                                    CdSksikino = FUNCTION_ID,
+                                    CdKsnkino = FUNCTION_ID
+                                };
+
+                                // eケアウォーニング情報を取得
+                                //来店予定情報結果からeケア情報を取得
+                                ecareEntity = new List<TVWL205TDTO>();
                             }
+                            Log.Info("来店予定情報取得 終了　Count：" + resInfoList.Count);
+
                             // 該当無
                             if (resInfoList.Count < 1)
                             {
@@ -445,18 +503,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 Log.Info("車両情報顧客情報取得 終了");
 
                             }
-
-                            // eケアウォーニング情報を取得
-                            Log.Info("eケアウォーニング情報取得 開始");
-                            // 車両情報が取得できている場合のみ
-                            if (carEntity != null)
-                            {
-                                // 「eケアウォーニング情報取得」APIを用いて受信ナンバーから情報を取得する
-                                // 該当有
-                                // ウォーニング情報を保持
-                                ecareEntity = new List<TVWL205TDTO>();
-                            }
-                            Log.Info("eケアウォーニング情報取得 終了");
 
                             // 「来店通知」APIを用いて情報登録と各種通知
                             Log.Info("情報登録及び各種通知 開始");

@@ -1,5 +1,8 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
@@ -343,18 +346,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public bool CheckVisitVehicleInfo(string kaisyaCd, string tenpoCd, string rttCd)
         {
             // 車両位置情報取得APIを実行
-            //TODO L3に車両位置情報取得APIが実装されたら呼び出す
-            // 現在はrttCdに車両No_整理番号が入っている
-            int dt = int.Parse(rttCd) % 9;
+            ////TODO L3に車両位置情報取得APIが実装されたら呼び出す
+            //// 現在はrttCdに車両No_整理番号が入っている
+            //int dt = int.Parse(rttCd) % 9;
 
-            if (dt < 1)
-            {
-                // 該当無
-                return false;
-            }
+            //if (dt < 1)
+            //{
+            //    // 該当無
+            //    return false;
+            //}
 
-            // 該当有
-            return true;
+            //// 該当有
+            //return true;
+            // 該当無
+            return false;
         }
 
         /// <summary>
@@ -368,22 +373,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>来店予定リスト</returns>
-        public List<TVWL201TDTO> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate,
+        public List<ReservationModel> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate,
             string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
             // 「来店予定取得」APIを実行
-            //TODO L0に来店予定取得APIが実装されたら呼び出す
-            //TODO 本当は戻り値はList<ReservationDTO>
-            // 現在はとりあえず引き数をデータモデルに入れてる
-            List<TVWL201TDTO> result = new List<TVWL201TDTO>();
-            result.Add(new TVWL201TDTO() {
-                CdKaisya = kaisyaCd,
-                CdTenpo = tenpoCd,
-                KjRikusim = rikusimKj,
-                KbSyasyu = noSyasyuKb,
-                CdNogyotai = noGyotaiCd,
-                NoNoseiri = noSeiriNo
-            });
+            var serviceContext = new L0ServiceContext("IC9L20101");
+            
+            var result = serviceContext.GetReservationListService.GetReservationList(kaisyaCd, tenpoCd, 
+                findDate.ToString("yyyy/MM/dd"), rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
 
             return result;
         }

@@ -15,6 +15,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #region 変数定義
         private ILoginService _loginService;
         private IGeneralNotificationService _generalPurposeNotificationService;
+        private IGetReservationListService _GetReservationListService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -50,7 +51,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _generalPurposeNotificationService ?? (_generalPurposeNotificationService = new GeneralNotificationService(this)); }
         }
-
+        public IGetReservationListService GetReservationListService
+        {
+            get { return _GetReservationListService ?? (_GetReservationListService = new GetReservationListService(this)); }
+        }
         #endregion
     }
 }
