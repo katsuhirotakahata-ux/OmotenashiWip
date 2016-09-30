@@ -13,6 +13,7 @@ namespace Lexus.Omotenashi.L0DbAccess
     {
         #region 変数定義
         private IDummyLoginRepository _DummyLogin;
+        private IGeneralNotificationRepository _GeneralPurposeNotification;
         #endregion
 
         #region コンストラクタ
@@ -31,6 +32,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IDummyLoginRepository DummyLogin
         {
             get { return _DummyLogin ?? (_DummyLogin = new DummyLoginRepository(_programId, UserId, _connection)); }
+        }
+        public IGeneralNotificationRepository GeneralPurposeNotification
+        {
+            get { return _GeneralPurposeNotification ?? (_GeneralPurposeNotification = new GeneralNotificationRepository(_programId, _connection)); }
         }
         #endregion
     }

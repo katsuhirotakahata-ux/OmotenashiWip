@@ -40,8 +40,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTO\LoginDTO.cs" />
+    <Compile Include="DTO\NotificationDestinationDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
+    <Compile Include="GeneralNotificationRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
+    <Compile Include="Interface\IGeneralNotificationRepository.cs" />
     <Compile Include="L0DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
