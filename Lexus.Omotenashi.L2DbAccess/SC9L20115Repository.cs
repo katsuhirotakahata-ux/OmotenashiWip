@@ -155,7 +155,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("   ON T201.CD_RTT = T205.CD_RTT");
                 sql.AppendLine("  LEFT JOIN TVWL206T T2061");
                 sql.AppendLine("   ON T201.CD_RTT = T2061.CD_RTT");
-                sql.AppendLine("   AND T2061.CD_RYUUI = 'vip'");
+                sql.AppendLine("   AND (T2061.CD_RYUUI = 'VIP' OR T2061.CD_RYUUI = 'vip')");
                 sql.AppendLine("  LEFT JOIN (SELECT MAX(CD_RYUUI),CD_RTT FROM TVWL206T WHERE KB_RYUUI = '1' GROUP BY CD_RTT) T2062");
                 sql.AppendLine("   ON T201.CD_RTT = T2062.CD_RTT");
                 sql.AppendLine(" WHERE T201.CD_KAISYA = :CD_KAISYA");
