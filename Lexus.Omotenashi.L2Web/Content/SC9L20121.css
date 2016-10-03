@@ -96,6 +96,15 @@ contentsArea */
 	height: 770px;
     overflow-x: hidden;
     overflow-y: auto;
+    scrollbar-base-color:#000;
+    scrollbar-face-color:#4a4a4a;
+    scrollbar-track-color:#303030;
+    scrollbar-arrow-color:#c2c2c2;
+    scrollbar-highlight-color:#767676;
+    scrollbar-shadow-color:#767676;
+    scrollbar-3dlight-color:#767676;
+    scrollbar-darkshadow-color:#1c1c1c;
+
 }
 
 .visitArea{
@@ -191,15 +200,22 @@ VisitChip */
     height: 190px;
 }
 
-.visit_time, .visit_gkameranm, .cst_regnum, .cst_vclname, .cst_vclcolor, .cst_cmmpname, .cst_name, .cst_vclinfo{
+.visit_time, .visit_gkameranm, .cst_regnum, .cst_vclname, .cst_vclcolor, .cst_cmmpname, .cst_sama, .cst_meigime, .cst_vclinfo{
 	text-align:left;
 	color:#dee1e3;
 	font-size:25px;
-    width: 470px;
+    /*width: 470px;*/
     height: 35px;
     line-height: 35px;
     padding-left: 10px;
     text-shadow: 0px 0px 2px rgba(0,0,0,0.5);
+}
+
+.visit_gkameranm, .cst_cmmpname, .cst_meigime, .cst_vclname, .cst_vclcolor, .rcv_right, .rcv_right2, .yyk_mokuteki, .yyk_katudo, .yyk_daisha, .yyk_iti{
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .visit_time {
@@ -209,17 +225,38 @@ VisitChip */
 }
 .visit_gkameranm{
     position: absolute;
-    left: -105px;
+    left: -107px;
+    width: 107px;
+}
+
+.cst_cmmpname {
+    width: 330px;
 }
 
 .cst_name {
+    width: 350px;
+    height: 45px;
+}
+
+.cst_meigime {
     font-size: 30px;
     height: 45px;
+    max-width: 282px;
+    min-width: 180px;
+    float:left;
+}
+
+.cst_sama {
+    font-size: 30px;
+    height: 45px;
+    width:45px;
+    float:left;
 }
 
 .cst_regnum{
     height: 45px;
     line-height: 45px;
+    width: 350px;
 }
 
 .cst_regnum_left{
@@ -279,6 +316,11 @@ VisitChip */
     float: left;
 }
 
+.rcv_right2 {
+    width: 276px;
+    float: left;
+}
+
 .rcv_kounyu .rcv_right {
     padding-left: 30px;
 }
@@ -306,14 +348,15 @@ VisitChip */
     font-size: 20px;
 }
 .yyk_mokuteki{
-    width: 100px;
+    width: 104px;
     height: 35px;
     float: left;
 }
 .yyk_katudo{
-    width: 150px;
+    width: 120px;
     height: 35px;
     float: left;
+    padding-left: 10px;
 }
 .yyk_daisha{
     width: 200px;
@@ -322,7 +365,7 @@ VisitChip */
     margin-left: 25px;
 }
 .yyk_iti{
-    width: 150px;
+    width: 155px;
     height: 35px;
     float: left;
     margin-left : 70px;
@@ -791,6 +834,10 @@ popup */
   height: 38px;
   margin: 0 auto;
   width:170px;
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .btn-area {

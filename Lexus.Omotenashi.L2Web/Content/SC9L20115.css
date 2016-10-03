@@ -213,15 +213,22 @@ VisitChip */
     height: 190px;
 }
 
-.visit_time, .visit_gkameranm, .cst_regnum, .cst_vclname, .cst_vclcolor, .cst_cmmpname, .cst_name, .cst_vclinfo{
+.visit_time, .visit_gkameranm, .cst_regnum, .cst_vclname, .cst_vclcolor, .cst_cmmpname, .cst_sama, .cst_meigime, .cst_vclinfo{
 	text-align:left;
 	color:#ffffff;
 	font-size:20px;
-    width: 300px;
+    /*width: 300px;*/
     height: 35px;
     line-height: 35px;
     padding-left: 10px;
     text-shadow: 0px 0px 2px rgba(0,0,0,0.5);
+}
+
+.visit_gkameranm, .cst_cmmpname, .cst_meigime, .cst_vclname, .cst_vclcolor, .rcv_right, .rcv_right2, .yyk_mokuteki, .yyk_katudo, .yyk_daisha, .yyk_iti{
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .visit_time {
@@ -232,22 +239,43 @@ VisitChip */
 .visit_gkameranm{
     position: absolute;
     left: -90px;
+    width: 90px;
+}
+
+.cst_cmmpname {
+    width: 250px;
 }
 
 .cst_name {
+    width: 350px;
+    height: 45px;
+}
+
+.cst_meigime {
     font-size: 30px;
     height: 45px;
+    max-width: 200px;
+    min-width: 150px;
+    float:left;
+}
+
+.cst_sama {
+    font-size: 30px;
+    height: 45px;
+    width:45px;
+    float:left;
 }
 
 .cst_regnum{
     height: 45px;
     line-height: 45px;
+    width: 350px;
 }
 
 .cst_regnum_left{
     line-height: 20px;
     float: left;
-    width: 150px;
+    width: 160px;
     margin-top: 5px;
 }
 
@@ -296,7 +324,12 @@ VisitChip */
 }
 
 .rcv_right {
-    width: 160px;
+    width: 155px;
+    float: left;
+}
+
+.rcv_right2 {
+    width: 275px;
     float: left;
 }
 
@@ -327,23 +360,24 @@ VisitChip */
     font-size: 15px;
 }
 .yyk_mokuteki{
-    width: 100px;
+    width: 104px;
     height: 35px;
     float: left;
 }
 .yyk_katudo{
-    width: 150px;
+    width: 155px;
     height: 35px;
     float: left;
+    padding-left: 10px;
 }
 .yyk_daisha{
-    width: 150px;
+    width: 235px;
     height: 35px;
     float: left;
     margin-left: 25px;
 }
 .yyk_iti{
-    width: 150px;
+    width: 190px;
     height: 35px;
     float: left;
     margin-left : 70px;
