@@ -145,7 +145,7 @@ function init(){
     if (month.length == 1) {
         month = "0" + month;
     }
-    var day = date.getDate();
+    var day = date.getDate().toString();
     if (day.length == 1) {
         day = "0" + day;
     }
