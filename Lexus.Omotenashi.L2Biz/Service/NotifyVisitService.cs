@@ -191,11 +191,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var customerEntity = info.CustomerInfo;
             var reservationEntity = info.PlanInfo;
             var ecareEntity = info.EcareInfos;
+            try
+            {
+
+                if (DbContext.Connection.State != System.Data.ConnectionState.Open)
+                {
+                    DbContext.Connection.Open();
+                }
             using (var transaction = DbContext.Connection.BeginTransaction())
             {
 
                 //来店通知ID採番
-                var seq = this.DbContext.IC9L20101Repository.GetRttCd();
+                var seq = this.DbContext.IC9L20101Repository.GetRttCd(transaction);
                 //来店通知
                 try
                 {
@@ -390,6 +397,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     }
                 }
                 transaction.Commit();
+                }
+            }
+            catch (Exception) {
+                return "9999";
+            }
+            finally{
+                if (DbContext.Connection.State != System.Data.ConnectionState.Closed)
+                {
+                    DbContext.Connection.Close();
+                }
             }
             Log.Info(" 来店通知IF 来店情報の登録処理 終了");
             return ResultCodeSuccess;

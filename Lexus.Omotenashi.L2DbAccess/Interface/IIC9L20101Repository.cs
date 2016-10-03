@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
 using System.Data;
+using System.Data.Common;
 
 namespace Lexus.Omotenashi.L2DbAccess.Interface
 {
@@ -46,6 +47,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 来店通知IDを取得
         /// </summary>
         /// <returns>来店通知ID</returns>
-        decimal GetRttCd();
+        decimal GetRttCd(DbTransaction trans = null);
     }
 }

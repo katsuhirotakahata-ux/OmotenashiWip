@@ -420,9 +420,13 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店通知IDを取得
         /// </summary>
         /// <returns>来店通知ID</returns>
-        public decimal GetRttCd()
+        public decimal GetRttCd(DbTransaction trans = null)
         {
             DbCommand command = this.Connection.CreateCommand();
+            if (trans != null)
+            {
+                command.Transaction = trans;
+            }
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
