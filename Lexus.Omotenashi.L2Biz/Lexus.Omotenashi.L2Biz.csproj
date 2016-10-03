@@ -64,6 +64,10 @@
       <Project>{9e8c32d3-0e9c-4389-a15b-de7909175ffd}</Project>
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj">
+      <Project>{3d0e5475-e01c-4f9d-82ee-2ae26665c19d}</Project>
+      <Name>Lexus.Omotenashi.L0Biz</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Lexus.Omotenashi.L2DbAccess\Lexus.Omotenashi.L2DbAccess.csproj">
       <Project>{fb83ca23-7676-45a0-bc17-909c1c08c91b}</Project>
       <Name>Lexus.Omotenashi.L2DbAccess</Name>

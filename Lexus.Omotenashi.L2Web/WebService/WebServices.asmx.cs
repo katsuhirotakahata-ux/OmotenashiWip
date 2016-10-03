@@ -1,5 +1,7 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 using Lexus.Omotenashi.L2DbAccess.DTO;
@@ -152,9 +154,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
             get { return "yyyy/MM/dd HH:mm:ss"; }
         }
         /// <summary>
-        /// サービスコンテキスト
+        /// L0サービスコンテキスト
         /// </summary>
-        private L2ServiceContext serviceContext;
+        private L0ServiceContext l0ServiceContext;
+        /// <summary>
+        /// L2サービスコンテキスト
+        /// </summary>
+        private L2ServiceContext l2ServiceContext;
         /// <summary>
         /// 来店通知Entity
         /// </summary>
@@ -211,10 +217,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
             try
             {
                 // サービスコンテキスト
-                serviceContext = new L2ServiceContext("IC9L20101");
+                l2ServiceContext = new L2ServiceContext("IC9L20101");
 
                 // 受信データをエビデンスフォルダに出力
-                serviceContext.IC9L20101Service.OutputEvidenceFile(evidenceFolderPath, startDt, true, paraXml);
+                l2ServiceContext.IC9L20101Service.OutputEvidenceFile(evidenceFolderPath, startDt, true, paraXml);
 
                 // パラメータXMLをロードする
                 XmlDocument xml = new XmlDocument();
@@ -222,7 +228,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                 // 入力チェック
                 Log.Info("入力チェック 開始");
-                resultCode = serviceContext.IC9L20101Service.CheckInputData(xml).ToString();
+                resultCode = l2ServiceContext.IC9L20101Service.CheckInputData(xml).ToString();
                 if (resultCode != NO_ERROR_CODE)
                 {
                     // 処理を終了
@@ -262,7 +268,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     var DdKenchi = xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText;
                     var VclPicNm = carPicturePath + xml.GetElementsByTagName(Item.VclPicNm.ToString())[0].InnerText;
 
-                    bool checkInfo = serviceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
+                    bool checkInfo = l2ServiceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
                         CdKaisya,
                         CdTenpo,
                         NoRikush,
@@ -274,7 +280,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     if (checkInfo)
                     {
                         // 来店通知テーブルに登録する
-                        int insert = serviceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+                        int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
                             CdKaisya,
                             CdTenpo,
                             "0",
@@ -286,7 +292,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             NoGyotai,
                             NoSeiri,
                             CdKamera,
-                            serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                            l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
                             VclPicNm,
                             "1",
                             "9",
@@ -314,7 +320,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         // 来店中の車両のチェック
                         Log.Info("来店中の車両のチェック 開始");
 
-                        checkInfo = serviceContext.IC9L20101Service.CheckVisitVehicleInfo(
+                        checkInfo = l2ServiceContext.IC9L20101Service.CheckVisitVehicleInfo(
                             CdKaisya,
                             CdTenpo,
                             NoSeiri);//TODO 通知IDどうするか
@@ -322,7 +328,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         if (checkInfo)
                         {
                             // 来店通知テーブルに登録する
-                            int insert = serviceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+                            int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
                                 CdKaisya,
                                 CdTenpo,
                                 "0",
@@ -334,7 +340,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 NoGyotai,
                                 NoSeiri,
                                 CdKamera,
-                                serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                                l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
                                 VclPicNm,
                                 "2",
                                 "9",
@@ -373,7 +379,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 CdNogyotai = NoGyotai,
                                 NoNoseiri = NoSeiri,
                                 CdGkamera = CdKamera,
-                                KbSyasyu = serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                                KbSyasyu = l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
                                 KbRtt = "0",
                                 CdUkest = "0",
                                 CdUkesya = string.Empty,
@@ -386,32 +392,58 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             // 来店予定情報を取得
                             Log.Info("来店予定情報取得 開始");
 
-                            //TODO 本当は戻り値はList<ReservationDTO>
-                            List<TVWL201TDTO> resInfoList = serviceContext.IC9L20101Service.GetReservationInfo(
-                                CdKaisya,
-                                CdTenpo,
-                                DateTime.Now.Date,
-                                NoRikush,
-                                NoSyasyu,
-                                NoGyotai,
-                                NoSeiri);
+                            ////TODO 本当は戻り値はList<ReservationDTO>
+                            //List<TVWL201TDTO> resInfoList = l2ServiceContext.IC9L20101Service.GetReservationInfo(
+                            //    CdKaisya,
+                            //    CdTenpo,
+                            //    DateTime.Now.Date,
+                            //    NoRikush,
+                            //    NoSyasyu,
+                            //    NoGyotai,
+                            //    NoSeiri);
+                            List<ReservationModel> resInfoList = l0ServiceContext.GetReservationList.GetReservationList(
+                                    CdKaisya,
+                                    CdTenpo,
+                                    DateTime.Now.Date.ToString(), // TODO フォーマット不明
+                                    NoRikush,
+                                    NoSyasyu,
+                                    NoGyotai,
+                                    NoSeiri);
 
                             // 該当有、
                             //結果から来店通知_顧客、来店通知_車両、来店通知_予定を取得
-                            foreach (TVWL201TDTO resInfo in resInfoList)
+                            if(resInfoList.Count >= 1)
                             {
+                                ReservationModel resInfo = resInfoList[0];
                                 // 来店通知_顧客を作成
-                                customerEntity = serviceContext.IC9L20101Service.CreateCostomerInfo(
-                                    resInfo.CdRtt, resInfo.CdKaisya, resInfo.CdTenpo, "顧客ID", "担当スタッフコード",
-                                    "担当スタッフ名称", "顔写真", "お客様名カナ", "お客様名漢字", "担当SC_拠点",
-                                    "担当SC名", null, decimal.Zero, decimal.Zero, decimal.Zero, decimal.Zero,
-                                    resInfo.DtSakusei, resInfo.DtKosin, resInfo.CdSksisya, resInfo.CdKsnsya,
-                                    FUNCTION_ID, FUNCTION_ID);
+                                customerEntity = l2ServiceContext.IC9L20101Service.CreateCostomerInfo(
+                                    notifyEntity.CdRtt,
+                                    resInfo.CdKaisya,
+                                    resInfo.CdTenpo,
+                                    "顧客ID",
+                                    "担当スタッフコード",
+                                    "担当スタッフ名称",
+                                    "顔写真",
+                                    "お客様名カナ",
+                                    "お客様名漢字",
+                                    "担当SC_拠点",
+                                    "担当SC名",
+                                    null,
+                                    decimal.Zero,
+                                    decimal.Zero,
+                                    decimal.Zero,
+                                    decimal.Zero,
+                                    DateTime.Now.Date,
+                                    DateTime.Now.Date,
+                                    FUNCTION_ID,
+                                    FUNCTION_ID,
+                                    FUNCTION_ID,
+                                    FUNCTION_ID);
                                 // 来店通知_車両を作成
                                 carEntity = new TVWL202TDTO();
                                 // 来店通知_予定を作成
                                 reservationEntity = new TVWL204TDTO();
-                                // eケアウォーニング情報を取得
+                                // eケアウォーニング情報を取得 TODO 
                                 ecareEntity = new List<TVWL205TDTO>();
                             }
                             // 該当無
@@ -419,7 +451,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             {
                                 //一括取得
                                 Log.Info("車両情報顧客情報取得 開始");
-                                DataTable dt = serviceContext.IC9L20101Service.GetCarAndCostomerInfo(
+                                DataTable dt = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfo(
                                          CdKaisya,
                                          CdTenpo,
                                          NoRikush,
@@ -449,7 +481,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 else
                                 {
                                     // 車両情報から未登録顧客テーブルを検索
-                                    customerEntity = serviceContext.IC9L20101Service.GetUnRegisteredCostomerInfo(
+                                    customerEntity = l2ServiceContext.IC9L20101Service.GetUnRegisteredCostomerInfo(
                                         dt.Rows[0]["CD_OKYAKU"].ToString());
                                     // 該当有
                                     if (customerEntity != null)
@@ -469,7 +501,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                             // 「来店通知」APIを用いて情報登録と各種通知
                             Log.Info("情報登録及び各種通知 開始");
-                            resultCode = serviceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+                            resultCode = l2ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
                             {
                                 Notification = notifyEntity,
                                 PlanInfo = reservationEntity,
@@ -528,7 +560,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     outXml.Serialize(writer, res);
 
                     // 結果XMLをエビデンスフォルダに出力
-                    serviceContext.IC9L20101Service.OutputEvidenceFile(
+                    l2ServiceContext.IC9L20101Service.OutputEvidenceFile(
                         evidenceFolderPath, startDt, false, writer.ToString());
 
                     Log.Info(writer.ToString());
