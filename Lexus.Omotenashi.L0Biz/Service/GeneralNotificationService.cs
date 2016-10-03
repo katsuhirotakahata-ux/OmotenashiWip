@@ -15,7 +15,7 @@ using System.Xml;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    class GeneralNotificationService : BaseService<L0ServiceContext, L0DbAccessContext>, IGeneralNotificationService
+    public class GeneralNotificationService : BaseService<L0ServiceContext, L0DbAccessContext>, IGeneralNotificationService
     {
         public GeneralNotificationService(L0ServiceContext serviceContext)
             : base(serviceContext)
