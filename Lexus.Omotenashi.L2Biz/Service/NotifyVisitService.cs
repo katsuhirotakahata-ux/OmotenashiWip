@@ -236,7 +236,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
 
                 //来店通知_車両
-                if (carEntity != null)
+                if (carEntity.IdVhc != null)
                 {
                     try
                     {
@@ -268,7 +268,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
 
                 //来店通知_顧客
-                if (customerEntity != null)
+                if (string.IsNullOrEmpty(customerEntity.IdCstmr))
                 {
                     try
                     {
@@ -310,7 +310,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
 
                 //来店通知_予定
-                if (reservationEntity != null)
+                if (string.IsNullOrEmpty(reservationEntity.CdYotei))
                 {
                     try
                     {
