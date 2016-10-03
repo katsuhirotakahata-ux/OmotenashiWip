@@ -112,6 +112,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT T.* FROM (");
                 sql.AppendLine("SELECT T201.CD_RTT");
                 sql.AppendLine("     , T203.MJ_SHASIN");
                 sql.AppendLine("     , TO_CHAR(T201.DT_KENTI,'hh24:mi') AS DT_KENTI");
@@ -138,6 +139,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , CASE WHEN T205.CD_RTT IS NULL THEN '0' else '1' END AS FLG_ECA");
                 sql.AppendLine("     , CASE WHEN T2061.CD_RYUUI IS NULL THEN '0' else '1' END AS FLG_VIP");
                 sql.AppendLine("     , CASE WHEN T2062.CD_RTT IS NULL THEN '0' else '1' END AS FLG_IMP");
+                sql.AppendLine("     , ROW_NUMBER() OVER (ORDER BY T201.DT_KENTI DESC) RNUM");
                 sql.AppendLine("  FROM TVWL201T T201");
                 sql.AppendLine("  LEFT JOIN TVWL201M M201");
                 sql.AppendLine("   ON T201.CD_KAISYA = M201.CD_KAISYA");
@@ -165,7 +167,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 {
                     sql.AppendLine("   AND T201.CD_GKAMERA NOT IN (" + cdZyogai + ")");
                 }
-                sql.AppendLine(" ORDER BY T201.DT_KENTI");
+                sql.AppendLine(" ORDER BY T201.DT_KENTI) T");
+                sql.AppendLine(" WHERE T.RNUM < 6");
 
                 command.CommandText = sql.ToString();
 
