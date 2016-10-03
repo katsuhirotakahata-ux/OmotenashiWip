@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //3-1.	管理モニター（受付PC）へ来店通知する
             //管理モニター（受付PC）端末情報
-            var ukePc = deviceInfos.Select("CD_KINOU = " + FunctionCodeUkePc + "AND CD_ZYOGAI NOT LIKE '%|" + notifyEntity.CdGkamera + "|%'");
+            var ukePc = deviceInfos.Select("CD_KINOU = '" + FunctionCodeUkePc + "' AND CD_ZYOGAI NOT LIKE '%|" + notifyEntity.CdGkamera + "|%'");
             foreach (var item in ukePc)
             {
                 Push_Ipad(item["CD_TANMATU"].ToString());
@@ -128,7 +128,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //3-2.	受付iPadへ来店通知する
             //受付iPad端末情報
-            var ukeiPad = deviceInfos.Select("CD_KINOU = " + FunctionCodeUkeiPad + "AND CD_ZYOGAI NOT LIKE '%|" + notifyEntity.CdGkamera + "|%'");
+            var ukeiPad = deviceInfos.Select("CD_KINOU = '" + FunctionCodeUkeiPad + "' AND CD_ZYOGAI NOT LIKE '%|" + notifyEntity.CdGkamera + "|%'");
             foreach (var item in ukeiPad)
             {
                 Push_Ipad(item["CD_TANMATU"].ToString());
@@ -144,7 +144,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //3-5.	iPhone（AppleWatch用)へ来店通知する		
             //Phone（SC用)端末情報
-            var appleWatch = deviceInfos.Select("CD_KINOU = " + FunctionCodeUkeAppleWatch + "AND CD_ZYOGAI NOT LIKE '%|" + notifyEntity.CdGkamera + "|%'");
+            var appleWatch = deviceInfos.Select("CD_KINOU = '" + FunctionCodeUkeAppleWatch + "' AND CD_ZYOGAI NOT LIKE '%|" + notifyEntity.CdGkamera + "|%'");
             foreach (var item in appleWatch)
             {
                 Push_Ipad(item["CD_TANMATU"].ToString());
