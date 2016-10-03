@@ -412,6 +412,13 @@ VisitChip */
     background: radial-gradient(10% 20%, circle, #fd6cff, #510054);
 }
 
+.iconInfo{
+    background: -webkit-gradient(radial, 10% 20%, 0, 10% 20%, 216, color-stop(1.00, #cf026c), color-stop(0.00, #ffb8dd));
+    background: -webkit-radial-gradient(10% 20%, circle, #ffb8dd, #cf026c);
+    background: -ms-radial-gradient(10% 20%, circle, #ffb8dd, #cf026c);
+    background: radial-gradient(10% 20%, circle, #ffb8dd, #cf026c);
+}
+
 .visitPurpose{
     position: absolute;
     left: 80px;
