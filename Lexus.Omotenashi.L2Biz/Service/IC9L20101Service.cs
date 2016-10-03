@@ -32,6 +32,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         private const int FIELDREQUIRED_ERROR = 1000;
         /// <summary>
+        /// 終了コード(項目型エラー)
+        /// </summary>
+        private const int RESULT_CODE_TYPE_ERROR = 2000;
+        /// <summary>
         /// 終了コード(項目サイズエラー)
         /// </summary>
         private const int ITEMSIZE_ERROR = 3000;
@@ -357,36 +361,36 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return true;
         }
 
-        /// <summary>
-        /// 来店予定情報を取得する
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="findDate">抽出したい年月日(YYYYMMDD)</param>
-        /// <param name="rikusimKj">陸支番号</param>
-        /// <param name="noSyasyuKb">登録NO車種番号</param>
-        /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>来店予定リスト</returns>
-        public List<TVWL201TDTO> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate,
-            string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
-        {
-            // 「来店予定取得」APIを実行
-            //TODO L0に来店予定取得APIが実装されたら呼び出す
-            //TODO 本当は戻り値はList<ReservationDTO>
-            // 現在はとりあえず引き数をデータモデルに入れてる
-            List<TVWL201TDTO> result = new List<TVWL201TDTO>();
-            result.Add(new TVWL201TDTO() {
-                CdKaisya = kaisyaCd,
-                CdTenpo = tenpoCd,
-                KjRikusim = rikusimKj,
-                KbSyasyu = noSyasyuKb,
-                CdNogyotai = noGyotaiCd,
-                NoNoseiri = noSeiriNo
-            });
+        ///// <summary>
+        ///// 来店予定情報を取得する
+        ///// </summary>
+        ///// <param name="kaisyaCd">会社コード</param>
+        ///// <param name="tenpoCd">店舗コード</param>
+        ///// <param name="findDate">抽出したい年月日(YYYYMMDD)</param>
+        ///// <param name="rikusimKj">陸支番号</param>
+        ///// <param name="noSyasyuKb">登録NO車種番号</param>
+        ///// <param name="noGyotaiCd">登録NO業態コード</param>
+        ///// <param name="noSeiriNo">登録NO整理番号</param>
+        ///// <returns>来店予定リスト</returns>
+        //public List<TVWL201TDTO> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate,
+        //    string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        //{
+        //    // 「来店予定取得」APIを実行
+        //    //TODO L0に来店予定取得APIが実装されたら呼び出す
+        //    //TODO 本当は戻り値はList<ReservationDTO>
+        //    // 現在はとりあえず引き数をデータモデルに入れてる
+        //    List<TVWL201TDTO> result = new List<TVWL201TDTO>();
+        //    result.Add(new TVWL201TDTO() {
+        //        CdKaisya = kaisyaCd,
+        //        CdTenpo = tenpoCd,
+        //        KjRikusim = rikusimKj,
+        //        KbSyasyu = noSyasyuKb,
+        //        CdNogyotai = noGyotaiCd,
+        //        NoNoseiri = noSeiriNo
+        //    });
 
-            return result;
-        }
+        //    return result;
+        //}
 
         /// <summary>
         /// 受信ナンバーからAi21の車両情報（※未登録の場合は未登録車両DB）と顧客情報を取得する
@@ -648,6 +652,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     
                     return FIELDREQUIRED_ERROR + (int)itemType;
                 }
+                // 項目型チェック
+                if (!CheckType(xml, itemType, valueType))
+                {
+                    return RESULT_CODE_TYPE_ERROR + (int)itemType;
+                }
                 // 項目サイズチェック
                 if (!CheckItemSize(xml, itemType, sizeType, size))
                 {
@@ -708,6 +717,31 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
+        /// 項目型チェック
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <param name="dataItem">チェック項目</param>
+        /// <param name="dataType">値チェックタイプ</param>
+        /// <returns>チェック結果(true:値に異常なし, false:値に異常あり)</returns>
+        private bool CheckType(XmlDocument xml, Item dataItem, ValueType dataType)
+        {
+            bool result;
+            switch (dataType)
+            {
+                case ValueType.DATE:
+                    // 日付のフォーマット
+                    DateTime date;
+                    result = DateTime.TryParseExact(
+                        xml.GetElementsByTagName(dataItem.ToString())[0].InnerText, FMT_DT,
+                        DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None, out date);
+                    return result;
+                default:
+                    // TODO 日付以外はここでは通過。実際には数値、文字の指定などを考慮
+                    return true;
+            }
+        }
+            
+            /// <summary>
         /// 項目サイズチェック
         /// </summary>
         /// <param name="xml">受信データ</param>
