@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var parameters = new Dictionary<string, string>();
             parameters["key"] = "value";
 
-            context.GeneralPurposeNotification.Notify(null, "085", "1000", parameters);
+            context.GeneralPurposeNotification.Notify(null, "108", "1000", parameters);
         }
 
         [TestMethod]
@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var parameters = new Dictionary<string, string>();
             parameters["key"] = "value";
 
-            context.GeneralPurposeNotification.Notify("", "085", "1000", parameters);
+            context.GeneralPurposeNotification.Notify("", "108", "1000", parameters);
         }
 
         [TestMethod]
@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var parameters = new Dictionary<string, string>();
             parameters["key"] = "value";
 
-            context.GeneralPurposeNotification.Notify("01", null, "1000", parameters);
+            context.GeneralPurposeNotification.Notify("02", null, "1000", parameters);
         }
 
         [TestMethod]
@@ -99,7 +99,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var parameters = new Dictionary<string, string>();
             parameters["key"] = "value";
 
-            context.GeneralPurposeNotification.Notify("01", "", "1000", parameters);
+            context.GeneralPurposeNotification.Notify("02", "", "1000", parameters);
         }
 
         [TestMethod]
@@ -110,7 +110,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var parameters = new Dictionary<string, string>();
             parameters["key"] = "value";
 
-            context.GeneralPurposeNotification.Notify("01", "085", null, parameters);
+            context.GeneralPurposeNotification.Notify("02", "108", null, parameters);
         }
 
         [TestMethod]
@@ -121,7 +121,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var parameters = new Dictionary<string, string>();
             parameters["key"] = "value";
 
-            context.GeneralPurposeNotification.Notify("01", "085", "", parameters);
+            context.GeneralPurposeNotification.Notify("02", "108", "", parameters);
         }
 
         [TestMethod]
@@ -129,7 +129,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         {
             var context = new L0ServiceContext("OC9L00301");
 
-            int re = context.GeneralPurposeNotification.Notify("01", "085", "1000", null);
+            int re = context.GeneralPurposeNotification.Notify("02", "108", "1000", null);
             Assert.IsTrue(re >= 0);
         }
 
@@ -139,7 +139,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var context = new L0ServiceContext("OC9L00301");
             var parameters = new Dictionary<string, string>();
 
-            int re = context.GeneralPurposeNotification.Notify("01", "085", "1000", parameters);
+            int re = context.GeneralPurposeNotification.Notify("02", "108", "1000", parameters);
             Assert.IsTrue(re >= 0);
         }
 
@@ -150,7 +150,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var parameters = new Dictionary<string, string>();
             parameters["key"] = "value";
 
-            int re = context.GeneralPurposeNotification.Notify("01", "085", "9999", parameters);
+            int re = context.GeneralPurposeNotification.Notify("02", "108", "9999", parameters);
             Assert.AreEqual(0, re);
 
             
@@ -163,7 +163,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var parameters = new Dictionary<string, string>();
             parameters["key"] = "value";
 
-            int re = context.GeneralPurposeNotification.Notify("01", "085", "3001", parameters);
+            int re = context.GeneralPurposeNotification.Notify("02", "108", "3001", parameters);
             Assert.AreEqual(1, re);
         }
 
@@ -174,7 +174,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var parameters = new Dictionary<string, string>();
             parameters["key"] = "value";
 
-            int re = context.GeneralPurposeNotification.Notify("01", "085", "2010", parameters);
+            int re = context.GeneralPurposeNotification.Notify("02", "108", "2010", parameters);
             Assert.AreEqual(2, re);
         }
 
@@ -265,8 +265,8 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var context = new L0ServiceContext("OC9L00301");
             var dest = new NotificationDestinationDTO()
             {
-                CdKaisya = "01",
-                CdTenpo = "085",
+                CdKaisya = "02",
+                CdTenpo = "108",
                 CdTuti = "XXXX",
                 CdProgram = "XXXXXXXX"
             };
@@ -280,10 +280,10 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             doc.LoadXml(xml);
 
             var orgId = GetElement(doc.GetElementsByTagName("Origin")[0], "UserID");
-            Assert.AreEqual("OC9L00301@01085", orgId.InnerText);
+            Assert.AreEqual("OC9L00301@02108", orgId.InnerText);
 
             var destId = GetElement(doc.GetElementsByTagName("Destination")[0], "UserID");
-            Assert.AreEqual("XXXXXXXX@01085", destId.InnerText);
+            Assert.AreEqual("XXXXXXXX@02108", destId.InnerText);
         }
 
         private XmlNode GetElement(XmlNode node, string tagName)
