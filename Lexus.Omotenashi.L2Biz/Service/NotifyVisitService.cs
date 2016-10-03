@@ -212,6 +212,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                         notifyEntity.NoNoseiri,
                                                         notifyEntity.CdGkamera,
                                                         notifyEntity.KbSyasyu,
+                                                        notifyEntity.MjVclpicnm,
                                                         notifyEntity.KbRtt,
                                                         notifyEntity.CdUkest,
                                                         notifyEntity.CdUkesya,
