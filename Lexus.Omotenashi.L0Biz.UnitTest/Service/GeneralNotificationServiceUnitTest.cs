@@ -1,21 +1,21 @@
-﻿using System;
-using System.Text;
-using System.Collections.Generic;
+﻿using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Xml;
 
 namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 {
     /// <summary>
-    /// GeneralNotificationServiceUnitTest の概要の説明
+    /// GeneralNotificationService の単体テスト
     /// </summary>
     [TestClass]
     public class GeneralNotificationServiceUnitTest
     {
         public GeneralNotificationServiceUnitTest()
         {
-            //
-            // TODO: コンストラクター ロジックをここに追加します
-            //
         }
 
         private TestContext testContextInstance;
@@ -59,11 +59,244 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         #endregion
 
         [TestMethod]
-        public void TestMethod1()
+        [ExpectedException(typeof(ArgumentException))]
+        public void NotifyKaisyaCdIsNull()
         {
-            //
-            // TODO: テスト ロジックをここに追加します
-            //
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            context.GeneralPurposeNotification.Notify(null, "085", "1000", parameters);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void NotifyKaisyaCdIsEmpty()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            context.GeneralPurposeNotification.Notify("", "085", "1000", parameters);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void NotifyTenpoCdIsNull()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            context.GeneralPurposeNotification.Notify("01", null, "1000", parameters);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void NotifyTenpoCdIsEmpty()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            context.GeneralPurposeNotification.Notify("01", "", "1000", parameters);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void NotifyTutiCdIsNull()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            context.GeneralPurposeNotification.Notify("01", "085", null, parameters);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void NotifyTutiCdIsEmpty()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            context.GeneralPurposeNotification.Notify("01", "085", "", parameters);
+        }
+
+        [TestMethod]
+        public void NotifyParametersIsNull()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+
+            int re = context.GeneralPurposeNotification.Notify("01", "085", "1000", null);
+            Assert.IsTrue(re >= 0);
+        }
+
+        [TestMethod]
+        public void NotifyParametersIsEmpty()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+
+            int re = context.GeneralPurposeNotification.Notify("01", "085", "1000", parameters);
+            Assert.IsTrue(re >= 0);
+        }
+
+        [TestMethod]
+        public void NotifyCount0()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            int re = context.GeneralPurposeNotification.Notify("01", "085", "9999", parameters);
+            Assert.AreEqual(0, re);
+
+            
+        }
+
+        [TestMethod]
+        public void NotifyCount1()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            int re = context.GeneralPurposeNotification.Notify("01", "085", "3001", parameters);
+            Assert.AreEqual(1, re);
+        }
+
+        [TestMethod]
+        public void NotifyCount2()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            int re = context.GeneralPurposeNotification.Notify("01", "085", "2010", parameters);
+            Assert.AreEqual(2, re);
+        }
+
+        [TestMethod]
+        public void CreateAPNsPayload()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            var obj = new PrivateObject(context.GeneralPurposeNotification);
+            var payload = obj.Invoke("CreateAPNsPayload", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"key\":\"value\"}]}", payload);
+
+            parameters.Clear();
+            payload = obj.Invoke("CreateAPNsPayload", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{}]}", payload);
+
+            parameters.Clear();
+            parameters["NAME"] = "トヨタタロウ";
+            payload = obj.Invoke("CreateAPNsPayload", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"NAME\":\"トヨタタロウ\"}]}", payload);
+
+            parameters.Clear();
+            parameters["NUMBER"] = "7789";
+            payload = obj.Invoke("CreateAPNsPayload", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"NUMBER\":\"7789\"}]}", payload);
+
+            parameters.Clear();
+            parameters["ORDER"] = "商談";
+            payload = obj.Invoke("CreateAPNsPayload", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"ORDER\":\"商談\"}]}", payload);
+
+            parameters.Clear();
+            parameters["TIME"] = "10:15";
+            payload = obj.Invoke("CreateAPNsPayload", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TIME\":\"10:15\"}]}", payload);
+
+            parameters.Clear();
+            parameters["TYPE"] = "LX";
+            payload = obj.Invoke("CreateAPNsPayload", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TYPE\":\"LX\"}]}", payload);
+
+            parameters.Clear();
+            parameters["COLOR"] = "黒";
+            payload = obj.Invoke("CreateAPNsPayload", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"COLOR\":\"黒\"}]}", payload);
+
+            parameters.Clear();
+            parameters["CREFUL"] = "test";
+            payload = obj.Invoke("CreateAPNsPayload", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"CREFUL\":\"test\"}]}", payload);
+
+            parameters.Clear();
+            parameters["NAME"] = "トヨタタロウ";
+            parameters["NUMBER"] = "7789";
+            parameters["ORDER"] = "商談";
+            parameters["TIME"] = "10:15";
+            parameters["TYPE"] = "LX";
+            parameters["COLOR"] = "黒";
+            parameters["CREFUL"] = "test";
+            payload = obj.Invoke("CreateAPNsPayload", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"NAME\":\"トヨタタロウ\", \"NUMBER\":\"7789\", \"ORDER\":\"商談\", \"TIME\":\"10:15\", \"TYPE\":\"LX\", \"COLOR\":\"黒\", \"CREFUL\":\"test\"}]}", payload);
+        }
+
+        [TestMethod]
+        public void CreateDetail()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            var obj = new PrivateObject(context.GeneralPurposeNotification);
+            var detail = obj.Invoke("CreateDetail", parameters);
+            string s
+                = "    <Parameters>\r\n"
+                + "      <item>\r\n"
+                + "        <key>key</key>\r\n"
+                + "        <value>value</value>\r\n"
+                + "      </item>\r\n"
+                + "    </Parameters>\r\n";
+            Assert.AreEqual(s, detail);
+        }
+
+        [TestMethod]
+        public void CreateNotificationXml()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var dest = new NotificationDestinationDTO()
+            {
+                CdKaisya = "01",
+                CdTenpo = "085",
+                CdTuti = "XXXX",
+                CdProgram = "XXXXXXXX"
+            };
+            var parameters = new Dictionary<string, string>();
+            parameters["key"] = "value";
+
+            var obj = new PrivateObject(context.GeneralPurposeNotification);
+            var xml = obj.Invoke("CreateNotificationXml", dest, parameters) as string;
+
+            var doc = new XmlDocument();
+            doc.LoadXml(xml);
+
+            var orgId = GetElement(doc.GetElementsByTagName("Origin")[0], "UserID");
+            Assert.AreEqual("OC9L00301@01085", orgId.InnerText);
+
+            var destId = GetElement(doc.GetElementsByTagName("Destination")[0], "UserID");
+            Assert.AreEqual("XXXXXXXX@01085", destId.InnerText);
+        }
+
+        private XmlNode GetElement(XmlNode node, string tagName)
+        {
+            for (int i = 0; i < node.ChildNodes.Count; i++)
+            {
+                var elem = node.ChildNodes[i];
+                if (elem.Name == tagName)
+                {
+                    return elem;
+                }
+            }
+            return null;
         }
     }
 }
