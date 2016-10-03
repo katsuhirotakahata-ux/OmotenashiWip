@@ -14,6 +14,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
     {
         #region 変数定義
         private ILoginService _loginService;
+        private IGeneralNotificationService _generalPurposeNotificationService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -40,6 +41,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ILoginService Login
         {
             get { return _loginService ?? (_loginService = new LoginService((L0ServiceContext)this)); }
+        }
+
+        /// <summary>
+        /// 汎用通知サービスを取得する
+        /// </summary>
+        public IGeneralNotificationService GeneralPurposeNotification
+        {
+            get { return _generalPurposeNotificationService ?? (_generalPurposeNotificationService = new GeneralNotificationService(this)); }
         }
 
         #endregion
