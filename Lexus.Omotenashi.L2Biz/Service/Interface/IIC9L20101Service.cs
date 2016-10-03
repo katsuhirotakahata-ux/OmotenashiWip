@@ -88,6 +88,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="noSeiriNo">登録ＮＯ整理番号</param>
         /// <param name="gKameraCd">ゲートカメラコード</param>
         /// <param name="syasyuKb">車種区分</param>
+        /// <param name="vclpicnmMj">車両画像ファイル名</param>
         /// <param name="rttKb">通知区分</param>
         /// <param name="ukestCd">受付ステータス</param>
         /// <param name="ukesyaCd">受付ユーザーID</param>
@@ -96,7 +97,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="sksikinoCd">データ作成アプリID</param>
         /// <param name="ksnkinoCd">データ更新アプリID</param>
         /// <returns>処理結果</returns>
-        int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string tohoFg, DateTime kentiDt, DateTime uketsikeDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string gKameraCd, string syasyuKb, string rttKb, string ukestCd, string ukesyaCd, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
+        int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string tohoFg, DateTime kentiDt, DateTime uketsikeDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string gKameraCd, string syasyuKb, string vclpicnmMj, string rttKb, string ukestCd, string ukesyaCd, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
 
         /// <summary>
         /// 来店通知_顧客の作成

@@ -135,7 +135,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
             /// <summary>
             /// 入出区分
             /// </summary>
-            KbInOut
+            KbInOut,
+            /// <summary>
+            /// 車両画像ファイル名
+            /// </summary>
+            VclPicNm
         }
         #endregion
 
@@ -200,6 +204,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
             string evidenceFolderPath =
                 ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + FUNCTION_ID;
 
+            // 車両画像ファイル保存先ルートパス
+            string carPicturePath =
+                ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.CarPicture.Path"];
+
             try
             {
                 // サービスコンテキスト
@@ -252,6 +260,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     var NoSeiri = xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText;
                     var CdKamera = xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText;
                     var DdKenchi = xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText;
+                    var VclPicNm = carPicturePath + xml.GetElementsByTagName(Item.VclPicNm.ToString())[0].InnerText;
 
                     bool checkInfo = serviceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
                         CdKaisya,
@@ -277,7 +286,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             NoGyotai,
                             NoSeiri,
                             CdKamera,
-                            serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()), "1",
+                            serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                            VclPicNm,
+                            "1",
                             "9",
                             string.Empty,
                             FUNCTION_ID,
@@ -324,6 +335,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 NoSeiri,
                                 CdKamera,
                                 serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                                VclPicNm,
                                 "2",
                                 "9",
                                 string.Empty,
