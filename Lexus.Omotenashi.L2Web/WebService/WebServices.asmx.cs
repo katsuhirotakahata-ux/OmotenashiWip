@@ -32,6 +32,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// </summary>
         private const string NO_ERROR_CODE = "0";
         /// <summary>
+        /// 終了コード(XML タグ不正)
+        /// </summary>
+        private const string RESULT_CODE_XML_ERROR = "-1";
+        /// <summary>
         /// 終了コード(モジュール固有エラー)
         /// </summary>
         private const string MODULE_ERROR = "5";
@@ -489,6 +493,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                     }
                 }
+            }
+            catch (XmlException xmlException)
+            {
+                resultCode = RESULT_CODE_XML_ERROR;
+                message = xmlException.Message;
+                Log.Error(xmlException.Message);
             }
             catch (Exception e)
             {
