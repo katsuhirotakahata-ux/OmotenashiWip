@@ -44,8 +44,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
             return item.CdNogyotai + " " + item.NoNoseiri;
         }
 
-
-
         #endregion
     }
 }

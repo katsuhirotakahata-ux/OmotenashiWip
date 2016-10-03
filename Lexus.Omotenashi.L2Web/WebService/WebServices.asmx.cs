@@ -1,5 +1,8 @@
 ﻿using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L2Biz;
 using Lexus.Omotenashi.L2Biz.Service;
+using Lexus.Omotenashi.L2Biz.Models;
+using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
 using System.Collections.Generic;
@@ -9,6 +12,7 @@ using System.Text;
 using System.Web.Mvc;
 using System.Web.Services;
 using System.Xml;
+using System.Xml.Linq;
 using System.Xml.Serialization;
 using System.IO;
 
@@ -412,6 +416,88 @@ namespace Lexus.Omotenashi.L2Web.WebService
             }
             return res;
         }
+
+        /// <summary>
+        /// カメラ設置場所一覧取得IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果Xml</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L20132ResponseXmlData IC9L20132(string paraXml)
+        {
+            Log.Info("カメラ設置場所一覧取得IF 開始");
+
+            // RequestXML
+            IC9L20132RequestXmlData xmlData = null;
+
+            // RequestXML
+            IC9L20132ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            string resultCode = WebServiceUtil.Succeed;
+
+            // Message
+            string message = string.Empty;
+
+            // ゲートカメラ情報
+            List<IC9L20132GateCameraData> gcList = null;
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog("IC9L20132", rcvTime, true, paraXml);
+
+                // サービスコンテキスト
+                serviceContext = new L2ServiceContext("IC9L20132");
+
+                // XML項目の取得とともに値の検査を行う
+                XDocument reqXml = XDocument.Parse(paraXml);
+                xmlData = new IC9L20132RequestXmlData(reqXml);
+
+                // ゲートカメラ情報の取得
+                gcList = serviceContext.IC9L20132Service.GetGateCameraInfo(xmlData.KaisyaCode, xmlData.TenpoCode);
+            }
+            catch (L2WebServiceException wex)
+            {
+                resultCode = wex.Message;
+                Log.Error(string.Format("XML入力エラー：{0}", resultCode));
+            }
+            catch (XmlException xmlEx)
+            {
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+                Log.Error(message);
+            }
+            catch (Exception ex)
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = ex.Message;
+                Log.Error(message);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = serviceContext.IC9L20132Service.CreateResponseXml(resultCode, message, gcList, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20132ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog("IC9L20132", rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                    Log.Info("カメラ設置場所一覧取得IF 終了");
+                }
+            }
+            return resData;
+        }
+
         #endregion
 
         #region 非公開関数
