@@ -46,8 +46,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
             SC9L20115Model model = new SC9L20115Model();
             // 端末情報を取得
             model = GetTanmatuInfo(kaisyaCd, tenpoCd, kinouCd, syainCd);
-            // ゲートカメラ情報を取得
-            model.gkameraInfoList = GetGkameraInfoList(kaisyaCd, tenpoCd);
             // 来店通知リストを取得
             model.raitenInfoList = GetRaitenInfoList(kaisyaCd, tenpoCd, model.cdZyogai);
             // 来店目的リストを取得
@@ -71,38 +69,17 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 端末情報を取得
             DataTable dt = this.DbContext.SC9L20115Repository.GetTanmatuInfo(kaisyaCd, tenpoCd, kinouCd, syainCd);
 
+            SC9L20115Model model = new SC9L20115Model();
             if (dt.Rows.Count < 1)
             {
                 // 「AC9L20103_通知端末設定API」を実行する
-                return null;
+                return model;
             }
 
-            SC9L20115Model model = new SC9L20115Model();
             model.cdTanmatu = dt.Rows[0]["CD_TANMATU"].ToString();
             model.cdZyogai = dt.Rows[0]["CD_ZYOGAI"].ToString();
 
             return model;
-        }
-
-        /// <summary>
-        /// ゲートカメラ情報を取得
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>ゲートカメラ情報</returns>
-        private List<TVWL201MDTO> GetGkameraInfoList(string kaisyaCd, string tenpoCd)
-        {
-            // ゲートカメラ情報を取得
-            DataTable dt = this.DbContext.SC9L20115Repository.GetGkameraInfoList(kaisyaCd, tenpoCd);
-
-            if (dt.Rows.Count < 1)
-            {
-                return null;
-            }
-
-            List<TVWL201MDTO> list = new List<TVWL201MDTO>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dt);
-
-            return list;
         }
 
         /// <summary>

@@ -23,11 +23,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string cdZyogai { get; set; }
 
         /// <summary>
-        /// ゲートカメラ情報リスト
-        /// </summary>
-        public List<TVWL201MDTO> gkameraInfoList { get; set; }
-
-        /// <summary>
         /// 来店通知情報リスト
         /// </summary>
         public List<RaitenTsuchiInfoDTO> raitenInfoList { get; set; }
