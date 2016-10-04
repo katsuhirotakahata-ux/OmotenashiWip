@@ -217,6 +217,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             try
             {
                 // サービスコンテキスト
+                l0ServiceContext = new L0ServiceContext("IC9L20101");
                 l2ServiceContext = new L2ServiceContext("IC9L20101");
 
                 // 受信データをエビデンスフォルダに出力

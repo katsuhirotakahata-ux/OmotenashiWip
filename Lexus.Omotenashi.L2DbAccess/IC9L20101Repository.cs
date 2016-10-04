@@ -171,7 +171,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("          AND CD_NOGYOTAI = :CD_NOGYOTAI");
             sql.AppendLine("          AND NO_NOSEIRI = :NO_NOSEIRI");
             sql.AppendLine("      ) T2");
-            sql.AppendLine("    WHERE");
+            sql.AppendLine("    ON");
             sql.AppendLine("      T1.CD_KAISYA = T2.CD_KAISYA");
             sql.AppendLine("      AND T1.CD_TENPO = T2.CD_TENPO");
             sql.AppendLine("      AND T1.KJ_RIKUSIM = T2.KJ_RIKUSIM");
