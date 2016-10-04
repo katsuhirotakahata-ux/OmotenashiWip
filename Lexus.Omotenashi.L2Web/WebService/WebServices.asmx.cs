@@ -212,7 +212,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
             // 車両画像ファイル保存先ルートパス
             string carPicturePath =
-                ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.CarPicture.Path"];
+                ConfigurationManager.AppSettings["CarPicturePath"];
 
             try
             {
