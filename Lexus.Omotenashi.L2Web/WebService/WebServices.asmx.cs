@@ -415,7 +415,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             //結果から来店通知_顧客、来店通知_車両、来店通知_予定を取得
                             foreach (ReservationModel resInfo in resInfoList)
                             {
-                                ReservationModel resInfo = resInfoList[0];
                                 // 来店通知_顧客を作成
                                 customerEntity = new TVWL203TDTO()
                                 {

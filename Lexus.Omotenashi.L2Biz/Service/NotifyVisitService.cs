@@ -265,7 +265,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
 
                 //来店通知_車両
-                if (carEntity.IdVhc != null)
+                //TODO 存在有無確認方法は要確認
+                if (carEntity.IdVhc != 0)
                 {
                     try
                     {
@@ -297,6 +298,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
 
                 //来店通知_顧客
+                //TODO 存在有無確認方法は要確認
                 if (string.IsNullOrEmpty(customerEntity.IdCstmr))
                 {
                     try
@@ -339,6 +341,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
 
                 //来店通知_予定
+                //TODO 存在有無確認方法は要確認
                 if (string.IsNullOrEmpty(reservationEntity.CdYotei))
                 {
                     try
@@ -385,6 +388,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
 
                 //来店通知_eケア
+                //TODO 存在有無確認方法は要確認
                 if (ecareEntity != null && ecareEntity.Count != 0)
                 {
                     try
