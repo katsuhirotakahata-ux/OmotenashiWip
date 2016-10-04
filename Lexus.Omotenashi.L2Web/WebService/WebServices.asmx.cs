@@ -1,9 +1,14 @@
-﻿using Lexus.Omotenashi.Common.Util;
+﻿using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
 using System.Globalization;
 using System.Text;
 using System.Web.Mvc;
@@ -29,13 +34,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// </summary>
         private const string NO_ERROR_CODE = "0";
         /// <summary>
+        /// 終了コード(XML タグ不正)
+        /// </summary>
+        private const string RESULT_CODE_XML_ERROR = "-1";
+        /// <summary>
         /// 終了コード(モジュール固有エラー)
         /// </summary>
         private const string MODULE_ERROR = "5";
         /// <summary>
         /// 終了コード(データ存在エラー)
         /// </summary>
-        private const string DATA_PRESENCE_ERROR = "1101";
+        private const string DATA_PRESENCE_ERROR = "1001";
         /// <summary>
         /// 終了コード(データ更新エラー)
         /// </summary>
@@ -56,6 +65,22 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// 終了コード(来店通知登録)
         /// </summary>
         private const string NOTIFICATON_INSERT = "01";
+        /// <summary>
+        /// 終了コード(来店通知_車両登録)
+        /// </summary>
+        private const string NOTIFICATON_VEHICLE_INSERT = "02";
+        /// <summary>
+        /// 終了コード(来店通知_顧客登録)
+        /// </summary>
+        private const string NOTIFICATON_CUSTOMER_INSERT = "03";
+        /// <summary>
+        /// 終了コード(来店通知_予定登録)
+        /// </summary>
+        private const string NOTIFICATON_PLAN_INSERT = "04";
+        /// <summary>
+        /// 終了コード(来店通知_eケア登録)
+        /// </summary>
+        private const string NOTIFICATON_ECARE_INSERT = "05";
         /// <summary>
         /// 機能ID
         /// </summary>
@@ -112,7 +137,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
             /// <summary>
             /// 入出区分
             /// </summary>
-            KbInOut
+            KbInOut,
+            /// <summary>
+            /// 車両画像ファイル名
+            /// </summary>
+            VclPicNm
         }
         #endregion
 
@@ -125,9 +154,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
             get { return "yyyy/MM/dd HH:mm:ss"; }
         }
         /// <summary>
-        /// サービスコンテキスト
+        /// L0サービスコンテキスト
         /// </summary>
-        private L2ServiceContext serviceContext;
+        private L0ServiceContext l0ServiceContext;
+        /// <summary>
+        /// L2サービスコンテキスト
+        /// </summary>
+        private L2ServiceContext l2ServiceContext;
+        /// <summary>
+        /// 来店通知Entity
+        /// </summary>
+        private TVWL201TDTO notifyEntity;
         /// <summary>
         /// 来店通知_車両Entity
         /// </summary>
@@ -143,7 +180,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <summary>
         /// 来店通知_eケアEntity
         /// </summary>
-        private TVWL205TDTO ecareEntity;
+        private List<TVWL205TDTO> ecareEntity;
         #endregion
 
         #region メソッド
@@ -173,13 +210,18 @@ namespace Lexus.Omotenashi.L2Web.WebService
             string evidenceFolderPath =
                 ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + FUNCTION_ID;
 
+            // 車両画像ファイル保存先ルートパス
+            string carPicturePath =
+                ConfigurationManager.AppSettings["CarPicturePath"];
+
             try
             {
                 // サービスコンテキスト
-                serviceContext = new L2ServiceContext("IC9L20101");
+                l0ServiceContext = new L0ServiceContext("IC9L20101");
+                l2ServiceContext = new L2ServiceContext("IC9L20101");
 
                 // 受信データをエビデンスフォルダに出力
-                serviceContext.IC9L20101Srvice.OutputEvidenceFile(evidenceFolderPath, startDt, true, paraXml);
+                l2ServiceContext.IC9L20101Service.OutputEvidenceFile(evidenceFolderPath, startDt, true, paraXml);
 
                 // パラメータXMLをロードする
                 XmlDocument xml = new XmlDocument();
@@ -187,205 +229,367 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                 // 入力チェック
                 Log.Info("入力チェック 開始");
-                resultCode = serviceContext.IC9L20101Srvice.CheckInputData(xml).ToString();
+                resultCode = l2ServiceContext.IC9L20101Service.CheckInputData(xml).ToString();
                 if (resultCode != NO_ERROR_CODE)
                 {
                     // 処理を終了
                     Log.Info("入力チェック 失敗");
-                    return null;
-                }
-
-                // 非通知設定のチェック
-                Log.Info("非通知設定チェック 開始");
-
-                bool checkInfo = serviceContext.IC9L20101Srvice.CheckNonNotificationVehicleInfo(
-                    xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                    xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
-                    xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                    xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                    xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                    xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);
-
-                // 該当有
-                if (checkInfo)
-                {
-                    // 来店通知テーブルに登録する
-                    int insert = serviceContext.IC9L20101Srvice.CreateNonNotificationVehicleInfo(
-                        xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
-                        "0", 
-                        DateTime.ParseExact(xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText, 
-                            FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
-                        new DateTime(0),
-                        xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText,
-                        serviceContext.IC9L20101Srvice.GetOptionalItem(xml, Item.KbSyasyu.ToString()),                       "1",
-                        "9",
-                        string.Empty,
-                        FUNCTION_ID,
-                        FUNCTION_ID,
-                        FUNCTION_ID,
-                        FUNCTION_ID); 
-
-                    // 登録に失敗
-                    if(insert < 1)
+                    if (resultCode == "-1")
                     {
-                        resultCode = DATA_UPDATE_ERROR + NOTIFICATON_INSERT;
-                        Log.Info("非通知設定チェック 失敗");
+                        message = "XML不正";
                     }
-                    // 処理を終了
-                    return null;
-                }
-
-                // 来店中の車両のチェック
-                Log.Info("来店中の車両のチェック 開始");
-
-                checkInfo = serviceContext.IC9L20101Srvice.CheckVisitVehicleInfo(
-                    xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                    xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
-                    xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);//TODO 通知IDどうするか
-                // 該当有
-                if (checkInfo)
-                {
-                    // 来店通知テーブルに登録する
-                    int insert = serviceContext.IC9L20101Srvice.CreateNonNotificationVehicleInfo(
-                        xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
-                        "0",
-                        DateTime.ParseExact(xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText,
-                            FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
-                        new DateTime(0),
-                        xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText,
-                        serviceContext.IC9L20101Srvice.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
-                        "2",
-                        "9",
-                        string.Empty,
-                        FUNCTION_ID,
-                        FUNCTION_ID,
-                        FUNCTION_ID,
-                        FUNCTION_ID);
-
-                    // 登録に失敗
-                    if (insert < 1)
+                    else if (resultCode.StartsWith("1"))
                     {
-                        resultCode = DATA_UPDATE_ERROR + NOTIFICATON_INSERT;
-                        Log.Info("来店中の車両のチェック 失敗");
+                        message = "項目必須エラー";
                     }
-                    // 処理を終了
-                    return null;
+                    else if (resultCode.StartsWith("2"))
+                    {
+                        message = "項目型エラー";
+                    }
+                    else if (resultCode.StartsWith("3"))
+                    {
+                        message = "項目サイズエラー";
+                    }
+                    else if (resultCode.StartsWith("4"))
+                    {
+                        message = "値チェックエラー";
+                    }
                 }
-
-                // 来店予定情報を取得
-                Log.Info("来店予定情報取得 開始");
-
-                //TODO 本当は戻り値はList<ReservationDTO>
-                List<TVWL201TDTO> resInfoList = serviceContext.IC9L20101Srvice.GetReservationInfo(
-                    xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                    xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
-                    DateTime.Now.Date,
-                    xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                    xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                    xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                    xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);
-                // 該当有
-                foreach (TVWL201TDTO resInfo in resInfoList)
+                else
                 {
-                    // 来店通知_顧客を作成
-                    customerEntity = serviceContext.IC9L20101Srvice.CreateCostomerInfo(
-                        resInfo.CdRtt, resInfo.CdKaisya, resInfo.CdTenpo, "顧客ID", "担当スタッフコード",
-                        "担当スタッフ名称", "顔写真", "お客様名カナ", "お客様名漢字", "担当SC_拠点",
-                        "担当SC名", null, decimal.Zero, decimal.Zero, decimal.Zero, decimal.Zero,
-                        resInfo.DtSakusei, resInfo.DtKosin, resInfo.CdSksisya, resInfo.CdKsnsya,
-                        FUNCTION_ID, FUNCTION_ID);
-                    // 来店通知_車両を作成
-                    carEntity = new TVWL202TDTO();
-                    // 来店通知_予定を作成
-                    reservationEntity = new TVWL204TDTO();
-                }
-                // 該当無
-                if (resInfoList.Count < 1)
-                {
-                    // 車両情報を取得
-                    Log.Info("車両情報取得 開始");
+                    Log.Info("非通知設定チェック 開始");
 
-                    carEntity = serviceContext.IC9L20101Srvice.GetNotificationCarInfo(
-                        xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                        xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);
+                    var CdKaisya = xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText;
+                    var CdTenpo = xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText;
+                    var NoRikush = xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText;
+                    var NoSyasyu = xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText;
+                    var NoGyotai = xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText;
+                    var NoSeiri = xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText;
+                    var CdKamera = xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText;
+                    var DdKenchi = xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText;
+                    var VclPicNm = carPicturePath + xml.GetElementsByTagName(Item.VclPicNm.ToString())[0].InnerText;
+
+                    bool checkInfo = l2ServiceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
+                        CdKaisya,
+                        CdTenpo,
+                        NoRikush,
+                        NoSyasyu,
+                        NoGyotai,
+                        NoSeiri);
 
                     // 該当有
-                    if (carEntity != null)
+                    if (checkInfo)
                     {
-                        // 車両情報を保持
-                        carEntity.CdKaisya = xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText;
-                        carEntity.CdTenpo = xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText;
-                        carEntity.DtSakusei = DateTime.Now;
-                        carEntity.DtKosin = DateTime.Now;
-                        carEntity.CdSksisya = FUNCTION_ID;
-                        carEntity.CdKsnsya = FUNCTION_ID;
-                        carEntity.CdSksikino = FUNCTION_ID;
-                        carEntity.CdKsnsya = FUNCTION_ID;
-                    }
-                    // 該当無
-                    else
-                    {
-                        // 未登録車両テーブルを検索
-                        // 車両情報を保持
-                        carEntity = serviceContext.IC9L20101Srvice.GetUnRegisteredCarInfo(
-                            xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText,
-                            xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText);
-                    }
+                        // 来店通知テーブルに登録する
+                        int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+                            CdKaisya,
+                            CdTenpo,
+                            "0",
+                            DateTime.ParseExact(DdKenchi,
+                                FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
+                            new DateTime(0),
+                            NoRikush,
+                            NoSyasyu,
+                            NoGyotai,
+                            NoSeiri,
+                            CdKamera,
+                            l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                            VclPicNm,
+                            "1",
+                            "9",
+                            string.Empty,
+                            FUNCTION_ID,
+                            FUNCTION_ID,
+                            FUNCTION_ID,
+                            FUNCTION_ID);
 
-                    // 顧客情報を取得
-                    Log.Info("顧客情報取得 開始");
-
-                    customerEntity = serviceContext.IC9L20101Srvice.GetCostomerInfo(
-                        carEntity.CdRtt.ToString());//TODO 顧客ID?
-                    // 該当有
-                    if (customerEntity != null)
-                    {
-                        // 顧客情報を保持
-                    }
-                    // 該当無
-                    else
-                    {
-                        // 未登録顧客テーブルを検索
-                        customerEntity = serviceContext.IC9L20101Srvice.GetUnRegisteredCostomerInfo(
-                            carEntity.CdRtt.ToString());//TODO 顧客ID?
-                        // 該当有
-                        if (customerEntity != null)
+                        // 登録に失敗
+                        if (insert < 1)
                         {
-                            // 顧客情報を保持
+                            resultCode = DATA_UPDATE_ERROR + NOTIFICATON_INSERT;
+                            message = "来店通知_登録エラー";
+                            Log.Info("非通知設定チェック 失敗");
+                        }
+                        else
+                        {
+                            // 処理を終了
+                            message = "正常終了";
+                        }
+                    }
+                    else
+                    {
+                        // 来店中の車両のチェック
+                        Log.Info("来店中の車両のチェック 開始");
+
+                        checkInfo = l2ServiceContext.IC9L20101Service.CheckVisitVehicleInfo(
+                            CdKaisya,
+                            CdTenpo,
+                            NoSeiri);//TODO 通知IDどうするか
+                        // 該当有
+                        if (checkInfo)
+                        {
+                            // 来店通知テーブルに登録する
+                            int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+                                CdKaisya,
+                                CdTenpo,
+                                "0",
+                                DateTime.ParseExact(DdKenchi,
+                                    FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
+                                new DateTime(0),
+                                NoRikush,
+                                NoSyasyu,
+                                NoGyotai,
+                                NoSeiri,
+                                CdKamera,
+                                l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                                VclPicNm,
+                                "2",
+                                "9",
+                                string.Empty,
+                                FUNCTION_ID,
+                                FUNCTION_ID,
+                                FUNCTION_ID,
+                                FUNCTION_ID);
+
+                            // 登録に失敗
+                            if (insert < 1)
+                            {
+                                resultCode = DATA_UPDATE_ERROR + NOTIFICATON_INSERT;
+                                message = "来店通知_登録エラー";
+                                Log.Info("来店中の車両のチェック 失敗");
+                            }
+                            else
+                            {
+                                // 処理を終了
+                                message = "正常終了";
+                            }
+                        }
+                        else
+                        {
+                            //処理続き、来店通知データ保持
+                            notifyEntity = new TVWL201TDTO()
+                            {
+                                CdKaisya = CdKaisya,
+                                CdTenpo = CdTenpo,
+                                FgToho = "0",
+                                DtKenti = DateTime.ParseExact(DdKenchi,
+                                     FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
+                                DtUketsike = new DateTime(0),
+                                KjRikusim = NoRikush,
+                                KbNosyasyu = NoSyasyu,
+                                CdNogyotai = NoGyotai,
+                                NoNoseiri = NoSeiri,
+                                CdGkamera = CdKamera,
+                                KbSyasyu = l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                                KbRtt = "0",
+                                CdUkest = "0",
+                                CdUkesya = string.Empty,
+                                CdSksisya = FUNCTION_ID,
+                                CdKsnsya = FUNCTION_ID,
+                                CdSksikino = FUNCTION_ID,
+                                CdKsnkino = FUNCTION_ID
+                            };
+
+                            // 来店予定情報を取得
+                            Log.Info("来店予定情報取得 開始");
+
+                            ////TODO 本当は戻り値はList<ReservationDTO>
+                            //List<TVWL201TDTO> resInfoList = l2ServiceContext.IC9L20101Service.GetReservationInfo(
+                            //    CdKaisya,
+                            //    CdTenpo,
+                            //    DateTime.Now.Date,
+                            //    NoRikush,
+                            //    NoSyasyu,
+                            //    NoGyotai,
+                            //    NoSeiri);
+                            List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
+                                    CdKaisya,
+                                    CdTenpo,
+                                    DateTime.Now.Date.ToString(), // TODO フォーマット不明
+                                    NoRikush,
+                                    NoSyasyu,
+                                    NoGyotai,
+                                    NoSeiri);
+
+                            // 該当有、
+                            //結果から来店通知_顧客、来店通知_車両、来店通知_予定を取得
+                            foreach (ReservationModel resInfo in resInfoList)
+                            {
+                                // 来店通知_顧客を作成
+                                customerEntity = new TVWL203TDTO()
+                                {
+                                    CdKaisya = resInfo.CdKaisya,
+                                    CdTenpo = resInfo.CdTenpo,
+                                    IdCstmr = resInfo.CdOkyaku,
+                                    KnMeigime = resInfo.KnOkyakuse + resInfo.KnOkyakume,
+                                    KjMeigime = resInfo.KjOkyakum1 + resInfo.KjOkyakum2,
+                                    CdTntsc = "",//TODO取得できない
+                                    KjTntsc = resInfo.KjTanto,
+                                    CdTntsv = "",//TODO取得できない
+                                    KjTntsv = "",//TODO取得できない
+                                    MjShasin = "",//TODO取得できない
+                                    DtSakusei = DateTime.Now,
+                                    DtKosin = DateTime.Now,
+                                    CdSksisya = FUNCTION_ID,
+                                    CdKsnsya = FUNCTION_ID,
+                                    CdSksikino = FUNCTION_ID,
+                                    CdKsnkino = FUNCTION_ID
+                                };
+
+                                // 来店通知_車両を作成
+                                carEntity = new TVWL202TDTO() {
+                                    CdKaisya = resInfo.CdKaisya,
+                                    CdTenpo = resInfo.CdTenpo,
+                                    IdVhc = decimal.Zero,//TODO取得できない
+                                    MjSyasyu=resInfo.MjSyamei,
+                                    CdColor = resInfo.CdColor,
+                                    MjColor = resInfo.KjColor,
+                                    DtSakusei = DateTime.Now,
+                                    DtKosin = DateTime.Now,
+                                    CdSksisya = FUNCTION_ID,
+                                    CdKsnsya = FUNCTION_ID,
+                                    CdSksikino = FUNCTION_ID,
+                                    CdKsnkino = FUNCTION_ID
+                                };
+
+                                // 来店通知_予定を作成
+                                reservationEntity = new TVWL204TDTO() {
+                                    CdKaisya = resInfo.CdKaisya,
+                                    CdTenpo = resInfo.CdTenpo,
+                                    CdYotei = resInfo.Cdraitenid,//TODO取得できない
+                                    CdMokuteki = resInfo.CdMokuteki,
+                                    MjMokuteki = resInfo.KjMokuteki,
+                                    DtRtyotei = DateTime.Parse( resInfo.DtYoyaku + resInfo.TmYotei),
+                                    TmWorkst = "",             //TODO取得できない
+                                    TmWorked = "",           //TODO取得できない
+                                    TmOut = DateTime.Now,    //TODO取得できない
+                                    MjGoyoumei = "",         //TODO取得できない
+                                    MjTntmei = "",           //TODO取得できない
+                                    MjBasyo = "",            //TODO取得できない
+                                    MjMeka = "",             //TODO取得できない
+                                    MjKatudo = "",           //TODO取得できない
+                                    MjDaisha = "",           //TODO取得できない
+                                    MjIti = "",              //TODO取得できない
+                                    KbMatiazukari = "",      //TODO取得できない
+                                    DtSakusei = DateTime.Now,
+                                    DtKosin = DateTime.Now,
+                                    CdSksisya = FUNCTION_ID,
+                                    CdKsnsya = FUNCTION_ID,
+                                    CdSksikino = FUNCTION_ID,
+                                    CdKsnkino = FUNCTION_ID
+                                };
+
+                                // eケアウォーニング情報を取得
+                                //TODO取得できない　来店予定情報結果からeケア情報を取得
+                                ecareEntity = new List<TVWL205TDTO>();
+                            }
+                            Log.Info("来店予定情報取得 終了　Count：" + resInfoList.Count);
+
+                            // 該当無
+                            if (resInfoList.Count < 1)
+                            {
+                                //一括取得
+                                Log.Info("車両情報顧客情報取得 開始");
+                                DataTable dt = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfo(
+                                         CdKaisya,
+                                         CdTenpo,
+                                         NoRikush,
+                                         NoSyasyu,
+                                         NoGyotai,
+                                         NoSeiri);
+
+                                if (dt != null)
+                                {
+                                    // 車両情報を取得
+                                    carEntity = new TVWL202TDTO();
+                                    CommonUtil.SetDTOValueFromDataTable(carEntity, dt);
+                                    // 顧客情報を取得
+                                    customerEntity = new TVWL203TDTO();
+                                    CommonUtil.SetDTOValueFromDataTable(customerEntity, dt);
+                                    // 該当有
+                                    if (customerEntity != null && customerEntity.IdCstmr != null)
+                                    {
+                                        // 顧客情報を保持
+                                        customerEntity.CdKaisya = CdKaisya;
+                                        customerEntity.DtSakusei = DateTime.Now;
+                                        customerEntity.DtKosin = DateTime.Now;
+                                        customerEntity.CdSksisya = FUNCTION_ID;
+                                        customerEntity.CdKsnsya = FUNCTION_ID;
+                                        customerEntity.CdSksikino = FUNCTION_ID;
+                                        customerEntity.CdKsnsya = FUNCTION_ID;
+                                    }
+                                    // 該当無
+                                    else
+                                    {
+                                        // 車両情報から未登録顧客テーブルを検索
+                                        customerEntity = l2ServiceContext.IC9L20101Service.GetUnRegisteredCostomerInfo(
+                                            dt.Rows[0]["CD_OKYAKU"].ToString());
+                                        // 該当有
+                                        if (customerEntity != null)
+                                        {
+                                            // 顧客情報を保持
+                                            customerEntity.DtSakusei = DateTime.Now;
+                                            customerEntity.DtKosin = DateTime.Now;
+                                            customerEntity.CdSksisya = FUNCTION_ID;
+                                            customerEntity.CdKsnsya = FUNCTION_ID;
+                                            customerEntity.CdSksikino = FUNCTION_ID;
+                                            customerEntity.CdKsnsya = FUNCTION_ID;
+                                        }
+                                    }
+                                }
+
+
+                                Log.Info("車両情報顧客情報取得 終了");
+
+                            }
+
+                            // 「来店通知」APIを用いて情報登録と各種通知
+                            Log.Info("情報登録及び各種通知 開始");
+                            resultCode = l2ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+                            {
+                                Notification = notifyEntity,
+                                PlanInfo = reservationEntity,
+                                VehicleInfo = carEntity,
+                                CustomerInfo = customerEntity,
+                                EcareInfos = ecareEntity
+                            });
+
+                            if (resultCode != NO_ERROR_CODE)
+                            {
+                                switch (resultCode)
+                                {
+                                    case DATA_PRESENCE_ERROR:
+                                        message = "来店通知テーブルEntity必須エラー";
+                                        break;
+                                    case DATA_UPDATE_ERROR + NOTIFICATON_INSERT:
+                                        message = "来店通知_登録エラー";
+                                        break;
+                                    case DATA_UPDATE_ERROR + NOTIFICATON_VEHICLE_INSERT:
+                                        message = "来店通知_車両情報登録エラー";
+                                        break;
+                                    case DATA_UPDATE_ERROR + NOTIFICATON_CUSTOMER_INSERT:
+                                        message = "来店通知_顧客情報登録エラー";
+                                        break;
+                                    case DATA_UPDATE_ERROR + NOTIFICATON_PLAN_INSERT:
+                                        message = "来店通知_予定情報登録エラー";
+                                        break;
+                                    case DATA_UPDATE_ERROR + NOTIFICATON_ECARE_INSERT:
+                                        message = "来店通知_eケア情報登録エラー";
+                                        break;
+                                    default:
+                                        break;
+                                }
+                            }
+                            Log.Info("情報登録及び各種通知 終了（結果：" + resultCode + "）");
                         }
                     }
                 }
-
-                // eケアウォーニング情報を取得
-                Log.Info("eケアウォーニング情報取得 開始");
-
-                // 車両情報が取得できている場合のみ
-                if (carEntity != null)
-                {
-                    // 「eケアウォーニング情報取得」APIを用いて受信ナンバーから情報を取得する
-                    // 該当有
-                    // ウォーニング情報を保持
-                    ecareEntity = new TVWL205TDTO();
-                }
-                
-                // 「来店通知」APIを用いて情報登録と各種通知
-                Log.Info("情報登録及び各種通知 開始");
+            }
+            catch (XmlException xmlException)
+            {
+                resultCode = RESULT_CODE_XML_ERROR;
+                message = xmlException.Message;
+                Log.Error(xmlException.Message);
             }
             catch (Exception e)
             {
@@ -403,7 +607,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     outXml.Serialize(writer, res);
 
                     // 結果XMLをエビデンスフォルダに出力
-                    serviceContext.IC9L20101Srvice.OutputEvidenceFile(
+                    l2ServiceContext.IC9L20101Service.OutputEvidenceFile(
                         evidenceFolderPath, startDt, false, writer.ToString());
 
                     Log.Info(writer.ToString());
