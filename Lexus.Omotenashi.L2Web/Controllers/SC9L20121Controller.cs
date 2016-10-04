@@ -72,6 +72,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     formatDate = sDate.ToString(FMT_DT2) + "(" + GetWeek((int)sDate.DayOfWeek) + ")";
                 }
 
+                //this.Model = this.Context.SC9L20121Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, selectedDate);
                 this.Model = this.Context.SC9L20121Service.GetInitData("01", "085", selectedDate);
                 this.Model.selectedDate = selectedDate;
                 this.Model.formatDate = formatDate;

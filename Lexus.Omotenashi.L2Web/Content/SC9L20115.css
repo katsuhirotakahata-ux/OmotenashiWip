@@ -331,6 +331,7 @@ VisitChip */
 .rcv_right2 {
     width: 275px;
     float: left;
+    padding-left: 30px;
 }
 
 .rcv_kounyu .rcv_right {
