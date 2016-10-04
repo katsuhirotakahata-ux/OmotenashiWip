@@ -31,7 +31,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -41,6 +43,8 @@
   <ItemGroup>
     <Compile Include="Models\IC9L20101ViewModel.cs" />
     <Compile Include="Models\NonNotifyTypeData.cs" />
+    <Compile Include="Models\SC9L20115Model.cs" />
+    <Compile Include="Models\SC9L20121Model.cs" />
     <Compile Include="Models\SC9L20125ChipData.cs" />
     <Compile Include="Models\NotifyVisitInfo.cs" />
     <Compile Include="Models\SC9L20124Model.cs" />
@@ -49,17 +53,26 @@
     <Compile Include="Service\IC9L20101Service.cs" />
     <Compile Include="Service\Interface\IIC9L20101Service.cs" />
     <Compile Include="Service\Interface\INotifyVisitService.cs" />
+    <Compile Include="Service\Interface\ISC9L20115Service.cs" />
     <Compile Include="Service\Interface\ISC9L20124Service.cs" />
     <Compile Include="Service\Interface\ISC9L20125Service.cs" />
+    <Compile Include="Service\Interface\ISC9L20121Service.cs" />
     <Compile Include="Service\L2ServiceContext.cs" />
     <Compile Include="Service\NotifyVisitService.cs" />
+    <Compile Include="Service\SC9L20115Service.cs" />
+    <Compile Include="Service\PushUtility.cs" />
     <Compile Include="Service\SC9L20124Service.cs" />
     <Compile Include="Service\SC9L20125Service.cs" />
+    <Compile Include="Service\SC9L20121Service.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
       <Project>{9e8c32d3-0e9c-4389-a15b-de7909175ffd}</Project>
       <Name>Lexus.Omotenashi.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj">
+      <Project>{3d0e5475-e01c-4f9d-82ee-2ae26665c19d}</Project>
+      <Name>Lexus.Omotenashi.L0Biz</Name>
     </ProjectReference>
     <ProjectReference Include="..\Lexus.Omotenashi.L2DbAccess\Lexus.Omotenashi.L2DbAccess.csproj">
       <Project>{fb83ca23-7676-45a0-bc17-909c1c08c91b}</Project>
