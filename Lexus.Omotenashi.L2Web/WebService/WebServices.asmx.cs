@@ -554,6 +554,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 switch (resultCode)
                                 {
                                     case DATA_PRESENCE_ERROR:
+                                        message = "来店通知テーブルEntity必須エラー";
+                                        break;
+                                    case DATA_UPDATE_ERROR + NOTIFICATON_INSERT:
                                         message = "来店通知_登録エラー";
                                         break;
                                     case DATA_UPDATE_ERROR + NOTIFICATON_VEHICLE_INSERT:
