@@ -1,11 +1,13 @@
 ﻿using System;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.L2DataSetTableAdapters;
 using Lexus.Omotenashi.Common.Util;
 using System.Text;
+using System.Collections.Generic;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -23,6 +25,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public NotifyVisitService(L2ServiceContext serviceContext)
             : base(serviceContext)
         {
+            l0ServiceContent = new L0ServiceContext("AC9L20102");
         }
 
         #endregion
@@ -81,6 +84,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
         #endregion
 
+        #region プロパティ
+        /// <summary>
+        /// L0サービスコンテキスト
+        /// </summary>
+        private L0ServiceContext l0ServiceContent = null;
+        #endregion
+
         #region 公開関数
 
         /// <summary>
@@ -123,7 +133,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var ukePc = deviceInfos.Select("CD_KINOU = '" + FunctionCodeUkePc + "' AND CD_ZYOGAI NOT LIKE '%|" + notifyEntity.CdGkamera + "|%'");
             foreach (var item in ukePc)
             {
-                Push_Ipad(item["CD_TANMATU"].ToString());
+                // Push_Ipad(item["CD_TANMATU"].ToString());
+                // TODO 通知IDは要設定
+                SendPush(item["CD_KAISYA"].ToString(), item["CD_TENPO"].ToString(), "通知ID", item["CD_TANMATU"].ToString());
             }
 
             //3-2.	受付iPadへ来店通知する
@@ -132,7 +144,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
             foreach (var item in ukeiPad)
             {
                 Push_Ipad(item["CD_TANMATU"].ToString());
+                // TODO 通知IDは要設定
+                SendPush(item["CD_KAISYA"].ToString(), item["CD_TENPO"].ToString(), "通知ID", item["CD_TANMATU"].ToString());
             }
+
+            //3-3.	来店通知eMailを送信する									
+	        // ＜条件＞顧客情報の担当SCに宛てて送信する
+            // TODO 未実装
 
             //3-4.	iPhone（SC用)へ来店通知する
             //Phone（SC用)端末情報
@@ -140,6 +158,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (info.CustomerInfo != null)
             {
                 var iPhoneDevice = info.CustomerInfo.CdTntsc + "@" + notifyEntity.CdKaisya + notifyEntity.CdTenpo;
+                // TODO 通知ID、パラメータは要設定
+                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "通知ID", null, null);
             }
 
             //3-5.	iPhone（AppleWatch用)へ来店通知する		
@@ -147,7 +167,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var appleWatch = deviceInfos.Select("CD_KINOU = '" + FunctionCodeUkeAppleWatch + "' AND CD_ZYOGAI NOT LIKE '%|" + notifyEntity.CdGkamera + "|%'");
             foreach (var item in appleWatch)
             {
-                Push_Ipad(item["CD_TANMATU"].ToString());
+                // Push_Ipad(item["CD_TANMATU"].ToString());
+                // TODO 通知IDは要設定
+                SendPush(item["CD_KAISYA"].ToString(), item["CD_TENPO"].ToString(), "通知ID", item["CD_TANMATU"].ToString());
             }
 
             return retResultCode;
@@ -457,6 +479,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // プッシュ送信処理
             PushUtility send = new PushUtility();
             send.SendPush(sbXml.ToString(), 0);
+        }
+
+        /// <summary>
+        /// プッシュ送信
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiCd">通知コード</param>
+        /// <param name="deviceId">端末ID</param>
+        /// <param name="parameters">パラメータ</param>
+        private void SendPush(string kaisyaCd, string tenpoCd, string tutiCd, string deviceId, Dictionary<string, string> parameters = null)
+        {
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, tutiCd, parameters);
         }
 
         #endregion

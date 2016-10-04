@@ -1,5 +1,4 @@
-﻿using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L2DbAccess.DTO;
+﻿using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -42,18 +41,19 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <remarks>true:該当有, false:該当無</remarks>
         bool CheckVisitVehicleInfo(string kaisyaCd, string tenpoCd, string rttCd);
 
-        /// <summary>
-        /// 来店予定情報を取得する
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="findDate">抽出したい年月日(YYYYMMDD)</param>
-        /// <param name="rikusimKj">陸支番号</param>
-        /// <param name="noSyasyuKb">登録NO車種番号</param>
-        /// <param name="noGyotaiCd">登録NO業態コード</param>
-        /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>来店予定リスト</returns>
-        List<ReservationModel> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+        ///// <summary>
+        ///// 来店予定情報を取得する
+        ///// </summary>
+        ///// <param name="kaisyaCd">会社コード</param>
+        ///// <param name="tenpoCd">店舗コード</param>
+        ///// <param name="findDate">抽出したい年月日(YYYYMMDD)</param>
+        ///// <param name="rikusimKj">陸支番号</param>
+        ///// <param name="noSyasyuKb">登録NO車種番号</param>
+        ///// <param name="noGyotaiCd">登録NO業態コード</param>
+        ///// <param name="noSeiriNo">登録NO整理番号</param>
+        ///// <returns>来店予定リスト</returns>
+        //List<TVWL201TDTO> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+        ////TODO 本当は戻り値はList<ReservationDTO>
 
         /// <summary>
         /// 受信ナンバーからAi21の車両情報（※未登録の場合は未登録車両DB）と顧客情報を取得する
@@ -88,6 +88,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="noSeiriNo">登録ＮＯ整理番号</param>
         /// <param name="gKameraCd">ゲートカメラコード</param>
         /// <param name="syasyuKb">車種区分</param>
+        /// <param name="vclpicnmMj">車両画像ファイル名</param>
         /// <param name="rttKb">通知区分</param>
         /// <param name="ukestCd">受付ステータス</param>
         /// <param name="ukesyaCd">受付ユーザーID</param>
@@ -96,7 +97,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="sksikinoCd">データ作成アプリID</param>
         /// <param name="ksnkinoCd">データ更新アプリID</param>
         /// <returns>処理結果</returns>
-        int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string tohoFg, DateTime kentiDt, DateTime uketsikeDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string gKameraCd, string syasyuKb, string rttKb, string ukestCd, string ukesyaCd, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
+        int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string tohoFg, DateTime kentiDt, DateTime uketsikeDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string gKameraCd, string syasyuKb, string vclpicnmMj, string rttKb, string ukestCd, string ukesyaCd, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
 
         /// <summary>
         /// 来店通知_顧客の作成

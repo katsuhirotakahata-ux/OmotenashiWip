@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 using Lexus.Omotenashi.L2DbAccess.DTO;
@@ -13,6 +14,8 @@ using System.Text;
 using System.Web.Mvc;
 using System.Web.Services;
 using System.Xml;
+using System.Xml.Serialization;
+using System.IO;
 
 namespace Lexus.Omotenashi.L2Web.WebService
 {
@@ -30,6 +33,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// 終了コード(正常終了)
         /// </summary>
         private const string NO_ERROR_CODE = "0";
+        /// <summary>
+        /// 終了コード(XML タグ不正)
+        /// </summary>
+        private const string RESULT_CODE_XML_ERROR = "-1";
         /// <summary>
         /// 終了コード(モジュール固有エラー)
         /// </summary>
@@ -130,7 +137,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
             /// <summary>
             /// 入出区分
             /// </summary>
-            KbInOut
+            KbInOut,
+            /// <summary>
+            /// 車両画像ファイル名
+            /// </summary>
+            VclPicNm
         }
         #endregion
 
@@ -143,9 +154,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
             get { return "yyyy/MM/dd HH:mm:ss"; }
         }
         /// <summary>
-        /// サービスコンテキスト
+        /// L0サービスコンテキスト
         /// </summary>
-        private L2ServiceContext serviceContext;
+        private L0ServiceContext l0ServiceContext;
+        /// <summary>
+        /// L2サービスコンテキスト
+        /// </summary>
+        private L2ServiceContext l2ServiceContext;
         /// <summary>
         /// 来店通知Entity
         /// </summary>
@@ -176,13 +191,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <returns>実行結果Xml</returns>
         [WebMethod]
         [ValidateInput(false)]
-        public string IC9L20101(string paraXml)
+        public IC9L20101_Response IC9L20101(string paraXml)
         {
             // 終了コード
             string resultCode = NO_ERROR_CODE;
 
             // 結果Xmlストリングビルダ
-            StringBuilder sb = new StringBuilder();
+            //StringBuilder sb = new StringBuilder();
+            IC9L20101_Response res = new IC9L20101_Response();
 
             Log.Info("ナンバー通知処理 開始");
 
@@ -194,13 +210,18 @@ namespace Lexus.Omotenashi.L2Web.WebService
             string evidenceFolderPath =
                 ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + FUNCTION_ID;
 
+            // 車両画像ファイル保存先ルートパス
+            string carPicturePath =
+                ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.CarPicture.Path"];
+
             try
             {
                 // サービスコンテキスト
-                serviceContext = new L2ServiceContext("IC9L20101");
+                l0ServiceContext = new L0ServiceContext("IC9L20101");
+                l2ServiceContext = new L2ServiceContext("IC9L20101");
 
                 // 受信データをエビデンスフォルダに出力
-                serviceContext.IC9L20101Service.OutputEvidenceFile(evidenceFolderPath, startDt, true, paraXml);
+                l2ServiceContext.IC9L20101Service.OutputEvidenceFile(evidenceFolderPath, startDt, true, paraXml);
 
                 // パラメータXMLをロードする
                 XmlDocument xml = new XmlDocument();
@@ -208,7 +229,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                 // 入力チェック
                 Log.Info("入力チェック 開始");
-                resultCode = serviceContext.IC9L20101Service.CheckInputData(xml).ToString();
+                resultCode = l2ServiceContext.IC9L20101Service.CheckInputData(xml).ToString();
                 if (resultCode != NO_ERROR_CODE)
                 {
                     // 処理を終了
@@ -246,8 +267,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     var NoSeiri = xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText;
                     var CdKamera = xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText;
                     var DdKenchi = xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText;
+                    var VclPicNm = carPicturePath + xml.GetElementsByTagName(Item.VclPicNm.ToString())[0].InnerText;
 
-                    bool checkInfo = serviceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
+                    bool checkInfo = l2ServiceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
                         CdKaisya,
                         CdTenpo,
                         NoRikush,
@@ -259,7 +281,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     if (checkInfo)
                     {
                         // 来店通知テーブルに登録する
-                        int insert = serviceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+                        int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
                             CdKaisya,
                             CdTenpo,
                             "0",
@@ -271,7 +293,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             NoGyotai,
                             NoSeiri,
                             CdKamera,
-                            serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                            l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                            VclPicNm,
                             "1",
                             "9",
                             string.Empty,
@@ -298,7 +321,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         // 来店中の車両のチェック
                         Log.Info("来店中の車両のチェック 開始");
 
-                        checkInfo = serviceContext.IC9L20101Service.CheckVisitVehicleInfo(
+                        checkInfo = l2ServiceContext.IC9L20101Service.CheckVisitVehicleInfo(
                             CdKaisya,
                             CdTenpo,
                             NoSeiri);//TODO 通知IDどうするか
@@ -306,7 +329,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         if (checkInfo)
                         {
                             // 来店通知テーブルに登録する
-                            int insert = serviceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+                            int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
                                 CdKaisya,
                                 CdTenpo,
                                 "0",
@@ -318,7 +341,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 NoGyotai,
                                 NoSeiri,
                                 CdKamera,
-                                serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                                l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                                VclPicNm,
                                 "2",
                                 "9",
                                 string.Empty,
@@ -356,7 +380,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 CdNogyotai = NoGyotai,
                                 NoNoseiri = NoSeiri,
                                 CdGkamera = CdKamera,
-                                KbSyasyu = serviceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                                KbSyasyu = l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
                                 KbRtt = "0",
                                 CdUkest = "0",
                                 CdUkesya = string.Empty,
@@ -369,19 +393,29 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             // 来店予定情報を取得
                             Log.Info("来店予定情報取得 開始");
 
-                            List<ReservationModel> resInfoList = serviceContext.IC9L20101Service.GetReservationInfo(
-                                CdKaisya,
-                                CdTenpo,
-                                DateTime.Now.Date,
-                                NoRikush,
-                                NoSyasyu,
-                                NoGyotai,
-                                NoSeiri);
+                            ////TODO 本当は戻り値はList<ReservationDTO>
+                            //List<TVWL201TDTO> resInfoList = l2ServiceContext.IC9L20101Service.GetReservationInfo(
+                            //    CdKaisya,
+                            //    CdTenpo,
+                            //    DateTime.Now.Date,
+                            //    NoRikush,
+                            //    NoSyasyu,
+                            //    NoGyotai,
+                            //    NoSeiri);
+                            List<ReservationModel> resInfoList = l0ServiceContext.GetReservationList.GetReservationList(
+                                    CdKaisya,
+                                    CdTenpo,
+                                    DateTime.Now.Date.ToString(), // TODO フォーマット不明
+                                    NoRikush,
+                                    NoSyasyu,
+                                    NoGyotai,
+                                    NoSeiri);
 
                             // 該当有、
                             //結果から来店通知_顧客、来店通知_車両、来店通知_予定を取得
                             foreach (ReservationModel resInfo in resInfoList)
                             {
+                                ReservationModel resInfo = resInfoList[0];
                                 // 来店通知_顧客を作成
                                 customerEntity = new TVWL203TDTO()
                                 {
@@ -457,7 +491,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             {
                                 //一括取得
                                 Log.Info("車両情報顧客情報取得 開始");
-                                DataTable dt = serviceContext.IC9L20101Service.GetCarAndCostomerInfo(
+                                DataTable dt = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfo(
                                          CdKaisya,
                                          CdTenpo,
                                          NoRikush,
@@ -487,7 +521,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 else
                                 {
                                     // 車両情報から未登録顧客テーブルを検索
-                                    customerEntity = serviceContext.IC9L20101Service.GetUnRegisteredCostomerInfo(
+                                    customerEntity = l2ServiceContext.IC9L20101Service.GetUnRegisteredCostomerInfo(
                                         dt.Rows[0]["CD_OKYAKU"].ToString());
                                     // 該当有
                                     if (customerEntity != null)
@@ -507,7 +541,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                             // 「来店通知」APIを用いて情報登録と各種通知
                             Log.Info("情報登録及び各種通知 開始");
-                            resultCode = serviceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+                            resultCode = l2ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
                             {
                                 Notification = notifyEntity,
                                 PlanInfo = reservationEntity,
@@ -544,6 +578,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     }
                 }
             }
+            catch (XmlException xmlException)
+            {
+                resultCode = RESULT_CODE_XML_ERROR;
+                message = xmlException.Message;
+                Log.Error(xmlException.Message);
+            }
             catch (Exception e)
             {
                 resultCode = EXCEPTION_ERROR;
@@ -552,32 +592,203 @@ namespace Lexus.Omotenashi.L2Web.WebService
             }
             finally
             {
-                // 結果Xmlストリングビルダ
-                sb.AppendLine("<Response>");
-                sb.AppendLine("<Head>");
-                sb.AppendLine(string.Format("<ReceivedDate>{0}</ReceivedDate>",
-                    startDt.ToString(FMT_DT)));
-                sb.AppendLine(string.Format("<TransmissionDate>{0}</TransmissionDate>",
-                    DateTime.Now.ToString(FMT_DT)));
-                sb.AppendLine("</Head>");
-                sb.AppendLine("<Detail>");
-                sb.AppendLine(string.Format("<ResultCode>{0}</ResultCode>", resultCode));
-                if (!string.IsNullOrEmpty(message))
+                res = this.GetResponseXml(resultCode, message, startDt);
+
+                using (StringWriter writer = new StringWriter())
                 {
-                    sb.AppendLine(string.Format("<Message>{0}</Message>", message));
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20101_Response));
+                    outXml.Serialize(writer, res);
+
+                    // 結果XMLをエビデンスフォルダに出力
+                    l2ServiceContext.IC9L20101Service.OutputEvidenceFile(
+                        evidenceFolderPath, startDt, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                    Log.Info("ナンバー通知処理 終了");
                 }
-                sb.AppendLine("</Detail>");
-                sb.AppendLine("</Response>");
-
-                Log.Info(sb.ToString());
-                Log.Info("ナンバー通知処理 終了");
-
-                // 結果XMLをエビデンスフォルダに出力
-                serviceContext.IC9L20101Service.OutputEvidenceFile(
-                    evidenceFolderPath, startDt, false, sb.ToString());
             }
-            return sb.ToString();
+            return res;
         }
+        #endregion
+
+        #region 非公開関数
+        /// <summary>
+        /// 応答用のXMLを生成する
+        /// </summary>
+        /// <param name="resultCode">終了コード</param>
+        /// <param name="message">メッセージ</param>
+        /// <param name="startDt">受信日時</param>
+        /// <returns></returns>
+        private IC9L20101_Response GetResponseXml(string resultCode, string message, DateTime startDt)
+        {
+            // Responseクラス生成
+            IC9L20101_Response createResponse = new IC9L20101_Response();
+
+            // Headerクラスに値をセット
+            IC9L20101_Response.RootHead createRespHead = new IC9L20101_Response.RootHead()
+            {
+                ReceivedDate = startDt.ToString(FMT_DT),
+                TransmissionDate = DateTime.Now.ToString(FMT_DT)
+            };
+
+            // Detailクラス生成
+            IC9L20101_Response.RootDetail createRespDetail = new IC9L20101_Response.RootDetail()
+            {
+                ResultCode = resultCode,
+                Message = message
+            };
+
+            //Header,Detailにセットした値をResponseに反映
+            createResponse.Head = createRespHead;
+            createResponse.Detail = createRespDetail;
+
+            //生成したResponseオブジェクトを返却
+            return createResponse;
+        }
+        #endregion
+
+        #region "Responseクラス"
+
+        /// <summary>
+        /// Responseクラス(応答用XMLのIFクラス)
+        /// </summary>
+        /// <remarks>応答用のXML情報を格納するクラス</remarks>
+        [System.Xml.Serialization.XmlRoot("Response", Namespace = "http://tempuri.org/Response.xsd")]
+        public class IC9L20101_Response
+        {
+            /// <summary>
+            /// Headタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Head", IsNullable = false)]
+            private RootHead outHead;
+
+            /// <summary>
+            /// Detailタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Detail", IsNullable = false)]
+            private RootDetail outDetail;
+
+            /// <summary>
+            /// Headerタグ用プロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            public RootHead Head
+            {
+                get { return outHead; }
+                set { outHead = value; }
+            }
+
+            /// <summary>
+            /// Detailタグ用プロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            public RootDetail Detail
+            {
+                get { return outDetail; }
+                set { outDetail = value; }
+            }
+
+            /// <summary>
+            /// Headタグ用クラス
+            /// </summary>
+            /// <remarks></remarks>
+            public class RootHead
+            {
+                /// <summary>
+                /// ReceivedDateタグの定義
+                /// </summary>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "ReceivedDate", IsNullable = false)]
+                private string outReceivedDate;
+
+                /// <summary>
+                /// TransmissionDateタグの定義
+                /// </summary>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
+                private string outTransmissionDate;
+
+                /// <summary>
+                /// ReceivedDateタグ用のプロパティ
+                /// </summary>
+                /// <value></value>
+                /// <returns></returns>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "ReceivedDate", IsNullable = false)]
+                public string ReceivedDate
+                {
+                    get { return outReceivedDate; }
+                    set { outReceivedDate = value; }
+                }
+
+                /// <summary>
+                /// TransmissionDateタグ用のプロパティ
+                /// </summary>
+                /// <value></value>
+                /// <returns></returns>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
+                public string TransmissionDate
+                {
+                    get { return outTransmissionDate; }
+                    set { outTransmissionDate = value; }
+                }
+            }
+
+            /// <summary>
+            /// Detailタグ用クラス
+            /// </summary>
+            /// <remarks></remarks>
+            public class RootDetail
+            {
+                /// <summary>
+                /// ResultCodeタグの定義
+                /// </summary>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultCode", IsNullable = false)]
+                private string outResultCode;
+
+                /// <summary>
+                /// Messageタグの定義
+                /// </summary>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = false)]
+                private string outMessage;
+
+                /// <summary>
+                /// ResultCodeタグ用のプロパティ
+                /// </summary>
+                /// <value></value>
+                /// <returns></returns>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultCode", IsNullable = false)]
+                public string ResultCode
+                {
+                    get { return outResultCode; }
+                    set { outResultCode = value; }
+                }
+
+                /// <summary>
+                /// Messageタグ用のプロパティ
+                /// </summary>
+                /// <value></value>
+                /// <returns></returns>
+                /// <remarks></remarks>
+                [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = false)]
+                public string Message
+                {
+                    get { return outMessage; }
+                    set { outMessage = value; }
+                }
+            }
+        }
+
         #endregion
     }
 }
