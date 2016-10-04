@@ -63,14 +63,18 @@
                                     <div class="visitChipLeft">
                                         <div class="cstface">
                                             <img src="../Image/SC9L20115/Car000.png" style="width: 180px; height: 110px; margin-top: 10px; position: absolute; top: 0;">
-                                            <img src="@item.MjShasin" style="width: 180px; height: 110px; margin-top: 10px;position: absolute; top: 0;">
+                                            <img src="@item.MjVclpicnm" style="width: 180px; height: 110px; margin-top: 10px;position: absolute; top: 0;">
                                         </div>
                                         <div class="cstinfo">
                                             <div class="visit_time">@item.DtKenti</div>
                                             <div class="visit_gkameranm">(@item.MjGkameranm)</div>
                                             <div class="cst_cmmpname">@item.KnMeigime</div>
                                             <div class="cst_name">
+                                                @if (!string.IsNullOrEmpty(item.KjMeigime)){
                                                 <div class="cst_meigime">@item.KjMeigime</div>
+                                                } else {
+                                                <div class="cst_meigime">新規お客</div>
+                                                }
                                                 <div class="cst_sama">様</div>
                                             </div>
                                             <div class="cst_regnum">
