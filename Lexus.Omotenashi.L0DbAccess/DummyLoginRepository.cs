@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("WHERE");
             sb.AppendLine("      CD_SYAIN = :CD_SYAIN");
             sb.AppendLine("  AND CD_DEALER = :CD_DEALER");
-            sb.AppendLine("  AND MJ_PASSWORD = :MJ_PASSWORD");
+            //sb.AppendLine("  AND MJ_PASSWORD = :MJ_PASSWORD");
 
             DataTable dt = new DataTable();
             DbCommand command = this.Connection.CreateCommand();
@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_SYAIN", syainCd);
             command.Add(":CD_DEALER", dealerCd);
             string pw = password.PadRight(20);
-            command.Add(":MJ_PASSWORD", password.PadRight(20));
+            //command.Add(":MJ_PASSWORD", password.PadRight(20));
 
             this.Fill(dt, command);
             if (dt.Rows.Count != 1)
