@@ -1,0 +1,108 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Lexus.Omotenashi.L2Biz.Models;
+using Lexus.Omotenashi.Common.Util;
+
+namespace Lexus.Omotenashi.L2Web.Controllers
+{
+    /// <summary>
+    /// 非通知追加確認画面 コントローラ
+    /// </summary>
+    public class SC9L20124Controller : BaseController<SC9L20124Model>
+    {
+        #region コンストラクタ
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L20124Controller()
+            : base(new SC9L20124Model())
+        {
+
+        }
+		 
+	    #endregion
+
+        #region 非公開定数
+
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FUNC_ID = "SC9L20124";
+
+        /// <summary>
+        /// 日時フォーマット
+        /// </summary>
+        private const string FMT_DT = "yyyy/MM/dd HH:mm:ss";
+
+        #endregion
+
+        #region 公開関数
+
+        /// <summary>
+        /// 非通知追加確認画面表示
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult Index()
+        {
+            try
+            {
+                // パラメータ受信
+                decimal notifyVisitId = decimal.Parse(Request["NotifyVisitId"]);
+
+                string param = string.Format("(param:NotifyVisitId=[{0}])", notifyVisitId);
+                Log.Info(" 非通知追加確認画面表示 開始" + param);
+
+                // 表示用データ取得
+                this.Model = this.Context.SC9L20124Service.GetViewModel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
+
+                Log.Info(" 非通知追加確認画面表示 終了");
+
+                return View(this.Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 非通知車両情報の登録処理
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult Resister(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType, string nonNotifyMemo, decimal rttCd) 
+        { 
+            try
+            {
+                string logParam = string.Format("param:regNoRikusi=[{0}], regNoSyasyu=[{1}], regNoGyotai=[{2}], regNoSeiri=[{3}], nonNotifyType=[{4}], nonNotifyMemo=[{5}], rttCd=[{6}]"
+                                               , regNoRikusi, regNoSyasyu, regNoGyotai, regNoSeiri, nonNotifyType, nonNotifyMemo, rttCd);
+
+                Log.Info(" 非通知車両情報の登録処理 開始" + logParam);
+
+                // 非通知車両情報を登録
+                this.Context.SC9L20124Service.CreateNonNotificationInfo(regNoRikusi, regNoSyasyu, regNoGyotai,  regNoSeiri,  nonNotifyType,  nonNotifyMemo,  rttCd
+                                            , UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain, UserInfo.KjSyainMei, FUNC_ID);
+
+                // Push通知
+                this.Context.SC9L20124Service.SendPush();
+
+
+                Log.Info(" 非通知車両情報の登録処理 終了");
+
+                return new EmptyResult();
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                throw;
+            }
+        }
+
+
+        #endregion
+    }
+}

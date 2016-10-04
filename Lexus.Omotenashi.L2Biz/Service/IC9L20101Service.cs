@@ -1,0 +1,842 @@
+﻿using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L2Biz.Service.Interface;
+using Lexus.Omotenashi.L2DbAccess;
+using Lexus.Omotenashi.L2DbAccess.DTO;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using System.Xml;
+
+namespace Lexus.Omotenashi.L2Biz.Service
+{
+    /// <summary>
+    /// C9L20101_ナンバー通知API
+    /// </summary>
+    class IC9L20101Service : BaseService<L2ServiceContext, L2DbAccessContext>, IIC9L20101Service
+    {
+        #region 定数
+        /// <summary>
+        /// 終了コード(正常終了)
+        /// </summary>
+        private const int NO_ERROR_CODE = 0;
+        /// <summary>
+        /// 終了コード(XML不正)
+        /// </summary>
+        private const int XML_ERROR = -1;
+        /// <summary>
+        /// 終了コード(項目必須エラー)
+        /// </summary>
+        private const int FIELDREQUIRED_ERROR = 1000;
+        /// <summary>
+        /// 終了コード(項目サイズエラー)
+        /// </summary>
+        private const int ITEMSIZE_ERROR = 3000;
+        /// <summary>
+        /// 終了コード(値チェックエラー)
+        /// </summary>
+        private const int VALUE_EROR = 4000;
+        /// <summary>
+        /// 項目
+        /// </summary>
+        private enum Item : int
+        {
+            /// <summary>
+            /// 送信日時
+            /// </summary>
+            TransmissionDate = 1,
+            /// <summary>
+            /// 検知日時
+            /// </summary>
+            DdKenchi,
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            CdKaisya,
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            CdTenpo,
+            /// <summary>
+            /// 販売店コード
+            /// </summary>
+            CdHanbaitn,
+            /// <summary>
+            /// カメラコード
+            /// </summary>
+            CdKamera,
+            /// <summary>
+            /// 車番エンジン認識陸支名称
+            /// </summary>
+            NoRikush,
+            /// <summary>
+            /// 車番エンジン認識車種区分
+            /// </summary>
+            NoSyasyu,
+            /// <summary>
+            /// 車番エンジン認識業態コード
+            /// </summary>
+            NoGyotai,
+            /// <summary>
+            /// 車番エンジン認識整理番号
+            /// </summary>
+            NoSeiri,
+            /// <summary>
+            /// 車種区分
+            /// </summary>
+            KbSyasyu,
+            /// <summary>
+            /// 入出区分
+            /// </summary>
+            KbInOut
+        }
+        #endregion
+
+        #region プロパティ
+        /// <summary>
+        /// 日付のフォーマット
+        /// </summary>
+        private string FMT_DT
+        {
+            get { return "yyyy/MM/dd HH:mm:ss"; }
+        }
+        /// <summary>
+        /// 項目種類
+        /// </summary>
+        enum DataMandatory
+        {
+            /// <summary>
+            /// 必須項目
+            /// </summary>
+            MANDATORY,
+            /// <summary>
+            /// オプション項目
+            /// </summary>
+            OPTIONAL
+        }
+        /// <summary>
+        /// データサイズ型
+        /// </summary>
+        enum DataSizeType
+        {
+            /// <summary>
+            /// char
+            /// </summary>
+            CHAR,
+            /// <summary>
+            /// varchar2
+            /// </summary>
+            VARCHAR2
+        }
+        /// <summary>
+        /// 値チェックタイプ
+        /// </summary>
+        enum ValueType
+        {
+            /// <summary>
+            /// 日付
+            /// </summary>
+            DATE,
+            /// <summary>
+            /// 全角
+            /// </summary>
+            FULLWIDTH,
+            /// <summary>
+            /// 半角英数字(ゼロ埋めなし)
+            /// </summary>
+            HALFWIDTHALPHANUMERIC,
+            /// <summary>
+            /// 半角数字(ゼロ埋め無)
+            /// </summary>
+            HALFWIDTHNUMBERS,
+            /// <summary>
+            /// 車種区分
+            /// </summary>
+            KBSYASYU,
+            /// <summary>
+            /// 入出区分
+            /// </summary>
+            KBINOUT,
+            /// <summary>
+            /// その他
+            /// </summary>
+            OTHER
+        }
+        /// <summary>
+        /// 車種区分
+        /// </summary>
+        private List<string> LIST_KB_SYASYU = new List<string>{ "0", "1", "2" };
+        /// <summary>
+        /// 入出区分
+        /// </summary>
+        private List<string> LIST_KB_INOUT = new List<string> { "1", "2", "3" };
+        #endregion
+
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="serviceContext"></param>
+        public IC9L20101Service(L2ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+        #endregion
+
+        #region 公開関数
+        /// <summary>
+        /// 入力チェック
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <returns>終了コード</returns>
+        public int CheckInputData(XmlDocument xml)
+        {
+            int result = NO_ERROR_CODE;
+
+            // 送信日時
+            result = CheckData(xml, Item.TransmissionDate, DataMandatory.MANDATORY, 
+                DataSizeType.CHAR, 19, ValueType.DATE);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 検知日時
+            result = CheckData(xml, Item.DdKenchi, DataMandatory.MANDATORY,
+                DataSizeType.CHAR, 19, ValueType.DATE);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 会社コード
+            result = CheckData(xml, Item.CdKaisya, DataMandatory.MANDATORY,
+                DataSizeType.CHAR, 2, ValueType.OTHER);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 店舗コード
+            result = CheckData(xml, Item.CdTenpo, DataMandatory.MANDATORY,
+                DataSizeType.CHAR, 3, ValueType.OTHER);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 販売店コード
+            result = CheckData(xml, Item.CdHanbaitn, DataMandatory.MANDATORY,
+                DataSizeType.CHAR, 5, ValueType.OTHER);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // カメラコード
+            result = CheckData(xml, Item.CdKamera, DataMandatory.MANDATORY,
+                DataSizeType.VARCHAR2, 128, ValueType.OTHER);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 車番エンジン認識陸支名称
+            result = CheckData(xml, Item.NoRikush, DataMandatory.MANDATORY,
+                DataSizeType.VARCHAR2, 5, ValueType.FULLWIDTH);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 車番エンジン認識車種区分
+            result = CheckData(xml, Item.NoSyasyu, DataMandatory.MANDATORY,
+                DataSizeType.VARCHAR2, 3, ValueType.HALFWIDTHALPHANUMERIC);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 車番エンジン認識業態コード
+            result = CheckData(xml, Item.NoGyotai, DataMandatory.MANDATORY,
+                DataSizeType.VARCHAR2, 3, ValueType.FULLWIDTH);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 車番エンジン認識整理番号
+            result = CheckData(xml, Item.NoSeiri, DataMandatory.MANDATORY,
+                DataSizeType.VARCHAR2, 4, ValueType.HALFWIDTHNUMBERS);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 車種区分
+            result = CheckData(xml, Item.KbSyasyu, DataMandatory.OPTIONAL,
+                DataSizeType.CHAR, 1, ValueType.KBSYASYU);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 入出区分
+            result = CheckData(xml, Item.KbInOut, DataMandatory.OPTIONAL,
+                DataSizeType.CHAR, 1, ValueType.KBINOUT);
+            if (result != NO_ERROR_CODE)
+            {
+                return result;
+            }
+
+            // 正常終了
+            return result;
+        }
+
+        /// <summary>
+        /// 受信ナンバーを来店通知_非通知車両と照合する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>来店通知_非通知車両情報の有無</returns>
+        /// <remarks>true:該当有, false:該当無</remarks>
+        public bool CheckNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, 
+            string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            // データモデル作成
+            TVWL208TDTO dto = new TVWL208TDTO();
+            dto.CdKaisya = kaisyaCd;
+            dto.CdTenpo = tenpoCd;
+            dto.KjRikusim = rikusimKj;
+            dto.KbNosyasyu = noSyasyuKb;
+            dto.CdNogyotai = noGyotaiCd;
+            dto.NoNoseiri = noSeiriNo;
+
+            // 来店通知_非通知車両情報を取得
+            int dt = this.DbContext.IC9L20101Repository.GetNonNotificationVehicle(dto);
+
+            if (dt < 1)
+            {
+                // 該当無
+                return false;
+            }
+
+            // 該当有
+            return true;
+        }
+
+        /// <summary>
+        /// 受信ナンバーから「車両位置情報取得」APIを用いて情報取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>車両位置情報の有無</returns>
+        /// <remarks>true:該当有, false:該当無</remarks>
+        public bool CheckVisitVehicleInfo(string kaisyaCd, string tenpoCd, string rttCd)
+        {
+            // 車両位置情報取得APIを実行
+            //TODO L3に車両位置情報取得APIが実装されたら呼び出す
+            // 現在はrttCdに車両No_整理番号が入っている
+            int dt = int.Parse(rttCd) % 9;
+
+            if (dt < 1)
+            {
+                // 該当無
+                return false;
+            }
+
+            // 該当有
+            return true;
+        }
+
+        /// <summary>
+        /// 来店予定情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="findDate">抽出したい年月日(YYYYMMDD)</param>
+        /// <param name="rikusimKj">陸支番号</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>来店予定リスト</returns>
+        public List<TVWL201TDTO> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate,
+            string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            // 「来店予定取得」APIを実行
+            //TODO L0に来店予定取得APIが実装されたら呼び出す
+            //TODO 本当は戻り値はList<ReservationDTO>
+            // 現在はとりあえず引き数をデータモデルに入れてる
+            List<TVWL201TDTO> result = new List<TVWL201TDTO>();
+            result.Add(new TVWL201TDTO() {
+                CdKaisya = kaisyaCd,
+                CdTenpo = tenpoCd,
+                KjRikusim = rikusimKj,
+                KbSyasyu = noSyasyuKb,
+                CdNogyotai = noGyotaiCd,
+                NoNoseiri = noSeiriNo
+            });
+
+            return result;
+        }
+
+        /// <summary>
+        /// 車両情報を取得する
+        /// </summary>
+        /// <param name="rikusimKj">登録NO陸支番号</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        public TVWL202TDTO GetNotificationCarInfo(string rikusimKj, string noSyasyuKb, 
+            string noGyotaiCd, string noSeiriNo)
+        {
+            DataTable dataTable = this.DbContext.IC9L20101Repository.GetNotificationCarInfo(
+                    rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
+
+            // 車両情報該当無の場合
+            if (dataTable.Rows.Count <= 0)
+            {
+                return null;
+            }
+
+            TVWL202TDTO dto = new TVWL202TDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dataTable);
+
+            return dto;
+        }
+
+        /// <summary>
+        /// 未登録車両テーブルの車両情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        public TVWL202TDTO GetUnRegisteredCarInfo(string kaisyaCd, string tenpoCd,
+            string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            DataTable dataTable = this.DbContext.IC9L20101Repository.GetUnRegisteredCarInfo(
+                kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
+
+            // 車両情報該当無の場合
+            if (dataTable.Rows.Count <= 0)
+            {
+                return null;
+            }
+
+            TVWL202TDTO dto = new TVWL202TDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dataTable);
+
+            return dto;
+        }
+
+        /// <summary>
+        /// 顧客情報を取得する
+        /// </summary>
+        /// <param name="costomerID">顧客ID</param>
+        /// <returns>顧客情報</returns>
+        public TVWL203TDTO GetCostomerInfo(string costomerID)
+        {
+            DataTable dt = this.DbContext.IC9L20101Repository.GetCostomerInfo(costomerID);
+
+            // 顧客情報該当無の場合
+            if (dt.Rows.Count <= 0)
+            {
+                return null;
+            }
+
+            TVWL203TDTO dto = new TVWL203TDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
+        }
+
+        /// <summary>
+        /// 未登録顧客テーブルの顧客情報を取得する
+        /// </summary>
+        /// <param name="costomerID">顧客ID</param>
+        /// <returns>顧客情報</returns>
+        public TVWL203TDTO GetUnRegisteredCostomerInfo(string costomerID)
+        {
+            DataTable dt = this.DbContext.IC9L20101Repository.GetUnRegisteredCostomerInfo(costomerID);
+
+            // 顧客情報該当無の場合
+            if (dt.Rows.Count <= 0)
+            {
+                return null;
+            }
+
+            TVWL203TDTO dto = new TVWL203TDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
+        }
+
+        /// <summary>
+        /// 来店通知情報の登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tohoFg">徒歩来店フラグ</param>
+        /// <param name="kentiDt">検知日時</param>
+        /// <param name="uketsikeDt">受付日時</param>
+        /// <param name="rikusimKj">登録ＮＯ陸支名称</param>
+        /// <param name="noSyasyuKb">登録ＮＯ車種区分</param>
+        /// <param name="noGyotaiCd">登録ＮＯ業態コード</param>
+        /// <param name="noSeiriNo">登録ＮＯ整理番号</param>
+        /// <param name="gKameraCd">ゲートカメラコード</param>
+        /// <param name="syasyuKb">車種区分</param>
+        /// <param name="rttKb">通知区分</param>
+        /// <param name="ukestCd">受付ステータス</param>
+        /// <param name="ukesyaCd">受付ユーザーID</param>
+        /// <param name="sksisyaCd">データ作成ユーザーID</param>
+        /// <param name="ksnsyaCd">データ更新ユーザーID</param>
+        /// <param name="sksikinoCd">データ作成アプリID</param>
+        /// <param name="ksnkinoCd">データ更新アプリID</param>
+        /// <returns>処理結果</returns>
+        public int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string tohoFg, 
+            DateTime kentiDt, DateTime uketsikeDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, 
+            string noSeiriNo, string gKameraCd, string syasyuKb, string rttKb, string ukestCd, string ukesyaCd, 
+            string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd)
+        {
+            // データモデル作成
+            TVWL201TDTO dto = new TVWL201TDTO();
+            dto.CdKaisya = kaisyaCd;
+            dto.CdTenpo = tenpoCd;
+            dto.FgToho = tohoFg;
+            dto.DtKenti = kentiDt;
+            dto.DtUketsike = uketsikeDt;
+            dto.KjRikusim = rikusimKj;
+            dto.KbNosyasyu = noSyasyuKb;
+            dto.CdNogyotai = noGyotaiCd;
+            dto.NoNoseiri = noSeiriNo;
+            dto.CdGkamera = gKameraCd;
+            dto.KbSyasyu = syasyuKb;
+            dto.KbRtt = rttKb;
+            dto.CdUkest = ukestCd;
+            dto.CdUkesya = ukesyaCd;
+            dto.CdSksisya = sksisyaCd;
+            dto.CdKsnsya = ksnsyaCd;
+            dto.CdKsnkino = sksikinoCd;
+            dto.CdKsnkino = ksnkinoCd;
+
+            // 非通知車両IDを取得
+            dto.CdRtt = this.DbContext.IC9L20101Repository.GetRttCd();
+
+            // 非通知車両情報の登録
+            int result = this.DbContext.IC9L20101Repository.SetNonNotificationVehicle(dto);
+            
+            return result;
+        }
+
+        /// <summary>
+        /// 来店通知_顧客の作成
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cstmrId">顧客ＩＤ</param>
+        /// <param name="tnstCd">担当スタッフコード</param>
+        /// <param name="tnstnmKj">担当スタッフ名称</param>
+        /// <param name="shasinMj">顔写真</param>
+        /// <param name="meigimeKn">お客様名カナ</param>
+        /// <param name="meigimeKj">お客様名漢字</param>
+        /// <param name="tntscKyotenMj">担当SC_拠点</param>
+        /// <param name="tntscKj">担当SC名</param>
+        /// <param name="seibetuCd">性別</param>
+        /// <param name="nendaiNu">年代</param>
+        /// <param name="dhdanseiNu">同伴者数_男性</param>
+        /// <param name="dhjoseiNu">同伴者数_女性</param>
+        /// <param name="dhkodomoNu">同伴者数_子供</param>
+        /// <param name="sakuseiDt">データ作成日時</param>
+        /// <param name="kosinDt">テータ更新日時</param>
+        /// <param name="sksisyaCd">データ作成ユーザーID</param>
+        /// <param name="ksnsyaCd">データ更新ユーザーID</param>
+        /// <param name="sksikinoCd">データ作成アプリID</param>
+        /// <param name="ksnkinoCd">データ更新アプリID</param>
+        /// <returns>作成した来店通知_顧客情報</returns>
+        public TVWL203TDTO CreateCostomerInfo(decimal rttCd, string kaisyaCd, string tenpoCd, string cstmrId,
+            string tnstCd, string tnstnmKj, string shasinMj, string meigimeKn, string meigimeKj,
+            string tntscKyotenMj, string tntscKj, string seibetuCd, decimal nendaiNu,
+            decimal dhdanseiNu, decimal dhjoseiNu, decimal dhkodomoNu, DateTime sakuseiDt,
+            DateTime kosinDt, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd)
+        {
+            // データモデル作成
+            TVWL203TDTO dto = new TVWL203TDTO();
+            dto.CdRtt = rttCd;
+            dto.CdKaisya = kaisyaCd;
+            dto.CdTenpo = tenpoCd;
+            dto.IdCstmr = cstmrId;
+            dto.CdTnst = tnstCd;
+            dto.KjTnstnm = tnstnmKj;
+            dto.MjShasin = shasinMj;
+            dto.KnMeigime = meigimeKn;
+            dto.KjMeigime = meigimeKj;
+            dto.MjTntscKyoten = tntscKyotenMj;
+            dto.KjTntsc = tntscKj;
+            dto.CdSeibetu = seibetuCd;
+            dto.NuNendai = nendaiNu;
+            dto.NuDhdansei = dhdanseiNu;
+            dto.NuDhjosei = dhjoseiNu;
+            dto.NuDhkodomo = dhkodomoNu;
+            dto.DtSakusei = sakuseiDt;
+            dto.DtKosin = kosinDt;
+            dto.CdSksisya = sksisyaCd;
+            dto.CdKsnsya = ksnsyaCd;
+            dto.CdKsnkino = sksikinoCd;
+            dto.CdKsnkino = ksnkinoCd;
+
+            return dto;
+        }
+
+        /// <summary>
+        /// エビデンスログ出力
+        /// </summary>
+        /// <param name="folderPath">フォルダパス名</param>
+        /// <param name="startDt">処理開始時間</param>
+        /// <param name="fileType">ファイル種類</param>
+        /// <remarks>true:受信データ出力, false:結果出力</remarks>
+        /// <param name="content">出力内容</param>
+        public void OutputEvidenceFile(string folderPath, DateTime startDt, bool fileType, string content)
+        {
+            StreamWriter evidence = null;
+
+            // ファイル名
+            string fileName = folderPath + "\\" + startDt.ToString("yyyyMMddHHmmss");
+            if (fileType)
+            {
+                // 受信データ出力
+                fileName = fileName + "_IN.txt";
+
+                if (!File.Exists(fileName))
+                {
+                    // フォルダがない場合は作成する
+                    Directory.CreateDirectory(@folderPath);
+                }
+            }
+            else
+            {
+                // 結果出力
+                fileName = fileName + "_OUT.txt";
+            }
+
+            try
+            {
+                // エビデンスファイル出力
+                evidence = new StreamWriter(fileName);
+                evidence.Write(content);
+            }
+            finally
+            {
+                if (evidence != null)
+                {
+                    evidence.Close();
+                }
+            }
+        }
+
+        /// <summary>
+        /// オプション項目の値の取得
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <param name="item">項目</param>
+        /// <returns>項目の値</returns>
+        /// <remarks>項目のタグがない場合は""を返す</remarks>
+        public string GetOptionalItem(XmlDocument xml, string item)
+        {
+            if (xml.GetElementsByTagName(item.ToString()).Count == 0)
+            {
+                // 項目タグがない場合
+                return "";
+            }
+
+            // 項目タグがある場合
+            return xml.GetElementsByTagName(item.ToString())[0].InnerText;
+        }
+        #endregion
+
+        #region 非公開関数
+        /// <summary>
+        /// 項目ごとの入力チェック
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <param name="itemType">項目</param>
+        /// <param name="mandatory">必須項目種類</param>
+        /// <param name="sizeType">項目サイズタイプ</param>
+        /// <param name="size">項目サイズ</param>
+        /// <param name="valueType">値タイプ</param>
+        /// <returns>チェック結果</returns>
+        private int CheckData(XmlDocument xml, Item itemType, DataMandatory mandatory, DataSizeType sizeType,
+            int size, ValueType valueType)
+        {
+            try
+            {
+                // 項目必須チェック
+                if (!CheckFieldRequired(xml, itemType, mandatory))
+                {
+                    // 車種区分及び入出区分は値が存在しない場合はここでチェックを終了する
+                    if (itemType == Item.KbSyasyu || itemType == Item.KbInOut)
+                    {
+                        return NO_ERROR_CODE;
+                    }
+                    
+                    return FIELDREQUIRED_ERROR + (int)itemType;
+                }
+                // 項目サイズチェック
+                if (!CheckItemSize(xml, itemType, sizeType, size))
+                {
+                    return ITEMSIZE_ERROR + (int)itemType;
+                }
+                // 値チェック
+                if (!CheckValue(xml, itemType, valueType))
+                {
+                    return VALUE_EROR + (int)itemType;
+                }
+            }
+            catch
+            {
+                // XML不正
+                return XML_ERROR;
+            }
+
+            // 正常終了
+            return NO_ERROR_CODE;
+        }
+
+        /// <summary>
+        /// 項目必須チェック
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <param name="data">チェック項目</param>
+        /// <param name="dataType">項目種類</param>
+        /// <returns>チェック結果(true:項目あり, false:項目なし)</returns>
+        private bool CheckFieldRequired(XmlDocument xml, Item data, DataMandatory dataType)
+        {
+            switch (dataType)
+            {
+                case DataMandatory.MANDATORY:
+                    // 必須項目の場合
+                    if (xml.GetElementsByTagName(data.ToString()).Count == 0 ||
+                        (xml.GetElementsByTagName(data.ToString()).Count > 0 &&
+                        string.IsNullOrEmpty(xml.GetElementsByTagName(data.ToString())[0].InnerText)))
+                    {
+                        // 項目なしの場合
+                        return false;
+                    }
+                    break;
+                case DataMandatory.OPTIONAL:
+                    // オプション項目の場合
+                    if (xml.GetElementsByTagName(data.ToString()).Count == 0 ||
+                        string.IsNullOrEmpty(xml.GetElementsByTagName(data.ToString())[0].InnerText))
+                    {
+                        // 項目タグなしもしくは値なしの場合
+                        return false;
+                    }
+                    break;
+                default:
+                    // その他の場合
+                    return false;
+            }
+            // 項目ありの場合
+            return true;
+        }
+
+        /// <summary>
+        /// 項目サイズチェック
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <param name="dataItem">チェック項目</param>
+        /// <param name="dataType">チェック対象型</param>
+        /// <param name="size">チェック対象サイズ</param>
+        /// <returns>チェック結果(true:サイズ異常なし, false:サイズ異常あり)</returns>
+        private bool CheckItemSize(XmlDocument xml, Item dataItem, DataSizeType dataType, int size)
+        {
+            switch (dataType)
+            {
+                case DataSizeType.CHAR:
+                    // charの場合
+                    if (xml.GetElementsByTagName(dataItem.ToString())[0].InnerText.Length != size)
+                    {
+                        return false;
+                    }
+                    break;
+                case DataSizeType.VARCHAR2:
+                    // varchar2の場合
+                    if (xml.GetElementsByTagName(dataItem.ToString())[0].InnerText.Length > size)
+                    {
+                        return false;
+                    }
+                    break;
+                default:
+                    // その他の場合
+                    return false;
+            }
+
+            // サイズ異常なし
+            return true;
+        }
+
+        /// <summary>
+        /// 値チェック
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <param name="dataItem">チェック項目</param>
+        /// <param name="dataType">値チェックタイプ</param>
+        /// <returns>チェック結果(true:値に異常なし, false:値に異常あり)</returns>
+        private bool CheckValue(XmlDocument xml, Item dataItem, ValueType dataType)
+        {
+            bool result;
+            switch (dataType)
+            {
+                case ValueType.DATE:
+                    // 日付のフォーマット
+                    DateTime date;
+                    result = DateTime.TryParseExact(
+                        xml.GetElementsByTagName(dataItem.ToString())[0].InnerText, FMT_DT,
+                        DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None, out date);
+                    return result;
+                case ValueType.FULLWIDTH:
+                    // 全角
+                    result = (xml.GetElementsByTagName(dataItem.ToString())[0].InnerText.Length * 2)
+                                == (Encoding.GetEncoding("Shift-JIS")
+                                .GetByteCount(xml.GetElementsByTagName(dataItem.ToString())[0].InnerText));
+                    return result;
+                case ValueType.HALFWIDTHALPHANUMERIC:
+                    // 半角英数字
+                    result = System.Text.RegularExpressions.Regex.IsMatch(
+                        xml.GetElementsByTagName(dataItem.ToString())[0].InnerText, @"^[0-9a-zA-Z]+$");
+                    return result;
+                case ValueType.HALFWIDTHNUMBERS:
+                    // 半角数字(ゼロ埋め無)
+                    result = System.Text.RegularExpressions.Regex.IsMatch(
+                        xml.GetElementsByTagName(dataItem.ToString())[0].InnerText, @"^[0-9]+$");
+                    return result;
+                case ValueType.KBSYASYU:
+                    // 車種区分
+                    return LIST_KB_SYASYU.Contains(xml.GetElementsByTagName(dataItem.ToString())[0].InnerText);
+                case ValueType.KBINOUT:
+                    // 入出区分
+                    return LIST_KB_INOUT.Contains(xml.GetElementsByTagName(dataItem.ToString())[0].InnerText);
+                case ValueType.OTHER:
+                    // その他(チェック無)
+                    return true;
+                default:
+                    // その他の場合
+                    return false;
+            }
+        }
+        #endregion
+    }
+}

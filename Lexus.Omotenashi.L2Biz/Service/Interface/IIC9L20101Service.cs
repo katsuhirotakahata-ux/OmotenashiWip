@@ -1,0 +1,165 @@
+﻿using Lexus.Omotenashi.L2DbAccess.DTO;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Xml;
+
+namespace Lexus.Omotenashi.L2Biz.Service.Interface
+{
+    /// <summary>
+    /// IC9L20101_ナンバー通知APIのインターフェイス
+    /// </summary>
+    public interface IIC9L20101Service
+    {
+        /// <summary>
+        /// 入力チェック
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <returns>終了コード</returns>
+        int CheckInputData(XmlDocument xml);
+
+        /// <summary>
+        /// 受信ナンバーを来店通知_非通知車両と照合する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>来店通知_非通知車両情報の有無</returns>
+        /// <remarks>true:該当有, false:該当無</remarks>
+        bool CheckNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
+        /// 受信ナンバーから「車両位置情報取得」APIを用いて情報取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>車両位置情報の有無</returns>
+        /// <remarks>true:該当有, false:該当無</remarks>
+        bool CheckVisitVehicleInfo(string kaisyaCd, string tenpoCd, string rttCd);
+
+        /// <summary>
+        /// 来店予定情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="findDate">抽出したい年月日(YYYYMMDD)</param>
+        /// <param name="rikusimKj">陸支番号</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>来店予定リスト</returns>
+        List<TVWL201TDTO> GetReservationInfo(string kaisyaCd, string tenpoCd, DateTime findDate, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+        //TODO 本当は戻り値はList<ReservationDTO>
+
+        /// <summary>
+        /// 車両情報を取得する
+        /// </summary>
+        /// <param name="rikusimKj">登録NO陸支番号</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        TVWL202TDTO GetNotificationCarInfo(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
+        /// 未登録車両テーブルの車両情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        TVWL202TDTO GetUnRegisteredCarInfo(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
+        /// 顧客情報を取得する
+        /// </summary>
+        /// <param name="costomerID">顧客ID</param>
+        /// <returns>顧客情報</returns>
+        TVWL203TDTO GetCostomerInfo(string costomerID);
+
+        /// <summary>
+        /// 未登録顧客テーブルの顧客情報を取得する
+        /// </summary>
+        /// <param name="costomerID">顧客ID</param>
+        /// <returns>顧客情報</returns>
+        TVWL203TDTO GetUnRegisteredCostomerInfo(string costomerID);
+
+        /// <summary>
+        /// 来店通知情報の登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tohoFg">徒歩来店フラグ</param>
+        /// <param name="kentiDt">検知日時</param>
+        /// <param name="uketsikeDt">受付日時</param>
+        /// <param name="rikusimKj">登録ＮＯ陸支名称</param>
+        /// <param name="noSyasyuKb">登録ＮＯ車種区分</param>
+        /// <param name="noGyotaiCd">登録ＮＯ業態コード</param>
+        /// <param name="noSeiriNo">登録ＮＯ整理番号</param>
+        /// <param name="gKameraCd">ゲートカメラコード</param>
+        /// <param name="syasyuKb">車種区分</param>
+        /// <param name="rttKb">通知区分</param>
+        /// <param name="ukestCd">受付ステータス</param>
+        /// <param name="ukesyaCd">受付ユーザーID</param>
+        /// <param name="sksisyaCd">データ作成ユーザーID</param>
+        /// <param name="ksnsyaCd">データ更新ユーザーID</param>
+        /// <param name="sksikinoCd">データ作成アプリID</param>
+        /// <param name="ksnkinoCd">データ更新アプリID</param>
+        /// <returns>処理結果</returns>
+        int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string tohoFg, DateTime kentiDt, DateTime uketsikeDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string gKameraCd, string syasyuKb, string rttKb, string ukestCd, string ukesyaCd, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
+
+        /// <summary>
+        /// 来店通知_顧客の作成
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cstmrId">顧客ＩＤ</param>
+        /// <param name="tnstCd">担当スタッフコード</param>
+        /// <param name="tnstnmKj">担当スタッフ名称</param>
+        /// <param name="shasinMj">顔写真</param>
+        /// <param name="meigimeKn">お客様名カナ</param>
+        /// <param name="meigimeKj">お客様名漢字</param>
+        /// <param name="tntscKyotenMj">担当SC_拠点</param>
+        /// <param name="tntscKj">担当SC名</param>
+        /// <param name="seibetuCd">性別</param>
+        /// <param name="nendaiNu">年代</param>
+        /// <param name="dhdanseiNu">同伴者数_男性</param>
+        /// <param name="dhjoseiNu">同伴者数_女性</param>
+        /// <param name="dhkodomoNu">同伴者数_子供</param>
+        /// <param name="sakuseiDt">データ作成日時</param>
+        /// <param name="kosinDt">テータ更新日時</param>
+        /// <param name="sksisyaCd">データ作成ユーザーID</param>
+        /// <param name="ksnsyaCd">データ更新ユーザーID</param>
+        /// <param name="sksikinoCd">データ作成アプリID</param>
+        /// <param name="ksnkinoCd">データ更新アプリID</param>
+        /// <returns>作成した来店通知_顧客情報</returns>
+        TVWL203TDTO CreateCostomerInfo(decimal rttCd, string kaisyaCd, string tenpoCd, string cstmrId, string tnstCd, string tnstnmKj, string shasinMj, string meigimeKn, string meigimeKj, string tntscKyotenMj, string tntscKj, string seibetuCd, decimal nendaiNu, decimal dhdanseiNu, decimal dhjoseiNu, decimal dhkodomoNu, DateTime sakuseiDt, DateTime kosinDt, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
+
+        /// <summary>
+        /// エビデンスログ出力
+        /// </summary>
+        /// <param name="folderPath">フォルダパス名</param>
+        /// <param name="startDt">処理開始時間</param>
+        /// <param name="fileType">ファイル種類</param>
+        /// <remarks>true:入力, false:出力</remarks>
+        /// <param name="content">出力内容</param>
+        void OutputEvidenceFile(string folderPath, DateTime startDt, bool fileType, string content);
+
+        /// <summary>
+        /// オプション項目の値の取得
+        /// </summary>
+        /// <param name="xml">受信データ</param>
+        /// <param name="item">項目</param>
+        /// <returns>項目の値</returns>
+        /// <remarks>項目のタグがない場合は""を返す</remarks>
+        string GetOptionalItem(XmlDocument xml, string item);
+    }
+}

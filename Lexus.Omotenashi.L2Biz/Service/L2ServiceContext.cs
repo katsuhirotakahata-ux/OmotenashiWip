@@ -1,0 +1,52 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L2DbAccess;
+using Lexus.Omotenashi.L2Biz.Service;
+using Lexus.Omotenashi.L2Biz.Service.Interface;
+
+namespace Lexus.Omotenashi.L2Biz.Service
+{
+    public class L2ServiceContext : BaseServiceContext
+    {
+        #region 変数定義
+        private INotifyVisitService _NotifyVisitService;
+        private ISC9L20124Service _SC9L20124Service;
+        private IIC9L20101Service _IC9L20101Service;
+        private ISC9L20125Service _SC9L20125Service;
+        #endregion
+
+        public L2ServiceContext(string programId)
+            : base(programId, new L2DbAccessContext(programId))
+        {
+        }
+
+        public L2ServiceContext(string programId, BaseDbAccessContext dbContext)
+            : base(programId, dbContext)
+        {
+        }
+
+        #region サービスコンテキスト取得
+        public INotifyVisitService NotifyVisitService
+        {
+            get { return _NotifyVisitService ?? (_NotifyVisitService = new NotifyVisitService((L2ServiceContext)this)); }
+        }
+        public ISC9L20124Service SC9L20124Service
+        {
+            get { return _SC9L20124Service ?? (_SC9L20124Service = new SC9L20124Service((L2ServiceContext)this)); }
+        }
+        public IIC9L20101Service IC9L20101Srvice
+        {
+            get { return _IC9L20101Service ?? (_IC9L20101Service = new IC9L20101Service((L2ServiceContext)this)); }
+        }
+        public ISC9L20125Service SC9L20125Service
+        {
+            get { return _SC9L20125Service ?? (_SC9L20125Service = new SC9L20125Service((L2ServiceContext)this)); }
+        }
+        #endregion
+    }
+}

@@ -1,0 +1,165 @@
+﻿/*=======================================================
+popup */
+.popup{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 470px;
+    background-color: #4c4c4c;
+    border-radius: 20px;
+    box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    border-style: solid;
+    border-width: 5px;
+    border-color: #a6a6a6;
+    
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex-direction: column; /* Safari */
+    flex-direction:         column;
+}
+
+/*=======================================================
+popupHeader */
+.popupHeader{
+    background: url("../Image/SC3AX0010/idg_gradient_title.png") repeat-x rgb(51, 51, 51); 
+    height: 53px; 
+    line-height: 53px; 
+    max-height: 53px;
+    text-align: center; 
+    color: #ffffff; 
+    overflow: hidden;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    -webkit-flex: 1;
+    -ms-flex: 1;
+}
+
+/*=======================================================
+popupContentsArea */
+.popupContentsArea{
+    width: 100%;
+    height: 500px;
+    text-align: center;
+    -webkit-flex: 2;
+    -ms-flex: 2;
+    
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    justify-content: center;
+}
+
+.popupInputArea{
+    width: 100%;
+    height: 100%;
+    
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex-direction: column; /* Safari */
+    -ms-flex-direction:     column;
+}
+
+.inputRow{
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex: 1;
+    -ms-flex: 1;
+    -webkit-align-items: center;
+    -ms-align-items:     center;
+    align-items:         center;
+    min-height: 50px;
+}
+
+.inputRow li{
+    margin-left: 10px;
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+}
+
+.inputTitle{
+    width: 250px;
+    height: 50px;
+    line-height: 50px;
+    text-align: left;
+}
+
+.inputLabel{
+    width: 500px;
+    height: 60px;
+    margin-right: 5px;
+    font-size: 45px;
+    text-align: left;
+}
+
+.inputTxt{
+    width: 600px;
+    height: 60px;
+    margin-right: 5px;
+    font-size: 45px;
+    text-align: left;
+}
+
+.inputBtn{
+    width: 240px;
+    height: 60px;
+    line-height: 60px;
+    text-align: center; 
+    color: #ffffff;
+    box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    background-color: rgb(208, 206, 206);
+    color: rgb(184, 134, 11);
+    border-radius: 10px;
+}
+
+.active{
+    background-color: #ffd966;
+}
+
+#NonNotifyType {
+    width: 600px;
+    height: 60px;
+    font-size: 45px;
+}
+
+/*=======================================================
+popupFooter */
+.popupFooter{
+    width: 100%;
+    height: 50px;
+    max-height: 50px;
+    text-align: center;
+    text-shadow: 0px 0px 2px rgba(0,0,0,0.5);
+    margin: 10px 0px 10px 0px;
+    -webkit-flex: 1;
+    -ms-flex: 1;
+}
+
+.popupFooterBtnArea{
+    display: inline-block;
+}
+
+.popupFooterButton{
+    width: 358px;
+    height: 50px;
+    background-color: #2a538d;
+    box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    border-radius: 10px;
+    float: left;
+    line-height: 50px;
+    text-align: center; 
+    color: #ffffff;
+    
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #001ca8), color-stop(0.00, #2476ff));
+    background: -webkit-linear-gradient(#2476ff, #001ca8);
+    background: -ms-linear-gradient(#2476ff, #001ca8);
+    background: linear-gradient(#2476ff, #001ca8);
+}
+
+#popupOk{
+    margin-left: 25px;
+}
