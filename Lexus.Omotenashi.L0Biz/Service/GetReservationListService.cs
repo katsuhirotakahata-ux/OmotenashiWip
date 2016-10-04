@@ -40,15 +40,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // kaisyaCd, tenpoCd, yoteiDdいずれかがNULLあるいは空白の場合、例外処理
             if (String.IsNullOrEmpty(kaisyaCd))
             {
-                throw new ArgumentException("会社コードが引数に指定されていません");
+                throw new ArgumentException("kaisyaCd");
             }
             if (String.IsNullOrEmpty(tenpoCd))
             {
-                throw new ArgumentException("店舗コードが引数に指定されていません");
+                throw new ArgumentException("tenpoCd");
             }
             if (String.IsNullOrEmpty(yoyakuDt))
             {
-                throw new ArgumentException("予約年月日が引数に指定されていません");
+                throw new ArgumentException("yoyakuDt");
             }
 
             // 引数チェック(NULLの場合空白に変換)            
