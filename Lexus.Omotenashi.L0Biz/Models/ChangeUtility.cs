@@ -33,10 +33,23 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <returns>色の和名</returns>
         static public string ChangeColorName(string colorCode)
         {
+            if (string.IsNullOrWhiteSpace(colorCode))
+            {
+                throw new AggregateException("colorCode");
+            }
             //先頭の文字を取り出す
             char firstCode = colorCode[0];
-            //マップから色の和名を取り出す
-            string colorName = ColorDictionary[firstCode];
+            string colorName = null;
+
+            if (ColorDictionary.ContainsKey(firstCode))
+            {
+                //マップから色の和名を取り出す
+                colorName = ColorDictionary[firstCode];
+            }
+            else
+            {
+                throw new AggregateException("firstCode");
+            }
 
             return colorName;
         }
@@ -44,11 +57,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 渡された文字列に法人名がある場合、略称に置換して返します。
         /// </summary>
-        /// <param name="CompanyName">法人名が含まれる文字列</param>
+        /// <param name="companyName">法人名が含まれる文字列</param>
         /// <returns>法人名を略称に置換した文字列</returns>
-        static public string ChangeAbbreviatedName(string CompanyName)
+        static public string ChangecompanyName(string companyName)
         {
-            string abbreviatedName = CompanyName;
+            if (string.IsNullOrEmpty(companyName))
+            {
+                return companyName;
+            }
+            string abbreviatedName = companyName;
             //会社系
             abbreviatedName = abbreviatedName.Replace("　株式会社", "(株)");
             abbreviatedName = abbreviatedName.Replace(" 株式会社", "(株)");
