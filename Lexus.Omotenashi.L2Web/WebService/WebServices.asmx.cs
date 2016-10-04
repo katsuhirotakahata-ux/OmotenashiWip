@@ -402,7 +402,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             //    NoSyasyu,
                             //    NoGyotai,
                             //    NoSeiri);
-                            List<ReservationModel> resInfoList = l0ServiceContext.GetReservationList.GetReservationList(
+                            List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
                                     CdKaisya,
                                     CdTenpo,
                                     DateTime.Now.Date.ToString(), // TODO フォーマット不明
