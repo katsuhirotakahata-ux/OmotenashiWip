@@ -19,8 +19,7 @@ icrop.push = {};
  * WebSocketの接続先URL
  * @return {String}
  */
-icrop.push.C_WEB_SOCKET_URL = "ws://192.168.100.100:50001/Push/PushService.svc";
-
+icrop.push.C_WEB_SOCKET_URL = "ws://192.168.52.4:50001/Push/PushService.svc";
 
 /**
  * 接続タイプの定数

@@ -48,7 +48,7 @@ $(function(){
     function initPush(){
         
         if (icrop.push && (typeof icrop.push.Execute) === 'function') {
-            icrop.push.Execute("icrop:lgin:NSK001@LEXUS");
+            icrop.push.Execute("icrop:lgin:SC9L20115@02108");
             return;
         }
     }
