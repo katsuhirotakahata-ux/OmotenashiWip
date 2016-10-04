@@ -227,6 +227,12 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// </summary>
         [Column("KJ_SYAINMEI")]
         public string KjSyainmei { get; set; }
+
+        /// <summary>
+        /// ŽÔ—¼‰æ‘œƒtƒ@ƒCƒ‹–¼
+        /// </summary>
+        [Column("MJ_VCLPICNM")]
+        public string MjVclpicnm { get; set; }
     }
 }
 
