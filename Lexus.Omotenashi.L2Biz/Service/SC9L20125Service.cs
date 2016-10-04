@@ -77,15 +77,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             return this.DbContext.SC9L20125Repository.DeleteNonNotifyInfo(htsyaryoCd);
         }
-
-        /// <summary>
-        /// Push通知処理
-        /// </summary>
-        public void SendPush()
-        {
-            // TODO:Push処理を実装
-
-        }
         #endregion
 
         #region 非公開関数

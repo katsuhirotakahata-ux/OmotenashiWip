@@ -79,7 +79,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     return new EmptyResult();
                 }
 
-                string logParam = string.Format("param:rttCdhtsyaryoCd=[{0}], rttCdhtsyaryoCd=[{1}], rttCdhtsyaryoCd=[{2}]", nonNotifyType, memo, regNumber);
+                string logParam = string.Format("param:nonNotifyType=[{0}], memo=[{1}], regNumber=[{2}]", nonNotifyType, memo, regNumber);
                 Log.Info(" 検索処理 開始" + logParam);
 
                 // モデル作成
@@ -115,15 +115,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     return new EmptyResult();
                 }
 
-                string logParam = string.Format("param:rttCdhtsyaryoCd=[{0}]", htsyaryoCd);
+                string logParam = string.Format("param:htsyaryoCd=[{0}], nonNotifyType=[{1}], memo=[{2}], regNumber=[{3}]"
+                    , htsyaryoCd, nonNotifyType, memo, regNumber);
 
                 Log.Info(" 非通知車両情報の削除処理 開始" + logParam);
 
                 // 非通知車両情報を登録
                 this.Context.SC9L20125Service.DeleteNonNotifyVcl(htsyaryoCd);
-
-                // Push通知
-                this.Context.SC9L20125Service.SendPush();
 
                 // 再検索
                 this.Model = this.Context.SC9L20125Service.GetSearchData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, nonNotifyType, memo, regNumber);

@@ -34,10 +34,5 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="htsyaryoCd">非通知車両ID</param>
         /// <returns>処理結果</returns>
         int DeleteNonNotifyVcl(decimal htsyaryoCd);
-
-        /// <summary>
-        /// Push通知処理
-        /// </summary>
-        void SendPush();
     }
 }
