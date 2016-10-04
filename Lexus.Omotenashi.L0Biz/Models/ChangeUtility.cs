@@ -11,19 +11,19 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 色の名称を判別する為のマップ
         /// </summary>
-        static private readonly System.Collections.ObjectModel.ReadOnlyDictionary<char, string>
-            ColorDictionary = new System.Collections.ObjectModel.ReadOnlyDictionary<char, string>(new Dictionary<char, string>() 
+        static private readonly System.Collections.ObjectModel.ReadOnlyDictionary<int, string>
+            ColorDictionary = new System.Collections.ObjectModel.ReadOnlyDictionary<int, string>(new Dictionary<int, string>() 
             {
-                {'0', "白"},
-                {'1', "銀"},
-                {'2', "黒"},
-                {'3', "赤"},
-                {'4', "橙"},
-                {'5', "黄"},
-                {'6', "緑"},
-                {'7', "水色"},
-                {'8', "青"},
-                {'9', "紫"}
+                {0, "白"},
+                {1, "銀"},
+                {2, "黒"},
+                {3, "赤"},
+                {4, "橙"},
+                {5, "黄"},
+                {6, "緑"},
+                {7, "水色"},
+                {8, "青"},
+                {9, "紫"}
             });
 
         /// <summary>
@@ -37,12 +37,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
             {
                 throw new ArgumentException("colorCode");
             }
-            //先頭の文字を取り出す
-            char firstCode = colorCode[0];
 
-            if (!ColorDictionary.ContainsKey(firstCode))
+            int firstCode;
+            if (!int.TryParse(colorCode.Substring(0, 1), out firstCode))
             {
-                throw new AggregateException("firstCode");
+                throw new ArgumentException("firstCode");
             }
             //マップから色の和名を取り出す
             string colorName = ColorDictionary[firstCode];
