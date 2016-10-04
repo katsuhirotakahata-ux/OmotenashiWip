@@ -45,8 +45,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(" 初期表示処理 開始");
 
                 // モデル作成
-                //this.Model = this.Context.SC9L20115Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, FUNC_ID, UserInfo.CdSyain);
-                this.Model = this.Context.SC9L20115Service.GetInitData("01", "096", FUNC_ID, "111111");
+                this.Model = this.Context.SC9L20115Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, FUNC_ID, UserInfo.CdSyain);
 
                 //List<SelectListItem> selectList = new List<SelectListItem>();
 
