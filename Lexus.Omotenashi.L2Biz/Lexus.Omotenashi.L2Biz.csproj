@@ -60,7 +60,6 @@
     <Compile Include="Service\L2ServiceContext.cs" />
     <Compile Include="Service\NotifyVisitService.cs" />
     <Compile Include="Service\SC9L20115Service.cs" />
-    <Compile Include="Service\PushUtility.cs" />
     <Compile Include="Service\SC9L20124Service.cs" />
     <Compile Include="Service\SC9L20125Service.cs" />
     <Compile Include="Service\SC9L20121Service.cs" />
