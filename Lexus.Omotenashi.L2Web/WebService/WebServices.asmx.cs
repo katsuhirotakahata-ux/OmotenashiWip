@@ -44,7 +44,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <summary>
         /// 終了コード(データ存在エラー)
         /// </summary>
-        private const string DATA_PRESENCE_ERROR = "1101";
+        private const string DATA_PRESENCE_ERROR = "1001";
         /// <summary>
         /// 終了コード(データ更新エラー)
         /// </summary>
@@ -553,6 +553,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             {
                                 switch (resultCode)
                                 {
+                                    case DATA_PRESENCE_ERROR:
+                                        message = "来店通知テーブルEntity必須エラー";
+                                        break;
                                     case DATA_UPDATE_ERROR + NOTIFICATON_INSERT:
                                         message = "来店通知_登録エラー";
                                         break;
