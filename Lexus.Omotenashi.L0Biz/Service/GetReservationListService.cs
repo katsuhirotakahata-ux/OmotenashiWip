@@ -37,10 +37,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public List<ReservationModel> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo)
         {
 
-            // kaisyaCd, tenpoCd, yoteiDdいずれかがNULLあるいは空白の場合、カラの情報を返す
-            if (String.IsNullOrEmpty(kaisyaCd) || String.IsNullOrEmpty(tenpoCd) || String.IsNullOrEmpty(yoyakuDt))
+            // kaisyaCd, tenpoCd, yoteiDdいずれかがNULLあるいは空白の場合、例外処理
+            if (String.IsNullOrEmpty(kaisyaCd))
             {
-                return null;
+                throw new ArgumentException("会社コードが引数に指定されていません");
+            }
+            if (String.IsNullOrEmpty(tenpoCd))
+            {
+                throw new ArgumentException("店舗コードが引数に指定されていません");
+            }
+            if (String.IsNullOrEmpty(yoyakuDt))
+            {
+                throw new ArgumentException("予約年月日が引数に指定されていません");
             }
 
             // 引数チェック(NULLの場合空白に変換)            
@@ -48,59 +56,54 @@ namespace Lexus.Omotenashi.L0Biz.Service
             syasyuKb = syasyuKb ?? "";
             gyotaiCd = gyotaiCd ?? "";
             seiriNo = seiriNo ?? "";
+            string tenpoCode = tenpoCd.Trim();
             string rikusiMei = rikusiMe.Trim();
 
             // DBアクセス層の呼び出し
-            var reservarionList = this.DbContext.GetReservationList.GetReservationList(kaisyaCd, tenpoCd, yoyakuDt, rikusiMei, syasyuKb, gyotaiCd, seiriNo);
+            var reservarionList = this.DbContext.GetReservationList.GetReservationList(kaisyaCd, tenpoCode, yoyakuDt, rikusiMei, syasyuKb, gyotaiCd, seiriNo);
 
             List<ReservationModel> list = new List<ReservationModel>();
 
-            if (reservarionList != null)
+            //レコード件数分モデルに格納する
+            foreach (ReservationDTO dto in reservarionList)
             {
-                //レコード件数分モデルに格納する
-                foreach (ReservationDTO dto in reservarionList)
+                ReservationModel reservationModel = new ReservationModel
                 {
-                    ReservationModel reservationModel = new ReservationModel
-                    {
-                        CdKaisya = dto.CdKaisya,
-                        CdTenpo = dto.CdTenpo,
-                        CdOkyaku = dto.CdOkyaku,
-                        DtYoyaku = dto.DtYoyaku,
-                        TmYotei = dto.TmYotei,
-                        KnOkyakuse = dto.KnOkyakuse,
-                        KnOkyakume = dto.KnOkyakume,
-                        KjOkyakum1 = dto.KjOkyakum1,
-                        KjOkyakum2 = dto.KjOkyakum2,
-                        KjNorikusime = dto.KjNorikusime,
-                        KbNosyasyu = dto.KbNosyasyu,
-                        CdNogyotai = dto.CdNogyotai,
-                        NoNoseiri = dto.NoNoseiri,
-                        MjSyamei = dto.MjSyamei,
-                        KjColor = dto.KjColor,
-                        CdColor = dto.CdColor,
-                        CdMokuteki = dto.CdMokuteki,
-                        KjMokuteki = dto.KjMokuteki,
-                        KjKatsudo = dto.KjKatsudo,
-                        MjDaisyame = dto.MjDaisyame,
-                        KjBunrui = dto.KjBunrui,
-                        KjTanto = dto.KjTanto,
-                        KjMeka = dto.KjMeka,
-                        KbRoyal = dto.KbRoyal,
-                        KbFreechk = dto.KbFreechk,
-                        DdSyknmanr = dto.DdSyknmanr,
-                        DdSyodotor = dto.DdSyodotor,
-                        NuSokoukm = dto.NuSokoukm,
-                        MjZyuyomem = dto.MjZyuyomem,
-                        MjSmbmem = dto.MjSmbmem
-                    };
+                    CdKaisya = dto.CdKaisya,
+                    CdTenpo = dto.CdTenpo,
+                    CdOkyaku = dto.CdOkyaku,
+                    DtYoyaku = dto.DtYoyaku,
+                    TmYotei = dto.TmYotei,
+                    KnOkyakuse = dto.KnOkyakuse,
+                    KnOkyakume = dto.KnOkyakume,
+                    KjOkyakum1 = dto.KjOkyakum1,
+                    KjOkyakum2 = dto.KjOkyakum2,
+                    KjNorikusime = dto.KjNorikusime,
+                    KbNosyasyu = dto.KbNosyasyu,
+                    CdNogyotai = dto.CdNogyotai,
+                    NoNoseiri = dto.NoNoseiri,
+                    MjSyamei = dto.MjSyamei,
+                    KjColor = dto.KjColor,
+                    CdColor = dto.CdColor,
+                    CdMokuteki = dto.CdMokuteki,
+                    KjMokuteki = dto.KjMokuteki,
+                    KjKatsudo = dto.KjKatsudo,
+                    MjDaisyame = dto.MjDaisyame,
+                    KjBunrui = dto.KjBunrui,
+                    KjTanto = dto.KjTanto,
+                    KjMeka = dto.KjMeka,
+                    KbRoyal = dto.KbRoyal,
+                    KbFreechk = dto.KbFreechk,
+                    DdSyknmanr = dto.DdSyknmanr,
+                    DdSyodotor = dto.DdSyodotor,
+                    NuSokoukm = dto.NuSokoukm,
+                    MjZyuyomem = dto.MjZyuyomem,
+                    MjSmbmem = dto.MjSmbmem
+                };
 
-                    list.Add(reservationModel);
-                }
+                list.Add(reservationModel);
             }
-            else
-            {
-                return null;
-            }
+
             return list;
         }
         #endregion
