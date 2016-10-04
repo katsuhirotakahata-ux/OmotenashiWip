@@ -498,34 +498,19 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                          NoGyotai,
                                          NoSeiri);
 
-                                // 車両情報を取得
-                                CommonUtil.SetDTOValueFromDataTable(carEntity, dt);
-
-                                // 顧客情報を取得
-                                CommonUtil.SetDTOValueFromDataTable(customerEntity, dt);
-
-                                // 該当有
-                                if (customerEntity.IdCstmr != null)
+                                if (dt != null)
                                 {
-                                    // 顧客情報を保持
-                                    customerEntity.CdKaisya = CdKaisya;
-                                    customerEntity.DtSakusei = DateTime.Now;
-                                    customerEntity.DtKosin = DateTime.Now;
-                                    customerEntity.CdSksisya = FUNCTION_ID;
-                                    customerEntity.CdKsnsya = FUNCTION_ID;
-                                    customerEntity.CdSksikino = FUNCTION_ID;
-                                    customerEntity.CdKsnsya = FUNCTION_ID;
-                                }
-                                // 該当無
-                                else
-                                {
-                                    // 車両情報から未登録顧客テーブルを検索
-                                    customerEntity = l2ServiceContext.IC9L20101Service.GetUnRegisteredCostomerInfo(
-                                        dt.Rows[0]["CD_OKYAKU"].ToString());
+                                    // 車両情報を取得
+                                    carEntity = new TVWL202TDTO();
+                                    CommonUtil.SetDTOValueFromDataTable(carEntity, dt);
+                                    // 顧客情報を取得
+                                    customerEntity = new TVWL203TDTO();
+                                    CommonUtil.SetDTOValueFromDataTable(customerEntity, dt);
                                     // 該当有
-                                    if (customerEntity != null)
+                                    if (customerEntity != null && customerEntity.IdCstmr != null)
                                     {
                                         // 顧客情報を保持
+                                        customerEntity.CdKaisya = CdKaisya;
                                         customerEntity.DtSakusei = DateTime.Now;
                                         customerEntity.DtKosin = DateTime.Now;
                                         customerEntity.CdSksisya = FUNCTION_ID;
@@ -533,7 +518,27 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         customerEntity.CdSksikino = FUNCTION_ID;
                                         customerEntity.CdKsnsya = FUNCTION_ID;
                                     }
+                                    // 該当無
+                                    else
+                                    {
+                                        // 車両情報から未登録顧客テーブルを検索
+                                        customerEntity = l2ServiceContext.IC9L20101Service.GetUnRegisteredCostomerInfo(
+                                            dt.Rows[0]["CD_OKYAKU"].ToString());
+                                        // 該当有
+                                        if (customerEntity != null)
+                                        {
+                                            // 顧客情報を保持
+                                            customerEntity.DtSakusei = DateTime.Now;
+                                            customerEntity.DtKosin = DateTime.Now;
+                                            customerEntity.CdSksisya = FUNCTION_ID;
+                                            customerEntity.CdKsnsya = FUNCTION_ID;
+                                            customerEntity.CdSksikino = FUNCTION_ID;
+                                            customerEntity.CdKsnsya = FUNCTION_ID;
+                                        }
+                                    }
                                 }
+
+
                                 Log.Info("車両情報顧客情報取得 終了");
 
                             }
