@@ -32,6 +32,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return null;
             }
             LoginDTO dto = this.DbContext.DummyLogin.Authenticate(splited[0], splited[1], password);
+
+            if (dto == null)
+            {
+                return null;
+            }
+
             UserInfo userInfo = new UserInfo
             {
                 CdKaisya = dto.CdKaisya,
