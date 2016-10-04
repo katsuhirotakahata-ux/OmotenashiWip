@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" FROM TVWL101T");
                 sb.AppendLine(" WHERE");
                 sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
-                sb.AppendLine("  and trim(CD_TENPO) = :CD_TENPO");
+                sb.AppendLine("  and CD_TENPO = :CD_TENPO");
                 sb.AppendLine("  and DT_YOYAKU = :DT_YOYAKU");
 
                 command.CommandText = sb.ToString();
@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" FROM TVWL101T");
                 sb.AppendLine(" WHERE");
                 sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
-                sb.AppendLine("  AND trim(CD_TENPO) = :CD_TENPO");
+                sb.AppendLine("  AND CD_TENPO = :CD_TENPO");
                 sb.AppendLine("  AND DT_YOYAKU = :DT_YOYAKU");
                 sb.AppendLine("  AND TRIM(KJ_NORIKUSIME) = :KJ_NORIKUSIME");
                 sb.AppendLine("  AND KB_NOSYASYU = :KB_NOSYASYU");

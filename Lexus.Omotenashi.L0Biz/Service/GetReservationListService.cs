@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             syasyuKb = syasyuKb ?? "";
             gyotaiCd = gyotaiCd ?? "";
             seiriNo = seiriNo ?? "";
-            string tenpoCode = tenpoCd.Trim();
+            string tenpoCode = tenpoCd.PadRight(3);
             string rikusiMei = rikusiMe.Trim();
 
             // DBアクセス層の呼び出し
