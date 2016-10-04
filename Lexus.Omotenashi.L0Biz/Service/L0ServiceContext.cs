@@ -53,13 +53,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 汎用通知サービスを取得する
+        /// 来店予定リストサービスを取得する
         /// </summary>
-        public IGetReservationListService GetReservationList
+        public IGetReservationListService Reservation
         {
             get { return _getReservationListService ?? (_getReservationListService = new GetReservationListService(this)); }
         }
-        
+
         #endregion
     }
 }
