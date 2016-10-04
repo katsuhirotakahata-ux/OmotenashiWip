@@ -95,7 +95,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine(" WHERE T201.CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND T201.CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND T201.KB_RTT = '0'");
-                sql.AppendLine("   AND T201.CD_UKEST IN ('1','2','3')");
+                //sql.AppendLine("   AND T201.CD_UKEST IN ('1','2','3')");
                 sql.AppendLine("   AND TO_CHAR(T201.DT_KENTI,'yyyymmdd') = :DT_KENTI");
                 sql.AppendLine(" ORDER BY T201.DT_KENTI");
 
