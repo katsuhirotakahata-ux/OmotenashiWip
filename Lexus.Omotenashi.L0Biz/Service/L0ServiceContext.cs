@@ -57,7 +57,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         public IGetReservationListService Reservation
         {
-            get { return _getReservationListService ?? (_getReservationListService = new GetReservationListService((L0ServiceContext)this)); }
+            get { return _getReservationListService ?? (_getReservationListService = new GetReservationListService(this)); }
         }
 
         #endregion
