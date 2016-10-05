@@ -95,8 +95,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                                             , UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain, UserInfo.KjSyainMei, FUNC_ID);
 
                 // Push通知
-                this.Context.SC9L20124Service.SendPush();
-
+                this.Context.SC9L20124Service.SendPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
                 Log.Info(" 非通知車両情報の登録処理 終了");
 

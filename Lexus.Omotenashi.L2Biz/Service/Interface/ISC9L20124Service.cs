@@ -45,6 +45,8 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <summary>
         /// Push通知処理
         /// </summary>
-        void SendPush();
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        void SendPush(string kaisyaCd, string tenpoCd);
     }
 }
