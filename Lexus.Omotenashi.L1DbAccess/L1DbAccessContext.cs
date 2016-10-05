@@ -5,12 +5,15 @@ using System.Data.Common;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L1DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L1DbAccess
 {
     public class L1DbAccessContext : BaseDbAccessContext
     {
         #region 変数定義
+        private IGetReservationBatRepository _GetReservationBat;
+        private IUpdReservationRepository _UpdReservation;
         #endregion
 
         #region コンストラクタ
@@ -20,6 +23,14 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
         #endregion
         #region リポジトリ
+        public IGetReservationBatRepository GetreservationBat
+        {
+            get { return _GetReservationBat ?? (_GetReservationBat = new GetReservationBatRepository(_programId, UserId, _connection)); }
+        }
+        public IUpdReservationRepository Updreservation
+        {
+            get { return _UpdReservation ?? (_UpdReservation = new UpdReservationRepository(_programId, UserId, _connection)); }
+        }
         #endregion
     }
 }
