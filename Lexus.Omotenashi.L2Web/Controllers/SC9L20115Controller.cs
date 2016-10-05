@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // プッシュID登録
                 if (this.Model != null)
                 {
-                    this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen;
+                    this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
                 }
 
                 //List<SelectListItem> selectList = new List<SelectListItem>();

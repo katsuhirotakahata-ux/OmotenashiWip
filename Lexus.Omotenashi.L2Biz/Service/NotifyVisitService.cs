@@ -146,8 +146,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //3)	各種端末に通知
 
-
-
             //3-1.	管理モニター（受付PC）へ来店通知する
             SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20115);
 
@@ -159,51 +157,48 @@ namespace Lexus.Omotenashi.L2Biz.Service
 	        // ＜条件＞顧客情報の担当SCに宛てて送信する
             // TODO 未実装
 
-            if (info.CustomerInfo != null)
+            // パラメータ配列
+            Dictionary<string, string> Parameter = new Dictionary<string, string>();
+            // 来店通知ID
+            Parameter["TUTI"] = notifyEntity.CdRtt.ToString();
+            // 来店時刻
+            Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
+
+            L2DbAccess.DTO.TVWL203TDTO customerEntity = info.CustomerInfo;
+            if (customerEntity != null)
             {
-                // パラメータ配列
-                Dictionary<string, string> Parameter = new Dictionary<string, string>();
-                // 来店通知ID
-                Parameter["TUTI"] = notifyEntity.CdRtt.ToString();
-                // 来店時刻
-                Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
-
-                L2DbAccess.DTO.TVWL203TDTO customerEntity = info.CustomerInfo;
-                if (customerEntity != null)
-                {
-                    // お客様名(カナ)
-                    Parameter["OKYAKU"] = customerEntity.KnMeigime.ToString();
-                }
-                // 登録番号
-                Parameter["SYABAN"] = notifyEntity.NoNoseiri.ToString();
-
-                L2DbAccess.DTO.TVWL204TDTO planEntity = info.PlanInfo;
-                if (planEntity != null)
-                {
-                    // 来店目的
-                    Parameter["MOKUTEKI"] = planEntity.MjMokuteki.ToString();
-                }
-
-                L2DbAccess.DTO.TVWL202TDTO vehicleEntity = info.VehicleInfo;
-                if (vehicleEntity != null)
-                {
-                    // 車種
-                    Parameter["SYASYU"] = vehicleEntity.MjSyasyu.ToString();
-                    // 車色
-                    Parameter["IRO"] = vehicleEntity.MjColor.ToString();
-                }
-                // 留意事項
-                Parameter["RYUI"] = ""; // TODO 未実装
-                // 応対スタッフ名
-                Parameter["OTAI"] = ""; // TODO 未実装
-
-                //3-4.	iPhone（SC用)へ来店通知する
-                // TODO 未実装
-
-                //3-5.	iPhone（AppleWatch用)へ来店通知する		
-                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
-                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_KEIBI, Parameter);
+                // お客様名(カナ)
+                Parameter["OKYAKU"] = customerEntity.KnMeigime.ToString();
             }
+            // 登録番号
+            Parameter["SYABAN"] = notifyEntity.NoNoseiri.ToString();
+
+            L2DbAccess.DTO.TVWL204TDTO planEntity = info.PlanInfo;
+            if (planEntity != null)
+            {
+                // 来店目的
+                Parameter["MOKUTEKI"] = planEntity.MjMokuteki.ToString();
+            }
+
+            L2DbAccess.DTO.TVWL202TDTO vehicleEntity = info.VehicleInfo;
+            if (vehicleEntity != null)
+            {
+                // 車種
+                Parameter["SYASYU"] = vehicleEntity.MjSyasyu.ToString();
+                // 車色
+                Parameter["IRO"] = vehicleEntity.MjColor.ToString();
+            }
+            // 留意事項
+            Parameter["RYUI"] = ""; // TODO 未実装
+            // 応対スタッフ名
+            Parameter["OTAI"] = ""; // TODO 未実装
+
+            //3-4.	iPhone（SC用)へ来店通知する
+            // TODO 未実装
+
+            //3-5.	iPhone（AppleWatch用)へ来店通知する		
+            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
+            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_KEIBI, Parameter);
 
             return retResultCode;
         }
@@ -299,7 +294,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 //来店通知_車両
                 //TODO 存在有無確認方法は要確認
-                if (carEntity != null && carEntity.IdVhc != 0)
+                if (carEntity != null)
                 {
                     try
                     {
@@ -497,7 +492,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="parameters">パラメータ</param>
         private void SendPush(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters = null)
         {
-            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, tutiCd, parameters);
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd.PadRight(3, ' '), tutiCd, parameters);
         }
 
         #endregion
