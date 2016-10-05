@@ -656,14 +656,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 WebServiceUtil.OutputEvidencdLog("IC9L20132", rcvTime, true, paraXml);
 
                 // サービスコンテキスト
-                serviceContext = new L2ServiceContext("IC9L20132");
+                l2ServiceContext = new L2ServiceContext("IC9L20132");
 
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L20132RequestXmlData(reqXml);
 
                 // ゲートカメラ情報の取得
-                gcList = serviceContext.IC9L20132Service.GetGateCameraInfo(xmlData.KaisyaCode, xmlData.TenpoCode);
+                gcList = l2ServiceContext.IC9L20132Service.GetGateCameraInfo(xmlData.KaisyaCode, xmlData.TenpoCode);
             }
             catch (L2WebServiceException wex)
             {
@@ -685,7 +685,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             finally
             {
                 // ResponseXML生成
-                resData = serviceContext.IC9L20132Service.CreateResponseXml(resultCode, message, gcList, rcvTime);
+                resData = l2ServiceContext.IC9L20132Service.CreateResponseXml(resultCode, message, gcList, rcvTime);
 
                 using (StringWriter writer = new StringWriter())
                 {
