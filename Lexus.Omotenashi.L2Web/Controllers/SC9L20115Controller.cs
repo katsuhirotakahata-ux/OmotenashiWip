@@ -46,6 +46,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // モデル作成
                 this.Model = this.Context.SC9L20115Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, FUNC_ID, UserInfo.CdSyain);
+                // プッシュID登録
+                if (this.Model != null)
+                {
+                    this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen;
+                }
 
                 //List<SelectListItem> selectList = new List<SelectListItem>();
 
