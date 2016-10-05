@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace Lexus.Omotenashi.L2Biz.Models
 {
     /// <summary>
-    /// Responseクラス(応答用XMLのIFクラス)
+    /// IC9L20132_カメラ設置場所一覧取得IFの応答用XMLのIFクラス
     /// </summary>
     /// <remarks>応答用のXML情報を格納するクラス</remarks>
     [System.Xml.Serialization.XmlRoot("Response", Namespace = "http://tempuri.org/IC9L20132Response.xsd")]

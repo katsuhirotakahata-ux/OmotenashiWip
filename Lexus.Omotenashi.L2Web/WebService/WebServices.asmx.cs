@@ -635,7 +635,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             // RequestXML
             IC9L20132RequestXmlData xmlData = null;
 
-            // RequestXML
+            // ResponseXML
             IC9L20132ResponseXmlData resData = null;
 
             // 受信時間
@@ -699,6 +699,84 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     Log.Info("カメラ設置場所一覧取得IF 終了");
                 }
             }
+            return resData;
+        }
+        
+        /// <summary>
+        /// お出迎え回答受信IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果Xml</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L20134ResponseXmlData IC9L20134(string paraXml)
+        {
+            Log.Info("お出迎え回答受信IF 開始");
+
+            // RequestXML
+            IC9L20134RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L20134ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            string resultCode = WebServiceUtil.Succeed;
+
+            // Message
+            string message = string.Empty;
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog("IC9L20134", rcvTime, true, paraXml);
+
+                // サービスコンテキスト
+                l2ServiceContext = new L2ServiceContext("IC9L20134");
+
+                // XML項目の取得とともに値の検査を行う
+                XDocument reqXml = XDocument.Parse(paraXml);
+                xmlData = new IC9L20134RequestXmlData(reqXml);
+
+                // お出迎え対応スタッフ情報の更新
+                resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData);
+            }
+            catch (L2WebServiceException wex)
+            {
+                resultCode = wex.Message;
+            }
+            catch (XmlException xmlEx)
+            {
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+                Log.Error(message);
+            }
+            catch (Exception ex)
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = ex.Message;
+                Log.Error(message);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = l2ServiceContext.IC9L20134Service.CreateResponseXml(resultCode, message, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20134ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog("IC9L20134", rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                    Log.Info("お出迎え回答受信IF 終了");
+                }
+            }
+
             return resData;
         }
 

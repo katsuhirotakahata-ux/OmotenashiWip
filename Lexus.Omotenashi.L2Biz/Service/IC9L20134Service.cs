@@ -7,6 +7,7 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
+using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 
@@ -29,7 +30,68 @@ namespace Lexus.Omotenashi.L2Biz.Service
         #endregion
 
         #region 公開関数
-        
+
+        /// <summary>
+        /// お出迎え対応スタッフ情報を更新する
+        /// </summary>
+        /// <param name="xmlData">入力XMLデータ</param>
+        /// <returns></returns>
+        public string UpdateWelcomeStaffInfo(IC9L20134RequestXmlData xmlData)
+        {
+            string retCode = WebServiceUtil.Succeed;
+
+            try
+            {
+                // 非通知種別情報を取得
+                int ret = this.DbContext.IC9L20134Repository.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId, xmlData.TransmissionDate, xmlData.WelcomeStaffCode, xmlData.WelcomeStaffName);
+
+                // 更新結果0件の場合、データ存在エラーとする。
+                if (ret == 0)
+                {
+                    throw new L2WebServiceException("1101");
+                }
+            }
+            catch (Exception)
+            {
+                throw new L2WebServiceException("9001");
+            }
+            
+            return retCode;
+        }
+
+        /// <summary>
+        /// ResponseXMLの生成
+        /// </summary>
+        /// <param name="retCode">終了コード</param>
+        /// <param name="msg">メッセージ</param>
+        /// <param name="rcvDate">受信日時</param>
+        /// <returns>ResponseXMLオブジェクト</returns>
+        public IC9L20134ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate)
+        {
+            // Responseクラス生成
+            IC9L20134ResponseXmlData createResponse = new IC9L20134ResponseXmlData();
+
+            // Headerクラスに値をセット
+            IC9L20134ResponseXmlData.RootHead createRespHead = new IC9L20134ResponseXmlData.RootHead()
+            {
+                ReceivedDate = rcvDate.ToString("yyyy/MM/dd HH:mm:ss"),
+                TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")
+            };
+
+            // Detailクラス生成
+            IC9L20134ResponseXmlData.RootDetail createRespDetail = new IC9L20134ResponseXmlData.RootDetail()
+            {
+                ResultCode = retCode,
+                Message = msg
+            };
+
+            //Header,Detailにセットした値をResponseに反映
+            createResponse.Head = createRespHead;
+            createResponse.Detail = createRespDetail;
+
+            //生成したResponseオブジェクトを返却
+            return createResponse;
+        }
         #endregion
     }
 }
