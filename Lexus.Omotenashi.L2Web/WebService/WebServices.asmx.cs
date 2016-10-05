@@ -394,15 +394,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             // 来店予定情報を取得
                             Log.Info("来店予定情報取得 開始");
 
-                            ////TODO 本当は戻り値はList<ReservationDTO>
-                            //List<TVWL201TDTO> resInfoList = l2ServiceContext.IC9L20101Service.GetReservationInfo(
-                            //    CdKaisya,
-                            //    CdTenpo,
-                            //    DateTime.Now.Date,
-                            //    NoRikush,
-                            //    NoSyasyu,
-                            //    NoGyotai,
-                            //    NoSeiri);
                             List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
                                     CdKaisya,
                                     CdTenpo,
@@ -504,10 +495,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     // 車両情報を取得
                                     carEntity = new TVWL202TDTO();
                                     CommonUtil.SetDTOValueFromDataTable(carEntity, dt);
-                                    carEntity.MjColor = String.Empty; //TODO 色コード変換ロジックが必要
+                                    // 店舗コード
+                                    carEntity.CdTenpo = CdTenpo;
+                                    // 色コード変換
+                                    carEntity.MjColor = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangeColorName(carEntity.CdColor);
                                     // 顧客情報を取得
                                     customerEntity = new TVWL203TDTO();
                                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dt);
+                                    // 店舗コード
+                                    customerEntity.CdTenpo = CdTenpo;
                                     // 該当有
                                     if (customerEntity != null && customerEntity.IdCstmr != null)
                                     {
