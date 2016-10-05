@@ -267,7 +267,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     var NoSeiri = xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText;
                     var CdKamera = xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText;
                     var DdKenchi = xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText;
-                    var VclPicNm = carPicturePath + xml.GetElementsByTagName(Item.VclPicNm.ToString())[0].InnerText;
+                    var VclPicNm = l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.VclPicNm.ToString());
 
                     bool checkInfo = l2ServiceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
                         CdKaisya,
