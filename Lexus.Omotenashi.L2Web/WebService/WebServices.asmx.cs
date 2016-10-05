@@ -381,6 +381,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 NoNoseiri = NoSeiri,
                                 CdGkamera = CdKamera,
                                 KbSyasyu = l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                                MjVclpicnm = VclPicNm,
                                 KbRtt = "0",
                                 CdUkest = "0",
                                 CdUkesya = string.Empty,
