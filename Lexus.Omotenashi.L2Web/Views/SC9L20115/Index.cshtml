@@ -70,15 +70,18 @@
                                             <div class="cst_cmmpname">@item.KnMeigime</div>
                                             <div class="cst_name">
                                                 @if (!string.IsNullOrEmpty(item.KjMeigime)){
-                                                <div class="cst_meigime">@item.KjMeigime</div>
+                                                    <div class="cst_meigime">@item.KjMeigime</div>
+                                                    <div class="cst_sama">様</div>
                                                 } else {
-                                                <div class="cst_meigime">新規お客</div>
+                                                    <div class="cst_meigime">新規お客様</div>
                                                 }
-                                                <div class="cst_sama">様</div>
+                                                
                                             </div>
                                             <div class="cst_regnum">
                                                 <div class="cst_regnum_left">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
-                                                <div class="cst_regnum_right">@item.NoNoseiri</div>
+                                                @if(!string.IsNullOrEmpty(item.NoNoseiri)){
+                                                    <div class="cst_regnum_right">@(("000" + item.NoNoseiri).Substring(item.NoNoseiri.Length - 1, 4))</div>
+                                                }
                                             </div>
                                             <div class="cst_vclinfo">
                                                 <div class="cst_vclname">@item.MjSyasyu</div>

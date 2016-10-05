@@ -52,6 +52,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , T201.KB_NOSYASYU");
                 sql.AppendLine("     , T201.CD_NOGYOTAI");
                 sql.AppendLine("     , T201.NO_NOSEIRI");
+                sql.AppendLine("     , T201.MJ_VCLPICNM");
                 sql.AppendLine("     , T202.MJ_SYASYU");
                 sql.AppendLine("     , T202.CD_COLOR");
                 sql.AppendLine("     , T202.MJ_COLOR");
