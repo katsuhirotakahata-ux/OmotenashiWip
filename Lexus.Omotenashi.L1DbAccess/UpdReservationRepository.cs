@@ -21,10 +21,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         #endregion
 
         #region メソッド
-        public int UpdReservation(string CD_kaisya, string CD_Tenpo, string CD_Okyaku, string CD_RaitenId, string DT_Yoyaku, string TM_Yotei,
-            string KN_Okyakuse, string KN_Okyakume, string KJ_Okyakum1, string KJ_Okyakum2, string CD_Norikusi,
-            string KJ_Norikusime, string KB_Nosyasyu, string CD_Nogyotai, string NO_Noseiri, string MJ_Syamei,
-            string KJ_Color, string CD_Color,string KJ_Mokuteki,string CD_Mokuteki)
+        public int UpdReservation(ReservationDTO dto)
         {
             //
             int ret;
@@ -105,26 +102,26 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
-                        command.Add(":CD_KAISYA", CD_kaisya);
-                        command.Add(":CD_TENPO", CD_Tenpo);
-                        command.Add(":CD_OKYAKU", CD_Okyaku);
-                        command.Add(":DT_YOYAKU", DT_Yoyaku);
-                        command.Add(":CD_RAITENID", CD_RaitenId);
-                        command.Add(":TM_YOTEI", TM_Yotei);
-                        command.Add(":KN_OKYAKUSE", KN_Okyakuse);
-                        command.Add(":KN_OKYAKUME", KN_Okyakume);
-                        command.Add(":KJ_OKYAKUM1", KJ_Okyakum1);
-                        command.Add(":KJ_OKYAKUM2", KJ_Okyakum2);
-                        command.Add(":CD_NORIKUSI", CD_Norikusi);
-                        command.Add(":KJ_NORIKUSIME", KJ_Norikusime);
-                        command.Add(":KB_NOSYASYU", KB_Nosyasyu);
-                        command.Add(":CD_NOGYOTAI", CD_Nogyotai);
-                        command.Add(":NO_NOSEIRI", NO_Noseiri);
-                        command.Add(":MJ_SYAMEI", MJ_Syamei);
-                        command.Add(":KJ_COLOR", KJ_Color);
-                        command.Add(":CD_COLOR", CD_Color);
-                        command.Add(":KJ_MOKUTEKI", KJ_Mokuteki);
-                        command.Add(":CD_MOKUTEKI", CD_Mokuteki);
+                        command.Add(":CD_KAISYA", dto.CdKaisya);
+                        command.Add(":CD_TENPO", dto.CdTenpo);
+                        command.Add(":CD_OKYAKU", dto.CdOkyaku);
+                        command.Add(":DT_YOYAKU", dto.DtYoyaku);
+                        command.Add(":CD_RAITENID", dto.Cdraitenid);
+                        command.Add(":TM_YOTEI", dto.TmYotei);
+                        command.Add(":KN_OKYAKUSE", dto.KnOkyakuse);
+                        command.Add(":KN_OKYAKUME", dto.KnOkyakume);
+                        command.Add(":KJ_OKYAKUM1", dto.KjOkyakum1);
+                        command.Add(":KJ_OKYAKUM2", dto.KjOkyakum2);
+                        command.Add(":CD_NORIKUSI", dto.CdNorikusi);
+                        command.Add(":KJ_NORIKUSIME", dto.KjNorikusime);
+                        command.Add(":KB_NOSYASYU", dto.KbNosyasyu);
+                        command.Add(":CD_NOGYOTAI", dto.CdNogyotai);
+                        command.Add(":NO_NOSEIRI", dto.NoNoseiri);
+                        command.Add(":MJ_SYAMEI", dto.MjSyamei);
+                        command.Add(":KJ_COLOR", dto.KjColor);
+                        command.Add(":CD_COLOR", dto.CdColor);
+                        command.Add(":KJ_MOKUTEKI", dto.KjMokuteki);
+                        command.Add(":CD_MOKUTEKI", dto.CdMokuteki);
                         command.Add(":DT_SAKUSEI", strNow);
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_SKSIAPP", strProgramID);
@@ -149,7 +146,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
 
             return ret;
-            
         }
         #endregion
     }

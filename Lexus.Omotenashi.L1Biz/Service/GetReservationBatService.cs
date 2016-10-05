@@ -34,155 +34,130 @@ namespace Lexus.Omotenashi.L1Biz.Service
             //抽出したリストを１件ずつ検索し、項目を編集する
             foreach (GetReservationBatDTO dto in Getlist)
             {
+                ReservationDTO update = new ReservationDTO();
                 
                 //会社、店舗、お客様コード、予約ID
-                string strCdKaisya = dto.CdKaisya;
-                string strCdTenpo = string.Format("{0, -3}", dto.CDTENPO);
-                
-                string strCdOkyaku = "";
-                if (dto.CDOKYAKU != null)
+                update.CdKaisya = dto.CdKaisya;
+                update.CdTenpo = string.Format("{0, -3}", dto.CDTENPO);
+
+                update.CdOkyaku = string.Empty;
+                if (!string.IsNullOrEmpty(dto.CDOKYAKU))
                 {
-                    strCdOkyaku = dto.CDOKYAKU;
+                    update.CdOkyaku = dto.CDOKYAKU;
                 }
 
                 //
-                string strCdRaitenId = dto.CDRAITENID.PadLeft(10, '0');
+                update.Cdraitenid = dto.CDRAITENID.PadLeft(10, '0');
 
-                string strDtYotei = "";
-                string strTmYotei = "";
+                update.DtYoyaku = string.Empty;
+                update.TmYotei = string.Empty;
 
                 //来店予定日、予定時間の編集
                 switch (dto.KBNOUSYA)
                 {
                     // 待ち
                     case "0":
-                        strDtYotei = dto.DDYOTEI;
-                        strTmYotei = dto.TMYOTEI;
+                        update.DtYoyaku = dto.DDYOTEI;
+                        update.TmYotei = dto.TMYOTEI;
                         break;
                     // 納引
                     case "1":
                         if (dto.HDATE == strNow)
                         {
-                            strDtYotei = dto.HDATE;
-                            strTmYotei = dto.HTIME;
+                            update.DtYoyaku = dto.HDATE;
+                            update.TmYotei = dto.HTIME;
                         }
                         else
                         {
-                            strDtYotei = dto.NDATE;
-                            strTmYotei = dto.NTIME;
+                            update.DtYoyaku = dto.NDATE;
+                            update.TmYotei = dto.NTIME;
                         }
                         break;
                     // 納車
                     case "2":
                         if (dto.DDYOTEI == strNow)
                         {
-                            strDtYotei = dto.DDYOTEI;
-                            strTmYotei = dto.TMYOTEI;
+                            update.DtYoyaku = dto.DDYOTEI;
+                            update.TmYotei = dto.TMYOTEI;
                         }
                         else
                         {
-                            strDtYotei = dto.NDATE;
-                            strTmYotei = dto.NTIME;
+                            update.DtYoyaku = dto.NDATE;
+                            update.TmYotei = dto.NTIME;
                         }
                         break;
                     // 引取
                     case "3":
                         if (dto.HDATE == strNow)
                         {
-                            strDtYotei = dto.HDATE;
-                            strTmYotei = dto.HTIME;
+                            update.DtYoyaku = dto.HDATE;
+                            update.TmYotei = dto.HTIME;
                         }
                         else
                         {
-                            strDtYotei = dto.DDYOTEI;
-                            strTmYotei = dto.TMYOTEI;
+                            update.DtYoyaku = dto.DDYOTEI;
+                            update.TmYotei = dto.TMYOTEI;
                         }
                         break;
                     // 預り
                     case "4":
                         if (dto.DDYOTEI == strNow)
                         {
-                            strDtYotei = dto.DDYOTEI;
-                            strTmYotei = dto.TMYOTEI;
+                            update.DtYoyaku = dto.DDYOTEI;
+                            update.TmYotei = dto.TMYOTEI;
                         }
                         else
                         {
-                            strDtYotei = dto.WDATE;
-                            strTmYotei = dto.WTIME;
+                            update.DtYoyaku = dto.WDATE;
+                            update.TmYotei = dto.WTIME;
                         }
                         break;
                     default:
-                        strDtYotei = dto.DDYOTEI;
-                        strTmYotei = dto.TMYOTEI;
+                        update.DtYoyaku = dto.DDYOTEI;
+                        update.TmYotei = dto.TMYOTEI;
                         break;
                 }
                 //お客様名カナ（ユーティリティを使用）
-                string strOkyakuKanaSe = "";
-                string strOkuakuKanaMe = "";
-
-                if (dto.KNOKYAKUSE != null)
-                {
-                    strOkyakuKanaSe = dto.KNOKYAKUSE;
-                }
-                if (dto.KNOKYAKUME != null)
-                {
-                    strOkuakuKanaMe = dto.KNOKYAKUME;
-                }
+                update.KnOkyakuse = dto.KNOKYAKUSE ?? string.Empty;
+                update.KnOkyakume = dto.KNOKYAKUME ?? string.Empty;
 
                 //お客様名漢字（ユーティリティを使用）
-                string strOkyakum1 = "";
-                string strOkyakum2 = "";
-
-                if (dto.KJOKYAKUM1 != null)
-                {
-                    strOkyakum1 = dto.KJOKYAKUM1;
-                }
-                if (dto.KJOKYAKUM2 != null)
-                {
-                    strOkyakum2 = dto.KJOKYAKUM2;
-                }
+                update.KjOkyakum1 = dto.KJOKYAKUM1 ?? string.Empty;
+                update.KjOkyakum2 = dto.KJOKYAKUM2 ?? string.Empty;
 
                 //車両登録NO
-                string strNoRikusi = dto.CDNORIKUSI;
-                string strKjRikusim = dto.KJRIKUSIM;
-                string strNoSyasyu = dto.KBNOSYASYU;
-                string strCdNogyotai = dto.CDNOGYOTAI;
-                string strNoseiri = dto.NONOSEIRI;
+                update.CdNorikusi = dto.CDNORIKUSI;
+                update.KjNorikusime = dto.KJRIKUSIM;
+                update.KbNosyasyu = dto.KBNOSYASYU;
+                update.CdNogyotai = dto.CDNOGYOTAI;
+                update.NoNoseiri = dto.NONOSEIRI;
 
                 //車名
-                string strMjSyamei = "";
-                if (dto.MJSYAMEI != null)
-                {
-                    strMjSyamei = dto.MJSYAMEI;
-                }
+                update.MjSyamei = dto.MJSYAMEI ?? string.Empty;
 
                 //車両色 （ユーティリティを使用）
-                string strKjColor = "黒";
-                string strCdColor = "";
-                if (dto.CDCOLOR != null)
+                update.KjColor = "黒";
+                update.CdColor = dto.CDCOLOR ?? string.Empty;
+                if (!string.IsNullOrEmpty(update.CdColor))
                 {
-                    strCdColor = dto.CDCOLOR;
+                    // TODO update.KjColor = 
                 }
 
                 //来店目的
-                string strCdMokuteki = dto.CDMOKUTEKI;
-                string strKjMokuteki = "";
-                if (dto.KJSEIBIMEI == null)
+                update.CdMokuteki = dto.CDMOKUTEKI;
+                update.KjMokuteki = string.Empty;
+                if (!string.IsNullOrEmpty(dto.KJSEIBIMEI))
                 {
-                    if (dto.KJSYOHINM == null)
-                    {
-                        strKjMokuteki = dto.KJKMNM;
-                    }
-                    else
-                    {
-                        strKjMokuteki = dto.KJSYOHINM;
-                    }
-                }                       
-                else
-                {
-                    strKjMokuteki = dto.KJSEIBIMEI;
+                    update.KjMokuteki = dto.KJSEIBIMEI;
                 }
-
+                else if (!string.IsNullOrEmpty(dto.KJSYOHINM))
+                {
+                    update.KjMokuteki = dto.KJSYOHINM;
+                }
+                else if (!string.IsNullOrEmpty(dto.KJKMNM))
+                {
+                    update.KjMokuteki = dto.KJKMNM;
+                }
              
                 Boolean blUpd = false;
                 switch (dto.KBNOUSYA)
@@ -228,7 +203,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 //存在する場合は更新SQL、存在しない場合は挿入SQLを呼び出し
                 if (blUpd)
                 {
-                    int intUpd = this.DbContext.Updreservation.UpdReservation(strCdKaisya, strCdTenpo, strCdOkyaku, strCdRaitenId, strDtYotei, strTmYotei, strOkyakuKanaSe, strOkuakuKanaMe, strOkyakum1, strOkyakum2, strNoRikusi, strKjRikusim, strNoSyasyu, strCdNogyotai, strNoseiri, strMjSyamei, strKjColor, strCdColor, strKjMokuteki, strCdMokuteki);
+                    int intUpd = this.DbContext.Updreservation.UpdReservation(update);
                 }
             }
 
