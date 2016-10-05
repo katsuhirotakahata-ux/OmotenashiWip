@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Models\ChangeUtility.cs" />
     <Compile Include="Models\LoginModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
     <Compile Include="Models\UserInfo.cs" />
@@ -62,6 +63,9 @@
       <Project>{1b32c423-e9a6-4e82-a81c-2282db4afede}</Project>
       <Name>Lexus.Omotenashi.L0DbAccess</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

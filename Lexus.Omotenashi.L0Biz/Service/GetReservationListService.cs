@@ -34,9 +34,75 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="gyotaiCd">登録ＮＯ業態コード</param>
         /// <param name="seiriNo">登録ＮＯ整理番号</param>
         /// </sammary>
-        public  List<ReservationModel> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiCd, string syasyuKb, string gyotaiCd, string seiriNo)
+        public List<ReservationModel> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo)
         {
+
+            // kaisyaCd, tenpoCd, yoteiDdいずれかがNULLあるいは空白の場合、例外処理
+            if (String.IsNullOrEmpty(kaisyaCd))
+            {
+                throw new ArgumentException("kaisyaCd");
+            }
+            if (String.IsNullOrEmpty(tenpoCd))
+            {
+                throw new ArgumentException("tenpoCd");
+            }
+            if (String.IsNullOrEmpty(yoyakuDt))
+            {
+                throw new ArgumentException("yoyakuDt");
+            }
+
+            // 引数チェック(NULLの場合空白に変換)            
+            rikusiMe = rikusiMe ?? "";
+            syasyuKb = syasyuKb ?? "";
+            gyotaiCd = gyotaiCd ?? "";
+            seiriNo = seiriNo ?? "";
+            string tenpoCode = tenpoCd.PadRight(3);
+            string rikusiMei = rikusiMe.Trim();
+
+            // DBアクセス層の呼び出し
+            var reservarionList = this.DbContext.GetReservationList.GetReservationList(kaisyaCd, tenpoCode, yoyakuDt, rikusiMei, syasyuKb, gyotaiCd, seiriNo);
+
             List<ReservationModel> list = new List<ReservationModel>();
+
+            //レコード件数分モデルに格納する
+            foreach (ReservationDTO dto in reservarionList)
+            {
+                ReservationModel reservationModel = new ReservationModel
+                {
+                    CdKaisya = dto.CdKaisya,
+                    CdTenpo = dto.CdTenpo,
+                    CdOkyaku = dto.CdOkyaku,
+                    DtYoyaku = dto.DtYoyaku,
+                    TmYotei = dto.TmYotei,
+                    KnOkyakuse = dto.KnOkyakuse,
+                    KnOkyakume = dto.KnOkyakume,
+                    KjOkyakum1 = dto.KjOkyakum1,
+                    KjOkyakum2 = dto.KjOkyakum2,
+                    KjNorikusime = dto.KjNorikusime,
+                    KbNosyasyu = dto.KbNosyasyu,
+                    CdNogyotai = dto.CdNogyotai,
+                    NoNoseiri = dto.NoNoseiri,
+                    MjSyamei = dto.MjSyamei,
+                    KjColor = dto.KjColor,
+                    CdColor = dto.CdColor,
+                    CdMokuteki = dto.CdMokuteki,
+                    KjMokuteki = dto.KjMokuteki,
+                    KjKatsudo = dto.KjKatsudo,
+                    MjDaisyame = dto.MjDaisyame,
+                    KjBunrui = dto.KjBunrui,
+                    KjTanto = dto.KjTanto,
+                    KjMeka = dto.KjMeka,
+                    KbRoyal = dto.KbRoyal,
+                    KbFreechk = dto.KbFreechk,
+                    DdSyknmanr = dto.DdSyknmanr,
+                    DdSyodotor = dto.DdSyodotor,
+                    NuSokoukm = dto.NuSokoukm,
+                    MjZyuyomem = dto.MjZyuyomem,
+                    MjSmbmem = dto.MjSmbmem
+                };
+
+                list.Add(reservationModel);
+            }
 
             return list;
         }

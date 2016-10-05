@@ -33,6 +33,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L4Biz", "L
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L4Web", "Lexus.Omotenashi.L4Web\Lexus.Omotenashi.L4Web.csproj", "{BC49BE5F-A983-4C6A-BA13-AA3ED7F41AE2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Biz.UnitTest", "Lexus.Omotenashi.L0Biz.UnitTest\Lexus.Omotenashi.L0Biz.UnitTest.csproj", "{0C279A0E-AC33-468B-9E0D-86636A99FA9D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -103,6 +105,10 @@ Global
 		{BC49BE5F-A983-4C6A-BA13-AA3ED7F41AE2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BC49BE5F-A983-4C6A-BA13-AA3ED7F41AE2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BC49BE5F-A983-4C6A-BA13-AA3ED7F41AE2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0C279A0E-AC33-468B-9E0D-86636A99FA9D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C279A0E-AC33-468B-9E0D-86636A99FA9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C279A0E-AC33-468B-9E0D-86636A99FA9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C279A0E-AC33-468B-9E0D-86636A99FA9D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
