@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.Common.DbUtil
                         string columnNm = columnAttribute.ConstructorArguments[0].Value.ToString();
                         if (dt.Columns.Contains(columnNm) && !(dt.Rows[0][columnNm] is DBNull))
                         {
-                            SetValue(obj, p, dt.Rows[0][columnNm]);
+                            SetValue(obj, p, columnNm, dt.Rows[0][columnNm]);
                         }
                     }
                 }
@@ -90,7 +90,7 @@ namespace Lexus.Omotenashi.Common.DbUtil
                         string columnNm = columnAttribute.ConstructorArguments[0].Value.ToString();
                         if (dt.Columns.Contains(columnNm) && !(dt.Rows[i][columnNm] is DBNull))
                         {
-                            SetValue(dto, p, dt.Rows[i][columnNm]);
+                            SetValue(dto, p, columnNm, dt.Rows[i][columnNm]);
                         }
                     }
                 }
@@ -131,7 +131,7 @@ namespace Lexus.Omotenashi.Common.DbUtil
                         string columnNm = columnAttribute.ConstructorArguments[0].Value.ToString();
                         if (rows[i].Table.Columns.Contains(columnNm) && !(rows[i][columnNm] is DBNull))
                         {
-                            SetValue(dto, p, rows[i][columnNm]);
+                            SetValue(dto, p, columnNm, rows[i][columnNm]);
                         }
                     }
                 }
@@ -147,12 +147,19 @@ namespace Lexus.Omotenashi.Common.DbUtil
         /// <param name="dto">DTO</param>
         /// <param name="p">DTOのプロパティインフォ</param>
         /// <param name="val">DBから取得した値</param>
-        private static void SetValue<T>(T dto, PropertyInfo p, object val)
+        private static void SetValue<T>(T dto, PropertyInfo p, string columnNm, object val)
         {
             switch (p.PropertyType.FullName)
             {
                 case "System.String":
-                    p.SetValue(dto, val.ToString().Trim().Trim('　'));
+                    if (columnNm.StartsWith("CD_") || columnNm.StartsWith("KB_"))
+                    {
+                        p.SetValue(dto, val.ToString());
+                    }
+                    else
+                    {
+                        p.SetValue(dto, val.ToString().Trim().Trim('　'));
+                    }
                     break;
                 case "System.Int32":
                     int o;
