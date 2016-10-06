@@ -180,21 +180,21 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Models
         [ExpectedException(typeof(ArgumentException))]
         public void ChangeColorNameUnitTest018()
         {
-            string colorName = ChangeUtility.ChangeColorName(null);
+            ChangeUtility.ChangeColorName(null);
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
         public void ChangeColorNameUnitTest019()
         {
-            string colorName = ChangeUtility.ChangeColorName("ABC");
+            ChangeUtility.ChangeColorName("ABC");
         }
 
         [TestMethod]
         [ExpectedException(typeof(ArgumentException))]
         public void ChangeColorNameUnitTest020()
         {
-            string colorName = ChangeUtility.ChangeColorName("あいう");
+            ChangeUtility.ChangeColorName("あいう");
         }
 
         //
