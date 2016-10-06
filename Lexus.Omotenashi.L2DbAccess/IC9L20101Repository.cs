@@ -224,7 +224,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
             command.Add(":KJ_RIKUSIM", rikusimKjFwSpace);
-            command.Add(":KB_NOSYASYU", noSyasyuKb);
+            command.Add(":KB_NOSYASYU", noSyasyuKb.PadRight(3, ' '));
             command.Add(":CD_NOGYOTAI", noGyotaiCdHwKana);
             command.Add(":NO_NOSEIRI", noSeiriNo);
 
