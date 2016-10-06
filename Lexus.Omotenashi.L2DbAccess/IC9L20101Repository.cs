@@ -94,13 +94,17 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             DbCommand command = this.Connection.CreateCommand();
 
-            // 登録NO陸支名称(全角スペース追加)
-            string rikusimKjFwSpace = (rikusimKj + "　　　").Substring(0, 4);
-            // 登録NO業態コード(半角カナ)
-            string noGyotaiCdHwKana = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+            // 登録NO陸支名称(右全角スペース埋め)
+            string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
+            // 登録NO車種区分(右半角スペース埋め)
+            string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
+            // 登録NO業態コード(半角カナ変換)
+            string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
                         Microsoft.VisualBasic.VbStrConv.Katakana |
                         Microsoft.VisualBasic.VbStrConv.Narrow,
                         0x411);
+            // 登録NO整理番号(左0埋め)
+            string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
@@ -223,10 +227,10 @@ namespace Lexus.Omotenashi.L2DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":KJ_RIKUSIM", rikusimKjFwSpace);
-            command.Add(":KB_NOSYASYU", noSyasyuKb);
-            command.Add(":CD_NOGYOTAI", noGyotaiCdHwKana);
-            command.Add(":NO_NOSEIRI", noSeiriNo);
+            command.Add(":KJ_RIKUSIM", keyRikusimKj);
+            command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
+            command.Add(":CD_NOGYOTAI", keyNoGyotaiCd);
+            command.Add(":NO_NOSEIRI", keyNoSeiriNo);
 
             // 実行
             DataTable dt = new DataTable();

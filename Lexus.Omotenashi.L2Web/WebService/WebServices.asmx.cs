@@ -265,13 +265,21 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     var DdKenchi = xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText;
                     var VclPicNm = l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.VclPicNm.ToString());
 
+                    // 登録NO業態コード(半角カナ変換)
+                    string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(NoGyotai,
+                                Microsoft.VisualBasic.VbStrConv.Katakana |
+                                Microsoft.VisualBasic.VbStrConv.Narrow,
+                                0x411);
+                    // 登録NO整理番号(左0埋め)
+                    string keyNoSeiriNo = NoSeiri.PadLeft(4, '0');
+
                     bool checkInfo = l2ServiceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
                         CdKaisya,
                         CdTenpo,
                         NoRikush,
                         NoSyasyu,
-                        NoGyotai,
-                        NoSeiri);
+                        keyNoGyotaiCd,
+                        keyNoSeiriNo);
 
                     // 該当有
                     if (checkInfo)
@@ -398,8 +406,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     DateTime.Now.Date.ToString(), // TODO フォーマット不明
                                     NoRikush,
                                     NoSyasyu,
-                                    NoGyotai,
-                                    NoSeiri);
+                                    keyNoGyotaiCd,
+                                    keyNoSeiriNo);
 
                             // 該当有、
                             //結果から来店通知_顧客、来店通知_車両、来店通知_予定を取得
@@ -496,14 +504,22 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     // 店舗コード
                                     carEntity.CdTenpo = CdTenpo;
                                     // 色コード変換
-                                    carEntity.MjColor = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangeColorName(carEntity.CdColor);
+                                    try
+                                    {
+                                        carEntity.MjColor = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangeColorName(carEntity.CdColor);
+                                    }
+                                    catch (Exception e)
+                                    {
+                                        // 変換失敗時は空白
+                                        carEntity.MjColor = "";
+                                    }
                                     // 顧客情報を取得
                                     customerEntity = new TVWL203TDTO();
                                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dt);
                                     // 店舗コード
                                     customerEntity.CdTenpo = CdTenpo;
                                     // 該当有
-                                    if (customerEntity != null && customerEntity.IdCstmr != null)
+                                    if (customerEntity != null)
                                     {
                                         // 顧客情報を保持
                                         customerEntity.CdKaisya = CdKaisya;
@@ -605,11 +621,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     // 結果XMLをエビデンスフォルダに出力
                     l2ServiceContext.IC9L20101Service.OutputEvidenceFile(
                         evidenceFolderPath, startDt, false, writer.ToString());
-
-                    Log.Info(writer.ToString());
-                    Log.Info("ナンバー通知処理 終了");
                 }
             }
+            Log.Info("ナンバー通知処理 終了");
             return res;
         }
         #endregion
