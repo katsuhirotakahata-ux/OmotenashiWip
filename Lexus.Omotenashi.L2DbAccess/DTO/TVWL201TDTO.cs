@@ -85,6 +85,12 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string KbSyasyu { get; set; }
 
         /// <summary>
+        /// 車両画像ファイル名
+        /// </summary>
+        [Column("MJ_VCLPICNM")]
+        public string MjVclpicnm { get; set; }
+
+        /// <summary>
         /// 通知区分
         /// </summary>
         [Column("KB_RTT")]

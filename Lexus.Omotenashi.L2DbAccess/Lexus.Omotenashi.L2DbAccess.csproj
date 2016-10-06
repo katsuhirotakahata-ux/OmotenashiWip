@@ -30,8 +30,10 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Data.OracleClient" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -39,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DTO\RaitenTsuchiInfoDTO.cs" />
     <Compile Include="DTO\TVWL201MDTO.cs" />
     <Compile Include="DTO\TVWL201TDTO.cs" />
     <Compile Include="DTO\TVWL202MDTO.cs" />
@@ -57,19 +60,51 @@
     <Compile Include="IC9L20101Repository.cs" />
     <Compile Include="Interface\IIC9L20101Repository.cs" />
     <Compile Include="Interface\INotifyVisitRepository.cs" />
+    <Compile Include="Interface\ISC9L20115Repository.cs" />
     <Compile Include="Interface\ISC9L20124Repository.cs" />
     <Compile Include="Interface\ISC9L20125Repository.cs" />
+    <Compile Include="Interface\ISC9L20121Repository.cs" />
+    <Compile Include="L2DataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>L2DataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="L2DbAccessContext.cs" />
     <Compile Include="NotifyVisitRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="SC9L20115Repository.cs" />
     <Compile Include="SC9L20124Repository.cs" />
     <Compile Include="SC9L20125Repository.cs" />
+    <Compile Include="SC9L20121Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
       <Project>{9e8c32d3-0e9c-4389-a15b-de7909175ffd}</Project>
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="L2DataSet.xsc">
+      <DependentUpon>L2DataSet.xsd</DependentUpon>
+    </None>
+    <None Include="L2DataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>L2DataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="L2DataSet.xss">
+      <DependentUpon>L2DataSet.xsd</DependentUpon>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
