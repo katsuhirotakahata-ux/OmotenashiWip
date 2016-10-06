@@ -26,13 +26,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         [HttpGet]
         public ActionResult Login()
         {
-            //string returnUrl = Request.QueryString["ReturnUrl"];
-            //if (returnUrl == null)
-            //{
-            //    returnUrl = "";
-            //}
-            //Model.ReturnUrl = returnUrl;
-            Model.ReturnUrl = TopPageUrl;
+            string returnUrl = Request.QueryString["ReturnUrl"];
+            if (returnUrl == null)
+            {
+                returnUrl = "";
+            }
+            Model.ReturnUrl = returnUrl;
+            //Model.ReturnUrl = TopPageUrl;
             return View(Model);
         }
 
@@ -48,7 +48,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 Model.Id = loginId;
                 Model.Message = "入力されたパスワードが違います。";
-                Model.ReturnUrl = TopPageUrl;
+                //Model.ReturnUrl = TopPageUrl;
+                Model.ReturnUrl = returnUrl;
                 return View(Model);
             }
 
@@ -58,7 +59,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 Model.Id = loginId;
                 Model.Message = "入力されたIDは存在しません。";
-                Model.ReturnUrl = TopPageUrl;
+                //Model.ReturnUrl = TopPageUrl;
+                Model.ReturnUrl = returnUrl;
                 return View(Model);
             }
             else

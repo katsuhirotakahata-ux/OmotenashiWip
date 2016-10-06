@@ -11,13 +11,13 @@
     <meta name="viewport" content="width=device-width" />
     <title>ReceptonBoard</title>
 	<!-- CSS -->
-	<link rel="stylesheet" type="text/css" href="../Content/Common.css?201609230001">
-	<link rel="stylesheet" type="text/css" href="../Content/SC9L20125.css?201609230001">
-	<link rel="stylesheet" type="text/css" href="../Content/Management.css?201609230001">
+	<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Common.css")">
+	<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L20125.css")">
+	<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Management.css")">
     
 	<!-- Script -->
-	<script type="text/javascript" src="~/Scripts/jquery-1.8.2.min.js?201609230001"></script>
-	<script type="text/javascript" src="~/Scripts/jquery.unobtrusive-ajax.min.js"></script>
+	<script type="text/javascript" src="@Url.Content("~/Scripts/jquery-1.8.2.min.js")"></script>
+	<script type="text/javascript" src="@Url.Content("~/Scripts/jquery.unobtrusive-ajax.min.js")"></script>
 
 </head>
 <body>
@@ -34,14 +34,14 @@
 
 	<!-- Loading -->
     <div id="divLoadingIcon">
-        <img id="imgLoadingIcon" src="../Images/Common/animeicn-1.png">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Images/Common/animeicn-1.png")">
     </div>
 	<!-- End Loading -->
     
 	<!-- Header -->
     <div id="headerArea" class="header">
         <div class="log">
-            <img src="../Images/Common/log.png" alt="">
+            <img src="@Url.Content("~/Images/Common/log.png")" alt="">
         </div>
         <div class="title">ReceptionBoard</div>
     </div>
@@ -130,8 +130,8 @@
         // 戻るボタン押下
         $('#ReturnBtn').on('click', function (e) {
 
-            // TODO:戻り先の画面未実装の為あとから実装
-            window.location.href = "../SC9L20124/Index" + "?" + "NotifyVisitId=1"
+            // SC9L20115 来店通知へ戻る
+            window.location.href = "@Url.Action("Index","SC9L20115")";
         });
 
         // 管理エリア    

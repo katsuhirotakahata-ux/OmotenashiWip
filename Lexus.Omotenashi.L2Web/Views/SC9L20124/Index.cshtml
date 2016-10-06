@@ -11,12 +11,12 @@
     <meta name="viewport" content="width=device-width" />
     <title>SC9L20124</title>
 	<!-- css -->
-	<link rel="stylesheet" type="text/css" href="../Content/Common.css">
-	<link rel="stylesheet" type="text/css" href="../Content/SC9L20124.css">
+	<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Common.css")">
+	<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L20124.css")">
 
 	<!-- script -->
-	<script type="text/javascript" src="../Scripts/jquery-1.8.2.min.js"></script>
-	<script type="text/javascript" src="../Scripts/SC9L20124.js"></script>
+	<script type="text/javascript" src="@Url.Content("~/Scripts/jquery-1.8.2.min.js")"></script>
+	<script type="text/javascript" src="@Url.Content("~/Scripts/SC9L20124.js")"></script>
 </head>
 <body>
     <div class="popup">
@@ -91,7 +91,7 @@
             $.ajax({
                 type: "POST",
                 cache: false,
-                url: "SC9L20124/Resister",
+                url: "@Url.Action("Resister","SC9L20124")",
                 data: {
                     regNoRikusi: $('#KJ_RIKUSIM').val(),
                     regNoSyasyu: $('#KB_NOSYASYU').val(),
@@ -109,8 +109,10 @@
 
         function SC9L20124_ClosePopUp() {
 
-            // TODO:親画面のPopUpを閉じるJavaScriptを実行
-            alert("Call SC9L20124_ClosePopUp");
+            if ((typeof window.parent.SC9L20124ClosePopUp) !== "function") {
+                return;
+            }
+            window.parent.SC9L20124ClosePopUp();
         }
 
     });
