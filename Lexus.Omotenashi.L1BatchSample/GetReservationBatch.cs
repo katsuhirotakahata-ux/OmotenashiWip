@@ -20,16 +20,7 @@ namespace Lexus.Omotenashi.L1BatchSample
 
             //来店予定取得API（他システムDB抽出）呼び出し
             L1ServiceContext cont = new L1ServiceContext("");
-            cont.GetReservationBat.GetReservationBat();
-
-            //来店予定取得API呼び出し（デバッグ用）
-            //L0ServiceContext cont = new L0ServiceContext("");
-            //cont.Reservation.GetReservationList("01", "77 ", "20160817", "", "", "", "");
-            //cont.Reservation.GetReservationList("01", "77", "20160815", "名古屋", "385", "ﾙ", "1123");
-            
-            //ReservationDTO dto = new ReservationDTO();
-            //CommonUtil.SetDTOValueFromDataTable(dto, dt);
-            
+            cont.GetReservationBatch.GetReservationBatch();            
             
         }
     }

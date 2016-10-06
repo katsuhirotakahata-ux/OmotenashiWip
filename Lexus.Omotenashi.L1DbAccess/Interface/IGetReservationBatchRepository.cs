@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L1DbAccess.Interface
 {
-    public interface IGetReservationBatRepository
+    public interface IGetReservationBatchRepository
     {
-        List<GetReservationBatDTO> GetReservationBat(string CD_Kaisya, string CD_Tenpo, string strBland, string DD_SearchSt, string DD_SearchEd);
+        List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_SearchSt, string DD_SearchEd);
     }
 }

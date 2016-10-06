@@ -13,7 +13,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
     public class L1ServiceContext : BaseServiceContext
     {
         #region 変数定義
-        private IGetReservationBatService _GetReservationBatService;
+        private IGetReservationBatchService _GetReservationBatchService;
         #endregion
 
         public L1ServiceContext(string programId)
@@ -27,9 +27,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
 
         #region サービスコンテキスト取得
-        public IGetReservationBatService GetReservationBat
+        public IGetReservationBatchService GetReservationBatch
         {
-            get { return _GetReservationBatService ?? (_GetReservationBatService = new GetReservationBatService(this)); }
+            get { return _GetReservationBatchService ?? (_GetReservationBatchService = new GetReservationBatchService(this)); }
         }
         #endregion
     }

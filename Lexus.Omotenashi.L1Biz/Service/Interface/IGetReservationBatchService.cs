@@ -10,8 +10,8 @@ using Lexus.Omotenashi.L1Biz.Models;
 
 namespace Lexus.Omotenashi.L1Biz.Service.Interface
 {
-    public interface IGetReservationBatService
+    public interface IGetReservationBatchService
     {
-        int GetReservationBat();
+        void GetReservationBatch();
     }
 }

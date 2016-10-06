@@ -11,17 +11,25 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L1DbAccess
 {
-    class GetReservationBatRepository : BaseRepository, IGetReservationBatRepository
+    class GetReservationBatchRepository : BaseRepository, IGetReservationBatchRepository
     {
         #region コンストラクタ
-        public GetReservationBatRepository(string programId, string userId, DbConnection connection)
+        public GetReservationBatchRepository(string programId, string userId, DbConnection connection)
             : base(programId, userId, connection)
         {
         }
         #endregion
 
         #region メソッド
-        public List<GetReservationBatDTO> GetReservationBat(string CD_Kaisya, string CD_Tenpo, string CD_Bland, string DD_SearchSt,string DD_SearchEd)
+        /// <summary>
+        /// 渡された文字列に法人名がある場合、略称に置換して返します。
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="CD_Kaisya">検索開始日</param>
+        /// <param name="CD_Kaisya">検索終了日</param>
+        /// <returns>検索した他シスＤＢのリスト</returns>
+        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_SearchSt,string DD_SearchEd)
         {
             StringBuilder sb = new StringBuilder();
 
@@ -40,13 +48,13 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",SR.DT_SIYOST");
             sb.AppendLine(",SR.DT_SIYOED");
             sb.AppendLine(",R.CD_KATUMOKU");
-            sb.AppendLine(",KMM.KJ_KMNM");
             sb.AppendLine(",S.KB_NOUSYA");
             sb.AppendLine(",CM.MJ_KUBUNNAI MJ_NOUSYA");
             sb.AppendLine(",SR.NO_SAGYJUN");
             sb.AppendLine(",SR.KB_KOUTEI");
             sb.AppendLine(",R.KB_SNYUUKO");
             sb.AppendLine(",CM2.MJ_KUBUNNAI MJ_SNYUUKO");
+            sb.AppendLine(",SR.KB_NYUUKO");
             sb.AppendLine(",SR.NO_SYOHIN");
             sb.AppendLine(",TSM.KJ_SYOHINM");
             sb.AppendLine(",SR.CD_TEITENSB");
@@ -95,7 +103,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",SY4.KJ_SYAINMEI N_STAFF");
             sb.AppendLine(",NVL(R2.DD_YOTEI,TO_CHAR(S.DT_SYUKOYT,'YYYYMMDD')) W_DATE");
             sb.AppendLine(",NVL(R2.TM_YOTEI,TO_CHAR(S.DT_SYUKOYT,'HH24MI')) W_TIME");
-            sb.AppendLine(",KMM2.KJ_KMNM W_KJ_KMNM");
             sb.AppendLine(",KM.KN_OKYAKUSE");
             sb.AppendLine(",KM.KN_OKYAKUME");
             sb.AppendLine(",KM.KJ_OKYAKUM1");
@@ -103,7 +110,10 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",KF.DD_SEINEN");
             sb.AppendLine(",TO_CHAR(SF.DD_NOUSYA,'YYYY/MM/DD') DD_NOUSYA");
             sb.AppendLine(",TMHN.KJ_TENTANMS");
+            sb.AppendLine(",TSS.KB_NYUUKO");
+            sb.AppendLine(",TSS.KJ_NYUUKOM");
             sb.AppendLine(",decode(sr.NO_SYOHIN,'30','2','1' ) CD_MOKUTEKI");
+            sb.AppendLine(",TSA.MJ_KATEGRME");
             sb.AppendLine(" from TBSA001G@ai21j S ");
             sb.AppendLine(" left join TBSA003G@ai21j SD on SD.CD_KAISYA=S.CD_KAISYA and SD.CD_TENPO=S.CD_TENPO and SD.NO_YOYAKUID=S.NO_YOYAKUID and SD.MJ_SAKUJYO='0'");
             sb.AppendLine(" left join TBSA005G@ai21j SR on SR.CD_KAISYA=S.CD_KAISYA and SR.CD_TENPO=S.CD_TENPO and SR.NO_YOYAKUID=S.NO_YOYAKUID and SR.MJ_SAKUJYO='0' and SR.NO_SAGYJUN='1' and SR.NO_SYOHIN not in ('35','37','39','40','41','42','43','44','45','46','47','48','49','50','52','53')");
@@ -111,12 +121,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" left join (select * from TBSA005G@ai21j  where KB_KOUTEI='3' and MJ_SAKUJYO='0') S3 on S3.CD_KAISYA=S.CD_KAISYA and S3.CD_TENPO=S.CD_TENPO and S3.NO_YOYAKUID=S.NO_YOYAKUID");
             sb.AppendLine(" left join TBTLC14G@ai21j R on R.CD_KAISYA=S.CD_KAISYA and R.CD_TENPO=S.CD_TENPO and R.NO_YOYAKUID=S.NO_YOYAKUID and R.KB_SNYUUKO <> '9'");
             sb.AppendLine(" left join TBTLC14G@ai21j R2 on R2.CD_KAISYA=S.CD_KAISYA and R2.CD_TENPO=S.CD_TENPO and R2.NO_YOYAKUID=S.NO_YOYAKUID and R2.KB_SNYUUKO <> '9' and R2.CD_KATUMOKU='14'");
-            sb.AppendLine(" left join TBTLC32M@ai21j KMM on KMM.CD_KAISYA=S.CD_KAISYA and KMM.CD_BDHANTEN=:CD_Bland and KMM.CD_KATUMOKU=R.CD_KATUMOKU");
-            sb.AppendLine(" left join TBTLC32M@ai21j KMM2 on KMM2.CD_KAISYA=S.CD_KAISYA and KMM2.CD_BDHANTEN=:CD_Bland and KMM2.CD_KATUMOKU=R2.CD_KATUMOKU");
             sb.AppendLine(" left join TBV0231M@ai21j CM on CM.CD_KAISYA=S.CD_KAISYA and CM.MJ_KUBUNID='0030' and CM.MJ_BLOCKID='09' and CM.CD_KUBUN=S.KB_NOUSYA");
             sb.AppendLine(" left join TBV0231M@ai21j CM2 on CM2.CD_KAISYA=R.CD_KAISYA and CM2.MJ_KUBUNID='0364' and CM2.MJ_BLOCKID='08' and CM2.CD_KUBUN=R.KB_SNYUUKO");
-            sb.AppendLine(" left join TBSA015M@ai21j TSM on TSM.CD_KAISYA=SR.CD_KAISYA and TSM.CD_TENPO=SR.CD_TENPO and TSM.NO_SYOHIN=SR.NO_SYOHIN");
+            sb.AppendLine(" left join TBSA015M@ai21j TSM on TSM.CD_KAISYA=SR.CD_KAISYA and TSM.CD_TENPO = SR.CD_TENPO and TSM.NO_SYOHIN=SR.NO_SYOHIN");
+            sb.AppendLine(" left join TBSA006M@ai21j TSA on TSA.CD_KAISYA=TSM.CD_KAISYA and TSA.CD_SVKATEGR = TSM.CD_SVKATEGR");
             sb.AppendLine(" left join TBFY222M@ai21j TSB on TSB.CD_KAISYA=SR.CD_KAISYA and TSB.CD_TEITENSB=SR.CD_TEITENSB and TSB.KB_DUO='6'");
+            sb.AppendLine(" left join TBFY232M@ai21j TSS on TSS.CD_KAISYA=SR.CD_KAISYA and TSS.KB_NYUUKO=SR.KB_NYUUKO and SR.MJ_SAKUJYO='0' and SR.NO_SAGYJUN='1' and SR.NO_SYOHIN not in ('35','37','39','40','41','42','43','44','45','46','47','48','49','50','52','53')");
             sb.AppendLine(" left join TBTPK00G@ai21j D on D.CD_KAISYA=S.CD_KAISYA and D.CD_SYUTENPO=S.CD_TENPO and D.CD_OKYAKU=S.CD_OKYAKU and D.DT_YOYAKSTA <= TO_DATE(:DD_SearchEd || '23:59:59','YYYY/MM/DD HH24:MI:SS') and D.DT_YOYAKEND >= TO_DATE(:DD_SearchSt || '00:00:00','YYYY/MM/DD HH24:MI:SS')");
             sb.AppendLine(" left join TBTPK01M@ai21j DM on DM.CD_KAISYA=D.CD_KAISYA and DM.CD_SYUTENPO=D.CD_SYUTENPO and DM.NO_DAISYA=D.NO_DAISYA");
             sb.AppendLine(" left join TBV0213M@ai21j RKDD on RKDD.CD_KAISYA=DM.CD_KAISYA and RKDD.CD_RIKUSI=DM.CD_NORIKUSI");
@@ -148,20 +158,17 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" and S.MJ_SAKUJYO='0'  and S.KB_NOUSYA <> '9' and S.KB_CANCEL='0' and (S.KB_NOUSYA <> '4' or (S.KB_NOUSYA='4' and (R.CD_KATUMOKU='13' or R.CD_KATUMOKU IS NULL)))");
             sb.AppendLine(" and SR.CD_YOYKMSAI IS NOT NULL");
 
-
             command.CommandText = sb.ToString();
             //パラメータ
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
-            command.Add(":CD_Bland", CD_Bland);
             command.Add(":DD_SearchSt", DD_SearchSt);
             command.Add(":DD_SearchEd", DD_SearchEd);
             
-            
             this.Fill(dt, command);
 
-            var list = new List<GetReservationBatDTO>();
-            CommonUtil.SetDTOListValueFromDataTable<GetReservationBatDTO>(list, dt);
+            var list = new List<GetReservationBatchDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<GetReservationBatchDTO>(list, dt);
 
             return list;
         }

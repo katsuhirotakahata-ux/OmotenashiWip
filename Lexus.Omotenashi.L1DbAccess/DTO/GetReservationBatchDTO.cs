@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L1DbAccess.DTO
 {
-    public class GetReservationBatDTO
+    public class GetReservationBatchDTO
     {
         //SMB(ai21、i-CROP-j)を結合した来店予約の抽出項目
 
@@ -56,8 +56,8 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 活動目的名
         /// </summary>
-        [Column("KJ_KMNM")]
-        public string KJKMNM { get; set; }
+        //[Column("KJ_KMNM")]
+        //public string KJKMNM { get; set; }
 
         /// <summary>
         /// 納車区分
@@ -410,8 +410,8 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 納車区分名（引渡）
         /// </summary>
-        [Column("W_KJ_KMNM")]
-        public string WKJKMNM { get; set; }
+        //[Column("W_KJ_KMNM")]
+        //public string WKJKMNM { get; set; }
 
         /// <summary>
         /// お客様名カナ（姓）
@@ -466,6 +466,24 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("CD_MOKUTEKI")]
         public string CDMOKUTEKI { get; set; }
+
+        /// <summary>
+        /// カテゴリ名称
+        /// </summary>
+        [Column("MJ_KATEGRME")]
+        public string MJKATEGRME { get; set; }
+
+        /// <summary>
+        /// ＳＭＢ入庫区分
+        /// </summary>
+        [Column("KB_NYUUKO")]
+        public string KBNYUUKO { get; set; }
+
+        /// <summary>
+        /// ＳＭＢ名称（来店目的に使用）
+        /// </summary>
+        [Column("KJ_NYUUKOM")]
+        public string KJNYUUKOM { get; set; }
 
     }
 }

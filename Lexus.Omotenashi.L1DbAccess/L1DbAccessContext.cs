@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L1DbAccess
     public class L1DbAccessContext : BaseDbAccessContext
     {
         #region 変数定義
-        private IGetReservationBatRepository _GetReservationBat;
+        private IGetReservationBatchRepository _GetReservationBatch;
         private IUpdReservationRepository _UpdReservation;
         #endregion
 
@@ -23,9 +23,9 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
         #endregion
         #region リポジトリ
-        public IGetReservationBatRepository GetreservationBat
+        public IGetReservationBatchRepository GetReservationBatch
         {
-            get { return _GetReservationBat ?? (_GetReservationBat = new GetReservationBatRepository(_programId, UserId, _connection)); }
+            get { return _GetReservationBatch ?? (_GetReservationBatch = new GetReservationBatchRepository(_programId, UserId, _connection)); }
         }
         public IUpdReservationRepository Updreservation
         {

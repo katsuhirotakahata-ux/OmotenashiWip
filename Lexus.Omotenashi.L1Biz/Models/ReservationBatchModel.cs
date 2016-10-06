@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L1Biz.Models
 {
-    class ReservationBatModel
+    class ReservationBatchModel
     {
         //　抽出した他システムデータをおもてなし（来店予定リスト：TVWL101T）
         // 項目未確定部分

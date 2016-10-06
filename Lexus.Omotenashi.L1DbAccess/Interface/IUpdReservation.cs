@@ -9,6 +9,6 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
 {
     public interface IUpdReservationRepository
     {
-        int UpdReservation(ReservationDTO dto);
+        void UpdReservation(ReservationDTO dto);
     }
 }

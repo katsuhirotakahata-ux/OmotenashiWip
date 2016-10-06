@@ -21,7 +21,12 @@ namespace Lexus.Omotenashi.L1DbAccess
         #endregion
 
         #region メソッド
-        public int UpdReservation(ReservationDTO dto)
+        /// <summary>
+        /// 渡された引数をおもてなし「来店予定リストＤＢ」に更新します。
+        /// </summary>
+        /// <param name="dto">更新対象のリスト</param>
+        /// <returns>法人名を略称に置換した文字列</returns>
+        public void UpdReservation(ReservationDTO dto)
         {
             //
             int ret;
@@ -144,8 +149,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             {
                 this.Connection.Close();
             }
-
-            return ret;
         }
         #endregion
     }

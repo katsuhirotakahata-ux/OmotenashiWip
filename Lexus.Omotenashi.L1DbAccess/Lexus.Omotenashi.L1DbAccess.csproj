@@ -39,10 +39,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DTO\GetReservationBatDTO.cs" />
+    <Compile Include="DTO\GetReservationBatchDTO.cs" />
     <Compile Include="DTO\ReservationDTO.cs" />
-    <Compile Include="GetReservationBatRepository.cs" />
-    <Compile Include="Interface\IGetReservationBatRepository.cs" />
+    <Compile Include="GetReservationBatchRepository.cs" />
+    <Compile Include="Interface\IGetReservationBatchRepository.cs" />
     <Compile Include="Interface\IUpdReservation.cs" />
     <Compile Include="L1DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
