@@ -17,7 +17,7 @@
     <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js"></script>
     <script type="text/javascript" src="~/Scripts/common.js?1"></script>
     <script type="text/javascript" src="~/Scripts/ReceptionBoardJson.js"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?20161006150000"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?20161006212000"></script>
     <script>
         // プッシュID登録
         icrop.getUser = function () {
@@ -25,13 +25,13 @@
         };
     </script>
 </head>
-<body>
-    <!-- audio -->
+<body">
+@*    <!-- audio -->
     <audio id="sound-file" preload="auto">
-        @*<source src="../Sound/003.mp3" type="audio/mp3">*@
+        <source src="../Sound/003.mp3" type="audio/mp3">
     </audio>
     <!-- end audio -->
-
+*@
     <!-- Loading -->
     <div id="divLoadingIcon">
         <img id="imgLoadingIcon" src="../Image/animeicn-1.png">
@@ -60,128 +60,7 @@
                 <div class="section-col visitArea">
                     <div class="visitHeader">来店通知リスト</div>
                     <div class="visitScroll">
-                        @if (Model.raitenInfoList != null)
-                        {
-                            foreach (var item in Model.raitenInfoList)
-                            {
-                            <div class="VisitChip">
-                                <div class="VisitChipInner">
-                                    <div class="visitChipLeft">
-                                        <div class="cstface">
-                                            <img src="@item.MjVclpicnm" onerror="this.src='@Url.Content("~/Image/SC9L20115/Car000.png")'" style="width: 180px; height: 110px; margin-top: 10px;position: absolute; top: 0;">
-                                        </div>
-                                        <div class="cstinfo">
-                                            <div class="visit_time">@item.DtKenti</div>
-                                            <div class="visit_gkameranm">(@item.MjGkameranm)</div>
-                                            <div class="cst_cmmpname">@item.KnMeigime</div>
-                                            <div class="cst_name">
-                                                @if (!string.IsNullOrEmpty(item.KjMeigime)){
-                                                    <div class="cst_meigime">@item.KjMeigime</div>
-                                                    <div class="cst_sama">様</div>
-                                                } else {
-                                                    <div class="cst_meigime">新規お客様</div>
-                                                }
-                                                
-                                            </div>
-                                            <div class="cst_regnum">
-                                                <div class="cst_regnum_left">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
-                                                @if(!string.IsNullOrEmpty(item.NoNoseiri)){
-                                                    <div class="cst_regnum_right">@(("000" + item.NoNoseiri).Substring(item.NoNoseiri.Length - 1, 4))</div>
-                                                }
-                                            </div>
-                                            <div class="cst_vclinfo">
-                                                <div class="cst_vclname">@item.MjSyasyu</div>
-                                                @if (string.IsNullOrEmpty(item.MjCplor))
-                                                {
-                                                    <div class="cst_vclcolor">@item.CdColor</div>
-                                                }
-                                                else
-                                                {
-                                                    <div class="cst_vclcolor">@item.MjCplor (@item.CdColor)</div>
-                                                }
-                                            </div>
-                                        </div>
-                                        <div class="rcvinfo">
-                                            <div class="rcv_pic">
-                                                <div class="rcv_left">担当</div>
-                                                <div class="rcv_left2">SC:</div>
-                                                <div class="rcv_right">@item.KjTntsc</div>
-                                                <div class="rcv_left"></div>
-                                                <div class="rcv_left2">サービス:</div>
-                                                <div class="rcv_right">@item.KjTntsv</div>
-                                            </div>
-                                            <div class="rcv_kounyu">
-                                                <div class="rcv_left">購入店舗</div>
-                                                <div class="rcv_right2">@item.MjKonyutenpo</div>
-                                            </div>
-                                        </div>
-                                        <div class="yykinfo">
-                                            @if (@item.FlgYyk == "0")
-                                            {
-                                                <div class="yyk_nasi">予約なし</div>
-                                            }
-                                            else
-                                            {
-                                                <div class="yyk_ari">
-                                                    <div class="yyk_mokuteki">@item.MjMokuteki</div>
-                                                    <div class="yyk_katudo">@item.MjKatudo</div>
-                                                    <div class="yyk_left">代車</div>
-                                                    <div class="yyk_daisha">@item.MjDaisha</div>
-                                                    <div class="yyk_left">駐車位置</div>
-                                                    <div class="yyk_iti">@item.MjIti</div>
-                                                </div>
-                                            }
-                                        </div>
-                                        <div class="iconArea">
-                                            @if (@item.FlgImp == "0")
-                                            {
-                                                <div class="icon">!</div>
-                                            }
-                                            else
-                                            {
-                                                <div class="icon iconInfo">!</div>
-                                            }
-                                            @if (@item.FlgVip == "0")
-                                            {
-                                                <div class="icon">V</div>
-                                            }
-                                            else
-                                            {
-                                                <div class="icon iconVip">V</div>
-                                            }
-                                            @if (@item.FlgEca == "0")
-                                            {
-                                                <div class="icon">e</div>
-                                            }
-                                            else
-                                            {
-                                                <div class="icon iconECare">e</div>
-                                            }
-                                        </div>
-                                    </div>
-                                    <div class="visitChipRight">
-                                        <div class="visitPurpose">
-                                            <div class="visitPurposeValue">
-                                                <div class="visitPurposeSel">
-                                                    @foreach (var option in Model.raitenmokutekiList)
-                                                    {
-                                                        if (option.CdMokuteki != item.CdMokuteki)
-                                                        { 
-                                                        <div>@option.MjMokuteki</div>
-                                                        }
-                                                        else
-                                                        {
-                                                        <div class="selectOption">@option.MjMokuteki</div>
-                                                        }
-                                                    }
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            }
-                        }
+                        @Html.Partial("_RaitenList", Model);
                     </div>
                 </div>
             </div>

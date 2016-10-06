@@ -297,6 +297,7 @@
     <Content Include="Scripts\SC9L20115.js" />
     <Content Include="Scripts\SC9L20121.js" />
     <Content Include="Scripts\SC9L20124.js" />
+    <Content Include="Sound\003.mp3" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-1.8.2.intellisense.js" />
@@ -332,6 +333,7 @@
     <Content Include="Views\SC9L20125\Index.cshtml" />
     <Content Include="Views\SC9L20115\Index.cshtml" />
     <Content Include="Views\SC9L20121\Index.cshtml" />
+    <Content Include="Views\SC9L20115\_RaitenList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
