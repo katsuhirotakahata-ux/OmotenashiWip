@@ -115,7 +115,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , VHC.ID_CSTMR AS CD_OKYAKU");
             sql.AppendLine("  , VHC.MJ_SYAMEI AS MJ_SYASYU");
             sql.AppendLine("  , VHC.CD_COLOR");
-            sql.AppendLine("  , VHC.ID_CSTMR AS ID_CSTMR");
+            sql.AppendLine("  , T04.CD_OKYAKU AS ID_CSTMR");
             sql.AppendLine("  , NVL(P008.CD_STAFF,T08.CD_JTSTAFF) AS CD_TNTSC");
             sql.AppendLine("  , CASE WHEN P008.CD_STAFF IS NOT NULL THEN  M2141.KJ_SYAINMEI ELSE M2142.KJ_SYAINMEI END AS KJ_TNTSC");
             sql.AppendLine("  , T04.KN_OKYAKUSE || T04.KN_OKYAKUME AS KN_MEIGIME");
