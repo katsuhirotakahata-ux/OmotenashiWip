@@ -41,6 +41,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Models\BaseModel.cs" />
     <Compile Include="L2WebServiceException.cs" />
     <Compile Include="Models\IC9L20101ViewModel.cs" />
     <Compile Include="Models\IC9L20132GateCameraData.cs" />

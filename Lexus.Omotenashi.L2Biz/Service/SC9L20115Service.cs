@@ -67,18 +67,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>端末情報</returns>
         private SC9L20115Model GetTanmatuInfo(string kaisyaCd, string tenpoCd, string kinouCd, string syainCd)
         {
+            SC9L20115Model model = new SC9L20115Model();
+
             // 端末情報を取得
             DataTable dt = this.DbContext.SC9L20115Repository.GetTanmatuInfo(kaisyaCd, tenpoCd, kinouCd, syainCd);
 
-            SC9L20115Model model = new SC9L20115Model();
-            if (dt.Rows.Count < 1)
+            if (dt.Rows.Count > 0)
             {
-                // 「AC9L20103_通知端末設定API」を実行する
-                return model;
+                model.cdTanmatu = dt.Rows[0]["CD_TANMATU"].ToString();
+                model.cdZyogai = dt.Rows[0]["CD_ZYOGAI"].ToString();
             }
-
-            model.cdTanmatu = dt.Rows[0]["CD_TANMATU"].ToString();
-            model.cdZyogai = dt.Rows[0]["CD_ZYOGAI"].ToString();
 
             return model;
         }
@@ -107,21 +105,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         }
                     }
                 }
-            } 
+            }
+            List<RaitenTsuchiInfoDTO> list = new List<RaitenTsuchiInfoDTO>();
+
             // 来店通知情報を取得
             DataTable dt = this.DbContext.SC9L20115Repository.GetRaitenInfoList(kaisyaCd, tenpoCd, newZyogaiCd);
 
-            if (dt.Rows.Count < 1)
+            if (dt.Rows.Count >= 0)
             {
-                return null;
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                string carPicturePath = ConfigurationManager.AppSettings["CarPicturePath"];
+                foreach (var item in list)
+                {
+                    item.MjVclpicnm = carPicturePath + item.MjVclpicnm;
+                }
             }
 
-            List<RaitenTsuchiInfoDTO> list = new List<RaitenTsuchiInfoDTO>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dt);
-            string carPicturePath = ConfigurationManager.AppSettings["CarPicturePath"];
-            foreach (var item in list) {
-                item.MjVclpicnm = carPicturePath + item.MjVclpicnm;
-            }
             return list;
         }
         
@@ -132,16 +131,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>来店目的リスト</returns>
         private List<TVWL206MDTO> GetRaitenmokutekiList(string kaisyaCd, string tenpoCd)
         {
+            List<TVWL206MDTO> list = new List<TVWL206MDTO>();
             // 来店目的情報を取得
             DataTable dt = this.DbContext.SC9L20115Repository.GetRaitenmokutekiList(kaisyaCd, tenpoCd);
-
-            if (dt.Rows.Count < 1)
+            if (dt.Rows.Count > 0)
             {
-                return null;
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
             }
-
-            List<TVWL206MDTO> list = new List<TVWL206MDTO>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dt);
 
             return list;
         }

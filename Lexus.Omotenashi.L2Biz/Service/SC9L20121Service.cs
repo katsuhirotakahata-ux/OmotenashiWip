@@ -10,6 +10,7 @@ using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -74,7 +75,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             List<RaitenTsuchiInfoDTO> list = new List<RaitenTsuchiInfoDTO>();
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
-
+            string carPicturePath = ConfigurationManager.AppSettings["CarPicturePath"];
+            foreach (var item in list)
+            {
+                item.MjVclpicnm = carPicturePath + item.MjVclpicnm;
+            } 
+            
             return list;
         }
         

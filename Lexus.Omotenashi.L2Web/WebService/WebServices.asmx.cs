@@ -214,10 +214,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
             string evidenceFolderPath =
                 ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + FUNCTION_ID;
 
-            // 車両画像ファイル保存先ルートパス
-            string carPicturePath =
-                ConfigurationManager.AppSettings["CarPicturePath"];
-
             try
             {
                 // サービスコンテキスト
@@ -271,7 +267,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     var NoSeiri = xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText;
                     var CdKamera = xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText;
                     var DdKenchi = xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText;
-                    var VclPicNm = carPicturePath + xml.GetElementsByTagName(Item.VclPicNm.ToString())[0].InnerText;
+                    var VclPicNm = l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.VclPicNm.ToString());
 
                     bool checkInfo = l2ServiceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
                         CdKaisya,
@@ -385,6 +381,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 NoNoseiri = NoSeiri,
                                 CdGkamera = CdKamera,
                                 KbSyasyu = l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.KbSyasyu.ToString()),
+                                MjVclpicnm = VclPicNm,
                                 KbRtt = "0",
                                 CdUkest = "0",
                                 CdUkesya = string.Empty,
@@ -397,15 +394,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             // 来店予定情報を取得
                             Log.Info("来店予定情報取得 開始");
 
-                            ////TODO 本当は戻り値はList<ReservationDTO>
-                            //List<TVWL201TDTO> resInfoList = l2ServiceContext.IC9L20101Service.GetReservationInfo(
-                            //    CdKaisya,
-                            //    CdTenpo,
-                            //    DateTime.Now.Date,
-                            //    NoRikush,
-                            //    NoSyasyu,
-                            //    NoGyotai,
-                            //    NoSeiri);
                             List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
                                     CdKaisya,
                                     CdTenpo,
@@ -507,9 +495,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     // 車両情報を取得
                                     carEntity = new TVWL202TDTO();
                                     CommonUtil.SetDTOValueFromDataTable(carEntity, dt);
+                                    // 店舗コード
+                                    carEntity.CdTenpo = CdTenpo;
+                                    // 色コード変換
+                                    carEntity.MjColor = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangeColorName(carEntity.CdColor);
                                     // 顧客情報を取得
                                     customerEntity = new TVWL203TDTO();
                                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dt);
+                                    // 店舗コード
+                                    customerEntity.CdTenpo = CdTenpo;
                                     // 該当有
                                     if (customerEntity != null && customerEntity.IdCstmr != null)
                                     {

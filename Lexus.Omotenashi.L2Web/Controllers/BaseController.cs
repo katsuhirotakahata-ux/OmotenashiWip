@@ -73,6 +73,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     string userId = Request.Cookies["LOmotenashiUserId"].Value;
                     L0ServiceContext l0Context = new L0ServiceContext("DmyLogin", this.Context);
                     _userInfo = l0Context.Login.GetUserInfo(userId);
+                    // 店舗コード不足分に空白追加
+                    _userInfo.CdSyozoTen = _userInfo.CdSyozoTen.PadRight(3, ' ');
                 }
                 return _userInfo;
             }

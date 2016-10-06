@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
     /// <summary>
     /// SC9L20115_来店表示(管理モニター)のモデルクラス
     /// </summary>
-    public class SC9L20115Model
+    public class SC9L20115Model : BaseModel
     {
         /// <summary>
         /// 端末ID

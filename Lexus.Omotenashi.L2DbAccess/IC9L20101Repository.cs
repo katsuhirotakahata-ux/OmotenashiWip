@@ -5,6 +5,7 @@ using System;
 using System.Data;
 using System.Data.Common;
 using System.Text;
+using Microsoft.VisualBasic;
 
 namespace Lexus.Omotenashi.L2DbAccess
 {
@@ -93,156 +94,16 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             DbCommand command = this.Connection.CreateCommand();
 
+            // 登録NO陸支名称(全角スペース追加)
+            string rikusimKjFwSpace = (rikusimKj + "　　　").Substring(0, 4);
+            // 登録NO業態コード(半角カナ)
+            string noGyotaiCdHwKana = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                        Microsoft.VisualBasic.VbStrConv.Katakana |
+                        Microsoft.VisualBasic.VbStrConv.Narrow,
+                        0x411);
+
             // SQL構築
             StringBuilder sql = new StringBuilder();
-
-            //sql.AppendLine("SELECT");
-            //sql.AppendLine("  VHC.CD_KAISYA");
-            //sql.AppendLine("  , VHC.ID_VHC");
-            //sql.AppendLine("  , VHC.CD_NORIKUSI");
-            //sql.AppendLine("  , VHC.KB_NOSYASYU");
-            //sql.AppendLine("  , VHC.CD_NOGYOTAI");
-            //sql.AppendLine("  , VHC.NO_NOSEIRI");
-            //sql.AppendLine("  , VHC.ID_CSTMR AS CD_OKYAKU");
-            //sql.AppendLine("  , VHC.MJ_SYAMEI");
-            //sql.AppendLine("  , VHC.CD_COLOR");
-            //sql.AppendLine("  , P007.CD_OKYAKU AS ID_CSTMR");
-            //sql.AppendLine("  , P008.CD_STAFF AS CD_TNTSC");
-            //sql.AppendLine("  , P005.KJ_SYAINMEI AS KJ_TNTSC");
-            //sql.AppendLine("  , P005_SA.CD_SYAIN AS CD_TNTSV");
-            //sql.AppendLine("  , P005_SA.KJ_SYAINMEI AS KJ_TNTSV");
-            //sql.AppendLine("  , P007.KN_OKYAKUSE || P007.KN_OKYAKUME AS KN_MEIGIME");
-            //sql.AppendLine("  , P007.KJ_OKYAKUM1 || P007.KJ_OKYAKUM2 AS KJ_MEIGIME");
-            //sql.AppendLine("FROM");
-            //sql.AppendLine("  (");
-            //sql.AppendLine("    select");
-            //sql.AppendLine("      T2.ID_VHC");
-            //sql.AppendLine("      , NVL(T1.ID_CSTMR, T2.ID_CSTMR) AS ID_CSTMR");
-            //sql.AppendLine("      , NVL(T1.CD_KAISYA, T2.CD_KAISYA) AS CD_KAISYA");
-            //sql.AppendLine("      , NVL(T1.CD_TENPO, T2.CD_TENPO) AS CD_TENPO");
-            //sql.AppendLine("      , NVL(T1.KJ_RIKUSIM, T2.KJ_RIKUSIM) AS KJ_RIKUSIM");
-            //sql.AppendLine("      , NVL(T1.KB_NOSYASYU, T2.KB_NOSYASYU) AS KB_NOSYASYU");
-            //sql.AppendLine("      , NVL(T1.CD_NOGYOTAI, T2.CD_NOGYOTAI) AS CD_NOGYOTAI");
-            //sql.AppendLine("      , NVL(T1.NO_NOSEIRI, T2.NO_NOSEIRI) AS NO_NOSEIRI");
-            //sql.AppendLine("      , NVL(T1.MJ_SYAMEI, T2.MJ_SYAMEI) AS MJ_SYAMEI");
-            //sql.AppendLine("      , NVL(T1.CD_COLOR, T2.CD_COLOR) AS CD_COLOR");
-            //sql.AppendLine("    FROM");
-            //sql.AppendLine("      (");
-            //sql.AppendLine("        SELECT");
-            //sql.AppendLine("          P010.CD_KAISYA");
-            //sql.AppendLine("          , P044.KJ_RIKUSIM");
-            //sql.AppendLine("          , P010.KB_NOSYASYU");
-            //sql.AppendLine("          , P010.CD_NOGYOTAI");
-            //sql.AppendLine("          , P010.NO_NOSEIRI");
-            //sql.AppendLine("          , P010.CD_OKYAKU AS ID_CSTMR");
-            //sql.AppendLine("          , P010.MJ_SYAMEI");
-            //sql.AppendLine("          , P010.CD_COLOR");
-            //sql.AppendLine("        FROM");
-            //sql.AppendLine("          TBAZ017M@ai21j P010 /*車両基本DB*/");
-            //sql.AppendLine("          INNER JOIN TBV0213M@ai21j P044 /*陸支コードDB*/");
-            //sql.AppendLine("            ON P044.CD_RIKUSI = P010.CD_NORIKUSI");
-            //sql.AppendLine("            AND P044.CD_KAISYA = P010.CD_KAISYA");
-            //sql.AppendLine("        WHERE");
-            //sql.AppendLine("          P010.CD_KAISYA = :CD_KAISYA");
-            //sql.AppendLine("          AND P044.KJ_RIKUSIM = :KJ_RIKUSIM");
-            //sql.AppendLine("          AND P010.KB_NOSYASYU = :KB_NOSYASYU");
-            //sql.AppendLine("          AND P010.CD_NOGYOTAI = :CD_NOGYOTAI");
-            //sql.AppendLine("          AND P010.NO_NOSEIRI = :NO_NOSEIRI");
-            //sql.AppendLine("      ) T1");
-            //sql.AppendLine("      FULL OUTER JOIN (");
-            //sql.AppendLine("        SELECT");
-            //sql.AppendLine("          ID_VHC");
-            //sql.AppendLine("          , ID_CSTMR");
-            //sql.AppendLine("          , CD_KAISYA");
-            //sql.AppendLine("          , CD_TENPO");
-            //sql.AppendLine("          , KJ_RIKUSIM");
-            //sql.AppendLine("          , KB_NOSYASYU");
-            //sql.AppendLine("          , CD_NOGYOTAI");
-            //sql.AppendLine("          , NO_NOSEIRI");
-            //sql.AppendLine("          , MJ_SYAMEI");
-            //sql.AppendLine("          , CD_COLOR");
-            //sql.AppendLine("        FROM");
-            //sql.AppendLine("          TVWL210T /*未登録車両DB*/");
-            //sql.AppendLine("        WHERE");
-            //sql.AppendLine("          CD_KAISYA = :CD_KAISYA");
-            //sql.AppendLine("          AND CD_TENPO = :CD_TENPO");
-            //sql.AppendLine("          AND KJ_RIKUSIM = :KJ_RIKUSIM");
-            //sql.AppendLine("          AND KB_NOSYASYU = :KB_NOSYASYU");
-            //sql.AppendLine("          AND CD_NOGYOTAI = :CD_NOGYOTAI");
-            //sql.AppendLine("          AND NO_NOSEIRI = :NO_NOSEIRI");
-            //sql.AppendLine("      ) T2");
-            //sql.AppendLine("    ON");
-            //sql.AppendLine("      T1.CD_KAISYA = T2.CD_KAISYA");
-            //sql.AppendLine("      AND T1.CD_TENPO = T2.CD_TENPO");
-            //sql.AppendLine("      AND T1.KJ_RIKUSIM = T2.KJ_RIKUSIM");
-            //sql.AppendLine("      AND T1.KB_NOSYASYU = T2.KB_NOSYASYU");
-            //sql.AppendLine("      AND T1.CD_NOGYOTAI = T2.CD_NOGYOTAI");
-            //sql.AppendLine("      AND T1.NO_NOSEIRI = T2.NO_NOSEIRI");
-            //sql.AppendLine("  ) VHC");
-            //sql.AppendLine("  LEFT JOIN TBAZ000M@AI21J P007 /* 顧客基本DB */");
-            //sql.AppendLine("    ON P007.CD_KAISYA = VHC.CD_KAISYA");
-            //sql.AppendLine("    AND P007.CD_OKYAKU = VHC.ID_CSTMR");
-            //sql.AppendLine("  LEFT JOIN TBAZ006M@AI21J P008 /* 顧客担当DB */");
-            //sql.AppendLine("    ON P007.CD_KAISYA = P008.CD_KAISYA");
-            //sql.AppendLine("    AND P007.CD_OKYAKU = P008.CD_OKYAKU");
-            //sql.AppendLine("    AND (");
-            //sql.AppendLine("      P008.KB_TANTOBUN = '1'");
-            //sql.AppendLine("      OR P008.KB_TANTOBUN IS NULL");
-            //sql.AppendLine("    )");
-            //sql.AppendLine("  LEFT JOIN TBV0214M@AI21J P005 /* 社員DB */");
-            //sql.AppendLine("    ON P008.CD_KAISYA = P005.CD_KAISYA");
-            //sql.AppendLine("    AND P008.CD_STAFF = P005.CD_SYAIN");
-            //sql.AppendLine("  LEFT JOIN (");
-            //sql.AppendLine("    SELECT");
-            //sql.AppendLine("      P027.NO_YOYAKUID");
-            //sql.AppendLine("      , FIRST_VALUE(P027.CD_YOYKMSAI) OVER (");
-            //sql.AppendLine("        PARTITION BY");
-            //sql.AppendLine("          P027.CD_KAISYA");
-            //sql.AppendLine("          , P027.CD_TENPO");
-            //sql.AppendLine("          , P027.NO_YOYAKUID");
-            //sql.AppendLine("        ORDER BY");
-            //sql.AppendLine("          P027.CD_YOYKMSAI");
-            //sql.AppendLine("      ) AS CD_YOYKMSAI");
-            //sql.AppendLine("      , P026.CD_NORIKUSI");
-            //sql.AppendLine("      , P026.KB_NOSYASYU");
-            //sql.AppendLine("      , P026.CD_NOGYOTAI");
-            //sql.AppendLine("      , P026.NO_NOSEIRI");
-            //sql.AppendLine("      , P026.CD_KAISYA");
-            //sql.AppendLine("      , P026.CD_TENPO");
-            //sql.AppendLine("    FROM");
-            //sql.AppendLine("      TBSA001G@AI21J P026 /* ストール予約ＤＢ */");
-            //sql.AppendLine("      INNER JOIN TBSA005G@AI21J P027 /* ストール予約明細ＤＢ */");
-            //sql.AppendLine("        ON P026.CD_KAISYA = P027.CD_KAISYA");
-            //sql.AppendLine("        AND P026.CD_TENPO = P027.CD_TENPO");
-            //sql.AppendLine("        AND P026.NO_YOYAKUID = P027.NO_YOYAKUID");
-            //sql.AppendLine("    WHERE");
-            //sql.AppendLine("      P026.CD_NORIKUSI = :CD_NORIKUSI");
-            //sql.AppendLine("      AND P026.KB_NOSYASYU = :KB_NOSYASYU");
-            //sql.AppendLine("      AND P026.CD_NOGYOTAI = :CD_NOGYOTAI");
-            //sql.AppendLine("      AND P026.NO_NOSEIRI = :NO_NOSEIRI");
-            //sql.AppendLine("      AND P026.CD_KAISYA = :CD_KAISYA");
-            //sql.AppendLine("      AND P026.CD_TENPO = :CD_TENPO");
-            //sql.AppendLine("      AND ROWNUM = 1");
-            //sql.AppendLine("  ) YOYAKU");
-            //sql.AppendLine("    ON YOYAKU.CD_KAISYA = T1.CD_KAISYA");
-            //sql.AppendLine("    AND VHC.CD_NORIKUSI = YOYAKU.CD_NORIKUSI");
-            //sql.AppendLine("    AND VHC.KB_NOSYASYU = YOYAKU.KB_NOSYASYU");
-            //sql.AppendLine("    AND VHC.CD_NOGYOTAI = YOYAKU.CD_NOGYOTAI");
-            //sql.AppendLine("    AND VHC.NO_NOSEIRI = YOYAKU.NO_NOSEIRI");
-            //sql.AppendLine("  LEFT JOIN TBSA012G@AI21J P127 /* エンジニア計画ＤＢ */");
-            //sql.AppendLine("    ON YOYAKU.CD_KAISYA = P127.CD_KAISYA");
-            //sql.AppendLine("    AND YOYAKU.CD_TENPO = P127.CD_TENPO");
-            //sql.AppendLine("    AND YOYAKU.NO_YOYAKUID = P127.NO_YOYAKUID");
-            //sql.AppendLine("    AND YOYAKU.CD_YOYKMSAI = P127.CD_YOYKMSAI");
-            //sql.AppendLine("  LEFT JOIN TBV0214M@AI21J P005_SA /* 社員DB */");
-            //sql.AppendLine("    ON P127.CD_KAISYA = P005_SA.CD_KAISYA");
-            //sql.AppendLine("    AND P127.CD_SYAIN = P005_SA.CD_SYAIN");
-            //sql.AppendLine("WHERE");
-            //sql.AppendLine("  VHC.CD_KAISYA = :CD_KAISYA");
-            //sql.AppendLine("  AND VHC.CD_NORIKUSI = :CD_NORIKUSI");
-            //sql.AppendLine("  AND VHC.KB_NOSYASYU = :KB_NOSYASYU");
-            //sql.AppendLine("  AND VHC.CD_NOGYOTAI = :CD_NOGYOTAI");
-            //sql.AppendLine("  AND VHC.NO_NOSEIRI = :NO_NOSEIRI");
 
             sql.AppendLine("SELECT");
             sql.AppendLine("  VHC.CD_KAISYA");
@@ -357,15 +218,14 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("    ON M018.CD_KAISYA = M201.CD_KAISYA");
             sql.AppendLine("    AND M018.CD_HANTENPO = M201.CD_TENPO");
 
-
             command.CommandText = sql.ToString();
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":KJ_RIKUSIM", rikusimKj);
+            command.Add(":KJ_RIKUSIM", rikusimKjFwSpace);
             command.Add(":KB_NOSYASYU", noSyasyuKb);
-            command.Add(":CD_NOGYOTAI", noGyotaiCd);
+            command.Add(":CD_NOGYOTAI", noGyotaiCdHwKana);
             command.Add(":NO_NOSEIRI", noSeiriNo);
 
             // 実行

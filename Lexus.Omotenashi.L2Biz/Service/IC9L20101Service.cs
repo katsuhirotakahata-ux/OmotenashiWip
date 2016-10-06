@@ -757,7 +757,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 case DataSizeType.CHAR:
                     // charの場合
-                    if (xml.GetElementsByTagName(dataItem.ToString())[0].InnerText.Length != size)
+                    if (xml.GetElementsByTagName(dataItem.ToString())[0].InnerText.Length > size)
                     {
                         return false;
                     }
