@@ -14,9 +14,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Models
     {
         public ChangeUtilityUnitTest()
         {
-            //
-            // TODO: コンストラクター ロジックをここに追加します
-            //
         }
 
         private TestContext testContextInstance;
