@@ -1,0 +1,47 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
+
+namespace Lexus.Omotenashi.L2DbAccess.Interface
+{
+    /// <summary>
+    /// SC9L20124_非通知設定管理画面のデータアクセスInterface
+    /// </summary>
+    public interface ISC9L20115Repository
+    {
+        /// <summary>
+        /// 端末情報を取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="kinouCd">機能ID</param>
+        /// <param name="syainCd">社員コード</param>
+        /// <returns>端末情報</returns>
+        DataTable GetTanmatuInfo(string kaisyaCd, string tenpoCd, string kinouCd, string syainCd);
+
+        /// <summary>
+        /// ゲートカメラ情報を取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>ゲートカメラ情報</returns>
+        DataTable GetGkameraInfoList(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 来店通知情報を取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cdZyogai">通知除外設定</param>
+        /// <returns>来店通知情報</returns>
+        DataTable GetRaitenInfoList(string kaisyaCd, string tenpoCd, string cdZyogai);
+
+        /// <summary>
+        /// 来店目的情報を取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>来店目的情報</returns>
+        DataTable GetRaitenmokutekiList(string kaisyaCd, string tenpoCd);
+    }
+}

@@ -1,0 +1,238 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20121Model
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ReceptonBoard</title>
+    <meta name="Author" content="" />
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" href="~/Content/Common.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20121.css">
+    <!-- script -->
+    <script type="text/javascript" src="~/Scripts/jquery-1.9.1.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20121.js"></script>
+    @*<script src="~/Scripts/SC3AX0009Json.js"></script>*@
+</head>
+<body>
+    <!-- audio -->
+    <audio id="sound-file" preload="auto">
+        @*<source src="../Sound/003.mp3" type="audio/mp3">*@
+    </audio>
+    <!-- end audio -->
+
+    <!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="../Image/animeicn-1.png">
+    </div>
+    <!-- End Loading -->
+
+    <!-- Overlay -->
+    <div id="overlay"></div>
+    <!-- End Overlay -->
+
+    <!-- Header -->
+    <div id="headerArea" class="header">
+        <div class="log">
+            <img src="../Image/log.png" alt="">
+        </div>
+        <div class="title">ReceptionBoard</div>
+    </div>
+    <!-- End Header -->
+
+    <!-- MainArea -->
+    <div id="mainArea">
+        <div id="contentsArea">
+            <div id="contentsLeft">
+                <div class="section-col visitArea">
+                    @using (Html.BeginForm("Index", "SC9L20121", FormMethod.Get))
+                    {
+                        @*<input type="hidden" name="including-delete-btn-flg" value="">*@
+                        <input type="hidden" id="selectedDate" name="selectedDate" value="@Model.selectedDate">
+                        <input type="hidden" id="dateFlg" name="dateFlg" >
+                    }
+                    <div class="visitHeader">履歴</div>
+                    <div class="date-select-area">
+                        <div class="before-day-btn">
+                            <div id="btn-before" class="btn-before-active"></div>
+                        </div>
+                        <div class="today-area">@Model.formatDate</div>
+                        <div class="next-day-btn">
+                            <div id="btn-next" class="btn-next-not-active"></div>
+                        </div>
+                    </div>
+                    <div class="visitScroll">
+                        @if (Model.raitenInfoList != null)
+                        {
+                            foreach (var item in Model.raitenInfoList)
+                            {
+                            <div class="VisitChip">
+                                <div class="VisitChipInner">
+                                    <div class="visitChipLeft">
+                                        <div class="cstface">
+                                            <img src="@item.MjVclpicnm" onerror="this.src='@Url.Content("~/Image/SC9L20121/Car000.png")'" style="width: 200px; height: 119px; margin-top: 10px;">
+                                        </div>
+                                        <div class="cstinfo">
+                                            <div class="visit_time">@item.DtKenti</div>
+                                            <div class="visit_gkameranm">(@item.MjGkameranm)</div>
+                                            <div class="cst_cmmpname">@item.KnMeigime</div>
+                                            <div class="cst_name">
+                                                @if (!string.IsNullOrEmpty(item.KjMeigime)){
+                                                    <div class="cst_meigime">@item.KjMeigime</div>
+                                                    <div class="cst_sama">様</div>
+                                                }else{
+                                                    <div class="cst_meigime">新規お客様</div>
+                                                }
+                                            </div>
+                                            <div class="cst_regnum">
+                                                <div class="cst_regnum_left">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
+                                                @if(!string.IsNullOrEmpty(item.NoNoseiri)){
+                                                    <div class="cst_regnum_right">@(("000" + item.NoNoseiri).Substring(item.NoNoseiri.Length - 1, 4))</div>
+                                                }
+                                            </div>
+                                            <div class="cst_vclinfo">
+                                                <div class="cst_vclname">@item.MjSyasyu</div>
+                                                @if (string.IsNullOrEmpty(item.MjCplor))
+                                                {
+                                                    <div class="cst_vclcolor"></div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="cst_vclcolor">@item.MjCplor (@item.CdColor)</div>
+                                                }
+                                            </div>
+                                        </div>
+                                        <div class="rcvinfo">
+                                            <div class="rcv_pic">
+                                                <div class="rcv_left">担当</div>
+                                                <div class="rcv_left2">SC:</div>
+                                                <div class="rcv_right">@item.KjTntsc</div>
+                                                <div class="rcv_left"></div>
+                                                <div class="rcv_left2">サービス:</div>
+                                                <div class="rcv_right">@item.KjTntsv</div>
+                                            </div>
+                                            <div class="rcv_kounyu">
+                                                <div class="rcv_left">購入店舗</div>
+                                                <div class="rcv_right2">@item.MjKonyutenpo</div>
+                                            </div>
+                                        </div>
+                                        <div class="yykinfo">
+                                            @if (@item.FlgYyk == "0")
+                                            {
+                                                <div class="yyk_nasi">予約なし</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="yyk_ari">
+                                                    <div class="yyk_mokuteki">@item.MjMokuteki</div>
+                                                    <div class="yyk_katudo">@item.MjKatudo</div>
+                                                    <div class="yyk_left">代車</div>
+                                                    <div class="yyk_daisha">@item.MjDaisha</div>
+                                                    <div class="yyk_left">駐車位置</div>
+                                                    <div class="yyk_iti">@item.MjIti</div>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="iconArea">
+                                            @if (@item.FlgImp == "0")
+                                            {
+                                                <div class="icon">!</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="icon iconInfo">!</div>
+                                            }
+                                            @if (@item.FlgVip == "0")
+                                            {
+                                                <div class="icon">V</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="icon iconVip">V</div>
+                                            }
+                                            @if (@item.FlgEca == "0")
+                                            {
+                                                <div class="icon">e</div>
+                                            }
+                                            else
+                                            {
+                                                <div class="icon iconECare">e</div>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="visitChipRight">
+                                        <div class="visitPurpose">
+                                            <div class="visitPurposeValue">
+                                                <div class="visitPurposeSel">
+                                                    @foreach (var option in Model.raitenmokutekiList)
+                                                    {
+                                                        if (option.CdMokuteki != item.CdMokuteki)
+                                                        { 
+                                                        <div>@option.MjMokuteki</div>
+                                                        }
+                                                        else
+                                                        {
+                                                        <div class="selectOption">@option.MjMokuteki</div>
+                                                        }
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <table class="visitinfo">
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <div>来店時間</div>
+                                                        <div class="boxarea">@item.DtUketsike</div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div>受付者</div>
+                                                        <div class="boxarea">@item.KjSyainmei</div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <ul class="chipBtnArea">
+                                            <li>
+                                                <div id="keyTagBtn" class="chipBtn DisChipBtn">
+                                                    <div class="ChipBtnIcon DisBtnKeyTag"></div>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div id="cstTagBtn" class="chipBtn DisChipBtn">
+                                                    <div class="ChipBtnIcon DisBtnCstTag"></div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            }
+                        }
+                        else 
+                        {
+                            <div class="ChipNasi">該当なし</div>
+                        }
+                    </div>
+                    <div class="DivBack">
+                        <div id="btnRet" class="BtnBack">戻る</div>
+                    </div>
+                </div>
+            </div>
+            <div id="contentsRight">
+                <div class="visitHeader visitHeaderRotate">
+                    <div class="FontRotate" style="right: 400px">管</div>
+                    <div class="FontRotate" style="left: 400px">理</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End MainArea -->
+</body>
+</html>

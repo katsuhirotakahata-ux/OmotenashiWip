@@ -1,0 +1,990 @@
+﻿@charset "utf-8";
+/*=======================================================
+reset */
+#main {
+    width:1024px; 
+    margin-left:auto; 
+    margin-right:auto; 
+    background:#fff;
+}
+
+/*=======================================================
+contentsArea */
+#contentsArea {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	color: #313131;
+	font-size: 0;
+	line-height: 0;
+	background: #595959;
+}
+
+#contentsLeft {
+	position: relative;
+    border: 1px;
+    border-color: #fff;
+	width: 1840px;
+	height: 1020px;
+    top: 0px;
+    left: 0px;
+    float: left;
+}
+
+#contentsRight {
+	position: relative;
+    border: 1px;
+    border-color: #fff;
+	width: 53px;
+	height: 1020px;
+    top: 0px;
+    left: 0px;
+    float: left;
+}
+
+.section-col{
+    border-radius:10px;
+    box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #272727), color-stop(0.00, #989898));
+    background: -webkit-linear-gradient(#989898, #272727);
+    background: -ms-linear-gradient(#989898, #272727);
+    background: linear-gradient(#989898, #272727);
+    float:left;
+    margin-top: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.visitdiv{
+	width: 1500px;
+	height: 900px;
+}
+
+.visitHeader{
+    background: url("../Image/SC9L20121/idg_gradient_title.png") repeat-x #333333; 
+    height: 53px; 
+    line-height: 53px; 
+    text-align: center; 
+    color: #ffffff; 
+    overflow: hidden; 
+    font-size: 27px; 
+    margin-bottom: 0px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    text-shadow: 2px 2px 0px #696969;
+}
+.visitHeaderRotate{
+    transform: rotate(-90deg);
+    -ms-transform:rotate(-90deg);
+    -moz-transform:rotate(-90deg);
+    -webkit-transform:rotate(-90deg);
+    margin-left: -446px;
+    width: 1000px;
+    position: absolute;
+    top: 483px;
+}
+.FontRotate {
+    transform: rotate(90deg);
+    -ms-transform: rotate(90deg);
+    -moz-transform: rotate(90deg);
+    -webkit-transform: rotate(90deg);
+    position: absolute;
+    top: 0;
+}
+
+.visitScroll{
+	height: 777px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-base-color:#000;
+    scrollbar-face-color:#4a4a4a;
+    scrollbar-track-color:#303030;
+    scrollbar-arrow-color:#c2c2c2;
+    scrollbar-highlight-color:#767676;
+    scrollbar-shadow-color:#767676;
+    scrollbar-3dlight-color:#767676;
+    scrollbar-darkshadow-color:#1c1c1c;
+
+}
+
+.visitArea{
+	width: 1820px;
+	height: 1000px;
+}
+
+.MngArea{
+	width: 230px;
+	height: 1000px;
+}
+
+.MngScroll{
+	height: 940px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/*=======================================================
+VisitChip */
+.ChipNasi
+{
+    color: white;
+    font-size: 30px;
+    line-height: 60px;
+    text-align: center;
+}
+.VisitChip
+{
+    margin: 6px auto 0px auto;
+    height:185px;
+    width:1790px;
+    border-radius:6px;
+    box-shadow: none;
+    float: left;
+    /*display: none;*/
+}
+
+.VisitChipInner{
+    width:1759px;
+    height:180px;
+    border:none;
+    border-radius:6px;
+    position:relative;
+    box-shadow:none;
+    margin: 0;
+    background: url("../Image/SC9L20121/chip_bk3.png") repeat-x #333333; 
+    margin-left: 20px;
+    position: relative;
+}
+
+.VisitChipInnerDeleted{
+    width:1600px;
+    height:200px;
+    border:none;
+    border-radius:6px;
+    position:relative;
+    box-shadow:none;
+    margin: 0;
+    background: url("../Image/SC9L20121/chip_bk4.png") repeat-x #333333; 
+    margin-left: 20px;
+    position: relative;
+}
+
+.visitChipLeft{
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    width: 1100px;
+    height: 185px;
+}
+
+.visitChipRight{
+    position: absolute;
+    top: 8px;
+    left: 1120px;
+    width: 470px;
+    height: 185px;
+
+}
+
+.cstface{
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    margin-top: 30px;
+}
+
+.cstinfo{
+    position: absolute;
+    left: 200px;
+    width: 470px;
+    height: 190px;
+}
+
+.visit_time, .visit_gkameranm, .cst_regnum, .cst_vclname, .cst_vclcolor, .cst_cmmpname, .cst_sama, .cst_meigime, .cst_vclinfo{
+	text-align:left;
+	color:#dee1e3;
+	font-size:25px;
+    /*width: 470px;*/
+    height: 35px;
+    line-height: 35px;
+    padding-left: 10px;
+    text-shadow: 0px 0px 2px rgba(0,0,0,0.5);
+}
+
+.visit_gkameranm, .cst_cmmpname, .cst_meigime, .cst_vclname, .cst_vclcolor, .rcv_right, .rcv_right2, .yyk_mokuteki, .yyk_katudo, .yyk_daisha, .yyk_iti{
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.visit_time {
+    position: absolute;
+    left: -212px;
+    width: 100px;
+}
+.visit_gkameranm{
+    position: absolute;
+    left: -107px;
+    width: 107px;
+}
+
+.cst_cmmpname {
+    width: 330px;
+}
+
+.cst_name {
+    width: 350px;
+    height: 45px;
+}
+
+.cst_meigime {
+    font-size: 30px;
+    height: 45px;
+    max-width: 282px;
+    min-width: 180px;
+    float:left;
+}
+
+.cst_sama {
+    font-size: 30px;
+    height: 45px;
+    width:45px;
+    float:left;
+}
+
+.cst_regnum{
+    height: 45px;
+    line-height: 45px;
+    width: 350px;
+}
+
+.cst_regnum_left{
+    line-height: 20px;
+    float: left;
+    width: 200px;
+    margin-top: 5px;
+}
+
+.cst_vclname, .cst_vclcolor{
+    width: 210px;
+    padding-left: 0px;
+    float: left;   
+}
+.cst_vclcolor{
+    width: 115px;
+}
+
+.cst_regnum_right{
+    font-size: 40px;
+    float: left;   
+    width: 110px;
+    text-align: right;
+}
+
+.rcvinfo{
+    position: absolute;
+    left: 570px;
+    width: 440px;
+    height: 190px;
+}
+
+.rcv_kounyu, .rcv_pic{
+	text-align:left;
+	color:#ffffff;
+	font-size:25px;
+    width: 300px;
+    height: 35px;
+    line-height: 33px;
+    padding-left: 5px;
+}
+
+.rcv_left{
+    width: 200px;
+    float: left;
+    font-size: 20px;
+}
+
+.rcv_left2{
+    width: 120px;
+    float: left;
+    text-align:right;
+}
+
+.rcv_right {
+    width: 160px;
+    float: left;
+}
+
+.rcv_right2 {
+    width: 276px;
+    float: left;
+    padding-left: 10px;
+}
+
+.rcv_kounyu .rcv_right {
+    padding-left: 30px;
+}
+
+.yykinfo{
+    position: absolute;
+    left: 860px;
+    width: 300px;
+    height: 190px;
+}
+
+.yyk_nasi, .yyk_ari {
+    text-align:left;
+	color:#ffffff;
+	font-size:25px;
+    width: 300px;
+    height: 35px;
+    line-height: 35px;
+    padding-left: 5px;
+}
+.yyk_left{
+    width: 200px;
+    height: 30px;
+    float: left;
+    font-size: 20px;
+}
+.yyk_mokuteki{
+    width: 104px;
+    height: 35px;
+    float: left;
+}
+.yyk_katudo{
+    width: 120px;
+    height: 35px;
+    float: left;
+    padding-left: 10px;
+}
+.yyk_daisha{
+    width: 200px;
+    height: 35px;
+    float: left;
+    margin-left: 25px;
+}
+.yyk_iti{
+    width: 155px;
+    height: 35px;
+    float: left;
+    margin-left : 70px;
+}
+
+.iconArea{
+    position: absolute;
+    left: 1100px;
+    width: 50px;
+    height: 185px;
+	font-size:20px;
+	color:#ffffff;
+    padding-top: 10px;
+}
+
+.icon{
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    border-radius: 50px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #595959;
+    text-align: center;
+    background: -webkit-gradient(radial, 10% 20%, 0, 10% 20%, 216, color-stop(1.00, #5d5d5d), color-stop(0.00, #dedede));
+    background: -webkit-radial-gradient(10% 20%, circle, #dedede, #5d5d5d);
+    background: -ms-radial-gradient(10% 20%, circle, #dedede, #5d5d5d);
+    background: radial-gradient(10% 20%, circle, #dedede, #5d5d5d);
+    box-shadow:0 0 2px 2px rgba(0,0,0,0.5) inset;
+    margin-bottom: 10px;
+}
+
+.iconECare{
+    background: -webkit-gradient(radial, 10% 20%, 0, 10% 20%, 216, color-stop(1.00, #00270b), color-stop(0.00, #09c302));
+    background: -webkit-radial-gradient(10% 20%, circle, #09c302, #00270b);
+    background: -ms-radial-gradient(10% 20%, circle, #09c302, #00270b);
+    background: radial-gradient(10% 20%, circle, #09c302, #00270b);
+}
+
+.iconVip{
+    background: -webkit-gradient(radial, 10% 20%, 0, 10% 20%, 216, color-stop(1.00, #510054), color-stop(0.00, #fd6cff));
+    background: -webkit-radial-gradient(10% 20%, circle, #fd6cff, #510054);
+    background: -ms-radial-gradient(10% 20%, circle, #fd6cff, #510054);
+    background: radial-gradient(10% 20%, circle, #fd6cff, #510054);
+}
+
+.iconInfo{
+    background: -webkit-gradient(radial, 10% 20%, 0, 10% 20%, 216, color-stop(1.00, #cf026c), color-stop(0.00, #ffb8dd));
+    background: -webkit-radial-gradient(10% 20%, circle, #ffb8dd, #cf026c);
+    background: -ms-radial-gradient(10% 20%, circle, #ffb8dd, #cf026c);
+    background: radial-gradient(10% 20%, circle, #ffb8dd, #cf026c);
+}
+
+.visitPurpose{
+    position: absolute;
+    left: 80px;
+    width: 150px;
+    height: 190px;
+    padding-top: 5px;
+}
+
+.visitPurposeTitle{
+    width: 300px;
+    height: 40px;
+    line-height: 40px;
+	font-size:25px;
+    text-align: center;
+	color:#dee1e3;
+}
+
+.visitPurposeValue{
+    width: 150px;
+    height: 156px;
+	font-size:30px;
+	color:#dee1e3;
+    
+}
+
+.visitPurposeSel{
+    width: 140px;
+    height: 156px;
+    font-size:22px;
+	color:#7f6000;
+    background:#D9D9D9;
+}
+.visitPurposeSel div{
+    height: 39px;
+    text-align: center;
+    padding-top: 21px;
+}
+
+.selectOption {
+    background:#5B9BD5;
+    color:white;
+}
+
+.chipBtnArea{
+    position: absolute;
+    left: 460px;
+    width: 170px;
+    height: 190px;
+}
+
+.chipBtn{
+    width: 150px;
+    height: 75px;
+    box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    background-color: #2a538d;
+    border-radius: 10px;
+    margin: 7px;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #001ca8), color-stop(0.00, #2476ff));
+    background: -webkit-linear-gradient(#2476ff, #001ca8);
+    background: -ms-linear-gradient(#2476ff, #001ca8);
+    background: linear-gradient(#2476ff, #001ca8);
+}
+.DisChipBtn {
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #5d5d5d), color-stop(0.00, #dedede));
+    background: -webkit-linear-gradient(#dedede, #5d5d5d);
+    background: -ms-linear-gradient(#dedede, #5d5d5d);
+    background: linear-gradient(#dedede, #5d5d5d);
+}
+
+.ChipBtnIcon{
+    top: 30px;
+    width: 150px;
+    height: 80px;
+    color: #7f6000;
+    font-size: 25px;
+}
+
+.BtnDel{
+	background: url('../Image/SC9L20121/ChipIcon01.png') no-repeat center;
+}
+
+.BtnNot{
+	background: url('../Image/SC9L20121/ChipIcon02.png') no-repeat center;
+}
+
+.BtnBack{
+    width: 150px;
+    height: 60px;
+    box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    background-color: #2a538d;
+    border-radius: 10px;
+    margin: 7px;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #001ca8), color-stop(0.00, #2476ff));
+    background: -webkit-linear-gradient(#2476ff, #001ca8);
+    background: -ms-linear-gradient(#2476ff, #001ca8);
+    background: linear-gradient(#2476ff, #001ca8);
+    position: absolute;
+    left: 850px;
+    color: white;
+    font-size: 25px;
+    line-height: 60px;
+    text-align: center;
+}
+.DivBack {
+    padding: 20px;
+}
+
+/*=======================================================
+MngChip */
+.MngChip {
+    position: relative;
+    width: 210px;
+    height: 170px;
+    margin: 10px 10px 0px 10px;
+    padding: 5px 0px 0px 5px;
+    border-radius:6px;
+    box-shadow: none;
+    float: left;
+    background: url("../Image/SC9L20121/MngChip_bg.png") repeat-x #333333; 
+}
+
+.MngChipTitle{
+    position: absolute;
+    width: 205px;
+    height: 30px;
+    line-height: 30px;
+    text-align: left;
+    color: #7f6000;
+    font-size: 25px;
+    text-shadow: 1px 1px 0px #696969;
+}
+
+.MngChipIcon{
+    position: absolute;
+    top: 30px;
+    width: 205px;
+    height: 140px;
+    color: #7f6000;
+    font-size: 25px;
+}
+
+.MngAdd{
+	background: url('../Image/SC9L20121/MngIcon01.png') no-repeat center;
+}
+
+.MngNonNof{
+	background: url('../Image/SC9L20121/MngIcon03.png') no-repeat center;
+}
+
+.MngNofHis{
+	background: url('../Image/SC9L20121/MngIcon02.png') no-repeat center;
+}
+
+.MngNofSet{
+	background: url('../Image/SC9L20121/MngIcon05.png') no-repeat center;
+}
+
+.MngKeyTag{
+	background: url('../Image/SC9L20121/MngIcon04.png') no-repeat center;
+}
+
+.MngDspRet{
+	background: url('../Image/SC9L20121/MngIcon06.png') no-repeat center;
+}
+
+
+/*=======================================================
+popup */
+#chipAddPop{
+    position: absolute;
+    width: 900px;
+    height: 600px;
+    top: 50%;
+    left: 50%;
+    margin: -300px 0 0 -450px; 
+    z-index: 600;
+    display: none;
+}
+
+
+
+
+
+
+#popup{
+    position: absolute;
+    z-index: 50;
+    top: 70px;
+    left: 950px;
+    width: 900px;
+    height: 920px;
+    background-color: rgb(76, 76, 76);
+    border-radius: 20px;
+    box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    border-style: solid;
+    border-width: 5px;
+    border-color: rgb(166, 166, 166);
+    display: none;
+}
+
+.popupHeader{
+    background: url("../Image/SC9L20121/idg_gradient_title.png") repeat-x #333333; 
+    height: 53px; 
+    line-height: 53px; 
+    text-align: center; 
+    color: #ffffff; 
+    overflow: hidden; 
+    font-size: 27px; 
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.popupVisitArea{
+    height: 100px;
+    padding-left: 10px;
+}
+
+.popupGoyoumeiArea{
+    height: 400px;
+    padding-left: 10px;
+}
+
+.goyoumeiTitle{
+    color: #ffffff; 
+    font-size: 21px; 
+}
+
+.goyoumei{
+    width: 110px;
+    height: 110px;
+    line-height: 110px;
+    border-radius: 10px;
+    background-color: #d0cece;
+    float: left;
+    margin-right: 10px;
+    text-align: center;
+    font-size: 21px; 
+}
+
+.noubiki{
+    width: 200px;
+    height: 60px;
+    line-height: 60px;
+    border-radius: 10px;
+    background-color: #d0cece;
+    float: left;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 21px; 
+}
+
+.popupMiddleHeader{
+    background: url("../Image/SC9L20121/idg_gradient_title.png") repeat-x #333333; 
+    height: 53px; 
+    line-height: 53px; 
+    text-align: center; 
+    color: #ffffff; 
+    overflow: hidden; 
+    font-size: 27px; 
+}
+
+.popupEcareArea{
+    height: 180px;
+    
+}
+.ecare{
+    font-size: 21px; 
+    height: 50px; 
+    line-height: 50px;
+    background-color: #ffefff;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #3f719c;
+}
+
+
+.VisitPersons{
+    position: absolute;
+    left: 310px;
+    width: 300px;
+    height: 145px;
+}
+
+.VisitPersonsTitle{
+    color: #ffffff; 
+    font-size: 21px; 
+}
+
+.visitPersonsValue{
+    width: 850px;
+    height: 60px;
+	font-size:30px;
+	color:#dee1e3;
+}
+
+.person{
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+	font-size:30px;
+	color:#ffffff;
+    float: left;
+    text-align: center;
+    margin-right: 10px;
+}
+
+.personTxt{
+    width: 120px;
+    height: 60px;
+    line-height: 60px;
+	font-size:30px;
+	color:rgba(2,0,0,1);
+    float: left;
+    text-align: center;
+    margin-right: 10px;
+}
+
+.personBtn{
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    border-radius: 10px;
+    background-color: #d0cece;
+	font-size:30px;
+	color:rgba(2,0,0,1);
+    float: left;
+    text-align: center;
+    margin-right: 10px;
+}
+
+.active{
+    background-color: #ffd966;
+}
+
+.popupFooter{
+    height: 50px;
+    padding-left: 40px;
+    padding-top: 8px;
+    font-size: 25px;
+    text-shadow: 0px 0px 2px rgba(0,0,0,0.5);
+}
+
+#popupOk, #popupCancel{
+    width: 400px;
+    height: 50px;
+    background-color: #2a538d;
+    box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    border-radius: 10px;
+    float: left;
+    line-height: 50px;
+    text-align: center; 
+    color: #ffffff;
+}
+
+#popupOk{
+    margin-left: 25px;
+}
+
+
+#exePush{
+    position: absolute;
+    top: 0px;
+    left: 1720px;
+    width: 200px;
+    height: 80px;
+}
+
+.visitinfo{
+    /*border: 2px #808080 solid;*/
+    color: rgba(222, 225, 227, 1);
+    font-size: 22px;
+    height: 38px;
+    line-height: 38px;
+    position: absolute;
+    text-align:center;
+    width: 307px;
+    left: 190px;
+}
+
+.visitinfo .tr-title{
+  /*border: 2px #808080 solid;*/
+  height: 30px;
+  /*line-height: 30px;*/
+}
+
+.visitinfo tr{
+  height: 78px;
+}
+
+.visitinfo .tr-value{
+  /*border: 2px #808080 solid;*/
+  height: 55px;
+  /*line-height: 55px;*/
+}
+
+.visitinfo .td-title {
+  /*border: 2px #808080 solid;*/
+  vertical-align: bottom;
+  width:190px;
+}
+
+.visitinfo .td-value {
+  /*border: 2px #808080 solid;*/
+  vertical-align: middle;
+  width:190px;
+}
+
+.boxarea {
+  background-color:#eeeeee;
+  border: 1px #000000 solid;
+  color: #000000;
+  height: 38px;
+  margin: 0 auto;
+  width:170px;
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-area {
+  /*border: 2px #ffffff solid;*/
+  height: 50px;
+  line-height: 50px;
+  margin: 5px 0 0 20px;
+  width: 1600px;
+}
+
+.date-select-area {
+  /*border: 2px #ffffff solid;*/
+  height: 55px;
+  line-height: 50px;
+  margin: 5px 0 0 20px;
+  width: 1800px;
+}
+
+.before-day-btn {
+  background-color: #222222;
+  border: 1px #000000 solid;
+  border-radius: 10px 0px 0px 10px / 10px 0px 0px 10px;
+  float: left;
+  height: 52px;
+  width: 483px;
+}
+
+.today-area {
+  background-color: #eeeeee;
+  border: 1px #000000 solid;
+  float: left;
+  font-size: 22px;
+  height: 52px;
+  text-align: center;
+  width: 793px;
+}
+
+.next-day-btn {
+  background-color: #222222;
+  border: 1px #000000 solid;
+  border-radius: 0px 10px 10px 0px / 0px 10px 10px 0px;
+  float: left;
+  height: 52px;
+  width: 483px;
+}
+
+.time-tab {
+  background-color: #444444;
+  border: 1px #000000 solid;
+  color: #707070;
+  float: left;
+  font-size: 22px;
+  height: 52px;
+  margin: 0 0 0 2px;
+  text-align: center;
+  width: 131px;
+}
+
+.time-tab-on {
+  color: #d0d0d0;
+}
+
+.time-tab-selected {
+  background-color: #eeeeee;
+  color: #000000;
+}
+
+.including-btn {
+  background-color: #e6e6fa; /*TODO あとで画像に変える*/
+  border: 1px #000000 solid;
+  border-radius: 10px 10px 10px 10px / 10px 10px 10px 10px;
+  color: #8b4513;
+  float: right;
+  font-size: 22px;
+  height: 48px;
+  margin: 0 0 0 20px;
+  text-align: center;
+  width: 200px;
+}
+
+.including-btn-on {
+  background-color:#ffd577
+}
+
+#btn-before {
+  height: 50px;
+  margin: 0 auto;
+  width: 50px;
+}
+
+.btn-before-active {
+  background: url('../Image/SC9L20121/BtnBefore01.png') no-repeat center;
+}
+
+.btn-before-not-active {
+  background: url('../Image/SC9L20121/BtnBefore02.png') no-repeat center;
+}
+
+#btn-next {
+  height: 50px;
+  margin: 0 auto;
+  width: 50px;
+}
+
+.btn-next-active {
+  background: url('../Image/SC9L20121/BtnNext01.png') no-repeat center;
+}
+
+.btn-next-not-active {
+  background: url('../Image/SC9L20121/BtnNext02.png') no-repeat center;
+}
+
+.BtnKeyTag {
+  background: url('../Image/SC9L20121/ChipIcon03.png') no-repeat center;
+  background-size:contain;
+}
+
+.BtnCstTag {
+  background: url('../Image/SC9L20121/ChipIcon04.png') no-repeat center;
+  background-size:contain;
+}
+
+.DisBtnKeyTag {
+  background: url('../Image/SC9L20121/ChipIcon03_dis.png') no-repeat center;
+  background-size:contain;
+}
+
+.DisBtnCstTag {
+  background: url('../Image/SC9L20121/ChipIcon04_dis.png') no-repeat center;
+  background-size:contain;
+}
+
+#InformationPop{
+  position: absolute;
+  width: 600px;
+  height: 300px;
+  top: 50%;
+  left: 50%;
+  margin: -250px 0 0 -385px; 
+  z-index: 600;
+  border-radius: 20px;
+}
