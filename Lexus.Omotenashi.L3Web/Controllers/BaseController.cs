@@ -1,18 +1,13 @@
 ﻿using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-
-using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.L3Biz.Service;
-using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L0Biz.Service.Interface;
-using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
