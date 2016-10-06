@@ -210,10 +210,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
             string evidenceFolderPath =
                 ConfigurationManager.AppSettings["Lexus.Omotenashi.Common.EvidenceLog.Path"] + FUNCTION_ID;
 
-            // 車両画像ファイル保存先ルートパス
-            string carPicturePath =
-                ConfigurationManager.AppSettings["CarPicturePath"];
-
             try
             {
                 // サービスコンテキスト
@@ -267,7 +263,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     var NoSeiri = xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText;
                     var CdKamera = xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText;
                     var DdKenchi = xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText;
-                    var VclPicNm = carPicturePath + l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.VclPicNm.ToString());
+                    var VclPicNm = l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.VclPicNm.ToString());
 
                     bool checkInfo = l2ServiceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
                         CdKaisya,
