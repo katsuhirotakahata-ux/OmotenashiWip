@@ -504,6 +504,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     // 店舗コード
                                     carEntity.CdTenpo = CdTenpo;
                                     // 色コード変換
+                                    //車両情報を保持
+                                    carEntity.DtSakusei = DateTime.Now;
+                                    carEntity.DtKosin = DateTime.Now;
+                                    carEntity.CdSksisya = FUNCTION_ID;
+                                    carEntity.CdKsnsya = FUNCTION_ID;
+                                    carEntity.CdSksikino = FUNCTION_ID;
+                                    carEntity.CdKsnkino = FUNCTION_ID;
                                     try
                                     {
                                         carEntity.MjColor = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangeColorName(carEntity.CdColor);
@@ -528,7 +535,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         customerEntity.CdSksisya = FUNCTION_ID;
                                         customerEntity.CdKsnsya = FUNCTION_ID;
                                         customerEntity.CdSksikino = FUNCTION_ID;
-                                        customerEntity.CdKsnsya = FUNCTION_ID;
+                                        customerEntity.CdKsnkino = FUNCTION_ID;
+
                                     }
                                     // 該当無
                                     else
@@ -545,7 +553,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             customerEntity.CdSksisya = FUNCTION_ID;
                                             customerEntity.CdKsnsya = FUNCTION_ID;
                                             customerEntity.CdSksikino = FUNCTION_ID;
-                                            customerEntity.CdKsnsya = FUNCTION_ID;
+                                            customerEntity.CdKsnkino = FUNCTION_ID;
                                         }
                                     }
                                 }
