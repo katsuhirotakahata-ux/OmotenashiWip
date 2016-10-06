@@ -177,24 +177,24 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Models
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
         public void ChangeColorNameUnitTest018()
         {
-            ChangeUtility.ChangeColorName(null);
+            string colorName = ChangeUtility.ChangeColorName(null);
+            Assert.AreEqual(string.Empty, colorName);
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
         public void ChangeColorNameUnitTest019()
         {
-            ChangeUtility.ChangeColorName("ABC");
+            string colorName = ChangeUtility.ChangeColorName("ABC");
+            Assert.AreEqual(string.Empty, colorName);
         }
 
         [TestMethod]
-        [ExpectedException(typeof(ArgumentException))]
         public void ChangeColorNameUnitTest020()
         {
-            ChangeUtility.ChangeColorName("あいう");
+            string colorName = ChangeUtility.ChangeColorName("あいう");
+            Assert.AreEqual(string.Empty, colorName);
         }
 
         //
