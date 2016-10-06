@@ -54,6 +54,9 @@ $(function(){
     }
 });
 
+// チャイム
+var audio = new Audio("../Sound/003.mp3");
+
 /////////////////////////////////////////////////////////////////////////
 // 通知関連
 /////////////////////////////////////////////////////////////////////////
@@ -64,7 +67,17 @@ function ReceiveXML(aXmlDocument){
     {
         // jQueryオブジェクトに変換
         xml = $.parseXML(aXmlDocument);
-        location.reload();
+        // location.reload();
+        // 来店通知リスト取得
+        $.post("GetRaitenList",
+                null,
+                function (data) {
+                    // チャイム再生
+                    audio.play();
+                    // 来店通知リスト更新
+                    $(".visitScroll").html(data);
+                },
+                "html");
     }
     catch (e)
     {
