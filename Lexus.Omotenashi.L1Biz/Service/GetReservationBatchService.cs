@@ -21,7 +21,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <summary>
         /// 他システムＤＢを抽出し、項目編集後「来店予定リストＤＢ」にマージします
         /// </summary>
-        public void GetReservationBatch()
+        public void GetReservationBatch(string strKaisya, string strTenpo, string strNow = null)
         {
             //納車区分定数定義
             const string strMati = "0";
@@ -31,16 +31,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
             const string strAzukari = "4";
 
             //処理当日を取得
-            string strNow = DateTime.Now.ToString("yyyyMMdd");
-
-            //会社コード、店舗コード、ブランド販売店コードを抽出（デバッグ時は固定）
-            string strKaisya = "02";
-            string strTenpo = "108";
-            strNow = "20160905";
-
-            //string strKaisya = "01";
-            //string strTenpo = "77 ";
-            //strNow = "20160817";
+            if (string.IsNullOrEmpty(strNow))
+            {
+                strNow = DateTime.Now.ToString("yyyyMMdd");
+            }
 
             //SMB、ai21、i-CROP-jを抽出（プロトタイプ版は当日で検索）
             var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strNow, strNow);

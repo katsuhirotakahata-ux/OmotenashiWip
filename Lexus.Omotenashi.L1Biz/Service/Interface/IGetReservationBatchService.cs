@@ -12,6 +12,6 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
 {
     public interface IGetReservationBatchService
     {
-        void GetReservationBatch();
+        void GetReservationBatch(string strKaisya, string strTenpo, string strNow = null);
     }
 }
