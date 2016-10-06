@@ -35,13 +35,13 @@ namespace Lexus.Omotenashi.L0Biz.Models
         {
             if (string.IsNullOrWhiteSpace(colorCode))
             {
-                throw new ArgumentException("colorCode");
+                return string.Empty;
             }
 
             int firstCode;
             if (!int.TryParse(colorCode.Substring(0, 1), out firstCode))
             {
-                throw new ArgumentException("firstCode");
+                return string.Empty;
             }
             //マップから色の和名を取り出す
             string colorName = ColorDictionary[firstCode];

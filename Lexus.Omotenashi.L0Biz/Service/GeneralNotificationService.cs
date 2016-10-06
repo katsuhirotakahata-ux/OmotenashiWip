@@ -6,6 +6,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Diagnostics;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -61,11 +62,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 parameters = new Dictionary<string, string>();
             }
 
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("Notify Begin. kaisyaCd:{0}, tenpoCd:{1}, tutiCd:{2}", kaisyaCd, tenpoCd, tutiCd));
+
             var destList = this.DbContext.GeneralPurposeNotification.GetNotificationDestination(kaisyaCd, tenpoCd, tutiCd);
             foreach (var dest in destList)
             {
                 Notify(dest, parameters);
             }
+
+            Log.Info(string.Format("Notify End. elapsed:{0}, count:{1}", watch.Elapsed.ToString("s'.'ffff"), destList.Count));
 
             return destList.Count;
         }
@@ -77,6 +83,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             StringContent content = new StringContent(xml, Encoding.UTF8, "application/xml");
             HttpClient client = new HttpClient();
             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/xml"));
+
+            Log.Info("Notify Post. UserID:" + dest.CdProgram + "@" + dest.CdKaisya + dest.CdTenpo);
+
             HttpResponseMessage response = client.PostAsync(_pushUrl, content).Result;
             if (!response.IsSuccessStatusCode)
             {

@@ -25,11 +25,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region メソッド
         /// <sammary>
-        /// 来店予定一覧より情報を取得する。
+        /// 来店予定リストより情報を取得する。
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyakuDt">予約年月日</param>
-        /// <param name="rikusiCd">登録ＮＯ陸支コード</param>
+        /// <param name="rikusiCd">登録ＮＯ陸支名称</param>
         /// <param name="syasyuKb">登録ＮＯ車種区分</param>
         /// <param name="gyotaiCd">登録ＮＯ業態コード</param>
         /// <param name="seiriNo">登録ＮＯ整理番号</param>
@@ -52,15 +52,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 引数チェック(NULLの場合空白に変換)            
-            rikusiMe = rikusiMe ?? "";
-            syasyuKb = syasyuKb ?? "";
-            gyotaiCd = gyotaiCd ?? "";
-            seiriNo = seiriNo ?? "";
+            rikusiMe = rikusiMe ?? string.Empty;
+            syasyuKb = syasyuKb ?? string.Empty;
+            gyotaiCd = gyotaiCd ?? string.Empty;
+            seiriNo = seiriNo ?? string.Empty;
+
+            //CHAR型桁合わせ
             string tenpoCode = tenpoCd.PadRight(3);
             string rikusiMei = rikusiMe.Trim();
+            string syasyuKubun = syasyuKb.PadRight(3);
 
             // DBアクセス層の呼び出し
-            var reservarionList = this.DbContext.GetReservationList.GetReservationList(kaisyaCd, tenpoCode, yoyakuDt, rikusiMei, syasyuKb, gyotaiCd, seiriNo);
+            var reservarionList = this.DbContext.GetReservationList.GetReservationList(kaisyaCd, tenpoCode, yoyakuDt, rikusiMei, syasyuKubun, gyotaiCd, seiriNo);
 
             List<ReservationModel> list = new List<ReservationModel>();
 
