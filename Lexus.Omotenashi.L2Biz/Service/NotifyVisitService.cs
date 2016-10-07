@@ -376,7 +376,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 //来店通知_予定
                 //TODO 存在有無確認方法は要確認
-                if (reservationEntity != null && !string.IsNullOrEmpty(reservationEntity.CdYotei))
+                if (reservationEntity != null)
                 {
                     try
                     {

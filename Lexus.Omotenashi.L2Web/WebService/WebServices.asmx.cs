@@ -403,7 +403,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
                                     CdKaisya,
                                     CdTenpo,
-                                    DateTime.Now.Date.ToString(), // TODO フォーマット不明
+                                    DateTime.Now.Date.ToString("yyyyMMdd"),
                                     NoRikush,
                                     NoSyasyu,
                                     keyNoGyotaiCd,
@@ -457,7 +457,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     CdYotei = resInfo.Cdraitenid,//TODO取得できない
                                     CdMokuteki = resInfo.CdMokuteki,
                                     MjMokuteki = resInfo.KjMokuteki,
-                                    DtRtyotei = DateTime.Parse( resInfo.DtYoyaku + resInfo.TmYotei),
+                                    DtRtyotei = DateTime.ParseExact(resInfo.DtYoyaku + resInfo.TmYotei, "yyyyMMddHHmm", CultureInfo.CurrentCulture),
                                     TmWorkst = "",             //TODO取得できない
                                     TmWorked = "",           //TODO取得できない
                                     TmOut = DateTime.Now,    //TODO取得できない

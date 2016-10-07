@@ -30,12 +30,6 @@ $(function(){
             }
         , 300);
     });
-    
-    // 戻るボタン押下
-    $('#btnRet').on('click', function(e){
-        $("#divLoadingIcon").show();
-        location.href = '../SC9L20115';
-    });
 
     // 削除含むボタン
     $("#including-delete-btn").on('click', function(){

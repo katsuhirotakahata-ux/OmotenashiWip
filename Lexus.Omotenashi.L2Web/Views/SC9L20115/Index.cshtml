@@ -23,6 +23,13 @@
         icrop.getUser = function () {
             return '@Model.PushUserId'
         };
+        // 通知履歴ボタン押下
+        $(function () {
+            $('#btnNofHis').on('click', function (e) {
+                $("#divLoadingIcon").show();
+                location.href = '../SC9L20121/';
+            });
+        });
     </script>
 </head>
 <body">
@@ -34,7 +41,7 @@
 *@
     <!-- Loading -->
     <div id="divLoadingIcon">
-        <img id="imgLoadingIcon" src="../Image/animeicn-1.png">
+        <img id="imgLoadingIcon" src="~/Image/animeicn-1.png">
     </div>
     <!-- End Loading -->
 
@@ -45,7 +52,7 @@
     <!-- Header -->
     <div id="headerArea" class="header">
         <div class="log">
-            <img id="Logo" src="../Image/log.png" alt="">
+            <img id="Logo" src="~/Image/log.png" alt="">
         </div>
         <div class="title">ReceptionBoard</div>
         <input type="hidden" id="tanmatuCd" value="@Model.cdTanmatu" />
