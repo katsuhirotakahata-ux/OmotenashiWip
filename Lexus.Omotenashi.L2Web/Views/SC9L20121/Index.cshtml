@@ -22,7 +22,7 @@
         $(function(){
                 $('#btnRet').on('click', function (e) {
                     $("#divLoadingIcon").show();
-                    location.href = '../SC9L20115/';
+                    location.href = '@Url.Content("~/SC9L20115/")';
                 });
         });
     </script>
@@ -36,7 +36,7 @@
 
     <!-- Loading -->
     <div id="divLoadingIcon">
-        <img id="imgLoadingIcon" src="~/Image/animeicn-1.png">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
     </div>
     <!-- End Loading -->
 
