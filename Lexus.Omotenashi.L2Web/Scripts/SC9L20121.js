@@ -49,7 +49,7 @@ $(function(){
     });
 
     // 前日ボタン
-    $("#btn-before").on('click', function(){
+    $(".before-day-btn").on('click', function () {
         $("#divLoadingIcon").show();
         $("#dateFlg").val("-1");
         $("form").submit();
@@ -66,8 +66,8 @@ $(function(){
     });
 
     // 翌日ボタン
-    $("#btn-next").on('click', function () {
-        if ($(this).hasClass("btn-next-active")) {
+    $(".next-day-btn").on('click', function () {
+        if ($(this).children("#btn-next").hasClass("btn-next-active")) {
             $("#divLoadingIcon").show();
             $("#dateFlg").val("1");
             $("form").submit();
