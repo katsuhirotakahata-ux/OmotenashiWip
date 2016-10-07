@@ -47,14 +47,14 @@
                     <div class="rcv_pic">
                         <div class="rcv_left">担当</div>
                         <div class="rcv_left2">SC:</div>
-                        <div class="rcv_right">@item.KjTntsc</div>
+                        <div class="rcv_right">@Model.GetDisplayValue(item.KjTntsc)</div>
                         <div class="rcv_left"></div>
                         <div class="rcv_left2">サービス:</div>
-                        <div class="rcv_right">@item.KjTntsv</div>
+                        <div class="rcv_right">@Model.GetDisplayValue(item.KjTntsv)</div>
                     </div>
                     <div class="rcv_kounyu">
                         <div class="rcv_left">購入店舗</div>
-                        <div class="rcv_right2">@item.MjKonyutenpo</div>
+                        <div class="rcv_right2">@Model.GetDisplayValue(item.MjKonyutenpo)</div>
                     </div>
                 </div>
                 <div class="yykinfo">
@@ -68,9 +68,9 @@
                             <div class="yyk_mokuteki">@item.MjMokuteki</div>
                             <div class="yyk_katudo">@item.MjKatudo</div>
                             <div class="yyk_left">代車</div>
-                            <div class="yyk_daisha">@item.MjDaisha</div>
+                            <div class="yyk_daisha">@Model.GetDisplayValue(item.MjDaisha)</div>
                             <div class="yyk_left">駐車位置</div>
-                            <div class="yyk_iti">@item.MjIti</div>
+                            <div class="yyk_iti">@Model.GetDisplayValue(@item.MjIti)</div>
                         </div>
                     }
                 </div>
