@@ -48,7 +48,17 @@ $(function(){
         }, 300);
     });
 
-    // 前日ボタン
+    // 前日ボタンhover
+    $("div.before-day-btn").hover(
+        function(){
+            $(this).css("cursor","pointer");
+        },
+        function(){
+            $(this).css("cursor","default");
+        }
+	);
+
+    // 前日ボタン押下
     $(".before-day-btn").on('click', function () {
         $("#divLoadingIcon").show();
         $("#dateFlg").val("-1");
@@ -64,6 +74,16 @@ $(function(){
         //      $("#divLoadingIcon").hide();
         //}, 300);
     });
+
+    // 翌日ボタンhover
+    $("div.next-day-btn").hover(
+        function () {
+            $(this).css("cursor", "pointer");
+        },
+        function () {
+            $(this).css("cursor", "default");
+        }
+	);
 
     // 翌日ボタン
     $(".next-day-btn").on('click', function () {
@@ -83,7 +103,17 @@ $(function(){
         //      $("#divLoadingIcon").hide();
         //}, 300);
     });
-    
+
+    // 戻るボタン
+    $("#btnRet").hover(
+        function () {
+            $(this).css("cursor", "pointer");
+        },
+        function () {
+            $(this).css("cursor", "default");
+        }
+	);
+
     // 時間タブ
     $(".time-tab").on('click', function(){
         // チップが1件もない場合、タブを切り替えない
