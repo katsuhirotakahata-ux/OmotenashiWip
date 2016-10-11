@@ -251,3 +251,21 @@ paket-files/
 # JetBrains Rider 
 .idea/ 
 *.sln.iml 
+/Lexus.Omotenashi.Common/obj/Debug
+/Lexus.Omotenashi.L0Biz/obj/Debug
+/Lexus.Omotenashi.L0Biz.UnitTest/obj/Debug
+/Lexus.Omotenashi.L0DbAccess/obj/Debug
+/Lexus.Omotenashi.L0Web/obj/Debug
+/Lexus.Omotenashi.L1BatchSample/obj/Debug
+/Lexus.Omotenashi.L1Biz/obj/Debug
+/Lexus.Omotenashi.L1DbAccess/obj/Debug
+/Lexus.Omotenashi.L1Web/obj/Debug
+/Lexus.Omotenashi.L2Biz/obj/Debug
+/Lexus.Omotenashi.L2DbAccess/obj/Debug
+/Lexus.Omotenashi.L2Web/obj/Debug
+/Lexus.Omotenashi.L3Biz/obj/Debug
+/Lexus.Omotenashi.L3DbAccess/obj/Debug
+/Lexus.Omotenashi.L3Web/obj/Debug
+/Lexus.Omotenashi.L4Biz/obj/Debug
+/Lexus.Omotenashi.L4DbAccess/obj/Debug
+/Lexus.Omotenashi.L4Web/obj/Debug
