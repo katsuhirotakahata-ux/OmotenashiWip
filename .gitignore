@@ -270,7 +270,6 @@ paket-files/
 /Lexus.Omotenashi.L4DbAccess/obj/Debug
 /Lexus.Omotenashi.L4Web/obj/Debug
 /Lexus.Omotenashi.Common/bin/Debug
-/Lexus.Omotenashi.L0Biz/bin/Debug/Lexus.Omotenashi.Common.dll
 /Lexus.Omotenashi.L0Biz/bin/Debug
 /Lexus.Omotenashi.L0Biz.UnitTest/bin/Debug
 /Lexus.Omotenashi.L0DbAccess/bin/Debug
@@ -283,3 +282,8 @@ paket-files/
 /Lexus.Omotenashi.L3DbAccess/bin/Debug
 /Lexus.Omotenashi.L4Biz/bin/Debug
 /Lexus.Omotenashi.L4DbAccess/bin/Debug
+/Lexus.Omotenashi.L0Web/bin
+/Lexus.Omotenashi.L1Web/bin
+/Lexus.Omotenashi.L2Web/bin
+/Lexus.Omotenashi.L3Web/bin
+/Lexus.Omotenashi.L4Web/bin
