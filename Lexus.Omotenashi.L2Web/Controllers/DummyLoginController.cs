@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
         private const string DummyPassWord = "omotenashi";
 
-        private const string TopPageUrl = "/SC9L20115/";
+        private const string TopPageUrl = "~/SC9L20115/";
 
         //
         // GET: /DummyLogin/

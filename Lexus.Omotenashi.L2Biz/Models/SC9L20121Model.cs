@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
     /// <summary>
     /// SC9L20121_来店通知履歴のモデルクラス
     /// </summary>
-    public class SC9L20121Model
+    public class SC9L20121Model : BaseModel
     {
         /// <summary>
         /// 通知日					

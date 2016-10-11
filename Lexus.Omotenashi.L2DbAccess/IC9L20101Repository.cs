@@ -94,13 +94,17 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             DbCommand command = this.Connection.CreateCommand();
 
-            // 登録NO陸支名称(全角スペース追加)
-            string rikusimKjFwSpace = (rikusimKj + "　　　").Substring(0, 4);
-            // 登録NO業態コード(半角カナ)
-            string noGyotaiCdHwKana = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+            // 登録NO陸支名称(右全角スペース埋め)
+            string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
+            // 登録NO車種区分(右半角スペース埋め)
+            string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
+            // 登録NO業態コード(半角カナ変換)
+            string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
                         Microsoft.VisualBasic.VbStrConv.Katakana |
                         Microsoft.VisualBasic.VbStrConv.Narrow,
                         0x411);
+            // 登録NO整理番号(左0埋め)
+            string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
@@ -115,12 +119,12 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , VHC.ID_CSTMR AS CD_OKYAKU");
             sql.AppendLine("  , VHC.MJ_SYAMEI AS MJ_SYASYU");
             sql.AppendLine("  , VHC.CD_COLOR");
-            sql.AppendLine("  , VHC.ID_CSTMR AS ID_CSTMR");
+            sql.AppendLine("  , T04.CD_OKYAKU AS ID_CSTMR");
             sql.AppendLine("  , NVL(P008.CD_STAFF,T08.CD_JTSTAFF) AS CD_TNTSC");
-            sql.AppendLine("  , CASE WHEN P008.CD_STAFF <> '' THEN  M2141.KJ_SYAINMEI ELSE M2142.KJ_SYAINMEI END AS KJ_TNTSC");
+            sql.AppendLine("  , CASE WHEN P008.CD_STAFF IS NOT NULL THEN  M2141.KJ_SYAINMEI ELSE M2142.KJ_SYAINMEI END AS KJ_TNTSC");
             sql.AppendLine("  , T04.KN_OKYAKUSE || T04.KN_OKYAKUME AS KN_MEIGIME");
             sql.AppendLine("  , T04.KJ_OKYAKUM1 || T04.KJ_OKYAKUM2 AS KJ_MEIGIME ");
-            sql.AppendLine("  , M201.KJ_TENTANMS");
+            sql.AppendLine("  , M201.KJ_TENTANMS AS MJ_KONYUTENPO");
             sql.AppendLine(" FROM");
             sql.AppendLine("  ( ");
             sql.AppendLine("    select");
@@ -223,10 +227,10 @@ namespace Lexus.Omotenashi.L2DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":KJ_RIKUSIM", rikusimKjFwSpace);
-            command.Add(":KB_NOSYASYU", noSyasyuKb);
-            command.Add(":CD_NOGYOTAI", noGyotaiCdHwKana);
-            command.Add(":NO_NOSEIRI", noSeiriNo);
+            command.Add(":KJ_RIKUSIM", keyRikusimKj);
+            command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
+            command.Add(":CD_NOGYOTAI", keyNoGyotaiCd);
+            command.Add(":NO_NOSEIRI", keyNoSeiriNo);
 
             // 実行
             DataTable dt = new DataTable();

@@ -1,0 +1,489 @@
+﻿using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lexus.Omotenashi.L1DbAccess.DTO
+{
+    public class GetReservationBatchDTO
+    {
+        //SMB(ai21、i-CROP-j)を結合した来店予約の抽出項目
+
+        /// <summary>
+        /// 入庫予定年月日
+        /// </summary>
+        [Column("DT_NYUUKOYT")]
+        public string DTNYUUKOYT { get; set; }
+
+        /// <summary>
+        /// 出庫予定年月日
+        /// </summary>
+        [Column("DT_SYUKOYT")]
+        public string DTSYUKOYT { get; set; }
+
+        /// <summary>
+        /// 来店予定年月日
+        /// </summary>
+        [Column("DD_YOTEI")]
+        public string DDYOTEI { get; set; }
+
+        /// <summary>
+        /// 来店予定時間
+        /// </summary>
+        [Column("TM_YOTEI")]
+        public string TMYOTEI { get; set; }
+
+        /// <summary>
+        /// 使用開始日
+        /// </summary>
+        [Column("DT_SIYOST")]
+        public string DTSIYOST { get; set; }
+
+        /// <summary>
+        /// 使用終了日
+        /// </summary>
+        [Column("DT_SIYOED")]
+        public string DTSIYOED { get; set; }
+
+        /// <summary>
+        /// 活動目的コード
+        /// </summary>
+        [Column("CD_KATUMOKU")]
+        public string CDKATUMOKU { get; set; }
+
+        /// <summary>
+        /// 活動目的名
+        /// </summary>
+        //[Column("KJ_KMNM")]
+        //public string KJKMNM { get; set; }
+
+        /// <summary>
+        /// 納車区分
+        /// </summary>
+        [Column("KB_NOUSYA")]
+        public string KBNOUSYA { get; set; }
+
+        /// <summary>
+        /// 納車名称
+        /// </summary>
+        [Column("MJ_NOUSYA")]
+        public string MJNOUSYA { get; set; }
+
+        /// <summary>
+        /// 作業順
+        /// </summary>
+        [Column("NO_SAGYJUN")]
+        public string NOSAGYJUN { get; set; }
+
+        /// <summary>
+        ///　工程区分
+        /// </summary>
+        [Column("KB_KOUTEI")]
+        public string KBKOUTEI { get; set; }
+
+        /// <summary>
+        /// サービス入庫区分
+        /// </summary>
+        [Column("KB_SNYUUKO")]
+        public string KBSNYUUKO { get; set; }
+
+        /// <summary>
+        /// サービス入庫名称
+        /// </summary>
+        [Column("MJ_SNYUUKO")]
+        public string MJSNYUUKO { get; set; }
+
+        /// <summary>
+        /// SMB商品コード
+        /// </summary>
+        [Column("NO_SYOHIN")]
+        public string NOSYOHIN { get; set; }
+
+        /// <summary>
+        /// 商品名称
+        /// </summary>
+        [Column("KJ_SYOHINM")]
+        public string KJSYOHINM { get; set; }
+
+        /// <summary>
+        /// 定点整備コード
+        /// </summary>
+        [Column("CD_TEITENSB")]
+        public string CDTEITENSB { get; set; }
+
+        /// <summary>
+        /// 整備名称
+        /// </summary>
+        [Column("KJ_SEIBIMEI")]
+        public string KJSEIBIMEI { get; set; }
+
+        /// <summary>
+        /// 代車名
+        /// </summary>
+        [Column("MJ_DAISYAME")]
+        public string MJDAISYAME { get; set; }
+
+        /// <summary>
+        /// 代車登録NO陸支コード
+        /// </summary>
+        [Column("CD_DNORIKUSI")]
+        public string CDDNORIKUSI { get; set; }
+
+        /// <summary>
+        /// 代車登録NO陸支名称
+        /// </summary>
+        [Column("KJ_DRIKUSIM")]
+        public string KJDRIKUSIM { get; set; }
+
+        /// <summary>
+        /// 代車登録NO車種コード
+        /// </summary>
+        [Column("KB_DNOSYASYU")]
+        public string KBDNOSYASYU { get; set; }
+
+        /// <summary>
+        /// 代車登録NO業態コード
+        /// </summary>
+        [Column("CD_DNOGYOTAI")]
+        public string CDDNOGYOTAI { get; set; }
+
+
+        /// <summary>
+        /// 代車登録NO整理番号
+        /// </summary>
+        [Column("NO_DNOSEIRI")]
+        public string NODNOSEIRI { get; set; }
+
+
+        /// <summary>
+        /// 一見お客様名
+        /// </summary>
+        [Column("MJ_ICHKKKJ")]
+        public string MJICHKKKJ { get; set; }
+
+
+        /// <summary>
+        /// 車両メモ１
+        /// </summary>
+        [Column("MJ_SYAMEMO1")]
+        public string MJSYAMEMO1 { get; set; }
+
+
+        /// <summary>
+        /// 車両メモ２
+        /// </summary>
+        [Column("MJ_SYAMEMO2")]
+        public string MJSYAMEMO2 { get; set; }
+
+
+        /// <summary>
+        /// 登録NO陸支コード
+        /// </summary>
+        [Column("CD_NORIKUSI")]
+        public string CDNORIKUSI { get; set; }
+
+
+        /// <summary>
+        /// 登録NO陸支名称
+        /// </summary>
+        [Column("KJ_RIKUSIM")]
+        public string KJRIKUSIM { get; set; }
+
+
+        /// <summary>
+        /// 登録NO車種コード
+        /// </summary>
+        [Column("KB_NOSYASYU")]
+        public string KBNOSYASYU { get; set; }
+
+
+        /// <summary>
+        /// 登録NO業態コード
+        /// </summary>
+        [Column("CD_NOGYOTAI")]
+        public string CDNOGYOTAI { get; set; }
+
+
+        /// <summary>
+        /// 登録NO整理番号
+        /// </summary>
+        [Column("NO_NOSEIRI")]
+        public string NONOSEIRI { get; set; }
+
+
+        /// <summary>
+        /// 車名
+        /// </summary>
+        [Column("MJ_SYAMEI")]
+        public string MJSYAMEI { get; set; }
+
+
+        /// <summary>
+        /// カラーコード
+        /// </summary>
+        [Column("CD_COLOR")]
+        public string CDCOLOR { get; set; }
+
+
+        /// <summary>
+        /// 社員名
+        /// </summary>
+        [Column("KJ_SYAINMEI")]
+        public string KJSYAINMEI { get; set; }
+
+
+        /// <summary>
+        /// ロイヤリティ（車両予備区分）
+        /// </summary>
+        [Column("KB_SYAYOBI1")]
+        public string KBSYAYOBI1 { get; set; }
+
+
+        /// <summary>
+        /// 顧客分類（新中区分）
+        /// </summary>
+        [Column("KB_SINCYU")]
+        public string KBSINCYU { get; set; }
+
+
+        /// <summary>
+        /// ストール社員名
+        /// </summary>
+        [Column("STALL_KJ_SYAINMEI")]
+        public string STALLKJSYAINMEI { get; set; }
+
+
+        /// <summary>
+        /// 初度登録年月日
+        /// </summary>
+        [Column("DD_SYODOTOR")]
+        public string DDSYODOTOR { get; set; }
+
+        /// <summary>
+        /// 車検満了日
+        /// </summary>
+        [Column("DD_SYKNMANR")]
+        public string DDSYKNMANR { get; set; }
+
+        /// <summary>
+        /// その他ご用命
+        /// </summary>
+        [Column("MJ_SNTAGYME")]
+        public string MJSNTAGYME { get; set; }
+
+        /// <summary>
+        /// 重要メモ
+        /// </summary>
+        [Column("MJ_ZYUYOMEM")]
+        public string MJZYUYOMEM { get; set; }
+
+        /// <summary>
+        /// 走行キロ
+        /// </summary>
+        [Column("NU_SOUKOUKM")]
+        public string NUSOUKOUKM { get; set; }
+
+        /// <summary>
+        /// 店舗名
+        /// </summary>
+        [Column("KJ_TENPOMEI")]
+        public string KJTENPOMEI { get; set; }
+
+        /// <summary>
+        /// スタッフ名
+        /// </summary>
+        [Column("MJ_STAFFTEN")]
+        public string MJSTAFFTEN { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CDTENPO { get; set; }
+
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        [Column("NO_YOYAKUID")]
+        public string NOYOYAKUID { get; set; }
+
+
+        /// <summary>
+        /// お客様コード
+        /// </summary>
+        [Column("CD_OKYAKU")]
+        public string CDOKYAKU { get; set; }
+
+
+        /// <summary>
+        /// 予約時メモ
+        /// </summary>
+        [Column("MJ_YOYKMEMO")]
+        public string MJYOYKMEMO { get; set; }
+
+
+        /// <summary>
+        /// 予約明細コード
+        /// </summary>
+        [Column("CD_YOYKMSAI")]
+        public string CDYOYKMSAI { get; set; }
+
+
+        /// <summary>
+        /// ストール社員コード
+        /// </summary>
+        [Column("STALL_SYAIN")]
+        public string STALLSYAIN { get; set; }
+
+
+        /// <summary>
+        /// ご用命
+        /// </summary>
+        [Column("MJ_GYME")]
+        public string MJGYME { get; set; }
+
+
+        /// <summary>
+        /// 予約来店ID
+        /// </summary>
+        [Column("CD_RAITENID")]
+        public string CDRAITENID { get; set; }
+
+        /// <summary>
+        /// 引取予定日
+        /// </summary>
+        [Column("H_DATE")]
+        public string HDATE { get; set; }
+
+        /// <summary>
+        /// 引取予定時間
+        /// </summary>
+        [Column("H_TIME")]
+        public string HTIME { get; set; }
+
+        /// <summary>
+        /// 回送者（引取）
+        /// </summary>
+        [Column("H_STAFF")]
+        public string HSTAFF { get; set; }
+
+        /// <summary>
+        /// 納車予定日
+        /// </summary>
+        [Column("N_DATE")]
+        public string NDATE { get; set; }
+
+        /// <summary>
+        /// 納車予定時間
+        /// </summary>
+        [Column("N_TIME")]
+        public string NTIME { get; set; }
+
+        /// <summary>
+        /// 回送者（納車）
+        /// </summary>
+        [Column("N_STAFF")]
+        public string NSTAFF { get; set; }
+
+        /// <summary>
+        /// 来店予定日
+        /// </summary>
+        [Column("W_DATE")]
+        public string WDATE { get; set; }
+
+        /// <summary>
+        /// 来店予定時間
+        /// </summary>
+        [Column("W_TIME")]
+        public string WTIME { get; set; }
+
+        /// <summary>
+        /// 納車区分名（引渡）
+        /// </summary>
+        //[Column("W_KJ_KMNM")]
+        //public string WKJKMNM { get; set; }
+
+        /// <summary>
+        /// お客様名カナ（姓）
+        /// </summary>
+        [Column("KN_OKYAKUSE")]
+        public string KNOKYAKUSE { get; set; }
+
+        /// <summary>
+        /// お客様名カナ（名）
+        /// </summary>
+        [Column("KN_OKYAKUME")]
+        public string KNOKYAKUME { get; set; }
+
+        /// <summary>
+        /// お客様名（姓）
+        /// </summary>
+        [Column("KJ_OKYAKUM1")]
+        public string KJOKYAKUM1 { get; set; }
+
+        /// <summary>
+        /// お客様名（名）
+        /// </summary>
+        [Column("KJ_OKYAKUM2")]
+        public string KJOKYAKUM2 { get; set; }
+
+        /// <summary>
+        /// 生年月日
+        /// </summary>
+        [Column("DD_SEINEN")]
+        public string DDSEINEN { get; set; }
+
+        /// <summary>
+        /// ストール予約DB　更新年月日
+        /// </summary>
+        [Column("DT_KOSIN")]
+        public string DTKOSIN { get; set; }
+
+        /// <summary>
+        /// 納車日
+        /// </summary>
+        [Column("DD_NOUSYA")]
+        public string DDNOUSYA { get; set; }
+
+        /// <summary>
+        /// 販売店舗名称
+        /// </summary>
+        [Column("KJ_TENTANMS")]
+        public string KJTENTANMS { get; set; }
+
+        /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        [Column("CD_MOKUTEKI")]
+        public string CDMOKUTEKI { get; set; }
+
+        /// <summary>
+        /// カテゴリ名称
+        /// </summary>
+        [Column("MJ_KATEGRME")]
+        public string MJKATEGRME { get; set; }
+
+        /// <summary>
+        /// ＳＭＢ入庫区分
+        /// </summary>
+        [Column("KB_NYUUKO")]
+        public string KBNYUUKO { get; set; }
+
+        /// <summary>
+        /// ＳＭＢ名称（来店目的に使用）
+        /// </summary>
+        [Column("KJ_NYUUKOM")]
+        public string KJNYUUKOM { get; set; }
+
+    }
+}

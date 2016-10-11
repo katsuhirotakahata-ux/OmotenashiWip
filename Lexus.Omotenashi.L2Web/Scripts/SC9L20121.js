@@ -30,12 +30,6 @@ $(function(){
             }
         , 300);
     });
-    
-    // 戻るボタン押下
-    $('#btnRet').on('click', function(e){
-        $("#divLoadingIcon").show();
-        location.href = '../SC9L20115';
-    });
 
     // 削除含むボタン
     $("#including-delete-btn").on('click', function(){
@@ -54,8 +48,18 @@ $(function(){
         }, 300);
     });
 
-    // 前日ボタン
-    $("#btn-before").on('click', function(){
+    // 前日ボタンhover
+    $("div.before-day-btn").hover(
+        function(){
+            $(this).css("cursor","pointer");
+        },
+        function(){
+            $(this).css("cursor","default");
+        }
+	);
+
+    // 前日ボタン押下
+    $(".before-day-btn").on('click', function () {
         $("#divLoadingIcon").show();
         $("#dateFlg").val("-1");
         $("form").submit();
@@ -71,9 +75,19 @@ $(function(){
         //}, 300);
     });
 
+    // 翌日ボタンhover
+    $("div.next-day-btn").hover(
+        function () {
+            $(this).css("cursor", "pointer");
+        },
+        function () {
+            $(this).css("cursor", "default");
+        }
+	);
+
     // 翌日ボタン
-    $("#btn-next").on('click', function () {
-        if ($(this).hasClass("btn-next-active")) {
+    $(".next-day-btn").on('click', function () {
+        if ($(this).children("#btn-next").hasClass("btn-next-active")) {
             $("#divLoadingIcon").show();
             $("#dateFlg").val("1");
             $("form").submit();
@@ -89,7 +103,17 @@ $(function(){
         //      $("#divLoadingIcon").hide();
         //}, 300);
     });
-    
+
+    // 戻るボタン
+    $("#btnRet").hover(
+        function () {
+            $(this).css("cursor", "pointer");
+        },
+        function () {
+            $(this).css("cursor", "default");
+        }
+	);
+
     // 時間タブ
     $(".time-tab").on('click', function(){
         // チップが1件もない場合、タブを切り替えない

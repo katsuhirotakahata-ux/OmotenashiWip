@@ -6,13 +6,14 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L1DbAccess;
-//using Lexus.Omotenashi.L1Biz.Service.Interface;
+using Lexus.Omotenashi.L1Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
     public class L1ServiceContext : BaseServiceContext
     {
         #region 変数定義
+        private IGetReservationBatchService _GetReservationBatchService;
         #endregion
 
         public L1ServiceContext(string programId)
@@ -26,6 +27,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
 
         #region サービスコンテキスト取得
+        public IGetReservationBatchService GetReservationBatch
+        {
+            get { return _GetReservationBatchService ?? (_GetReservationBatchService = new GetReservationBatchService(this)); }
+        }
         #endregion
     }
 }

@@ -179,6 +179,24 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         }
 
         [TestMethod]
+        public void NotifyRaiten()
+        {
+            var context = new L0ServiceContext("OC9L00301");
+            var parameters = new Dictionary<string, string>();
+            parameters["TUTI"] = "";
+            parameters["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
+            parameters["OKYAKU"] = "";
+            parameters["SYABAN"] = "";
+            parameters["MOKUTEKI"] = "";
+            parameters["SYASYU"] = "";
+            parameters["IRO"] = "";
+            parameters["RYUI"] = "";
+
+            int re = context.GeneralPurposeNotification.Notify("02", "108", "XXXX", parameters);
+            Assert.IsTrue(re >= 0);
+        }
+
+        [TestMethod]
         public void CreateAPNsPayload()
         {
             var context = new L0ServiceContext("OC9L00301");
