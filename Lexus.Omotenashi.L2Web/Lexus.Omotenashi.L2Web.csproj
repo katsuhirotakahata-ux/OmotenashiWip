@@ -295,6 +295,7 @@
     <Content Include="Scripts\common.js" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="Scripts\jquery-1.9.1.min.js" />
+    <Content Include="Scripts\jquery-2.2.4.min.js" />
     <Content Include="Scripts\ReceptionBoardJson.js" />
     <Content Include="Scripts\SC9L20115.js" />
     <Content Include="Scripts\SC9L20121.js" />
