@@ -11,9 +11,42 @@ namespace Lexus.Omotenashi.L2Biz.Models
     /// </summary>
     public class BaseModel
     {
+        #region 公開プロパティ
+
         /// <summary>
         /// プッシュ通知ユーザID（[機能ID]@[会社コード][店舗コード]）
         /// </summary>
         public string PushUserId { get; set; }
+
+        #endregion
+
+        #region 定数
+
+        /// <summary>
+        /// 表示文言がない場合の表示文字
+        /// </summary>
+        private const string NoValueWord = "－";
+ 
+	    #endregion
+
+        #region 公開関数
+
+        /// <summary>
+        /// 画面表示用の文字列を取得
+        /// </summary>
+        /// <param name="target">評価対象文字</param>
+        /// <returns>画面表示用文字</returns>
+        public string GetDisplayValue(string target) {
+
+            if (string.IsNullOrWhiteSpace(target))
+            {
+                return NoValueWord;
+            }
+        
+            return target;
+        }
+
+        #endregion
+
     }
 }

@@ -52,26 +52,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
                 }
 
-                //List<SelectListItem> selectList = new List<SelectListItem>();
-
-                //foreach (var item in this.Model.raitenmokutekiList)
-                //{
-                //    selectList.Add(new SelectListItem { Text = item.MjMoku, Value = item.CdMokuteki });
-                //}
-                //ViewData["visitPurposeSel"] = selectList;
-                //int i = 0;
-                //foreach (var item in this.Model.raitenInfoList) {
-                //    i++;
-                //    if (!string.IsNullOrEmpty(item.CdMokuteki))
-                //    {
-                //        ViewData["visitPurposeSel" + i] = item.CdMokuteki;
-                //    }
-                //    else
-                //    {
-                //        ViewData["visitPurposeSel" + i] = "";
-                //    }
-                //}
-
                 Log.Info(" 初期表示処理 終了");
 
                 return View(this.Model);
@@ -83,6 +63,27 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 来店通知リスト部分更新
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult GetRaitenList()
+        {
+            try
+            {
+                Log.Info(" 来店通知リスト（部分更新）取得 開始");
+                // モデル作成
+                this.Model = this.Context.SC9L20115Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, FUNC_ID, UserInfo.CdSyain);
+                Log.Info(" 来店通知リスト（部分更新）取得 終了");
+                return PartialView("_RaitenList", this.Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                throw;
+            }
+        }
+        
         #endregion
     }
 }

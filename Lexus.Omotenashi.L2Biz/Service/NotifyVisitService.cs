@@ -147,11 +147,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
             //3)	各種端末に通知
 
             //3-1.	管理モニター（受付PC）へ来店通知する
+            Log.Trace(" 管理モニター（受付PC）へ来店通知 開始");
             SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20115);
+            Log.Trace(" 管理モニター（受付PC）へ来店通知 終了");
 
             //3-2.	受付iPadへ来店通知する
             // TODO 0.5未対応
+            // Log.Trace(" 受付iPadへ来店通知 開始");
             // SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20104);
+            // Log.Trace(" 受付iPadへ来店通知 終了");
 
             //3-3.	来店通知eMailを送信する									
 	        // ＜条件＞顧客情報の担当SCに宛てて送信する
@@ -197,8 +201,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // TODO 未実装
 
             //3-5.	iPhone（AppleWatch用)へ来店通知する		
+            Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
             SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
             SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_KEIBI, Parameter);
+            Log.Info(" iPhone（AppleWatch用)へ来店通知 終了");
 
             return retResultCode;
         }
@@ -370,7 +376,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 //来店通知_予定
                 //TODO 存在有無確認方法は要確認
-                if (reservationEntity != null && !string.IsNullOrEmpty(reservationEntity.CdYotei))
+                if (reservationEntity != null)
                 {
                     try
                     {
