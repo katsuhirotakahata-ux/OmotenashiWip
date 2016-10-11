@@ -35,7 +35,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L4Web", "L
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L0Biz.UnitTest", "Lexus.Omotenashi.L0Biz.UnitTest\Lexus.Omotenashi.L0Biz.UnitTest.csproj", "{0C279A0E-AC33-468B-9E0D-86636A99FA9D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L1Batch", "Lexus.Omotenashi.L1BatchSample\Lexus.Omotenashi.L1Batch.csproj", "{AE070495-23BE-44FD-A975-5C69BA515C7C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L1Batch", "Lexus.Omotenashi.L1Batch\Lexus.Omotenashi.L1Batch.csproj", "{AE070495-23BE-44FD-A975-5C69BA515C7C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
