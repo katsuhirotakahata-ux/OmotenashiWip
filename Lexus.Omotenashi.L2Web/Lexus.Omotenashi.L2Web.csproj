@@ -299,8 +299,6 @@
     <Content Include="Scripts\ReceptionBoardJson.js" />
     <Content Include="Scripts\SC9L20115.js" />
     <Content Include="Scripts\SC9L20121.js" />
-    <Content Include="Images\Common\log.png" />
-    <Content Include="Images\Common\MngIcon06.png" />
     <Content Include="Scripts\SC9L20124.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="WebService\WebServices.asmx" />
