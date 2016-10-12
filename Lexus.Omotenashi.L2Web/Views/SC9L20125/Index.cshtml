@@ -77,13 +77,13 @@
                                 <div class="searchType">メモ</div>
                             </li>
                             <li>
-                                <input id="memoTxt" name="memo" type="text" value="">
+                                <input id="memoTxt" name="memo" type="text" maxlength="60" value="">
                             </li>
                             <li>
                                 <div class="searchType">ナンバー</div>
                             </li>
                             <li>
-                                <input id="regNoTxt" name="regNumber" type="text" value="">
+                                <input id="regNoTxt" name="regNumber" type="text" maxlength="4" value="" onKeyup="this.value=this.value.replace(/[^0-9]+/,'')">
                             </li>
                             <li>
                                 <input class="searchBtn" type="submit" value="検索"/>

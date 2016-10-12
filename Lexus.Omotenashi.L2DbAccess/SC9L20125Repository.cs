@@ -126,8 +126,8 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 if (!string.IsNullOrEmpty(regNumber))
                 {
-                    sql.AppendLine("   AND (T1.KJ_RIKUSIM || T1.KB_NOSYASYU || T1.CD_NOGYOTAI || T1.NO_NOSEIRI) LIKE '%' || :REGNUM || '%' ");
-                    command.Add(":REGNUM", regNumber);
+                    sql.AppendLine("   AND T1.NO_NOSEIRI = :REGNUM");
+                    command.Add(":REGNUM", regNumber.PadLeft(4, '0'));
                 }
 
                 sql.AppendLine(" ORDER BY T1.DT_HTTR DESC");
