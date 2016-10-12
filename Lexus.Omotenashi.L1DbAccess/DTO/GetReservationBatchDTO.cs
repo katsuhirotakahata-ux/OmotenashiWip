@@ -15,13 +15,13 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 入庫予定年月日
         /// </summary>
         [Column("DT_NYUUKOYT")]
-        public string DTNYUUKOYT { get; set; }
+        public DateTime DTNYUUKOYT { get; set; }
 
         /// <summary>
         /// 出庫予定年月日
         /// </summary>
         [Column("DT_SYUKOYT")]
-        public string DTSYUKOYT { get; set; }
+        public DateTime DTSYUKOYT { get; set; }
 
         /// <summary>
         /// 来店予定年月日
