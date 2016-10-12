@@ -43,6 +43,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string APPLICATION_ID = "PushServiceApplicationId";
 
         /// <summary>
+        /// 通知する通知IDのキー名
+        /// </summary>
+        private const string TUTI_KEY = "TUTIID";
+
+        /// <summary>
         /// PushサービスURL
         /// </summary>
         private string _pushUrl;
@@ -182,7 +187,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             StringBuilder sb = new StringBuilder();
 
             sb.Append("{\"aps\":{\"content-available\":1}, \"DATAS\":[{");
-            sb.AppendFormat("\"TUTI\":\"{0}\"", tutiCd);
+            sb.AppendFormat("\"{0}\":\"{1}\"",　TUTI_KEY, tutiCd);
             foreach (var key in parameters.Keys)
             {
                 sb.AppendFormat(", \"{0}\":\"{1}\"", key, parameters[key]);
@@ -204,7 +209,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             sb.AppendLine("    <Parameters>");
             sb.AppendLine("      <item>");
-            sb.AppendLine("        <key>TUTI</key>");
+            sb.AppendFormat("        <key>{0}</key>\r\n", TUTI_KEY);
             sb.AppendFormat("        <value>{0}</value>\r\n", tutiCd);
             sb.AppendLine("      </item>");
             foreach (var key in parameters.Keys)
