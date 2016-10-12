@@ -116,7 +116,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",TSA.MJ_KATEGRME");
             sb.AppendLine(" from TBSA001G@ai21j S ");
             sb.AppendLine(" left join TBSA003G@ai21j SD on SD.CD_KAISYA=S.CD_KAISYA and SD.CD_TENPO=S.CD_TENPO and SD.NO_YOYAKUID=S.NO_YOYAKUID and SD.MJ_SAKUJYO='0'");
-            sb.AppendLine(" left join TBSA005G@ai21j SR on SR.CD_KAISYA=S.CD_KAISYA and SR.CD_TENPO=S.CD_TENPO and SR.NO_YOYAKUID=S.NO_YOYAKUID and SR.MJ_SAKUJYO='0' and SR.NO_SAGYJUN='1' and SR.NO_SYOHIN not in ('35','37','39','40','41','42','43','44','45','46','47','48','49','50','52','53')");
+            sb.AppendLine(" left join TBSA005G@ai21j SR on SR.CD_KAISYA=S.CD_KAISYA and SR.CD_TENPO=S.CD_TENPO and SR.NO_YOYAKUID=S.NO_YOYAKUID and SR.MJ_SAKUJYO='0' and SR.NO_SAGYJUN='1' ");
             sb.AppendLine(" left join (select * from TBSA005G@ai21j  where KB_KOUTEI='2' and MJ_SAKUJYO='0') S2 on S2.CD_KAISYA=S.CD_KAISYA and S2.CD_TENPO=S.CD_TENPO and S2.NO_YOYAKUID=S.NO_YOYAKUID");
             sb.AppendLine(" left join (select * from TBSA005G@ai21j  where KB_KOUTEI='3' and MJ_SAKUJYO='0') S3 on S3.CD_KAISYA=S.CD_KAISYA and S3.CD_TENPO=S.CD_TENPO and S3.NO_YOYAKUID=S.NO_YOYAKUID");
             sb.AppendLine(" left join TBTLC14G@ai21j R on R.CD_KAISYA=S.CD_KAISYA and R.CD_TENPO=S.CD_TENPO and R.NO_YOYAKUID=S.NO_YOYAKUID and R.KB_SNYUUKO <> '9'");
@@ -126,7 +126,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" left join TBSA015M@ai21j TSM on TSM.CD_KAISYA=SR.CD_KAISYA and TSM.CD_TENPO = SR.CD_TENPO and TSM.NO_SYOHIN=SR.NO_SYOHIN");
             sb.AppendLine(" left join TBSA006M@ai21j TSA on TSA.CD_KAISYA=TSM.CD_KAISYA and TSA.CD_SVKATEGR = TSM.CD_SVKATEGR");
             sb.AppendLine(" left join TBFY222M@ai21j TSB on TSB.CD_KAISYA=SR.CD_KAISYA and TSB.CD_TEITENSB=SR.CD_TEITENSB and TSB.KB_DUO='6'");
-            sb.AppendLine(" left join TBFY232M@ai21j TSS on TSS.CD_KAISYA=SR.CD_KAISYA and TSS.KB_NYUUKO=SR.KB_NYUUKO and SR.MJ_SAKUJYO='0' and SR.NO_SAGYJUN='1' and SR.NO_SYOHIN not in ('35','37','39','40','41','42','43','44','45','46','47','48','49','50','52','53')");
+            sb.AppendLine(" left join TBFY232M@ai21j TSS on TSS.CD_KAISYA=SR.CD_KAISYA and TSS.KB_NYUUKO=SR.KB_NYUUKO and SR.MJ_SAKUJYO='0' and SR.NO_SAGYJUN='1' ");
             sb.AppendLine(" left join TBTPK00G@ai21j D on D.CD_KAISYA=S.CD_KAISYA and D.CD_SYUTENPO=S.CD_TENPO and D.CD_OKYAKU=S.CD_OKYAKU and D.DT_YOYAKSTA <= TO_DATE(:DD_SearchEd || '23:59:59','YYYY/MM/DD HH24:MI:SS') and D.DT_YOYAKEND >= TO_DATE(:DD_SearchSt || '00:00:00','YYYY/MM/DD HH24:MI:SS')");
             sb.AppendLine(" left join TBTPK01M@ai21j DM on DM.CD_KAISYA=D.CD_KAISYA and DM.CD_SYUTENPO=D.CD_SYUTENPO and DM.NO_DAISYA=D.NO_DAISYA");
             sb.AppendLine(" left join TBV0213M@ai21j RKDD on RKDD.CD_KAISYA=DM.CD_KAISYA and RKDD.CD_RIKUSI=DM.CD_NORIKUSI");
