@@ -16,6 +16,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ILoginService _loginService;
         private IGeneralNotificationService _generalPurposeNotificationService;
         private IGetReservationListService _getReservationListService;
+        private IGetSettingMasterService _getSettingMasterService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -59,7 +60,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _getReservationListService ?? (_getReservationListService = new GetReservationListService(this)); }
         }
-
+        /// <summary>
+        /// 設定値マスタサービスを取得する
+        /// </summary>
+        public IGetSettingMasterService SettingMaster
+        {
+            get { return _getSettingMasterService ?? (_getSettingMasterService = new GetSettingMasterService(this)); }
+        }
         #endregion
     }
 }
