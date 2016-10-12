@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <script src="../../Scripts/jquery-1.8.2.js"></script>
+    <script src="../../Scripts/OC9L00203.js" charset="SJIS"></script>
+    <link href="../../Content/themes/base/OC9L00203.css" rel="stylesheet">
+    <title>カレンダー</title>
+    <script>
+        //onchangeイベントが動作しているかの確認用
+        function test1(e) {
+            document.getElementById("testText1").textContent = e;
+        }
+        function test2(e) {
+            document.getElementById("testText2").textContent = e;
+        }
+    </script>
+</head>
+<body>
+    <p id="testText1">週選択無し</p>
+    <div>
+        <button style="float:left;" onclick="back('calendar01')">◀</button>
+        <input type="text" class="day-picker" name="calendar01" style="float:left;text-align:center;height:17.5px;" onchange="test1(this.value);" readonly="readonly" />
+        <button style="float:none;" onclick="next('calendar01')">▶</button>
+    </div>
+    <p id="testText2">週選択有り</p>
+    <div>
+        <button style="float:left;" onclick="back('calendar02')">◀</button>
+        <input type="text" class="week-picker" name="calendar02" style="float:left;text-align:center;height:17.5px;" onchange="test2(this.value);" readonly="readonly" />
+        <button style="float:none;" onclick="next('calendar02')">▶</button>
+    </div>
+</body>
+</html>
