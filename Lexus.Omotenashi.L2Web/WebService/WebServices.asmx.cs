@@ -617,6 +617,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 resultCode = EXCEPTION_ERROR;
                 message = e.Message;
                 Log.Error(e.Message);
+                Log.Error(e.StackTrace);
             }
             finally
             {
