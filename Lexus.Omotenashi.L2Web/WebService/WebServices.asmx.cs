@@ -423,8 +423,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     CdKaisya = resInfo.CdKaisya,
                                     CdTenpo = resInfo.CdTenpo,
                                     IdCstmr = resInfo.CdOkyaku,
-                                    KnMeigime = resInfo.KnOkyakuse + resInfo.KnOkyakume,
-                                    KjMeigime = resInfo.KjOkyakum1 + resInfo.KjOkyakum2,
+                                    KnMeigime = Trim(resInfo.KnOkyakuse) + " " + Trim(resInfo.KnOkyakume),
+                                    KjMeigime = Trim(resInfo.KjOkyakum1) + " " + Trim(resInfo.KjOkyakum2),
                                     CdTntsc = "",//TODO取得できない
                                     KjTntsc = resInfo.KjTanto,
                                     CdTntsv = "",//TODO取得できない
@@ -523,6 +523,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     if (customerEntity != null)
                                     {
                                         // 顧客情報を保持
+                                        customerEntity.KnMeigime = Trim(customerEntity.KnMeigime);
+                                        customerEntity.KjMeigime = Trim(customerEntity.KjMeigime);
                                         customerEntity.CdKaisya = CdKaisya;
                                         customerEntity.DtSakusei = DateTime.Now;
                                         customerEntity.DtKosin = DateTime.Now;
@@ -621,6 +623,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 resultCode = EXCEPTION_ERROR;
                 message = e.Message;
                 Log.Error(e.Message);
+                Log.Error(e.StackTrace);
             }
             finally
             {
@@ -835,6 +838,21 @@ namespace Lexus.Omotenashi.L2Web.WebService
             //生成したResponseオブジェクトを返却
             return createResponse;
         }
+
+        /// <summary>
+        /// 文字列の空白を除去
+        /// </summary>
+        /// <param name="value">変換前文字列</param>
+        /// <returns>変換後文字列</returns>
+        private string Trim(string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return string.Empty;
+            }
+            return value.Trim();
+        }
+
         #endregion
 
         #region "Responseクラス"
