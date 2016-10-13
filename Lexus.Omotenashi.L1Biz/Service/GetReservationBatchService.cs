@@ -8,7 +8,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
@@ -40,9 +39,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             //SMB、ai21、i-CROP-jを抽出（プロトタイプ版は当日で検索）
             var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strNow, strNow);
 
-            //抽出件数をログ出力
-            Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
-
             //抽出したリストを１件ずつ検索し、項目を編集する
             foreach (GetReservationBatchDTO dto in Getlist)
             {
@@ -69,16 +65,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     // 待ち
                     case strMati:
-                        if (dto.DDYOTEI == strNow)
-                        {
-                            update.DtYoyaku = dto.DDYOTEI;
-                            update.TmYotei = dto.TMYOTEI;
-                        }
-                        else
-                        {
-                            update.DtYoyaku = dto.DTNYUUKOYT.ToString("yyyyMMdd");
-                            update.TmYotei = dto.DTNYUUKOYT.ToString("HHmm");
-                        }
+                        update.DtYoyaku = dto.DDYOTEI;
+                        update.TmYotei = dto.TMYOTEI;
                         break;
                     // 納引
                     case strNobiki:
@@ -155,7 +143,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 //車両登録NO
                 update.CdNorikusi = dto.CDNORIKUSI;
-                update.KjNorikusime = dto.KJRIKUSIM ?? string.Empty;
+                update.KjNorikusime = dto.KJRIKUSIM;
                 update.KbNosyasyu = dto.KBNOSYASYU;
                 update.CdNogyotai = dto.CDNOGYOTAI;
                 update.NoNoseiri = dto.NONOSEIRI;
