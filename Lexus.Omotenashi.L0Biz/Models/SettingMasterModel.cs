@@ -9,18 +9,18 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class SettingMasterModel
     {
         /// <summary>
-        /// 設定値コード
+        /// 設定コード
         /// </summary>
-        public string CdSetting { get; set; }
+        public string SettingCode { get; set; }
 
         /// <summary>
-        /// 設定値名称
+        /// 設定名称
         /// </summary>
-        public string MjSetting { get; set; }
+        public string SettingKey { get; set; }
 
         /// <summary>
         /// 設定値
         /// </summary>
-        public string MjSetvalue { get; set; }
+        public string SettingValue  { get; set; }
     }
 }

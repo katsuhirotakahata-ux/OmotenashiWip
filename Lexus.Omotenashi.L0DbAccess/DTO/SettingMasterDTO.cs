@@ -13,18 +13,18 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 設定値コード
         /// </summary>
         [Column("CD_SETTING")]
-        public string CdSetting { get; set; }
+        public string SettingCode { get; set; }
 
         /// <summary>
         /// 設定値名称
         /// </summary>
         [Column("MJ_SETTING")]
-        public string MjSetting { get; set; }
+        public string SettingKey { get; set; }
 
         /// <summary>
         /// 設定値
         /// </summary>
         [Column("MJ_SETVALUE")]
-        public string MjSetvalue { get; set; }
+        public string SettingValue { get; set; }
     }
 }

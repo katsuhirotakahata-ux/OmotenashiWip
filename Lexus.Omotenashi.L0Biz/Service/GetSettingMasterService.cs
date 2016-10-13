@@ -32,7 +32,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </sammary>
         public List<SettingMasterModel> GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd)
         {
-            // kaisyaCd, tenpoCd, gmblockCd, settingCdいずれかがNULLあるいは空白の場合、例外処理
+            //店舗コードの項目長定義
+            const int intTenpo = 3;
+
+            // kaisyaCd, tenpoCd, gmblockCdいずれかがNULLあるいは空白の場合、例外処理
             if (String.IsNullOrEmpty(kaisyaCd))
             {
                 throw new ArgumentException("kaisyaCd");
@@ -45,11 +48,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("gmblockCd");
             }
-            //CHAR型桁合わせ
-            string tenpoCode = tenpoCd.PadRight(3);
+            //店舗コード桁合わせ
+            string changedTenpoCd = tenpoCd.PadRight(intTenpo);
 
             // DBアクセス層の呼び出し
-            var settingmasterList = this.DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, tenpoCode, gmblockCd);
+            var settingmasterList = this.DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, changedTenpoCd, gmblockCd);
 
             List<SettingMasterModel> list = new List<SettingMasterModel>();
 
@@ -58,11 +61,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 SettingMasterModel SettingMasterModel = new SettingMasterModel
                 {
-                    CdSetting = dto.CdSetting,
-                    MjSetting = dto.MjSetting,
-                    MjSetvalue = dto.MjSetvalue
+                    SettingCode = dto.SettingCode,
+                    SettingKey = dto.SettingKey,
+                    SettingValue = dto.SettingValue
                 };
-
                 list.Add(SettingMasterModel);
             }
             return list;
@@ -76,7 +78,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </sammary>
         public SettingMasterModel GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd)
         {
-            // kaisyaCd, tenpoCd, gmblockCd, settingCdいずれかがNULLあるいは空白の場合、例外処理
+            //店舗コードの項目長定義
+            const int intTenpo = 3;
+
+            // kaisyaCd, tenpoCd, gmblockCdいずれかがNULLあるいは空白の場合、例外処理
             if (String.IsNullOrEmpty(kaisyaCd))
             {
                 throw new ArgumentException("kaisyaCd");
@@ -89,23 +94,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("gmblockCd");
             }
-            if (String.IsNullOrEmpty(settingCd))
-            {
-                throw new ArgumentException("settingCd");
-            }
-            //CHAR型桁合わせ
-            string tenpoCode = tenpoCd.PadRight(3);
+            //店舗コード桁合わせ
+            string changedTenpoCd = tenpoCd.PadRight(intTenpo);
 
             // DBアクセス層の呼び出し
-            var dto = this.DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, tenpoCode, gmblockCd, settingCd);
+            var dto = this.DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, changedTenpoCd, gmblockCd, settingCd);
 
-            SettingMasterModel settingmaster = new SettingMasterModel
+            SettingMasterModel settingMaster = new SettingMasterModel
             {
-                CdSetting = dto.CdSetting,
-                MjSetting = dto.MjSetting,
-                MjSetvalue = dto.MjSetvalue
+                SettingCode = dto.SettingCode,
+                SettingKey = dto.SettingKey,
+                SettingValue = dto.SettingValue
             };
-            return settingmaster;
+            return settingMaster;
         }
         #endregion
     }
