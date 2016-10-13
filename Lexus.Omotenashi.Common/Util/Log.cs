@@ -6,6 +6,7 @@ using System.Linq;
 using System.Security;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Web;
 
 namespace Lexus.Omotenashi.Common.Util
@@ -65,6 +66,7 @@ namespace Lexus.Omotenashi.Common.Util
         /// トレースログの出力
         /// </summary>
         /// <param name="args">オブジェクトリスト</param>
+        [DynamicSecurityMethod]
         public static void Trace(params object[] args)
         {
             if (!ShouldWrite(LogLevelKind.Trace))
@@ -72,13 +74,18 @@ namespace Lexus.Omotenashi.Common.Util
                 return;
             }
 
-            WriteFileLog(LogLevelKind.Trace, args);
+            StackFrame stackFrame = new StackFrame(1);
+            Task.Run(() =>
+            {
+                WriteFileLog(LogLevelKind.Trace, stackFrame, args);
+            });
         }
 
         /// <summary>
         /// トレースログの出力
         /// </summary>
         /// <param name="args">オブジェクトリスト</param>
+        [DynamicSecurityMethod]
         public static void TraceSQL(params object[] args)
         {
             if (!ShouldWrite(LogLevelKind.Trace))
@@ -86,7 +93,11 @@ namespace Lexus.Omotenashi.Common.Util
                 return;
             }
 
-            WriteFileLogForSQL(LogLevelKind.Trace, args);
+            StackFrame stackFrame = new StackFrame(1);
+            Task.Run(() =>
+            {
+                WriteFileLogForSQL(LogLevelKind.Trace, stackFrame, args);
+            });
         }
 
 
@@ -94,6 +105,7 @@ namespace Lexus.Omotenashi.Common.Util
         /// 情報ログの出力
         /// </summary>
         /// <param name="args">オブジェクトリスト</param>
+        [DynamicSecurityMethod]
         public static void Info(params object[] args)
         {
             if (!ShouldWrite(LogLevelKind.Info))
@@ -101,13 +113,18 @@ namespace Lexus.Omotenashi.Common.Util
                 return;
             }
 
-            WriteFileLog(LogLevelKind.Info, args);
+            StackFrame stackFrame = new StackFrame(1);
+            Task.Run(() =>
+            {
+                WriteFileLog(LogLevelKind.Info, stackFrame, args);
+            });
         }
 
         /// <summary>
         /// エラーログの出力
         /// </summary>
         /// <param name="args">オブジェクトリスト</param>
+        [DynamicSecurityMethod]
         public static void Error(params object[] args)
         {
             if (!ShouldWrite(LogLevelKind.Error))
@@ -116,9 +133,13 @@ namespace Lexus.Omotenashi.Common.Util
             }
 
             // TODO 検証環境テストするために
-            // WriteEventLog(args);
+            // WriteEventLog(new StackFrame(1), args);
 
-            WriteFileLog(LogLevelKind.Error, args);
+            StackFrame stackFrame = new StackFrame(1);
+            Task.Run(() =>
+            {
+                WriteFileLog(LogLevelKind.Error, stackFrame, args);
+            });
         }
 
         /// <summary>
@@ -148,16 +169,15 @@ namespace Lexus.Omotenashi.Common.Util
         /// <summary>
         /// イベントログの出力
         /// </summary>
+        /// <param name="stackFrame">スタックフレーム情報</param>
         /// <param name="args">オブジェクトリスト</param>
-        [DynamicSecurityMethod]
-        private static void WriteEventLog(object[] args)
+        private static void WriteEventLog(StackFrame stackFrame, object[] args)
         {
             if (string.IsNullOrEmpty(LogEventLogSource))
             {
                 return;
             }
 
-            StackFrame stackFrame = new StackFrame(2);
             StringBuilder message = new StringBuilder(string.Format("Type:{0}\r\nMethod:{1}",
                 stackFrame.GetMethod().ReflectedType.FullName, stackFrame.GetMethod().Name));
             if (args != null)
@@ -172,10 +192,9 @@ namespace Lexus.Omotenashi.Common.Util
         /// ファイルログの出力
         /// </summary>
         /// <param name="level">レベル</param>
+        /// <param name="stackFrame">スタックフレーム情報</param>
         /// <param name="args">オブジェクトリスト</param>
-        /// <param name="stackLevel">スタック遡及レベル</param>
-        [DynamicSecurityMethod]
-        private static void WriteFileLog(LogLevelKind level, object[] args)
+        private static void WriteFileLog(LogLevelKind level, StackFrame stackFrame, object[] args)
         {
             if (string.IsNullOrEmpty(LogFileLogPath))
             {
@@ -200,7 +219,6 @@ namespace Lexus.Omotenashi.Common.Util
                     string path = LogFileLogPath + "." + DateTime.Now.ToString("yyyyMMdd") + ".log";
                     using (StreamWriter writer = new StreamWriter(path, true))
                     {
-                        StackFrame stackFrame = new StackFrame(2);
                         StringBuilder message = new StringBuilder(string.Format("{0:yyyyMMddHHmmssfff},{1},{2},{3}.{4}",
                             DateTime.Now, level.ToString(), Thread.CurrentThread.ManagedThreadId,
                             stackFrame.GetMethod().ReflectedType.FullName, stackFrame.GetMethod().Name));
@@ -226,10 +244,9 @@ namespace Lexus.Omotenashi.Common.Util
         /// ファイルログの出力
         /// </summary>
         /// <param name="level">レベル</param>
+        /// <param name="stackFrame">スタックフレーム情報</param>
         /// <param name="args">オブジェクトリスト</param>
-        /// <param name="stackLevel">スタック遡及レベル</param>
-        [DynamicSecurityMethod]
-        private static void WriteFileLogForSQL(LogLevelKind level, object[] args)
+        private static void WriteFileLogForSQL(LogLevelKind level, StackFrame stackFrame, object[] args)
         {
             if (string.IsNullOrEmpty(LogFileLogPathSQL))
             {
@@ -254,7 +271,6 @@ namespace Lexus.Omotenashi.Common.Util
                     string path = LogFileLogPathSQL + "." + DateTime.Now.ToString("yyyyMMdd") + ".log";
                     using (StreamWriter writer = new StreamWriter(path, true))
                     {
-                        StackFrame stackFrame = new StackFrame(2);
                         StringBuilder message = new StringBuilder(string.Format("{0:yyyyMMddHHmmssfff},{1},{2},{3}.{4}",
                             DateTime.Now, level.ToString(), Thread.CurrentThread.ManagedThreadId,
                             stackFrame.GetMethod().ReflectedType.FullName, stackFrame.GetMethod().Name));
