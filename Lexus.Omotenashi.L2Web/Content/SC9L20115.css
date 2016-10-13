@@ -209,7 +209,7 @@ VisitChip */
 .cstinfo{
     position: absolute;
     left: 180px;
-    width: 300px;
+    width: 340px;
     height: 190px;
 }
 
@@ -247,23 +247,24 @@ VisitChip */
 }
 
 .cst_name {
-    width: 350px;
+    width: 400px;
     height: 45px;
 }
 
 .cst_meigime {
-    font-size: 30px;
+    font-size: 28px;
     height: 45px;
-    max-width: 200px;
+    max-width: 350px;
     min-width: 150px;
     float:left;
 }
 
 .cst_sama {
-    font-size: 30px;
-    height: 45px;
-    width:45px;
+    font-size: 24px;
+    /*height: 45px;*/
+    width:30px;
     float:left;
+    margin-top:2px;
 }
 
 .cst_regnum{
@@ -296,8 +297,8 @@ VisitChip */
 
 .rcvinfo{
     position: absolute;
-    left: 465px;
-    width: 300px;
+    left: 560px;
+    width: 225px;
     height: 190px;
 }
 
@@ -305,7 +306,7 @@ VisitChip */
 	text-align:left;
 	color:#ffffff;
 	font-size:20px;
-    width: 300px;
+    width: 225px;
     height: 35px;
     line-height: 33px;
     padding-left: 5px;
@@ -318,20 +319,23 @@ VisitChip */
 }
 
 .rcv_left2{
-    width: 120px;
+    width: 90px;
     float: left;
     text-align:right;
+    font-size: 15px;
 }
 
 .rcv_right {
-    width: 155px;
+    width: 130px;
     float: left;
+    font-size: 15px;
 }
 
 .rcv_right2 {
-    width: 275px;
+    width: 220px;
     float: left;
     padding-left: 30px;
+    font-size: 15px;
 }
 
 .rcv_kounyu .rcv_right {
@@ -340,8 +344,8 @@ VisitChip */
 
 .yykinfo{
     position: absolute;
-    left: 760px;
-    width: 300px;
+    left: 780px;
+    width: 280px;
     height: 190px;
 }
 
@@ -376,12 +380,14 @@ VisitChip */
     height: 35px;
     float: left;
     margin-left: 25px;
+    font-size:15px;
 }
 .yyk_iti{
     width: 190px;
     height: 35px;
     float: left;
     margin-left : 25px;
+    font-size:15px;
 }
 
 .iconArea{
