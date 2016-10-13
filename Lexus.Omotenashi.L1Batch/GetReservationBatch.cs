@@ -11,7 +11,7 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Service;
 
-namespace Lexus.Omotenashi.L1BatchSample
+namespace Lexus.Omotenashi.L1Batch
 {
     class GetReservationBatch
     {

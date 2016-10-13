@@ -507,7 +507,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     CommonUtil.SetDTOValueFromDataTable(carEntity, dt);
                                     // 店舗コード
                                     carEntity.CdTenpo = CdTenpo;
-                                    // 色コード変換
                                     //車両情報を保持
                                     carEntity.DtSakusei = DateTime.Now;
                                     carEntity.DtKosin = DateTime.Now;
@@ -515,15 +514,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     carEntity.CdKsnsya = FUNCTION_ID;
                                     carEntity.CdSksikino = FUNCTION_ID;
                                     carEntity.CdKsnkino = FUNCTION_ID;
-                                    try
-                                    {
-                                        carEntity.MjColor = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangeColorName(carEntity.CdColor);
-                                    }
-                                    catch (Exception e)
-                                    {
-                                        // 変換失敗時は空白
-                                        carEntity.MjColor = "";
-                                    }
                                     // 顧客情報を取得
                                     customerEntity = new TVWL203TDTO();
                                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dt);
@@ -540,7 +530,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         customerEntity.CdKsnsya = FUNCTION_ID;
                                         customerEntity.CdSksikino = FUNCTION_ID;
                                         customerEntity.CdKsnkino = FUNCTION_ID;
-
                                     }
                                     // 該当無
                                     else
@@ -565,6 +554,18 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                                 Log.Info("車両情報顧客情報取得 終了");
 
+                            }
+                            // 車両情報が存在する場合
+                            if (carEntity != null)
+                            {
+                                // 色コード変換
+                                carEntity.MjColor = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangeColorName(carEntity.CdColor);
+                            }
+                            // 顧客情報が存在する場合
+                            if (customerEntity != null)
+                            {
+                                // 会社名を略称変換
+                                customerEntity.KjMeigime = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KjMeigime);
                             }
 
                             // 「来店通知」APIを用いて情報登録と各種通知

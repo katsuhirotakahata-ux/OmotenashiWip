@@ -163,7 +163,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var parameters = new Dictionary<string, string>();
             parameters["key"] = "value";
 
-            int re = context.GeneralPurposeNotification.Notify("02", "108", "3001", parameters);
+            int re = context.GeneralPurposeNotification.Notify("02", "108", "2010", parameters);
             Assert.AreEqual(1, re);
         }
 
@@ -174,7 +174,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             var parameters = new Dictionary<string, string>();
             parameters["key"] = "value";
 
-            int re = context.GeneralPurposeNotification.Notify("02", "108", "2010", parameters);
+            int re = context.GeneralPurposeNotification.Notify("02", "108", "2070", parameters);
             Assert.AreEqual(2, re);
         }
 
@@ -204,58 +204,58 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             parameters["key"] = "value";
 
             var obj = new PrivateObject(context.GeneralPurposeNotification);
-            var payload = obj.Invoke("CreateAPNsPayload", parameters);
-            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"key\":\"value\"}]}", payload);
+            var payload = obj.Invoke("CreateAPNsPayload", "1000", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TUTIID\":\"1000\", \"key\":\"value\"}]}", payload);
 
             parameters.Clear();
-            payload = obj.Invoke("CreateAPNsPayload", parameters);
-            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{}]}", payload);
-
-            parameters.Clear();
-            parameters["NAME"] = "トヨタタロウ";
-            payload = obj.Invoke("CreateAPNsPayload", parameters);
-            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"NAME\":\"トヨタタロウ\"}]}", payload);
-
-            parameters.Clear();
-            parameters["NUMBER"] = "7789";
-            payload = obj.Invoke("CreateAPNsPayload", parameters);
-            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"NUMBER\":\"7789\"}]}", payload);
-
-            parameters.Clear();
-            parameters["ORDER"] = "商談";
-            payload = obj.Invoke("CreateAPNsPayload", parameters);
-            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"ORDER\":\"商談\"}]}", payload);
-
-            parameters.Clear();
-            parameters["TIME"] = "10:15";
-            payload = obj.Invoke("CreateAPNsPayload", parameters);
-            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TIME\":\"10:15\"}]}", payload);
-
-            parameters.Clear();
-            parameters["TYPE"] = "LX";
-            payload = obj.Invoke("CreateAPNsPayload", parameters);
-            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TYPE\":\"LX\"}]}", payload);
-
-            parameters.Clear();
-            parameters["COLOR"] = "黒";
-            payload = obj.Invoke("CreateAPNsPayload", parameters);
-            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"COLOR\":\"黒\"}]}", payload);
-
-            parameters.Clear();
-            parameters["CREFUL"] = "test";
-            payload = obj.Invoke("CreateAPNsPayload", parameters);
-            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"CREFUL\":\"test\"}]}", payload);
+            payload = obj.Invoke("CreateAPNsPayload", "1000", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TUTIID\":\"1000\"}]}", payload);
 
             parameters.Clear();
             parameters["NAME"] = "トヨタタロウ";
+            payload = obj.Invoke("CreateAPNsPayload", "1000", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TUTIID\":\"1000\", \"NAME\":\"トヨタタロウ\"}]}", payload);
+
+            parameters.Clear();
+            parameters["NUMBER"] = "7789";
+            payload = obj.Invoke("CreateAPNsPayload", "1000", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TUTIID\":\"1000\", \"NUMBER\":\"7789\"}]}", payload);
+
+            parameters.Clear();
+            parameters["ORDER"] = "商談";
+            payload = obj.Invoke("CreateAPNsPayload", "1000", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TUTIID\":\"1000\", \"ORDER\":\"商談\"}]}", payload);
+
+            parameters.Clear();
+            parameters["TIME"] = "10:15";
+            payload = obj.Invoke("CreateAPNsPayload", "1000", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TUTIID\":\"1000\", \"TIME\":\"10:15\"}]}", payload);
+
+            parameters.Clear();
+            parameters["TYPE"] = "LX";
+            payload = obj.Invoke("CreateAPNsPayload", "1000", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TUTIID\":\"1000\", \"TYPE\":\"LX\"}]}", payload);
+
+            parameters.Clear();
+            parameters["COLOR"] = "黒";
+            payload = obj.Invoke("CreateAPNsPayload", "1000", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TUTIID\":\"1000\", \"COLOR\":\"黒\"}]}", payload);
+
+            parameters.Clear();
+            parameters["CREFUL"] = "test";
+            payload = obj.Invoke("CreateAPNsPayload", "1000", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TUTIID\":\"1000\", \"CREFUL\":\"test\"}]}", payload);
+
+            parameters.Clear();
+            parameters["NAME"] = "トヨタタロウ";
             parameters["NUMBER"] = "7789";
             parameters["ORDER"] = "商談";
             parameters["TIME"] = "10:15";
             parameters["TYPE"] = "LX";
             parameters["COLOR"] = "黒";
             parameters["CREFUL"] = "test";
-            payload = obj.Invoke("CreateAPNsPayload", parameters);
-            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"NAME\":\"トヨタタロウ\", \"NUMBER\":\"7789\", \"ORDER\":\"商談\", \"TIME\":\"10:15\", \"TYPE\":\"LX\", \"COLOR\":\"黒\", \"CREFUL\":\"test\"}]}", payload);
+            payload = obj.Invoke("CreateAPNsPayload", "1000", parameters);
+            Assert.AreEqual("{\"aps\":{\"content-available\":1}, \"DATAS\":[{\"TUTIID\":\"1000\", \"NAME\":\"トヨタタロウ\", \"NUMBER\":\"7789\", \"ORDER\":\"商談\", \"TIME\":\"10:15\", \"TYPE\":\"LX\", \"COLOR\":\"黒\", \"CREFUL\":\"test\"}]}", payload);
         }
 
         [TestMethod]
@@ -266,9 +266,13 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             parameters["key"] = "value";
 
             var obj = new PrivateObject(context.GeneralPurposeNotification);
-            var detail = obj.Invoke("CreateDetail", parameters);
+            var detail = obj.Invoke("CreateDetail", "1000", parameters);
             string s
                 = "    <Parameters>\r\n"
+                + "      <item>\r\n"
+                + "        <key>TUTIID</key>\r\n"
+                + "        <value>1000</value>\r\n"
+                + "      </item>\r\n"
                 + "      <item>\r\n"
                 + "        <key>key</key>\r\n"
                 + "        <value>value</value>\r\n"
@@ -292,7 +296,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             parameters["key"] = "value";
 
             var obj = new PrivateObject(context.GeneralPurposeNotification);
-            var xml = obj.Invoke("CreateNotificationXml", dest, parameters) as string;
+            var xml = obj.Invoke("CreateNotificationXml", dest, "XXXX", parameters) as string;
 
             var doc = new XmlDocument();
             doc.LoadXml(xml);
