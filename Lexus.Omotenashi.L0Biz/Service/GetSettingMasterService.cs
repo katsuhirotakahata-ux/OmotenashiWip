@@ -16,6 +16,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 {
     public class GetSettingMasterService : BaseService<L0ServiceContext, L0DbAccessContext>, IGetSettingMasterService
     {
+        //店舗コードの項目長定義
+        const int tenpoItemLength = 3;
+
         #region コンストラクタ
         public GetSettingMasterService(L0ServiceContext serviceContext)
             : base(serviceContext)
@@ -32,9 +35,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </sammary>
         public List<SettingMasterModel> GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd)
         {
-            //店舗コードの項目長定義
-            const int intTenpo = 3;
-
             // kaisyaCd, tenpoCd, gmblockCdいずれかがNULLあるいは空白の場合、例外処理
             if (String.IsNullOrEmpty(kaisyaCd))
             {
@@ -48,15 +48,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("gmblockCd");
             }
-            //店舗コード桁合わせ
-            string changedTenpoCd = tenpoCd.PadRight(intTenpo);
+            // 店舗コード桁合わせ
+            string changedTenpoCd = tenpoCd.PadRight(tenpoItemLength);
 
             // DBアクセス層の呼び出し
             var settingmasterList = this.DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, changedTenpoCd, gmblockCd);
 
+            // レコード件数分モデルに格納する
             List<SettingMasterModel> list = new List<SettingMasterModel>();
-
-            //レコード件数分モデルに格納する
             foreach (SettingMasterDTO dto in settingmasterList)
             {
                 SettingMasterModel SettingMasterModel = new SettingMasterModel
@@ -78,9 +77,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </sammary>
         public SettingMasterModel GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd)
         {
-            //店舗コードの項目長定義
-            const int intTenpo = 3;
-
             // kaisyaCd, tenpoCd, gmblockCdいずれかがNULLあるいは空白の場合、例外処理
             if (String.IsNullOrEmpty(kaisyaCd))
             {
@@ -94,12 +90,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("gmblockCd");
             }
-            //店舗コード桁合わせ
-            string changedTenpoCd = tenpoCd.PadRight(intTenpo);
+            // 店舗コード桁合わせ
+            string changedTenpoCd = tenpoCd.PadRight(tenpoItemLength);
 
             // DBアクセス層の呼び出し
             var dto = this.DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, changedTenpoCd, gmblockCd, settingCd);
 
+            // 検索結果がない場合はnullを返す
+            if (dto == null)
+            {
+                return null;
+            }
             SettingMasterModel settingMaster = new SettingMasterModel
             {
                 SettingCode = dto.SettingCode,

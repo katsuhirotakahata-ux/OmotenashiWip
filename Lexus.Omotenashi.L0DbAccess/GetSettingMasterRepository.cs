@@ -30,10 +30,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         public List<SettingMasterDTO> GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd)
         {
             StringBuilder sb = new StringBuilder();
-
-            DataTable dt = new DataTable();
-            DbCommand command = this.Connection.CreateCommand();
-
             sb.AppendLine("SELECT");
             sb.AppendLine(" CD_SETTING, MJ_SETTING, MJ_SETVALUE");
             sb.AppendLine(" FROM TVWL003M");
@@ -42,11 +38,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
             sb.AppendLine(" AND CD_GMBLOCK = :CD_GMBLOCK");
 
+            DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
             command.Add(":CD_GMBLOCK", gmblockCd);
 
+            DataTable dt = new DataTable();
             this.Fill(dt, command);
 
             List<SettingMasterDTO> list = new List<SettingMasterDTO>();
@@ -64,10 +62,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         public SettingMasterDTO GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd)
         {
             StringBuilder sb = new StringBuilder();
-
-            DataTable dt = new DataTable();
-            DbCommand command = this.Connection.CreateCommand();
-
             sb.AppendLine("SELECT");
             sb.AppendLine(" CD_SETTING, MJ_SETTING, MJ_SETVALUE");
             sb.AppendLine(" FROM TVWL003M");
@@ -77,14 +71,21 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" AND CD_GMBLOCK = :CD_GMBLOCK");
             sb.AppendLine(" AND CD_SETTING = :CD_SETTING");
 
+            DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
             command.Add(":CD_GMBLOCK", gmblockCd);
             command.Add(":CD_SETTING", settingCd);
 
+            DataTable dt = new DataTable();
             this.Fill(dt, command);
-
+            
+            //検索結果が0件の場合は、nullを返す
+            if (dt.Rows.Count == 0)
+            {
+                return null;
+            }
             SettingMasterDTO settingmaster = new SettingMasterDTO();
             CommonUtil.SetDTOValueFromDataTable(settingmaster, dt);
 
