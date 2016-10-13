@@ -92,6 +92,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("Notify Begin. kaisyaCd:{0}, tenpoCd:{1}, tutiCd:{2}", kaisyaCd, tenpoCd, tutiCd));
 
+            if (parameters.ContainsKey(TUTI_KEY))
+            {
+                Log.Error(string.Format("Notify parameters are duplicated. key:{0}, value:{1}", TUTI_KEY, parameters[TUTI_KEY]));
+            }
+
             var destList = this.DbContext.GeneralPurposeNotification.GetNotificationDestination(kaisyaCd, tenpoCd, tutiCd);
             foreach (var dest in destList)
             {
