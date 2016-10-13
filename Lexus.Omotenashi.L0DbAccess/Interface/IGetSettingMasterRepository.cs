@@ -10,6 +10,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface IGetSettingMasterRepository
     {
-        List<SettingMasterDTO> GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd);
+        List<SettingMasterDTO> GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd);
+
+        SettingMasterDTO GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd);
     }
 }

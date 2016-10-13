@@ -8,22 +8,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
 {
     public class SettingMasterModel
     {
-
-        /// <summary>
-        /// 会社コード
-        /// </summary>
-        public string CdKaisya { get; set; }
-
-        /// <summary>
-        /// 店舗コード
-        /// </summary>
-        public string CdTenpo { get; set; }
-
-        /// <summary>
-        /// 業務ブロックコード
-        /// </summary>
-        public string CdGmblock { get; set; }
-
         /// <summary>
         /// 設定値コード
         /// </summary>
@@ -38,6 +22,5 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 設定値
         /// </summary>
         public string MjSetvalue { get; set; }
-
     }
 }

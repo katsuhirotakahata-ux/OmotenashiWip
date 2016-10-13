@@ -9,25 +9,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
 {
     public class SettingMasterDTO
     {
-
-        /// <summary>
-        /// 会社コード
-        /// </summary>
-        [Column("CD_KAISYA")]
-        public string CdKaisya { get; set; }
-
-        /// <summary>
-        /// 店舗コード
-        /// </summary>
-        [Column("CD_TENPO")]
-        public string CdTenpo { get; set; }
-
-        /// <summary>
-        /// 業務ブロックコード
-        /// </summary>
-        [Column("CD_GMBLOCK")]
-        public string CdGmblock { get; set; }
-
         /// <summary>
         /// 設定値コード
         /// </summary>
@@ -45,6 +26,5 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_SETVALUE")]
         public string MjSetvalue { get; set; }
-
     }
 }

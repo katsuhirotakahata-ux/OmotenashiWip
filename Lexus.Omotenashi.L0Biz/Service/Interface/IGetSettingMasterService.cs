@@ -11,6 +11,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     public interface IGetSettingMasterService
     {
-        List<SettingMasterModel> GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd);
+        List<SettingMasterModel> GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd);
+
+        SettingMasterModel GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd);
     }
 }

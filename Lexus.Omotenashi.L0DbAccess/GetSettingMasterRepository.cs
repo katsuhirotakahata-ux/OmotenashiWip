@@ -22,13 +22,12 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         #region メソッド
         /// <sammary>
-        /// 設定値マスタから情報を取得する。
+        /// 設定値マスタから業務ブロック単位の設定値情報を取得する。
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="gmblockCd">業務ブロックコード</param>
-        /// <param name="settingCd">設定値コード</param>
         /// </sammary>
-        public List<SettingMasterDTO> GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd)
+        public List<SettingMasterDTO> GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd)
         {
             StringBuilder sb = new StringBuilder();
 
@@ -36,13 +35,47 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand command = this.Connection.CreateCommand();
 
             sb.AppendLine("SELECT");
-            sb.AppendLine("  CD_KAISYA, CD_TENPO, CD_GMBLOCK, CD_SETTING, MJ_SETTING, MJ_SETVALUE");
+            sb.AppendLine(" CD_SETTING, MJ_SETTING, MJ_SETVALUE");
             sb.AppendLine(" FROM TVWL003M");
             sb.AppendLine(" WHERE");
-            sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
-            sb.AppendLine("  AND CD_TENPO = :CD_TENPO");
-            sb.AppendLine("  AND CD_GMBLOCK = :CD_GMBLOCK");
-            sb.AppendLine("  AND CD_SETTING = :CD_SETTING");
+            sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
+            sb.AppendLine(" AND CD_GMBLOCK = :CD_GMBLOCK");
+
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_GMBLOCK", gmblockCd);
+
+            this.Fill(dt, command);
+
+            List<SettingMasterDTO> list = new List<SettingMasterDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<SettingMasterDTO>(list, dt);
+
+            return list;
+        }
+        /// <sammary>
+        /// 設定値マスタから一意の設定値情報を取得する。
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="gmblockCd">業務ブロックコード</param>
+        /// <param name="settingCd">設定値コード</param>
+        /// </sammary>
+        public SettingMasterDTO GetSettingMaster(string kaisyaCd, string tenpoCd, string gmblockCd, string settingCd)
+        {
+            StringBuilder sb = new StringBuilder();
+
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine(" CD_SETTING, MJ_SETTING, MJ_SETVALUE");
+            sb.AppendLine(" FROM TVWL003M");
+            sb.AppendLine(" WHERE");
+            sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
+            sb.AppendLine(" AND CD_GMBLOCK = :CD_GMBLOCK");
+            sb.AppendLine(" AND CD_SETTING = :CD_SETTING");
 
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", kaisyaCd);
@@ -52,12 +85,11 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             this.Fill(dt, command);
 
-            List<SettingMasterDTO> list = new List<SettingMasterDTO>();
-            CommonUtil.SetDTOListValueFromDataTable<SettingMasterDTO>(list, dt);
+            SettingMasterDTO settingmaster = new SettingMasterDTO();
+            CommonUtil.SetDTOValueFromDataTable(settingmaster, dt);
 
-            return list;
+            return settingmaster;
         }
         #endregion
-
     }
 }
