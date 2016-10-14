@@ -178,7 +178,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 登録番号
             Parameter["SYABAN"] = ChangeNulltoEmpty(notifyEntity.NoNoseiri);
             // 0埋め
-            Parameter["SYABAN"] = Parameter["SYABAN"].PadRight(4, '0');
+            Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
 
             L2DbAccess.DTO.TVWL204TDTO planEntity = info.PlanInfo;
             if (planEntity != null)
