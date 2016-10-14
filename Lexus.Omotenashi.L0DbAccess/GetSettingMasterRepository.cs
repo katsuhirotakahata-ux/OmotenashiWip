@@ -81,7 +81,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
             
-            //検索結果が0件の場合は、nullを返す
+            // 検索結果が0件の場合は、nullを返す
             if (dt.Rows.Count == 0)
             {
                 return null;

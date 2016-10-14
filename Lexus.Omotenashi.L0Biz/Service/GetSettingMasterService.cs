@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 {
     public class GetSettingMasterService : BaseService<L0ServiceContext, L0DbAccessContext>, IGetSettingMasterService
     {
-        //店舗コードの項目長定義
+        // 店舗コードの項目長定義
         const int tenpoItemLength = 3;
 
         #region コンストラクタ
