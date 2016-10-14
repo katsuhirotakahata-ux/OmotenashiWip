@@ -14,6 +14,25 @@ namespace Lexus.Omotenashi.L1Biz.Service
 {
     public class GetReservationBatchService : BaseService<L1ServiceContext, L1DbAccessContext>, IGetReservationBatchService
     {
+        // 納車区分定数定義
+        const string strMati = "0";
+        const string strNobiki = "1";
+        const string strNousya = "2";
+        const string strHikitori = "3";
+        const string strAzukari = "4";
+
+        // 来店目的コード編集用定数（1:サービス、2:洗車、9:その他）
+        const string strCarwash = "洗車";
+        const string strRaitenService = "1";
+        const string strRaitenCarwash = "2";
+        const string strRaitenOther = "9";
+
+        // 店舗コードの項目長定義
+        const int tenpoItemLength = 3;
+
+        // 来店予定IDの項目長定義
+        const int raitenIdItemLength = 10;
+
         public GetReservationBatchService(L1ServiceContext serviceContext)
             : base(serviceContext)
         {
@@ -23,19 +42,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         public void GetReservationBatch(string strKaisya, string strTenpo, string strNow = null)
         {
-            // 納車区分定数定義
-            const string strMati = "0";
-            const string strNobiki = "1";
-            const string strNousya = "2";
-            const string strHikitori = "3";
-            const string strAzukari = "4";
-
-            // 来店目的コード編集用定数（1:サービス、2:洗車、9:その他）
-            const string strCarwash = "洗車";
-            const string strRaitenService = "1";
-            const string strRaitenCarwash = "2";
-            const string strRaitenOther = "9";
-
             // 処理当日を取得
             if (string.IsNullOrEmpty(strNow))
             {
@@ -53,9 +59,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 ReservationDTO update = new ReservationDTO();
 
-                // 会社、店舗、お客様コード、予約ID
+                // 会社、店舗、お客様コード
                 update.CdKaisya = dto.CdKaisya;
-                update.CdTenpo = string.Format("{0, -3}", dto.CDTENPO);
+                update.CdTenpo = dto.CDTENPO.PadRight(tenpoItemLength);
 
                 update.CdOkyaku = string.Empty;
                 if (!string.IsNullOrEmpty(dto.CDOKYAKU))
@@ -64,11 +70,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
 
                 // 予約ID
-                update.Cdraitenid = dto.CDRAITENID.PadLeft(10, '0');
+                update.CdRaitenid = dto.CDRAITENID.PadLeft(raitenIdItemLength, '0');
 
+                // 来店予定日、予定時間の編集
                 update.DtYoyaku = string.Empty;
                 update.TmYotei = string.Empty;
-                // 来店予定日、予定時間の編集
                 switch (dto.KBNOUSYA)
                 {
                     // 待ち
@@ -144,6 +150,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // お客様名カナ（ユーティリティを使用）
                 update.KnOkyakuse = dto.KNOKYAKUSE ?? string.Empty;
                 update.KnOkyakume = dto.KNOKYAKUME ?? string.Empty;
+                if (!string.IsNullOrEmpty(dto.KNOKYAKUSE))
+                {
+                    update.KnOkyakuse = ChangeUtility.ChangecompanyName(dto.KNOKYAKUSE);
+                }
+                if (!string.IsNullOrEmpty(dto.KNOKYAKUME))
+                {
+                    update.KnOkyakume = ChangeUtility.ChangecompanyName(dto.KNOKYAKUME);
+                }
 
                 // お客様名漢字（ユーティリティを使用）
                 update.KjOkyakum1 = dto.KJOKYAKUM1 ?? string.Empty;
