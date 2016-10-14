@@ -1,0 +1,74 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using System.Data;
+
+namespace Lexus.Omotenashi.L3Biz.DTO
+{
+    /// <summary>
+    /// 呈茶ドリンクマスタ
+    /// </summary>
+    public class TVWL303M_DTO : BaseDTO
+    {
+        #region カラム名定義
+        /// <summary>カラム名：ドリンクID</summary>
+        public const string CD_DRINK = "CD_DRINK";
+
+        /// <summary>カラム名：ドリンク名</summary>
+        public const string MJ_DNAME = "MJ_DNAME";
+
+        /// <summary>カラム名：表示順</summary>
+        public const string NU_DISPORDR = "NU_DISPORDR";
+
+        /// <summary>カラム名：表示有無区分</summary>
+        public const string KB_DISP = "KB_DISP";
+
+        /// <summary>カラム名：削除フラグ</summary>
+        public const string KB_DELETE = "KB_DELETE";
+        #endregion
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public TVWL303M_DTO(string funcId, string user)
+            : base("TVWL303M", funcId, user)
+        {
+        }
+
+        #region 列プロパティ定義
+        /// <summary>
+        /// ドリンクID
+        /// </summary>
+        [Column(CD_DRINK)]
+        public string CdDrink { get; set; }
+
+        /// <summary>
+        /// ドリンク名
+        /// </summary>
+        [Column(MJ_DNAME)]
+        public string MjDname { get; set; }
+
+        /// <summary>
+        /// 表示順
+        /// </summary>
+        [Column(NU_DISPORDR)]
+        public string KbOrder { get; set; }
+
+        /// <summary>
+        /// 表示有無区分
+        /// </summary>
+        [Column(KB_DISP)]
+        public string KbDisp { get; set; }
+        
+        /// <summary>
+        /// 削除フラグ
+        /// </summary>
+        [Column(KB_DELETE)]
+        public string KbDelete { get; set; }
+
+        #endregion
+    }
+}

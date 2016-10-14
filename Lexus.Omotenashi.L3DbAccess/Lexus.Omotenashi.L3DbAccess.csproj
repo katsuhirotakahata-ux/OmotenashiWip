@@ -32,6 +32,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Data.OracleClient" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -39,6 +40,34 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Common\Attribute\PrimaryKeyAttribute.cs" />
+    <Compile Include="Common\Attribute\SequenceAttribute.cs" />
+    <Compile Include="Common\DBConst.cs" />
+    <Compile Include="DTO\BaseDTO.cs" />
+    <Compile Include="DTO\Matser\TVWL301M_DTO.cs" />
+    <Compile Include="DTO\Matser\TVWL302M_DTO.cs" />
+    <Compile Include="DTO\Matser\TVWL303M_DTO.cs" />
+    <Compile Include="DTO\Matser\TVWL304M_DTO.cs" />
+    <Compile Include="DTO\Matser\TVWL305M_DTO.cs" />
+    <Compile Include="DTO\Matser\TVWL306M_DTO.cs" />
+    <Compile Include="DTO\Matser\TVWL307M_DTO.cs" />
+    <Compile Include="DTO\Matser\TVWL308M_DTO.cs" />
+    <Compile Include="DTO\Matser\TVWL309M_DTO.cs" />
+    <Compile Include="DTO\Matser\TVWL310M_DTO.cs" />
+    <Compile Include="DTO\Matser\TVWL312M_DTO.cs" />
+    <Compile Include="DTO\Matser\TVWL314M_DTO.cs" />
+    <Compile Include="DTO\Transaction\TVWL301T_DTO.cs" />
+    <Compile Include="DTO\Transaction\TVWL302T_DTO.cs" />
+    <Compile Include="DTO\Transaction\TVWL303T_DTO.cs" />
+    <Compile Include="DTO\Transaction\TVWL304T_DTO.cs" />
+    <Compile Include="DTO\Transaction\TVWL305T_DTO.cs" />
+    <Compile Include="DTO\Transaction\TVWL306T_DTO.cs" />
+    <Compile Include="DTO\Transaction\TVWL307T_DTO.cs" />
+    <Compile Include="DTO\Transaction\TVWL308T_DTO.cs" />
+    <Compile Include="DTO\Transaction\TVWL309T_DTO.cs" />
+    <Compile Include="DTO\Transaction\TVWL310T_DTO.cs" />
+    <Compile Include="Interface\IL3BaseRepository.cs" />
+    <Compile Include="L3BaseRepository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -49,7 +78,12 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Interface\" />
+    <Folder Include="Interface\Api\" />
+    <Folder Include="Interface\Common\" />
+    <Folder Include="Interface\Views\" />
+    <Folder Include="Repository\Api\" />
+    <Folder Include="Repository\Common\" />
+    <Folder Include="Repository\Views\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
