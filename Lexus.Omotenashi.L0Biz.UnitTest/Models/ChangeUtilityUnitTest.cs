@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Models
         //
         #endregion
 
-        //カラーコード文字列変換
+        // カラーコード文字列変換
         [TestMethod]
         public void ChangeColorNameUnitTest001()
         {
@@ -197,7 +197,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Models
             Assert.AreEqual(string.Empty, colorName);
         }
 
-        //
+        // 表示略称変換
         [TestMethod]
         public void ChangeCompanyNameUnitTest001()
         {
@@ -506,6 +506,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Models
             Assert.AreEqual("", companyName);
         }
 
+        // 表示略称変換(ｶﾀｶﾅ)
         [TestMethod]
         public void ChangeCompanyNameUnitTest045()
         {

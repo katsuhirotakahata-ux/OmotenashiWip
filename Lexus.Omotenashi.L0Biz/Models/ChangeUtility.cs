@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             {
                 return string.Empty;
             }
-            //マップから色の和名を取り出す
+            // マップから色の和名を取り出す
             string colorName = ColorDictionary[firstCode];
 
             return colorName;
@@ -61,13 +61,13 @@ namespace Lexus.Omotenashi.L0Biz.Models
                 return companyName;
             }
             string abbreviatedName = companyName;
-            //会社系
+            // 会社系
             abbreviatedName = abbreviatedName.Replace("株式会社", "(株)");
             abbreviatedName = abbreviatedName.Replace("有限会社", "(有)");
             abbreviatedName = abbreviatedName.Replace("合資会社", "(合資)");
             abbreviatedName = abbreviatedName.Replace("合同会社", "(合同)");
             abbreviatedName = abbreviatedName.Replace("合名会社", "(合名)");
-            //法人系
+            // 法人系
             abbreviatedName = abbreviatedName.Replace("社会保険労務士法人", "(社保)");
             abbreviatedName = abbreviatedName.Replace("特定非営利活動法人", "NPO");
             abbreviatedName = abbreviatedName.Replace("司法書士法人", "(司)");
@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             abbreviatedName = abbreviatedName.Replace("宗教法人", "(宗)");
             abbreviatedName = abbreviatedName.Replace("社会法人", "(社)");
             abbreviatedName = abbreviatedName.Replace("福祉法人", "(福)");
-            //組合系
+            // 組合系
             abbreviatedName = abbreviatedName.Replace("生活協同組合", "生協");
             abbreviatedName = abbreviatedName.Replace("農業協同組合", "農協");
             abbreviatedName = abbreviatedName.Replace("企業組合", "(企)");
@@ -98,10 +98,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
             abbreviatedName = abbreviatedName.Replace("農業組合", "農組");
             abbreviatedName = abbreviatedName.Replace("森林組合", "森組");
             abbreviatedName = abbreviatedName.Replace("共同組合", "共組");
-            //信用金庫
+            // 信用金庫
             abbreviatedName = abbreviatedName.Replace("信用金庫", "信金");
 
-            //会社系(ｶﾀｶﾅ)
+            // 会社系(ｶﾀｶﾅ)
             abbreviatedName = abbreviatedName.Replace("ｶﾌﾞｼｷｶﾞｲｼｬ", "(ｶﾌﾞ)");
             abbreviatedName = abbreviatedName.Replace("ｶﾌﾞｼｷｶｲｼｬ", "(ｶﾌﾞ)");
             abbreviatedName = abbreviatedName.Replace("ﾕｳｹﾞﾝｶﾞｲｼｬ", "(ﾕｳ)");
@@ -112,7 +112,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             abbreviatedName = abbreviatedName.Replace("ｺﾞｳﾄﾞｳｶｲｼｬ", "(ｺﾞｳﾄﾞｳ)");
             abbreviatedName = abbreviatedName.Replace("ｺﾞｳﾒｲｶﾞｲｼｬ", "(ｺﾞｳﾒｲ)");
             abbreviatedName = abbreviatedName.Replace("ｺﾞｳﾒｲｶｲｼｬ", "(ｺﾞｳﾒｲ)");
-            //法人系(ｶﾀｶﾅ)
+            // 法人系(ｶﾀｶﾅ)
             abbreviatedName = abbreviatedName.Replace("ｼｬｶｲﾎｹﾝﾛｳﾑｼﾎｳｼﾞﾝ", "(ｼｬﾎ)");
             abbreviatedName = abbreviatedName.Replace("ﾄｸﾃｲﾋｴｲﾘｶﾂﾄﾞｳﾎｳｼﾞﾝ", "NPO");
             abbreviatedName = abbreviatedName.Replace("ｼﾎｳｼｮｼﾎｳｼﾞﾝ", "(ｼ)");
@@ -134,7 +134,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             abbreviatedName = abbreviatedName.Replace("ｼｭｳｷｮｳﾎｳｼﾞﾝ", "(ｼｭｳ)");
             abbreviatedName = abbreviatedName.Replace("ｼｬｶｲﾎｳｼﾞﾝ", "(ｼｬｶ)");
             abbreviatedName = abbreviatedName.Replace("ﾌｸｼﾎｳｼﾞﾝ", "(ﾌｸ)");
-            //組合系(ｶﾀｶﾅ)
+            // 組合系(ｶﾀｶﾅ)
             abbreviatedName = abbreviatedName.Replace("ｾｲｶﾂｷｮｳﾄﾞｳｸﾐｱｲ", "ｾｲｷｮｳ");
             abbreviatedName = abbreviatedName.Replace("ﾉｳｷﾞｮｳｷｮｳﾄﾞｳｸﾐｱｲ", "ﾉｳｷｮｳ");
             abbreviatedName = abbreviatedName.Replace("ｷｷﾞｮｳｸﾐｱｲ", "(ｷ)");
@@ -142,7 +142,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             abbreviatedName = abbreviatedName.Replace("ﾛｳﾄﾞｳｸﾐｱｲ", "ﾛｳｸﾐ");
             abbreviatedName = abbreviatedName.Replace("ﾉｳｷﾞｮｳｸﾐｱｲ", "ﾉｳｸﾐ");
             abbreviatedName = abbreviatedName.Replace("ｼﾝﾘﾝｸﾐｱｲ", "ｼﾝｸﾐ");
-            //信用金庫(ｶﾀｶﾅ)
+            // 信用金庫(ｶﾀｶﾅ)
             abbreviatedName = abbreviatedName.Replace("ｼﾝﾖｳｷﾝｺ", "ｼﾝｷﾝ");
 
             return abbreviatedName;
