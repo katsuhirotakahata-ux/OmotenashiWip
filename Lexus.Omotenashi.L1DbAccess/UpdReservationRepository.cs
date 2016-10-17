@@ -8,6 +8,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L1DbAccess
 {
@@ -136,10 +137,13 @@ namespace Lexus.Omotenashi.L1DbAccess
                         ret = this.ExecuteNonQuery(command);
                         tx.Commit();
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
                         // 例外発生時はRollback
                         tx.Rollback();
+
+                        // 例外処理のメッセージをログ出力
+                        Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.Cdraitenid));
 
                         throw;
                     }
