@@ -29,17 +29,10 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="CD_Kaisya">検索開始日</param>
         /// <param name="CD_Kaisya">検索終了日</param>
         /// <returns>検索した他シスＤＢのリスト</returns>
-        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_SearchSt,string DD_SearchEd)
+        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_SearchSt, string DD_SearchEd)
         {
+            // 検索期間はプロトタイプ版では『当日』
             StringBuilder sb = new StringBuilder();
-
-            DataTable dt = new DataTable();
-            DbCommand command = this.Connection.CreateCommand();
-            //Log.Trace("programId.." + this.ProgramId);
-
-            //検索の引数は「CD_Kaisya（会社コード）」、「CD_Tenpo（店舗コード）」、「CD_Bland（ブランド販売店コード）」、
-            //「DD_SearchSt（検索期間開始）」、「DD_SearchEd（検索期間終了）」を埋め込み
-            //検索期間はプロトタイプ版では『当日』
             sb.AppendLine("select");
             sb.AppendLine(" S.DT_NYUUKOYT");
             sb.AppendLine(",S.DT_SYUKOYT");
@@ -110,9 +103,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",KF.DD_SEINEN");
             sb.AppendLine(",TO_CHAR(SF.DD_NOUSYA,'YYYY/MM/DD') DD_NOUSYA");
             sb.AppendLine(",TMHN.KJ_TENTANMS");
-            sb.AppendLine(",TSS.KB_NYUUKO");
-            sb.AppendLine(",TSS.KJ_NYUUKOM");
-            sb.AppendLine(",decode(sr.NO_SYOHIN,'30','2','1' ) CD_MOKUTEKI");
+            sb.AppendLine(",TSA.CD_SVKATEGR");
             sb.AppendLine(",TSA.MJ_KATEGRME");
             sb.AppendLine(" from TBSA001G@ai21j S ");
             sb.AppendLine(" left join TBSA003G@ai21j SD on SD.CD_KAISYA=S.CD_KAISYA and SD.CD_TENPO=S.CD_TENPO and SD.NO_YOYAKUID=S.NO_YOYAKUID and SD.MJ_SAKUJYO='0'");
@@ -124,7 +115,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" left join TBV0231M@ai21j CM on CM.CD_KAISYA=S.CD_KAISYA and CM.MJ_KUBUNID='0030' and CM.MJ_BLOCKID='09' and CM.CD_KUBUN=S.KB_NOUSYA");
             sb.AppendLine(" left join TBV0231M@ai21j CM2 on CM2.CD_KAISYA=R.CD_KAISYA and CM2.MJ_KUBUNID='0364' and CM2.MJ_BLOCKID='08' and CM2.CD_KUBUN=R.KB_SNYUUKO");
             sb.AppendLine(" left join TBSA015M@ai21j TSM on TSM.CD_KAISYA=SR.CD_KAISYA and TSM.CD_TENPO = SR.CD_TENPO and TSM.NO_SYOHIN=SR.NO_SYOHIN");
-            sb.AppendLine(" left join TBSA006M@ai21j TSA on TSA.CD_KAISYA=TSM.CD_KAISYA and TSA.CD_SVKATEGR = TSM.CD_SVKATEGR");
+            sb.AppendLine(" left join TBSA006M@ai21j TSA on TSA.CD_KAISYA = TSM.CD_KAISYA and TSA.CD_SVKATEGR = TSM.CD_SVKATEGR and TSA.MJ_YOYKRNKE = '1'");
             sb.AppendLine(" left join TBFY222M@ai21j TSB on TSB.CD_KAISYA=SR.CD_KAISYA and TSB.CD_TEITENSB=SR.CD_TEITENSB and TSB.KB_DUO='6'");
             sb.AppendLine(" left join TBFY232M@ai21j TSS on TSS.CD_KAISYA=SR.CD_KAISYA and TSS.KB_NYUUKO=SR.KB_NYUUKO and SR.MJ_SAKUJYO='0' and SR.NO_SAGYJUN='1' ");
             sb.AppendLine(" left join TBTPK00G@ai21j D on D.CD_KAISYA=S.CD_KAISYA and D.CD_SYUTENPO=S.CD_TENPO and D.CD_OKYAKU=S.CD_OKYAKU and D.DT_YOYAKSTA <= TO_DATE(:DD_SearchEd || '23:59:59','YYYY/MM/DD HH24:MI:SS') and D.DT_YOYAKEND >= TO_DATE(:DD_SearchSt || '00:00:00','YYYY/MM/DD HH24:MI:SS')");
@@ -158,13 +149,14 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" and S.MJ_SAKUJYO='0'  and S.KB_NOUSYA <> '9' and S.KB_CANCEL='0' and (S.KB_NOUSYA <> '4' or (S.KB_NOUSYA='4' and (R.CD_KATUMOKU='13' or R.CD_KATUMOKU IS NULL)))");
             sb.AppendLine(" and SR.CD_YOYKMSAI IS NOT NULL");
 
+            DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
-            //パラメータ
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
             command.Add(":DD_SearchSt", DD_SearchSt);
             command.Add(":DD_SearchEd", DD_SearchEd);
-            
+
+            DataTable dt = new DataTable();
             this.Fill(dt, command);
 
             var list = new List<GetReservationBatchDTO>();
