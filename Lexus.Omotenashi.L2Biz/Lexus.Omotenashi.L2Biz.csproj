@@ -53,6 +53,7 @@
     <Compile Include="Models\IC9L20134ResponseXmlData.cs" />
     <Compile Include="Models\IC9L20136RequestXmlData.cs" />
     <Compile Include="Models\IC9L20136ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L20136ResultLinkingInfomation.cs" />
     <Compile Include="Models\NonNotifyTypeData.cs" />
     <Compile Include="Models\SC9L20115Model.cs" />
     <Compile Include="Models\SC9L20121Model.cs" />
@@ -64,9 +65,11 @@
     <Compile Include="Service\IC9L20101Service.cs" />
     <Compile Include="Service\IC9L20132Service.cs" />
     <Compile Include="Service\IC9L20134Service.cs" />
+    <Compile Include="Service\IC9L20136Service.cs" />
     <Compile Include="Service\Interface\IIC9L20101Service.cs" />
     <Compile Include="Service\Interface\IIC9L20132Service.cs" />
     <Compile Include="Service\Interface\IIC9L20134Service.cs" />
+    <Compile Include="Service\Interface\IIC9L20136Service.cs" />
     <Compile Include="Service\Interface\INotifyVisitService.cs" />
     <Compile Include="Service\Interface\ISC9L20115Service.cs" />
     <Compile Include="Service\Interface\ISC9L20124Service.cs" />

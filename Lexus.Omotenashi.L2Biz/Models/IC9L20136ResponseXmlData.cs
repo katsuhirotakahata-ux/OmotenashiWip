@@ -9,7 +9,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
     /// <summary>
     /// IC9L20136_顔認証紐付結果取得IFの応答用XMLのIFクラス
     /// </summary>
-    /// /// <remarks>応答用のXML情報を格納するクラス</remarks>
+    /// <remarks>応答用のXML情報を格納するクラス</remarks>
     [System.Xml.Serialization.XmlRoot("Response", Namespace = "http://tempuri.org/IC9L20136Response.xsd")]
     public class IC9L20136ResponseXmlData
     {
@@ -223,7 +223,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// IdCustomerタグ用のプロパティ
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "IdCustomer", IsNullable = false)]
-            public string IdKaoTouroku
+            public string IdCustomer
             {
                 get { return outIdCustomer; }
                 set { outIdCustomer = value; }
@@ -233,7 +233,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// MjKaoImageSPathタグ用のプロパティ
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageSPath", IsNullable = false)]
-            public string IdKaoTouroku
+            public string MjKaoImageSPath
             {
                 get { return outMjKaoImageSPath; }
                 set { outMjKaoImageSPath = value; }
