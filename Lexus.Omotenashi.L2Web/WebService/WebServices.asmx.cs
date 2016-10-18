@@ -33,18 +33,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
     {
         #region 定数
         /// <summary>
-        /// 終了コード(正常終了)
-        /// </summary>
-        private const string NO_ERROR_CODE = "0";
-        /// <summary>
-        /// 終了コード(XML タグ不正)
-        /// </summary>
-        private const string RESULT_CODE_XML_ERROR = "-1";
-        /// <summary>
-        /// 終了コード(モジュール固有エラー)
-        /// </summary>
-        private const string MODULE_ERROR = "5";
-        /// <summary>
         /// 終了コード(データ存在エラー)
         /// </summary>
         private const string DATA_PRESENCE_ERROR = "1001";
@@ -52,18 +40,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// 終了コード(データ更新エラー)
         /// </summary>
         private const string DATA_UPDATE_ERROR = "90";
-        /// <summary>
-        /// 終了コード(データ重複エラー)
-        /// </summary>
-        private const string DATA_OVERLAP_ERROR = "91";
-        /// <summary>
-        /// 終了コード(シーケンスチェックエラー)
-        /// </summary>
-        private const string SEQUENCE_ERROR = "93";
-        /// <summary>
-        /// 終了コード(想定外エラー発生)
-        /// </summary>
-        private const string EXCEPTION_ERROR = "9999";
         /// <summary>
         /// 終了コード(来店通知登録)
         /// </summary>
@@ -84,68 +60,24 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// 終了コード(来店通知_eケア登録)
         /// </summary>
         private const string NOTIFICATON_ECARE_INSERT = "05";
+
+        #region 機能ID
         /// <summary>
-        /// 機能ID
+        /// 機能ID：IC9L20101 ナンバー受信IF
         /// </summary>
-        private const string FUNCTION_ID = "IC9L20101";
+        private const string FUNC_ID_RECV_NUMBER = "IC9L20101";
+
         /// <summary>
-        /// 項目
+        /// 機能ID：IC9L20132 カメラ設置場所一覧取得
         /// </summary>
-        private enum Item
-        {
-            /// <summary>
-            /// 送信日時
-            /// </summary>
-            TransmissionDate,
-            /// <summary>
-            /// 検知日時
-            /// </summary>
-            DdKenchi,
-            /// <summary>
-            /// 会社コード
-            /// </summary>
-            CdKaisya,
-            /// <summary>
-            /// 店舗コード
-            /// </summary>
-            CdTenpo,
-            /// <summary>
-            /// 販売店コード
-            /// </summary>
-            CdHanbaitn,
-            /// <summary>
-            /// カメラコード
-            /// </summary>
-            CdKamera,
-            /// <summary>
-            /// 車番エンジン認識陸支名称
-            /// </summary>
-            NoRikush,
-            /// <summary>
-            /// 車番エンジン認識車種区分
-            /// </summary>
-            NoSyasyu,
-            /// <summary>
-            /// 車番エンジン認識業態コード
-            /// </summary>
-            NoGyotai,
-            /// <summary>
-            /// 車番エンジン認識整理番号
-            /// </summary>
-            NoSeiri,
-            /// <summary>
-            /// 車種区分
-            /// </summary>
-            KbSyasyu,
-            /// <summary>
-            /// 入出区分
-            /// </summary>
-            KbInOut,
-            /// <summary>
-            /// 車両画像ファイル名
-            /// </summary>
-            VclPicNm
-        }
+        private const string FUNC_ID_GET_CAMERA_LIST = "IC9L20132";
+
+        /// <summary>
+        /// 機能ID：IC9L20134 お出迎え回答受信
+        /// </summary>
+        private const string FUNC_ID_RCV_WELCOME_ANSWER = "IC9L20134";
+        #endregion
+        
         #endregion
 
         #region プロパティ
@@ -216,11 +148,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
             try
             {
                 // 受信データをエビデンスフォルダに出力
-                WebServiceUtil.OutputEvidencdLog("IC9L20101", startDt, true, paraXml);
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID_RECV_NUMBER, startDt, true, paraXml);
 
                 // サービスコンテキスト
-                l0ServiceContext = new L0ServiceContext("IC9L20101");
-                l2ServiceContext = new L2ServiceContext("IC9L20101");
+                l0ServiceContext = new L0ServiceContext(FUNC_ID_RECV_NUMBER);
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
 
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
@@ -275,23 +207,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         "1",
                         "9",
                         string.Empty,
-                        FUNCTION_ID,
-                        FUNCTION_ID,
-                        FUNCTION_ID,
-                        FUNCTION_ID);
-
-                    // 登録に失敗
-                    if (insert < 1)
-                    {
-                        resultCode = DATA_UPDATE_ERROR + NOTIFICATON_INSERT;
-                        message = "来店通知_登録エラー";
-                        Log.Info("非通知設定チェック 失敗");
-                    }
-                    else
-                    {
-                        // 処理を終了
-                        message = "正常終了";
-                    }
+                        FUNC_ID_RECV_NUMBER,
+                        FUNC_ID_RECV_NUMBER,
+                        FUNC_ID_RECV_NUMBER,
+                        FUNC_ID_RECV_NUMBER);
                 }
                 else
                 {
@@ -323,23 +242,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             "2",
                             "9",
                             string.Empty,
-                            FUNCTION_ID,
-                            FUNCTION_ID,
-                            FUNCTION_ID,
-                            FUNCTION_ID);
-
-                        // 登録に失敗
-                        if (insert < 1)
-                        {
-                            resultCode = DATA_UPDATE_ERROR + NOTIFICATON_INSERT;
-                            message = "来店通知_登録エラー";
-                            Log.Info("来店中の車両のチェック 失敗");
-                        }
-                        else
-                        {
-                            // 処理を終了
-                            message = "正常終了";
-                        }
+                            FUNC_ID_RECV_NUMBER,
+                            FUNC_ID_RECV_NUMBER,
+                            FUNC_ID_RECV_NUMBER,
+                            FUNC_ID_RECV_NUMBER);
                     }
                     else
                     {
@@ -364,10 +270,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             CdUkesya = string.Empty,
                             DtSakusei = DateTime.Now,
                             DtKosin = DateTime.Now,
-                            CdSksisya = FUNCTION_ID,
-                            CdKsnsya = FUNCTION_ID,
-                            CdSksikino = FUNCTION_ID,
-                            CdKsnkino = FUNCTION_ID
+                            CdSksisya = FUNC_ID_RECV_NUMBER,
+                            CdKsnsya = FUNC_ID_RECV_NUMBER,
+                            CdSksikino = FUNC_ID_RECV_NUMBER,
+                            CdKsnkino = FUNC_ID_RECV_NUMBER
                         };
 
                         // 来店予定情報を取得
@@ -401,10 +307,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 MjShasin = "",//TODO取得できない
                                 DtSakusei = DateTime.Now,
                                 DtKosin = DateTime.Now,
-                                CdSksisya = FUNCTION_ID,
-                                CdKsnsya = FUNCTION_ID,
-                                CdSksikino = FUNCTION_ID,
-                                CdKsnkino = FUNCTION_ID
+                                CdSksisya = FUNC_ID_RECV_NUMBER,
+                                CdKsnsya = FUNC_ID_RECV_NUMBER,
+                                CdSksikino = FUNC_ID_RECV_NUMBER,
+                                CdKsnkino = FUNC_ID_RECV_NUMBER
                             };
 
                             // 来店通知_車両を作成
@@ -418,10 +324,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 MjColor = resInfo.KjColor,
                                 DtSakusei = DateTime.Now,
                                 DtKosin = DateTime.Now,
-                                CdSksisya = FUNCTION_ID,
-                                CdKsnsya = FUNCTION_ID,
-                                CdSksikino = FUNCTION_ID,
-                                CdKsnkino = FUNCTION_ID
+                                CdSksisya = FUNC_ID_RECV_NUMBER,
+                                CdKsnsya = FUNC_ID_RECV_NUMBER,
+                                CdSksikino = FUNC_ID_RECV_NUMBER,
+                                CdKsnkino = FUNC_ID_RECV_NUMBER
                             };
 
                             // 来店通知_予定を作成
@@ -446,10 +352,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 KbMatiazukari = "",      //TODO取得できない
                                 DtSakusei = DateTime.Now,
                                 DtKosin = DateTime.Now,
-                                CdSksisya = FUNCTION_ID,
-                                CdKsnsya = FUNCTION_ID,
-                                CdSksikino = FUNCTION_ID,
-                                CdKsnkino = FUNCTION_ID
+                                CdSksisya = FUNC_ID_RECV_NUMBER,
+                                CdKsnsya = FUNC_ID_RECV_NUMBER,
+                                CdSksikino = FUNC_ID_RECV_NUMBER,
+                                CdKsnkino = FUNC_ID_RECV_NUMBER
                             };
 
                             // eケアウォーニング情報を取得
@@ -481,10 +387,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 //車両情報を保持
                                 carEntity.DtSakusei = DateTime.Now;
                                 carEntity.DtKosin = DateTime.Now;
-                                carEntity.CdSksisya = FUNCTION_ID;
-                                carEntity.CdKsnsya = FUNCTION_ID;
-                                carEntity.CdSksikino = FUNCTION_ID;
-                                carEntity.CdKsnkino = FUNCTION_ID;
+                                carEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
+                                carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                carEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
+                                carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
                                 // 顧客情報を取得
                                 customerEntity = new TVWL203TDTO();
                                 CommonUtil.SetDTOValueFromDataTable(customerEntity, dt);
@@ -499,10 +405,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     customerEntity.CdKaisya = CdKaisya;
                                     customerEntity.DtSakusei = DateTime.Now;
                                     customerEntity.DtKosin = DateTime.Now;
-                                    customerEntity.CdSksisya = FUNCTION_ID;
-                                    customerEntity.CdKsnsya = FUNCTION_ID;
-                                    customerEntity.CdSksikino = FUNCTION_ID;
-                                    customerEntity.CdKsnkino = FUNCTION_ID;
+                                    customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
+                                    customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                    customerEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
+                                    customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
                                 }
                                 // 該当無
                                 else
@@ -516,10 +422,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         // 顧客情報を保持
                                         customerEntity.DtSakusei = DateTime.Now;
                                         customerEntity.DtKosin = DateTime.Now;
-                                        customerEntity.CdSksisya = FUNCTION_ID;
-                                        customerEntity.CdKsnsya = FUNCTION_ID;
-                                        customerEntity.CdSksikino = FUNCTION_ID;
-                                        customerEntity.CdKsnkino = FUNCTION_ID;
+                                        customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
+                                        customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                        customerEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
+                                        customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
                                     }
                                 }
                             }
@@ -531,13 +437,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         if (carEntity != null)
                         {
                             // 色コード変換
-                            carEntity.MjColor = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangeColorName(carEntity.CdColor);
+                            carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.CdColor);
                         }
                         // 顧客情報が存在する場合
                         if (customerEntity != null)
                         {
                             // 会社名を略称変換
-                            customerEntity.KjMeigime = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KjMeigime);
+                            customerEntity.KjMeigime = ChangeUtility.ChangecompanyName(customerEntity.KjMeigime);
                         }
 
                         // 「来店通知」APIを用いて情報登録と各種通知
@@ -551,7 +457,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             EcareInfos = ecareEntity
                         });
 
-                        if (resultCode != NO_ERROR_CODE)
+                        if (resultCode != WebServiceUtil.Succeed)
                         {
                             switch (resultCode)
                             {
@@ -609,7 +515,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     outXml.Serialize(writer, resXml);
 
                     // 結果XMLをエビデンスフォルダに出力
-                    WebServiceUtil.OutputEvidencdLog("IC9L20101", startDt, false, writer.ToString());
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_RECV_NUMBER, startDt, false, writer.ToString());
                 }
             }
             Log.Info("ナンバー通知処理 終了");
@@ -648,10 +554,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
             try
             {
                 // エビデンス出力
-                WebServiceUtil.OutputEvidencdLog("IC9L20132", rcvTime, true, paraXml);
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID_GET_CAMERA_LIST, rcvTime, true, paraXml);
 
                 // サービスコンテキスト
-                l2ServiceContext = new L2ServiceContext("IC9L20132");
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_GET_CAMERA_LIST);
 
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
@@ -689,7 +595,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     outXml.Serialize(writer, resData);
 
                     // エビデンス出力
-                    WebServiceUtil.OutputEvidencdLog("IC9L20132", rcvTime, false, writer.ToString());
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_GET_CAMERA_LIST, rcvTime, false, writer.ToString());
 
                     Log.Info(writer.ToString());
                     Log.Info("カメラ設置場所一覧取得IF 終了");
@@ -727,10 +633,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
             try
             {
                 // エビデンス出力
-                WebServiceUtil.OutputEvidencdLog("IC9L20134", rcvTime, true, paraXml);
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_WELCOME_ANSWER, rcvTime, true, paraXml);
 
                 // サービスコンテキスト
-                l2ServiceContext = new L2ServiceContext("IC9L20134");
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER);
 
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
@@ -768,7 +674,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     outXml.Serialize(writer, resData);
 
                     // エビデンス出力
-                    WebServiceUtil.OutputEvidencdLog("IC9L20134", rcvTime, false, writer.ToString());
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_WELCOME_ANSWER, rcvTime, false, writer.ToString());
 
                     Log.Info(writer.ToString());
                     Log.Info("お出迎え回答受信IF 終了");

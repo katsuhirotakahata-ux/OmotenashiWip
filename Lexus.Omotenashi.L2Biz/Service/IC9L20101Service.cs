@@ -1,7 +1,9 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
+using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
@@ -388,7 +390,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             // 非通知車両情報の登録
             int result = this.DbContext.IC9L20101Repository.SetNonNotificationVehicle(dto);
-            
+
+            if (result < 1)
+            {
+                throw new L2WebServiceException(WebServiceUtil.ErrorType.Update + "01", WebServiceUtil.ErrorTypeMessage.Update);
+            }
+
             return result;
         }
    
