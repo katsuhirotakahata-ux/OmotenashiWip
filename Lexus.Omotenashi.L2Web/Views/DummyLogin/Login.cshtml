@@ -2,14 +2,106 @@
 @{
     Layout = null;
 }
+
 <!DOCTYPE html>
-<html>
+<html lang="">
 <head>
+    <meta charset="UTF-8">
+    <title>おもてなし管理システムログイン画面</title>
+
+    <meta name="Author" content="" />
     <!-- CSS -->
     <link rel="stylesheet" type="text/css" href="~/Content/Common.css">
-
-    <title>おもてなし管理システムログイン画面</title>
     <style type="text/css">
+        html, body, div, span, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+        abbr, address, cite, code, del, dfn, em, img, ins, kbd, q, samp,
+        small, strong, sub, sup, var, b, i,
+        dl, dt, dd, ol, ul, li, fieldset, form, label, legend,
+        table, caption, tbody, tfoot, thead, tr, th, td,
+        article, aside, canvas, details, figcaption, figure, 
+        footer, header, hgroup, menu, nav, section, summary,
+        time, mark, audio, video {
+            margin:0;
+            padding:0;
+            border:0;
+            outline:0;
+            font-size:100%;
+            vertical-align:baseline;
+            background:transparent;
+        }
+
+        html {
+            overflow:hidden;
+            -ms-touch-action: manipulation; 
+            -moz-user-select: none; /* Firefox */
+            -ms-user-select: none; /* Internet Explorer */
+            -khtml-user-select: none; /* KHTML browsers (e.g. Konqueror) */
+            -webkit-user-select: none; /* Chrome, Safari, and Opera */
+            -webkit-touch-callout: none; /* Disable Android and iOS callouts*/
+        }
+
+        html,body {
+	        scrollbar-base-color:#000;
+	        scrollbar-face-color:#4a4a4a;
+	        scrollbar-track-color:#303030;
+	        scrollbar-arrow-color:#c2c2c2;
+	        scrollbar-highlight-color:#767676;
+	        scrollbar-shadow-color:#767676;
+	        scrollbar-3dlight-color:#767676;
+	        scrollbar-darkshadow-color:#1c1c1c;
+        }
+
+        article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section { 
+            display:block;
+        }
+
+        ul {
+            list-style:none;
+        }
+
+        *, *::after, *::before {
+            -webkit-box-sizing: border-box;
+               -moz-box-sizing: border-box;
+                 -o-box-sizing: border-box;
+                -ms-box-sizing: border-box;
+                    box-sizing: border-box;
+        }
+
+        body {
+	        background: #595959;
+	        font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	        font-size:25px;
+	        color: #dee1e3;
+        }
+
+        .header{
+	        height: 60px;
+            background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
+            background: -webkit-linear-gradient(#000, #303030);
+            background: -ms-linear-gradient(#000, #303030);
+            background: linear-gradient(#000, #303030);
+	        position:relative;
+        }
+        .log{
+            position: absolute;
+            top: 0px;
+            left: 10px;
+	        text-align:center;
+	        padding-top:12px;
+	        font-weight:bold;
+	        margin:0;
+        }
+        .title{
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+	        text-align:center;
+	        font-weight:bold;
+	        font-size:40px;
+	        margin:0;
+            text-shadow: 2px 2px 0px #696969;
+        }
         #loginArea
         {
             width:1920px; 
@@ -53,15 +145,13 @@
             font-size:28px;
         }
     </style>
-
-    <!-- script -->
-    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+    
 </head>
 <body>
     <!-- Header -->
     <div id="headerArea" class="header">
         <div class="log">
-            <img id="Logo" src="../Image/log.png" alt="">
+            <img id="Logo" src="@Url.Content("~/Image/log.png")" alt="">
         </div>
         <div class="title">Login</div>
     </div>

@@ -43,5 +43,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>来店目的情報</returns>
         DataTable GetRaitenmokutekiList(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 未紐づけ顔情報リストを取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>未紐づけ顔情報リスト</returns>
+        DataTable GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd);
     }
 }

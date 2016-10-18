@@ -1,0 +1,202 @@
+﻿@charset "utf-8";
+/*=======================================================
+reset */
+
+html, body, div, span, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+abbr, address, cite, code, del, dfn, em, img, ins, kbd, q, samp,
+small, strong, sub, sup, var, b, i,
+dl, dt, dd, ol, ul, li, fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section, summary,
+time, mark, audio, video {
+    margin:0;
+    padding:0;
+    border:0;
+    outline:0;
+    font-size:100%;
+    vertical-align:baseline;
+    background:transparent;
+}
+
+html {
+    overflow:hidden;
+    -ms-touch-action: manipulation; 
+    -moz-user-select: none; /* Firefox */
+    -ms-user-select: none; /* Internet Explorer */
+    -khtml-user-select: none; /* KHTML browsers (e.g. Konqueror) */
+    -webkit-user-select: none; /* Chrome, Safari, and Opera */
+    -webkit-touch-callout: none; /* Disable Android and iOS callouts*/
+}
+
+html, body {
+	scrollbar-base-color:#000;
+	scrollbar-face-color:#4a4a4a;
+	scrollbar-track-color:#303030;
+	scrollbar-arrow-color:#c2c2c2;
+	scrollbar-highlight-color:#767676;
+	scrollbar-shadow-color:#767676;
+	scrollbar-3dlight-color:#767676;
+	scrollbar-darkshadow-color:#1c1c1c;
+}
+
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section { 
+    display:block;
+}
+
+ul {
+    list-style:none;
+}
+
+*, *::after, *::before {
+    -webkit-box-sizing: border-box;
+       -moz-box-sizing: border-box;
+         -o-box-sizing: border-box;
+        -ms-box-sizing: border-box;
+            box-sizing: border-box;
+}
+
+body {
+	font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	font-size:25px;
+	color: #ffffff;
+}
+
+/*=======================================================
+LoadingIcon */
+#divLoadingIcon{
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 5000;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+}
+#imgLoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
+}
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
+}
+
+/*=======================================================
+overlay */
+#overlay{
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: none;
+    position: absolute;
+    z-index: 500;
+    -webkit-tap-highlight-color: #000000;
+    background-color: rgba(0, 0, 0, 0.5);;
+}
+
+/*=======================================================
+common */
+.section{
+    position: absolute;
+    /*box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #838383), color-stop(0.00, #dedede));
+    background: -webkit-linear-gradient(#dedede, #838383);
+    background: -ms-linear-gradient(#dedede, #838383);
+    background: linear-gradient(#dedede, #838383);
+    border-radius:10px;*/
+    margin: 10px;
+}
+
+.sectionHeader {
+    height: 50px;
+    line-height: 50px;
+    width: 22%;
+    float: left;
+    text-align: center;
+    color: #ffffff;
+    overflow: hidden;
+    font-size: 25px;
+    margin-bottom: 0px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    text-shadow: 2px 2px 0px #696969;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
+    background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+    background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+    background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);
+    opacity: 0.7;
+    cursor:pointer;
+}
+
+    .sectionHeader.seach {
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #00b377), color-stop(0.52, #006644), color-stop(0.00, #003322));
+        background: -webkit-linear-gradient(top, #00b377 0%, #006644 52%, #003322 100%);
+        background: -ms-linear-gradient(top, #00b377 0%, #006644 52%, #003322 100%);
+        background: linear-gradient(to bottom, #00b377 0%, #006644 52%, #003322 100%);
+        -webkit-animation: hightlightAnimete 0.5s ease-in-out 5; /* Chrome, Safari, Opera */
+        animation: hightlightAnimete 0.5s ease-in-out 5;
+        opacity: 0.7;
+    }
+
+/* Chrome, Safari, Opera */
+@-webkit-keyframes hightlightAnimete {
+    from {
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #00b377), color-stop(0.52, #006644), color-stop(0.00, #003322));
+        background: -webkit-linear-gradient(top, #00b377 0%, #006644 52%, #003322 100%);
+    }
+
+    to {
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
+        background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+    }
+}
+
+/* Standard syntax */
+@keyframes hightlightAnimete {
+    from {
+        background: -ms-linear-gradient(top, #00b377 0%, #006644 52%, #003322 100%);
+        background: linear-gradient(to bottom, #00b377 0%, #006644 52%, #003322 100%);
+    }
+
+    to {
+        background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+        background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);
+    }
+}
+    
+    .sectionHeader.active {
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #1f1f1f), color-stop(0.52, #454545), color-stop(0.00, #1f1f1f));
+        background: -webkit-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+        background: -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+        background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+        opacity: 1;
+        width: 26%;
+        -webkit-animation: activeAnimete 0.5s ease-in-out forwards; /* Chrome, Safari, Opera */
+        animation: activeAnimete 0.5s ease-in-out forwards;
+    }
+
+    /* Chrome, Safari, Opera */
+/*@-webkit-keyframes activeAnimete {
+    from {
+        width: 22%;
+    }
+
+    to {
+        width: 26%;
+    }
+}*/
+
+/* Standard syntax */
+/*@keyframes activeAnimete {
+    from {
+        width: 22%;
+    }
+
+    to {
+        width: 26%;
+    }
+}*/

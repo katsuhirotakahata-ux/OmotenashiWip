@@ -219,6 +219,47 @@ namespace Lexus.Omotenashi.L2DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 未紐づけ顔情報リストを取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>未紐づけ顔情報リスト</returns>
+        public DataTable GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                // TODO:SQLまだ
+                sql.AppendLine("SELECT CD_KAISYA");
+                sql.AppendLine("     , CD_TENPO");
+                sql.AppendLine("     , CD_HTSYUBETU");
+                sql.AppendLine("     , MJ_HTNM");
+                sql.AppendLine("     , DT_SAKUSEI");
+                sql.AppendLine("     , DT_KOSIN");
+                sql.AppendLine("     , CD_SKSISYA");
+                sql.AppendLine("     , CD_KSNSYA");
+                sql.AppendLine("     , CD_SKSIKINO");
+                sql.AppendLine("     , CD_KSNKINO");
+                sql.AppendLine("  FROM TVWL202M");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
         #endregion
     }
 }
