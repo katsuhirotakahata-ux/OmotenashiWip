@@ -179,15 +179,13 @@
             monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
                 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
             // For formatting
-            dayNames:[
-                    'Sunday',
+            dayNames: ['Sunday',
                     'Monday',
                     'Tuesday',
                     'Wednesday',
                     'Thursday',
                     'Friday',
-                    'Saturday'
-            ],
+                    'Saturday'],
             // For formatting
             dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
             // Column headings for days starting at Sunday
@@ -352,7 +350,7 @@
         },
 
         /* Create a new instance object. */
-        _newInst: function (target, inline) {
+        _newInst: function(target, inline) {
             // escape jQuery meta chars
             var id = target[0].id.replace(/([^A-Za-z0-9_\-])/g, '\\\\$1');
             return {
@@ -1138,9 +1136,11 @@
                     inst.dpDiv.hide(showAnim,
                         $.datepicker._get(inst, 'showOptions'), duration, postProcess);
                 } else {
-                    inst.dpDiv[(showAnim === 'slideDown' ? 'slideUp' :
-                        (showAnim === 'fadeIn' ? 'fadeOut' : 'hide'))]
-                        ((showAnim ? duration : null), postProcess);
+                    inst.dpDiv[(showAnim === 'slideDown' ?
+                        'slideUp' : (showAnim === 'fadeIn' ?
+                        'fadeOut' : 'hide'))]((showAnim ?
+                        duration : null),
+                        postProcess);
                 }
 
                 if (!showAnim) {
@@ -1395,54 +1395,54 @@
                         iFormat++;
                     }
                     return matches;
+                };
+
+            // Extract a number from the string value
+            getNumber = function(match) {
+                var isDoubled = lookAhead(match),
+                    size = (match === '@' ? 14 : (match === '!' ? 20 :
+                    (match === 'y' && isDoubled ? 4 : (match === 'o' ? 3 : 2)))),
+                    minSize = (match === 'y' ? size : 1),
+                    digits = new RegExp('^\\d{' + minSize + ',' + size + '}'),
+                    num = value.substring(iValue).match(digits);
+                if (!num) {
+                    throw 'Missing number at position ' + iValue;
                 }
+                iValue += num[0].length;
+                return parseInt(num[0], 10);
+            };
 
-                // Extract a number from the string value
-                getNumber = function(match) {
-                    var isDoubled = lookAhead(match),
-                        size = (match === '@' ? 14 : (match === '!' ? 20 :
-                        (match === 'y' && isDoubled ? 4 : (match === 'o' ? 3 : 2)))),
-                        minSize = (match === 'y' ? size : 1),
-                        digits = new RegExp('^\\d{' + minSize + ',' + size + '}'),
-                        num = value.substring(iValue).match(digits);
-                    if (!num) {
-                        throw 'Missing number at position ' + iValue;
-                    }
-                    iValue += num[0].length;
-                    return parseInt(num[0], 10);
-                }
-
-                // Extract a name from the string value and convert to an index
-                getName = function(match, shortNames, longNames) {
-                    var index = -1,
-                        names = $.map(lookAhead(match) ? longNames : shortNames, function(v, k) {
-                            return [[k, v]];
-                        }).sort(function(a, b) {
-                            return -(a[1].length - b[1].length);
-                        });
-
-                    $.each(names, function(i, pair) {
-                        var name = pair[1];
-                        if (value.substr(iValue, name.length).toLowerCase() === name.toLowerCase()) {
-                            index = pair[0];
-                            iValue += name.length;
-                            return false;
-                        }
+            // Extract a name from the string value and convert to an index
+            getName = function(match, shortNames, longNames) {
+                var index = -1,
+                    names = $.map(lookAhead(match) ? longNames : shortNames, function(v, k) {
+                        return [[k, v]];
+                    }).sort(function(a, b) {
+                        return -(a[1].length - b[1].length);
                     });
-                    if (index !== -1) {
-                        return index + 1;
-                    } else {
-                        throw 'Unknown name at position ' + iValue;
-                    }
-                }
 
-                // Confirm that a literal character matches the string value
-                checkLiteral = function() {
-                    if (value.charAt(iValue) !== format.charAt(iFormat)) {
-                        throw 'Unexpected literal at position ' + iValue;
+                $.each(names, function(i, pair) {
+                    var name = pair[1];
+                    if (value.substr(iValue, name.length).toLowerCase() === name.toLowerCase()) {
+                        index = pair[0];
+                        iValue += name.length;
+                        return false;
                     }
-                    iValue++;
+                });
+                if (index !== -1) {
+                    return index + 1;
+                } else {
+                    throw 'Unknown name at position ' + iValue;
                 }
+            };
+
+            // Confirm that a literal character matches the string value
+            checkLiteral = function() {
+                if (value.charAt(iValue) !== format.charAt(iFormat)) {
+                    throw 'Unexpected literal at position ' + iValue;
+                }
+                iValue++;
+            };
 
             for (iFormat = 0; iFormat < format.length; iFormat++) {
                 if (literal) {
@@ -1604,25 +1604,25 @@
                         iFormat++;
                     }
                     return matches;
-                }
+                };
 
-                // Format a number, with leading zero if necessary
-                formatNumber = function(match, value, len) {
-                    var num = '' + value;
-                    if (lookAhead(match)) {
-                        while (num.length < len) {
-                            num = '0' + num;
-                        }
+            // Format a number, with leading zero if necessary
+            formatNumber = function(match, value, len) {
+                var num = '' + value;
+                if (lookAhead(match)) {
+                    while (num.length < len) {
+                        num = '0' + num;
                     }
-                    return num;
                 }
+                return num;
+            };
 
-                // Format a name, short or long as requested
-                formatName = function(match, value, shortNames, longNames) {
-                    return (lookAhead(match) ? longNames[value] : shortNames[value]);
-                }
-                output = '',
-                literal = false;
+            // Format a name, short or long as requested
+            formatName = function(match, value, shortNames, longNames) {
+                return (lookAhead(match) ? longNames[value] : shortNames[value]);
+            };
+            output = '',
+            literal = false;
 
             if (date) {
                 for (iFormat = 0; iFormat < format.length; iFormat++) {
@@ -1769,51 +1769,51 @@
                 var date = new Date();
                 date.setDate(date.getDate() + offset);
                 return date;
-            }
-                offsetString = function(offset) {
-                    try {
-                        return $.datepicker.parseDate($.datepicker._get(inst, 'dateFormat'),
-                            offset, $.datepicker._getFormatConfig(inst));
-                    }
-                    catch (e) {
-
-                        // Ignore
-                    }
-
-                    var date = (offset.toLowerCase().match(/^c/) ?
-                        $.datepicker._getDate(inst) : null) || new Date(),
-                        year = date.getFullYear(),
-                        month = date.getMonth(),
-                        day = date.getDate(),
-                        pattern = /([+\-]?[0-9]+)\s*(d|D|w|W|m|M|y|Y)?/g,
-                        matches = pattern.exec(offset);
-
-                    while (matches) {
-                        switch (matches[2] || 'd') {
-                            case 'd': case 'D':
-                                day += parseInt(matches[1], 10); break;
-                            case 'w': case 'W':
-                                day += parseInt(matches[1], 10) * 7; break;
-                            case 'm': case 'M':
-                                month += parseInt(matches[1], 10);
-                                day = Math.min(day, $.datepicker._getDaysInMonth(year, month));
-                                break;
-                            case 'y': case 'Y':
-                                year += parseInt(matches[1], 10);
-                                day = Math.min(day, $.datepicker._getDaysInMonth(year, month));
-                                break;
-                        }
-                        matches = pattern.exec(offset);
-                    }
-                    return new Date(year, month, day);
+            };
+            offsetString = function(offset) {
+                try {
+                    return $.datepicker.parseDate($.datepicker._get(inst, 'dateFormat'),
+                        offset, $.datepicker._getFormatConfig(inst));
                 }
-                newDate = (date == null || date === '' ? defaultDate :
-                    (typeof date === 'string' ? offsetString(date) :
-                    (typeof date === 'number' ? (isNaN(date) ? defaultDate : offsetNumeric(date)) :
-                    new Date(date.getTime()))));
+                catch (e) {
 
-                newDate =
-                    (newDate && newDate.toString() === 'Invalid Date' ? defaultDate : newDate);
+                    // Ignore
+                }
+
+                var date = (offset.toLowerCase().match(/^c/) ?
+                    $.datepicker._getDate(inst) : null) || new Date(),
+                    year = date.getFullYear(),
+                    month = date.getMonth(),
+                    day = date.getDate(),
+                    pattern = /([+\-]?[0-9]+)\s*(d|D|w|W|m|M|y|Y)?/g,
+                    matches = pattern.exec(offset);
+
+                while (matches) {
+                    switch (matches[2] || 'd') {
+                        case 'd': case 'D':
+                            day += parseInt(matches[1], 10); break;
+                        case 'w': case 'W':
+                            day += parseInt(matches[1], 10) * 7; break;
+                        case 'm': case 'M':
+                            month += parseInt(matches[1], 10);
+                            day = Math.min(day, $.datepicker._getDaysInMonth(year, month));
+                            break;
+                        case 'y': case 'Y':
+                            year += parseInt(matches[1], 10);
+                            day = Math.min(day, $.datepicker._getDaysInMonth(year, month));
+                            break;
+                    }
+                    matches = pattern.exec(offset);
+                }
+                return new Date(year, month, day);
+            };
+            newDate = (date == null || date === '' ? defaultDate :
+                (typeof date === 'string' ? offsetString(date) :
+                (typeof date === 'number' ? (isNaN(date) ? defaultDate : offsetNumeric(date)) :
+                new Date(date.getTime()))));
+
+            newDate =
+                (newDate && newDate.toString() === 'Invalid Date' ? defaultDate : newDate);
             if (newDate) {
                 newDate.setHours(0);
                 newDate.setMinutes(0);
@@ -2584,7 +2584,7 @@
         // JQuery.Color( )
         color = jQuery.Color = function(color, green, blue, alpha) {
             return new jQuery.Color.fn.parse(color, green, blue, alpha);
-        },
+        };
         spaces = {
             rgba: {
                 props: {
@@ -2639,7 +2639,7 @@
         supportElem = jQuery('<p>')[0],
 
         // Colors = jQuery.Color.names
-        colors,
+        colors = '',
 
         // Local aliases of functions called often
         each = jQuery.each;
@@ -2981,7 +2981,7 @@
             }
 
             // Chroma (diff) == 0 means greyscale which, by definition, saturation = 0%
-            // otherwise, saturation is based on 
+            // otherwise, saturation is based on
             // the ratio of chroma (diff) to lightness (add)
             if (diff === 0) {
                 s = 0;
@@ -3454,23 +3454,23 @@
                         width: element.outerWidth(true),
                         height: element.outerHeight(true),
                         'float': element.css('float')
-                    }
-                        wrapper = $('<div></div>')
-                            .addClass('ui-effects-wrapper')
-                            .css({
-                                fontSize: '100%',
-                                background: 'transparent',
-                                border: 'none',
-                                margin: 0,
-                                padding: 0
-                            }),
+                    };
+                    wrapper = $('<div></div>')
+                        .addClass('ui-effects-wrapper')
+                        .css({
+                            fontSize: '100%',
+                            background: 'transparent',
+                            border: 'none',
+                            margin: 0,
+                            padding: 0
+                        }),
 
-                        // Store the size in case width/height are defined in % - Fixes #5245
-                        size = {
-                            width: element.width(),
-                            height: element.height()
-                        }
-                        active = document.activeElement;
+                    // Store the size in case width/height are defined in % - Fixes #5245
+                    size = {
+                        width: element.width(),
+                        height: element.height()
+                    };
+                    active = document.activeElement;
 
                     // Support: Firefox
                     // Firefox incorrectly exposes anonymous content
@@ -3653,7 +3653,7 @@
                 };
             },
 
-            // Creates a placeholder element so that 
+            // Creates a placeholder element so that
             // the original element can be made absolute
             createPlaceholder: function(element) {
                 var placeholder,
@@ -3995,24 +3995,24 @@
                         left: endPosition.left - fixLeft,
                         height: target.innerHeight(),
                         width: target.innerWidth()
-                    }
-                    startPosition = element.offset(),
-                    transfer = $('<div class="ui-effects-transfer"></div>')
-                        .appendTo('body')
-                        .addClass(options.className)
-                        .css({
-                            top: startPosition.top - fixTop,
-                            left: startPosition.left - fixLeft,
-                            height: element.innerHeight(),
-                            width: element.innerWidth(),
-                            position: targetFixed ? 'fixed' : 'absolute'
-                        })
-                        .animate(animation, options.duration, options.easing, function() {
-                            transfer.remove();
-                            if ($.isFunction(done)) {
-                                done();
-                            }
-                        });
+                    };
+                startPosition = element.offset(),
+                transfer = $('<div class="ui-effects-transfer"></div>')
+                    .appendTo('body')
+                    .addClass(options.className)
+                    .css({
+                        top: startPosition.top - fixTop,
+                        left: startPosition.left - fixLeft,
+                        height: element.innerHeight(),
+                        width: element.innerWidth(),
+                        position: targetFixed ? 'fixed' : 'absolute'
+                    })
+                    .animate(animation, options.duration, options.easing, function() {
+                        transfer.remove();
+                        if ($.isFunction(done)) {
+                            done();
+                        }
+                    });
             }
         });
 
@@ -4079,7 +4079,7 @@
             },
             Elastic: function(p) {
                 return p === 0 || p === 1 ? p :
-                    - Math.pow(2, 8 * (p - 1)) * Math.sin(((p - 1) * 80 - 7.5) * Math.PI / 15);
+                    -Math.pow(2, 8 * (p - 1)) * Math.sin(((p - 1) * 80 - 7.5) * Math.PI / 15);
             },
             Back: function(p) {
                 return p * p * (3 * p - 2);
@@ -4129,46 +4129,46 @@
 
 
     var effectsEffectBlind =
-        $.effects.define('blind', 'hide', function (options, done) {
+        $.effects.define('blind', 'hide', function(options, done) {
 
-        var map = {
-            up: ['bottom', 'top'],
-            vertical: ['bottom', 'top'],
-            down: ['top', 'bottom'],
-            left: ['right', 'left'],
-            horizontal: ['right', 'left'],
-            right: ['left', 'right']
-        },
-            element = $(this),
-            direction = options.direction || 'up',
-            start = element.cssClip(),
-            animate = { clip: $.extend({}, start) },
-            placeholder = $.effects.createPlaceholder(element);
+            var map = {
+                up: ['bottom', 'top'],
+                vertical: ['bottom', 'top'],
+                down: ['top', 'bottom'],
+                left: ['right', 'left'],
+                horizontal: ['right', 'left'],
+                right: ['left', 'right']
+            },
+                element = $(this),
+                direction = options.direction || 'up',
+                start = element.cssClip(),
+                animate = { clip: $.extend({}, start) },
+                placeholder = $.effects.createPlaceholder(element);
 
-        animate.clip[map[direction][0]] = animate.clip[map[direction][1]];
+            animate.clip[map[direction][0]] = animate.clip[map[direction][1]];
 
-        if (options.mode === 'show') {
-            element.cssClip(animate.clip);
-            if (placeholder) {
-                placeholder.css($.effects.clipToBox(animate));
+            if (options.mode === 'show') {
+                element.cssClip(animate.clip);
+                if (placeholder) {
+                    placeholder.css($.effects.clipToBox(animate));
+                }
+
+                animate.clip = start;
             }
 
-            animate.clip = start;
-        }
+            if (placeholder) {
+                placeholder.animate(
+                    $.effects.clipToBox(animate), options.duration, options.easing
+                    );
+            }
 
-        if (placeholder) {
-            placeholder.animate(
-                $.effects.clipToBox(animate), options.duration, options.easing
-                );
-        }
-
-        element.animate(animate, {
-            queue: false,
-            duration: options.duration,
-            easing: options.easing,
-            complete: done
+            element.animate(animate, {
+                queue: false,
+                duration: options.duration,
+                easing: options.easing,
+                complete: done
+            });
         });
-    });
 
 
     /*!
@@ -4285,39 +4285,39 @@
 
 
     var effectsEffectClip =
-        $.effects.define('clip', 'hide', function (options, done) {
+        $.effects.define('clip', 'hide', function(options, done) {
 
-        var start,
-            animate = {},
-            element = $(this),
-            direction = options.direction || 'vertical',
-            both = direction === 'both',
-            horizontal = both || direction === 'horizontal',
-            vertical = both || direction === 'vertical';
+            var start,
+                animate = {},
+                element = $(this),
+                direction = options.direction || 'vertical',
+                both = direction === 'both',
+                horizontal = both || direction === 'horizontal',
+                vertical = both || direction === 'vertical';
 
-        start = element.cssClip();
-        animate.clip = {
-            top: vertical ? (start.bottom - start.top) / 2 : start.top,
-            right: horizontal ? (start.right - start.left) / 2 : start.right,
-            bottom: vertical ? (start.bottom - start.top) / 2 : start.bottom,
-            left: horizontal ? (start.right - start.left) / 2 : start.left
-        };
+            start = element.cssClip();
+            animate.clip = {
+                top: vertical ? (start.bottom - start.top) / 2 : start.top,
+                right: horizontal ? (start.right - start.left) / 2 : start.right,
+                bottom: vertical ? (start.bottom - start.top) / 2 : start.bottom,
+                left: horizontal ? (start.right - start.left) / 2 : start.left
+            };
 
-        $.effects.createPlaceholder(element);
+            $.effects.createPlaceholder(element);
 
-        if (options.mode === 'show') {
-            element.cssClip(animate.clip);
-            animate.clip = start;
-        }
+            if (options.mode === 'show') {
+                element.cssClip(animate.clip);
+                animate.clip = start;
+            }
 
-        element.animate(animate, {
-            queue: false,
-            duration: options.duration,
-            easing: options.easing,
-            complete: done
+            element.animate(animate, {
+                queue: false,
+                duration: options.duration,
+                easing: options.easing,
+                complete: done
+            });
+
         });
-
-    });
 
 
     /*!
@@ -4338,42 +4338,42 @@
 
 
     var effectsEffectDrop =
-        $.effects.define('drop', 'hide', function (options, done) {
+        $.effects.define('drop', 'hide', function(options, done) {
 
-        var distance,
-            element = $(this),
-            mode = options.mode,
-            show = mode === 'show',
-            direction = options.direction || 'left',
-            ref = (direction === 'up' || direction === 'down') ? 'top' : 'left',
-            motion = (direction === 'up' || direction === 'left') ? '-=' : '+=',
-            oppositeMotion = (motion === '+=') ? '-=' : '+=',
-            animation = {
-                opacity: 0
-            };
+            var distance,
+                element = $(this),
+                mode = options.mode,
+                show = mode === 'show',
+                direction = options.direction || 'left',
+                ref = (direction === 'up' || direction === 'down') ? 'top' : 'left',
+                motion = (direction === 'up' || direction === 'left') ? '-=' : '+=',
+                oppositeMotion = (motion === '+=') ? '-=' : '+=',
+                animation = {
+                    opacity: 0
+                };
 
-        $.effects.createPlaceholder(element);
+            $.effects.createPlaceholder(element);
 
-        distance = options.distance ||
-            element[ref === 'top' ? 'outerHeight' : 'outerWidth'](true) / 2;
+            distance = options.distance ||
+                element[ref === 'top' ? 'outerHeight' : 'outerWidth'](true) / 2;
 
-        animation[ref] = motion + distance;
+            animation[ref] = motion + distance;
 
-        if (show) {
-            element.css(animation);
+            if (show) {
+                element.css(animation);
 
-            animation[ref] = oppositeMotion + distance;
-            animation.opacity = 1;
-        }
+                animation[ref] = oppositeMotion + distance;
+                animation.opacity = 1;
+            }
 
-        // Animate
-        element.animate(animation, {
-            queue: false,
-            duration: options.duration,
-            easing: options.easing,
-            complete: done
+            // Animate
+            element.animate(animation, {
+                queue: false,
+                duration: options.duration,
+                easing: options.easing,
+                complete: done
+            });
         });
-    });
 
 
     /*!
@@ -4398,85 +4398,85 @@
 
 
     var effectsEffectExplode =
-        $.effects.define('explode', 'hide', function (options, done) {
+        $.effects.define('explode', 'hide', function(options, done) {
 
-        var i, j, left, top, mx, my,
-            rows = options.pieces ? Math.round(Math.sqrt(options.pieces)) : 3,
-            cells = rows,
-            element = $(this),
-            mode = options.mode,
-            show = mode === 'show',
+            var i, j, left, top, mx, my,
+                rows = options.pieces ? Math.round(Math.sqrt(options.pieces)) : 3,
+                cells = rows,
+                element = $(this),
+                mode = options.mode,
+                show = mode === 'show',
 
-            // Show and then visibility:hidden the element before calculating offset
-            offset = element.show().css('visibility', 'hidden').offset(),
+                // Show and then visibility:hidden the element before calculating offset
+                offset = element.show().css('visibility', 'hidden').offset(),
 
-            // Width and height of a piece
-            width = Math.ceil(element.outerWidth() / cells),
-            height = Math.ceil(element.outerHeight() / rows),
-            pieces = [];
+                // Width and height of a piece
+                width = Math.ceil(element.outerWidth() / cells),
+                height = Math.ceil(element.outerHeight() / rows),
+                pieces = [];
 
-        // Children animate complete:
-        function childComplete() {
-            pieces.push(this);
-            if (pieces.length === rows * cells) {
-                animComplete();
+            // Children animate complete:
+            function childComplete() {
+                pieces.push(this);
+                if (pieces.length === rows * cells) {
+                    animComplete();
+                }
             }
-        }
 
-        // Clone the element for each row and cell.
-        for (i = 0; i < rows; i++) { // ===>
-            top = offset.top + i * height;
-            my = i - (rows - 1) / 2;
+            // Clone the element for each row and cell.
+            for (i = 0; i < rows; i++) { // ===>
+                top = offset.top + i * height;
+                my = i - (rows - 1) / 2;
 
-            for (j = 0; j < cells; j++) { // |||
-                left = offset.left + j * width;
-                mx = j - (cells - 1) / 2;
+                for (j = 0; j < cells; j++) { // |||
+                    left = offset.left + j * width;
+                    mx = j - (cells - 1) / 2;
 
-                // Create a clone of
-                // the now hidden main element that will be absolute positioned
-                // within a wrapper div off the -left and -top equal to size of our pieces
-                element
-                    .clone()
-                    .appendTo('body')
-                    .wrap('<div></div>')
-                    .css({
-                        position: 'absolute',
-                        visibility: 'visible',
-                        left: -j * width,
-                        top: -i * height
-                    })
+                    // Create a clone of
+                    // the now hidden main element that will be absolute positioned
+                    // within a wrapper div off the -left and -top equal to size of our pieces
+                    element
+                        .clone()
+                        .appendTo('body')
+                        .wrap('<div></div>')
+                        .css({
+                            position: 'absolute',
+                            visibility: 'visible',
+                            left: -j * width,
+                            top: -i * height
+                        })
 
-                    // Select the wrapper - make it overflow:
-                    // hidden and absolute positioned based on
-                    // where the original was located +left and +top equal to the size of pieces
-                    .parent()
-                    .addClass('ui-effects-explode')
-                    .css({
-                        position: 'absolute',
-                        overflow: 'hidden',
-                        width: width,
-                        height: height,
-                        left: left + (show ? mx * width : 0),
-                        top: top + (show ? my * height : 0),
-                        opacity: show ? 0 : 1
-                    })
-                    .animate({
-                        left: left + (show ? 0 : mx * width),
-                        top: top + (show ? 0 : my * height),
-                        opacity: show ? 1 : 0
-                    },
-                    options.duration || 500, options.easing, childComplete);
+                        // Select the wrapper - make it overflow:
+                        // hidden and absolute positioned based on
+                        // where the original was located +left and +top equal to the size of pieces
+                        .parent()
+                        .addClass('ui-effects-explode')
+                        .css({
+                            position: 'absolute',
+                            overflow: 'hidden',
+                            width: width,
+                            height: height,
+                            left: left + (show ? mx * width : 0),
+                            top: top + (show ? my * height : 0),
+                            opacity: show ? 0 : 1
+                        })
+                        .animate({
+                            left: left + (show ? 0 : mx * width),
+                            top: top + (show ? 0 : my * height),
+                            opacity: show ? 1 : 0
+                        },
+                        options.duration || 500, options.easing, childComplete);
+                }
             }
-        }
 
-        function animComplete() {
-            element.css({
-                visibility: 'visible'
-            });
-            $(pieces).remove();
-            done();
-        }
-    });
+            function animComplete() {
+                element.css({
+                    visibility: 'visible'
+                });
+                $(pieces).remove();
+                done();
+            }
+        });
 
 
     /*!
@@ -4497,21 +4497,21 @@
 
 
     var effectsEffectFade =
-        $.effects.define('fade', 'toggle', function (options, done) {
+        $.effects.define('fade', 'toggle', function(options, done) {
 
-        var show = options.mode === 'show';
+            var show = options.mode === 'show';
 
-        $(this)
-            .css('opacity', show ? 0 : 1)
-            .animate({
-                opacity: show ? 1 : 0
-            }, {
-                queue: false,
-                duration: options.duration,
-                easing: options.easing,
-                complete: done
-            });
-    });
+            $(this)
+                .css('opacity', show ? 0 : 1)
+                .animate({
+                    opacity: show ? 1 : 0
+                }, {
+                    queue: false,
+                    duration: options.duration,
+                    easing: options.easing,
+                    complete: done
+                });
+        });
 
 
     /*!
@@ -4532,62 +4532,62 @@
 
 
     var effectsEffectFold =
-        $.effects.define('fold', 'hide', function (options, done) {
+        $.effects.define('fold', 'hide', function(options, done) {
 
-        // Create element
-        var element = $(this),
-            mode = options.mode,
-            show = mode === 'show',
-            hide = mode === 'hide',
-            size = options.size || 15,
-            percent = /([0-9]+)%/.exec(size),
-            horizFirst = !!options.horizFirst,
-            ref = horizFirst ? ['right', 'bottom'] : ['bottom', 'right'],
-            duration = options.duration / 2,
+            // Create element
+            var element = $(this),
+                mode = options.mode,
+                show = mode === 'show',
+                hide = mode === 'hide',
+                size = options.size || 15,
+                percent = /([0-9]+)%/.exec(size),
+                horizFirst = !!options.horizFirst,
+                ref = horizFirst ? ['right', 'bottom'] : ['bottom', 'right'],
+                duration = options.duration / 2,
 
-            placeholder = $.effects.createPlaceholder(element),
+                placeholder = $.effects.createPlaceholder(element),
 
-            start = element.cssClip(),
-            animation1 = { clip: $.extend({}, start) },
-            animation2 = { clip: $.extend({}, start) },
+                start = element.cssClip(),
+                animation1 = { clip: $.extend({}, start) },
+                animation2 = { clip: $.extend({}, start) },
 
-            distance = [start[ref[0]], start[ref[1]]],
+                distance = [start[ref[0]], start[ref[1]]],
 
-            queuelen = element.queue().length;
+                queuelen = element.queue().length;
 
-        if (percent) {
-            size = parseInt(percent[1], 10) / 100 * distance[hide ? 0 : 1];
-        }
-        animation1.clip[ref[0]] = size;
-        animation2.clip[ref[0]] = size;
-        animation2.clip[ref[1]] = 0;
-
-        if (show) {
-            element.cssClip(animation2.clip);
-            if (placeholder) {
-                placeholder.css($.effects.clipToBox(animation2));
+            if (percent) {
+                size = parseInt(percent[1], 10) / 100 * distance[hide ? 0 : 1];
             }
+            animation1.clip[ref[0]] = size;
+            animation2.clip[ref[0]] = size;
+            animation2.clip[ref[1]] = 0;
 
-            animation2.clip = start;
-        }
-
-        // Animate
-        element
-            .queue(function(next) {
+            if (show) {
+                element.cssClip(animation2.clip);
                 if (placeholder) {
-                    placeholder
-                        .animate($.effects.clipToBox(animation1), duration, options.easing)
-                        .animate($.effects.clipToBox(animation2), duration, options.easing);
+                    placeholder.css($.effects.clipToBox(animation2));
                 }
 
-                next();
-            })
-            .animate(animation1, duration, options.easing)
-            .animate(animation2, duration, options.easing)
-            .queue(done);
+                animation2.clip = start;
+            }
 
-        $.effects.unshift(element, queuelen, 4);
-    });
+            // Animate
+            element
+                .queue(function(next) {
+                    if (placeholder) {
+                        placeholder
+                            .animate($.effects.clipToBox(animation1), duration, options.easing)
+                            .animate($.effects.clipToBox(animation2), duration, options.easing);
+                    }
+
+                    next();
+                })
+                .animate(animation1, duration, options.easing)
+                .animate(animation2, duration, options.easing)
+                .queue(done);
+
+            $.effects.unshift(element, queuelen, 4);
+        });
 
 
     /*!
@@ -4608,33 +4608,33 @@
     //>>demos: http://jqueryui.com/effect/
 
 
-    
+
     var effectsEffectHighlight =
-        $.effects.define('highlight', 'show', function (options, done) {
+        $.effects.define('highlight', 'show', function(options, done) {
 
-        var element = $(this),
-            animation = {
-                backgroundColor: element.css('backgroundColor')
-            };
+            var element = $(this),
+                animation = {
+                    backgroundColor: element.css('backgroundColor')
+                };
 
-        if (options.mode === 'hide') {
-            animation.opacity = 0;
-        }
+            if (options.mode === 'hide') {
+                animation.opacity = 0;
+            }
 
-        $.effects.saveStyle(element);
+            $.effects.saveStyle(element);
 
-        element
-            .css({
-                backgroundImage: 'none',
-                backgroundColor: options.color || '#ffff99'
-            })
-            .animate(animation, {
-                queue: false,
-                duration: options.duration,
-                easing: options.easing,
-                complete: done
-            });
-    });
+            element
+                .css({
+                    backgroundImage: 'none',
+                    backgroundColor: options.color || '#ffff99'
+                })
+                .animate(animation, {
+                    queue: false,
+                    duration: options.duration,
+                    easing: options.easing,
+                    complete: done
+                });
+        });
 
 
     /*!
@@ -4845,28 +4845,28 @@
     var effectsEffectScale =
         $.effects.define('scale', function(options, done) {
 
-        // Create element
-        var el = $(this),
-            mode = options.mode,
-            percent = parseInt(options.percent, 10) ||
-                (parseInt(options.percent, 10) === 0 ?
-                0 : (mode !== 'effect' ? 0 : 100)),
+            // Create element
+            var el = $(this),
+                mode = options.mode,
+                percent = parseInt(options.percent, 10) ||
+                    (parseInt(options.percent, 10) === 0 ?
+                    0 : (mode !== 'effect' ? 0 : 100)),
 
-            newOptions = $.extend(true, {
-                from: $.effects.scaledDimensions(el),
-                to: $.effects.scaledDimensions(
-                    el, percent, options.direction || 'both'),
-                origin: options.origin || ['middle', 'center']
-            }, options);
+                newOptions = $.extend(true, {
+                    from: $.effects.scaledDimensions(el),
+                    to: $.effects.scaledDimensions(
+                        el, percent, options.direction || 'both'),
+                    origin: options.origin || ['middle', 'center']
+                }, options);
 
-        // Fade option to support puff
-        if (options.fade) {
-            newOptions.from.opacity = 1;
-            newOptions.to.opacity = 0;
-        }
+            // Fade option to support puff
+            if (options.fade) {
+                newOptions.from.opacity = 1;
+                newOptions.to.opacity = 0;
+            }
 
-        $.effects.effect.size.call(this, newOptions, done);
-    });
+            $.effects.effect.size.call(this, newOptions, done);
+        });
 
 
     /*!
@@ -4891,13 +4891,13 @@
     var effectsEffectPuff =
         $.effects.define('puff', 'hide', function(options, done) {
 
-        var newOptions = $.extend(true, {}, options, {
-            fade: true,
-            percent: parseInt(options.percent, 10) || 150
-        });
+            var newOptions = $.extend(true, {}, options, {
+                fade: true,
+                percent: parseInt(options.percent, 10) || 150
+            });
 
-        $.effects.effect.scale.call(this, newOptions, done);
-    });
+            $.effects.effect.scale.call(this, newOptions, done);
+        });
 
 
     /*!
@@ -4921,36 +4921,36 @@
     var effectsEffectPulsate =
         $.effects.define('pulsate', 'show', function(options, done) {
 
-        var element = $(this),
-            mode = options.mode,
-            show = mode === 'show',
-            hide = mode === 'hide',
-            showhide = show || hide,
+            var element = $(this),
+                mode = options.mode,
+                show = mode === 'show',
+                hide = mode === 'hide',
+                showhide = show || hide,
 
-            // Showing or hiding leaves off the 'last' animation
-            anims = ((options.times || 5) * 2) + (showhide ? 1 : 0),
-            duration = options.duration / anims,
-            animateTo = 0,
-            i = 1,
-            queuelen = element.queue().length;
+                // Showing or hiding leaves off the 'last' animation
+                anims = ((options.times || 5) * 2) + (showhide ? 1 : 0),
+                duration = options.duration / anims,
+                animateTo = 0,
+                i = 1,
+                queuelen = element.queue().length;
 
-        if (show || !element.is(':visible')) {
-            element.css('opacity', 0).show();
-            animateTo = 1;
-        }
+            if (show || !element.is(':visible')) {
+                element.css('opacity', 0).show();
+                animateTo = 1;
+            }
 
-        // Anims - 1 opacity 'toggles'
-        for (; i < anims; i++) {
+            // Anims - 1 opacity 'toggles'
+            for (; i < anims; i++) {
+                element.animate({ opacity: animateTo }, duration, options.easing);
+                animateTo = 1 - animateTo;
+            }
+
             element.animate({ opacity: animateTo }, duration, options.easing);
-            animateTo = 1 - animateTo;
-        }
 
-        element.animate({ opacity: animateTo }, duration, options.easing);
+            element.queue(done);
 
-        element.queue(done);
-
-        $.effects.unshift(element, queuelen, anims + 1);
-    });
+            $.effects.unshift(element, queuelen, anims + 1);
+        });
 
 
     /*!
@@ -5033,48 +5033,48 @@
     var effectsEffectSlide =
         $.effects.define('slide', 'show', function(options, done) {
 
-        var startClip, startRef,
-            element = $(this),
-            map = {
-                up: ['bottom', 'top'],
-                down: ['top', 'bottom'],
-                left: ['right', 'left'],
-                right: ['left', 'right']
-            },
-            mode = options.mode,
-            direction = options.direction || 'left',
-            ref = (direction === 'up' || direction === 'down') ? 'top' : 'left',
-            positiveMotion = (direction === 'up' || direction === 'left'),
-            distance = options.distance ||
-                element[ref === 'top' ? 'outerHeight' : 'outerWidth'](true),
-            animation = {};
+            var startClip, startRef,
+                element = $(this),
+                map = {
+                    up: ['bottom', 'top'],
+                    down: ['top', 'bottom'],
+                    left: ['right', 'left'],
+                    right: ['left', 'right']
+                },
+                mode = options.mode,
+                direction = options.direction || 'left',
+                ref = (direction === 'up' || direction === 'down') ? 'top' : 'left',
+                positiveMotion = (direction === 'up' || direction === 'left'),
+                distance = options.distance ||
+                    element[ref === 'top' ? 'outerHeight' : 'outerWidth'](true),
+                animation = {};
 
-        $.effects.createPlaceholder(element);
+            $.effects.createPlaceholder(element);
 
-        startClip = element.cssClip();
-        startRef = element.position()[ref];
+            startClip = element.cssClip();
+            startRef = element.position()[ref];
 
-        // Define hide animation
-        animation[ref] = (positiveMotion ? -1 : 1) * distance + startRef;
-        animation.clip = element.cssClip();
-        animation.clip[map[direction][1]] = animation.clip[map[direction][0]];
+            // Define hide animation
+            animation[ref] = (positiveMotion ? -1 : 1) * distance + startRef;
+            animation.clip = element.cssClip();
+            animation.clip[map[direction][1]] = animation.clip[map[direction][0]];
 
-        // Reverse the animation if we're showing
-        if (mode === 'show') {
-            element.cssClip(animation.clip);
-            element.css(ref, animation[ref]);
-            animation.clip = startClip;
-            animation[ref] = startRef;
-        }
+            // Reverse the animation if we're showing
+            if (mode === 'show') {
+                element.cssClip(animation.clip);
+                element.css(ref, animation[ref]);
+                animation.clip = startClip;
+                animation[ref] = startRef;
+            }
 
-        // Actually animate
-        element.animate(animation, {
-            queue: false,
-            duration: options.duration,
-            easing: options.easing,
-            complete: done
+            // Actually animate
+            element.animate(animation, {
+                queue: false,
+                duration: options.duration,
+                easing: options.easing,
+                complete: done
+            });
         });
-    });
 
 
     /*!
@@ -5151,7 +5151,7 @@ $(function() {
     $('.day-picker-j').datepicker({
         showWeek: false,
         showMonth: false,
-        dateFormat:'mmŒŽdd“ú'
+        dateFormat: 'mmŒŽdd“ú'
     });
 
     /**
@@ -5261,17 +5261,17 @@ $(function() {
         function() {
             var date = new Date();
             var dateFormat = '';
-            if ($('#' + selectId).val().match(/\d{4}\/\d{2}\/\d{2}/)) {
-                dateFormat = date.getFullYear() + '/' +
-                    ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
-                    '/' +
-                    ('0' + date.getDate()).slice(-2);
-            } else {
+            if ($('#' + selectId).val().match(/\dŒŽ\d{2}“ú/)) {
                 dateFormat = ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
                     'ŒŽ' +
                     ('0' + date.getDate()).slice(-2) +
                     '“ú';
-            }          
+            } else {
+                dateFormat = date.getFullYear() + '/' +
+                    ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
+                    '/' +
+                    ('0' + date.getDate()).slice(-2);
+            }
             $('#' + selectId).val(dateFormat);
             document.getElementById(selectId).onchange();
             $.datepicker._hideDatepicker();
