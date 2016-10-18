@@ -46,6 +46,8 @@
     <Compile Include="Models\IC9L20101RequestXmlData.cs" />
     <Compile Include="Models\IC9L20101ResponseXmlData.cs" />
     <Compile Include="Models\IC9L20101ViewModel.cs" />
+    <Compile Include="Models\IC9L20130RequestXmlData.cs" />
+    <Compile Include="Models\IC9L20130ResponseXmlData.cs" />
     <Compile Include="Models\IC9L20132GateCameraData.cs" />
     <Compile Include="Models\IC9L20132RequestXmlData.cs" />
     <Compile Include="Models\IC9L20132ResponseXmlData.cs" />
@@ -63,10 +65,12 @@
     <Compile Include="Models\SC9L20125Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\IC9L20101Service.cs" />
+    <Compile Include="Service\IC9L20130Service.cs" />
     <Compile Include="Service\IC9L20132Service.cs" />
     <Compile Include="Service\IC9L20134Service.cs" />
     <Compile Include="Service\IC9L20136Service.cs" />
     <Compile Include="Service\Interface\IIC9L20101Service.cs" />
+    <Compile Include="Service\Interface\IIC9L20130Service.cs" />
     <Compile Include="Service\Interface\IIC9L20132Service.cs" />
     <Compile Include="Service\Interface\IIC9L20134Service.cs" />
     <Compile Include="Service\Interface\IIC9L20136Service.cs" />
