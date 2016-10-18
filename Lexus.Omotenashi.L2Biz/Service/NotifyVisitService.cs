@@ -174,6 +174,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 Parameter["OKYAKU"] = ChangeNulltoEmpty(customerEntity.KnMeigime);
                 // 空白除去
                 Parameter["OKYAKU"] = Parameter["OKYAKU"].Trim();
+                // 名称の分割
+                string[] okyaku = ChangeNulltoEmpty(customerEntity.KnMeigime).Split(' ');
+                if (okyaku != null && okyaku.Length >= 1)
+                {
+                    // お客様名 苗字(ｶﾅ)
+                    Parameter["OKYAKUSEI"] = string.IsNullOrEmpty(okyaku[0]) ? string.Empty : okyaku[0];
+                }
+                if (okyaku != null && okyaku.Length >= 2)
+                {
+                    // お客様名 名前(ｶﾅ)
+                    Parameter["OKYAKUMEI"] = string.IsNullOrEmpty(okyaku[1]) ? string.Empty : okyaku[1];
+                }
             }
             // 登録番号
             Parameter["SYABAN"] = ChangeNulltoEmpty(notifyEntity.NoNoseiri);
