@@ -11,10 +11,23 @@ namespace Lexus.Omotenashi.L2Biz
     /// </summary>
     public class L2WebServiceException : Exception
     {
+        #region プロパティ
+
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public string ResultCode { get; private set; }
+        
+        #endregion
+
+        #region コンストラクタ
+        
         public L2WebServiceException() { }
 
-        public L2WebServiceException(string message) : base(message) { }
+        public L2WebServiceException(string resultCode, string message) : base(message) { ResultCode = resultCode; }
 
-        public L2WebServiceException(string message, Exception inner) : base(message) { }
+        public L2WebServiceException(string resultCode, string message, Exception inner) : base(message) { ResultCode = resultCode; }
+
+        #endregion
     }
 }

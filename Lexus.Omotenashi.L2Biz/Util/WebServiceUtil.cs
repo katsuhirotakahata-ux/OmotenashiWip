@@ -82,6 +82,52 @@ namespace Lexus.Omotenashi.L2Biz.Util
         }
 
         /// <summary>
+        /// エラー種類ごとのエラーコード
+        /// </summary>
+        public static class ErrorTypeMessage
+        {
+            /// <summary>
+            /// 項目必須エラー
+            /// </summary>
+            public static readonly string Necessary = "項目必須エラー";
+
+            /// <summary>
+            /// 項目型エラー
+            /// </summary>
+            public static readonly string Type = "項目型エラー";
+
+            /// <summary>
+            /// 項目サイズエラー
+            /// </summary>
+            public static readonly string Length = "項目サイズエラー";
+
+            /// <summary>
+            /// 値チェックエラー
+            /// </summary>
+            public static readonly string Check = "値チェックエラー";
+
+            /// <summary>
+            /// データ存在エラー
+            /// </summary>
+            public static readonly string Existence = "データ存在エラー";
+
+            /// <summary>
+            /// データ更新エラー
+            /// </summary>
+            public static readonly string Update = "データ更新エラー";
+
+            /// <summary>
+            /// データ重複エラー
+            /// </summary>
+            public static readonly string Duplicate = "データ重複エラー";
+
+            /// <summary>
+            /// シーケンスチェックエラー
+            /// </summary>
+            public static readonly string Sequence = "シーケンスチェックエラー";
+        }
+
+        /// <summary>
         /// 項目種類
         /// </summary>
         public enum ItemType
@@ -272,7 +318,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
         {
             if (string.IsNullOrEmpty(target))
             {
-                throw new L2WebServiceException(ErrorType.Necessary + itemCode);
+                throw new L2WebServiceException(ErrorType.Necessary + itemCode, ErrorTypeMessage.Necessary);
             }
         }
 
@@ -287,7 +333,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
         {
             if (target.Length > size)
             {
-                throw new L2WebServiceException(ErrorType.Length + itemCode);
+                throw new L2WebServiceException(ErrorType.Length + itemCode, ErrorTypeMessage.Length);
             }
         }
 
@@ -306,7 +352,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
                 DateTime result = new DateTime();
                 if (!DateTime.TryParse(target, out result))
                 {
-                    throw new L2WebServiceException(ErrorType.Type + itemCode);
+                    throw new L2WebServiceException(ErrorType.Type + itemCode, ErrorTypeMessage.Type);
                 }
             }
             // 数値型の場合
@@ -315,7 +361,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
                 int result;
                 if (!int.TryParse(target, out result))
                 {
-                    throw new L2WebServiceException(ErrorType.Type + itemCode);
+                    throw new L2WebServiceException(ErrorType.Type + itemCode, ErrorTypeMessage.Type);
                 }
             }
         }
@@ -368,7 +414,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
             // 値エラーの場合、例外送出する
             if (!result)
             {
-                throw new L2WebServiceException(ErrorType.Check + itemCode);
+                throw new L2WebServiceException(ErrorType.Check + itemCode, ErrorTypeMessage.Check);
             }
         }
 
@@ -384,7 +430,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
         {
             if (!expects.Contains(target))
             {
-                throw new L2WebServiceException(ErrorType.Check + itemCode);
+                throw new L2WebServiceException(ErrorType.Check + itemCode, ErrorTypeMessage.Check);
             }
         }
 
@@ -426,7 +472,6 @@ namespace Lexus.Omotenashi.L2Biz.Util
                 evidence.Write(content);
             }
         }
-
 
         #endregion
 
