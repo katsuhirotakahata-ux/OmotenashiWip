@@ -112,7 +112,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_TENPO", dto.CdTenpo);
                         command.Add(":CD_OKYAKU", dto.CdOkyaku);
                         command.Add(":DT_YOYAKU", dto.DtYoyaku);
-                        command.Add(":CD_RAITENID", dto.Cdraitenid);
+                        command.Add(":CD_RAITENID", dto.CdRaitenid);
                         command.Add(":TM_YOTEI", dto.TmYotei);
                         command.Add(":KN_OKYAKUSE", dto.KnOkyakuse);
                         command.Add(":KN_OKYAKUME", dto.KnOkyakume);
@@ -143,7 +143,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         tx.Rollback();
 
                         // 例外処理のメッセージをログ出力
-                        Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.Cdraitenid));
+                        Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.CdRaitenid));
 
                         throw;
                     }

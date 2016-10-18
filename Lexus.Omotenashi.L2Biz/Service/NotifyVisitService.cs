@@ -159,21 +159,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //3-3.	来店通知eMailを送信する									
 	        // ＜条件＞顧客情報の担当SCに宛てて送信する
+            // TODO 未実装
 
             // パラメータ配列
             Dictionary<string, string> Parameter = new Dictionary<string, string>();
             // 来店通知ID
-            Parameter["TUTI"] = ChangeNulltoEmpty(notifyEntity.CdRtt.ToString());
+            Parameter["TUTI"] = notifyEntity.CdRtt.ToString();
             // 来店時刻
-            Parameter["JIKOKU"] = ChangeNulltoEmpty(notifyEntity.DtKenti.ToString());
+            Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
 
             L2DbAccess.DTO.TVWL203TDTO customerEntity = info.CustomerInfo;
             if (customerEntity != null)
             {
                 // お客様名(カナ)
-                Parameter["OKYAKU"] = ChangeNulltoEmpty(customerEntity.KnMeigime);
-                // 空白除去
-                Parameter["OKYAKU"] = Parameter["OKYAKU"].Trim();
+                Parameter["OKYAKU"] = customerEntity.KnMeigime.ToString();
             }
             // 登録番号
             Parameter["SYABAN"] = ChangeNulltoEmpty(notifyEntity.NoNoseiri);
@@ -184,16 +183,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (planEntity != null)
             {
                 // 来店目的
-                Parameter["MOKUTEKI"] = ChangeNulltoEmpty(planEntity.MjMokuteki);
+                Parameter["MOKUTEKI"] = planEntity.MjMokuteki.ToString();
             }
 
             L2DbAccess.DTO.TVWL202TDTO vehicleEntity = info.VehicleInfo;
             if (vehicleEntity != null)
             {
                 // 車種
-                Parameter["SYASYU"] = ChangeNulltoEmpty(vehicleEntity.MjSyasyu);
+                Parameter["SYASYU"] = vehicleEntity.MjSyasyu.ToString();
                 // 車色
-                Parameter["IRO"] = ChangeNulltoEmpty(vehicleEntity.MjColor);
+                Parameter["IRO"] = vehicleEntity.MjColor.ToString();
             }
             // 留意事項
             Parameter["RYUI"] = ""; // TODO 未実装
@@ -216,20 +215,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         #endregion
 
         #region 非公開関数
-
-        /// <summary>
-        /// NULL文字列を空文字列に変換して返す
-        /// </summary>
-        /// <param name="value">変換前文字列</param>
-        /// <returns>変換後文字列</returns>
-        private string ChangeNulltoEmpty(string value)
-        { 
-            if (string.IsNullOrEmpty(value))
-            {
-                return string.Empty;
-            }
-            return value;
-        }
 
         /// <summary>
         /// 入力項目のチェック処理
