@@ -232,6 +232,7 @@
     <Content Include="Image\log.png" />
     <Content Include="Image\log2.png" />
     <Content Include="Image\SC9L20115\Car000.png" />
+    <Content Include="Image\SC9L20115\DeleteIcon.png" />
     <Content Include="Image\SC9L20115\NotificationSetting.png" />
     <Content Include="Image\SC9L20115\PrinterSetting.png" />
     <Content Include="Image\SC9L20121\BtnBefore01.png" />
@@ -317,8 +318,13 @@
     <Content Include="Views\SC9L20125\Index.cshtml" />
     <Content Include="Views\SC9L20115\Index.cshtml" />
     <Content Include="Views\SC9L20121\Index.cshtml" />
-    <Content Include="Views\SC9L20115\_RaitenList.cshtml" />
+    <Content Include="Views\SC9L20115\_NotifyVisitList.cshtml" />
     <Content Include="Views\SC9L20125\_NonNotifyList.cshtml" />
+    <Content Include="Views\SC9L20115\_ClosedList.cshtml" />
+    <Content Include="Views\SC9L20115\_ComingStoreList.cshtml" />
+    <Content Include="Views\SC9L20115\_DeleteList.cshtml" />
+    <Content Include="Views\SC9L20115\_FaceList.cshtml" />
+    <Content Include="Views\SC9L20115\_AndonArea.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -360,7 +366,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>53406</DevelopmentServerPort>
+          <DevelopmentServerPort>53679</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>

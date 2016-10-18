@@ -314,7 +314,7 @@ visitNotifyList */
 }
 
 .visitScroll{
-	height: 755px;
+	height: 775px;
     overflow-x: hidden;
     overflow-y: auto;
     float:left;
@@ -840,6 +840,25 @@ andon */
     -webkit-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
     -moz-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
 }
+
+.faceChipDeleteBtn{
+    width: 258px;
+    height: 34px;
+    line-height: 10px;
+    text-align: center;
+    color: #ffffff;
+    font-size: 25px;
+    background-image:url("../Image/SC9L20115/DeleteIcon.png"), -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #1f1f1f), color-stop(0.52, #454545), color-stop(0.00, #1f1f1f));
+    background-image:url("../Image/SC9L20115/DeleteIcon.png"), -webkit-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background-image:url("../Image/SC9L20115/DeleteIcon.png"), -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background-image:url("../Image/SC9L20115/DeleteIcon.png"), linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:contain;
+    border-radius: 5px;
+    margin: 0 1px 1px 1px;
+}
+
 .faceChip {
     width: 230px;
     /*min-width: 110px;*/
