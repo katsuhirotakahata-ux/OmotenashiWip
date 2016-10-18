@@ -14,6 +14,9 @@
         function test2(e) {
             document.getElementById("testText2").textContent = e;
         }
+        function test3(e) {
+            document.getElementById("testText3").textContent = e;
+        }
     </script>
 </head>
 <body>
@@ -28,6 +31,10 @@
         <button style="float:left;" onclick="back('calendar02')">◀</button>
         <input type="text" class="week-picker" name="calendar02" style="float:left;text-align:center;height:17.5px;" onchange="test2(this.value);" readonly="readonly" />
         <button style="float:none;" onclick="next('calendar02')">▶</button>
+    </div>
+    <p id="testText3">○○月○○日表示</p>
+    <div>
+        <input type="text" class="day-picker-j" style="text-align:center;height:17.5px;" onchange="test3(this.value);" readonly="readonly" />
     </div>
 </body>
 </html>

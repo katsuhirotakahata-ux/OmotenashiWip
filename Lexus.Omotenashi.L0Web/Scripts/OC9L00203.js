@@ -5141,9 +5141,23 @@ $(function() {
     });
 
     /**
+    * 年月と週の選択機能の無いカレンダーを表示する。
+    * 表示する形式を○○月○○日に変更したもの
+    *
+    * @param {boolean} showWeek 週を表示するかを判断する真偽値です。
+    * @param {boolean} showMonth
+    * 年月選択の機能を使用するかを判断する真偽値です。
+    */
+    $('.day-picker-j').datepicker({
+        showWeek: false,
+        showMonth: false,
+        dateFormat:'mm月dd日'
+    });
+
+    /**
     * カレンダーを表示する時に、起動した場所を判断為のidを取得する。
     */
-    $(document).on('click', '.day-picker, .week-picker',
+    $(document).on('click', '.day-picker, .week-picker, .day-picker-j',
         function() {
             selectId = $(this).attr('id');
         });
@@ -5246,10 +5260,18 @@ $(function() {
     $(document).on('click', '#ui-datepicker-now',
         function() {
             var date = new Date();
-            var dateFormat = date.getFullYear() + '/' +
-                            ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
-                            '/' +
-                            ('0' + date.getDate()).slice(-2);
+            var dateFormat = '';
+            if ($('#' + selectId).val().match(/\d{4}\/\d{2}\/\d{2}/)) {
+                dateFormat = date.getFullYear() + '/' +
+                    ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
+                    '/' +
+                    ('0' + date.getDate()).slice(-2);
+            } else {
+                dateFormat = ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
+                    '月' +
+                    ('0' + date.getDate()).slice(-2) +
+                    '日';
+            }          
             $('#' + selectId).val(dateFormat);
             document.getElementById(selectId).onchange();
             $.datepicker._hideDatepicker();
@@ -5399,4 +5421,7 @@ $(document).on('ready',
                         ('0' + date.getDate()).slice(-2);
         $('.week-picker').val(dateFormat);
         $('.day-picker').val(dateFormat);
+        dateFormat = ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '月' +
+                        ('0' + date.getDate()).slice(-2) + '日';
+        $('.day-picker-j').val(dateFormat);
     });
