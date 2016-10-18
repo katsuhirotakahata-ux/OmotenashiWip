@@ -676,6 +676,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 resultCode = WebServiceUtil.SystemError;
                 message = ex.Message;
                 Log.Error(message);
+                Log.Error(ex.StackTrace);
             }
             finally
             {
@@ -754,6 +755,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 resultCode = WebServiceUtil.SystemError;
                 message = ex.Message;
                 Log.Error(message);
+                Log.Error(ex.StackTrace);
             }
             finally
             {

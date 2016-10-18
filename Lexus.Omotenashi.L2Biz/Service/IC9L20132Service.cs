@@ -8,6 +8,7 @@ using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
+using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 
@@ -69,8 +70,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // Headerクラスに値をセット
             IC9L20132ResponseXmlData.RootHead createRespHead = new IC9L20132ResponseXmlData.RootHead()
             {
-                ReceivedDate = rcvDate.ToString("yyyy/MM/dd HH:mm:ss"),
-                TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")
+                ReceivedDate = rcvDate.ToString(WebServiceUtil.DTFormatYMD_HMS),
+                TransmissionDate = DateTime.Now.ToString(WebServiceUtil.DTFormatYMD_HMS)
             };
 
             // Detailクラス生成

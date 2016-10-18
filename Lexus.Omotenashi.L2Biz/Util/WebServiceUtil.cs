@@ -20,6 +20,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
     {
         #region 公開定数
 
+        #region エラー関連
         /// <summary>
         /// エラーコード：正常終了
         /// </summary>
@@ -82,7 +83,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
         }
 
         /// <summary>
-        /// エラー種類ごとのエラーコード
+        /// エラー種類ごとのメッセージ
         /// </summary>
         public static class ErrorTypeMessage
         {
@@ -127,6 +128,10 @@ namespace Lexus.Omotenashi.L2Biz.Util
             public static readonly string Sequence = "シーケンスチェックエラー";
         }
 
+        #endregion
+
+        #region 項目チェック関連
+
         /// <summary>
         /// 項目種類
         /// </summary>
@@ -148,9 +153,13 @@ namespace Lexus.Omotenashi.L2Biz.Util
         public enum ValueType
         {
             /// <summary>
-            /// 日付
+            /// 日時
             /// </summary>
-            DATE,
+            DATETIME,
+            /// <summary>
+            /// 日時
+            /// </summary>
+            TIME,
             /// <summary>
             /// 数値
             /// </summary>
@@ -176,6 +185,17 @@ namespace Lexus.Omotenashi.L2Biz.Util
             /// </summary>
             OTHER
         }
+
+        #endregion
+
+        #region フォーマット関連
+
+        /// <summary>
+        /// 日時フォーマット：yyyy/mm/dd hh24:mi:ss
+        /// </summary>
+        public static readonly string DTFormatYMD_HMS = "yyyy/MM/dd HH:mm:ss";
+
+        #endregion
 
         #endregion
 
@@ -347,7 +367,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
         public static void TypeCheck(string target, string itemCode, ValueType valueType)
         {
             // 日付型の場合
-            if (ValueType.DATE.Equals(valueType))
+            if (ValueType.DATETIME.Equals(valueType))
             {
                 DateTime result = new DateTime();
                 if (!DateTime.TryParse(target, out result))
@@ -379,10 +399,10 @@ namespace Lexus.Omotenashi.L2Biz.Util
             bool result;
             switch (valueType)
             {
-                case ValueType.DATE:
+                case ValueType.DATETIME:
                     // 日付のフォーマット
                     DateTime date;
-                    result = DateTime.TryParseExact(target, "yyyy/MM/dd HH:mm:ss", DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None, out date);
+                    result = DateTime.TryParseExact(target, WebServiceUtil.DTFormatYMD_HMS, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None, out date);
                     break;
 
                 case ValueType.FULLWIDTH:
@@ -405,6 +425,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
                     ContainCheck(target, itemCode, expects);
                     result = true;
                     break;
+
                 default:
                     // その他の場合
                     result = true;

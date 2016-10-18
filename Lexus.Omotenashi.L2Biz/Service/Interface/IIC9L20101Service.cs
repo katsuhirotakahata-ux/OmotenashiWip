@@ -13,13 +13,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
     public interface IIC9L20101Service
     {
         /// <summary>
-        /// 入力チェック
-        /// </summary>
-        /// <param name="xml">受信データ</param>
-        /// <returns>終了コード</returns>
-        int CheckInputData(XmlDocument xml);
-
-        /// <summary>
         /// 受信ナンバーを来店通知_非通知車両と照合する
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -127,16 +120,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="ksnkinoCd">データ更新アプリID</param>
         /// <returns>作成した来店通知_顧客情報</returns>
         TVWL203TDTO CreateCostomerInfo(decimal rttCd, string kaisyaCd, string tenpoCd, string cstmrId, string tnstCd, string tnstnmKj, string shasinMj, string meigimeKn, string meigimeKj, string tntscKyotenMj, string tntscKj, string seibetuCd, decimal nendaiNu, decimal dhdanseiNu, decimal dhjoseiNu, decimal dhkodomoNu, DateTime sakuseiDt, DateTime kosinDt, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
-
-        /// <summary>
-        /// エビデンスログ出力
-        /// </summary>
-        /// <param name="folderPath">フォルダパス名</param>
-        /// <param name="startDt">処理開始時間</param>
-        /// <param name="fileType">ファイル種類</param>
-        /// <remarks>true:入力, false:出力</remarks>
-        /// <param name="content">出力内容</param>
-        void OutputEvidenceFile(string folderPath, DateTime startDt, bool fileType, string content);
 
         /// <summary>
         /// オプション項目の値の取得
