@@ -48,12 +48,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // 更新結果0件の場合、データ存在エラーとする。
                 if (ret == 0)
                 {
-                    throw new L2WebServiceException("1101");
+                    throw new L2WebServiceException("1101", WebServiceUtil.ErrorTypeMessage.Existence);
                 }
             }
             catch (Exception)
             {
-                throw new L2WebServiceException("9001");
+                throw new L2WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
             }
             
             return retCode;

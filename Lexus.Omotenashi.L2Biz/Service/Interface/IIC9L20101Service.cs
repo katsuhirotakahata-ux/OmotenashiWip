@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Xml;
+using Lexus.Omotenashi.L2Biz.Models;
 
 namespace Lexus.Omotenashi.L2Biz.Service.Interface
 {
@@ -145,5 +146,14 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <returns>項目の値</returns>
         /// <remarks>項目のタグがない場合は""を返す</remarks>
         string GetOptionalItem(XmlDocument xml, string item);
+
+        /// <summary>
+        /// ResponseXMLの生成
+        /// </summary>
+        /// <param name="retCode">終了コード</param>
+        /// <param name="msg">メッセージ</param>
+        /// <param name="rcvDate">受信日時</param>
+        /// <returns>ResponseXMLオブジェクト</returns>
+        IC9L20101ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate);
     }
 }

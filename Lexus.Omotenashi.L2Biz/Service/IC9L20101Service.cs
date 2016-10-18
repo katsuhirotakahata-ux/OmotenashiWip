@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
@@ -624,6 +625,40 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             // 項目タグがある場合
             return xml.GetElementsByTagName(item.ToString())[0].InnerText;
+        }
+
+        /// <summary>
+        /// ResponseXMLの生成
+        /// </summary>
+        /// <param name="retCode">終了コード</param>
+        /// <param name="msg">メッセージ</param>
+        /// <param name="rcvDate">受信日時</param>
+        /// <returns>ResponseXMLオブジェクト</returns>
+        public IC9L20101ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate)
+        {
+            // Responseクラス生成
+            IC9L20101ResponseXmlData createResponse = new IC9L20101ResponseXmlData();
+
+            // Headerクラスに値をセット
+            IC9L20101ResponseXmlData.RootHead createRespHead = new IC9L20101ResponseXmlData.RootHead()
+            {
+                ReceivedDate = rcvDate.ToString("yyyy/MM/dd HH:mm:ss"),
+                TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")
+            };
+
+            // Detailクラス生成
+            IC9L20101ResponseXmlData.RootDetail createRespDetail = new IC9L20101ResponseXmlData.RootDetail()
+            {
+                ResultCode = retCode,
+                Message = msg
+            };
+
+            //Header,Detailにセットした値をResponseに反映
+            createResponse.Head = createRespHead;
+            createResponse.Detail = createRespDetail;
+
+            //生成したResponseオブジェクトを返却
+            return createResponse;
         }
         #endregion
 
