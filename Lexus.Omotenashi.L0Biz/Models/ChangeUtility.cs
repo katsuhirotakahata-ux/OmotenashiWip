@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             {
                 return string.Empty;
             }
-            //マップから色の和名を取り出す
+            // マップから色の和名を取り出す
             string colorName = ColorDictionary[firstCode];
 
             return colorName;
@@ -61,45 +61,89 @@ namespace Lexus.Omotenashi.L0Biz.Models
                 return companyName;
             }
             string abbreviatedName = companyName;
-            //会社系
-            abbreviatedName = abbreviatedName.Replace("　株式会社", "(株)");
-            abbreviatedName = abbreviatedName.Replace(" 株式会社", "(株)");
+            // 会社系
             abbreviatedName = abbreviatedName.Replace("株式会社", "(株)");
-            abbreviatedName = abbreviatedName.Replace("　有限会社", "(有)");
-            abbreviatedName = abbreviatedName.Replace(" 有限会社", "(有)");
             abbreviatedName = abbreviatedName.Replace("有限会社", "(有)");
-            abbreviatedName = abbreviatedName.Replace("合資会社", "(合)");
-            abbreviatedName = abbreviatedName.Replace("相互会社", "");
-            //法人系
-            abbreviatedName = abbreviatedName.Replace("社会保険労務士法人", "");
+            abbreviatedName = abbreviatedName.Replace("合資会社", "(合資)");
+            abbreviatedName = abbreviatedName.Replace("合同会社", "(合同)");
+            abbreviatedName = abbreviatedName.Replace("合名会社", "(合名)");
+            // 法人系
+            abbreviatedName = abbreviatedName.Replace("社会保険労務士法人", "(社保)");
             abbreviatedName = abbreviatedName.Replace("特定非営利活動法人", "NPO");
-            abbreviatedName = abbreviatedName.Replace("司法書士法人", "");
-            abbreviatedName = abbreviatedName.Replace("行政書士法人", "");
-            abbreviatedName = abbreviatedName.Replace("特許業務法人", "");
-            abbreviatedName = abbreviatedName.Replace("一般社団法人", "");
-            abbreviatedName = abbreviatedName.Replace("一般財団法人", "");
-            abbreviatedName = abbreviatedName.Replace("公益財団法人", "");
-            abbreviatedName = abbreviatedName.Replace("社会医療法人", "");
-            abbreviatedName = abbreviatedName.Replace("社旗福祉法人", "");
-            abbreviatedName = abbreviatedName.Replace("社会福祉法人", "");
-            abbreviatedName = abbreviatedName.Replace("国立大学法人", "");
-            abbreviatedName = abbreviatedName.Replace("税理士法人", "");
+            abbreviatedName = abbreviatedName.Replace("司法書士法人", "(司)");
+            abbreviatedName = abbreviatedName.Replace("特許業務法人", "(特)");
+            abbreviatedName = abbreviatedName.Replace("一般社団法人", "(一社団)");
+            abbreviatedName = abbreviatedName.Replace("一般財団法人", "(一財団)");
+            abbreviatedName = abbreviatedName.Replace("公益財団法人", "(公財)");
+            abbreviatedName = abbreviatedName.Replace("医療財団法人", "(医財)");
+            abbreviatedName = abbreviatedName.Replace("社会医療法人", "(社医)");
+            abbreviatedName = abbreviatedName.Replace("社会福祉法人", "(社福)");
+            abbreviatedName = abbreviatedName.Replace("国立大学法人", "(国大)");
+            abbreviatedName = abbreviatedName.Replace("税理士法人", "(税)");
             abbreviatedName = abbreviatedName.Replace("NPO法人", "NPO");
             abbreviatedName = abbreviatedName.Replace("医療法人", "(医)");
-            abbreviatedName = abbreviatedName.Replace("監査法人", "");
-            abbreviatedName = abbreviatedName.Replace("社団法人", "");
-            abbreviatedName = abbreviatedName.Replace("財団法人", "");
-            abbreviatedName = abbreviatedName.Replace("学校法人", "");
-            abbreviatedName = abbreviatedName.Replace("宗教法人", "");
-            //組合系
-            abbreviatedName = abbreviatedName.Replace("厚生農業協同組合", "");
+            abbreviatedName = abbreviatedName.Replace("監査法人", "(監)");
+            abbreviatedName = abbreviatedName.Replace("社団法人", "(社団)");
+            abbreviatedName = abbreviatedName.Replace("財団法人", "(財団)");
+            abbreviatedName = abbreviatedName.Replace("学校法人", "(学)");
+            abbreviatedName = abbreviatedName.Replace("宗教法人", "(宗)");
+            abbreviatedName = abbreviatedName.Replace("社会法人", "(社)");
+            abbreviatedName = abbreviatedName.Replace("福祉法人", "(福)");
+            // 組合系
             abbreviatedName = abbreviatedName.Replace("生活協同組合", "生協");
             abbreviatedName = abbreviatedName.Replace("農業協同組合", "農協");
-            abbreviatedName = abbreviatedName.Replace("企業組合", "");
-            abbreviatedName = abbreviatedName.Replace("協同組合", "");
+            abbreviatedName = abbreviatedName.Replace("企業組合", "(企)");
+            abbreviatedName = abbreviatedName.Replace("協同組合", "(協)");
             abbreviatedName = abbreviatedName.Replace("労働組合", "労組");
-            //信用金庫
+            abbreviatedName = abbreviatedName.Replace("農業組合", "農組");
+            abbreviatedName = abbreviatedName.Replace("森林組合", "森組");
+            abbreviatedName = abbreviatedName.Replace("共同組合", "共組");
+            // 信用金庫
             abbreviatedName = abbreviatedName.Replace("信用金庫", "信金");
+
+            // 会社系(ｶﾀｶﾅ)
+            abbreviatedName = abbreviatedName.Replace("ｶﾌﾞｼｷｶﾞｲｼｬ", "(ｶﾌﾞ)");
+            abbreviatedName = abbreviatedName.Replace("ｶﾌﾞｼｷｶｲｼｬ", "(ｶﾌﾞ)");
+            abbreviatedName = abbreviatedName.Replace("ﾕｳｹﾞﾝｶﾞｲｼｬ", "(ﾕｳ)");
+            abbreviatedName = abbreviatedName.Replace("ﾕｳｹﾞﾝｶｲｼｬ", "(ﾕｳ)");
+            abbreviatedName = abbreviatedName.Replace("ｺﾞｳｼｶﾞｲｼｬ", "(ｺﾞｳｼ)");
+            abbreviatedName = abbreviatedName.Replace("ｺﾞｳｼｶｲｼｬ", "(ｺﾞｳｼ)");
+            abbreviatedName = abbreviatedName.Replace("ｺﾞｳﾄﾞｳｶﾞｲｼｬ", "(ｺﾞｳﾄﾞｳ)");
+            abbreviatedName = abbreviatedName.Replace("ｺﾞｳﾄﾞｳｶｲｼｬ", "(ｺﾞｳﾄﾞｳ)");
+            abbreviatedName = abbreviatedName.Replace("ｺﾞｳﾒｲｶﾞｲｼｬ", "(ｺﾞｳﾒｲ)");
+            abbreviatedName = abbreviatedName.Replace("ｺﾞｳﾒｲｶｲｼｬ", "(ｺﾞｳﾒｲ)");
+            // 法人系(ｶﾀｶﾅ)
+            abbreviatedName = abbreviatedName.Replace("ｼｬｶｲﾎｹﾝﾛｳﾑｼﾎｳｼﾞﾝ", "(ｼｬﾎ)");
+            abbreviatedName = abbreviatedName.Replace("ﾄｸﾃｲﾋｴｲﾘｶﾂﾄﾞｳﾎｳｼﾞﾝ", "NPO");
+            abbreviatedName = abbreviatedName.Replace("ｼﾎｳｼｮｼﾎｳｼﾞﾝ", "(ｼ)");
+            abbreviatedName = abbreviatedName.Replace("ﾄｯｷｮｷﾞｮｳﾑﾎｳｼﾞﾝ", "(ﾄｸ)");
+            abbreviatedName = abbreviatedName.Replace("ｲｯﾊﾟﾝｼｬﾀﾞﾝﾎｳｼﾞﾝ", "(ｲﾁｼｬ)");
+            abbreviatedName = abbreviatedName.Replace("ｲｯﾊﾟﾝｻﾞｲﾀﾞﾝﾎｳｼﾞﾝ", "(ｲﾁｻﾞｲ)");
+            abbreviatedName = abbreviatedName.Replace("ｺｳｴｷｻﾞｲﾀﾞﾝﾎｳｼﾞﾝ", "(ｺｳｻﾞｲ)");
+            abbreviatedName = abbreviatedName.Replace("ｲﾘｮｳｻﾞｲﾀﾞﾝﾎｳｼﾞﾝ", "(ｲｻﾞｲ)");
+            abbreviatedName = abbreviatedName.Replace("ｼｬｶｲｲﾘｮｳﾎｳｼﾞﾝ", "(ｼｬｲ)");
+            abbreviatedName = abbreviatedName.Replace("ｼｬｶｲﾌｸｼﾎｳｼﾞﾝ", "(ｼｬﾌｸ)");
+            abbreviatedName = abbreviatedName.Replace("ｺｸﾘﾂﾀﾞｲｶﾞｸﾎｳｼﾞﾝ", "(ｺｸﾀﾞｲ)");
+            abbreviatedName = abbreviatedName.Replace("ｾﾞｲﾘｼﾎｳｼﾞﾝ", "(ｾﾞｲ)");
+            abbreviatedName = abbreviatedName.Replace("NPOﾎｳｼﾞﾝ", "NPO");
+            abbreviatedName = abbreviatedName.Replace("ｲﾘｮｳﾎｳｼﾞﾝ", "(ｲ)");
+            abbreviatedName = abbreviatedName.Replace("ｶﾝｻﾎｳｼﾞﾝ", "(ｶﾝ)");
+            abbreviatedName = abbreviatedName.Replace("ｼｬﾀﾞﾝﾎｳｼﾞﾝ", "(ｼｬ)");
+            abbreviatedName = abbreviatedName.Replace("ｻﾞｲﾀﾞﾝﾎｳｼﾞﾝ", "(ｻﾞｲ)");
+            abbreviatedName = abbreviatedName.Replace("ｶﾞｯｺｳﾎｳｼﾞﾝ", "(ｶﾞｸ)");
+            abbreviatedName = abbreviatedName.Replace("ｼｭｳｷｮｳﾎｳｼﾞﾝ", "(ｼｭｳ)");
+            abbreviatedName = abbreviatedName.Replace("ｼｬｶｲﾎｳｼﾞﾝ", "(ｼｬｶ)");
+            abbreviatedName = abbreviatedName.Replace("ﾌｸｼﾎｳｼﾞﾝ", "(ﾌｸ)");
+            // 組合系(ｶﾀｶﾅ)
+            abbreviatedName = abbreviatedName.Replace("ｾｲｶﾂｷｮｳﾄﾞｳｸﾐｱｲ", "ｾｲｷｮｳ");
+            abbreviatedName = abbreviatedName.Replace("ﾉｳｷﾞｮｳｷｮｳﾄﾞｳｸﾐｱｲ", "ﾉｳｷｮｳ");
+            abbreviatedName = abbreviatedName.Replace("ｷｷﾞｮｳｸﾐｱｲ", "(ｷ)");
+            abbreviatedName = abbreviatedName.Replace("ｷｮｳﾄﾞｳｸﾐｱｲ", "(ｷｮｳ)");
+            abbreviatedName = abbreviatedName.Replace("ﾛｳﾄﾞｳｸﾐｱｲ", "ﾛｳｸﾐ");
+            abbreviatedName = abbreviatedName.Replace("ﾉｳｷﾞｮｳｸﾐｱｲ", "ﾉｳｸﾐ");
+            abbreviatedName = abbreviatedName.Replace("ｼﾝﾘﾝｸﾐｱｲ", "ｼﾝｸﾐ");
+            // 信用金庫(ｶﾀｶﾅ)
+            abbreviatedName = abbreviatedName.Replace("ｼﾝﾖｳｷﾝｺ", "ｼﾝｷﾝ");
 
             return abbreviatedName;
         }

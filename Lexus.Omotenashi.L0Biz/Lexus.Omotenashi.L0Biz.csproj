@@ -44,12 +44,15 @@
     <Compile Include="Models\ChangeUtility.cs" />
     <Compile Include="Models\LoginModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
+    <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\GeneralNotificationService.cs" />
     <Compile Include="Service\GetReservationListService.cs" />
+    <Compile Include="Service\GetSettingMasterService.cs" />
     <Compile Include="Service\Interface\IGeneralNotificationService.cs" />
     <Compile Include="Service\Interface\IGetReservationListService.cs" />
+    <Compile Include="Service\Interface\IGetSettingMasterService.cs" />
     <Compile Include="Service\Interface\ILoginService.cs" />
     <Compile Include="Service\L0ServiceContext.cs" />
     <Compile Include="Service\LoginService.cs" />
