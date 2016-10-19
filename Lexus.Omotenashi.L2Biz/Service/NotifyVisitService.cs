@@ -164,15 +164,29 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // パラメータ配列
             Dictionary<string, string> Parameter = new Dictionary<string, string>();
             // 来店通知ID
-            Parameter["TUTI"] = notifyEntity.CdRtt.ToString();
+            Parameter["TUTI"] = ChangeNulltoEmpty(notifyEntity.CdRtt.ToString());
             // 来店時刻
-            Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
+            Parameter["JIKOKU"] = ChangeNulltoEmpty(notifyEntity.DtKenti.ToString());
 
             L2DbAccess.DTO.TVWL203TDTO customerEntity = info.CustomerInfo;
             if (customerEntity != null)
             {
                 // お客様名(カナ)
-                Parameter["OKYAKU"] = customerEntity.KnMeigime.ToString();
+                Parameter["OKYAKU"] = ChangeNulltoEmpty(customerEntity.KnMeigime);
+                // 空白除去
+                Parameter["OKYAKU"] = Parameter["OKYAKU"].Trim();
+                // 名称の分割
+                string[] okyaku = ChangeNulltoEmpty(customerEntity.KnMeigime).Split(' ');
+                if (okyaku != null && okyaku.Length >= 1)
+                {
+                    // お客様名 苗字(ｶﾅ)
+                    Parameter["OKYAKUSEI"] = string.IsNullOrEmpty(okyaku[0]) ? string.Empty : okyaku[0];
+                }
+                if (okyaku != null && okyaku.Length >= 2)
+                {
+                    // お客様名 名前(ｶﾅ)
+                    Parameter["OKYAKUMEI"] = string.IsNullOrEmpty(okyaku[1]) ? string.Empty : okyaku[1];
+                }
             }
             // 登録番号
             Parameter["SYABAN"] = ChangeNulltoEmpty(notifyEntity.NoNoseiri);
@@ -183,16 +197,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (planEntity != null)
             {
                 // 来店目的
-                Parameter["MOKUTEKI"] = planEntity.MjMokuteki.ToString();
+                Parameter["MOKUTEKI"] = ChangeNulltoEmpty(planEntity.MjMokuteki);
             }
 
             L2DbAccess.DTO.TVWL202TDTO vehicleEntity = info.VehicleInfo;
             if (vehicleEntity != null)
             {
                 // 車種
-                Parameter["SYASYU"] = vehicleEntity.MjSyasyu.ToString();
+                Parameter["SYASYU"] = ChangeNulltoEmpty(vehicleEntity.MjSyasyu);
                 // 車色
-                Parameter["IRO"] = vehicleEntity.MjColor.ToString();
+                Parameter["IRO"] = ChangeNulltoEmpty(vehicleEntity.MjColor);
             }
             // 留意事項
             Parameter["RYUI"] = ""; // TODO 未実装
@@ -215,6 +229,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
         #endregion
 
         #region 非公開関数
+
+        /// <summary>
+        /// NULL文字列を空文字列に変換して返す
+        /// </summary>
+        /// <param name="value">変換前文字列</param>
+        /// <returns>変換後文字列</returns>
+        private string ChangeNulltoEmpty(string value)
+        { 
+            if (string.IsNullOrEmpty(value))
+            {
+                return string.Empty;
+            }
+            return value;
+        }
 
         /// <summary>
         /// 入力項目のチェック処理
