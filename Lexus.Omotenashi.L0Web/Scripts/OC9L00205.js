@@ -1,7 +1,7 @@
-﻿/**
+﻿;/**
  * 表示形式を取得する
  */
-var format = $("#updateDate").attr("class");
+var format = $('#updateDate').attr('class');
 
 /**
  * 1000ミリ秒ごとに現在時間を取得する
@@ -12,30 +12,29 @@ setInterval(SetTime, 1000);
 /**
  * 現在時間を取得する
  */
-function SetTime(){
+function SetTime() {
     $('#updateDate').text(formatDate(new Date()));
 }
 /**
  * 日付をフォーマットする
  * @param  {Date}   aDate     日付
- * @param  {String} [aFormat] フォーマット
  * @return {String}          フォーマット済み日付
  */
 function formatDate(aDate) {
-    var date = "";
-    if (format == "AM") {
-        var AmPm = "AM ";
+    var date = '';
+    if (format == 'AM') {
+        var AmPm = 'AM ';
         if ((Number(aDate.getHours()) / 12) >= 1) {
-            AmPm = "PM ";
+            AmPm = 'PM ';
         }
         $('#updateAmpm').text(AmPm);
         date += ('0' + (Number(aDate.getHours()) % 12)).slice(-2);
-        date += ":";
+        date += ':';
         date += ('0' + aDate.getMinutes()).slice(-2);
     } else {
-        $('#updateAmpm').text("");
+        $('#updateAmpm').text('');
         date += ('0' + aDate.getHours()).slice(-2);
-        date += ":";
+        date += ':';
         date += ('0' + aDate.getMinutes()).slice(-2);
 
     }
@@ -45,12 +44,12 @@ function formatDate(aDate) {
 /**
 * 時間表示コントロールクリック時、表示切替を行う
 */
-$("#updateDate").click(function () {
-    if ($("#updateDate").attr("class") == "AM") {
-        $("#updateDate").attr("class", "24");
-        format = "24";
+$('#updateDate').click(function() {
+    if ($('#updateDate').attr('class') == 'AM') {
+        $('#updateDate').attr('class', '24');
+        format = '24';
     } else {
-        $("#updateDate").attr("class", "AM");
-        format = "AM";
+        $('#updateDate').attr('class', 'AM');
+        format = 'AM';
     }
 });
