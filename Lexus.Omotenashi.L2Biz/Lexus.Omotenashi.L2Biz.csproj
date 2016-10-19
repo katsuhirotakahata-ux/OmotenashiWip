@@ -48,6 +48,7 @@
     <Compile Include="Models\IC9L20101ViewModel.cs" />
     <Compile Include="Models\IC9L20130RequestXmlData.cs" />
     <Compile Include="Models\IC9L20130ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L20130ResultData.cs" />
     <Compile Include="Models\IC9L20132GateCameraData.cs" />
     <Compile Include="Models\IC9L20132RequestXmlData.cs" />
     <Compile Include="Models\IC9L20132ResponseXmlData.cs" />

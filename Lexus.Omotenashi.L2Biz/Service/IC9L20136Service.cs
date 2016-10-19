@@ -30,7 +30,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
         #region 公開関数
 
-
+        /// <summary>
+        /// ResponseXMLの生成
+        /// </summary>
+        /// <param name="retCode">終了コード</param>
+        /// <param name="msg">メッセージ</param>
+        /// <param name="rcvDate">受信日時</param>
+        /// <returns>ResponseXMLオブジェクト</returns>
         public IC9L20136ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate)//,List<IC9L20136ResultLinkingInfomation> data)
         {
             // Responseクラス生成

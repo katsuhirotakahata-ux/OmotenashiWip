@@ -843,6 +843,82 @@ namespace Lexus.Omotenashi.L2Web.WebService
             return resData;
         }
 
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L20130ResponseXmlData IC9L20130(string paraXml)
+        {
+            Log.Info("顔認証受信IF 開始");
+
+            // RequestXML
+            IC9L20130RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L20130ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            string resultCode = WebServiceUtil.Succeed;
+
+            // Message
+            string message = string.Empty;
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, true, paraXml);
+
+                // サービスコンテキスト
+                l2ServiceContext = new L2ServiceContext("IC9L20130");
+
+                // XML項目の取得とともに値の検査を行う
+                //XDocument reqXml = XDocument.Parse(paraXml);
+                //xmlData = new IC9L20130RequestXmlData(reqXml);
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    //xmlData = l2ServiceContext.IC9L20130Service.CreateRequestXml(paraXml);
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
+                    IC9L20130RequestXmlData data = (IC9L20130RequestXmlData)outXml.Deserialize(reader);
+                }
+            }
+            catch (L2WebServiceException wex)
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+            }
+            catch (XmlException xmlEx)
+            {
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+                Log.Error(message);
+            }
+            catch (Exception ex)
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = ex.Message;
+                Log.Error(message);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = l2ServiceContext.IC9L20130Service.CreateResponseXml(resultCode, message, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, false, writer.ToString());
+
+                Log.Info(writer.ToString());
+                Log.Info("顔認証受信IF 終了");
+                }
+            }
+            return resData;
+        }
+
         #endregion
 
         #region 非公開関数
