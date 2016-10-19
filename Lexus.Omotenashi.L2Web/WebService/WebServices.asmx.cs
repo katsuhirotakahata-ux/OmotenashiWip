@@ -81,6 +81,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// 機能ID：IC9L20136 顔認証紐付結果取得
         /// </summary>
         private const string FUNC_ID_RCV_LINKING_LIST = "IC9L20136";
+        
+        /// <summary>
+        /// 機能ID：IC9L20137_顔認証登録結果受信
+        /// </summary>
+        private const string FUNC_ID_RCV_FACECHECK_CREATE = "IC9L20137";
         #endregion
         
         #endregion
@@ -795,6 +800,98 @@ namespace Lexus.Omotenashi.L2Web.WebService
         }
 
 
+        /// <summary>
+        /// 顔認証登録結果受信IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果Xml</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L20137ResponseXmlData IC9L20137(string paraXml)
+        {
+            Log.Info("顔認証登録結果受信IF 開始");
+
+            // RequestXML
+            IC9L20137RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L20137ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            var ResultList = new List<IC9L20137ResponseXmlData.ResultInformation>();
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACECHECK_CREATE, rcvTime, true, paraXml);
+
+                // サービスコンテキスト
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_FACECHECK_CREATE);
+
+                // XML項目の取得とともに値の検査を行う
+                XDocument reqXml = XDocument.Parse(paraXml);
+                xmlData = new IC9L20137RequestXmlData(reqXml);
+
+                if (xmlData.IsHasError)
+                {
+                    ResultList = xmlData.ResultList;
+                }
+                else
+                {
+                    // TODO 3)	顔認証情報の登録
+                    ResultList = xmlData.ResultList;
+                }
+            }
+            catch (L2WebServiceException wex)
+            {
+                ResultList.Add(new IC9L20137ResponseXmlData.ResultInformation()
+                   {
+                       ResultCode = wex.ResultCode,
+                       Message = wex.Message
+                   });
+            }
+            catch (XmlException xmlEx)
+            {
+                ResultList.Add(new IC9L20137ResponseXmlData.ResultInformation()
+                {
+                    ResultCode = WebServiceUtil.XmlError,
+                    Message = xmlEx.Message
+                });
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                ResultList.Add(new IC9L20137ResponseXmlData.ResultInformation()
+                {
+                ResultCode = WebServiceUtil.SystemError,
+                Message = ex.Message
+                });
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = l2ServiceContext.IC9L20137Service.CreateResponseXml(ResultList, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20137ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACECHECK_CREATE, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                    Log.Info("顔認証登録結果受信IF 終了");
+                }
+            }
+
+            return resData;
+        }
         #endregion
 
         #region 非公開関数
