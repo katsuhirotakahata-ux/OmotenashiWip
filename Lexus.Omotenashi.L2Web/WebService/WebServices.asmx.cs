@@ -562,8 +562,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             // 顧客情報が存在する場合
                             if (customerEntity != null)
                             {
-                                // 会社名を略称変換
+                                // 会社名（漢字）を略称変換
                                 customerEntity.KjMeigime = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KjMeigime);
+                                // 会社名（カナ）を略称変換
+                                customerEntity.KnMeigime = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KnMeigime);
                             }
 
                             // 「来店通知」APIを用いて情報登録と各種通知
