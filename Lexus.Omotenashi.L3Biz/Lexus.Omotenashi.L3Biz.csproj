@@ -47,12 +47,14 @@
     <Compile Include="Common\Util.cs" />
     <Compile Include="Common\VDO.cs" />
     <Compile Include="Interface\Api\ITeicyaSijiService.cs" />
+    <Compile Include="Interface\Api\ITenpoAreaInfoService.cs" />
     <Compile Include="Interface\Api\IVehicleInitStatusService.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiService.cs" />
     <Compile Include="Interface\Api\IVisitorSetSCService.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\Api\TeicyaSijiService.cs" />
+    <Compile Include="Service\Api\TenpoAreaInfoService.cs" />
     <Compile Include="Service\Api\VehicleInitStatusService.cs" />
     <Compile Include="Service\Api\VisitorAreaSetPosiService.cs" />
     <Compile Include="Service\Api\VisitorSetSCService.cs" />

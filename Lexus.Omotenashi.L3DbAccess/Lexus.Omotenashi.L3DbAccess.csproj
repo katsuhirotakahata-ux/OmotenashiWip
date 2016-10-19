@@ -66,6 +66,7 @@
     <Compile Include="DTO\Transaction\TVWL308T_DTO.cs" />
     <Compile Include="DTO\Transaction\TVWL309T_DTO.cs" />
     <Compile Include="DTO\Transaction\TVWL310T_DTO.cs" />
+    <Compile Include="Interface\Api\ITenpoAreaInfoRepository.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
     <Compile Include="Interface\Common\IVisitorRepository.cs" />
@@ -73,6 +74,7 @@
     <Compile Include="L3BaseRepository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repository\Api\TenpoAreaInfoRepository.cs" />
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
     <Compile Include="Repository\Common\VisitorRepository.cs" />
