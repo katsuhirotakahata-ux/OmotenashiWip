@@ -169,7 +169,6 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sql.AppendLine("   AND T201.CD_GKAMERA NOT IN (" + cdZyogai + ")");
                 }
                 sql.AppendLine(" ORDER BY T201.DT_KENTI) T");
-                sql.AppendLine(" WHERE T.RNUM < 6");
 
                 command.CommandText = sql.ToString();
 

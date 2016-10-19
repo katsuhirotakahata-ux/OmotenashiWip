@@ -403,6 +403,8 @@ visitNotifyList */
 
 .visVclPic{
     position: absolute;
+    width: 230px; 
+    height: 130px;
 }
 
 .visCstName-Company li:nth-child(1),.visCstName-Company li:nth-child(2) {
@@ -707,6 +709,25 @@ visitNotifyList */
     background: -ms-linear-gradient(#2476ff, #001ca8);
     background: linear-gradient(#2476ff, #001ca8);
 }
+    .visIconBottonArea .visIconBotton.delete {
+        background-image: url("../Image/SC9L20115/ChipIcon01.png"), -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #001ca8), color-stop(0.00, #2476ff));
+        background-image: url("../Image/SC9L20115/ChipIcon01.png"), -webkit-linear-gradient(#2476ff, #001ca8);
+        background-image: url("../Image/SC9L20115/ChipIcon01.png"), -ms-linear-gradient(#2476ff, #001ca8);
+        background-image: url("../Image/SC9L20115/ChipIcon01.png"), linear-gradient(#2476ff, #001ca8);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size:cover;
+    }
+
+    .visIconBottonArea .visIconBotton.stop {
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #001ca8), color-stop(0.00, #2476ff));
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), -webkit-linear-gradient(#2476ff, #001ca8);
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), -ms-linear-gradient(#2476ff, #001ca8);
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), linear-gradient(#2476ff, #001ca8);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size:cover;
+    }
 
 /*=======================================================
 InformationIcon */

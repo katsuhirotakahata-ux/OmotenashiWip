@@ -6,22 +6,6 @@ $(function(){
     // 初期表示処理
     init();
     
-    // Push関連初期化
-    // initPush();
-    
-    /////////////////////////////////////////////////////////////////////////
-    // ログclick
-    /////////////////////////////////////////////////////////////////////////
-    // 非表示ボタン押下
-    $('#exePush').on('click', function(e){
-        if(isPush){
-            isPush = false;
-        } else {
-            isPush = true;
-        }
-    });
-
-    
     /////////////////////////////////////////////////////////////////////////
     // 管理ボタン操作イベント
     /////////////////////////////////////////////////////////////////////////
@@ -33,18 +17,6 @@ $(function(){
     // 初期表示処理
     function init(){
 
-    }
-
-    /////////////////////////////////////////////////////////////////////////
-    // Push関連
-    /////////////////////////////////////////////////////////////////////////
-    // Push関連初期化処理
-    function initPush(){
-        
-        if (icrop.push && (typeof icrop.push.Execute) === 'function') {
-            icrop.push.Execute("icrop:lgin:SC9L20115@02108");
-            return;
-        }
     }
 });
 
@@ -61,7 +33,6 @@ function ReceiveXML(aXmlDocument){
     {
         // jQueryオブジェクトに変換
         xml = $.parseXML(aXmlDocument);
-        // location.reload();
         // 来店通知リスト取得
         $.post("GetRaitenList",
                 null,
@@ -69,7 +40,7 @@ function ReceiveXML(aXmlDocument){
                     // チャイム再生
                     audio.play();
                     // 来店通知リスト更新
-                    $(".visitScroll").html(data);
+                    $("#NotifyVisitListArea").html(data);
                 },
                 "html");
     }
