@@ -48,9 +48,11 @@
     <Compile Include="Common\VDO.cs" />
     <Compile Include="Interface\Api\IVehicleInitStatusService.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiService.cs" />
+    <Compile Include="Interface\Api\IVisitorSetSCService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\Api\VehicleInitStatusService.cs" />
     <Compile Include="Service\Api\VisitorAreaSetPosiService.cs" />
+    <Compile Include="Service\Api\VisitorSetSCService.cs" />
     <Compile Include="Service\L3ServiceContext.cs" />
   </ItemGroup>
   <ItemGroup>
