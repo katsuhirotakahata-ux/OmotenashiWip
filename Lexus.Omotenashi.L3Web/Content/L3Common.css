@@ -1,0 +1,336 @@
+﻿/********************************
+/*   画面全体
+********************************/
+
+/* メイン画面 */
+.L3-Display {
+    color: white;
+    font-family: 'Meiryo UI';
+    background-color: #808080;
+    height: 1010px;
+    overflow: hidden;
+    width: 1920px;
+}
+
+/* メイン画面見出 */
+.L3-Display-Head {
+    display: block;
+    height: 70px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: -ms-linear-gradient(top, #000000, #303030);
+}
+/* メイン画面見出内のdiv */
+.L3-Display-Head > div {
+    display:inline-block;
+    text-align:center;
+}
+.L3-Display-Head > div > div {
+    position:relative;
+    display:inline-block;
+    text-align:center;
+}
+.L3-Display-Head-icon {
+    height:35px;
+}
+.L3-Display-Head-Title {
+    font-size:25pt;
+    color:white;
+}
+
+/* ポップアップ画面 */
+.L3-Popup {
+    background-color: #414141;
+    border: 4px #A6A6A6 solid;
+    border-radius: 5px;
+    color: white;
+    font-family: 'Meiryo UI';
+    margin: 0;
+}
+
+/* ポップアップ画面見出 */
+.L3-Popup-Head {
+    background: -ms-linear-gradient(top, #000000, #303030);
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    color: white;
+    text-align:center;
+}
+
+/* 画面項目ヘッダ */
+.L3-Item-Head {
+    background: -ms-linear-gradient(top, #000000, #303030);
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+    color: white;
+    text-align:center;
+}
+
+/********************************
+   テキスト
+********************************/
+
+.L3-txt {
+    border-color: silver;
+    background-color: white;
+}
+
+.L3-txt-Disable {
+    border-color: black;
+    background-color: #BFBFBF;
+    color: black;
+}
+
+/********************************
+   ラベル
+********************************/
+.L3-lbl {
+}
+
+/********************************
+   トグルボタン
+********************************/
+.L3-rdo {
+    color:#7F6000;
+    background-color:#FFD966;
+    border-radius:5px;
+    border-color:#FFE976;
+}
+.L3-rdo-Disable {
+    color:#7F6000;
+    background-color:#CECECE;
+    border-radius:5px;
+}
+/********************************
+   チェックボックス
+********************************/
+
+.L3-chk {
+    display: none;
+}
+
+.L3-chk, .L3-chk:after, .L3-chk:before, .L3-chk *, .L3-chk *:after, .L3-chk *:before, .L3-chk + .L3-chk-btn {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.L3-chk::-moz-selection, .L3-chk:after::-moz-selection, .L3-chk:before::-moz-selection, .L3-chk *::-moz-selection, .L3-chk *:after::-moz-selection, .L3-chk *:before::-moz-selection, .L3-chk + .L3-chk-btn::-moz-selection {
+    background: none;
+}
+
+.L3-chk::selection, .L3-chk:after::selection, .L3-chk:before::selection, .L3-chk *::selection, .L3-chk *:after::selection, .L3-chk *:before::selection, .L3-chk + .L3-chk-btn::selection {
+    background: none;
+}
+
+.L3-chk + .L3-chk-btn {
+    outline: 0;
+    display: block;
+    width: 4em;
+    height: 2em;
+    position: relative;
+    cursor: pointer;
+}
+
+.L3-chk + .L3-chk-btn:after, .L3-chk + .L3-chk-btn:before {
+    position: relative;
+    display: block;
+    content: "";
+    width: 50%;
+    height: 100%;
+}
+
+.L3-chk + .L3-chk-btn:after {
+    left: 0;
+}
+
+.L3-chk + .L3-chk-btn:before {
+    display: none;
+}
+
+.L3-chk:checked + .L3-chk-btn:after {
+    left: 50%;
+}
+
+.L3-chk-light + .L3-chk-btn {
+    background: #f0f0f0;
+    border-radius: 2em;
+    padding: 2px;
+    -webkit-transition: all .4s ease;
+    transition: all .4s ease;
+}
+
+.L3-chk-light + .L3-chk-btn:after {
+    border-radius: 50%;
+    background: #fff;
+    -webkit-transition: all .2s ease;
+    transition: all .2s ease;
+}
+
+.L3-chk-light:checked + .L3-chk-btn {
+    background: #4cd864;
+}
+
+/********************************
+   ボタン
+********************************/
+
+.L3-btn {
+    background-color: #5a75ef;
+    border-style: none;
+    color: #ffffff;
+    background: -ms-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -moz-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -webkit-gradient(linear, left bottom, left top, from(#36d), color-stop(0.5, #248), to(#36d));
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+}
+
+.L3-btn-Disable {
+    background-color: silver;
+    border: 0px;
+    color: white;
+}
+
+/* カメラチップ*/
+.L3-Camera {
+}
+
+/* 上へチップ*/
+.L3-btn-Up {
+}
+
+/* 下へチップ*/
+.L3-btn-Down {
+}
+
+/* 左へチップ*/
+.L3-btn-Left {
+}
+
+/* 右へチップ*/
+.L3-btn-Right {
+}
+
+/********************************
+   テーブル
+********************************/
+
+/* ヘッダー */
+.L3-tbl-Head {
+    background-color: black;
+    border: white solid 1px;
+}
+
+/* 行(奇数) */
+.L3-tblRow-Odd {
+    background-color: #CBCBCB;
+    border: white solid 1px;
+    color: black;
+    font-weight: bold;
+}
+
+/* 行(偶数) */
+.L3-tblRow-Even {
+    background-color: #E7E7E7;
+    border: white solid 1px;
+    color: black;
+    font-weight: bold;
+}
+/* セル */
+.L3-tblCell {
+    border: white solid 1px;
+}
+
+/********************************
+   サイズ
+********************************/
+.L3-WaitPanel {
+    background-color: rgba(0, 0, 0, 0.7);
+    left: 0px;
+    height: 100%;
+    position: absolute;
+    top: 0px;
+    width: 100%;
+    z-index: 999;
+}
+
+.L3-WaitPanel2 {
+    background-color: rgba(0, 0, 0, 0.7);
+    left: 0px;
+    height: 100%;
+    position: absolute;
+    top: 0px;
+    width: 100%;
+    z-index: 1999;
+}
+
+/********************************
+   サイズ
+********************************/
+
+/* フルサイズ */
+.L3-Size-Max {
+    height: 100%;
+    width: 100%;
+}
+
+/* 50% * 50%サイズ */
+.L3-Size-Half {
+    height: 50%;
+    width: 50%;
+}
+
+/* 25% * 25%サイズ*/
+.L3-Size-Quart {
+    height: 25%;
+    width: 25%;
+}
+
+/********************************
+   人管理チップ
+********************************/
+
+/* 影 */
+.L3-Drop-Shadow {
+    box-shadow: 0px 2px 6px 1px #0f0f0f;
+    -moz-box-shadow: 0px 2px 6px 1px #0f0f0f;
+    -webkit-box-shadow: 0px 2px 6px 1px #0f0f0f;
+}
+
+/* 来店者チップ*/
+.L3-Visitor {
+    background: -ms-linear-gradient(top, #000000, #303030, #000000);
+    border-radius: 5px;
+    box-sizing: border-box;
+    color: white;
+    margin: 5px;
+    overflow: hidden;
+    padding: 5px;
+}
+
+/* SC社員チップ*/
+.L3-Visitor-SC {
+    border-radius: 5px;
+    box-sizing: border-box;
+    color: white;
+    margin: 5px;
+    padding: 5px;
+    width: 100%;
+}
+
+/********************************
+   車管理チップ
+********************************/
+/* 車チップ*/
+.L3-Vehicle {
+}
+
+/********************************
+   jquery-ui-popup
+********************************/
+.no-titlebar .ui-dialog-titlebar {
+    display: none;
+}

@@ -131,12 +131,15 @@
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
+    <Compile Include="Controllers\SC9L30313Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\L3Common.css" />
+    <Content Include="Content\SC9L30313.css" />
     <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
     <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
     <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
@@ -208,7 +211,9 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\knockout-2.2.0.debug.js" />
     <Content Include="Scripts\knockout-2.2.0.js" />
+    <Content Include="Scripts\L3Common.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\SC9L30313.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -223,6 +228,7 @@
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\DummyLogin\Login.cshtml" />
     <Content Include="Views\DummyLoginTest\Index.cshtml" />
+    <Content Include="Views\SC9L30313\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -72,6 +72,7 @@
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
     <Compile Include="Interface\Common\IVisitorRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
+    <Compile Include="Interface\Views\ISC9L30313Repository.cs" />
     <Compile Include="L3BaseRepository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -80,6 +81,7 @@
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
     <Compile Include="Repository\Common\VisitorRepository.cs" />
+    <Compile Include="Repository\Views\SC9L30313Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
@@ -87,10 +89,7 @@
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Interface\Views\" />
-    <Folder Include="Repository\Views\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

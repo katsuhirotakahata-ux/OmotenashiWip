@@ -1,0 +1,393 @@
+﻿//
+// Lexus おもてなし管理
+//
+// SRC_VERSION=00.01.00
+// 作成者：NTPS 岡田
+// 作成日：2016/09/26
+// 更新履歴      更新日           担当者           内容
+// 00.01.00      2016/09/29       NTPS 岡田        新規作成
+//
+
+/**
+ * @fileOverview 呈茶マスタ設定(L30313).
+ */
+
+/**
+ * グローバル変数.
+ */
+var L30313;
+var L30313Biz;
+var L30313Model;
+var L30313Const;
+
+/**
+ * 内部処理.
+ */
+(function () {
+    "use strict";
+
+    /**
+     * 画面Model.
+     */
+    L30313Model = {
+
+
+        /* マスタ登録時のパラメータobjの作成 */
+        _createRegistPara: function (aDrinkCode, aDrinkName, aDispNo, aDispChecked) {
+            var obj = {
+                drinkCode: aDrinkCode,
+                drinkName: aDrinkName,
+                dispNo: aDispNo,
+                dispEnable: L30313Biz._IsChecked(aDispChecked),
+            }
+            return obj;
+        },
+
+    },
+
+    /**
+     * 画面内定数.
+     */
+    L30313Const = {
+
+        /* 入力エラーコード */
+        INPUT_ERR : {
+            SUCCESS: 0,                    // エラー無し
+            ADD_MAX: 1,                    // 100件を超えては登録できない
+            INPUT: 2,                      // 入力エラー
+            LOGIC: 3,                      // ロジックエラー
+            DUPLICATE_NAME: 4,             // ドリンク名称重複エラー
+        }
+    },
+
+    /**
+     * 画面処理.
+     */
+    L30313 = {
+
+        NewRecodeCnt: 0,               // 新規追加レコード番号
+
+        
+        /* 追加ボタン */
+        onbtnRowAdd: function (obj) {
+
+            // ドリンクIDを割り振る
+            var drId = L30313Biz._createDRId();
+            var drName = $("#L30313_txtNewDrinkName").val();
+            var dispNo = L30313._getMaxDispNo();
+
+            // 追加チェック
+            var errCode = L30313._IsAddRow(drId, drName, dispNo);
+            if (errCode != L30313Const.INPUT_ERR.SUCCESS) {
+                L30313._errorAlert(errCode);
+                return false;
+            }
+
+            // テーブルに行を追加する
+            L30313._createRow(drId, dispNo, drName);
+
+            // 入力値をクリアする
+            $("#L30313_txtNewDrinkName").val("");
+
+            return false;
+        },
+
+        /* 登録ボタン */
+        onbtnRegist: function (obj) {
+            var para = [];
+
+            // 呈茶不要を追加
+            var TopObj = L30313Model._createRegistPara("00",
+                                                     $("#L30313_DR00_DrName")[0].innerText,
+                                                     0,
+                                                     $("#L30313_DR00_Disp:checked").val());
+
+            // パラメータとして追加する
+            para.push(TopObj)
+
+            // その他ドリンクを追加
+            var tr = $("#L30313_masterTable tr");
+            $(tr).each(function () {
+
+                var id = this.id.replace("L30313_","");
+                var Obj = L30313Model._createRegistPara(id,
+                                                      $("#L30313_trDrName_" + id)[0].innerText,
+                                                      $("#L30313_trdispNo_" + id)[0].innerText,
+                                                      $("#L30313_chkID_" + id + ":checked").val());
+
+                // パラメータとして追加する
+                para.push(Obj)
+            })
+
+            // DB登録
+            L30313Biz._setMasterTeble(para);
+
+            return false;
+        },
+
+        /* 閉じるボタン */
+        onbtnClose: function (bool) {
+
+            // 親画面にクローズの依頼
+            parent.L30303.closePopup_L30303(bool);
+
+            return false;
+        },
+        
+        /* 上へボタン */
+        onbtnSortUp: function (obj) {
+
+            // クリック行と上の行を入替
+            var tr = obj.parentNode.parentNode;
+            if (tr.previousElementSibling != null) {
+                $(tr).insertBefore(tr.previousElementSibling);
+            }
+
+            // 表示順番を更新する
+            L30313._setDispNo();
+
+            return false;
+        },
+        
+        /* 下へボタン */
+        onbtnSortDown: function (obj) {
+
+            // クリック行と下の行を入替
+            var tr = obj.parentNode.parentNode;
+            if (tr.nextElementSibling != null) {
+                $(tr).insertAfter(tr.nextElementSibling);
+            }
+
+            // 表示順番を更新する
+            L30313._setDispNo();
+
+            return false;
+        },
+        
+        /* 削除ボタン */
+        onbtnRowDel: function (obj) {
+            // 行要素を取得
+            var tr = obj.parentNode.parentNode;
+
+            // 行を削除する
+            $("#L30313_masterTable tr").eq(tr.rowIndex).remove();
+
+            // 表示順番を更新する
+            L30313._setDispNo();
+
+            return false;
+        },
+
+        /* 表示順番を取得する */
+        _getMaxDispNo: function () {
+            var obj = $("[id*=L30313_trdispNo_]");
+            
+            var dispMaxNo = 0;
+            $(obj).each(function (){
+                var dispNo = parseInt(this.innerText);
+                if (dispMaxNo < dispNo) {
+                    dispMaxNo = dispNo;
+                }
+            })
+            return (dispMaxNo + 1);
+        },
+        
+        /* 表示順番を振り直す */
+        _setDispNo: function () {
+            var dispNo = 1;
+            var obj = $("[id*=L30313_trdispNo_]");
+            $(obj).each(function (){
+                this.innerText = dispNo;
+                dispNo++;
+            })
+        },
+
+        /* 新規追加できるか確認する */
+        _IsAddRow: function (drId, drName, dispNo) {
+            var err = L30313Const.INPUT_ERR.SUCCESS;
+
+            // 必須項目エラー
+            if (drName.trim() == "") {
+                err = L30313Const.INPUT_ERR.INPUT;
+            }
+
+            // 登録限界チェックエラー
+            var cnt = 0;
+            var obj = $("[id*=L30313_trdispNo_]");
+            $(obj).each(function () {
+                cnt++;
+                if (cnt >= 99) {
+                    err = L30313Const.INPUT_ERR.ADD_MAX;
+                }
+            })
+
+            // 名前重複チェックエラー
+            var obj = $("[id*=L30313_trDrName_]");
+            $(obj).each(function () {
+                if (this.innerText == drName) {
+                    err = L30313Const.INPUT_ERR.DUPLICATE_NAME;
+                }
+            })
+
+            return err;
+        },
+        
+        /* テーブルに行を追加する */
+        _createRow: function ( DRid , DispOrder , DrinkName) {
+            var addhtml = [];
+
+            // id設定
+            var trID = "L30313_" + DRid;
+            var dispID = "L30313_trdispNo_" + DRid;
+            var Name = "L30313_trDrName_" + DRid;
+            var chkID = "L30313_chkID_" + DRid;
+            var upID = "L30313_btnSortUp_" + DRid;
+            var downID = "L30313_btnSortDown_" + DRid;
+            var delID = "L30313_btnRowDel_" + DRid;
+
+            // html作成
+            addhtml.push('<tr id="' + trID + '" class="L30313_tr">');
+            addhtml.push('    <td id="' + dispID + '" class="L30313_tr1 L30313_tr L3-txt-Disable" value="">' + DispOrder + '</td>');
+            addhtml.push('    <td class="L30313_tr2 L30313_tr">' + DRid + '</td>');
+            addhtml.push('    <td id="' + Name + '"  class="L30313_tr3 L30313_tr L3-txt-Disable">' + DrinkName + '</td>');
+            addhtml.push('    <td class="L30313_tr4 L30313_tr">');
+            addhtml.push('        <input id="' + chkID + '" type="checkbox" class="L3-chk L3-chk-light" name="example" checked="checked">');
+            addhtml.push('        <label class="L3-chk-btn" for="' + chkID + '"></label>');
+            addhtml.push('    </td>');
+            addhtml.push('    <td class="L30313_tr5">');
+            addhtml.push('        <input id="' + upID + '"class="L3-btn"  type="button" value="↑" />');
+            addhtml.push('    </td>');
+            addhtml.push('    <td class="L30313_tr6">');
+            addhtml.push('        <input id="' + downID + '"class="L3-btn"  type="button" value="↓" />');
+            addhtml.push('    </td>');
+            addhtml.push('    <td class="L30313_tr7">');
+            addhtml.push('        <input id="' + delID + '"class="L3-btn"  type="button" value="削除" />');
+            addhtml.push('    </td>');
+            addhtml.push('</tr>');
+            
+            // テーブルに追加する
+            $("#L30313_masterTable").append(addhtml.join(''));
+
+            // 各ボタンのイベントを追加する
+            $("#" + upID).on("click", L30313_eventSortUp);
+            $("#" + downID).on("click", L30313_eventSortDown);
+            $("#" + delID).on("click", L30313_eventDel);
+        },
+        
+        /* エラーメッセージを表示 */
+        _errorAlert: function (errCode) {
+            var ErrMsg = "ロジックエラーが発生しました";
+            switch (errCode) {
+                case L30313Const.INPUT_ERR.INPUT:
+                    ErrMsg = "ドリンク名が入力されていません";
+                    break;
+                case L30313Const.INPUT_ERR.ADD_MAX:
+                    ErrMsg = "これ以上登録することはできません";
+                    break;
+                case L30313Const.INPUT_ERR.DUPLICATE_NAME:
+                    ErrMsg = "ドリンク名が重複しています";
+                    break;
+            }
+            L3Common.doErrAlert(L3Const.MESSAGE.ERR, ErrMsg, errCode);
+        },
+
+        /* エラーメッセージを表示 */
+        _DbErrorAlert: function (errCode) {
+            var ErrMsg = "呈茶マスタの登録に失敗しました"; // エラーメッセージがちゃんと定義されたら直す
+            L3Common.doErrAlert(L3Const.MESSAGE.ERR, ErrMsg, errCode);
+        },
+    },
+
+    /**
+     * ビジネスロジック.
+     */
+    L30313Biz = {
+        
+        /* チェックボックスのOn/Off */
+        _IsChecked: function (checked) {
+            if (checked == "on") {
+                return L3Const.ON;
+            } else {
+                return L3Const.OFF;
+            }
+        },
+
+        /* 新規のドリンクIdを割り振る */
+        _createDRId: function () {
+            L30313.NewRecodeCnt++;
+            var str = "NR" + L3Common.formatNumber(L30313.NewRecodeCnt , 2);
+            return str;
+        },
+
+        /* マスタ登録 */
+        _setMasterTeble: function (para) {
+
+            // クエリストリングから取得
+            var Query = L3Common.getUrlVars();
+
+            L3Common.post('SC9L30313/RegistMasterTable',
+            {
+                cdKaisya: Query.cdKaisya,
+                cdTenpo: Query.cdTenpo,
+                aData: JSON.stringify(para),
+            },
+            function (aData, aTextStatus, aJqXHR) {
+                // 成功時
+                if (aData == L3Const.ERR_CODE.SUCCESS) {
+                    // 画面を閉じる
+                    L30313.onbtnClose(true);
+                } else {
+                    // エラーアラートを表示する
+                    L30313._DbErrorAlert(aData);
+                }
+            },
+            function (aJqXHR, aTextStatus, aErrorThrown) {
+                // 通信エラー等時の処理
+                L30313._DbErrorAlert(L3Const.ERR_CODE.SEQUENCE);
+            });
+        },
+    }
+
+})();
+
+/**
+ * 画面イベント処理.
+ */
+$(function () {
+    /* 追加ボタン */
+    $("#L30313_btnRowAdd").on('click', function (e) {
+        return L30313.onbtnRowAdd(this);
+    });
+
+    /* 登録ボタン */
+    $("#L30313_btnRegist").on('click', function (e) {
+        return L30313.onbtnRegist(this);
+    });
+
+    /* 閉じるボタン */
+    $("#L30313_btnClose").on('click', function (e) {
+        return L30313.onbtnClose(false);
+    });
+
+    /* 上へボタン */
+    $("[id*=L30313_btnSortUp_]").on('click', L30313_eventSortUp);
+    /* 下へボタン */
+    $("[id*=L30313_btnSortDown_]").on('click', L30313_eventSortDown);
+    /* 削除ボタン */
+    $("[id*=L30313_btnRowDel_]").on('click', L30313_eventDel);
+});
+
+/* 上へボタン */
+function L30313_eventSortUp(e) {
+    L30313.onbtnSortUp(this);
+};
+/* 下へボタン */
+function L30313_eventSortDown(e) {
+    L30313.onbtnSortDown(this);
+};
+/* 削除ボタン */
+function L30313_eventDel(e) {
+    L30313.onbtnRowDel(this);
+};
+
+
