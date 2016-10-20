@@ -12,6 +12,20 @@ namespace Lexus.Omotenashi.L2Biz.Models
     /// </summary>
     public class SC9L20115Model : BaseModel
     {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L20115Model()
+        {
+            VisitAreaData = new SC9L20115AreaData();
+            ComingStoreAreaData = new SC9L20115AreaData();
+            ClosedAreaData = new SC9L20115AreaData();
+            DeleteAreaData = new SC9L20115AreaData();
+        }
+
+        #endregion
+
         /// <summary>
         /// 端末ID
         /// </summary>
@@ -23,9 +37,24 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string cdZyogai { get; set; }
 
         /// <summary>
-        /// 来店通知情報リスト
+        /// 来店エリアチップデータ
         /// </summary>
-        public List<RaitenTsuchiInfoDTO> raitenInfoList { get; set; }
+        public SC9L20115AreaData VisitAreaData { get; set; }
+
+        /// <summary>
+        /// 店内エリアチップデータ
+        /// </summary>
+        public SC9L20115AreaData ComingStoreAreaData { get; set; }
+
+        /// <summary>
+        /// 退店エリアチップデータ
+        /// </summary>
+        public SC9L20115AreaData ClosedAreaData { get; set; }
+
+        /// <summary>
+        /// 削除/非通知エリアチップデータ
+        /// </summary>
+        public SC9L20115AreaData DeleteAreaData { get; set; }
 
         /// <summary>
         /// 来店目的マスタリスト

@@ -45,7 +45,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(" 初期表示処理 開始");
 
                 // モデル作成
-                this.Model = this.Context.SC9L20115Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, FUNC_ID, UserInfo.CdSyain);
+                //this.Model.VisitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", new string[] {"A", "B"});
+
                 // プッシュID登録
                 if (this.Model != null)
                 {
@@ -64,18 +65,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
-        /// 来店通知リスト部分更新
+        /// 来店エリアのリロード処理
         /// </summary>
         /// <returns></returns>
-        public ActionResult GetRaitenList()
+        public ActionResult ReloadVisitArea(string areaType, string[] cameraList)
         {
             try
             {
-                Log.Info(" 来店通知リスト（部分更新）取得 開始");
-                // モデル作成
-                this.Model = this.Context.SC9L20115Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, FUNC_ID, UserInfo.CdSyain);
-                Log.Info(" 来店通知リスト（部分更新）取得 終了");
-                return PartialView("_RaitenList", this.Model);
+                Log.Info(" 来店エリア（部分更新）取得 開始");
+                this.Model.VisitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, areaType, cameraList);
+                Log.Info(" 来店エリア（部分更新）取得 終了");
+                return PartialView("_NotifyVisitList", this.Model);
             }
             catch (Exception e)
             {
@@ -83,7 +83,45 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 throw;
             }
         }
-        
+
+        /// <summary>
+        /// 店内エリアのリロード処理
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult ReloadStoreArea(string areaType, string[] cameraList)
+        {
+
+
+
+            return new EmptyResult();
+        }
+
+        /// <summary>
+        /// 店内エリアのリロード処理
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult ReloadCloseArea(string areaType, string[] cameraList)
+        {
+
+
+
+            return new EmptyResult();
+        }
+
+        /// <summary>
+        /// 店内エリアのリロード処理
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult ReloadDeleteArea(string areaType, string[] cameraList)
+        {
+
+
+
+            return new EmptyResult();
+        }
+
+
+
         #endregion
     }
 }

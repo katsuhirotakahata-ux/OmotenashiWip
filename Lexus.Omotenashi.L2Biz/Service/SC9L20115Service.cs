@@ -32,8 +32,37 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
         #endregion
 
+        #region 公開定数
+
+        /// <summary>
+        /// 入力XML共通の属性項目ごとのサイズ
+        /// </summary>
+        public static class AreaType
+        {
+            /// <summary>
+            /// 来店
+            /// </summary>
+            public static readonly string TransmissionDate = "1";
+
+            /// <summary>
+            /// 店内
+            /// </summary>
+            public static readonly string KaisyaCode = "2";
+
+            /// <summary>
+            /// 退店
+            /// </summary>
+            public static readonly string TenpoCode = "3";
+
+            /// <summary>
+            /// 削除/非通知
+            /// </summary>
+            public static readonly string NotifyVisitId = "4";
+        }
+        #endregion
+
         #region 公開関数
-        
+
         /// <summary>
         /// 初期表示用の画面表示情報を取得
         /// </summary>
@@ -48,13 +77,33 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 端末情報を取得
             model = GetTanmatuInfo(kaisyaCd, tenpoCd, kinouCd, syainCd);
             // 来店通知リストを取得
-            model.raitenInfoList = GetRaitenInfoList(kaisyaCd, tenpoCd, model.cdZyogai);
+            model.VisitAreaData.dispAreaType = "1";
+            model.VisitAreaData.chipList = GetRaitenInfoList(kaisyaCd, tenpoCd, model.cdZyogai);
+
             // 来店目的リストを取得
             model.raitenmokutekiList = GetRaitenmokutekiList(kaisyaCd, tenpoCd);
 
             return model;
         }
 
+        /// <summary>
+        /// 来店通知チップ表示エリア情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="areaType">エリアタイプ</param>
+        /// <param name="cameraCd">取得対象ゲートカメラコード</param>
+        /// <returns>エリア情報</returns>
+        public SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string areaType, string[] cameraCd = null) 
+        {
+            // TODO：詳細は後から
+            SC9L20115AreaData ret = new SC9L20115AreaData();
+
+            ret.dispAreaType = areaType;
+            ret.chipList = GetRaitenInfoList(kaisyaCd, tenpoCd, string.Empty);
+
+            return ret;
+        }
         #endregion
 
         #region 非公開関数

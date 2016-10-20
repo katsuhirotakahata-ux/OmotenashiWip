@@ -1066,3 +1066,41 @@ popupContentsArea */
     background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
     opacity: 1;
 }
+
+/*=======================================================
+LoadingIcon */
+.SC9L20115_Loading{
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 5000;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+}
+.SC9L20115_LoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 50%; top: 50%; width: 75px; height: 75px; position: absolute;
+}
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
+}
+
+#visitListLoading {
+    position:absolute;
+    top:50px;
+    width:1610px;
+    height:775px;
+}
+
+#faceListLoading {
+    position:absolute;
+    top:55px;
+    left:10px;
+    width:260px;
+    height:725px;
+
+
+}

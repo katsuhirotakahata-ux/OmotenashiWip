@@ -329,6 +329,7 @@
     <Content Include="Views\SC9L20115\_DeleteList.cshtml" />
     <Content Include="Views\SC9L20115\_FaceList.cshtml" />
     <Content Include="Views\SC9L20115\_AndonArea.cshtml" />
+    <Content Include="Views\SC9L20115\_ChipList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

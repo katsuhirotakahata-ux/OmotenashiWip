@@ -132,15 +132,42 @@ common */
     cursor:pointer;
 }
 
-    .sectionHeader.seach {
-        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #00b377), color-stop(0.52, #006644), color-stop(0.00, #003322));
-        background: -webkit-linear-gradient(top, #00b377 0%, #006644 52%, #003322 100%);
-        background: -ms-linear-gradient(top, #00b377 0%, #006644 52%, #003322 100%);
-        background: linear-gradient(to bottom, #00b377 0%, #006644 52%, #003322 100%);
-        -webkit-animation: hightlightAnimete 0.5s ease-in-out 5; /* Chrome, Safari, Opera */
-        animation: hightlightAnimete 0.5s ease-in-out 5;
-        opacity: 0.7;
-    }
+.tabHeader {
+    height: 50px;
+    line-height: 50px;
+    width: 23%;
+    float: left;
+    text-align: center;
+    color: #ffffff;
+    overflow: hidden;
+    font-size: 25px;
+    margin-bottom: 0px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    text-shadow: 2px 2px 0px #696969;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
+    background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+    background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+    background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);
+    opacity: 0.7;
+    cursor:pointer;
+}
+
+ .tabHeader.seach {
+     background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #cccc00), color-stop(0.52, #ffff33), color-stop(0.00, #999900));
+     background: -webkit-linear-gradient(top, #cccc00 0%, #ffff33 52%, #999900 100%);
+     background: -ms-linear-gradient(top, #cccc00 0%, #ffff33 52%, #999900 100%);
+     background: linear-gradient(to bottom, #cccc00 0%, #ffff33 52%, #999900 100%);
+     opacity: 0.7;
+ }
+
+ .tabHeader.active {
+        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #1f1f1f), color-stop(0.52, #454545), color-stop(0.00, #1f1f1f));
+        background: -webkit-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+        background: -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+        background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+        opacity: 1;
+ }
 
 /* Chrome, Safari, Opera */
 @-webkit-keyframes hightlightAnimete {
