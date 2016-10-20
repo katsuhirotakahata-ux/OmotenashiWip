@@ -311,6 +311,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 CdKsnsya = FUNC_ID_RECV_NUMBER,
                                 CdSksikino = FUNC_ID_RECV_NUMBER,
                                 CdKsnkino = FUNC_ID_RECV_NUMBER
+                                KnOkyakuse = Trim(resInfo.KnOkyakuse),
+                                KnOkyakume = Trim(resInfo.KnOkyakume),
+                                KjOkyakum1 = Trim(resInfo.KjOkyakum1),
+                                KjOkyakum2 = Trim(resInfo.KjOkyakum2)
                             };
 
                             // 来店通知_車両を作成
@@ -420,6 +424,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     if (customerEntity != null)
                                     {
                                         // 顧客情報を保持
+                                        customerEntity.KnMeigime = Trim(customerEntity.KnMeigime);
+                                        customerEntity.KjMeigime = Trim(customerEntity.KjMeigime);
                                         customerEntity.DtSakusei = DateTime.Now;
                                         customerEntity.DtKosin = DateTime.Now;
                                         customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
@@ -444,6 +450,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         {
                             // 会社名を略称変換
                             customerEntity.KjMeigime = ChangeUtility.ChangecompanyName(customerEntity.KjMeigime);
+                            // 会社名（カナ）を略称変換
+                            customerEntity.KnMeigime = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KnMeigime);
+                            // お客様カナ姓を略称変換
+                            customerEntity.KnOkyakuse = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KnOkyakuse);
+                            // お客様カナ名を略称変換
+                            customerEntity.KnOkyakume = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KnOkyakume);
+                            // お客様名漢字１を略称変換
+                            customerEntity.KjOkyakum1 = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum1);
+                            // お客様名漢字２を略称変換
+                            customerEntity.KjOkyakum2 = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum2);
                         }
 
                         // 「来店通知」APIを用いて情報登録と各種通知

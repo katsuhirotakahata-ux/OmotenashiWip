@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
 @{
     Layout = null;
@@ -152,3 +153,107 @@
 </body>
 </html>
 
+=======
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <meta charset="UTF-8">
+    <title>ReceptonBoard</title>
+    <meta name="Author" content="" />
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" href="~/Content/Common.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?20161019161200">
+    <!-- script -->
+    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js"></script>
+    <script type="text/javascript" src="~/Scripts/common.js?1"></script>
+    <script type="text/javascript" src="~/Scripts/ReceptionBoardJson.js"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?20161006212000"></script>
+    <script>
+        // プッシュID登録
+        icrop.getUser = function () {
+            return '@Model.PushUserId'
+        };
+        // 通知履歴ボタン押下
+        $(function () {
+            $('#btnNofHis').on('click', function (e) {
+                $("#divLoadingIcon").show();
+                location.href = '@Url.Content("~/SC9L20121/")';
+            });
+        });
+    </script>
+</head>
+<body">
+@*    <!-- audio -->
+    <audio id="sound-file" preload="auto">
+        <source src="../Sound/003.mp3" type="audio/mp3">
+    </audio>
+    <!-- end audio -->
+*@
+    <!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
+    </div>
+    <!-- End Loading -->
+
+    <!-- Overlay -->
+    <div id="overlay"></div>
+    <!-- End Overlay -->
+
+    <!-- Header -->
+    <div id="headerArea" class="header">
+        <div class="log">
+            <img id="Logo" src="@Url.Content("~/Image/log.png")" alt="">
+        </div>
+        <div class="title">ReceptionBoard</div>
+        <input type="hidden" id="tanmatuCd" value="@Model.cdTanmatu" />
+        <input type="hidden" id="zyogaiCd" value="@Model.cdZyogai" />
+    </div>
+    <!-- End Header -->
+
+    <!-- MainArea -->
+    <div id="mainArea">
+        <div id="contentsArea">
+            <div id="contentsLeft">
+                <div class="section-col visitArea">
+                    <div class="visitHeader">来店通知リスト</div>
+                    <div class="visitScroll">
+                        @Html.Partial("_RaitenList", Model);
+                    </div>
+                </div>
+            </div>
+            <div id="contentsRight">
+                <div class="section-col MngArea">
+                    <div class="visitHeader visitHeaderRotate">
+                        <div class="FontRotate" style="right: 400px">管</div>
+                        <div class="FontRotate" style="left: 400px">理</div>
+                    </div>
+                    <div class="MngScroll">
+                        <div id="btnNofHis" class="MngChip">
+                            <div class="MngChipTitle">通知履歴</div>
+                            <div class="MngChipIcon MngNofHis"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End MainArea -->
+
+    <!-- Footer -->
+    <!--
+    <div id="footerArea" class="footer">
+        <div id="exePush"></div>
+    </div>
+    -->
+    <!-- End Footer -->
+    <div id="exePush"></div>
+</body>
+</html>
+
+>>>>>>> master
