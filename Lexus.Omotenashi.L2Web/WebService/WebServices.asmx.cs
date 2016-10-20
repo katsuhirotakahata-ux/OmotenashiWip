@@ -843,6 +843,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
             return resData;
         }
 
+        /// <summary>
+        /// 顔認証受信IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果</returns>
         [WebMethod]
         [ValidateInput(false)]
         public IC9L20130ResponseXmlData IC9L20130(string paraXml)
@@ -869,17 +874,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, true, paraXml);
 
-                // サービスコンテキスト
-                l2ServiceContext = new L2ServiceContext("IC9L20130");
-
-                // XML項目の取得とともに値の検査を行う
-                //XDocument reqXml = XDocument.Parse(paraXml);
-                //xmlData = new IC9L20130RequestXmlData(reqXml);
                 using (StringReader reader = new StringReader(paraXml))
                 {
-                    //xmlData = l2ServiceContext.IC9L20130Service.CreateRequestXml(paraXml);
                     XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
-                    IC9L20130RequestXmlData data = (IC9L20130RequestXmlData)outXml.Deserialize(reader);
+                    xmlData = (IC9L20130RequestXmlData)outXml.Deserialize(reader);
                 }
             }
             catch (L2WebServiceException wex)
