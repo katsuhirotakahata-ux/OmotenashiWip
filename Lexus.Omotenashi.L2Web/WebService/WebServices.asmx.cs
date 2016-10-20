@@ -873,6 +873,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
             {
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, true, paraXml);
+                // サービスコンテキスト
+                l2ServiceContext = new L2ServiceContext("IC9L20130");
 
                 using (StringReader reader = new StringReader(paraXml))
                 {
