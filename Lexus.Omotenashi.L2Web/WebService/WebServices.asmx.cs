@@ -82,7 +82,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// </summary>
         private const string FUNC_ID_RCV_FACECHECK_CREATE = "IC9L20137";
         #endregion
-        
+
         #endregion
 
         #region プロパティ
@@ -608,7 +608,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             }
             return resData;
         }
-        
+
         /// <summary>
         /// お出迎え回答受信IF
         /// </summary>
@@ -721,19 +721,19 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // サービスコンテキスト
                 l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_FACECHECK_CREATE);
 
-                // XML項目の取得とともに値の検査を行う
-                XDocument reqXml = XDocument.Parse(paraXml);
-                xmlData = new IC9L20137RequestXmlData(reqXml);
+                //xml解析
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20137RequestXmlData));
+                    xmlData = (IC9L20137RequestXmlData)outXml.Deserialize(reader);
+                }
 
-                if (xmlData.IsHasError)
-                {
-                    ResultList = xmlData.ResultList;
-                }
-                else
-                {
-                    // TODO 3)	顔認証情報の登録
-                    ResultList = xmlData.ResultList;
-                }
+                //入力チェック
+                bool IsHasError = false;
+                l2ServiceContext.IC9L20137Service.CheckData(xmlData, ref IsHasError, ref ResultList);
+
+                //顔認証登録結果の登録
+                l2ServiceContext.IC9L20137Service.UpdateFaceCheckInfo(xmlData, ref ResultList);
             }
             catch (L2WebServiceException wex)
             {
@@ -756,8 +756,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
             {
                 ResultList.Add(new IC9L20137ResponseXmlData.ResultInformation()
                 {
-                ResultCode = WebServiceUtil.SystemError,
-                Message = ex.Message
+                    ResultCode = WebServiceUtil.SystemError,
+                    Message = ex.Message
                 });
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);

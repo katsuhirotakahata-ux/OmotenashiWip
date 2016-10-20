@@ -68,6 +68,7 @@
     <Compile Include="Interface\ISC9L20124Repository.cs" />
     <Compile Include="Interface\ISC9L20125Repository.cs" />
     <Compile Include="Interface\ISC9L20121Repository.cs" />
+    <Compile Include="Interface\IIC9L20137Repository.cs" />
     <Compile Include="L2DataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -85,6 +86,7 @@
     <Compile Include="SC9L20124Repository.cs" />
     <Compile Include="SC9L20125Repository.cs" />
     <Compile Include="SC9L20121Repository.cs" />
+    <Compile Include="IC9L20137Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

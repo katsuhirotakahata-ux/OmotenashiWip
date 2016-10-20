@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Xml.Serialization;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {
@@ -105,11 +104,32 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <remarks></remarks>
         public class RootDetail
         {
-            [XmlElement(ElementName = "ResultInformationList")]
-            public ResultInformationList ResultInformationList { get; set; }
+            /// <summary>
+            /// ResultInformationListタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultInformationList", IsNullable = false)]
+            private ResultInformationList outResultInformationList;
+
+            /// <summary>
+            /// ResultInformationListタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultInformationList", IsNullable = false)]
+            public ResultInformationList ResultInformationList
+            {
+                get { return outResultInformationList; }
+                set { outResultInformationList = value; }
+            }
+
         }
 
-        [XmlRoot(ElementName = "ResultInformation")]
+        /// <summary>
+        /// ResultInformationタグ用クラス
+        /// </summary>
+        /// <remarks></remarks>
         public class ResultInformation
         {
             /// <summary>
@@ -123,7 +143,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// Messageタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = false)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = true)]
             private string outMessage;
 
             /// <summary>
@@ -145,19 +165,41 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = false)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = true)]
             public string Message
             {
                 get { return outMessage; }
                 set { outMessage = value; }
             }
+
         }
 
-        [XmlRoot(ElementName = "ResultInformationList")]
+        /// <summary>
+        /// ResultInformationListタグ用クラス
+        /// </summary>
+        /// <remarks></remarks>
         public class ResultInformationList
         {
-            [XmlElement(ElementName = "ResultInformation")]
-            public List<ResultInformation> ResultInformation { get; set; }
+            /// <summary>
+            /// ResultInformationタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultInformation", IsNullable = false)]
+            private List<ResultInformation> outResultInformation;
+
+            /// <summary>
+            /// ResultInformationタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultInformation", IsNullable = false)]
+            public List<ResultInformation> ResultInformation
+            {
+                get { return outResultInformation; }
+                set { outResultInformation = value; }
+            }
+
         }
     }
 }
