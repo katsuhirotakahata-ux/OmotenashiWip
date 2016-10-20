@@ -238,16 +238,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
                 get { return outMjKaoImageSPath; }
                 set { outMjKaoImageSPath = value; }
             }
-
-            /// <summary>
-            /// MjKaoImageLPathタグ用のプロパティ
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageLPath", IsNullable = false)]
-            public string MjKaoImageLPath
-            {
-                get { return outMjKaoImageLPath; }
-                set { outMjKaoImageLPath = value; }
-            }
         }
     }
 }

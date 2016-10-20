@@ -63,8 +63,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 IdKaoTouroku = "dummy",
                 IdCustomer = "dummy",
-                MjKaoImageSPath = "dummy",
-                MjKaoImageLPath = "dummy"
+                MjKaoImageSPath = "dummy"
             });
             // TODO: DB設計が決まり次第、値を格納
             /* if (data != null)
@@ -73,8 +72,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
              *      {
              *          IdKaoTouroku = x.XXXX,
              *          IdCustomer = x.XXXX,
-             *          MjKaoImageSPath = x.XXXX,
-             *          MjKaoImageLPath = x.XXXX
+             *          MjKaoImageSPath = x.XXXX
              *      }));
              * }
              */

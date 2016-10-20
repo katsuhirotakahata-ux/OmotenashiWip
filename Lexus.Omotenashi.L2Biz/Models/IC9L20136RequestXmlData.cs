@@ -107,7 +107,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             TransmissionDate = WebServiceUtil.Value(WebServiceUtil.Track(headNode, "TransmissionDate"));
             
             //Detailノードの値設定
-            XElement detailNode = WebServiceUtil.Track(dataXml, "Request", "Deetail");
+            XElement detailNode = WebServiceUtil.Track(dataXml, "Request", "Detail");
             KaisyaCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdKaisya"));
             TenpoCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdTenpo"));
         }
