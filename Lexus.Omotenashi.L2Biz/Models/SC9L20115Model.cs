@@ -37,6 +37,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string cdZyogai { get; set; }
 
         /// <summary>
+        /// 来店目的マスタリスト
+        /// </summary>
+        public List<TVWL206MDTO> raitenmokutekiList { get; set; }
+
+        /// <summary>
         /// 来店エリアチップデータ
         /// </summary>
         public SC9L20115AreaData VisitAreaData { get; set; }
@@ -57,8 +62,13 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public SC9L20115AreaData DeleteAreaData { get; set; }
 
         /// <summary>
-        /// 来店目的マスタリスト
+        /// アンドンエリア情報
         /// </summary>
-        public List<TVWL206MDTO> raitenmokutekiList { get; set; }
+        public SC9L20115AndonAreaData AndonData { get; set; }
+
+        /// <summary>
+        /// 顔認証エリア情報
+        /// </summary>
+        public SC9L20115FaceAreaData FaceAreaData { get; set; }
     }
 }

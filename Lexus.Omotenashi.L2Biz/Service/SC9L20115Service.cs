@@ -42,22 +42,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// <summary>
             /// 来店
             /// </summary>
-            public static readonly string TransmissionDate = "1";
+            public static readonly string Visit = "1";
 
             /// <summary>
             /// 店内
             /// </summary>
-            public static readonly string KaisyaCode = "2";
+            public static readonly string Store = "2";
 
             /// <summary>
             /// 退店
             /// </summary>
-            public static readonly string TenpoCode = "3";
+            public static readonly string Close = "3";
 
             /// <summary>
             /// 削除/非通知
             /// </summary>
-            public static readonly string NotifyVisitId = "4";
+            public static readonly string Delete = "4";
         }
         #endregion
 
@@ -103,6 +103,81 @@ namespace Lexus.Omotenashi.L2Biz.Service
             ret.chipList = GetRaitenInfoList(kaisyaCd, tenpoCd, string.Empty);
 
             return ret;
+        }
+
+        /// <summary>
+        /// アンドン情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        public SC9L20115AndonAreaData GetAndonData(string kaisyaCd, string tenpoCd) 
+        {
+            // TODO:値設定は仮
+            SC9L20115AndonAreaData andonData = new SC9L20115AndonAreaData() { 
+                VisitCount = 0,
+                CarWashCount = 0,
+                ServiceCount = 0,
+                NewCarCount = 0,
+                OtherCount = 0
+            };
+
+            return andonData;
+        }
+
+        /// <summary>
+        /// 顔認識エリア情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="timeType">取得時間</param>
+        /// <returns></returns>
+        public SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType)
+        {
+            // TODO:値設定は仮
+            SC9L20115FaceAreaData data = new SC9L20115FaceAreaData();
+            data.FaceChipList = new List<SC9L20115FaceChipData>();
+
+            data.FaceChipList.Add(new SC9L20115FaceChipData() { 
+                CdKaotuti = 1,
+                MjSkaoimg = "face001.png",
+                KbZyoutai = "1",
+                KnSimei = "ﾀｶｵｶ ﾊﾅｺ"
+            });
+
+            data.FaceChipList.Add(new SC9L20115FaceChipData()
+            {
+                CdKaotuti = 2,
+                MjSkaoimg = "face001.png",
+                KbZyoutai = "1",
+                KnSimei = "ﾀｶｵｶ ﾊﾅｺ"
+            });
+
+            data.FaceChipList.Add(new SC9L20115FaceChipData()
+            {
+                CdKaotuti = 3,
+                MjSkaoimg = "face001.png",
+                KbZyoutai = "4",
+                KnSimei = "ﾀｶｵｶ ﾊﾅｺ"
+            });
+
+            data.FaceChipList.Add(new SC9L20115FaceChipData()
+            {
+                CdKaotuti = 3,
+                MjSkaoimg = "face001.png",
+                KbZyoutai = "1",
+                KnSimei = "ﾀｶｵｶ ﾊﾅｺ"
+            });
+
+            data.FaceChipList.Add(new SC9L20115FaceChipData()
+            {
+                CdKaotuti = 3,
+                MjSkaoimg = "face001.png",
+                KbZyoutai = "4",
+                KnSimei = "ﾀｶｵｶ ﾊﾅｺ"
+            });
+
+            return data;
         }
         #endregion
 

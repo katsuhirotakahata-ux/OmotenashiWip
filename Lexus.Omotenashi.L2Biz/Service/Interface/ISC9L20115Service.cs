@@ -31,5 +31,22 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="cameraCd">取得対象ゲートカメラコード</param>
         /// <returns>エリア情報</returns>
         SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string areaType, string[] cameraCd = null);
+
+        /// <summary>
+        /// アンドン情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns></returns>
+        SC9L20115AndonAreaData GetAndonData(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 顔認識エリア情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="timeType">取得時間</param>
+        /// <returns></returns>
+        SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType);
     }
 }

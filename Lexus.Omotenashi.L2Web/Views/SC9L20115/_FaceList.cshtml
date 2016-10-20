@@ -1,1 +1,33 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
+
+@if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null) {
+
+    foreach (var item in Model.FaceAreaData.FaceChipList)
+    {
+        if(string.Equals("4",item.KbZyoutai)){
+            //登録済みの場合
+            <div class="faceChip">
+                @*<div class=" face003"></div>*@
+                <div>
+                    <img src="@item.MjSkaoimg"/>
+                </div>
+                <div>
+                    <ul>
+                        <li>@item.KnSimei</li>
+                        <li>様</li>
+                        <li>(配偶者)</li>
+                    </ul>
+                </div>
+            </div>
+        }
+        else
+        {
+            //新規の場合
+            <div class="faceChipDouble">
+                <div>
+                    <img src="@item.MjSkaoimg"/>
+                </div>
+            </div>
+        }
+    }
+}

@@ -314,7 +314,7 @@ visitNotifyList */
 }
 
 .visitScroll{
-	height: 775px;
+	height: 755px;
     overflow-x: hidden;
     overflow-y: auto;
     float:left;
@@ -365,6 +365,20 @@ visitNotifyList */
     box-shadow: none;
     float: left;
     cursor: move;
+}
+
+    .visitChip.newChip {
+        opacity: 1;
+        -webkit-animation: newChip 0.5s ease-in-out forwards 5; /* Chrome, Safari, Opera */
+        animation: newChip 0.5s ease-in-out forwards 5;
+    }
+@keyframes newChip {
+    from {opacity:0.3;}
+    to {opacity:1;}
+}
+@-webkit-keyframes newChip {
+    from {opacity:0.3;}
+    to {opacity:1;}
 }
 
 .visitChipInner{
@@ -475,7 +489,7 @@ visitNotifyList */
     width: 100px;
     height: 50px;
     line-height: 50px;
-    font-size: 30px;
+    font-size: 38px;
 }
 
 .vclName{
@@ -503,27 +517,28 @@ visitNotifyList */
 .visCstInfoArea2 li{
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
-    height: 34px;
+    height: 55px;
+    line-height: 55px;
 }
 
 .picStuff{
-    width: 125px;
-    height: 34px;
-    line-height: 34px;
-    text-align: right;
+    width: auto;
+    height: 55px;
+    line-height: 55px;
+    text-align: left;
 }
 
 .picScName{
     width: 125px;
-    height: 34px;
-    line-height: 34px;
+    height: 55px;
+    line-height: 55px;
 }
 
 .storeName{
     width: 250px;
-    height: 34px;
-    line-height: 34px;
-    padding-left: 50px;
+    height: 55px;
+    line-height: 55px;
+    /*padding-left: 50px;*/
 }
 
 .visResvInfoArea{
@@ -539,14 +554,20 @@ visitNotifyList */
 .visResvInfoArea li{
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
-    height: 34px;
+    height: 55px;
+    line-height: 55px;
 }
 
-.resvContents, .resvState, .loanerName, .loanerRegName{
+.resvContents {
+    width: 100px;
+    height: 55px;
+    line-height: 55px;
+}
+
+.resvState, .loanerName, .loanerRegName {
     width: 140px;
-    height: 34px;
-    line-height: 34px;
-    
+    height: 55px;
+    line-height: 55px;
 }
 
 .loanerName, .vclPosition{
@@ -610,6 +631,11 @@ visitNotifyList */
     background-color: #5b73d5;
     text-align:center;
     margin-bottom:5px;
+}
+
+.visitPurposeTxt:disabled {
+	color: #000;
+    background-color: #d9d9d9;
 }
 
 .visitTimeTxt {
@@ -709,6 +735,7 @@ visitNotifyList */
     background: -ms-linear-gradient(#2476ff, #001ca8);
     background: linear-gradient(#2476ff, #001ca8);
 }
+
     .visIconBottonArea .visIconBotton.delete {
         background-image: url("../Image/SC9L20115/ChipIcon01.png"), -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #001ca8), color-stop(0.00, #2476ff));
         background-image: url("../Image/SC9L20115/ChipIcon01.png"), -webkit-linear-gradient(#2476ff, #001ca8);
@@ -824,8 +851,10 @@ andon */
 }
 
 .faceList{
-    height: 725px;
+    height: 708px;
     overflow-x:hidden;
+    /*display: -webkit-box;*/ /* Safari */
+    /*display: -ms-flexbox;*/
     margin: 0 5px 0 5px;
     -webkit-box-flex: 1;
     -ms-flex: 1;
@@ -835,6 +864,10 @@ andon */
     align-items:         center;
     border-left: 5px solid #1f1f1f;
     border-right: 5px solid #1f1f1f;
+    /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #0d0d0d), color-stop(0.57, #404040), color-stop(0.46, #404040), color-stop(0.00, #0d0d0d));
+    background: -webkit-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    background: -ms-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    background: linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);*/
 }
 
 .faceListRightArrow{
@@ -844,12 +877,14 @@ andon */
     text-align: center;
     color: #ffffff;
     font-size: 25px;
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #1f1f1f), color-stop(0.52, #454545), color-stop(0.00, #1f1f1f));
+    /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #1f1f1f), color-stop(0.52, #454545), color-stop(0.00, #1f1f1f));
     background: -webkit-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
     background: -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
-    background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);*/
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
+    border:5px solid #1f1f1f;
+    border-top:none;
     margin: 0 5px 5px 5px;
     box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
     -webkit-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
@@ -875,7 +910,7 @@ andon */
 }
 
 .faceChip {
-    width: 230px;
+    width: 238px;
     /*min-width: 110px;*/
     height: auto;
     border: 5px solid #AAAAAA;
@@ -884,10 +919,10 @@ andon */
     border-radius: 6px;
     box-shadow:none;
     margin: 0;
-    margin-top: 10px;
-    margin-left: 10px;
+    margin-top: 3px;
+    margin-left: 2px;
     font-size: 22px;
-    padding: 5px;
+    padding: 4px;
     background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #0d0d0d), color-stop(0.57, #404040), color-stop(0.46, #404040), color-stop(0.00, #0d0d0d));
     background: -webkit-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
     background: -ms-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
@@ -917,15 +952,49 @@ andon */
                 display: -ms-flexbox;
             }
 
-.car000{  background: url('../Images/GK/Car000.png') no-repeat center; background-size:180px 110px; width: 230px; height: 130px; /*margin-left: 25px;*/}
-.nocar000{  background: url('../Images/GK/nocar000.png') no-repeat center; background-size:41.7px 110px; width: 230px; height: 130px; /*margin-left: 25px;*/}
-.face001{ background: url('../Images/Face/Face001.png') no-repeat center; background-size:100px 120px;}
-.face002{ background: url('../Images/Face/Face002.png') no-repeat center; background-size:100px 120px;}
-.face003{ background: url('../Images/Face/Face003.png') no-repeat center; background-size:100px 120px;}
-.face004{ background: url('../Images/Face/Face004.png') no-repeat center; background-size:100px 120px;}
-.face005{ background: url('../Images/Face/Face005.png') no-repeat center; background-size:100px 120px;}
-.face006{ background: url('../Images/Face/Face006.png') no-repeat center; background-size:100px 120px;}
-.face007{ background: url('../Images/Face/Face007.png') no-repeat center; background-size:100px 120px;}
+.faceChipDouble {
+    /*width: 118px;*/
+    /*min-width: 110px;*/
+    height: auto;
+    /*border: 3px solid #AAAAAA;*/
+    float: left;
+    /*border: none;*/
+    border-radius: 6px;
+    box-shadow: none;
+    margin: 0;
+    margin-top: 3px;
+    margin-left: 2px;
+    font-size: 22px;
+    padding: 4px;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #0d0d0d), color-stop(0.57, #404040), color-stop(0.46, #404040), color-stop(0.00, #0d0d0d));
+    background: -webkit-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    background: -ms-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    background: linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+}
+
+.draggableIn {
+    box-shadow: -6px 0px 0px 0px #3DFF00 inset,0px -6px 0px 0px #3DFF00 inset,0px 6px 0px 0px #3DFF00 inset,6px 0px 0px 0px #3DFF00 inset;
+}
+    .faceChipDouble > div {
+        width: 110px;
+        min-width: 110px;
+        height: 130px;
+    }
+
+.car000{  background: url('../Image/GK/Car000.png') no-repeat center; background-size:180px 110px; width: 230px; height: 130px; /*margin-left: 25px;*/}
+.nocar000{  background: url('../Image/GK/nocar000.png') no-repeat center; background-size:41.7px 110px; width: 230px; height: 130px; /*margin-left: 25px;*/}
+.face001{ background: url('../Image/Face/Face001.png') no-repeat center; background-size:100px 120px;}
+.face002{ background: url('../Image/Face/Face002.png') no-repeat center; background-size:100px 120px;}
+.face003{ background: url('../Image/Face/Face003.png') no-repeat center; background-size:100px 120px;}
+.face004{ background: url('../Image/Face/Face004.png') no-repeat center; background-size:100px 120px;}
+.face005{ background: url('../Image/Face/Face005.png') no-repeat center; background-size:100px 120px;}
+.face006{ background: url('../Image/Face/Face006.png') no-repeat center; background-size:100px 120px;}
+.face007{ background: url('../Image/Face/Face007.png') no-repeat center; background-size:100px 120px;}
+
+.face000 {
+     width: 230px; height: 130px;
+     text-align:center;
+}
 
 .settingButton{
     position: absolute;
@@ -1048,6 +1117,9 @@ popupContentsArea */
 }
 
 .sectionHeaderbg {
+    position:absolute;
+    top:0;
+    right:0;
     height: 50px;
     line-height: 50px;
     width: 8%;

@@ -45,8 +45,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(" 初期表示処理 開始");
 
                 // モデル作成
-                //this.Model.VisitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", new string[] {"A", "B"});
-
                 // プッシュID登録
                 if (this.Model != null)
                 {
@@ -65,17 +63,16 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
-        /// 来店エリアのリロード処理
+        /// 来店通知情報エリアのリロード処理
         /// </summary>
+        /// <param name="areaCode">エリアコード</param>
+        /// <param name="cameraList">取得対象ゲートカメラコード</param>
         /// <returns></returns>
-        public ActionResult ReloadVisitArea(string areaType, string[] cameraList)
+        public ActionResult ReloadNotifyVisitArea(string areaCode, string[] cameraList)
         {
             try
-            {
-                Log.Info(" 来店エリア（部分更新）取得 開始");
-                this.Model.VisitAreaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, areaType, cameraList);
-                Log.Info(" 来店エリア（部分更新）取得 終了");
-                return PartialView("_NotifyVisitList", this.Model);
+            {   
+                return GetAreaData(areaCode, cameraList);
             }
             catch (Exception e)
             {
@@ -85,42 +82,91 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
-        /// 店内エリアのリロード処理
+        /// アンドンエリアのリロード処理
         /// </summary>
         /// <returns></returns>
-        public ActionResult ReloadStoreArea(string areaType, string[] cameraList)
+        public ActionResult ReloadAndonArea() 
         {
-
-
-
-            return new EmptyResult();
+            try
+            {
+                Log.Info(" アンドンエリア（部分更新）取得 開始");
+                this.Model.AndonData = this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                Log.Info(" アンドンエリア（部分更新）取得 終了");
+                return PartialView("_AndonArea", this.Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                throw;
+            }
         }
 
         /// <summary>
-        /// 店内エリアのリロード処理
+        /// 顔認識エリアのリロード処理
         /// </summary>
+        /// <param name="timeType">取得時間</param>
         /// <returns></returns>
-        public ActionResult ReloadCloseArea(string areaType, string[] cameraList)
+        public ActionResult ReloadFaceArea(string timeType)
         {
-
-
-
-            return new EmptyResult();
+            try
+            {
+                Log.Info(" 顔認識エリア（部分更新）取得 開始");
+                this.Model.FaceAreaData = this.Context.SC9L20115Service.GetFaceAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, timeType);
+                Log.Info(" 顔認識エリア（部分更新）取得 終了");
+                return PartialView("_FaceList", this.Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                throw;
+            }
         }
+
+        #endregion
+
+        #region 非公開メソッド
 
         /// <summary>
-        /// 店内エリアのリロード処理
+        /// エリア情報を取得
         /// </summary>
+        /// <param name="areaCode">エリアコード</param>
+        /// <param name="cameraList">取得対象ゲートカメラコード</param>
         /// <returns></returns>
-        public ActionResult ReloadDeleteArea(string areaType, string[] cameraList)
+        private ActionResult GetAreaData(string areaCode, string[] cameraList)
         {
+            // 対象エリアのチップデータを取得する
+            SC9L20115AreaData areaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, areaCode, cameraList);
 
+            switch (areaCode)
+            {
+                case "1":
+                    Log.Info(" 来店エリア（部分更新）取得 開始");
+                    this.Model.VisitAreaData = areaData;
+                    Log.Info(" 来店エリア（部分更新）取得 終了");
+                    return PartialView("_NotifyVisitList", this.Model);
 
+                case "2":
+                    Log.Info(" 店内エリア（部分更新）取得 開始");
+                    this.Model.ComingStoreAreaData = areaData;
+                    Log.Info(" 店内エリア（部分更新）取得 終了");
+                    return PartialView("_ComingStoreList", this.Model);
 
-            return new EmptyResult();
+                case "3":
+                    Log.Info(" 退店エリア（部分更新）取得 開始");
+                    this.Model.ClosedAreaData = areaData;
+                    Log.Info(" 退店エリア（部分更新）取得 終了");
+                    return PartialView("_ClosedList", this.Model);
+
+                case "4":
+                    Log.Info(" 削除/非通知エリア（部分更新）取得 開始");
+                    this.Model.DeleteAreaData = areaData;
+                    Log.Info(" 削除/非通知エリア（部分更新）取得 終了");
+                    return PartialView("_DeleteList", this.Model);
+                
+                default:
+                    return new EmptyResult();
+            }
         }
-
-
 
         #endregion
     }

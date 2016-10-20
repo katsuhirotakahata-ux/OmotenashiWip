@@ -52,7 +52,10 @@
     <Compile Include="Models\IC9L20134RequestXmlData.cs" />
     <Compile Include="Models\IC9L20134ResponseXmlData.cs" />
     <Compile Include="Models\NonNotifyTypeData.cs" />
+    <Compile Include="Models\SC9L20115AndonAreaData.cs" />
     <Compile Include="Models\SC9L20115AreaData.cs" />
+    <Compile Include="Models\SC9L20115FaceAreaData.cs" />
+    <Compile Include="Models\SC9L20115FaceChipData.cs" />
     <Compile Include="Models\SC9L20115Model.cs" />
     <Compile Include="Models\SC9L20121Model.cs" />
     <Compile Include="Models\SC9L20125ChipData.cs" />

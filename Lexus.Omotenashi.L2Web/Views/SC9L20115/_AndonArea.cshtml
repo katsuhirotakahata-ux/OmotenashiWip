@@ -9,10 +9,20 @@
         <li><div class="andonTitleSub andonColLine">その他</div></li>
     </ul>
     <ul class="andonBody">
-        <li><div class="andonVal">0</div></li>
-        <li><div class="andonVal andonColLine">0</div></li>
-        <li><div class="andonVal andonColLine">0</div></li>
-        <li><div class="andonVal andonColLine">0</div></li>
-        <li><div class="andonVal andonColLine">0</div></li>
+
+    @if (Model.AndonData == null)
+    {
+        <li><div class="andonVal"></div></li>
+        <li><div class="andonVal andonColLine"></div></li>
+        <li><div class="andonVal andonColLine"></div></li>
+        <li><div class="andonVal andonColLine"></div></li>
+        <li><div class="andonVal andonColLine"></div></li>
+    } else {
+        <li><div class="andonVal">@Model.AndonData.VisitCount</div></li>
+        <li><div class="andonVal andonColLine">@Model.AndonData.CarWashCount</div></li>
+        <li><div class="andonVal andonColLine">@Model.AndonData.ServiceCount</div></li>
+        <li><div class="andonVal andonColLine">@Model.AndonData.NewCarCount</div></li>
+        <li><div class="andonVal andonColLine">@Model.AndonData.OtherCount</div></li>
+    }
     </ul>
 </div>

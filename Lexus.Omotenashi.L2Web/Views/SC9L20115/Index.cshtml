@@ -94,14 +94,14 @@
                 <div class="faceAuthentication">          
                     <div class="faceListLeftArrow">
                         <select id="raitenKbn" class="raitenSel">
-                            <option value="00" selected="selected">午前</option>
-                            <option value="01">午後</option>
+                            <option value="1" selected="selected">午前</option>
+                            <option value="2">午後</option>
                         </select>
                     </div>
                     <div id="faceListLoading" class="SC9L20115_Loading">
                         <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
                     </div>
-                    <div class="faceList">
+                    <div id="FaceListArea" class="faceList">
                         @Html.Partial("_FaceList", Model)
                     </div>
                     <div class="faceListRightArrow">
