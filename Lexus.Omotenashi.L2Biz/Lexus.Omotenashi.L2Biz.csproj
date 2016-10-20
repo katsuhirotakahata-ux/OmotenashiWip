@@ -64,8 +64,8 @@
     <Compile Include="Models\NotifyVisitInfo.cs" />
     <Compile Include="Models\SC9L20124Model.cs" />
     <Compile Include="Models\SC9L20125Model.cs" />
-    <Compile Include="Models\IC9L20137RequestXmlData.cs" />
     <Compile Include="Models\IC9L20137ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L20137RequestXmlData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\IC9L20101Service.cs" />
     <Compile Include="Service\IC9L20132Service.cs" />
