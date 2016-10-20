@@ -34,10 +34,10 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string DtYoyaku { get; set; }
 
         /// <summary>
-        /// 予約ID？
+        /// 来店予約ID
         /// </summary>
         [Column("CD_RAITENID")]
-        public string Cdraitenid { get; set; }
+        public string CdRaitenid { get; set; }
 
         /// <summary>
         /// 予約時間
