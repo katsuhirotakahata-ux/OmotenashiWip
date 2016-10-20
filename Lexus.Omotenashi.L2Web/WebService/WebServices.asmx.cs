@@ -310,7 +310,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 CdSksisya = FUNC_ID_RECV_NUMBER,
                                 CdKsnsya = FUNC_ID_RECV_NUMBER,
                                 CdSksikino = FUNC_ID_RECV_NUMBER,
-                                CdKsnkino = FUNC_ID_RECV_NUMBER
+                                CdKsnkino = FUNC_ID_RECV_NUMBER,
                                 KnOkyakuse = Trim(resInfo.KnOkyakuse),
                                 KnOkyakume = Trim(resInfo.KnOkyakume),
                                 KjOkyakum1 = Trim(resInfo.KjOkyakum1),
