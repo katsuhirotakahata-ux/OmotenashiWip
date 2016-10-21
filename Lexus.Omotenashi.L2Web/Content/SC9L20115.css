@@ -365,12 +365,12 @@ VisitChip */
     font-size: 15px;
 }
 .yyk_mokuteki{
-    width: 104px;
+    width: 250px;
     height: 35px;
     float: left;
 }
 .yyk_katudo{
-    width: 155px;
+    width: 0px;
     height: 35px;
     float: left;
     padding-left: 10px;
@@ -392,7 +392,7 @@ VisitChip */
 
 .iconArea{
     position: absolute;
-    left: 1040px;
+    left: 1060px;
     width: 50px;
     height: 185px;
 	font-size:20px;
