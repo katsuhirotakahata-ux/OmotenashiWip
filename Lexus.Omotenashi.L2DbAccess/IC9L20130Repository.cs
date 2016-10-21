@@ -238,7 +238,182 @@ namespace Lexus.Omotenashi.L2DbAccess
                     {
                         // 例外発生時はRollback
                         tx.Rollback();
-                        throw;// RODO: 例外の追加
+                        throw;// TODO: L2WebServiceException("9002",);
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+        }
+
+        /// <summary>
+        /// 顧客関連性を取得する
+        /// </summary>
+        /// <param name="kokyakuId">顧客ID</param>
+        /// <returns>取得結果</returns>
+        public DataTable GetKokyakuKanrensei(int kokyakuId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT CD_VCL ");
+                sql.AppendLine("     , CD_OWCSTMR ");
+                sql.AppendLine("     , CD_CSTMR ");
+                sql.AppendLine("     , CD_KAISYA ");
+                sql.AppendLine("     , CD_TENPO ");
+                sql.AppendLine("     , KB_ZOKUGARA ");
+                sql.AppendLine("     , DT_SAKUSEI ");
+                sql.AppendLine("     , DT_KOSIN ");
+                sql.AppendLine("     , CD_SKSISYA ");
+                sql.AppendLine("     , CD_KSNSYA ");
+                sql.AppendLine("     , CD_SKSIKINO ");
+                sql.AppendLine("     , CD_KSNKINO ");
+                sql.AppendLine(" WHERE CD_CSTMR = :CD_CSTMR ");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_CSTMR", kokyakuId);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店_車両を取得する
+        /// </summary>
+        /// <param name="syaryoId">syaryoID</param>
+        /// <param name="ownKokyakuId">顧客ID(使用者)</param>
+        /// <returns>取得結果</returns>
+        /*public DataTable GetRaitenSyaryo(int syaryoId, int ownKokyakuId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT CD_VCL ");
+                sql.AppendLine("     , CD_OWCSTMR ");
+                sql.AppendLine("     , CD_CSTMR ");
+                sql.AppendLine("     , CD_KAISYA ");
+                sql.AppendLine("     , CD_TENPO ");
+                sql.AppendLine("     , KB_ZOKUGARA ");
+                sql.AppendLine("     , DT_SAKUSEI ");
+                sql.AppendLine("     , DT_KOSIN ");
+                sql.AppendLine("     , CD_SKSISYA ");
+                sql.AppendLine("     , CD_KSNSYA ");
+                sql.AppendLine("     , CD_SKSIKINO ");
+                sql.AppendLine("     , CD_KSNKINO ");
+                sql.AppendLine(" WHERE CD_CSTMR = :CD_CSTMR ");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_CSTMR", kokyakuId);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }*/
+
+        /// <summary>
+        /// 来店_客リストを登録する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kaoTutiId">顔通知ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="kokyakuId">顧客ID</param>
+        /// <param name="kana">氏名カナ</param>
+        /// <param name="knj">氏名漢字</param>
+        /// <param name="zokugaraKb">続柄区分</param>
+        /// <param name="userId">ユーザID</param>
+        /// <param name="programId">プログラムID</param>
+        public void SaveRaitenKyakuList(int raitenTutiId, int kaoTutiId, string kaisyaCd, string tenpoCd, int kokyakuId, string kana, string knj, string zokugaraKb, string userId, string programId)
+        {
+            try
+            {
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
+
+                        // SQL構築
+                        StringBuilder sql = new StringBuilder();
+
+                        sql.AppendLine("INSERT ");
+                        sql.AppendLine("  INTO TVWL217T ( ");
+                        sql.AppendLine("       CD_RIT ");
+                        sql.AppendLine("     , CD_KAOTUTI ");
+                        sql.AppendLine("     , CD_KAISYA ");
+                        sql.AppendLine("     , CD_TENPO ");
+                        sql.AppendLine("     , CD_CSTMR ");
+                        sql.AppendLine("     , KN_SIMEI ");
+                        sql.AppendLine("     , KJ_SIMEI");
+                        sql.AppendLine("     , KB_ZOKUGARA ");
+                        sql.AppendLine("     , DT_SAKUSEI ");
+                        sql.AppendLine("     , DT_KOSIN ");
+                        sql.AppendLine("     , CD_SKSISYA ");
+                        sql.AppendLine("     , CD_KSNSYA ");
+                        sql.AppendLine("     , CD_SKSIKINO ");
+                        sql.AppendLine("     , CD_KSNKINO ");
+                        sql.AppendLine(") ");
+                        sql.AppendLine("VALUES ( ");
+                        sql.AppendLine("       :CD_RIT ");
+                        sql.AppendLine("     , :CD_KAOTUTI ");
+                        sql.AppendLine("     , :CD_KAISYA ");
+                        sql.AppendLine("     , :CD_TENPO ");
+                        sql.AppendLine("     , :CD_CSTMR ");
+                        sql.AppendLine("     , :KN_SIMEI ");
+                        sql.AppendLine("     , :KJ_SIMEI ");
+                        sql.AppendLine("     , :KB_ZOKUGARA ");
+                        sql.AppendLine("     , :DT_SAKUSEI ");
+                        sql.AppendLine("     , :DT_KOSIN ");
+                        sql.AppendLine("     , :CD_SKSISYA ");
+                        sql.AppendLine("     , :CD_KSNSYA ");
+                        sql.AppendLine("     , :CD_SKSIKINO ");
+                        sql.AppendLine("     , :CD_KSNKINO ");
+                        sql.AppendLine(") ");
+
+                        command.CommandText = sql.ToString();
+
+                        // パラメータ構築
+                        command.Add(":CD_RIT", raitenTutiId);
+                        command.Add(":CD_KAOTUTI", kaoTutiId);
+                        command.Add(":CD_KAISYA", kaisyaCd);
+                        command.Add(":CD_TENPO", tenpoCd);
+                        command.Add(":CD_CSTMR", kokyakuId);
+                        command.Add(":KN_SIMEI", kana);
+                        command.Add(":KJ_SIMEI", knj);
+                        command.Add(":KB_ZOKUGARA", zokugaraKb);
+                        command.Add(":DT_SAKUSEI", DateTime.Now);
+                        command.Add(":DT_KOSIN", DateTime.Now);
+                        command.Add(":CD_SKSISYA", userId);
+                        command.Add(":CD_KSNSYA", userId);
+                        command.Add(":CD_SKSIKINO", programId);
+                        command.Add(":CD_KSNKINO", programId);
+
+                        /*ret = */
+                        this.ExecuteNonQuery(command);
+
+                        tx.Commit();
+                    }
+                    catch (Exception)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        throw;// TODO: L2WebServiceException("9003",);
                     }
                 }
             }

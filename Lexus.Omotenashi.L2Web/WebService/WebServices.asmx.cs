@@ -863,75 +863,33 @@ namespace Lexus.Omotenashi.L2Web.WebService
             // 受信時間
             DateTime rcvTime = DateTime.Now;
 
-            // 終了コード
-            string resultCode = WebServiceUtil.Succeed;
+            // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, true, paraXml);
+            // サービスコンテキスト
+            l2ServiceContext = new L2ServiceContext("IC9L20130");
 
-            // Message
-            string message = string.Empty;
+            using (StringReader reader = new StringReader(paraXml))
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
+                xmlData = (IC9L20130RequestXmlData)outXml.Deserialize(reader);
+            }
+            // リクエストデータの項目チェックを実施
+            List<string[]> result = l2ServiceContext.IC9L20130Service.CheckAndSaveData(xmlData);
+            // ResponseXML生成
+            resData = l2ServiceContext.IC9L20130Service.CreateResponseXml(result, rcvTime);
 
-            //try
-            //{
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130ResponseXmlData));
+                outXml.Serialize(writer, resData);
+
                 // エビデンス出力
-                WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, true, paraXml);
-                // サービスコンテキスト
-                l2ServiceContext = new L2ServiceContext("IC9L20130");
-
-                using (StringReader reader = new StringReader(paraXml))
-                {
-                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
-                    xmlData = (IC9L20130RequestXmlData)outXml.Deserialize(reader);
-                }
-                // リクエストデータの項目チェックを実施
-                List<string[]> result = l2ServiceContext.IC9L20130Service.CheckAndSaveData(xmlData);
-                // ResponseXML生成
-                resData = l2ServiceContext.IC9L20130Service.CreateResponseXml(result, message, rcvTime);
-
-                using (StringWriter writer = new StringWriter())
-                {
-                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130ResponseXmlData));
-                    outXml.Serialize(writer, resData);
-
-                    // エビデンス出力
-                    WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, false, writer.ToString());
-
-                    Log.Info(writer.ToString());
-                    Log.Info("顔認証受信IF 終了");
-                }
-            /*}
-            catch (L2WebServiceException wex)
-            {
-                resultCode = wex.ResultCode;
-                message = wex.Message;
-            }
-            catch (XmlException xmlEx)
-            {
-                resultCode = WebServiceUtil.XmlError;
-                message = xmlEx.Message;
-                Log.Error(message);
-            }
-            catch (Exception ex)
-            {
-                resultCode = WebServiceUtil.SystemError;
-                message = ex.Message;
-                Log.Error(message);
-            }
-            finally
-            {
-                // ResponseXML生成
-                //resData = l2ServiceContext.IC9L20130Service.CreateResponseXml(resultCode, message, rcvTime);
-
-                using (StringWriter writer = new StringWriter())
-                {
-                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130ResponseXmlData));
-                    outXml.Serialize(writer, resData);
-
-                    // エビデンス出力
-                    WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, false, writer.ToString());
+                WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, false, writer.ToString());
 
                 Log.Info(writer.ToString());
                 Log.Info("顔認証受信IF 終了");
-                }
-            }*/
+            }
+
             return resData;
         }
 
