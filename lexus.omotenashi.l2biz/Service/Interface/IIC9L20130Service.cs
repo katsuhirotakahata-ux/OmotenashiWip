@@ -30,18 +30,5 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <returns>実行結果</returns>
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
         List<string[]> CheckAndSaveData(IC9L20130RequestXmlData xmlData);
-
-        /// <summary>
-        /// 顔認証情報を作成する
-        /// </summary>
-        /// <param name="kaotutiCd">顔通知ID</param>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="transTime">顔通知日時</param>
-        /// <param name="kaoTourokuId">顔登録ID</param>
-        /// <param name="kaoImageSPath">顔画像(S)パス</param>
-        /// <param name="kaoImageLPath">顔画像(L)パス</param>
-        /// <returns>顔認証情報</returns>
-        TVWL213TDTO CreateTVWL213TDTO(int kaotutiCd, string kaisyaCd, string tenpoCd, DateTime transTime, int kaoTourokuId, string kaoImageSPath, string kaoImageLPath);
     }
 }

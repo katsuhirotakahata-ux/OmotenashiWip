@@ -124,9 +124,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
-        /// 顔通知履歴の
+        /// DB更新内容
         /// </summary>
-        public static class ItemDto
+        public static class ItemUpdate
         {
             /// <summary>
             /// ユーザID:なし
@@ -139,14 +139,24 @@ namespace Lexus.Omotenashi.L2Biz.Service
             public static readonly string programId = "IC9L20130";
 
             /// <summary>
-            /// 状態区分：新規
+            /// 状態区分：新規(比較用)
             /// </summary>
-            public static readonly int sinkiZyotaiKb = 0;
+            public static readonly int numSinkiZyotaiKb = 0;
 
             /// <summary>
-            /// 状態区分：登録済み
+            /// 状態区分：登録済み(比較用)
             /// </summary>
-            public static readonly int tourokuZyotaiKb = 4;
+            public static readonly int numTourokuZyotaiKb = 4;
+
+            /// <summary>
+            /// 状態区分：新規(更新用)
+            /// </summary>
+            public static readonly string mjSinkiZyotaiKb = "0";
+
+            /// <summary>
+            /// 状態区分：登録済み(更新用)
+            /// </summary>
+            public static readonly string mjTourokuZyotaiKb = "4";
         }
 
         #endregion
@@ -207,6 +217,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             
             // 送信日付
             WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATE);
+            // 送信日付をDateTime型に変換して変数に格納
+            DateTime tutiDt = DateTime.Parse(xmlData.Head.TransmissionDate);
 
             // 顔認証情報のリストを取得
             List<IC9L20130RequestXmlData.RootKaoNinshoInformation> listInfo = new List<IC9L20130RequestXmlData.RootKaoNinshoInformation>();
@@ -232,25 +244,42 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     // 顔画像(L)パス
                     WebServiceUtil.CheckItemValue(list.MjKaoImageLPath, ItemID.MjKaoImageLPath, WebServiceUtil.ItemType.MANDATORY, ItemSize.MjKaoImageLPath, WebServiceUtil.ValueType.OTHER);
 
-                    //顔通知IDを取得する
+                    //顔通知ID(シーケンス)を取得する
                     int kaotutiCd = this.DbContext.IC9L20130Repository.GetSequence();
                     //顔登録IDを数字に変換
                     int kaoTourokuId = int.Parse(list.IdKaoTouroku);
-                    //DTOに顔情報を登録
-                    TVWL213TDTO  dto = CreateTVWL213TDTO(kaotutiCd, list.CdKaisya, list.CdTenpo, DateTime.Parse(xmlData.Head.TransmissionDate), kaoTourokuId, list.MjKaoImageSPath, list.MjKaoImageLPath);
+                    //状態区分を0:新規に設定
+                    string zyotaiKb = ItemUpdate.mjSinkiZyotaiKb;
+                    //顔登録IDが0(新規)以外だった場合、4(登録済み)を設定する
+                    if (kaoTourokuId != ItemUpdate.numSinkiZyotaiKb)
+                    {
+                        zyotaiKb = ItemUpdate.mjSinkiZyotaiKb;
+                    }
 
                     // 項目チェックでエラーが無ければ登録処理実施
-                    this.DbContext.IC9L20130Repository.SaveKaoNinsho(dto);
+                    this.DbContext.IC9L20130Repository.SaveKaoNinsho(kaotutiCd, list.CdKaisya, list.CdTenpo, tutiDt, kaoTourokuId, list.MjKaoImageSPath, list.MjKaoImageLPath, zyotaiKb, ItemUpdate.unkownUser, ItemUpdate.programId);
 
                     //登録済みの顔情報の場合
-                    if (kaoTourokuId == ItemDto.tourokuZyotaiKb)
+                    if (kaoTourokuId == ItemUpdate.numTourokuZyotaiKb)
                     {
                         //おもてなし_顧客基本の取得
                         if (this.DbContext.IC9L20130Repository.GetKokyakuKihon(kaoTourokuId).Rows.Count > 0)
                         {
                             //該当データを更新する
-                            this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(kaoTourokuId, list.MjKaoImageSPath, list.MjKaoImageLPath, ItemDto.unkownUser, ItemDto.programId);
+                            this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(kaoTourokuId, list.MjKaoImageSPath, list.MjKaoImageLPath, ItemUpdate.unkownUser, ItemUpdate.programId);
+                            //該当データの顧客IDを保持
+                            int kokyakuId = int.Parse(this.DbContext.IC9L20130Repository.GetKokyakuKihon(kaoTourokuId).Columns["CD_CSTMR"].ToString());
+                            //顧客関連性の取得
+                            /*if (true)
+                            {
+                                //車両ID、顧客ID
+                                //来店_車両の取得
+                            }*/
                         }
+                    }
+                    else
+                    {
+                        throw new L2WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Existence);
                     }
 
                     // 登録完了後、正常終了の結果を登録
@@ -287,49 +316,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
             }
             return resultList;
-        }
-
-        /// <summary>
-        /// 顔認証情報を作成する
-        /// </summary>
-        /// <param name="kaotutiCd">顔通知ID</param>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="transTime">顔通知日時</param>
-        /// <param name="kaoTourokuId">顔登録ID</param>
-        /// <param name="kaoImageSPath">顔画像(S)パス</param>
-        /// <param name="kaoImageLPath">顔画像(L)パス</param>
-        /// <returns>顔認証情報</returns>
-        public TVWL213TDTO CreateTVWL213TDTO(int kaotutiCd, string kaisyaCd, string tenpoCd, DateTime transTime, int kaoTourokuId, string kaoImageSPath, string kaoImageLPath)
-        {
-            TVWL213TDTO dto = new TVWL213TDTO();
-
-            //データを設定
-            dto.CD_KAOTUTI = kaotutiCd;
-            dto.CD_KAISYA = kaisyaCd;
-            dto.CD_TENPO = tenpoCd;
-            dto.DT_KAOTUTI = transTime;
-            dto.CD_KAOTOROKU = kaoTourokuId;
-            dto.MJ_SKAOIMG = kaoImageSPath;
-            dto.MJ_LKAOIMG = kaoImageLPath;
-
-            if (kaoTourokuId == ItemDto.sinkiZyotaiKb)
-            {
-                dto.KB_ZYOUTAI = ItemDto.sinkiZyotaiKb.ToString();
-            }
-            else
-            {
-                dto.KB_ZYOUTAI = ItemDto.tourokuZyotaiKb.ToString();
-            }
-            
-            dto.DT_SAKUSEI = DateTime.Now;
-            dto.DT_KOSIN = DateTime.Now;
-            dto.CD_SKSISYA = ItemDto.unkownUser;
-            dto.CD_KSNSYA = ItemDto.unkownUser;
-            dto.CD_SKSIKINO = ItemDto.programId;
-            dto.CD_KSNKINO = ItemDto.programId;
-
-            return dto;
         }
 
         #endregion

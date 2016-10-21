@@ -30,12 +30,18 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 顔認証カメラから受信した顔情報を登録する
         /// </summary>
+        /// </summary>
+        /// <param name="kaotutiCd">顔通知ID</param>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiDt">顔通知日時</param>
         /// <param name="kaoTourokuId">顔登録ID</param>
         /// <param name="kaoImageSPath">顔画像(S)パス</param>
         /// <param name="kaoImageLPath">顔画像(L)パス</param>
-        public void SaveKaoNinsho(TVWL213TDTO dto)
+        /// <param name="zyotaiKb">状態区分</param>
+        /// <param name="userId">ユーザID</param>
+        /// <param name="programId">プログラムID</param>
+        public void SaveKaoNinsho(int kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, int kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string zyotaiKb, string userId, string programId)
         {
             try
             {
@@ -86,20 +92,20 @@ namespace Lexus.Omotenashi.L2DbAccess
                         command.CommandText = sql.ToString();
 
                         // パラメータ構築
-                        command.Add(":CD_KAOTUTI", dto.CD_KAOTUTI);
-                        command.Add(":CD_KAISYA", dto.CD_KAISYA);
-                        command.Add(":CD_TENPO", dto.CD_TENPO);
-                        command.Add(":DT_KAOTUTI", dto.DT_KAOTUTI);
-                        command.Add(":CD_KAOTOROKU", dto.CD_KAOTOROKU);
-                        command.Add(":MJ_SKAOIMG", dto.MJ_SKAOIMG);
-                        command.Add(":MJ_LKAOIMG", dto.MJ_LKAOIMG);
-                        command.Add(":KB_ZYOUTAI", dto.KB_ZYOUTAI);
-                        command.Add(":DT_SAKUSEI", dto.DT_SAKUSEI);
-                        command.Add(":DT_KOSIN", dto.DT_KOSIN);
-                        command.Add(":CD_SKSISYA", dto.CD_SKSISYA);
-                        command.Add(":CD_KSNSYA", dto.CD_KSNSYA);
-                        command.Add(":CD_SKSIKINO", dto.CD_SKSIKINO);
-                        command.Add(":CD_KSNKINO", dto.CD_KSNKINO);
+                        command.Add(":CD_KAOTUTI", kaotutiCd);
+                        command.Add(":CD_KAISYA", kaisyaCd);
+                        command.Add(":CD_TENPO", tenpoCd);
+                        command.Add(":DT_KAOTUTI", tutiDt);
+                        command.Add(":CD_KAOTOROKU", kaoTourokuId);
+                        command.Add(":MJ_SKAOIMG", kaoImageSPath);
+                        command.Add(":MJ_LKAOIMG", kaoImageLPath);
+                        command.Add(":KB_ZYOUTAI", zyotaiKb);
+                        command.Add(":DT_SAKUSEI", DateTime.Now);
+                        command.Add(":DT_KOSIN", DateTime.Now);
+                        command.Add(":CD_SKSISYA", userId);
+                        command.Add(":CD_KSNSYA", userId);
+                        command.Add(":CD_SKSIKINO", programId);
+                        command.Add(":CD_KSNKINO", programId);
 
                         /*ret = */
                         this.ExecuteNonQuery(command);
