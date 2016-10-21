@@ -22,6 +22,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private IIC9L20132Service _IC9L20132Service;
         private ISC9L20121Service _SC9L20121Service;
         private IIC9L20134Service _IC9L20134Service;
+        private IIC9L20136Service _IC9L20136Service;
         #endregion
 
         public L2ServiceContext(string programId)
@@ -66,6 +67,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public IIC9L20134Service IC9L20134Service
         {
             get { return _IC9L20134Service ?? (_IC9L20134Service = new IC9L20134Service((L2ServiceContext)this)); }
+        }
+        public IIC9L20136Service IC9L20136Service
+        {
+            get { return _IC9L20136Service ?? (_IC9L20136Service = new IC9L20136Service((L2ServiceContext)this)); }
         }
         #endregion
     }
