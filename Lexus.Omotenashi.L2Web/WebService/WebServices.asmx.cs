@@ -419,8 +419,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     CdKaisya = resInfo.CdKaisya,
                                     CdTenpo = resInfo.CdTenpo,
                                     IdCstmr = resInfo.CdOkyaku,
-                                    KnMeigime = resInfo.KnOkyakuse + resInfo.KnOkyakume,
-                                    KjMeigime = resInfo.KjOkyakum1 + resInfo.KjOkyakum2,
+                                    KnMeigime = Trim(resInfo.KnOkyakuse) + " " + Trim(resInfo.KnOkyakume),
+                                    KjMeigime = Trim(resInfo.KjOkyakum1) + " " + Trim(resInfo.KjOkyakum2),
                                     CdTntsc = "",//TODO取得できない
                                     KjTntsc = resInfo.KjTanto,
                                     CdTntsv = "",//TODO取得できない
@@ -431,7 +431,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     CdSksisya = FUNCTION_ID,
                                     CdKsnsya = FUNCTION_ID,
                                     CdSksikino = FUNCTION_ID,
-                                    CdKsnkino = FUNCTION_ID
+                                    CdKsnkino = FUNCTION_ID,
+                                    KnOkyakuse = Trim(resInfo.KnOkyakuse),
+                                    KnOkyakume = Trim(resInfo.KnOkyakume),
+                                    KjOkyakum1 = Trim(resInfo.KjOkyakum1),
+                                    KjOkyakum2 = Trim(resInfo.KjOkyakum2)
                                 };
 
                                 // 来店通知_車両を作成
@@ -519,6 +523,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     if (customerEntity != null)
                                     {
                                         // 顧客情報を保持
+                                        customerEntity.KnMeigime = Trim(customerEntity.KnMeigime);
+                                        customerEntity.KjMeigime = Trim(customerEntity.KjMeigime);
                                         customerEntity.CdKaisya = CdKaisya;
                                         customerEntity.DtSakusei = DateTime.Now;
                                         customerEntity.DtKosin = DateTime.Now;
@@ -560,8 +566,18 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             // 顧客情報が存在する場合
                             if (customerEntity != null)
                             {
-                                // 会社名を略称変換
+                                // 会社名（漢字）を略称変換
                                 customerEntity.KjMeigime = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KjMeigime);
+                                // 会社名（カナ）を略称変換
+                                customerEntity.KnMeigime = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KnMeigime);
+                                // お客様カナ姓を略称変換
+                                customerEntity.KnOkyakuse = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KnOkyakuse);
+                                // お客様カナ名を略称変換
+                                customerEntity.KnOkyakume = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KnOkyakume);
+                                // お客様名漢字１を略称変換
+                                customerEntity.KjOkyakum1 = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum1);
+                                // お客様名漢字２を略称変換
+                                customerEntity.KjOkyakum2 = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum2);
                             }
 
                             // 「来店通知」APIを用いて情報登録と各種通知
@@ -672,6 +688,21 @@ namespace Lexus.Omotenashi.L2Web.WebService
             //生成したResponseオブジェクトを返却
             return createResponse;
         }
+
+        /// <summary>
+        /// 文字列の空白を除去
+        /// </summary>
+        /// <param name="value">変換前文字列</param>
+        /// <returns>変換後文字列</returns>
+        private string Trim(string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return string.Empty;
+            }
+            return value.Trim();
+        }
+
         #endregion
 
         #region "Responseクラス"

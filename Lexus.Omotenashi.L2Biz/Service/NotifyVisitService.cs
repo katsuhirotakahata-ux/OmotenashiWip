@@ -159,6 +159,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //3-3.	来店通知eMailを送信する									
 	        // ＜条件＞顧客情報の担当SCに宛てて送信する
+            // TODO 未実装
 
             // パラメータ配列
             Dictionary<string, string> Parameter = new Dictionary<string, string>();
@@ -171,14 +172,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (customerEntity != null)
             {
                 // お客様名(カナ)
-                Parameter["OKYAKU"] = ChangeNulltoEmpty(customerEntity.KnMeigime);
-                // 空白除去
-                Parameter["OKYAKU"] = Parameter["OKYAKU"].Trim();
+                Parameter["OKYAKU"] = ChangeNulltoEmpty(customerEntity.KnMeigime).Trim();
+                // お客様名 苗字(ｶﾅ)
+                Parameter["OKYAKUSEI"] = ChangeNulltoEmpty(customerEntity.KnOkyakuse).Trim();
+                // お客様名 名前(ｶﾅ)
+                Parameter["OKYAKUMEI"] = ChangeNulltoEmpty(customerEntity.KnOkyakume).Trim();
             }
             // 登録番号
             Parameter["SYABAN"] = ChangeNulltoEmpty(notifyEntity.NoNoseiri);
             // 0埋め
-            Parameter["SYABAN"] = Parameter["SYABAN"].PadRight(4, '0');
+            Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
 
             L2DbAccess.DTO.TVWL204TDTO planEntity = info.PlanInfo;
             if (planEntity != null)
