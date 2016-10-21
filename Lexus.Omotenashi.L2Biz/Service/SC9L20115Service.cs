@@ -138,45 +138,83 @@ namespace Lexus.Omotenashi.L2Biz.Service
             SC9L20115FaceAreaData data = new SC9L20115FaceAreaData();
             data.FaceChipList = new List<SC9L20115FaceChipData>();
 
+            string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+
             data.FaceChipList.Add(new SC9L20115FaceChipData() { 
                 CdKaotuti = 1,
-                MjSkaoimg = "face001.png",
-                KbZyoutai = "1",
-                KnSimei = "ﾀｶｵｶ ﾊﾅｺ"
+                CdKaotoroku = 1,
+                MjSkaoimg = FacePicPath + "Face001.png",
+                KnSimei = "",
+                KnSSimei = "",
+                KbZyoutai = "",
+                KbZokugara = ""
             });
 
             data.FaceChipList.Add(new SC9L20115FaceChipData()
             {
                 CdKaotuti = 2,
-                MjSkaoimg = "face001.png",
-                KbZyoutai = "1",
-                KnSimei = "ﾀｶｵｶ ﾊﾅｺ"
+                CdKaotoroku = 2,
+                MjSkaoimg = FacePicPath + "Face002.png",
+                KnSimei = "",
+                KnSSimei = "",
+                KbZyoutai = "",
+                KbZokugara = ""
             });
 
             data.FaceChipList.Add(new SC9L20115FaceChipData()
             {
                 CdKaotuti = 3,
-                MjSkaoimg = "face001.png",
+                CdKaotoroku = 3,
+                MjSkaoimg = FacePicPath + "Face003.png",
+                KnSimei = "ﾄﾖﾀ ﾀﾛｳ",
+                KnSSimei = "ﾄﾖﾀ ﾀﾛｳ",
                 KbZyoutai = "4",
-                KnSimei = "ﾀｶｵｶ ﾊﾅｺ"
+                KbZokugara = "0"
             });
 
             data.FaceChipList.Add(new SC9L20115FaceChipData()
             {
-                CdKaotuti = 3,
-                MjSkaoimg = "face001.png",
-                KbZyoutai = "1",
-                KnSimei = "ﾀｶｵｶ ﾊﾅｺ"
-            });
-
-            data.FaceChipList.Add(new SC9L20115FaceChipData()
-            {
-                CdKaotuti = 3,
-                MjSkaoimg = "face001.png",
+                CdKaotuti = 4,
+                CdKaotoroku = 4,
+                MjSkaoimg = FacePicPath + "Face004.png",
+                KnSimei = "",
+                KnSSimei = "ﾄﾖﾀ ﾀﾛｳ",
                 KbZyoutai = "4",
-                KnSimei = "ﾀｶｵｶ ﾊﾅｺ"
+                KbZokugara = "1"
             });
 
+            data.FaceChipList.Add(new SC9L20115FaceChipData()
+            {
+                CdKaotuti = 5,
+                CdKaotoroku = 5,
+                MjSkaoimg = FacePicPath + "Face005.png",
+                KnSimei = "",
+                KnSSimei = "ﾄﾖﾀ ﾀﾛｳ",
+                KbZyoutai = "4",
+                KbZokugara = "2"
+            });
+
+            data.FaceChipList.Add(new SC9L20115FaceChipData()
+            {
+                CdKaotuti = 5,
+                CdKaotoroku = 5,
+                MjSkaoimg = FacePicPath + "Face006.png",
+                KnSimei = "",
+                KnSSimei = "ﾄﾖﾀ ﾀﾛｳ",
+                KbZyoutai = "4",
+                KbZokugara = "3"
+            });
+
+            data.FaceChipList.Add(new SC9L20115FaceChipData()
+            {
+                CdKaotuti = 5,
+                CdKaotoroku = 5,
+                MjSkaoimg = FacePicPath + "Face007.png",
+                KnSimei = "",
+                KnSSimei = "ﾄﾖﾀ ﾀﾛｳ",
+                KbZyoutai = "4",
+                KbZokugara = "3"
+            });
             return data;
         }
         #endregion

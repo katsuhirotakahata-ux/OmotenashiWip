@@ -5,6 +5,7 @@
     foreach (var item in Model.FaceAreaData.FaceChipList)
     {
         if(string.Equals("4",item.KbZyoutai)){
+            
             //登録済みの場合
             <div class="faceChip">
                 @*<div class=" face003"></div>*@
@@ -13,9 +14,16 @@
                 </div>
                 <div>
                     <ul>
-                        <li>@item.KnSimei</li>
-                        <li>様</li>
-                        <li>(配偶者)</li>
+                        @if (string.IsNullOrWhiteSpace(@item.KnSimei))
+                        {
+                            <li>@item.KnSSimei</li>
+                            <li>様</li>
+                            <li>(@Model.FaceAreaData.GetZokugaraName(item.KbZokugara))</li>
+                        } else {
+                            <li>@item.KnSimei</li>
+                            <li>様</li>
+                            <li></li>
+                        }
                     </ul>
                 </div>
             </div>
