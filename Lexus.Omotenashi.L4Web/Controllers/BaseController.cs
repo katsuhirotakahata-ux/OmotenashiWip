@@ -7,6 +7,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L4Biz.Service;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L4Web.Controllers
 {
@@ -16,6 +17,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
         private TModel _model;                        // モデル
         private L4ServiceContext _context;            // サービスコンテキスト
         private UserInfo _userInfo;
+        private MessageFolder _messageFolder;
         #endregion
 
         #region コンストラクタ
@@ -37,6 +39,7 @@ namespace Lexus.Omotenashi.L4Web.Controllers
                 }
                 return userId;
             });
+            _messageFolder = new MessageFolder(this);
         }
         #endregion
 
@@ -77,5 +80,30 @@ namespace Lexus.Omotenashi.L4Web.Controllers
             }
         }
         #endregion
+
+        protected class MessageFolder
+        {
+            BaseController<TModel> parent;
+
+            public MessageFolder(BaseController<TModel> parent)
+            {
+                this.parent = parent;
+            }
+
+            public string this[Msg msgId]
+            {
+                get
+                {
+                    L0ServiceContext l0Context = new L0ServiceContext("GetMesg", parent._context);
+                    return l0Context.GetMessage.GetMessage(msgId,
+                            parent.UserInfo.CdKaisya, parent.UserInfo.CdSyozoTen);
+                }
+            }
+        }
+
+        protected MessageFolder Message
+        {
+            get { return _messageFolder; }
+        }
     }
 }
