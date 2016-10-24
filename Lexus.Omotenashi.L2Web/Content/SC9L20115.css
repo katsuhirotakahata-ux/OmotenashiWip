@@ -1201,3 +1201,7 @@ LoadingIcon */
     -webkit-flex-wrap: wrap; /* Safari */
     flex-wrap:         wrap;
 }
+
+.siyomei {
+    display:none;
+}

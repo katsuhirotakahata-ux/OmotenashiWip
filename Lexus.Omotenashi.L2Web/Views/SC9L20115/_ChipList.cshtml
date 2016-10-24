@@ -58,12 +58,14 @@
                 </ul>
                 <ul class="@Model.GetCstNameClassName(item.KbOnaji)">
                     <li>
-                        <div class="cstKana Ellipsis">@item.KnMeigimei</div>
+                        <div class="cstKana meigimei Ellipsis">@item.KnMeigimei</div>
+                        <div class="cstKana siyomei Ellipsis">@item.KnSiyomei</div>
                     </li>
                     <li>
                         @if (!string.IsNullOrEmpty(item.KjMeigimei))
                         { 
-                            <div class="cstName Ellipsis">@item.KjMeigimei 様</div>
+                            <div class="cstName meigimei Ellipsis">@item.KjMeigimei 様</div>
+                            <div class="cstName siyomei Ellipsis">@item.KjSiyomei 様</div>
                         } else {
                             <div class="cstName Ellipsis">新規お客様</div>
                         }

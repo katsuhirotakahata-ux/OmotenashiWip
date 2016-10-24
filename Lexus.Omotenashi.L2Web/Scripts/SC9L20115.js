@@ -78,6 +78,25 @@ $(function () {
         ReloadChipArea(idx + '', "");
     });
 
+    //青と緑お客様名押下
+    $(".visCstInfoArea").on("click", function () {
+        alert('qq');
+        if ($(this).hasClass("visCstName-Company")) {
+            $(this).removeClass("visCstName-Company").addClass("visCstName-Person");
+            $(this).find(".meigimei").hide();
+            $(this).find(".siyomei").show();
+        } else {
+            $(this).removeClass("visCstName-Person").addClass("visCstName-Company");
+            $(this).find(".meigimei").show();
+            $(this).find(".siyomei").hide();
+        }
+    });
+
+    $(".delete").on("click", function () {
+        alert('qq');
+    });
+
+    
     /////////////////////////////////////////////////////////////////////////
     // 顔認証エリア
     /////////////////////////////////////////////////////////////////////////
