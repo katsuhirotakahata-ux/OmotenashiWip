@@ -4,10 +4,9 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
-using Lexus.Omotenashi.L2DbAccess.L2DataSetTableAdapters;
 using Lexus.Omotenashi.Common.Util;
-using System.Text;
 using System.Collections.Generic;
+using System.Data;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -101,7 +100,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20128:来店表示(来店通知(AS、警備用）:警備用))
         /// </summary>
         private const string TUTI_ID_RAITEN_SC9L20128_KEIBI = "2091";
-        
+
         #endregion
 
         #region プロパティ
@@ -158,39 +157,43 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // Log.Trace(" 受付iPadへ来店通知 終了");
 
             //3-3.	来店通知eMailを送信する									
-	        // ＜条件＞顧客情報の担当SCに宛てて送信する
+            // ＜条件＞顧客情報の担当SCに宛てて送信する
             // TODO 未実装
 
             // パラメータ配列
             Dictionary<string, string> Parameter = new Dictionary<string, string>();
             // 来店通知ID
-            Parameter["TUTI"] = notifyEntity.CdRtt.ToString();
+            Parameter["TUTI"] = ChangeNulltoEmpty(notifyEntity.CdRtt.ToString());
             // 来店時刻
-            Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
+            Parameter["JIKOKU"] = ChangeNulltoEmpty(notifyEntity.DtKenti.ToString());
 
             L2DbAccess.DTO.TVWL203TDTO customerEntity = info.CustomerInfo;
             if (customerEntity != null)
             {
                 // お客様名(カナ)
-                Parameter["OKYAKU"] = customerEntity.KnMeigime.ToString();
+                Parameter["OKYAKU"] = ChangeNulltoEmpty(customerEntity.KnMeigime);
+                // 空白除去
+                Parameter["OKYAKU"] = Parameter["OKYAKU"].Trim();
             }
             // 登録番号
-            Parameter["SYABAN"] = notifyEntity.NoNoseiri.ToString();
+            Parameter["SYABAN"] = ChangeNulltoEmpty(notifyEntity.NoNoseiri);
+            // 0埋め
+            Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
 
             L2DbAccess.DTO.TVWL204TDTO planEntity = info.PlanInfo;
             if (planEntity != null)
             {
                 // 来店目的
-                Parameter["MOKUTEKI"] = planEntity.MjMokuteki.ToString();
+                Parameter["MOKUTEKI"] = ChangeNulltoEmpty(planEntity.MjMokuteki);
             }
 
             L2DbAccess.DTO.TVWL202TDTO vehicleEntity = info.VehicleInfo;
             if (vehicleEntity != null)
             {
                 // 車種
-                Parameter["SYASYU"] = vehicleEntity.MjSyasyu.ToString();
+                Parameter["SYASYU"] = ChangeNulltoEmpty(vehicleEntity.MjSyasyu);
                 // 車色
-                Parameter["IRO"] = vehicleEntity.MjColor.ToString();
+                Parameter["IRO"] = ChangeNulltoEmpty(vehicleEntity.MjColor);
             }
             // 留意事項
             Parameter["RYUI"] = ""; // TODO 未実装
@@ -213,6 +216,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
         #endregion
 
         #region 非公開関数
+
+        /// <summary>
+        /// NULL文字列を空文字列に変換して返す
+        /// </summary>
+        /// <param name="value">変換前文字列</param>
+        /// <returns>変換後文字列</returns>
+        private string ChangeNulltoEmpty(string value)
+        { 
+            if (string.IsNullOrEmpty(value))
+            {
+                return string.Empty;
+            }
+            return value;
+        }
 
         /// <summary>
         /// 入力項目のチェック処理
@@ -257,212 +274,126 @@ namespace Lexus.Omotenashi.L2Biz.Service
             using (var transaction = DbContext.Connection.BeginTransaction())
             {
 
-                //来店通知ID採番
-                var seq = this.DbContext.IC9L20101Repository.GetRttCd(transaction);
-                //来店通知
-                try
-                {
-                    TVWL201TTableAdapter tvwl201tAp = new TVWL201TTableAdapter();
-                    var tvwl201tCnt = tvwl201tAp.Insert(seq,
-                                                        notifyEntity.CdKaisya,
-                                                        notifyEntity.CdTenpo,
-                                                        notifyEntity.FgToho,
-                                                        notifyEntity.DtKenti,
-                                                        notifyEntity.DtUketsike,
-                                                        notifyEntity.KjRikusim,
-                                                        notifyEntity.KbNosyasyu,
-                                                        notifyEntity.CdNogyotai,
-                                                        notifyEntity.NoNoseiri,
-                                                        notifyEntity.CdGkamera,
-                                                        notifyEntity.KbSyasyu,
-                                                        notifyEntity.MjVclpicnm,
-                                                        notifyEntity.KbRtt,
-                                                        notifyEntity.CdUkest,
-                                                        notifyEntity.CdUkesya,
-                                                        notifyEntity.DtSakusei,
-                                                        notifyEntity.DtKosin,
-                                                        notifyEntity.CdSksisya,
-                                                        notifyEntity.CdKsnsya,
-                                                        notifyEntity.CdSksikino,
-                                                        notifyEntity.CdKsnkino);
+                    //来店通知ID採番
+                    var seq = this.DbContext.IC9L20101Repository.GetRttCd(transaction);
+                    //来店通知
+                    try
+                    {
+                        notifyEntity.CdRtt = seq;
+                        var tvwl201tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL201T(notifyEntity, transaction);
 
-                    if (tvwl201tCnt == 0)
+                        if (tvwl201tCnt == 0)
+                        {
+                            transaction.Rollback();
+                            return ResultCodeNotificationDbUpdate;
+                        }
+                    }
+                    catch (Exception)
                     {
                         transaction.Rollback();
                         return ResultCodeNotificationDbUpdate;
                     }
-                }
-                catch (Exception)
-                {
-                    transaction.Rollback();
-                    return ResultCodeNotificationDbUpdate;
-                }
 
-                //来店通知_車両
-                //TODO 存在有無確認方法は要確認
-                if (carEntity != null)
-                {
-                    try
+                    //来店通知_車両
+                    //TODO 存在有無確認方法は要確認
+                    if (carEntity != null)
                     {
-                        TVWL202TTableAdapter tvwl202tAp = new TVWL202TTableAdapter();
-                        var tvwl202tCnt = tvwl202tAp.Insert(seq,
-                                                            carEntity.CdKaisya,
-                                                            carEntity.CdTenpo,
-                                                            carEntity.IdVhc,
-                                                            carEntity.MjSyasyu,
-                                                            carEntity.CdColor,
-                                                            carEntity.MjColor,
-                                                            carEntity.DtSakusei,
-                                                            carEntity.DtKosin,
-                                                            carEntity.CdSksisya,
-                                                            carEntity.CdKsnsya,
-                                                            carEntity.CdSksikino,
-                                                            carEntity.CdKsnkino);
-                        if (tvwl202tCnt == 0)
+                        try
+                        {
+                            carEntity.CdRtt = seq;
+                            var tvwl202tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL202T(carEntity, transaction);
+
+                            if (tvwl202tCnt == 0)
+                            {
+                                transaction.Rollback();
+                                return ResultCodeVehicleInfoDbUpdate;
+                            }
+                        }
+                        catch (Exception)
                         {
                             transaction.Rollback();
                             return ResultCodeVehicleInfoDbUpdate;
                         }
                     }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        return ResultCodeVehicleInfoDbUpdate;
-                    }
-                }
 
-                //来店通知_顧客
-                //TODO 存在有無確認方法は要確認
-                if (customerEntity != null && !string.IsNullOrEmpty(customerEntity.IdCstmr))
-                {
-                    try
+                    //来店通知_顧客
+                    //TODO 存在有無確認方法は要確認
+                    if (customerEntity != null && !string.IsNullOrEmpty(customerEntity.IdCstmr))
                     {
-                        TVWL203TTableAdapter tvwl203tAp = new TVWL203TTableAdapter();
-                        var tvwl203tCnt = tvwl203tAp.Insert(seq,
-                                                            customerEntity.CdKaisya,
-                                                            customerEntity.CdTenpo,
-                                                            customerEntity.IdCstmr,
-                                                            customerEntity.MjShasin,
-                                                            customerEntity.KnMeigime,
-                                                            customerEntity.KjMeigime,
-                                                            customerEntity.KjTntsc,
-                                                            customerEntity.CdSeibetu,
-                                                            customerEntity.NuNendai,
-                                                            customerEntity.NuDhdansei,
-                                                            customerEntity.NuDhjosei,
-                                                            customerEntity.NuDhkodomo,
-                                                            customerEntity.DtSakusei,
-                                                            customerEntity.DtKosin,
-                                                            customerEntity.CdSksisya,
-                                                            customerEntity.CdKsnsya,
-                                                            customerEntity.CdSksikino,
-                                                            customerEntity.CdKsnkino,
-                                                            customerEntity.CdTntsc,
-                                                            customerEntity.CdTntsv,
-                                                            customerEntity.KjTntsv,
-                                                            customerEntity.MjKonyutenpo);
-                        if (tvwl203tCnt == 0)
+                        try
+                        {
+                            customerEntity.CdRtt = seq;
+                            var tvwl203tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL203T(customerEntity, transaction);
+                            
+                            if (tvwl203tCnt == 0)
+                            {
+                                transaction.Rollback();
+                                return ResultCodeCustomerInfoDbUpdate;
+                            }
+                        }
+                        catch (Exception)
                         {
                             transaction.Rollback();
                             return ResultCodeCustomerInfoDbUpdate;
                         }
                     }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        return ResultCodeCustomerInfoDbUpdate;
-                    }
-                }
 
-                //来店通知_予定
-                //TODO 存在有無確認方法は要確認
-                if (reservationEntity != null)
-                {
-                    try
+                    //来店通知_予定
+                    //TODO 存在有無確認方法は要確認
+                    if (reservationEntity != null && !string.IsNullOrEmpty(reservationEntity.CdYotei))
                     {
-                        TVWL204TTableAdapter tvwl204tAp = new TVWL204TTableAdapter();
-                        var tvwl204tCnt = tvwl204tAp.Insert(seq,
-                                                            reservationEntity.CdKaisya,
-                                                            reservationEntity.CdTenpo,
-                                                            reservationEntity.CdYotei,
-                                                            reservationEntity.CdMokuteki,
-                                                            reservationEntity.MjMokuteki,
-                                                            reservationEntity.DtRtyotei,
-                                                            reservationEntity.TmWorkst,
-                                                            reservationEntity.TmWorked,
-                                                            reservationEntity.TmOut,
-                                                            reservationEntity.MjGoyoumei,
-                                                            reservationEntity.MjTntmei,
-                                                            reservationEntity.MjBasyo,
-                                                            reservationEntity.MjMeka,
-                                                            reservationEntity.MjKatudo,
-                                                            reservationEntity.MjDaisha,
-                                                            reservationEntity.MjIti,
-                                                            reservationEntity.KbMatiazukari,
-                                                            reservationEntity.KbShsvc,
-                                                            reservationEntity.MjMemo,
-                                                            reservationEntity.MjHikitori,
-                                                            reservationEntity.DtSakusei,
-                                                            reservationEntity.DtKosin,
-                                                            reservationEntity.CdSksisya,
-                                                            reservationEntity.CdKsnsya,
-                                                            reservationEntity.CdSksikino,
-                                                            reservationEntity.CdKsnkino);
-                        if (tvwl204tCnt == 0)
+                        try
+                        {
+                            reservationEntity.CdRtt = seq;
+                            var tvwl204tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL204T(reservationEntity, transaction);
+                            
+                            if (tvwl204tCnt == 0)
+                            {
+                                transaction.Rollback();
+                                return ResultCodePlanInfoDbUpdate;
+                            }
+                        }
+                        catch (Exception)
                         {
                             transaction.Rollback();
                             return ResultCodePlanInfoDbUpdate;
                         }
                     }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        return ResultCodePlanInfoDbUpdate;
-                    }
-                }
 
-                //来店通知_eケア
-                //TODO 存在有無確認方法は要確認
-                if (ecareEntity != null && ecareEntity.Count != 0)
-                {
-                    try
+                    //来店通知_eケア
+                    //TODO 存在有無確認方法は要確認
+                    if (ecareEntity != null && ecareEntity.Count != 0)
                     {
-                        TVWL205TTableAdapter tvwl205tAp = new TVWL205TTableAdapter();
-                        for (int i = 0; i < ecareEntity.Count; i++)
+                        try
                         {
-                            var item = ecareEntity[i];
-                            var tvwl205tCnt = tvwl205tAp.Insert(seq,
-                                                                item.CdEcare,
-                                                                item.CdKaisya,
-                                                                item.CdTenpo,
-                                                                item.MjMeisyo,
-                                                                item.MjCstren,
-                                                                item.DtSakusei,
-                                                                item.DtKosin,
-                                                                item.CdSksisya,
-                                                                item.CdKsnsya,
-                                                                item.CdSksikino,
-                                                                item.CdKsnkino);
-                            if (tvwl205tCnt == 0)
+                            for (int i = 0; i < ecareEntity.Count; i++)
                             {
-                                transaction.Rollback();
-                                return ResultCodeEcareInfosDbUpdate;
+                                var item = ecareEntity[i];
+                                item.CdRtt = seq;
+                                var tvwl205tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL205T(item, transaction); ;
+                                
+                                if (tvwl205tCnt == 0)
+                                {
+                                    transaction.Rollback();
+                                    return ResultCodeEcareInfosDbUpdate;
+                                }
                             }
                         }
+                        catch (Exception)
+                        {
+                            transaction.Rollback();
+                            return ResultCodeEcareInfosDbUpdate;
+                        }
                     }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        return ResultCodeEcareInfosDbUpdate;
-                    }
-                }
-                transaction.Commit();
+                    transaction.Commit();
                 }
             }
-            catch (Exception) {
+            catch (Exception)
+            {
                 return "9999";
             }
-            finally{
+            finally
+            {
                 if (DbContext.Connection.State != System.Data.ConnectionState.Closed)
                 {
                     DbContext.Connection.Close();
@@ -473,17 +404,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
-        /// 全店舗の端末設定情報を取得
+        /// 該当店舗の端末設定情報を取得
         /// </summary>
         /// <param name="CdKaisya">会社コード</param>
         /// <param name="CdTenpo">店舗コード</param>
         /// <returns>端末設定情報</returns>
-        private L2DataSet.TVWL212TDataTable GetAllDeviceInfos(string CdKaisya, string CdTenpo)
+        private DataTable GetAllDeviceInfos(string CdKaisya, string CdTenpo)
         {
             Log.Info(" 来店通知IF 端末設定取得 開始");
 
-            TVWL212TTableAdapter ap = new TVWL212TTableAdapter();
-            var dt = ap.GetDataByCdKaisyaAndCdTenpo(CdKaisya, CdTenpo);
+            var dt = this.DbContext.NotifyVisitRepository.GetAllDeviceInfos(CdKaisya, CdTenpo);
 
             Log.Info(" 来店通知IF 端末設定取得 終了");
             return dt;
