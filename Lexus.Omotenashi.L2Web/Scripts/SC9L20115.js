@@ -78,9 +78,8 @@ $(function () {
         ReloadChipArea(idx + '', "");
     });
 
-    //青と緑お客様名押下
-    $(".visCstInfoArea").on("click", function () {
-        alert('qq');
+    //お客様名押下
+    $(document).on("click", ".visCstInfoArea", function () {
         if ($(this).hasClass("visCstName-Company")) {
             $(this).removeClass("visCstName-Company").addClass("visCstName-Person");
             $(this).find(".meigimei").hide();
@@ -92,10 +91,10 @@ $(function () {
         }
     });
 
-    $(".delete").on("click", function () {
+    // 削除ボタン押下
+    $(document).on("click", ".delete", function () {
         alert('qq');
     });
-
     
     /////////////////////////////////////////////////////////////////////////
     // 顔認証エリア
