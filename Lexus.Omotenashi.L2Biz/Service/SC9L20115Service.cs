@@ -64,29 +64,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         #region 公開関数
 
         /// <summary>
-        /// 初期表示用の画面表示情報を取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="kinouCd">機能ID</param>
-        /// <param name="syainCd">社員コード</param>
-        /// <returns></returns>
-        public SC9L20115Model GetInitData(string kaisyaCd, string tenpoCd, string kinouCd, string syainCd)
-        {
-            SC9L20115Model model = new SC9L20115Model();
-            // 端末情報を取得
-            model = GetTanmatuInfo(kaisyaCd, tenpoCd, kinouCd, syainCd);
-            // 来店通知リストを取得
-            model.VisitAreaData.dispAreaType = "1";
-            model.VisitAreaData.chipList = GetRaitenInfoList(kaisyaCd, tenpoCd, model.cdZyogai);
-
-            // 来店目的リストを取得
-            model.raitenmokutekiList = GetRaitenmokutekiList(kaisyaCd, tenpoCd);
-
-            return model;
-        }
-
-        /// <summary>
         /// 来店通知チップ表示エリア情報を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -100,7 +77,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             SC9L20115AreaData ret = new SC9L20115AreaData();
 
             ret.dispAreaType = areaType;
-            ret.chipList = GetRaitenInfoList(kaisyaCd, tenpoCd, string.Empty);
+            ret.VisitChipList = GetRaitenInfoList(kaisyaCd, tenpoCd, areaType, cameraCd);
+            ret.RaitenMokutekiList = GetRaitenmokutekiList(kaisyaCd, tenpoCd);
 
             return ret;
         }
@@ -135,86 +113,37 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType)
         {
             // TODO:値設定は仮
+            DateTime nowDate = DateTime.Now;
+            DateTime stDate;
+            DateTime edDate;
+            if (timeType.Equals("01"))
+            {
+                stDate = new DateTime(nowDate.Year, nowDate.Month, nowDate.Day, 0, 0, 0);
+                edDate = new DateTime(nowDate.Year, nowDate.Month, nowDate.Day, 11, 59, 59);
+            }
+            else
+            {
+                stDate = new DateTime(nowDate.Year, nowDate.Month, nowDate.Day, 12, 0, 0);
+                edDate = new DateTime(nowDate.Year, nowDate.Month, nowDate.Day, 23, 59, 59);
+            }
+
+            DataTable dt = this.DbContext.SC9L20115Repository.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd, stDate, edDate);
+
+            List<SC9L20115FaceChipData> list = new List<SC9L20115FaceChipData>();
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            }
+
             SC9L20115FaceAreaData data = new SC9L20115FaceAreaData();
-            data.FaceChipList = new List<SC9L20115FaceChipData>();
+            data.FaceChipList = list;
 
+            // 顔画像パス構築
             string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
-
-            data.FaceChipList.Add(new SC9L20115FaceChipData() { 
-                CdKaotuti = 1,
-                CdKaotoroku = 1,
-                MjSkaoimg = FacePicPath + "Face001.png",
-                KnSimei = "",
-                KnSSimei = "",
-                KbZyoutai = "",
-                KbZokugara = ""
-            });
-
-            data.FaceChipList.Add(new SC9L20115FaceChipData()
+            foreach (var item in data.FaceChipList)
             {
-                CdKaotuti = 2,
-                CdKaotoroku = 2,
-                MjSkaoimg = FacePicPath + "Face002.png",
-                KnSimei = "",
-                KnSSimei = "",
-                KbZyoutai = "",
-                KbZokugara = ""
-            });
-
-            data.FaceChipList.Add(new SC9L20115FaceChipData()
-            {
-                CdKaotuti = 3,
-                CdKaotoroku = 3,
-                MjSkaoimg = FacePicPath + "Face003.png",
-                KnSimei = "ﾄﾖﾀ ﾀﾛｳ",
-                KnSSimei = "ﾄﾖﾀ ﾀﾛｳ",
-                KbZyoutai = "4",
-                KbZokugara = "0"
-            });
-
-            data.FaceChipList.Add(new SC9L20115FaceChipData()
-            {
-                CdKaotuti = 4,
-                CdKaotoroku = 4,
-                MjSkaoimg = FacePicPath + "Face004.png",
-                KnSimei = "",
-                KnSSimei = "ﾄﾖﾀ ﾀﾛｳ",
-                KbZyoutai = "4",
-                KbZokugara = "1"
-            });
-
-            data.FaceChipList.Add(new SC9L20115FaceChipData()
-            {
-                CdKaotuti = 5,
-                CdKaotoroku = 5,
-                MjSkaoimg = FacePicPath + "Face005.png",
-                KnSimei = "",
-                KnSSimei = "ﾄﾖﾀ ﾀﾛｳ",
-                KbZyoutai = "4",
-                KbZokugara = "2"
-            });
-
-            data.FaceChipList.Add(new SC9L20115FaceChipData()
-            {
-                CdKaotuti = 5,
-                CdKaotoroku = 5,
-                MjSkaoimg = FacePicPath + "Face006.png",
-                KnSimei = "",
-                KnSSimei = "ﾄﾖﾀ ﾀﾛｳ",
-                KbZyoutai = "4",
-                KbZokugara = "3"
-            });
-
-            data.FaceChipList.Add(new SC9L20115FaceChipData()
-            {
-                CdKaotuti = 5,
-                CdKaotoroku = 5,
-                MjSkaoimg = FacePicPath + "Face007.png",
-                KnSimei = "",
-                KnSSimei = "ﾄﾖﾀ ﾀﾛｳ",
-                KbZyoutai = "4",
-                KbZokugara = "3"
-            });
+                item.MjSkaoimg = FacePicPath + item.MjSkaoimg;
+            }
             return data;
         }
         #endregion
@@ -247,43 +176,27 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// 来店通知リストを取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="cdZyogai">通知除外設定</param>
+        /// <param name="areaType">エリアタイプ</param>
+        /// <param name="cameraCdList">取得対象カメラコードリスト</param>
         /// <returns>来店目的リスト</returns>
-        private List<RaitenTsuchiInfoDTO> GetRaitenInfoList(string kaisyaCd, string tenpoCd, string cdZyogai)
+        private List<SC9L20115VisitChipData> GetRaitenInfoList(string kaisyaCd, string tenpoCd, string areaType, string[] cameraCdList = null)
         {
-            string newZyogaiCd = "";
-            if (!string.IsNullOrEmpty(cdZyogai))
-            {
-                string[] zyogai = cdZyogai.Split('|');
-                foreach(var item in zyogai){
-                    if(!string.IsNullOrEmpty(item))
-                    {
-                        if (!string.IsNullOrEmpty(newZyogaiCd))
-                        {
-                            newZyogaiCd = newZyogaiCd + ",'" + item + "'";
-                        }
-                        else {
-                            newZyogaiCd = "'" + item + "'";
-                        }
-                    }
-                }
-            }
-            List<RaitenTsuchiInfoDTO> list = new List<RaitenTsuchiInfoDTO>();
+            List<SC9L20115VisitChipData> chipList = new List<SC9L20115VisitChipData>();
 
             // 来店通知情報を取得
-            DataTable dt = this.DbContext.SC9L20115Repository.GetRaitenInfoList(kaisyaCd, tenpoCd, newZyogaiCd);
+            DataTable dt = this.DbContext.SC9L20115Repository.GetRaitenInfoList(kaisyaCd, tenpoCd, areaType, cameraCdList);
 
             if (dt.Rows.Count >= 0)
             {
-                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                CommonUtil.SetDTOListValueFromDataTable(chipList, dt);
                 string carPicturePath = ConfigurationManager.AppSettings["CarPicturePath"];
-                foreach (var item in list)
+                foreach (var item in chipList)
                 {
                     item.MjVclpicnm = carPicturePath + item.MjVclpicnm;
                 }
             }
 
-            return list;
+            return chipList;
         }
         
         /// <summary>

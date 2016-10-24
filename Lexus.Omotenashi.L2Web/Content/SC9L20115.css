@@ -432,7 +432,7 @@ visitNotifyList */
 }
 
 
-#answering, #hurryUp {
+#answering, #hurryUp, #complete {
     position: absolute;
     top : 120px;
     left: 5px;
@@ -449,6 +449,11 @@ visitNotifyList */
 #hurryUp {
     padding-left: 70px;
     background: url("../Image/Common/HurryUp.png") no-repeat center;
+}
+
+#complete {
+    padding-left: 10px;
+    background: url("../Image/Common/Complete.png") no-repeat center;
 }
 
 .visCstInfoArea{
@@ -1172,7 +1177,5 @@ LoadingIcon */
     top:55px;
     left:10px;
     width:260px;
-    height:725px;
-
-
+    height:745px;
 }

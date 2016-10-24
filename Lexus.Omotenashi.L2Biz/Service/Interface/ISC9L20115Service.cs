@@ -13,16 +13,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
     public interface ISC9L20115Service
     {
         /// <summary>
-        /// 初期表示用の画面表示情報を取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="kinouCd">機能ID</param>
-        /// <param name="syainCd">社員コード</param>
-        /// <returns></returns>
-        SC9L20115Model GetInitData(string kaisyaCd, string tenpoCd, string kinouCd, string syainCd);
-
-        /// <summary>
         /// 来店通知チップ表示エリア情報を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>

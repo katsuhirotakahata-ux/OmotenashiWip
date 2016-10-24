@@ -1,28 +1,40 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115AreaData
 
-@if (Model != null && Model.chipList != null)
+@if (Model != null && Model.VisitChipList != null)
 {
-    foreach (var item in Model.chipList)
+    foreach (var item in Model.VisitChipList)
     {
         <div class="visitChip">
             <div class="visitChipInner">
                 <ul class="visVclInfoArea">
                     <li>
-                        <div class="visitTime">@item.DtKenti (@item.MjGkameranm)</div>
+                        <div class="visitTime">@Model.GetDisplayValueOfTime(item.DtKenti) (@item.MjGkameranm)</div>
                     </li>
                     <li>
                         <img class="visVclPic" src="@item.MjVclpicnm" onerror="this.src='@Url.Content("~/Image/SC9L20115/Car000.png")'">
-                        <div id="answering">前川</div>
-                        <div id="hurryUp">Hurry Up !!</div>
+                        @*<img class="visVclPic" src="@Url.Content("~/Image/Common/walkIn.png")'" onerror="this.src='@Url.Content("~/Image/Common/walkIn.png")'">*@
+
+                        @if(item.CdUkest.Equals("00")){
+                            <div id="hurryUp">Hurry Up !!</div>
+                        }
+                        else if (item.CdUkest.Equals("10"))
+                        {
+                            <div id="answering">@item.MjWelst</div>
+                        }
+                        else
+                        {
+                            <div id="complete">@item.MjWelst</div>
+                        }
                     </li>
                 </ul>
                 <ul class="visCstInfoArea">
                     <li>
-                        <div class="cstKana">@item.KnMeigime</div>
+                        <div class="cstKana">@item.KnMeigimei</div>
                     </li>
                     <li>
-                        @if (!string.IsNullOrEmpty(item.KjMeigime)) { 
-                            <div class="cstName">@item.KjMeigime 様</div>
+                        @if (!string.IsNullOrEmpty(item.KjMeigimei))
+                        { 
+                            <div class="cstName">@item.KjMeigimei 様</div>
                         } else {
                             <div class="cstName">新規お客様</div>
                         }
@@ -35,11 +47,11 @@
                     </li>
                     <li>
                         <div class="vclName">@item.MjSyasyu</div>
-                        <div class="vclColor">@item.MjCplor</div>
+                        <div class="vclColor">@item.MjColor</div>
                     </li>
                 </ul>
                 <ul class="visResvInfoArea">
-                    @if (@item.FlgYyk == "0")
+                    @if (@item.FgYotei == "0")
                     {
                         <li>
                             <div class="resvContents">予約なし</div>
@@ -57,13 +69,14 @@
                     }
                 </ul>
                 <ul class="visCstInfoArea2">
-                    @if (!string.IsNullOrEmpty(item.KjMeigime)) { 
+                    @if (!string.IsNullOrEmpty(item.KjMeigimei))
+                    { 
                         <li>
                             <div class="storeName">@Model.GetDisplayValue(item.MjKonyutenpo)</div>
                         </li>
                         <li>
                             <div class="picStuff">SC:</div>
-                            <div class="picScName">@Model.GetDisplayValue(item.KjTntsc)</div>
+                            <div class="picScName">@Model.GetDisplayValue(item.KjTanscmei)</div>
                         </li>
                         <li>
                             <div class="picStuff">サービス:</div>
@@ -72,7 +85,7 @@
                     }
                 </ul>
                 <div class="visPurposeArea">
-                    @if (@item.FlgYyk == "0")
+                    @if (@item.FgYotei == "0")
                     {
                         <select class="visitPurposeTxt">
                             <option value="01">サービス</option>
@@ -98,7 +111,7 @@
                 </div>
                 <ul class="visInfoIconArea">
                     <li>
-                    @if (@item.FlgImp == "1")
+                    @if (@item.FlgRyuui == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconInformation">!</div>
                     }
@@ -110,19 +123,19 @@
                     }
                     </li>
                     <li>
-                    @if (@item.FlgEca == "1")
+                    @if (@item.FlgEcare == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconEcare">e</div>
                     }
                     </li>
                     <li>
-                    @if (@item.FlgEca == "1")
+                    @if (@item.FlgTodo == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconTodoLarge"></div>
                     }
                     </li>
                     <li>
-                    @if (@item.FlgEca == "1")
+                    @if (@item.FlgBday == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconBirthdayLarge"></div>
                     }

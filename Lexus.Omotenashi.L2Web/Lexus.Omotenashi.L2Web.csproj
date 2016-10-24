@@ -218,6 +218,7 @@
     <Content Include="Content\Site.css" />
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\Common\Answering.png" />
+    <Content Include="Image\Common\Complete.png" />
     <Content Include="Image\Common\HurryUp.png" />
     <Content Include="Image\Common\InfoIconBirthdayL.png" />
     <Content Include="Image\Common\InfoIconTodoL.png" />
@@ -233,6 +234,7 @@
     <Content Include="Image\Common\MngIconParking.png" />
     <Content Include="Image\Common\MngIconStaff.png" />
     <Content Include="Image\Common\MngIconStore.png" />
+    <Content Include="Image\Common\walkIn.png" />
     <Content Include="Image\log.png" />
     <Content Include="Image\log2.png" />
     <Content Include="Image\SC9L20115\Car000.png" />

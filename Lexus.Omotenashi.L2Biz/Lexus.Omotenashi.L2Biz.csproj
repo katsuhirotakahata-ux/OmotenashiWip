@@ -57,6 +57,7 @@
     <Compile Include="Models\SC9L20115FaceAreaData.cs" />
     <Compile Include="Models\SC9L20115FaceChipData.cs" />
     <Compile Include="Models\SC9L20115Model.cs" />
+    <Compile Include="Models\SC9L20115VisitChipData.cs" />
     <Compile Include="Models\SC9L20121Model.cs" />
     <Compile Include="Models\SC9L20125ChipData.cs" />
     <Compile Include="Models\NotifyVisitInfo.cs" />
