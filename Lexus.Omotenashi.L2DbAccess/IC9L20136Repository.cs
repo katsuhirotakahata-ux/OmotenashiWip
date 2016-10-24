@@ -80,6 +80,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("UPDATE TVWL226T T226 ");
                 sql.AppendLine("   SET T226.KB_ZYOUTAI = '2' ");
+                sql.AppendLine("     , DT_KOSIN = SYSDATE ");
+                sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
                 sql.AppendLine(" WHERE T226.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND T226.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("   AND TO_CHAR(T226.DT_KAOTUTI,'YYYYMMDD') = TO_CHAR(SYSDATE,'YYYYMMDD') ");
@@ -91,6 +94,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
 
                 ret = this.ExecuteNonQuery(command);
             }

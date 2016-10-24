@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
+using System.Xml;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -118,14 +119,24 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
         public void CheckData(IC9L20136RequestXmlData xmlData)
         {
-            // 送信日付
-            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+            try
+            {
+                // 送信日付
+                WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
 
-            // 会社コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+                // 会社コード
+                WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 
-            // 店舗コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+                // 店舗コード
+                WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+            }
+            catch (L2WebServiceException wex)
+            {
+                throw wex;
+            }
+            catch (Exception ex) {
+                throw new XmlException();
+            }
 
         }
 
