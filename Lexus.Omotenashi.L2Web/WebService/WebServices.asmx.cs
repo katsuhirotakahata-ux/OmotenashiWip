@@ -747,11 +747,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // サービスコンテキスト
                 l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_LINKING_LIST);
 
-                //xml解析
-                using (StringReader reader = new StringReader(paraXml))
+                try
                 {
-                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20136RequestXmlData));
-                    xmlData = (IC9L20136RequestXmlData)outXml.Deserialize(reader);
+                    //xml解析
+                    using (StringReader reader = new StringReader(paraXml))
+                    {
+                        XmlSerializer outXml = new XmlSerializer(typeof(IC9L20136RequestXmlData));
+                        xmlData = (IC9L20136RequestXmlData)outXml.Deserialize(reader);
+                    }
+                }
+                catch { 
+                    throw new XmlException();
                 }
 
                 //入力チェック

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Data;
 using System.Xml.Serialization;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L2Biz.Models;
@@ -138,13 +139,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns></returns>
         public void GetAndUpdateFaceLinkingInfo(string CdKaisya, string CdTenpo, ref IC9L20136ResponseXmlData.ResultLinkingKaoImageList resultList)
         {
-            try
-            {
-                // 顔認証紐付結果取得
-                DataTable dt = this.DbContext.IC9L20136Repository.GetFaceLinkingInfo(CdKaisya, CdTenpo);
 
-                List<IC9L20136ResponseXmlData.ResultLinkingInformation> list = new List<IC9L20136ResponseXmlData.ResultLinkingInformation>();
-                foreach (DataRow dr in dt.Rows)
+            // 顔認証紐付結果取得
+            DataTable dt = this.DbContext.IC9L20136Repository.GetFaceLinkingInfo(CdKaisya, CdTenpo);
+
+            List<IC9L20136ResponseXmlData.ResultLinkingInformation> list = new List<IC9L20136ResponseXmlData.ResultLinkingInformation>();
+            foreach (DataRow dr in dt.Rows)
+            {
+                if (string.IsNullOrEmpty(dr["CD_KAOTOROKU"].ToString()) ||
+                    string.IsNullOrEmpty(dr["CD_CSTMR"].ToString()) ||
+                    string.IsNullOrEmpty(dr["MJ_SKAOIMG"].ToString()))
+                {
+                    Log.Error("顔通知ID(" + dr["CD_KAOTUTI"].ToString() + ")に不正データが存在する");
+                }
+                else
                 {
                     var ri = new IC9L20136ResponseXmlData.ResultLinkingInformation()
                     {
@@ -155,7 +163,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     };
                     list.Add(ri);
                 }
+            }
 
+            try
+            {
                 //顔認証紐付情報の更新
                 int ret = this.DbContext.IC9L20136Repository.UpdateFaceLinkingInfo(CdKaisya, CdTenpo);
 
