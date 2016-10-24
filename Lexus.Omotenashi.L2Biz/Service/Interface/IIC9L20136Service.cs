@@ -15,25 +15,26 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <summary>
         /// ResponseXMLの生成
         /// </summary>
-        /// <param name="resultList">終了結果リスト</param>
+        /// <param name="Common">終了結果</param>
+        /// <param name="resultList">顔認証紐付結果リスト</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        IC9L20136ResponseXmlData CreateResponseXml(List<IC9L20136ResponseXmlData.ResultInformation> resultList, DateTime rcvDate);
+        IC9L20136ResponseXmlData CreateResponseXml(IC9L20136ResponseXmlData.Common Common, IC9L20136ResponseXmlData.ResultLinkingKaoImageList resultList, DateTime rcvDate);
 
         /// <summary>
         /// プロパティに読み込んだ要求XML設定値をチェックする。
         /// </summary>
+        /// <param name="xmlData">受信XML</param>
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
-        void CheckData(IC9L20136RequestXmlData xmlData, ref bool IsHasError, ref List<IC9L20136ResponseXmlData.Common> Common);
+        void CheckData(IC9L20136RequestXmlData xmlData);
 
         /// <summary>
-        /// 顔認証登録結果の登録
+        /// 顔認証紐付結果取得更新
         /// </summary>
-        /// <param name="IdKaoTouroku">顔登録ID</param>
-        /// <param name="IdCustomer">顧客ID</param>
-        /// <param name="IdKaoTuuti">顔通知ID</param>
-        /// <param name="ResultCode">終了コード</param>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="resultList">顔認証紐付結果リスト</param>
         /// <returns></returns>
-        //void UpdateFaceCheckInfo(IC9L20137RequestXmlData xmlData, ref List<IC9L20137ResponseXmlData.ResultInformation> resultList);
+        void GetAndUpdateFaceLinkingInfo(string CdKaisya, string CdTenpo, ref IC9L20136ResponseXmlData.ResultLinkingKaoImageList resultList);
     }
 }

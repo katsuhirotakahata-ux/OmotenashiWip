@@ -726,7 +726,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
             DateTime rcvTime = DateTime.Now;
 
             // 終了コード
-            var Common = new List<IC9L20136ResponseXmlData.Common>();
+            var Common = new IC9L20136ResponseXmlData.Common() {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = ""
+            };
+
+            // 顔認証紐付結果リスト
+            var ResultList = new IC9L20136ResponseXmlData.ResultLinkingKaoImageList();
 
             try
             {
@@ -744,43 +750,33 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 }
 
                 //入力チェック
-                bool IsHasError = false;
-                l2ServiceContext.IC9L20136Service.CheckData(xmlData, ref IsHasError, ref Common);
+                l2ServiceContext.IC9L20136Service.CheckData(xmlData);
 
-                //顔認証登録結果の登録
-                l2ServiceContext.IC9L20136Service.UpdateFaceCheckInfo(xmlData, ref ResultList);
+                //顔認証紐付結果取得更新
+                l2ServiceContext.IC9L20136Service.GetAndUpdateFaceLinkingInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, ref ResultList);
             }
             catch (L2WebServiceException wex)
             {
-                ResultList.Add(new IC9L20136ResponseXmlData.ResultInformation()
-                {
-                    ResultCode = wex.ResultCode,
-                    Message = wex.Message
-                });
+                Common.ResultCode = wex.ResultCode;
+                Common.Message = wex.Message;
             }
             catch (XmlException xmlEx)
             {
-                ResultList.Add(new IC9L20136ResponseXmlData.ResultInformation()
-                {
-                    ResultCode = WebServiceUtil.XmlError,
-                    Message = xmlEx.Message
-                });
+                Common.ResultCode = WebServiceUtil.XmlError;
+                Common.Message = xmlEx.Message;
                 Log.Error(xmlEx.Message);
             }
             catch (Exception ex)
             {
-                ResultList.Add(new IC9L20136ResponseXmlData.ResultInformation()
-                {
-                    ResultCode = WebServiceUtil.SystemError,
-                    Message = ex.Message
-                });
+                Common.ResultCode = WebServiceUtil.SystemError;
+                Common.Message = ex.Message;
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
             }
             finally
             {
                 // ResponseXML生成
-                resData = l2ServiceContext.IC9L20136Service.CreateResponseXml(ResultList, rcvTime);
+                resData = l2ServiceContext.IC9L20136Service.CreateResponseXml(Common, ResultList ,rcvTime);
 
                 using (StringWriter writer = new StringWriter())
                 {
@@ -788,7 +784,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     outXml.Serialize(writer, resData);
 
                     // エビデンス出力
-                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACECHECK_CREATE, rcvTime, false, writer.ToString());
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_LINKING_LIST, rcvTime, false, writer.ToString());
 
                     Log.Info(writer.ToString());
                     Log.Info("顔認証紐付結果取得IF 終了");

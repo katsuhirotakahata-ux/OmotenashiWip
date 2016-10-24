@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using System.Data;
+using System.Xml.Serialization;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L2Biz.Models;
@@ -84,7 +84,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="resultList">終了結果リスト</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        public IC9L20136ResponseXmlData CreateResponseXml(List<IC9L20136ResponseXmlData.ResultInformation> resultList, DateTime rcvDate)
+        public IC9L20136ResponseXmlData CreateResponseXml(IC9L20136ResponseXmlData.Common creCommon, IC9L20136ResponseXmlData.ResultLinkingKaoImageList resultList, DateTime rcvDate)
         {
             // Responseクラス生成
             IC9L20136ResponseXmlData createResponse = new IC9L20136ResponseXmlData();
@@ -99,10 +99,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // Detailクラス生成
             IC9L20136ResponseXmlData.RootDetail createRespDetail = new IC9L20136ResponseXmlData.RootDetail()
             {
-                ResultLinkingKaoImageList = new IC9L20136ResponseXmlData.ResultLinkingKaoImageList()
-                {
-                    ResultInformation = resultList
-                }
+                Common = creCommon,
+                ResultLinkingKaoImageList = resultList
             };
 
             //Header,Detailにセットした値をResponseに反映
@@ -117,119 +115,58 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// プロパティに読み込んだ要求XML設定値をチェックする。
         /// </summary>
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
-        public void CheckData(IC9L20136RequestXmlData xmlData, ref bool IsHasError, ref List<IC9L20136ResponseXmlData.ResultInformation> ResultList)
+        public void CheckData(IC9L20136RequestXmlData xmlData)
         {
-            IsHasError = false;
-            ResultList = new List<IC9L20136ResponseXmlData.ResultInformation>();
-            try
-            {
-                // 送信日付
-                WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
-            }
-            catch (L2WebServiceException wex)
-            {
-                IsHasError = true;
-                ResultList.Add(new IC9L20137ResponseXmlData.ResultInformation()
-                {
-                    ResultCode = wex.ResultCode,
-                    Message = wex.Message
-                });
-                return;
-            }
+            // 送信日付
+            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
 
-            if (xmlData == null
-                || xmlData.Detail == null
-                || xmlData.Detail.KaoTourokuResultLinkingKaoImageList == null
-                || xmlData.Detail.KaoTourokuResultLinkingKaoImageList.KaoTourokuResultInformation == null
-                || xmlData.Detail.KaoTourokuResultLinkingKaoImageList.KaoTourokuResultInformation.Count == 0)
-            {
-                throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
-            }
+            // 会社コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 
-            foreach (var item in xmlData.Detail.KaoTourokuResultLinkingKaoImageList.KaoTourokuResultInformation)
-            {
-                var result = new IC9L20137ResponseXmlData.ResultInformation()
-                {
-                    ResultCode = WebServiceUtil.Succeed,
-                    Message = string.Empty
-                };
+            // 店舗コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
 
-                try
-                {
-                    // 会社コード
-                    WebServiceUtil.CheckItemValue(item.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
-
-                    // 店舗コード
-                    WebServiceUtil.CheckItemValue(item.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
-
-                    // 顔登録ID
-                    WebServiceUtil.CheckItemValue(item.IdKaoTouroku, ItemID.IdKaoTouroku, WebServiceUtil.ItemType.MANDATORY, ItemSize.IdKaoTouroku, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
-
-                    // 顧客ID
-                    WebServiceUtil.CheckItemValue(item.IdCustomer, ItemID.IdCustomer, WebServiceUtil.ItemType.MANDATORY, ItemSize.IdCustomer, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
-
-                    // 顔通知ID
-                    WebServiceUtil.CheckItemValue(item.IdKaoTuuti, ItemID.IdKaoTuuti, WebServiceUtil.ItemType.MANDATORY, ItemSize.IdKaoTuuti, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
-
-                    // 終了コード
-                    WebServiceUtil.CheckItemValue(item.ResultCode, ItemID.ResultCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.ResultCode, WebServiceUtil.ValueType.OTHER);
-                }
-                catch (L2WebServiceException wex)
-                {
-                    IsHasError = true;
-                    result.ResultCode = wex.ResultCode;
-                    result.Message = wex.Message;
-                    //continue;
-                }
-                finally
-                {
-                    ResultList.Add(result);
-                }
-            }
         }
 
 
         /// <summary>
-        /// 顔認証登録結果の登録
+        /// 顔認証紐付結果取得更新
         /// </summary>
-        /// <param name="IdKaoTouroku">顔登録ID</param>
-        /// <param name="IdCustomer">顧客ID</param>
-        /// <param name="IdKaoTuuti">顔通知ID</param>
-        /// <param name="ResultCode">終了コード</param>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="resultList">顔認証紐付結果リスト</param>
         /// <returns></returns>
-        //public void UpdateFaceCheckInfo(IC9L20137RequestXmlData xmlData, ref List<IC9L20137ResponseXmlData.ResultInformation> resultList)
-        //{
-        //    for (int i = 0; i < resultList.Count; i++)
-        //    {
-        //        var KaoTourokuResultInformation = xmlData.Detail.KaoTourokuResultLinkingKaoImageList.KaoTourokuResultInformation[i];
-        //        var result = resultList[i];
+        public void GetAndUpdateFaceLinkingInfo(string CdKaisya, string CdTenpo, ref IC9L20136ResponseXmlData.ResultLinkingKaoImageList resultList)
+        {
+            try
+            {
+                // 顔認証紐付結果取得
+                DataTable dt = this.DbContext.IC9L20136Repository.GetFaceLinkingInfo(CdKaisya, CdTenpo);
 
-        //        if (result.ResultCode == WebServiceUtil.Succeed)
-        //        {
-        //            try
-        //            {
-        //                // 顔認証登録結果の登録
-        //                int ret = this.DbContext.IC9L20137Repository.UpdateFaceCheckInfo(
-        //                    KaoTourokuResultInformation.IdKaoTouroku,
-        //                    KaoTourokuResultInformation.IdCustomer,
-        //                    KaoTourokuResultInformation.IdKaoTuuti,
-        //                    KaoTourokuResultInformation.ResultCode);
+                List<IC9L20136ResponseXmlData.ResultLinkingInformation> list = new List<IC9L20136ResponseXmlData.ResultLinkingInformation>();
+                foreach (DataRow dr in dt.Rows)
+                {
+                    var ri = new IC9L20136ResponseXmlData.ResultLinkingInformation()
+                    {
+                        IdKaoTouroku = dr["CD_KAOTOROKU"].ToString(),
+                        IdCustomer = dr["CD_CSTMR"].ToString(),
+                        IdKaoTuuti = dr["CD_KAOTUTI"].ToString(),
+                        MjKaoImageSPath = dr["MJ_SKAOIMG"].ToString()
+                    };
+                    list.Add(ri);
+                }
 
-        //                // 更新結果0件の場合、データ存在エラーとする。
-        //                if (ret == 0)
-        //                {
-        //                    result.ResultCode = "1101";
-        //                    result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
-        //                }
-        //            }
-        //            catch (Exception)
-        //            {
-        //                result.ResultCode = "9001";
-        //                result.Message = WebServiceUtil.ErrorTypeMessage.Update;
-        //            }
-        //        }
-        //    }
-        //}
+                //顔認証紐付情報の更新
+                int ret = this.DbContext.IC9L20136Repository.UpdateFaceLinkingInfo(CdKaisya, CdTenpo);
+
+                resultList.ResultLinkingInformation = list;
+
+            }
+            catch (Exception)
+            {
+                throw new L2WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
+            }
+        }
 
         #endregion
     }
