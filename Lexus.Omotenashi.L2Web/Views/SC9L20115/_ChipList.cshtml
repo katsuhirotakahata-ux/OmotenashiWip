@@ -11,8 +11,37 @@
                         <div class="visitTime">@Model.GetDisplayValueOfTime(item.DtKenti) (@item.MjGkameranm)</div>
                     </li>
                     <li>
-                        <img class="visVclPic" src="@item.MjVclpicnm" onerror="this.src='@Url.Content("~/Image/SC9L20115/Car000.png")'">
-                        @*<img class="visVclPic" src="@Url.Content("~/Image/Common/walkIn.png")'" onerror="this.src='@Url.Content("~/Image/Common/walkIn.png")'">*@
+                        <div class="picArea">
+                            @if(item.FaceImgList != null && item.FaceImgList.Count != 0)
+                            {
+                                if (item.FaceImgList.Count <= 2)
+                                {
+                                    foreach (var faceItem in item.FaceImgList)
+                                    {
+                                        <img src="@faceItem.MjSkaoimg" style="width:115px; height:130px;">
+                                    }
+                                }
+                                else 
+                                {
+                                    <img src="@item.FaceImgList[0].MjSkaoimg" style="width:115px; height:130px;">
+                                    <div class="feceSub">
+                                        @for (int i = 1; i < item.FaceImgList.Count; i++)
+                                        {
+                                            <img src="@item.FaceImgList[i].MjSkaoimg" style="width:58px; height:65px;">
+                                        }
+                                    </div>
+                                }
+                            }
+                            else 
+                            {
+                                if (item.FgToho.Equals("0")) { 
+                                    <img src="@item.MjVclpicnm" onerror="this.src='@Url.Content("~/Image/SC9L20115/Car000.png")'">
+                                } 
+                                else{
+                                    <img src="@Url.Content("~/Image/Common/walkIn.png")'" onerror="this.src='@Url.Content("~/Image/Common/walkIn.png")'">
+                                }
+                            }
+                        </div>
 
                         @if(item.CdUkest.Equals("00")){
                             <div id="hurryUp">Hurry Up !!</div>
@@ -27,18 +56,19 @@
                         }
                     </li>
                 </ul>
-                <ul class="visCstInfoArea">
+                <ul class="@Model.GetCstNameClassName(item.KbOnaji)">
                     <li>
-                        <div class="cstKana">@item.KnMeigimei</div>
+                        <div class="cstKana Ellipsis">@item.KnMeigimei</div>
                     </li>
                     <li>
                         @if (!string.IsNullOrEmpty(item.KjMeigimei))
                         { 
-                            <div class="cstName">@item.KjMeigimei 様</div>
+                            <div class="cstName Ellipsis">@item.KjMeigimei 様</div>
                         } else {
-                            <div class="cstName">新規お客様</div>
+                            <div class="cstName Ellipsis">新規お客様</div>
                         }
                     </li>
+
                     <li>
                         <div class="regNum">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
                         @if(!string.IsNullOrEmpty(item.NoNoseiri)){

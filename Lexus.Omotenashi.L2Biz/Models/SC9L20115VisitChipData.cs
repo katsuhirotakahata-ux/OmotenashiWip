@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 顔画像リスト
         /// </summary>
-        public List<string> FaceImgList { get; set; }
+        public List<SC9L20115VisitChipFaceData> FaceImgList { get; set; }
 
         /// <summary>
         /// 受付ステータス

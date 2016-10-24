@@ -53,5 +53,11 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="edDate">終了日時</param>
         /// <returns>未紐づけ顔情報リスト</returns>
         DataTable GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, DateTime stData, DateTime edDate);
+
+        /// <summary>
+        /// 紐づけ済顔情報リストを取得
+        /// <param name="rttCdList">来店通知IDリスト</param>
+        /// <returns>紐づけ済顔情報リスト</returns>
+        DataTable GetPeggingFaceInfoList(decimal[] rttCdList = null);
     }
 }

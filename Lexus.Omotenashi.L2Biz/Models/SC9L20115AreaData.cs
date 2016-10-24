@@ -26,5 +26,22 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 来店目的マスタリスト
         /// </summary>
         public List<TVWL206MDTO> RaitenMokutekiList { get; set; }
+
+        /// <summary>
+        /// 顧客名のStyleClass名を取得
+        /// </summary>
+        /// <param name="KbOnaji">名義人同一フラグ</param>
+        /// <returns></returns>
+        public string GetCstNameClassName(string KbOnaji)
+        {
+            if (KbOnaji.Equals("1"))
+            {
+                return "visCstInfoArea visCstName-Company";
+            } 
+            else
+            {
+                return "visCstInfoArea";
+            }
+        }
     }
 }

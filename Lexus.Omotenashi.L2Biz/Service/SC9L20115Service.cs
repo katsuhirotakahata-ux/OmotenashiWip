@@ -196,6 +196,34 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
             }
 
+            // 来店通知情報が取得できた場合
+            if (chipList.Any())
+            {
+                // 顔情報の取得
+                var rttList = from p in chipList select p.CdRtt;
+                DataTable dtFace = this.DbContext.SC9L20115Repository.GetPeggingFaceInfoList(rttList.ToArray());
+                List<SC9L20115VisitChipFaceData> faceList = new List<SC9L20115VisitChipFaceData>();
+                CommonUtil.SetDTOListValueFromDataTable(faceList, dtFace);
+
+                // 顔情報が取得できた場合
+                if (faceList.Any())
+                {
+                    string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+                    // 来店通知情報と紐づける
+                    foreach (var item in chipList)
+                    {
+                        item.FaceImgList = new List<SC9L20115VisitChipFaceData>();
+                        item.FaceImgList.AddRange(from p in faceList
+                                                  where p.CdRtt == item.CdRtt
+                                                  select new SC9L20115VisitChipFaceData() { 
+                                                        CdRtt = p.CdRtt,
+                                                        MjSkaoimg = FacePicPath + p.MjSkaoimg
+                                                  });
+                    }
+                
+                }
+            }
+
             return chipList;
         }
         

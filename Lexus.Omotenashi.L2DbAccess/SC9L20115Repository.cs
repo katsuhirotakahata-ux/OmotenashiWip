@@ -317,6 +317,56 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return dt;
         }
+
+        /// <summary>
+        /// 紐づけ済顔情報リストを取得
+        /// <param name="rttCdList">来店通知IDリスト</param>
+        /// <returns>紐づけ済顔情報リスト</returns>
+        public DataTable GetPeggingFaceInfoList(decimal[] rttCdList = null) {
+
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT T1.CD_RTT ");
+                sql.AppendLine("      , T2.MJ_SKAOIMG ");
+                sql.AppendLine("   FROM TVWL227T T1 ");
+                sql.AppendLine("  INNER JOIN TVWL226T T2 ");
+                sql.AppendLine("     ON T1.CD_KAOTUTI = T2.CD_KAOTUTI ");
+
+                // 取得対象カメラコード
+                if (rttCdList != null && rttCdList.Count() != 0)
+                {
+                    sql.Append("   WHERE T1.CD_RTT IN(");
+                    for (int i = 0; i < rttCdList.Length; i++)
+                    {
+                        if (i == 0)
+                        {
+                            sql.Append(rttCdList[i]);
+                        }
+                        else
+                        {
+                            sql.Append(", " + rttCdList[i]);
+                        }
+                    }
+                    sql.AppendLine(")");
+                }
+
+                sql.AppendLine("  ORDER BY ");
+                sql.AppendLine("        T1.CD_RTT ");
+                sql.AppendLine("      , T1.KB_ZOKUGARA ");
+
+                command.CommandText = sql.ToString();
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
         #endregion
     }
 }
