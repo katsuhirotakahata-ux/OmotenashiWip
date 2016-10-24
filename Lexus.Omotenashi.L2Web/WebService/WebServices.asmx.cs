@@ -297,75 +297,81 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         //結果から来店通知_顧客、来店通知_車両、来店通知_予定を取得
                         foreach (ReservationModel resInfo in resInfoList)
                         {
-                            // 来店通知_顧客を作成
-                            customerEntity = new TVWL203TDTO()
-                            {
-                                CdKaisya = resInfo.CdKaisya,
-                                CdTenpo = resInfo.CdTenpo,
-                                IdCstmr = resInfo.CdOkyaku,
-                                KnMeigime = Trim(resInfo.KnOkyakuse) + " " + Trim(resInfo.KnOkyakume),
-                                KjMeigime = Trim(resInfo.KjOkyakum1) + " " + Trim(resInfo.KjOkyakum2),
-                                CdTntsc = "",//TODO取得できない
-                                KjTntsc = resInfo.KjTanto,
-                                CdTntsv = "",//TODO取得できない
-                                KjTntsv = "",//TODO取得できない
-                                MjShasin = "",//TODO取得できない
-                                DtSakusei = DateTime.Now,
-                                DtKosin = DateTime.Now,
-                                CdSksisya = FUNC_ID_RECV_NUMBER,
-                                CdKsnsya = FUNC_ID_RECV_NUMBER,
-                                CdSksikino = FUNC_ID_RECV_NUMBER,
-                                CdKsnkino = FUNC_ID_RECV_NUMBER
-                            };
+                            #region STEP0.5
 
-                            // 来店通知_車両を作成
-                            carEntity = new TVWL202TDTO()
-                            {
-                                CdKaisya = resInfo.CdKaisya,
-                                CdTenpo = resInfo.CdTenpo,
-                                IdVhc = decimal.Zero,//TODO取得できない
-                                MjSyasyu = resInfo.MjSyamei,
-                                CdColor = resInfo.CdColor,
-                                MjColor = resInfo.KjColor,
-                                DtSakusei = DateTime.Now,
-                                DtKosin = DateTime.Now,
-                                CdSksisya = FUNC_ID_RECV_NUMBER,
-                                CdKsnsya = FUNC_ID_RECV_NUMBER,
-                                CdSksikino = FUNC_ID_RECV_NUMBER,
-                                CdKsnkino = FUNC_ID_RECV_NUMBER
-                            };
+                            //// 来店通知_顧客を作成
+                            //customerEntity = new TVWL203TDTO()
+                            //{
+                            //    CdKaisya = resInfo.CdKaisya,
+                            //    CdTenpo = resInfo.CdTenpo,
+                            //    IdCstmr = resInfo.CdOkyaku,
+                            //    KnMeigime = Trim(resInfo.KnOkyakuse) + " " + Trim(resInfo.KnOkyakume),
+                            //    KjMeigime = Trim(resInfo.KjOkyakum1) + " " + Trim(resInfo.KjOkyakum2),
+                            //    CdTntsc = "",//TODO取得できない
+                            //    KjTntsc = resInfo.KjTanto,
+                            //    CdTntsv = "",//TODO取得できない
+                            //    KjTntsv = "",//TODO取得できない
+                            //    MjShasin = "",//TODO取得できない
+                            //    DtSakusei = DateTime.Now,
+                            //    DtKosin = DateTime.Now,
+                            //    CdSksisya = FUNC_ID_RECV_NUMBER,
+                            //    CdKsnsya = FUNC_ID_RECV_NUMBER,
+                            //    CdSksikino = FUNC_ID_RECV_NUMBER,
+                            //    CdKsnkino = FUNC_ID_RECV_NUMBER
+                            //};
 
-                            // 来店通知_予定を作成
-                            reservationEntity = new TVWL204TDTO()
-                            {
-                                CdKaisya = resInfo.CdKaisya,
-                                CdTenpo = resInfo.CdTenpo,
-                                CdYotei = resInfo.Cdraitenid,//TODO取得できない
-                                CdMokuteki = resInfo.CdMokuteki,
-                                MjMokuteki = resInfo.KjMokuteki,
-                                DtRtyotei = DateTime.ParseExact(resInfo.DtYoyaku + resInfo.TmYotei, "yyyyMMddHHmm", CultureInfo.CurrentCulture),
-                                TmWorkst = "",             //TODO取得できない
-                                TmWorked = "",           //TODO取得できない
-                                TmOut = DateTime.Now,    //TODO取得できない
-                                MjGoyoumei = "",         //TODO取得できない
-                                MjTntmei = "",           //TODO取得できない
-                                MjBasyo = "",            //TODO取得できない
-                                MjMeka = "",             //TODO取得できない
-                                MjKatudo = "",           //TODO取得できない
-                                MjDaisha = "",           //TODO取得できない
-                                MjIti = "",              //TODO取得できない
-                                KbMatiazukari = "",      //TODO取得できない
-                                DtSakusei = DateTime.Now,
-                                DtKosin = DateTime.Now,
-                                CdSksisya = FUNC_ID_RECV_NUMBER,
-                                CdKsnsya = FUNC_ID_RECV_NUMBER,
-                                CdSksikino = FUNC_ID_RECV_NUMBER,
-                                CdKsnkino = FUNC_ID_RECV_NUMBER
-                            };
+                            //// 来店通知_車両を作成
+                            //carEntity = new TVWL202TDTO()
+                            //{
+                            //    CdKaisya = resInfo.CdKaisya,
+                            //    CdTenpo = resInfo.CdTenpo,
+                            //    IdVhc = decimal.Zero,//TODO取得できない
+                            //    MjSyasyu = resInfo.MjSyamei,
+                            //    CdColor = resInfo.CdColor,
+                            //    MjColor = resInfo.KjColor,
+                            //    DtSakusei = DateTime.Now,
+                            //    DtKosin = DateTime.Now,
+                            //    CdSksisya = FUNC_ID_RECV_NUMBER,
+                            //    CdKsnsya = FUNC_ID_RECV_NUMBER,
+                            //    CdSksikino = FUNC_ID_RECV_NUMBER,
+                            //    CdKsnkino = FUNC_ID_RECV_NUMBER
+                            //};
 
-                            // eケアウォーニング情報を取得
-                            //TODO取得できない　来店予定情報結果からeケア情報を取得
-                            ecareEntity = new List<TVWL205TDTO>();
+                            //// 来店通知_予定を作成
+                            //reservationEntity = new TVWL204TDTO()
+                            //{
+                            //    CdKaisya = resInfo.CdKaisya,
+                            //    CdTenpo = resInfo.CdTenpo,
+                            //    CdYotei = resInfo.Cdraitenid,//TODO取得できない
+                            //    CdMokuteki = resInfo.CdMokuteki,
+                            //    MjMokuteki = resInfo.KjMokuteki,
+                            //    DtRtyotei = DateTime.ParseExact(resInfo.DtYoyaku + resInfo.TmYotei, "yyyyMMddHHmm", CultureInfo.CurrentCulture),
+                            //    TmWorkst = "",             //TODO取得できない
+                            //    TmWorked = "",           //TODO取得できない
+                            //    TmOut = DateTime.Now,    //TODO取得できない
+                            //    MjGoyoumei = "",         //TODO取得できない
+                            //    MjTntmei = "",           //TODO取得できない
+                            //    MjBasyo = "",            //TODO取得できない
+                            //    MjMeka = "",             //TODO取得できない
+                            //    MjKatudo = "",           //TODO取得できない
+                            //    MjDaisha = "",           //TODO取得できない
+                            //    MjIti = "",              //TODO取得できない
+                            //    KbMatiazukari = "",      //TODO取得できない
+                            //    DtSakusei = DateTime.Now,
+                            //    DtKosin = DateTime.Now,
+                            //    CdSksisya = FUNC_ID_RECV_NUMBER,
+                            //    CdKsnsya = FUNC_ID_RECV_NUMBER,
+                            //    CdSksikino = FUNC_ID_RECV_NUMBER,
+                            //    CdKsnkino = FUNC_ID_RECV_NUMBER
+                            //};
+
+                            //// eケアウォーニング情報を取得
+                            ////TODO取得できない　来店予定情報結果からeケア情報を取得
+                            //ecareEntity = new List<TVWL205TDTO>();
+                            #endregion
+
+                            //TODO SKFCさんと要調整
+                            return resXml;
                         }
                         Log.Info("来店予定情報取得 終了　Count：" + resInfoList.Count);
 
