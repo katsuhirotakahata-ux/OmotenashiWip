@@ -867,14 +867,28 @@ namespace Lexus.Omotenashi.L2Web.WebService
             WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, true, paraXml);
             // サービスコンテキスト
             l2ServiceContext = new L2ServiceContext("IC9L20130");
+            //リクエストデータの項目チェック結果を保持
+            List<string[]> result = new List<string[]>();
 
             using (StringReader reader = new StringReader(paraXml))
             {
-                XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
-                xmlData = (IC9L20130RequestXmlData)outXml.Deserialize(reader);
+                try
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
+                    xmlData = (IC9L20130RequestXmlData)outXml.Deserialize(reader);
+                    // リクエストデータの項目チェックを実施
+                    result = l2ServiceContext.IC9L20130Service.CheckAndSaveData(xmlData);
+                }
+                catch (Exception e)
+                {
+                    result.Add(new string[]{
+                        WebServiceUtil.XmlError,
+                        e.Message
+                    });
+                    Log.Error(string.Format("XML入力エラー: {0}", e.Message));
+                }
             }
-            // リクエストデータの項目チェックを実施
-            List<string[]> result = l2ServiceContext.IC9L20130Service.CheckAndSaveData(xmlData);
+            
             // ResponseXML生成
             resData = l2ServiceContext.IC9L20130Service.CreateResponseXml(result, rcvTime);
 
