@@ -273,6 +273,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     // 登録NO整理番号(左0埋め)
                     string keyNoSeiriNo = NoSeiri.PadLeft(4, '0');
 
+                    // 画像パス変換
+                    if (!string.IsNullOrEmpty(VclPicNm))
+                    {
+                        VclPicNm = CdKaisya.Trim() + "/" + CdTenpo.Trim() + "/" + DdKenchi.Replace("/","").Substring(0,8) + "/" + CdKamera.Trim() + "/" + VclPicNm.Trim();
+                    }
+
                     bool checkInfo = l2ServiceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
                         CdKaisya,
                         CdTenpo,
