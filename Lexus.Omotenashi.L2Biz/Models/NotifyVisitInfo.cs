@@ -18,25 +18,47 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public TVWL201TDTO Notification { get; set; }
 
         /// <summary>
-        /// 来店通知_車両テーブルEntity
+        /// おもてなし_車両基本テーブルEntity
         /// </summary>
-        public TVWL202TDTO VehicleInfo { get; set; }
+        public TVWL216MDTO VehicleInfo { get; set; }
 
         /// <summary>
-        /// 来店通知_顧客テーブルEntity
+        /// おもてなし_顧客基本テーブルEntity
         /// </summary>
-        public TVWL203TDTO CustomerInfo { get; set; }
+        public TVWL215MDTO CustomerInfo { get; set; }
 
         /// <summary>
-        /// 来店通知_予定テーブルEntity
+        /// 来訪リストテーブルEntity
         /// </summary>
-        public TVWL204TDTO PlanInfo { get; set; }
+        public TVWL223TDTO PlanInfo { get; set; }
 
         /// <summary>
-        /// 来店通知_eケアテーブルEntityリスト
+        /// 徒歩フラグ（0：徒歩でない、1：徒歩）
         /// </summary>
-        public List<TVWL205TDTO> EcareInfos { get; set; }
+        public string FgToho { get; set; }
 
+        #region STEP1廃止
+        
+        ///// <summary>
+        ///// 来店通知_車両テーブルEntity
+        ///// </summary>
+        //public TVWL202TDTO VehicleInfo { get; set; }
+
+        ///// <summary>
+        ///// 来店通知_顧客テーブルEntity
+        ///// </summary>
+        //public TVWL203TDTO CustomerInfo { get; set; }
+
+        ///// <summary>
+        ///// 来店通知_予定テーブルEntity
+        ///// </summary>
+        //public TVWL204TDTO PlanInfo { get; set; }
+
+        ///// <summary>
+        ///// 来店通知_eケアテーブルEntityリスト
+        ///// </summary>
+        //public List<TVWL205TDTO> EcareInfos { get; set; }
+        #endregion
 
     }
 }

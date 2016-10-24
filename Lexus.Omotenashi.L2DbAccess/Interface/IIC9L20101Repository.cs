@@ -61,5 +61,18 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// </summary>
         /// <returns>来店通知ID</returns>
         decimal GetRttCd(DbTransaction trans = null);
+
+        /// <summary>
+        /// 顧客ID採番
+        /// </summary>
+        /// <returns>顧客ID</returns>
+        decimal GetCstmrCd(DbTransaction trans = null);
+
+        /// <summary>
+        /// 車両ID採番
+        /// </summary>
+        /// <returns>車両ID</returns>
+        decimal GetVclCd(DbTransaction trans = null);
+
     }
 }

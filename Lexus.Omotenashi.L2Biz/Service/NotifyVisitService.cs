@@ -37,9 +37,24 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private const string ResultCodeSuccess = "0";
 
         /// <summary>
-        /// 終了コード：データ更新エラー(来店通知)
+        /// 終了コード：データチェックエラー(来店通知)
         /// </summary>
-        private const string ResultCodeCheckError = "1001";
+        private const string ResultCodeCheckError_Notify = "1001";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(車両)
+        /// </summary>
+        private const string ResultCodeCheckError_Vehicle = "1002";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(顧客)
+        /// </summary>
+        private const string ResultCodeCheckError_Customer = "1003";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(徒歩フラグ)
+        /// </summary>
+        private const string ResultCodeCheckError_FgToho = "1004";
 
         /// <summary>
         /// 終了コード：データ更新エラー(来店通知)
@@ -123,9 +138,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
             Log.Info(" 来店通知関連処理用のインターフェース 開始");
 
             // 1)	入力チェック	
-            if (!InputCheck(info))
+            var InputCheckError= InputCheck(info);
+            if (!string.IsNullOrEmpty(InputCheckError))
             {
-                return ResultCodeCheckError;
+                return InputCheckError;
             }
 
             //終了コード
@@ -167,11 +183,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 来店時刻
             Parameter["JIKOKU"] = ChangeNulltoEmpty(notifyEntity.DtKenti.ToString());
 
-            L2DbAccess.DTO.TVWL203TDTO customerEntity = info.CustomerInfo;
+            L2DbAccess.DTO.TVWL215MDTO customerEntity = info.CustomerInfo;
             if (customerEntity != null)
             {
                 // お客様名(カナ)
-                Parameter["OKYAKU"] = ChangeNulltoEmpty(customerEntity.KnMeigime);
+                Parameter["OKYAKU"] = ChangeNulltoEmpty(customerEntity.KnSimei);
                 // 空白除去
                 Parameter["OKYAKU"] = Parameter["OKYAKU"].Trim();
             }
@@ -180,18 +196,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 0埋め
             Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
 
-            L2DbAccess.DTO.TVWL204TDTO planEntity = info.PlanInfo;
+            L2DbAccess.DTO.TVWL223TDTO planEntity = info.PlanInfo;
             if (planEntity != null)
             {
                 // 来店目的
                 Parameter["MOKUTEKI"] = ChangeNulltoEmpty(planEntity.MjMokuteki);
             }
 
-            L2DbAccess.DTO.TVWL202TDTO vehicleEntity = info.VehicleInfo;
+            L2DbAccess.DTO.TVWL216MDTO vehicleEntity = info.VehicleInfo;
             if (vehicleEntity != null)
             {
                 // 車種
-                Parameter["SYASYU"] = ChangeNulltoEmpty(vehicleEntity.MjSyasyu);
+                Parameter["SYASYU"] = ChangeNulltoEmpty(vehicleEntity.MjSyamei);
                 // 車色
                 Parameter["IRO"] = ChangeNulltoEmpty(vehicleEntity.MjColor);
             }
@@ -236,18 +252,30 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="info">来店通知情報データクラス</param>
         /// <returns>チェック結果 True:正常 False:入力エラー</returns>
-        private bool InputCheck(NotifyVisitInfo info)
+        private string InputCheck(NotifyVisitInfo info)
         {
             Log.Info(" 来店通知IF 入力項目のチェック処理 開始");
             // 来店通知テーブル
             if (info == null || info.Notification == null)
             {
-                return false;
+                return ResultCodeCheckError_Notify;
+            }
+            else if (info.VehicleInfo == null)
+            {
+                return ResultCodeCheckError_Vehicle;
+            }
+            else if (info.VehicleInfo == null)
+            {
+                return ResultCodeCheckError_Customer;
+            }
+            else if (string.IsNullOrEmpty(info.FgToho))
+            {
+                return ResultCodeCheckError_FgToho;
             }
 
             // 上記以外は任意項目の為、チェックしない。
             Log.Info(" 来店通知IF 入力項目のチェック処理 終了");
-            return true;
+            return string.Empty;
         }
 
         /// <summary>
@@ -263,7 +291,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var carEntity = info.VehicleInfo;
             var customerEntity = info.CustomerInfo;
             var reservationEntity = info.PlanInfo;
-            var ecareEntity = info.EcareInfos;
+            //var ecareEntity = info.EcareInfos;
             try
             {
 
@@ -360,31 +388,31 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         }
                     }
 
-                    //来店通知_eケア
-                    //TODO 存在有無確認方法は要確認
-                    if (ecareEntity != null && ecareEntity.Count != 0)
-                    {
-                        try
-                        {
-                            for (int i = 0; i < ecareEntity.Count; i++)
-                            {
-                                var item = ecareEntity[i];
-                                item.CdRtt = seq;
-                                var tvwl205tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL205T(item, transaction); ;
+                    ////来店通知_eケア
+                    ////TODO 存在有無確認方法は要確認
+                    //if (ecareEntity != null && ecareEntity.Count != 0)
+                    //{
+                    //    try
+                    //    {
+                    //        for (int i = 0; i < ecareEntity.Count; i++)
+                    //        {
+                    //            var item = ecareEntity[i];
+                    //            item.CdRtt = seq;
+                    //            var tvwl205tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL205T(item, transaction); ;
                                 
-                                if (tvwl205tCnt == 0)
-                                {
-                                    transaction.Rollback();
-                                    return ResultCodeEcareInfosDbUpdate;
-                                }
-                            }
-                        }
-                        catch (Exception)
-                        {
-                            transaction.Rollback();
-                            return ResultCodeEcareInfosDbUpdate;
-                        }
-                    }
+                    //            if (tvwl205tCnt == 0)
+                    //            {
+                    //                transaction.Rollback();
+                    //                return ResultCodeEcareInfosDbUpdate;
+                    //            }
+                    //        }
+                    //    }
+                    //    catch (Exception)
+                    //    {
+                    //        transaction.Rollback();
+                    //        return ResultCodeEcareInfosDbUpdate;
+                    //    }
+                    //}
                     transaction.Commit();
                 }
             }
