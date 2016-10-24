@@ -92,7 +92,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             private KaoTourokuResultInformationList outKaoTourokuResultInformationList;
 
             /// <summary>
-            /// GateCameraListタグ用のプロパティ
+            /// KaoTourokuResultInformationListタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>

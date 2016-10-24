@@ -756,7 +756,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         xmlData = (IC9L20136RequestXmlData)outXml.Deserialize(reader);
                     }
                 }
-                catch { 
+                catch(Exception ex) { 
                     throw new XmlException();
                 }
 
@@ -837,16 +837,21 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // サービスコンテキスト
                 l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_FACECHECK_CREATE);
 
-                //xml解析
-                using (StringReader reader = new StringReader(paraXml))
+                try
                 {
-                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20137RequestXmlData));
-                    xmlData = (IC9L20137RequestXmlData)outXml.Deserialize(reader);
+                    //xml解析
+                    using (StringReader reader = new StringReader(paraXml))
+                    {
+                        XmlSerializer outXml = new XmlSerializer(typeof(IC9L20137RequestXmlData));
+                        xmlData = (IC9L20137RequestXmlData)outXml.Deserialize(reader);
+                    }
+                }
+                catch { 
+                    throw new XmlException();
                 }
 
                 //入力チェック
-                bool IsHasError = false;
-                l2ServiceContext.IC9L20137Service.CheckData(xmlData, ref IsHasError, ref ResultList);
+                l2ServiceContext.IC9L20137Service.CheckData(xmlData, ref ResultList);
 
                 //顔認証登録結果の登録
                 l2ServiceContext.IC9L20137Service.UpdateFaceCheckInfo(xmlData, ref ResultList);

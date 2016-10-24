@@ -155,9 +155,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// プロパティに読み込んだ要求XML設定値をチェックする。
         /// </summary>
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
-        public void CheckData(IC9L20137RequestXmlData xmlData, ref bool IsHasError, ref List<IC9L20137ResponseXmlData.ResultInformation> ResultList)
+        public void CheckData(IC9L20137RequestXmlData xmlData, ref List<IC9L20137ResponseXmlData.ResultInformation> ResultList)
         {
-            IsHasError = false;
             ResultList = new List<IC9L20137ResponseXmlData.ResultInformation>();
             try
             {
@@ -166,7 +165,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
             catch (L2WebServiceException wex)
             {
-                IsHasError = true;
                 ResultList.Add(new IC9L20137ResponseXmlData.ResultInformation()
                 {
                     ResultCode = wex.ResultCode,
@@ -214,7 +212,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
                 catch (L2WebServiceException wex)
                 {
-                    IsHasError = true;
                     result.ResultCode = wex.ResultCode;
                     result.Message = wex.Message;
                     //continue;
@@ -241,28 +238,62 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 var KaoTourokuResultInformation = xmlData.Detail.KaoTourokuResultInformationList.KaoTourokuResultInformation[i];
                 var result = resultList[i];
+                int ret = -100;
 
                 if (result.ResultCode == WebServiceUtil.Succeed)
                 {
                     try
                     {
-                        // 顔認証登録結果の登録
-                        int ret = this.DbContext.IC9L20137Repository.UpdateFaceCheckInfo(
-                            KaoTourokuResultInformation.IdKaoTouroku,
-                            KaoTourokuResultInformation.IdCustomer,
-                            KaoTourokuResultInformation.IdKaoTuuti,
-                            KaoTourokuResultInformation.ResultCode);
+                        if (KaoTourokuResultInformation.ResultCode == WebServiceUtil.Succeed) {
+                            // 顔認証登録結果の登録
+                            ret = this.DbContext.IC9L20137Repository.UpdateFaceNotificationHisInfo(KaoTourokuResultInformation.IdKaoTouroku,
+                                                                                                       KaoTourokuResultInformation.IdCustomer,
+                                                                                                       KaoTourokuResultInformation.IdKaoTuuti
+                                                                                                       );
+                            //おもてなし_顧客基本テーブルに該当データが存在しない場合
+                            if (ret == -10) {
+                                result.ResultCode = "1102";
+                                result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
+                            }
 
-                        // 更新結果0件の場合、データ存在エラーとする。
-                        if (ret == 0)
+                            //顔通知履歴テーブルに該当データが存在しない場合
+                            if (ret == -20)
+                            {
+                                result.ResultCode = "1101";
+                                result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
+                            } 
+                        }
+                        else
                         {
-                            result.ResultCode = "1101";
-                            result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
+                            try
+                            {
+                                // 顔認証登録結果の登録
+                                ret = this.DbContext.IC9L20137Repository.UpdateFaceNotificationHisInfo(KaoTourokuResultInformation.IdKaoTuuti);
+
+                                // 更新結果0件の場合、データ存在エラーとする。
+                                if (ret == 0)
+                                {
+                                    result.ResultCode = "1101";
+                                    result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
+                                }
+                            }
+                            catch (Exception)
+                            {
+                                result.ResultCode = "9001";
+                                result.Message = WebServiceUtil.ErrorTypeMessage.Update;
+                            }
                         }
                     }
                     catch (Exception)
                     {
-                        result.ResultCode = "9001";
+                        if (ret == -100)
+                        {
+                            result.ResultCode = "9002";
+                        }
+                        else
+                        {
+                            result.ResultCode = "9001";
+                        }
                         result.Message = WebServiceUtil.ErrorTypeMessage.Update;
                     }
                 }

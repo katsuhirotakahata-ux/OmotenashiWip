@@ -24,7 +24,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// プロパティに読み込んだ要求XML設定値をチェックする。
         /// </summary>
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
-        void CheckData(IC9L20137RequestXmlData xmlData, ref bool IsHasError, ref List<IC9L20137ResponseXmlData.ResultInformation> ResultList);
+        void CheckData(IC9L20137RequestXmlData xmlData, ref List<IC9L20137ResponseXmlData.ResultInformation> ResultList);
 
         /// <summary>
         /// 顔認証登録結果の登録
