@@ -3,10 +3,10 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <script src="../../Scripts/jquery-2.2.4.js"></script>
-    <script src="../../Scripts/jquery-ui-1.8.24.js"></script>
+    <script src="../../Scripts/jquery-ui-1.12.1.js"></script>
     <script src="../../Scripts/OC9L00204.js" charset="SJIS"></script>
     <link href="../../Content/themes/base/jquery-ui.css" rel="stylesheet">
-    <link href="../../Content/themes/base/OC9L00204.css" rel="stylesheet">
+    <link href="../../Content/OC9L00204.css" rel="stylesheet">
     <title>カラーピッカー</title>
     <script>
         //onchangeイベントが動作しているかの確認用
@@ -21,6 +21,12 @@
         }
         function test4(e) {
             document.getElementById("testText4").textContent = e;
+        }
+        function test5(e) {
+            document.getElementById("testText5").textContent = e;
+        }
+        function test6(e) {
+            document.getElementById("testText6").textContent = e;
         }
     </script>
 </head>
@@ -40,6 +46,14 @@
     <p id="testText4">詳細・色表示あり</p>
     <div>
         <input class="detail-color-picker-plus" value="#000000" readonly="readonly" onchange="test4(this.value)"/>
+    </div>
+    <p id="testText5">カスタム・色表示なし</p>
+    <div>
+        <input class="custom-color-picker" value="#ffffff" readonly="readonly" onchange="test5(this.value)"/>
+    </div>
+    <p id="testText6">カスタム・色表示あり</p>
+    <div>
+        <input class="custom-color-picker-plus" value="#000000" readonly="readonly" onchange="test6(this.value)"/>
     </div>
 </body>
 </html>
