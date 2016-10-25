@@ -7,7 +7,7 @@ using System.Configuration;
 
 namespace Lexus.Omotenashi.Common.Util
 {
-    class WebUtil
+    public class WebUtil
     {
         private const string Prefix = "Lexus.Omotenashi.Common.";
 

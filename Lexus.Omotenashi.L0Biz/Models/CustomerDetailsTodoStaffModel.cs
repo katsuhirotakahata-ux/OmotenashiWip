@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using Lexus.Omotenashi.L0DbAccess.DTO;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +13,23 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// </summary>
     public class CustomerDetailsTodoStaffModel
     {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public CustomerDetailsTodoStaffModel()
+        {
+        }
+
+        /// <summary>
+        /// 担当者DTOで初期化
+        /// </summary>
+        /// <param name="tdo">担当者DTO</param>
+        public CustomerDetailsTodoStaffModel(StaffDTO dto)
+        {
+            CdSyain = dto.CdSyain;
+            KjSyainMei = dto.KjSyainmei;
+        }
+
         /// <summary>
         /// 担当者コード
         /// </summary>

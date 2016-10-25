@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -23,18 +24,21 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// ToDoリストを読み込みます。
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <param name="todoId">ToDoリストID</param>
         /// <returns>ToDoリスト</returns>
-        public object Load(string kaisyaCd, int todoId)
+        [HttpPost]
+        public ActionResult Load(string kaisyaCd, string cdTenpo, decimal? todoId)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, todoId:{1}", kaisyaCd, todoId));
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd{1}, todoId:{2}", kaisyaCd, cdTenpo, todoId));
 
-            var todoList = this.Context.CustomerDetailsService.LoadCustomerDetailsTodoList(kaisyaCd, todoId);
+            var todoList = this.Context.CustomerDetailsService.LoadCustomerDetailsTodoList(kaisyaCd, cdTenpo, todoId);
+            var content = Content(JsonConvert.SerializeObject(todoList), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-            return todoList;
+            return content;
         }
 
         /// <summary>
@@ -42,14 +46,19 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         /// <param name="ecare">ToDoリスト</param>
         /// <returns>正常終了時は"OK"</returns>
-        public object Commit(CustomerDetailsTodoListModel todoList)
+        [HttpPost]
+        public object Commit()
         {
             try
             {
                 var watch = Stopwatch.StartNew();
+                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var todoList = JsonConvert.DeserializeObject<CustomerDetailsTodoListModel>(str);
                 Log.Trace(string.Format("Begin. kaisyaCd:{0}, todoId:{1}", todoList.CdKaisya, todoList.CdTodoId));
 
+                this.Context.Start();
                 this.Context.CustomerDetailsService.CommitCustomerDetailsTodoList(todoList);
+                this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -57,6 +66,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
             catch (Exception ex)
             {
+                this.Context.Abort();
                 Log.Error(ex);
                 return ex.Message;
             }

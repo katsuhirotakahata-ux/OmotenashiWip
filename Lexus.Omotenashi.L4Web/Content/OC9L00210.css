@@ -2,42 +2,57 @@
   情報共通部品 - ToDoリスト関連で利用するスタイル
 ---------------------------------------------------*/
 
-.common-details-todo-content-col {
-  width: 55%;
+.OC9L00210-content-col {
+  width: 500px;
 }
 
-.common-details-todo-content {
+.OC9L00210-content {
   background: none;
   border: none;
-  width: 180px;
+  width: 500px;
 }
 
-.common-details-todo-proc-col {
-  width: 60px;
-}
-
-.common-details-todo-proc {
-  background: none;
-  border: none;
-  width: 60px;
-}
-
-.common-details-todo-notice-col {
+.OC9L00210-proc-col {
   width: 80px;
 }
 
-.common-details-todo-notice {
+.OC9L00210-proc {
   background: none;
   border: none;
   width: 80px;
 }
 
-.common-details-todo-staff-col {
-  width: 100px;
+.OC9L00210-notice-col {
+  display: none;
 }
 
-.common-details-todo-staff {
+.OC9L00210-notice {
   background: none;
   border: none;
-  width: 100px;
+  display: none;
+  width: 0;
+}
+
+.OC9L00210-staff-col {
+  display: none;
+}
+
+.OC9L00210-staff {
+  background: none;
+  border: none;
+  display: none;
+  width: 0;
+}
+
+.OC9L00210-check-col {
+  display: none;
+}
+
+.OC9L00210-check {
+  display: none;
+  width: 0;
+}
+
+.OC9L00210-checked-row {
+  color: #f00;
 }
