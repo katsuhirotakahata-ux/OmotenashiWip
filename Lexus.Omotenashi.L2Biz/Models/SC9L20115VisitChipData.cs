@@ -44,6 +44,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public DateTime DtKenti { get; set; }
 
         /// <summary>
+        /// ゲートカメラコード
+        /// </summary>
+        [Column("CD_GKAMERA")]
+        public string CdGkamera { get; set; }
+
+        /// <summary>
         /// ゲートカメラ名称
         /// </summary>
         [Column("MJ_GKAMERANM")]

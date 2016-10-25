@@ -129,15 +129,21 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <param name="KokyakuId">顧客ID</param>
         /// <returns></returns>
-        public ActionResult UpdateFaceDrag(decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId)
+        public ActionResult UpdateFaceDrag(decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId, string CameraCode)
         {
             string ret = "0";
 
             try
             {
-                string param = string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], KokyakuId=[{2}])", KaoTutiId, RaitenTutiId, KokyakuId);
+                string param = string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], KokyakuId=[{2}], CameraCode=[{3}])", KaoTutiId, RaitenTutiId, KokyakuId, CameraCode);
                 Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 開始" + param);
+                
+                // 更新処理
                 this.Context.SC9L20115Service.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, KokyakuId);
+
+                // Push通知
+                this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), new string[] { "2150" });
+
                 Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 終了");
             }
             catch (Exception e)

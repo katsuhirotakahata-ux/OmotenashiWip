@@ -118,6 +118,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.CD_VCL ");
                 sql.AppendLine("      , T1.CD_RAIHOID ");
                 sql.AppendLine("      , T1.DT_KENTI ");
+                sql.AppendLine("      , T1.CD_GKAMERA ");
                 sql.AppendLine("      , T2.MJ_GKAMERANM ");
                 sql.AppendLine("      , T1.FG_TOHO ");
                 sql.AppendLine("      , T1.MJ_VCLPICNM ");

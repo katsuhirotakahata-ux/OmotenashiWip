@@ -148,7 +148,7 @@ $(function () {
                     return;
                 }
                 // 顔紐づけ処理
-                FaceDrag(targetChip.find("#KaoTutiId").val(), dropChip.find("#RaitenTutiId").val(), dropChip.find("#KokyakuId").val());
+                FaceDrag(targetChip.find("#KaoTutiId").val(), dropChip.find("#RaitenTutiId").val(), dropChip.find("#KokyakuId").val(), dropChip.find("#GCameraCode").val());
 
                 options.target.removeClass('selectArea').css({ opacity: 1 });
             }
@@ -163,8 +163,7 @@ var audio = new Audio("../Sound/003.mp3");
 // 画面操作関連
 /////////////////////////////////////////////////////////////////////////
 // 顔ドラッグ処理
-function FaceDrag(kaoTutiId, raitenTutiId, kokyakuId) {
-
+function FaceDrag(kaoTutiId, raitenTutiId, kokyakuId, cameraCode) {
 
     $.ajax({
         type: "POST",
@@ -173,7 +172,8 @@ function FaceDrag(kaoTutiId, raitenTutiId, kokyakuId) {
         data: {
             KaoTutiId: kaoTutiId,
             RaitenTutiId: raitenTutiId,
-            KokyakuId: kokyakuId
+            KokyakuId: kokyakuId,
+            CameraCode: cameraCode
         },
         traditional: true,
         success: function (data) {
@@ -219,7 +219,7 @@ function ReloadChipArea(areaType, cameraCode, isPush) {
     var gkList = GetDispGateCameraInfo();
 
     // 来店タブを更新する場合は、表示対象のゲートカメラかどうかチェックする
-    if (IsDisplayed(gkList, cameraCode) == false) {
+    if (!IsDisplayed(gkList, cameraCode)) {
         return;
     }
 

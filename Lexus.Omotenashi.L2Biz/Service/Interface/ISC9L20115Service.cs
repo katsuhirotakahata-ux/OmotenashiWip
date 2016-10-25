@@ -47,5 +47,14 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="KokyakuId">顧客ID</param>
         /// <returns>更新結果</returns>
         int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId);
+
+        /// <summary>
+        /// Push通知処理を実施します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cameraCode">更新した来店チップのカメラコード</param>
+        /// <param name="TutiIdList">通知IDリスト</param>
+        void ExecutPush(string kaisyaCd, string tenpoCd, string cameraCode, string[] TutiIdList);
     }
 }

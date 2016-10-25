@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
@@ -155,8 +156,39 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>更新結果</returns>
         public int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId)
         {
-            return this.DbContext.SC9L20115Repository.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, KokyakuId);
+            // 更新処理
+            int ret = this.DbContext.SC9L20115Repository.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, KokyakuId);
+
+
+
+
+            return ret;
         }
+
+        /// <summary>
+        /// Push通知処理を実施します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cameraCode">更新した来店チップのカメラコード</param>
+        /// <param name="TutiIdList">通知IDリスト</param>
+        public void ExecutPush(string kaisyaCd, string tenpoCd, string cameraCode, string[] TutiIdList)
+        {
+            if (!TutiIdList.Any())
+            {
+                return;
+            }
+
+            L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20115");
+            Dictionary<string, string> param = new Dictionary<string, string>();
+            param.Add("CAMERACODE", cameraCode);
+   
+            foreach (string tutiId in TutiIdList)
+            {
+                l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, tutiId, param);
+            }
+        }
+
         #endregion
 
         #region 非公開関数
