@@ -124,16 +124,22 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KjSyaryopoint { get; set; }
 
         /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        [Column("CD_MOKUTEKI")]
+        public string CdMokuteki { get; set; }
+
+        /// <summary>
         /// 来店目的
         /// </summary>
         [Column("KJ_MOKUTEKI")]
         public string KjMokuteki { get; set; }
 
         /// <summary>
-        /// 来店目的コード？
+        /// 通知用来店目的名称
         /// </summary>
-        [Column("CD_MOKUTEKI")]
-        public string CdMokuteki { get; set; }
+        [Column("KJ_TUTIMOKU")]
+        public string KjTutimoku { get; set; }
 
         /// <summary>
         /// 活動
@@ -196,10 +202,10 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KjTanto { get; set; }
 
         /// <summary>
-        /// 当日メカ（ストール名称？）
+        /// 担当サービス
         /// </summary>
-        [Column("KJ_MEKA")]
-        public string KjMeka { get; set; }
+        [Column("STALL_KJ_SYAINMEI")]
+        public string STALLKJSYAINMEI { get; set; }
 
         /// <summary>
         /// ロイヤリティ（繋がり度？）
