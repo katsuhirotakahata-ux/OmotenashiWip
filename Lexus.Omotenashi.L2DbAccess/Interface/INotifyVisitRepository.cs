@@ -20,31 +20,23 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="dto">来店通知テーブルDTO</param>
         /// <param name="tx">トランザクション</param>
         /// <returns>処理結果</returns>
-        int InsertTVWL201T(TVWL201TDTO dto, DbTransaction tx);
+        int InsertTVWL225T(TVWL225TDTO dto, DbTransaction tx);
 
         /// <summary>
-        /// 来店通知_車両テーブル作成処理
+        /// 顧客基本テーブル作成処理
         /// </summary>
-        /// <param name="dto">来店通知_車両テーブルDTO</param>
+        /// <param name="dto">顧客基本テーブルDTO</param>
         /// <param name="tx">トランザクション</param>
         /// <returns>処理結果</returns>
-        int InsertTVWL202T(TVWL202TDTO dto, DbTransaction tx);
+        int MergeTVWL215M(TVWL215MDTO dto, DbTransaction tx);
 
         /// <summary>
-        /// 来店通知_顧客テーブル作成処理
+        /// 車両基本テーブル作成処理
         /// </summary>
-        /// <param name="dto">来店通知_顧客テーブルDTO</param>
+        /// <param name="dto">車両基本テーブルDTO</param>
         /// <param name="tx">トランザクション</param>
         /// <returns>処理結果</returns>
-        int InsertTVWL203T(TVWL203TDTO dto, DbTransaction tx);
-
-        /// <summary>
-        /// 来店通知_予定テーブル作成処理
-        /// </summary>
-        /// <param name="dto">来店通知_顧客テーブルDTO</param>
-        /// <param name="tx">トランザクション</param>
-        /// <returns>処理結果</returns>
-        int InsertTVWL204T(TVWL204TDTO dto, DbTransaction tx);
+        int MergeTVWL216M(TVWL216MDTO dto, DbTransaction tx);
 
         /// <summary>
         /// 来店通知_eケアテーブル作成処理

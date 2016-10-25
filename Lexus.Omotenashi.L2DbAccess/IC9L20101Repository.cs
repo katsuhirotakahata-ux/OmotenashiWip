@@ -111,7 +111,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             sql.AppendLine("SELECT");
             sql.AppendLine("  VHC.CD_KAISYA");
-            sql.AppendLine("  , T05.CD_OKYAKU AS CD_DCSTMR");
+            sql.AppendLine("  , VHC.ID_CSTMR AS CD_DCSTMR");
             //sql.AppendLine("  , VHC.ID_VHC");
             sql.AppendLine("  , VHC.CD_NORIKUSI");
             sql.AppendLine("  , VHC.KB_NOSYASYU");
@@ -149,7 +149,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("          , T05.KB_NOSYASYU");
             sql.AppendLine("          , T05.CD_NOGYOTAI");
             sql.AppendLine("          , T05.NO_NOSEIRI");
-            sql.AppendLine("          , T05.CD_OKYAKU");
+            sql.AppendLine("          , T05.CD_OKYAKU AS ID_CSTMR");
             sql.AppendLine("          , T05.MJ_SYAMEI");
             sql.AppendLine("          , T05.CD_COLOR");
             sql.AppendLine("          , T05.DD_SYOTORO ");
@@ -255,8 +255,6 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             DbCommand command = this.Connection.CreateCommand();
 
-            // 登録NO陸支名称(右全角スペース埋め)
-            string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
             // 登録NO車種区分(右半角スペース埋め)
             string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
             // 登録NO整理番号(左0埋め)
@@ -275,19 +273,19 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  INNER JOIN TVWL215M T2");
             sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
             sql.AppendLine("WHERE");
-            sql.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
-            sql.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");
-            sql.AppendLine("  AND T1.KJ_RIKUSIM = :KJ_RIKUSIM");
-            sql.AppendLine("  AND T1.KB_NOSYASYU = :KB_NOSYASYU");
-            sql.AppendLine("  AND T1.CD_NOGYOTAID = :CD_NOGYOTAID");
-            sql.AppendLine("  AND T1.NO_NOSEIRI = :NO_NOSEIRI");
+            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
+            sql.AppendLine("  AND TRIM(T1.CD_TENPO) = :CD_TENPO");
+            sql.AppendLine("  AND TRIM(T1.KJ_RIKUSIM) = :KJ_RIKUSIM");
+            sql.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = :KB_NOSYASYU");
+            sql.AppendLine("  AND TRIM(T1.CD_NOGYOTAID) = :CD_NOGYOTAID");
+            sql.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
 
             command.CommandText = sql.ToString();
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":KJ_RIKUSIM", keyRikusimKj);
+            command.Add(":KJ_RIKUSIM", rikusimKj);
             command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
             command.Add(":CD_NOGYOTAID", noGyotaiCd);
             command.Add(":NO_NOSEIRI", keyNoSeiriNo);

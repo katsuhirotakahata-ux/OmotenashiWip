@@ -55,6 +55,12 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string CdTntsc { get; set; }
 
         /// <summary>
+        /// íSìñSC
+        /// </summary>
+        [Column("KJ_TNTSC")]
+        public string KjTntsc { get; set; }
+
+        /// <summary>
         /// ìdòbî‘çÜ
         /// </summary>
         [Column("NO_TEL")]

@@ -110,7 +110,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <summary>
         /// 来店通知Entity
         /// </summary>
-        private TVWL201TDTO notifyEntity;
+        private TVWL225TDTO notifyEntity;
         /// <summary>
         /// 車両基本Entity
         /// </summary>
@@ -261,14 +261,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     else
                     {
                         //処理続き、来店通知データ保持
-                        notifyEntity = new TVWL201TDTO()
+                        notifyEntity = new TVWL225TDTO()
                         {
                             CdKaisya = CdKaisya,
                             CdTenpo = CdTenpo,
-                            FgToho = "0",
                             DtKenti = DateTime.ParseExact(DdKenchi,
                                  FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
-                            DtUketsike = null,
                             KjRikusim = NoRikush,
                             KbNosyasyu = NoSyasyu,
                             CdNogyotai = NoGyotai,
@@ -276,15 +274,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             CdGkamera = CdKamera,
                             KbSyasyu = xmlData.KbSyasyu,
                             MjVclpicnm = VclPicNm,
-                            KbRtt = "0",
-                            CdUkest = "0",
-                            CdUkesya = string.Empty,
-                            DtSakusei = DateTime.Now,
-                            DtKosin = DateTime.Now,
-                            CdSksisya = FUNC_ID_RECV_NUMBER,
-                            CdKsnsya = FUNC_ID_RECV_NUMBER,
-                            CdSksikino = FUNC_ID_RECV_NUMBER,
-                            CdKsnkino = FUNC_ID_RECV_NUMBER
+                            KbInout = xmlData.KbInOut,
+                            KbRtt = ""//TODO仕様確認
                         };
 
                         // 来店予定情報を取得

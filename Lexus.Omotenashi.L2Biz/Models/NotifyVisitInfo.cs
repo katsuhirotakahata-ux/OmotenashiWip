@@ -15,7 +15,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 来店通知テーブルEntity
         /// </summary>
-        public TVWL201TDTO Notification { get; set; }
+        public TVWL225TDTO Notification { get; set; }
 
         /// <summary>
         /// おもてなし_車両基本テーブルEntity

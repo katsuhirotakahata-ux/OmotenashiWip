@@ -138,7 +138,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             Log.Info(" 来店通知関連処理用のインターフェース 開始");
 
             // 1)	入力チェック	
-            var InputCheckError= InputCheck(info);
+            var InputCheckError = InputCheck(info);
             if (!string.IsNullOrEmpty(InputCheckError))
             {
                 return InputCheckError;
@@ -239,7 +239,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="value">変換前文字列</param>
         /// <returns>変換後文字列</returns>
         private string ChangeNulltoEmpty(string value)
-        { 
+        {
             if (string.IsNullOrEmpty(value))
             {
                 return string.Empty;
@@ -299,8 +299,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 {
                     DbContext.Connection.Open();
                 }
-            using (var transaction = DbContext.Connection.BeginTransaction())
-            {
+                using (var transaction = DbContext.Connection.BeginTransaction())
+                {
 
                     //来店通知ID採番
                     var seq = this.DbContext.IC9L20101Repository.GetRttCd(transaction);
@@ -308,9 +308,61 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     try
                     {
                         notifyEntity.CdRtt = seq;
-                        var tvwl201tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL201T(notifyEntity, transaction);
+                        notifyEntity.CdCstmr = customerEntity.CdCstmr;
+                        notifyEntity.KnMeigimei = customerEntity.KnSimei;
+                        notifyEntity.KjMeigimei = customerEntity.KjSimei;
+                        notifyEntity.KnSiyomei = customerEntity.KnSimei;
+                        notifyEntity.KjSiyomei = customerEntity.KjSimei;
+                        notifyEntity.KbOnaji = "1";
+                        notifyEntity.KjTanscmei = customerEntity.KjTntsc;
+                        notifyEntity.KjTanscpmei = customerEntity.CdTntsc;
+                        notifyEntity.MjTunagari = customerEntity.MjTunagari;
+                        notifyEntity.MjJuyo = customerEntity.MjJuyo;
+                        notifyEntity.CdVcl = carEntity.CdVcl;
+                        notifyEntity.MjSyasyu = carEntity.MjSyamei;
+                        notifyEntity.MjColor = carEntity.MjColor;
+                        var dtShodo=new DateTime();
+                        if (DateTime.TryParse(carEntity.DdSyotoro, out dtShodo))
+                        {
+                            notifyEntity.DtShodo = dtShodo;
+                        }
+                        else
+                        {
+                            notifyEntity.DtShodo = null;
+                        }
+                        notifyEntity.MjKonyutenpo = carEntity.MjKonyutenpo;
+                        //基幹顧客ID IS NULL　なら1、以外は0
+                        if (string.IsNullOrEmpty(customerEntity.CdDcstmr))
+                        {
+                            notifyEntity.FgNew = "1";
+                        }
+                        else
+                        {
+                            notifyEntity.FgNew = "0";
+                        }
 
-                        if (tvwl201tCnt == 0)
+                        //レコード1件以上ありなら1、以外は0 TODO ???LIST?
+                        if (reservationEntity != null)
+                        {
+                            notifyEntity.FgYotei = "1";
+                            notifyEntity.CdRaihoid = reservationEntity.CdRaihoid;
+                        }
+                        else
+                        {
+                            notifyEntity.FgYotei = "0";
+                        }
+                        notifyEntity.FgToho = notifyEntity.FgToho;
+                        notifyEntity.CdUkest = "00";
+                        notifyEntity.DtSakusei = DateTime.Now;
+                        notifyEntity.DtKosin = DateTime.Now;
+                        notifyEntity.CdSksisya = ProgramId;
+                        notifyEntity.CdKsnsya = ProgramId;
+                        notifyEntity.CdSksikino = ProgramId;
+                        notifyEntity.CdKsnkino = ProgramId;
+
+                        var tvwl225tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL225T(notifyEntity, transaction);
+
+                        if (tvwl225tCnt == 0)
                         {
                             transaction.Rollback();
                             return ResultCodeNotificationDbUpdate;
@@ -328,10 +380,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         try
                         {
-                            carEntity.CdRtt = seq;
-                            var tvwl202tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL202T(carEntity, transaction);
+                            var tvwl216mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL216M(carEntity, transaction);
 
-                            if (tvwl202tCnt == 0)
+                            if (tvwl216mCnt == 0)
                             {
                                 transaction.Rollback();
                                 return ResultCodeVehicleInfoDbUpdate;
@@ -346,14 +397,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                     //来店通知_顧客
                     //TODO 存在有無確認方法は要確認
-                    if (customerEntity != null && !string.IsNullOrEmpty(customerEntity.IdCstmr))
+                    if (customerEntity != null)
                     {
                         try
                         {
-                            customerEntity.CdRtt = seq;
-                            var tvwl203tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL203T(customerEntity, transaction);
-                            
-                            if (tvwl203tCnt == 0)
+                            var tvwl215mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL215M(customerEntity, transaction);
+
+                            if (tvwl215mCnt == 0)
                             {
                                 transaction.Rollback();
                                 return ResultCodeCustomerInfoDbUpdate;
@@ -366,53 +416,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         }
                     }
 
-                    //来店通知_予定
-                    //TODO 存在有無確認方法は要確認
-                    if (reservationEntity != null && !string.IsNullOrEmpty(reservationEntity.CdYotei))
-                    {
-                        try
-                        {
-                            reservationEntity.CdRtt = seq;
-                            var tvwl204tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL204T(reservationEntity, transaction);
-                            
-                            if (tvwl204tCnt == 0)
-                            {
-                                transaction.Rollback();
-                                return ResultCodePlanInfoDbUpdate;
-                            }
-                        }
-                        catch (Exception)
-                        {
-                            transaction.Rollback();
-                            return ResultCodePlanInfoDbUpdate;
-                        }
-                    }
+                    //来訪リストテーブルEntity
+                    //TODO 仕様待ち
 
-                    ////来店通知_eケア
-                    ////TODO 存在有無確認方法は要確認
-                    //if (ecareEntity != null && ecareEntity.Count != 0)
-                    //{
-                    //    try
-                    //    {
-                    //        for (int i = 0; i < ecareEntity.Count; i++)
-                    //        {
-                    //            var item = ecareEntity[i];
-                    //            item.CdRtt = seq;
-                    //            var tvwl205tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL205T(item, transaction); ;
-                                
-                    //            if (tvwl205tCnt == 0)
-                    //            {
-                    //                transaction.Rollback();
-                    //                return ResultCodeEcareInfosDbUpdate;
-                    //            }
-                    //        }
-                    //    }
-                    //    catch (Exception)
-                    //    {
-                    //        transaction.Rollback();
-                    //        return ResultCodeEcareInfosDbUpdate;
-                    //    }
-                    //}
                     transaction.Commit();
                 }
             }

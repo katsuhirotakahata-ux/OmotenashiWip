@@ -36,7 +36,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="dto">来店通知テーブルDTO</param>
         /// <param name="tx">トランザクション</param>
         /// <returns>処理結果</returns>
-        public int InsertTVWL201T(TVWL201TDTO dto, DbTransaction tx)
+        public int InsertTVWL225T(TVWL225TDTO dto, DbTransaction tx)
         {
             DbCommand command = this.Connection.CreateCommand();
             command.Transaction = tx;
@@ -45,11 +45,10 @@ namespace Lexus.Omotenashi.L2DbAccess
             StringBuilder sb = new StringBuilder();
 
             sb.AppendLine("INSERT");
-            sb.AppendLine("INTO TVWL201T(");
+            sb.AppendLine("INTO TVWL225T(");
             sb.AppendLine("  CD_RTT");
             sb.AppendLine("  , CD_KAISYA");
             sb.AppendLine("  , CD_TENPO");
-            sb.AppendLine("  , FG_TOHO");
             sb.AppendLine("  , DT_KENTI");
             sb.AppendLine("  , KJ_RIKUSIM");
             sb.AppendLine("  , KB_NOSYASYU");
@@ -57,10 +56,29 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , NO_NOSEIRI");
             sb.AppendLine("  , CD_GKAMERA");
             sb.AppendLine("  , KB_SYASYU");
+            sb.AppendLine("  , KB_INOUT");
             sb.AppendLine("  , MJ_VCLPICNM");
             sb.AppendLine("  , KB_RTT");
+            sb.AppendLine("  , CD_CSTMR");
+            sb.AppendLine("  , KN_MEIGIMEI");
+            sb.AppendLine("  , KJ_MEIGIMEI");
+            sb.AppendLine("  , KN_SIYOMEI");
+            sb.AppendLine("  , KJ_SIYOMEI");
+            sb.AppendLine("  , KB_ONAJI");
+            sb.AppendLine("  , KJ_TANSCMEI");
+            sb.AppendLine("  , KJ_TANSCPMEI");
+            sb.AppendLine("  , MJ_TUNAGARI");
+            sb.AppendLine("  , MJ_JUYO");
+            sb.AppendLine("  , CD_VCL");
+            sb.AppendLine("  , MJ_SYASYU");
+            sb.AppendLine("  , MJ_COLOR");
+            sb.AppendLine("  , DT_SHODO");
+            sb.AppendLine("  , MJ_KONYUTENPO");
+            sb.AppendLine("  , FG_NEW");
+            sb.AppendLine("  , FG_YOTEI");
+            sb.AppendLine("  , FG_TOHO");
+            sb.AppendLine("  , CD_RAIHOID");
             sb.AppendLine("  , CD_UKEST");
-            sb.AppendLine("  , CD_UKESYA");
             sb.AppendLine("  , DT_SAKUSEI");
             sb.AppendLine("  , DT_KOSIN");
             sb.AppendLine("  , CD_SKSISYA");
@@ -72,7 +90,6 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  :CD_RTT");
             sb.AppendLine("  , :CD_KAISYA");
             sb.AppendLine("  , :CD_TENPO");
-            sb.AppendLine("  , :FG_TOHO");
             sb.AppendLine("  , :DT_KENTI");
             sb.AppendLine("  , :KJ_RIKUSIM");
             sb.AppendLine("  , :KB_NOSYASYU");
@@ -80,10 +97,40 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , :NO_NOSEIRI");
             sb.AppendLine("  , :CD_GKAMERA");
             sb.AppendLine("  , :KB_SYASYU");
-            sb.AppendLine("  , " + (string.IsNullOrEmpty(dto.MjVclpicnm) ? "null" : "'" + dto.MjVclpicnm + "'"));
+            sb.AppendLine("  , :KB_INOUT");
+            sb.AppendLine("  , :MJ_VCLPICNM");
             sb.AppendLine("  , :KB_RTT");
-            sb.AppendLine("  , " + (string.IsNullOrEmpty(dto.CdUkest) ? "null" : "'" + dto.CdUkest + "'"));
-            sb.AppendLine("  , " + (string.IsNullOrEmpty(dto.CdUkesya) ? "null" : "'" + dto.CdUkesya + "'"));
+            sb.AppendLine("  , :CD_CSTMR");
+            sb.AppendLine("  , :KN_MEIGIMEI");
+            sb.AppendLine("  , :KJ_MEIGIMEI");
+            sb.AppendLine("  , :KN_SIYOMEI");
+            sb.AppendLine("  , :KJ_SIYOMEI");
+            sb.AppendLine("  , :KB_ONAJI");
+            sb.AppendLine("  , :KJ_TANSCMEI");
+            sb.AppendLine("  , (");
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  T2.KJ_SYAINMEI");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL222M T1");
+            sb.AppendLine("  LEFT JOIN TBV0214M@AI21J T2");
+            sb.AppendLine("    ON T1.CD_PEASYAIN = T2.CD_SYAIN");
+            sb.AppendLine("    AND T1.CD_KAISYA = T2.CD_KAISYA");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");
+            sb.AppendLine("  AND T2.CD_SYAIN = :KJ_TANSCPMEI)");
+            sb.AppendLine("  , :MJ_TUNAGARI");
+            sb.AppendLine("  , :MJ_JUYO");
+            sb.AppendLine("  , :CD_VCL");
+            sb.AppendLine("  , :MJ_SYASYU");
+            sb.AppendLine("  , :MJ_COLOR");
+            sb.AppendLine("  , :DT_SHODO");
+            sb.AppendLine("  , :MJ_KONYUTENPO");
+            sb.AppendLine("  , :FG_NEW");
+            sb.AppendLine("  , :FG_YOTEI");
+            sb.AppendLine("  , :FG_TOHO");
+            sb.AppendLine("  , :CD_RAIHOID");
+            sb.AppendLine("  , :CD_UKEST");
             sb.AppendLine("  , :DT_SAKUSEI");
             sb.AppendLine("  , :DT_KOSIN");
             sb.AppendLine("  , :CD_SKSISYA");
@@ -95,98 +142,53 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
-            command.Add(":CD_RTT", dto.CdRtt);
-            command.Add(":CD_KAISYA", dto.CdKaisya);
-            command.Add(":CD_TENPO", dto.CdTenpo);
-            command.Add(":FG_TOHO", dto.FgToho);
-            command.Add(":DT_KENTI", dto.DtKenti);
-            command.Add(":KJ_RIKUSIM", dto.KjRikusim);
-            command.Add(":KB_NOSYASYU", dto.KbNosyasyu);
-            command.Add(":CD_NOGYOTAI", dto.CdNogyotai);
-            command.Add(":NO_NOSEIRI", dto.NoNoseiri);
-            command.Add(":CD_GKAMERA", dto.CdGkamera);
-            command.Add(":KB_SYASYU", dto.KbSyasyu);
-            //command.Add(":MJ_VCLPICNM", dto.MjVclpicnm);
-            command.Add(":KB_RTT", dto.KbRtt);
-            //command.Add(":CD_UKEST", dto.CdUkest);
-            //command.Add(":CD_UKESYA", dto.CdUkesya);
-            command.Add(":DT_SAKUSEI", dto.DtSakusei);
-            command.Add(":DT_KOSIN", dto.DtKosin);
-            command.Add(":CD_SKSISYA", dto.CdSksisya);
-            command.Add(":CD_KSNSYA", dto.CdKsnsya);
-            command.Add(":CD_SKSIKINO", dto.CdSksikino);
-            command.Add(":CD_KSNKINO", dto.CdKsnkino);
+            command.Add(":CD_RTT", ChangeNulltoDBNull(dto.CdRtt));
+            command.Add(":CD_KAISYA", ChangeNulltoDBNull(dto.CdKaisya));
+            command.Add(":CD_TENPO", ChangeNulltoDBNull(dto.CdTenpo));
+            command.Add(":DT_KENTI", ChangeNulltoDBNull(dto.DtKenti));
+            command.Add(":KJ_RIKUSIM", ChangeNulltoDBNull(dto.KjRikusim));
+            command.Add(":KB_NOSYASYU", ChangeNulltoDBNull(dto.KbNosyasyu));
+            command.Add(":CD_NOGYOTAI", ChangeNulltoDBNull(dto.CdNogyotai));
+            command.Add(":NO_NOSEIRI", ChangeNulltoDBNull(dto.NoNoseiri));
+            command.Add(":CD_GKAMERA", ChangeNulltoDBNull(dto.CdGkamera));
+            command.Add(":KB_SYASYU", ChangeNulltoDBNull(dto.KbSyasyu));
+            command.Add(":KB_INOUT", ChangeNulltoDBNull(dto.KbInout));
+            command.Add(":MJ_VCLPICNM", ChangeNulltoDBNull(dto.MjVclpicnm));
+            command.Add(":KB_RTT", ChangeNulltoDBNull(dto.KbRtt));
+            command.Add(":CD_CSTMR", ChangeNulltoDBNull(dto.CdCstmr));
+            command.Add(":KN_MEIGIMEI", ChangeNulltoDBNull(dto.KnMeigimei));
+            command.Add(":KJ_MEIGIMEI", ChangeNulltoDBNull(dto.KjMeigimei));
+            command.Add(":KN_SIYOMEI", ChangeNulltoDBNull(dto.KnSiyomei));
+            command.Add(":KJ_SIYOMEI", ChangeNulltoDBNull(dto.KjSiyomei));
+            command.Add(":KB_ONAJI", ChangeNulltoDBNull(dto.KbOnaji));
+            command.Add(":KJ_TANSCMEI", ChangeNulltoDBNull(dto.KjTanscmei));
+            command.Add(":KJ_TANSCPMEI", ChangeNulltoDBNull(dto.KjTanscpmei));
+            command.Add(":MJ_TUNAGARI", ChangeNulltoDBNull(dto.MjTunagari));
+            command.Add(":MJ_JUYO", ChangeNulltoDBNull(dto.MjJuyo));
+            command.Add(":CD_VCL", ChangeNulltoDBNull(dto.CdVcl));
+            command.Add(":MJ_SYASYU", ChangeNulltoDBNull(dto.MjSyasyu));
+            command.Add(":MJ_COLOR", ChangeNulltoDBNull(dto.MjColor));
+            command.Add(":DT_SHODO", ChangeNulltoDBNull(dto.DtShodo));
+            command.Add(":MJ_KONYUTENPO", ChangeNulltoDBNull(dto.MjKonyutenpo));
+            command.Add(":FG_NEW", ChangeNulltoDBNull(dto.FgNew));
+            command.Add(":FG_YOTEI", ChangeNulltoDBNull(dto.FgYotei));
+            command.Add(":FG_TOHO", ChangeNulltoDBNull(dto.FgToho));
+            command.Add(":CD_RAIHOID", ChangeNulltoDBNull(dto.CdRaihoid));
+            command.Add(":CD_UKEST", ChangeNulltoDBNull(dto.CdUkest));
+            command.Add(":DT_SAKUSEI", ChangeNulltoDBNull(dto.DtSakusei));
+            command.Add(":DT_KOSIN", ChangeNulltoDBNull(dto.DtKosin));
+            command.Add(":CD_SKSISYA", ChangeNulltoDBNull(dto.CdSksisya));
+            command.Add(":CD_KSNSYA", ChangeNulltoDBNull(dto.CdKsnsya));
+            command.Add(":CD_SKSIKINO", ChangeNulltoDBNull(dto.CdSksikino));
+            command.Add(":CD_KSNKINO", ChangeNulltoDBNull(dto.CdKsnkino));
 
             return this.ExecuteNonQuery(command);
         }
 
         /// <summary>
-        /// 来店通知_車両テーブル作成処理
+        /// 顧客基本テーブル作成処理
         /// </summary>
-        /// <param name="dto">来店通知_車両テーブルDTO</param>
-        /// <param name="tx">トランザクション</param>
-        /// <returns>処理結果</returns>
-        public int InsertTVWL202T(TVWL202TDTO dto, DbTransaction tx)
-        {
-            DbCommand command = this.Connection.CreateCommand();
-            command.Transaction = tx;
-
-            // SQL構築
-            StringBuilder sb = new StringBuilder();
-
-            sb.AppendLine("INSERT");
-            sb.AppendLine("INTO TVWL202T(");
-            sb.AppendLine("  CD_RTT");
-            sb.AppendLine("  , CD_KAISYA");
-            sb.AppendLine("  , CD_TENPO");
-            sb.AppendLine("  , ID_VHC");
-            sb.AppendLine("  , MJ_SYASYU");
-            sb.AppendLine("  , CD_COLOR");
-            sb.AppendLine("  , MJ_COLOR");
-            sb.AppendLine("  , DT_SAKUSEI");
-            sb.AppendLine("  , DT_KOSIN");
-            sb.AppendLine("  , CD_SKSISYA");
-            sb.AppendLine("  , CD_KSNSYA");
-            sb.AppendLine("  , CD_SKSIKINO");
-            sb.AppendLine("  , CD_KSNKINO");
-            sb.AppendLine(")");
-            sb.AppendLine("VALUES (");
-            sb.AppendLine("  :CD_RTT");
-            sb.AppendLine("  , :CD_KAISYA");
-            sb.AppendLine("  , :CD_TENPO");
-            sb.AppendLine("  , :ID_VHC");
-            sb.AppendLine("  , " + (string.IsNullOrEmpty(dto.MjSyasyu) ? "null" : "'" + dto.MjSyasyu + "'"));
-            sb.AppendLine("  , " + (string.IsNullOrEmpty(dto.CdColor) ? "null" : "'" + dto.CdColor + "'"));
-            sb.AppendLine("  , " + (string.IsNullOrEmpty(dto.MjColor) ? "null" : "'" + dto.MjColor + "'"));
-            sb.AppendLine("  , :DT_SAKUSEI");
-            sb.AppendLine("  , :DT_KOSIN");
-            sb.AppendLine("  , :CD_SKSISYA");
-            sb.AppendLine("  , :CD_KSNSYA");
-            sb.AppendLine("  , :CD_SKSIKINO");
-            sb.AppendLine("  , :CD_KSNKINO");
-            sb.AppendLine(")");
-
-            command.CommandText = sb.ToString();
-
-            // パラメータ構築
-            command.Add(":CD_RTT", dto.CdRtt);
-            command.Add(":CD_KAISYA", dto.CdKaisya);
-            command.Add(":CD_TENPO", dto.CdTenpo);
-            command.Add(":ID_VHC", dto.IdVhc);
-            command.Add(":DT_SAKUSEI", dto.DtSakusei);
-            command.Add(":DT_KOSIN", dto.DtKosin);
-            command.Add(":CD_SKSISYA", dto.CdSksisya);
-            command.Add(":CD_KSNSYA", dto.CdKsnsya);
-            command.Add(":CD_SKSIKINO", dto.CdSksikino);
-            command.Add(":CD_KSNKINO", dto.CdKsnkino);
-
-            return this.ExecuteNonQuery(command);
-        }
-
-        /// <summary>
-        /// 来店通知_顧客テーブル作成処理
-        /// </summary>
-        /// <param name="dto">来店通知_顧客テーブルDTO</param>
+        /// <param name="dto">顧客基本テーブルDTO</param>
         /// <param name="tx">トランザクション</param>
         /// <returns>処理結果</returns>
         public int MergeTVWL215M(TVWL215MDTO dto, DbTransaction tx)
@@ -210,7 +212,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("         CD_KSNSYA  = :CD_KSNSYA,");
             sb.AppendLine("         CD_KSNKINO = :CD_KSNKINO");
             sb.AppendLine("WHEN NOT MATCHED THEN");
-            sb.AppendLine("  INSERT INTO");
+            sb.AppendLine("  INSERT ");
             sb.AppendLine("    (CD_CSTMR,");
             sb.AppendLine("     CD_DCSTMR,");
             sb.AppendLine("     CD_KAISYA,");
@@ -244,31 +246,30 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
-            //command.Add(":CD_RTT", dto.CdRtt);
-            command.Add(":CD_KAISYA", dto.CdKaisya);
-            command.Add(":CD_TENPO", dto.CdTenpo);
-            command.Add(":CD_CSTMR", dto.CdCstmr);
-            command.Add(":CD_DCSTMR", dto.CdDcstmr);
-            command.Add(":KN_SIMEI", dto.KnSimei);
-            command.Add(":KJ_SIMEI", dto.KjSimei);
-            command.Add(":CD_TNTSC", dto.CdTntsc);
-            command.Add(":NO_TEL", dto.NoTel);
-            command.Add(":DT_SAKUSEI", dto.DtSakusei);
-            command.Add(":DT_KOSIN", dto.DtKosin);
-            command.Add(":CD_SKSISYA", dto.CdSksisya);
-            command.Add(":CD_KSNSYA", dto.CdKsnsya);
-            command.Add(":CD_SKSIKINO", dto.CdSksikino);
-            command.Add(":CD_KSNKINO", dto.CdKsnkino);
+            command.Add(":CD_CSTMR", ChangeNulltoDBNull(dto.CdCstmr));
+            command.Add(":CD_KAISYA", ChangeNulltoDBNull(dto.CdKaisya));
+            command.Add(":CD_TENPO", ChangeNulltoDBNull(dto.CdTenpo));
+            command.Add(":CD_DCSTMR", ChangeNulltoDBNull(dto.CdDcstmr));
+            command.Add(":KN_SIMEI", ChangeNulltoDBNull(dto.KnSimei));
+            command.Add(":KJ_SIMEI", ChangeNulltoDBNull(dto.KjSimei));
+            command.Add(":CD_TNTSC", ChangeNulltoDBNull(dto.CdTntsc));
+            command.Add(":NO_TEL", ChangeNulltoDBNull(dto.NoTel));
+            command.Add(":DT_SAKUSEI", ChangeNulltoDBNull(dto.DtSakusei));
+            command.Add(":DT_KOSIN", ChangeNulltoDBNull(dto.DtKosin));
+            command.Add(":CD_SKSISYA", ChangeNulltoDBNull(dto.CdSksisya));
+            command.Add(":CD_KSNSYA", ChangeNulltoDBNull(dto.CdKsnsya));
+            command.Add(":CD_SKSIKINO", ChangeNulltoDBNull(dto.CdSksikino));
+            command.Add(":CD_KSNKINO", ChangeNulltoDBNull(dto.CdKsnkino));
             return this.ExecuteNonQuery(command);
         }
 
         /// <summary>
-        /// 来店通知_予定テーブル作成処理
+        /// 車両基本テーブル作成処理
         /// </summary>
-        /// <param name="dto">来店通知_顧客テーブルDTO</param>
+        /// <param name="dto">車両基本テーブルDTO</param>
         /// <param name="tx">トランザクション</param>
         /// <returns>処理結果</returns>
-        public int InsertTVWL204T(TVWL204TDTO dto, DbTransaction tx)
+        public int MergeTVWL216M(TVWL216MDTO dto, DbTransaction tx)
         {
             DbCommand command = this.Connection.CreateCommand();
             command.Transaction = tx;
@@ -289,7 +290,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("         CD_KSNSYA     = :CD_KSNSYA,");
             sb.AppendLine("         CD_KSNKINO    = :CD_KSNKINO");
             sb.AppendLine("WHEN NOT MATCHED THEN");
-            sb.AppendLine("  INSERT INTO");
+            sb.AppendLine("  INSERT ");
             sb.AppendLine("    (CD_VCL,");
             sb.AppendLine("     CD_CSTMR,");
             sb.AppendLine("     CD_KAISYA,");
@@ -335,27 +336,26 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
-            command.Add(":CD_RTT", dto.CdRtt);
-            command.Add(":CD_KAISYA", dto.CdKaisya);
-            command.Add(":CD_TENPO", dto.CdTenpo);
-            command.Add(":CD_YOTEI", dto.CdYotei);
-            command.Add(":CD_MOKUTEKI", dto.CdMokuteki);
-            command.Add(":MJ_MOKUTEKI", dto.MjMokuteki);
-            command.Add(":DT_RTYOTEI", dto.DtRtyotei);
-            command.Add(":TM_WORKST", dto.TmWorkst);
-            command.Add(":TM_WORKED", dto.TmWorked);
-            command.Add(":TM_OUT", dto.TmOut);
-            //command.Add(":MJ_GOYOUMEI", dto.MjGoyoumei);
-            //command.Add(":MJ_TNTMEI", dto.MjTntmei);
-            //command.Add(":MJ_BASYO", dto.MjBasyo);
-            //command.Add(":MJ_MEKA", dto.MjMeka);
-            //command.Add(":KB_MATIAZUKARI", dto.KbMatiazukari);
-            command.Add(":DT_SAKUSEI", dto.DtSakusei);
-            command.Add(":DT_KOSIN", dto.DtKosin);
-            command.Add(":CD_SKSISYA", dto.CdSksisya);
-            command.Add(":CD_KSNSYA", dto.CdKsnsya);
-            command.Add(":CD_SKSIKINO", dto.CdSksikino);
-            command.Add(":CD_KSNKINO", dto.CdKsnkino);
+            command.Add(":CD_VCL", ChangeNulltoDBNull(dto.CdVcl));
+            command.Add(":CD_CSTMR", ChangeNulltoDBNull(dto.CdCstmr));
+            command.Add(":CD_KAISYA", ChangeNulltoDBNull(dto.CdKaisya));
+            command.Add(":CD_TENPO", ChangeNulltoDBNull(dto.CdTenpo));
+            command.Add(":CD_NORIKUSI", ChangeNulltoDBNull(dto.CdNorikusi));
+            command.Add(":KJ_RIKUSIM", ChangeNulltoDBNull(dto.KjRikusim));
+            command.Add(":KB_NOSYASYU", ChangeNulltoDBNull(dto.KbNosyasyu));
+            command.Add(":CD_NOGYOTAI", ChangeNulltoDBNull(dto.CdNogyotai));
+            command.Add(":CD_NOGYOTAID", ChangeNulltoDBNull(dto.CdNogyotaid));
+            command.Add(":NO_NOSEIRI", ChangeNulltoDBNull(dto.NoNoseiri));
+            command.Add(":MJ_SYAMEI", ChangeNulltoDBNull(dto.MjSyamei));
+            command.Add(":MJ_COLOR", ChangeNulltoDBNull(dto.MjColor));
+            command.Add(":DD_SYOTORO", ChangeNulltoDBNull(dto.DdSyotoro));
+            command.Add(":MJ_KONYUTENPO", ChangeNulltoDBNull(dto.MjKonyutenpo));
+            command.Add(":DT_SAKUSEI", ChangeNulltoDBNull(dto.DtSakusei));
+            command.Add(":DT_KOSIN", ChangeNulltoDBNull(dto.DtKosin));
+            command.Add(":CD_SKSISYA", ChangeNulltoDBNull(dto.CdSksisya));
+            command.Add(":CD_KSNSYA", ChangeNulltoDBNull(dto.CdKsnsya));
+            command.Add(":CD_SKSIKINO", ChangeNulltoDBNull(dto.CdSksikino));
+            command.Add(":CD_KSNKINO", ChangeNulltoDBNull(dto.CdKsnkino));
 
             return this.ExecuteNonQuery(command);
         }
@@ -467,6 +467,20 @@ namespace Lexus.Omotenashi.L2DbAccess
             this.Fill(dt, command);
 
             return dt;
+        }
+
+        /// <summary>
+        /// nullをDBNullに変換して返す
+        /// </summary>
+        /// <param name="value">object</param>
+        /// <returns>object</returns>
+        private object ChangeNulltoDBNull(object value)
+        {
+            if (value == null)
+            {
+                return DBNull.Value;
+            }
+            return value;
         }
 
         #endregion
