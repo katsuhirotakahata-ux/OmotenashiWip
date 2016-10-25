@@ -1,44 +1,38 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
 
-@if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null) {
+@if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null)
+{
 
     foreach (var item in Model.FaceAreaData.FaceChipList)
     {
-        if(string.Equals("4",item.KbZyoutai)){
+        <div class="faceChip">
+            <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
+            <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
+            <div class="faceChipOverlay"></div>
+            <div class="faceChipImg">
+                <img src="@item.MjSkaoimg"/>
+            </div>
             
-            //登録済みの場合
-            <div class="faceChips faceChip">
-                <div class="faceChipOverlay"></div>
-                @*<div class=" face003"></div>*@
-                <div>
-                    <img src="@item.MjSkaoimg" style="width:110px; height:130px;"/>
-                </div>
-                <div>
+            @if (string.Equals("4", item.KbZyoutai))
+            {
+                <div class="faceChipInfo">
                     <ul>
                         @if (string.IsNullOrWhiteSpace(@item.KnSimei))
                         {
                             <li>@item.KnSSimei</li>
                             <li>様</li>
                             <li>(@Model.FaceAreaData.GetZokugaraName(item.KbZokugara))</li>
-                        } else {
+                        }
+                        else
+                        {
                             <li>@item.KnSimei</li>
                             <li>様</li>
                             <li></li>
                         }
                     </ul>
                 </div>
-            </div>
-        }
-        else
-        {
-            //新規の場合
-            <div class="faceChips faceChipDouble">
-                <div class="faceChipOverlay"></div>
-                <div>
-                    <img src="@item.MjSkaoimg" style="width:110px; height:130px;"/>
-                </div>
-            </div>
-        }
+            }
+        </div>
     }
 }
 
@@ -50,7 +44,7 @@
 
         function initFaceChip() {
             // 独自イベント設定
-            $('div.faceChips').setChipEvent({ holdTimeInterval: 100 });
+            $('div.faceChip').setChipEvent({ holdTimeInterval: 100 });
         }
     });
 </script>

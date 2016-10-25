@@ -122,6 +122,35 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 顔画像ドラッグ＆ドロップ時の更新処理を実施
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <returns></returns>
+        public ActionResult UpdateFaceDrag(decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId)
+        {
+            string ret = "0";
+
+            try
+            {
+                string param = string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], KokyakuId=[{2}])", KaoTutiId, RaitenTutiId, KokyakuId);
+                Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 開始" + param);
+                this.Context.SC9L20115Service.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, KokyakuId);
+                Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 終了");
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                ret = "1";
+            }
+
+            return Content(ret);
+        }
+
         #endregion
 
         #region 非公開メソッド

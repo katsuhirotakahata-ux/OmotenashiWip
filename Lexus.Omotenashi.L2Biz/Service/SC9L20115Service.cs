@@ -145,6 +145,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
             return data;
         }
+
+        /// <summary>
+        /// 来店通知情報の顔紐づけ情報を更新
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <returns>更新結果</returns>
+        public int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId)
+        {
+            return this.DbContext.SC9L20115Repository.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, KokyakuId);
+        }
         #endregion
 
         #region 非公開関数

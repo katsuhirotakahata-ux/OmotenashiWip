@@ -133,7 +133,7 @@ $(function () {
     });
 
     // 顔認証チップホールド 
-    $(document).on("chipHold", ".faceChips", function (aEvent, options) {
+    $(document).on("chipHold", ".faceChip", function (aEvent, options) {
         options.target.addClass('selectArea').css({ opacity: 0.3 });
         options.target.dragAndDrop({
             event: options.event,
@@ -143,11 +143,14 @@ $(function () {
                 { dropElement: $('.visitChipInner') }
             ],
             dragEnd: function (aEvent, targetChip, dropChip) {
+                if (dropChip == null) {
+                    options.target.removeClass('selectArea').css({ opacity: 1 });
+                    return;
+                }
+                // 顔紐づけ処理
+                FaceDrag(targetChip.find("#KaoTutiId").val(), dropChip.find("#RaitenTutiId").val(), dropChip.find("#KokyakuId").val());
+
                 options.target.removeClass('selectArea').css({ opacity: 1 });
-
-
-
-
             }
         });
     });
@@ -159,8 +162,36 @@ var audio = new Audio("../Sound/003.mp3");
 /////////////////////////////////////////////////////////////////////////
 // 画面操作関連
 /////////////////////////////////////////////////////////////////////////
+// 顔ドラッグ処理
+function FaceDrag(kaoTutiId, raitenTutiId, kokyakuId) {
 
 
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: "UpdateFaceDrag",
+        data: {
+            KaoTutiId: kaoTutiId,
+            RaitenTutiId: raitenTutiId,
+            KokyakuId: kokyakuId
+        },
+        traditional: true,
+        success: function (data) {
+            if (data == "0") {
+                // 正常終了時
+                // 来店エリア更新
+                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+                // 顔エリア更新
+                ReloadFaceArea(false);
+            }
+            else {
+                // 異常終了時
+
+            }
+        }
+    });
+}
 
 /////////////////////////////////////////////////////////////////////////
 // エリア更新関連

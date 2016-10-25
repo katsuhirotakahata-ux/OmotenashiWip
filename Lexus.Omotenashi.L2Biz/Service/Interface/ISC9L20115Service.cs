@@ -38,5 +38,14 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="timeType">取得時間</param>
         /// <returns></returns>
         SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType);
+
+        /// <summary>
+        /// 来店通知情報の顔紐づけ情報を更新
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <returns>更新結果</returns>
+        int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId);
     }
 }

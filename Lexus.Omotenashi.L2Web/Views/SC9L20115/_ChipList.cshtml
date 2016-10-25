@@ -6,6 +6,11 @@
     {
         <div class="visitChip">
             <div class="visitChipInner">
+                <!-- 隠し項目 -->
+                <input type="hidden" id="RaitenTutiId" value="@item.CdRtt" />
+                <input type="hidden" id="KokyakuId" value="@item.CdCstmr" />
+                <input type="hidden" id="SyaryoId" value="@item.CdVcl" />
+
                 <ul class="visVclInfoArea">
                     <li>
                         <div class="visitTime">@Model.GetDisplayValueOfTime(item.DtKenti) (@item.MjGkameranm)</div>

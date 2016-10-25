@@ -186,7 +186,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     case "3":
                         // 退店
                         // TODO：退店はSTEP1/2はない。
-                        sql.AppendLine("    AND T1.CD_UKEST IN('30') ");
+                        sql.AppendLine("    AND T1.CD_UKEST IN('99') ");
                         break;
 
                     case "4":
@@ -415,6 +415,203 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return dt;
         }
+
+        /// <summary>
+        /// 来店通知情報の顔紐づけ情報を更新
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <returns>更新結果</returns>
+        public int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId)
+        {
+            int ret = 0;
+
+            try
+            {
+                this.Connection.Open();
+                using (DbTransaction tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        // 来店_客リストを作成
+                        if (ExistVisitFaceInfo(tx,RaitenTutiId))
+                        {
+                            // その他として作成
+                            InsertTVWL227T(tx, KaoTutiId, RaitenTutiId, KokyakuId, "9");
+                        }
+                        else
+                        {
+                            // 最初に紐づける場合は、使用者として作成
+                            InsertTVWL227T(tx, KaoTutiId, RaitenTutiId, KokyakuId, "0");
+                        }
+
+                        // 顔通知履歴を更新
+                        UpdateTVWL226T(tx, KaoTutiId);
+
+                        // コミット
+                        tx.Commit();
+                    }
+                    catch (Exception)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+
+            return ret;
+        }
+        #endregion
+
+        #region 非公開関数
+
+        /// <summary>
+        /// 来店_客リストを作成
+        /// </summary>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <param name="Zokugara">続柄区分</param>
+        /// <returns>処理結果</returns>
+        private int InsertTVWL227T(DbTransaction tx, decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId, string Zokugara)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                command.Transaction = tx;
+
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" INSERT ");
+                sql.AppendLine("   INTO TVWL227T( ");
+                sql.AppendLine("        CD_RTT ");
+                sql.AppendLine("      , CD_KAOTUTI ");
+                sql.AppendLine("      , CD_CSTMR ");
+                sql.AppendLine("      , KN_SIMEI ");
+                sql.AppendLine("      , KJ_SIMEI ");
+                sql.AppendLine("      , KB_ZOKUGARA ");
+                sql.AppendLine("      , DT_SAKUSEI ");
+                sql.AppendLine("      , DT_KOSIN ");
+                sql.AppendLine("      , CD_SKSISYA ");
+                sql.AppendLine("      , CD_KSNSYA ");
+                sql.AppendLine("      , CD_SKSIKINO ");
+                sql.AppendLine("      , CD_KSNKINO ");
+                sql.AppendLine(" ) ");
+                sql.AppendLine(" VALUES ( ");
+                sql.AppendLine("        :CD_RTT ");
+                sql.AppendLine("      , :CD_KAOTUTI ");
+                sql.AppendLine("      , :CD_CSTMR ");
+                sql.AppendLine("      , '' ");
+                sql.AppendLine("      , '' ");
+                sql.AppendLine("      , :KB_ZOKUGARA ");
+                sql.AppendLine("      , SYSDATE ");
+                sql.AppendLine("      , SYSDATE ");
+                sql.AppendLine("      , :CD_SKSISYA ");
+                sql.AppendLine("      , :CD_KSNSYA ");
+                sql.AppendLine("      , :CD_SKSIKINO ");
+                sql.AppendLine("      , :CD_KSNKINO ");
+                sql.AppendLine(" ) ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", RaitenTutiId);
+                command.Add(":CD_KAOTUTI", KaoTutiId);
+                command.Add(":CD_CSTMR", KokyakuId);
+                command.Add(":KB_ZOKUGARA", Zokugara);
+                command.Add(":CD_SKSISYA", this.UserId);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_SKSIKINO", this.ProgramId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 顔通知履歴を更新
+        /// </summary>
+        /// <param name="tx">トランザクション</param>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns></returns>
+        private int UpdateTVWL226T(DbTransaction tx, decimal KaoTutiId)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                command.Transaction = tx;
+
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" UPDATE TVWL226T ");
+                sql.AppendLine("    SET KB_ZYOUTAI = '1' ");
+                sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE CD_KAOTUTI = :CD_KAOTUTI ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_KAOTUTI", KaoTutiId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店_客リストの存在有無を判定
+        /// </summary>
+        /// <param name="RaitenTutiId"></param>
+        /// <returns></returns>
+        private bool ExistVisitFaceInfo(DbTransaction tx,decimal RaitenTutiId) {
+
+            bool ret = false;
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                command.Transaction = tx;
+
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT CD_RTT ");
+                sql.AppendLine("   FROM TVWL227T ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", RaitenTutiId);
+
+                // 実行
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0) 
+                {
+                    ret = true;
+                }
+            }
+
+            return ret;
+        }
+
+
         #endregion
     }
 }
