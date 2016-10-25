@@ -9,6 +9,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface ICustomerDetailsRepository
     {
+        CustomerDTO GetCustomer(decimal cdCstmr);
+        FamilyBirthdayDTO GetCustomerBirthday(string cdKaisya, string cdOkyaku);
+        List<FamilyBirthdayDTO> GetCustomerFamilyBirthday(string cdKaisya, string cdOkyaku);
+        decimal GetUserCstmrCd(decimal cdVcl, decimal cdCstmr);
+        string GetTenpoName(string cdKaisya, string cdTenpo);
+        List<StaffDTO> GetStaffPairList(string cdKaisya, string cdTenpo);
+
         List<StaffDTO> GetStaffList(string cdKaisya, string cdTenpo);
         List<TodoDTO> GetTodoList(decimal cdTodoId);
         decimal GetTodoId();

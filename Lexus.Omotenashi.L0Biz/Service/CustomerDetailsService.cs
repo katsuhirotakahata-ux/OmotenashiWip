@@ -18,14 +18,188 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
         }
 
-        public CustomerDetailsPersonModel LoadCustomerDetailsPerson(string cdKaisya, int cdVcl, int cdCstmr, int rttCd)
+        /// <summary>
+        /// お客様情報を読み込みます。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdCstmr"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        public CustomerDetailsPersonModel LoadCustomerDetailsPerson(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, decimal? rttCd)
         {
             var data = new CustomerDetailsPersonModel();
+            data.CdKaisya = cdKaisya;
+            data.CdVcl = cdVcl.HasValue ? cdVcl.Value : 0;
+            data.CdRtt = rttCd.HasValue ? rttCd.Value : 0;
+
+            if (cdCstmr.HasValue && cdCstmr != 0)
+            {
+                // 名義人情報取得
+                // ※ 更新時に全データをAPIに渡す必要があるため、画面部品に関係無いデータも全て取得
+                var holder = this.DbContext.CustomerDetails.GetCustomer(cdCstmr.Value);
+                if (holder != null)
+                {
+                    data.HolderCdCstmr = holder.CdCstmr;
+                    data.HolderCdDcstmr = holder.CdDcstmr;
+                    data.HolderKnOkyakuSe = holder.KnOkyakuse;
+                    data.HolderKnOkyakuMe = holder.KnOkyakume;
+                    data.HolderKjOkyakuM = holder.KjOkyakum;
+
+                    data.UserCdCstmr = holder.CdCstmr;
+                    data.UserKnOkyakuSe = holder.KnOkyakuse;
+                    data.UserKnOkyakuMe = holder.KnOkyakume;
+                    data.UserKjOkyakuM = holder.KjOkyakum;
+
+                    data.CdStaffTen = holder.CdStafften;
+                    if (!string.IsNullOrWhiteSpace(holder.CdStafften))
+                    {
+                        data.KjStaffTenMei = this.DbContext.CustomerDetails.GetTenpoName(cdKaisya, holder.CdStafften);
+                    }
+                    data.CdStaff = holder.CdStaff;
+                    data.NoTel = holder.NoTel;
+                    data.NoKeitai = holder.NoKeitai;
+                    data.KbSex = holder.KbSex;
+
+                    data.KjKyYobiT1 = holder.KjKyyobit1;
+                    data.KjKyaYobi1 = holder.KjKyayobi1;
+                    data.KjKyYobiT2 = holder.KjKyyobit2;
+                    data.KjKyaYobi2 = holder.KjKyayobi2;
+
+                    data.CdKaotoroku = holder.CdKaotoroku;
+                    data.MjSKaoImg = holder.MjSkaoimg;
+                    data.MjLkaoImg = holder.MjLkaoimg;
+                    if (!string.IsNullOrWhiteSpace(holder.MjSkaoimg))
+                    {
+                        // TODO: Web.config のパス情報を取得して、顔画像パスを合成する
+                        // Web.config の設定情報提供待ち
+                        data.KaoImgPath = "" + holder.MjSkaoimg.Replace('\\', '/');
+                    }
+                    data.MjRtmemo = holder.MjRtmemo;
+
+                    // 家族情報取得
+                    if (!string.IsNullOrWhiteSpace(holder.CdDcstmr))
+                    {
+                        var dto = this.DbContext.CustomerDetails.GetCustomerBirthday(cdKaisya, holder.CdDcstmr);
+                        var birthday = FormatBirthday(dto);
+                        if (birthday != null)
+                        {
+                            var anniversary = new CustomerDetailsPersonAnniversaryModel();
+                            anniversary.Name = data.HolderKjOkyakuM;
+                            anniversary.Relation = "本人";
+                            anniversary.Event = "誕生日";
+                            anniversary.Date = birthday;
+                            data.Anniversaries.Add(anniversary);
+                        }
+
+                        var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cdKaisya, holder.CdDcstmr);
+                        foreach (var family in list)
+                        {
+                            var familyBirthday = FormatBirthday(family);
+                            if (familyBirthday != null)
+                            {
+                                var anniversary = new CustomerDetailsPersonAnniversaryModel();
+                                anniversary.Name = family.KjSeimei;
+                                anniversary.Relation = family.MjZokugara;
+                                anniversary.Event = "誕生日";
+                                anniversary.Date = familyBirthday;
+                                data.Anniversaries.Add(anniversary);
+                            }
+                        }
+                    }
+                }
+
+                if (cdVcl.HasValue && cdVcl != 0)
+                {
+                    // 使用者情報取得
+                    var userId = this.DbContext.CustomerDetails.GetUserCstmrCd(cdVcl.Value, cdCstmr.Value);
+                    if (userId != 0)
+                    {
+                        var user = this.DbContext.CustomerDetails.GetCustomer(userId);
+                        if (user != null)
+                        {
+                            data.UserCdCstmr = user.CdCstmr;
+                            data.UserKnOkyakuSe = user.KnOkyakuse;
+                            data.UserKnOkyakuMe = user.KnOkyakume;
+                            data.UserKjOkyakuM = user.KjOkyakum;
+                        }
+                    }
+                }
+            }
+
+            var staffList = this.DbContext.CustomerDetails.GetStaffPairList(cdKaisya, cdTenpo);
+            foreach (var staffDto in staffList)
+            {
+                data.StaffList.Add(new CustomerDetailsPersonStaffModel(staffDto));
+            }
+
             return data;
         }
 
+        /// <summary>
+        /// 誕生日を yyyy/MM/dd 形式に整形します。
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        private string FormatBirthday(FamilyBirthdayDTO dto)
+        {
+            if (dto != null)
+            {
+                var ymd = dto.DdSeinen.Trim();
+                if (ymd.Length == 8)
+                {
+                    return string.Format("{0}/{1}/{2}",
+                        ymd.Substring(0, 4), ymd.Substring(4, 2), ymd.Substring(6, 2));
+                }
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 来店者情報を保存します。
+        /// </summary>
+        /// <param name="person"></param>
         public void CommitCustomerDetailsPerson(CustomerDetailsPersonModel person)
         {
+            var holder = new CustomerDTO();
+            holder.CdCstmr = person.HolderCdCstmr;
+            holder.CdDcstmr = person.HolderCdDcstmr;
+            holder.CdKaisya = person.CdKaisya;
+            holder.KnOkyakuse = person.HolderKnOkyakuSe;
+            holder.KnOkyakume = person.HolderKnOkyakuMe;
+            holder.KjOkyakum = person.HolderKjOkyakuM;
+            holder.CdStafften = person.CdStaffTen;
+            holder.CdStaff = person.CdStaff;
+            holder.NoTel = person.NoTel;
+            holder.NoKeitai = person.NoKeitai;
+            holder.KbSex = person.KbSex;
+            holder.KjKyyobit1 = person.KjKyYobiT1;
+            holder.KjKyayobi1 = person.KjKyaYobi1;
+            holder.KjKyyobit2 = person.KjKyYobiT2;
+            holder.KjKyayobi2 = person.KjKyaYobi2;
+            holder.CdKaotoroku = person.CdKaotoroku;
+            holder.MjSkaoimg = person.MjSKaoImg;
+            holder.MjLkaoimg = person.MjLkaoImg;
+            holder.MjRtmemo = person.MjRtmemo;
+
+            var user = new CustomerDTO();
+            user.CdCstmr = person.UserCdCstmr;
+            user.KnOkyakuse = person.UserKnOkyakuSe;
+            user.KnOkyakume = person.UserKnOkyakuMe;
+            user.KjOkyakum = person.UserKjOkyakuM;
+
+            if (holder.CdCstmr == user.CdCstmr
+                && (holder.KnOkyakuse != user.KnOkyakuse
+                 || holder.KnOkyakume != user.KnOkyakume
+                 || holder.KjOkyakum != user.KjOkyakum))
+            {
+                // 利用者の名前が名義人から変更された
+                user.CdCstmr = 0;
+            }
+
+            // TODO: おもてなし_顧客基本の登録APIを呼ぶ
+            // APIの提供待ち
         }
 
         public CustomerDetailsCarModel LoadCustomerDetailsCar(string cdKaisya, int cdVcl, int cdCstmr)

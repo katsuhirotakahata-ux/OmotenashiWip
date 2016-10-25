@@ -16,12 +16,211 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        /// <param name="programId"></param>
-        /// <param name="userId"></param>
-        /// <param name="connection"></param>
+        /// <param name="context"></param>
         public CustomerDetailsRepository(BaseDbAccessContext context)
             : base(context)
         {
+        }
+
+        /// <summary>
+        /// おもてなし_顧客基本を取得します。
+        /// ※ 更新時に全データをAPIに渡す必要があるため、お客様情報画面に関係無いデータも全て取得
+        /// </summary>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public CustomerDTO GetCustomer(decimal cdCstmr)
+        {
+            string sql =
+                "SELECT CD_CSTMR, CD_DCSTMR, CD_KAISYA, "
+              + "KN_OKYAKUSE, KN_OKYAKUME, KJ_OKYAKUM, "
+              + "CD_STAFFTEN, CD_STAFF, NO_TEL, NO_KEITAI, KB_SEX, "
+              + "KJ_KYYOBIT1, KJ_KYAYOBI1, KJ_KYYOBIT2, KJ_KYAYOBI2, "
+              + "CD_KAOTOROKU, MJ_SKAOIMG, MJ_LKAOIMG, "
+              + "MJ_RTMEMO "
+              + "FROM TVWL010T "
+              + "WHERE CD_CSTMR = :CD_CSTMR ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_CSTMR", cdCstmr);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            var dto = new CustomerDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
+        }
+
+        /// <summary>
+        /// 顧客付加DBから本人の誕生日を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdOkyaku">お客様コード</param>
+        /// <returns>本人の誕生日</returns>
+        public FamilyBirthdayDTO GetCustomerBirthday(string cdKaisya, string cdOkyaku)
+        {
+            string sql =
+                "SELECT DD_SEINEN "
+              + "FROM TBAZ001M@ai21j "
+              + "WHERE CD_KAISYA = :CD_KAISYA "
+              + "  AND CD_OKYAKU = :CD_OKYAKU ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_OKYAKU", cdOkyaku);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            var dto = new FamilyBirthdayDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
+        }
+
+        /// <summary>
+        /// 家族DBから家族の誕生日を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdOkyaku">お客様コード</param>
+        /// <returns>家族の誕生日</returns>
+        public List<FamilyBirthdayDTO> GetCustomerFamilyBirthday(string cdKaisya, string cdOkyaku)
+        {
+            string sql =
+                "SELECT t1.KJ_SEIMEI KJ_SEIMEI, t1.DD_SEINEN DD_SEINEN, t2.MJ_KUBUNMEI MJ_ZOKUGARA "
+              + "FROM AI21.TBAZ016M@ai21j t1 "
+              + "LEFT JOIN TBV0231M@ai21j t2 "
+              + "  ON  t2.CD_KAISYA = t1.CD_KAISYA "
+              + "  AND t2.MJ_BLOCKID = '02' "
+              + "  AND t2.MJ_KUBUNID = '0031' "
+              + "  AND t2.CD_KUBUN = t1.CD_ZOKUGARA "
+              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_OKYAKU", cdOkyaku);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            var list = new List<FamilyBirthdayDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+        }
+
+        /// <summary>
+        /// 名義人と異なる利用者がいる場合、その利用者の顧客IDを取得します。
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>利用者の顧客ID。利用者と名義人が同じ場合は 0。</returns>
+        public decimal GetUserCstmrCd(decimal cdVcl, decimal cdCstmr)
+        {
+            string sql =
+                "SELECT CD_KANRENCSTMR "
+              + "FROM TVWL013T "
+              + "WHERE CD_VCL = :CD_VCL "
+              + "  AND CD_CSTMR = :CD_CSTMR "
+              + "  AND CD_CSTMR <> CD_KANRENCSTMR "
+              + "  AND KB_ZOKUGARA = 0 ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 1)
+            {
+                return dt.Rows[0].Field<decimal>(0);
+            }
+
+            return 0;
+        }
+
+        /// <summary>
+        /// 店舗短縮名称を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>店舗短縮名称</returns>
+        public string GetTenpoName(string cdKaisya, string cdTenpo)
+        {
+            string sql =
+                "SELECT KJ_TENTANMS "
+              + "FROM TBV0201M@ai21j "
+              + "WHERE CD_KAISYA = :CD_KAISYA "
+              + "  AND CD_TENPO = :CD_TENPO ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 1)
+            {
+                return dt.Rows[0].Field<string>(0);
+            }
+
+            return cdTenpo;
+        }
+
+        /// <summary>
+        /// 指定された会社コード、店舗コードの担当者リストを取得します。
+        /// 店舗コードが未指定の場合は、全店舗の担当者リストを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <returns>担当者リスト</returns>
+        public List<StaffDTO> GetStaffPairList(string cdKaisya, string cdTenpo)
+        {
+            string sql =
+                "SELECT t1.CD_KAISYA CD_KAISYA, t1.CD_TENPO CD_SYOZOTEN, "
+              + " t1.CD_SYAIN CD_SYAIN, t1.KJ_SYAINMEI KJ_SYAINMEI, "
+              + " t2.CD_SYAIN CD_PEASYAIN, t2.KJ_SYAINMEI KJ_PEASYAINMEI "
+              + "FROM TVWL224V t1 "
+              + "LEFT JOIN TVWL224V t2 "
+              + "   ON t2.CD_KAISYA = t1.CD_KAISYA "
+              + "  AND t2.CD_SYAIN = t1.CD_PEASYAIN "
+              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "  AND (t1.DD_TAISYOKU IS NULL OR t1.DD_TAISYOKU > SYSDATE) ";
+            if (!string.IsNullOrEmpty(cdTenpo))
+            {
+                sql = sql
+                  + "AND t1.CD_TENPO = :CD_TENPO ";
+            }
+            sql = sql + "ORDER BY t1.CD_SYAIN ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+            if (!string.IsNullOrEmpty(cdTenpo))
+            {
+                command.Add(":CD_TENPO", cdTenpo.PadRight(3));
+            }
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            var list = new List<StaffDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
         }
 
         /// <summary>
@@ -62,7 +261,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
             return list;
         }
-
 
         /// <summary>
         /// ToDoリストを取得します。
