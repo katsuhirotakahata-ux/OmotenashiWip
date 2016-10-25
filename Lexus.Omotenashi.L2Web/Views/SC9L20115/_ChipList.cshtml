@@ -1,0 +1,218 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115AreaData
+
+@if (Model != null && Model.VisitChipList != null)
+{
+    foreach (var item in Model.VisitChipList)
+    {
+        <div class="visitChip">
+            <div class="visitChipInner">
+                <ul class="visVclInfoArea">
+                    <li>
+                        <div class="visitTime">@Model.GetDisplayValueOfTime(item.DtKenti) (@item.MjGkameranm)</div>
+                    </li>
+                    <li>
+                        <div class="picArea">
+                            @if(item.FaceImgList != null && item.FaceImgList.Count != 0)
+                            {
+                                if (item.FaceImgList.Count <= 2)
+                                {
+                                    foreach (var faceItem in item.FaceImgList)
+                                    {
+                                        <img src="@faceItem.MjSkaoimg" style="width:115px; height:130px;">
+                                    }
+                                }
+                                else 
+                                {
+                                    <img src="@item.FaceImgList[0].MjSkaoimg" style="width:115px; height:130px;">
+                                    <div class="feceSub">
+                                        @for (int i = 1; i < item.FaceImgList.Count; i++)
+                                        {
+                                            <img src="@item.FaceImgList[i].MjSkaoimg" style="width:58px; height:65px;">
+                                        }
+                                    </div>
+                                }
+                            }
+                            else 
+                            {
+                                if (item.FgToho.Equals("0")) { 
+                                    <img src="@item.MjVclpicnm" onerror="this.src='@Url.Content("~/Image/SC9L20115/Car000.png")'">
+                                } 
+                                else{
+                                    <img src="@Url.Content("~/Image/Common/walkIn.png")'" onerror="this.src='@Url.Content("~/Image/Common/walkIn.png")'">
+                                }
+                            }
+                        </div>
+
+                        @if(item.CdUkest.Equals("00")){
+                            <div id="hurryUp">Hurry Up !!</div>
+                        }
+                        else if (item.CdUkest.Equals("10"))
+                        {
+                            <div id="answering">@item.MjWelst</div>
+                        }
+                        else
+                        {
+                            <div id="complete">@item.MjWelst</div>
+                        }
+                    </li>
+                </ul>
+                <ul class="@Model.GetCstNameClassName(item.KbOnaji)">
+                    <li>
+                        <div class="cstKana meigimei Ellipsis">@item.KnMeigimei</div>
+                        <div class="cstKana siyomei Ellipsis">@item.KnSiyomei</div>
+                    </li>
+                    <li>
+                        @if (!string.IsNullOrEmpty(item.KjMeigimei))
+                        { 
+                            <div class="cstName meigimei Ellipsis">@item.KjMeigimei 様</div>
+                            <div class="cstName siyomei Ellipsis">@item.KjSiyomei 様</div>
+                        } else {
+                            <div class="cstName Ellipsis">新規お客様</div>
+                        }
+                    </li>
+                    
+                    @if (item.FgToho.Equals("0")) { 
+                        <li>
+                            <div class="regNum">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
+                            @if(!string.IsNullOrEmpty(item.NoNoseiri)){
+                                <div class="regNumSeiri">@Model.GetDisplayValueOfSeiriNo(item.NoNoseiri)</div>
+                            }
+                        </li>
+                        <li>
+                            <div class="vclName">@item.MjSyasyu</div>
+                            <div class="vclColor">@item.MjColor</div>
+                        </li>
+                    } 
+                    else{
+                        <li><div class="regNum">【徒歩来店】</div></li>
+                        <li></li>
+                    }
+                </ul>
+                <ul class="visResvInfoArea">
+                    @if (@item.FgYotei == "0")
+                    {
+                        <li>
+                            <div class="resvContents Ellipsis">予約なし</div>
+                        </li>
+                    } else {
+                        <li>
+                            <div class="resvContents Ellipsis">@item.MjMokuteki</div>
+                            <div class="resvState Ellipsis">@item.MjKatudo</div>
+                        </li>
+                        <li>代車</li>
+                        <li>
+                            <div class="loanerName Ellipsis">@Model.GetDisplayValue(item.MjDaisha)</div>
+                            <div class="loanerRegName Ellipsis">@Model.GetDisplayValueOfSeiriNo(item.NoDnoseiri)</div>
+                        </li>
+                    }
+                </ul>
+                <ul class="visCstInfoArea2">
+                    <li>
+                        @if (!string.IsNullOrWhiteSpace(item.MjKonyutenpo))
+                        {
+                            <div class="storeName Ellipsis">@Model.GetDisplayValue(item.MjKonyutenpo)</div>
+                        }
+                    </li>
+                    <li>
+                        @if (!string.IsNullOrWhiteSpace(item.KjTanscmei))
+                        {
+                            <div class="picStuff">SC:</div>
+                            <div class="picScName Ellipsis">@Model.GetDisplayValueOfScName(item.KjTanscmei, item.KjTanscpmei)</div>
+                        }
+                    </li>
+                    <li>
+                        @if (!string.IsNullOrWhiteSpace(item.KjTntsv))
+                        {
+                            <div class="picStuff">サービス:</div>
+                            <div class="picStuffName Ellipsis">@Model.GetDisplayValue(item.KjTntsv)</div>
+                        }
+                    </li>
+                </ul>
+                <div class="visPurposeArea">
+                    @if (@item.FgYotei == "0")
+                    {
+                        <select class="visitPurposeSel">
+                            @foreach (var rmItem in Model.RaitenMokutekiList)
+                            {
+                                if (rmItem.CdMokuteki.Equals("20"))
+                                {
+                                    <option value="@rmItem.CdMokuteki" selected>@rmItem.MjMokuteki</option>
+                                } 
+                                else 
+                                {
+                                    <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                }
+                            }
+                        </select>
+                        <div class="btn-waitoutsite active">待ち</div>
+                        <div class="btn-waitoutsite">外出</div>
+                        
+                    } else {
+                        <select class="visitPurposeSel" disabled>
+                            <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
+                        </select>
+                        if (item.KbMatiazukari.Equals("1"))
+                        {
+                            <div class="btn-waitoutsite active">待ち</div>
+                            <div class="btn-waitoutsite">外出</div>
+                        } 
+                        else 
+                        {
+                            <div class="btn-waitoutsite">待ち</div>
+                            <div class="btn-waitoutsite active">外出</div>
+                        }
+                    }
+
+                    <input type="text" class="visitTimeTxt hkYoteiDate" value="12/12" />
+                    <input type="text" class="visitTimeTxt hkYoteiTime" value="10:00" />
+                </div>
+                <div class="visBottonArea">
+                    <input type="button" class="finshBtn" value="受付完了" />
+                    <input type="button" class="detailBtn" value="詳　細" />
+                </div>
+                <div class="visIconBottonArea">
+                    <input type="button" class="visIconBotton delete" />
+                    <input type="button" class="visIconBotton stop" />
+                </div>
+                <ul class="visInfoIconArea">
+                    <li>
+                    @if (@item.FlgRyuui == "1")
+                    {
+                        <div class="infoIcon visInfoIcon infoIconInformation">!</div>
+                    }
+                    </li>
+                    <li>
+                    @if (@item.FlgVip == "1")
+                    {
+                        <div class="infoIcon visInfoIcon infoIconVip">V</div>
+                    }
+                    </li>
+                    <li>
+                    @if (@item.FlgEcare == "1")
+                    {
+                        <div class="infoIcon visInfoIcon infoIconEcare">e</div>
+                    }
+                    </li>
+                    <li>
+                    @if (@item.FlgTodo == "1")
+                    {
+                        <div class="infoIcon visInfoIcon infoIconTodoLarge"></div>
+                    }
+                    </li>
+                    <li>
+                    @if (@item.FlgBday == "1")
+                    {
+                        <div class="infoIcon visInfoIcon infoIconBirthdayLarge"></div>
+                    }
+                    </li>
+                </ul>
+            </div>
+        </div>
+    }
+}
+
+<script type="text/javascript">
+    $(function () {
+        L2Common.setTimebox($(".hkYoteiTime"), 15, { my: "left top", at: "right top", collision: "fit" });
+    });
+</script>

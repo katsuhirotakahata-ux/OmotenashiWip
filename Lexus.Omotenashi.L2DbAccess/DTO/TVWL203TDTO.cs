@@ -150,6 +150,29 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
 
+        /// <summary>
+        /// ‚¨‹q—lƒJƒi©
+        /// </summary>
+        [Column("KN_OKYAKUSE")]
+        public string KnOkyakuse { get; set; }
+
+        /// <summary>
+        /// ‚¨‹q—lƒJƒi–¼
+        /// </summary>
+        [Column("KN_OKYAKUME")]
+        public string KnOkyakume { get; set; }
+
+        /// <summary>
+        /// ‚¨‹q—l–¼Š¿š‚P
+        /// </summary>
+        [Column("KJ_OKYAKUM1")]
+        public string KjOkyakum1 { get; set; }
+
+        /// <summary>
+        /// ‚¨‹q—l–¼Š¿š‚Q
+        /// </summary>
+        [Column("KJ_OKYAKUM2")]
+        public string KjOkyakum2 { get; set; }
     }
 }
 

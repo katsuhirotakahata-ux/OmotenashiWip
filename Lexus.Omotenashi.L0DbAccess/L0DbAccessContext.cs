@@ -15,6 +15,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IDummyLoginRepository _DummyLogin;
         private IGeneralNotificationRepository _GeneralPurposeNotification;
         private IGetReservationListRepository _ReservationList;
+        private IGetSettingMasterRepository _SettingMaster;
         #endregion
 
         #region コンストラクタ
@@ -41,6 +42,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IGetReservationListRepository GetReservationList
         {
             get { return _ReservationList ?? (_ReservationList = new GetReservationListRepository(_programId, UserId, _connection)); }
+        }
+        public IGetSettingMasterRepository GetSettingMaster
+        {
+            get { return _SettingMaster ?? (_SettingMaster = new GetSettingMasterRepository(_programId, UserId, _connection)); }
         }
         #endregion
     }

@@ -341,10 +341,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         private void CheckData()
         {
             // 送信日付
-            WebServiceUtil.CheckItemValue(TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATE);
+            WebServiceUtil.CheckItemValue(TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
 
             // 検知日時
-            WebServiceUtil.CheckItemValue(DdKenchi, ItemID.DdKenchi, WebServiceUtil.ItemType.MANDATORY, ItemSize.DdKenchi, WebServiceUtil.ValueType.DATE);
+            WebServiceUtil.CheckItemValue(DdKenchi, ItemID.DdKenchi, WebServiceUtil.ItemType.MANDATORY, ItemSize.DdKenchi, WebServiceUtil.ValueType.DATETIME);
 
             // 会社コード
             WebServiceUtil.CheckItemValue(CdKaisya, ItemID.CdKaisya, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdKaisya, WebServiceUtil.ValueType.OTHER);

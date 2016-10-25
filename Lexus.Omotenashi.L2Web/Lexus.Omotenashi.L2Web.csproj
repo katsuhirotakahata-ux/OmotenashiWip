@@ -152,6 +152,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\Common.css" />
+    <Content Include="Content\L2Common.css" />
+    <Content Include="Content\L2Common_PC.css" />
+    <Content Include="Content\Management_PC.css" />
     <Content Include="Content\SC9L20115.css" />
     <Content Include="Content\SC9L20121.css" />
     <Content Include="Content\Management.css" />
@@ -214,9 +217,30 @@
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="Image\animeicn-1.png" />
+    <Content Include="Image\Common\Answering.png" />
+    <Content Include="Image\Common\Complete.png" />
+    <Content Include="Image\Common\HurryUp.png" />
+    <Content Include="Image\Common\InfoIconBirthdayL.png" />
+    <Content Include="Image\Common\InfoIconTodoL.png" />
+    <Content Include="Image\Common\kayTag.png" />
+    <Content Include="Image\Common\LoadingIcon.png" />
+    <Content Include="Image\Common\Logo.png" />
+    <Content Include="Image\Common\MngIconAdd.png" />
+    <Content Include="Image\Common\MngIconDel.png" />
+    <Content Include="Image\Common\MngIconDspRet.png" />
+    <Content Include="Image\Common\MngIconNofHis.png" />
+    <Content Include="Image\Common\MngIconNofSet.png" />
+    <Content Include="Image\Common\MngIconNonNof.png" />
+    <Content Include="Image\Common\MngIconParking.png" />
+    <Content Include="Image\Common\MngIconStaff.png" />
+    <Content Include="Image\Common\MngIconStore.png" />
+    <Content Include="Image\Common\walkIn.png" />
     <Content Include="Image\log.png" />
     <Content Include="Image\log2.png" />
     <Content Include="Image\SC9L20115\Car000.png" />
+    <Content Include="Image\SC9L20115\DeleteIcon.png" />
+    <Content Include="Image\SC9L20115\NotificationSetting.png" />
+    <Content Include="Image\SC9L20115\PrinterSetting.png" />
     <Content Include="Image\SC9L20121\BtnBefore01.png" />
     <Content Include="Image\SC9L20121\BtnBefore02.png" />
     <Content Include="Image\SC9L20121\BtnNext01.png" />
@@ -254,52 +278,18 @@
     <Content Include="Image\SC9L20121\sc_chip_bk.png" />
     <Content Include="Image\SC9L20121\sc_chip_bk2.png" />
     <Content Include="Image\SC9L20121\sc_chip_bk3.png" />
-    <Content Include="Image\SC9L20115\Car001.jpg" />
-    <Content Include="Image\SC9L20115\Car002.jpg" />
-    <Content Include="Image\SC9L20115\Car003.jpg" />
     <Content Include="Image\SC9L20115\ChipIcon01.png" />
     <Content Include="Image\SC9L20115\ChipIcon02.png" />
-    <Content Include="Image\SC9L20115\chip_bk.png" />
-    <Content Include="Image\SC9L20115\chip_bk2.png" />
-    <Content Include="Image\SC9L20115\chip_bk3.png" />
-    <Content Include="Image\SC9L20115\cstface.png" />
-    <Content Include="Image\SC9L20115\delbtn.png" />
-    <Content Include="Image\SC9L20115\detail.png" />
-    <Content Include="Image\SC9L20115\Face001.png" />
-    <Content Include="Image\SC9L20115\idg_chip_gray_bg.png" />
-    <Content Include="Image\SC9L20115\idg_gradient_title.png" />
-    <Content Include="Image\SC9L20115\idg_sa_main_head.png" />
-    <Content Include="Image\SC9L20115\idg_setting_chip_bg.png" />
-    <Content Include="Image\SC9L20115\MngChip_bg.png" />
-    <Content Include="Image\SC9L20115\MngIcon01.png" />
-    <Content Include="Image\SC9L20115\MngIcon01_dis.png" />
-    <Content Include="Image\SC9L20115\MngIcon02.png" />
-    <Content Include="Image\SC9L20115\MngIcon02_dis.png" />
-    <Content Include="Image\SC9L20115\MngIcon03.png" />
-    <Content Include="Image\SC9L20115\MngIcon03_dis.png" />
-    <Content Include="Image\SC9L20115\MngIcon04.png" />
-    <Content Include="Image\SC9L20115\MngIcon04_dis.png" />
-    <Content Include="Image\SC9L20115\MngIcon05.png" />
-    <Content Include="Image\SC9L20115\MngIcon05_dis.png" />
-    <Content Include="Image\SC9L20115\MngIcon06.png" />
-    <Content Include="Image\SC9L20115\MngIcon06_dis.png" />
-    <Content Include="Image\SC9L20115\ResvChip_01.png" />
-    <Content Include="Image\SC9L20115\ResvChip_02 - コピー.png" />
-    <Content Include="Image\SC9L20115\ResvChip_02.png" />
-    <Content Include="Image\SC9L20115\ResvChip_03.png" />
-    <Content Include="Image\SC9L20115\sc_chip_bk.png" />
-    <Content Include="Image\SC9L20115\sc_chip_bk2.png" />
-    <Content Include="Image\SC9L20115\sc_chip_bk3.png" />
     <Content Include="Image\SC9L20115\SettingIcon.png" />
-    <Content Include="Image\SC9L20115\visitChipSel_bg.png" />
     <Content Include="Scripts\common.js" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
+    <Content Include="Scripts\jquery.cookie.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
-    <Content Include="Scripts\jquery-2.2.4.min.js" />
+    <Content Include="Scripts\L2Common.js" />
     <Content Include="Scripts\ReceptionBoardJson.js" />
     <Content Include="Scripts\SC9L20115.js" />
     <Content Include="Scripts\SC9L20121.js" />
@@ -336,8 +326,14 @@
     <Content Include="Views\SC9L20125\Index.cshtml" />
     <Content Include="Views\SC9L20115\Index.cshtml" />
     <Content Include="Views\SC9L20121\Index.cshtml" />
-    <Content Include="Views\SC9L20115\_RaitenList.cshtml" />
+    <Content Include="Views\SC9L20115\_NotifyVisitList.cshtml" />
     <Content Include="Views\SC9L20125\_NonNotifyList.cshtml" />
+    <Content Include="Views\SC9L20115\_ClosedList.cshtml" />
+    <Content Include="Views\SC9L20115\_ComingStoreList.cshtml" />
+    <Content Include="Views\SC9L20115\_DeleteList.cshtml" />
+    <Content Include="Views\SC9L20115\_FaceList.cshtml" />
+    <Content Include="Views\SC9L20115\_AndonArea.cshtml" />
+    <Content Include="Views\SC9L20115\_ChipList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -379,7 +375,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>55644</DevelopmentServerPort>
+          <DevelopmentServerPort>54835</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>
