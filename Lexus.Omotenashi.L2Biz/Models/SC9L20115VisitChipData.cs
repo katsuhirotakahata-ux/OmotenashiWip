@@ -242,6 +242,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string CdUkesya { get; set; }
 
         /// <summary>
+        /// 受付ユーザー名称
+        /// </summary>
+        [Column("KJ_UKESYA")]
+        public string kjUkesya { get; set; }
+
+        /// <summary>
         /// 留意事項有無フラグ
         /// </summary>
         [Column("RYUUI_FLG")]

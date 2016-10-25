@@ -89,16 +89,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
-        public SC9L20115AndonAreaData GetAndonData(string kaisyaCd, string tenpoCd) 
+        public SC9L20115AndonAreaData GetAndonData(string kaisyaCd, string tenpoCd)
         {
-            // TODO:値設定は仮
-            SC9L20115AndonAreaData andonData = new SC9L20115AndonAreaData() { 
-                VisitCount = 0,
-                CarWashCount = 0,
-                ServiceCount = 0,
-                NewCarCount = 0,
-                OtherCount = 0
-            };
+            SC9L20115AndonAreaData andonData = new SC9L20115AndonAreaData();
+            // 来店目的情報を取得
+            DataTable dt = this.DbContext.SC9L20115Repository.GetAndonInfo(kaisyaCd, tenpoCd);
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOValueFromDataTable(andonData, dt);
+            }
 
             return andonData;
         }

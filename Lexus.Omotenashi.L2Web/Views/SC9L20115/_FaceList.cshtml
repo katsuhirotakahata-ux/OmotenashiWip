@@ -7,10 +7,11 @@
         if(string.Equals("4",item.KbZyoutai)){
             
             //登録済みの場合
-            <div class="faceChip">
+            <div class="faceChips faceChip">
+                <div class="faceChipOverlay"></div>
                 @*<div class=" face003"></div>*@
                 <div>
-                    <img src="@item.MjSkaoimg"/>
+                    <img src="@item.MjSkaoimg" style="width:110px; height:130px;"/>
                 </div>
                 <div>
                     <ul>
@@ -31,11 +32,25 @@
         else
         {
             //新規の場合
-            <div class="faceChipDouble">
+            <div class="faceChips faceChipDouble">
+                <div class="faceChipOverlay"></div>
                 <div>
-                    <img src="@item.MjSkaoimg"/>
+                    <img src="@item.MjSkaoimg" style="width:110px; height:130px;"/>
                 </div>
             </div>
         }
     }
 }
+
+<script type="text/javascript">
+    $(function () {
+
+        // 顔情報チップのイベント
+        initFaceChip();
+
+        function initFaceChip() {
+            // 独自イベント設定
+            $('div.faceChips').setChipEvent({ holdTimeInterval: 100 });
+        }
+    });
+</script>

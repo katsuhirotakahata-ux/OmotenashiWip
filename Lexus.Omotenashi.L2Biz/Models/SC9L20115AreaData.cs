@@ -50,9 +50,35 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
         }
 
+        /// <summary>
+        /// 引取予定日時を表示用に「mm/dd」形式で取得
+        /// </summary>
+        /// <param name="target">引取予定日時</param>
+        /// <returns>加工後の引取予定日時</returns>
+        public string GetHikitoriDate(DateTime target)
+        {
+            if (target == DateTime.MinValue)
+            {
+                return GetDisplayValueOfDay(DateTime.Now);
+            }
 
+            return GetDisplayValueOfDay(target);
+        }
 
+        /// <summary>
+        /// 引取予定日時を表示用に「hh：㎜」形式で取得
+        /// </summary>
+        /// <param name="target">引取予定日時</param>
+        /// <returns>加工後の引取予定日時</returns>
+        public string GetHikitoriTime(DateTime target)
+        {
+            if (target == DateTime.MinValue)
+            {
+                return "";
+            }
 
+            return GetDisplayValueOfTime(target);
+        }
 
 
         #endregion

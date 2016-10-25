@@ -78,6 +78,14 @@ $(function () {
         ReloadChipArea(idx + '', "");
     });
 
+    // 目的ボタン押下
+    $(document).on("click", ".mokutekiTub", function () {
+
+        var parent = $(this).parents(".visPurposeArea");
+        $(parent).find(".mokutekiTub").removeClass("active");
+        $(this).addClass("active");
+    });
+
     //お客様名押下
     $(document).on("click", "[class*='visCstName']", function () {
         if ($(this).hasClass("visCstName-Company")) {
@@ -111,6 +119,11 @@ $(function () {
         alert("Click stop !!!");
     });
 
+    // 削除解除ボタン押下
+    $(document).on("click", ".deleteCancel", function () {
+        alert("Click deleteCancel !!!");
+    });
+
     /////////////////////////////////////////////////////////////////////////
     // 顔認証エリア
     /////////////////////////////////////////////////////////////////////////
@@ -118,10 +131,36 @@ $(function () {
         // 顔認証更新
         ReloadFaceArea(false);
     });
+
+    // 顔認証チップホールド 
+    $(document).on("chipHold", ".faceChips", function (aEvent, options) {
+        options.target.addClass('selectArea').css({ opacity: 0.3 });
+        options.target.dragAndDrop({
+            event: options.event,
+            zIndex: 40,
+            dragOpacity: 0.7,
+            dropOptionList: [
+                { dropElement: $('.visitChipInner') }
+            ],
+            dragEnd: function (aEvent, targetChip, dropChip) {
+                options.target.removeClass('selectArea').css({ opacity: 1 });
+
+
+
+
+            }
+        });
+    });
 });
 
 // チャイム
 var audio = new Audio("../Sound/003.mp3");
+
+/////////////////////////////////////////////////////////////////////////
+// 画面操作関連
+/////////////////////////////////////////////////////////////////////////
+
+
 
 /////////////////////////////////////////////////////////////////////////
 // エリア更新関連

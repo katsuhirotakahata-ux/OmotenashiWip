@@ -150,6 +150,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T3.TM_MODORI ");
                 sql.AppendLine("      , T1.DT_UKETSIKE ");
                 sql.AppendLine("      , T1.CD_UKESYA ");
+                sql.AppendLine("      , T4.KJ_SYAINMEI AS KJ_UKESYA ");
                 sql.AppendLine("      , '0' AS RYUUI_FLG "); //TODO:仮
                 sql.AppendLine("      , '0' AS VIP_FLG "); //TODO:仮
                 sql.AppendLine("      , '0' AS ECARE_FLG "); //TODO:仮
@@ -162,6 +163,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("    AND T1.CD_GKAMERA = T2.CD_GKAMERA ");
                 sql.AppendLine("   LEFT JOIN TVWL223T T3 ");
                 sql.AppendLine("     ON T1.CD_RAIHOID = T3.CD_RAIHOID ");
+                sql.AppendLine("   LEFT JOIN TBV0214M@AI21J T4 ");
+                sql.AppendLine("     ON T4.CD_SYAIN = T1.CD_UKESYA ");
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.KB_RTT = '0' ");
@@ -362,6 +365,49 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.KB_ZOKUGARA ");
 
                 command.CommandText = sql.ToString();
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// アンドン情報を取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>アンドン情報</returns>
+        public DataTable GetAndonInfo(string kaisyaCd, string tenpoCd) {
+
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT COUNT(*) AS NO_CNTVIS ");
+                sql.AppendLine("      , SUM(CASE WHEN T3.KB_MOKUTEKI = '1' THEN 1 ELSE 0 END) AS NO_CNTSVC ");
+                sql.AppendLine("      , SUM(CASE WHEN T3.KB_MOKUTEKI = '2' THEN 1 ELSE 0 END) AS NO_CNTCW ");
+                sql.AppendLine("      , SUM(CASE WHEN T3.KB_MOKUTEKI = '3' THEN 1 ELSE 0 END) AS NO_CNTNEW ");
+                sql.AppendLine("      , SUM(CASE WHEN T3.KB_MOKUTEKI = '4' THEN 1 ELSE 0 END) AS NO_CNTOTH ");
+                sql.AppendLine("   FROM TVWL225T T1 ");
+                sql.AppendLine("  INNER JOIN TVWL223T T2 ");
+                sql.AppendLine("     ON T1.CD_RAIHOID = T2.CD_RAIHOID ");
+                sql.AppendLine("  INNER JOIN TVWL221M T3 ");
+                sql.AppendLine("     ON T2.CD_MOKUTEKI= T3.CD_MOKUTEKI ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.KB_RTT = '0' ");
+                sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                sql.AppendLine("    AND T1.CD_UKEST = '30' ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
 
                 // 実行
                 this.Fill(dt, command);
