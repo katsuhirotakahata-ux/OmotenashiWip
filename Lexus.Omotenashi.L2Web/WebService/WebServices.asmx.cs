@@ -752,8 +752,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     //xml解析
                     using (StringReader reader = new StringReader(paraXml))
                     {
-                        XmlSerializer outXml = new XmlSerializer(typeof(IC9L20136RequestXmlData));
-                        xmlData = (IC9L20136RequestXmlData)outXml.Deserialize(reader);
+                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L20136RequestXmlData));
+                        xmlData = (IC9L20136RequestXmlData)inXml.Deserialize(reader);
                     }
                 }
                 catch(Exception) { 
@@ -842,8 +842,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     //xml解析
                     using (StringReader reader = new StringReader(paraXml))
                     {
-                        XmlSerializer outXml = new XmlSerializer(typeof(IC9L20137RequestXmlData));
-                        xmlData = (IC9L20137RequestXmlData)outXml.Deserialize(reader);
+                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L20137RequestXmlData));
+                        xmlData = (IC9L20137RequestXmlData)inXml.Deserialize(reader);
                     }
                 }
                 catch { 

@@ -29,10 +29,8 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <summary>
         /// 顔認証登録結果の登録
         /// </summary>
-        /// <param name="IdKaoTouroku">顔登録ID</param>
-        /// <param name="IdCustomer">顧客ID</param>
-        /// <param name="IdKaoTuuti">顔通知ID</param>
-        /// <param name="ResultCode">終了コード</param>
+        /// <param name="xmlData">xmlData</param>
+        /// <param name="resultList">結果リスト</param>
         /// <returns></returns>
         void UpdateFaceCheckInfo(IC9L20137RequestXmlData xmlData, ref List<IC9L20137ResponseXmlData.ResultInformation> resultList);
     }
