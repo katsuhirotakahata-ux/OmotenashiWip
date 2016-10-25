@@ -16,7 +16,7 @@
   #header-menu li {
     border: none;
     float: left;
-    height: 68px;
+    height: 38px;
     margin: 0;
     padding: 0;
     position: relative;
@@ -31,7 +31,7 @@
     list-style: none;
     padding: 5px;
     position: absolute;
-    top: 56px;
+    top: 36px;
     width: 500px;
   }
 
@@ -76,7 +76,7 @@
   #header-setting li {
     border: none;
     float: right;
-    height: 68px;
+    height: 38px;
     margin: 0;
     padding: 0;
     position: relative;
@@ -92,7 +92,7 @@
     list-style: none;
     padding: 5px;
     position: absolute;
-    top: 56px;
+    top: 36px;
     width: 500px;
   }
 
@@ -172,7 +172,8 @@
   width: 100%;
 }
 
-  #header-menu-setting-list thead, tbody {
+  #header-menu-setting-list thead,
+  #header-menu-setting-list tbody {
     display: block;
   }
 
