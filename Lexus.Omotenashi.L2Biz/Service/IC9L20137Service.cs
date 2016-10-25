@@ -157,27 +157,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
         public void CheckData(IC9L20137RequestXmlData xmlData, ref List<IC9L20137ResponseXmlData.ResultInformation> ResultList)
         {
-            ResultList = new List<IC9L20137ResponseXmlData.ResultInformation>();
-            try
+            if (xmlData.Head == null)
             {
-                // 送信日付
-                WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
-            }
-            catch (L2WebServiceException wex)
-            {
-                ResultList.Add(new IC9L20137ResponseXmlData.ResultInformation()
-                {
-                    ResultCode = wex.ResultCode,
-                    Message = wex.Message
-                });
-                return;
+                throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
 
-            if (xmlData == null
-                || xmlData.Detail == null
-                || xmlData.Detail.KaoTourokuResultInformationList == null
-                || xmlData.Detail.KaoTourokuResultInformationList.KaoTourokuResultInformation == null
-                || xmlData.Detail.KaoTourokuResultInformationList.KaoTourokuResultInformation.Count == 0)
+            // 送信日付
+            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+
+            if (xmlData.Detail == null
+                || xmlData.Detail.KaoTourokuResultInformationList == null)
             {
                 throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
@@ -214,7 +203,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 {
                     result.ResultCode = wex.ResultCode;
                     result.Message = wex.Message;
-                    //continue;
                 }
                 finally
                 {
@@ -244,14 +232,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 {
                     try
                     {
-                        if (KaoTourokuResultInformation.ResultCode == WebServiceUtil.Succeed) {
+                        if (KaoTourokuResultInformation.ResultCode == WebServiceUtil.Succeed)
+                        {
                             // 顔認証登録結果の登録
                             this.DbContext.IC9L20137Repository.UpdateFaceNotificationHisInfo(KaoTourokuResultInformation.IdKaoTouroku,
                                                                                                        KaoTourokuResultInformation.IdCustomer,
                                                                                                        KaoTourokuResultInformation.IdKaoTuuti,
                                                                                                        ref ret);
                             //おもてなし_顧客基本テーブルに該当データが存在しない場合
-                            if (ret == -10) {
+                            if (ret == -10)
+                            {
                                 result.ResultCode = "1102";
                                 result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
                             }
@@ -261,7 +251,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             {
                                 result.ResultCode = "1101";
                                 result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
-                            } 
+                            }
                         }
                         else
                         {

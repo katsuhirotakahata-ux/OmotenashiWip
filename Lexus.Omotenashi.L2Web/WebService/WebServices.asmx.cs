@@ -733,7 +733,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             // 終了コード
             var Common = new IC9L20136ResponseXmlData.Common() {
                 ResultCode = WebServiceUtil.Succeed,
-                Message = ""
+                Message = string.Empty
             };
 
             // 顔認証紐付結果リスト
@@ -756,7 +756,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         xmlData = (IC9L20136RequestXmlData)outXml.Deserialize(reader);
                     }
                 }
-                catch(Exception ex) { 
+                catch(Exception) { 
                     throw new XmlException();
                 }
 

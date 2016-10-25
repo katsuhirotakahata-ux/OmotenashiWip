@@ -119,8 +119,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
         public void CheckData(IC9L20136RequestXmlData xmlData)
         {
-            try
-            {
+                if (xmlData.Head == null)
+                {
+                    throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
+                }
+
+                if (xmlData.Detail == null)
+                {
+                    throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
+                }
+
                 // 送信日付
                 WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
 
@@ -129,15 +137,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 // 店舗コード
                 WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
-            }
-            catch (L2WebServiceException wex)
-            {
-                throw wex;
-            }
-            catch (Exception ex) {
-                throw new XmlException();
-            }
-
         }
 
 
