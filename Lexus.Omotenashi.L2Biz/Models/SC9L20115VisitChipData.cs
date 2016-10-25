@@ -158,6 +158,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string FgYotei { get; set; }
 
         /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        [Column("CD_MOKUTEKI")]
+        public string CdMokuteki { get; set; }
+
+        /// <summary>
         /// 来店目的名称
         /// </summary>
         [Column("MJ_MOKUTEKI")]

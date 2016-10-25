@@ -12,6 +12,8 @@ namespace Lexus.Omotenashi.L2Biz.Models
     /// </summary>
     public class SC9L20115AreaData : BaseModel
     {
+        #region 公開プロパティ
+
         /// <summary>
         /// 表示エリアタイプ
         /// </summary>
@@ -26,6 +28,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 来店目的マスタリスト
         /// </summary>
         public List<TVWL206MDTO> RaitenMokutekiList { get; set; }
+
+        #endregion
+
+        #region 公開メソッド
 
         /// <summary>
         /// 顧客名のStyleClass名を取得
@@ -43,5 +49,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
                 return "visCstInfoArea";
             }
         }
+
+
+
+
+
+
+        #endregion
     }
 }

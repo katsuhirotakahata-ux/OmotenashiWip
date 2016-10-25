@@ -136,6 +136,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.MJ_SYASYU ");
                 sql.AppendLine("      , T1.MJ_COLOR ");
                 sql.AppendLine("      , T1.FG_YOTEI ");
+                sql.AppendLine("      , T3.CD_MOKUTEKI ");
                 sql.AppendLine("      , T3.MJ_MOKUTEKI ");
                 sql.AppendLine("      , T3.MJ_KATUDO ");
                 sql.AppendLine("      , T3.MJ_DAISHA ");
@@ -219,7 +220,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd.PadLeft(3, ' '));
+                command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
 
                 // 実行
                 this.Fill(dt, command);
@@ -249,12 +250,13 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND MJ_RSIYO = :MJ_RSIYO");
                 sql.AppendLine("   AND MJ_SIYO = :MJ_SIYO");
+                sql.AppendLine(" ORDER BY CD_MOKUTEKI");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd.PadLeft(3, ' '));
+                command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
                 command.Add(":MJ_RSIYO", "1");
                 command.Add(":MJ_SIYO", "1");
 

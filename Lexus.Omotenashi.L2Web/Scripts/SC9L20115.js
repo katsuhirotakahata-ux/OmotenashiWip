@@ -42,19 +42,19 @@ $(function () {
         ReloadFaceArea(false);
 
         // 通知ID毎の各エリアのリロード有無を設定
-        tutiSetting['2010'] = "0,0,1,0,0,0";
-        tutiSetting['2020'] = "0,0,1,0,0,0";
-        tutiSetting['2030'] = "0,0,1,0,0,1";
-        tutiSetting['2040'] = "0,0,1,0,0,1";
-        tutiSetting['2050'] = "1,0,1,1,0,0";
-        tutiSetting['2060'] = "0,1,1,1,1,1";
-        tutiSetting['2070'] = "1,0,1,1,0,0";
-        tutiSetting['2080'] = "0,0,1,0,0,1";
-        tutiSetting['2090'] = "0,0,1,0,0,0";
         tutiSetting['2100'] = "0,0,1,0,0,0";
-        tutiSetting['2110'] = "0,1,0,0,0,0";
-        tutiSetting['2120'] = "0,0,1,1,0,0";
-        tutiSetting['2130'] = "0,0,0,1,1,0";
+        tutiSetting['2110'] = "0,0,1,0,0,0";
+        tutiSetting['2120'] = "0,0,1,0,0,1";
+        tutiSetting['2130'] = "0,0,1,0,0,1";
+        tutiSetting['2140'] = "1,0,1,1,0,0";
+        tutiSetting['2150'] = "0,1,1,1,1,1";
+        tutiSetting['2160'] = "1,0,1,1,0,0";
+        tutiSetting['2170'] = "0,0,1,0,0,1";
+        tutiSetting['2180'] = "0,0,1,0,0,0";
+        tutiSetting['2190'] = "0,0,1,0,0,0";
+        tutiSetting['2200'] = "0,1,0,0,0,0";
+        tutiSetting['2210'] = "0,0,1,1,0,0";
+        tutiSetting['2220'] = "0,0,0,1,1,0";
     }
 
     /////////////////////////////////////////////////////////////////////////
@@ -79,7 +79,7 @@ $(function () {
     });
 
     //お客様名押下
-    $(document).on("click", ".visCstInfoArea", function () {
+    $(document).on("click", "[class*='visCstName']", function () {
         if ($(this).hasClass("visCstName-Company")) {
             $(this).removeClass("visCstName-Company").addClass("visCstName-Person");
             $(this).find(".meigimei").hide();
@@ -91,11 +91,26 @@ $(function () {
         }
     });
 
+    // 受付完了ボタン押下
+    $(document).on("click", ".finshBtn", function () {
+        alert("Click finshBtn !!!");
+    });
+
+    // 詳細ボタン押下
+    $(document).on("click", ".detailBtn", function () {
+        alert("Click detailBtn !!!");
+    });
+
     // 削除ボタン押下
     $(document).on("click", ".delete", function () {
-        alert('qq');
+        alert("Click delete !!!");
     });
-    
+
+    // 非通知ボタン押下
+    $(document).on("click", ".stop", function () {
+        alert("Click stop !!!");
+    });
+
     /////////////////////////////////////////////////////////////////////////
     // 顔認証エリア
     /////////////////////////////////////////////////////////////////////////
