@@ -246,10 +246,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         if (KaoTourokuResultInformation.ResultCode == WebServiceUtil.Succeed) {
                             // 顔認証登録結果の登録
-                            ret = this.DbContext.IC9L20137Repository.UpdateFaceNotificationHisInfo(KaoTourokuResultInformation.IdKaoTouroku,
+                            this.DbContext.IC9L20137Repository.UpdateFaceNotificationHisInfo(KaoTourokuResultInformation.IdKaoTouroku,
                                                                                                        KaoTourokuResultInformation.IdCustomer,
-                                                                                                       KaoTourokuResultInformation.IdKaoTuuti
-                                                                                                       );
+                                                                                                       KaoTourokuResultInformation.IdKaoTuuti,
+                                                                                                       ref ret);
                             //おもてなし_顧客基本テーブルに該当データが存在しない場合
                             if (ret == -10) {
                                 result.ResultCode = "1102";

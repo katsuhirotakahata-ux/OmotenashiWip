@@ -72,9 +72,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="IdKaoTuuti">顔通知ID</param>
         /// <param name="IdKaoTouroku">顔登録ID</param>
         /// <returns></returns>
-        public int UpdateFaceNotificationHisInfo(string IdKaoTouroku, string IdCustomer, string IdKaoTuuti)
+        public void UpdateFaceNotificationHisInfo(string IdKaoTouroku, string IdCustomer, string IdKaoTuuti, ref int ret)
         {
-            int ret = -100;
             //顔通知履歴
             try
             {
@@ -89,18 +88,18 @@ namespace Lexus.Omotenashi.L2DbAccess
                             command.Transaction = tx;
 
                             // SQL構築
-                            StringBuilder sql = new StringBuilder();
-                            sql.AppendLine("UPDATE TVWL215M");
-                            sql.AppendLine("SET");
-                            sql.AppendLine("  CD_KAOTOROKU = :NO_KAOTUTI");
-                            sql.AppendLine("  , DT_KOSIN = SYSDATE ");
-                            sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA ");
-                            sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO ");
-                            sql.AppendLine("WHERE");
-                            sql.AppendLine("  CD_CSTMR = :CD_CSTMR");
+                            StringBuilder sql1 = new StringBuilder();
+                            sql1.AppendLine("UPDATE TVWL215M");
+                            sql1.AppendLine("SET");
+                            sql1.AppendLine("  CD_KAOTOROKU = :NO_KAOTUTI");
+                            sql1.AppendLine("  , DT_KOSIN = SYSDATE ");
+                            sql1.AppendLine("  , CD_KSNSYA = :CD_KSNSYA ");
+                            sql1.AppendLine("  , CD_KSNKINO = :CD_KSNKINO ");
+                            sql1.AppendLine("WHERE");
+                            sql1.AppendLine("  CD_CSTMR = :CD_CSTMR");
 
-                            command.CommandText = sql.ToString();
-
+                            command.CommandText = sql1.ToString();
+                            
                             // パラメータ構築
                             command.Add(":NO_KAOTUTI", IdKaoTouroku);
                             command.Add(":CD_CSTMR", IdCustomer);
@@ -109,35 +108,30 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                             ret = this.ExecuteNonQuery(command);
 
-                        }
-                        if (ret == 0)
-                        {
-                            tx.Rollback();
-                            ret = -10;
-                        }
-                        else
-                        {
-
-                            //顔通知履歴
-                            using (DbCommand command = this.Connection.CreateCommand())
+                            if (ret == 0)
                             {
-                                command.Transaction = tx;
-
+                                tx.Rollback();
+                                ret = -10;
+                            }
+                            else
+                            {
+                                //顔通知履歴
                                 // SQL構築
-                                StringBuilder sql = new StringBuilder();
-                                sql.AppendLine("UPDATE TVWL226T");
-                                sql.AppendLine("SET");
-                                sql.AppendLine("  CD_KAOTOROKU = :CD_KAOTOROKU");
-                                sql.AppendLine("  , KB_ZYOUTAI = '3'/*3:登録完了*/");
-                                sql.AppendLine("  , DT_KOSIN = SYSDATE ");
-                                sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA ");
-                                sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO ");
-                                sql.AppendLine("WHERE");
-                                sql.AppendLine("  CD_KAOTUTI = :CD_KAOTUTI");
+                                StringBuilder sql2 = new StringBuilder();
+                                sql2.AppendLine("UPDATE TVWL226T");
+                                sql2.AppendLine("SET");
+                                sql2.AppendLine("  CD_KAOTOROKU = :CD_KAOTOROKU");
+                                sql2.AppendLine("  , KB_ZYOUTAI = '3'/*3:登録完了*/");
+                                sql2.AppendLine("  , DT_KOSIN = SYSDATE ");
+                                sql2.AppendLine("  , CD_KSNSYA = :CD_KSNSYA ");
+                                sql2.AppendLine("  , CD_KSNKINO = :CD_KSNKINO ");
+                                sql2.AppendLine("WHERE");
+                                sql2.AppendLine("  CD_KAOTUTI = :CD_KAOTUTI");
 
-                                command.CommandText = sql.ToString();
+                                command.CommandText = sql2.ToString();
 
                                 // パラメータ構築
+                                command.Parameters.Clear();
                                 command.Add(":CD_KAOTOROKU", IdKaoTouroku);
                                 command.Add(":CD_KAOTUTI", IdKaoTuuti);
                                 command.Add(":CD_KSNSYA", this.UserId);
@@ -152,8 +146,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                             tx.Rollback();
                             ret = -20;
                         }
-                        
-                        if(ret > 0)
+
+                        if (ret > 0)
                         {
                             // コミット
                             tx.Commit();
@@ -175,9 +169,6 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 throw ex;
             }
-
-            return ret;
-
         }
         #endregion
     }

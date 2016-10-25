@@ -24,8 +24,8 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="IdKaoTouroku">顔登録ID</param>
         /// <param name="IdCustomer">顧客ID</param>
         /// <param name="IdKaoTuuti">顔通知ID</param>
-        /// <param name="ResultCode">終了コード</param>
+        /// <param name="ret">終了コード</param>
         /// <returns></returns>
-        int UpdateFaceNotificationHisInfo(string IdKaoTouroku, string IdCustomer, string IdKaoTuuti);
+        void UpdateFaceNotificationHisInfo(string IdKaoTouroku, string IdCustomer, string IdKaoTuuti,ref int ret);
     }
 }
