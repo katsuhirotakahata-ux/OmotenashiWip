@@ -14,8 +14,8 @@ namespace Lexus.Omotenashi.L1DbAccess
     class GetRaitenMokutekiConversionRepository : BaseRepository, IGetRaitenMokutekiConversionRepository
     {
         #region コンストラクタ
-        public GetRaitenMokutekiConversionRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public GetRaitenMokutekiConversionRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion
@@ -31,23 +31,21 @@ namespace Lexus.Omotenashi.L1DbAccess
         public RaitenMokutekiConversionDTO GetRaitenMokutekiConversion(string CD_Kaisya, string CD_Tenpo, string CD_Svkategr)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("select");
+            sb.AppendLine("SELECT");
             sb.AppendLine(" CD_KAISYA");
             sb.AppendLine(",CD_TENPO");
             sb.AppendLine(",CD_SVKATEGR");
             sb.AppendLine(",MJ_TUTIMOKU");
             sb.AppendLine(",MJ_MOKUTEKI");
-            sb.AppendLine(" from TVWL102M ");
-            sb.AppendLine(" where CD_KAISYA=:CD_Kaisya");
-            sb.AppendLine(" and CD_TENPO=:CD_Tenpo");
-            sb.AppendLine(" and CD_SVKATEGR=:CD_SVKATEGR");
-
+            sb.AppendLine(" FROM TVWL102M ");
+            sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
+            sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
+            sb.AppendLine(" AND CD_SVKATEGR=:CD_SVKATEGR");
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", CD_Kaisya);
             command.Add(":CD_TENPO", CD_Tenpo);
             command.Add(":CD_SVKATEGR", CD_Svkategr);
-
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
@@ -58,7 +56,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
             RaitenMokutekiConversionDTO raitenmokuteki = new RaitenMokutekiConversionDTO();
             CommonUtil.SetDTOValueFromDataTable(raitenmokuteki, dt);
-
             return raitenmokuteki;
         }
         #endregion

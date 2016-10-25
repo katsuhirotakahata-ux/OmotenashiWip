@@ -14,9 +14,11 @@ namespace Lexus.Omotenashi.L1DbAccess
 {
     class UpdLastestUpdateRepository : BaseRepository, IUpdLastestUpdateRepository
     {
+        // プログラムID定数
+        const string strProgramId = "AC9L10102";
         #region コンストラクタ
-        public UpdLastestUpdateRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public UpdLastestUpdateRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion
@@ -28,9 +30,6 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="dto">最新更新日マスタのモデル</param>
         public void UpdLastestUpdate(LastestUpdateDTO dto)
         {
-            //
-            int ret;
-
             try
             {
                 //
@@ -41,11 +40,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                     {
                         DbCommand command = this.Connection.CreateCommand();
                         command.Transaction = tx;
-
                         StringBuilder sb = new StringBuilder();
                         DateTime strNow = DateTime.Now;
-                        string strProgramID = "AC9L10102";
-
                         // 最新更新日を更新する、
                         sb.AppendLine("UPDATE TVWL101M");
                         sb.AppendLine(" SET DT_LASTUPDATE_FROM = :DT_LASTUPDATE_FROM ");
@@ -54,28 +50,24 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" WHERE");
                         sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
                         sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
-
                         command.CommandText = sb.ToString();
 
                         // パラメータ構築
-                        command.Add(":CD_KAISYA", dto.CdKaisya);
-                        command.Add(":CD_TENPO", dto.CdTenpo);
                         command.Add(":DT_LASTUPDATE_FROM", dto.DtLastUpdatefrom);
                         command.Add(":DT_KOSIN", strNow);
-                        command.Add(":CD_KSNAPP", strProgramID);
-
+                        command.Add(":CD_KSNAPP", strProgramId);
+                        command.Add(":CD_KAISYA", dto.CdKaisya);
+                        command.Add(":CD_TENPO", dto.CdTenpo);
                         // SQL発行
-                        ret = this.ExecuteNonQuery(command);
+                        int ret = this.ExecuteNonQuery(command);
                         tx.Commit();
                     }
                     catch (Exception ex)
                     {
                         // 例外発生時はRollback
                         tx.Rollback();
-
                         // 例外処理のメッセージをログ出力
                         Log.Error(string.Format("LastUpdateOracleErr. message{0}", ex.Message));
-
                         throw;
                     }
                 }

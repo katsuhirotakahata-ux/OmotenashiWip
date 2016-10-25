@@ -37,19 +37,19 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 作成日
         /// </summary>
         [Column("DT_SAKUSEI")]
-        public string Dtsakusei { get; set; }
+        public string DtSakusei { get; set; }
 
         /// <summary>
         /// 更新日
         /// </summary>
         [Column("DT_KOSIN")]
-        public string Dtkosin { get; set; }
+        public string DtKosin { get; set; }
 
         /// <summary>
         /// 作成者
         /// </summary>
         [Column("CD_SKSISYA")]
-        public string CDSKSISYA { get; set; }
+        public string CdSksisya { get; set; }
 
         /// <summary>
         /// 更新者

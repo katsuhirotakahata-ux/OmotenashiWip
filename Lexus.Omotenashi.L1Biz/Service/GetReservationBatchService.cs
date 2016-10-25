@@ -62,7 +62,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         public void GetReservationBatch(string strKaisya, string strTenpo, string strNow = null)
         {
             // 最新更新日を取得
-            var GetLastest = this.DbContext.LastestUpdate.GetLastestUpdate();
+            var GetLastest = this.DbContext.LastestUpdate.GetLastestUpdate(strKaisya,strTenpo);
             string strLastestDatefrom = GetLastest.DtLastUpdatefrom;
             string strLastestDateto = GetLastest.DtLastUpdateto;
 
@@ -71,7 +71,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 strNow = DateTime.Now.ToString("yyyyMMdd");
             }
-
             // SMB、ai21、i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
             var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strNow, strLastestDatefrom, strLastestDateto);
 
@@ -166,11 +165,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.MjSyamei = dto.MJSYAMEI ?? string.Empty;
 
                 // 代車登録NO
-                update.CDDAINORIKUSI = dto.CDDNORIKUSI ?? string.Empty;
-                update.KJDAINORIKUSIME = dto.KJDRIKUSIM ?? string.Empty;
-                update.KBDAINOSYASYU = dto.KBDNOSYASYU ?? string.Empty;
-                update.CDDAINOGYOTAI = dto.CDDNOGYOTAI ?? string.Empty;
-                update.NODAINOSEIRI = dto.NODNOSEIRI ?? string.Empty;
+                update.CdDainorikusi = dto.CDDNORIKUSI ?? string.Empty;
+                update.KjDainorikusime = dto.KJDRIKUSIM ?? string.Empty;
+                update.KbDainosyasyu = dto.KBDNOSYASYU ?? string.Empty;
+                update.CdDainogyotai = dto.CDDNOGYOTAI ?? string.Empty;
+                update.NoDainoseiri = dto.NODNOSEIRI ?? string.Empty;
                 
                 // 代車名
                 update.MjDaisyame = dto.MJDAISYAME ?? string.Empty;
@@ -198,7 +197,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
 
                 // 購入店舗
-                update.KJKOUNYUTENPO = dto.KJTENTANMS ?? string.Empty;
+                update.KjKounyutenpo = dto.KJTENTANMS ?? string.Empty;
 
                 // 担当ＳＣ
                 int surnameLength = 0;
@@ -217,17 +216,17 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
 
                 // 担当サービス
-                update.STALLKJSYAINMEI = string.Empty;
+                update.StallKjSyainmei = string.Empty;
                 if (!string.IsNullOrEmpty(dto.STALLKJSYAINMEI))
                 {
                     surnameLength = dto.STALLKJSYAINMEI.IndexOf("　");
                     if (surnameLength > 0)
                     {
-                        update.STALLKJSYAINMEI = dto.STALLKJSYAINMEI.Substring(0, surnameLength - 1);
+                        update.StallKjSyainmei = dto.STALLKJSYAINMEI.Substring(0, surnameLength - 1);
                     }
                     else
                     {
-                        update.STALLKJSYAINMEI = dto.STALLKJSYAINMEI;
+                        update.StallKjSyainmei = dto.STALLKJSYAINMEI;
                     }
                 }
 

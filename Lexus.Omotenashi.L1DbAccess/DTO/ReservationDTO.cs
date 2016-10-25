@@ -157,31 +157,31 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 代車登録NO陸支コード
         /// </summary>
         [Column("CD_DAINORIKUSI")]
-        public string CDDAINORIKUSI { get; set; }
+        public string CdDainorikusi { get; set; }
 
         /// <summary>
         /// 代車登録NO陸支名称
         /// </summary>
         [Column("KJ_DAINORIKUSIME")]
-        public string KJDAINORIKUSIME { get; set; }
+        public string KjDainorikusime { get; set; }
 
         /// <summary>
         /// 代車登録NO車種区分
         /// </summary>
         [Column("KB_DAINOSYASYU")]
-        public string KBDAINOSYASYU { get; set; }
+        public string KbDainosyasyu { get; set; }
 
         /// <summary>
         /// 代車登録NO業態コード
         /// </summary>
         [Column("CD_DAINOGYOTAI")]
-        public string CDDAINOGYOTAI { get; set; }
+        public string CdDainogyotai { get; set; }
 
         /// <summary>
         /// 代車登録NO整理番号
         /// </summary>
         [Column("NO_DAINOSEIRI")]
-        public string NODAINOSEIRI { get; set; }
+        public string NoDainoseiri { get; set; }
 
         /// <summary>
         /// 顧客分類
@@ -193,7 +193,7 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 購入店舗
         /// </summary>
         [Column("KJ_KOUNYUTENPO")]
-        public string KJKOUNYUTENPO { get; set; }
+        public string KjKounyutenpo { get; set; }
 
         /// <summary>
         /// 担当SC
@@ -205,7 +205,7 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 担当サービス
         /// </summary>
         [Column("STALL_KJ_SYAINMEI")]
-        public string STALLKJSYAINMEI { get; set; }
+        public string StallKjSyainmei { get; set; }
 
         /// <summary>
         /// ロイヤリティ（繋がり度？）
@@ -254,19 +254,19 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 作成日
         /// </summary>
         [Column("DT_SAKUSEI")]
-        public string Dtsakusei { get; set; }
+        public string DtSakusei { get; set; }
 
         /// <summary>
         /// 更新日
         /// </summary>
         [Column("DT_KOSIN")]
-        public string Dtkosin { get; set; }
+        public string DtKosin { get; set; }
 
         /// <summary>
         /// 作成者
         /// </summary>
         [Column("CD_SKSISYA")]
-        public string CDSKSISYA { get; set; }
+        public string CdSksisya { get; set; }
 
         /// <summary>
         /// 更新者

@@ -36,15 +36,15 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
         public IGetLastestUpdateRepository LastestUpdate
         {
-            get { return _GetLastestUpdate ?? (_GetLastestUpdate = new GetLastestUpdateRepository(_programId, UserId, _connection)); }
+            get { return _GetLastestUpdate ?? (_GetLastestUpdate = new GetLastestUpdateRepository(this)); }
         }
         public IUpdLastestUpdateRepository UpdLastestUpdate
         {
-            get { return _UpdLastestUpdate ?? (_UpdLastestUpdate = new UpdLastestUpdateRepository(_programId, UserId, _connection)); }
+            get { return _UpdLastestUpdate ?? (_UpdLastestUpdate = new UpdLastestUpdateRepository(this)); }
         }
         public IGetRaitenMokutekiConversionRepository GetRaitenMokutekiConversion
         {
-            get { return _GetRaitenMokutekiConversion ?? (_GetRaitenMokutekiConversion = new GetRaitenMokutekiConversionRepository(_programId, UserId, _connection)); }
+            get { return _GetRaitenMokutekiConversion ?? (_GetRaitenMokutekiConversion = new GetRaitenMokutekiConversionRepository(this)); }
         }
         #endregion
     }

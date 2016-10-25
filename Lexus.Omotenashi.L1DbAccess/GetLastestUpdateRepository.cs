@@ -14,8 +14,8 @@ namespace Lexus.Omotenashi.L1DbAccess
     class GetLastestUpdateRepository : BaseRepository, IGetLastestUpdateRepository
     {
         #region コンストラクタ
-        public GetLastestUpdateRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public GetLastestUpdateRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion
@@ -25,19 +25,21 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// SMBの最新更新日を抽出します。
         /// </summary>
         /// <returns>最新更新日</returns>
-        public LastestUpdateDTO GetLastestUpdate()
+        public LastestUpdateDTO GetLastestUpdate(string CD_Kaisya, string CD_Tenpo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("select");
+            sb.AppendLine("SELECT");
             sb.AppendLine(" CD_KAISYA");
             sb.AppendLine(",CD_TENPO");
             sb.AppendLine(",DT_LASTUPDATE_FROM");
             sb.AppendLine(",DT_LASTUPDATE_TO");
-            sb.AppendLine(" from TVWL101M ");
-
+            sb.AppendLine(" FROM TVWL101M ");
+            sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
+            sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
-
+            command.Add(":CD_KAISYA", CD_Kaisya);
+            command.Add(":CD_TENPO", CD_Tenpo);
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
@@ -48,7 +50,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
             LastestUpdateDTO lastestupdate = new LastestUpdateDTO();
             CommonUtil.SetDTOValueFromDataTable(lastestupdate, dt);
-
             return lastestupdate;
         }
         #endregion
