@@ -71,6 +71,7 @@
     <Compile Include="Models\SC9L20124Model.cs" />
     <Compile Include="Models\SC9L20125Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReceptionService.cs" />
     <Compile Include="Service\IC9L20101Service.cs" />
     <Compile Include="Service\IC9L20130Service.cs" />
     <Compile Include="Service\IC9L20132Service.cs" />
@@ -82,6 +83,7 @@
     <Compile Include="Service\Interface\IIC9L20134Service.cs" />
     <Compile Include="Service\Interface\IIC9L20136Service.cs" />
     <Compile Include="Service\Interface\INotifyVisitService.cs" />
+    <Compile Include="Service\Interface\IReceptionService.cs" />
     <Compile Include="Service\Interface\ISC9L20115Service.cs" />
     <Compile Include="Service\Interface\ISC9L20124Service.cs" />
     <Compile Include="Service\Interface\ISC9L20125Service.cs" />
