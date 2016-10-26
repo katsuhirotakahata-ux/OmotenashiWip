@@ -294,6 +294,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("          , T1.MJ_SKAOIMG ");
                 sql.AppendLine("          , T1.KB_ZYOUTAI ");
                 sql.AppendLine("          , T1.DT_KAOTUTI ");
+                sql.AppendLine("          , 0 AS CD_CSTMR ");
                 sql.AppendLine("          , NULL AS KN_SIMEI ");
                 sql.AppendLine("          , NULL AS KN_SSIMEI ");
                 sql.AppendLine("          , NULL AS KB_ZOKUGARA ");
@@ -308,6 +309,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("          , T1.MJ_SKAOIMG ");
                 sql.AppendLine("          , T1.KB_ZYOUTAI ");
                 sql.AppendLine("          , T1.DT_KAOTUTI ");
+                sql.AppendLine("          , T2.CD_CSTMR AS CD_CSTMR ");
                 sql.AppendLine("          , T2.KN_SIMEI AS KN_SIMEI ");
                 sql.AppendLine("          , T4.KN_SIMEI AS KN_SSIMEI ");
                 sql.AppendLine("          , T3.KB_ZOKUGARA AS KB_ZOKUGARA ");
@@ -444,9 +446,10 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID(使用者)</param>
         /// <param name="KokyakuId">顧客ID</param>
         /// <returns>更新結果</returns>
-        public int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId)
+        public int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId)
         {
             int ret = 0;
 
@@ -466,8 +469,65 @@ namespace Lexus.Omotenashi.L2DbAccess
                         else
                         {
                             // 最初に紐づける場合は、使用者として作成
-                            InsertTVWL227T(tx, KaoTutiId, RaitenTutiId, KokyakuId, "0");
+                            InsertTVWL227T(tx, KaoTutiId, RaitenTutiId, UseKokyakuId, "0");
                         }
+
+                        // コミット
+                        tx.Commit();
+                    }
+                    catch (Exception)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 顔画像チップの削除処理
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>更新結果</returns>
+        public int DeleteFaceChip(decimal KaoTutiId) 
+        {
+            int ret;
+
+            try
+            {
+                this.Connection.Open();
+                using (DbTransaction tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+
+                        command.Transaction = tx;
+
+                        // SQL構築
+                        StringBuilder sql = new StringBuilder(); 
+                        sql.AppendLine(" UPDATE TVWL226T ");
+                        sql.AppendLine("    SET KB_ZYOUTAI = '9' ");
+                        sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                        sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                        sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                        sql.AppendLine("  WHERE CD_KAOTUTI = :CD_KAOTUTI ");
+
+                        command.CommandText = sql.ToString();
+
+                        // パラメータ構築
+                        command.Add(":CD_KSNSYA", this.UserId);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
+                        command.Add(":CD_KAOTUTI", KaoTutiId);
+
+                        ret = this.ExecuteNonQuery(command);
 
                         // コミット
                         tx.Commit();

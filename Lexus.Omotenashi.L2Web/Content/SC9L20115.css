@@ -925,6 +925,7 @@ andon */
 .faceChip {
     /*width: 238px;
     min-width: 110px;*/
+    position:relative;
     height: auto;
     border: 5px solid #AAAAAA;
     float: left;
@@ -1231,4 +1232,8 @@ LoadingIcon */
     position: absolute;
     width: 110px;
     height: 130px;
+}
+
+.faceChipSimei, .faceChipZokugara {
+    width:110px;
 }
