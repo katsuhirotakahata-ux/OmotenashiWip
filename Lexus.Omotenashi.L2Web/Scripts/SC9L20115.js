@@ -111,7 +111,42 @@ $(function () {
 
     // 受付完了ボタン押下
     $(document).on("click", ".finshBtn", function () {
-        alert("Click finshBtn !!!");
+
+        // パラメータ作成
+        var targetChip = $(this).parents(".visitChip");
+
+        var data = {
+            RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
+            RaihoId: $(targetChip).find("#RaihoId").val(),
+            KokyakuId: $(targetChip).find("#KokyakuId").val(),
+            SyaryoId: $(targetChip).find("#SyaryoId").val(),
+            CameraCode: $(targetChip).find("#GCameraCode").val(),
+            RaitenMokutekiCd: $(targetChip).find(".visitPurposeSel").val(),
+            MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn"),
+            ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
+            ModoriTime: $(targetChip).find(".hkYoteiTime").val()
+        }
+
+        OpenLoadingIcon(LOAD_TYPE_VISIT);
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "ReceptionCompletion",
+            data: data,
+            traditional: true,
+            success: function (data) {
+                if (data == "0") {
+                    // 正常終了時
+                    // 来店エリア更新
+                    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+                }
+                else {
+                    // 異常終了時
+                    ShowMessage(data);
+                }
+            }
+        });
     });
 
     // 詳細ボタン押下

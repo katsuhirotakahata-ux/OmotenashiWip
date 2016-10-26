@@ -74,10 +74,17 @@ namespace Lexus.Omotenashi.L2Biz.Models
         {
             if (target == DateTime.MinValue)
             {
-                return "";
+                return string.Empty;
             }
 
-            return GetDisplayValueOfTime(target);
+            string ret = GetDisplayValueOfTime(target);
+
+            if (ret.Equals("00:00"))
+            {
+                return string.Empty;
+            }
+
+            return ret;
         }
 
 
