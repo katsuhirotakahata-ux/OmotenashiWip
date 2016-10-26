@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// <summary>
         /// ゲートカメラコード
         /// </summary>
-        [Column("CD_GKAMERA")]
+        [Column("CD_GCAMERA")]
         public string CdGkamera { get; set; }
 
         /// <summary>

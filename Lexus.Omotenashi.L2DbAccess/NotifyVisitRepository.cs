@@ -54,7 +54,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , KB_NOSYASYU");
             sb.AppendLine("  , CD_NOGYOTAI");
             sb.AppendLine("  , NO_NOSEIRI");
-            sb.AppendLine("  , CD_GKAMERA");
+            sb.AppendLine("  , CD_GCAMERA");
             sb.AppendLine("  , KB_SYASYU");
             sb.AppendLine("  , KB_INOUT");
             sb.AppendLine("  , MJ_VCLPICNM");
@@ -95,7 +95,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , :KB_NOSYASYU");
             sb.AppendLine("  , :CD_NOGYOTAI");
             sb.AppendLine("  , :NO_NOSEIRI");
-            sb.AppendLine("  , :CD_GKAMERA");
+            sb.AppendLine("  , :CD_GCAMERA");
             sb.AppendLine("  , :KB_SYASYU");
             sb.AppendLine("  , :KB_INOUT");
             sb.AppendLine("  , :MJ_VCLPICNM");
@@ -150,7 +150,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":KB_NOSYASYU", ChangeNulltoDBNull(dto.KbNosyasyu));
             command.Add(":CD_NOGYOTAI", ChangeNulltoDBNull(dto.CdNogyotai));
             command.Add(":NO_NOSEIRI", ChangeNulltoDBNull(dto.NoNoseiri));
-            command.Add(":CD_GKAMERA", ChangeNulltoDBNull(dto.CdGkamera));
+            command.Add(":CD_GCAMERA", ChangeNulltoDBNull(dto.CdGkamera));
             command.Add(":KB_SYASYU", ChangeNulltoDBNull(dto.KbSyasyu));
             command.Add(":KB_INOUT", ChangeNulltoDBNull(dto.KbInout));
             command.Add(":MJ_VCLPICNM", ChangeNulltoDBNull(dto.MjVclpicnm));
