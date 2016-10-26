@@ -378,8 +378,8 @@ namespace Lexus.Omotenashi.L2Biz.Util
             // 数値型の場合
             else if (ValueType.NUMERIC.Equals(valueType))
             {
-                int result;
-                if (!int.TryParse(target, out result))
+                decimal result;
+                if (!decimal.TryParse(target, out result))
                 {
                     throw new L2WebServiceException(ErrorType.Type + itemCode, ErrorTypeMessage.Type);
                 }

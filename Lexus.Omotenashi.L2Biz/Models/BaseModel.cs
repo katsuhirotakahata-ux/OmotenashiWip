@@ -46,6 +46,68 @@ namespace Lexus.Omotenashi.L2Biz.Models
             return target;
         }
 
+        /// <summary>
+        /// DateTime型を画面表示用に「mm:dd」形式に変換します。
+        /// </summary>
+        /// <param name="target">変換対象のDateTime</param>
+        /// <returns>返還後のDateTime</returns>
+        public string GetDisplayValueOfDay(DateTime target)
+        {
+            if (target == null)
+            {
+                return string.Empty;
+            }
+            return target.ToString("MM/dd");
+        }
+
+        /// <summary>
+        /// DateTime型を画面表示用に「hh:mm」形式に変換します。
+        /// </summary>
+        /// <param name="target">変換対象のDateTime</param>
+        /// <returns>返還後のDateTime</returns>
+        public string GetDisplayValueOfTime(DateTime target) 
+        { 
+            if(target == null){
+                    return string.Empty;
+            }
+            return target.ToString("HH:mm");
+        }
+
+        /// <summary>
+        /// 登録ＮＯ整理番号を画面表示用に0埋め形式に変換します。
+        /// </summary>
+        /// <param name="target">登録ＮＯ整理番号</param>
+        /// <returns>返還後の登録ＮＯ整理番号</returns>
+        public string GetDisplayValueOfSeiriNo(string target)
+        {
+            if (string.IsNullOrWhiteSpace(target))
+            {
+                return NoValueWord;
+            }
+            return target.PadLeft(4, '0');
+        }
+
+        /// <summary>
+        /// 担当SC情報を画面表示用に加工変換します。
+        /// </summary>
+        /// <param name="tanscmei">担当SC名称</param>
+        /// <param name="tanscpmei">担当SC名称(ペア)</param>
+        /// <returns>返還後のDateTime</returns>
+        public string GetDisplayValueOfScName(string tanscmei, string tanscpmei)
+        {
+            if (string.IsNullOrWhiteSpace(tanscmei) && string.IsNullOrWhiteSpace(tanscpmei))
+            {
+                return NoValueWord;
+            }
+            else if (!string.IsNullOrWhiteSpace(tanscmei) && string.IsNullOrWhiteSpace(tanscpmei))
+            {
+                return tanscmei;
+            }
+            else
+            {
+                return tanscmei + "(" + tanscpmei + ")";
+            }
+        }
         #endregion
 
     }

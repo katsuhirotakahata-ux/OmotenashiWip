@@ -1,20 +1,58 @@
-﻿using System;
+﻿using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
     public class BaseController<TModel> : Controller
     {
         #region 変数定義
-        private TModel _model;                        // モデル
-        private L0ServiceContext _context;            // サービスコンテキスト
+        /// <summary>
+        /// モデル
+        /// </summary>
+        private TModel _model;
+
+        /// <summary>
+        /// サービスコンテキスト
+        /// </summary>
+        private L0ServiceContext _context;
+
+        /// <summary>
+        /// ユーザ情報
+        /// </summary>
         private UserInfo _userInfo;
+
+        /// <summary>
+        /// メッセージフォルダ
+        /// </summary>
+        private MessageFolder _messageFolder;
+
+        /// <summary>
+        /// ユーザ情報のセッション名
+        /// </summary>
+        protected const string UserInfoSessionName = "LOmotenashiUserInfo";
+
+        /// <summary>
+        /// ATSC認証されたユーザIDのHTTPヘッダ名
+        /// </summary>
+        protected const string AtscUserIdName = "X-Iw-User-Id";
+
+        /// <summary>
+        /// ATSC認証されたATSC会社コードのHTTPヘッダ名
+        /// </summary>
+        protected const string AtscCompanyCodeName = "X-Iw-Company-Code";
+
+        /// <summary>
+        /// ユーザIDのクッキー名
+        /// </summary>
+        protected const string UserIdCookieName = "LOmotenashiUserId";
+
         #endregion
 
         #region コンストラクタ
@@ -30,12 +68,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 string userId = "unknown";
                 if (Request != null
-                    && Request.Cookies["LOmotenashiUserId"] != null)
+                    && Request.Cookies[UserIdCookieName] != null)
                 {
-                    userId = Request.Cookies["LOmotenashiUserId"].Value;
+                    userId = Request.Cookies[UserIdCookieName].Value;
                 }
                 return userId;
             });
+            _messageFolder = new MessageFolder(this);
         }
         #endregion
 
@@ -65,15 +104,72 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 {
                     return _userInfo;
                 }
-                if (Request != null
-                    && Request.Cookies["LOmotenashiUserId"] != null)
+
+                // セッション情報にユーザ情報が存在するなら、そのユーザ情報を利用
+                if (Session != null)
                 {
-                    string userId = Request.Cookies["LOmotenashiUserId"].Value;
-                    _userInfo = _context.Login.GetUserInfo(userId);
+                    _userInfo = Session[UserInfoSessionName] as UserInfo;
+                    if (_userInfo != null)
+                    {
+                        return _userInfo;
+                    }
                 }
-                return _userInfo;
+
+                if (Request != null)
+                {
+                    // HTTPヘッダにATSC認証情報が存在するなら、ATSC認証情報からユーザ情報を作成
+                    if (Request.Headers[AtscUserIdName] != null && Request.Headers[AtscCompanyCodeName] != null)
+                    {
+                        string userId = Request.Headers[AtscUserIdName] + "@" + Request.Headers[AtscCompanyCodeName];
+                        Response.Cookies[UserIdCookieName].Value = userId;
+                        _userInfo = _context.Login.GetUserInfo(userId);
+                        if (_userInfo != null)
+                        {
+                            Session[UserInfoSessionName] = _userInfo;
+                            return _userInfo;
+                        }
+                    }
+
+                    // クッキーにユーザIDが存在するなら、ユーザIDからユーザ情報を作成
+                    if (Request.Cookies[UserIdCookieName] != null)
+                    {
+                        string userId = Request.Cookies[UserIdCookieName].Value;
+                        _userInfo = _context.Login.GetUserInfo(userId);
+                        if (_userInfo != null)
+                        {
+                            Session[UserInfoSessionName] = _userInfo;
+                            return _userInfo;
+                        }
+                    }
+                }
+
+                return null;
             }
         }
         #endregion
+
+        protected class MessageFolder
+        {
+            BaseController<TModel> parent;
+
+            public MessageFolder(BaseController<TModel> parent)
+            {
+                this.parent = parent;
+            }
+
+            public string this[Msg msgId]
+            {
+                get
+                {
+                    return parent._context.GetMessage.GetMessage(msgId,
+                            parent.UserInfo.CdKaisya, parent.UserInfo.CdSyozoTen);
+                }
+            }
+        }
+
+        protected MessageFolder Message
+        {
+            get { return _messageFolder; }
+        }
     }
 }

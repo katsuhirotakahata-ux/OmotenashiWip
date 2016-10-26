@@ -1,104 +1,243 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115AreaData
 
-@if (Model != null && Model.chipList != null)
+@if (Model != null && Model.VisitChipList != null)
 {
-    foreach (var item in Model.chipList)
+    foreach (var item in Model.VisitChipList)
     {
         <div class="visitChip">
             <div class="visitChipInner">
+                <!-- 隠し項目 -->
+                <input type="hidden" id="RaitenTutiId" value="@item.CdRtt" />
+                <input type="hidden" id="KokyakuId" value="@item.CdCstmr" />
+                <input type="hidden" id="SyaryoId" value="@item.CdVcl" />
+                <input type="hidden" id="GCameraCode" value="@item.CdGCamera" />
+
                 <ul class="visVclInfoArea">
                     <li>
-                        <div class="visitTime">@item.DtKenti (@item.MjGkameranm)</div>
+                        <div class="visitTime">@Model.GetDisplayValueOfTime(item.DtKenti) (@item.MjGCameranm)</div>
                     </li>
                     <li>
-                        <img class="visVclPic" src=".@item.MjVclpicnm" onerror="this.src='@Url.Content("~/Image/SC9L20115/Car000.png")'">
-                        <div id="answering">前川</div>
-                        <div id="hurryUp">Hurry Up !!</div>
+                        <div class="picArea">
+                            @if(item.FaceImgList != null && item.FaceImgList.Count != 0)
+                            {
+                                if (item.FaceImgList.Count <= 2)
+                                {
+                                    foreach (var faceItem in item.FaceImgList)
+                                    {
+                                        <img src="@faceItem.MjSkaoimg" style="width:115px; height:130px;">
+                                    }
+                                }
+                                else 
+                                {
+                                    <img src="@item.FaceImgList[0].MjSkaoimg" style="width:115px; height:130px;">
+                                    <div class="feceSub">
+                                        @for (int i = 1; i < item.FaceImgList.Count; i++)
+                                        {
+                                            <img src="@item.FaceImgList[i].MjSkaoimg" style="width:58px; height:65px;">
+                                        }
+                                    </div>
+                                }
+                            }
+                            else 
+                            {
+                                if (item.FgToho.Equals("0")) { 
+                                    <img class="gkCarPic" src="@item.MjVclpicnm" onerror="carPicReload(this, '@item.MjVclpicnm');">
+                                } 
+                                else{
+                                    <img src="@Url.Content("~/Image/Common/walkIn.png")'" onerror="this.src='@Url.Content("~/Image/Common/walkIn.png")'">
+                                }
+                            }
+                        </div>
+
+                        @if(item.CdUkest.Equals("00")){
+                            <div id="hurryUp">Hurry Up !!</div>
+                        }
+                        else if (item.CdUkest.Equals("10"))
+                        {
+                            <div id="answering">@item.MjWelst</div>
+                        }
+                        else
+                        {
+                            <div id="complete">@item.MjWelst</div>
+                        }
                     </li>
                 </ul>
-                <ul class="visCstInfoArea">
+                <ul class="@Model.GetCstNameClassName(item.KbOnaji)">
                     <li>
-                        <div class="cstKana">@item.KnMeigime</div>
+                        <div class="cstKana meigimei Ellipsis">@item.KnMeigimei</div>
+                        <div class="cstKana siyomei Ellipsis">@item.KnSiyomei</div>
                     </li>
                     <li>
-                        @if (!string.IsNullOrEmpty(item.KjMeigime)) { 
-                            <div class="cstName">@item.KjMeigime 様</div>
+                        @if (!string.IsNullOrEmpty(item.KjMeigimei))
+                        { 
+                            <div class="cstName meigimei Ellipsis">@item.KjMeigimei 様</div>
+                            <div class="cstName siyomei Ellipsis">@item.KjSiyomei 様</div>
                         } else {
-                            <div class="cstName">新規お客様</div>
+                            <div class="cstName Ellipsis">新規お客様</div>
                         }
                     </li>
-                    <li>
-                        <div class="regNum">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
-                        @if(!string.IsNullOrEmpty(item.NoNoseiri)){
-                            <div class="regNumSeiri">@(("000" + item.NoNoseiri).Substring(item.NoNoseiri.Length - 1, 4))</div>
-                        }
-                    </li>
-                    <li>
-                        <div class="vclName">@item.MjSyasyu</div>
-                        <div class="vclColor">@item.MjCplor</div>
-                    </li>
+                    
+                    @if (item.FgToho.Equals("0")) { 
+                        <li>
+                            <div class="regNum">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
+                            @if(!string.IsNullOrEmpty(item.NoNoseiri)){
+                                <div class="regNumSeiri">@Model.GetDisplayValueOfSeiriNo(item.NoNoseiri)</div>
+                            }
+                        </li>
+                        <li>
+                            <div class="vclName">@item.MjSyasyu</div>
+                            <div class="vclColor">@item.MjColor</div>
+                        </li>
+                    } 
+                    else{
+                        <li><div class="regNum">【徒歩来店】</div></li>
+                        <li></li>
+                    }
                 </ul>
                 <ul class="visResvInfoArea">
-                    @if (@item.FlgYyk == "0")
+                    @if (@item.FgYotei == "0")
                     {
                         <li>
-                            <div class="resvContents">予約なし</div>
+                            <div class="resvContents Ellipsis">予約なし</div>
                         </li>
                     } else {
                         <li>
-                            <div class="resvContents">@item.MjMokuteki</div>
-                            <div class="resvState">@item.MjKatudo</div>
+                            <div class="resvContents Ellipsis">@item.MjMokuteki</div>
+                            <div class="resvState Ellipsis">@item.MjKatudo</div>
                         </li>
                         <li>代車</li>
                         <li>
-                            <div class="loanerName">@Model.GetDisplayValue(item.MjDaisha)</div>
-                            <div class="loanerRegName">1234</div>
+                            <div class="loanerName Ellipsis">@Model.GetDisplayValue(item.MjDaisha)</div>
+                            <div class="loanerRegName Ellipsis">@Model.GetDisplayValueOfSeiriNo(item.NoDnoseiri)</div>
                         </li>
                     }
                 </ul>
                 <ul class="visCstInfoArea2">
-                    @if (!string.IsNullOrEmpty(item.KjMeigime)) { 
-                        <li>
-                            <div class="storeName">@Model.GetDisplayValue(item.MjKonyutenpo)</div>
-                        </li>
-                        <li>
+                    <li>
+                        @if (!string.IsNullOrWhiteSpace(item.MjKonyutenpo))
+                        {
+                            <div class="storeName Ellipsis">@Model.GetDisplayValue(item.MjKonyutenpo)</div>
+                        }
+                    </li>
+                    <li>
+                        @if (!string.IsNullOrWhiteSpace(item.KjTanscmei))
+                        {
                             <div class="picStuff">SC:</div>
-                            <div class="picScName">@Model.GetDisplayValue(item.KjTntsc)</div>
-                        </li>
-                        <li>
+                            <div class="picScName Ellipsis">@Model.GetDisplayValueOfScName(item.KjTanscmei, item.KjTanscpmei)</div>
+                        }
+                    </li>
+                    <li>
+                        @if (!string.IsNullOrWhiteSpace(item.KjTntsv))
+                        {
                             <div class="picStuff">サービス:</div>
-                            <div class="picStuffName">@Model.GetDisplayValue(item.KjTntsv)</div>
-                        </li>
-                    }
+                            <div class="picStuffName Ellipsis">@Model.GetDisplayValue(item.KjTntsv)</div>
+                        }
+                    </li>
                 </ul>
+
                 <div class="visPurposeArea">
-                    @if (@item.FlgYyk == "0")
+                    <!-- 削除/非通知エリア以外のみ表示する -->
+                    @if (!Model.dispAreaType.Equals("4"))
                     {
-                        <select class="visitPurposeTxt">
-                            <option value="01">サービス</option>
-                            <option value="02" selected>洗車</option>
-                            <option value="03">商談</option>
-                            <option value="09">その他</option>
-                        </select>
-                    } else {
-                        <div class="visitPurposeTxt">@item.MjMokuteki</div>
+                        if (Model.dispAreaType.Equals("1"))
+                        {
+                            if (@item.FgYotei == "0")
+                            {
+                                <!-- 来店エリアの場合、予約の有無で表示を切り替える -->
+                                <select class="visitPurposeSel">
+                                    @foreach (var rmItem in Model.RaitenMokutekiList)
+                                    {
+                                        if (rmItem.CdMokuteki.Equals("20"))
+                                        {
+                                            <option value="@rmItem.CdMokuteki" selected>@rmItem.MjMokuteki</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                        }
+                                    }
+                                </select>
+                                <div class="btn-waitoutsite mokutekiTub active">待ち</div>
+                                <div class="btn-waitoutsite mokutekiTub">外出</div>
+                            }
+                            else
+                            {
+                                <select class="visitPurposeSel" disabled>
+                                    <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
+                                </select>
+                                if (item.KbMatiazukari.Equals("1"))
+                                {
+                                    <div class="btn-waitoutsite mokutekiTub active">待ち</div>
+                                    <div class="btn-waitoutsite mokutekiTub">外出</div>
+                                }
+                                else
+                                {
+                                    <div class="btn-waitoutsite mokutekiTub">待ち</div>
+                                    <div class="btn-waitoutsite mokutekiTub active">外出</div>
+                                }
+                            }
+
+                            <input type="text" class="visitTimeTxt hkYoteiDate" value="@Model.GetHikitoriDate(item.TmOut)"/>
+                            <input type="text" class="visitTimeTxt hkYoteiTime" value="@Model.GetHikitoriTime(item.TmOut)" />
+                        
+                        }
+                        else
+                        {
+                            <!-- 店内or退店エリアの場合、非活性で表示 -->
+                            <select class="visitPurposeSel" disabled>
+                                <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
+                            </select>
+                            if (item.KbMatiazukari.Equals("1"))
+                            {
+                                <div class="btn-waitoutsite active">待ち</div>
+                                <div class="btn-waitoutsite">外出</div>
+                            }
+                            else
+                            {
+                                <div class="btn-waitoutsite">待ち</div>
+                                <div class="btn-waitoutsite active">外出</div>
+                            }
+                            <input type="text" class="visitTimeTxt hkYoteiDate" readonly="readonly" value="@Model.GetHikitoriDate(item.TmModori)"/>
+                            <input type="text" class="visitTimeTxt hkYoteiTime" readonly="readonly" value="@Model.GetHikitoriTime(item.TmModori)" />
+                        }
+
                     }
-                    <div class="btn-waitoutsite active">待ち</div>
-                    <div class="btn-waitoutsite">外出</div>
-                    <input type="text" class="visitTimeTxt" value="12/12" />
-                    <input type="text" class="visitTimeTxt" value="10:00" />
                 </div>
-                <div class="visBottonArea">
-                    <input type="button" class="finshBtn" value="受付完了" />
-                    <input type="button" class="detailBtn" value="詳　細" />
-                </div>
-                <div class="visIconBottonArea">
-                    <input type="button" class="visIconBotton delete" />
-                    <input type="button" class="visIconBotton stop" />
-                </div>
+
+                <!-- 表示エリアごとにボタンの内容を切り替え -->
+                @if (Model.dispAreaType.Equals("1"))
+                {
+                    <!-- 来店エリア -->
+                    <div class="visBottonArea">
+                        <input type="button" class="finshBtn" value="受付完了" />
+                        <input type="button" class="detailBtn" value="詳　細" />
+                    </div>
+                    <div class="visIconBottonArea">
+                        <input type="button" class="visIconBotton delete" />
+                        <input type="button" class="visIconBotton stop" />
+                    </div>
+                }
+                else if (Model.dispAreaType.Equals("4"))
+                {
+                    <!-- 削除/非通知エリア -->
+                    <div class="visDeleteArea">
+                        <input type="button" class="deleteCancel" value="取消" />
+                    </div>
+                }
+                else
+                {
+                    <!-- 退店エリア -->
+                    <div class="visWaitingArea">
+                        <div>来店時間</div>
+                        <input type="text" class="visitWaitingTxt" readonly="readonly" value="@Model.GetDisplayValueOfTime(item.DtUketsike)" />
+                        <div>受付者</div>
+                        <input type="text" class="visitWaitingTxt" readonly="readonly" value="@item.kjUkesya" />
+                    </div>
+                }
+
                 <ul class="visInfoIconArea">
                     <li>
-                    @if (@item.FlgImp == "1")
+                    @if (@item.FlgRyuui == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconInformation">!</div>
                     }
@@ -110,19 +249,19 @@
                     }
                     </li>
                     <li>
-                    @if (@item.FlgEca == "1")
+                    @if (@item.FlgEcare == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconEcare">e</div>
                     }
                     </li>
                     <li>
-                    @if (@item.FlgEca == "1")
+                    @if (@item.FlgTodo == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconTodoLarge"></div>
                     }
                     </li>
                     <li>
-                    @if (@item.FlgEca == "1")
+                    @if (@item.FlgBday == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconBirthdayLarge"></div>
                     }
@@ -132,3 +271,14 @@
         </div>
     }
 }
+
+<script type="text/javascript">
+    $(function () {
+        L2Common.setTimebox($(".hkYoteiTime"), 15, { my: "left top", at: "right top", collision: "fit" });
+    });
+
+    function carPicReload(e, p) {
+        e.src = '@Url.Content("~/Image/SC9L20115/Car000.png")';
+        setTimeout(function () { e.src = p; }, 1000);
+    }
+</script>

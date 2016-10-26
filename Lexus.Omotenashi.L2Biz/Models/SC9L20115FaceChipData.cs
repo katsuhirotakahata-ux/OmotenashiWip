@@ -19,24 +19,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public decimal CdKaotuti { get; set; }
 
         /// <summary>
-        /// 会社コード
-        /// </summary>
-        [Column("CD_KAISYA")]
-        public string CdKaisya { get; set; }
-
-        /// <summary>
-        /// 店舗コード
-        /// </summary>
-        [Column("CD_TENPO")]
-        public string CdTenpo { get; set; }
-
-        /// <summary>
-        /// 顔通知日時
-        /// </summary>
-        [Column("DT_KAOTUTI")]
-        public DateTime DtKaotuti { get; set; }
-
-        /// <summary>
         /// 顔登録ID
         /// </summary>
         [Column("CD_KAOTOROKU")]
@@ -49,16 +31,16 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string MjSkaoimg { get; set; }
 
         /// <summary>
-        /// 顔画像(L)パス
-        /// </summary>
-        [Column("MJ_LKAOIMG")]
-        public string MjLkaoimg { get; set; }
-
-        /// <summary>
         /// 状態区分
         /// </summary>
         [Column("KB_ZYOUTAI")]
         public string KbZyoutai { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public string CdCstmr { get; set; }
 
         /// <summary>
         /// 氏名カナ
@@ -67,10 +49,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string KnSimei { get; set; }
 
         /// <summary>
-        /// 氏名漢字
+        /// 使用者カナ
         /// </summary>
-        [Column("KJ_SIMEI")]
-        public string KjSimei { get; set; }
+        [Column("KN_SSIMEI")]
+        public string KnSSimei { get; set; }
 
         /// <summary>
         /// 続柄区分

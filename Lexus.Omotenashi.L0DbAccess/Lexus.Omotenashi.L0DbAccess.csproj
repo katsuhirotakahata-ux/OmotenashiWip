@@ -39,16 +39,21 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AtscLoginRepository.cs" />
     <Compile Include="DTO\LoginDTO.cs" />
+    <Compile Include="DTO\MessageDTO.cs" />
     <Compile Include="DTO\NotificationDestinationDTO.cs" />
     <Compile Include="DTO\ReservationDTO.cs" />
     <Compile Include="DTO\SettingMasterDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
+    <Compile Include="GetMessageRepository.cs" />
     <Compile Include="GetReservationRepository.cs" />
     <Compile Include="GetSettingMasterRepository.cs" />
+    <Compile Include="Interface\IAtscLoginRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
     <Compile Include="Interface\IGeneralNotificationRepository.cs" />
+    <Compile Include="Interface\IGetMessageRepository.cs" />
     <Compile Include="Interface\IGetReservationListRepository.cs" />
     <Compile Include="Interface\IGetSettingMasterRepository.cs" />
     <Compile Include="L0DbAccessContext.cs" />

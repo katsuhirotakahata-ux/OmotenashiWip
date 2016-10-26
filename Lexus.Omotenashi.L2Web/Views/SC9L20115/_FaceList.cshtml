@@ -1,33 +1,50 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
 
-@if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null) {
-
+@if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null)
+{
     foreach (var item in Model.FaceAreaData.FaceChipList)
     {
-        if(string.Equals("4",item.KbZyoutai)){
-            //登録済みの場合
-            <div class="faceChip">
-                @*<div class=" face003"></div>*@
-                <div>
-                    <img src="@item.MjSkaoimg"/>
-                </div>
-                <div>
+        <div class="faceChip">
+            <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
+            <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
+            <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
+            <div class="faceChipOverlay"></div>
+            <div class="faceChipImg">
+                <img src="@item.MjSkaoimg"/>
+            </div>
+            
+            @if (string.Equals("4", item.KbZyoutai))
+            {
+                <div class="faceChipInfo">
                     <ul>
-                        <li>@item.KnSimei</li>
-                        <li>様</li>
-                        <li>(配偶者)</li>
+                        @if (string.IsNullOrWhiteSpace(@item.KnSimei))
+                        {
+                            <li><div class="faceChipSimei Ellipsis">@item.KnSSimei</div></li>
+                            <li>様</li>
+                            <li><div class="faceChipSimei Ellipsis">(@Model.FaceAreaData.GetZokugaraName(item.KbZokugara))</div></li>
+                        }
+                        else
+                        {
+                            <li><div class="faceChipZokugara Ellipsis">@item.KnSimei</div></li>
+                            <li>様</li>
+                            <li></li>
+                        }
                     </ul>
                 </div>
-            </div>
-        }
-        else
-        {
-            //新規の場合
-            <div class="faceChipDouble">
-                <div>
-                    <img src="@item.MjSkaoimg"/>
-                </div>
-            </div>
-        }
+            }
+        </div>
     }
 }
+
+<script type="text/javascript">
+    $(function () {
+
+        // 顔情報チップのイベント
+        initFaceChip();
+
+        function initFaceChip() {
+            // 独自イベント設定
+            $('div.faceChip').setChipEvent({ holdTimeInterval: 100 });
+        }
+    });
+</script>

@@ -33,9 +33,10 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 来店通知情報を取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="cdZyogai">通知除外設定</param>
+        /// <param name="areaType">エリアタイプ</param>
+        /// <param name="cameraCd">取得対象ゲートカメラコード</param>
         /// <returns>来店通知情報</returns>
-        DataTable GetRaitenInfoList(string kaisyaCd, string tenpoCd, string cdZyogai);
+        DataTable GetRaitenInfoList(string kaisyaCd, string tenpoCd, string areaType, string[] cameraCdList = null);
 
         /// <summary>
         /// 来店目的情報を取得
@@ -48,7 +49,39 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 未紐づけ顔情報リストを取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="stData">開始日時</param>
+        /// <param name="edDate">終了日時</param>
         /// <returns>未紐づけ顔情報リスト</returns>
-        DataTable GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd);
+        DataTable GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, DateTime stData, DateTime edDate);
+
+        /// <summary>
+        /// 紐づけ済顔情報リストを取得
+        /// <param name="rttCdList">来店通知IDリスト</param>
+        /// <returns>紐づけ済顔情報リスト</returns>
+        DataTable GetPeggingFaceInfoList(decimal[] rttCdList = null);
+
+        /// <summary>
+        /// アンドン情報を取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>アンドン情報</returns>
+        DataTable GetAndonInfo(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 来店通知情報の顔紐づけ情報を更新
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID(使用者)</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <returns>更新結果</returns>
+        int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId);
+
+        /// <summary>
+        /// 顔画像チップの削除処理
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>更新結果</returns>
+        int DeleteFaceChip(decimal KaoTutiId);
     }
 }

@@ -13,16 +13,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
     public interface ISC9L20115Service
     {
         /// <summary>
-        /// 初期表示用の画面表示情報を取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="kinouCd">機能ID</param>
-        /// <param name="syainCd">社員コード</param>
-        /// <returns></returns>
-        SC9L20115Model GetInitData(string kaisyaCd, string tenpoCd, string kinouCd, string syainCd);
-
-        /// <summary>
         /// 来店通知チップ表示エリア情報を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -48,5 +38,31 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="timeType">取得時間</param>
         /// <returns></returns>
         SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType);
+
+        /// <summary>
+        /// 来店通知情報の顔紐づけ情報を更新
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID(使用者)</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <returns>更新結果</returns>
+        int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId);
+
+        /// <summary>
+        /// 顔画像情報の削除処理
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>更新結果</returns>
+        int DeleteFaceChip(decimal KaoTutiId);
+
+        /// <summary>
+        /// Push通知処理を実施します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cameraCode">更新した来店チップのカメラコード</param>
+        /// <param name="TutiIdList">通知IDリスト</param>
+        void ExecutPush(string kaisyaCd, string tenpoCd, string cameraCode, string[] TutiIdList);
     }
 }

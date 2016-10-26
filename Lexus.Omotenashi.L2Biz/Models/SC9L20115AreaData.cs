@@ -12,6 +12,8 @@ namespace Lexus.Omotenashi.L2Biz.Models
     /// </summary>
     public class SC9L20115AreaData : BaseModel
     {
+        #region 公開プロパティ
+
         /// <summary>
         /// 表示エリアタイプ
         /// </summary>
@@ -20,6 +22,65 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 来店通知情報リスト
         /// </summary>
-        public List<RaitenTsuchiInfoDTO> chipList { get; set; }
+        public List<SC9L20115VisitChipData> VisitChipList { get; set; }
+
+        /// <summary>
+        /// 来店目的マスタリスト
+        /// </summary>
+        public List<TVWL206MDTO> RaitenMokutekiList { get; set; }
+
+        #endregion
+
+        #region 公開メソッド
+
+        /// <summary>
+        /// 顧客名のStyleClass名を取得
+        /// </summary>
+        /// <param name="KbOnaji">名義人同一フラグ</param>
+        /// <returns></returns>
+        public string GetCstNameClassName(string KbOnaji)
+        {
+            if (KbOnaji.Equals("1"))
+            {
+                return "visCstInfoArea visCstName-Company";
+            } 
+            else
+            {
+                return "visCstInfoArea";
+            }
+        }
+
+        /// <summary>
+        /// 引取予定日時を表示用に「mm/dd」形式で取得
+        /// </summary>
+        /// <param name="target">引取予定日時</param>
+        /// <returns>加工後の引取予定日時</returns>
+        public string GetHikitoriDate(DateTime target)
+        {
+            if (target == DateTime.MinValue)
+            {
+                return GetDisplayValueOfDay(DateTime.Now);
+            }
+
+            return GetDisplayValueOfDay(target);
+        }
+
+        /// <summary>
+        /// 引取予定日時を表示用に「hh：㎜」形式で取得
+        /// </summary>
+        /// <param name="target">引取予定日時</param>
+        /// <returns>加工後の引取予定日時</returns>
+        public string GetHikitoriTime(DateTime target)
+        {
+            if (target == DateTime.MinValue)
+            {
+                return "";
+            }
+
+            return GetDisplayValueOfTime(target);
+        }
+
+
+        #endregion
     }
 }

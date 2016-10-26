@@ -122,6 +122,73 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 顔画像ドラッグ＆ドロップ時の更新処理を実施
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID(使用者)</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <returns></returns>
+        public ActionResult UpdateFaceDrag(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId, string CameraCode)
+        {
+            string ret = "0";
+
+            try
+            {
+                string param = 
+                    string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], UseKokyakuId=[{2}], KokyakuId=[{3}], CameraCode=[{4}])",
+                    KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId, CameraCode);
+
+                Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 開始" + param);
+                
+                // 更新処理
+                this.Context.SC9L20115Service.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId);
+
+                // Push通知
+                this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), new string[] { "2150" });
+
+                Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 終了");
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                ret = "顔写真の紐づけ処理に失敗しました。再度操作して下さい。";
+            }
+
+            return Content(ret);
+        }
+
+        /// <summary>
+        /// 顔写真削除処理
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns></returns>
+        public ActionResult FaceChipDelete(decimal KaoTutiId)
+        {
+            string ret = "0";
+            try
+            {
+                string param = string.Format("(param:KaoTutiId=[{0}]", KaoTutiId);
+                Log.Info(" 顔写真削除処理 開始" + param);
+
+                // 更新処理
+                this.Context.SC9L20115Service.DeleteFaceChip(KaoTutiId);
+
+                Log.Info(" 顔写真削除処理 終了");
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                ret = "削除処理に失敗しました。再度操作して下さい。";
+            }
+            return Content(ret);
+        }
+
         #endregion
 
         #region 非公開メソッド
