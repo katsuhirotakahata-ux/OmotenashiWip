@@ -182,6 +182,38 @@ namespace Lexus.Omotenashi.L2Biz.Service
             public static readonly string tutiId_Linking = "2210";
         }
 
+        /// <summary>
+        /// エラー発生時の処理終了コード
+        /// </summary>
+        public static class ItemError
+        {
+            /// <summary>
+            /// おもてなし_顧客基本
+            /// </summary>
+            public static readonly string kokyakukihonError = "1101";
+
+            /// <summary>
+            /// 顧客関連性
+            /// </summary>
+            public static readonly string kokyakukanrenError = "1102";
+        }
+
+        /// <summary>
+        /// エラー発生時の処理終了メッセージ
+        /// </summary>
+        public static class ItemErrorMessage
+        {
+            /// <summary>
+            /// おもてなし_顧客基本
+            /// </summary>
+            public static readonly string msgKokyakukihonError = "おもてなし_顧客基本_" + WebServiceUtil.ErrorTypeMessage.Existence;
+
+            /// <summary>
+            /// 顧客関連性
+            /// </summary>
+            public static readonly string msgKokyakukanrenError = "顧客関連性_" + WebServiceUtil.ErrorTypeMessage.Existence;
+        }
+
         #endregion
 
         #region 公開関数
@@ -193,7 +225,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="msg">メッセージ</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        public IC9L20130ResponseXmlData CreateResponseXml(List<string[]> ret, DateTime rcvDate)
+        public IC9L20130ResponseXmlData CreateResponseXml(List<IC9L20130ResultData> ret, DateTime rcvDate)
         {
             // Responseクラス生成
             IC9L20130ResponseXmlData createResponse = new IC9L20130ResponseXmlData();
@@ -210,12 +242,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
             createRespDetail.ResultInfomationList = new List<IC9L20130ResponseXmlData.ResultInformation>();
 
             // リクエストの件数だけ結果をセットする
-            foreach (string[] list in ret)
+            foreach (IC9L20130ResultData info in ret)
             {
                 createRespDetail.ResultInfomationList.Add(new IC9L20130ResponseXmlData.ResultInformation()
                 {
-                    ResultCode = list[ResultId.ResultCode],
-                    Message = list[ResultId.Message]
+                    ResultCode = info.resultCode,
+                    Message = info.resultMessage
                 });
             }
 
@@ -233,10 +265,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="xmlData">Xmlデータ</param>
         /// <returns>実行結果</returns>
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
-        public List<string[]> CheckAndSaveData(IC9L20130RequestXmlData xmlData)
+        public List<IC9L20130ResultData> CheckAndSaveData(IC9L20130RequestXmlData xmlData)
         {
             // チェックの結果を保持
-            List<string[]> resultList = new List<string[]>();
+            List<IC9L20130ResultData> resultList = new List<IC9L20130ResultData>();
             
             // 送信日付
             WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
@@ -251,13 +283,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
             listInfo = xmlData.Detail.KaoNinshoList.KaoNinshoInformation;
 
             //通知ID:2200(新規/既存紐付無)のPush通知送信有無
-            bool pushFlg_2200 = false;
+            bool sinkiOrNolinkingPushFlg = false;
             //通知ID:2210(既存紐付有)のPush通知送信有無
-            bool pushFlg_2210 = false;
+            bool linkingPushFlg = false;
 
             // Requestの顔認証情報の件数だけチェックする
             foreach (IC9L20130RequestXmlData.RootKaoNinshoInformation info in listInfo)
             {
+                // チェック結果
+                IC9L20130ResultData result = new IC9L20130ResultData();
                 try
                 {
                     // 会社コード
@@ -328,36 +362,46 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                         ItemUpdate.unkownUser,
                                         ItemUpdate.programId);
                                     //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
-                                    pushFlg_2210 = true;
+                                    linkingPushFlg = true;
+                                    //正常終了
+                                    result.resultCode = WebServiceUtil.Succeed;
+                                    result.resultMessage = string.Empty;
                                 }
                             }
                             //顧客関連性の取得に失敗した場合は「顧客関連性_存在エラー」とする
-                            //TODO: メッセージ内容を修正する
                             else
                             {
                                 //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
-                                pushFlg_2200 = true;
-                                throw new L2WebServiceException("1102", "顧客関連性_" + WebServiceUtil.ErrorTypeMessage.Existence);
+                                sinkiOrNolinkingPushFlg = true;
+                                //顧客関連性_存在エラー
+                                result.resultCode = ItemError.kokyakukanrenError;
+                                result.resultMessage = ItemErrorMessage.msgKokyakukanrenError;
+                                //throw new L2WebServiceException(ItemError.kokyakukanrenError, "顧客関連性_" + WebServiceUtil.ErrorTypeMessage.Existence);
                             }
                         }
                         //おもてなし_顧客基本の取得に失敗した場合は「おもてなし_顧客基本_存在エラー」とする
-                        //TODO: メッセージ内容を修正する
                         else
                         {
                             //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
-                            pushFlg_2200 = true;
-                            throw new L2WebServiceException("1101", "おもてなし_顧客基本_" + WebServiceUtil.ErrorTypeMessage.Existence);
+                            sinkiOrNolinkingPushFlg = true;
+                            //おもてなし_顧客基本_存在エラー
+                            result.resultCode = ItemError.kokyakukihonError;
+                            result.resultMessage = ItemErrorMessage.msgKokyakukihonError;
                         }
                     }
-                    //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
-                    pushFlg_2200 = true;
-                    // 登録完了後、正常終了の結果を登録
-                    resultList.Add(new string[]{
-                        WebServiceUtil.Succeed,
-                        string.Empty
-                    });
+                    else
+                    {
+                        //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
+                        sinkiOrNolinkingPushFlg = true;
+                        //正常終了
+                        result.resultCode = WebServiceUtil.Succeed;
+                        result.resultMessage = string.Empty;
+                    }
+                    // 登録完了後、処理結果を登録
+                    resultList.Add(result);
+                    
                 }
-                catch (L2WebServiceException wex)
+                /*catch (L2WebServiceException wex)
                 {
                     resultList.Add(new string[]{
                         wex.ResultCode,
@@ -367,32 +411,32 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
                 catch (XmlException xmlEx)
                 {
-                    resultList.Add(new string[]{
-                        WebServiceUtil.XmlError,
-                        xmlEx.Message
-                    });
+                    //XML不正
+                    result.resultCode = WebServiceUtil.XmlError;
+                    result.resultMessage = xmlEx.Message;
+                    resultList.Add(result);
                     Log.Error(xmlEx.Message);
                     continue;
-                }
+                }*/
                 catch (Exception ex)
                 {
-                    resultList.Add(new string[]{
-                        WebServiceUtil.SystemError,
-                        ex.Message
-                    });
+                    //システムエラー
+                    result.resultCode = WebServiceUtil.SystemError;
+                    result.resultMessage = ex.Message;
+                    resultList.Add(result);
                     Log.Error(ex.Message);
                     continue;
                 }
             }
 
             //リクエストの顔情報で新規または既存の紐付くデータが存在しない場合
-            if (pushFlg_2200)
+            if (sinkiOrNolinkingPushFlg)
             {
                 //管理モニターにPush送信
                 SendPush(kaisyaCd, tenpoCd, ItemPush.tutiId_SinkiOrNolink);
             }
             //リクエストの顔情報で既存の紐付くデータが存在する場合
-            if (pushFlg_2210)
+            if (linkingPushFlg)
             {
                 //管理モニターにPush送信
                 SendPush(kaisyaCd, tenpoCd, ItemPush.tutiId_Linking);
