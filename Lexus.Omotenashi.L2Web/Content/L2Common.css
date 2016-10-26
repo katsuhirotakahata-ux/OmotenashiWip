@@ -19,7 +19,7 @@ time, mark, audio, video {
     background:transparent;
 }
 
-html {
+html, img {
     overflow:hidden;
     -ms-touch-action: manipulation; 
     -moz-user-select: none; /* Firefox */

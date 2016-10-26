@@ -18,12 +18,13 @@
     <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css">
     <!-- script -->
     <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
-    <script type="text/javascript" src="~/Scripts/jquery-ui-1.8.24.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/jquery-ui-1.12.1.min.js"></script>
     <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js"></script>
     <script type="text/javascript" src="~/Scripts/jquery.cookie.js"></script>
     <script type="text/javascript" src="~/Scripts/common.js?1"></script>
-    <script type="text/javascript" src="~/Scripts/L2Common.js?20161025000001"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?20161025000001"></script>
+    <script type="text/javascript" src="~/Scripts/L2Common.js?20161025000002"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115Draggable.js?20161025000002"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?20161025000002"></script>
     <script>
         // プッシュID登録
         icrop.getUser = function () {
@@ -36,6 +37,12 @@
                 location.href = '@Url.Content("~/SC9L20121/")';
             });
         });
+
+        // 画像再読み込み
+        function reloadImg(e, p) {
+            e.src = '@Url.Content("~/Image/SC9L20115/Car000.png")';
+            setTimeout(function () { e.src = p; }, 1000);
+        }
     </script>
 </head>
 <body>

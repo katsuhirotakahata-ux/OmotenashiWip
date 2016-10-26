@@ -44,10 +44,16 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public DateTime DtKenti { get; set; }
 
         /// <summary>
+        /// ゲートカメラコード
+        /// </summary>
+        [Column("CD_GCAMERA")]
+        public string CdGCamera { get; set; }
+
+        /// <summary>
         /// ゲートカメラ名称
         /// </summary>
-        [Column("MJ_GKAMERANM")]
-        public string MjGkameranm { get; set; }
+        [Column("MJ_GCAMERANM")]
+        public string MjGCameranm { get; set; }
 
         /// <summary>
         /// 徒歩来店フラグ
@@ -240,6 +246,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("CD_UKESYA")]
         public string CdUkesya { get; set; }
+
+        /// <summary>
+        /// 受付ユーザー名称
+        /// </summary>
+        [Column("KJ_UKESYA")]
+        public string kjUkesya { get; set; }
 
         /// <summary>
         /// 留意事項有無フラグ

@@ -37,6 +37,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string KbZyoutai { get; set; }
 
         /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public string CdCstmr { get; set; }
+
+        /// <summary>
         /// 氏名カナ
         /// </summary>
         [Column("KN_SIMEI")]

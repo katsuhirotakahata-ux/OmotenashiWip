@@ -45,3 +45,4 @@ L2Common.setTimebox = function (element, interval, position) {
         $(this).val(text);
     });
 };
+

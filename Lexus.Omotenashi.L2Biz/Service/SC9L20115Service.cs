@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
@@ -89,16 +90,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
-        public SC9L20115AndonAreaData GetAndonData(string kaisyaCd, string tenpoCd) 
+        public SC9L20115AndonAreaData GetAndonData(string kaisyaCd, string tenpoCd)
         {
-            // TODO:値設定は仮
-            SC9L20115AndonAreaData andonData = new SC9L20115AndonAreaData() { 
-                VisitCount = 0,
-                CarWashCount = 0,
-                ServiceCount = 0,
-                NewCarCount = 0,
-                OtherCount = 0
-            };
+            SC9L20115AndonAreaData andonData = new SC9L20115AndonAreaData();
+            // 来店目的情報を取得
+            DataTable dt = this.DbContext.SC9L20115Repository.GetAndonInfo(kaisyaCd, tenpoCd);
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOValueFromDataTable(andonData, dt);
+            }
 
             return andonData;
         }
@@ -146,6 +146,56 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
             return data;
         }
+
+        /// <summary>
+        /// 来店通知情報の顔紐づけ情報を更新
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID(使用者)</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <returns>更新結果</returns>
+        public int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId)
+        {
+            // 更新処理
+            return this.DbContext.SC9L20115Repository.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId);
+        }
+
+        /// <summary>
+        /// 顔画像情報の削除処理
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>更新結果</returns>
+        public int DeleteFaceChip(decimal KaoTutiId)
+        {
+            // 更新処理
+            return this.DbContext.SC9L20115Repository.DeleteFaceChip(KaoTutiId);
+        }
+
+        /// <summary>
+        /// Push通知処理を実施します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cameraCode">更新した来店チップのカメラコード</param>
+        /// <param name="TutiIdList">通知IDリスト</param>
+        public void ExecutPush(string kaisyaCd, string tenpoCd, string cameraCode, string[] TutiIdList)
+        {
+            if (!TutiIdList.Any())
+            {
+                return;
+            }
+
+            L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20115");
+            Dictionary<string, string> param = new Dictionary<string, string>();
+            param.Add("CAMERACODE", cameraCode);
+   
+            foreach (string tutiId in TutiIdList)
+            {
+                l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, tutiId, param);
+            }
+        }
+
         #endregion
 
         #region 非公開関数

@@ -6,9 +6,15 @@
     {
         <div class="visitChip">
             <div class="visitChipInner">
+                <!-- 隠し項目 -->
+                <input type="hidden" id="RaitenTutiId" value="@item.CdRtt" />
+                <input type="hidden" id="KokyakuId" value="@item.CdCstmr" />
+                <input type="hidden" id="SyaryoId" value="@item.CdVcl" />
+                <input type="hidden" id="GCameraCode" value="@item.CdGCamera" />
+
                 <ul class="visVclInfoArea">
                     <li>
-                        <div class="visitTime">@Model.GetDisplayValueOfTime(item.DtKenti) (@item.MjGkameranm)</div>
+                        <div class="visitTime">@Model.GetDisplayValueOfTime(item.DtKenti) (@item.MjGCameranm)</div>
                     </li>
                     <li>
                         <div class="picArea">
@@ -35,7 +41,7 @@
                             else 
                             {
                                 if (item.FgToho.Equals("0")) { 
-                                    <img src="@item.MjVclpicnm" onerror="this.src='@Url.Content("~/Image/SC9L20115/Car000.png")'">
+                                    <img class="gkCarPic" src="@item.MjVclpicnm" onerror="carPicReload(this, '@item.MjVclpicnm');">
                                 } 
                                 else{
                                     <img src="@Url.Content("~/Image/Common/walkIn.png")'" onerror="this.src='@Url.Content("~/Image/Common/walkIn.png")'">
@@ -128,52 +134,107 @@
                         }
                     </li>
                 </ul>
+
                 <div class="visPurposeArea">
-                    @if (@item.FgYotei == "0")
+                    <!-- 削除/非通知エリア以外のみ表示する -->
+                    @if (!Model.dispAreaType.Equals("4"))
                     {
-                        <select class="visitPurposeSel">
-                            @foreach (var rmItem in Model.RaitenMokutekiList)
+                        if (Model.dispAreaType.Equals("1"))
+                        {
+                            if (@item.FgYotei == "0")
                             {
-                                if (rmItem.CdMokuteki.Equals("20"))
+                                <!-- 来店エリアの場合、予約の有無で表示を切り替える -->
+                                <select class="visitPurposeSel">
+                                    @foreach (var rmItem in Model.RaitenMokutekiList)
+                                    {
+                                        if (rmItem.CdMokuteki.Equals("20"))
+                                        {
+                                            <option value="@rmItem.CdMokuteki" selected>@rmItem.MjMokuteki</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                        }
+                                    }
+                                </select>
+                                <div class="btn-waitoutsite mokutekiTub active">待ち</div>
+                                <div class="btn-waitoutsite mokutekiTub">外出</div>
+                            }
+                            else
+                            {
+                                <select class="visitPurposeSel" disabled>
+                                    <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
+                                </select>
+                                if (item.KbMatiazukari.Equals("1"))
                                 {
-                                    <option value="@rmItem.CdMokuteki" selected>@rmItem.MjMokuteki</option>
-                                } 
-                                else 
+                                    <div class="btn-waitoutsite mokutekiTub active">待ち</div>
+                                    <div class="btn-waitoutsite mokutekiTub">外出</div>
+                                }
+                                else
                                 {
-                                    <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                    <div class="btn-waitoutsite mokutekiTub">待ち</div>
+                                    <div class="btn-waitoutsite mokutekiTub active">外出</div>
                                 }
                             }
-                        </select>
-                        <div class="btn-waitoutsite active">待ち</div>
-                        <div class="btn-waitoutsite">外出</div>
-                        
-                    } else {
-                        <select class="visitPurposeSel" disabled>
-                            <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
-                        </select>
-                        if (item.KbMatiazukari.Equals("1"))
-                        {
-                            <div class="btn-waitoutsite active">待ち</div>
-                            <div class="btn-waitoutsite">外出</div>
-                        } 
-                        else 
-                        {
-                            <div class="btn-waitoutsite">待ち</div>
-                            <div class="btn-waitoutsite active">外出</div>
-                        }
-                    }
 
-                    <input type="text" class="visitTimeTxt hkYoteiDate" value="12/12" />
-                    <input type="text" class="visitTimeTxt hkYoteiTime" value="10:00" />
+                            <input type="text" class="visitTimeTxt hkYoteiDate" value="@Model.GetHikitoriDate(item.TmOut)"/>
+                            <input type="text" class="visitTimeTxt hkYoteiTime" value="@Model.GetHikitoriTime(item.TmOut)" />
+                        
+                        }
+                        else
+                        {
+                            <!-- 店内or退店エリアの場合、非活性で表示 -->
+                            <select class="visitPurposeSel" disabled>
+                                <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
+                            </select>
+                            if (item.KbMatiazukari.Equals("1"))
+                            {
+                                <div class="btn-waitoutsite active">待ち</div>
+                                <div class="btn-waitoutsite">外出</div>
+                            }
+                            else
+                            {
+                                <div class="btn-waitoutsite">待ち</div>
+                                <div class="btn-waitoutsite active">外出</div>
+                            }
+                            <input type="text" class="visitTimeTxt hkYoteiDate" readonly="readonly" value="@Model.GetHikitoriDate(item.TmModori)"/>
+                            <input type="text" class="visitTimeTxt hkYoteiTime" readonly="readonly" value="@Model.GetHikitoriTime(item.TmModori)" />
+                        }
+
+                    }
                 </div>
-                <div class="visBottonArea">
-                    <input type="button" class="finshBtn" value="受付完了" />
-                    <input type="button" class="detailBtn" value="詳　細" />
-                </div>
-                <div class="visIconBottonArea">
-                    <input type="button" class="visIconBotton delete" />
-                    <input type="button" class="visIconBotton stop" />
-                </div>
+
+                <!-- 表示エリアごとにボタンの内容を切り替え -->
+                @if (Model.dispAreaType.Equals("1"))
+                {
+                    <!-- 来店エリア -->
+                    <div class="visBottonArea">
+                        <input type="button" class="finshBtn" value="受付完了" />
+                        <input type="button" class="detailBtn" value="詳　細" />
+                    </div>
+                    <div class="visIconBottonArea">
+                        <input type="button" class="visIconBotton delete" />
+                        <input type="button" class="visIconBotton stop" />
+                    </div>
+                }
+                else if (Model.dispAreaType.Equals("4"))
+                {
+                    <!-- 削除/非通知エリア -->
+                    <div class="visDeleteArea">
+                        <input type="button" class="deleteCancel" value="取消" />
+                    </div>
+                }
+                else
+                {
+                    <!-- 退店エリア -->
+                    <div class="visWaitingArea">
+                        <div>来店時間</div>
+                        <input type="text" class="visitWaitingTxt" readonly="readonly" value="@Model.GetDisplayValueOfTime(item.DtUketsike)" />
+                        <div>受付者</div>
+                        <input type="text" class="visitWaitingTxt" readonly="readonly" value="@item.kjUkesya" />
+                    </div>
+                }
+
                 <ul class="visInfoIconArea">
                     <li>
                     @if (@item.FlgRyuui == "1")
@@ -215,4 +276,9 @@
     $(function () {
         L2Common.setTimebox($(".hkYoteiTime"), 15, { my: "left top", at: "right top", collision: "fit" });
     });
+
+    function carPicReload(e, p) {
+        e.src = '@Url.Content("~/Image/SC9L20115/Car000.png")';
+        setTimeout(function () { e.src = p; }, 1000);
+    }
 </script>
