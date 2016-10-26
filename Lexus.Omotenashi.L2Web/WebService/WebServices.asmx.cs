@@ -275,7 +275,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             KbSyasyu = xmlData.KbSyasyu,
                             MjVclpicnm = VclPicNm,
                             KbInout = xmlData.KbInOut,
-                            KbRtt = ""//TODO仕様確認
+                            KbRtt = "0"
                         };
 
                         // 来店予定情報を取得

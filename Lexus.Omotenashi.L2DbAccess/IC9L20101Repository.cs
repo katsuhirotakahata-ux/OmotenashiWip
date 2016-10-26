@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("     , CD_KSNSYA");
             sql.AppendLine("     , CD_SKSIKINO");
             sql.AppendLine("     , CD_KSNKINO");
-            sql.AppendLine("  FROM TVWL208T");
+            sql.AppendLine("  FROM TVWL228T");
             sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
             sql.AppendLine("   AND KJ_RIKUSIM = :KJ_RIKUSIM");

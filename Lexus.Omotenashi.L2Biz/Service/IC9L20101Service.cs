@@ -209,27 +209,26 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public bool CheckNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, 
             string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
-            //// データモデル作成
-            //TVWL208TDTO dto = new TVWL208TDTO();
-            //dto.CdKaisya = kaisyaCd;
-            //dto.CdTenpo = tenpoCd;
-            //dto.KjRikusim = rikusimKj;
-            //dto.KbNosyasyu = noSyasyuKb;
-            //dto.CdNogyotai = noGyotaiCd;
-            //dto.NoNoseiri = noSeiriNo;
+            // データモデル作成
+            TVWL208TDTO dto = new TVWL208TDTO();
+            dto.CdKaisya = kaisyaCd;
+            dto.CdTenpo = tenpoCd;
+            dto.KjRikusim = rikusimKj;
+            dto.KbNosyasyu = noSyasyuKb;
+            dto.CdNogyotai = noGyotaiCd;
+            dto.NoNoseiri = noSeiriNo;
 
-            //// 来店通知_非通知車両情報を取得
-            //int dt = this.DbContext.IC9L20101Repository.GetNonNotificationVehicle(dto);
+            // 来店通知_非通知車両情報を取得
+            int dt = this.DbContext.IC9L20101Repository.GetNonNotificationVehicle(dto);
 
-            //if (dt < 1)
-            //{
-            //    // 該当無
-            //    return false;
-            //}
+            if (dt < 1)
+            {
+                // 該当無
+                return false;
+            }
 
-            //// 該当有
-            //return true;
-            return false;
+            // 該当有
+            return true;
         }
 
         /// <summary>
