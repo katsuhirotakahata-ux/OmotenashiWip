@@ -1,0 +1,28 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
+
+<div class="andon visitNotifyAndon">
+    <ul class="andonHeader">
+        <li><div class="andonTitle">来店数</div></li>
+        <li><div class="andonTitleSub andonColLine">洗車</div></li>
+        <li><div class="andonTitleSub andonColLine">サービス</div></li>
+        <li><div class="andonTitleSub andonColLine">商談</div></li>
+        <li><div class="andonTitleSub andonColLine">その他</div></li>
+    </ul>
+    <ul class="andonBody">
+
+    @if (Model.AndonData == null)
+    {
+        <li><div class="andonVal"></div></li>
+        <li><div class="andonVal andonColLine"></div></li>
+        <li><div class="andonVal andonColLine"></div></li>
+        <li><div class="andonVal andonColLine"></div></li>
+        <li><div class="andonVal andonColLine"></div></li>
+    } else {
+        <li><div class="andonVal">@Model.AndonData.VisitCount</div></li>
+        <li><div class="andonVal andonColLine">@Model.AndonData.CarWashCount</div></li>
+        <li><div class="andonVal andonColLine">@Model.AndonData.ServiceCount</div></li>
+        <li><div class="andonVal andonColLine">@Model.AndonData.NewCarCount</div></li>
+        <li><div class="andonVal andonColLine">@Model.AndonData.OtherCount</div></li>
+    }
+    </ul>
+</div>

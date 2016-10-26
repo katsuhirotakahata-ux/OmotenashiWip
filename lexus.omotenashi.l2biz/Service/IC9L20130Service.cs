@@ -239,7 +239,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             List<string[]> resultList = new List<string[]>();
             
             // 送信日付
-            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATE);
+            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
             // 送信日付をDateTime型に変換して変数に格納
             DateTime tutiDt = DateTime.Parse(xmlData.Head.TransmissionDate);
             //リクエストXMLの会社コード

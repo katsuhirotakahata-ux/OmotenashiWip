@@ -74,8 +74,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // Headerクラスに値をセット
             IC9L20134ResponseXmlData.RootHead createRespHead = new IC9L20134ResponseXmlData.RootHead()
             {
-                ReceivedDate = rcvDate.ToString("yyyy/MM/dd HH:mm:ss"),
-                TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")
+                ReceivedDate = rcvDate.ToString(WebServiceUtil.DTFormatYMD_HMS),
+                TransmissionDate = DateTime.Now.ToString(WebServiceUtil.DTFormatYMD_HMS)
             };
 
             // Detailクラス生成

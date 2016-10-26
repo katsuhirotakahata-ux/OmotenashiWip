@@ -22,10 +22,19 @@ namespace Lexus.Omotenashi.L2Biz
 
         #region コンストラクタ
         
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         public L2WebServiceException() { }
 
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         public L2WebServiceException(string resultCode, string message) : base(message) { ResultCode = resultCode; }
 
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         public L2WebServiceException(string resultCode, string message, Exception inner) : base(message) { ResultCode = resultCode; }
 
         #endregion

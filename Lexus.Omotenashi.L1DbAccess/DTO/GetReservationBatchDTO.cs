@@ -9,19 +9,17 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
 {
     public class GetReservationBatchDTO
     {
-        //SMB(ai21、i-CROP-j)を結合した来店予約の抽出項目
-
         /// <summary>
         /// 入庫予定年月日
         /// </summary>
         [Column("DT_NYUUKOYT")]
-        public string DTNYUUKOYT { get; set; }
+        public DateTime DTNYUUKOYT { get; set; }
 
         /// <summary>
         /// 出庫予定年月日
         /// </summary>
         [Column("DT_SYUKOYT")]
-        public string DTSYUKOYT { get; set; }
+        public DateTime DTSYUKOYT { get; set; }
 
         /// <summary>
         /// 来店予定年月日
@@ -149,13 +147,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("CD_DNOGYOTAI")]
         public string CDDNOGYOTAI { get; set; }
 
-
         /// <summary>
         /// 代車登録NO整理番号
         /// </summary>
         [Column("NO_DNOSEIRI")]
         public string NODNOSEIRI { get; set; }
-
 
         /// <summary>
         /// 一見お客様名
@@ -163,13 +159,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("MJ_ICHKKKJ")]
         public string MJICHKKKJ { get; set; }
 
-
         /// <summary>
         /// 車両メモ１
         /// </summary>
         [Column("MJ_SYAMEMO1")]
         public string MJSYAMEMO1 { get; set; }
-
 
         /// <summary>
         /// 車両メモ２
@@ -177,13 +171,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("MJ_SYAMEMO2")]
         public string MJSYAMEMO2 { get; set; }
 
-
         /// <summary>
         /// 登録NO陸支コード
         /// </summary>
         [Column("CD_NORIKUSI")]
         public string CDNORIKUSI { get; set; }
-
 
         /// <summary>
         /// 登録NO陸支名称
@@ -191,13 +183,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("KJ_RIKUSIM")]
         public string KJRIKUSIM { get; set; }
 
-
         /// <summary>
         /// 登録NO車種コード
         /// </summary>
         [Column("KB_NOSYASYU")]
         public string KBNOSYASYU { get; set; }
-
 
         /// <summary>
         /// 登録NO業態コード
@@ -205,13 +195,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("CD_NOGYOTAI")]
         public string CDNOGYOTAI { get; set; }
 
-
         /// <summary>
         /// 登録NO整理番号
         /// </summary>
         [Column("NO_NOSEIRI")]
         public string NONOSEIRI { get; set; }
-
 
         /// <summary>
         /// 車名
@@ -219,13 +207,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("MJ_SYAMEI")]
         public string MJSYAMEI { get; set; }
 
-
         /// <summary>
         /// カラーコード
         /// </summary>
         [Column("CD_COLOR")]
         public string CDCOLOR { get; set; }
-
 
         /// <summary>
         /// 社員名
@@ -233,13 +219,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("KJ_SYAINMEI")]
         public string KJSYAINMEI { get; set; }
 
-
         /// <summary>
         /// ロイヤリティ（車両予備区分）
         /// </summary>
         [Column("KB_SYAYOBI1")]
         public string KBSYAYOBI1 { get; set; }
-
 
         /// <summary>
         /// 顧客分類（新中区分）
@@ -247,13 +231,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("KB_SINCYU")]
         public string KBSINCYU { get; set; }
 
-
         /// <summary>
         /// ストール社員名
         /// </summary>
         [Column("STALL_KJ_SYAINMEI")]
         public string STALLKJSYAINMEI { get; set; }
-
 
         /// <summary>
         /// 初度登録年月日
@@ -303,13 +285,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("CD_KAISYA")]
         public string CdKaisya { get; set; }
 
-
         /// <summary>
         /// 店舗コード
         /// </summary>
         [Column("CD_TENPO")]
         public string CDTENPO { get; set; }
-
 
         /// <summary>
         /// 予約ID
@@ -317,13 +297,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("NO_YOYAKUID")]
         public string NOYOYAKUID { get; set; }
 
-
         /// <summary>
         /// お客様コード
         /// </summary>
         [Column("CD_OKYAKU")]
         public string CDOKYAKU { get; set; }
-
 
         /// <summary>
         /// 予約時メモ
@@ -331,13 +309,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("MJ_YOYKMEMO")]
         public string MJYOYKMEMO { get; set; }
 
-
         /// <summary>
         /// 予約明細コード
         /// </summary>
         [Column("CD_YOYKMSAI")]
         public string CDYOYKMSAI { get; set; }
-
 
         /// <summary>
         /// ストール社員コード
@@ -345,13 +321,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("STALL_SYAIN")]
         public string STALLSYAIN { get; set; }
 
-
         /// <summary>
         /// ご用命
         /// </summary>
         [Column("MJ_GYME")]
         public string MJGYME { get; set; }
-
 
         /// <summary>
         /// 予約来店ID
@@ -462,28 +436,15 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KJTENTANMS { get; set; }
 
         /// <summary>
-        /// 来店目的コード
+        /// カテゴリコード
         /// </summary>
-        [Column("CD_MOKUTEKI")]
-        public string CDMOKUTEKI { get; set; }
+        [Column("CD_SVKATEGR")]
+        public string CDSVKATEGR { get; set; }
 
         /// <summary>
         /// カテゴリ名称
         /// </summary>
         [Column("MJ_KATEGRME")]
         public string MJKATEGRME { get; set; }
-
-        /// <summary>
-        /// ＳＭＢ入庫区分
-        /// </summary>
-        [Column("KB_NYUUKO")]
-        public string KBNYUUKO { get; set; }
-
-        /// <summary>
-        /// ＳＭＢ名称（来店目的に使用）
-        /// </summary>
-        [Column("KJ_NYUUKOM")]
-        public string KJNYUUKOM { get; set; }
-
     }
 }
