@@ -14,6 +14,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
     {
         #region 変数定義
         private ILoginService _loginService;
+        private IGetMessageService _getMessageService;
         private IGeneralNotificationService _generalPurposeNotificationService;
         private IGetReservationListService _getReservationListService;
         private IGetSettingMasterService _getSettingMasterService;
@@ -43,6 +44,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ILoginService Login
         {
             get { return _loginService ?? (_loginService = new LoginService((L0ServiceContext)this)); }
+        }
+
+        public IGetMessageService GetMessage
+        {
+            get { return _getMessageService ?? (_getMessageService = new GetMessageService((L0ServiceContext)this)); }
         }
 
         /// <summary>

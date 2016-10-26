@@ -189,8 +189,38 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // 該当有
                 if (checkInfo)
                 {
+<<<<<<< HEAD
                     // 来店通知テーブルに登録する
                     int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+=======
+                    Log.Info("非通知設定チェック 開始");
+
+                    var CdKaisya = xml.GetElementsByTagName(Item.CdKaisya.ToString())[0].InnerText;
+                    var CdTenpo = xml.GetElementsByTagName(Item.CdTenpo.ToString())[0].InnerText;
+                    var NoRikush = xml.GetElementsByTagName(Item.NoRikush.ToString())[0].InnerText;
+                    var NoSyasyu = xml.GetElementsByTagName(Item.NoSyasyu.ToString())[0].InnerText;
+                    var NoGyotai = xml.GetElementsByTagName(Item.NoGyotai.ToString())[0].InnerText;
+                    var NoSeiri = xml.GetElementsByTagName(Item.NoSeiri.ToString())[0].InnerText;
+                    var CdKamera = xml.GetElementsByTagName(Item.CdKamera.ToString())[0].InnerText;
+                    var DdKenchi = xml.GetElementsByTagName(Item.DdKenchi.ToString())[0].InnerText;
+                    var VclPicNm = l2ServiceContext.IC9L20101Service.GetOptionalItem(xml, Item.VclPicNm.ToString());
+
+                    // 登録NO業態コード(半角カナ変換)
+                    string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(NoGyotai,
+                                Microsoft.VisualBasic.VbStrConv.Katakana |
+                                Microsoft.VisualBasic.VbStrConv.Narrow,
+                                0x411);
+                    // 登録NO整理番号(左0埋め)
+                    string keyNoSeiriNo = NoSeiri.PadLeft(4, '0');
+
+                    // 画像パス変換
+                    if (!string.IsNullOrEmpty(VclPicNm))
+                    {
+                        VclPicNm = CdKaisya.Trim() + "/" + CdTenpo.Trim() + "/" + DdKenchi.Replace("/","").Substring(0,8) + "/" + CdKamera.Trim() + "/" + VclPicNm.Trim();
+                    }
+
+                    bool checkInfo = l2ServiceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
+>>>>>>> remotes/origin/master
                         CdKaisya,
                         CdTenpo,
                         "0",
