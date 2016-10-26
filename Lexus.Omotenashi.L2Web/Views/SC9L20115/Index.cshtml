@@ -37,6 +37,12 @@
                 location.href = '@Url.Content("~/SC9L20121/")';
             });
         });
+
+        // 画像再読み込み
+        function reloadImg(e, p) {
+            e.src = '@Url.Content("~/Image/SC9L20115/Car000.png")';
+            setTimeout(function () { e.src = p; }, 1000);
+        }
     </script>
 </head>
 <body>
