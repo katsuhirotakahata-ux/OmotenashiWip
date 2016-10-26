@@ -157,12 +157,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId)
         {
             // 更新処理
-            int ret = this.DbContext.SC9L20115Repository.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, KokyakuId);
-
-
-
-
-            return ret;
+            return this.DbContext.SC9L20115Repository.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, KokyakuId);;
         }
 
         /// <summary>

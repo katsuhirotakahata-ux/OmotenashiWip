@@ -118,8 +118,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.CD_VCL ");
                 sql.AppendLine("      , T1.CD_RAIHOID ");
                 sql.AppendLine("      , T1.DT_KENTI ");
-                sql.AppendLine("      , T1.CD_GKAMERA ");
-                sql.AppendLine("      , T2.MJ_GKAMERANM ");
+                sql.AppendLine("      , T1.CD_GCAMERA ");
+                sql.AppendLine("      , T2.MJ_GCAMERANM ");
                 sql.AppendLine("      , T1.FG_TOHO ");
                 sql.AppendLine("      , T1.MJ_VCLPICNM ");
                 sql.AppendLine("      , T1.CD_UKEST ");
@@ -161,7 +161,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  INNER JOIN TVWL201M T2 ");
                 sql.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO ");
-                sql.AppendLine("    AND T1.CD_GKAMERA = T2.CD_GKAMERA ");
+                sql.AppendLine("    AND T1.CD_GCAMERA = T2.CD_GCAMERA ");
                 sql.AppendLine("   LEFT JOIN TVWL223T T3 ");
                 sql.AppendLine("     ON T1.CD_RAIHOID = T3.CD_RAIHOID ");
                 sql.AppendLine("   LEFT JOIN TBV0214M@AI21J T4 ");
@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // 取得対象カメラコード
                 if (cameraCdList != null && cameraCdList.Count() != 0)
                 {
-                    sql.Append("   AND T1.CD_GKAMERA IN (");
+                    sql.Append("   AND T1.CD_GCAMERA IN (");
                     for (int i = 0; i < cameraCdList.Length; i++)
                     {
                         if (i == 0)
@@ -446,9 +446,6 @@ namespace Lexus.Omotenashi.L2DbAccess
                             // 最初に紐づける場合は、使用者として作成
                             InsertTVWL227T(tx, KaoTutiId, RaitenTutiId, KokyakuId, "0");
                         }
-
-                        // 顔通知履歴を更新
-                        UpdateTVWL226T(tx, KaoTutiId);
 
                         // コミット
                         tx.Commit();
