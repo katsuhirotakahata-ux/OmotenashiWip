@@ -259,7 +259,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     {
                         // 例外発生時はRollback
                         tx.Rollback();
-                        throw;// TODO: L2WebServiceException("9002",);
+                        throw;
                     }
                 }
             }
@@ -444,14 +444,12 @@ namespace Lexus.Omotenashi.L2DbAccess
                             command.CommandText = sql.ToString();
 
                             // パラメータ構築
-                            command.Add(":CD_RIT", raitenTutiId);
+                            command.Add(":CD_RTT", raitenTutiId);
                             command.Add(":CD_KAOTUTI", kaoTutiId);
                             command.Add(":CD_CSTMR", kokyakuId);
                             command.Add(":KN_SIMEI", kana);
                             command.Add(":KJ_SIMEI", knj);
                             command.Add(":KB_ZOKUGARA", zokugaraKb);
-                            //command.Add(":DT_SAKUSEI", DateTime.Now);
-                            //command.Add(":DT_KOSIN", DateTime.Now);
                             command.Add(":CD_SKSISYA", userId);
                             command.Add(":CD_KSNSYA", userId);
                             command.Add(":CD_SKSIKINO", programId);

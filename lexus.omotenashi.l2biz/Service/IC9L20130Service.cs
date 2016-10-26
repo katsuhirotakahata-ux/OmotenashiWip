@@ -367,6 +367,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     result.resultCode = WebServiceUtil.Succeed;
                                     result.resultMessage = string.Empty;
                                 }
+                                else
+                                {
+                                    result.resultCode = WebServiceUtil.Succeed;
+                                    result.resultMessage = string.Empty;
+                                }
                             }
                             //顧客関連性の取得に失敗した場合は「顧客関連性_存在エラー」とする
                             else
@@ -376,7 +381,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 //顧客関連性_存在エラー
                                 result.resultCode = ItemError.kokyakukanrenError;
                                 result.resultMessage = ItemErrorMessage.msgKokyakukanrenError;
-                                //throw new L2WebServiceException(ItemError.kokyakukanrenError, "顧客関連性_" + WebServiceUtil.ErrorTypeMessage.Existence);
                             }
                         }
                         //おもてなし_顧客基本の取得に失敗した場合は「おもてなし_顧客基本_存在エラー」とする
@@ -401,23 +405,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     resultList.Add(result);
                     
                 }
-                /*catch (L2WebServiceException wex)
-                {
-                    resultList.Add(new string[]{
-                        wex.ResultCode,
-                        wex.Message
-                    });
-                    continue;
-                }
-                catch (XmlException xmlEx)
-                {
-                    //XML不正
-                    result.resultCode = WebServiceUtil.XmlError;
-                    result.resultMessage = xmlEx.Message;
-                    resultList.Add(result);
-                    Log.Error(xmlEx.Message);
-                    continue;
-                }*/
                 catch (Exception ex)
                 {
                     //システムエラー
