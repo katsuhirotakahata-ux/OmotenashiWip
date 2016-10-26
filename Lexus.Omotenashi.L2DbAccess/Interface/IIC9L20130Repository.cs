@@ -42,30 +42,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <returns>取得結果</returns>
         DataTable GetKokyakuKihon(decimal kaoTourokuId);
 
-        /// <summary>
-        /// おもてなし_顧客基本を更新する
-        /// </summary>
-        /// <param name="kaoTourokuId">顔登録Id</param>
-        /// <param name="kaoImageSPath">顔画像(S)パス</param>
-        /// <param name="kaoImageLPath">顔画像(L)パス</param>
-        /// <param name="userId">ユーザID</param>
-        /// <param name="programId">プログラムID</param>
-        void UpdateKokyakuKihon(decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string userId, string programId);
-
         // <summary>
         /// 顧客関連性を取得する
         /// </summary>
         /// <param name="kokyakuId">顧客ID</param>
         /// <returns>取得結果</returns>
         DataTable GetKokyakuKanrensei(decimal kokyakuId);
-
-        /// <summary>
-        /// 来店_車両を取得する
-        /// </summary>
-        /// <param name="syaryoId">syaryoID</param>
-        /// <param name="ownKokyakuId">顧客ID(使用者)</param>
-        /// <returns>取得結果</returns>
-        //DataTable GetRaitenSyaryo(int syaryoId, int ownKokyakuId);
 
         /// <summary>
         /// 来店通知を取得する
@@ -76,18 +58,20 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         DataTable GetRaitenTuti(decimal syaryoId, decimal ownKokyakuId);
 
         /// <summary>
-        /// 来店_客リストを登録する
+        /// 受信した情報がDBの登録情報に紐付く場合、
+        /// おもてなし_顧客基本の更新と来店_客リストの登録を実施する
         /// </summary>
+        /// <param name="kaoTourokuId">顔登録ID</param>
+        /// <param name="kaoImageSPath">顔画像(S)パス</param>
+        /// <param name="kaoImageLPath">顔画像(L)パス</param>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="kaoTutiId">顔通知ID</param>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
         /// <param name="kokyakuId">顧客ID</param>
         /// <param name="kana">氏名カナ</param>
         /// <param name="knj">氏名漢字</param>
         /// <param name="zokugaraKb">続柄区分</param>
         /// <param name="userId">ユーザID</param>
         /// <param name="programId">プログラムID</param>
-        void SaveRaitenKyakuList(decimal raitenTutiId, decimal kaoTutiId, decimal kokyakuId, string kana, string knj, string zokugaraKb, string userId, string programId);
+        void UpdateKokyakuKihonAndInsertRaitenkyakuList(decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, decimal raitenTutiId, decimal kaoTutiId, decimal kokyakuId, string kana, string knj, string zokugaraKb, string userId, string programId);
     }
 }
