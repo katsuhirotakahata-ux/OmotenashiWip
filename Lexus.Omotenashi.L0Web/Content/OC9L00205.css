@@ -1,0 +1,18 @@
+div.clock { 
+    position: fixed;
+    top: 825px;
+    left:1250px;
+    width:350px;
+    height:100px;
+    background: linear-gradient(black, gray, black);
+    font-size: 6.0em;
+    color: white;
+    text-align: right;
+    padding-right: 100px;
+    padding-top: 10px;
+    border-radius: 20px;
+}
+
+span.AMPM {
+    font-size: 0.6em;
+}

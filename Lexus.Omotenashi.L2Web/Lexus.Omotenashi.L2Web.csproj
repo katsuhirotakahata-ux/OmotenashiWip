@@ -134,6 +134,7 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\AtscLoginController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
@@ -321,6 +322,8 @@
     <Content Include="Views\SC9L20115\Index.cshtml" />
     <Content Include="Views\SC9L20121\Index.cshtml" />
     <Content Include="Views\SC9L20115\_RaitenList.cshtml" />
+    <Content Include="Views\AtscLogin\Error.cshtml" />
+    <Content Include="Views\AtscLogin\Login.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

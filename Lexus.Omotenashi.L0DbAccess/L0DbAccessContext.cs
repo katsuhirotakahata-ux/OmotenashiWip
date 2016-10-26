@@ -12,6 +12,7 @@ namespace Lexus.Omotenashi.L0DbAccess
     public class L0DbAccessContext : BaseDbAccessContext
     {
         #region 変数定義
+        private IAtscLoginRepository _AtscLogin;
         private IDummyLoginRepository _DummyLogin;
         private IGetMessageRepository _GetMessage;
         private IGeneralNotificationRepository _GeneralPurposeNotification;
@@ -32,6 +33,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region リポジトリ
+        public IAtscLoginRepository AtscLogin
+        {
+            get { return _AtscLogin ?? (_AtscLogin = new AtscLoginRepository(_programId, UserId, _connection)); }
+        }
         public IDummyLoginRepository DummyLogin
         {
             get { return _DummyLogin ?? (_DummyLogin = new DummyLoginRepository(_programId, UserId, _connection)); }

@@ -2141,9 +2141,9 @@
             }
             html += buttonPanel;
             html += '<div>' +
-                    '<input type="button" class="ui-button ui-button-left" ' +
+                    '<input type="button" class="ui-button-left" ' +
                     'value="ƒLƒƒƒ“ƒZƒ‹" onclick="$.datepicker._hideDatepicker()"/>' +
-                    '<input type="button" class="ui-button ui-button-right" ' +
+                    '<input type="button" class="ui-button-right" ' +
                     'value="¡“ú" id="ui-datepicker-now" />' +
                     '</div>';
             inst._keyEvent = false;
@@ -5229,7 +5229,9 @@ $(function() {
                 '/' +
                 ('0' + $last.text()).slice(-2)
                );
-               document.getElementById(selectId).onchange();
+               if (document.getElementById(selectId).onchange != null) {
+                   document.getElementById(selectId).onchange();
+               }
                $.datepicker._hideDatepicker();
            }
        });
@@ -5246,7 +5248,9 @@ $(function() {
                        '/' +
                        ('0' +
                        $('#month-picker').text().match(/\d{1,2}/)).slice(-2));
-                   document.getElementById(selectId).onchange();
+                   if (document.getElementById(selectId).onchange != null) {
+                       document.getElementById(selectId).onchange();
+                   }
                    $.datepicker._hideDatepicker();
                }
            });
@@ -5273,7 +5277,9 @@ $(function() {
                     ('0' + date.getDate()).slice(-2);
             }
             $('#' + selectId).val(dateFormat);
-            document.getElementById(selectId).onchange();
+            if (document.getElementById(selectId).onchange != null) {
+                document.getElementById(selectId).onchange();
+            }
             $.datepicker._hideDatepicker();
         });
 });
@@ -5329,7 +5335,9 @@ function back(name) {
             '/' +
             ('0' + (Number(date.getMonth()) + 1)).slice(-2));
     }
-    document.getElementById(id).onchange();
+    if (document.getElementById(id).onchange != null) {
+        document.getElementById(id).onchange();
+    }
 }
 
 /**
@@ -5382,7 +5390,9 @@ function next(name) {
             '/' +
             ('0' + (Number(date.getMonth()) + 1)).slice(-2));
     }
-    document.getElementById(id).onchange();
+    if (document.getElementById(id).onchange != null) {
+        document.getElementById(id).onchange();
+    }
 }
 
 /**

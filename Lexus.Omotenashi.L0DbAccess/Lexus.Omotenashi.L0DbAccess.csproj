@@ -39,6 +39,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AtscLoginRepository.cs" />
     <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DTO\MessageDTO.cs" />
     <Compile Include="DTO\NotificationDestinationDTO.cs" />
@@ -49,6 +50,7 @@
     <Compile Include="GetMessageRepository.cs" />
     <Compile Include="GetReservationRepository.cs" />
     <Compile Include="GetSettingMasterRepository.cs" />
+    <Compile Include="Interface\IAtscLoginRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
     <Compile Include="Interface\IGeneralNotificationRepository.cs" />
     <Compile Include="Interface\IGetMessageRepository.cs" />
