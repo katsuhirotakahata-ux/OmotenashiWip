@@ -40,27 +40,12 @@ namespace Lexus.Omotenashi.L2DbAccess
             // SQL構築
             StringBuilder sql = new StringBuilder(); 
             sql.AppendLine("SELECT CD_RTT");
-            sql.AppendLine("     , CD_KAISYA");
-            sql.AppendLine("     , CD_TENPO");
-            sql.AppendLine("     , FG_TOHO");
-            sql.AppendLine("     , DT_KENTI");
-            sql.AppendLine("     , DT_UKETSIKE");
             sql.AppendLine("     , KJ_RIKUSIM");
             sql.AppendLine("     , KB_NOSYASYU");
             sql.AppendLine("     , CD_NOGYOTAI");
             sql.AppendLine("     , NO_NOSEIRI");
-            sql.AppendLine("     , CD_GKAMERA");
-            sql.AppendLine("     , KB_SYASYU");
-            sql.AppendLine("     , KB_RTT");
-            sql.AppendLine("     , CD_UKEST");
-            sql.AppendLine("     , CD_UKESYA");
-            sql.AppendLine("     , DT_SAKUSEI");
-            sql.AppendLine("     , DT_KOSIN");
-            sql.AppendLine("     , CD_SKSISYA");
-            sql.AppendLine("     , CD_KSNSYA");
-            sql.AppendLine("     , CD_SKSIKINO");
-            sql.AppendLine("     , CD_KSNKINO");
-            sql.AppendLine("  FROM TVWL201T");
+            sql.AppendLine("     , CD_GCAMERA");
+            sql.AppendLine("  FROM TVWL225T");
             sql.AppendLine(" WHERE CD_RTT = :CD_RTT");
 
             command.CommandText = sql.ToString();
@@ -155,7 +140,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="dto">TVWL208TテーブルDTO</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>処理結果</returns>
-        public int CreateNonNotificationInfo(TVWL208TDTO dto, decimal rttCd)
+        public int CreateNonNotificationInfo(TVWL228TDTO dto, decimal rttCd)
         {
             int ret;
 
@@ -170,7 +155,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                         ret = InsertTVWL208T(tx, dto);
 
                         // 来店通知を更新
-                        ret = UpdateTVWL201T(tx, dto, rttCd);
+                        ret = UpdateTVWL225T(tx, dto, rttCd);
 
                         // コミット
                         tx.Commit();
@@ -202,7 +187,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="tx">トランザクション</param>
         /// <param name="dto">TVWL208TテーブルDTO</param>
         /// <returns>処理結果</returns>
-        private int InsertTVWL208T(DbTransaction tx, TVWL208TDTO dto)
+        private int InsertTVWL208T(DbTransaction tx, TVWL228TDTO dto)
         {
             int ret = 0;
 
@@ -213,7 +198,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("INSERT ");
-                sql.AppendLine("  INTO TVWL208T ( ");
+                sql.AppendLine("  INTO TVWL228T ( ");
                 sql.AppendLine("       CD_HTSYARYO ");
                 sql.AppendLine("     , CD_KAISYA ");
                 sql.AppendLine("     , CD_TENPO ");
@@ -244,8 +229,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , :MJ_HTMEMO ");
                 sql.AppendLine("     , :DT_HTTR ");
                 sql.AppendLine("     , :KJ_HTTRMEI ");
-                sql.AppendLine("     , :DT_SAKUSEI ");
-                sql.AppendLine("     , :DT_KOSIN ");
+                sql.AppendLine("     , SYSDATE ");
+                sql.AppendLine("     , SYSDATE ");
                 sql.AppendLine("     , :CD_SKSISYA ");
                 sql.AppendLine("     , :CD_KSNSYA ");
                 sql.AppendLine("     , :CD_SKSIKINO ");
@@ -266,12 +251,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":MJ_HTMEMO", dto.MjHtmemo);
                 command.Add(":DT_HTTR", dto.DtHttr);
                 command.Add(":KJ_HTTRMEI", dto.KjHttrmei);
-                command.Add(":DT_SAKUSEI", dto.DtSakusei);
-                command.Add(":DT_KOSIN", dto.DtKosin);
-                command.Add(":CD_SKSISYA", dto.CdSksisya);
-                command.Add(":CD_KSNSYA", dto.CdKsnsya);
-                command.Add(":CD_SKSIKINO", dto.CdSksikino);
-                command.Add(":CD_KSNKINO", dto.CdKsnkino);
+                command.Add(":CD_SKSISYA", this.UserId);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_SKSIKINO", this.ProgramId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
 
                 ret = this.ExecuteNonQuery(command);
             }
@@ -285,7 +268,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="dto">TVWL208TテーブルDTO</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        private int UpdateTVWL201T(DbTransaction tx, TVWL208TDTO dto, decimal rttCd)
+        private int UpdateTVWL225T(DbTransaction tx, TVWL228TDTO dto, decimal rttCd)
         {
             int ret = 0;
 
@@ -296,10 +279,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
-                sql.AppendLine("UPDATE TVWL201T ");
+                sql.AppendLine("UPDATE TVWL225T ");
                 sql.AppendLine("   SET CD_UKEST = :CD_UKEST ");
                 sql.AppendLine("     , CD_UKESYA = :CD_UKESYA ");
-                sql.AppendLine("     , DT_KOSIN = :DT_KOSIN ");
+                sql.AppendLine("     , DT_KOSIN = SYSDATE ");
                 sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
                 sql.AppendLine(" WHERE CD_RTT = :CD_RTT ");
@@ -307,11 +290,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_UKEST", "5");
-                command.Add(":CD_UKESYA", dto.CdKsnsya);
-                command.Add(":DT_KOSIN", dto.DtKosin);
-                command.Add(":CD_KSNSYA", dto.CdKsnsya);
-                command.Add(":CD_KSNKINO", dto.CdKsnkino);
+                command.Add(":CD_UKEST", "50");
+                command.Add(":CD_UKESYA", this.UserId.Split('@')[0]);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":CD_RTT", rttCd);
 
                 ret = this.ExecuteNonQuery(command);

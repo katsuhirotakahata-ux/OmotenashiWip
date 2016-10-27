@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="dto">受信データ</param>
         /// <returns>来店通知_非通知車両情報の数</returns>
-        public int GetNonNotificationVehicle(TVWL208TDTO dto)
+        public int GetNonNotificationVehicle(TVWL228TDTO dto)
         {
             DbCommand command = this.Connection.CreateCommand();
 

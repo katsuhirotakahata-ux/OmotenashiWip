@@ -365,7 +365,6 @@ visitNotifyList */
     border-radius:6px;
     box-shadow: none;
     float: left;
-    cursor: move;
 }
 
     .visitChip.newChip {
@@ -1247,3 +1246,14 @@ LoadingIcon */
 	transform: rotate(0deg) scale(1.010) skew(0deg) translate(0px);
 	-webkit-box-shadow:0px 3px 6px #000;
 }
+
+ #POPUP_SC9L20124 {
+    position:absolute;
+    z-index:50;
+    width:770px;
+    height:500px;  
+    top: 50%;  /*上端を中央に*/
+    left: 50%;  /*左端を中央に*/
+    margin: -250px 0 0 -385px;  /*縦横の半分をネガティブマージンでずらす*/
+    border-radius: 20px;
+ }

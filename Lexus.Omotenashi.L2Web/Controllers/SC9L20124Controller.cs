@@ -74,8 +74,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 非通知車両情報の登録処理
         /// </summary>
         /// <returns></returns>
-        public ActionResult Resister(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType, string nonNotifyMemo, decimal rttCd) 
-        { 
+        public ActionResult Resister(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType, string nonNotifyMemo, decimal rttCd, string cameraCode)
+        {
+            string ret = "0";
             try
             {
                 // Ajax以外の場合、何もしない
@@ -85,27 +86,28 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     return new EmptyResult();
                 }
 
-                string logParam = string.Format("param:regNoRikusi=[{0}], regNoSyasyu=[{1}], regNoGyotai=[{2}], regNoSeiri=[{3}], nonNotifyType=[{4}], nonNotifyMemo=[{5}], rttCd=[{6}]"
-                                               , regNoRikusi, regNoSyasyu, regNoGyotai, regNoSeiri, nonNotifyType, nonNotifyMemo, rttCd);
+                string logParam = string.Format("param:regNoRikusi=[{0}], regNoSyasyu=[{1}], regNoGyotai=[{2}], regNoSeiri=[{3}], nonNotifyType=[{4}], nonNotifyMemo=[{5}], rttCd=[{6}], cameraCode=[{7}]"
+                                               , regNoRikusi, regNoSyasyu, regNoGyotai, regNoSeiri, nonNotifyType, nonNotifyMemo, rttCd, cameraCode);
 
                 Log.Info(" 非通知車両情報の登録処理 開始" + logParam);
 
                 // 非通知車両情報を登録
                 this.Context.SC9L20124Service.CreateNonNotificationInfo(regNoRikusi, regNoSyasyu, regNoGyotai,  regNoSeiri,  nonNotifyType,  nonNotifyMemo,  rttCd
-                                            , UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.CdSyain, UserInfo.KjSyainMei, FUNC_ID);
+                                            , UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.KjSyainMei);
 
                 // Push通知
-                this.Context.SC9L20124Service.SendPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+                this.Context.SC9L20124Service.SendPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraCode.TrimEnd());
 
                 Log.Info(" 非通知車両情報の登録処理 終了");
-
-                return new EmptyResult();
             }
             catch (Exception e)
             {
                 Log.Error(e);
-                throw;
+                Log.Error(e.StackTrace);
+
+                ret = "非通知車両情報登録処理に失敗しました。再度操作して下さい。";
             }
+            return Content(ret);
         }
 
 

@@ -194,7 +194,15 @@ $(function () {
 
     // 非通知ボタン押下
     $(document).on("click", ".stop", function () {
-        alert("Click stop !!!");
+
+        // パラメータ作成
+        var targetChip = $(this).parents(".visitChip");
+        var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
+
+        var html = "";
+        html = '<iframe id="POPUP_SC9L20124" class="popup" src="../SC9L20124/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>';
+
+        $("#mainArea").append(html);
     });
 
     // 削除解除ボタン押下
@@ -611,4 +619,17 @@ function ShowMessage(message) {
 
     // Message表示
     alert(message);
+}
+
+
+/////////////////////////////////////////////////////////////////////////
+// PopUp画面との連携メソッド
+/////////////////////////////////////////////////////////////////////////
+function SC9L20124ClosePopUp() {
+    $("#POPUP_SC9L20124").hide();
+
+    setTimeout(function () {
+        $("#POPUP_SC9L20124").remove();
+    }, 1000);
+
 }

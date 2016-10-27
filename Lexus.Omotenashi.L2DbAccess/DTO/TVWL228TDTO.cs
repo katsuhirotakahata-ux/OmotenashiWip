@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
     /// <summary> 
     /// —ˆ“X’Ê’m_”ñ’Ê’mŽÔ—¼DTO
     /// </summary> 
-    public class TVWL208TDTO
+    public class TVWL228TDTO
     {
         /// <summary>
         /// ”ñ’Ê’mŽÔ—¼ID
