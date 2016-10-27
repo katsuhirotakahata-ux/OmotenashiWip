@@ -326,6 +326,7 @@ visitNotifyList */
     background: linear-gradient(#dedede, #838383);
     border-bottom-left-radius:10px;
     border-bottom-right-radius:10px;
+    padding-top: 5px;
 }
 
 .printerSetting{
@@ -1237,4 +1238,12 @@ LoadingIcon */
 
 .faceChipSimei, .faceChipZokugara {
     width:110px;
+}
+
+.dropTargetVisitChip {
+   	z-index:39; 
+	-webkit-transform: rotate(0deg) scale(1.010) skew(0deg) translate(0px);
+	-ms-transform: rotate(0deg) scale(1.010) skew(0deg) translate(0px);
+	transform: rotate(0deg) scale(1.010) skew(0deg) translate(0px);
+	-webkit-box-shadow:0px 3px 6px #000;
 }

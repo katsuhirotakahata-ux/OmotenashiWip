@@ -547,6 +547,120 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return ret;
         }
+
+        /// <summary>
+        /// 来店通知チップ削除処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>更新結果</returns>
+        public int DeleteVisitChip(decimal RaitenTutiId)
+        {
+            int ret;
+
+            try
+            {
+                this.Connection.Open();
+                using (DbTransaction tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+
+                        command.Transaction = tx;
+
+                        // SQL構築
+                        StringBuilder sql = new StringBuilder();                
+                        sql.AppendLine(" UPDATE TVWL225T "); 
+                        sql.AppendLine("    SET CD_UKEST = '40' "); 
+                        sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                        sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                        sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                        sql.AppendLine("  WHERE CD_RTT = :CD_RTT "); 
+
+                        command.CommandText = sql.ToString();
+
+                        // パラメータ構築
+                        command.Add(":CD_KSNSYA", this.UserId);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
+                        command.Add(":CD_RTT", RaitenTutiId);
+
+                        ret = this.ExecuteNonQuery(command);
+
+                        // コミット
+                        tx.Commit();
+                    }
+                    catch (Exception)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店通知チップ削除取消処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>更新結果</returns>
+        public int DeleteCancelVisitChip(decimal RaitenTutiId)
+        {
+            int ret;
+
+            try
+            {
+                this.Connection.Open();
+                using (DbTransaction tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+
+                        command.Transaction = tx;
+
+                        // SQL構築
+                        StringBuilder sql = new StringBuilder();
+                        sql.AppendLine(" UPDATE TVWL225T ");
+                        sql.AppendLine("    SET CD_UKEST = '00' ");
+                        sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                        sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                        sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                        sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+                        command.CommandText = sql.ToString();
+
+                        // パラメータ構築
+                        command.Add(":CD_KSNSYA", this.UserId);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
+                        command.Add(":CD_RTT", RaitenTutiId);
+
+                        ret = this.ExecuteNonQuery(command);
+
+                        // コミット
+                        tx.Commit();
+                    }
+                    catch (Exception)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+
+            return ret;
+        }
         #endregion
 
         #region 非公開関数
