@@ -183,7 +183,7 @@ $(function () {
         options.target.dragAndDrop({
             event: options.event,
             zIndex: 40,
-            dragOpacity: 0.7,
+            dragOpacity: 0.9,
             dropOptionList: [
                 { dropElement: $('.visitChipInner') },
                 { dropElement: $('.faceChipDeleteBtn') },
@@ -209,6 +209,7 @@ $(function () {
                 }
 
                 options.target.removeClass('selectArea').css({ opacity: 1 });
+                isOperation = false;
             }
         });
     });

@@ -1232,6 +1232,7 @@ LoadingIcon */
     position: absolute;
     width: 110px;
     height: 130px;
+    cursor:pointer;
 }
 
 .faceChipSimei, .faceChipZokugara {
