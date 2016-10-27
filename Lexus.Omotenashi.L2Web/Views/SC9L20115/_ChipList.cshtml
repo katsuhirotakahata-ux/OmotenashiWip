@@ -221,9 +221,12 @@
                 else if (Model.dispAreaType.Equals("4"))
                 {
                     <!-- 削除/非通知エリア -->
-                    <div class="visDeleteArea">
-                        <input type="button" class="deleteCancel" value="取消" />
-                    </div>
+                    if (item.CdUkest.Equals("５0"))
+                    {
+                        <div class="visDeleteArea">
+                            <input type="button" class="deleteCancel" value="削除取消" />
+                        </div>
+                    }
                 }
                 else
                 {
