@@ -8,12 +8,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
 {
     public class ReservationModel
     {
-
-        // 項目未確定部分
-        //「予約ID」：DBに定義する必要があるか
-        //「来店目的コード」：NSKさんからの依頼であるが（1:サービス,2:洗車,3:商談,9:その他)、どこから取得するか不明
-        //「当日メカ」：星が丘独自の仕様。他の店舗はストール単位なので、ストール名称を代入する？
-
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -35,7 +29,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string DtYoyaku { get; set; }
 
         /// <summary>
-        /// 予約ID？
+        /// 予約ID
         /// </summary>
         public string Cdraitenid { get; set; }
 
@@ -72,7 +66,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 登録NO陸支名称
         /// </summary>
-        public string KjNorikusime { get; set; }
+        public string KjNorikusim { get; set; }
 
         /// <summary>
         /// 登録NO車種区分
@@ -110,19 +104,24 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KjSyaryopoint { get; set; }
 
         /// <summary>
-        /// 来店目的コード？
+        /// 来店目的コード
         /// </summary>
         public string CdMokuteki { get; set; }
 
         /// <summary>
-        /// 来店目的
+        /// 来店目的名称
         /// </summary>
         public string KjMokuteki { get; set; }
 
         /// <summary>
+        /// 通知用来店目的名称
+        /// </summary>
+        public string KjTutimoku { get; set; }
+
+        /// <summary>
         /// 活動
         /// </summary>
-        public string KjKatsudo { get; set; }
+        public string MjKatudo { get; set; }
 
         /// <summary>
         /// 代車車名
@@ -132,27 +131,27 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 代車登録NO陸支コード
         /// </summary>
-        public string CDDAINORIKUSI { get; set; }
+        public string CdDnorikusi { get; set; }
 
         /// <summary>
         /// 代車登録NO陸支名称
         /// </summary>
-        public string KJDAINORIKUSIME { get; set; }
+        public string KjDnorikusim { get; set; }
 
         /// <summary>
         /// 代車登録NO車種区分
         /// </summary>
-        public string KBDAINOSYASYU { get; set; }
+        public string KbDnosyasyu { get; set; }
 
         /// <summary>
         /// 代車登録NO業態コード
         /// </summary>
-        public string CDDAINOGYOTAI { get; set; }
+        public string CdDnogyotai { get; set; }
 
         /// <summary>
         /// 代車登録NO整理番号
         /// </summary>
-        public string NODAINOSEIRI { get; set; }
+        public string NoDnoseiri { get; set; }
 
         /// <summary>
         /// 顧客分類
@@ -162,7 +161,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 購入店舗
         /// </summary>
-        public string KJKOUNYUTENPO { get; set; }
+        public string KjHantenpo { get; set; }
 
         /// <summary>
         /// 担当SC
@@ -170,7 +169,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KjTanto { get; set; }
 
         /// <summary>
-        /// 当日メカ（ストール名称？）
+        /// 当日メカ
         /// </summary>
         public string KjMeka { get; set; }
 
@@ -183,7 +182,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// フリーチェック
         /// </summary>
         public string KbFreechk { get; set; }
-
 
         /// <summary>
         /// 車検満了日
@@ -209,6 +207,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// SMBメモ
         /// </summary>
         public string MjSmbmem { get; set; }
+
+        /// <summary>
+        /// 使用者
+        /// </summary>
+        public string MjSiyosya { get; set; }
+
+        /// <summary>
+        /// ステータス
+        /// </summary>
+        public string CdStatus { get; set; }
 
         /// <summary>
         /// 作成日
