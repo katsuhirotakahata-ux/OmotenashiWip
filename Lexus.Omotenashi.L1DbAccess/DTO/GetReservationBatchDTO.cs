@@ -232,10 +232,16 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KBSINCYU { get; set; }
 
         /// <summary>
-        /// ストール社員名
+        /// ストール社員名(エンジニア単位）
         /// </summary>
         [Column("STALL_KJ_SYAINMEI")]
         public string STALLKJSYAINMEI { get; set; }
+
+        /// <summary>
+        /// ストール社員名（ストール単位）
+        /// </summary>
+        [Column("STALL_SYAINM")]
+        public string STALLSYAINM { get; set; }
 
         /// <summary>
         /// 初度登録年月日
@@ -446,5 +452,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("MJ_KATEGRME")]
         public string MJKATEGRME { get; set; }
+
+        /// <summary>
+        /// 使用者
+        /// </summary>
+        [Column("MJ_SIYOSYA")]
+        public string MJSIYOSYA { get; set; }
     }
 }

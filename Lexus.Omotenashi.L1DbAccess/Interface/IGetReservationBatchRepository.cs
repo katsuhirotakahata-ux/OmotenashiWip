@@ -9,6 +9,6 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
 {
     public interface IGetReservationBatchRepository
     {
-        List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_NowDate, string DD_LastupdateFrom, string DD_LastupdateTo);
+        List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo);
     }
 }

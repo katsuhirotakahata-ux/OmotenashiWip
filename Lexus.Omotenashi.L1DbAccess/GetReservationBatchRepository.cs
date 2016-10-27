@@ -34,7 +34,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="CD_Kaisya">最新更新日自</param>
         /// <param name="CD_Kaisya">最新更新日至</param>
         /// <returns>検索した他シスＤＢのリスト</returns>
-        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_NowDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
@@ -87,6 +87,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S.MJ_YOYKMEMO");
             sb.AppendLine(",SR.CD_YOYKMSAI");
             sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN");
+            sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM");
             sb.AppendLine(",SR.MJ_GYME");
             sb.AppendLine(",NVL(S.NO_YOYAKUID,R.CD_RAITENID) CD_RAITENID");
             sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'YYYYMMDD') H_DATE");
@@ -107,6 +108,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",TSA.CD_SVKATEGR");
             sb.AppendLine(",TSA.MJ_KATEGRME");
             sb.AppendLine(",S.DT_KOSIN");
+            sb.AppendLine(",SF.MJ_SIYOSYA");
             sb.AppendLine(" FROM TBSA001G@ai21j S ");
             sb.AppendLine(" LEFT JOIN TBSA003G@ai21j SD ON SD.CD_KAISYA=S.CD_KAISYA AND SD.CD_TENPO=S.CD_TENPO AND SD.NO_YOYAKUID=S.NO_YOYAKUID AND SD.MJ_SAKUJYO='0'");
             sb.AppendLine(" LEFT JOIN TBSA005G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.NO_YOYAKUID AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
@@ -134,6 +136,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SY3 ON SY3.CD_KAISYA=EP2.CD_KAISYA AND SY3.CD_SYAIN=EP2.CD_SYAIN");
             sb.AppendLine(" LEFT JOIN TBSA012G@ai21j EP3 ON EP3.CD_KAISYA=S3.CD_KAISYA AND EP3.CD_TENPO=S3.CD_TENPO AND EP3.NO_YOYAKUID=S3.NO_YOYAKUID AND EP3.CD_YOYKMSAI=S3.CD_YOYKMSAI");
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SY4 ON SY4.CD_KAISYA=EP3.CD_KAISYA AND SY4.CD_SYAIN=EP3.CD_SYAIN");
+            sb.AppendLine(" LEFT JOIN TBSA011G@ai21j SSW on SSW.CD_KAISYA = SR.CD_KAISYA and SSW.CD_TENPO = SR.CD_TENPO and SSW.NO_STALL = SR.NO_STALL and TO_CHAR(SSW.DT_SAGYO, 'YYYY/MM/DD') = TO_CHAR(SR.DT_SIYOST ,'YYYY/MM/DD')");
+            sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYNS on SYNS.CD_KAISYA=SSW.CD_KAISYA and SYNS.CD_SYAIN=SSW.CD_SYAIN");
             sb.AppendLine(" LEFT JOIN TBTEC00G@ai21j JYM ON JYM.CD_KAISYA=S.CD_KAISYA AND JYM.CD_OKYAKU=S.CD_OKYAKU");
             sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,CD_OKYAKU,SUM(NO_POINT) NO_POINT FROM TBAZ024M@ai21j TCD group by CD_KAISYA,CD_OKYAKU) TCD_SUM ON TCD_SUM.CD_KAISYA=S.CD_KAISYA AND TCD_SUM.CD_OKYAKU=S.CD_OKYAKU");
             sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKD ON RKD.CD_KAISYA=S.CD_KAISYA AND RKD.CD_RIKUSI=S.CD_NORIKUSI");
@@ -153,7 +157,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.CommandText = sb.ToString();
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
-            command.Add(":DD_NowDate", DD_NowDate);
+            command.Add(":DD_NowDate", DD_CurrentDate);
             command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
             command.Add(":DD_LastupdateTo", DD_LastupdateTo);
 
