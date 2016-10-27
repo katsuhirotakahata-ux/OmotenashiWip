@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <returns></returns>
         public string GetCstNameClassName(string KbOnaji)
         {
-            if (KbOnaji.Equals("1"))
+            if (KbOnaji.Equals("0"))
             {
                 return "visCstInfoArea visCstName-Company";
             } 
