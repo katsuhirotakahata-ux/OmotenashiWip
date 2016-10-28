@@ -189,6 +189,117 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return Content(ret);
         }
 
+        /// <summary>
+        /// 受付完了処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="RaihoId">来訪リストID</param>
+        /// <param name="KokyakuId">顧客ID</param>
+        /// <param name="SyaryoId">車両ID</param>
+        /// <param name="CameraCode">カメラコード</param>
+        /// <param name="RaitenMokutekiCd">来店目的コード</param>
+        /// <param name="MatiAzukariKbn">待ち預り区分</param>
+        /// <param name="ModoriDate">引渡し希望日</param>
+        /// <param name="ModoriTime">引渡し希望時間</param>
+        /// <returns></returns>
+        public ActionResult ReceptionCompletion(decimal RaitenTutiId, decimal RaihoId, decimal KokyakuId, decimal SyaryoId, string CameraCode
+            , string RaitenMokutekiCd, string MatiAzukariKbn, string ModoriDate, string ModoriTime)
+        {
+            string ret = "0";
+            try
+            {
+                string param = string.Format("(param:RaitenTutiId=[{0}],raihoId=[{1}],KokyakuId=[{2}],SyaryoId=[{3}],CameraCode=[{4}],RaitenMokutekiCd=[{5}],MatiAzukariKbn=[{6}],ModoriDate=[{7}],ModoriTime=[{8}]"
+                    , RaitenTutiId, RaihoId, KokyakuId, SyaryoId, CameraCode, RaitenMokutekiCd, MatiAzukariKbn, ModoriDate, ModoriTime);
+                Log.Info(" 受付完了処理 開始" + param);
+
+                // 引渡し希望日時をDateTime型へ返還
+                DateTime mDate;
+                DateTime mTime;
+                DateTime.TryParseExact(ModoriDate, "MM/dd", null, System.Globalization.DateTimeStyles.None, out mDate);
+                DateTime.TryParseExact(ModoriTime, "HH:mm", null, System.Globalization.DateTimeStyles.None, out mTime);
+                DateTime modoriDate = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, 0);
+
+                // 受付完了処理
+                this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, RaihoId, SyaryoId, KokyakuId, RaitenMokutekiCd, MatiAzukariKbn, modoriDate, UserInfo.CdSyain);
+
+                // Push通知
+                this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), new string[] { "2140" });
+
+                Log.Info(" 受付完了処理終了");
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                ret = "受付完了処理に失敗しました。再度操作して下さい。";
+            }
+            return Content(ret);
+        }
+
+        /// <summary>
+        /// 来店通知チップ削除処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="CameraCode">カメラコード</param>
+        /// <returns></returns>
+        public ActionResult DeleteVisitChip(decimal RaitenTutiId, string CameraCode)
+        {
+            string ret = "0";
+            try
+            {
+                string param = string.Format("(param:RaitenTutiId=[{0}],CameraCode=[{1}]", RaitenTutiId, CameraCode);
+                Log.Info(" 来店通知チップ削除処理 開始" + param);
+
+                // 来店通知チップ削除処理
+                this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
+
+                // Push通知
+                this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), new string[] { "2120" });
+
+                Log.Info(" 来店通知チップ削除処理");
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                ret = "来店通知チップ削除処理に失敗しました。再度操作して下さい。";
+            }
+            return Content(ret);
+        }
+
+        /// <summary>
+        /// 来店通知チップ削除取消処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="CameraCode">カメラコード</param>
+        /// <returns></returns>
+        public ActionResult DeleteCancelVisitChip(decimal RaitenTutiId, string CameraCode)
+        {
+            string ret = "0";
+            try
+            {
+                string param = string.Format("(param:RaitenTutiId=[{0}],CameraCode=[{1}]", RaitenTutiId, CameraCode);
+                Log.Info(" 来店通知チップ削除取消処理 開始" + param);
+
+                // 来店通知チップ削除取消処理
+                this.Context.SC9L20115Service.DeleteCancelVisitChip(RaitenTutiId);
+
+                // Push通知
+                this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), new string[] { "2130" });
+
+                Log.Info(" 来店通知チップ削除取消処理");
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                ret = "来店通知チップ削除取消処理に失敗しました。再度操作して下さい。";
+            }
+            return Content(ret);
+        }
         #endregion
 
         #region 非公開メソッド

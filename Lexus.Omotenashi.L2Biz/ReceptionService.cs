@@ -32,5 +32,39 @@ namespace Lexus.Omotenashi.L2Biz
 
         #endregion
 
+        #region MyRegion
+        /// <summary>
+        /// 受付完了処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="raihoId">来訪リストID</param>
+        /// <param name="syaryoId">車両ID</param>
+        /// <param name="useKokyakuId">顧客ID(使用者)</param>
+        /// <param name="raitenMokutekiCd">来店目的コード</param>
+        /// <param name="matiazukariKbn">待ち預り区分</param>
+        /// <param name="modoriDate">引渡し希望日時</param>
+        /// <param name="uketukeId">受付ユーザーID</param>
+        public void ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal raihoId, decimal syaryoId, decimal useKokyakuId
+            , string raitenMokutekiCd, string matiazukariKbn, DateTime modori, string uketukeId)
+        {
+            ReceptionCompletionDTO dto = new ReceptionCompletionDTO()
+            {
+                KaisyaCd = kaisyaCd,
+                TenpoCd = tenpoCd,
+                RaitenTutiId = raitenTutiId,
+                RaihoId = raihoId,
+                SyaryoId = syaryoId,
+                UseKokyakuId = useKokyakuId,
+                RaitenMokutekiCd = raitenMokutekiCd,
+                MatiazukariKbn = matiazukariKbn,
+                ModoriDate = modori,
+                UketukeId = uketukeId
+            };
+
+            this.DbContext.ReceptionRepository.ReceptionCompletion(dto);
+        }
+        #endregion
     }
 }

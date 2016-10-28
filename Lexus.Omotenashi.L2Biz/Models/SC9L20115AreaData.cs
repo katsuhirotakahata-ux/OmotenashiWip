@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <returns></returns>
         public string GetCstNameClassName(string KbOnaji)
         {
-            if (KbOnaji.Equals("1"))
+            if (KbOnaji.Equals("0"))
             {
                 return "visCstInfoArea visCstName-Company";
             } 
@@ -74,10 +74,17 @@ namespace Lexus.Omotenashi.L2Biz.Models
         {
             if (target == DateTime.MinValue)
             {
-                return "";
+                return string.Empty;
             }
 
-            return GetDisplayValueOfTime(target);
+            string ret = GetDisplayValueOfTime(target);
+
+            if (ret.Equals("00:00"))
+            {
+                return string.Empty;
+            }
+
+            return ret;
         }
 
 
