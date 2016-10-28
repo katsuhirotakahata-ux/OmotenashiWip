@@ -27,60 +27,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             DbCommand command = this.Connection.CreateCommand();
 
-            //車両登録番号いずれかが空白の場合は、「会社コード、店舗コード、予約年月日」で検索する
-            if (rikusiMe == "" || syasyuKb == "" || gyotaiCd == "" || seiriNo == "")
-            {
-                sb.AppendLine("SELECT");
-                sb.AppendLine(" CD_KAISYA");
-                sb.AppendLine(",CD_TENPO");
-                sb.AppendLine(",CD_OKYAKU");
-                sb.AppendLine(",DT_YOYAKU");
-                sb.AppendLine(",TM_YOTEI");
-                sb.AppendLine(",KN_OKYAKUSE");
-                sb.AppendLine(",KN_OKYAKUME");
-                sb.AppendLine(",KJ_OKYAKUM1");
-                sb.AppendLine(",KJ_OKYAKUM2");
-                sb.AppendLine(",KJ_NORIKUSIM");
-                sb.AppendLine(",KB_NOSYASYU");
-                sb.AppendLine(",CD_NOGYOTAI");
-                sb.AppendLine(",NO_NOSEIRI");
-                sb.AppendLine(",MJ_SYAMEI");
-                sb.AppendLine(",KJ_COLOR");
-                sb.AppendLine(",CD_COLOR");
-                sb.AppendLine(",CD_MOKUTEKI");
-                sb.AppendLine(",KJ_MOKUTEKI");
-                sb.AppendLine(",KJ_TUTIMOKU");
-                sb.AppendLine(",MJ_KATUDO");
-                sb.AppendLine(",MJ_DAISYAME");
-                sb.AppendLine(",KJ_DNORIKUSIM");
-                sb.AppendLine(",KB_DNOSYASYU");
-                sb.AppendLine(",CD_DNOGYOTAI");
-                sb.AppendLine(",NO_DNOSEIRI");
-                sb.AppendLine(",KJ_BUNRUI");
-                sb.AppendLine(",KJ_HANTENPO");
-                sb.AppendLine(",KJ_TANTO");
-                sb.AppendLine(",KJ_MEKA");
-                sb.AppendLine(",KB_ROYAL");
-                sb.AppendLine(",KB_FREECHK");
-                sb.AppendLine(",DD_SYKNMANR");
-                sb.AppendLine(",DD_SYODOTOR");
-                sb.AppendLine(",NU_SOUKOUKM");
-                sb.AppendLine(",MJ_ZYUYOMEM");
-                sb.AppendLine(",MJ_SMBMEM");
-                sb.AppendLine(",MJ_SIYOSYA");
-                sb.AppendLine(",CD_STATUS");
-                sb.AppendLine(" FROM TVWL101T");
-                sb.AppendLine(" WHERE");
-                sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
-                sb.AppendLine(" and CD_TENPO = :CD_TENPO");
-                sb.AppendLine(" and DT_YOYAKU = :DT_YOYAKU");
-
-                command.CommandText = sb.ToString();
-                command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
-                command.Add(":DT_YOYAKU", yoyakuDt);
-            }
-            else
+            //車両登録番号がすべて空白でない場合は、「会社コード、店舗コード、予約年月日、車両登録番号」で検索する
+            if (rikusiMe != "" && syasyuKb != "" && gyotaiCd != "" && seiriNo != "")
             {
                 sb.AppendLine("SELECT");
                 sb.AppendLine(" CD_KAISYA");
@@ -139,6 +87,59 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":KB_NOSYASYU", syasyuKb);
                 command.Add(":CD_NOGYOTAI", gyotaiCd);
                 command.Add(":NO_NOSEIRI", seiriNo);
+            }
+            else
+            {
+                //車両登録番号のいずれかが空白の場合は、「会社コード、店舗コード、予約年月日」で検索する
+                sb.AppendLine("SELECT");
+                sb.AppendLine(" CD_KAISYA");
+                sb.AppendLine(",CD_TENPO");
+                sb.AppendLine(",CD_OKYAKU");
+                sb.AppendLine(",DT_YOYAKU");
+                sb.AppendLine(",TM_YOTEI");
+                sb.AppendLine(",KN_OKYAKUSE");
+                sb.AppendLine(",KN_OKYAKUME");
+                sb.AppendLine(",KJ_OKYAKUM1");
+                sb.AppendLine(",KJ_OKYAKUM2");
+                sb.AppendLine(",KJ_NORIKUSIM");
+                sb.AppendLine(",KB_NOSYASYU");
+                sb.AppendLine(",CD_NOGYOTAI");
+                sb.AppendLine(",NO_NOSEIRI");
+                sb.AppendLine(",MJ_SYAMEI");
+                sb.AppendLine(",KJ_COLOR");
+                sb.AppendLine(",CD_COLOR");
+                sb.AppendLine(",CD_MOKUTEKI");
+                sb.AppendLine(",KJ_MOKUTEKI");
+                sb.AppendLine(",KJ_TUTIMOKU");
+                sb.AppendLine(",MJ_KATUDO");
+                sb.AppendLine(",MJ_DAISYAME");
+                sb.AppendLine(",KJ_DNORIKUSIM");
+                sb.AppendLine(",KB_DNOSYASYU");
+                sb.AppendLine(",CD_DNOGYOTAI");
+                sb.AppendLine(",NO_DNOSEIRI");
+                sb.AppendLine(",KJ_BUNRUI");
+                sb.AppendLine(",KJ_HANTENPO");
+                sb.AppendLine(",KJ_TANTO");
+                sb.AppendLine(",KJ_MEKA");
+                sb.AppendLine(",KB_ROYAL");
+                sb.AppendLine(",KB_FREECHK");
+                sb.AppendLine(",DD_SYKNMANR");
+                sb.AppendLine(",DD_SYODOTOR");
+                sb.AppendLine(",NU_SOUKOUKM");
+                sb.AppendLine(",MJ_ZYUYOMEM");
+                sb.AppendLine(",MJ_SMBMEM");
+                sb.AppendLine(",MJ_SIYOSYA");
+                sb.AppendLine(",CD_STATUS");
+                sb.AppendLine(" FROM TVWL101T");
+                sb.AppendLine(" WHERE");
+                sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+                sb.AppendLine(" and CD_TENPO = :CD_TENPO");
+                sb.AppendLine(" and DT_YOYAKU = :DT_YOYAKU");
+
+                command.CommandText = sb.ToString();
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":DT_YOYAKU", yoyakuDt);
             }
             this.Fill(dt, command);
             List<ReservationDTO> list = new List<ReservationDTO>();
