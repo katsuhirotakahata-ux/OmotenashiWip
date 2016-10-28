@@ -356,11 +356,16 @@ $(function () {
         var targetChip = $(this).parents(".visitChip");
         var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
 
-        var html = "";
-        html = '<iframe id="POPUP_SC9L20124" class="popup" src="../SC9L20124/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>';
+        var frame = $('<iframe id="POPUP_SC9L20124" class="popup" src="../SC9L20124/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
-        $("#mainArea").append(html);
+        $("#mainArea").append(frame);
         $('#overlay').show();
+
+        frame.load(function () {
+
+            $(this).show();
+        });
+
     });
 
     // 削除解除ボタン押下
