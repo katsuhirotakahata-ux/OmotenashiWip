@@ -32,9 +32,10 @@
         };
         // 通知履歴ボタン押下
         $(function () {
-            $('#btnNofHis').on('click', function (e) {
+            // 非通知設定
+            $("#MngBtnNofSet").on("click", function () {
                 $("#divLoadingIcon").show();
-                location.href = '@Url.Content("~/SC9L20121/")';
+                location.href = '@Url.Content("~/SC9L20125/")';
             });
         });
 
@@ -84,6 +85,7 @@
                 <input id="SeachText" type="text" class="seachTxt" value="" />
                 <input id="SeachBtn" type="button" class="seachBtn" value="検索" />
                 <input id="SeachClearBtn" type="button" class="clearBtn" value="クリア" />
+@*                
                 <div id="MngBtnAdd" class="MngChip">
                     <div class="MngChipTitle">追加</div>
                     <div class="MngChipIcon MngAdd"></div>
@@ -93,6 +95,7 @@
                     <div class="MngChipTitle CarWashTxt">90</div>
                     <div class="MngChipTitle CarWashTxt2">min</div>
                 </div>
+*@
                 <div id="MngBtnNofSet" class="MngChip">
                     <div class="MngChipTitle">非通知設定</div>
                     <div class="MngChipIcon MngNofSet"></div>
@@ -105,8 +108,16 @@
                 <div class="faceAuthentication">          
                     <div class="faceListLeftArrow">
                         <select id="raitenKbn" class="raitenSel">
-                            <option value="01" selected="selected">午前</option>
-                            <option value="02">午後</option>
+                            @if (Model.FaceAreaInitDispType.Equals("01"))
+                            {
+                                <option value="01" selected="selected">午前中</option>
+                                <option value="02">午後</option>
+                            }
+                            else
+                            {
+                                <option value="01">午前中</option>
+                                <option value="02" selected="selected">午後</option>
+                            }
                         </select>
                     </div>
                     <div id="faceListLoading" class="SC9L20115_Loading">
@@ -131,7 +142,7 @@
                         <div id="ClosedListAreaTab" class="tabHeader" data-idx="3">退　店</div>
                         <div id="DeleteListAreaTab" class="tabHeader" data-idx="4">削　除／非通知</div>
                         <div class="sectionHeaderbg">
-                            <div id="PrinterSettingBtn" class="printerSetting"></div>
+                            @*<div id="PrinterSettingBtn" class="printerSetting"></div>*@
                             <div id="CameraSettingBtn" class="notificationSetting"></div>
                         </div>
                     </div>

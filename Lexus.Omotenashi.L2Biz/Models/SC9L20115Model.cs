@@ -67,12 +67,17 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public SC9L20115AndonAreaData AndonData { get; set; }
 
         /// <summary>
+        /// 顔認証エリアの表示対象リストの初期選択値
+        /// </summary>
+        public string FaceAreaInitDispType { get; set; }
+
+        /// <summary>
         /// 顔認証エリア情報
         /// </summary>
         public SC9L20115FaceAreaData FaceAreaData { get; set; }
 
         /// <summary>
-        /// 顔認証エリア情報
+        /// ゲートカメラ情報リスト
         /// </summary>
         public List<SC9L20115GateCameraData> GateCameraList { get; set; }
     }

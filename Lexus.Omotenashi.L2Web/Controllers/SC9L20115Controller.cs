@@ -51,6 +51,18 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
                 }
 
+                // 顔認証エリアの表示条件リストの初期値を指定
+                DateTime nowDate = DateTime.Now;
+
+                if (nowDate.Hour >= 0 && nowDate.Hour < 13)
+                {
+                    this.Model.FaceAreaInitDispType = "01";
+                }
+                else
+                {
+                    this.Model.FaceAreaInitDispType = "02";
+                }
+
                 Log.Info(" 初期表示処理 終了");
 
                 return View(this.Model);

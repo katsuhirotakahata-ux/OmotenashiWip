@@ -1249,7 +1249,7 @@ LoadingIcon */
 
  #POPUP_SC9L20124 {
     position:absolute;
-    z-index:50;
+    z-index:501;
     width:770px;
     height:500px;  
     top: 50%;  /*上端を中央に*/

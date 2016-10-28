@@ -60,8 +60,29 @@ $(function () {
     }
 
     /////////////////////////////////////////////////////////////////////////
+    // オーバーレイイベント
+    /////////////////////////////////////////////////////////////////////////
+    // オーバーレイ押下
+    $("#overlay").on("click", function () {
+
+        // ゲートカメラ設定画面
+        if ($('#GateCameraSetting').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#GateCameraSetting').hide();
+            $('#overlay').hide();
+        }
+
+        // 非通知表示設定画面
+        if ($('#POPUP_SC9L20124').is(':visible')) {
+            // 表示中の場合は閉じる
+            SC9L20124ClosePopUp();
+        }
+    });
+
+    /////////////////////////////////////////////////////////////////////////
     // 管理ボタン操作イベント
     /////////////////////////////////////////////////////////////////////////
+
 
     /////////////////////////////////////////////////////////////////////////
     // 検索エリア操作イベント
@@ -339,6 +360,7 @@ $(function () {
         html = '<iframe id="POPUP_SC9L20124" class="popup" src="../SC9L20124/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>';
 
         $("#mainArea").append(html);
+        $('#overlay').show();
     });
 
     // 削除解除ボタン押下
@@ -764,6 +786,7 @@ function ShowMessage(message) {
 /////////////////////////////////////////////////////////////////////////
 function SC9L20124ClosePopUp() {
     $("#POPUP_SC9L20124").hide();
+    $('#overlay').hide();
 
     setTimeout(function () {
         $("#POPUP_SC9L20124").remove();

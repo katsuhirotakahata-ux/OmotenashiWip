@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , T1.CD_SKSIKINO ");
                 sql.AppendLine("     , T1.CD_KSNKINO ");
                 sql.AppendLine("     , T2.MJ_HTNM ");
-                sql.AppendLine("  FROM TVWL208T T1 ");
+                sql.AppendLine("  FROM TVWL228T T1 ");
                 sql.AppendLine("     , TVWL202M T2 ");
                 sql.AppendLine(" WHERE T1.CD_KAISYA = T2.CD_KAISYA ");
                 sql.AppendLine("   AND T1.CD_TENPO = T2.CD_TENPO ");
@@ -167,7 +167,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                         // SQL構築
                         StringBuilder sql = new StringBuilder();
                         sql.AppendLine("DELETE ");
-                        sql.AppendLine("  FROM TVWL208T ");
+                        sql.AppendLine("  FROM TVWL228T ");
                         sql.AppendLine(" WHERE CD_HTSYARYO = :CD_HTSYARYO ");
 
                         command.CommandText = sql.ToString();
