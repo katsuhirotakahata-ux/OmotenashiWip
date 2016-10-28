@@ -171,15 +171,26 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
+        /// DBの検索結果の取得箇所指定
+        /// </summary>
+        public static class ItemSelect
+        {
+            /// <summary>
+            /// 検索結果の最初の行を指定
+            /// </summary>
+            public static readonly int numLineIndex = 0;
+        }
+
+        /// <summary>
         /// Push通知の内容
         /// </summary>
         public static class ItemPush
         {
             //新規/既存紐付無
-            public static readonly string tutiId_SinkiOrNolink = "2200";
+            public static readonly string sinkiOrNolinkTutiId = "2200";
 
             //既存紐付有
-            public static readonly string tutiId_Linking = "2210";
+            public static readonly string linkingTutiId = "2210";
         }
 
         /// <summary>
@@ -378,36 +389,21 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         if (dtKokyakukihon.Rows.Count > 0)
                         {
                             //該当データの顧客IDを保持
-                            decimal kokyakuId = decimal.Parse(dtKokyakukihon.Rows[0]["CD_CSTMR"].ToString());
+                            decimal kokyakuId = decimal.Parse(dtKokyakukihon.Rows[ItemSelect.numLineIndex]["CD_CSTMR"].ToString());
                             //顧客関連性の取得
                             DataTable dtKokyakuKnarensei = this.DbContext.IC9L20130Repository.GetKokyakuKanrensei(kokyakuId);
                             //顧客関連性に紐付くデータが存在する場合
                             if (dtKokyakuKnarensei.Rows.Count > 0)
                             {
                                 //該当データの車両IDを保持
-                                decimal syaryoId = decimal.Parse(dtKokyakuKnarensei.Rows[0]["CD_VCL"].ToString());
+                                decimal syaryoId = decimal.Parse(dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex]["CD_VCL"].ToString());
                                 //該当データの顧客ID(使用者)を保持する
-                                decimal ownKokyakuId = decimal.Parse(dtKokyakuKnarensei.Rows[0]["CD_OWCSTMR"].ToString());
+                                decimal ownKokyakuId = decimal.Parse(dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex]["CD_OWCSTMR"].ToString());
                                 //来店通知の取得
                                 DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(syaryoId, ownKokyakuId);
                                 //来店通知に紐付くデータが存在する場合
                                 if (dtRaitenTuti.Rows.Count > 0)
                                 {
-                                    //おもてなし_顧客基本の更新、来店_客リストの登録
-                                    /*this.DbContext.IC9L20130Repository.UpdateKokyakuKihonAndInsertRaitenkyakuList(
-                                        kaoTourokuId,
-                                        info.MjKaoImageSPath,
-                                        info.MjKaoImageLPath,
-                                        decimal.Parse(dtRaitenTuti.Rows[0]["CD_RTT"].ToString()),
-                                        kaotutiCd,
-                                        kokyakuId,
-                                        dtKokyakukihon.Rows[0]["KN_SIMEI"].ToString(),
-                                        dtKokyakukihon.Rows[0]["KJ_SIMEI"].ToString(),
-                                        dtKokyakuKnarensei.Rows[0]["KB_ZOKUGARA"].ToString(),
-                                        ItemUpdate.unknownUser,
-                                        ItemUpdate.programId
-                                        );*/
-
                                     //おもてなし_顧客基本の更新と来店_客リストの登録を実施
                                     try
                                     {
@@ -417,7 +413,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                             try
                                             {
                                                 //おもてなし_顧客基本の更新
-                                                if (this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(kaoTourokuId, info.MjKaoImageLPath, info.MjKaoImageSPath, ItemUpdate.unknownUser, ItemUpdate.programId) < 1)
+                                                if (this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(tx, kaoTourokuId, info.MjKaoImageLPath, info.MjKaoImageSPath, ItemUpdate.unknownUser, ItemUpdate.programId) < 1)
                                                 {
                                                     //更新件数が0件の場合、9002：おもてなし_顧客基本_更新エラーとする
                                                     result.resultCode = ItemError.updateKokyakukihonError;
@@ -441,12 +437,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                             {
                                                 //来店_客リストの登録
                                                 this.DbContext.IC9L20130Repository.SaveRaitenKyakuList(
-                                                    decimal.Parse(dtRaitenTuti.Rows[0]["CD_RTT"].ToString()),
+                                                    tx,
+                                                    decimal.Parse(dtRaitenTuti.Rows[ItemSelect.numLineIndex]["CD_RTT"].ToString()),
                                                     kaotutiCd,
                                                     kokyakuId,
-                                                    dtKokyakukihon.Rows[0]["KN_SIMEI"].ToString(),
-                                                    dtKokyakukihon.Rows[0]["KJ_SIMEI"].ToString(),
-                                                    dtKokyakuKnarensei.Rows[0]["KB_ZOKUGARA"].ToString(),
+                                                    dtKokyakukihon.Rows[ItemSelect.numLineIndex]["KN_SIMEI"].ToString(),
+                                                    dtKokyakukihon.Rows[ItemSelect.numLineIndex]["KJ_SIMEI"].ToString(),
+                                                    dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex]["KB_ZOKUGARA"].ToString(),
                                                     ItemUpdate.unknownUser,
                                                     ItemUpdate.programId);
                                             }
@@ -478,7 +475,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 {
                                     //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
                                     sinkiOrNolinkingPushFlg = true;
-                                    //来店通知が取得できない場合も正常終了
+                                    //来店通知が取得できない場合は正常終了とする
                                     result.resultCode = WebServiceUtil.Succeed;
                                     result.resultMessage = string.Empty;
                                 }
@@ -539,13 +536,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (sinkiOrNolinkingPushFlg)
             {
                 //管理モニターにPush送信
-                SendPush(kaisyaCd, tenpoCd, ItemPush.tutiId_SinkiOrNolink);
+                SendPush(kaisyaCd, tenpoCd, ItemPush.sinkiOrNolinkTutiId);
             }
             //リクエストの顔情報で既存の紐付くデータが存在する場合
             if (linkingPushFlg)
             {
                 //管理モニターにPush送信
-                SendPush(kaisyaCd, tenpoCd, ItemPush.tutiId_Linking);
+                SendPush(kaisyaCd, tenpoCd, ItemPush.linkingTutiId);
             }
 
             return resultList;
