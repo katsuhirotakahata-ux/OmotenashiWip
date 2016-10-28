@@ -153,6 +153,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00203.js">
+      <Link>Scripts\OC9L00203.js</Link>
+    </Content>
     <Content Include="Content\Common.css" />
     <Content Include="Content\L2Common.css" />
     <Content Include="Content\L2Common_PC.css" />
