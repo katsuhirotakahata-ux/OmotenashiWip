@@ -159,7 +159,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 車両登録NO
                 update.CdNorikusi = dto.CDNORIKUSI ?? string.Empty;
-                update.KjRikusim = dto.KJRIKUSIM ?? string.Empty;
+                update.KjNorikusim = dto.KJRIKUSIM ?? string.Empty;
                 update.KbNosyasyu = dto.KBNOSYASYU ?? string.Empty;
                 update.CdNogyotai = dto.CDNOGYOTAI ?? string.Empty;
                 update.NoNoseiri = dto.NONOSEIRI ?? string.Empty;
@@ -169,7 +169,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 代車登録NO
                 update.CdDnorikusi = dto.CDDNORIKUSI ?? string.Empty;
-                update.KjDrikusim = dto.KJDRIKUSIM ?? string.Empty;
+                update.KjDnorikusim = dto.KJDRIKUSIM ?? string.Empty;
                 update.KbDnosyasyu = dto.KBDNOSYASYU ?? string.Empty;
                 update.CdDnogyotai = dto.CDDNOGYOTAI ?? string.Empty;
                 update.NoDnoseiri = dto.NODNOSEIRI ?? string.Empty;

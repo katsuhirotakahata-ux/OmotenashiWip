@@ -78,8 +78,8 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 登録NO陸支名称
         /// </summary>
-        [Column("KJ_RIKUSIM")]
-        public string KjRikusim { get; set; }
+        [Column("KJ_NORIKUSIM")]
+        public string KjNorikusim { get; set; }
 
         /// <summary>
         /// 登録NO車種区分
@@ -162,8 +162,8 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 代車登録NO陸支名称
         /// </summary>
-        [Column("KJ_DRIKUSIM")]
-        public string KjDrikusim { get; set; }
+        [Column("KJ_DNORIKUSIM")]
+        public string KjDnorikusim { get; set; }
 
         /// <summary>
         /// 代車登録NO車種区分
