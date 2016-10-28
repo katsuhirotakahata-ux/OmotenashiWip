@@ -139,6 +139,7 @@
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
     <Compile Include="Controllers\SC9L20115Controller.cs" />
+    <Compile Include="Controllers\SC9L20116Controller.cs" />
     <Compile Include="Controllers\SC9L20121Controller.cs" />
     <Compile Include="Controllers\SC9L20124Controller.cs" />
     <Compile Include="Controllers\SC9L20125Controller.cs" />
@@ -155,8 +156,10 @@
     <Content Include="Content\Common.css" />
     <Content Include="Content\L2Common.css" />
     <Content Include="Content\L2Common_PC.css" />
+    <Content Include="Content\L2Common_PopUp.css" />
     <Content Include="Content\Management_PC.css" />
     <Content Include="Content\SC9L20115.css" />
+    <Content Include="Content\SC9L20116.css" />
     <Content Include="Content\SC9L20121.css" />
     <Content Include="Content\Management.css" />
     <Content Include="Content\SC9L20124.css" />
@@ -274,6 +277,7 @@
     <Content Include="Scripts\SC9L20115Draggable.js" />
     <Content Include="Scripts\ReceptionBoardJson.js" />
     <Content Include="Scripts\SC9L20115.js" />
+    <Content Include="Scripts\SC9L20116.js" />
     <Content Include="Scripts\SC9L20121.js" />
     <Content Include="Scripts\SC9L20124.js" />
     <Content Include="Sound\003.mp3" />
@@ -316,6 +320,7 @@
     <Content Include="Views\SC9L20115\_ChipList.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
+    <Content Include="Views\SC9L20116\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
