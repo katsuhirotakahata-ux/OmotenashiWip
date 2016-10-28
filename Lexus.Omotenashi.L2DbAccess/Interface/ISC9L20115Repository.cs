@@ -72,8 +72,30 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="KokyakuId">顧客ID(使用者)</param>
         /// <param name="KokyakuId">顧客ID</param>
         /// <returns>更新結果</returns>
-        int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal KokyakuId);
+        int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId);
+
+        /// <summary>
+        /// 顔画像チップの削除処理
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>更新結果</returns>
+        int DeleteFaceChip(decimal KaoTutiId);
+
+        /// <summary>
+        /// 来店通知チップ削除処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>更新結果</returns>
+        int DeleteVisitChip(decimal RaitenTutiId);
+
+        /// <summary>
+        /// 来店通知チップ削除取消処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>更新結果</returns>
+        int DeleteCancelVisitChip(decimal RaitenTutiId);
     }
 }

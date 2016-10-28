@@ -3,130 +3,126 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Xml;
-using System.Xml.Linq;
-using Lexus.Omotenashi.L2Biz.Util;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {
     /// <summary>
-    /// 顔認証紐付結果取得IFの要求XMLをチェックし、有効な値を抽出して　保持するデータクラス
+    /// IC9L20136_顔認証紐付結果取得受信IFの要求XMLをチェックし、有効な値を抽出して保持するデータクラス。
     /// </summary>
+    /// <remarks>解析用のXML情報を格納するクラス</remarks>
+    [System.Xml.Serialization.XmlRoot("Request")]
     public class IC9L20136RequestXmlData
     {
-        #region 公開プロパティ
+        /// <summary>
+        /// Headタグの定義
+        /// </summary>
+        /// <remarks></remarks>
+        [System.Xml.Serialization.XmlElementAttribute(ElementName = "Head", IsNullable = false)]
+        private RootHead outHead;
 
         /// <summary>
-        /// 送信日付
+        /// Detailタグの定義
         /// </summary>
-        public string TransmissionDate { get; private set; }
+        /// <remarks></remarks>
+        [System.Xml.Serialization.XmlElementAttribute(ElementName = "Detail", IsNullable = false)]
+        private RootDetail outDetail;
 
         /// <summary>
-        /// 会社コード
+        /// Headerタグ用プロパティ
         /// </summary>
-        public string KaisyaCode { get; private set; }
-
-        /// <summary>
-        /// 店舗コード
-        /// </summary>
-        public string TenpoCode { get; private set; }
-
-        #endregion
-
-        #region コンストラクタ
-
-        /// <summary>
-        /// コンストラクタ
-        /// XMLオブジェクトを受け取り、値のチェック・抽出を行い、プロパティに保持する
-        /// </summary>
-        /// <param name="xmlDocument"></param>
-        public IC9L20136RequestXmlData(XDocument xmlDocument)
+        /// <value></value>
+        /// <returns></returns>
+        /// <remarks></remarks>
+        public RootHead Head
         {
-            LoadData(xmlDocument);
-            CheckData();
-        }
-
-        #endregion
-
-        #region 公開定数
-        
-        /// <summary>
-        /// 入力XML共通の属性項目ごとのエラーコード
-        /// </summary>
-        public static class ItemID
-        {
-            /// <summary>
-            /// 送信日時
-            /// </summary>
-            public static readonly string TransmissionDate = "001";
-
-            /// <summary>
-            /// 会社コード
-            /// </summary>
-            public static readonly string KaisyaCode = "002";
-
-            /// <summary>
-            /// 店舗コード
-            /// </summary>
-            public static readonly string TenpoCode = "003";
-
+            get { return outHead; }
+            set { outHead = value; }
         }
 
         /// <summary>
-        /// 入力XML共通の属性項目ごとのサイズ
+        /// Detailタグ用プロパティ
         /// </summary>
-        public static class ItemSize
+        /// <value></value>
+        /// <returns></returns>
+        /// <remarks></remarks>
+        public RootDetail Detail
         {
-            /// <summary>
-            /// 送信日時
-            /// </summary>
-            public static readonly int TransmissionDate = 19;
-
-            /// <summary>
-            /// 会社コード
-            /// </summary>
-            public static readonly int KaisyaCode = 2;
-
-            /// <summary>
-            /// 店舗コード
-            /// </summary>
-            public static readonly int TenpoCode = 3;
-        }
-        #endregion
-
-        #region 非公開関数
-
-        /// <summary>
-        /// XMLオブジェクトからプロパティに値を設定する
-        /// </summary>
-        /// <param name="dataXml">XMLオブジェクト</param>
-        private void LoadData(XDocument dataXml)
-        {
-            //Headノードの値設定
-            XElement headNode = WebServiceUtil.Track(dataXml, "Request", "Head");
-            TransmissionDate = WebServiceUtil.Value(WebServiceUtil.Track(headNode, "TransmissionDate"));
-            
-            //Detailノードの値設定
-            XElement detailNode = WebServiceUtil.Track(dataXml, "Request", "Detail");
-            KaisyaCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdKaisya"));
-            TenpoCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdTenpo"));
+            get { return outDetail; }
+            set { outDetail = value; }
         }
 
         /// <summary>
-        /// プロパティに読み込んだ要求XML設定値をチェックする
+        /// Headタグ用クラス
         /// </summary>
-        private void CheckData()
+        /// <remarks></remarks>
+        public class RootHead
         {
-            //送信日付
-            WebServiceUtil.CheckItemValue(TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+            /// <summary>
+            /// TransmissionDateタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
+            private string outTransmissionDate;
 
-            //会社コード
-            WebServiceUtil.CheckItemValue(KaisyaCode, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
-
-            //店舗コード
-            WebServiceUtil.CheckItemValue(TenpoCode, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+            /// <summary>
+            /// TransmissionDateタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
+            public string TransmissionDate
+            {
+                get { return outTransmissionDate; }
+                set { outTransmissionDate = value; }
+            }
         }
 
-        #endregion
+        /// <summary>
+        /// Detailタグ用クラス
+        /// </summary>
+        /// <remarks></remarks>
+        public class RootDetail
+        {
+            /// <summary>
+            /// CdKaisyaタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdKaisya", IsNullable = false)]
+            private String outCdKaisya;
+
+            /// <summary>
+            /// CdKaisyaタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdKaisya", IsNullable = false)]
+            public String CdKaisya
+            {
+                get { return outCdKaisya; }
+                set { outCdKaisya = value; }
+            }
+
+            /// <summary>
+            /// CdTenpoタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdTenpo", IsNullable = false)]
+            private String outCdTenpo;
+
+            /// <summary>
+            /// CdTenpoタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdTenpo", IsNullable = false)]
+            public String CdTenpo
+            {
+                get { return outCdTenpo; }
+                set { outCdTenpo = value; }
+            }
+        }
     }
 }

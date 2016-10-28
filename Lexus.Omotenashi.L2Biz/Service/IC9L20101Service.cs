@@ -210,7 +210,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
             // データモデル作成
-            TVWL208TDTO dto = new TVWL208TDTO();
+            TVWL228TDTO dto = new TVWL228TDTO();
             dto.CdKaisya = kaisyaCd;
             dto.CdTenpo = tenpoCd;
             dto.KjRikusim = rikusimKj;

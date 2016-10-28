@@ -23,12 +23,16 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// Detailタグの定義
         /// </summary>
+        /// <remarks></remarks>
         [System.Xml.Serialization.XmlElementAttribute(ElementName = "Detail", IsNullable = false)]
         private RootDetail outDetail;
 
         /// <summary>
         /// Headerタグ用プロパティ
         /// </summary>
+        /// <value></value>
+        /// <returns></returns>
+        /// <remarks></remarks>
         public RootHead Head
         {
             get { return outHead; }
@@ -38,6 +42,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// Detailタグ用プロパティ
         /// </summary>
+        /// <value></value>
+        /// <returns></returns>
+        /// <remarks></remarks>
         public RootDetail Detail
         {
             get { return outDetail; }
@@ -47,23 +54,29 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// Headタグ用クラス
         /// </summary>
+        /// <remarks></remarks>
         public class RootHead
         {
             /// <summary>
             /// ReceivedDateタグの定義
             /// </summary>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "ReceivedDate", IsNullable = false)]
             private string outReceivedDate;
 
             /// <summary>
             /// TransmissionDateタグの定義
             /// </summary>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
             private string outTransmissionDate;
 
             /// <summary>
             /// ReceivedDateタグ用のプロパティ
             /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "ReceivedDate", IsNullable = false)]
             public string ReceivedDate
             {
@@ -74,6 +87,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// <summary>
             /// TransmissionDateタグ用のプロパティ
             /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
             public string TransmissionDate
             {
@@ -85,61 +101,77 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// Detailタグ用クラス
         /// </summary>
+        /// <remarks></remarks>
         public class RootDetail
         {
             /// <summary>
             /// Commonタグの定義
             /// </summary>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "Common", IsNullable = false)]
-            private DetailCommon outCommon;
+            private Common outCommon;
 
             /// <summary>
             /// Commonタグ用のプロパティ
             /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "Common", IsNullable = false)]
-            public DetailCommon Common
+            public Common Common
             {
                 get { return outCommon; }
                 set { outCommon = value; }
             }
 
             /// <summary>
-            /// ResultLinkingKaoImageListの定義
+            /// ResultLinkingKaoImageListタグの定義
             /// </summary>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultLinkingKaoImageList", IsNullable = false)]
-            private DetailResultLinkingKaoImageList outResultLinkingKaoImageList;
+            private ResultLinkingKaoImageList outResultLinkingKaoImageList;
 
             /// <summary>
             /// ResultLinkingKaoImageListタグ用のプロパティ
             /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultLinkingKaoImageList", IsNullable = false)]
-            public DetailResultLinkingKaoImageList ResultLinkingKaoImageList
+            public ResultLinkingKaoImageList ResultLinkingKaoImageList
             {
                 get { return outResultLinkingKaoImageList; }
                 set { outResultLinkingKaoImageList = value; }
             }
+
         }
 
         /// <summary>
         /// Commonタグ用クラス
         /// </summary>
-        public class DetailCommon
+        /// <remarks></remarks>
+        public class Common
         {
             /// <summary>
             /// ResultCodeタグの定義
             /// </summary>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultCode", IsNullable = false)]
             private string outResultCode;
 
             /// <summary>
             /// Messageタグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = false)]
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = true)]
             private string outMessage;
 
             /// <summary>
             /// ResultCodeタグ用のプロパティ
             /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultCode", IsNullable = false)]
             public string ResultCode
             {
@@ -150,94 +182,132 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// <summary>
             /// Messageタグ用のプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = false)]
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = true)]
             public string Message
             {
                 get { return outMessage; }
                 set { outMessage = value; }
             }
+
         }
 
         /// <summary>
         /// ResultLinkingKaoImageListタグ用クラス
         /// </summary>
-        public class DetailResultLinkingKaoImageList
+        /// <remarks></remarks>
+        public class ResultLinkingKaoImageList
         {
             /// <summary>
-            /// ResultLinkingInfomationタグの定義
+            /// ResultLinkingInformationタグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultLinkingInfomation", IsNullable = false)]
-            private List<ResultLinkingInfomation> outResultLinkingInfomation;
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultLinkingInformation", IsNullable = false)]
+            private List<ResultLinkingInformation> outResultLinkingInformation;
 
             /// <summary>
-            /// ResultLinkingInfomationタグ用のプロパティ
+            /// ResultLinkingInformationタグ用のプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultLinkingInfomation", IsNullable = false)]
-            public List<ResultLinkingInfomation> ResultLinkingInfomation
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultLinkingInformation", IsNullable = false)]
+            public List<ResultLinkingInformation> ResultLinkingInformation
             {
-                get { return outResultLinkingInfomation; }
-                set { outResultLinkingInfomation = value; }
+                get { return outResultLinkingInformation; }
+                set { outResultLinkingInformation = value; }
             }
+
         }
 
         /// <summary>
-        /// ResultLinkingInfomationタグ用クラス
+        /// ResultLinkingInformationタグ用クラス
         /// </summary>
-        public class ResultLinkingInfomation
+        /// <remarks></remarks>
+        public class ResultLinkingInformation
         {
             /// <summary>
             /// IdKaoTourokuタグの定義
             /// </summary>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "IdKaoTouroku", IsNullable = false)]
-            private string outIdKaoTouroku;
-
-            /// <summary>
-            /// IdCustomerタグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "IdCustomer", IsNullable = false)]
-            private string outIdCustomer;
-
-            /// <summary>
-            /// MjKaoImageSPathタグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageSPath", IsNullable = false)]
-            private string outMjKaoImageSPath;
-
-            /// <summary>
-            /// MjKaoImageLPathタグの定義
-            /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageLPath", IsNullable = false)]
-            private string outMjKaoImageLPath;
+            private String outIdKaoTouroku;
 
             /// <summary>
             /// IdKaoTourokuタグ用のプロパティ
             /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "IdKaoTouroku", IsNullable = false)]
-            public string IdKaoTouroku
+            public String IdKaoTouroku
             {
                 get { return outIdKaoTouroku; }
                 set { outIdKaoTouroku = value; }
             }
 
             /// <summary>
+            /// IdCustomerタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "IdCustomer", IsNullable = false)]
+            private String outIdCustomer;
+
+            /// <summary>
             /// IdCustomerタグ用のプロパティ
             /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "IdCustomer", IsNullable = false)]
-            public string IdCustomer
+            public String IdCustomer
             {
                 get { return outIdCustomer; }
                 set { outIdCustomer = value; }
             }
 
             /// <summary>
+            /// IdKaoTuutiタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "IdKaoTuuti", IsNullable = false)]
+            private String outIdKaoTuuti;
+
+            /// <summary>
+            /// IdKaoTuutiタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "IdKaoTuuti", IsNullable = false)]
+            public String IdKaoTuuti
+            {
+                get { return outIdKaoTuuti; }
+                set { outIdKaoTuuti = value; }
+            }
+
+            /// <summary>
+            /// MjKaoImageSPathタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageSPath", IsNullable = false)]
+            private String outMjKaoImageSPath;
+
+            /// <summary>
             /// MjKaoImageSPathタグ用のプロパティ
             /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageSPath", IsNullable = false)]
-            public string MjKaoImageSPath
+            public String MjKaoImageSPath
             {
                 get { return outMjKaoImageSPath; }
                 set { outMjKaoImageSPath = value; }
             }
+
         }
     }
 }

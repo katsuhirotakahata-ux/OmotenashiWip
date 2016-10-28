@@ -21,6 +21,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         private IIC9L20130Repository _IC9L20130Repository;
         private IIC9L20132Repository _IC9L20132Repository;
         private IIC9L20134Repository _IC9L20134Repository;
+        private IIC9L20136Repository _IC9L20136Repository;
+        private IIC9L20137Repository _IC9L20137Repository;
+        private IReceptionRepository _ReceptionRepository;
         #endregion
 
         #region コンストラクタ
@@ -55,6 +58,10 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             get { return _SC9L20121Repository ?? (_SC9L20121Repository = new SC9L20121Repository(_programId, UserId, _connection)); }
         }
+        public IIC9L20130Repository IC9L20130Repository
+        {
+            get { return _IC9L20130Repository ?? (_IC9L20130Repository = new IC9L20130Repository(_programId, UserId, _connection)); }
+        }
         public IIC9L20132Repository IC9L20132Repository
         {
             get { return _IC9L20132Repository ?? (_IC9L20132Repository = new IC9L20132Repository(_programId, UserId, _connection)); }
@@ -63,9 +70,17 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             get { return _IC9L20134Repository ?? (_IC9L20134Repository = new IC9L20134Repository(_programId, UserId, _connection)); }
         }
-        public IIC9L20130Repository IC9L20130Repository
+        public IIC9L20136Repository IC9L20136Repository
         {
-            get { return _IC9L20130Repository ?? (_IC9L20130Repository = new IC9L20130Repository(_programId, UserId, _connection)); }
+            get { return _IC9L20136Repository ?? (_IC9L20136Repository = new IC9L20136Repository(_programId, UserId, _connection)); }
+        }
+        public IIC9L20137Repository IC9L20137Repository
+        {
+            get { return _IC9L20137Repository ?? (_IC9L20137Repository = new IC9L20137Repository(_programId, UserId, _connection)); }
+        }
+        public IReceptionRepository ReceptionRepository
+        {
+            get { return _ReceptionRepository ?? (_ReceptionRepository = new ReceptionRepository(_programId, UserId, _connection)); }
         }
         #endregion
     }

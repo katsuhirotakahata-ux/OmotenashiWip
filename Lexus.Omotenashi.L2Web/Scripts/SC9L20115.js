@@ -8,10 +8,20 @@ $.ajaxSetup({
 // cookieのキー名称(表示対象ゲートカメラ)
 var KEY_GATE_CAMERA = "DISP_GATE_CAMERA";
 
+// ローディングアイコン種別：画面全体
+var LOAD_TYPE_ALL = "1";
+
+// ローディングアイコン種別：来店通知エリア
+var LOAD_TYPE_VISIT = "2";
+
+// ローディングアイコン種別：顔画像エリア
+var LOAD_TYPE_FACE = "3";
 
 // Push通知受信時の処理内容を保持
 var tutiSetting = new Object();
 
+// 操作中フラグ
+var isOperation = false;
 
 $(function () {
 
@@ -101,7 +111,46 @@ $(function () {
 
     // 受付完了ボタン押下
     $(document).on("click", ".finshBtn", function () {
-        alert("Click finshBtn !!!");
+
+        // パラメータ作成
+        var targetChip = $(this).parents(".visitChip");
+
+        var data = {
+            RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
+            RaihoId: $(targetChip).find("#RaihoId").val(),
+            KokyakuId: $(targetChip).find("#KokyakuId").val(),
+            SyaryoId: $(targetChip).find("#SyaryoId").val(),
+            CameraCode: $(targetChip).find("#GCameraCode").val(),
+            RaitenMokutekiCd: $(targetChip).find(".visitPurposeSel").val(),
+            MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn"),
+            ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
+            ModoriTime: $(targetChip).find(".hkYoteiTime").val()
+        }
+
+        OpenLoadingIcon(LOAD_TYPE_VISIT);
+        isOperation = true;
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "ReceptionCompletion",
+            data: data,
+            traditional: true,
+            success: function (data) {
+                if (data == "0") {
+                    // 正常終了時
+                    // 来店エリア更新
+                    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+                    // アンドンエリア更新
+                    ReloadAndonArea();
+                }
+                else {
+                    // 異常終了時
+                    ShowMessage(data);
+                }
+            }
+        });
     });
 
     // 詳細ボタン押下
@@ -111,17 +160,83 @@ $(function () {
 
     // 削除ボタン押下
     $(document).on("click", ".delete", function () {
-        alert("Click delete !!!");
+
+        // パラメータ作成
+        var targetChip = $(this).parents(".visitChip");
+
+        var data = {
+            RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
+            CameraCode: $(targetChip).find("#GCameraCode").val()
+        }
+
+        OpenLoadingIcon(LOAD_TYPE_VISIT);
+        isOperation = true;
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "DeleteVisitChip",
+            data: data,
+            traditional: true,
+            success: function (data) {
+                if (data == "0") {
+                    // 正常終了時
+                    // 来店エリア更新
+                    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+                }
+                else {
+                    // 異常終了時
+                    ShowMessage(data);
+                }
+            }
+        });
     });
 
     // 非通知ボタン押下
     $(document).on("click", ".stop", function () {
-        alert("Click stop !!!");
+
+        // パラメータ作成
+        var targetChip = $(this).parents(".visitChip");
+        var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
+
+        var html = "";
+        html = '<iframe id="POPUP_SC9L20124" class="popup" src="../SC9L20124/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>';
+
+        $("#mainArea").append(html);
     });
 
     // 削除解除ボタン押下
     $(document).on("click", ".deleteCancel", function () {
-        alert("Click deleteCancel !!!");
+
+        // パラメータ作成
+        var targetChip = $(this).parents(".visitChip");
+
+        var data = {
+            RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
+            CameraCode: $(targetChip).find("#GCameraCode").val()
+        }
+
+        OpenLoadingIcon(LOAD_TYPE_VISIT);
+        isOperation = true;
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "DeleteCancelVisitChip",
+            data: data,
+            traditional: true,
+            success: function (data) {
+                if (data == "0") {
+                    // 正常終了時
+                    // 来店エリア更新
+                    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+                }
+                else {
+                    // 異常終了時
+                    ShowMessage(data);
+                }
+            }
+        });
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -138,17 +253,30 @@ $(function () {
         options.target.dragAndDrop({
             event: options.event,
             zIndex: 40,
-            dragOpacity: 0.7,
+            dragOpacity: 1,
             dropOptionList: [
-                { dropElement: $('.visitChipInner') }
+                { dropElement: $('.visitChipInner'), dropHoverClass: 'dropTargetVisitChip' },
+                { dropElement: $('.faceChipDeleteBtn') },
             ],
+            dragStart: function () {
+                isOperation = true;
+            },
             dragEnd: function (aEvent, targetChip, dropChip) {
                 if (dropChip == null) {
                     options.target.removeClass('selectArea').css({ opacity: 1 });
+                    isOperation = false;
                     return;
                 }
-                // 顔紐づけ処理
-                FaceDrag(targetChip.find("#KaoTutiId").val(), dropChip.find("#RaitenTutiId").val(), dropChip.find("#KokyakuId").val(), dropChip.find("#GCameraCode").val());
+
+                // 顔写真紐づけ処理
+                if (dropChip.hasClass('visitChipInner')) {
+                    FaceDragVisitChip(targetChip.find("#KaoTutiId").val(), dropChip.find("#RaitenTutiId").val(), targetChip.find("#KaoKokyakuId").val(), dropChip.find("#KokyakuId").val(), dropChip.find("#GCameraCode").val());
+                }
+
+                // 顔写真削除処理
+                if (dropChip.hasClass('faceChipDeleteBtn')) {
+                    FaceDragDeleteBtn(targetChip.find("#KaoTutiId").val());
+                }
 
                 options.target.removeClass('selectArea').css({ opacity: 1 });
             }
@@ -162,8 +290,12 @@ var audio = new Audio("../Sound/003.mp3");
 /////////////////////////////////////////////////////////////////////////
 // 画面操作関連
 /////////////////////////////////////////////////////////////////////////
-// 顔ドラッグ処理
-function FaceDrag(kaoTutiId, raitenTutiId, kokyakuId, cameraCode) {
+// 顔写真ドラッグ処理(来店通知チップ)
+function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cameraCode) {
+
+    // ロードアイコン表示
+    OpenLoadingIcon(LOAD_TYPE_VISIT);
+    OpenLoadingIcon(LOAD_TYPE_FACE);
 
     $.ajax({
         type: "POST",
@@ -173,6 +305,7 @@ function FaceDrag(kaoTutiId, raitenTutiId, kokyakuId, cameraCode) {
             KaoTutiId: kaoTutiId,
             RaitenTutiId: raitenTutiId,
             KokyakuId: kokyakuId,
+            UseKokyakuId: useKokyakuId,
             CameraCode: cameraCode
         },
         traditional: true,
@@ -187,7 +320,35 @@ function FaceDrag(kaoTutiId, raitenTutiId, kokyakuId, cameraCode) {
             }
             else {
                 // 異常終了時
+                ShowMessage(data);
+            }
+        }
+    });
+}
 
+// 顔写真ドラッグ処理(削除ボタン)
+function FaceDragDeleteBtn(kaoTutiId) {
+
+    // ロードアイコン表示
+    OpenLoadingIcon(LOAD_TYPE_FACE);
+
+    $.ajax({
+        type: "POST",
+        cache: false,
+        url: "FaceChipDelete",
+        data: {
+            KaoTutiId: kaoTutiId
+        },
+        traditional: true,
+        success: function (data) {
+            if (data == "0") {
+                // 正常終了時
+                // 顔エリア更新
+                ReloadFaceArea(false);
+            }
+            else {
+                // 異常終了時
+                ShowMessage(data);
             }
         }
     });
@@ -197,7 +358,7 @@ function FaceDrag(kaoTutiId, raitenTutiId, kokyakuId, cameraCode) {
 // エリア更新関連
 /////////////////////////////////////////////////////////////////////////
 // 来店通知チップ非同期更新
-function ReloadChipArea(areaType, cameraCode, isPush) {
+function ReloadChipArea(areaType, cameraCode, isDispLoading) {
 
     var updateTag = null;
     switch (areaType) {
@@ -224,8 +385,8 @@ function ReloadChipArea(areaType, cameraCode, isPush) {
     }
 
     // ローディングアイコン
-    if (!isPush) {
-        $("#visitListLoading").show();
+    if (!isDispLoading) {
+        OpenLoadingIcon(LOAD_TYPE_VISIT);
     }
 
     // 来店通知リスト取得
@@ -240,9 +401,7 @@ function ReloadChipArea(areaType, cameraCode, isPush) {
         traditional: true,
         success: function (data) {
             updateTag.html(data);
-            if (!isPush) {
-                $("#visitListLoading").hide();
-            }
+            CloseLoadingIcon(LOAD_TYPE_VISIT);
         }
     });
 }
@@ -264,11 +423,11 @@ function ReloadAndonArea() {
 }
 
 // 顔情報エリア非同期更新
-function ReloadFaceArea(isPush) {
+function ReloadFaceArea(isDispLoading) {
 
     // ローディングアイコン
-    if (!isPush) {
-        $("#faceListLoading").show();
+    if (!isDispLoading) {
+        OpenLoadingIcon(LOAD_TYPE_FACE);
     }
 
     // 顔情報エリア情報取得
@@ -282,9 +441,7 @@ function ReloadFaceArea(isPush) {
         traditional: true,
         success: function (data) {
             $("#FaceListArea").html(data);
-            if (!isPush) {
-                $("#faceListLoading").hide();
-            }
+            CloseLoadingIcon(LOAD_TYPE_FACE);
         }
     });
 }
@@ -308,12 +465,11 @@ function IsDisplayed(gkList, cameraCode) {
         return true;
     }
 
-    $(gkList).each(function (i, elem) {
-
-        if (elem == cameraCode) {
+    for (var i = 0; i < gkList.length; i++) {
+        if (gkList[i] == cameraCode) {
             return true;
         }
-    });
+    }
 
     return false;
 }
@@ -324,6 +480,11 @@ function IsDisplayed(gkList, cameraCode) {
 // Push受信
 function ReceiveXML(aXmlDocument){
     
+    // 画面操作中は処理しない
+    if (isOperation) {
+        return;
+    }
+
     var xml = null;
     try
     {
@@ -333,11 +494,11 @@ function ReceiveXML(aXmlDocument){
         var tutiId = "";
         var cameraCode = "";
         if ($(xml) != null && $(xml).length > 0) {
+
+            tutiId = $(xml).find("TutiID").text();
+
             $(xml).find("item").each(function (i, elem) {
                 var key = $(elem).find("key").text();
-                if (key === "TUTIID") {
-                    tutiId = $(elem).find("value").text();
-                }
                 if (key === "CAMERACODE") {
                     cameraCode = $(elem).find("value").text();
                 }
@@ -401,4 +562,74 @@ function PushReload(tutiId, cameraCode) {
     if (setList[5] == "1" && selectTub == "4") {
         ReloadChipArea("4", cameraCode, true);
     }
+}
+
+/////////////////////////////////////////////////////////////////////////
+// ローディングアイコン制御関連
+/////////////////////////////////////////////////////////////////////////
+// ローディングアイコン表示
+function OpenLoadingIcon(dispAreaType) {
+
+    switch (dispAreaType) {
+        case LOAD_TYPE_ALL:
+            $("#divLoadingIcon").show();
+            break;
+        case LOAD_TYPE_VISIT:
+            $("#visitListLoading").show();
+            break;
+        case LOAD_TYPE_FACE:
+            $("#faceListLoading").show();
+            break;
+        default:
+            break;
+    }
+}
+
+// ローディングアイコン非表示
+function CloseLoadingIcon(dispAreaType) {
+    switch (dispAreaType) {
+        case LOAD_TYPE_ALL:
+            $("#divLoadingIcon").hide();
+            break;
+        case LOAD_TYPE_VISIT:
+            $("#visitListLoading").hide();
+            break;
+        case LOAD_TYPE_FACE:
+            $("#faceListLoading").hide();
+            break;
+        default:
+            break;
+    }
+
+    // ローディングアイコンがすべて非表示になった場合、操作中フラグを落とす
+    if ($('#divLoadingIcon').is(':hidden') && $('#visitListLoading').is(':hidden') && $('#faceListLoading').is(':hidden')) {
+        isOperation = false;
+    }
+}
+
+/////////////////////////////////////////////////////////////////////////
+// メッセージ関連処理
+/////////////////////////////////////////////////////////////////////////
+function ShowMessage(message) {
+
+    // ロードアイコン削除
+    CloseLoadingIcon(LOAD_TYPE_ALL);
+    CloseLoadingIcon(LOAD_TYPE_VISIT);
+    CloseLoadingIcon(LOAD_TYPE_FACE);
+
+    // Message表示
+    alert(message);
+}
+
+
+/////////////////////////////////////////////////////////////////////////
+// PopUp画面との連携メソッド
+/////////////////////////////////////////////////////////////////////////
+function SC9L20124ClosePopUp() {
+    $("#POPUP_SC9L20124").hide();
+
+    setTimeout(function () {
+        $("#POPUP_SC9L20124").remove();
+    }, 1000);
+
 }

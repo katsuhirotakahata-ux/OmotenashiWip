@@ -10,6 +10,7 @@
                 <input type="hidden" id="RaitenTutiId" value="@item.CdRtt" />
                 <input type="hidden" id="KokyakuId" value="@item.CdCstmr" />
                 <input type="hidden" id="SyaryoId" value="@item.CdVcl" />
+                <input type="hidden" id="RaihoId" value="@item.CdRaihoid" />
                 <input type="hidden" id="GCameraCode" value="@item.CdGCamera" />
 
                 <ul class="visVclInfoArea">
@@ -157,8 +158,8 @@
                                         }
                                     }
                                 </select>
-                                <div class="btn-waitoutsite mokutekiTub active">待ち</div>
-                                <div class="btn-waitoutsite mokutekiTub">外出</div>
+                                <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="1">待ち</div>
+                                <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="2">外出</div>
                             }
                             else
                             {
@@ -167,13 +168,13 @@
                                 </select>
                                 if (item.KbMatiazukari.Equals("1"))
                                 {
-                                    <div class="btn-waitoutsite mokutekiTub active">待ち</div>
-                                    <div class="btn-waitoutsite mokutekiTub">外出</div>
+                                    <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="1">待ち</div>
+                                    <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="2">外出</div>
                                 }
                                 else
                                 {
-                                    <div class="btn-waitoutsite mokutekiTub">待ち</div>
-                                    <div class="btn-waitoutsite mokutekiTub active">外出</div>
+                                    <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="1">待ち</div>
+                                    <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="2">外出</div>
                                 }
                             }
 
@@ -189,13 +190,13 @@
                             </select>
                             if (item.KbMatiazukari.Equals("1"))
                             {
-                                <div class="btn-waitoutsite active">待ち</div>
-                                <div class="btn-waitoutsite">外出</div>
+                                <div class="btn-waitoutsite active" data-matiazukbn="1">待ち</div>
+                                <div class="btn-waitoutsite" data-matiazukbn="2">外出</div>
                             }
                             else
                             {
-                                <div class="btn-waitoutsite">待ち</div>
-                                <div class="btn-waitoutsite active">外出</div>
+                                <div class="btn-waitoutsite" data-matiazukbn="1">待ち</div>
+                                <div class="btn-waitoutsite active" data-matiazukbn="2">外出</div>
                             }
                             <input type="text" class="visitTimeTxt hkYoteiDate" readonly="readonly" value="@Model.GetHikitoriDate(item.TmModori)"/>
                             <input type="text" class="visitTimeTxt hkYoteiTime" readonly="readonly" value="@Model.GetHikitoriTime(item.TmModori)" />
@@ -220,9 +221,12 @@
                 else if (Model.dispAreaType.Equals("4"))
                 {
                     <!-- 削除/非通知エリア -->
-                    <div class="visDeleteArea">
-                        <input type="button" class="deleteCancel" value="取消" />
-                    </div>
+                    if (item.CdUkest.Equals("５0"))
+                    {
+                        <div class="visDeleteArea">
+                            <input type="button" class="deleteCancel" value="削除取消" />
+                        </div>
+                    }
                 }
                 else
                 {

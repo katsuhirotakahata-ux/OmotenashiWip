@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DTO\RaitenTsuchiInfoDTO.cs" />
+    <Compile Include="DTO\ReceptionCompletionDTO.cs" />
     <Compile Include="DTO\TVWL201MDTO.cs" />
     <Compile Include="DTO\TVWL201TDTO.cs" />
     <Compile Include="DTO\TVWL202MDTO.cs" />
@@ -56,7 +57,7 @@
     <Compile Include="DTO\TVWL206TDTO.cs" />
     <Compile Include="DTO\TVWL207MDTO.cs" />
     <Compile Include="DTO\TVWL207TDTO.cs" />
-    <Compile Include="DTO\TVWL208TDTO.cs" />
+    <Compile Include="DTO\TVWL228TDTO.cs" />
     <Compile Include="DTO\TVWL213TDTO.cs" />
     <Compile Include="IC9L20101Repository.cs" />
     <Compile Include="IC9L20130Repository.cs" />
@@ -67,10 +68,13 @@
     <Compile Include="Interface\IIC9L20132Repository.cs" />
     <Compile Include="Interface\IIC9L20134Repository.cs" />
     <Compile Include="Interface\INotifyVisitRepository.cs" />
+    <Compile Include="Interface\IReceptionRepository.cs" />
     <Compile Include="Interface\ISC9L20115Repository.cs" />
     <Compile Include="Interface\ISC9L20124Repository.cs" />
     <Compile Include="Interface\ISC9L20125Repository.cs" />
     <Compile Include="Interface\ISC9L20121Repository.cs" />
+    <Compile Include="Interface\IIC9L20136Repository.cs" />
+    <Compile Include="Interface\IIC9L20137Repository.cs" />
     <Compile Include="L2DataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -84,10 +88,13 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
+    <Compile Include="ReceptionRepository.cs" />
     <Compile Include="SC9L20115Repository.cs" />
     <Compile Include="SC9L20124Repository.cs" />
     <Compile Include="SC9L20125Repository.cs" />
     <Compile Include="SC9L20121Repository.cs" />
+    <Compile Include="IC9L20136Repository.cs" />
+    <Compile Include="IC9L20137Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

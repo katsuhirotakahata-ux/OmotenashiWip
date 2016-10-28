@@ -15,7 +15,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// </summary>
         /// <param name="dto">受信ナンバー</param>
         /// <returns>来店通知_非通知車両情報の数</returns>
-        int GetNonNotificationVehicle(TVWL208TDTO dto);
+        int GetNonNotificationVehicle(TVWL228TDTO dto);
        
         /// <summary>
         /// 受信ナンバーからAi21の車両情報（※未登録の場合は未登録車両DB）と顧客情報を取得する
