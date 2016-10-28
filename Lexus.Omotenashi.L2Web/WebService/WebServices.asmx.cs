@@ -805,10 +805,24 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     // リクエストデータの項目チェックを実施
                     resultList = l2ServiceContext.IC9L20130Service.CheckAndSaveData(xmlData);
                 }
+                catch (L2WebServiceException wex)
+                {
+                    result.resultCode = wex.ResultCode;
+                    result.resultMessage = wex.Message;
+                    resultList.Add(result);
+                    Log.Error(wex.Message);
+                }
+                catch (XmlException xmlEx)
+                {
+                    result.resultCode = WebServiceUtil.XmlError;
+                    result.resultMessage = xmlEx.Message;
+                    resultList.Add(result);
+                    Log.Error(xmlEx.Message);
+                }
                 catch (Exception e)
                 {
                     //XML不正
-                    result.resultCode = WebServiceUtil.XmlError;
+                    result.resultCode = WebServiceUtil.SystemError;
                     result.resultMessage = e.Message;
                     resultList.Add(result);
                     Log.Error(string.Format("XML入力エラー: {0}", e.Message));
