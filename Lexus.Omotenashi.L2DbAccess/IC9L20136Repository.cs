@@ -48,7 +48,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  FROM TVWL226T T226, ");
                 sql.AppendLine("       TVWL227T T227 ");
                 sql.AppendLine(" WHERE T226.CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("   AND T226.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("   AND TRIM(T226.CD_TENPO) = TRIM(:CD_TENPO) ");
                 sql.AppendLine("   AND TO_CHAR(T226.DT_KAOTUTI,'YYYYMMDD') = TO_CHAR(SYSDATE,'YYYYMMDD') ");
                 sql.AppendLine("   AND T226.KB_ZYOUTAI = '1' ");
                 sql.AppendLine("   AND T226.CD_KAOTUTI = T227.CD_KAOTUTI ");
@@ -84,7 +84,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
                 sql.AppendLine(" WHERE T226.CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("   AND T226.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("   AND TRIM(T226.CD_TENPO) = TRIM(:CD_TENPO) ");
                 sql.AppendLine("   AND TO_CHAR(T226.DT_KAOTUTI,'YYYYMMDD') = TO_CHAR(SYSDATE,'YYYYMMDD') ");
                 sql.AppendLine("   AND T226.KB_ZYOUTAI = '1' ");
                 sql.AppendLine("   AND EXISTS (SELECT 1 FROM TVWL227T T227 WHERE T226.CD_KAOTUTI = T227.CD_KAOTUTI) ");
