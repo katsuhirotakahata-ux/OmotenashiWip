@@ -1,0 +1,28 @@
+﻿/*--------------------------------------------------
+  情報共通部品 - 予約情報関連で利用するスタイル
+---------------------------------------------------*/
+
+.common-details-reservation {
+  background: none;
+  color: #fff;
+  font-size: 16px;
+  margin: 0;
+  padding: 5px;
+  table-layout: fixed;
+  width: 100%;
+}
+
+  .common-details-reservation tr th {
+    color: #ddf;
+    font-size: 16px;
+    font-weight: normal;
+    text-align: left;
+    width: 80px;
+  }
+
+  .common-details-reservation tr td {
+    font-size: 24px;
+    font-weight: normal;
+    text-align: center;
+    width: 80%;
+  }
