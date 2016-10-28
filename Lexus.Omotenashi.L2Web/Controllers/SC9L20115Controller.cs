@@ -66,13 +66,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 来店通知情報エリアのリロード処理
         /// </summary>
         /// <param name="areaCode">エリアコード</param>
-        /// <param name="cameraList">取得対象ゲートカメラコード</param>
+        /// <param name="cameraList">取得除外ゲートカメラコード</param>
+        /// <param name="searchType">検索タイプ</param>
+        /// <param name="searchValue">検索値</param>
         /// <returns></returns>
-        public ActionResult ReloadNotifyVisitArea(string areaCode, string[] cameraList)
+        public ActionResult ReloadNotifyVisitArea(string areaCode, string[] cameraList, string searchType, string searchValue)
         {
             try
-            {   
-                return GetAreaData(areaCode, cameraList);
+            {
+                return GetAreaData(areaCode, cameraList, searchType, searchValue);
             }
             catch (Exception e)
             {
@@ -300,6 +302,59 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
             return Content(ret);
         }
+
+        /// <summary>
+        /// ゲートカメラ情報取得
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="CameraCode">カメラコード</param>
+        /// <returns></returns>
+        public ActionResult GetGateCameraInfo(string[] cameraList)
+        {
+            try
+            {
+                Log.Info(" ゲートカメラ情報取得処理 開始");
+
+                this.Model.GateCameraList = this.Context.SC9L20115Service.GetGateCameraList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
+
+                Log.Info(" ゲートカメラ情報取得処理");
+                return PartialView("_GateCameraSetting", this.Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 来店通知チップの検索処理
+        /// </summary>
+        /// <param name="areaCode">エリアコード</param>
+        /// <param name="cameraList">取得除外ゲートカメラコード</param>
+        /// <param name="searchType">検索タイプ</param>
+        /// <param name="searchValue">検索値</param>
+        /// <returns></returns>
+        public ActionResult SearchRaitenChip(string[] cameraList, string searchType, string searchValue)
+        {
+            string ret = string.Empty;
+            try
+            {
+                Log.Info(" 来店通知チップの検索処理 開始");
+
+                ret = this.Context.SC9L20115Service.SearchRaitenChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, searchType, searchValue, cameraList);
+
+                Log.Info(" 来店通知チップの検索処理 終了");
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+            return Content(ret);
+        }
         #endregion
 
         #region 非公開メソッド
@@ -308,12 +363,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// エリア情報を取得
         /// </summary>
         /// <param name="areaCode">エリアコード</param>
-        /// <param name="cameraList">取得対象ゲートカメラコード</param>
+        /// <param name="cameraList">取得除外ゲートカメラコード</param>
+        /// <param name="searchType">検索タイプ</param>
+        /// <param name="searchValue">検索値</param>
         /// <returns></returns>
-        private ActionResult GetAreaData(string areaCode, string[] cameraList)
+        private ActionResult GetAreaData(string areaCode, string[] cameraList, string searchType, string searchValue)
         {
             // 対象エリアのチップデータを取得する
-            SC9L20115AreaData areaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, areaCode, cameraList);
+            SC9L20115AreaData areaData = this.Context.SC9L20115Service.GetAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, areaCode, searchType, searchValue, cameraList);
 
             switch (areaCode)
             {

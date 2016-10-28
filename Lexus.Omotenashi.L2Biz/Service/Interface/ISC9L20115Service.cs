@@ -18,9 +18,11 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="areaType">エリアタイプ</param>
-        /// <param name="cameraCd">取得対象ゲートカメラコード</param>
+        /// <param name="searchType">検索タイプ(1:ナンバー、2:顧客氏名)</param>
+        /// <param name="searchValue">検索値</param>
+        /// <param name="cameraCdList">取得除外ゲートカメラコード</param>
         /// <returns>エリア情報</returns>
-        SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string areaType, string[] cameraCd = null);
+        SC9L20115AreaData GetAreaData(string kaisyaCd, string tenpoCd, string areaType, string searchType, string searchValue, string[] cameraCd = null);
 
         /// <summary>
         /// アンドン情報を取得
@@ -78,5 +80,24 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns>更新結果</returns>
         int DeleteCancelVisitChip(decimal RaitenTutiId);
+
+        /// <summary>
+        /// ゲートカメラ情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cameraList">選択中カメラリスト</param>
+        /// <returns></returns>
+        List<SC9L20115GateCameraData> GetGateCameraList(string kaisyaCd, string tenpoCd, string[] cameraList);
+
+        /// <summary>
+        /// 来店通知チップの検索処理
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="searchType">検索タイプ(1:ナンバー、2:顧客氏名)</param>
+        /// <param name="searchValue">検索値</param>
+        /// <param name="cameraCdList">取得除外ゲートカメラコード</param>
+        /// <returns>来店通知情報</returns>
+        string SearchRaitenChip(string kaisyaCd, string tenpoCd, string searchType, string searchValue, string[] cameraCdList = null);
     }
 }

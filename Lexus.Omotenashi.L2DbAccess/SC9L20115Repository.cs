@@ -80,17 +80,18 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT CD_GKAMERA");
-                sql.AppendLine("     , MJ_GKAMERANM");
+                sql.AppendLine("SELECT TRIM(CD_GCAMERA) AS CD_GCAMERA");
+                sql.AppendLine("     , MJ_GCAMERANM");
                 sql.AppendLine("  FROM TVWL201M");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine(" ORDER BY NO_DISPODR");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
 
                 // 実行
                 this.Fill(dt, command);
@@ -103,9 +104,11 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="areaType">エリアタイプ</param>
-        /// <param name="cameraCd">取得対象ゲートカメラコード</param>
+        /// <param name="searchType">検索タイプ(1:ナンバー、2:顧客氏名)</param>
+        /// <param name="searchValue">検索値</param>
+        /// <param name="cameraCdList">取得除外ゲートカメラコード</param>
         /// <returns>来店通知情報</returns>
-        public DataTable GetRaitenInfoList(string kaisyaCd, string tenpoCd, string areaType, string[] cameraCdList = null)
+        public DataTable GetRaitenInfoList(string kaisyaCd, string tenpoCd, string areaType, string searchType, string searchValue, string[] cameraCdList = null)
         {
             DataTable dt = new DataTable();
             
@@ -202,9 +205,14 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // 取得対象カメラコード
                 if (cameraCdList != null && cameraCdList.Count() != 0)
                 {
-                    sql.Append("   AND T1.CD_GCAMERA IN (");
+                    sql.Append("   AND T1.CD_GCAMERA NOT IN (");
                     for (int i = 0; i < cameraCdList.Length; i++)
                     {
+                        if (string.IsNullOrEmpty(cameraCdList[i]))
+                        {
+                            continue;
+                        }
+
                         if (i == 0)
                         {
                             sql.Append("'" + cameraCdList[i] + "'");
@@ -215,6 +223,36 @@ namespace Lexus.Omotenashi.L2DbAccess
                         }
                     }
                     sql.AppendLine(")");
+                }
+
+                if (!string.IsNullOrWhiteSpace(searchType) && !string.IsNullOrWhiteSpace(searchValue))
+                {
+                    if (searchType.Equals("1"))
+                    {
+                        // 検索タイプが「ナンバー」の場合
+                        sql.AppendLine("    AND T1.NO_NOSEIRI = :NO_NOSEIRI");
+
+                        // 登録NO整理番号(左0埋め)
+                        string keyNoSeiriNo = Microsoft.VisualBasic.Strings.StrConv(searchValue, Microsoft.VisualBasic.VbStrConv.Narrow, 0x411);
+                        command.Add(":NO_NOSEIRI", keyNoSeiriNo.PadLeft(4, '0'));
+                    }
+                    else if (searchType.Equals("2")) 
+                    {
+                        // 検索タイプが「顧客氏名」
+                        sql.AppendLine("    AND (   T1.KN_MEIGIMEI LIKE '%' || :KN_MEI || '%'");
+                        sql.AppendLine("         OR T1.KJ_MEIGIMEI LIKE '%' || :KJ_MEI || '%'");
+                        sql.AppendLine("         OR T1.KN_SIYOMEI LIKE '%' || :KN_MEI || '%'");
+                        sql.AppendLine("         OR T1.KJ_SIYOMEI LIKE '%' || :KJ_MEI || '%'");
+                        sql.AppendLine("        )");
+
+                        // 半角カナ変換
+                        string searchValueKana = Microsoft.VisualBasic.Strings.StrConv(searchValue,
+                                    Microsoft.VisualBasic.VbStrConv.Katakana |
+                                    Microsoft.VisualBasic.VbStrConv.Narrow,
+                                    0x411);
+                        command.Add(":KN_MEI", searchValueKana);
+                        command.Add(":KJ_MEI", searchValue);
+                    }
                 }
 
                 sql.AppendLine("  ORDER BY T1.DT_KENTI ");
@@ -661,6 +699,111 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return ret;
         }
+        
+
+        /// <summary>
+        /// 来店通知チップの検索処理
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="searchType">検索タイプ(1:ナンバー、2:顧客氏名)</param>
+        /// <param name="searchValue">検索値</param>
+        /// <param name="cameraCdList">取得除外ゲートカメラコード</param>
+        /// <returns>来店通知情報</returns>
+        public DataTable SearchRaitenChip(string kaisyaCd, string tenpoCd, string searchType, string searchValue, string[] cameraCdList = null)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT DISTINCT  "); 
+                sql.AppendLine("        CASE WHEN T1.CD_UKEST = '00' THEN '1' "); 
+                sql.AppendLine("             WHEN T1.CD_UKEST = '10' THEN '1' "); 
+                sql.AppendLine("             WHEN T1.CD_UKEST = '20' THEN '1' "); 
+                sql.AppendLine("             WHEN T1.CD_UKEST = '30' THEN '2' "); 
+                sql.AppendLine("             WHEN T1.CD_UKEST = '40' THEN '4' "); 
+                sql.AppendLine("             WHEN T1.CD_UKEST = '50' THEN '4' "); 
+                sql.AppendLine("        END AS AREA_TYPE "); 
+                sql.AppendLine("   FROM TVWL225T T1  "); 
+                sql.AppendLine("  INNER JOIN TVWL201M T2  "); 
+                sql.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA  "); 
+                sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO  "); 
+                sql.AppendLine("    AND T1.CD_GCAMERA = T2.CD_GCAMERA  "); 
+                sql.AppendLine("   LEFT JOIN TVWL223T T3  "); 
+                sql.AppendLine("     ON T1.CD_RAIHOID = T3.CD_RAIHOID  "); 
+                sql.AppendLine("   LEFT JOIN TBV0214M@AI21J T4  "); 
+                sql.AppendLine("     ON T4.CD_SYAIN = T1.CD_UKESYA  ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO  "); 
+                sql.AppendLine("    AND T1.KB_RTT = '0'  ");
+                sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') "); 
+
+                // 取得対象カメラコード
+                if (cameraCdList != null && cameraCdList.Count() != 0)
+                {
+                    sql.Append("   AND T1.CD_GCAMERA NOT IN (");
+                    for (int i = 0; i < cameraCdList.Length; i++)
+                    {
+                        if (string.IsNullOrEmpty(cameraCdList[i]))
+                        {
+                            continue;
+                        }
+
+                        if (i == 0)
+                        {
+                            sql.Append("'" + cameraCdList[i] + "'");
+                        }
+                        else
+                        {
+                            sql.Append(", '" + cameraCdList[i] + "'");
+                        }
+                    }
+                    sql.AppendLine(")");
+                }
+
+                if (!string.IsNullOrWhiteSpace(searchType) && !string.IsNullOrWhiteSpace(searchValue))
+                {
+                    if (searchType.Equals("1"))
+                    {
+                        // 検索タイプが「ナンバー」の場合
+                        sql.AppendLine("    AND T1.NO_NOSEIRI = :NO_NOSEIRI");
+
+                        // 登録NO整理番号(左0埋め)
+                        string keyNoSeiriNo = Microsoft.VisualBasic.Strings.StrConv(searchValue, Microsoft.VisualBasic.VbStrConv.Narrow, 0x411); 
+                        command.Add(":NO_NOSEIRI", keyNoSeiriNo.PadLeft(4, '0'));
+                    }
+                    else if (searchType.Equals("2"))
+                    {
+                        // 検索タイプが「顧客氏名」
+                        sql.AppendLine("    AND (   T1.KN_MEIGIMEI LIKE '%' || :KN_MEI || '%'");
+                        sql.AppendLine("         OR T1.KJ_MEIGIMEI LIKE '%' || :KJ_MEI || '%'");
+                        sql.AppendLine("         OR T1.KN_SIYOMEI LIKE '%' || :KN_MEI || '%'");
+                        sql.AppendLine("         OR T1.KJ_SIYOMEI LIKE '%' || :KJ_MEI || '%'");
+                        sql.AppendLine("        )");
+
+                        // 半角カナ変換
+                        string searchValueKana = Microsoft.VisualBasic.Strings.StrConv(searchValue,
+                                    Microsoft.VisualBasic.VbStrConv.Katakana |
+                                    Microsoft.VisualBasic.VbStrConv.Narrow,
+                                    0x411);
+
+                        command.Add(":KN_MEI", searchValueKana);
+                        command.Add(":KJ_MEI", searchValue);
+                    }
+                }
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            return dt;
+        }
         #endregion
 
         #region 非公開関数
@@ -804,6 +947,31 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return ret;
         }
+
+        /// <summary>
+        /// 文字列を半角カタカナに変換
+        /// </summary>
+        /// <param name="targetVal">返還対象文字列</param>
+        /// <returns>返還後文字列</returns>
+        private string ConvertedKana(string targetVal)
+        {
+            string val = string.Empty;
+
+            if (string.IsNullOrWhiteSpace(targetVal))
+            {
+
+
+
+
+                return val;
+            }
+
+
+
+
+            return val;
+        }
+
 
 
         #endregion

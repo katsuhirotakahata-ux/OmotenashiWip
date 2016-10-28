@@ -1067,9 +1067,9 @@ settingpopup */
 	.settingpopup{
     position: absolute;
     top:232px;
-    left:1560px;
+    left:1615px;
     width: 300px;
-    height: 210px;
+    /*height: 210px;*/
     background-color: #4c4c4c;
     border-radius: 20px;
     box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;

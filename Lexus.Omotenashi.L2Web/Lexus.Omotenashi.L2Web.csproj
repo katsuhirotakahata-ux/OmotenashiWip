@@ -316,6 +316,7 @@
     <Content Include="Views\SC9L20115\_ChipList.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
+    <Content Include="Views\SC9L20115\_GateCameraSetting.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

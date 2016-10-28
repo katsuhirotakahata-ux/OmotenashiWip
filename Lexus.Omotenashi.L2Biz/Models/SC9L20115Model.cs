@@ -70,5 +70,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 顔認証エリア情報
         /// </summary>
         public SC9L20115FaceAreaData FaceAreaData { get; set; }
+
+        /// <summary>
+        /// 顔認証エリア情報
+        /// </summary>
+        public List<SC9L20115GateCameraData> GateCameraList { get; set; }
     }
 }

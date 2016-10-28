@@ -77,13 +77,13 @@
             
             <!-- ContorlerArea -->
             <div id="VisitContorlerArea">
-                <select class="seachSelect">
-                    <option value="01">ナンバー</option>
-                    <option value="02">顧客氏名</option>
+                <select id="SeachTypeSel"  class="seachSelect">
+                    <option value="1">ナンバー</option>
+                    <option value="2">顧客氏名</option>
                 </select>
-                <input type="text" class="seachTxt" value="" />
-                <input type="button" class="seachBtn" value="検索" />
-                <input type="button" class="clearBtn" value="クリア" />
+                <input id="SeachText" type="text" class="seachTxt" value="" />
+                <input id="SeachBtn" type="button" class="seachBtn" value="検索" />
+                <input id="SeachClearBtn" type="button" class="clearBtn" value="クリア" />
                 <div id="MngBtnAdd" class="MngChip">
                     <div class="MngChipTitle">追加</div>
                     <div class="MngChipIcon MngAdd"></div>
@@ -131,8 +131,8 @@
                         <div id="ClosedListAreaTab" class="tabHeader" data-idx="3">退　店</div>
                         <div id="DeleteListAreaTab" class="tabHeader" data-idx="4">削　除／非通知</div>
                         <div class="sectionHeaderbg">
-                            <div class="printerSetting"></div>
-                            <div class="notificationSetting"></div>
+                            <div id="PrinterSettingBtn" class="printerSetting"></div>
+                            <div id="CameraSettingBtn" class="notificationSetting"></div>
                         </div>
                     </div>
                     
@@ -166,22 +166,8 @@
         </div>
         
         <!-- Setting Pop -->
-        <div class="settingpopup" style="display: none;">
-            <div class="popupInputArea">
-                <ul class="inputRow">
-                    <li class="settingChip">
-                        <input class="settingChkBox" type="checkbox" checked="checked">
-                        <div class="settingWord">桜通</div>
-                    </li>
-                    <li class="settingChip">
-                        <input class="settingChkBox" type="checkbox" checked="checked">
-                        <div class="settingWord">南口</div>
-                    </li>
-                    <li class="">
-                        <input type="button" class="resButton" value="登録" />
-                    </li>
-                </ul>
-            </div>
+        <div id="GateCameraSetting" class="settingpopup" style="display: none;">
+            @Html.Partial("_GateCameraSetting", Model)
         </div>
         <!-- End Setting Pop -->
 

@@ -29,19 +29,11 @@ $(function () {
     init();
     
     /////////////////////////////////////////////////////////////////////////
-    // 管理ボタン操作イベント
-    /////////////////////////////////////////////////////////////////////////
-    
-    /////////////////////////////////////////////////////////////////////////
     // 初期表示関連
     /////////////////////////////////////////////////////////////////////////
     
     // 初期表示処理
     function init() {
-
-        // TODO:仮実装後で消す
-        $.cookie(KEY_GATE_CAMERA, "A,B", { expires: 3000 });
-
         // 来店エリア更新
         ReloadChipArea("1", "", false);
 
@@ -68,6 +60,144 @@ $(function () {
     }
 
     /////////////////////////////////////////////////////////////////////////
+    // 管理ボタン操作イベント
+    /////////////////////////////////////////////////////////////////////////
+
+    /////////////////////////////////////////////////////////////////////////
+    // 検索エリア操作イベント
+    /////////////////////////////////////////////////////////////////////////
+    // 検索ボタン押下
+    $("#SeachBtn").on("click", function () {
+
+        if (isOperation) {
+            return;
+        }
+
+        if ($("#SeachText").val() == "") {
+            return;
+        }
+
+        isOperation = true;
+
+        // タブの検索CSSを削除
+        $(".tabHeader.seach").removeClass("seach");
+
+        // ゲートカメラ情報取得
+        var gkList = GetDispGateCameraInfo();
+
+        // 来店通知リスト取得
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "SearchRaitenChip",
+            data: {
+                cameraList: gkList,
+                searchType: $("#SeachTypeSel").val(),
+                searchValue: $("#SeachText").val()
+            },
+            traditional: true,
+            success: function (data) {
+                var selectTub = $(".tabHeader.active").data("idx") + "";
+
+                if (data != "") {
+                    
+                    var areaList = data.split(",");
+
+                    for (var i = 0; i < areaList.length; i++) {
+                        if (areaList[i] != selectTub) {
+                            $("[data-idx='" + areaList[i] + "']").addClass("seach");
+                        }
+                    }
+                }
+
+                ReloadChipArea(selectTub, "", false);
+            },
+            error: function (e) {
+                alert(e);
+            }
+        });
+    });
+
+    // クリアボタン押下
+    $("#SeachClearBtn").on("click", function () {
+
+        // 検索条件を初期化
+        $("#SeachTypeSel").val("1");
+        $('#SeachText').val("");
+
+        // タブの検索CSSを削除
+        $(".tabHeader.seach").removeClass("seach");
+
+        // 来店エリア更新
+        isOperation = true;
+        ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+    });
+
+    /////////////////////////////////////////////////////////////////////////
+    // 設定ボタン操作イベント
+    /////////////////////////////////////////////////////////////////////////
+    // カメラ設定ボタン押下
+    $("#CameraSettingBtn").on("click", function () {
+        if ($('#GateCameraSetting').is(':visible')) {
+            // 表示中の場合は閉じる
+            $('#GateCameraSetting').hide();
+            $('#overlay').hide();
+        }
+        else
+        {
+            // ゲートカメラ情報取得
+            var gkList = GetDispGateCameraInfo();
+
+            // アンドン情報取得
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: "GetGateCameraInfo",
+                data: {
+                    cameraList: gkList
+                },
+                traditional: true,
+                success: function (data) {
+                    $("#GateCameraSetting").html(data);
+                    $("#GateCameraSetting").show();
+                    $('#overlay').show();
+                }
+            });
+        }
+    });
+
+    // 登録ボタン押下(カメラ設定)
+    $(document).on("click", "#CameraRegistBtn", function () {
+
+        var cameraList = "";
+
+        var isfast = true;
+        $(".settingChkBox").each(function (i, elem) {
+            if (!$(elem).is(":checked")) {
+                var per = $(elem).parents('.settingChip').find(".CdGcamera").val();
+
+                if (isfast) {
+                    cameraList = cameraList + per;
+                    isfast = false;
+                }
+                else
+                {
+                    cameraList = cameraList + ',' + per;
+                }
+            }
+        });
+
+        // cookieへ保持
+        $.cookie(KEY_GATE_CAMERA, cameraList, { expires: 3000 });
+
+        $("#GateCameraSetting").hide();
+        $('#overlay').hide();
+
+        // 来店エリア更新
+        ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+    });
+
+    /////////////////////////////////////////////////////////////////////////
     // 来店通知チップ表示エリア
     /////////////////////////////////////////////////////////////////////////
     // タブ選択
@@ -76,11 +206,17 @@ $(function () {
             return;
         }
 
+        isOperation = true;
+
+        // 現在表示中のエリアを非表示にする
+        var nowShowArea = $("[data-detail='" + $(".tabHeader.active").data("idx") + "']");
+        nowShowArea.hide();
+        nowShowArea.html("");
+
+        // 選択されたエリアを表示する。
         $(".tabHeader.active").removeClass("active").removeClass("seach");
 
         $(this).addClass("active");
-
-        $(".visitScroll").hide();
         var idx = $(this).data("idx");
         $("[data-detail='" + idx + "']").show();
 
@@ -96,7 +232,7 @@ $(function () {
         $(this).addClass("active");
     });
 
-    //お客様名押下
+    // お客様名押下
     $(document).on("click", "[class*='visCstName']", function () {
         if ($(this).hasClass("visCstName-Company")) {
             $(this).removeClass("visCstName-Company").addClass("visCstName-Person");
@@ -380,7 +516,7 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
     var gkList = GetDispGateCameraInfo();
 
     // 来店タブを更新する場合は、表示対象のゲートカメラかどうかチェックする
-    if (!IsDisplayed(gkList, cameraCode)) {
+    if (IsNotDisplayed(gkList, cameraCode)) {
         return;
     }
 
@@ -396,7 +532,9 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
         url: "ReloadNotifyVisitArea",
         data: {
             areaCode: areaType,
-            cameraList: gkList
+            cameraList: gkList,
+            searchType: $("#SeachTypeSel").val(),
+            searchValue: $("#SeachText").val()
         },
         traditional: true,
         success: function (data) {
@@ -451,18 +589,18 @@ function GetDispGateCameraInfo() {
 
     var camera = $.cookie(KEY_GATE_CAMERA);
 
-    if (camera == null) {
-        return null;
+    if (camera == null || camera == "") {
+        return [];
     }
 
     return camera.split(",");
 }
 
-// 表示対象のゲートカメラ情報か判断
-function IsDisplayed(gkList, cameraCode) {
+// 表示除外カメラコードか判断
+function IsNotDisplayed(gkList, cameraCode) {
 
     if (cameraCode == "" || cameraCode == null) {
-        return true;
+        return false;
     }
 
     for (var i = 0; i < gkList.length; i++) {
@@ -620,7 +758,6 @@ function ShowMessage(message) {
     // Message表示
     alert(message);
 }
-
 
 /////////////////////////////////////////////////////////////////////////
 // PopUp画面との連携メソッド

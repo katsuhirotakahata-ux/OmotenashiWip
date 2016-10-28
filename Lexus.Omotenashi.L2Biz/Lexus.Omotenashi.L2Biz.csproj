@@ -62,6 +62,7 @@
     <Compile Include="Models\SC9L20115AreaData.cs" />
     <Compile Include="Models\SC9L20115FaceAreaData.cs" />
     <Compile Include="Models\SC9L20115FaceChipData.cs" />
+    <Compile Include="Models\SC9L20115GateCameraData.cs" />
     <Compile Include="Models\SC9L20115Model.cs" />
     <Compile Include="Models\SC9L20115VisitChipData.cs" />
     <Compile Include="Models\SC9L20115VisitChipFaceData.cs" />
