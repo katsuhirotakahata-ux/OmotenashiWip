@@ -50,7 +50,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         ////TODO 本当は戻り値はList<ReservationDTO>
 
         /// <summary>
-        /// 受信ナンバーからAi21の車両情報（※未登録の場合は未登録車両DB）と顧客情報を取得する
+        /// 受信ナンバーからAi21の車両情報と顧客情報を取得する
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -58,8 +58,34 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="noSyasyuKb">登録NO車種番号</param>
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
-        /// <returns>車両情報</returns>
-        DataTable GetCarAndCostomerInfo(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+        /// <returns>車両情報顧客情報</returns>
+        DataTable GetCarAndCostomerInfoForAi21j(string kaisyaCd, string tenpoCd,
+            string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
+        /// 受信ナンバーからおもてなし_顧客基本とおもてなし_車両基本を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報顧客情報</returns>
+        DataTable GetCarAndCostomerInfoForOmotenashi(string kaisyaCd, string tenpoCd,
+            string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
+        /// 車両ID採番
+        /// </summary>
+        /// <returns>車両ID</returns>
+        decimal GetVclCd();
+
+        /// <summary>
+        /// 顧客ID採番
+        /// </summary>
+        /// <returns>顧客ID</returns>
+        decimal GetCstmrCd();
 
         /// <summary>
         /// 未登録顧客テーブルの顧客情報を取得する

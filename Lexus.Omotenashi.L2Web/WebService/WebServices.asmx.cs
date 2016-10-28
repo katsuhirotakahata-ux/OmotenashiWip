@@ -61,6 +61,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// </summary>
         private const string NOTIFICATON_ECARE_INSERT = "05";
 
+        //徒歩フラグ（0：徒歩でない）
+        private const string CONST_FGTOHO_NO = "0";
+
+        //徒歩フラグ（1：徒歩）
+        private const string CONST_FGTOHO_YES = "1";
+
         #region 機能ID
         /// <summary>
         /// 機能ID：IC9L20101 ナンバー受信IF
@@ -76,8 +82,18 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// 機能ID：IC9L20134 お出迎え回答受信
         /// </summary>
         private const string FUNC_ID_RCV_WELCOME_ANSWER = "IC9L20134";
-        #endregion
+
+        /// <summary>
+        /// 機能ID：IC9L20136 顔認証紐付結果取得
+        /// </summary>
+        private const string FUNC_ID_RCV_LINKING_LIST = "IC9L20136";
         
+        /// <summary>
+        /// 機能ID：IC9L20137_顔認証登録結果受信
+        /// </summary>
+        private const string FUNC_ID_RCV_FACECHECK_CREATE = "IC9L20137";
+        #endregion
+
         #endregion
 
         #region プロパティ
@@ -99,15 +115,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <summary>
         /// 来店通知Entity
         /// </summary>
-        private TVWL201TDTO notifyEntity;
+        private TVWL225TDTO notifyEntity;
         /// <summary>
-        /// 来店通知_車両Entity
+        /// 車両基本Entity
         /// </summary>
-        private TVWL202TDTO carEntity;
+        private TVWL216MDTO carEntity;
         /// <summary>
-        /// 来店通知_顧客Entity
+        /// 顧客基本Entity
         /// </summary>
-        private TVWL203TDTO customerEntity;
+        private TVWL215MDTO customerEntity;
         /// <summary>
         /// 来店通知_予約Entity
         /// </summary>
@@ -250,14 +266,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     else
                     {
                         //処理続き、来店通知データ保持
-                        notifyEntity = new TVWL201TDTO()
+                        notifyEntity = new TVWL225TDTO()
                         {
                             CdKaisya = CdKaisya,
                             CdTenpo = CdTenpo,
-                            FgToho = "0",
                             DtKenti = DateTime.ParseExact(DdKenchi,
                                  FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
-                            DtUketsike = null,
                             KjRikusim = NoRikush,
                             KbNosyasyu = NoSyasyu,
                             CdNogyotai = NoGyotai,
@@ -265,115 +279,112 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             CdGkamera = CdKamera,
                             KbSyasyu = xmlData.KbSyasyu,
                             MjVclpicnm = VclPicNm,
-                            KbRtt = "0",
-                            CdUkest = "0",
-                            CdUkesya = string.Empty,
-                            DtSakusei = DateTime.Now,
-                            DtKosin = DateTime.Now,
-                            CdSksisya = FUNC_ID_RECV_NUMBER,
-                            CdKsnsya = FUNC_ID_RECV_NUMBER,
-                            CdSksikino = FUNC_ID_RECV_NUMBER,
-                            CdKsnkino = FUNC_ID_RECV_NUMBER
+                            KbInout = xmlData.KbInOut,
+                            KbRtt = "0"
                         };
 
                         // 来店予定情報を取得
-                        Log.Info("来店予定情報取得 開始");
+                        #region STEP0.5 TODO 仕様未定
+                        //Log.Info("来店予定情報取得 開始");
 
-                        List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
-                                CdKaisya,
-                                CdTenpo,
-                                DateTime.Now.Date.ToString("yyyyMMdd"),
-                                NoRikush,
-                                NoSyasyu,
-                                keyNoGyotaiCd,
-                                keyNoSeiriNo);
+                        //List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
+                        //        CdKaisya,
+                        //        CdTenpo,
+                        //        DateTime.Now.Date.ToString("yyyyMMdd"),
+                        //        NoRikush,
+                        //        NoSyasyu,
+                        //        keyNoGyotaiCd,
+                        //        keyNoSeiriNo);
 
-                        // 該当有、
-                        //結果から来店通知_顧客、来店通知_車両、来店通知_予定を取得
-                        foreach (ReservationModel resInfo in resInfoList)
-                        {
-                            // 来店通知_顧客を作成
-                            customerEntity = new TVWL203TDTO()
-                            {
-                                CdKaisya = resInfo.CdKaisya,
-                                CdTenpo = resInfo.CdTenpo,
-                                IdCstmr = resInfo.CdOkyaku,
-                                KnMeigime = Trim(resInfo.KnOkyakuse) + " " + Trim(resInfo.KnOkyakume),
-                                KjMeigime = Trim(resInfo.KjOkyakum1) + " " + Trim(resInfo.KjOkyakum2),
-                                CdTntsc = "",//TODO取得できない
-                                KjTntsc = resInfo.KjTanto,
-                                CdTntsv = "",//TODO取得できない
-                                KjTntsv = "",//TODO取得できない
-                                MjShasin = "",//TODO取得できない
-                                DtSakusei = DateTime.Now,
-                                DtKosin = DateTime.Now,
-                                CdSksisya = FUNC_ID_RECV_NUMBER,
-                                CdKsnsya = FUNC_ID_RECV_NUMBER,
-                                CdSksikino = FUNC_ID_RECV_NUMBER,
-                                CdKsnkino = FUNC_ID_RECV_NUMBER,
-                                KnOkyakuse = Trim(resInfo.KnOkyakuse),
-                                KnOkyakume = Trim(resInfo.KnOkyakume),
-                                KjOkyakum1 = Trim(resInfo.KjOkyakum1),
-                                KjOkyakum2 = Trim(resInfo.KjOkyakum2)
-                            };
+                        //// 該当有、
+                        ////結果から来店通知_顧客、来店通知_車両、来店通知_予定を取得
+                        //foreach (ReservationModel resInfo in resInfoList)
+                        //{
 
-                            // 来店通知_車両を作成
-                            carEntity = new TVWL202TDTO()
-                            {
-                                CdKaisya = resInfo.CdKaisya,
-                                CdTenpo = resInfo.CdTenpo,
-                                IdVhc = decimal.Zero,//TODO取得できない
-                                MjSyasyu = resInfo.MjSyamei,
-                                CdColor = resInfo.CdColor,
-                                MjColor = resInfo.KjColor,
-                                DtSakusei = DateTime.Now,
-                                DtKosin = DateTime.Now,
-                                CdSksisya = FUNC_ID_RECV_NUMBER,
-                                CdKsnsya = FUNC_ID_RECV_NUMBER,
-                                CdSksikino = FUNC_ID_RECV_NUMBER,
-                                CdKsnkino = FUNC_ID_RECV_NUMBER
-                            };
+                        //    //// 来店通知_顧客を作成
+                        //    //customerEntity = new TVWL203TDTO()
+                        //    //{
+                        //    //    CdKaisya = resInfo.CdKaisya,
+                        //    //    CdTenpo = resInfo.CdTenpo,
+                        //    //    IdCstmr = resInfo.CdOkyaku,
+                        //    //    KnMeigime = Trim(resInfo.KnOkyakuse) + " " + Trim(resInfo.KnOkyakume),
+                        //    //    KjMeigime = Trim(resInfo.KjOkyakum1) + " " + Trim(resInfo.KjOkyakum2),
+                        //    //    CdTntsc = "",//TODO取得できない
+                        //    //    KjTntsc = resInfo.KjTanto,
+                        //    //    CdTntsv = "",//TODO取得できない
+                        //    //    KjTntsv = "",//TODO取得できない
+                        //    //    MjShasin = "",//TODO取得できない
+                        //    //    DtSakusei = DateTime.Now,
+                        //    //    DtKosin = DateTime.Now,
+                        //    //    CdSksisya = FUNC_ID_RECV_NUMBER,
+                        //    //    CdKsnsya = FUNC_ID_RECV_NUMBER,
+                        //    //    CdSksikino = FUNC_ID_RECV_NUMBER,
+                        //    //    CdKsnkino = FUNC_ID_RECV_NUMBER
+                        //    //};
 
-                            // 来店通知_予定を作成
-                            reservationEntity = new TVWL204TDTO()
-                            {
-                                CdKaisya = resInfo.CdKaisya,
-                                CdTenpo = resInfo.CdTenpo,
-                                CdYotei = resInfo.Cdraitenid,//TODO取得できない
-                                CdMokuteki = resInfo.CdMokuteki,
-                                MjMokuteki = resInfo.KjMokuteki,
-                                DtRtyotei = DateTime.ParseExact(resInfo.DtYoyaku + resInfo.TmYotei, "yyyyMMddHHmm", CultureInfo.CurrentCulture),
-                                TmWorkst = "",             //TODO取得できない
-                                TmWorked = "",           //TODO取得できない
-                                TmOut = DateTime.Now,    //TODO取得できない
-                                MjGoyoumei = "",         //TODO取得できない
-                                MjTntmei = "",           //TODO取得できない
-                                MjBasyo = "",            //TODO取得できない
-                                MjMeka = "",             //TODO取得できない
-                                MjKatudo = "",           //TODO取得できない
-                                MjDaisha = "",           //TODO取得できない
-                                MjIti = "",              //TODO取得できない
-                                KbMatiazukari = "",      //TODO取得できない
-                                DtSakusei = DateTime.Now,
-                                DtKosin = DateTime.Now,
-                                CdSksisya = FUNC_ID_RECV_NUMBER,
-                                CdKsnsya = FUNC_ID_RECV_NUMBER,
-                                CdSksikino = FUNC_ID_RECV_NUMBER,
-                                CdKsnkino = FUNC_ID_RECV_NUMBER
-                            };
+                        //    //// 来店通知_車両を作成
+                        //    //carEntity = new TVWL202TDTO()
+                        //    //{
+                        //    //    CdKaisya = resInfo.CdKaisya,
+                        //    //    CdTenpo = resInfo.CdTenpo,
+                        //    //    IdVhc = decimal.Zero,//TODO取得できない
+                        //    //    MjSyasyu = resInfo.MjSyamei,
+                        //    //    CdColor = resInfo.CdColor,
+                        //    //    MjColor = resInfo.KjColor,
+                        //    //    DtSakusei = DateTime.Now,
+                        //    //    DtKosin = DateTime.Now,
+                        //    //    CdSksisya = FUNC_ID_RECV_NUMBER,
+                        //    //    CdKsnsya = FUNC_ID_RECV_NUMBER,
+                        //    //    CdSksikino = FUNC_ID_RECV_NUMBER,
+                        //    //    CdKsnkino = FUNC_ID_RECV_NUMBER
+                        //    //};
 
-                            // eケアウォーニング情報を取得
-                            //TODO取得できない　来店予定情報結果からeケア情報を取得
-                            ecareEntity = new List<TVWL205TDTO>();
-                        }
-                        Log.Info("来店予定情報取得 終了　Count：" + resInfoList.Count);
+                        //    //// 来店通知_予定を作成
+                        //    //reservationEntity = new TVWL204TDTO()
+                        //    //{
+                        //    //    CdKaisya = resInfo.CdKaisya,
+                        //    //    CdTenpo = resInfo.CdTenpo,
+                        //    //    CdYotei = resInfo.Cdraitenid,//TODO取得できない
+                        //    //    CdMokuteki = resInfo.CdMokuteki,
+                        //    //    MjMokuteki = resInfo.KjMokuteki,
+                        //    //    DtRtyotei = DateTime.ParseExact(resInfo.DtYoyaku + resInfo.TmYotei, "yyyyMMddHHmm", CultureInfo.CurrentCulture),
+                        //    //    TmWorkst = "",             //TODO取得できない
+                        //    //    TmWorked = "",           //TODO取得できない
+                        //    //    TmOut = DateTime.Now,    //TODO取得できない
+                        //    //    MjGoyoumei = "",         //TODO取得できない
+                        //    //    MjTntmei = "",           //TODO取得できない
+                        //    //    MjBasyo = "",            //TODO取得できない
+                        //    //    MjMeka = "",             //TODO取得できない
+                        //    //    MjKatudo = "",           //TODO取得できない
+                        //    //    MjDaisha = "",           //TODO取得できない
+                        //    //    MjIti = "",              //TODO取得できない
+                        //    //    KbMatiazukari = "",      //TODO取得できない
+                        //    //    DtSakusei = DateTime.Now,
+                        //    //    DtKosin = DateTime.Now,
+                        //    //    CdSksisya = FUNC_ID_RECV_NUMBER,
+                        //    //    CdKsnsya = FUNC_ID_RECV_NUMBER,
+                        //    //    CdSksikino = FUNC_ID_RECV_NUMBER,
+                        //    //    CdKsnkino = FUNC_ID_RECV_NUMBER
+                        //    //};
 
+                        //    //// eケアウォーニング情報を取得
+                        //    ////TODO取得できない　来店予定情報結果からeケア情報を取得
+                        //    //ecareEntity = new List<TVWL205TDTO>();
+
+                        //    //TODO SKFCさんと要調整
+                        //    return resXml;
+                        //}
+                        //Log.Info("来店予定情報取得 終了　Count：" + resInfoList.Count);
+                            #endregion
+
+                        var resInfoList = new List<ReservationModel>();  
                         // 該当無
                         if (resInfoList.Count < 1)
                         {
-                            //一括取得
                             Log.Info("車両情報顧客情報取得 開始");
-                            DataTable dt = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfo(
+
+                            //AI21車両情報顧客情報取得
+                            DataTable dtAi21j = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForAi21j(
                                      CdKaisya,
                                      CdTenpo,
                                      NoRikush,
@@ -381,13 +392,47 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                      NoGyotai,
                                      NoSeiri);
 
-                            if (dt != null)
+                            //おもてなし車両情報顧客情報取得
+                            DataTable dtOmtns = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForOmotenashi(
+                                    CdKaisya,
+                                    CdTenpo,
+                                    NoRikush,
+                                    NoSyasyu,
+                                    NoGyotai,
+                                    NoSeiri);
+
+                            if (dtAi21j != null && dtOmtns == null)
                             {
-                                // 車両情報を取得
-                                carEntity = new TVWL202TDTO();
-                                CommonUtil.SetDTOValueFromDataTable(carEntity, dt);
+                                // ai21Jのデータからおもてなしデータを作成する
+                                // 顧客情報を保持
+                                var CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
+                                customerEntity = new TVWL215MDTO();
+                                CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
                                 // 店舗コード
+                                customerEntity.CdKaisya = CdKaisya;
+                                customerEntity.CdTenpo = CdTenpo;
+                                customerEntity.CdCstmr = CdCstmr;
+                                customerEntity.KnSimei = Trim(customerEntity.KnSimei);
+                                customerEntity.KjSimei = Trim(customerEntity.KjSimei);
+                                customerEntity.KjSimei = ChangeUtility.ChangecompanyName(customerEntity.KjSimei);
+                                customerEntity.DtSakusei = DateTime.Now;
+                                customerEntity.DtKosin = DateTime.Now;
+                                customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
+                                customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                customerEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
+                                customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+
+                                var CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
+                                carEntity = new TVWL216MDTO();
+                                CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
+                                // 店舗コード
+                                carEntity.CdKaisya = CdKaisya;
                                 carEntity.CdTenpo = CdTenpo;
+                                carEntity.CdVcl = CdVcl;
+                                carEntity.CdCstmr = CdCstmr;
+                                carEntity.KjRikusim = NoRikush;
+                                carEntity.CdNogyotaid = NoGyotai;
+                                carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);
                                 //車両情報を保持
                                 carEntity.DtSakusei = DateTime.Now;
                                 carEntity.DtKosin = DateTime.Now;
@@ -395,82 +440,99 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
                                 carEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
                                 carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
-                                // 顧客情報を取得
-                                customerEntity = new TVWL203TDTO();
-                                CommonUtil.SetDTOValueFromDataTable(customerEntity, dt);
-                                // 店舗コード
-                                customerEntity.CdTenpo = CdTenpo;
-                                // 該当有
-                                if (customerEntity != null)
-                                {
-                                    // 顧客情報を保持
-                                    customerEntity.KnMeigime = Trim(customerEntity.KnMeigime);
-                                    customerEntity.KjMeigime = Trim(customerEntity.KjMeigime);
-                                    customerEntity.CdKaisya = CdKaisya;
-                                    customerEntity.DtSakusei = DateTime.Now;
-                                    customerEntity.DtKosin = DateTime.Now;
-                                    customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
-                                    customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
-                                    customerEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
-                                    customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
-                                }
-                                // 該当無
-                                else
-                                {
-                                    // 車両情報から未登録顧客テーブルを検索
-                                    customerEntity = l2ServiceContext.IC9L20101Service.GetUnRegisteredCostomerInfo(
-                                        dt.Rows[0]["CD_OKYAKU"].ToString());
-                                    // 該当有
-                                    if (customerEntity != null)
-                                    {
-                                        // 顧客情報を保持
-                                        customerEntity.KnMeigime = Trim(customerEntity.KnMeigime);
-                                        customerEntity.KjMeigime = Trim(customerEntity.KjMeigime);
-                                        customerEntity.DtSakusei = DateTime.Now;
-                                        customerEntity.DtKosin = DateTime.Now;
-                                        customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
-                                        customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
-                                        customerEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
-                                        customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
-                                    }
-                                }
                             }
+
+                            if (dtAi21j != null && dtOmtns != null)
+                            {
+                                //ai21Jのデータでおもてなしデータを更新する
+                                // おもてなし顧客情報を保持
+                                customerEntity = new TVWL215MDTO();
+                                CommonUtil.SetDTOValueFromDataTable(customerEntity, dtOmtns);
+
+                                //AI21J顧客情報
+                                var customerEntityAi21j = new TVWL215MDTO();
+                                CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
+
+                                customerEntity.KnSimei = Trim(customerEntityAi21j.KnSimei);
+                                customerEntity.KnOkyakuse = Trim(customerEntityAi21j.KnOkyakuse);
+                                customerEntity.KnOkyakume = Trim(customerEntityAi21j.KnOkyakume);
+                                customerEntity.KjSimei = Trim(customerEntityAi21j.KjSimei);
+                                customerEntity.KjSimei = ChangeUtility.ChangecompanyName(customerEntity.KjSimei);
+                                customerEntity.CdTntsc = customerEntityAi21j.CdTntsc;
+                                customerEntity.NoTel = customerEntityAi21j.NoTel;
+                                customerEntity.DtKosin = DateTime.Now;
+                                customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+
+                                // おもてなし車両情報を保持
+                                carEntity = new TVWL216MDTO();
+                                CommonUtil.SetDTOValueFromDataTable(carEntity, dtOmtns);
+
+                                //AI21J車両情報
+                                var carEntityAi21j = new TVWL216MDTO();
+                                CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
+                                carEntity.MjSyamei = carEntityAi21j.MjSyamei;
+                                carEntity.MjColor = ChangeUtility.ChangeColorName(carEntityAi21j.MjColor);
+                                carEntity.DdSyotoro = carEntityAi21j.DdSyotoro;
+                                carEntity.MjKonyutenpo = carEntityAi21j.MjKonyutenpo;
+                                carEntity.DtKosin = DateTime.Now;
+                                carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+
+                            }
+
+                            if (dtAi21j == null && dtOmtns == null) {
+                                //新規顧客/車両でおもてなしデータを作成する
+                                // 顧客情報を保持
+                                var CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
+                                customerEntity = new TVWL215MDTO();
+                                customerEntity.CdKaisya = CdKaisya;
+                                customerEntity.CdTenpo = CdTenpo;
+                                customerEntity.CdCstmr = CdCstmr;
+                                customerEntity.DtSakusei = DateTime.Now;
+                                customerEntity.DtKosin = DateTime.Now;
+                                customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
+                                customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                customerEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
+                                customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+
+                                //車両情報を保持
+                                var CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
+                                carEntity = new TVWL216MDTO();
+                                carEntity.CdKaisya = CdKaisya;
+                                carEntity.CdTenpo = CdTenpo;
+                                carEntity.CdVcl = CdVcl;
+                                carEntity.CdCstmr = CdCstmr;
+                                carEntity.KjRikusim = NoRikush;
+                                carEntity.CdNogyotai = NoGyotai;
+                                carEntity.CdNorikusi = keyNoSeiriNo;
+                                carEntity.KbNosyasyu = NoSyasyu;
+                                carEntity.CdNogyotaid = NoGyotai;
+                                carEntity.CdNogyotai = keyNoGyotaiCd;
+                                carEntity.NoNoseiri = keyNoSeiriNo;
+
+                                carEntity.DtSakusei = DateTime.Now;
+                                carEntity.DtKosin = DateTime.Now;
+                                carEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
+                                carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                carEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
+                                carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+                            }
+
 
                             Log.Info("車両情報顧客情報取得 終了");
 
                         }
-                        // 車両情報が存在する場合
-                        if (carEntity != null)
-                        {
-                            // 色コード変換
-                            carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.CdColor);
-                        }
-                        // 顧客情報が存在する場合
-                        if (customerEntity != null)
-                        {
-                            // 会社名を略称変換
-                            customerEntity.KjMeigime = ChangeUtility.ChangecompanyName(customerEntity.KjMeigime);
-                            // 会社名（カナ）を略称変換
-                            customerEntity.KnMeigime = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KnMeigime);
-                            // お客様カナ姓を略称変換
-                            customerEntity.KnOkyakuse = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KnOkyakuse);
-                            // お客様カナ名を略称変換
-                            customerEntity.KnOkyakume = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KnOkyakume);
-                            // お客様名漢字１を略称変換
-                            customerEntity.KjOkyakum1 = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum1);
-                            // お客様名漢字２を略称変換
-                            customerEntity.KjOkyakum2 = Lexus.Omotenashi.L0Biz.Models.ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum2);
-                        }
+
 
                         // 「来店通知」APIを用いて情報登録と各種通知
                         Log.Info("情報登録及び各種通知 開始");
                         resultCode = l2ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
                         {
                             Notification = notifyEntity,
-                            PlanInfo = reservationEntity,
                             VehicleInfo = carEntity,
                             CustomerInfo = customerEntity,
-                            EcareInfos = ecareEntity
+                            FgToho = CONST_FGTOHO_NO
                         });
 
                         if (resultCode != WebServiceUtil.Succeed)
@@ -538,6 +600,70 @@ namespace Lexus.Omotenashi.L2Web.WebService
             return resXml;
         }
 
+        /// <summary>
+        /// 顔認証受信IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L20130ResponseXmlData IC9L20130(string paraXml)
+        {
+            Log.Info("顔認証受信IF 開始");
+
+            // RequestXML
+            IC9L20130RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L20130ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, true, paraXml);
+            // サービスコンテキスト
+            l2ServiceContext = new L2ServiceContext("IC9L20130");
+            //リクエストデータの項目チェック結果を保持
+            List<string[]> result = new List<string[]>();
+
+            using (StringReader reader = new StringReader(paraXml))
+            {
+                try
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
+                    xmlData = (IC9L20130RequestXmlData)outXml.Deserialize(reader);
+                    // リクエストデータの項目チェックを実施
+                    result = l2ServiceContext.IC9L20130Service.CheckAndSaveData(xmlData);
+                }
+                catch (Exception e)
+                {
+                    result.Add(new string[]{
+                        WebServiceUtil.XmlError,
+                        e.Message
+                    });
+                    Log.Error(string.Format("XML入力エラー: {0}", e.Message));
+                }
+            }
+            
+            // ResponseXML生成
+            resData = l2ServiceContext.IC9L20130Service.CreateResponseXml(result, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130ResponseXmlData));
+                outXml.Serialize(writer, resData);
+
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, false, writer.ToString());
+
+                Log.Info(writer.ToString());
+                Log.Info("顔認証受信IF 終了");
+            }
+
+            return resData;
+        }
+        
         /// <summary>
         /// カメラ設置場所一覧取得IF
         /// </summary>
@@ -619,7 +745,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
             }
             return resData;
         }
-        
+
         /// <summary>
         /// お出迎え回答受信IF
         /// </summary>
@@ -699,8 +825,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
             return resData;
         }
-
-        /// <summary>
+		
+		/// <summary>
         /// 顔認証紐付結果取得IF
         /// </summary>
         /// <param name="paraXml">パラメータXml</param>
@@ -710,127 +836,189 @@ namespace Lexus.Omotenashi.L2Web.WebService
         public IC9L20136ResponseXmlData IC9L20136(string paraXml)
         {
             Log.Info("顔認証紐付結果取得IF 開始");
+
             // RequestXML
             IC9L20136RequestXmlData xmlData = null;
+
             // ResponseXML
             IC9L20136ResponseXmlData resData = null;
+
             // 受信時間
             DateTime rcvTime = DateTime.Now;
+
             // 終了コード
-            string resultCode = WebServiceUtil.Succeed;
-            // Message
-            string message = string.Empty;
+            var Common = new IC9L20136ResponseXmlData.Common() {
+                ResultCode = WebServiceUtil.Succeed,
+                Message = string.Empty
+            };
+
+            // 顔認証紐付結果リスト
+            var ResultList = new IC9L20136ResponseXmlData.ResultLinkingKaoImageList();
 
             try
             {
                 // エビデンス出力
-                WebServiceUtil.OutputEvidencdLog("IC9L20136", rcvTime, true, paraXml);
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_LINKING_LIST, rcvTime, true, paraXml);
 
                 // サービスコンテキスト
-                l2ServiceContext = new L2ServiceContext("IC9L20136");
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_LINKING_LIST);
 
-                // XML項目の取得とともに値の検査を行う
-                XDocument reqXml = XDocument.Parse(paraXml);
-                xmlData = new IC9L20136RequestXmlData(reqXml);
+                try
+                {
+                    //xml解析
+                    using (StringReader reader = new StringReader(paraXml))
+                    {
+                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L20136RequestXmlData));
+                        xmlData = (IC9L20136RequestXmlData)inXml.Deserialize(reader);
+                    }
+                }
+                catch(Exception) { 
+                    throw new XmlException();
+                }
 
-                // TODO: DB設計が決まり次第、処理を追加
+                //入力チェック
+                l2ServiceContext.IC9L20136Service.CheckData(xmlData);
+
+                //顔認証紐付結果取得更新
+                l2ServiceContext.IC9L20136Service.GetAndUpdateFaceLinkingInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, ref ResultList);
             }
             catch (L2WebServiceException wex)
             {
-                resultCode = wex.Message;
-                Log.Error(string.Format("XML入力エラー: {0}", resultCode));
+                Common.ResultCode = wex.ResultCode;
+                Common.Message = wex.Message;
             }
             catch (XmlException xmlEx)
             {
-                resultCode = WebServiceUtil.XmlError;
-                message = xmlEx.Message;
-                Log.Error(message);
+                Common.ResultCode = WebServiceUtil.XmlError;
+                Common.Message = xmlEx.Message;
+                Log.Error(xmlEx.Message);
             }
             catch (Exception ex)
             {
-                resultCode = WebServiceUtil.SystemError;
-                message = ex.Message;
-                Log.Error(message);
+                Common.ResultCode = WebServiceUtil.SystemError;
+                Common.Message = ex.Message;
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
             }
             finally
             {
-                // TODO: DB設計が決まり次第、引数追加(List<IC9L20136ResultLinkingInfomation> data)
                 // ResponseXML生成
-                resData = l2ServiceContext.IC9L20136Service.CreateResponseXml(resultCode, message, rcvTime);
+                resData = l2ServiceContext.IC9L20136Service.CreateResponseXml(Common, ResultList ,rcvTime);
+
                 using (StringWriter writer = new StringWriter())
                 {
                     XmlSerializer outXml = new XmlSerializer(typeof(IC9L20136ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_LINKING_LIST, rcvTime, false, writer.ToString());
+
                     Log.Info(writer.ToString());
                     Log.Info("顔認証紐付結果取得IF 終了");
                 }
             }
+
             return resData;
         }
 
+
         /// <summary>
-        /// 顔認証受信IF
+        /// 顔認証登録結果受信IF
         /// </summary>
         /// <param name="paraXml">パラメータXml</param>
-        /// <returns>実行結果</returns>
+        /// <returns>実行結果Xml</returns>
         [WebMethod]
         [ValidateInput(false)]
-        public IC9L20130ResponseXmlData IC9L20130(string paraXml)
+        public IC9L20137ResponseXmlData IC9L20137(string paraXml)
         {
-            Log.Info("顔認証受信IF 開始");
+            Log.Info("顔認証登録結果受信IF 開始");
 
             // RequestXML
-            IC9L20130RequestXmlData xmlData = null;
+            IC9L20137RequestXmlData xmlData = null;
 
             // ResponseXML
-            IC9L20130ResponseXmlData resData = null;
+            IC9L20137ResponseXmlData resData = null;
 
             // 受信時間
             DateTime rcvTime = DateTime.Now;
 
-            // エビデンス出力
-            WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, true, paraXml);
-            // サービスコンテキスト
-            l2ServiceContext = new L2ServiceContext("IC9L20130");
-            //リクエストデータの項目チェック結果を保持
-            List<string[]> result = new List<string[]>();
+            // 終了コード
+            var ResultList = new List<IC9L20137ResponseXmlData.ResultInformation>();
 
-            using (StringReader reader = new StringReader(paraXml))
+            try
             {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACECHECK_CREATE, rcvTime, true, paraXml);
+
+                // サービスコンテキスト
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_FACECHECK_CREATE);
+
                 try
                 {
-                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
-                    xmlData = (IC9L20130RequestXmlData)outXml.Deserialize(reader);
-                    // リクエストデータの項目チェックを実施
-                    result = l2ServiceContext.IC9L20130Service.CheckAndSaveData(xmlData);
+                    //xml解析
+                    using (StringReader reader = new StringReader(paraXml))
+                    {
+                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L20137RequestXmlData));
+                        xmlData = (IC9L20137RequestXmlData)inXml.Deserialize(reader);
+                    }
                 }
-                catch (Exception e)
-                {
-                    result.Add(new string[]{
-                        WebServiceUtil.XmlError,
-                        e.Message
-                    });
-                    Log.Error(string.Format("XML入力エラー: {0}", e.Message));
+                catch { 
+                    throw new XmlException();
                 }
+
+                //入力チェック
+                l2ServiceContext.IC9L20137Service.CheckData(xmlData, ref ResultList);
+
+                //顔認証登録結果の登録
+                l2ServiceContext.IC9L20137Service.UpdateFaceCheckInfo(xmlData, ref ResultList);
             }
-            
-            // ResponseXML生成
-            resData = l2ServiceContext.IC9L20130Service.CreateResponseXml(result, rcvTime);
-
-            using (StringWriter writer = new StringWriter())
+            catch (L2WebServiceException wex)
             {
-                XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130ResponseXmlData));
-                outXml.Serialize(writer, resData);
+                ResultList.Add(new IC9L20137ResponseXmlData.ResultInformation()
+                   {
+                       ResultCode = wex.ResultCode,
+                       Message = wex.Message
+                   });
+            }
+            catch (XmlException xmlEx)
+            {
+                ResultList.Add(new IC9L20137ResponseXmlData.ResultInformation()
+                {
+                    ResultCode = WebServiceUtil.XmlError,
+                    Message = xmlEx.Message
+                });
+                Log.Error(xmlEx.Message);
+            }
+            catch (Exception ex)
+            {
+                ResultList.Add(new IC9L20137ResponseXmlData.ResultInformation()
+                {
+                    ResultCode = WebServiceUtil.SystemError,
+                    Message = ex.Message
+                });
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+            }
+            finally
+            {
+                // ResponseXML生成
+                resData = l2ServiceContext.IC9L20137Service.CreateResponseXml(ResultList, rcvTime);
 
-                // エビデンス出力
-                WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, false, writer.ToString());
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20137ResponseXmlData));
+                    outXml.Serialize(writer, resData);
 
-                Log.Info(writer.ToString());
-                Log.Info("顔認証受信IF 終了");
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACECHECK_CREATE, rcvTime, false, writer.ToString());
+
+                    Log.Info(writer.ToString());
+                    Log.Info("顔認証登録結果受信IF 終了");
+                }
             }
 
             return resData;
         }
-
         #endregion
 
         #region 非公開関数

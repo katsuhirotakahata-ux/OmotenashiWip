@@ -1,0 +1,313 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <meta charset="UTF-8">
+    <title>LexusMockBase</title>
+	<meta name="Author" content=""/>
+	<!-- Css -->
+	<link rel="stylesheet" type="text/css" href="../Content/L2Common.css">
+	<link rel="stylesheet" type="text/css" href="../Content/L2Common_PopUp.css">
+	<link rel="stylesheet" type="text/css" href="../Content/SC9L20116.css">
+	
+	<!-- Script -->
+	<script type="text/javascript" src="../../L0/Script/jquery/jquery-2.2.4.min.js"></script>
+	<script type="text/javascript" src="../Scripts/SC9L20116.js"></script>
+</head>
+<body>
+    <div class="popupMain">
+        <div class="closebtn">ⓧ</div>
+        <div class="popupHeader">受付詳細</div>
+        <!-- popupChips -->
+        <div class="popupChips">
+            <div class="fleft">
+                <!-- popupChip -->
+                <div class="popupChip custChip">
+                    <ul class="inputRow justcont tabArea">
+                        <li class="inputRowTab headTab activetab">お客様情報</li>
+                        <li class="inputRowTab headTab">ご家族</li>
+                        <li class="inputRowTab headTab">購入履歴</li>
+                        <li class="inputRowTab headTab">来店履歴</li>
+                    </ul>
+                    <!-- ContentsArea -->
+                    <div class="popupContentsArea">
+                        <ul class="inputRow">
+                            <li><div class="inputRowCol1">名義人</div></li>
+                            <li><div class="inputRowCol2">ドヨタメディアサービス カ)</div></li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li><div class="inputRowCol1"></div></li>
+                            <li><div class="inputRowCol2">豊田メディアサービス 株)</div></li>
+                            <li><div class="inputRowCol3">様</div></li>                                
+                        </ul>
+                        <ul class="inputRow">
+                            <li><div class="inputRowCol1">使用者</div></li>
+                            <li><div class="inputRowCol2">トヨタ ジロウ</div></li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li><div class="inputRowCol1"></div></li>
+                            <li><div class="inputRowCol2">豊田 次郎</div></li>
+                            <li><div class="inputRowCol3">様</div></li>                                
+                        </ul>
+                        <ul class="inputRow">
+                            <table>
+                                <tr>
+                                    <td rowspan="4" class="imgRowCol">
+                                        <img src="../Images/Face/Face001.png"></img>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><div class="inputRowCol1">販売店舗</div></td>
+                                    <td><div class="inputRowCol4">高岳</div></td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2"><div class="inputRowCol1">担当</div></td>
+                                    <td><div class="inputRowCol5">SC:山田(田中)</div></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="inputRowCol5">ｻｰﾋﾞｽ:田島</div></td>
+                                </tr>
+                            </table>
+                        </ul>
+                        <ul class="inputRow">
+                            <li><div class="inputRowCol1">TEL</div></li>
+                            <li><div class="inputRowCol2">090-0000-0000</div></li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li><div class="iconVip visInfoIcon">v</div></li>
+                            <li>
+                                <select class="vSelect">
+                                    <option>Y家繋がり</option>
+                                    <option>Z家繋がり</option>
+                                    <option>X家繋がり</option>
+                                </select>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- End ContentsArea -->
+                </div>
+                <!-- End popupChip -->
+                <!-- popupChip -->
+                <div class="popupChip">
+                    <div class="carChip">
+                        <div class="popupChipHeader">車両情報</div>
+                        <!-- ContentsArea -->
+                        <div class="popupContentsArea">
+                            <ul class="inputRow">
+                                <table>
+                                    <tr>
+                                        <td><div class="inputRowCol1">登録No.</div></td>
+                                        <td><div class="inputRowCol5">名古屋 355 ら</div></td>
+                                        <td><div class="inputRowCol6">0450</div></td>
+                                        <td><div class="inputRowCol5">(2F駐車場)</div></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="inputRowCol1">車名・色</div></td>
+                                        <td><div class="inputRowCol5">LX</div></td>
+                                        <td><div class="inputRowCol5">黒</div></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="inputRowCol1">初度登録日</div></td>
+                                        <td colspan="3"><div class="inputRowCol5">平成26年10月22日</div></td>
+                                    </tr>  
+                                </table>
+                            </ul>       
+                        </div>
+                        <!-- End ContentsArea -->
+                    </div>
+
+                    <div class="eCareChip">
+                        <div class="popupChipHeader">eケア</div>
+                        <button id="statusBtn">車両ｽﾃｨﾀｽ</button>
+                        <div class="popupHeaderimg iconECare visInfoIcon">e</div>
+                        <!-- ContentsArea -->
+                        <div class="popupContentsArea listb">
+                            <ul class="inputRow inputRowHeader">
+                                <li><div class="inputRowCol1">ウォーリング内容</div></li>
+                                <li><div class="inputRowCol2">発生日</div></li>
+                                <li><div class="inputRowCol3">状況</div></li>
+                            </ul>
+                            <div class="careContents">
+                                <ul class="inputRow">
+                                    <li><div class="inputRowCol1">&nbsp</div></li>
+                                </ul>
+                                <ul class="inputRow">
+                                    <li><div class="inputRowCol1">&nbsp</div></li>
+                                </ul>
+                                <ul class="inputRow">
+                                    <li><div class="inputRowCol1">&nbsp</div></li>
+                                </ul>
+                                <ul class="inputRow">
+                                    <li><div class="inputRowCol1">&nbsp</div></li>
+                                </ul>
+                                <ul class="inputRow">
+                                    <li><div class="inputRowCol1">&nbsp</div></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- End ContentsArea -->
+                    </div>
+                </div>
+                <!-- End popupChip -->
+            </div>
+            <!-- End fleft -->
+            <div class="fleft">
+                <!-- popupChip -->
+                <div class="popupChip todoChip">
+                    <div class="popupChipHeader">ToDoリスト</div>
+                    <div class="popupHeaderimg"><img src="../Images/Common/InfoIconTodoL.png"></img></div>
+                    <ul class="inputRow justcont tabArea">
+                        <li class="inputRowTab contentTab defaultTab">出迎え</li>
+                        <li class="inputRowTab contentTab">店内</li>
+                        <li class="inputRowTab contentTab">回送</li>
+                        <li class="inputRowTab contentTab">引渡し</li>
+                        <li class="inputRowTab contentTab">全て</li>
+                    </ul>
+                    <!-- ContentsArea -->
+                    <div class="popupContentsArea listb">
+                        <ul class="inputRow inputRowHeader">
+                            <li><div class="inputRowCol7">内容</div></li>
+                            <li><div class="inputRowCol3">工程</div></li>
+                            <li><div class="inputRowCol3">通知</div></li>
+                            <li><div class="inputRowCol3">担当</div></li>
+                        </ul>
+                        <div class="todoTabContents">
+                        </div>
+                    </div>
+                    <!-- End ContentsArea -->
+                </div>
+                <!-- End popupChip -->                
+                <!-- popupChip -->
+                <div class="popupChip attenChip">
+                    <div class="popupChipHeader">留意事項</div>
+                    <div class="popupHeaderimg iconInfo visInfoIcon">i</div>
+                    <!-- ContentsArea -->
+                    <div class="popupContentsArea">
+                        <ul class="inputRow justcont tabArea">
+                            <li class="inputRowTab contentTab defaultTab">出迎え</li>
+                            <li class="inputRowTab contentTab">店内</li>
+                            <li class="inputRowTab contentTab">回送</li>
+                            <li class="inputRowTab contentTab">引渡し</li>
+                            <li class="inputRowTab contentTab">共通</li>
+                            <li class="inputRowTab contentTab">全て</li>
+                        </ul>
+                        <ul>
+                            <li class="acttentionInfo"></li>
+                        </ul>                   
+                    </div>
+                    <!-- End ContentsArea -->
+                </div>
+                <!-- End popupChip -->
+            </div>
+            <!-- End fleft -->
+            <div class="fright">
+                <!-- popupChip -->
+                <div class="popupChip bookChip">
+                    <div class="popupChipHeader">予約情報</div>
+                    <button id="SMBbtn">SMB</button>
+                    <!-- ContentsArea -->
+                    <div class="popupContentsArea">
+                        <ul class="inputRow">
+                            <li class="inputRowCol1">来店予定</li>
+                            <li class="inputRowCol2">10:00</li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="inputRowCol1">来店目的</li>
+                            <li class="inputRowCol2">6ケア</li>
+                            <li>入庫 預り</li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="inputRowCol1">代車</litd>
+                                <li class="inputRowCol2">RX 白</li>
+                                <li class="inputRowCol3">名古屋 330 た 1234</li>
+                                <li>(2F駐車場)</li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="inputRowCol1">引渡予定</li>
+                            <li class="inputRowCol2">10/22 14:00</li>
+                        </ul>
+                        
+                        <ul class="inputRow bookinfodetail" >
+                            <li class="inputRowBox1 activebtn">待ち</li>
+                            <li class="inputRowBox1">外出</li>
+                            <li class="inputRowCol1">&nbsp</li>
+                            <li class="inputRowBox2">10/14</li>
+                            <li class="inputRowBox2">10:30</li>
+                        </ul>   
+                        <ul class="inputRow justcont">
+                            <li class="inputRowBox3">エア<br>チェック</li>
+                            <li class="inputRowBox3">タッチ<br>アップ</li>
+                            <li class="inputRowBox3">虫取り</li>
+                            <li class="inputRowBox3">タイヤ<br>WAX</li>
+                            <li class="inputRowBox3">送り</li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li><textarea class="inputRowText">エアチェック</textarea></li>
+                        </ul>                                   
+                    </div>
+                    <!-- End ContentsArea -->
+                </div>
+                <!-- End popupChip -->
+                <!-- popupChip -->
+                <div class="popupChip visitChip">
+                    <div class="popupChipHeader">来店者情報</div>
+                    <!-- ContentsArea -->
+                    <div class="popupContentsArea">
+                        <ul class="inputRow">
+                            <div class="faceAuthentication">
+                                <div class="faceListLeftArrow"></div>
+                                <div class="faceList">
+                                    <li class="faceChip face001"></li>
+                                    <li class="faceChip face002"></li>
+                                    <li class="faceChip face003"></li>
+                                    <li class="faceChip faceAdd">⊕</li>
+                                </div>
+                                <div class="faceListRightArrow"></div>
+                            </div>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="inputRowCol4 inputRowlabel">お名前</li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="inputRowCol4 inputRowlabel">カナ</li>
+                            <li><input type="text" class="inputRowText1"></input></li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="inputRowCol4 inputRowlabel">漢字</li>
+                            <li><input type="text" class="inputRowText1"></input></li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="inputRowCol5 inputRowlabel">使用者とのご関係</li>
+                        </ul>
+                        <ul class="inputRow inputRowBoxArea">
+                            <li class="inputRowBox1">ご本人</li>
+                            <li class="inputRowBox1">配偶者</li>
+                            <li class="inputRowBox1">お子様</li>
+                            <li class="inputRowBox1">ご両親</li>
+                            <li class="inputRowBox1">ご友人</li>
+                            <li class="inputRowBox1">その他</li>
+                        </ul>
+                        <ul class="inputRow">
+                            <div class="visitorChip visitorImg001"></div>
+                        </ul>
+                    </div>
+                    <!-- End ContentsArea -->
+                </div>
+                <!-- End popupChip -->
+            </div>
+            <!-- End frigh -->
+        </div>
+        <!-- End popupChips -->
+        <ul class="inputRow justcont">
+            <li><button class="popupbtn">登録</button></li>
+            <li><button class="popupbtn">キャンセル</button></li>
+        </ul>
+    </div>
+    <!-- End popupMain -->
+</body>
+</html>
