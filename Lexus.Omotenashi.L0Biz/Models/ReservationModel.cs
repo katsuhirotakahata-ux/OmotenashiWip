@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 登録NO陸支名称
         /// </summary>
-        public string KjNorikusim { get; set; }
+        public string KjRikusim { get; set; }
 
         /// <summary>
         /// 登録NO車種区分
@@ -136,7 +136,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 代車登録NO陸支名称
         /// </summary>
-        public string KjDnorikusim { get; set; }
+        public string KjDrikusim { get; set; }
 
         /// <summary>
         /// 代車登録NO車種区分
