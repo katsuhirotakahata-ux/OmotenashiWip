@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// <summary>
         /// 登録NO陸支名称
         /// </summary>
-        public string KjNorikusime { get; set; }
+        public string KjRikusime { get; set; }
 
         /// <summary>
         /// 登録NO車種区分
