@@ -633,8 +633,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
             {
                 try
                 {
-                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
-                    xmlData = (IC9L20130RequestXmlData)outXml.Deserialize(reader);
+                    try
+                    {
+                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
+                        xmlData = (IC9L20130RequestXmlData)inXml.Deserialize(reader);
+                    }
+                    catch (Exception e)
+                    {
+                        throw new XmlException();
+                    }
+
                     // リクエストデータの項目チェックを実施
                     resultList = l2ServiceContext.IC9L20130Service.CheckAndSaveData(xmlData);
                 }
@@ -654,11 +662,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 }
                 catch (Exception e)
                 {
-                    //XML不正
                     result.resultCode = WebServiceUtil.SystemError;
                     result.resultMessage = e.Message;
                     resultList.Add(result);
-                    Log.Error(string.Format("XML入力エラー: {0}", e.Message));
+                    Log.Error(e.Message);
                 }
             }
             

@@ -25,22 +25,22 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="kaoImageSPath">顔画像(S)パス</param>
         /// <param name="kaoImageLPath">顔画像(L)パス</param>
         /// <param name="zyotaiKb">状態区分</param>
-        /// <param name="userId">ユーザID</param>
-        /// <param name="programId">プログラムID</param>
-        void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string zyotaiKb, string userId, string programId);
+        void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string zyotaiKb);
 
         /// <summary>
         /// 顔通知履歴の顔通知ID用にシーケンスを取得
         /// </summary>
         /// <returns>シーケンス</returns>
-        decimal GetSequence(DbTransaction trans = null);
+        decimal GetSequence();
 
         /// <summary>
         /// おもてなし_顧客基本を取得する
         /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <param name="kaoTourokuId">顔登録ID</param>
         /// <returns>取得結果</returns>
-        DataTable GetKokyakuKihon(decimal kaoTourokuId);
+        DataTable GetKokyakuKihon(string kaisyaCd, string tenpoCd, decimal kaoTourokuId);
 
         // <summary>
         /// 顧客関連性を取得する
@@ -52,21 +52,23 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <summary>
         /// 来店通知を取得する
         /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <param name="syaryoId">車両ID</param>
         /// <param name="ownKokyakuId">顧客ID(使用者)</param>
         /// <returns>取得結果</returns>
-        DataTable GetRaitenTuti(decimal syaryoId, decimal ownKokyakuId);
+        DataTable GetRaitenTuti(string kaisyaCd, string tenpoCd, decimal syaryoId, decimal ownKokyakuId);
 
         /// <summary>
         /// おもてなし_顧客基本を更新する
         /// </summary>
         /// <param name="tx">トランザクション</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <param name="kaoTourokuId">顔登録Id</param>
         /// <param name="kaoImageSPath">顔画像(S)パス</param>
         /// <param name="kaoImageLPath">顔画像(L)パス</param>
-        /// <param name="userId">ユーザID</param>
-        /// <param name="programId">プログラムID</param>
-        int UpdateKokyakuKihon(DbTransaction tx, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string userId, string programId);
+        int UpdateKokyakuKihon(DbTransaction tx, string kaisyaCd, string tenpoCd, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath);
 
         /// <summary>
         /// 来店_客リストを登録する
@@ -80,8 +82,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="kana">氏名カナ</param>
         /// <param name="knj">氏名漢字</param>
         /// <param name="zokugaraKb">続柄区分</param>
-        /// <param name="userId">ユーザID</param>
-        /// <param name="programId">プログラムID</param>
-        void SaveRaitenKyakuList(DbTransaction tx, decimal raitenTutiId, decimal kaoTutiId, decimal kokyakuId, string kana, string knj, string zokugaraKb, string userId, string programId);
+        void SaveRaitenKyakuList(DbTransaction tx, decimal raitenTutiId, decimal kaoTutiId, decimal kokyakuId, string kana, string knj, string zokugaraKb);
     }
 }
