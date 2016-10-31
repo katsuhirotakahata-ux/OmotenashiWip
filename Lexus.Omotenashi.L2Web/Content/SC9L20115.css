@@ -1256,4 +1256,5 @@ LoadingIcon */
     left: 50%;  /*左端を中央に*/
     margin: -250px 0 0 -385px;  /*縦横の半分をネガティブマージンでずらす*/
     border-radius: 20px;
+    display:none;
  }

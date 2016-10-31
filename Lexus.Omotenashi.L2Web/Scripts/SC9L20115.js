@@ -356,11 +356,16 @@ $(function () {
         var targetChip = $(this).parents(".visitChip");
         var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
 
-        var html = "";
-        html = '<iframe id="POPUP_SC9L20124" class="popup" src="../SC9L20124/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>';
+        var frame = $('<iframe id="POPUP_SC9L20124" class="popup" src="../SC9L20124/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
-        $("#mainArea").append(html);
+        $("#mainArea").append(frame);
         $('#overlay').show();
+
+        frame.load(function () {
+
+            $(this).show();
+        });
+
     });
 
     // 削除解除ボタン押下
@@ -562,6 +567,9 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
         success: function (data) {
             updateTag.html(data);
             CloseLoadingIcon(LOAD_TYPE_VISIT);
+        },
+        error: function (data) {
+            CloseLoadingIcon(LOAD_TYPE_VISIT);
         }
     });
 }
@@ -578,6 +586,9 @@ function ReloadAndonArea() {
         traditional: true,
         success: function (data) {
             $("#VisitNotifyAndonArea").html(data);
+        },
+        error: function (data) {
+
         }
     });
 }
@@ -601,6 +612,9 @@ function ReloadFaceArea(isDispLoading) {
         traditional: true,
         success: function (data) {
             $("#FaceListArea").html(data);
+            CloseLoadingIcon(LOAD_TYPE_FACE);
+        },
+        error: function (data) {
             CloseLoadingIcon(LOAD_TYPE_FACE);
         }
     });
@@ -677,7 +691,7 @@ function ReceiveXML(aXmlDocument){
     }
 }
 
-// リロード処理
+// Push受信リロード処理
 function PushReload(tutiId, cameraCode) {
 
     // リロード対象を取得する
@@ -784,6 +798,7 @@ function ShowMessage(message) {
 /////////////////////////////////////////////////////////////////////////
 // PopUp画面との連携メソッド
 /////////////////////////////////////////////////////////////////////////
+// SC9L20124 非通知追加確認画面クローズ
 function SC9L20124ClosePopUp() {
     $("#POPUP_SC9L20124").hide();
     $('#overlay').hide();
@@ -791,5 +806,14 @@ function SC9L20124ClosePopUp() {
     setTimeout(function () {
         $("#POPUP_SC9L20124").remove();
     }, 1000);
+}
 
+// SC9L20115 受付詳細画面クローズ
+function SC9L20115ClosePopUp() {
+    $("#POPUP_SC9L20115").hide();
+    $('#overlay').hide();
+
+    setTimeout(function () {
+        $("#POPUP_SC9L20115").remove();
+    }, 1000);
 }

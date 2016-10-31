@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         #region 公開関数
 
         /// <summary>
-        /// 来店表示(管理モニター)画面表示
+        /// 来店表示(管理モニター)画面 初期表示処理
         /// </summary>
         /// <returns></returns>
         public ActionResult Index()
@@ -54,6 +54,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // 顔認証エリアの表示条件リストの初期値を指定
                 DateTime nowDate = DateTime.Now;
 
+                // 午前・午後判断
                 if (nowDate.Hour >= 0 && nowDate.Hour < 13)
                 {
                     this.Model.FaceAreaInitDispType = "01";
@@ -70,6 +71,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             catch (Exception e)
             {
                 Log.Error(e);
+                Log.Error(e.StackTrace);
                 throw;
             }
         }
@@ -91,6 +93,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             catch (Exception e)
             {
                 Log.Error(e);
+                Log.Error(e.StackTrace);
                 throw;
             }
         }
@@ -111,6 +114,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             catch (Exception e)
             {
                 Log.Error(e);
+                Log.Error(e.StackTrace);
                 throw;
             }
         }
@@ -132,6 +136,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             catch (Exception e)
             {
                 Log.Error(e);
+                Log.Error(e.StackTrace);
                 throw;
             }
         }
