@@ -13,7 +13,7 @@
                 <img src="@item.MjSkaoimg"/>
             </div>
             
-            @if (string.Equals("4", item.KbZyoutai))
+            @if (!string.IsNullOrEmpty(item.KbZyoutai) && item.KbZyoutai.Equals("4"))
             {
                 <div class="faceChipInfo">
                     <ul>

@@ -41,7 +41,7 @@
                             }
                             else 
                             {
-                                if ("0".Equals(item.FgToho))
+                                if (item.FgToho == "0")
                                 { 
                                     <img class="gkCarPic" src="@item.MjVclpicnm" onerror="carPicReload(this, '@item.MjVclpicnm');">
                                 } 
@@ -51,10 +51,10 @@
                             }
                         </div>
 
-                        @if(item.CdUkest.Equals("00")){
+                        @if(!string.IsNullOrEmpty(item.CdUkest) && item.CdUkest.Equals("00")){
                             <div id="hurryUp">Hurry Up !!</div>
                         }
-                        else if (item.CdUkest.Equals("10"))
+                        else if (!string.IsNullOrEmpty(item.CdUkest) && item.CdUkest.Equals("10"))
                         {
                             <div id="answering">@item.MjWelst</div>
                         }
@@ -79,7 +79,7 @@
                         }
                     </li>
                     
-                    @if ("0".Equals(item.FgToho))
+                    @if (item.FgToho == "0")
                     { 
                         <li>
                             <div class="regNum">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
@@ -98,7 +98,7 @@
                     }
                 </ul>
                 <ul class="visResvInfoArea">
-                    @if (@item.FgYotei == "0")
+                    @if (item.FgYotei == "0")
                     {
                         <li>
                             <div class="resvContents Ellipsis">予約なし</div>
@@ -140,17 +140,17 @@
 
                 <div class="visPurposeArea">
                     <!-- 削除/非通知エリア以外のみ表示する -->
-                    @if (!Model.dispAreaType.Equals("4"))
+                    @if (Model.dispAreaType != "4")
                     {
-                        if (Model.dispAreaType.Equals("1"))
+                        if (Model.dispAreaType == "1")
                         {
-                            if (@item.FgYotei == "0")
+                            if (item.FgYotei == "0")
                             {
                                 <!-- 来店エリアの場合、予約の有無で表示を切り替える -->
                                 <select class="visitPurposeSel">
                                     @foreach (var rmItem in Model.RaitenMokutekiList)
                                     {
-                                        if (rmItem.CdMokuteki.Equals("20"))
+                                        if (rmItem.CdMokuteki == "20")
                                         {
                                             <option value="@rmItem.CdMokuteki" selected>@rmItem.MjMokuteki</option>
                                         }
@@ -168,7 +168,7 @@
                                 <select class="visitPurposeSel" disabled>
                                     <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
                                 </select>
-                                if (item.KbMatiazukari.Equals("1"))
+                                if (item.KbMatiazukari == "1")
                                 {
                                     <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="1">待ち</div>
                                     <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="2">外出</div>
@@ -190,7 +190,7 @@
                             <select class="visitPurposeSel" disabled>
                                 <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
                             </select>
-                            if (item.KbMatiazukari.Equals("1"))
+                            if (item.KbMatiazukari == "1")
                             {
                                 <div class="btn-waitoutsite active" data-matiazukbn="1">待ち</div>
                                 <div class="btn-waitoutsite" data-matiazukbn="2">外出</div>
@@ -208,7 +208,7 @@
                 </div>
 
                 <!-- 表示エリアごとにボタンの内容を切り替え -->
-                @if (Model.dispAreaType.Equals("1"))
+                @if (Model.dispAreaType == "1")
                 {
                     <!-- 来店エリア -->
                     <div class="visBottonArea">
@@ -220,10 +220,10 @@
                         <input type="button" class="visIconBotton stop" />
                     </div>
                 }
-                else if (Model.dispAreaType.Equals("4"))
+                else if (Model.dispAreaType == "4")
                 {
                     <!-- 削除/非通知エリア -->
-                    if (item.CdUkest.Equals("40"))
+                    if (item.CdUkest == "40")
                     {
                         <div class="visDeleteArea">
                             <input type="button" class="deleteCancel" value="削除取消" />
@@ -243,31 +243,31 @@
 
                 <ul class="visInfoIconArea">
                     <li>
-                    @if (@item.FlgRyuui == "1")
+                    @if (item.FlgRyuui == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconInformation">!</div>
                     }
                     </li>
                     <li>
-                    @if (@item.FlgVip == "1")
+                    @if (item.FlgVip == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconVip">V</div>
                     }
                     </li>
                     <li>
-                    @if (@item.FlgEcare == "1")
+                    @if (item.FlgEcare == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconEcare">e</div>
                     }
                     </li>
                     <li>
-                    @if (@item.FlgTodo == "1")
+                    @if (item.FlgTodo == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconTodoLarge"></div>
                     }
                     </li>
                     <li>
-                    @if (@item.FlgBday == "1")
+                    @if (item.FlgBday == "1")
                     {
                         <div class="infoIcon visInfoIcon infoIconBirthdayLarge"></div>
                     }
