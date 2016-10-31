@@ -421,12 +421,13 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
         /// <summary>
-        /// 該当店舗の端末設定情報を取得
+        /// スタッフ情報を取得
         /// </summary>
         /// <param name="CdKaisya">会社コード</param>
         /// <param name="CdTenpo">店舗コード</param>
-        /// <returns>端末設定情報</returns>
-        public DataTable GetAllDeviceInfos(string CdKaisya, string CdTenpo)
+        /// <param name="CdSyain">社員コード</param>
+        /// <returns>スタッフ情報</returns>
+        public DataTable GetMailAddress(string CdKaisya, string CdTenpo, string CdSyain)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -436,10 +437,9 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("SELECT");
             sql.AppendLine("  CD_KAISYA");
             sql.AppendLine("  , CD_TENPO");
-            sql.AppendLine("  , CD_TANMATU");
-            sql.AppendLine("  , CD_KINOU");
             sql.AppendLine("  , CD_SYAIN");
-            sql.AppendLine("  , CD_ZYOGAI");
+            sql.AppendLine("  , MJ_MAIL");
+            sql.AppendLine("  , CD_PEASYAIN");
             sql.AppendLine("  , DT_SAKUSEI");
             sql.AppendLine("  , DT_KOSIN");
             sql.AppendLine("  , CD_SKSISYA");
@@ -447,20 +447,18 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , CD_SKSIKINO");
             sql.AppendLine("  , CD_KSNKINO");
             sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL212T");
+            sql.AppendLine("  TVWL222M");
             sql.AppendLine("WHERE");
             sql.AppendLine("  CD_KAISYA = :CD_KAISYA");
             sql.AppendLine("  and CD_TENPO = :CD_TENPO");
-            sql.AppendLine("ORDER BY");
-            sql.AppendLine("  CD_KAISYA");
-            sql.AppendLine("  , CD_TENPO");
-            sql.AppendLine("  , CD_TANMATU");
+            sql.AppendLine("  and CD_SYAIN = :CD_SYAIN");
 
             command.CommandText = sql.ToString();
 
             // パラメータ構築
             command.Add(":CD_KAISYA", CdKaisya);
             command.Add(":CD_TENPO", CdTenpo);
+            command.Add(":CD_SYAIN", CdSyain);
 
             // 実行
             DataTable dt = new DataTable();

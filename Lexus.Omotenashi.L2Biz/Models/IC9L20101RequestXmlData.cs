@@ -350,7 +350,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             WebServiceUtil.CheckItemValue(CdKaisya, ItemID.CdKaisya, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdKaisya, WebServiceUtil.ValueType.OTHER);
 
             // 店舗コード
-            WebServiceUtil.CheckItemValue(CdKaisya, ItemID.CdKaisya, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdKaisya, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(CdTenpo, ItemID.CdTenpo, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdTenpo, WebServiceUtil.ValueType.OTHER);
 
             // 販売店コード
             WebServiceUtil.CheckItemValue(CdHanbaitn, ItemID.CdHanbaitn, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdHanbaitn, WebServiceUtil.ValueType.OTHER);
