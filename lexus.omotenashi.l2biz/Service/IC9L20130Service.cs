@@ -463,15 +463,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                             }
                                             //更新と登録が正常終了した場合はコミットする
                                             tx.Commit();
+
+                                            //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
+                                            linkingPushFlg = true;
                                         }
                                     }
                                     finally
                                     {
                                         this.DbContext.Connection.Close();
                                     }
-
-                                    //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
-                                    linkingPushFlg = true;
                                 }
                                 else
                                 {
@@ -504,9 +504,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             //顧客関連性の取得に失敗した場合は「顧客関連性_存在エラー」とする
                             else
                             {
-                                //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
-                                sinkiOrNolinkingPushFlg = true;
-                                //顧客関連性_存在エラー
                                 result.resultCode = ItemError.kokyakukanrenError;
                                 result.resultMessage = ItemErrorMessage.msgKokyakukanrenError;
                             }
@@ -514,8 +511,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         //おもてなし_顧客基本の取得に失敗した場合は「おもてなし_顧客基本_存在エラー」とする
                         else
                         {
-                            //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
-                            sinkiOrNolinkingPushFlg = true;
                             //おもてなし_顧客基本_存在エラー
                             result.resultCode = ItemError.kokyakukihonError;
                             result.resultMessage = ItemErrorMessage.msgKokyakukihonError;
@@ -525,9 +520,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
                         sinkiOrNolinkingPushFlg = true;
-                        //正常終了
-                        result.resultCode = WebServiceUtil.Succeed;
-                        result.resultMessage = string.Empty;
                     }
                     // 登録完了後、処理結果を登録
                     resultList.Add(result);
