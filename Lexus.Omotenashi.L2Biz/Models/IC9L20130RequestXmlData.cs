@@ -11,7 +11,7 @@ using Lexus.Omotenashi.Common.Util;
 namespace Lexus.Omotenashi.L2Biz.Models
 {
     /// <summary>
-    /// IC9L20136_顔認証紐付結果取得IFの応答用XMLのIFクラス
+    /// IC9L20130_顔認証受信IFの応答用XMLのIFクラス
     /// </summary>
     /// <remarks>応答用のXML情報を格納するクラス</remarks>
     [System.Xml.Serialization.XmlRoot("Request")]
