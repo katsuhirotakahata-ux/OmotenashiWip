@@ -30,9 +30,10 @@
         icrop.getUser = function () {
             return '@Model.PushUserId'
         };
+
         // 通知履歴ボタン押下
         $(function () {
-            // 非通知設定
+            // SC9L20125_非通知設定管理へ遷移
             $("#MngBtnNofSet").on("click", function () {
                 $("#divLoadingIcon").show();
                 location.href = '@Url.Content("~/SC9L20125/")';

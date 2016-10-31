@@ -41,7 +41,8 @@
                             }
                             else 
                             {
-                                if (item.FgToho.Equals("0")) { 
+                                if ("0".Equals(item.FgToho))
+                                { 
                                     <img class="gkCarPic" src="@item.MjVclpicnm" onerror="carPicReload(this, '@item.MjVclpicnm');">
                                 } 
                                 else{
@@ -78,7 +79,8 @@
                         }
                     </li>
                     
-                    @if (item.FgToho.Equals("0")) { 
+                    @if ("0".Equals(item.FgToho))
+                    { 
                         <li>
                             <div class="regNum">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
                             @if(!string.IsNullOrEmpty(item.NoNoseiri)){
