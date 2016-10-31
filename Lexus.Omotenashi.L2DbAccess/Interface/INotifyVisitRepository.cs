@@ -47,11 +47,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         int InsertTVWL205T(TVWL205TDTO dto, DbTransaction tx);
 
         /// <summary>
-        /// 該当店舗の端末設定情報を取得
+        /// スタッフ情報を取得
         /// </summary>
         /// <param name="CdKaisya">会社コード</param>
         /// <param name="CdTenpo">店舗コード</param>
-        /// <returns>端末設定情報</returns>
-        DataTable GetAllDeviceInfos(string CdKaisya, string CdTenpo);
+        /// <param name="CdSyain">社員コード</param>
+        /// <returns>スタッフ情報</returns>
+        DataTable GetMailAddress(string CdKaisya, string CdTenpo, string CdSyain);
     }
 }

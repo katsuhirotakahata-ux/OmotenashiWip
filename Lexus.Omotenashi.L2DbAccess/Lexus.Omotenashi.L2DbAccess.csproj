@@ -57,6 +57,7 @@
     <Compile Include="DTO\TVWL206TDTO.cs" />
     <Compile Include="DTO\TVWL207MDTO.cs" />
     <Compile Include="DTO\TVWL207TDTO.cs" />
+    <Compile Include="DTO\TVWL222MDTO.cs" />
     <Compile Include="DTO\TVWL228TDTO.cs" />
     <Compile Include="DTO\TVWL213TDTO.cs" />
     <Compile Include="DTO\TVWL215MDTO.cs" />

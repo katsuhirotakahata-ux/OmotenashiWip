@@ -7,6 +7,9 @@ using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.Common.Util;
 using System.Collections.Generic;
 using System.Data;
+using System.Configuration;
+using Lexus.Omotenashi.L2DbAccess.DTO;
+using System.Net.Mail;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -161,21 +164,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //3)	各種端末に通知
 
-            //3-1.	管理モニター（受付PC）へ来店通知する
-            Log.Trace(" 管理モニター（受付PC）へ来店通知 開始");
-            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20115);
-            Log.Trace(" 管理モニター（受付PC）へ来店通知 終了");
-
-            //3-2.	受付iPadへ来店通知する
-            // TODO 0.5未対応
-            // Log.Trace(" 受付iPadへ来店通知 開始");
-            // SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20104);
-            // Log.Trace(" 受付iPadへ来店通知 終了");
-
-            //3-3.	来店通知eMailを送信する									
-            // ＜条件＞顧客情報の担当SCに宛てて送信する
-            // TODO 未実装
-
             // パラメータ配列
             Dictionary<string, string> Parameter = new Dictionary<string, string>();
             // 来店通知ID
@@ -218,14 +206,45 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 応対スタッフ名
             Parameter["OTAI"] = ""; // TODO 未実装
 
-            //3-4.	iPhone（SC用)へ来店通知する
-            // TODO 未実装
-
-            //3-5.	iPhone（AppleWatch用)へ来店通知する		
+            //3-1.	iPhone（AS用)へ来店通知する
             Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
             SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
+            //3-2.	iPhone（警備員用)へ来店通知する
             SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_KEIBI, Parameter);
             Log.Info(" iPhone（AppleWatch用)へ来店通知 終了");
+
+            //3-1.	管理モニター（受付PC）へ来店通知する
+            Log.Trace(" 管理モニター（受付PC）へ来店通知 開始");
+            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20115);
+            Log.Trace(" 管理モニター（受付PC）へ来店通知 終了");
+
+            //3-3.	来店通知eMailを送信する									
+            // おもてなし_顧客基本.担当SCのメールアドレスを取得する
+            var dto = GetMailAddress(customerEntity.CdKaisya, customerEntity.CdTenpo, customerEntity.CdTntsc);
+            
+            //取得したメールアドレス宛にメールを送信する
+            // TODO 発信者、件名、内容未定
+            Log.Trace(" 来店通知eMailを送信 開始");
+            if (dto != null)
+            {
+                //発信者
+                var senderMail = UserId + "@XXX.XXX";
+                //送信先
+                var recipientMail = dto.MjMail;
+                //件名
+                var subject = "subject";
+                //内容
+                var body = "subject";
+                try
+                {
+                    SendMail(senderMail, recipientMail, subject, body);
+                }
+                catch (SmtpFailedRecipientsException e)
+                {
+                    throw e;
+                }
+            }
+            Log.Trace(" 来店通知eMailを送信 終了");
 
             return retResultCode;
         }
@@ -440,19 +459,24 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
-        /// 該当店舗の端末設定情報を取得
+        /// スタッフ情報を取得
         /// </summary>
         /// <param name="CdKaisya">会社コード</param>
         /// <param name="CdTenpo">店舗コード</param>
-        /// <returns>端末設定情報</returns>
-        private DataTable GetAllDeviceInfos(string CdKaisya, string CdTenpo)
+        /// <param name="CdSyain">社員コード</param>
+        /// <returns>スタッフ情報</returns>
+        public TVWL222MDTO GetMailAddress(string CdKaisya, string CdTenpo, string CdSyain)
         {
             Log.Info(" 来店通知IF 端末設定取得 開始");
-
-            var dt = this.DbContext.NotifyVisitRepository.GetAllDeviceInfos(CdKaisya, CdTenpo);
-
+            TVWL222MDTO dto = null;
+            var dt = this.DbContext.NotifyVisitRepository.GetMailAddress(CdKaisya, CdTenpo, CdSyain);
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                dto = new TVWL222MDTO();
+                Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            }
             Log.Info(" 来店通知IF 端末設定取得 終了");
-            return dt;
+            return dto;
         }
 
         /// <summary>
@@ -465,6 +489,31 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private void SendPush(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters = null)
         {
             l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd.PadRight(3, ' '), tutiCd, parameters);
+        }
+
+        /// <summary>
+        /// メール送信
+        /// </summary>
+        /// <param name="senderMail">送信者</param>
+        /// <param name="recipientMail">宛先</param>
+        /// <param name="subject">件名</param>
+        /// <param name="body">本文</param>
+        private void SendMail(string senderMail, string recipientMail, string subject, string body)
+        {
+            //MailMessageの作成
+            System.Net.Mail.MailMessage msg = new System.Net.Mail.MailMessage();
+            //宛先
+            msg.To.Add(recipientMail);
+            //件名
+            msg.Subject = subject;
+            //本文
+            msg.Body = body;
+
+            System.Net.Mail.SmtpClient sc = new System.Net.Mail.SmtpClient();
+            //メッセージを送信する
+            sc.Send(msg);
+            //後始末
+            msg.Dispose();
         }
 
         #endregion

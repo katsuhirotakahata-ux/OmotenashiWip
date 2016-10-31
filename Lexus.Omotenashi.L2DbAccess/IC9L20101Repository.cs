@@ -268,10 +268,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             StringBuilder sql = new StringBuilder();
 
             sql.AppendLine("SELECT");
-            sql.AppendLine("  T1.CD_VCL");
-            sql.AppendLine("  , T2.CD_CSTMR");
-            sql.AppendLine("  , T1.CD_KAISYA");
-            sql.AppendLine("  , T1.CD_TENPO");
+            sql.AppendLine("  T1.*");
+            sql.AppendLine("  , T2.*");
             sql.AppendLine("FROM");
             sql.AppendLine("  TVWL216M T1");
             sql.AppendLine("  INNER JOIN TVWL215M T2");
