@@ -21,7 +21,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="msg">メッセージ</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        IC9L20130ResponseXmlData CreateResponseXml(List<string[]> ret, DateTime rcvDate);
+        IC9L20130ResponseXmlData CreateResponseXml(List<IC9L20130ResultData> ret, DateTime rcvDate);
 
         /// <summary>
         /// プロパティに読み込んだ要求XML設定値をチェックする
@@ -29,6 +29,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="xmlData">Xmlデータ</param>
         /// <returns>実行結果</returns>
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
-        List<string[]> CheckAndSaveData(IC9L20130RequestXmlData xmlData);
+        List<IC9L20130ResultData> CheckAndSaveData(IC9L20130RequestXmlData xmlData);
     }
 }
