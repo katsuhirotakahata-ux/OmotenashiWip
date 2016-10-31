@@ -242,7 +242,11 @@ namespace Lexus.Omotenashi.L2DbAccess
             int ret;
             using (DbCommand command = this.Connection.CreateCommand())
             {
-                command.Transaction = tx;
+                if (tx != null)
+                {
+                    command.Transaction = tx;
+                }
+
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("UPDATE TVWL215M ");

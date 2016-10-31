@@ -475,6 +475,28 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 }
                                 else
                                 {
+                                    try
+                                    {
+                                        //おもてなし_顧客基本の更新
+                                        if (this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(null, kaisyaCd, tenpoCd, kaoTourokuId, info.MjKaoImageLPath, info.MjKaoImageSPath) < 1)
+                                        {
+                                            //更新件数が0件の場合、9002：おもてなし_顧客基本_更新エラーとする
+                                            result.resultCode = ItemError.updateKokyakukihonError;
+                                            result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
+                                            resultList.Add(result);
+                                            continue;
+                                        }
+
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        result.resultCode = ItemError.updateKokyakukihonError;
+                                        result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
+                                        resultList.Add(result);
+                                        Log.Error(ex.Message);
+                                        continue;
+                                    }
+
                                     //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
                                     sinkiOrNolinkingPushFlg = true;
                                 }
