@@ -38,13 +38,12 @@
 
 <script type="text/javascript">
     $(function () {
-
         // 顔情報チップのイベント
         initFaceChip();
 
         function initFaceChip() {
             // 独自イベント設定
-            $('div.faceChip').setChipEvent({ holdTimeInterval: 100 });
+            $('div.faceChip').setChipEvent({ holdTimeInterval: 0 });
         }
     });
 </script>
