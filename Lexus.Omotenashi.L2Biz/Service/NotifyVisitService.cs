@@ -171,11 +171,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 来店時刻
             Parameter["JIKOKU"] = ChangeNulltoEmpty(notifyEntity.DtKenti.ToString());
 
-            L2DbAccess.DTO.TVWL215MDTO customerEntity = info.CustomerInfo;
+            var customerEntity = info.CustomerInfo;
             if (customerEntity != null)
             {
                 // お客様名(カナ)
-                Parameter["OKYAKU"] = ChangeNulltoEmpty(customerEntity.KnSimei);
+                Parameter["OKYAKU"] = ChangeNulltoEmpty(customerEntity.KnOkyakume);
                 // お客様名 苗字(ｶﾅ)
                 Parameter["OKYAKUSEI"] = ChangeNulltoEmpty(customerEntity.KnOkyakuse).Trim();
                 // お客様名 名前(ｶﾅ)
@@ -193,7 +193,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 Parameter["MOKUTEKI"] = ChangeNulltoEmpty(planEntity.MjMokuteki);
             }
 
-            L2DbAccess.DTO.TVWL216MDTO vehicleEntity = info.VehicleInfo;
+            var vehicleEntity = info.VehicleInfo;
             if (vehicleEntity != null)
             {
                 // 車種
@@ -220,7 +220,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //3-3.	来店通知eMailを送信する									
             // おもてなし_顧客基本.担当SCのメールアドレスを取得する
-            var dto = GetMailAddress(customerEntity.CdKaisya, customerEntity.CdTenpo, customerEntity.CdTntsc);
+            var dto = GetMailAddress(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdTntsc);
             
             //取得したメールアドレス宛にメールを送信する
             // TODO 発信者、件名、内容未定
@@ -330,15 +330,17 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         notifyEntity.CdRtt = seq;
                         notifyEntity.CdCstmr = customerEntity.CdCstmr;
-                        notifyEntity.KnMeigimei = customerEntity.KnSimei;
-                        notifyEntity.KjMeigimei = customerEntity.KjSimei;
-                        notifyEntity.KnSiyomei = customerEntity.KnSimei;
-                        notifyEntity.KjSiyomei = customerEntity.KjSimei;
+                        notifyEntity.KnMeigimei = customerEntity.KnOkyakuse;
+                        notifyEntity.KnMeigisei = customerEntity.KnOkyakume;
+                        notifyEntity.KjMeigimei = customerEntity.KjOkyakuse;
+                        notifyEntity.KjMeigisei = customerEntity.KjOkyakume;
+                        notifyEntity.KnSiyosei = customerEntity.KnOkyakuse;
+                        notifyEntity.KnSiyomei = customerEntity.KnOkyakume;
+                        notifyEntity.KjSiyosei = customerEntity.KjOkyakuse;
+                        notifyEntity.KjSiyomei = customerEntity.KjOkyakume;
                         notifyEntity.KbOnaji = "1";
                         notifyEntity.KjTanscmei = customerEntity.KjTntsc;
                         notifyEntity.KjTanscpmei = customerEntity.CdTntsc;
-                        notifyEntity.MjTunagari = customerEntity.MjTunagari;
-                        notifyEntity.MjJuyo = customerEntity.MjJuyo;
                         notifyEntity.CdVcl = carEntity.CdVcl;
                         notifyEntity.MjSyasyu = carEntity.MjSyamei;
                         notifyEntity.MjColor = carEntity.MjColor;
@@ -362,11 +364,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             notifyEntity.FgNew = "0";
                         }
 
-                        //レコード1件以上ありなら1、以外は0 TODO ???LIST?
+                        //レコード1件以上ありなら1、以外は0
                         if (reservationEntity != null)
                         {
                             notifyEntity.FgYotei = "1";
-                            notifyEntity.CdRaihoid = reservationEntity.CdRaihoid;
                         }
                         else
                         {
@@ -401,7 +402,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         try
                         {
-                            var tvwl216mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL216M(carEntity, transaction);
+                            var tvwl216mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL011T(carEntity, transaction);
 
                             if (tvwl216mCnt == 0)
                             {
@@ -422,7 +423,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         try
                         {
-                            var tvwl215mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL215M(customerEntity, transaction);
+                            var tvwl215mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL010T(customerEntity, transaction);
 
                             if (tvwl215mCnt == 0)
                             {

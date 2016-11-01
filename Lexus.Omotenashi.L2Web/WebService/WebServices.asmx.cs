@@ -119,11 +119,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// <summary>
         /// 車両基本Entity
         /// </summary>
-        private TVWL216MDTO carEntity;
+        private TVWL011TDTO carEntity;
         /// <summary>
         /// 顧客基本Entity
         /// </summary>
-        private TVWL215MDTO customerEntity;
+        private TVWL010TDTO customerEntity;
         /// <summary>
         /// 来店通知_予約Entity
         /// </summary>
@@ -276,7 +276,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             KbNosyasyu = NoSyasyu,
                             CdNogyotai = NoGyotai,
                             NoNoseiri = NoSeiri,
-                            CdGkamera = CdKamera,
+                            CdGcamera = CdKamera,
                             KbSyasyu = xmlData.KbSyasyu,
                             MjVclpicnm = VclPicNm,
                             KbInout = xmlData.KbInOut,
@@ -406,15 +406,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 // ai21Jのデータからおもてなしデータを作成する
                                 // 顧客情報を保持
                                 var CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
-                                customerEntity = new TVWL215MDTO();
+                                customerEntity = new TVWL010TDTO();
                                 CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
                                 // 店舗コード
                                 customerEntity.CdKaisya = CdKaisya;
-                                customerEntity.CdTenpo = CdTenpo;
+                                //customerEntity.CdTenpo = CdTenpo;
                                 customerEntity.CdCstmr = CdCstmr;
-                                customerEntity.KnSimei = Trim(customerEntity.KnSimei);
-                                customerEntity.KjSimei = Trim(customerEntity.KjSimei);
-                                customerEntity.KjSimei = ChangeUtility.ChangecompanyName(customerEntity.KjSimei);
+                                //customerEntity.KnSimei = Trim(customerEntity.KnSimei);
+                                //customerEntity.KjSimei = Trim(customerEntity.KjSimei);
+                                customerEntity.KjOkyakuse = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakuse);
+                                customerEntity.KjOkyakume = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakume);
                                 customerEntity.DtSakusei = DateTime.Now;
                                 customerEntity.DtKosin = DateTime.Now;
                                 customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
@@ -423,11 +424,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
 
                                 var CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
-                                carEntity = new TVWL216MDTO();
+                                carEntity = new TVWL011TDTO();
                                 CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
                                 // 店舗コード
                                 carEntity.CdKaisya = CdKaisya;
-                                carEntity.CdTenpo = CdTenpo;
+                                //carEntity.CdTenpo = CdTenpo;
                                 carEntity.CdVcl = CdVcl;
                                 carEntity.CdCstmr = CdCstmr;
                                 carEntity.KjRikusim = NoRikush;
@@ -446,18 +447,20 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             {
                                 //ai21Jのデータでおもてなしデータを更新する
                                 // おもてなし顧客情報を保持
-                                customerEntity = new TVWL215MDTO();
+                                customerEntity = new TVWL010TDTO();
                                 CommonUtil.SetDTOValueFromDataTable(customerEntity, dtOmtns);
 
                                 //AI21J顧客情報
-                                var customerEntityAi21j = new TVWL215MDTO();
+                                var customerEntityAi21j = new TVWL010TDTO();
                                 CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
 
-                                customerEntity.KnSimei = Trim(customerEntityAi21j.KnSimei);
+                                //customerEntity.KnSimei = Trim(customerEntityAi21j.KnSimei);
                                 customerEntity.KnOkyakuse = Trim(customerEntityAi21j.KnOkyakuse);
                                 customerEntity.KnOkyakume = Trim(customerEntityAi21j.KnOkyakume);
-                                customerEntity.KjSimei = Trim(customerEntityAi21j.KjSimei);
-                                customerEntity.KjSimei = ChangeUtility.ChangecompanyName(customerEntity.KjSimei);
+                                customerEntity.KjOkyakuse = Trim(customerEntityAi21j.KjOkyakuse);
+                                customerEntity.KjOkyakume = Trim(customerEntityAi21j.KjOkyakume);
+                                customerEntity.KjOkyakuse = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakuse);
+                                customerEntity.KjOkyakume = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakume);
                                 customerEntity.CdTntsc = customerEntityAi21j.CdTntsc;
                                 customerEntity.NoTel = customerEntityAi21j.NoTel;
                                 customerEntity.DtKosin = DateTime.Now;
@@ -465,7 +468,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
 
                                 // おもてなし車両情報を保持
-                                carEntity = new TVWL216MDTO();
+                                carEntity = new TVWL011TDTO();
                                 CommonUtil.SetDTOValueFromDataTable(carEntity, dtOmtns);
 
                                 //AI21J車両情報
@@ -485,9 +488,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 //新規顧客/車両でおもてなしデータを作成する
                                 // 顧客情報を保持
                                 var CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
-                                customerEntity = new TVWL215MDTO();
+                                customerEntity = new TVWL010TDTO();
                                 customerEntity.CdKaisya = CdKaisya;
-                                customerEntity.CdTenpo = CdTenpo;
+                                //customerEntity.CdTenpo = CdTenpo;
                                 customerEntity.CdCstmr = CdCstmr;
                                 customerEntity.DtSakusei = DateTime.Now;
                                 customerEntity.DtKosin = DateTime.Now;
@@ -498,9 +501,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                                 //車両情報を保持
                                 var CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
-                                carEntity = new TVWL216MDTO();
+                                carEntity = new TVWL011TDTO();
                                 carEntity.CdKaisya = CdKaisya;
-                                carEntity.CdTenpo = CdTenpo;
+                                //carEntity.CdTenpo = CdTenpo;
                                 carEntity.CdVcl = CdVcl;
                                 carEntity.CdCstmr = CdCstmr;
                                 carEntity.KjRikusim = NoRikush;
