@@ -101,11 +101,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
             else if (!string.IsNullOrWhiteSpace(tanscmei) && string.IsNullOrWhiteSpace(tanscpmei))
             {
-                return tanscmei;
+                return GetStaffNameOfSei(tanscmei);
             }
             else
             {
-                return tanscmei + "(" + tanscpmei + ")";
+                return GetStaffNameOfSei(tanscmei) + "(" + GetStaffNameOfSei(tanscpmei) + ")";
             }
         }
 
@@ -130,6 +130,31 @@ namespace Lexus.Omotenashi.L2Biz.Models
 
             return sei + " " + mei;
         }
+
+        /// <summary>
+        /// スタッフ名を画面表示用に加工する。
+        /// </summary>
+        /// <param name="tanscmei">変換対象のスタッフ</param>
+        /// <returns>表示用のスタッフ名</returns>
+        public string GetStaffNameOfSei(string tanscmei)
+        {
+            if (string.IsNullOrWhiteSpace(tanscmei)) 
+            {
+                return string.Empty;
+            }
+
+            string rep = tanscmei.Replace('　', ' ');
+            string[] name = rep.Split(' ');
+
+            if (name.Length == 1)
+            {
+                return string.Empty;
+            }
+
+            return name[0];
+        }
+
+
         #endregion
 
     }
