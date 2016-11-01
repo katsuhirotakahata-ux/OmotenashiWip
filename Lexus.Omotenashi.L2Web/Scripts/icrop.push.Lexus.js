@@ -1,7 +1,7 @@
 /**
  * @fileOverview Push通知中継機能(ブラウザ).
  *
- * @author SKFC浅井
+ * @author NSK 浅野
  * @version 1.00/GL
  */
 

@@ -32,10 +32,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public decimal CdVcl { get; set; }
 
         /// <summary>
-        /// 来訪リストID
+        /// 予約ID
         /// </summary>
-        [Column("CD_RAIHOID")]
-        public decimal CdRaihoid { get; set; }
+        [Column("CD_YOYAKU")]
+        public decimal CdYoyaku { get; set; }
 
         /// <summary>
         /// 検知日時
@@ -97,29 +97,52 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string KbOnaji { get; set; }
 
         /// <summary>
-        /// 名義人名カナ
+        /// 名義人名カナ姓
+        /// </summary>
+        [Column("KN_MEIGISEI")]
+        public string KnMeigisei { get; set; }
+
+        /// <summary>
+        /// 名義人名カナ名
         /// </summary>
         [Column("KN_MEIGIMEI")]
         public string KnMeigimei { get; set; }
 
         /// <summary>
-        /// 名義人名漢字
+        /// 名義人名漢字姓
+        /// </summary>
+        [Column("KJ_MEIGISEI")]
+        public string KjMeigisei { get; set; }
+
+        /// <summary>
+        /// 名義人名漢字名
         /// </summary>
         [Column("KJ_MEIGIMEI")]
         public string KjMeigimei { get; set; }
 
         /// <summary>
-        /// 使用者カナ
+        /// 使用者カナ姓
+        /// </summary>
+        [Column("KN_SIYOSEI")]
+        public string KnSiyosei { get; set; }
+
+        /// <summary>
+        /// 使用者カナ名
         /// </summary>
         [Column("KN_SIYOMEI")]
         public string KnSiyomei { get; set; }
 
         /// <summary>
-        /// 使用者漢字
+        /// 使用者漢字姓
+        /// </summary>
+        [Column("KJ_SIYOSEI")]
+        public string KjSiyosei { get; set; }
+
+        /// <summary>
+        /// 使用者漢字名
         /// </summary>
         [Column("KJ_SIYOMEI")]
         public string KjSiyomei { get; set; }
-
 
         /// <summary>
         /// 登録ＮＯ陸支名称
@@ -172,7 +195,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 来店目的名称
         /// </summary>
-        [Column("MJ_MOKUTEKI")]
+        [Column("KJ_MOKUTEKI")]
         public string MjMokuteki { get; set; }
         
         /// <summary>
@@ -184,7 +207,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 代車車名
         /// </summary>
-        [Column("MJ_DAISHA")]
+        [Column("MJ_DAISYAME")]
         public string MjDaisha { get; set; }
 
         /// <summary>
@@ -214,7 +237,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 担当サービス名
         /// </summary>
-        [Column("KJ_TNTSV")]
+        [Column("KJ_MEKA")]
         public string KjTntsv { get; set; }
 
         /// <summary>
@@ -224,16 +247,28 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string KbMatiazukari { get; set; }
 
         /// <summary>
-        /// 引渡予定日時
+        /// 引渡予定日
         /// </summary>
-        [Column("TM_OUT")]
-        public DateTime TmOut { get; set; }
+        [Column("DD_HKYOTEI")]
+        public string DdHkyotei { get; set; }
 
         /// <summary>
-        /// 引渡希望日時
+        /// 引渡予定時間
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string TmHkyotei { get; set; }
+
+        /// <summary>
+        /// 引渡希望日
+        /// </summary>
+        [Column("DD_MODORI")]
+        public string DdModori { get; set; }
+
+        /// <summary>
+        /// 引渡希望時間
         /// </summary>
         [Column("TM_MODORI")]
-        public DateTime TmModori { get; set; }
+        public string TmModori { get; set; }
 
         /// <summary>
         /// 受付日時
@@ -283,8 +318,23 @@ namespace Lexus.Omotenashi.L2Biz.Models
         [Column("BDAY_FLG")]
         public string FlgBday { get; set; }
 
+        /// <summary>
+        /// 受付時来店目的コード
+        /// </summary>
+        [Column("CD_UMOKUTEKI")]
+        public string CdUMokuteki { get; set; }
+
+        /// <summary>
+        /// 受付時来店目的名称
+        /// </summary>
+        [Column("MJ_UMOKUTEKI")]
+        public string MJUMokuteki { get; set; }
+
+        /// <summary>
+        /// 受付時待ち預かり区分
+        /// </summary>
+        [Column("KB_UMATIAZUKARI")]
+        public string KbUMatiazukari { get; set; }
         #endregion
-
-
     }
 }

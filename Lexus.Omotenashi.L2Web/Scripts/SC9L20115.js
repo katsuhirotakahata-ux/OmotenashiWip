@@ -274,11 +274,11 @@ $(function () {
 
         var data = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
-            RaihoId: $(targetChip).find("#RaihoId").val(),
             KokyakuId: $(targetChip).find("#KokyakuId").val(),
             SyaryoId: $(targetChip).find("#SyaryoId").val(),
             CameraCode: $(targetChip).find("#GCameraCode").val(),
             RaitenMokutekiCd: $(targetChip).find(".visitPurposeSel").val(),
+            RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
             MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn"),
             ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
             ModoriTime: $(targetChip).find(".hkYoteiTime").val()

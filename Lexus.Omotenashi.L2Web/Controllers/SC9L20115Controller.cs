@@ -212,34 +212,34 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 受付完了処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
-        /// <param name="RaihoId">来訪リストID</param>
         /// <param name="KokyakuId">顧客ID</param>
         /// <param name="SyaryoId">車両ID</param>
         /// <param name="CameraCode">カメラコード</param>
         /// <param name="RaitenMokutekiCd">来店目的コード</param>
+        /// <param name="RaitenMokutekiName">来店目的コード</param>
         /// <param name="MatiAzukariKbn">待ち預り区分</param>
         /// <param name="ModoriDate">引渡し希望日</param>
         /// <param name="ModoriTime">引渡し希望時間</param>
         /// <returns></returns>
-        public ActionResult ReceptionCompletion(decimal RaitenTutiId, decimal RaihoId, decimal KokyakuId, decimal SyaryoId, string CameraCode
-            , string RaitenMokutekiCd, string MatiAzukariKbn, string ModoriDate, string ModoriTime)
+        public ActionResult ReceptionCompletion(decimal RaitenTutiId, decimal KokyakuId, decimal SyaryoId, string CameraCode
+            , string RaitenMokutekiCd, string RaitenMokutekiName, string MatiAzukariKbn, string ModoriDate, string ModoriTime)
         {
             string ret = "0";
             try
             {
-                string param = string.Format("(param:RaitenTutiId=[{0}],raihoId=[{1}],KokyakuId=[{2}],SyaryoId=[{3}],CameraCode=[{4}],RaitenMokutekiCd=[{5}],MatiAzukariKbn=[{6}],ModoriDate=[{7}],ModoriTime=[{8}]"
-                    , RaitenTutiId, RaihoId, KokyakuId, SyaryoId, CameraCode, RaitenMokutekiCd, MatiAzukariKbn, ModoriDate, ModoriTime);
+                string param = string.Format("(param:RaitenTutiId=[{0}],KokyakuId=[{1}],SyaryoId=[{2}],CameraCode=[{3}],RaitenMokutekiCd=[{4}],RaitenMokutekiCd=[{5}],MatiAzukariKbn=[{6}],ModoriDate=[{7}],ModoriTime=[{8}]"
+                    , RaitenTutiId, KokyakuId, SyaryoId, CameraCode, RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ModoriDate, ModoriTime);
                 Log.Info(" 受付完了処理 開始" + param);
 
-                // 引渡し希望日時をDateTime型へ返還
+                // 引渡し希望日時をDateTime型へ変換
                 DateTime mDate;
                 DateTime mTime;
                 DateTime.TryParseExact(ModoriDate, "MM/dd", null, System.Globalization.DateTimeStyles.None, out mDate);
                 DateTime.TryParseExact(ModoriTime, "HH:mm", null, System.Globalization.DateTimeStyles.None, out mTime);
-                DateTime modoriDate = new DateTime(mDate.Year, mDate.Month, mDate.Day, mTime.Hour, mTime.Minute, 0);
 
                 // 受付完了処理
-                this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, RaihoId, SyaryoId, KokyakuId, RaitenMokutekiCd, MatiAzukariKbn, modoriDate, UserInfo.CdSyain);
+                this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
+                    , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, mDate.ToString("yyyyMMdd"), mTime.ToString("HHmm"), UserInfo.CdSyain);
 
                 // Push通知
                 this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), new string[] { "2140" });

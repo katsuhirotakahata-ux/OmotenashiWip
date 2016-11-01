@@ -51,5 +51,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
 
             return name;
         }
+
+
     }
 }

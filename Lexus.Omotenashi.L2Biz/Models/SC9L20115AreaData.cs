@@ -55,14 +55,17 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         /// <param name="target">引取予定日時</param>
         /// <returns>加工後の引取予定日時</returns>
-        public string GetHikitoriDate(DateTime target)
+        public string GetHikitoriDate(string target)
         {
-            if (target == DateTime.MinValue)
+            if (string.IsNullOrWhiteSpace(target))
             {
                 return GetDisplayValueOfDay(DateTime.Now);
             }
 
-            return GetDisplayValueOfDay(target);
+            DateTime mDate;
+            DateTime.TryParseExact(target, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
+
+            return GetDisplayValueOfDay(mDate);
         }
 
         /// <summary>
@@ -70,14 +73,17 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         /// <param name="target">引取予定日時</param>
         /// <returns>加工後の引取予定日時</returns>
-        public string GetHikitoriTime(DateTime target)
+        public string GetHikitoriTime(string target)
         {
-            if (target == DateTime.MinValue)
+            if (string.IsNullOrWhiteSpace(target))
             {
                 return string.Empty;
             }
 
-            string ret = GetDisplayValueOfTime(target);
+            DateTime mTime;
+            DateTime.TryParseExact(target, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
+
+            string ret = GetDisplayValueOfTime(mTime);
 
             if (ret.Equals("00:00"))
             {
@@ -86,7 +92,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
 
             return ret;
         }
-
 
         #endregion
     }

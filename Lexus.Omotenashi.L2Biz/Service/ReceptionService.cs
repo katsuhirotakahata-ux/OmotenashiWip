@@ -43,23 +43,26 @@ namespace Lexus.Omotenashi.L2Biz
         /// <param name="syaryoId">車両ID</param>
         /// <param name="useKokyakuId">顧客ID(使用者)</param>
         /// <param name="raitenMokutekiCd">来店目的コード</param>
+        /// <param name="raitenMokutekiName">来店目的名称</param>
         /// <param name="matiazukariKbn">待ち預り区分</param>
-        /// <param name="modoriDate">引渡し希望日時</param>
+        /// <param name="modoriDate">引渡し希望日</param>
+        /// <param name="modoriTime">引渡し希望時</param>
         /// <param name="uketukeId">受付ユーザーID</param>
-        public void ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal raihoId, decimal syaryoId, decimal useKokyakuId
-            , string raitenMokutekiCd, string matiazukariKbn, DateTime modori, string uketukeId)
+        public void ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal syaryoId, decimal useKokyakuId
+            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId)
         {
             ReceptionCompletionDTO dto = new ReceptionCompletionDTO()
             {
                 KaisyaCd = kaisyaCd,
                 TenpoCd = tenpoCd,
                 RaitenTutiId = raitenTutiId,
-                RaihoId = raihoId,
                 SyaryoId = syaryoId,
                 UseKokyakuId = useKokyakuId,
                 RaitenMokutekiCd = raitenMokutekiCd,
+                RaitenMokutekiName = raitenMokutekiName,
                 MatiazukariKbn = matiazukariKbn,
-                ModoriDate = modori,
+                ModoriDate = modoriDate,
+                ModoriTime = modoriTime,
                 UketukeId = uketukeId
             };
 
