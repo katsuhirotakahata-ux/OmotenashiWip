@@ -36,8 +36,14 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 予約ID
         /// </summary>
-        [Column("CD_RAITENID")]
-        public string Cdraitenid { get; set; }
+        [Column("CD_YOYAKU")]
+        public string CdYoyaku { get; set; }
+
+        /// <summary>
+        /// SMB予約ID
+        /// </summary>
+        [Column("CD_SMBYOYAKU")]
+        public string CdSmbyoyaku { get; set; }
 
         /// <summary>
         /// 予約時間
@@ -142,10 +148,10 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KjTutimoku { get; set; }
 
         /// <summary>
-        /// 活動
+        /// 活動コード
         /// </summary>
-        [Column("MJ_KATUDO")]
-        public string MjKatudo { get; set; }
+        [Column("CD_KATUDO")]
+        public string CdKatudo { get; set; }
 
         /// <summary>
         /// 代車車名
@@ -260,6 +266,48 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_STATUS")]
         public string CdStatus { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public string CdVcl { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public string CdCstmr { get; set; }
+
+        /// <summary>
+        /// ToDoID
+        /// </summary>
+        [Column("CD_TODOID")]
+        public string CdTodoid { get; set; }
+
+        /// <summary>
+        /// 担当SC社員コード
+        /// </summary>
+        [Column("CD_TNTSC")]
+        public string CdTntsc { get; set; }
+
+        /// <summary>
+        /// 電話番号
+        /// </summary>
+        [Column("NO_TEL")]
+        public string NoTel { get; set; }
+
+        /// <summary>
+        /// 引渡年月日
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string DdHkyotei { get; set; }
+
+        /// <summary>
+        /// 引渡時間
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string TmHkyotei { get; set; }
 
         /// <summary>
         /// 作成日

@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 予約ID
         /// </summary>
-        public string Cdraitenid { get; set; }
+        public string CdYoyaku { get; set; }
 
         /// <summary>
         /// 予約時間
@@ -119,19 +119,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KjTutimoku { get; set; }
 
         /// <summary>
-        /// 活動
+        /// 活動コード
         /// </summary>
-        public string MjKatudo { get; set; }
+        public string CdKatudo { get; set; }
 
         /// <summary>
         /// 代車車名
         /// </summary>
         public string MjDaisyame { get; set; }
-
-        /// <summary>
-        /// 代車登録NO陸支コード
-        /// </summary>
-        public string CdDnorikusi { get; set; }
 
         /// <summary>
         /// 代車登録NO陸支名称
@@ -154,11 +149,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string NoDnoseiri { get; set; }
 
         /// <summary>
-        /// 顧客分類
-        /// </summary>
-        public string KjBunrui { get; set; }
-
-        /// <summary>
         /// 購入店舗
         /// </summary>
         public string KjHantenpo { get; set; }
@@ -172,16 +162,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 当日メカ
         /// </summary>
         public string KjMeka { get; set; }
-
-        /// <summary>
-        /// ロイヤリティ（繋がり度？）
-        /// </summary>
-        public string KbRoyal { get; set; }
-
-        /// <summary>
-        /// フリーチェック
-        /// </summary>
-        public string KbFreechk { get; set; }
 
         /// <summary>
         /// 車検満了日
@@ -204,11 +184,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string MjZyuyomem { get; set; }
 
         /// <summary>
-        /// SMBメモ
-        /// </summary>
-        public string MjSmbmem { get; set; }
-
-        /// <summary>
         /// 使用者
         /// </summary>
         public string MjSiyosya { get; set; }
@@ -217,6 +192,41 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// ステータス
         /// </summary>
         public string CdStatus { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public string CdVcl { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public string CdCstmr { get; set; }
+
+        /// <summary>
+        /// ToDoID
+        /// </summary>
+        public string CdTodoid { get; set; }
+
+        /// <summary>
+        /// 担当SC社員コード
+        /// </summary>
+        public string CdTntsc { get; set; }
+
+        /// <summary>
+        /// 電話番号
+        /// </summary>
+        public string NoTel { get; set; }
+
+        /// <summary>
+        /// 引渡年月日
+        /// </summary>
+        public string DdHkyotei { get; set; }
+
+        /// <summary>
+        /// 引渡時間
+        /// </summary>
+        public string TmHkyotei { get; set; }
 
         /// <summary>
         /// 作成日
