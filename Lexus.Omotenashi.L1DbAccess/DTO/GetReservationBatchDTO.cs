@@ -458,5 +458,17 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("MJ_SIYOSYA")]
         public string MJSIYOSYA { get; set; }
+
+        /// <summary>
+        /// 担当SC社員コード
+        /// </summary>
+        [Column("CD_SYAIN")]
+        public string CDSYAIN { get; set; }
+
+        /// <summary>
+        /// 電話番号
+        /// </summary>
+        [Column("NO_TEL")]
+        public string NOTEL { get; set; }
     }
 }

@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",CD_SVKATEGR");
             sb.AppendLine(",MJ_TUTIMOKU");
             sb.AppendLine(",MJ_MOKUTEKI");
-            sb.AppendLine(" FROM TVWL102M ");
+            sb.AppendLine(" FROM TVWL103M ");
             sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
             sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
             sb.AppendLine(" AND CD_SVKATEGR=:CD_SVKATEGR");

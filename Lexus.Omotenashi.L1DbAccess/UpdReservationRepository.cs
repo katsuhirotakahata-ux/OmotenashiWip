@@ -50,7 +50,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :CD_TENPO AS CD_TENPO,");
                         sb.AppendLine(" :CD_OKYAKU AS CD_OKYAKU,");
                         sb.AppendLine(" :DT_YOYAKU AS DT_YOYAKU,");
-                        sb.AppendLine(" :CD_RAITENID AS CD_RAITENID,");
+                        sb.AppendLine(" :CD_SMBYOYAKU AS CD_SMBYOYAKU,");
                         sb.AppendLine(" :TM_YOTEI AS TM_YOTEI,");
                         sb.AppendLine(" :KN_OKYAKUSE AS KN_OKYAKUSE,");
                         sb.AppendLine(" :KN_OKYAKUME AS KN_OKYAKUME,");
@@ -67,7 +67,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :KJ_MOKUTEKI AS KJ_MOKUTEKI,");
                         sb.AppendLine(" :CD_MOKUTEKI AS CD_MOKUTEKI,");
                         sb.AppendLine(" :KJ_TUTIMOKU AS KJ_TUTIMOKU,");
-                        sb.AppendLine(" :MJ_KATUDO AS MJ_KATUDO,");
+                        sb.AppendLine(" :CD_KATUDO AS CD_KATUDO,");
                         sb.AppendLine(" :MJ_DAISYAME AS MJ_DAISYAME,");
                         sb.AppendLine(" :CD_DNORIKUSI AS CD_DNORIKUSI,");
                         sb.AppendLine(" :KJ_DRIKUSIM AS KJ_DRIKUSIM,");
@@ -84,6 +84,13 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :MJ_ZYUYOMEM AS MJ_ZYUYOMEM,");
                         sb.AppendLine(" :MJ_SIYOSYA AS MJ_SIYOSYA,");
                         sb.AppendLine(" :CD_STATUS AS CD_STATUS,");
+                        sb.AppendLine(" :CD_VCL AS CD_VCL,");
+                        sb.AppendLine(" :CD_CSTMR AS CD_CSTMR,");
+                        sb.AppendLine(" :CD_TODOID AS CD_TODOID,");
+                        sb.AppendLine(" :CD_TNTSC AS CD_TNTSC,");
+                        sb.AppendLine(" :NO_TEL AS NO_TEL,");
+                        sb.AppendLine(" :DD_HKYOTEI AS DD_HKYOTEI,");
+                        sb.AppendLine(" :TM_HKYOTEI AS TM_HKYOTEI,");
                         sb.AppendLine(" :DT_SAKUSEI AS DT_SAKUSEI,");
                         sb.AppendLine(" :DT_KOSIN AS DT_KOSIN,");
                         sb.AppendLine(" :CD_SKSIAPP AS CD_SKSIAPP,");
@@ -92,7 +99,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  ON (TVWL101T.CD_KAISYA = SMB.CD_KAISYA ");
                         sb.AppendLine("  and TVWL101T.CD_TENPO = SMB.CD_TENPO ");
                         sb.AppendLine("  and TVWL101T.DT_YOYAKU = SMB.DT_YOYAKU ");
-                        sb.AppendLine("  and TVWL101T.CD_RAITENID = SMB.CD_RAITENID) ");
+                        sb.AppendLine("  and TVWL101T.CD_SMBYOYAKU = SMB.CD_SMBYOYAKU) ");
                         sb.AppendLine("  WHEN MATCHED THEN");
                         sb.AppendLine("  UPDATE SET");
                         sb.AppendLine("  TVWL101T.CD_OKYAKU = SMB.CD_OKYAKU,");
@@ -112,7 +119,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.KJ_MOKUTEKI = SMB.KJ_MOKUTEKI,");
                         sb.AppendLine("  TVWL101T.CD_MOKUTEKI = SMB.CD_MOKUTEKI,");
                         sb.AppendLine("  TVWL101T.KJ_TUTIMOKU = SMB.KJ_TUTIMOKU,");
-                        sb.AppendLine("  TVWL101T.MJ_KATUDO = SMB.MJ_KATUDO,");
+                        sb.AppendLine("  TVWL101T.CD_KATUDO = SMB.CD_KATUDO,");
                         sb.AppendLine("  TVWL101T.MJ_DAISYAME = SMB.MJ_DAISYAME,");
                         sb.AppendLine("  TVWL101T.CD_DNORIKUSI = SMB.CD_DNORIKUSI,");
                         sb.AppendLine("  TVWL101T.KJ_DRIKUSIM = SMB.KJ_DRIKUSIM,");
@@ -128,6 +135,13 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.NU_SOUKOUKM = SMB.NU_SOUKOUKM,");
                         sb.AppendLine("  TVWL101T.MJ_ZYUYOMEM = SMB.MJ_ZYUYOMEM,");
                         sb.AppendLine("  TVWL101T.MJ_SIYOSYA = SMB.MJ_SIYOSYA,");
+                        sb.AppendLine("  TVWL101T.CD_VCL = SMB.CD_VCL,");
+                        sb.AppendLine("  TVWL101T.CD_CSTMR = SMB.CD_CSTMR,");
+                        sb.AppendLine("  TVWL101T.CD_TODOID = SMB.CD_TODOID,");
+                        sb.AppendLine("  TVWL101T.CD_TNTSC = SMB.CD_TNTSC,");
+                        sb.AppendLine("  TVWL101T.NO_TEL = SMB.NO_TEL,");
+                        sb.AppendLine("  TVWL101T.DD_HKYOTEI = SMB.DD_HKYOTEI,");
+                        sb.AppendLine("  TVWL101T.TM_HKYOTEI = SMB.TM_HKYOTEI,");
                         sb.AppendLine("  TVWL101T.DT_KOSIN = SMB.DT_KOSIN,");
                         sb.AppendLine("  TVWL101T.CD_KSNAPP = SMB.CD_KSNAPP");
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
@@ -136,7 +150,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" CD_TENPO,");
                         sb.AppendLine(" CD_OKYAKU,");
                         sb.AppendLine(" DT_YOYAKU,");
-                        sb.AppendLine(" CD_RAITENID,");
+                        sb.AppendLine(" CD_YOYAKU,");
+                        sb.AppendLine(" CD_SMBYOYAKU,");
                         sb.AppendLine(" TM_YOTEI,");
                         sb.AppendLine(" KN_OKYAKUSE,");
                         sb.AppendLine(" KN_OKYAKUME,");
@@ -153,7 +168,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" KJ_MOKUTEKI,");
                         sb.AppendLine(" CD_MOKUTEKI,");
                         sb.AppendLine(" KJ_TUTIMOKU,");
-                        sb.AppendLine(" MJ_KATUDO,");
+                        sb.AppendLine(" CD_KATUDO,");
                         sb.AppendLine(" MJ_DAISYAME,");
                         sb.AppendLine(" CD_DNORIKUSI,");
                         sb.AppendLine(" KJ_DRIKUSIM,");
@@ -170,6 +185,13 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" MJ_ZYUYOMEM,");
                         sb.AppendLine(" MJ_SIYOSYA,");
                         sb.AppendLine(" CD_STATUS,");
+                        sb.AppendLine(" CD_VCL,");
+                        sb.AppendLine(" CD_CSTMR,");
+                        sb.AppendLine(" CD_TODOID,");
+                        sb.AppendLine(" CD_TNTSC,");
+                        sb.AppendLine(" NO_TEL,");
+                        sb.AppendLine(" DD_HKYOTEI,");
+                        sb.AppendLine(" TM_HKYOTEI,");
                         sb.AppendLine(" DT_SAKUSEI,");
                         sb.AppendLine(" DT_KOSIN,");
                         sb.AppendLine(" CD_SKSIAPP,");
@@ -179,7 +201,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.CD_TENPO,");
                         sb.AppendLine(" SMB.CD_OKYAKU,");
                         sb.AppendLine(" SMB.DT_YOYAKU,");
-                        sb.AppendLine(" SMB.CD_RAITENID,");
+                        sb.AppendLine(" (SELECT NVL(MAX(CD_YOYAKU), 0) + 1 from TVWL101T where CD_KAISYA = :CD_KAISYA and CD_TENPO = :CD_TENPO and DT_YOYAKU = :DT_YOYAKU),");
+                        sb.AppendLine(" SMB.CD_SMBYOYAKU,");
                         sb.AppendLine(" SMB.TM_YOTEI,");
                         sb.AppendLine(" SMB.KN_OKYAKUSE,");
                         sb.AppendLine(" SMB.KN_OKYAKUME,");
@@ -196,7 +219,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.KJ_MOKUTEKI,");
                         sb.AppendLine(" SMB.CD_MOKUTEKI,");
                         sb.AppendLine(" SMB.KJ_TUTIMOKU,");
-                        sb.AppendLine(" SMB.MJ_KATUDO,");
+                        sb.AppendLine(" SMB.CD_KATUDO,");
                         sb.AppendLine(" SMB.MJ_DAISYAME,");
                         sb.AppendLine(" SMB.CD_DNORIKUSI,");
                         sb.AppendLine(" SMB.KJ_DRIKUSIM,");
@@ -213,6 +236,13 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.MJ_ZYUYOMEM,");
                         sb.AppendLine(" SMB.MJ_SIYOSYA,");
                         sb.AppendLine(" SMB.CD_STATUS,");
+                        sb.AppendLine(" SMB.CD_VCL,");
+                        sb.AppendLine(" SMB.CD_CSTMR,");
+                        sb.AppendLine(" SMB.CD_TODOID,");
+                        sb.AppendLine(" SMB.CD_TNTSC,");
+                        sb.AppendLine(" SMB.NO_TEL,");
+                        sb.AppendLine(" SMB.DD_HKYOTEI,");
+                        sb.AppendLine(" SMB.TM_HKYOTEI,");
                         sb.AppendLine(" SMB.DT_SAKUSEI,");
                         sb.AppendLine(" SMB.DT_KOSIN,");
                         sb.AppendLine(" SMB.CD_SKSIAPP,");
@@ -224,7 +254,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_TENPO", dto.CdTenpo);
                         command.Add(":CD_OKYAKU", dto.CdOkyaku);
                         command.Add(":DT_YOYAKU", dto.DtYoyaku);
-                        command.Add(":CD_RAITENID", dto.CdRaitenid);
+                        command.Add(":CD_SMBYOYAKU", dto.CdSmbyoyaku);
                         command.Add(":TM_YOTEI", dto.TmYotei);
                         command.Add(":KN_OKYAKUSE", dto.KnOkyakuse);
                         command.Add(":KN_OKYAKUME", dto.KnOkyakume);
@@ -241,7 +271,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":KJ_MOKUTEKI", dto.KjMokuteki);
                         command.Add(":CD_MOKUTEKI", dto.CdMokuteki);
                         command.Add(":KJ_TUTIMOKU", dto.KjTutimoku);
-                        command.Add(":MJ_KATUDO", dto.MjKatudo);
+                        command.Add(":CD_KATUDO", dto.CdKatudo);
                         command.Add(":MJ_DAISYAME", dto.MjDaisyame);
                         command.Add(":CD_DNORIKUSI", dto.CdDnorikusi);
                         command.Add(":KJ_DRIKUSIM", dto.KjDrikusim);
@@ -258,6 +288,13 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":MJ_ZYUYOMEM", dto.MjZyuyomem);
                         command.Add(":MJ_SIYOSYA", dto.MjSiyosya);
                         command.Add(":CD_STATUS", dto.CdStatus);
+                        command.Add(":CD_VCL", dto.CdVcl);
+                        command.Add(":CD_CSTMR", dto.CdCstmr);
+                        command.Add(":CD_TODOID", dto.CdTodoid);
+                        command.Add(":CD_TNTSC", dto.CdTntsc);
+                        command.Add(":NO_TEL", dto.NoTel);
+                        command.Add(":DD_HKYOTEI", dto.DdHkyotei);
+                        command.Add(":TM_HKYOTEI", dto.TmHkyotei);
                         command.Add(":DT_SAKUSEI", strNow);
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_SKSIAPP", this.ProgramId);
@@ -272,7 +309,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 例外発生時はRollback
                         tx.Rollback();
                         // 例外処理のメッセージをログ出力
-                        Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.CdRaitenid));
+                        Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.CdSmbyoyaku));
                         throw;
                     }
                 }

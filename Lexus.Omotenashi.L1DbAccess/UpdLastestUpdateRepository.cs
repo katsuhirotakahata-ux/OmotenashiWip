@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         StringBuilder sb = new StringBuilder();
                         DateTime strNow = DateTime.Now;
                         // 最新更新日を更新する、
-                        sb.AppendLine("UPDATE TVWL101M");
+                        sb.AppendLine("UPDATE TVWL102T");
                         sb.AppendLine(" SET DT_LASTUPDATE_FROM = :DT_LASTUPDATE_FROM ");
                         sb.AppendLine(",DT_KOSIN = :DT_KOSIN ");
                         sb.AppendLine(",CD_KSNAPP = :CD_KSNAPP ");

@@ -33,7 +33,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",CD_TENPO");
             sb.AppendLine(",DT_LASTUPDATE_FROM");
             sb.AppendLine(",DT_LASTUPDATE_TO");
-            sb.AppendLine(" FROM TVWL101M ");
+            sb.AppendLine(" FROM TVWL102T ");
             sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
             sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
             DbCommand command = this.Connection.CreateCommand();

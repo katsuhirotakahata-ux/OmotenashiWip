@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// <summary>
         /// 来店予約ID
         /// </summary>
-        public string CdRaitenid { get; set; }
+        public string CdSmbyoyaku { get; set; }
 
         /// <summary>
         /// 予約時間

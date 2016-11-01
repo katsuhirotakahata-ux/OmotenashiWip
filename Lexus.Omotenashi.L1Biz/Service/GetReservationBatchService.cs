@@ -21,16 +21,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
         const string strHikitori = "3";
         const string strAzukari = "4";
 
-        // 来店目的コード編集用定数（1:サービス、2:洗車、9:その他）
+        // 入庫、引渡定数定義
+        const string strNyuko = "1";
+        const string strHikiwatasi = "2";
+
+        // 来店目的コード編集用定数（10:サービス、20:洗車、99:その他）
         const string strCarwash = "洗車";
-        const string strRaitenService = "1";
-        const string strRaitenCarwash = "2";
-        const string strRaitenOther = "9";
+        const string strRaitenService = "10";
+        const string strRaitenCarwash = "20";
+        const string strRaitenOther = "99";
 
         // 店舗コードの項目長定義
         const int tenpoItemLength = 3;
 
-        // 来店予定IDの項目長定義
+        // SMB予約IDの項目長定義
         const int raitenIdItemLength = 10;
 
         // 顧客分類編集用定義
@@ -38,12 +42,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
         const string strKubunCPO = "2";
         const string strSinsya = "新";
         const string strCPO = "ＣＰＯ";
-
-        // 活動名称編集用定義
-        const string strNobikim = "引取納車";
-        const string strNyuukom = "入庫";
-        const string strHikiwatashim = "引渡";
-        const string strNousyam = "納車";
 
         // 通知用来店目的編集用定義
         const int svkategrLength = 2;
@@ -94,11 +92,18 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     update.CdOkyaku = dto.CDOKYAKU;
                 }
+                // 電話番号
+                update.NoTel = dto.NOTEL ?? string.Empty;
 
-                // 予約ID
-                update.CdRaitenid = dto.CDRAITENID.PadLeft(raitenIdItemLength, '0');
+                // SMB予約ID
+                update.CdSmbyoyaku = dto.CDRAITENID.PadLeft(raitenIdItemLength, '0');
 
-                // 来店予定日、予定時間の編集
+                // 顧客ID、車両ID、ToDoID
+                update.CdCstmr = "";
+                update.CdVcl = "";
+                update.CdTodoid = "";
+
+                // 来店予定日、予定時間、引渡予定日、引渡時間の編集
                 update.DtYoyaku = string.Empty;
                 update.TmYotei = string.Empty;
                 switch (dto.KBNOUSYA)
@@ -107,30 +112,42 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     case strMati:
                         update.DtYoyaku = dto.DDYOTEI;
                         update.TmYotei = dto.TMYOTEI;
+                        update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                         break;
                     // 納引
                     case strNobiki:
                         update.DtYoyaku = dto.HDATE;
                         update.TmYotei = dto.HTIME;
+                        update.DdHkyotei = dto.NDATE;
+                        update.TmHkyotei = dto.NTIME;
                         break;
                     // 納車
                     case strNousya:
                         update.DtYoyaku = dto.DDYOTEI;
                         update.TmYotei = dto.TMYOTEI;
+                        update.DdHkyotei = dto.NDATE;
+                        update.TmHkyotei = dto.NTIME;
                         break;
                     // 引取
                     case strHikitori:
                         update.DtYoyaku = dto.HDATE;
                         update.TmYotei = dto.HTIME;
+                        update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                         break;
                     // 預り
                     case strAzukari:
                         update.DtYoyaku = dto.DDYOTEI;
                         update.TmYotei = dto.TMYOTEI;
+                        update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                         break;
                     default:
                         update.DtYoyaku = dto.DDYOTEI;
                         update.TmYotei = dto.TMYOTEI;
+                        update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                        update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                         break;
                 }
                 // お客様名カナ（ユーティリティを使用）
@@ -204,9 +221,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 担当ＳＣ
                 int surnameLength = 0;
+                update.CdTntsc = string.Empty;
                 update.KjTanto = string.Empty;
                 if (!string.IsNullOrEmpty(dto.KJSYAINMEI))
                 {
+                    update.CdTntsc = dto.CDSYAIN;
                     surnameLength = dto.KJSYAINMEI.IndexOf("　");
                     if (surnameLength > 0)
                     {
@@ -268,23 +287,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // SMBメモ
                 update.MjSmbmem = dto.MJYOYKMEMO ?? string.Empty;
 
-                // 活動
-                update.MjKatudo = string.Empty;
+                // 活動コード
+                update.CdKatudo = string.Empty;
                 if (!string.IsNullOrEmpty(dto.KBNOUSYA))
                 {
-                    // 納引は「引取納車」、引取は「引渡＋納車区分名」、以外は「入庫＋納車区分名」
-                    switch (dto.KBNOUSYA)
-                    {
-                        case strNobiki:
-                            update.MjKatudo = strNobikim;
-                            break;
-                        case strHikitori:
-                            update.MjKatudo = strHikiwatashim + dto.MJNOUSYA;
-                            break;
-                        default:
-                            update.MjKatudo = strNyuukom + dto.MJNOUSYA;
-                            break;
-                    }
+                    // 「入庫：1」＋「納車区分：0～5」を設定（活動名称マスタに準拠）
+                    update.CdKatudo = strNyuko + dto.KBNOUSYA;
                 }
                 // 使用者
                 update.MjSiyosya = dto.MJSIYOSYA ?? string.Empty;
@@ -333,8 +341,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     GetLastest.DtLastUpdatefrom = dto.DTKOSIN;
 
                     // 納車区分が「納引、納車、引取、預り」の場合は、
-                    // 出庫または納車用の予約を新たに作成
+                    // 引渡または納車用の予約を新たに作成
                     // 予約IDは新規に振り直し作成
+                    // 活動コードは「引渡：2」＋「納車区分：1～4」を設定（活動名称マスタに準拠）
                     if (!string.IsNullOrEmpty(dto.KBNOUSYA))
                     {
                         switch (dto.KBNOUSYA)
@@ -344,7 +353,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                                 // 納車日時を設定
                                 update.DtYoyaku = dto.NDATE;
                                 update.TmYotei = dto.NTIME;
-                                update.CdRaitenid = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
+                                update.DdHkyotei = dto.NDATE;
+                                update.TmHkyotei = dto.NTIME;
+                                update.CdKatudo = strHikiwatasi + dto.KBNOUSYA;
+                                update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                                 this.DbContext.Updreservation.UpdReservation(update);
                                 break;
                             // 納車
@@ -352,8 +364,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                                 // 納車日時を設定、活動は「納車」を設定
                                 update.DtYoyaku = dto.NDATE;
                                 update.TmYotei = dto.NTIME;
-                                update.MjKatudo = strNousyam;
-                                update.CdRaitenid = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
+                                update.DdHkyotei = dto.NDATE;
+                                update.TmHkyotei = dto.NTIME;
+                                update.CdKatudo = strHikiwatasi + dto.KBNOUSYA;
+                                update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                                 this.DbContext.Updreservation.UpdReservation(update);
                                 break;
                             // 引取
@@ -361,8 +375,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                                 // 出庫日時を設定、活動は「引渡」を設定
                                 update.DtYoyaku = dto.DDYOTEI;
                                 update.TmYotei = dto.TMYOTEI;
-                                update.MjKatudo = strHikiwatashim;
-                                update.CdRaitenid = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
+                                update.DdHkyotei = dto.DDYOTEI;
+                                update.TmHkyotei = dto.TMYOTEI;
+                                update.CdKatudo = strHikiwatasi + dto.KBNOUSYA;
+                                update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                                 this.DbContext.Updreservation.UpdReservation(update);
                                 break;
                             // 預り
@@ -370,8 +386,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                                 // 出庫日時を設定、活動は「引渡」を設定
                                 update.DtYoyaku = dto.WDATE;
                                 update.TmYotei = dto.WTIME;
-                                update.MjKatudo = strHikiwatashim;
-                                update.CdRaitenid = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
+                                update.DdHkyotei = dto.WDATE;
+                                update.TmHkyotei = dto.WTIME;
+                                update.CdKatudo = strHikiwatasi + dto.KBNOUSYA;
+                                update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                                 this.DbContext.Updreservation.UpdReservation(update);
                                 break;
                             default:

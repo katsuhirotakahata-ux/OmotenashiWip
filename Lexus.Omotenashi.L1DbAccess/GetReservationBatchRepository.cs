@@ -71,6 +71,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",SR.MJ_SYAMEI");
             sb.AppendLine(",SR.CD_COLOR");
             sb.AppendLine(",SYND.KJ_SYAINMEI");
+            sb.AppendLine(",SYND.CD_SYAIN");
             sb.AppendLine(",SR.KB_SINCYU");
             sb.AppendLine(",SYND2.KJ_SYAINMEI STALL_KJ_SYAINMEI");
             sb.AppendLine(",TO_CHAR(SR.DD_SYODOTOR,'YYYY/MM/DD') DD_SYODOTOR");
@@ -102,6 +103,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",KM.KN_OKYAKUME");
             sb.AppendLine(",KM.KJ_OKYAKUM1");
             sb.AppendLine(",KM.KJ_OKYAKUM2");
+            sb.AppendLine(",KM.NO_TEL");
             sb.AppendLine(",KF.DD_SEINEN");
             sb.AppendLine(",TO_CHAR(SF.DD_NOUSYA,'YYYY/MM/DD') DD_NOUSYA");
             sb.AppendLine(",TMHN.KJ_TENTANMS");
