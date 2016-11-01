@@ -39,21 +39,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public string UpdateWelcomeStaffInfo(IC9L20134RequestXmlData xmlData)
         {
             string retCode = WebServiceUtil.Succeed;
+            int ret;
 
             try
             {
                 // 非通知種別情報を取得
-                int ret = this.DbContext.IC9L20134Repository.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId, xmlData.TransmissionDate, xmlData.WelcomeStaffCode, xmlData.WelcomeStaffName);
-
-                // 更新結果0件の場合、データ存在エラーとする。
-                if (ret == 0)
-                {
-                    throw new L2WebServiceException("1101", WebServiceUtil.ErrorTypeMessage.Existence);
-                }
+                ret = this.DbContext.IC9L20134Repository.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId, xmlData.TransmissionDate, xmlData.WelcomeStaffCode, xmlData.WelcomeStaffName);
             }
-            catch (Exception)
+            catch (Exception e)
             {
                 throw new L2WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
+            }
+
+            // 更新結果0件の場合、データ存在エラーとする。
+            if (ret == 0)
+            {
+                throw new L2WebServiceException("1101", WebServiceUtil.ErrorTypeMessage.Existence);
             }
             
             return retCode;

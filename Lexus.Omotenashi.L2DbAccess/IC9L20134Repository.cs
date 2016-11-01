@@ -53,10 +53,10 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                             // SQL構築
                             StringBuilder sql = new StringBuilder();
-                            sql.AppendLine("UPDATE TVWL201T ");
-                            sql.AppendLine("   SET DT_WEL = :DT_WEL "); // TODO: 項目名未確定の為仮実装
-                            sql.AppendLine("     , CD_WELST = :CD_WELST "); // TODO: 項目名未確定の為仮実装
-                            sql.AppendLine("     , MJ_WELST = :MJ_WELST "); // TODO: 項目名未確定の為仮実装
+                            sql.AppendLine("UPDATE TVWL225T ");
+                            sql.AppendLine("   SET DT_WEL = :DT_WEL "); 
+                            sql.AppendLine("     , CD_WELST = :CD_WELST "); 
+                            sql.AppendLine("     , MJ_WELST = :MJ_WELST "); 
                             sql.AppendLine("     , DT_KOSIN = SYSDATE ");
                             sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
                             sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                             command.CommandText = sql.ToString();
 
                             // パラメータ構築
-                            command.Add(":DT_WEL", welcomeDate);
+                            command.Add(":DT_WEL", DateTime.Parse(welcomeDate));
                             command.Add(":CD_WELST", welcomeStaffCode);
                             command.Add(":MJ_WELST", welcomeStaffName);
                             command.Add(":CD_KSNSYA", this.UserId);
@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                         // コミット
                         tx.Commit();
                     }
-                    catch (Exception)
+                    catch (Exception e)
                     {
                         // 例外発生時はRollback
                         tx.Rollback();
