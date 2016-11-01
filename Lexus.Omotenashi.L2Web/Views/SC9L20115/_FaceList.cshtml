@@ -17,15 +17,15 @@
             {
                 <div class="faceChipInfo">
                     <ul>
-                        @if (string.IsNullOrWhiteSpace(@item.KnSimei))
+                        @if (string.IsNullOrWhiteSpace(item.KnSisei) && string.IsNullOrWhiteSpace(item.KnSimei))
                         {
-                            <li><div class="faceChipSimei Ellipsis">@item.KnSSimei</div></li>
+                            <li><div class="faceChipSimei Ellipsis">@Model.GetKokyakuMei(item.KnSSisei, item.KnSSimei)</div></li>
                             <li>様</li>
                             <li><div class="faceChipSimei Ellipsis">(@Model.FaceAreaData.GetZokugaraName(item.KbZokugara))</div></li>
                         }
                         else
                         {
-                            <li><div class="faceChipZokugara Ellipsis">@item.KnSimei</div></li>
+                            <li><div class="faceChipZokugara Ellipsis">@Model.GetKokyakuMei(item.KnSisei, item.KnSimei)</div></li>
                             <li>様</li>
                             <li></li>
                         }
