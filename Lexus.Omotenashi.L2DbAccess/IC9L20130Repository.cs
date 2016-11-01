@@ -140,17 +140,17 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("SELECT CD_CSTMR ");
-                sql.AppendLine("     , KN_SIMEI ");
-                sql.AppendLine("     , KJ_SIMEI ");
-                sql.AppendLine("  FROM TVWL215M ");
+                sql.AppendLine("     , KN_OKYAKUSE ");
+                sql.AppendLine("     , KN_OKYAKUME ");
+                sql.AppendLine("     , KJ_OKYAKUSE ");
+                sql.AppendLine("     , KJ_OKYAKUME ");
+                sql.AppendLine("  FROM TVWL010T ");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("   AND TRIM(CD_TENPO) = TRIM(:CD_TENPO) ");
                 sql.AppendLine("   AND CD_KAOTOROKU = :CD_KAOTOROKU ");
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_KAOTOROKU", kaoTourokuId);
 
                 // 実行
@@ -176,7 +176,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("SELECT CD_VCL ");
                 sql.AppendLine("     , CD_OWCSTMR ");
                 sql.AppendLine("     , KB_ZOKUGARA ");
-                sql.AppendLine("  FROM TVWL218M ");
+                sql.AppendLine("  FROM TVWL013T ");
                 sql.AppendLine(" WHERE CD_CSTMR = :CD_CSTMR ");
                 command.CommandText = sql.ToString();
 
@@ -249,14 +249,13 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("UPDATE TVWL215M ");
+                sql.AppendLine("UPDATE TVWL010T ");
                 sql.AppendLine("   SET MJ_SKAOIMG = :MJ_SKAOIMG ");
                 sql.AppendLine("     , MJ_LKAOIMG = :MJ_LKAOIMG ");
                 sql.AppendLine("     , DT_KOSIN = SYSDATE ");
                 sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("   AND CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("   AND CD_KAOTOROKU = :CD_KAOTOROKU ");
 
                 command.CommandText = sql.ToString();
@@ -266,7 +265,6 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":MJ_LKAOIMG", kaoImageLPath);
                 command.Add(":CD_KAOTOROKU", kaoTourokuId);
                 command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
 
@@ -275,7 +273,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return ret;
         }
-
+         
         /// <summary>
         /// 来店_客リストを登録する
         /// </summary>
@@ -285,10 +283,12 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="kokyakuId">顧客ID</param>
-        /// <param name="kana">氏名カナ</param>
-        /// <param name="knj">氏名漢字</param>
+        /// <param name="kanaSei">お客様カナ姓</param>
+        /// <param name="kanaMei">お客様カナ名</param>
+        /// <param name="knjSei">お客様漢字姓</param>
+        /// <param name="knjMei">お客様漢字名</param>
         /// <param name="zokugaraKb">続柄区分</param>
-        public void SaveRaitenKyakuList(DbTransaction tx, decimal raitenTutiId, decimal kaoTutiId, decimal kokyakuId, string kana, string knj, string zokugaraKb)
+        public void SaveRaitenKyakuList(DbTransaction tx, decimal raitenTutiId, decimal kaoTutiId, decimal kokyakuId, string kanaSei, string kanaMei, string knjSei, string knjMei, string zokugaraKb)
         {
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -301,8 +301,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("       CD_RTT ");
                 sql.AppendLine("     , CD_KAOTUTI ");
                 sql.AppendLine("     , CD_CSTMR ");
-                sql.AppendLine("     , KN_SIMEI ");
-                sql.AppendLine("     , KJ_SIMEI");
+                sql.AppendLine("     , KN_OKYAKUSE ");
+                sql.AppendLine("     , KN_OKYAKUME");
+                sql.AppendLine("     , KJ_OKYAKUSE ");
+                sql.AppendLine("     , KJ_OKYAKUME");
                 sql.AppendLine("     , KB_ZOKUGARA ");
                 sql.AppendLine("     , DT_SAKUSEI ");
                 sql.AppendLine("     , DT_KOSIN ");
@@ -315,8 +317,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("       :CD_RTT ");
                 sql.AppendLine("     , :CD_KAOTUTI ");
                 sql.AppendLine("     , :CD_CSTMR ");
-                sql.AppendLine("     , :KN_SIMEI ");
-                sql.AppendLine("     , :KJ_SIMEI");
+                sql.AppendLine("     , :KN_OKYAKUSE ");
+                sql.AppendLine("     , :KN_OKYAKUME");
+                sql.AppendLine("     , :KJ_OKYAKUSE ");
+                sql.AppendLine("     , :KJ_OKYAKUME");
                 sql.AppendLine("     , :KB_ZOKUGARA ");
                 sql.AppendLine("     , SYSDATE ");
                 sql.AppendLine("     , SYSDATE ");
@@ -332,8 +336,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":CD_RTT", raitenTutiId);
                 command.Add(":CD_KAOTUTI", kaoTutiId);
                 command.Add(":CD_CSTMR", kokyakuId);
-                command.Add(":KN_SIMEI", kana);
-                command.Add(":KJ_SIMEI", knj);
+                command.Add(":KN_OKYAKUSE", kanaSei);//TODO: 変数修正
+                command.Add(":KN_OKYAKUME", kanaMei);//TODO: 変数修正
+                command.Add(":KJ_OKYAKUSE", knjSei);//TODO: 変数修正
+                command.Add(":KJ_OKYAKUME", knjMei);//TODO: 変数修正
                 command.Add(":KB_ZOKUGARA", zokugaraKb);
                 command.Add(":CD_SKSISYA", this.UserId);
                 command.Add(":CD_KSNSYA", this.UserId);

@@ -395,8 +395,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         //おもてなし_顧客基本に紐付くデータが存在する場合
                         if (dtKokyakukihon.Rows.Count > 0)
                         {
+                            DataRow dtKokyakukihonRow = dtKokyakukihon.Rows[ItemSelect.numLineIndex];
                             //該当データの顧客IDを保持
-                            decimal kokyakuId = decimal.Parse(dtKokyakukihon.Rows[ItemSelect.numLineIndex]["CD_CSTMR"].ToString());
+                            decimal kokyakuId = decimal.Parse(dtKokyakukihonRow.Field<decimal>("CD_CSTMR").ToString());
                             //顧客関連性の取得
                             DataTable dtKokyakuKnarensei = this.DbContext.IC9L20130Repository.GetKokyakuKanrensei(kokyakuId);
                             //顧客関連性に紐付くデータが存在する場合
@@ -448,8 +449,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                     decimal.Parse(dtRaitenTuti.Rows[ItemSelect.numLineIndex]["CD_RTT"].ToString()),
                                                     kaotutiCd,
                                                     kokyakuId,
-                                                    dtKokyakukihon.Rows[ItemSelect.numLineIndex]["KN_SIMEI"].ToString(),
-                                                    dtKokyakukihon.Rows[ItemSelect.numLineIndex]["KJ_SIMEI"].ToString(),
+                                                    dtKokyakukihon.Rows[ItemSelect.numLineIndex]["KN_OKYAKUSE"].ToString(),
+                                                    dtKokyakukihon.Rows[ItemSelect.numLineIndex]["KN_OKYAKUME"].ToString(),
+                                                    dtKokyakukihon.Rows[ItemSelect.numLineIndex]["KJ_OKYAKUSE"].ToString(),
+                                                    dtKokyakukihon.Rows[ItemSelect.numLineIndex]["KJ_OKYAKUME"].ToString(),
                                                     dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex]["KB_ZOKUGARA"].ToString());
                                             }
                                             catch (Exception ex)
