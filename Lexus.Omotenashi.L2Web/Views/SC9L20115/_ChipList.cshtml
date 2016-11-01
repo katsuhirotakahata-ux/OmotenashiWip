@@ -133,7 +133,7 @@
                         @if (!string.IsNullOrWhiteSpace(item.KjTntsv))
                         {
                             <div class="picStuff">サービス:</div>
-                            <div class="picStuffName Ellipsis">@Model.GetDisplayValue(item.KjTntsv)</div>
+                            <div class="picStuffName Ellipsis">@Model.GetStaffNameOfSei(item.KjTntsv)</div>
                         }
                     </li>
                 </ul>
