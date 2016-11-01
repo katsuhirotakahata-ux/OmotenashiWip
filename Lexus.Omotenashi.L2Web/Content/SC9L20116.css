@@ -305,7 +305,7 @@
 }
 
 .fright .visitorImg001{
-    background: url('../Images/Face/Face001.png') no-repeat center;
+    background: url('../Face/60179_0_L.jpg') no-repeat center;
     background-size:180px 245px;
 }
 
@@ -363,7 +363,7 @@
 #SMBbtn{
     width: 100px;
     height: 35px;
-    background: url("../Images/Common/btn_smb.png") #333333;
+    background: url("../Image/Common/btn_smb.png") #333333;
     background-size: 100% 100%;
     vertical-align: middle;
     border-radius: 10px;
@@ -378,7 +378,7 @@
 #statusBtn{
     width: 135px;
     height: 35px;
-    background: url("../Images/Common/btn_smb.png") #333333;
+    background: url("../Image/Common/btn_smb.png") #333333;
     background-size: 100% 100%;
     vertical-align: middle;
     border-radius: 10px;
@@ -403,7 +403,7 @@
 .faceListLeftArrow{
     width: 45px;
     height: 150px;
-    background: url("../Images/Common/arrow_left.png") repeat-x #333333;
+    background: url("../Image/Common/arrow_left.png") repeat-x #333333;
     background-size: 45px 150px;
     border-top-left-radius: 10px;
     border-bottom-left-radius: 10px;
@@ -424,7 +424,7 @@
 .faceListRightArrow{
     width: 45px;
     height: 150px;
-    background: url("../Images/Common/arrow_right.png") repeat-x #333333;
+    background: url("../Image/Common/arrow_right.png") repeat-x #333333;
     background-size: 45px 150px;
     border-top-right-radius: 10px;
     border-bottom-right-radius: 10px;
@@ -437,11 +437,11 @@
     border: 5px solid #AAAAAA;
 }
 
-.face001{ background: url('../Images/Face/Face001.png') no-repeat center; background-size:100px 120px;}
-.face002{ background: url('../Images/Face/Face002.png') no-repeat center; background-size:100px 120px;}
-.face003{ background: url('../Images/Face/Face003.png') no-repeat center; background-size:100px 120px;}
+.face001{ background: url('../Face/60179_0_S.jpg') no-repeat center; background-size:100px 120px;}
+.face002{ background: url('../Face/60180_0_S.jpg') no-repeat center; background-size:100px 120px;}
+.face003{ background: url('../Face/60096_0_S.jpg') no-repeat center; background-size:100px 120px;}
 .faceAdd{
-    background: url('../Images/Common/man_bg.png') no-repeat center;
+    background: url('../Image/Common/man_bg.png') no-repeat center;
     background-size:100px 120px;
     font-size: 75px;
     text-align: center;
