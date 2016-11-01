@@ -15,14 +15,14 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// ゲートカメラコード
         /// </summary>
-        [Column("CD_GKAMERA")]
-        public string CdGkamera { get; set; }
+        [Column("CD_GCAMERA")]
+        public string CdGcamera { get; set; }
 
         /// <summary>
         /// ゲートカメラ名称
         /// </summary>
-        [Column("MJ_GKAMERANM")]
-        public string MjGkameranm { get; set; }
+        [Column("MJ_GCAMERANM")]
+        public string MjGcameranm { get; set; }
 
         /// <summary>
         /// 表示順
@@ -33,7 +33,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 駐車場エリアコード
         /// </summary>
-        [Column("CD_CHUSHAJO")]
-        public string CdChushajo { get; set; }
+        [Column("CD_PAREA")]
+        public string CdParea { get; set; }
     }
 }

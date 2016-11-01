@@ -88,10 +88,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 data.ForEach(x => gateCameraList.GateCameraInformation.Add(new IC9L20132ResponseXmlData.GateCameraInformation()
                 {
-                    GateCameraCode = x.CdGkamera,
-                    GateCameraName = x.MjGkameranm,
+                    GateCameraCode = x.CdGcamera,
+                    GateCameraName = x.MjGcameranm,
                     DisplayOrder = x.NoDispodr.ToString(),
-                    ParkingAreaCode = x.CdChushajo
+                    ParkingAreaCode = x.CdParea
                 }));
             }
 

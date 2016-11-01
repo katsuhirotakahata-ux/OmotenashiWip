@@ -44,10 +44,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("SELECT CD_KAISYA ");
                 sql.AppendLine("     , CD_TENPO ");
-                sql.AppendLine("     , CD_GKAMERA ");
-                sql.AppendLine("     , MJ_GKAMERANM ");
+                sql.AppendLine("     , CD_GCAMERA ");
+                sql.AppendLine("     , MJ_GCAMERANM ");
                 sql.AppendLine("     , NO_DISPODR ");
-                sql.AppendLine("     , CD_CHUSHAJO ");
+                sql.AppendLine("     , CD_PAREA ");
                 sql.AppendLine("     , DT_SAKUSEI ");
                 sql.AppendLine("     , DT_KOSIN ");
                 sql.AppendLine("     , CD_SKSISYA ");
