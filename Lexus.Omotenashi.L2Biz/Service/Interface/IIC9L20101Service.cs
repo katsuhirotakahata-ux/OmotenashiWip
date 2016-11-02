@@ -99,25 +99,20 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="tohoFg">徒歩来店フラグ</param>
         /// <param name="kentiDt">検知日時</param>
-        /// <param name="uketsikeDt">受付日時</param>
         /// <param name="rikusimKj">登録ＮＯ陸支名称</param>
         /// <param name="noSyasyuKb">登録ＮＯ車種区分</param>
         /// <param name="noGyotaiCd">登録ＮＯ業態コード</param>
         /// <param name="noSeiriNo">登録ＮＯ整理番号</param>
         /// <param name="gKameraCd">ゲートカメラコード</param>
         /// <param name="syasyuKb">車種区分</param>
+        /// <param name="kbInOut">入出区分</param>
         /// <param name="vclpicnmMj">車両画像ファイル名</param>
         /// <param name="rttKb">通知区分</param>
+        /// <param name="tohoFg">徒歩来店フラグ</param>
         /// <param name="ukestCd">受付ステータス</param>
-        /// <param name="ukesyaCd">受付ユーザーID</param>
-        /// <param name="sksisyaCd">データ作成ユーザーID</param>
-        /// <param name="ksnsyaCd">データ更新ユーザーID</param>
-        /// <param name="sksikinoCd">データ作成アプリID</param>
-        /// <param name="ksnkinoCd">データ更新アプリID</param>
         /// <returns>処理結果</returns>
-        int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string tohoFg, DateTime kentiDt, DateTime uketsikeDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string gKameraCd, string syasyuKb, string vclpicnmMj, string rttKb, string ukestCd, string ukesyaCd, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
+        int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string kentiDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string gKameraCd, string syasyuKb, string kbInOut, string vclpicnmMj, string rttKb, string tohoFg, string ukestCd);
 
         /// <summary>
         /// 来店通知_顧客の作成

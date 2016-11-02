@@ -209,17 +209,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public bool CheckNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, 
             string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
-            // データモデル作成
-            TVWL228TDTO dto = new TVWL228TDTO();
-            dto.CdKaisya = kaisyaCd;
-            dto.CdTenpo = tenpoCd;
-            dto.KjRikusim = rikusimKj;
-            dto.KbNosyasyu = noSyasyuKb;
-            dto.CdNogyotai = noGyotaiCd;
-            dto.NoNoseiri = noSeiriNo;
 
             // 来店通知_非通知車両情報を取得
-            int dt = this.DbContext.IC9L20101Repository.GetNonNotificationVehicle(dto);
+            int dt = this.DbContext.IC9L20101Repository.GetNonNotificationVehicle( kaisyaCd,  tenpoCd,  rikusimKj, 
+                                                                                   noSyasyuKb,  noGyotaiCd,  noSeiriNo);
 
             if (dt < 1)
             {
@@ -241,20 +234,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <remarks>true:該当有, false:該当無</remarks>
         public bool CheckVisitVehicleInfo(string kaisyaCd, string tenpoCd, string rttCd)
         {
-            // 車両位置情報取得APIを実行
-            ////TODO L3に車両位置情報取得APIが実装されたら呼び出す
-            //// 現在はrttCdに車両No_整理番号が入っている
-            //int dt = int.Parse(rttCd) % 9;
-
-            //if (dt < 1)
-            //{
-            //    // 該当無
-            //    return false;
-            //}
-
-            //// 該当有
-            //return true;
-            // 該当無
+            //車両位置情報取得APIを実行
+            //退店が管理できていなので、再来店が検知できなくなるため
+            //STEP3以降での実装となる
+            ////TODO
+            
             return false;
         }
 
@@ -383,56 +367,27 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="tohoFg">徒歩来店フラグ</param>
         /// <param name="kentiDt">検知日時</param>
-        /// <param name="uketsikeDt">受付日時</param>
         /// <param name="rikusimKj">登録ＮＯ陸支名称</param>
         /// <param name="noSyasyuKb">登録ＮＯ車種区分</param>
         /// <param name="noGyotaiCd">登録ＮＯ業態コード</param>
         /// <param name="noSeiriNo">登録ＮＯ整理番号</param>
         /// <param name="gKameraCd">ゲートカメラコード</param>
         /// <param name="syasyuKb">車種区分</param>
+        /// <param name="kbInOut">入出区分</param>
         /// <param name="vclpicnmMj">車両画像ファイル名</param>
         /// <param name="rttKb">通知区分</param>
+        /// <param name="tohoFg">徒歩来店フラグ</param>
         /// <param name="ukestCd">受付ステータス</param>
-        /// <param name="ukesyaCd">受付ユーザーID</param>
-        /// <param name="sksisyaCd">データ作成ユーザーID</param>
-        /// <param name="ksnsyaCd">データ更新ユーザーID</param>
-        /// <param name="sksikinoCd">データ作成アプリID</param>
-        /// <param name="ksnkinoCd">データ更新アプリID</param>
         /// <returns>処理結果</returns>
-        public int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string tohoFg, 
-            DateTime kentiDt, DateTime uketsikeDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd,
-            string noSeiriNo, string gKameraCd, string syasyuKb, string vclpicnmMj, string rttKb, string ukestCd, string ukesyaCd, 
-            string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd)
+        public int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string kentiDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string gKameraCd, string syasyuKb, string kbInOut, string vclpicnmMj, string rttKb, string tohoFg, string ukestCd)
         {
-            // データモデル作成
-            TVWL201TDTO dto = new TVWL201TDTO();
-            dto.CdKaisya = kaisyaCd;
-            dto.CdTenpo = tenpoCd;
-            dto.FgToho = tohoFg;
-            dto.DtKenti = kentiDt;
-            dto.DtUketsike = uketsikeDt;
-            dto.KjRikusim = rikusimKj;
-            dto.KbNosyasyu = noSyasyuKb;
-            dto.CdNogyotai = noGyotaiCd;
-            dto.NoNoseiri = noSeiriNo;
-            dto.CdGkamera = gKameraCd;
-            dto.KbSyasyu = syasyuKb;
-            dto.MjVclpicnm = vclpicnmMj;
-            dto.KbRtt = rttKb;
-            dto.CdUkest = ukestCd;
-            dto.CdUkesya = ukesyaCd;
-            dto.CdSksisya = sksisyaCd;
-            dto.CdKsnsya = ksnsyaCd;
-            dto.CdKsnkino = sksikinoCd;
-            dto.CdKsnkino = ksnkinoCd;
 
             // 非通知車両IDを取得
-            dto.CdRtt = this.DbContext.IC9L20101Repository.GetRttCd();
+            decimal CdRtt = this.DbContext.IC9L20101Repository.GetRttCd();
 
             // 非通知車両情報の登録
-            int result = this.DbContext.IC9L20101Repository.SetNonNotificationVehicle(dto);
+            int result = this.DbContext.IC9L20101Repository.SetNonNotificationVehicle(CdRtt, kaisyaCd, tenpoCd, kentiDt, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, gKameraCd, syasyuKb, kbInOut, vclpicnmMj, rttKb, tohoFg, ukestCd);
 
             if (result < 1)
             {

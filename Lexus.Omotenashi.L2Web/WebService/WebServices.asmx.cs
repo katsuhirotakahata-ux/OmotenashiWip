@@ -166,10 +166,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // 受信データをエビデンスフォルダに出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID_RECV_NUMBER, startDt, true, paraXml);
 
-                // サービスコンテキスト
-                l0ServiceContext = new L0ServiceContext(FUNC_ID_RECV_NUMBER);
-                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
-
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L20101RequestXmlData(reqXml);
@@ -184,7 +180,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 var NoSeiri = xmlData.NoSeiri;
                 var CdKamera = xmlData.CdKamera;
                 var DdKenchi = xmlData.DdKenchi;
-                var VclPicNm = xmlData.VclPicNm;
+                var KbSyasyu = xmlData.KbSyasyu ?? "";
+                var KbInOut = xmlData.KbInOut ?? "";
+                var VclPicNm = xmlData.VclPicNm ?? "";
 
                 // 登録NO業態コード(半角カナ変換)
                 string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(NoGyotai,
@@ -194,12 +192,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // 登録NO整理番号(左0埋め)
                 string keyNoSeiriNo = NoSeiri.PadLeft(4, '0');
 
+                // サービスコンテキスト
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
+
+                //非通知設定のチェック
                 bool checkInfo = l2ServiceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
                     CdKaisya,
                     CdTenpo,
                     NoRikush,
                     NoSyasyu,
-                    keyNoGyotaiCd,
+                    NoGyotai,
                     keyNoSeiriNo);
 
                 // 該当有
@@ -209,24 +211,18 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
                         CdKaisya,
                         CdTenpo,
-                        "0",
-                        DateTime.ParseExact(DdKenchi,
-                            FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
-                        new DateTime(0),
+                        DdKenchi,
                         NoRikush,
                         NoSyasyu,
                         NoGyotai,
                         NoSeiri,
                         CdKamera,
-                        xmlData.KbSyasyu,
+                        KbSyasyu,
+                        KbInOut,
                         VclPicNm,
-                        "1",
-                        "9",
-                        string.Empty,
-                        FUNC_ID_RECV_NUMBER,
-                        FUNC_ID_RECV_NUMBER,
-                        FUNC_ID_RECV_NUMBER,
-                        FUNC_ID_RECV_NUMBER);
+                        "1",       //1:非通知対象
+                        "0",       //0:徒歩でない
+                        "91");     //91:対象外(非通知)
                 }
                 else
                 {
@@ -237,6 +233,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         CdKaisya,
                         CdTenpo,
                         NoSeiri);//TODO 通知IDどうするか
+
                     // 該当有
                     if (checkInfo)
                     {
@@ -244,24 +241,18 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
                             CdKaisya,
                             CdTenpo,
-                            "0",
-                            DateTime.ParseExact(DdKenchi,
-                                FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
-                            new DateTime(0),
+                            DdKenchi,
                             NoRikush,
                             NoSyasyu,
                             NoGyotai,
                             NoSeiri,
                             CdKamera,
-                            xmlData.KbSyasyu,
+                            KbSyasyu,
+                            KbInOut,
                             VclPicNm,
-                            "2",
-                            "9",
-                            string.Empty,
-                            FUNC_ID_RECV_NUMBER,
-                            FUNC_ID_RECV_NUMBER,
-                            FUNC_ID_RECV_NUMBER,
-                            FUNC_ID_RECV_NUMBER);
+                            "1",       //1:非通知対象
+                            "0",       //0:徒歩でない
+                            "90");     //90:対象外(来店中)
                     }
                     else
                     {
