@@ -463,7 +463,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 CommonUtil.SetDTOValueFromDataTable(carEntity, dtOmtns);
 
                                 //AI21J車両情報
-                                var carEntityAi21j = new TVWL216MDTO();
+                                var carEntityAi21j = new TVWL011TDTO();
                                 CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
                                 carEntity.MjSyamei = carEntityAi21j.MjSyamei;
                                 carEntity.MjColor = ChangeUtility.ChangeColorName(carEntityAi21j.MjColor);
