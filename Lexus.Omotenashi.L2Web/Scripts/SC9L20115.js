@@ -60,6 +60,22 @@ $(function () {
         tutiSetting['2230'] = "0,0,1,1,0,0";
         tutiSetting['2240'] = "0,0,0,1,1,0";
 
+        // 洗車待ち時間取得
+        // 洗車待ち時間取得
+        var GetCarWashWaitTime = function() {
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: "GetCarWashWaitTime",
+                data: null,
+                traditional: true,
+                success: function (data) {
+                    $('#CarWashWaitTime').html(data);
+                }
+            });
+        }
+
+        setInterval(GetCarWashWaitTime, 5000);
     }
 
     /////////////////////////////////////////////////////////////////////////

@@ -20,7 +20,7 @@
                     </li>
                     <li>
                         <div class="picArea">
-                            @if(item.FaceImgList != null && item.FaceImgList.Count != 0)
+                            @if (item.FaceImgList != null && item.FaceImgList.Count != 0)
                             {
                                 if (item.FaceImgList.Count <= 2)
                                 {
@@ -29,7 +29,7 @@
                                         <img src="@faceItem.MjSkaoimg" style="width:115px; height:130px;">
                                     }
                                 }
-                                else 
+                                else
                                 {
                                     <img src="@item.FaceImgList[0].MjSkaoimg" style="width:115px; height:130px;">
                                     <div class="feceSub">
@@ -40,28 +40,33 @@
                                     </div>
                                 }
                             }
-                            else 
+                            else
                             {
                                 if (item.FgToho == "0")
                                 { 
                                     <img class="gkCarPic" src="@item.MjVclpicnm" onerror="carPicReload(this, '@item.MjVclpicnm');">
-                                } 
-                                else{
+                                }
+                                else
+                                {
                                     <img src="@Url.Content("~/Image/Common/walkIn.png")'" onerror="this.src='@Url.Content("~/Image/Common/walkIn.png")'">
                                 }
                             }
                         </div>
 
-                        @if(!string.IsNullOrEmpty(item.CdUkest) && item.CdUkest.Equals("00")){
-                            <div id="hurryUp">Hurry Up !!</div>
-                        }
-                        else if (!string.IsNullOrEmpty(item.CdUkest) && item.CdUkest.Equals("10"))
+                        @if (Model.dispAreaType != "4")
                         {
-                            <div id="answering">@item.MjWelst</div>
-                        }
-                        else
-                        {
-                            <div id="complete">@item.MjWelst</div>
+                            if (!string.IsNullOrEmpty(item.CdUkest) && item.CdUkest.Equals("00"))
+                            {
+                                <div id="hurryUp">Hurry Up !!</div>
+                            }
+                            else if (!string.IsNullOrEmpty(item.CdUkest) && item.CdUkest.Equals("10"))
+                            {
+                                <div id="answering">@item.MjWelst</div>
+                            }
+                            else
+                            {
+                                <div id="complete">@item.MjWelst</div>
+                            }
                         }
                     </li>
                 </ul>
@@ -75,7 +80,9 @@
                         { 
                             <div class="cstName meigimei Ellipsis">@Model.GetKokyakuMei(item.KjMeigisei, item.KjMeigimei) 様</div>
                             <div class="cstName siyomei Ellipsis">@Model.GetKokyakuMei(item.KjSiyosei, item.KjSiyomei) 様</div>
-                        } else {
+                        }
+                        else
+                        {
                             <div class="cstName Ellipsis">新規お客様</div>
                         }
                     </li>
@@ -84,7 +91,8 @@
                     { 
                         <li>
                             <div class="regNum">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai</div>
-                            @if(!string.IsNullOrEmpty(item.NoNoseiri)){
+                            @if (!string.IsNullOrEmpty(item.NoNoseiri))
+                            {
                                 <div class="regNumSeiri">@Model.GetDisplayValueOfSeiriNo(item.NoNoseiri)</div>
                             }
                         </li>
@@ -92,8 +100,9 @@
                             <div class="vclName">@item.MjSyasyu</div>
                             <div class="vclColor">@item.MjColor</div>
                         </li>
-                    } 
-                    else{
+                    }
+                    else
+                    {
                         <li><div class="regNum">【徒歩来店】</div></li>
                         <li></li>
                     }
@@ -104,7 +113,9 @@
                         <li>
                             <div class="resvContents Ellipsis">予約なし</div>
                         </li>
-                    } else {
+                    }
+                    else
+                    {
                         <li>
                             <div class="resvContents Ellipsis">@item.MjMokuteki</div>
                             <div class="resvState Ellipsis">@item.MjKatudo</div>
@@ -218,7 +229,15 @@
                     </div>
                     <div class="visIconBottonArea">
                         <input type="button" class="visIconBotton delete" />
-                        <input type="button" class="visIconBotton stop" />
+
+                        @if(item.FgYotei == "0")
+                        {
+                            <input type="button" class="visIconBotton stop" />
+                        }
+                        else 
+                        {
+                            <input type="button" class="visIconBotton stopDisabled" disabled />
+                        }
                     </div>
                 }
                 else if (Model.dispAreaType == "4")

@@ -723,7 +723,7 @@ visitNotifyList */
     font-size: 22px;
     height: 70px;
     margin-bottom:10px;
-    width: 50%;
+    width: 70%;
     /*margin-right: 20px;*/
     text-align: center;
     color: #ffffff;
@@ -1270,3 +1270,13 @@ LoadingIcon */
     border-radius: 20px;
     display:none;
  }
+
+    .visIconBottonArea .visIconBotton.stopDisabled {
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #bababa), color-stop(0.00, #474747));
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), -webkit-linear-gradient(#bababa, #474747);
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), -ms-linear-gradient(#bababa, #474747);
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), linear-gradient(#bababa, #474747);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size:cover;
+    }

@@ -123,6 +123,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult ReloadNotifyVisitArea(string areaCode, string[] cameraList, string searchType, string searchValue)
         {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" 来店通知情報エリア（部分更新）取得 Not Ajax");
+                return new EmptyResult();
+            }
+
             try
             {
                 return GetAreaData(areaCode, cameraList, searchType, searchValue);
@@ -139,8 +145,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// アンドンエリアのリロード処理
         /// </summary>
         /// <returns></returns>
-        public ActionResult ReloadAndonArea() 
+        public ActionResult ReloadAndonArea()
         {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" アンドンエリア（部分更新）取得 Not Ajax");
+                return new EmptyResult();
+            }
+
             try
             {
                 Log.Info(" アンドンエリア（部分更新）取得 開始");
@@ -163,6 +175,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult ReloadFaceArea(string timeType)
         {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" 顔認識エリア（部分更新）取得 Not Ajax");
+                return new EmptyResult();
+            }
+
             try
             {
                 Log.Info(" 顔認識エリア（部分更新）取得 開始");
@@ -188,6 +206,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult UpdateFaceDrag(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId, string CameraCode)
         {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" 顔写真の紐づけ処理 Not Ajax");
+                return new EmptyResult();
+            }
+
             string ret = "0";
 
             try
@@ -233,6 +257,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult FaceChipDelete(decimal KaoTutiId)
         {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" 顔写真削除処理 Not Ajax");
+                return new EmptyResult();
+            }
+
             string ret = "0";
             try
             {
@@ -282,6 +312,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         public ActionResult ReceptionCompletion(decimal RaitenTutiId, decimal KokyakuId, decimal SyaryoId, string CameraCode
             , string RaitenMokutekiCd, string RaitenMokutekiName, string MatiAzukariKbn, string ModoriDate, string ModoriTime)
         {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" 受付完了処理 Not Ajax");
+                return new EmptyResult();
+            }
+
             string ret = "0";
             try
             {
@@ -331,6 +367,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult DeleteVisitChip(decimal RaitenTutiId, string CameraCode)
         {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" 来店通知チップ削除処理 Not Ajax");
+                return new EmptyResult();
+            }
+
             string ret = "0";
             try
             {
@@ -378,6 +420,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult DeleteCancelVisitChip(decimal RaitenTutiId, string CameraCode)
         {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" 来店通知チップ非通知解除処理 Not Ajax");
+                return new EmptyResult();
+            }
+
             string ret = "0";
             try
             {
@@ -420,6 +468,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId, string CameraCode)
         {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" 来店通知チップ非通知解除処理 Not Ajax");
+                return new EmptyResult();
+            }
+
             string ret = "0";
             try
             {
@@ -462,6 +516,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult GetGateCameraInfo(string[] cameraList)
         {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" ゲートカメラ情報取得処理 Not Ajax");
+                return new EmptyResult();
+            }
+
             try
             {
                 Log.Info(" ゲートカメラ情報取得処理 開始");
@@ -489,6 +549,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult SearchRaitenChip(string[] cameraList, string searchType, string searchValue)
         {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" 来店通知チップの検索処理 Not Ajax");
+                return new EmptyResult();
+            }
+
             string ret = string.Empty;
             try
             {
@@ -505,6 +571,37 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 throw;
             }
             return Content(ret);
+        }
+
+        /// <summary>
+        /// 洗車待ち時間取得
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult GetCarWashWaitTime()
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" 洗車待ち時間取得処理 Not Ajax");
+                return new EmptyResult();
+            }
+
+            string waitTime = "";
+            try
+            {
+                Log.Info(" 洗車待ち時間取得処理 開始");
+
+                // TODO:浅野 仮実装
+                waitTime = DateTime.Now.Minute.ToString();
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(" 洗車待ち時間取得処理 終了");
+            return Content(waitTime);
         }
         #endregion
 
