@@ -5,25 +5,29 @@
 }
 
 <!DOCTYPE html>
-
-<html>
+<html lang="">
 <head>
-    <meta name="viewport" content="width=device-width" />
+    <meta charset="UTF-8">
     <title>ReceptonBoard</title>
-	<!-- CSS -->
-	<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Common.css")">
-	<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L20125.css")">
-	<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Management.css")">
-	<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/ManagementPC.css")">
-    
+	<meta name="Author" content=""/>
+	<!-- Css -->
+	<link rel="stylesheet" type="text/css" href="../Content/L2Common.css">
+	<link rel="stylesheet" type="text/css" href="../Content/L2Common_PC.css">
+	<link rel="stylesheet" type="text/css" href="../Content/Management.css">
+	<link rel="stylesheet" type="text/css" href="../Content/Management_PC.css">
+	<link rel="stylesheet" type="text/css" href="../Content/SC9L20125.css">
+	
 	<!-- Script -->
-	<script type="text/javascript" src="@Url.Content("~/Scripts/jquery-2.2.4.min.js")"></script>
-	<script type="text/javascript" src="@Url.Content("~/Scripts/jquery.unobtrusive-ajax.min.js")"></script>
-
+	<script type="text/javascript" src="../../L0/Script/jquery/jquery-2.2.4.min.js"></script>
+	<script type="text/javascript" src="../Scripts/L2Common.js"></script>
+	<script type="text/javascript" src="../Scripts/Management.js"></script>
+	<script type="text/javascript" src="../Data/Data/SC9L20125Json.js"></script>
+	<script type="text/javascript" src="../Scripts/SC9L20125.js"></script>
+	
 </head>
 <body>
-    
-	<!-- 削除処理 -->
+
+    <!-- 削除処理 -->
     @using (Ajax.BeginForm("Delete", "SC9L20125", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "NonNotifyListArea", LoadingElementId = "divLoadingIcon" }))
     {
         @Html.Hidden("htsyaryoCd", "", new { id = "ParamHtsyaryoCd" })
@@ -35,85 +39,65 @@
 
 	<!-- Loading -->
     <div id="divLoadingIcon">
-        <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
+        <img id="imgLoadingIcon" src="../Image/animeicn-1.png">
     </div>
 	<!-- End Loading -->
-    
+
+    <!-- Overlay -->
+	<div id="overlay"></div>
+	<!-- End Overlay -->
+   
 	<!-- Header -->
     <div id="headerArea" class="header">
-        <div class="log">
-            <img src="@Url.Content("~/Image/log.png")" alt="">
+        <div class="headerLogo">
+            <img src="../Image/log.png" alt="">
         </div>
-        <div class="title">ReceptionBoard</div>
+        <div class="headerTitle">ReceptionBoard</div>
     </div>
 	<!-- End Header -->
-    
+	
 	<!-- MainArea -->
-    <div id="mainArea">
+    <div id="mainArea" class="main">
+        <!-- ContentsArea -->
         <div id="contentsArea">
-            <div id="contentsLeft">
-                <div class="section-col NonNotifyVclListArea">
-                    <div class="NonNotifyVclListHeader">非通知設定</div>
-                  
-                    @using (Ajax.BeginForm("Search", "SC9L20125", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "NonNotifyListArea", LoadingElementId = "divLoadingIcon" }))
-                    {
-                        <div>
-                            <ul class="searchArea">
-                            <li>
-                                <div class="searchType">種別</div>
-                            </li>
-                            <li>
-                                <select id="NonNofTypeSel" class="nonNofType" name ="nonNotifyType">
-                                    <option value="">未選択</option>
-                                    @if (Model.NonNotifyTypeList != null && Model.NonNotifyTypeList.Any())
-                                    {
-                                        foreach (var item in Model.NonNotifyTypeList)
-                                        {
-                                            <option value="@item.CdHtsyubetu">@item.MjHtnm</option>
-                                        }
-                                    }
-                                </select>
-                            </li>
-                            <li>
-                                <div class="searchType">メモ</div>
-                            </li>
-                            <li>
-                                <input id="memoTxt" name="memo" type="text" maxlength="60" value="">
-                            </li>
-                            <li>
-                                <div class="searchType">ナンバー</div>
-                            </li>
-                            <li>
-                                <input id="regNoTxt" name="regNumber" type="text" maxlength="4" value="" onKeyup="this.value=this.value.replace(/[^0-9]+/,'')">
-                            </li>
-                            <li>
-                                <input class="searchBtn" type="submit" value="検索"/>
-                            </li>
-                            <li>
-                                <input id="SearchClearBtn" class="searchBtn" type="button" value="条件クリア"/>
-                            </li>
-                            </ul>
-                        </div>
-                    }
-
-                    <div id="NonNotifyListArea">
-                        @Html.Partial("_NonNotifyList", Model)
+            <div class="section nonNotifyVclList">
+                <div class="sectionHeader">非通知設定</div>
+                @using (Ajax.BeginForm("Search", "SC9L20125", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "NonNotifyListArea", LoadingElementId = "divLoadingIcon" }))
+                {
+                    <div class="searchArea">
+                        <label for="syubetuSelection" class="searchType">種別</label>
+                        <select id="NonNofTypeSel" class="nonNofType">
+                            <option value="">未選択</option>
+                            @if (Model.NonNotifyTypeList != null && Model.NonNotifyTypeList.Any())
+                            {
+                                foreach (var item in Model.NonNotifyTypeList)
+                                {
+                                <option value="@item.CdHtsyubetu">@item.MjHtnm</option>
+                                }
+                             }
+                        </select>
+                        <input type="text" id="syubetusel-txt" class="syubetusel-txt" value="" disabled="disabled"></input>
+                        <input type="button" id="syubetusel-btn" class="syubetusel-btn" value="▼"></input>
+                        <label for="memoInput" class="searchType">メモ</label>
+                        <input id="memoTxt" value=""></input>
+                        <label for="numberInput" class="searchType">ナンバー</label>
+                        <input id="regNoTxt" name="regNumber" type="text" maxlength="4" value="" onKeyup="this.value=this.value.replace(/[^0-9]+/,'')"></input>
+                        <input class="searchBtn" type="submit" value="検索"/>
+                        <input id="SearchClearBtn" class="searchBtn" type="button" value="条件クリア"/>
                     </div>
-              </div>
-           </div>
+                }
+                <div class="NonNotifyListArea">
+                    @Html.Partial("_NonNotifyList", Model)
+                </div>
+                <div class="footerArea">
+                    <input type="button" id="ReturnBtn" class="searchBtn" value="戻る"></input>
+                </div>
+            </div>
         </div>
-        <div id="managementArea">
-           <div id="MngTitleArea">管理</div>
-           <div id="MngIconArea">
-               <div id="ReturnBtn" class="MngChip">
-                   <div class="MngChipTitle">戻る</div>
-                   <div class="MngChipIcon MngDspRet"></div>
-               </div>
-           </div>
-        </div>
+        <!-- End ContentsArea -->
+        
     </div>
-	<!-- End MainArea -->
-
+    <!-- End MainArea -->
 </body>
 </html>
 
