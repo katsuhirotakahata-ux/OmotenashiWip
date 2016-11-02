@@ -119,6 +119,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         private const string TUTI_ID_RAITEN_SC9L20128_KEIBI = "2091";
 
+        /// <summary>
+        /// 来店通知メール送信　タイトル
+        /// </summary>
+        private const string NOTIFY_MAIL_SUBJECT = "NotifyMailSubject";
+        /// <summary>
+        /// 来店通知メール送信　内容
+        /// </summary>
+        private const string NOTIFY_MAIL_BODY = "NotifyMailBody";
+
         #endregion
 
         #region プロパティ
@@ -227,24 +236,23 @@ namespace Lexus.Omotenashi.L2Biz.Service
             Log.Trace(" 来店通知eMailを送信 開始");
             if (dto != null)
             {
-                //発信者
-                var senderMail = UserId + "@XXX.XXX";
                 //送信先
                 var recipientMail = dto.MjMail;
                 //件名
-                var subject = "subject";
+                var subject = ConfigurationManager.AppSettings[NOTIFY_MAIL_SUBJECT];
                 //内容
-                var body = "subject";
+                var body = ConfigurationManager.AppSettings[NOTIFY_MAIL_BODY];
                 try
                 {
-                    SendMail(senderMail, recipientMail, subject, body);
+                    SendMail(recipientMail, subject, body);
                 }
                 catch (SmtpException e)
                 {
+                    Log.Error(" 来店通知eMailを送信 エラー発生：" + e.ToString());
                     throw e;
                 }
             }
-            Log.Trace(" 来店通知eMailを送信 終了");
+            Log.Trace(" 来店通知eMailを送信 正常終了");
 
             return retResultCode;
         }
@@ -495,11 +503,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// メール送信
         /// </summary>
-        /// <param name="senderMail">送信者</param>
+        /// 
         /// <param name="recipientMail">宛先</param>
         /// <param name="subject">件名</param>
         /// <param name="body">本文</param>
-        private void SendMail(string senderMail, string recipientMail, string subject, string body)
+        private void SendMail(string recipientMail, string subject, string body)
         {
             //MailMessageの作成
             System.Net.Mail.MailMessage msg = new System.Net.Mail.MailMessage();
@@ -509,10 +517,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             msg.Subject = subject;
             //本文
             msg.Body = body;
-
+            
             System.Net.Mail.SmtpClient sc = new System.Net.Mail.SmtpClient();
             //メッセージを送信する
             sc.Send(msg);
+
             //後始末
             msg.Dispose();
         }
