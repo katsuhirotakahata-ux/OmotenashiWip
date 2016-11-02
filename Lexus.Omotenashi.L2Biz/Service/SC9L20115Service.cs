@@ -446,7 +446,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return true;
         }
 
-
         #endregion
     }
 }

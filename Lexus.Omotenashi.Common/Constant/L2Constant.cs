@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.Common.Constant
         /// <summary>
         /// 来店目的マスタクラス
         /// </summary>
-        public static class TVWL221MTConst
+        public static class TVWL221MConst
         {
             /// <summary>
             /// リスト使用フラグ

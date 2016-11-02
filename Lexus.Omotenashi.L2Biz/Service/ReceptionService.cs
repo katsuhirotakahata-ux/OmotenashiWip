@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
@@ -78,7 +79,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId)
         {
             // 排他チェック
-            if (!ReceptionStatusCheck(raitenTutiId, new string[] { "00", "10", "20" }))
+            string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                    , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                    , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+            if (!ReceptionStatusCheck(raitenTutiId, uketukeStaus))
             {
                 return ResultCode.ExclusiveError;
             }

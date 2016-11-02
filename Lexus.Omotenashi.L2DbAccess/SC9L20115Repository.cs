@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.Interface;
 
@@ -166,12 +167,12 @@ namespace Lexus.Omotenashi.L2DbAccess
                 {
                     case "1":
                         // 来店
-                        sql.AppendLine("    AND T1.CD_UKEST IN('00', '10', '20') ");
+                        sql.AppendLine("    AND T1.CD_UKEST IN('" + L2Constant.TVWL225TConst.CD_UKEST.Untreated + "', '" + L2Constant.TVWL225TConst.CD_UKEST.Welcome + "', '" + L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete + "') ");
                         break;
 
                     case "2":
                         // 店内
-                        sql.AppendLine("    AND T1.CD_UKEST IN('30') ");
+                        sql.AppendLine("    AND T1.CD_UKEST IN('" + L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete + "') ");
                         break;
 
                     case "3":
@@ -182,7 +183,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                     case "4":
                         // 削除/非通知
-                        sql.AppendLine("    AND T1.CD_UKEST IN('40', '50') ");
+                        sql.AppendLine("    AND T1.CD_UKEST IN('" + L2Constant.TVWL225TConst.CD_UKEST.Delete + "', '" + L2Constant.TVWL225TConst.CD_UKEST.NonNotification + "') ");
                         break;
 
                     default:
@@ -279,8 +280,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , NULL AS KB_ZOKUGARA "); 
                 sql.AppendLine("   FROM TVWL226T T1 "); 
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA "); 
-                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO "); 
-                sql.AppendLine("    AND T1.KB_ZYOUTAI = '0' "); 
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_1 "); 
                 sql.AppendLine("    AND T1.DT_KAOTUTI BETWEEN :DT_KAOTUTI_ST AND :DT_KAOTUTI_ED "); 
                 sql.AppendLine(" UNION ALL "); 
                 sql.AppendLine(" SELECT T1.CD_KAOTUTI "); 
@@ -302,8 +303,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("   LEFT JOIN TVWL010T T4 "); 
                 sql.AppendLine("     ON T3.CD_OWCSTMR = T4.CD_CSTMR "); 
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA "); 
-                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO "); 
-                sql.AppendLine("    AND T1.KB_ZYOUTAI = '4' "); 
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_4 "); 
                 sql.AppendLine("    AND T1.DT_KAOTUTI BETWEEN :DT_KAOTUTI_ST AND :DT_KAOTUTI_ED "); 
                 sql.AppendLine(" ) T5 "); 
                 sql.AppendLine("  WHERE NOT EXISTS (  "); 
@@ -319,6 +320,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                command.Add(":KB_ZYOUTAI_1", L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+                command.Add(":KB_ZYOUTAI_4", L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
                 command.Add(":DT_KAOTUTI_ST", stData);
                 command.Add(":DT_KAOTUTI_ED", edDate);
 
@@ -402,16 +405,18 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  INNER JOIN TVWL221M T2 "); 
                 sql.AppendLine("     ON T1.CD_MOKUTEKI= T2.CD_MOKUTEKI "); 
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA "); 
-                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO "); 
-                sql.AppendLine("    AND T1.KB_RTT = '0' "); 
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.KB_RTT = :KB_RTT "); 
                 sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
-                sql.AppendLine("    AND T1.CD_UKEST = '30' "); 
+                sql.AppendLine("    AND T1.CD_UKEST = :CD_UKEST "); 
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                command.Add(":KB_RTT", L2Constant.TVWL225TConst.KB_RTT.NotificationTarget);
+                command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
 
                 // 実行
                 this.Fill(dt, command);
@@ -493,7 +498,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                         // SQL構築
                         StringBuilder sql = new StringBuilder(); 
                         sql.AppendLine(" UPDATE TVWL226T ");
-                        sql.AppendLine("    SET KB_ZYOUTAI = '9' ");
+                        sql.AppendLine("    SET KB_ZYOUTAI = :KB_ZYOUTAI ");
                         sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                         sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                         sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -502,6 +507,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                         command.CommandText = sql.ToString();
 
                         // パラメータ構築
+                        command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete);
                         command.Add(":CD_KSNSYA", this.UserId);
                         command.Add(":CD_KSNKINO", this.ProgramId);
                         command.Add(":CD_KAOTUTI", KaoTutiId);
@@ -544,7 +550,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     try
                     {
                         //　受付ステータス更新
-                        ret = UpdateUketukeStatus(tx, RaitenTutiId, "40");
+                        ret = UpdateUketukeStatus(tx, RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Delete);
 
                         // コミット
                         tx.Commit();
@@ -582,7 +588,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     try
                     {
                         //　受付ステータス更新
-                        ret = UpdateUketukeStatus(tx, RaitenTutiId, "00");
+                        ret = UpdateUketukeStatus(tx, RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Untreated);
 
                         // コミット
                         tx.Commit();
@@ -620,12 +626,12 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" SELECT DISTINCT   ");
-                sql.AppendLine("        CASE WHEN T1.CD_UKEST = '00' THEN '1'  ");
-                sql.AppendLine("             WHEN T1.CD_UKEST = '10' THEN '1'  ");
-                sql.AppendLine("             WHEN T1.CD_UKEST = '20' THEN '1'  ");
-                sql.AppendLine("             WHEN T1.CD_UKEST = '30' THEN '2'  ");
-                sql.AppendLine("             WHEN T1.CD_UKEST = '40' THEN '4'  ");
-                sql.AppendLine("             WHEN T1.CD_UKEST = '50' THEN '4'  ");
+                sql.AppendLine("        CASE WHEN T1.CD_UKEST = :CD_UKEST_00 THEN '1'  ");
+                sql.AppendLine("             WHEN T1.CD_UKEST = :CD_UKEST_10 THEN '1'  ");
+                sql.AppendLine("             WHEN T1.CD_UKEST = :CD_UKEST_20 THEN '1'  ");
+                sql.AppendLine("             WHEN T1.CD_UKEST = :CD_UKEST_30 THEN '2'  ");
+                sql.AppendLine("             WHEN T1.CD_UKEST = :CD_UKEST_40 THEN '4'  ");
+                sql.AppendLine("             WHEN T1.CD_UKEST = :CD_UKEST_50 THEN '4'  ");
                 sql.AppendLine("        END AS AREA_TYPE  ");
                 sql.AppendLine("   FROM TVWL225T T1 ");
                 sql.AppendLine("  INNER JOIN TVWL201M T2 ");
@@ -638,9 +644,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     ON T4.CD_SYAIN = T1.CD_UKESYA ");
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
-                sql.AppendLine("    AND T1.KB_RTT = '0' ");
+                sql.AppendLine("    AND T1.KB_RTT = :KB_RTT ");
                 sql.AppendLine("    AND TO_CHAR(T1.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
-                sql.AppendLine("    AND T1.CD_UKEST IN('00', '10', '20', '30', '40', '50') ");
+                sql.AppendLine("    AND T1.CD_UKEST IN(:CD_UKEST_00, :CD_UKEST_10, :CD_UKEST_20, :CD_UKEST_30, :CD_UKEST_40, :CD_UKEST_50) ");
 
                 // 取得除外カメラコード
                 sql.AppendLine(CreateConditionsGateCamera(cameraCdList, "T1"));
@@ -653,6 +659,13 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                command.Add(":KB_RTT", L2Constant.TVWL225TConst.KB_RTT.NotificationTarget);
+                command.Add(":CD_UKEST_00", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_UKEST_10", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
+                command.Add(":CD_UKEST_20", L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete);
+                command.Add(":CD_UKEST_30", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
+                command.Add(":CD_UKEST_40", L2Constant.TVWL225TConst.CD_UKEST.Delete);
+                command.Add(":CD_UKEST_50", L2Constant.TVWL225TConst.CD_UKEST.NonNotification);
 
                 // 実行
                 this.Fill(dt, command);
@@ -678,7 +691,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     try
                     {
                         // 受付ステータス更新
-                        ret = UpdateUketukeStatus(tx, RaitenTutiId, "00");
+                        ret = UpdateUketukeStatus(tx, RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Untreated);
 
                         // 非通知車両を削除
                         ret = DeleteHitutiSyaryo(tx, HtSyaryoId);

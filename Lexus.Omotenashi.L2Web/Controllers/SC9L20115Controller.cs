@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 
@@ -337,7 +338,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(" 来店通知チップ削除処理 開始" + param);
 
                 // 受付ステータスが更新可能なステータスかどうかチェック
-                if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, new string[] { "00", "10", "20" }))
+                string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                        , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                        , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+                if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, uketukeStaus))
                 {
                     // 更新可能な場合
                     // 来店通知チップ削除処理
@@ -380,7 +385,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(" 来店通知チップ削除取消処理 開始" + param);
 
                 // 受付ステータスが更新可能なステータスかどうかチェック
-                if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, new string[] { "40" }))
+                if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, new string[] { L2Constant.TVWL225TConst.CD_UKEST.Delete }))
                 {
                     // 来店通知チップ削除取消処理
                     this.Context.SC9L20115Service.DeleteCancelVisitChip(RaitenTutiId);
@@ -422,7 +427,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(" 来店通知チップ非通知解除処理 開始" + param);
 
                 // 受付ステータスが更新可能なステータスかどうかチェック
-                if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, new string[] { "40" }))
+                if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, new string[] { L2Constant.TVWL225TConst.CD_UKEST.NonNotification }))
                 {
                     // 来店通知チップ削除取消処理
                     this.Context.SC9L20115Service.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId);

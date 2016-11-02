@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.Interface;
@@ -155,8 +156,8 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine(" UPDATE TVWL225T "); 
-                sql.AppendLine("    SET CD_UKEST = '30' "); 
+                sql.AppendLine(" UPDATE TVWL225T ");
+                sql.AppendLine("    SET CD_UKEST = :CD_UKEST "); 
                 sql.AppendLine("      , DT_UKETSIKE = SYSDATE "); 
                 sql.AppendLine("      , CD_UKESYA = :CD_UKESYA "); 
                 sql.AppendLine("      , CD_MOKUTEKI = :CD_MOKUTEKI "); 
@@ -172,6 +173,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete);
                 command.Add(":CD_UKESYA", dto.UketukeId.Split('@')[0]);
                 command.Add(":CD_MOKUTEKI", dto.RaitenMokutekiCd);
                 command.Add(":MJ_MOKUTEKI", dto.RaitenMokutekiName);
@@ -204,7 +206,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" UPDATE TVWL226T T1 ");
-                sql.AppendLine("    SET T1.KB_ZYOUTAI = '1' ");
+                sql.AppendLine("    SET T1.KB_ZYOUTAI = :KB_ZYOUTAI ");
                 sql.AppendLine("      , T1.DT_KOSIN = SYSDATE ");
                 sql.AppendLine("      , T1.CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("      , T1.CD_KSNKINO = :CD_KSNKINO ");
@@ -218,6 +220,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":CD_RTT", dto.RaitenTutiId);
