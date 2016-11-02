@@ -239,7 +239,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 {
                     SendMail(senderMail, recipientMail, subject, body);
                 }
-                catch (SmtpFailedRecipientsException e)
+                catch (SmtpException e)
                 {
                     throw e;
                 }
