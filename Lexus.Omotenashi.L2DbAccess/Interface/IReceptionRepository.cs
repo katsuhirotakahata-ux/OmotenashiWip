@@ -18,5 +18,16 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="dto">受付完了処理DTO</param>
         /// <returns>処理結果</returns>
         int ReceptionCompletion(ReceptionCompletionDTO dto);
+
+        /// <summary>
+        /// 来店通知の受付ステータスチェック
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="statusList">チェック対象の受付ステータスリスト</param>
+        /// <returns>
+        /// 引数[raitenTutiId]に該当する来店通知の受付ステータスが引数[statusList]と一致する場合True
+        /// 上記外の場合はFalse
+        /// </returns>
+        bool ReceptionStatusCheck(decimal raitenTutiId, string[] statusList);
     }
 }

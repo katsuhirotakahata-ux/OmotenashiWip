@@ -38,6 +38,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public decimal CdYoyaku { get; set; }
 
         /// <summary>
+        /// 非通知車両ID
+        /// </summary>
+        [Column("CD_HTSYARYO")]
+        public decimal CdHtsyaryo { get; set; }
+
+        /// <summary>
         /// 検知日時
         /// </summary>
         [Column("DT_KENTI")]

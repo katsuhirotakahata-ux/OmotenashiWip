@@ -12,6 +12,7 @@
                 <input type="hidden" id="SyaryoId" value="@item.CdVcl" />
                 <input type="hidden" id="YoyakuId" value="@item.CdYoyaku" />
                 <input type="hidden" id="GCameraCode" value="@item.CdGCamera" />
+                <input type="hidden" id="HtSyaryoId" value="@item.CdHtsyaryo" />
 
                 <ul class="visVclInfoArea">
                     <li>
@@ -227,6 +228,12 @@
                     {
                         <div class="visDeleteArea">
                             <input type="button" class="deleteCancel" value="削除取消" />
+                        </div>
+                    }
+                    else if (item.CdUkest == "50")
+                    {
+                        <div class="visDeleteArea">
+                            <input type="button" class="hitutiCancel" value="非通知解除" />
                         </div>
                     }
                 }

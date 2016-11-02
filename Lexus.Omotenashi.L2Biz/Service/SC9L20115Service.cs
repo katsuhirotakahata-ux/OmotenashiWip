@@ -35,31 +35,51 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
         #region 公開定数
 
+        #region 来店通知エリアタイプ
+
         /// <summary>
-        /// 入力XML共通の属性項目ごとのサイズ
+        /// 来店
         /// </summary>
-        public static class AreaType
+        public static readonly string AreaTypeVisit = "1";
+
+        /// <summary>
+        /// 店内
+        /// </summary>
+        public static readonly string AreaTypeStore = "2";
+
+        /// <summary>
+        /// 退店
+        /// </summary>
+        public static readonly string AreaTypeClose = "3";
+
+        /// <summary>
+        /// 削除/非通知
+        /// </summary>
+        public static readonly string AreaTypeDelete = "4";
+        
+        #endregion
+
+        #region 終了コード
+
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
         {
             /// <summary>
-            /// 来店
+            /// 正常終了
             /// </summary>
-            public static readonly string Visit = "1";
+            public static readonly string Success = "0";
 
             /// <summary>
-            /// 店内
+            /// 排他エラー
             /// </summary>
-            public static readonly string Store = "2";
+            public static readonly string ExclusiveError = "7000";
 
-            /// <summary>
-            /// 退店
-            /// </summary>
-            public static readonly string Close = "3";
-
-            /// <summary>
-            /// 削除/非通知
-            /// </summary>
-            public static readonly string Delete = "4";
         }
+
+        #endregion
+
         #endregion
 
         #region 公開関数
@@ -156,10 +176,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="KokyakuId">顧客ID(使用者)</param>
         /// <param name="KokyakuId">顧客ID</param>
         /// <returns>更新結果</returns>
-        public int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId)
+        public string UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId)
         {
+            // 顔画像の排他チェック
+            if (!KaoHimodukeExclusiveCheck(KaoTutiId))
+            {
+                // 排他エラー
+                return ResultCode.ExclusiveError;
+            }
+
             // 更新処理
-            return this.DbContext.SC9L20115Repository.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId);
+            this.DbContext.SC9L20115Repository.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId);
+            
+            return ResultCode.Success;
         }
 
         /// <summary>
@@ -167,10 +196,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <returns>更新結果</returns>
-        public int DeleteFaceChip(decimal KaoTutiId)
+        public string DeleteFaceChip(decimal KaoTutiId)
         {
+            // 顔画像の排他チェック
+            if (!KaoHimodukeExclusiveCheck(KaoTutiId))
+            {
+                // 排他エラー
+                return ResultCode.ExclusiveError;
+            }
+
             // 更新処理
-            return this.DbContext.SC9L20115Repository.DeleteFaceChip(KaoTutiId);
+            this.DbContext.SC9L20115Repository.DeleteFaceChip(KaoTutiId);
+
+            return ResultCode.Success;
         }
 
         /// <summary>
@@ -210,8 +248,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
             L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20115");
+
             Dictionary<string, string> param = new Dictionary<string, string>();
-            param.Add("CAMERACODE", cameraCode);
+            if (!string.IsNullOrWhiteSpace(cameraCode))
+            {
+                param.Add("CAMERACODE", cameraCode);
+            }
    
             foreach (string tutiId in TutiIdList)
             {
@@ -289,31 +331,21 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return ret;
         }
+
+        /// <summary>
+        /// 来店通知チップ非通知取消処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="HtSyaryoId">非通知車両ID</param>
+        /// <returns>更新結果</returns>
+        public int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId)
+        {
+            // 更新処理
+            return this.DbContext.SC9L20115Repository.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId);
+        }
         #endregion
 
         #region 非公開関数
-        /// <summary>
-        /// 端末情報を取得
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="kinouCd">機能ID</param>
-        /// <param name="syainCd">社員コード</param>
-        /// <returns>端末情報</returns>
-        private SC9L20115Model GetTanmatuInfo(string kaisyaCd, string tenpoCd, string kinouCd, string syainCd)
-        {
-            SC9L20115Model model = new SC9L20115Model();
-
-            // 端末情報を取得
-            DataTable dt = this.DbContext.SC9L20115Repository.GetTanmatuInfo(kaisyaCd, tenpoCd, kinouCd, syainCd);
-
-            if (dt.Rows.Count > 0)
-            {
-                model.cdTanmatu = dt.Rows[0]["CD_TANMATU"].ToString();
-                model.cdZyogai = dt.Rows[0]["CD_ZYOGAI"].ToString();
-            }
-
-            return model;
-        }
 
         /// <summary>
         /// 来店通知リストを取得
@@ -389,6 +421,31 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return list;
         }
+
+        /// <summary>
+        /// 顔画像情報の排他チェック
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns></returns>
+        private bool KaoHimodukeExclusiveCheck(decimal KaoTutiId)
+        {
+            // 顔画像のステータスチェック(既に削除されているかチェックする)
+            if (this.DbContext.SC9L20115Repository.KaoTutiRirekiStatusCheck(KaoTutiId, "9"))
+            {
+                // 既に削除済み
+                return false;
+            }
+
+            // 顔画像の紐づけチェック
+            if (this.DbContext.SC9L20115Repository.KaoInfoAssignCheck(KaoTutiId))
+            {
+                // 既に画像の紐づけ済み
+                return false;
+            }
+
+            return true;
+        }
+
 
         #endregion
     }

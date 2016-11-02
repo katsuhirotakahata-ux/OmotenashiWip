@@ -49,14 +49,14 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="KokyakuId">顧客ID(使用者)</param>
         /// <param name="KokyakuId">顧客ID</param>
         /// <returns>更新結果</returns>
-        int UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId);
+        string UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId);
 
         /// <summary>
         /// 顔画像情報の削除処理
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <returns>更新結果</returns>
-        int DeleteFaceChip(decimal KaoTutiId);
+        string DeleteFaceChip(decimal KaoTutiId);
 
         /// <summary>
         /// Push通知処理を実施します。
@@ -99,5 +99,13 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="cameraCdList">取得除外ゲートカメラコード</param>
         /// <returns>来店通知情報</returns>
         string SearchRaitenChip(string kaisyaCd, string tenpoCd, string searchType, string searchValue, string[] cameraCdList = null);
+
+        /// <summary>
+        /// 来店通知チップ非通知取消処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="HtSyaryoId">非通知車両ID</param>
+        /// <returns>更新結果</returns>
+        int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId);
     }
 }
