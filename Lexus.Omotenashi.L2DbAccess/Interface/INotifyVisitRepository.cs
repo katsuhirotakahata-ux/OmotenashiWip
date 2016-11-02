@@ -28,7 +28,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="dto">顧客基本テーブルDTO</param>
         /// <param name="tx">トランザクション</param>
         /// <returns>処理結果</returns>
-        int MergeTVWL215M(TVWL215MDTO dto, DbTransaction tx);
+        int MergeTVWL010T(TVWL010TDTO dto, DbTransaction tx);
 
         /// <summary>
         /// 車両基本テーブル作成処理
@@ -36,7 +36,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="dto">車両基本テーブルDTO</param>
         /// <param name="tx">トランザクション</param>
         /// <returns>処理結果</returns>
-        int MergeTVWL216M(TVWL216MDTO dto, DbTransaction tx);
+        int MergeTVWL011T(TVWL011TDTO dto, DbTransaction tx);
 
         /// <summary>
         /// 来店通知_eケアテーブル作成処理

@@ -77,6 +77,12 @@ $(function () {
             // 表示中の場合は閉じる
             SC9L20124ClosePopUp();
         }
+
+        // 受付詳細画面
+        if ($('#POPUP_SC9L20116').is(':visible')) {
+            // 表示中の場合は閉じる
+            SC9L20116ClosePopUp();
+        }
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -274,11 +280,11 @@ $(function () {
 
         var data = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
-            RaihoId: $(targetChip).find("#RaihoId").val(),
             KokyakuId: $(targetChip).find("#KokyakuId").val(),
             SyaryoId: $(targetChip).find("#SyaryoId").val(),
             CameraCode: $(targetChip).find("#GCameraCode").val(),
             RaitenMokutekiCd: $(targetChip).find(".visitPurposeSel").val(),
+            RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
             MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn"),
             ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
             ModoriTime: $(targetChip).find(".hkYoteiTime").val()
@@ -312,7 +318,22 @@ $(function () {
 
     // 詳細ボタン押下
     $(document).on("click", ".detailBtn", function () {
-        alert("Click detailBtn !!!");
+
+        // TODO:浅野 仮実装
+        // パラメータ作成
+        var targetChip = $(this).parents(".visitChip");
+        var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
+
+        var frame = $('<iframe id="POPUP_SC9L20116" class="popup" src="../SC9L20116/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+
+        $("#mainArea").append(frame);
+        $('#divLoadingIcon').show();
+
+        frame.load(function () {
+            $('#divLoadingIcon').hide();
+            $('#overlay').show();
+            $(this).show();
+        })
     });
 
     // 削除ボタン押下
@@ -359,10 +380,11 @@ $(function () {
         var frame = $('<iframe id="POPUP_SC9L20124" class="popup" src="../SC9L20124/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
         $("#mainArea").append(frame);
-        $('#overlay').show();
+        $('#divLoadingIcon').show();
 
         frame.load(function () {
-
+            $('#divLoadingIcon').hide();
+            $('#overlay').show();
             $(this).show();
         });
 
@@ -809,11 +831,11 @@ function SC9L20124ClosePopUp() {
 }
 
 // SC9L20115 受付詳細画面クローズ
-function SC9L20115ClosePopUp() {
-    $("#POPUP_SC9L20115").hide();
+function SC9L20116ClosePopUp() {
+    $("#POPUP_SC9L20116").hide();
     $('#overlay').hide();
 
     setTimeout(function () {
-        $("#POPUP_SC9L20115").remove();
+        $("#POPUP_SC9L20116").remove();
     }, 1000);
 }

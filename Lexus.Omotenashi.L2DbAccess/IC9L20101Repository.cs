@@ -261,12 +261,12 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  T1.*");
             sql.AppendLine("  , T2.*");
             sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL216M T1");
-            sql.AppendLine("  INNER JOIN TVWL215M T2");
+            sql.AppendLine("  TVWL011T T1");
+            sql.AppendLine("  INNER JOIN TVWL010T T2");
             sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
             sql.AppendLine("WHERE");
             sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
-            sql.AppendLine("  AND TRIM(T1.CD_TENPO) = :CD_TENPO");
+            //sql.AppendLine("  AND TRIM(T1.CD_TENPO) = :CD_TENPO");
             sql.AppendLine("  AND TRIM(T1.KJ_RIKUSIM) = :KJ_RIKUSIM");
             sql.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = :KB_NOSYASYU");
             sql.AppendLine("  AND TRIM(T1.CD_NOGYOTAID) = :CD_NOGYOTAID");
@@ -276,7 +276,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
-            command.Add(":CD_TENPO", tenpoCd);
+            //command.Add(":CD_TENPO", tenpoCd);
             command.Add(":KJ_RIKUSIM", rikusimKj);
             command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
             command.Add(":CD_NOGYOTAID", noGyotaiCd);

@@ -395,17 +395,21 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         //おもてなし_顧客基本に紐付くデータが存在する場合
                         if (dtKokyakukihon.Rows.Count > 0)
                         {
+                            //おもてなし_顧客基本の該当データの行を取得
+                            DataRow dtKokyakukihonRow = dtKokyakukihon.Rows[ItemSelect.numLineIndex];
                             //該当データの顧客IDを保持
-                            decimal kokyakuId = decimal.Parse(dtKokyakukihon.Rows[ItemSelect.numLineIndex]["CD_CSTMR"].ToString());
+                            decimal kokyakuId = dtKokyakukihonRow.Field<decimal>("CD_CSTMR");
                             //顧客関連性の取得
                             DataTable dtKokyakuKnarensei = this.DbContext.IC9L20130Repository.GetKokyakuKanrensei(kokyakuId);
                             //顧客関連性に紐付くデータが存在する場合
                             if (dtKokyakuKnarensei.Rows.Count > 0)
                             {
+                                //顧客関連の該当データの行を取得
+                                DataRow dtKokyakuKnarenseiRow = dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex];
                                 //該当データの車両IDを保持
-                                decimal syaryoId = decimal.Parse(dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex]["CD_VCL"].ToString());
+                                decimal syaryoId = dtKokyakuKnarenseiRow.Field<decimal>("CD_VCL");
                                 //該当データの顧客ID(使用者)を保持する
-                                decimal ownKokyakuId = decimal.Parse(dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex]["CD_OWCSTMR"].ToString());
+                                decimal ownKokyakuId = dtKokyakuKnarenseiRow.Field<decimal>("CD_OWCSTMR");
                                 //来店通知の取得
                                 DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, ownKokyakuId);
                                 //来店通知に紐付くデータが存在する場合
@@ -442,15 +446,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                                             try
                                             {
+                                                //来店通知の該当データの行を取得
+                                                DataRow dtRaitenTutiRow = dtRaitenTuti.Rows[ItemSelect.numLineIndex];
                                                 //来店_客リストの登録
                                                 this.DbContext.IC9L20130Repository.SaveRaitenKyakuList(
                                                     tx,
-                                                    decimal.Parse(dtRaitenTuti.Rows[ItemSelect.numLineIndex]["CD_RTT"].ToString()),
+                                                    dtRaitenTutiRow.Field<decimal>("CD_RTT"),
                                                     kaotutiCd,
                                                     kokyakuId,
-                                                    dtKokyakukihon.Rows[ItemSelect.numLineIndex]["KN_SIMEI"].ToString(),
-                                                    dtKokyakukihon.Rows[ItemSelect.numLineIndex]["KJ_SIMEI"].ToString(),
-                                                    dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex]["KB_ZOKUGARA"].ToString());
+                                                    dtKokyakukihonRow.Field<string>("KN_OKYAKUSE"),
+                                                    dtKokyakukihonRow.Field<string>("KN_OKYAKUME"),
+                                                    dtKokyakukihonRow.Field<string>("KJ_OKYAKUSE"),
+                                                    dtKokyakukihonRow.Field<string>("KJ_OKYAKUME"),
+                                                    dtKokyakuKnarenseiRow.Field<string>("KB_ZOKUGARA"));
                                             }
                                             catch (Exception ex)
                                             {

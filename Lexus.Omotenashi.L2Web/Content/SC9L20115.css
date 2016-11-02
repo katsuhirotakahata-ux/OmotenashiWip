@@ -1258,3 +1258,15 @@ LoadingIcon */
     border-radius: 20px;
     display:none;
  }
+ 
+ #POPUP_SC9L20116 {
+    position:absolute;
+    z-index:501;
+    width:1860px;
+    height:1000px;  
+    top: 50%;  /*上端を中央に*/
+    left: 50%;  /*左端を中央に*/
+    margin: -500px 0 0 -930px;  /*縦横の半分をネガティブマージンでずらす*/
+    border-radius: 20px;
+    display:none;
+ }

@@ -101,13 +101,60 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
             else if (!string.IsNullOrWhiteSpace(tanscmei) && string.IsNullOrWhiteSpace(tanscpmei))
             {
-                return tanscmei;
+                return GetStaffNameOfSei(tanscmei);
             }
             else
             {
-                return tanscmei + "(" + tanscpmei + ")";
+                return GetStaffNameOfSei(tanscmei) + "(" + GetStaffNameOfSei(tanscpmei) + ")";
             }
         }
+
+        /// <summary>
+        /// 画面表示用に顧客氏名を成形します。
+        /// </summary>
+        /// <param name="sei">姓</param>
+        /// <param name="mei">名</param>
+        /// <returns>表示用の顧客氏名</returns>
+        public string GetKokyakuMei(string sei, string mei)
+        {
+            if (string.IsNullOrWhiteSpace(sei) && string.IsNullOrWhiteSpace(mei))
+            {
+                return string.Empty;
+            }
+
+            // 姓名に同一値が設定されている場合は、片方のみ返却
+            if (string.Equals(sei, mei))
+            {
+                return sei;
+            }
+
+            return sei + " " + mei;
+        }
+
+        /// <summary>
+        /// スタッフ名を画面表示用に加工する。
+        /// </summary>
+        /// <param name="tanscmei">変換対象のスタッフ</param>
+        /// <returns>表示用のスタッフ名</returns>
+        public string GetStaffNameOfSei(string tanscmei)
+        {
+            if (string.IsNullOrWhiteSpace(tanscmei)) 
+            {
+                return string.Empty;
+            }
+
+            string rep = tanscmei.Replace('　', ' ');
+            string[] name = rep.Split(' ');
+
+            if (name.Length == 1)
+            {
+                return string.Empty;
+            }
+
+            return name[0];
+        }
+
+
         #endregion
 
     }

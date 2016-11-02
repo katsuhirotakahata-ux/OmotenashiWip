@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                             // SQL構築
                             StringBuilder sql1 = new StringBuilder();
-                            sql1.AppendLine("UPDATE TVWL215M");
+                            sql1.AppendLine("UPDATE TVWL010T");
                             sql1.AppendLine("SET");
                             sql1.AppendLine("  CD_KAOTOROKU = :NO_KAOTUTI");
                             sql1.AppendLine("  , DT_KOSIN = SYSDATE ");

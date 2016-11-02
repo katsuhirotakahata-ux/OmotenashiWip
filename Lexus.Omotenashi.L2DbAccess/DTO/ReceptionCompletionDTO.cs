@@ -27,11 +27,6 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public decimal RaitenTutiId { get; set; }
 
         /// <summary>
-        /// 来訪リストID
-        /// </summary>
-        public decimal RaihoId { get; set; }
-
-        /// <summary>
         /// 車両ID
         /// </summary>
         public decimal SyaryoId { get; set; }
@@ -47,14 +42,24 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string RaitenMokutekiCd { get; set; }
 
         /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        public string RaitenMokutekiName { get; set; }
+
+        /// <summary>
         /// 待ち預り区分
         /// </summary>
         public string MatiazukariKbn { get; set; }
 
         /// <summary>
-        /// 引渡し希望日時
+        /// 引渡し希望日
         /// </summary>
-        public DateTime ModoriDate { get; set; }
+        public string ModoriDate { get; set; }
+
+        /// <summary>
+        /// 引渡し希望時
+        /// </summary>
+        public string ModoriTime { get; set; }
 
         /// <summary>
         /// 受付ユーザーID

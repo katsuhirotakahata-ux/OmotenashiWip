@@ -79,9 +79,11 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="kokyakuId">顧客ID</param>
-        /// <param name="kana">氏名カナ</param>
-        /// <param name="knj">氏名漢字</param>
+        /// <param name="kanaSei">お客様カナ姓</param>
+        /// <param name="kanaMei">お客様カナ名</param>
+        /// <param name="knjSei">お客様漢字姓</param>
+        /// <param name="knjMei">お客様漢字名</param>
         /// <param name="zokugaraKb">続柄区分</param>
-        void SaveRaitenKyakuList(DbTransaction tx, decimal raitenTutiId, decimal kaoTutiId, decimal kokyakuId, string kana, string knj, string zokugaraKb);
+        void SaveRaitenKyakuList(DbTransaction tx, decimal raitenTutiId, decimal kaoTutiId, decimal kokyakuId, string kanaSei, string kanaMei, string knjSei, string knjMei, string zokugaraKb);
     }
 }

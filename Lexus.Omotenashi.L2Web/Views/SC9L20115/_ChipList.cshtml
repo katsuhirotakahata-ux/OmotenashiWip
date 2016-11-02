@@ -10,7 +10,7 @@
                 <input type="hidden" id="RaitenTutiId" value="@item.CdRtt" />
                 <input type="hidden" id="KokyakuId" value="@item.CdCstmr" />
                 <input type="hidden" id="SyaryoId" value="@item.CdVcl" />
-                <input type="hidden" id="RaihoId" value="@item.CdRaihoid" />
+                <input type="hidden" id="YoyakuId" value="@item.CdYoyaku" />
                 <input type="hidden" id="GCameraCode" value="@item.CdGCamera" />
 
                 <ul class="visVclInfoArea">
@@ -66,14 +66,14 @@
                 </ul>
                 <ul class="@Model.GetCstNameClassName(item.KbOnaji)">
                     <li>
-                        <div class="cstKana meigimei Ellipsis">@item.KnMeigimei</div>
-                        <div class="cstKana siyomei Ellipsis">@item.KnSiyomei</div>
+                        <div class="cstKana meigimei Ellipsis">@Model.GetKokyakuMei(item.KnMeigisei, item.KnMeigimei)</div>
+                        <div class="cstKana siyomei Ellipsis">@Model.GetKokyakuMei(item.KnSiyosei, item.KnSiyomei)</div>
                     </li>
                     <li>
-                        @if (!string.IsNullOrEmpty(item.KjMeigimei))
+                        @if (item.FgNew == "0")
                         { 
-                            <div class="cstName meigimei Ellipsis">@item.KjMeigimei 様</div>
-                            <div class="cstName siyomei Ellipsis">@item.KjSiyomei 様</div>
+                            <div class="cstName meigimei Ellipsis">@Model.GetKokyakuMei(item.KjMeigisei, item.KjMeigimei) 様</div>
+                            <div class="cstName siyomei Ellipsis">@Model.GetKokyakuMei(item.KjSiyosei, item.KjSiyomei) 様</div>
                         } else {
                             <div class="cstName Ellipsis">新規お客様</div>
                         }
@@ -133,7 +133,7 @@
                         @if (!string.IsNullOrWhiteSpace(item.KjTntsv))
                         {
                             <div class="picStuff">サービス:</div>
-                            <div class="picStuffName Ellipsis">@Model.GetDisplayValue(item.KjTntsv)</div>
+                            <div class="picStuffName Ellipsis">@Model.GetStaffNameOfSei(item.KjTntsv)</div>
                         }
                     </li>
                 </ul>
@@ -180,17 +180,17 @@
                                 }
                             }
 
-                            <input type="text" class="visitTimeTxt hkYoteiDate" value="@Model.GetHikitoriDate(item.TmOut)"/>
-                            <input type="text" class="visitTimeTxt hkYoteiTime" value="@Model.GetHikitoriTime(item.TmOut)" />
+                            <input type="text" class="visitTimeTxt hkYoteiDate" value="@Model.GetHikitoriDate(item.DdHkyotei)"/>
+                            <input type="text" class="visitTimeTxt hkYoteiTime" value="@Model.GetHikitoriTime(item.TmHkyotei)" />
                         
                         }
                         else
                         {
                             <!-- 店内or退店エリアの場合、非活性で表示 -->
                             <select class="visitPurposeSel" disabled>
-                                <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
+                                <option value="@item.CdUMokuteki" selected>@item.MJUMokuteki</option>
                             </select>
-                            if (item.KbMatiazukari == "1")
+                            if (item.KbUMatiazukari == "1")
                             {
                                 <div class="btn-waitoutsite active" data-matiazukbn="1">待ち</div>
                                 <div class="btn-waitoutsite" data-matiazukbn="2">外出</div>
@@ -200,7 +200,7 @@
                                 <div class="btn-waitoutsite" data-matiazukbn="1">待ち</div>
                                 <div class="btn-waitoutsite active" data-matiazukbn="2">外出</div>
                             }
-                            <input type="text" class="visitTimeTxt hkYoteiDate" readonly="readonly" value="@Model.GetHikitoriDate(item.TmModori)"/>
+                            <input type="text" class="visitTimeTxt hkYoteiDate" readonly="readonly" value="@Model.GetHikitoriDate(item.DdModori)"/>
                             <input type="text" class="visitTimeTxt hkYoteiTime" readonly="readonly" value="@Model.GetHikitoriTime(item.TmModori)" />
                         }
 
