@@ -207,7 +207,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// <summary>
             /// 車番エンジン認識陸支名称
             /// </summary>
-            public static readonly int NoRikush = 5;
+            public static readonly int NoRikush = 8;
 
             /// <summary>
             /// 車番エンジン認識車種区分
@@ -217,7 +217,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// <summary>
             /// 車番エンジン認識業態コード
             /// </summary>
-            public static readonly int NoGyotai = 3;
+            public static readonly int NoGyotai = 2;
 
             /// <summary>
             /// 車番エンジン認識整理番号

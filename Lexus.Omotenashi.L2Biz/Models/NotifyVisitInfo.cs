@@ -20,12 +20,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// おもてなし_車両基本テーブルEntity
         /// </summary>
-        public TVWL216MDTO VehicleInfo { get; set; }
+        public TVWL011TDTO VehicleInfo { get; set; }
 
         /// <summary>
         /// おもてなし_顧客基本テーブルEntity
         /// </summary>
-        public TVWL215MDTO CustomerInfo { get; set; }
+        public TVWL010TDTO CustomerInfo { get; set; }
 
         /// <summary>
         /// 来訪リストテーブルEntity

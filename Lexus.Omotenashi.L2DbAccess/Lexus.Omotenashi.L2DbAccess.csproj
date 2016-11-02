@@ -43,6 +43,8 @@
   <ItemGroup>
     <Compile Include="DTO\RaitenTsuchiInfoDTO.cs" />
     <Compile Include="DTO\ReceptionCompletionDTO.cs" />
+    <Compile Include="DTO\TVWL010TDTO.cs" />
+    <Compile Include="DTO\TVWL011TDTO.cs" />
     <Compile Include="DTO\TVWL201MDTO.cs" />
     <Compile Include="DTO\TVWL201TDTO.cs" />
     <Compile Include="DTO\TVWL202MDTO.cs" />

@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// ゲートカメラコード
         /// </summary>
         [Column("CD_GCAMERA")]
-        public string CdGkamera { get; set; }
+        public string CdGcamera { get; set; }
 
         /// <summary>
         /// 車種区分
@@ -103,34 +103,58 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public decimal CdCstmr { get; set; }
 
         /// <summary>
-        /// 名義人名カナ
+        /// 名義人同一フラグ
+        /// </summary>
+        [Column("KB_ONAJI")]
+        public string KbOnaji { get; set; }
+
+        /// <summary>
+        /// 名義人カナ姓
+        /// </summary>
+        [Column("KN_MEIGISEI")]
+        public string KnMeigisei { get; set; }
+
+        /// <summary>
+        /// 名義人カナ名
         /// </summary>
         [Column("KN_MEIGIMEI")]
         public string KnMeigimei { get; set; }
 
         /// <summary>
-        /// 名義人名漢字
+        /// 名義人漢字姓
+        /// </summary>
+        [Column("KJ_MEIGISEI")]
+        public string KjMeigisei { get; set; }
+
+        /// <summary>
+        /// 名義人漢字名
         /// </summary>
         [Column("KJ_MEIGIMEI")]
         public string KjMeigimei { get; set; }
 
         /// <summary>
-        /// 使用者カナ
+        /// 使用者カナ姓
+        /// </summary>
+        [Column("KN_SIYOSEI")]
+        public string KnSiyosei { get; set; }
+
+        /// <summary>
+        /// 使用者カナ名
         /// </summary>
         [Column("KN_SIYOMEI")]
         public string KnSiyomei { get; set; }
 
         /// <summary>
-        /// 使用者漢字
+        /// 使用者漢字姓
+        /// </summary>
+        [Column("KJ_SIYOSEI")]
+        public string KjSiyosei { get; set; }
+
+        /// <summary>
+        /// 使用者漢字名
         /// </summary>
         [Column("KJ_SIYOMEI")]
         public string KjSiyomei { get; set; }
-
-        /// <summary>
-        /// 名義人同一フラグ
-        /// </summary>
-        [Column("KB_ONAJI")]
-        public string KbOnaji { get; set; }
 
         /// <summary>
         /// 担当SC名
@@ -145,16 +169,28 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string KjTanscpmei { get; set; }
 
         /// <summary>
-        /// 繋がり度
+        /// 顧客予備区分タイトル1
         /// </summary>
-        [Column("MJ_TUNAGARI")]
-        public string MjTunagari { get; set; }
+        [Column("KJ_KYYOBIT1")]
+        public string KjKyyobit1 { get; set; }
 
         /// <summary>
-        /// 重要度
+        /// 顧客予備区分値1
         /// </summary>
-        [Column("MJ_JUYO")]
-        public string MjJuyo { get; set; }
+        [Column("KJ_KYAYOBI1")]
+        public string KjKyayobi1 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分タイトル2
+        /// </summary>
+        [Column("KJ_KYYOBIT2")]
+        public string KjKyyobit2 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分値2
+        /// </summary>
+        [Column("KJ_KYAYOBI2")]
+        public string KjKyayobi2 { get; set; }
 
         /// <summary>
         /// 車両ID
@@ -178,7 +214,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// 初度登録日
         /// </summary>
         [Column("DT_SHODO")]
-        public DateTime? DtShodo { get; set; }
+        public DateTime ?DtShodo { get; set; }
 
         /// <summary>
         /// 購入店舗
@@ -205,10 +241,40 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string FgToho { get; set; }
 
         /// <summary>
-        /// 来訪リストID
+        /// 予約ID
         /// </summary>
-        [Column("CD_RAIHOID")]
-        public decimal CdRaihoid { get; set; }
+        [Column("CD_YOYAKU")]
+        public decimal CdYoyaku { get; set; }
+
+        /// <summary>
+        /// ToDoリストID
+        /// </summary>
+        [Column("CD_TODOID")]
+        public decimal CdTodoid { get; set; }
+
+        /// <summary>
+        /// 留意事項有無フラグ
+        /// </summary>
+        [Column("FG_RYUUI")]
+        public string FgRyuui { get; set; }
+
+        /// <summary>
+        /// 特別関係有無フラグ
+        /// </summary>
+        [Column("FG_TOKUBETU")]
+        public string FgTokubetu { get; set; }
+
+        /// <summary>
+        /// 誕生日フラグ
+        /// </summary>
+        [Column("FG_TANJYOBI")]
+        public string FgTanjyobi { get; set; }
+
+        /// <summary>
+        /// eケア有無フラグ
+        /// </summary>
+        [Column("FG_EKEA")]
+        public string FgEkea { get; set; }
 
         /// <summary>
         /// 受付ステータス
@@ -239,6 +305,36 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// </summary>
         [Column("CD_UKESYA")]
         public string CdUkesya { get; set; }
+
+        /// <summary>
+        /// 受付時来店目的コード
+        /// </summary>
+        [Column("CD_MOKUTEKI")]
+        public string CdMokuteki { get; set; }
+
+        /// <summary>
+        /// 受付時来店目的名称
+        /// </summary>
+        [Column("MJ_MOKUTEKI")]
+        public string MjMokuteki { get; set; }
+
+        /// <summary>
+        /// 受付時待ち預かり区分
+        /// </summary>
+        [Column("KB_MATIAZUKARI")]
+        public string KbMatiazukari { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定日
+        /// </summary>
+        [Column("DD_MODORI")]
+        public string DdModori { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定時間
+        /// </summary>
+        [Column("TM_MODORI")]
+        public string TmModori { get; set; }
 
         /// <summary>
         /// データ作成日時
