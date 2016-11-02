@@ -415,7 +415,7 @@ var C_TOUCH_END = gIsTouch ? 'touchend' : 'mouseup';
             else {
 
                 $.fn.dragAndDrop.dragHelper.css({
-                    "transition": "400ms ease-out",
+                    "transition": "100ms ease-out",
                     "top": options.dragObject.offset().top + options.offsetY,
                     "left": options.dragObject.offset().left + options.offsetX
                 });

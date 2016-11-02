@@ -177,10 +177,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public static class ItemPush
         {
             //新規/既存紐付無
-            public static readonly string sinkiOrNolinkTutiId = "2200";
+            public static readonly string sinkiOrNolinkTutiId = "2220";
 
             //既存紐付有
-            public static readonly string linkingTutiId = "2210";
+            public static readonly string linkingTutiId = "2230";
         }
 
         /// <summary>

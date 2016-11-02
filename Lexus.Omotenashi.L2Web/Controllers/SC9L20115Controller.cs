@@ -4,7 +4,9 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2Biz.Models;
+using Lexus.Omotenashi.L2Biz.Service;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -30,6 +32,41 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         private const string FUNC_ID = "SC9L20115";
 
+        /// <summary>
+        /// 各処理毎のPush通知IDを保持
+        /// </summary>
+        private static class TitiId
+        {
+            /// <summary>
+            /// 来店通知チップの削除処理
+            /// </summary>
+            public static readonly string[] RitenChipDelete = { "2120" };
+
+            /// <summary>
+            /// 来店通知チップの削除取消処理
+            /// </summary>
+            public static readonly string[] RitenChipDeleteCancel = { "2130" };
+
+            /// <summary>
+            /// 来店通知チップの受付完了処理
+            /// </summary>
+            public static readonly string[] RitenChipUketukeComplete = { "2140" };
+
+            /// <summary>
+            /// 顔画像紐づけ処理
+            /// </summary>
+            public static readonly string[] FacePictureAssign = { "2150" };
+
+            /// <summary>
+            /// 顔画像削除処理
+            /// </summary>
+            public static readonly string[] FacePictureDelete = { "2160" };
+
+            /// <summary>
+            /// 来店通知チップの非通知取消処理
+            /// </summary>
+            public static readonly string[] RitenChipHitutiCancel = { "2170" };
+        }
         #endregion
 
         #region 公開関数
@@ -55,7 +92,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 DateTime nowDate = DateTime.Now;
 
                 // 午前・午後判断
-                if (nowDate.Hour >= 0 && nowDate.Hour < 13)
+                if (nowDate.Hour >= 0 && nowDate.Hour < 12)
                 {
                     this.Model.FaceAreaInitDispType = "01";
                 }
@@ -159,15 +196,22 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], UseKokyakuId=[{2}], KokyakuId=[{3}], CameraCode=[{4}])",
                     KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId, CameraCode);
 
-                Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 開始" + param);
+                Log.Info(" 顔写真の紐づけ処理 開始" + param);
                 
                 // 更新処理
-                this.Context.SC9L20115Service.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId);
+                ret = this.Context.SC9L20115Service.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId);
 
-                // Push通知
-                this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), new string[] { "2150" });
-
-                Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 終了");
+                if (SC9L20115Service.ResultCode.Success.Equals(ret))
+                {
+                    // Push通知
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), TitiId.FacePictureAssign);
+                }
+                else
+                {
+                    // 排他エラー
+                    Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 排他エラー ");
+                    ret = "別端末で更新済の為、画面を最新化します。";
+                }
             }
             catch (Exception e)
             {
@@ -177,6 +221,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 ret = "顔写真の紐づけ処理に失敗しました。再度操作して下さい。";
             }
 
+
+            Log.Info(" 顔写真の紐づけ処理 終了");
             return Content(ret);
         }
 
@@ -194,9 +240,19 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(" 顔写真削除処理 開始" + param);
 
                 // 更新処理
-                this.Context.SC9L20115Service.DeleteFaceChip(KaoTutiId);
+                ret = this.Context.SC9L20115Service.DeleteFaceChip(KaoTutiId);
 
-                Log.Info(" 顔写真削除処理 終了");
+                if (SC9L20115Service.ResultCode.Success.Equals(ret))
+                {
+                    // Push通知
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, string.Empty, TitiId.FacePictureDelete);
+                }
+                else
+                {
+                    // 排他エラー
+                    Log.Info(" 顔写真削除処理 排他エラー ");
+                    ret = "別端末で更新済の為、画面を最新化します。";
+                }
             }
             catch (Exception e)
             {
@@ -205,6 +261,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 ret = "削除処理に失敗しました。再度操作して下さい。";
             }
+
+            Log.Info(" 顔写真削除処理 終了");
             return Content(ret);
         }
 
@@ -238,21 +296,30 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 DateTime.TryParseExact(ModoriTime, "HH:mm", null, System.Globalization.DateTimeStyles.None, out mTime);
 
                 // 受付完了処理
-                this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
-                    , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, mDate.ToString("yyyyMMdd"), mTime.ToString("HHmm"), UserInfo.CdSyain);
-
-                // Push通知
-                this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), new string[] { "2140" });
-
-                Log.Info(" 受付完了処理終了");
+                ret = this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
+                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, mDate.ToString("yyyyMMdd"), mTime.ToString("HHmm"), UserInfo.CdSyain);
+                
+                if (ReceptionService.ResultCode.Success.Equals(ret))
+                {
+                    // Push通知
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), TitiId.RitenChipUketukeComplete);
+                }
+                else
+                {
+                    // 排他エラー
+                    Log.Info(" 受付完了処理 排他エラー ");
+                    ret = "別端末で更新済の為、画面を最新化します。";
+                }
             }
             catch (Exception e)
             {
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
 
-                ret = "受付完了処理に失敗しました。再度操作して下さい。";
+                ret = "受付完了失敗しました。再度操作して下さい。";
             }
+
+            Log.Info(" 受付完了処理終了");
             return Content(ret);
         }
 
@@ -270,13 +337,26 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("(param:RaitenTutiId=[{0}],CameraCode=[{1}]", RaitenTutiId, CameraCode);
                 Log.Info(" 来店通知チップ削除処理 開始" + param);
 
-                // 来店通知チップ削除処理
-                this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
+                // 受付ステータスが更新可能なステータスかどうかチェック
+                string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                        , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                        , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
 
-                // Push通知
-                this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), new string[] { "2120" });
+                if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, uketukeStaus))
+                {
+                    // 更新可能な場合
+                    // 来店通知チップ削除処理
+                    this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 
-                Log.Info(" 来店通知チップ削除処理");
+                    // Push通知
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), TitiId.RitenChipDelete);
+                }
+                else
+                {
+                    // 排他エラー
+                    Log.Info(" 受付完了処理 排他エラー ");
+                    ret = "別端末で更新済の為、画面を最新化します。";
+                }
             }
             catch (Exception e)
             {
@@ -285,6 +365,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 ret = "来店通知チップ削除処理に失敗しました。再度操作して下さい。";
             }
+
+            Log.Info(" 来店通知チップ削除処理");
             return Content(ret);
         }
 
@@ -302,13 +384,21 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("(param:RaitenTutiId=[{0}],CameraCode=[{1}]", RaitenTutiId, CameraCode);
                 Log.Info(" 来店通知チップ削除取消処理 開始" + param);
 
-                // 来店通知チップ削除取消処理
-                this.Context.SC9L20115Service.DeleteCancelVisitChip(RaitenTutiId);
+                // 受付ステータスが更新可能なステータスかどうかチェック
+                if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, new string[] { L2Constant.TVWL225TConst.CD_UKEST.Delete }))
+                {
+                    // 来店通知チップ削除取消処理
+                    this.Context.SC9L20115Service.DeleteCancelVisitChip(RaitenTutiId);
 
-                // Push通知
-                this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), new string[] { "2130" });
-
-                Log.Info(" 来店通知チップ削除取消処理");
+                    // Push通知
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), TitiId.RitenChipDeleteCancel);
+                }
+                else
+                {
+                    // 排他エラー
+                    Log.Info(" 受付完了処理 排他エラー ");
+                    ret = "別端末で更新済の為、画面を最新化します。";
+                }
             }
             catch (Exception e)
             {
@@ -317,6 +407,50 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 ret = "来店通知チップ削除取消処理に失敗しました。再度操作して下さい。";
             }
+
+            Log.Info(" 来店通知チップ削除取消処理 完了");
+            return Content(ret);
+        }
+
+        /// <summary>
+        /// 来店通知チップ非通知解除処理
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="CameraCode">カメラコード</param>
+        /// <returns></returns>
+        public ActionResult HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId, string CameraCode)
+        {
+            string ret = "0";
+            try
+            {
+                string param = string.Format("(param:RaitenTutiId=[{0}],HtSyaryoId=[{1}],CameraCode=[{2}]", RaitenTutiId, HtSyaryoId, CameraCode);
+                Log.Info(" 来店通知チップ非通知解除処理 開始" + param);
+
+                // 受付ステータスが更新可能なステータスかどうかチェック
+                if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, new string[] { L2Constant.TVWL225TConst.CD_UKEST.NonNotification }))
+                {
+                    // 来店通知チップ削除取消処理
+                    this.Context.SC9L20115Service.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId);
+
+                    // Push通知
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), TitiId.RitenChipHitutiCancel);
+                }
+                else
+                {
+                    // 排他エラー
+                    Log.Info(" 来店通知チップ非通知解除処理 排他エラー ");
+                    ret = "既に別端末で更新済の為、受付完了失敗しました。";
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                ret = "非通知解除処理に失敗しました。再度操作して下さい。";
+            }
+
+            Log.Info(" 来店通知チップ非通知解除処理");
             return Content(ret);
         }
 

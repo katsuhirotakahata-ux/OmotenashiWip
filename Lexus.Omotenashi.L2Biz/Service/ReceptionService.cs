@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
@@ -12,7 +13,7 @@ using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 
-namespace Lexus.Omotenashi.L2Biz
+namespace Lexus.Omotenashi.L2Biz.Service
 {
     /// <summary>
     /// 受付共通処理サービス
@@ -32,7 +33,29 @@ namespace Lexus.Omotenashi.L2Biz
 
         #endregion
 
-        #region MyRegion
+        #region 公開定数
+        
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
+        {
+            /// <summary>
+            /// 正常終了
+            /// </summary>
+            public static readonly string Success = "0";
+
+            /// <summary>
+            /// 排他エラー
+            /// </summary>
+            public static readonly string ExclusiveError = "7000";
+
+        }
+
+        #endregion
+
+
+        #region 公開関数
         /// <summary>
         /// 受付完了処理
         /// </summary>
@@ -48,9 +71,23 @@ namespace Lexus.Omotenashi.L2Biz
         /// <param name="modoriDate">引渡し希望日</param>
         /// <param name="modoriTime">引渡し希望時</param>
         /// <param name="uketukeId">受付ユーザーID</param>
-        public void ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal syaryoId, decimal useKokyakuId
+        /// <returns>
+        /// 正常終了："0"
+        /// 排他エラー時："7000"
+        /// </returns>
+        public string ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal syaryoId, decimal useKokyakuId
             , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId)
         {
+            // 排他チェック
+            string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                    , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                    , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+            if (!ReceptionStatusCheck(raitenTutiId, uketukeStaus))
+            {
+                return ResultCode.ExclusiveError;
+            }
+
             ReceptionCompletionDTO dto = new ReceptionCompletionDTO()
             {
                 KaisyaCd = kaisyaCd,
@@ -66,7 +103,29 @@ namespace Lexus.Omotenashi.L2Biz
                 UketukeId = uketukeId
             };
 
+            // 受付完了処理
             this.DbContext.ReceptionRepository.ReceptionCompletion(dto);
+
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店通知の受付ステータスチェック
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="statusList">チェック対象の受付ステータスリスト</param>
+        /// <returns>
+        /// 引数[raitenTutiId]に該当する来店通知の受付ステータスが引数[statusList]と一致する場合True
+        /// 上記外の場合はFalse
+        /// </returns>
+        public bool ReceptionStatusCheck(decimal raitenTutiId, string[] statusList)
+        {
+            if(statusList == null || statusList.Length == 0)
+            {
+                return true;
+            }
+
+            return this.DbContext.ReceptionRepository.ReceptionStatusCheck(raitenTutiId, statusList);
         }
         #endregion
     }

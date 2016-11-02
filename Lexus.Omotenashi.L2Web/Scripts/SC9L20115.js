@@ -50,13 +50,16 @@ $(function () {
         tutiSetting['2130'] = "0,0,1,0,0,1";
         tutiSetting['2140'] = "1,0,1,1,0,0";
         tutiSetting['2150'] = "0,1,1,1,1,1";
-        tutiSetting['2160'] = "1,0,1,1,0,0";
+        tutiSetting['2160'] = "0,1,0,0,0,0";
         tutiSetting['2170'] = "0,0,1,0,0,1";
-        tutiSetting['2180'] = "0,0,1,0,0,0";
-        tutiSetting['2190'] = "0,0,1,0,0,0";
-        tutiSetting['2200'] = "0,1,0,0,0,0";
-        tutiSetting['2210'] = "0,0,1,1,0,0";
-        tutiSetting['2220'] = "0,0,0,1,1,0";
+        tutiSetting['2180'] = "1,0,1,1,0,0";
+        tutiSetting['2190'] = "0,0,1,0,0,1";
+        tutiSetting['2200'] = "0,0,1,0,0,0";
+        tutiSetting['2210'] = "0,0,1,0,0,0";
+        tutiSetting['2220'] = "0,1,0,0,0,0";
+        tutiSetting['2230'] = "0,0,1,1,0,0";
+        tutiSetting['2240'] = "0,0,0,1,1,0";
+
     }
 
     /////////////////////////////////////////////////////////////////////////
@@ -300,18 +303,16 @@ $(function () {
             data: data,
             traditional: true,
             success: function (data) {
-                if (data == "0") {
-                    // 正常終了時
-                    // 来店エリア更新
-                    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
-
-                    // アンドンエリア更新
-                    ReloadAndonArea();
-                }
-                else {
+                if (data != "0") {
                     // 異常終了時
                     ShowMessage(data);
                 }
+
+                // 来店エリア更新
+                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+                // アンドンエリア更新
+                ReloadAndonArea();
             }
         });
     });
@@ -357,15 +358,14 @@ $(function () {
             data: data,
             traditional: true,
             success: function (data) {
-                if (data == "0") {
-                    // 正常終了時
-                    // 来店エリア更新
-                    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
-                }
-                else {
+
+                if (data != "0") {
                     // 異常終了時
                     ShowMessage(data);
                 }
+
+                // 来店エリア更新
+                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
             }
         });
     });
@@ -411,15 +411,47 @@ $(function () {
             data: data,
             traditional: true,
             success: function (data) {
-                if (data == "0") {
-                    // 正常終了時
-                    // 来店エリア更新
-                    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
-                }
-                else {
+
+                if (data != "0") {
                     // 異常終了時
                     ShowMessage(data);
                 }
+
+                // 来店エリア更新
+                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+            }
+        });
+    });
+
+    // 非通知解除ボタン押下
+    $(document).on("click", ".hitutiCancel", function () {
+
+        // パラメータ作成
+        var targetChip = $(this).parents(".visitChip");
+
+        var data = {
+            RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
+            HtSyaryoId: $(targetChip).find("#HtSyaryoId").val(),
+            CameraCode: $(targetChip).find("#GCameraCode").val()
+        }
+
+        OpenLoadingIcon(LOAD_TYPE_VISIT);
+        isOperation = true;
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "HitutiCancelVisitChip",
+            data: data,
+            traditional: true,
+            success: function (data) {
+                if (data != "0") {
+                    // 異常終了時
+                    ShowMessage(data);
+                }
+
+                // 来店エリア更新
+                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
             }
         });
     });
@@ -495,18 +527,17 @@ function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cam
         },
         traditional: true,
         success: function (data) {
-            if (data == "0") {
-                // 正常終了時
-                // 来店エリア更新
-                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
 
-                // 顔エリア更新
-                ReloadFaceArea(false);
-            }
-            else {
+            if (data != "0") {
                 // 異常終了時
                 ShowMessage(data);
             }
+
+            // 来店エリア更新
+            ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+            // 顔エリア更新
+            ReloadFaceArea(false);
         }
     });
 }
@@ -526,15 +557,13 @@ function FaceDragDeleteBtn(kaoTutiId) {
         },
         traditional: true,
         success: function (data) {
-            if (data == "0") {
-                // 正常終了時
-                // 顔エリア更新
-                ReloadFaceArea(false);
-            }
-            else {
+            if (data != "0") {
                 // 異常終了時
                 ShowMessage(data);
             }
+
+            // 顔エリア更新
+            ReloadFaceArea(false);
         }
     });
 }
