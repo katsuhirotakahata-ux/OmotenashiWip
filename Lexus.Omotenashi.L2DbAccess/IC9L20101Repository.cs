@@ -414,25 +414,25 @@ namespace Lexus.Omotenashi.L2DbAccess
                         command.CommandText = sql.ToString();
 
                         // パラメータ構築
-                        command.Add(":CD_RTT", rttCd);
-                        command.Add(":CD_KAISYA", kaisyaCd);
-                        command.Add(":CD_TENPO", tenpoCd);
-                        command.Add(":DT_KENTI", DateTime.Parse(kentiDt));
-                        command.Add(":KJ_RIKUSIM", rikusimKj);
-                        command.Add(":KB_NOSYASYU", noSyasyuKb);
-                        command.Add(":CD_NOGYOTAI", noGyotaiCd);
-                        command.Add(":NO_NOSEIRI", noSeiriNo);
-                        command.Add(":CD_GCAMERA", gKameraCd);
-                        command.Add(":KB_SYASYU", syasyuKb);
-                        command.Add(":KB_INOUT", inOutkb);
-                        command.Add(":MJ_VCLPICNM", vclpicnmMj);
-                        command.Add(":KB_RTT", rttKb);
-                        command.Add(":FG_TOHO", tohoFg);
-                        command.Add(":CD_UKEST", ukestCd);
-                        command.Add(":CD_SKSISYA", this.UserId);
-                        command.Add(":CD_KSNSYA", this.UserId);
-                        command.Add(":CD_SKSIKINO", this.ProgramId);
-                        command.Add(":CD_KSNKINO", this.ProgramId);
+                        command.Add(":CD_RTT", ChangeNulltoDBNull(rttCd));
+                        command.Add(":CD_KAISYA", ChangeNulltoDBNull(kaisyaCd));
+                        command.Add(":CD_TENPO", ChangeNulltoDBNull(tenpoCd));
+                        command.Add(":DT_KENTI", ChangeNulltoDBNull(DateTime.Parse(kentiDt)));
+                        command.Add(":KJ_RIKUSIM", ChangeNulltoDBNull(rikusimKj));
+                        command.Add(":KB_NOSYASYU", ChangeNulltoDBNull(noSyasyuKb));
+                        command.Add(":CD_NOGYOTAI", ChangeNulltoDBNull(noGyotaiCd));
+                        command.Add(":NO_NOSEIRI", ChangeNulltoDBNull(noSeiriNo));
+                        command.Add(":CD_GCAMERA", ChangeNulltoDBNull(gKameraCd));
+                        command.Add(":KB_SYASYU", ChangeNulltoDBNull(syasyuKb));
+                        command.Add(":KB_INOUT", ChangeNulltoDBNull(inOutkb));
+                        command.Add(":MJ_VCLPICNM", ChangeNulltoDBNull(vclpicnmMj));
+                        command.Add(":KB_RTT", ChangeNulltoDBNull(rttKb));
+                        command.Add(":FG_TOHO", ChangeNulltoDBNull(tohoFg));
+                        command.Add(":CD_UKEST", ChangeNulltoDBNull(ukestCd));
+                        command.Add(":CD_SKSISYA", ChangeNulltoDBNull(this.UserId));
+                        command.Add(":CD_KSNSYA", ChangeNulltoDBNull(this.UserId));
+                        command.Add(":CD_SKSIKINO", ChangeNulltoDBNull(this.ProgramId));
+                        command.Add(":CD_KSNKINO", ChangeNulltoDBNull(this.ProgramId));
 
                         ret = this.ExecuteNonQuery(command);
 
@@ -573,6 +573,20 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
 
             return vclCd;
+        }
+
+        /// <summary>
+        /// nullをDBNullに変換して返す
+        /// </summary>
+        /// <param name="value">object</param>
+        /// <returns>object</returns>
+        private object ChangeNulltoDBNull(object value)
+        {
+            if (value == null)
+            {
+                return DBNull.Value;
+            }
+            return value;
         }
 
         #endregion
