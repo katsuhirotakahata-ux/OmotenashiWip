@@ -59,7 +59,7 @@ contentsArea */
 
 
 .NonNotifyVclListScroll{
-	height: 840px;
+	height: 800px;
     overflow-x: hidden;
     overflow-y: auto;
 	scrollbar-base-color:#000;
@@ -83,11 +83,6 @@ searchArea */
 	height: 50px;
     line-height: 50px;
     margin: 5px 0 5px 20px;
-    display: -webkit-flex; /* Safari */
-    display: -ms-flexbox;
-    -webkit-align-items: center;
-    -ms-align-items: center;
-    align-items: center;
 }
 
 .searchArea li{
@@ -99,16 +94,16 @@ searchArea */
   margin-left: auto;
 }
 
-.searchType{
+.searchType {
     padding: 5px 25px 5px 25px;
     background-color: #696969;
     border: 1px #000000 solid;
     border-radius: 10px;
-    color: #FFFFFF;
+    color: #ffffff;
     font-size: 22px;
-    height: auto;
-    width: auto;
-    text-align: center; 
+    height: 48px;
+    width: 100px;
+    text-align: center;
     margin-right: 20px;
 }
 .searchType:first-child{
@@ -122,6 +117,7 @@ searchArea */
     text-align: center;
     -webkit-appearance: none;
     -moz-appearance: none;
+    appearance: none;
     position: absolute;
     float: left;
     background: transparent;
@@ -129,6 +125,10 @@ searchArea */
     top: 60px;
     padding-right: 45px;
     border: none;
+}
+
+select::-ms-expand {
+    display: none;
 }
 
 .syubetusel-txt {

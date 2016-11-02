@@ -18,11 +18,9 @@
 	<link rel="stylesheet" type="text/css" href="../Content/SC9L20125.css">
 	
 	<!-- Script -->
-	<script type="text/javascript" src="../../L0/Script/jquery/jquery-2.2.4.min.js"></script>
-	<script type="text/javascript" src="../Scripts/L2Common.js"></script>
-	<script type="text/javascript" src="../Scripts/Management.js"></script>
-	<script type="text/javascript" src="../Data/Data/SC9L20125Json.js"></script>
-	<script type="text/javascript" src="../Scripts/SC9L20125.js"></script>
+	<script type="text/javascript" src="../Scripts/jquery-2.2.4.min.js"></script>
+	<script type="text/javascript" src="../Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript" src="../Scripts/L2Common.js"></script>
 	
 </head>
 <body>
@@ -86,7 +84,7 @@
                         <input id="SearchClearBtn" class="searchBtn" type="button" value="条件クリア"/>
                     </div>
                 }
-                <div class="NonNotifyListArea">
+                <div id="NonNotifyListArea">
                     @Html.Partial("_NonNotifyList", Model)
                 </div>
                 <div class="footerArea">
