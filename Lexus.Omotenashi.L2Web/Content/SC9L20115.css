@@ -944,12 +944,24 @@ andon */
     
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
+
+    position: relative;
 }
 
 .faceChipImg{
     width: 110px;
     min-width: 110px;
     height: 130px;
+}
+
+.faceChipDelImg{
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 25px;
+    height: 25px;
+    background-image:url("../Image/Common/FaceDel.png");
+    z-index: 500;
 }
 
 .faceChipInfo{

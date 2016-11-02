@@ -23,6 +23,9 @@ var tutiSetting = new Object();
 // 操作中フラグ
 var isOperation = false;
 
+// 操作中フラグ
+var isDeleteFaceChip = false;
+
 $(function () {
 
     // 初期表示処理
@@ -482,6 +485,12 @@ $(function () {
 
     // 顔認証チップホールド 
     $(document).on("chipHold", ".faceChip", function (aEvent, options) {
+
+        if (isDeleteFaceChip)
+        {
+            return;
+        }
+
         options.target.addClass('selectArea').css({ opacity: 0.3 });
         options.target.dragAndDrop({
             event: options.event,
@@ -514,6 +523,17 @@ $(function () {
                 options.target.removeClass('selectArea').css({ opacity: 1 });
             }
         });
+    });
+
+    // 削除押下
+    $(document).on("mousedown", ".faceChipDelImg", function () {
+
+        isDeleteFaceChip = true;
+
+        // パラメータ作成
+        var targetChip = $(this).parents(".faceChip");
+
+        FaceDragDeleteBtn(targetChip.find("#KaoTutiId").val());
     });
 });
 
@@ -580,6 +600,8 @@ function FaceDragDeleteBtn(kaoTutiId) {
 
             // 顔エリア更新
             ReloadFaceArea(false);
+
+            isDeleteFaceChip = false;
         }
     });
 }

@@ -207,6 +207,7 @@
     <Content Include="Image\Common\arrow_right.png" />
     <Content Include="Image\Common\btn_smb.png" />
     <Content Include="Image\Common\Complete.png" />
+    <Content Include="Image\Common\FaceDel.png" />
     <Content Include="Image\Common\HurryUp.png" />
     <Content Include="Image\Common\InfoIconBirthdayL.png" />
     <Content Include="Image\Common\InfoIconTodoL.png" />
