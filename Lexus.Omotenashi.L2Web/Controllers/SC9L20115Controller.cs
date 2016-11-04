@@ -50,7 +50,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// <summary>
             /// 来店通知チップの受付完了処理
             /// </summary>
-            public static readonly string[] RitenChipUketukeComplete = { "2140" };
+            public static readonly string[] RitenChipUketukeComplete = { "2140", "2030", "2080" };
 
             /// <summary>
             /// 顔画像紐づけ処理
@@ -228,7 +228,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (SC9L20115Service.ResultCode.Success.Equals(ret))
                 {
                     // Push通知
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), TitiId.FacePictureAssign);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssign);
                 }
                 else
                 {
@@ -275,7 +275,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (SC9L20115Service.ResultCode.Success.Equals(ret))
                 {
                     // Push通知
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, string.Empty, TitiId.FacePictureDelete);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, 0, string.Empty, TitiId.FacePictureDelete);
                 }
                 else
                 {
@@ -338,7 +338,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (ReceptionService.ResultCode.Success.Equals(ret))
                 {
                     // Push通知
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), TitiId.RitenChipUketukeComplete);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.RitenChipUketukeComplete);
                 }
                 else
                 {
@@ -391,7 +391,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 
                     // Push通知
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), TitiId.RitenChipDelete);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.RitenChipDelete);
                 }
                 else
                 {
@@ -439,7 +439,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.SC9L20115Service.DeleteCancelVisitChip(RaitenTutiId);
 
                     // Push通知
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), TitiId.RitenChipDeleteCancel);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.RitenChipDeleteCancel);
                 }
                 else
                 {
@@ -487,7 +487,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.SC9L20115Service.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId);
 
                     // Push通知
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, CameraCode.TrimEnd(), TitiId.RitenChipHitutiCancel);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.RitenChipHitutiCancel);
                 }
                 else
                 {

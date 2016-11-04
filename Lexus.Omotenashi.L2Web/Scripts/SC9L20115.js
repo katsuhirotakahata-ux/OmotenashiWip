@@ -6,7 +6,7 @@ $.ajaxSetup({
 // 定数
 /////////////////////////////////////////////////////////////////////////
 // cookieのキー名称(表示対象ゲートカメラ)
-var KEY_GATE_CAMERA = "DISP_GATE_CAMERA";
+var KEY_GATE_CAMERA = "EXCLUDED_GATE_CAMERA_LIST";
 
 // ローディングアイコン種別：画面全体
 var LOAD_TYPE_ALL = "1";
@@ -62,23 +62,24 @@ $(function () {
         tutiSetting['2220'] = "0,1,0,0,0,0";
         tutiSetting['2230'] = "0,0,1,1,0,0";
         tutiSetting['2240'] = "0,0,0,1,1,0";
+        tutiSetting['2250'] = "0,0,0,1,1,0";
 
+        // TODO : STEP5の為、コメントアウト
         // 洗車待ち時間取得
-        // 洗車待ち時間取得
-        var GetCarWashWaitTime = function() {
-            $.ajax({
-                type: "POST",
-                cache: false,
-                url: "GetCarWashWaitTime",
-                data: null,
-                traditional: true,
-                success: function (data) {
-                    $('#CarWashWaitTime').html(data);
-                }
-            });
-        }
+        //var GetCarWashWaitTime = function() {
+        //    $.ajax({
+        //        type: "POST",
+        //        cache: false,
+        //        url: "GetCarWashWaitTime",
+        //        data: null,
+        //        traditional: true,
+        //        success: function (data) {
+        //            $('#CarWashWaitTime').html(data);
+        //        }
+        //    });
+        //}
 
-        setInterval(GetCarWashWaitTime, 5000);
+        //setInterval(GetCarWashWaitTime, 5000);
     }
 
     /////////////////////////////////////////////////////////////////////////

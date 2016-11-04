@@ -238,9 +238,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="cameraCode">更新した来店チップのカメラコード</param>
         /// <param name="TutiIdList">通知IDリスト</param>
-        public void ExecutPush(string kaisyaCd, string tenpoCd, string cameraCode, string[] TutiIdList)
+        public void ExecutPush(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string cameraCode, string[] TutiIdList)
         {
             if (!TutiIdList.Any())
             {
@@ -250,6 +251,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
             L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20115");
 
             Dictionary<string, string> param = new Dictionary<string, string>();
+
+            // パラメータ：来店通知ID
+            if (raitenTutiId != 0)
+            {
+                param.Add("CD_RTT", raitenTutiId.ToString());
+            }
+            
+            // パラメータ：ゲートカメラコード
             if (!string.IsNullOrWhiteSpace(cameraCode))
             {
                 param.Add("CAMERACODE", cameraCode);
