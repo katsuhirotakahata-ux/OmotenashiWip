@@ -255,7 +255,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // パラメータ：来店通知ID
             if (raitenTutiId != 0)
             {
-                param.Add("CAMERACODE", raitenTutiId.ToString());
+                param.Add("CD_RTT", raitenTutiId.ToString());
             }
             
             // パラメータ：ゲートカメラコード
