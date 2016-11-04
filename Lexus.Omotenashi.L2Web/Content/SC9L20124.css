@@ -94,7 +94,7 @@ popupContentsArea */
 }
 
 .inputTxt{
-    width: 600px;
+    width: 741px;
     height: 60px;
     margin-right: 5px;
     font-size: 45px;
@@ -120,9 +120,40 @@ popupContentsArea */
 }
 
 #NonNotifyType {
-    width: 600px;
+    width: 741px;
     height: 60px;
     font-size: 45px;
+    position: absolute;
+    float: left;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding: 10px 58px 5px 10px;
+    background: transparent;
+    border: none;
+}
+
+select::-ms-expand {
+    display: none;
+}
+
+.NonNotifyType-txt {
+    font-size: 38px;
+    width: 683px;
+    padding: 5px;
+    background-color: #ffffff;
+}
+
+.NonNotifyType-btn {
+    font-size: 38px;
+    height: 58px;
+    width: 58px;
+    text-align: center;
+    color: #000000;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #001ca8), color-stop(0.00, #2476ff));
+    background: -webkit-linear-gradient(#2476ff, #001ca8);
+    background: -ms-linear-gradient(#2476ff, #001ca8);
+    background: linear-gradient(#2476ff, #001ca8);
 }
 
 /*=======================================================
