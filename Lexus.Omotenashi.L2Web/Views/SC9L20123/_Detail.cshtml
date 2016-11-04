@@ -1,0 +1,18 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20123Model
+
+<table class="resultTblDetail">
+    @if (Model != null && Model.Notification != null)
+    {
+        foreach (var item in Model.Notification)
+        {
+        <tr>
+            <td>@item.KjRikusim 328 あ 8888</td>
+            <td>@item.MjColor</td>
+            <td>@item.KjSiyosei @item.KjSiyomei</td>
+            <td>@item.CdWelst</td>
+            <td>@item.MjWelst</td>
+            <td>@item.MjWelst</td>
+        </tr>
+        }
+    }
+</table>

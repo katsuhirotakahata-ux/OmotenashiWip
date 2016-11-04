@@ -141,6 +141,7 @@
     <Compile Include="Controllers\SC9L20115Controller.cs" />
     <Compile Include="Controllers\SC9L20116Controller.cs" />
     <Compile Include="Controllers\SC9L20121Controller.cs" />
+    <Compile Include="Controllers\SC9L20123Controller.cs" />
     <Compile Include="Controllers\SC9L20124Controller.cs" />
     <Compile Include="Controllers\SC9L20125Controller.cs" />
     <Compile Include="Global.asax.cs">
@@ -165,6 +166,7 @@
     <Content Include="Content\SC9L20116.css" />
     <Content Include="Content\SC9L20121.css" />
     <Content Include="Content\Management.css" />
+    <Content Include="Content\SC9L20123.css" />
     <Content Include="Content\SC9L20124.css" />
     <Content Include="Content\SC9L20125.css" />
     <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
@@ -286,6 +288,7 @@
     <Content Include="Scripts\SC9L20115.js" />
     <Content Include="Scripts\SC9L20116.js" />
     <Content Include="Scripts\SC9L20121.js" />
+    <Content Include="Scripts\SC9L20123.js" />
     <Content Include="Scripts\SC9L20124.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="WebService\WebServices.asmx" />
@@ -329,6 +332,8 @@
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Views\SC9L20116\Index.cshtml" />
     <Content Include="Views\SC9L20115\_GateCameraSetting.cshtml" />
+    <Content Include="Views\SC9L20123\Index.cshtml" />
+    <Content Include="Views\SC9L20123\_Detail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

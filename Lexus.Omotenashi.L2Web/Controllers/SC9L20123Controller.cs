@@ -1,0 +1,79 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L2Biz.Models;
+
+namespace Lexus.Omotenashi.L2Web.Controllers
+{
+    /// <summary>
+    /// 顧客車両情報検索コントロール
+    /// </summary>
+    public class SC9L20123Controller : BaseController<SC9L20123Model>
+    {
+        #region コンストラクタ
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L20123Controller()
+            : base(new SC9L20123Model())
+        {
+
+        }
+
+        #endregion
+
+        #region 非公開定数
+
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FUNC_ID = "SC9L20123";
+
+        #endregion
+
+        #region 公開関数
+
+        /// <summary>
+        /// 初期表示処理
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult Index()
+        {
+            try
+            {
+                Log.Info("顧客車両情報検索： 初期表示処理 開始");
+
+                // プッシュID登録
+                if (this.Model != null)
+                {
+                    this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
+                }
+
+                Log.Info("顧客車両情報検索： 初期表示処理 終了");
+                return View(this.Model);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 検索
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult Search()
+        {
+            Model.Notification = this.Context.SC9L20123Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), DateTime.Now.ToString());
+            return PartialView("_Detail", Model);
+        }
+
+
+        #endregion
+    }
+}
