@@ -119,8 +119,6 @@ common */
 .sectionHeader {
     height: 50px;
     line-height: 50px;
-    width: 22%;
-    float: left;
     text-align: center;
     color: #ffffff;
     overflow: hidden;
@@ -133,8 +131,6 @@ common */
     background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
     background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
     background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);
-    opacity: 0.7;
-    cursor:pointer;
 }
 
 .tabHeader {
