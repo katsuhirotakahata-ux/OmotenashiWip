@@ -46,6 +46,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         public string WelcomeStaffName { get; private set; }
 
+        /// <summary>
+        /// キャンセルフラグ
+        /// </summary>
+        public string FgCancel { get; private set; }
+
         #endregion
         
         #region コンストラクタ
@@ -96,6 +101,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// お出迎えスタッフ名
             /// </summary>
             public static readonly string WelcomeStaffName = "006";
+
+            /// <summary>
+            /// キャンセルフラグ
+            /// </summary>
+            public static readonly string FgCancel = "007";
+
         }
 
         /// <summary>
@@ -132,6 +143,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// お出迎えスタッフ名
             /// </summary>
             public static readonly int WelcomeStaffName = 45;
+
+            /// <summary>
+            /// キャンセルフラグ
+            /// </summary>
+            public static readonly int FgCancel = 1;
         }
         #endregion
 
@@ -154,6 +170,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             NotifyVisitId = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdNotifyVisit"));
             WelcomeStaffCode = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdWelcomeStaff"));
             WelcomeStaffName = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "MjWelcomeStaff"));
+            FgCancel = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "FgCancel"));
         }
 
         /// <summary>
@@ -179,6 +196,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
 
             // お出迎えスタッフ名
             WebServiceUtil.CheckItemValue(WelcomeStaffName, ItemID.WelcomeStaffName, WebServiceUtil.ItemType.MANDATORY, ItemSize.WelcomeStaffName, WebServiceUtil.ValueType.OTHER);
+
+            // キャンセルフラグ
+            WebServiceUtil.CheckItemValue(FgCancel, ItemID.FgCancel, WebServiceUtil.ItemType.OPTIONAL, ItemSize.FgCancel, WebServiceUtil.ValueType.OTHER);
         }
 
         #endregion
