@@ -946,6 +946,7 @@ andon */
     display: -ms-flexbox;
 
     position: relative;
+    z-index:51;
 }
 
 .faceChipImg{

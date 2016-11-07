@@ -485,45 +485,57 @@ $(function () {
     });
 
     // 顔認証チップホールド 
-    $(document).on("chipHold", ".faceChip", function (aEvent, options) {
+    //$(document).on("chipHold", ".faceChip", function (aEvent, options) {
 
-        if (isDeleteFaceChip)
-        {
-            return;
+    //    if (isDeleteFaceChip)
+    //    {
+    //        return;
+    //    }
+
+    //    options.target.addClass('selectArea').css({ opacity: 0.3 });
+    //    options.target.dragAndDrop({
+    //        event: options.event,
+    //        zIndex: 40,
+    //        dragOpacity: 1,
+    //        dropOptionList: [
+    //            { dropElement: $('.visitChipInner'), dropHoverClass: 'dropTargetVisitChip' },
+    //            { dropElement: $('.faceChipDeleteBtn') },
+    //        ],
+    //        dragStart: function () {
+    //            isOperation = true;
+    //        },
+    //        dragEnd: function (aEvent, targetChip, dropChip) {
+    //            if (dropChip == null) {
+    //                options.target.removeClass('selectArea').css({ opacity: 1 });
+    //                isOperation = false;
+    //                return;
+    //            }
+
+    //            // 顔写真紐づけ処理
+    //            if (dropChip.hasClass('visitChipInner')) {
+    //                FaceDragVisitChip(targetChip.find("#KaoTutiId").val(), dropChip.find("#RaitenTutiId").val(), targetChip.find("#KaoKokyakuId").val(), dropChip.find("#KokyakuId").val(), dropChip.find("#GCameraCode").val());
+    //            }
+
+    //            // 顔写真削除処理
+    //            if (dropChip.hasClass('faceChipDeleteBtn')) {
+    //                FaceDragDeleteBtn(targetChip.find("#KaoTutiId").val());
+    //            }
+
+    //            options.target.removeClass('selectArea').css({ opacity: 1 });
+    //        }
+    //    });
+    //});
+
+    //顔削除ボタンへの顔画像チップdroppableイベント
+    $(".faceChipDeleteBtn").droppable({
+        accept: ".faceChip",
+        tolerance: "touch",
+        classes: {
+            "ui-droppable-hover": "draggableIn"
+        },
+        drop: function (event, ui) {
+            FaceDragDeleteBtn($("#KaoTutiId", ui.draggable).val());
         }
-
-        options.target.addClass('selectArea').css({ opacity: 0.3 });
-        options.target.dragAndDrop({
-            event: options.event,
-            zIndex: 40,
-            dragOpacity: 1,
-            dropOptionList: [
-                { dropElement: $('.visitChipInner'), dropHoverClass: 'dropTargetVisitChip' },
-                { dropElement: $('.faceChipDeleteBtn') },
-            ],
-            dragStart: function () {
-                isOperation = true;
-            },
-            dragEnd: function (aEvent, targetChip, dropChip) {
-                if (dropChip == null) {
-                    options.target.removeClass('selectArea').css({ opacity: 1 });
-                    isOperation = false;
-                    return;
-                }
-
-                // 顔写真紐づけ処理
-                if (dropChip.hasClass('visitChipInner')) {
-                    FaceDragVisitChip(targetChip.find("#KaoTutiId").val(), dropChip.find("#RaitenTutiId").val(), targetChip.find("#KaoKokyakuId").val(), dropChip.find("#KokyakuId").val(), dropChip.find("#GCameraCode").val());
-                }
-
-                // 顔写真削除処理
-                if (dropChip.hasClass('faceChipDeleteBtn')) {
-                    FaceDragDeleteBtn(targetChip.find("#KaoTutiId").val());
-                }
-
-                options.target.removeClass('selectArea').css({ opacity: 1 });
-            }
-        });
     });
 
     // 削除押下
