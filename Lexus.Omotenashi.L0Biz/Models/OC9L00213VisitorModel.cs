@@ -9,7 +9,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// 来店者情報モデル
     /// </summary>
-    class OC9L00213VisitorModel
+    public class OC9L00213VisitorModel
     {
         /// <summary>
         /// 来店通知ID(CD_RTT)

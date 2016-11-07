@@ -18,6 +18,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IGeneralNotificationService _generalPurposeNotificationService;
         private IGetReservationListService _getReservationListService;
         private IGetSettingMasterService _getSettingMasterService;
+        private ICustomerDetailsService _customerDetailsService;
         private IOC9L00213Service _OC9L00213Service;
         #endregion
 
