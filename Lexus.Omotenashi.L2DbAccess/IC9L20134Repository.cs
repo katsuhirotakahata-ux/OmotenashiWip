@@ -65,7 +65,14 @@ namespace Lexus.Omotenashi.L2DbAccess
                             command.CommandText = sql.ToString();
 
                             // パラメータ構築
-                            command.Add(":DT_WEL", DateTime.Parse(welcomeDate));
+                            if (string.IsNullOrEmpty(welcomeDate))
+                            {
+                                command.Add(":DT_WEL", DBNull.Value);
+                            }
+                            else
+                            {
+                                command.Add(":DT_WEL", DateTime.Parse(welcomeDate));
+                            }
                             command.Add(":CD_WELST", welcomeStaffCode);
                             command.Add(":MJ_WELST", welcomeStaffName);
                             command.Add(":CD_KSNSYA", this.UserId);
@@ -93,6 +100,36 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return ret;
         }
+
+        /// <summary>
+        /// 来店通知情報を取得する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        public DataTable GetNotifyVisitInfo(string notifyVisitId)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine("  *");
+            sql.AppendLine("FROM");
+            sql.AppendLine("  TVWL225T");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("  CD_RTT = :CD_RTT");
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_RTT", notifyVisitId);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
         #endregion
     }
 }
