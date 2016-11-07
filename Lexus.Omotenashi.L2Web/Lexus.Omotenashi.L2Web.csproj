@@ -216,10 +216,8 @@
     <Content Include="Content\Site.css" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\animeicn-1.png" />
-    <Content Include="Image\lexus_logo.png" />
     <Content Include="Image\log.png" />
     <Content Include="Image\log2.png" />
-    <Content Include="Image\no_image.png" />
     <Content Include="Image\SC9L20115\Car000.png" />
     <Content Include="Image\SC9L20121\BtnBefore01.png" />
     <Content Include="Image\SC9L20121\BtnBefore02.png" />
@@ -296,7 +294,6 @@
     <Content Include="Image\SC9L20115\sc_chip_bk3.png" />
     <Content Include="Image\SC9L20115\SettingIcon.png" />
     <Content Include="Image\SC9L20115\visitChipSel_bg.png" />
-    <Content Include="Image\setting.png" />
     <Content Include="Scripts\common.js" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
