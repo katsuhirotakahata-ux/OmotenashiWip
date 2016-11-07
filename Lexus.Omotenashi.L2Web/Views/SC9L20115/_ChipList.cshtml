@@ -5,7 +5,7 @@
     foreach (var item in Model.VisitChipList)
     {
         <div class="visitChip">
-            <div class="visitChipInner">
+            <div class="@Model.GetVisitChipClassName(Model.dispAreaType)">
                 <!-- 隠し項目 -->
                 <input type="hidden" id="RaitenTutiId" value="@item.CdRtt" />
                 <input type="hidden" id="KokyakuId" value="@item.CdCstmr" />
@@ -180,7 +180,13 @@
                                 <select class="visitPurposeSel" disabled>
                                     <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
                                 </select>
-                                if (item.KbMatiazukari == "1")
+                        
+                                if (item.CdMokuteki == "30" || item.CdMokuteki == "99")
+                                {
+                                    <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="1">待ち</div>
+                                    <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="2">外出</div>
+                                }
+                                else if (item.KbMatiazukari == "1")
                                 {
                                     <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="1">待ち</div>
                                     <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="2">外出</div>
@@ -230,11 +236,11 @@
                     <div class="visIconBottonArea">
                         <input type="button" class="visIconBotton delete" />
 
-                        @if(item.FgYotei == "0")
+                        @if (item.FgYotei == "0")
                         {
                             <input type="button" class="visIconBotton stop" />
                         }
-                        else 
+                        else
                         {
                             <input type="button" class="visIconBotton stopDisabled" disabled />
                         }
@@ -313,4 +319,16 @@
         e.src = '@Url.Content("~/Image/SC9L20115/Car000.png")';
         setTimeout(function () { e.src = p; }, 1000);
     }
+
+    //来店チップdroppableイベント
+    $(".visitChipDrop").droppable({
+        accept: ".faceChip",
+        tolerance: "intersect",
+        classes: {
+            "ui-droppable-hover": "dropTargetVisitChip"
+        },
+        drop: function (event, ui) {
+            FaceDragVisitChip($("#KaoTutiId", ui.draggable).val(), $("#RaitenTutiId", this).val(), $("#KaoKokyakuId", ui.draggable).val(), $("#KokyakuId", this).val(), $("#GCameraCode", this).val());
+        }
+    });
 </script>

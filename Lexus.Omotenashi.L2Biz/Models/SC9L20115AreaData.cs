@@ -34,6 +34,23 @@ namespace Lexus.Omotenashi.L2Biz.Models
         #region 公開メソッド
 
         /// <summary>
+        /// 来店チップのStyleClass名を取得
+        /// </summary>
+        /// <param name="areaType">エリアタイプ</param>
+        /// <returns></returns>
+        public string GetVisitChipClassName(string areaType)
+        {
+            if (!areaType.Equals("4"))
+            {
+                return "visitChipInner visitChipDrop";
+            }
+            else
+            {
+                return "visitChipInner";
+            }
+        }
+
+        /// <summary>
         /// 顧客名のStyleClass名を取得
         /// </summary>
         /// <param name="KbOnaji">名義人同一フラグ</param>
