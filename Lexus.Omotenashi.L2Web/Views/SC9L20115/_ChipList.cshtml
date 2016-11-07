@@ -198,9 +198,8 @@
                                 }
                             }
 
-                            <input type="text" class="visitTimeTxt hkYoteiDate" value="@Model.GetHikitoriDate(item.DdHkyotei)"/>
+                            <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdHkyotei)"/>
                             <input type="text" class="visitTimeTxt hkYoteiTime" value="@Model.GetHikitoriTime(item.TmHkyotei)" />
-                        
                         }
                         else
                         {
@@ -330,5 +329,11 @@
         drop: function (event, ui) {
             FaceDragVisitChip($("#KaoTutiId", ui.draggable).val(), $("#RaitenTutiId", this).val(), $("#KaoKokyakuId", ui.draggable).val(), $("#KokyakuId", this).val(), $("#GCameraCode", this).val());
         }
+    });
+
+    $('.hkYoteiDateActive').datepicker({
+        showWeek: false,
+        showMonth: false,
+        dateFormat: 'mm/dd'
     });
 </script>
