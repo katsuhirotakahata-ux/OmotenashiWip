@@ -76,6 +76,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 顧客詳細情報サービスを取得する
+        /// </summary>
+        public ICustomerDetailsService CustomerDetailsService
+        {
+            get { return _customerDetailsService ?? (_customerDetailsService = new CustomerDetailsService(this)); }
+        }
+ 
+        /// <summary>
         /// 来店者情報サービスを取得する
         /// </summary>
         public IOC9L00213Service OC9L00213

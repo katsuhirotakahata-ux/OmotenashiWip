@@ -1,0 +1,517 @@
+﻿@charset "utf-8";
+/*=======================================================
+reset */
+
+html, body, div, span, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+abbr, address, cite, code, del, dfn, em, img, ins, kbd, q, samp,
+small, strong, sub, sup, var, b, i,
+dl, dt, dd, ol, ul, li, fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+}
+
+html {
+  overflow: hidden;
+  -ms-touch-action: manipulation;
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer */
+  -khtml-user-select: none; /* KHTML browsers (e.g. Konqueror) */
+  -webkit-user-select: none; /* Chrome, Safari, and Opera */
+  -webkit-touch-callout: none; /* Disable Android and iOS callouts*/
+}
+
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+*, *::after, *::before {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -o-box-sizing: border-box;
+  -ms-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+body {
+  background: #595959;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+  font-size: 25px;
+  color: #dee1e3;
+}
+
+/*=======================================================
+header */
+.header {
+  height: 60px;
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
+  background: -webkit-linear-gradient(#000, #303030);
+  background: -ms-linear-gradient(#000, #303030);
+  background: linear-gradient(#000, #303030);
+  position: relative;
+}
+.log {
+  position: absolute;
+  top: 0px;
+  left: 10px;
+  text-align: center;
+  padding-top: 12px;
+  font-weight: bold;
+  margin: 0;
+}
+.title {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+  font-size: 40px;
+  margin: 0;
+  text-shadow: 2px 2px 0px #696969;
+}
+
+/*=======================================================
+footer */
+.footer {
+  background: rgb(0, 0, 0);
+  margin: 0px auto;
+  width: 100%;
+  height: 80px;
+  bottom: 0px;
+  position: fixed !important;
+  z-index: 9;
+  -ms-overflow-x: hidden;
+  text-shadow: 3px 3px 6px #000;
+  padding-left: 15px;
+}
+
+/*=======================================================
+LoadingIcon */
+#divLoadingIcon {
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+  display: none;
+  position: absolute;
+  z-index: 5000;
+  opacity: 0.6;
+  background-color: black;
+  -webkit-tap-highlight-color: #000000;
+}
+#imgLoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
+}
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
+}
+
+/*=======================================================
+overlay */
+#overlay {
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+  display: none;
+  position: absolute;
+  z-index: 500;
+  -webkit-tap-highlight-color: #000000;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/*=======================================================*/
+
+.page-title {
+  background: linear-gradient(to bottom, #000, #222 50%, #000);
+  background: -moz-linear-gradient(bottom, #000, #222 50%, #000);
+  background: -webkit-gradient(linear, left bottom, left top, from(#000), color-stop(0.5, #222), to(#000));
+  border-radius: 5px;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  box-shadow: 2px 2px 3px 1px #666;
+  -moz-box-shadow: 2px 2px 3px 1px #666;
+  -webkit-box-shadow: 2px 2px 3px 1px #666;
+  height: 68px;
+  margin: 0;
+  padding: 0;
+  text-shadow: 1px 1px 2px #000;
+  width: 100%;
+}
+
+.dialog-title {
+  background: linear-gradient(to bottom, #000, #222 50%, #000);
+  background: -moz-linear-gradient(bottom, #000, #222 50%, #000);
+  background: -webkit-gradient(linear, left bottom, left top, from(#000), color-stop(0.5, #222), to(#000));
+  border-style: none;
+  color: #fff;
+  font-size: 1.2em;
+  font-weight: bold;
+  margin: 0;
+  padding: 10px 0;
+  text-align: center;
+  text-shadow: 1px 1px 2px #000;
+  width: 100%;
+}
+
+.btn {
+  background: linear-gradient(to bottom, #36d, #248 50%, #36d);
+  background: -moz-linear-gradient(bottom, #36d, #248 50%, #36d);
+  background: -webkit-gradient(linear, left bottom, left top, from(#36d), color-stop(0.5, #248), to(#36d));
+  border-radius: 5px;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  border-style: none;
+  box-shadow: 2px 2px 3px 1px #666;
+  -moz-box-shadow: 2px 2px 3px 1px #666;
+  -webkit-box-shadow: 2px 2px 3px 1px #666;
+  color: #fff;
+  font-size: 1.2em;
+  font-weight: bold;
+  padding: 6px 20px;
+  text-shadow: 1px 1px 2px #000;
+}
+
+  .btn:hover {
+    color: #f99;
+    cursor: pointer;
+  }
+
+/*------------------------------------------------------------------
+  情報共通部品
+-------------------------------------------------------------------*/
+
+/*----------*/
+/* 外枠関連 */
+/*----------*/
+
+/* ダイアログ */
+
+#common-details {
+  background-color: rgba(0,0,0,0.75);
+  display: none;
+  height: 100%;
+  left: 0;
+  margin: 0;
+  padding: 20px;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 99;
+}
+
+/* ダイアログ枠線 */
+
+.common-details-border {
+  background-color: #888;
+  border-radius: 25px;
+  -moz-border-radius: 25px;
+  -webkit-border-radius: 25px;
+  border: 5px solid #aaa;
+  height: 100%;
+  width: 100%;
+}
+
+/* ダイアログタイトル */
+
+.common-details-title {
+  background-color: #000;
+  border-radius: 25px 25px 0 0;
+  -moz-border-radius: 25px 25px 0 0;
+  -webkit-border-radius: 25px 25px 0 0;
+  font-size: 40px;
+  height: 60px;
+  text-align: center;
+  width: 100%;
+}
+
+.common-details-close {
+  position: absolute;
+  right: 45px;
+  top: 35px;
+}
+
+.common-details-close:hover {
+  cursor: pointer;
+}
+
+.common-details-open:hover {
+  cursor: pointer;
+}
+
+#common-details-close-img {
+  height: 42px;
+  width: 42px;
+}
+
+.common-details-body-out {
+  height: 100%;
+  padding: 10px 10px 140px 10px;
+  position: relative;
+  width :100%;
+}
+
+.common-details-body-in {
+  height: 100%;
+  width: 100%;
+}
+
+/* 3列レイアウト */
+
+.common-details-col-out {
+  float: left;
+  height: 100%;
+  padding: 1px;
+  width: 33.33%;
+}
+
+.common-details-col-in {
+  border: 1px solid #fff;
+  height: 100%;
+  width: 100%;
+}
+
+/* 2行レイアウト */
+
+.common-details-row2 {
+  clear: left;
+  height: 50%;
+  width: 100%;
+}
+
+/* 3行レイアウト */
+
+.common-details-row3 {
+  clear: left;
+  height: 33.33%;
+  width: 100%;
+}
+
+/* 4行レイアウト */
+
+.common-details-row4 {
+  clear: left;
+  height: 25%;
+  width: 100%;
+}
+
+.common-details-buttons {
+  position: absolute;
+  text-align: center;
+  width: 100%;
+  height: 60px;
+  left: 0;
+  bottom: 25px;
+}
+
+/*------------------*/
+/* サブタイトル関連 */
+/*------------------*/
+
+.common-details-subtitle {
+  background-color: #222;
+  color: #fff;
+  height: 40px;
+  position: relative;
+  text-align: left;
+  width: 100%;
+}
+
+.common-details-subtitle-center {
+  left: 0;
+  position: absolute;
+  text-align: center;
+  top: 0;
+  width: 100%;
+}
+
+.common-details-subtitle-right {
+  margin-right: 15px;
+  position: absolute;
+  right: 0;
+  text-align: right;
+  top: 0;
+  width: 100%;
+}
+
+.common-details-subtitle-icon {
+  height: 40px;
+  margin-left: 15px;
+  width: 40px;
+}
+
+.common-details-hide-birthday-mark {
+  display: none;
+}
+
+/*------------------------------------*/
+/* サブタイトルの内容を表示するパネル */
+/*------------------------------------*/
+
+.common-details-sub-content {
+  height: 100%;
+  padding: 0 0 40px 0;
+  position: relative;
+  width: 100%;
+}
+
+/* IEだとpaddingを含めてスクロール判定が行われるので、スクロール判定専用のブロック要素を設定 */
+.common-details-sub-content-scroll {
+  height: 100%;
+  overflow-y: auto;
+  width: 100%;
+}
+
+/*----------*/
+/* タブ関連 */
+/*----------*/
+
+.common-details-tab-header {
+  font-size: 16px;
+}
+
+.common-details-tab-icon {
+  float: right;
+  height: 1.2em;
+  vertical-align: middle;
+  width: 1.2em;
+}
+
+.common-details-tab.ui-tabs {
+  background: none;
+  border-width: 0;
+  height: 100%;
+  padding: 0;
+}
+
+.common-details-tab .ui-widget-header {
+  background: none;
+  border: 0;
+}
+
+.common-details-tab .ui-tabs-nav {
+  border-width: 0;
+  padding: 0;
+}
+
+.common-details-tab ul li {
+  background-color: #888;
+  border-color: #dd0;
+  border-radius: 10px 10px 0 0;
+  -moz-border-radius: 10px 10px 0 0;
+  -webkit-border-radius: 10px 10px 0 0;
+}
+
+.common-details-tab.ui-tabs .ui-tabs-nav li.ui-state-active {
+  margin-bottom: 1px;
+  padding-bottom: 0;
+}
+
+/* タブの共通設定 */
+.common-details-tab.ui-tabs .ui-tabs-nav a {
+  background-color: #bbb;
+  border-radius: 10px 10px 0 0;
+  -moz-border-radius: 10px 10px 0 0;
+  -webkit-border-radius: 10px 10px 0 0;
+  color: #000;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 0.4em 1.7em;
+}
+
+/* データが存在するタブ */
+.common-details-tab.ui-tabs .ui-tabs-nav li.data-exists-tab a {
+  background-color: #ffb;
+}
+
+/* 選択中のタブ */
+.common-details-tab.ui-tabs .ui-tabs-nav li.ui-state-active a {
+  background-color: #ff6;
+  border-color: #ff6;
+}
+
+.common-details-tab .ui-tabs-panel {
+  border: 3px solid #ff6;
+  border-radius: 0;
+  -moz-border-radius: 0;
+  -webkit-border-radius: 0;
+  padding: 2px;
+  overflow-y: auto;
+}
+
+.common-details-tab .common-details-tab-content {
+  background-color: #888;
+  color: #fff;
+}
+
+.common-details-tab .common-details-tab-content-list {
+  background-color: #ffb;
+  color: #000;
+}
+
+/*--------------*/
+/* テーブル関連 */
+/*--------------*/
+
+.common-details-table {
+  background: none;
+  border-collapse: collapse;
+  color: #000;
+  font-size: 20px;
+  margin: 0;
+  padding: 0;
+  table-layout: fixed;
+  width: 100%;
+}
+
+  .common-details-table tbody {
+    display: block;
+  }
+
+  .common-details-table tr {
+    border-bottom: 1px #eee solid;
+    border: 1px solid #000;
+    height: 1.3em;
+    margin: 0;
+    overflow-y: scroll;
+    padding: 0;
+    width: 100%;
+  }
+
+  .common-details-table tr th {
+    color: #fff;
+    background-color: #885;
+  }
+
+  .common-details-table tr td {
+    background-color: #ffe;
+    padding: 0 5px;
+  }
+
+  .common-details-table tr:nth-child(2n) td {
+    background-color: #eee;
+  }
+
+  .common-details-table tr.common-details-selected-list-row td {
+    background-color: #0f0;
+  }
+
+.common-details-list-buttons {
+  font-size: 20px;
+  margin-top: 10px;
+  text-align: right;
+}

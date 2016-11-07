@@ -166,6 +166,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // 受信データをエビデンスフォルダに出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID_RECV_NUMBER, startDt, true, paraXml);
 
+                // サービスコンテキスト
+                l0ServiceContext = new L0ServiceContext(FUNC_ID_RECV_NUMBER);
+                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
+
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L20101RequestXmlData(reqXml);
@@ -191,9 +195,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             0x411);
                 // 登録NO整理番号(左0埋め)
                 string keyNoSeiriNo = NoSeiri.PadLeft(4, '0');
-
-                // サービスコンテキスト
-                l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
 
                 //非通知設定のチェック
                 bool checkInfo = l2ServiceContext.IC9L20101Service.CheckNonNotificationVehicleInfo(
