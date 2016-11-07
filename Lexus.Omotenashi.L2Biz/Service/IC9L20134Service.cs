@@ -61,6 +61,35 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
+        /// お出迎え対応スタッフ情報を更新する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <returns></returns>
+        public string UpdateWelcomeStaffInfo(string notifyVisitId)
+        {
+            string retCode = WebServiceUtil.Succeed;
+            int ret;
+
+            try
+            {
+                // 非通知種別情報を取得
+                ret = this.DbContext.IC9L20134Repository.UpdateWelcomeStaffInfo(notifyVisitId, null, null, null);
+            }
+            catch (Exception e)
+            {
+                throw new L2WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
+            }
+
+            // 更新結果0件の場合、データ存在エラーとする。
+            if (ret == 0)
+            {
+                throw new L2WebServiceException("1101", WebServiceUtil.ErrorTypeMessage.Existence);
+            }
+
+            return retCode;
+        }
+
+        /// <summary>
         /// ResponseXMLの生成
         /// </summary>
         /// <param name="retCode">終了コード</param>

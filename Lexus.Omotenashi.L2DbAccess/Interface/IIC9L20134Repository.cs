@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,5 +21,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="welcomeStaffName">お出迎えスタッフ名</param>
         /// <returns></returns>
         int UpdateWelcomeStaffInfo(string notifyVisitId, string welcomeDate, string welcomeStaffCode, string welcomeStaffName);
+       
+        /// <summary>
+        /// 来店通知情報を取得する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        DataTable GetNotifyVisitInfo(string notifyVisitId);
     }
 }

@@ -20,6 +20,13 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         string UpdateWelcomeStaffInfo(IC9L20134RequestXmlData xmlData);
 
         /// <summary>
+        /// お出迎え対応スタッフ情報を更新する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <returns></returns>
+        string UpdateWelcomeStaffInfo(string notifyVisitId);
+
+        /// <summary>
         /// ResponseXMLの生成
         /// </summary>
         /// <param name="retCode">終了コード</param>
