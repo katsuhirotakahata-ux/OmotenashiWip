@@ -30,6 +30,10 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.4.5.11\lib\net40\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
@@ -42,15 +46,30 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Models\ChangeUtility.cs" />
+    <Compile Include="Models\CustomerDetailsCarModel.cs" />
+    <Compile Include="Models\CustomerDetailsCautionListModel.cs" />
+    <Compile Include="Models\CustomerDetailsCautionModel.cs" />
+    <Compile Include="Models\CustomerDetailsECareListModel.cs" />
+    <Compile Include="Models\CustomerDetailsECareModel.cs" />
+    <Compile Include="Models\CustomerDetailsPersonAnniversaryModel.cs" />
+    <Compile Include="Models\CustomerDetailsPersonModel.cs" />
+    <Compile Include="Models\CustomerDetailsPersonPurchaseHistoryModel.cs" />
+    <Compile Include="Models\CustomerDetailsPersonVisitHistoryModel.cs" />
+    <Compile Include="Models\CustomerDetailsReservationModel.cs" />
+    <Compile Include="Models\CustomerDetailsTodoListModel.cs" />
+    <Compile Include="Models\CustomerDetailsTodoModel.cs" />
+    <Compile Include="Models\CustomerDetailsTodoStaffModel.cs" />
     <Compile Include="Models\LoginModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Service\CustomerDetailsService.cs" />
     <Compile Include="Service\GeneralNotificationService.cs" />
     <Compile Include="Service\GetMessageService.cs" />
     <Compile Include="Service\GetReservationListService.cs" />
     <Compile Include="Service\GetSettingMasterService.cs" />
+    <Compile Include="Service\Interface\ICustomerDetailsService.cs" />
     <Compile Include="Service\Interface\IGeneralNotificationService.cs" />
     <Compile Include="Service\Interface\IGetMessageService.cs" />
     <Compile Include="Service\Interface\IGetReservationListService.cs" />
@@ -71,6 +90,9 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
