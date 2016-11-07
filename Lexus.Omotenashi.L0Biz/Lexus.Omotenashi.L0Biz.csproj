@@ -43,6 +43,8 @@
   <ItemGroup>
     <Compile Include="Models\ChangeUtility.cs" />
     <Compile Include="Models\LoginModel.cs" />
+    <Compile Include="Models\OC9L00213Model.cs" />
+    <Compile Include="Models\OC9L00213VisitorModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\UserInfo.cs" />
@@ -56,8 +58,10 @@
     <Compile Include="Service\Interface\IGetReservationListService.cs" />
     <Compile Include="Service\Interface\IGetSettingMasterService.cs" />
     <Compile Include="Service\Interface\ILoginService.cs" />
+    <Compile Include="Service\Interface\IOC9L00213Service.cs" />
     <Compile Include="Service\L0ServiceContext.cs" />
     <Compile Include="Service\LoginService.cs" />
+    <Compile Include="Service\OC9L00213Service.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

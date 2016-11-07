@@ -11,13 +11,16 @@
     <title>LexusMockBase</title>
 	<meta name="Author" content=""/>
 	<!-- Css -->
+	@Styles.Render("~/Content/themes/base/css")
+	<link rel="stylesheet" type="text/css" href="../Content/Common.css">
 	<link rel="stylesheet" type="text/css" href="../Content/L2Common.css">
 	<link rel="stylesheet" type="text/css" href="../Content/L2Common_PopUp.css">
 	<link rel="stylesheet" type="text/css" href="../Content/SC9L20116.css">
 	
 	<!-- Script -->
     <script type="text/javascript" src="../Scripts/jquery-2.2.4.min.js"></script>
-	<script type="text/javascript" src="../Scripts/SC9L20116.js"></script>
+    <script type="text/javascript" src="../Scripts/jquery-ui-1.12.1.js"></script>
+	<script type="text/javascript" src="../Scripts/SC9L20116.js?20161107130000"></script>
 </head>
 <body>
     <div class="popupMain">
@@ -230,73 +233,15 @@
                         <ul class="inputRow">
                             <li class="inputRowCol1">引渡予定</li>
                             <li class="inputRowCol2">10/22 14:00</li>
-                        </ul>
-                        
-                        <ul class="inputRow bookinfodetail" >
-                            <li class="inputRowBox1 activebtn">待ち</li>
-                            <li class="inputRowBox1">外出</li>
-                            <li class="inputRowCol1">&nbsp</li>
-                            <li class="inputRowBox2">10/14</li>
-                            <li class="inputRowBox2">10:30</li>
-                        </ul>   
-                        <ul class="inputRow justcont">
-                            <li class="inputRowBox3">エア<br>チェック</li>
-                            <li class="inputRowBox3">タッチ<br>アップ</li>
-                            <li class="inputRowBox3">虫取り</li>
-                            <li class="inputRowBox3">タイヤ<br>WAX</li>
-                            <li class="inputRowBox3">送り</li>
-                        </ul>
-                        <ul class="inputRow">
-                            <li><textarea class="inputRowText">エアチェック</textarea></li>
-                        </ul>                                   
+                        </ul>                       
+                        @Html.Partial("_OC9L00212")   
                     </div>
                     <!-- End ContentsArea -->
                 </div>
                 <!-- End popupChip -->
                 <!-- popupChip -->
                 <div class="popupChip visitChip">
-                    <div class="popupChipHeader">来店者情報</div>
-                    <!-- ContentsArea -->
-                    <div class="popupContentsArea">
-                        <ul class="inputRow">
-                            <div class="faceAuthentication">
-                                <div class="faceListLeftArrow"></div>
-                                <div class="faceList">
-                                    <li class="faceChip face001"></li>
-                                    <li class="faceChip face002"></li>
-                                    <li class="faceChip face003"></li>
-                                    <li class="faceChip faceAdd">⊕</li>
-                                </div>
-                                <div class="faceListRightArrow"></div>
-                            </div>
-                        </ul>
-                        <ul class="inputRow">
-                            <li class="inputRowCol4 inputRowlabel">お名前</li>
-                        </ul>
-                        <ul class="inputRow">
-                            <li class="inputRowCol4 inputRowlabel">カナ</li>
-                            <li><input type="text" class="inputRowText1"></input></li>
-                        </ul>
-                        <ul class="inputRow">
-                            <li class="inputRowCol4 inputRowlabel">漢字</li>
-                            <li><input type="text" class="inputRowText1"></input></li>
-                        </ul>
-                        <ul class="inputRow">
-                            <li class="inputRowCol5 inputRowlabel">使用者とのご関係</li>
-                        </ul>
-                        <ul class="inputRow inputRowBoxArea">
-                            <li class="inputRowBox1">ご本人</li>
-                            <li class="inputRowBox1">配偶者</li>
-                            <li class="inputRowBox1">お子様</li>
-                            <li class="inputRowBox1">ご両親</li>
-                            <li class="inputRowBox1">ご友人</li>
-                            <li class="inputRowBox1">その他</li>
-                        </ul>
-                        <ul class="inputRow">
-                            <div class="visitorChip visitorImg001"></div>
-                        </ul>
-                    </div>
-                    <!-- End ContentsArea -->
+                    @Html.Partial("_OC9L00213")   
                 </div>
                 <!-- End popupChip -->
             </div>
@@ -304,8 +249,8 @@
         </div>
         <!-- End popupChips -->
         <ul class="inputRow justcont">
-            <li><button class="popupbtn">登録</button></li>
-            <li><button class="popupbtn">キャンセル</button></li>
+            <li><button class="popupbtn" id="sc9l20116-cancel-button">キャンセル</button></li>
+            <li><button class="popupbtn" id="sc9l20116-regist-button">登録</button></li>
         </ul>
     </div>
     <!-- End popupMain -->

@@ -79,8 +79,9 @@ $(function(){
     });
 
     //face
-    $('.faceList li').on('click', function(e){
-        if($(this).hasClass('faceAdd')){
+    $('.faceList span').on('click', function (e) {
+        if ($(this).hasClass('faceAdd')) {
+            alert("faceAdd");
             null;//TODO
         }else{
             if(!$(this).hasClass('FSelected')){
@@ -93,5 +94,37 @@ $(function(){
     });
 
     $('.defaultTab').click();
+
+    // 初回処理
+    $(document).ready(function () {
+        init();
+    });
+
+    // 初期化
+    function init() {
+
+    };
+
+    // 共通部品読込
+    function loadParts() {
+
+    }
+
+    // 共通部品保存
+    function saveParts() {
+
+    }
+
+    // 登録ボタン押下
+    $("#sc9l20116-regist-button").on('click', function (e) {
+        alert("sc9l20116-regist-button");
+        return false;
+    });
+
+    // キャンセルボタン押下
+    $("#sc9l20116-cancel-button").on('click', function (e) {
+        alert("sc9l20116-cancel-button");
+        return false;
+    });
 
 });

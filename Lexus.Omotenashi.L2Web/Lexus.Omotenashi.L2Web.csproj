@@ -334,6 +334,8 @@
     <Content Include="Views\SC9L20115\_GateCameraSetting.cshtml" />
     <Content Include="Views\SC9L20123\Index.cshtml" />
     <Content Include="Views\SC9L20123\_Detail.cshtml" />
+    <Content Include="Views\SC9L20116\_OC9L00212.cshtml" />
+    <Content Include="Views\SC9L20116\_OC9L00213.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
