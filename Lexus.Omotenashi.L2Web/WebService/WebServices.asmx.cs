@@ -414,12 +414,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 var CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
                                 customerEntity = new TVWL010TDTO();
                                 CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
-                                // 店舗コード
+
                                 customerEntity.CdKaisya = CdKaisya;
-                                //customerEntity.CdTenpo = CdTenpo;
                                 customerEntity.CdCstmr = CdCstmr;
-                                //customerEntity.KnSimei = Trim(customerEntity.KnSimei);
-                                //customerEntity.KjSimei = Trim(customerEntity.KjSimei);
                                 customerEntity.KjOkyakuse = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakuse);
                                 customerEntity.KjOkyakume = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakume);
                                 customerEntity.DtSakusei = DateTime.Now;
@@ -434,7 +431,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
                                 // 店舗コード
                                 carEntity.CdKaisya = CdKaisya;
-                                //carEntity.CdTenpo = CdTenpo;
                                 carEntity.CdVcl = CdVcl;
                                 carEntity.CdCstmr = CdCstmr;
                                 carEntity.KjRikusim = NoRikush;
