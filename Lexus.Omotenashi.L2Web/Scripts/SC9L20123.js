@@ -1,10 +1,21 @@
 $(function(){
     //searchCstVcl
     $('#searchCstVcl').on('click', function (e) {
-        $.post("SC9L20123/Search", {}, function (data) {
-            $('.searchResultDetail').html(data);
-            $('.resultTblDetail').show();
-        });
+        var rikusimKj = $("#rikusimKj").val();
+        var noSyasyuKb = $("#noSyasyuKb").val();
+        var noGyotaiCd = $("#noGyotaiCd").val();
+        var noSeiriNo = $("#noSeiriNo").val();
+        $.post("SC9L20123/Search",
+            {
+                rikusimKj: rikusimKj,
+                noSyasyuKb: noSyasyuKb,
+                noGyotaiCd: noGyotaiCd,
+                noSeiriNo: noSeiriNo
+            },
+            function (data) {
+                $('.searchResultDetail').html(data);
+                $('.resultTblDetail').show();
+            });
     });
 
     //行click
