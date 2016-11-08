@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lexus.Omotenashi.L0Biz.Models
+{
+    /// <summary>
+    /// 受付情報共通部品モデル
+    /// </summary>
+    public class OC9L00212Model
+    {
+        // 会社コード(CD_KAISYA)
+        public string kaisyaCd { get; set; }
+        // 店舗コード(CD_TENPO)
+        public string tenpoCd { get; set; }
+        // 来店通知ID(CD_RTT)
+        public decimal rttCd { get; set; }
+        // 受付時来店目的コード(CD_MOKUTEKI)
+        public decimal mokutekiCd { get; set; }
+        // 受付時来店目的名称(MJ_MOKUTEKI)
+        public string mokutekiMj { get; set; }
+        // 受付時待ち預かり区分(KB_MATIAZUKARI)
+        public string matiazukariKb { get; set; }
+        // 受付時戻り予定日(DD_MODORI)
+        public string modoriDd { get; set; }
+        // 受付時戻り予定時間(TM_MODORI)
+        public string modoriTm { get; set; }
+        // 受付時その他ご用命(MJ_SNTAGYME)
+        public string sntagymeMj { get; set; }
+    }
+}

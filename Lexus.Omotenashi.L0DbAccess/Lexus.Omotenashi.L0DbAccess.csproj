@@ -43,6 +43,8 @@
     <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DTO\MessageDTO.cs" />
     <Compile Include="DTO\NotificationDestinationDTO.cs" />
+    <Compile Include="DTO\OC9L00212DTO.cs" />
+    <Compile Include="DTO\OC9L00213DTO.cs" />
     <Compile Include="DTO\ReservationDTO.cs" />
     <Compile Include="DTO\SettingMasterDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
@@ -56,7 +58,11 @@
     <Compile Include="Interface\IGetMessageRepository.cs" />
     <Compile Include="Interface\IGetReservationListRepository.cs" />
     <Compile Include="Interface\IGetSettingMasterRepository.cs" />
+    <Compile Include="Interface\IOC9L00212Repository.cs" />
+    <Compile Include="Interface\IOC9L00213Repository.cs" />
     <Compile Include="L0DbAccessContext.cs" />
+    <Compile Include="OC9L00212Repository.cs" />
+    <Compile Include="OC9L00213Repository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

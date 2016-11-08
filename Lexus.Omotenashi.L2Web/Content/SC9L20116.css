@@ -43,12 +43,16 @@
     height: 420px;
 }
 
-.bookChip{
-    height: 425px;
+.bookChip1{
+    height: 160px;
+}
+
+.bookChip2{
+    height: 160px;
 }
 
 .visitChip{
-    height: 415px;
+    height: 450px;
 }
 
 .popupContentsArea{

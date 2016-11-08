@@ -7,6 +7,7 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -30,12 +31,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rttCd">来店通知ID</param>
-        /// <param name="cstmrCd">顧客ID</param>
         /// <returns></returns>
-        public OC9L00213Model Load(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
+        public OC9L00213Model Load(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
-            var data = new OC9L00213Model();
-            return data;
+            List<OC9L00213DTO> list = this.DbContext.OC9L00213.GetOC9L00213(kaisyaCd, tenpoCd, rttCd);
+            OC9L00213Model model = new OC9L00213Model();
+            model.visitorList = new List<OC9L00213VisitorModel>();
+            foreach (OC9L00213DTO dto in list)
+            {
+                OC9L00213VisitorModel visitor = new OC9L00213VisitorModel();
+                visitor.rttCd = dto.rttCd;
+                visitor.kaotutiCd = dto.kaotutiCd;
+                visitor.cstmrCd = dto.cstmrCd;
+                visitor.okyakuseKn = dto.okyakuseKn;
+                visitor.okyakumeKn = dto.okyakumeKn;
+                visitor.okyakuseKj = dto.okyakuseKj;
+                visitor.okyakumeKj = dto.okyakumeKj;
+                visitor.zokugaraKb = dto.zokugaraKb;
+                model.visitorList.Add(visitor);
+            }
+            return model;
         }
 
         /// <summary>
@@ -44,7 +59,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="model">保存データ</param>
         public void Commit(OC9L00213Model model)
         {
-
+            List<OC9L00213DTO> list = new List<OC9L00213DTO>();
+            foreach (OC9L00213VisitorModel visitor in model.visitorList)
+            {
+                OC9L00213DTO dto = new OC9L00213DTO();
+                dto.rttCd = visitor.rttCd;
+                dto.kaotutiCd = visitor.kaotutiCd;
+                dto.cstmrCd = visitor.cstmrCd;
+                dto.okyakuseKn = visitor.okyakuseKn;
+                dto.okyakumeKn = visitor.okyakumeKn;
+                dto.okyakuseKj = visitor.okyakuseKj;
+                dto.okyakumeKj = visitor.okyakumeKj;
+                dto.zokugaraKb = visitor.zokugaraKb;
+            }
+            this.DbContext.OC9L00213.UpdateOC9L00213(list);
         }
     }
 }
