@@ -73,8 +73,22 @@ namespace Lexus.Omotenashi.L2DbAccess
                             {
                                 command.Add(":DT_WEL", DateTime.Parse(welcomeDate));
                             }
-                            command.Add(":CD_WELST", welcomeStaffCode);
-                            command.Add(":MJ_WELST", welcomeStaffName);
+                            if (string.IsNullOrEmpty(welcomeStaffCode))
+                            {
+                                command.Add(":CD_WELST", DBNull.Value);
+                            }
+                            else
+                            {
+                                command.Add(":CD_WELST", welcomeStaffCode);
+                            }
+                            if (string.IsNullOrEmpty(welcomeStaffName))
+                            {
+                                command.Add(":MJ_WELST", DBNull.Value);
+                            }
+                            else
+                            {
+                                command.Add(":MJ_WELST", welcomeStaffName);
+                            }
                             command.Add(":CD_KSNSYA", this.UserId);
                             command.Add(":CD_KSNKINO", this.ProgramId);
                             command.Add(":CD_RTT", notifyVisitId);

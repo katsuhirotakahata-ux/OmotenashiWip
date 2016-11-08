@@ -10,6 +10,7 @@ using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
+using System.Data;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -87,6 +88,27 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
             return retCode;
+        }
+
+        /// <summary>
+        /// 来店通知情報を取得する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        public TVWL225TDTO GetNotifyVisitInfo(string notifyVisitId)
+        {
+            DataTable dt = this.DbContext.IC9L20134Repository.GetNotifyVisitInfo(notifyVisitId);
+
+            // 来店通知情報該当無の場合
+            if (dt.Rows.Count <= 0)
+            {
+                return null;
+            }
+
+            TVWL225TDTO dto = new TVWL225TDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
         }
 
         /// <summary>
