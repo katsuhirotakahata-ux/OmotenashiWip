@@ -208,6 +208,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
             sql.AppendLine("WHERE");
             sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
+            sql.AppendLine("  AND TRIM(T1.CD_KAISYA) = :CD_KAISYA");
             sql.AppendLine("  AND TRIM(T1.KJ_RIKUSIM) = :KJ_RIKUSIM");
             sql.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = :KB_NOSYASYU");
             sql.AppendLine("  AND TRIM(T1.CD_NOGYOTAID) = :CD_NOGYOTAID");
