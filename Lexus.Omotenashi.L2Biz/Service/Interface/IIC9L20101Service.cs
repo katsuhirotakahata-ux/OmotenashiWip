@@ -159,5 +159,13 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
         IC9L20101ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate);
+
+        /// <summary>
+        /// 陸支名称DB存在チェック
+        /// </summary>
+        /// <param name="rikush">陸支名称</param>
+        /// <returns>陸支名称DB存在有無</returns>
+        /// <remarks></remarks>
+        int CheckRikush(string rikush);
     }
 }

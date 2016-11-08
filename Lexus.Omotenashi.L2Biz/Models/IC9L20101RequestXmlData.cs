@@ -217,7 +217,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             /// <summary>
             /// 車番エンジン認識業態コード
             /// </summary>
-            public static readonly int NoGyotai = 2;
+            public static readonly int NoGyotai = 1;
 
             /// <summary>
             /// 車番エンジン認識整理番号

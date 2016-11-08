@@ -70,6 +70,26 @@ namespace Lexus.Omotenashi.L2Web.WebService
         //キャンセルフラグ（1:キャンセルする）
         private const string CONST_FGCANCEL_YES = "1";
 
+        /// <summary>
+        /// 終了コード：データチェックエラー(来店通知)
+        /// </summary>
+        private const string ResultCodeCheckError_Notify = "1001";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(車両)
+        /// </summary>
+        private const string ResultCodeCheckError_Vehicle = "1002";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(顧客)
+        /// </summary>
+        private const string ResultCodeCheckError_Customer = "1003";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(徒歩フラグ)
+        /// </summary>
+        private const string ResultCodeCheckError_FgToho = "1004";
+
         #region 機能ID
         /// <summary>
         /// 機能ID：IC9L20101 ナンバー受信IF
@@ -170,12 +190,19 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID_RECV_NUMBER, startDt, true, paraXml);
 
                 // サービスコンテキスト
-                l0ServiceContext = new L0ServiceContext(FUNC_ID_RECV_NUMBER);
                 l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
 
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L20101RequestXmlData(reqXml);
+
+                //陸支コードDB存在チェック
+                int rikushCount = l2ServiceContext.IC9L20101Service.CheckRikush(xmlData.NoRikush);
+
+                if (rikushCount < 1)
+                {
+                    throw new L2WebServiceException("1101", "");
+                }
 
                 Log.Info("非通知設定チェック 開始");
 
@@ -211,35 +238,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // 該当有
                 if (checkInfo)
                 {
-                    // 来店通知テーブルに登録する
-                    int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
-                        CdKaisya,
-                        CdTenpo,
-                        DdKenchi,
-                        NoRikush,
-                        NoSyasyu,
-                        NoGyotai,
-                        NoSeiri,
-                        CdKamera,
-                        KbSyasyu,
-                        KbInOut,
-                        VclPicNm,
-                        "1",       //1:非通知対象
-                        "0",       //0:徒歩でない
-                        "91");     //91:対象外(非通知)
-                }
-                else
-                {
-                    // 来店中の車両のチェック
-                    Log.Info("来店中の車両のチェック 開始");
-
-                    checkInfo = l2ServiceContext.IC9L20101Service.CheckVisitVehicleInfo(
-                        CdKaisya,
-                        CdTenpo,
-                        NoSeiri);//TODO 通知IDどうするか
-
-                    // 該当有
-                    if (checkInfo)
+                    try
                     {
                         // 来店通知テーブルに登録する
                         int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
@@ -256,7 +255,48 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             VclPicNm,
                             "1",       //1:非通知対象
                             "0",       //0:徒歩でない
-                            "90");     //90:対象外(来店中)
+                            "91");     //91:対象外(非通知)
+                    }
+                    catch (Exception) {
+                        throw new L2WebServiceException("9001", "");
+                    }
+                }
+                else
+                {
+                    // 来店中の車両のチェック
+                    Log.Info("来店中の車両のチェック 開始");
+
+                    checkInfo = l2ServiceContext.IC9L20101Service.CheckVisitVehicleInfo(
+                        CdKaisya,
+                        CdTenpo,
+                        NoSeiri);//TODO 通知IDどうするか
+
+                    // 該当有
+                    if (checkInfo)
+                    {
+                        try
+                        {
+                            // 来店通知テーブルに登録する
+                            int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+                                CdKaisya,
+                                CdTenpo,
+                                DdKenchi,
+                                NoRikush,
+                                NoSyasyu,
+                                NoGyotai,
+                                NoSeiri,
+                                CdKamera,
+                                KbSyasyu,
+                                KbInOut,
+                                VclPicNm,
+                                "1",       //1:非通知対象
+                                "0",       //0:徒歩でない
+                                "90");     //90:対象外(来店中)
+                        }
+                        catch (Exception)
+                        {
+                            throw new L2WebServiceException("9001", "");
+                        }
                     }
                     else
                     {
@@ -265,8 +305,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         {
                             CdKaisya = CdKaisya,
                             CdTenpo = CdTenpo,
-                            DtKenti = DateTime.ParseExact(DdKenchi,
-                                 FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
+                            DtKenti = DateTime.Parse(DdKenchi),
                             KjRikusim = NoRikush,
                             KbNosyasyu = NoSyasyu,
                             CdNogyotai = NoGyotai,
@@ -403,12 +442,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 var CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
                                 customerEntity = new TVWL010TDTO();
                                 CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
-                                // 店舗コード
+
                                 customerEntity.CdKaisya = CdKaisya;
-                                //customerEntity.CdTenpo = CdTenpo;
                                 customerEntity.CdCstmr = CdCstmr;
-                                //customerEntity.KnSimei = Trim(customerEntity.KnSimei);
-                                //customerEntity.KjSimei = Trim(customerEntity.KjSimei);
                                 customerEntity.KjOkyakuse = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakuse);
                                 customerEntity.KjOkyakume = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakume);
                                 customerEntity.DtSakusei = DateTime.Now;
@@ -423,7 +459,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
                                 // 店舗コード
                                 carEntity.CdKaisya = CdKaisya;
-                                //carEntity.CdTenpo = CdTenpo;
                                 carEntity.CdVcl = CdVcl;
                                 carEntity.CdCstmr = CdCstmr;
                                 carEntity.KjRikusim = NoRikush;
@@ -517,6 +552,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
                             }
 
+                            if (dtAi21j == null && dtOmtns != null) {
+                                // おもてなし顧客情報を保持
+                                customerEntity = new TVWL010TDTO();
+                                CommonUtil.SetDTOValueFromDataTable(customerEntity, dtOmtns);
+
+                                // おもてなし車両情報を保持
+                                carEntity = new TVWL011TDTO();
+                                CommonUtil.SetDTOValueFromDataTable(carEntity, dtOmtns);
+                            }
+
 
                             Log.Info("車両情報顧客情報取得 終了");
 
@@ -539,6 +584,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             {
                                 case DATA_PRESENCE_ERROR:
                                     message = "来店通知テーブルEntity必須エラー";
+                                    break;
+                                case ResultCodeCheckError_Vehicle:
+                                    message = "おもてなし_車両基本テーブルEntity必須エラー";
+                                    break;
+                                case ResultCodeCheckError_Customer:
+                                    message = "おもてなし_顧客基本テーブルEntity必須エラー";
+                                    break;
+                                case ResultCodeCheckError_FgToho:
+                                    message = "徒歩フラグ必須エラー";
                                     break;
                                 case DATA_UPDATE_ERROR + NOTIFICATON_INSERT:
                                     message = "来店通知_登録エラー";

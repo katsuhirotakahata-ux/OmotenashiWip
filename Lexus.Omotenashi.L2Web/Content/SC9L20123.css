@@ -79,6 +79,7 @@
     width: 180px;
     height: 60px;
     font-size: 38px;
+    vertical-align: top;
 }
 
 .cstinfoTxt{
@@ -110,6 +111,12 @@ select::-ms-expand {
     padding-right: 25px;
     padding-top: 15px;
     height: 320px;
+}
+
+.searchResultDetail {
+    -ms-overflow-style: -ms-autohiding-scrollbar;
+    overflow-y:auto;
+    height:600px;
 }
 
 .resultTblHead{

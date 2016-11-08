@@ -88,18 +88,18 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public class RootDetail
         {
             /// <summary>
-            /// ResultInfomationListタグの定義
+            /// ResultInformationListタグの定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultInfomationList", IsNullable = false)]
-            private List<ResultInformation> outResultInfomationList;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultInformationList", IsNullable = false)]
+            private List<ResultInformation> outResultInformationList;
 
             /// <summary>
-            /// ResultInfomationListタグ用のプロパティ
+            /// ResultInformationListタグ用のプロパティ
             /// </summary>
-            public List<ResultInformation> ResultInfomationList
+            public List<ResultInformation> ResultInformationList
             {
-                get { return outResultInfomationList; }
-                set { outResultInfomationList = value; }
+                get { return outResultInformationList; }
+                set { outResultInformationList = value; }
             }
         }
 
