@@ -381,7 +381,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         {
                             notifyEntity.FgYotei = "0";
                         }
-                        notifyEntity.FgToho = notifyEntity.FgToho;
+                        notifyEntity.FgToho = info.FgToho;
                         notifyEntity.CdUkest = "00";
                         notifyEntity.DtSakusei = DateTime.Now;
                         notifyEntity.DtKosin = DateTime.Now;
