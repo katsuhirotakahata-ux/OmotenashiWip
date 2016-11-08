@@ -228,3 +228,13 @@ common */
         width: 26%;
     }
 }*/
+
+#header-menu li ul {
+    z-index:2500;
+
+}
+
+#header-setting li ul {
+    z-index:2500;
+
+}
