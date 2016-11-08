@@ -196,6 +196,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L20101RequestXmlData(reqXml);
 
+                //陸支コードDB存在チェック
+                int rikushCount = l2ServiceContext.IC9L20101Service.CheckRikush(xmlData.NoRikush);
+
+                if (rikushCount < 1)
+                {
+                    throw new L2WebServiceException("1101", "");
+                }
+
                 Log.Info("非通知設定チェック 開始");
 
                 var CdKaisya = xmlData.CdKaisya;

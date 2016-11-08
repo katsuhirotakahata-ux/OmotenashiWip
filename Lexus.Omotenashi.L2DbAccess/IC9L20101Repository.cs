@@ -531,6 +531,34 @@ namespace Lexus.Omotenashi.L2DbAccess
             return value;
         }
 
+        /// <summary>
+        /// 陸支名称DB存在チェック
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <returns></returns>
+        public int GetRikush(string rikush)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT CD_RIKUSI");
+            sql.AppendLine("  FROM TBV0213M@AI21J");
+            sql.AppendLine(" WHERE RTRIM(KJ_RIKUSIM,' 　') = RTRIM(:KJ_RIKUSIM,' 　')");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":KJ_RIKUSIM", rikush);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt.Rows.Count;
+        }
+
         #endregion
     }
 }
