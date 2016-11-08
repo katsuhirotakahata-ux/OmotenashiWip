@@ -493,9 +493,9 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.CommandText = sql.ToString();
 
             // パラメータ構築
-            command.Add(":CD_KAISYA", CdKaisya);
-            command.Add(":CD_TENPO", CdTenpo);
-            command.Add(":CD_SYAIN", CdSyain);
+            command.Add(":CD_KAISYA", ChangeNulltoDBNull(CdKaisya));
+            command.Add(":CD_TENPO", ChangeNulltoDBNull(CdTenpo));
+            command.Add(":CD_SYAIN", ChangeNulltoDBNull(CdSyain));
 
             // 実行
             DataTable dt = new DataTable();
