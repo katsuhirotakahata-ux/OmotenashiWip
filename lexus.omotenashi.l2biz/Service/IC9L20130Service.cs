@@ -270,12 +270,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             // Detailクラスに値をセット
             IC9L20130ResponseXmlData.RootDetail createRespDetail = new IC9L20130ResponseXmlData.RootDetail();
-            createRespDetail.ResultInfomationList = new List<IC9L20130ResponseXmlData.ResultInformation>();
+            createRespDetail.ResultInformationList = new List<IC9L20130ResponseXmlData.ResultInformation>();
 
             // リクエストの件数だけ結果をセットする
             foreach (IC9L20130ResultData info in ret)
             {
-                createRespDetail.ResultInfomationList.Add(new IC9L20130ResponseXmlData.ResultInformation()
+                createRespDetail.ResultInformationList.Add(new IC9L20130ResponseXmlData.ResultInformation()
                 {
                     ResultCode = info.resultCode,
                     Message = info.resultMessage
