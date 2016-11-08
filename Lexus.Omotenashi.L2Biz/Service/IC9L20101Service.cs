@@ -713,6 +713,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     return false;
             }
         }
+
+        /// <summary>
+        /// 陸支名称DB存在チェック
+        /// </summary>
+        /// <param name="rikush">陸支名称</param>
+        /// <returns>陸支名称DB存在有無</returns>
+        /// <remarks>true:該当有, false:該当無</remarks>
+        public int CheckRikush(string rikush)
+        {
+
+            // 陸支名称DB情報を取得
+            int ct = this.DbContext.IC9L20101Repository.GetRikush(rikush);
+            return ct;
+        }
         #endregion
     }
 }
