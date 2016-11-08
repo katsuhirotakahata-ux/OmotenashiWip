@@ -94,5 +94,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <returns>車両ID</returns>
         decimal GetVclCd(DbTransaction trans = null);
 
+        /// <summary>
+        /// 陸支名称DB存在チェック
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <returns></returns>
+        int GetRikush(string rikush);
+
     }
 }
