@@ -18,6 +18,12 @@
         function test3(e) {
             document.getElementById("testText3").textContent = e;
         }
+        function test4(e) {
+            document.getElementById("testText4").textContent = e;
+        }
+        function test5(e) {
+            document.getElementById("testText5").textContent = e;
+        }
     </script>
 </head>
 <body>
@@ -36,6 +42,16 @@
     <p id="testText3">○○月○○日表示</p>
     <div>
         <input type="text" class="day-picker-j" style="text-align:center;height:17.5px;" onchange="test3(this.value);" readonly="readonly" />
+    </div>
+    <p id="testText4">今日ボタン無し</p>
+    <div>
+        <button style="float:left;" onclick="back('calendar03')">◀</button>
+        <input type="text" class="nonTodayButton-picker" name="calendar03" style="float:left;text-align:center;height:17.5px;" onchange="test4(this.value);" readonly="readonly" />
+        <button style="float:none;" onclick="next('calendar03')">▶</button>
+    </div>
+    <p id="testText5">生年月日入力用</p>
+    <div>
+        <input type="text" class="birthday-picker" value="1950/01/01" style="text-align:center;height:17.5px;" onchange="test5(this.value);" readonly="readonly" />
     </div>
 </body>
 </html>

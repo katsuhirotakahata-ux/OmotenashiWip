@@ -176,8 +176,8 @@
             monthNames: ['1月', '2月', '3月', '4月', '5月', '6月',
                 '7月', '8月', '9月', '10月', '11月', '12月'],
             // For formatting
-            monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-                'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            monthNamesShort: ['1月', '2月', '3月', '4月', '5月', '6月',
+                '7月', '8月', '9月', '10月', '11月', '12月'],
             // For formatting
             dayNames: ['Sunday',
                     'Monday',
@@ -291,6 +291,10 @@
             constrainInput: true,
             // True to show button panel, false to not show it
             showButtonPanel: false,
+            // True to show todayButton panel, false to not show it
+            showTodayButtonPanel: false,
+            // True to show cancelButton panel, false to not show it
+            showCancelButtonPanel: false,
             // True to size the input for the date format, false to leave as is
             autoSize: false,
             // The initial disabled state
@@ -1910,7 +1914,7 @@
         /* Generate the HTML for the current state of the date picker. */
         _generateHTML: function(inst) {
             var maxDraw, prevText, prev, nextText, next, currentText, gotoDate,
-                controls, buttonPanel, firstDay, showWeek, dayNames, dayNamesMin,
+                controls, buttonPanel, todayButtonPanel, cancelButtonPanel, firstDay, showWeek, dayNames, dayNamesMin,
                 monthNames, monthNamesShort, beforeShowDay, showOtherMonths,
                 selectOtherMonths, defaultDate, html, dow, row, group, col, selectedDate,
                 cornerClass, calender, thead, day, daysInMonth, leadDays, curRows, numRows,
@@ -1921,6 +1925,8 @@
                     new Date(tempDate.getFullYear(), tempDate.getMonth(), tempDate.getDate())),
                 isRTL = this._get(inst, 'isRTL'),
                 showButtonPanel = this._get(inst, 'showButtonPanel'),
+                showTodayButtonPanel = this._get(inst, 'showTodayButtonPanel'),
+                showCancelButtonPanel = this._get(inst, 'showCancelButtonPanel'),
                 hideIfNoPrevNext = this._get(inst, 'hideIfNoPrevNext'),
                 navigationAsDateFormat = this._get(inst, 'navigationAsDateFormat'),
                 numMonths = this._getNumberOfMonths(inst),
@@ -2005,6 +2011,18 @@
                                                        'ui-priority-secondary ui-corner-all" ' +
                           'data-handler="today" data-event="click"' +
                 '>' + currentText + '</button>' : '') + (isRTL ? '' : controls) + '</div>' : '';
+
+            todayButtonPanel = (showTodayButtonPanel) ?
+                '<div><input type="button" class="ui-button-left" ' +
+                'value="キャンセル" onclick="$.datepicker._hideDatepicker()"/>' +
+                '<input type="button" class="ui-button-right" ' +
+                'value="今日" id="ui-datepicker-now" />' +
+                '</div>' : '';
+
+            cancelButtonPanel = (showCancelButtonPanel) ?
+                '<div><input type="button" class="ui-button-cancel" ' +
+                'value="キャンセル" onclick="$.datepicker._hideDatepicker()"/>' +
+                '</div>' : '';
 
             firstDay = parseInt(this._get(inst, 'firstDay'), 10);
             firstDay = (isNaN(firstDay) ? 0 : firstDay);
@@ -2140,12 +2158,8 @@
                 html += group;
             }
             html += buttonPanel;
-            html += '<div>' +
-                    '<input type="button" class="ui-button-left" ' +
-                    'value="キャンセル" onclick="$.datepicker._hideDatepicker()"/>' +
-                    '<input type="button" class="ui-button-right" ' +
-                    'value="今日" id="ui-datepicker-now" />' +
-                    '</div>';
+            html += todayButtonPanel;
+            html += cancelButtonPanel;
             inst._keyEvent = false;
             return html;
         },
@@ -2212,7 +2226,7 @@
                     for (; year <= endYear; year++) {
                         inst.yearshtml += '<option value="' + year + '"' +
                             (year === drawYear ? ' selected="selected"' : '') +
-                            '>' + year + '</option>';
+                            '>' + year + '年</option>';
                     }
                     inst.yearshtml += '</select>';
 
@@ -5120,24 +5134,43 @@ $(function() {
     * 年月と週の選択機能の無いカレンダーを表示する。
     *
     * @param {boolean} showWeek 週を表示するかを判断する真偽値です。
-    * @param {boolean} showMonth
-    * 年月選択の機能を使用するかを判断する真偽値です。
+    * @param {boolean} showMonth 月選択機能を使用するかを判断する真偽値です。
+    * @param {boolean} showTodayButtonPanel
+    * 「今日」と「キャンセル」ボタンを表示するかを判断する真偽値です。
     */
     $('.day-picker').datepicker({
         showWeek: false,
-        showMonth: false
+        showMonth: false,
+        showTodayButtonPanel: true
+    });
+
+    /**
+    * 年月と週の選択機能の無いカレンダーを表示する。
+    * 今日ボタンを無くしたもの
+    *
+    * @param {boolean} showWeek 週を表示するかを判断する真偽値です。
+    * @param {boolean} showMonth 月選択機能を使用するかを判断する真偽値です。
+    * @param {boolean} showCancelButtonPanel
+    * 「キャンセル」ボタンを表示するかを判断する真偽値です。
+    */
+    $('.nonTodayButton-picker').datepicker({
+        showWeek: false,
+        showMonth: false,
+        showCancelButtonPanel: true
     });
 
     /**
     * 年月と週の選択機能のあるカレンダーを表示する。
     *
     * @param {boolean} showWeek 週を表示するかを判断する真偽値です。
-    * @param {boolean} showMonth
-    * 年月選択の機能を使用するかを判断する真偽値です。
+    * @param {boolean} showMonth 月選択機能を使用するかを判断する真偽値です。
+    * @param {boolean} showTodayButtonPanel
+    * 「今日」と「キャンセル」ボタンを表示するかを判断する真偽値です。
     */
     $('.week-picker').datepicker({
         showWeek: true,
-        showMonth: true
+        showMonth: true,
+        showTodayButtonPanel: true
     });
 
     /**
@@ -5145,19 +5178,43 @@ $(function() {
     * 表示する形式を○○月○○日に変更したもの
     *
     * @param {boolean} showWeek 週を表示するかを判断する真偽値です。
-    * @param {boolean} showMonth
-    * 年月選択の機能を使用するかを判断する真偽値です。
+    * @param {boolean} showMonth 月選択機能を使用するかを判断する真偽値です。
+    * @param {boolean} showTodayButtonPanel
+    * 「今日」と「キャンセル」ボタンを表示するかを判断する真偽値です。
+    * @param {string} dateFormat 日付の表示方法を指定します。
     */
     $('.day-picker-j').datepicker({
         showWeek: false,
         showMonth: false,
+        showTodayButtonPanel: true,
         dateFormat: 'mm月dd日'
+    });
+
+    /**
+    * 年月と週の選択機能の無いカレンダーを表示する。
+    * 生年月日入力に対応したもの
+    *
+    * @param {boolean} showWeek 週を表示するかを判断する真偽値です。
+    * @param {boolean} showMonth 月選択機能を使用するかを判断する真偽値です。
+    * @param {boolean} showCancelButtonPanel
+    * 「キャンセル」ボタンを表示するかを判断する真偽値です。
+    * @param {boolean} changeMonth
+    * 月のセレクトボックスを使用するかを判断する真偽値です。
+    * @param {boolean} changeYear
+    * 年のセレクトボックスを使用するかを判断する真偽値です。
+    */
+    $('.birthday-picker').datepicker({
+        showWeek: false,
+        showMonth: false,
+        showCancelButtonPanel: true,
+        changeMonth: true,
+        changeYear: true
     });
 
     /**
     * カレンダーを表示する時に、起動した場所を判断為のidを取得する。
     */
-    $(document).on('click', '.day-picker, .week-picker, .day-picker-j',
+    $(document).on('click', '.day-picker, .week-picker, .day-picker-j, .birthday-picker, .nonTodayButton-picker',
         function() {
             selectId = $(this).attr('id');
         });
@@ -5429,9 +5486,21 @@ $(document).on('ready',
         var dateFormat = date.getFullYear() + '/' +
                         ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '/' +
                         ('0' + date.getDate()).slice(-2);
-        $('.week-picker').val(dateFormat);
-        $('.day-picker').val(dateFormat);
+        if (!$('.week-picker').val()) {
+            $('.week-picker').val(dateFormat);
+        }
+        if (!$('.day-picker').val()) {
+            $('.day-picker').val(dateFormat);
+        }
+        if (!$('.birthday-picker').val()) {
+            $('.birthday-picker').val(dateFormat);
+        }
+        if (!$('.nonTodayButton-picker').val()) {
+            $('.nonTodayButton-picker').val(dateFormat);
+        }
         dateFormat = ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '月' +
                         ('0' + date.getDate()).slice(-2) + '日';
-        $('.day-picker-j').val(dateFormat);
+        if (!$('.day-picker-j').val()) {
+            $('.day-picker-j').val(dateFormat);
+        }
     });
