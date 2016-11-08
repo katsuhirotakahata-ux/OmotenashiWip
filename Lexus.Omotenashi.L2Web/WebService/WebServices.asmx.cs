@@ -210,35 +210,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // 該当有
                 if (checkInfo)
                 {
-                    // 来店通知テーブルに登録する
-                    int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
-                        CdKaisya,
-                        CdTenpo,
-                        DdKenchi,
-                        NoRikush,
-                        NoSyasyu,
-                        NoGyotai,
-                        NoSeiri,
-                        CdKamera,
-                        KbSyasyu,
-                        KbInOut,
-                        VclPicNm,
-                        "1",       //1:非通知対象
-                        "0",       //0:徒歩でない
-                        "91");     //91:対象外(非通知)
-                }
-                else
-                {
-                    // 来店中の車両のチェック
-                    Log.Info("来店中の車両のチェック 開始");
-
-                    checkInfo = l2ServiceContext.IC9L20101Service.CheckVisitVehicleInfo(
-                        CdKaisya,
-                        CdTenpo,
-                        NoSeiri);//TODO 通知IDどうするか
-
-                    // 該当有
-                    if (checkInfo)
+                    try
                     {
                         // 来店通知テーブルに登録する
                         int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
@@ -255,7 +227,48 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             VclPicNm,
                             "1",       //1:非通知対象
                             "0",       //0:徒歩でない
-                            "90");     //90:対象外(来店中)
+                            "91");     //91:対象外(非通知)
+                    }
+                    catch (Exception) {
+                        throw new L2WebServiceException("9001", "");
+                    }
+                }
+                else
+                {
+                    // 来店中の車両のチェック
+                    Log.Info("来店中の車両のチェック 開始");
+
+                    checkInfo = l2ServiceContext.IC9L20101Service.CheckVisitVehicleInfo(
+                        CdKaisya,
+                        CdTenpo,
+                        NoSeiri);//TODO 通知IDどうするか
+
+                    // 該当有
+                    if (checkInfo)
+                    {
+                        try
+                        {
+                            // 来店通知テーブルに登録する
+                            int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+                                CdKaisya,
+                                CdTenpo,
+                                DdKenchi,
+                                NoRikush,
+                                NoSyasyu,
+                                NoGyotai,
+                                NoSeiri,
+                                CdKamera,
+                                KbSyasyu,
+                                KbInOut,
+                                VclPicNm,
+                                "1",       //1:非通知対象
+                                "0",       //0:徒歩でない
+                                "90");     //90:対象外(来店中)
+                        }
+                        catch (Exception)
+                        {
+                            throw new L2WebServiceException("9001", "");
+                        }
                     }
                     else
                     {
