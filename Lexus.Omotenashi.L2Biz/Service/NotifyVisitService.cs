@@ -102,7 +102,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20115:来店表示(管理モニター))
         /// </summary>
-        private const string TUTI_ID_RAITEN_SC9L20115 = "2010";
+        private const string TUTI_ID_RAITEN_SC9L20115 = "2100";
 
         /// <summary>
         /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20104:来店表示(受付タブレット))
