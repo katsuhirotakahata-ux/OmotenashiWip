@@ -338,10 +338,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         notifyEntity.CdRtt = seq;
                         notifyEntity.CdCstmr = customerEntity.CdCstmr;
-                        notifyEntity.KnMeigimei = customerEntity.KnOkyakuse;
-                        notifyEntity.KnMeigisei = customerEntity.KnOkyakume;
-                        notifyEntity.KjMeigimei = customerEntity.KjOkyakuse;
-                        notifyEntity.KjMeigisei = customerEntity.KjOkyakume;
+                        notifyEntity.KnMeigisei = customerEntity.KnOkyakuse;
+                        notifyEntity.KnMeigimei = customerEntity.KnOkyakume;
+                        notifyEntity.KjMeigisei = customerEntity.KjOkyakuse;
+                        notifyEntity.KjMeigimei = customerEntity.KjOkyakume;
                         notifyEntity.KnSiyosei = customerEntity.KnOkyakuse;
                         notifyEntity.KnSiyomei = customerEntity.KnOkyakume;
                         notifyEntity.KjSiyosei = customerEntity.KjOkyakuse;
