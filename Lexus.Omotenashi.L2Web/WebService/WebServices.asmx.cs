@@ -170,7 +170,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID_RECV_NUMBER, startDt, true, paraXml);
 
                 // サービスコンテキスト
-                l0ServiceContext = new L0ServiceContext(FUNC_ID_RECV_NUMBER);
                 l2ServiceContext = new L2ServiceContext(FUNC_ID_RECV_NUMBER);
 
                 // XML項目の取得とともに値の検査を行う
@@ -265,8 +264,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         {
                             CdKaisya = CdKaisya,
                             CdTenpo = CdTenpo,
-                            DtKenti = DateTime.ParseExact(DdKenchi,
-                                 FMT_DT, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None),
+                            DtKenti = DateTime.Parse(DdKenchi),
                             KjRikusim = NoRikush,
                             KbNosyasyu = NoSyasyu,
                             CdNogyotai = NoGyotai,
@@ -515,6 +513,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
                                 carEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
                                 carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+                            }
+
+                            if (dtAi21j == null && dtOmtns != null) {
+                                // おもてなし顧客情報を保持
+                                customerEntity = new TVWL010TDTO();
+                                CommonUtil.SetDTOValueFromDataTable(customerEntity, dtOmtns);
+
+                                // おもてなし車両情報を保持
+                                carEntity = new TVWL011TDTO();
+                                CommonUtil.SetDTOValueFromDataTable(carEntity, dtOmtns);
                             }
 
 
