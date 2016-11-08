@@ -13,7 +13,7 @@ using System.Web.Http;
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
     /// <summary>
-    /// メニュー項目情報を保持するクラス
+    /// メニュー項目情報を保持Bするクラス
     /// </summary>
     public class HeaderMenuItem
     {

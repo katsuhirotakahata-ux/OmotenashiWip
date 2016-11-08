@@ -223,22 +223,24 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\knockout-2.2.0.debug.js" />
     <Content Include="Scripts\knockout-2.2.0.js" />
-    <Content Include="Scripts\L3Common.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\OC9L00203.js" />
+    <Content Include="Scripts\OC9L00206.js" />
+    <Content Include="Scripts\OC9L00207.js" />
+    <Content Include="Scripts\OC9L00208.js" />
+    <Content Include="Scripts\OC9L00209.js" />
+    <Content Include="Scripts\OC9L00210.js" />
+    <Content Include="Scripts\OC9L00211.js" />
     <Content Include="Scripts\SC9L00401.js" />
     <Content Include="Scripts\_references.js" />
-    <Content Include="Web.config">
-      <SubType>Designer</SubType>
-    </Content>
+    <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
     <Content Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
-    <Content Include="Views\Web.config">
-      <SubType>Designer</SubType>
-    </Content>
+    <Content Include="Views\Web.config" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
@@ -246,7 +248,6 @@
     <Content Include="Views\DummyLoginTest\Index.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
-    <Content Include="Views\Shared\SC9L00401.cshtml" />
     <Content Include="Views\Shared\_OC9L00206.cshtml" />
     <Content Include="Views\Shared\_OC9L00206_Anniversary.cshtml" />
     <Content Include="Views\Shared\_OC9L00206_Info.cshtml" />
@@ -258,14 +259,13 @@
     <Content Include="Views\Shared\_OC9L00210.cshtml" />
     <Content Include="Views\Shared\_OC9L00211.cshtml" />
     <Content Include="Views\OC9L00206\Index.cshtml" />
+    <Content Include="Views\Shared\SC9L00401.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="packages.config">
-      <SubType>Designer</SubType>
-    </Content>
+    <Content Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

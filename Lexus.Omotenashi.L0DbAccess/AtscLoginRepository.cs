@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             string sql =
                 "SELECT CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, DD_SAISINUP "
-                + "FROM TVWP005T "
+                + "FROM TBV0214M@ai21j "
                 + "WHERE CD_KAISYA = :CD_KAISYA "
                 + "  AND CD_SYAIN = :CD_SYAIN ";
 
