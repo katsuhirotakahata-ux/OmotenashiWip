@@ -1,17 +1,19 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20123Model
+@using Lexus.Omotenashi.L0Biz.Models
 
 <table class="resultTblDetail">
-    @if (Model != null && Model.Notification != null)
+    @if (Model != null && Model.Detail != null)
     {
-        foreach (var item in Model.Notification)
+        foreach (var item in Model.Detail)
         {
         <tr>
-            <td>@item.KjRikusim 328 あ 8888</td>
-            <td>@item.MjColor</td>
-            <td>@item.KjSiyosei @item.KjSiyomei</td>
-            <td>@item.CdWelst</td>
-            <td>@item.MjWelst</td>
-            <td>@item.MjWelst</td>
+            <td>@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai @item.NoNoseiri</td>
+            <td>@item.MjSyamei ( @ChangeUtility.ChangeColorName(item.MjColor) )</td>
+            <td>@item.KjOkyakuse　@item.KjOkyakume</td>
+            <td>@item.NoTel</td>
+            <td>@item.MjKonyutenpo</td>
+            <td>@item.KjTntsc</td>
+            <td>@item.TODO</td>
         </tr>
         }
     }

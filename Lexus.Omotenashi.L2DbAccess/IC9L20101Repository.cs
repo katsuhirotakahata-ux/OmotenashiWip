@@ -110,8 +110,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , VHC.MJ_SYAMEI");
             sql.AppendLine("  , VHC.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("  , T04.NO_TEL");
-            sql.AppendLine("  , T08.CD_JTSTAFF AS CD_TNTSC");
-            sql.AppendLine("  , M2142.KJ_SYAINMEI AS KJ_TNTSC");
+            sql.AppendLine("  , NVL(P008.CD_STAFF,T08.CD_JTSTAFF) AS CD_TNTSC");
+            sql.AppendLine("  , CASE WHEN P008.CD_STAFF IS NOT NULL THEN  M2141.KJ_SYAINMEI ELSE M2142.KJ_SYAINMEI END AS KJ_TNTSC");
             sql.AppendLine("  , TRIM(T04.KN_OKYAKUSE) || ' ' || TRIM(T04.KN_OKYAKUME) AS KN_SIMEI");
             sql.AppendLine("  , TRIM(T04.KJ_OKYAKUM1) || ' ' || TRIM(T04.KJ_OKYAKUM2) AS KJ_SIMEI ");
             sql.AppendLine("  , TRIM(T04.KN_OKYAKUSE) AS KN_OKYAKUSE");
@@ -147,6 +147,16 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  INNER JOIN TBTEC04G@ai21j T04 /* 顧客管理ＤＢ */");
             sql.AppendLine("    ON T04.CD_KAISYA = VHC.CD_KAISYA ");
             sql.AppendLine("    AND T04.CD_OKYAKU = VHC.ID_CSTMR ");
+            sql.AppendLine("  LEFT JOIN TBAZ006M@AI21J P008 /* 顧客担当DB */");
+            sql.AppendLine("    ON VHC.CD_KAISYA = P008.CD_KAISYA ");
+            sql.AppendLine("    AND VHC.ID_CSTMR = P008.CD_OKYAKU ");
+            sql.AppendLine("    AND ( ");
+            sql.AppendLine("      P008.KB_TANTOBUN = '1' ");
+            sql.AppendLine("      OR P008.KB_TANTOBUN IS NULL");
+            sql.AppendLine("    ) ");
+            sql.AppendLine("  LEFT JOIN TBV0214M@AI21J M2141 /* 社員DB */");
+            sql.AppendLine("    ON P008.CD_KAISYA = M2141.CD_KAISYA ");
+            sql.AppendLine("    AND P008.CD_STAFF = M2141.CD_SYAIN ");
             sql.AppendLine("  LEFT JOIN TBTEC08G@ai21j T08 /* Ｊ顧客付加ＤＢ */");
             sql.AppendLine("  ON VHC.ID_CSTMR = T08.CD_OKYAKU");
             sql.AppendLine("  AND VHC.CD_KAISYA = T08.CD_KAISYA");

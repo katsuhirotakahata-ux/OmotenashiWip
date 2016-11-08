@@ -1,0 +1,100 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
+
+namespace Lexus.Omotenashi.L2Biz.Models
+{
+    /// <summary>
+    /// 顧客車両情報を保持するデータクラス
+    /// </summary>
+    public class SC9L20123Detail
+    {
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column("CD_TENPO")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ陸支名称
+        /// </summary>
+        [Column("KJ_RIKUSIM")]
+        public string KjRikusim { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ車種区分
+        /// </summary>
+        [Column("KB_NOSYASYU")]
+        public string KbNosyasyu { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ業態コード
+        /// </summary>
+        [Column("CD_NOGYOTAI")]
+        public string CdNogyotai { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ整理番号
+        /// </summary>
+        [Column("NO_NOSEIRI")]
+        public string NoNoseiri { get; set; }
+
+        /// <summary>
+        /// 車名
+        /// </summary>
+        [Column("MJ_SYAMEI")]
+        public string MjSyamei { get; set; }
+
+        /// <summary>
+        /// カラー名称
+        /// </summary>
+        [Column("MJ_COLOR")]
+        public string MjColor { get; set; }
+
+        /// <summary>
+        /// お客様漢字姓
+        /// </summary>
+        [Column("KJ_OKYAKUSE")]
+        public string KjOkyakuse { get; set; }
+
+        /// <summary>
+        /// お客様漢字名
+        /// </summary>
+        [Column("KJ_OKYAKUME")]
+        public string KjOkyakume { get; set; }
+
+        /// <summary>
+        /// 電話番号
+        /// </summary>
+        [Column("NO_TEL")]
+        public string NoTel { get; set; }
+
+        /// <summary>
+        /// 購入店舗
+        /// </summary>
+        [Column("MJ_KONYUTENPO")]
+        public string MjKonyutenpo { get; set; }
+
+        /// <summary>
+        /// 担当SC
+        /// </summary>
+        [Column("KJ_TNTSC")]
+        public string KjTntsc { get; set; }
+
+        /// <summary>
+        /// 本日予約 TODO
+        /// </summary>
+        [Column("TODO")]
+        public string TODO { get; set; }
+
+    }
+}

@@ -40,8 +40,8 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string tel { get; set; }
         
         /// <summary>
-        /// 来店通知テーブルEntity
+        /// 明細部
         /// </summary>
-        public List<TVWL225TDTO> Notification { get; set; }
+        public List<SC9L20123Detail> Detail { get; set; }
     }
 }

@@ -67,12 +67,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 検索
         /// </summary>
         /// <returns></returns>
-        public ActionResult Search()
+        public ActionResult Search(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
-            Model.Notification = this.Context.SC9L20123Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), DateTime.Now.ToString());
+            Model.Detail = this.Context.SC9L20123Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
             return PartialView("_Detail", Model);
         }
-
 
         #endregion
     }

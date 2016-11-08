@@ -41,11 +41,28 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="tuutiDt">通知日</param>
         /// <returns></returns>
-        public List<TVWL225TDTO> GetInitData(string kaisyaCd, string tenpoCd, string tuutiDt)
+        public List<SC9L20123Detail> GetInitData(string kaisyaCd, string tenpoCd, string tuutiDt)
         {
-            List<TVWL225TDTO> dto = new List<TVWL225TDTO>();
+            List<SC9L20123Detail> dto = new List<SC9L20123Detail>();
 
             DataTable dt = this.DbContext.SC9L20123Repository.GetCarAndCostomerInfoList(kaisyaCd, tenpoCd, tuutiDt);
+            CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+
+            return dto;
+        }
+
+        /// <summary>
+        /// 明細部データを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tuutiDt">通知日</param>
+        /// <returns></returns>
+        public List<SC9L20123Detail> SearchDetail(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            List<SC9L20123Detail> dto = new List<SC9L20123Detail>();
+
+            DataTable dt = this.DbContext.SC9L20123Repository.GetCarAndCostomerInfoList(kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
             CommonUtil.SetDTOListValueFromDataTable(dto, dt);
 
             return dto;
