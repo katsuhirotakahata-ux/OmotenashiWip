@@ -102,7 +102,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20115:来店表示(管理モニター))
         /// </summary>
-        private const string TUTI_ID_RAITEN_SC9L20115 = "2010";
+        private const string TUTI_ID_RAITEN_SC9L20115 = "2100";
 
         /// <summary>
         /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20104:来店表示(受付タブレット))
@@ -338,10 +338,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         notifyEntity.CdRtt = seq;
                         notifyEntity.CdCstmr = customerEntity.CdCstmr;
-                        notifyEntity.KnMeigimei = customerEntity.KnOkyakuse;
-                        notifyEntity.KnMeigisei = customerEntity.KnOkyakume;
-                        notifyEntity.KjMeigimei = customerEntity.KjOkyakuse;
-                        notifyEntity.KjMeigisei = customerEntity.KjOkyakume;
+                        notifyEntity.KnMeigisei = customerEntity.KnOkyakuse;
+                        notifyEntity.KnMeigimei = customerEntity.KnOkyakume;
+                        notifyEntity.KjMeigisei = customerEntity.KjOkyakuse;
+                        notifyEntity.KjMeigimei = customerEntity.KjOkyakume;
                         notifyEntity.KnSiyosei = customerEntity.KnOkyakuse;
                         notifyEntity.KnSiyomei = customerEntity.KnOkyakume;
                         notifyEntity.KjSiyosei = customerEntity.KjOkyakuse;
@@ -381,7 +381,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         {
                             notifyEntity.FgYotei = "0";
                         }
-                        notifyEntity.FgToho = notifyEntity.FgToho;
+                        notifyEntity.FgToho = info.FgToho;
                         notifyEntity.CdUkest = "00";
                         notifyEntity.DtSakusei = DateTime.Now;
                         notifyEntity.DtKosin = DateTime.Now;

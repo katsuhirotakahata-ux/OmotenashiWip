@@ -34,13 +34,13 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// 検知日時
         /// </summary>
         [Column("DT_KENTI")]
-        public DateTime DtKenti { get; set; }
+        public DateTime ?DtKenti { get; set; }
 
         /// <summary>
         /// 受付日時
         /// </summary>
         [Column("DT_UKETSIKE")]
-        public DateTime DtUketsike { get; set; }
+        public DateTime ?DtUketsike { get; set; }
 
         /// <summary>
         /// 登録ＮＯ陸支名称
@@ -286,7 +286,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// お出迎え応答日時
         /// </summary>
         [Column("DT_WEL")]
-        public DateTime DtWel { get; set; }
+        public DateTime ?DtWel { get; set; }
 
         /// <summary>
         /// お出迎えスタッフコード
@@ -337,6 +337,12 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string TmModori { get; set; }
 
         /// <summary>
+        /// 受付時その他ご用命
+        /// </summary>
+        [Column("MJ_SNTAGYME")]
+        public string MjSntagyme { get; set; }
+
+        /// <summary>
         /// データ作成日時
         /// </summary>
         [Column("DT_SAKUSEI")]
@@ -371,7 +377,6 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
-
     }
 }
 
