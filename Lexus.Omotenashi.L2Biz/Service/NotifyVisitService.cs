@@ -293,7 +293,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 return ResultCodeCheckError_Vehicle;
             }
-            else if (info.VehicleInfo == null)
+            else if (info.CustomerInfo == null)
             {
                 return ResultCodeCheckError_Customer;
             }
