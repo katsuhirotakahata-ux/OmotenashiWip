@@ -1,0 +1,230 @@
+﻿
+/* 画面遷移メニュー固有スタイル */
+
+#header-logo {
+  height: 37px;
+  margin: 0;
+  padding: 0;
+  width: 209px;
+}
+
+#header-menu {
+  list-style: none;
+  padding: 0;
+}
+
+  #header-menu li {
+    border: none;
+    float: left;
+    height: 38px;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    width: 210px;
+  }
+
+  #header-menu li ul {
+    background-color: none;
+    border: none;
+    display: none;
+    left: -1px;
+    list-style: none;
+    padding: 5px;
+    position: absolute;
+    top: 36px;
+    width: 500px;
+  }
+
+  #header-menu li ul li {
+    border: solid 1px #999;
+    height: 60px;
+    margin: 2px;
+    padding: 0;
+    width: 500px;
+  }
+
+  #header-menu li ul li a {
+    background-color: #00f;
+    color: #fff;
+    display: inline-block;
+    font-size: 1.3em;
+    height: 100%;
+    margin: 0;
+    padding: 5px;
+    text-decoration: none;
+    width: 100%;
+  }
+
+  #header-menu li ul li a:hover {
+    background-color: #66f;
+    color: #333;
+    text-decoration: underline;
+  }
+
+#header-setting-icon {
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+  width: 36px;
+}
+
+#header-setting {
+  list-style: none;
+}
+
+  #header-setting li {
+    border: none;
+    float: right;
+    height: 38px;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    text-align: right;
+    width: 400px;
+  }
+
+  #header-setting li ul {
+    background-color: none;
+    border: none;
+    display: none;
+    left: -100px;
+    list-style: none;
+    padding: 5px;
+    position: absolute;
+    top: 36px;
+    width: 500px;
+  }
+
+  #header-setting li ul li {
+    border: solid 1px #999;
+    float: right;
+    height: 60px;
+    margin: 2px;
+    padding: 0;
+    width: 500px;
+  }
+
+  #header-setting li ul li a {
+    background-color: #00f;
+    color: #fff;
+    display: inline-block;
+    font-size: 1.3em;
+    height: 100%;
+    margin: 0;
+    padding: 5px;
+    text-decoration: none;
+    width: 100%;
+  }
+
+  #header-setting li ul li a:hover {
+    background-color: #66f;
+    color: #333;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+/* メニュー設定画面固有スタイル */
+
+#header-menu-setting {
+  background-color: #999;
+  border: 4px solid #111;
+  display: none;
+  font-size: 0.9em;
+  height: 680px;
+  margin: 0;
+  padding: 0;
+  position: fixed;
+  width: 800px;
+  z-index: 99;
+}
+
+#header-menu-setting-overlay {
+  background-color: rgba(0,0,0,0.75);
+  display: none;
+  height: 120%;
+  left: 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 98;
+}
+
+#header-menu-setting-content {
+  padding: 10px;
+}
+
+.header-name-setting-input {
+  border: 1px solid #111;
+  font-size: 1.0em;
+  line-height: 1.2em;
+  width: 600px;
+}
+
+#header-menu-setting-list {
+  background-color: #eee;
+  border-collapse: collapse;
+  border: 2px solid #111;
+  color: #000;
+  height: 320px;
+  margin: 10px 0;
+  padding: 0;
+  width: 100%;
+}
+
+  #header-menu-setting-list thead,
+  #header-menu-setting-list tbody {
+    display: block;
+  }
+
+  #header-menu-setting-list tbody {
+    height: 320px;
+    overflow-y: scroll;
+    width: 100%;
+  }
+
+  #header-menu-setting-list tbody tr {
+    width: 100%;
+  }
+
+  #header-menu-setting-list tbody tr td {
+    border: 2px solid #111;
+    font-size: 1.0em;
+    height: 1.8em;
+    line-height: 1.4em;
+    margin: 0;
+    padding-left: 4px;
+    padding-right: 12px;
+    word-break: break-all;
+  }
+
+tr.basic-menu {
+  background-color: #aaa;
+}
+
+tr.selected-menu {
+  background-color: #66f;
+}
+
+.header-menu-setting-list-name {
+  background: none;
+  border: none;
+  font-size: 1.0em;
+  width: 250px;
+}
+
+.header-menu-setting-list-url {
+  background: none;
+  border: none;
+  font-size: 1.0em;
+  width: 440px;
+}
+
+.error-message {
+  color: #f00;
+}
+
+.bottom-buttons {
+  text-align: right;
+  margin-bottom: 10px;
+}

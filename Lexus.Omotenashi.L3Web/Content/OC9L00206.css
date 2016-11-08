@@ -1,0 +1,147 @@
+﻿/*--------------------------------------------------
+  情報共通部品 - お客様情報関連で利用するスタイル
+---------------------------------------------------*/
+
+/*----------------*/
+/* お客様情報関連 */
+/*----------------*/
+
+.common-details-new-paragraph {
+  clear: left;
+  margin-top: 3px;
+}
+
+.common-details-picture {
+  float: left;
+  height: 200px;
+  margin-left: 5px;
+  width: 150px;
+}
+
+.common-details-icon {
+  height: 35px;
+  margin-left: 5px;
+  vertical-align: middle;
+  width: 35px;
+}
+
+.common-details-person-name {
+  background: none;
+  margin: 0;
+  padding: 5px;
+  table-layout: fixed;
+  text-align: left;
+  width: 100%;
+}
+
+  .common-details-person-name tr th {
+    color: #ddf;
+    font-size: 16px;
+    font-weight: normal;
+    width: 80px;
+  }
+
+  .common-details-person-name tr td {
+    color: #fff;
+    font-size: 24px;
+    font-weight: normal;
+  }
+
+.common-details-person-suffix {
+  text-align: right;
+}
+
+#common-details-meiginin-kana {
+  font-size: 16px;
+}
+
+#common-details-meiginin {
+  font-size: 30px;
+}
+
+#common-details-siyousya-kana {
+  font-size: 16px;
+}
+
+#common-details-siyousya {
+  font-size: 32px;
+}
+
+.common-details-person-info {
+  background: none;
+  margin: 0;
+  padding: 5px;
+  table-layout: fixed;
+  text-align: left;
+  width: 100%;
+}
+
+  .common-details-person-info tr th {
+    color: #ddf;
+    font-size: 16px;
+    font-weight: normal;
+    width: 80px;
+  }
+
+  .common-details-person-info tr td {
+    color: #fff;
+    font-size: 24px;
+    font-weight: normal;
+  }
+
+#common-details-tunagari {
+  width: 60px;
+}
+
+#common-details-juyodo {
+  width: 80px;
+}
+
+.common-details-subhead {
+  color: #ddf;
+  font-size: 16px;
+}
+
+/*------------*/
+/* 記念日関連 */
+/*------------*/
+
+.common-details-family-name-col {
+  width: 30%;
+}
+
+.common-details-family-name {
+  background: none;
+  border: none;
+  width: 120px;
+}
+
+.common-details-family-relation-col {
+  width: 70px;
+}
+
+.common-details-family-relation {
+  background: none;
+  border: none;
+  width: 70px;
+}
+
+.common-details-family-event-col {
+  width: 120px;
+}
+
+.common-details-family-event {
+  background: none;
+  border: none;
+  width: 120px;
+}
+
+.common-details-family-date-col {
+  width: 120px;
+}
+
+.common-details-family-date {
+  background: none;
+  border: none;
+  width: 120px;
+}

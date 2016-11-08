@@ -132,13 +132,29 @@
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
+    <Compile Include="Controllers\OC9L00206Controller.cs" />
+    <Compile Include="Controllers\OC9L00207Controller.cs" />
+    <Compile Include="Controllers\OC9L00208Controller.cs" />
+    <Compile Include="Controllers\OC9L00209Controller.cs" />
+    <Compile Include="Controllers\OC9L00210Controller.cs" />
+    <Compile Include="Controllers\OC9L00211Controller.cs" />
+    <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\Common.css" />
     <Content Include="Content\L3Common.css" />
+    <Content Include="Content\OC9L00203.css" />
+    <Content Include="Content\OC9L00206.css" />
+    <Content Include="Content\OC9L00207.css" />
+    <Content Include="Content\OC9L00208.css" />
+    <Content Include="Content\OC9L00209.css" />
+    <Content Include="Content\OC9L00210.css" />
+    <Content Include="Content\OC9L00211.css" />
+    <Content Include="Content\SC9L00401.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -183,6 +199,16 @@
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
+    <Content Include="HeaderMenu.html" />
+    <Content Include="Image\cake.png" />
+    <Content Include="Image\caution.png" />
+    <Content Include="Image\close.png" />
+    <Content Include="Image\e_care.png" />
+    <Content Include="Image\lexus_logo.png" />
+    <Content Include="Image\no_image.png" />
+    <Content Include="Image\setting.png" />
+    <Content Include="Image\todo.png" />
+    <Content Include="Image\toku.png" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
@@ -199,6 +225,7 @@
     <Content Include="Scripts\knockout-2.2.0.js" />
     <Content Include="Scripts\L3Common.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\SC9L00401.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -219,10 +246,21 @@
     <Content Include="Views\DummyLoginTest\Index.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
+    <Content Include="Views\Shared\SC9L00401.cshtml" />
+    <Content Include="Views\Shared\_OC9L00206.cshtml" />
+    <Content Include="Views\Shared\_OC9L00206_Anniversary.cshtml" />
+    <Content Include="Views\Shared\_OC9L00206_Info.cshtml" />
+    <Content Include="Views\Shared\_OC9L00206_PurchaseHistory.cshtml" />
+    <Content Include="Views\Shared\_OC9L00206_VisitHistory.cshtml" />
+    <Content Include="Views\Shared\_OC9L00207.cshtml" />
+    <Content Include="Views\Shared\_OC9L00208.cshtml" />
+    <Content Include="Views\Shared\_OC9L00209.cshtml" />
+    <Content Include="Views\Shared\_OC9L00210.cshtml" />
+    <Content Include="Views\Shared\_OC9L00211.cshtml" />
+    <Content Include="Views\OC9L00206\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Image\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config">

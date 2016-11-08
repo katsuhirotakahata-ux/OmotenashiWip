@@ -1,0 +1,43 @@
+﻿/*--------------------------------------------------
+  情報共通部品 - ToDoリスト関連で利用するスタイル
+---------------------------------------------------*/
+
+.common-details-todo-content-col {
+  width: 55%;
+}
+
+.common-details-todo-content {
+  background: none;
+  border: none;
+  width: 180px;
+}
+
+.common-details-todo-proc-col {
+  width: 60px;
+}
+
+.common-details-todo-proc {
+  background: none;
+  border: none;
+  width: 60px;
+}
+
+.common-details-todo-notice-col {
+  width: 80px;
+}
+
+.common-details-todo-notice {
+  background: none;
+  border: none;
+  width: 80px;
+}
+
+.common-details-todo-staff-col {
+  width: 100px;
+}
+
+.common-details-todo-staff {
+  background: none;
+  border: none;
+  width: 100px;
+}

@@ -1,0 +1,158 @@
+﻿@{
+  ViewBag.Title = "顧客情報詳細部品";
+}
+
+@section header{
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00203.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00206.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00207.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00208.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00209.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00210.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00211.css")" />
+  <script type="text/javascript" charset="SJIS" src="@Url.Content("~/Scripts/OC9L00203.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00206.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00207.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00208.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00209.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00210.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00211.js")"></script>
+}
+
+@section scripts{
+<script>
+
+  $(function() {
+    OC9L00206.setControllerPath('@Url.Content("~/OC9L00206")');
+    OC9L00207.setControllerPath('@Url.Content("~/OC9L00207")');
+    OC9L00208.setControllerPath('@Url.Content("~/OC9L00208")');
+    OC9L00209.setControllerPath('@Url.Content("~/OC9L00209")');
+    OC9L00210.setControllerPath('@Url.Content("~/OC9L00210")');
+    OC9L00211.setControllerPath('@Url.Content("~/OC9L00211")');
+
+    /**
+     * 予約詳細ダイアログを開く
+     */
+    $('.common-details-open').click(function() {
+      $('#common-details').fadeIn('fast');
+      loadCustomerDetailsSample('02', '108', 1, 2, 3, 4, 5);
+    });
+
+    /**
+     * 予約詳細ダイアログを閉じる
+     */
+    $('.common-details-close').click(function() {
+      $('#common-details').fadeOut('fast');
+    });
+
+    /**
+     * 入力データを登録して、予約詳細ダイアログを閉じる
+     */
+    $('.common-details-regist').click(function() {
+      commitCustomerDetailsSample();
+    });
+  });
+
+  /**
+   * 顧客情報詳細部品の全データを読み込むサンプル関数です。
+   */
+  function loadCustomerDetailsSample(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, rttCd, yoyakuId) {
+    // 並列に読み込み
+    $.when(
+     
+      OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),
+      OC9L00207.load(kaisyaCd, vclCd, cstmrCd),
+      OC9L00208.load(kaisyaCd, vclCd, cstmrCd),
+      OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId),
+      OC9L00210.load(kaisyaCd, todoId),
+      OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd))
+    .done(function() {
+      // 全データの読み込みが完了
+    })
+    .fail(function(msg) {
+      // エラーが発生
+      alert(msg);
+    });
+  }
+
+  /**
+  * 顧客情報詳細部品の全データを保存するサンプル関数です。
+  */
+  function commitCustomerDetailsSample() {
+    // 順番に保存
+    OC9L00206.commit()
+    .then(OC9L00207.commit)
+    .then(OC9L00209.commit)
+    .then(OC9L00210.commit)
+    .then(OC9L00211.commit)
+    .done(function() {
+      // 全データの保存が完了
+      $('#common-details').fadeOut('fast');
+    })
+    .fail(function(msg) {
+      // エラーが発生
+      alert(msg);
+    });
+  }
+</script>
+}
+
+<h2>顧客情報詳細部品</h2>
+
+<p>
+  <a class="common-details-open">詳細ダイアログを開く</a>
+</p>
+
+<div id="common-details">
+  <div class="common-details-border">
+    <div class="common-details-title">
+      <span>予約詳細</span>
+      <div class="common-details-close">
+        <img id="common-details-close-img" src="@Url.Content("~/Image/close.png")" alt="✖" />
+      </div>
+    </div>
+    <div class="common-details-body-out">
+      <div class="common-details-body-in">
+        <div class="common-details-col-out">
+          <div class="common-details-row2">
+            <div class="common-details-col-in">
+              <!-- お客様情報 -->
+              @Html.Partial("_OC9L00206")
+            </div>
+          </div>
+        </div>
+        <div class="common-details-col-out">
+          <div class="common-details-col-in">
+            <div class="common-details-row4">
+              <!-- 車両情報　 -->
+              @Html.Partial("_OC9L00207")
+            </div>
+            <div class="common-details-row4">
+              <!-- ｅケア　　 -->
+              @Html.Partial("_OC9L00208")
+            </div>
+            <div class="common-details-row2">
+              <!-- 予約情報　 -->
+              @Html.Partial("_OC9L00209")
+            </div>
+          </div>
+        </div>
+        <div class="common-details-col-out">
+          <div class="common-details-col-in">
+            <div class="common-details-row2">
+              <!-- ToDoリスト -->
+              @Html.Partial("_OC9L00210")
+            </div>
+            <div class="common-details-row2">
+              <!-- 留意事項　 -->
+              @Html.Partial("_OC9L00211")
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="common-details-buttons">
+      <button class="btn common-details-regist">登 　 録</button>
+    </div>
+  </div>
+</div>
