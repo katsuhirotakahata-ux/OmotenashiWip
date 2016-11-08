@@ -70,6 +70,26 @@ namespace Lexus.Omotenashi.L2Web.WebService
         //キャンセルフラグ（1:キャンセルする）
         private const string CONST_FGCANCEL_YES = "1";
 
+        /// <summary>
+        /// 終了コード：データチェックエラー(来店通知)
+        /// </summary>
+        private const string ResultCodeCheckError_Notify = "1001";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(車両)
+        /// </summary>
+        private const string ResultCodeCheckError_Vehicle = "1002";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(顧客)
+        /// </summary>
+        private const string ResultCodeCheckError_Customer = "1003";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(徒歩フラグ)
+        /// </summary>
+        private const string ResultCodeCheckError_FgToho = "1004";
+
         #region 機能ID
         /// <summary>
         /// 機能ID：IC9L20101 ナンバー受信IF
@@ -556,6 +576,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             {
                                 case DATA_PRESENCE_ERROR:
                                     message = "来店通知テーブルEntity必須エラー";
+                                    break;
+                                case ResultCodeCheckError_Vehicle:
+                                    message = "おもてなし_車両基本テーブルEntity必須エラー";
+                                    break;
+                                case ResultCodeCheckError_Customer:
+                                    message = "おもてなし_顧客基本テーブルEntity必須エラー";
+                                    break;
+                                case ResultCodeCheckError_FgToho:
+                                    message = "徒歩フラグ必須エラー";
                                     break;
                                 case DATA_UPDATE_ERROR + NOTIFICATON_INSERT:
                                     message = "来店通知_登録エラー";
