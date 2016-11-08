@@ -228,3 +228,18 @@ common */
         width: 26%;
     }
 }*/
+
+
+/* 
+   TODO:メニューが下に隠れてしまうので、対応 
+        部品側で対応してもらえたら消す
+ */
+#header-menu li ul {
+    z-index:2500;
+
+}
+
+#header-setting li ul {
+    z-index:2500;
+
+}

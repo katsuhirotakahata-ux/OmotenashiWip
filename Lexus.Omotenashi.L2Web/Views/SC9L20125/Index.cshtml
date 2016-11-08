@@ -1,15 +1,9 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20125Model
 @{
-    Layout = null;
     ViewBag.Title = "ReceptionBoard";
 }
 
-<!DOCTYPE html>
-<html lang="">
-<head>
-    <meta charset="UTF-8">
-    <title>ReceptonBoard</title>
-	<meta name="Author" content=""/>
+@section header{
 	<!-- Css -->
 	<link rel="stylesheet" type="text/css" href="../Content/L2Common.css">
 	<link rel="stylesheet" type="text/css" href="../Content/L2Common_PC.css">
@@ -21,9 +15,7 @@
 	<script type="text/javascript" src="../Scripts/jquery-2.2.4.min.js"></script>
 	<script type="text/javascript" src="../Scripts/jquery.unobtrusive-ajax.min.js"></script>
     <script type="text/javascript" src="../Scripts/L2Common.js"></script>
-	
-</head>
-<body>
+}
 
     <!-- 削除処理 -->
     @using (Ajax.BeginForm("Delete", "SC9L20125", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "NonNotifyListArea", LoadingElementId = "divLoadingIcon" }))
@@ -46,12 +38,12 @@
 	<!-- End Overlay -->
    
 	<!-- Header -->
-    <div id="headerArea" class="header">
+@*    <div id="headerArea" class="header">
         <div class="headerLogo">
             <img src="../Image/log.png" alt="">
         </div>
         <div class="headerTitle">ReceptionBoard</div>
-    </div>
+    </div>*@
 	<!-- End Header -->
 	
 	<!-- MainArea -->
@@ -96,9 +88,8 @@
         
     </div>
     <!-- End MainArea -->
-</body>
-</html>
 
+@section scripts{
 <script type="text/javascript">
     $(function () {
 
@@ -136,3 +127,4 @@
         });
     });
 </script>
+}

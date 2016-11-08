@@ -811,35 +811,42 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L20134RequestXmlData(reqXml);
 
-                //リクエストXML.キャンセルフラグ<>1の場合
-                if (!CONST_FGCANCEL_YES.Equals(xmlData.FgCancel))
+                //来店通知情報を取得する
+                TVWL225TDTO dto = l2ServiceContext.IC9L20134Service.GetNotifyVisitInfo(xmlData.NotifyVisitId);
+                if (dto == null)
                 {
-                    // お出迎え対応スタッフ情報の更新
-                    resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData);
+                    resultCode = DATA_PRESENCE_ERROR;
                 }
                 else
                 {
-                    //リクエストXML.キャンセルフラグ＝1の場合
-                    resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
+                    //リクエストXML.キャンセルフラグ<>1の場合
+                    if (!CONST_FGCANCEL_YES.Equals(xmlData.FgCancel))
+                    {
+                        // お出迎え対応スタッフ情報の更新
+                        resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData);
+                    }
+                    else
+                    {
+                        //リクエストXML.キャンセルフラグ＝1の場合
+                        resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
+                    }
+
+                    //更新結果が０件場合、終了コードを設定し処理を終了する			
+                    if (resultCode == WebServiceUtil.Succeed)
+                    {
+                        //関連機能への通知を行う
+                        L0ServiceContext l0ServiceContent = new L0ServiceContext("IC9L20134");
+                        Dictionary<string, string> parameters = new Dictionary<string, string>();
+
+                        //来店表示（管理モニター）への通知
+                        parameters.Add("CAMERACODE", dto.CdGcamera);
+                        l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.KaisyaCode, xmlData.TenpoCode.PadRight(3, ' '), "2200", parameters);
+
+                        //来店通知（AS,警備用）への通知
+                        parameters = new Dictionary<string, string>();//TODO 仕様待ち
+                        l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.KaisyaCode, xmlData.TenpoCode.PadRight(3, ' '), "2070", parameters);
+                    }
                 }
-
-                //更新結果が０件場合、終了コードを設定し処理を終了する			
-                if (resultCode != WebServiceUtil.Succeed)
-                {
-                    return resData;
-                }
-
-                //関連機能への通知を行う
-                L0ServiceContext l0ServiceContent = new L0ServiceContext("IC9L20134");
-                Dictionary<string, string> parameters = new Dictionary<string, string>();
-
-                //来店表示（管理モニター）への通知
-                //parameters.Add("CAMERACODE", "");//TODO 引数.カメラコード存在しない
-                l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.KaisyaCode, xmlData.TenpoCode.PadRight(3, ' '), "2200", parameters);
-
-                //来店通知（AS,警備用）への通知
-                l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.KaisyaCode, xmlData.TenpoCode.PadRight(3, ' '), "2070", parameters);
-
             }
             catch (L2WebServiceException wex)
             {

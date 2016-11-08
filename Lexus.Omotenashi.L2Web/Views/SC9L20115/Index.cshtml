@@ -1,37 +1,31 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
 @{
-    Layout = null;
+    ViewBag.Title = "ReceptionBoard";
 }
 
-<!DOCTYPE html>
-<html lang="">
-<head>
-    <meta charset="UTF-8">
-    <title>ReceptonBoard</title>
-    <meta name="Author" content="" />
+@section header{
     <!-- CSS -->
     <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css">
     <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css">
     <link rel="stylesheet" type="text/css" href="~/Content/Management.css">
     <link rel="stylesheet" type="text/css" href="~/Content/Management_PC.css">
-  　<link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css" />
     <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css">
-
+    <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css">
     <!-- script -->
     <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
     <script type="text/javascript" src="~/Scripts/jquery-ui-1.12.1.min.js"></script>
     <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js"></script>
     <script type="text/javascript" src="~/Scripts/jquery.cookie.js"></script>
     <script type="text/javascript" src="~/Scripts/common.js?1"></script>
-    <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js"></script>
     <script type="text/javascript" src="~/Scripts/L2Common.js?20161025000002"></script>
+    <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?20161025000002"></script>
     <script type="text/javascript" src="~/Scripts/SC9L20115.js?20161025000003"></script>
-
+    
     <script>
-        // プッシュID登録
-        icrop.getUser = function () {
-            return '@Model.PushUserId'
+            // プッシュID登録
+            icrop.getUser = function () {
+                return '@Model.PushUserId'
         };
 
         // 通知履歴ボタン押下
@@ -49,8 +43,8 @@
             setTimeout(function () { e.src = p; }, 1000);
         }
     </script>
-</head>
-<body>
+}
+
     <!-- Loading -->
     <div id="divLoadingIcon">
         <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
@@ -62,6 +56,7 @@
     <!-- End Overlay -->
 
     <!-- Header -->
+@*
     <div id="headerArea" class="header">
         <div class="headerLogo">
             <img id="Logo" src="@Url.Content("~/Image/Common/Logo.png")" alt="">
@@ -69,6 +64,7 @@
         <div class="headerTitle">ReceptionBoard</div>
         <div class="dateTime"></div>
     </div>
+*@
     <!-- End Header -->
 
     <!-- MainArea -->
@@ -191,6 +187,3 @@
 
     </div>
     <!-- End MainArea -->
-
-</body>
-</html>
