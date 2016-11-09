@@ -70,14 +70,14 @@
     margin-right:10%;
 }
 #ui-datepicker-div .ui-button-cancel{
-    width:50%;
+    width:32%;
     margin-bottom:0.4em;
     background: #444444 url("themes/base/images/ui-bg_highlight-soft_44_444444_1x100.png") 50% 50% repeat-x;
     border-color:gray;
     border-width:1px;
     color:white;
     float:left;
-    margin-left:25%;
+    margin-left:34%;
 }
 .ui-datepicker-title select.ui-datepicker-year,
 .ui-datepicker-title select.ui-datepicker-month{
