@@ -8,50 +8,44 @@
     <link href="../../Content/OC9L00203.css" rel="stylesheet">
     <title>カレンダー</title>
     <script>
-        //onchangeイベントが動作しているかの確認用
-        function test1(e) {
-            document.getElementById("testText1").textContent = e;
-        }
-        function test2(e) {
-            document.getElementById("testText2").textContent = e;
-        }
-        function test3(e) {
-            document.getElementById("testText3").textContent = e;
-        }
-        function test4(e) {
-            document.getElementById("testText4").textContent = e;
-        }
-        function test5(e) {
-            document.getElementById("testText5").textContent = e;
+        // onchangeイベントが動作しているかの確認用
+        function testOnChange(value, id) {
+            document.getElementById(id).textContent = value;
         }
     </script>
 </head>
 <body>
-    <p id="testText1">週選択無し</p>
+    <p id="testNoWeekSelect">週選択無し</p>
     <div>
         <button style="float:left;" onclick="back('calendar01')">◀</button>
-        <input type="text" class="day-picker" name="calendar01" style="float:left;text-align:center;height:17.5px;" onchange="test1(this.value);" readonly="readonly" />
+        <input type="text" class="day-picker" name="calendar01" style="float:left;text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testNoWeekSelect');" readonly="readonly" />
         <button style="float:none;" onclick="next('calendar01')">▶</button>
     </div>
-    <p id="testText2">週選択有り</p>
+    <p id="testWeekSelect">週選択有り</p>
     <div>
         <button style="float:left;" onclick="back('calendar02')">◀</button>
-        <input type="text" class="week-picker" name="calendar02" style="float:left;text-align:center;height:17.5px;" onchange="test2(this.value);" readonly="readonly" />
+        <input type="text" class="week-picker" name="calendar02" style="float:left;text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testWeekSelect');" readonly="readonly" />
         <button style="float:none;" onclick="next('calendar02')">▶</button>
     </div>
-    <p id="testText3">○○月○○日表示</p>
+    <p id="testJapanDisp">○○月○○日表示</p>
     <div>
-        <input type="text" class="day-picker-j" style="text-align:center;height:17.5px;" onchange="test3(this.value);" readonly="readonly" />
+        <input type="text" class="day-picker-j" style="text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testJapanDisp');" readonly="readonly" />
     </div>
-    <p id="testText4">今日ボタン無し</p>
+    <p id="testPeriodSelect">年月選択可能</p>
     <div>
-        <button style="float:left;" onclick="back('calendar03')">◀</button>
-        <input type="text" class="nonTodayButton-picker" name="calendar03" style="float:left;text-align:center;height:17.5px;" onchange="test4(this.value);" readonly="readonly" />
-        <button style="float:none;" onclick="next('calendar03')">▶</button>
+        <input type="text" class="periodSelect-picker" value="1950/01/01" style="text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testPeriodSelect');" readonly="readonly" />
     </div>
-    <p id="testText5">生年月日入力用</p>
+    <p id="testCancelButton">キャンセルボタンのみ</p>
     <div>
-        <input type="text" class="birthday-picker" value="1950/01/01" style="text-align:center;height:17.5px;" onchange="test5(this.value);" readonly="readonly" />
+        <input type="text" class="cancelButton-picker" style="text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testCancelButton');" readonly="readonly" />
+    </div>
+    <p id="testTodayButton">今日ボタンのみ</p>
+    <div>
+        <input type="text" class="todayButton-picker" style="text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testTodayButton');" readonly="readonly" />
+    </div>
+    <p id="testNoButton">ボタン無し</p>
+    <div>
+        <input type="text" class="noButton-picker" style="text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testNoButton');" readonly="readonly" />
     </div>
 </body>
 </html>
