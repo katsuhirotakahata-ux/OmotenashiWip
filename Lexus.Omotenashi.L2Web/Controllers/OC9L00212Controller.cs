@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="RaitenMokutekiCode">来店目的コード</param>
         /// <returns>来店者情報</returns>
         [HttpPost]
-        public object Load(string KaisyaCode, string TenpoCode, int RaitenTutiId, int RaitenMokutekiCode)
+        public ActionResult Load(string KaisyaCode, string TenpoCode, int RaitenTutiId, int RaitenMokutekiCode)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. KaisyaCode:{0}, TenpoCode:{1}, RaitenTutiId:{2}, RaitenMokutekiCode:{2}", KaisyaCode, TenpoCode, RaitenTutiId));
@@ -45,9 +45,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00212", this.Context);
             var person = l0Context.OC9L00212.Load(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode);
 
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            @ViewData["person"] = person;
 
-            return person;
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return PartialView("_OC9L00212");
         }
 
         /// <summary>
