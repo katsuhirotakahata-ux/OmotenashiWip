@@ -1,0 +1,43 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
+
+namespace Lexus.Omotenashi.L0DbAccess.DTO
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    public class OC9L00212DTO
+    {
+        // 会社コード(CD_KAISYA)
+        [Column("CD_KAISYA")]
+        public string kaisyaCd { get; set; }
+        // 店舗コード(CD_TENPO)
+        [Column("CD_TENPO")]
+        public string tenpoCd { get; set; }
+        // 来店通知ID(CD_RTT)
+        [Column("CD_RTT")]
+        public decimal rttCd { get; set; }
+        // 受付時来店目的コード(CD_MOKUTEKI)
+        [Column("CD_MOKUTEKI")]
+        public decimal mokutekiCd { get; set; }
+        // 受付時来店目的名称(MJ_MOKUTEKI)
+        [Column("MJ_MOKUTEKI")]
+        public string mokutekiMj { get; set; }
+        // 受付時待ち預かり区分(KB_MATIAZUKARI)
+        [Column("KB_MATIAZUKARI")]
+        public string matiazukariKb { get; set; }
+        // 受付時戻り予定日(DD_MODORI)
+        [Column("DD_MODORI")]
+        public string modoriDd { get; set; }
+        // 受付時戻り予定時間(TM_MODORI)
+        [Column("TM_MODORI")]
+        public string modoriTm { get; set; }
+        // 受付時その他ご用命(MJ_SNTAGYME)
+        [Column("MJ_SNTAGYME")]
+        public string sntagymeMj { get; set; }
+    }
+}

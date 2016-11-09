@@ -79,8 +79,9 @@ $(function(){
     });
 
     //face
-    $('.faceList li').on('click', function(e){
-        if($(this).hasClass('faceAdd')){
+    $('.faceList span').on('click', function (e) {
+        if ($(this).hasClass('faceAdd')) {
+            alert("faceAdd");
             null;//TODO
         }else{
             if(!$(this).hasClass('FSelected')){
@@ -93,5 +94,4 @@ $(function(){
     });
 
     $('.defaultTab').click();
-
 });

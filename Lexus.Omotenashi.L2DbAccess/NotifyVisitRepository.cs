@@ -133,7 +133,14 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , :KN_SIYOMEI");
             sb.AppendLine("  , :KJ_SIYOSEI");
             sb.AppendLine("  , :KJ_SIYOMEI");
-            sb.AppendLine("  , :KJ_TANSCMEI");
+            sb.AppendLine("  , (");
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  T1.KJ_SYAINMEI");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TBV0214M@AI21J T1");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("  AND T1.CD_SYAIN = :KJ_TANSCMEI)");
             sb.AppendLine("  , (");
             sb.AppendLine("SELECT");
             sb.AppendLine("  T2.KJ_SYAINMEI");
@@ -145,7 +152,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("WHERE");
             sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");
-            sb.AppendLine("  AND T2.CD_SYAIN = :KJ_TANSCPMEI)");
+            sb.AppendLine("  AND T1.CD_SYAIN = :KJ_TANSCPMEI)");
             sb.AppendLine("  , :KJ_KYYOBIT1");
             sb.AppendLine("  , :KJ_KYAYOBI1");
             sb.AppendLine("  , :KJ_KYYOBIT2");
