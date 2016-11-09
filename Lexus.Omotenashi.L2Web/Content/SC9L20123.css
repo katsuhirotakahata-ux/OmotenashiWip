@@ -115,9 +115,13 @@ select::-ms-expand {
 
 .searchResultDetail {
     -ms-overflow-style: -ms-autohiding-scrollbar;
-    overflow-y:auto;
-    height:600px;
+    overflow-y: auto;
+    height: 600px;
 }
+
+    .searchResultDetail::-webkit-scrollbar {
+        padding-right:17px;
+    }
 
 .resultTblHead{
     width: 100%;

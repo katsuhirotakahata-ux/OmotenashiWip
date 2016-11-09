@@ -347,7 +347,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         notifyEntity.KjSiyosei = customerEntity.KjOkyakuse;
                         notifyEntity.KjSiyomei = customerEntity.KjOkyakume;
                         notifyEntity.KbOnaji = "1";
-                        notifyEntity.KjTanscmei = customerEntity.KjTntsc;
+                        notifyEntity.KjTanscmei = customerEntity.CdTntsc;
                         notifyEntity.KjTanscpmei = customerEntity.CdTntsc;
                         notifyEntity.CdVcl = carEntity.CdVcl;
                         notifyEntity.MjSyasyu = carEntity.MjSyamei;
