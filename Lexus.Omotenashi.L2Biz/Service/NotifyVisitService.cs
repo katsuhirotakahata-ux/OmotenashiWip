@@ -10,6 +10,7 @@ using System.Data;
 using System.Configuration;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Net.Mail;
+using System.Globalization;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -352,8 +353,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         notifyEntity.CdVcl = carEntity.CdVcl;
                         notifyEntity.MjSyasyu = carEntity.MjSyamei;
                         notifyEntity.MjColor = carEntity.MjColor;
-                        var dtShodo=new DateTime();
-                        if (DateTime.TryParse(carEntity.DdSyotoro, out dtShodo))
+                        var dtShodo = new DateTime();
+                        if (DateTime.TryParseExact(carEntity.DdSyotoro,"yyyyMMdd",null,DateTimeStyles.None, out dtShodo))
                         {
                             notifyEntity.DtShodo = dtShodo;
                         }
