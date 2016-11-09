@@ -13,7 +13,7 @@ base */
     position: absolute;
     top: 0px;
     left: 0px;
-    width: 1400px;
+    width: 760px;
     height: 170px;
 }
 
@@ -29,16 +29,16 @@ base */
     position: absolute;
     top: 170px;
     left: 290px;
-    width: 1610px;
-    height: 790px;
+    width: 1630px;
+    height: 850px;
 }
 
 #FaceAuthenticationArea{
     position: absolute;
     top: 170px;
     left: 0px;
-    width: 280px;
-    height: 680px;
+    width: 290px;
+    height: 850px;
 }
 
 #VisitContorlerArea{
@@ -864,11 +864,11 @@ andon */
 }
 
 .faceList{
-    height: 708px;
+    height: 745px;
     overflow-x:hidden;
     /*display: -webkit-box;*/ /* Safari */
     /*display: -ms-flexbox;*/
-    margin: 0 5px 0 5px;
+    margin: 0 5px 5px 5px;
     -webkit-box-flex: 1;
     -ms-flex: 1;
     -webkit-box-align: center;
@@ -877,6 +877,9 @@ andon */
     align-items:         center;
     border-left: 5px solid #1f1f1f;
     border-right: 5px solid #1f1f1f;
+    border-bottom: 5px solid #1f1f1f;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
     /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #0d0d0d), color-stop(0.57, #404040), color-stop(0.46, #404040), color-stop(0.00, #0d0d0d));
     background: -webkit-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
     background: -ms-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
@@ -978,8 +981,8 @@ andon */
         height: 120px;
     }
         .faceChip > div ul {
-            width: 300px;
-            height: 170px;
+            width: 120px;
+            height: 130px;
             padding-left: 5px;
             display: -webkit-flex;
             display: -ms-flexbox;
