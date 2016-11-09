@@ -27,12 +27,8 @@ SC9L20115 = {
 
         // ローディングアイコン種別：顔画像エリア
         LOAD_TYPE_FACE: "3"
-    },
-    ACTION_METHOD: {
-
     }
 }
-
 
 $(function () {
 
@@ -71,6 +67,7 @@ $(function () {
         tutiSetting['2230'] = "0,0,1,1,0,0";
         tutiSetting['2240'] = "0,0,0,1,1,0";
         tutiSetting['2250'] = "0,0,0,1,1,0";
+        tutiSetting['2260'] = "0,0,1,0,0,1";
 
         // TODO : STEP5の為、コメントアウト
         // 洗車待ち時間取得
@@ -324,9 +321,9 @@ $(function () {
             "ReceptionCompletion",
             postParam
         ).done(function (data) {
-            if (data != "0") {
+            if (data.ResultCode != "0") {
                 // 異常終了時
-                ShowMessage(data);
+                ShowMessage(data.Message);
             }
 
             // 来店エリア更新
@@ -379,9 +376,9 @@ $(function () {
             "DeleteVisitChip",
             postParam
         ).done(function (data) {
-            if (data != "0") {
+            if (data.ResultCode != "0") {
                 // 異常終了時
-                ShowMessage(data);
+                ShowMessage(data.Message);
             }
 
             // 来店エリア更新
@@ -434,9 +431,9 @@ $(function () {
             "DeleteCancelVisitChip",
             postParam
         ).done(function (data) {
-            if (data != "0") {
+            if (data.ResultCode != "0") {
                 // 異常終了時
-                ShowMessage(data);
+                ShowMessage(data.Message);
             }
 
             // 来店エリア更新
@@ -470,9 +467,9 @@ $(function () {
             "HitutiCancelVisitChip",
             postParam
         ).done(function (data) {
-            if (data != "0") {
+            if (data.ResultCode != "0") {
                 // 異常終了時
-                ShowMessage(data);
+                ShowMessage(data.Message);
             }
 
             // 来店エリア更新
@@ -539,10 +536,9 @@ function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cam
         "UpdateFaceDrag",
         postParam
     ).done(function (data) {
-
-        if (data != "0") {
+        if (data.ResultCode != "0") {
             // 異常終了時
-            ShowMessage(data);
+            ShowMessage(data.Message);
         }
 
         // 来店エリア更新
@@ -571,9 +567,9 @@ function FaceDragDeleteBtn(kaoTutiId) {
         "FaceChipDelete",
         postParam
     ).done(function (data) {
-        if (data != "0") {
+        if (data.ResultCode != "0") {
             // 異常終了時
-            ShowMessage(data);
+            ShowMessage(data.Message);
         }
 
         // 顔エリア更新
