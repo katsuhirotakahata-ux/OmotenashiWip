@@ -464,7 +464,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 reservationEntity = new TVWL204TDTO() {
                                     CdKaisya = resInfo.CdKaisya,
                                     CdTenpo = resInfo.CdTenpo,
-                                    CdYotei = resInfo.CdYoyaku,//TODO取得できない
+                                    CdYotei = resInfo.CdYoyaku, //項目名変更 
                                     CdMokuteki = resInfo.CdMokuteki,
                                     MjMokuteki = resInfo.KjMokuteki,
                                     DtRtyotei = DateTime.ParseExact(resInfo.DtYoyaku + resInfo.TmYotei, "yyyyMMddHHmm", CultureInfo.CurrentCulture),
