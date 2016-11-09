@@ -80,7 +80,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             DateTime mDate;
-            DateTime.TryParseExact(target, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate);
+            if (!DateTime.TryParseExact(target, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate)) 
+            {
+                // 正しい形式に変換できなかった場合
+                return GetDisplayValueOfDay(DateTime.Now);
+            }
 
             return GetDisplayValueOfDay(mDate);
         }
@@ -98,7 +102,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             DateTime mTime;
-            DateTime.TryParseExact(target, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime);
+            if (!DateTime.TryParseExact(target, "HHmm", null, System.Globalization.DateTimeStyles.None, out mTime))
+            {
+                // 正しい形式に変換できなかった場合
+                return string.Empty;
+            }
 
             string ret = GetDisplayValueOfTime(mTime);
 
