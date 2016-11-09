@@ -23,8 +23,8 @@
     <script type="text/javascript" src="~/Scripts/SC9L20115.js?20161025000003"></script>
     
     <script>
-            // プッシュID登録
-            icrop.getUser = function () {
+        // プッシュID登録
+        icrop.getUser = function () {
                 return '@Model.PushUserId'
         };
 
@@ -129,9 +129,9 @@
                     <div id="FaceListArea" class="faceList">
                         @Html.Partial("_FaceList", Model)
                     </div>
-                    <div class="faceListRightArrow">
+@*                    <div class="faceListRightArrow">
                         <div class="faceChipDeleteBtn"></div>
-                    </div>
+                    </div>*@
                 </div>
             </div>
             <!-- End FaceAuthenticationArea -->
