@@ -10,6 +10,7 @@ using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -59,6 +60,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 CommonUtil.SetDTOListValueFromDataTable(Facelist, dt);
             }
+
+            // 顔画像パス構築
+            string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+            foreach (var item in Facelist)
+            {
+                item.MjSkaoimg = FacePicPath + item.MjSkaoimg;
+            }
+
             model.FaceAreaData = Facelist;
 
             return model;

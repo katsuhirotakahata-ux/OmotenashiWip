@@ -79,7 +79,7 @@ $(function(){
     });
 
     //face
-    $('.faceList span').on('click', function (e) {
+    $('.faceList span:not(.pac)').on('click', function (e) {
         if ($(this).hasClass('faceAdd')) {
             $('#overlay').show();
             $('.popupAddCompanion').show();
