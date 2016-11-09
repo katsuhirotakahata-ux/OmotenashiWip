@@ -118,7 +118,11 @@
 </script>
 </head>
 <body>
-<div class="popupMain">
+    <div class="popupMain">
+        <!-- Overlay -->
+        <div id="overlay"></div>
+        <!-- End Overlay -->
+
         <div class="closebtn">ⓧ</div>
         <div class="popupHeader">受付詳細</div>
         <!-- popupChips -->
@@ -147,8 +151,8 @@
                 <div class="popupChip todoChip">
                     <!-- ToDoリスト -->
                     @Html.Partial("_OC9L00210")
-                 </div>
-                <!-- End popupChip -->                
+                </div>
+                <!-- End popupChip -->
                 <!-- popupChip -->
                 <div class="popupChip attenChip">
                     <!-- 留意事項　 -->
@@ -163,7 +167,7 @@
                     <!-- 予約情報　 -->
                     @Html.Partial("_OC9L00209")
                 </div>
-                 <div class="popupChip bookChip2">
+                <div class="popupChip bookChip2">
                     <!-- 受付情報　 -->
                      @Html.Partial("_OC9L00212")
                  </div>
@@ -171,7 +175,7 @@
                 <!-- popupChip -->
                 <div class="popupChip visitChip">
                     <!-- 来店者情報　 -->
-                    @Html.Partial("_OC9L00213")   
+                    @Html.Partial("_OC9L00213")
                 </div>
                 <!-- End popupChip -->
             </div>
@@ -179,8 +183,10 @@
         </div>
         <!-- End popupChips -->
         <ul class="inputRow justcont">
-            <li><button class="popupbtn" id="sc9l20116-cancel-button">キャンセル</button></li>
-            <li><button class="popupbtn" id="sc9l20116-regist-button">登録</button></li>
+            <li>
+                <button class="popupbtn" id="sc9l20116-cancel-button">キャンセル</button></li>
+            <li>
+                <button class="popupbtn" id="sc9l20116-regist-button">登録</button></li>
         </ul>
     </div>
     <!-- End popupMain -->

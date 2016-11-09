@@ -119,6 +119,68 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+
+        /// <summary>
+        /// 未紐づけ顔情報リストを取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>未紐づけ顔情報リスト</returns>
+        public DataTable GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd) {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T5.* ");
+                sql.AppendLine("   FROM ( ");
+                sql.AppendLine(" SELECT T1.CD_KAOTUTI ");
+                sql.AppendLine("      , T1.MJ_SKAOIMG ");
+                sql.AppendLine("      , T1.DT_KAOTUTI ");
+                sql.AppendLine("   FROM TVWL226T T1 ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_0 ");
+                sql.AppendLine("    AND TO_CHAR(T1.DT_KAOTUTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                sql.AppendLine(" UNION ALL ");
+                sql.AppendLine(" SELECT T1.CD_KAOTUTI ");
+                sql.AppendLine("      , T1.MJ_SKAOIMG ");
+                sql.AppendLine("      , T1.DT_KAOTUTI ");
+                sql.AppendLine("   FROM TVWL226T T1 ");
+                sql.AppendLine("   LEFT JOIN TVWL010T T2 ");
+                sql.AppendLine("     ON T1.CD_KAOTOROKU = T2.CD_KAOTOROKU ");
+                sql.AppendLine("   LEFT JOIN TVWL013T T3 ");
+                sql.AppendLine("     ON T2.CD_CSTMR = T3.CD_CSTMR ");
+                sql.AppendLine("   LEFT JOIN TVWL010T T4 ");
+                sql.AppendLine("     ON T3.CD_OWCSTMR = T4.CD_CSTMR ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_4 ");
+                sql.AppendLine("    AND TO_CHAR(T1.DT_KAOTUTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                sql.AppendLine(" ) T5 ");
+                sql.AppendLine("  WHERE NOT EXISTS (  ");
+                sql.AppendLine("        SELECT *  ");
+                sql.AppendLine("          FROM TVWL227T T6 ");
+                sql.AppendLine("         WHERE T5.CD_KAOTUTI = T6.CD_KAOTUTI ");
+                sql.AppendLine("  ) ");
+                sql.AppendLine("  ORDER BY T5.DT_KAOTUTI DESC ");
+                sql.AppendLine("         , T5.CD_KAOTUTI ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                command.Add(":KB_ZYOUTAI_0", "0");
+                command.Add(":KB_ZYOUTAI_4", "4");
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
         #endregion
     }
 }

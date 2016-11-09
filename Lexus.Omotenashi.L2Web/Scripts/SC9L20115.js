@@ -3,20 +3,8 @@ $.ajaxSetup({
 });
 
 /////////////////////////////////////////////////////////////////////////
-// 定数
+// 変数
 /////////////////////////////////////////////////////////////////////////
-// cookieのキー名称(表示対象ゲートカメラ)
-var KEY_GATE_CAMERA = "EXCLUDED_GATE_CAMERA_LIST";
-
-// ローディングアイコン種別：画面全体
-var LOAD_TYPE_ALL = "1";
-
-// ローディングアイコン種別：来店通知エリア
-var LOAD_TYPE_VISIT = "2";
-
-// ローディングアイコン種別：顔画像エリア
-var LOAD_TYPE_FACE = "3";
-
 // Push通知受信時の処理内容を保持
 var tutiSetting = new Object();
 
@@ -25,6 +13,26 @@ var isOperation = false;
 
 // 操作中フラグ
 var isDeleteFaceChip = false;
+
+SC9L20115 = {
+    CONST: {
+        // Cookieのキー名称(表示対象ゲートカメラ)
+        KEY_GATE_CAMERA: "EXCLUDED_GATE_CAMERA_LIST",
+
+        // ローディングアイコン種別：画面全体
+        LOAD_TYPE_ALL: "1",
+
+        // ローディングアイコン種別：来店通知エリア
+        LOAD_TYPE_VISIT: "2",
+
+        // ローディングアイコン種別：顔画像エリア
+        LOAD_TYPE_FACE: "3"
+    },
+    ACTION_METHOD: {
+
+    }
+}
+
 
 $(function () {
 
@@ -234,7 +242,7 @@ $(function () {
         });
 
         // cookieへ保持
-        $.cookie(KEY_GATE_CAMERA, cameraList, { expires: 3000 });
+        $.cookie(SC9L20115.CONST.KEY_GATE_CAMERA, cameraList, { expires: 3000 });
 
         $("#GateCameraSetting").hide();
         $('#overlay').hide();
@@ -294,7 +302,7 @@ $(function () {
     // 受付完了ボタン押下
     $(document).on("click", ".finshBtn", function () {
 
-        OpenLoadingIcon(LOAD_TYPE_VISIT);
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
         isOperation = true;
 
         // パラメータ作成
@@ -357,7 +365,7 @@ $(function () {
     // 削除ボタン押下
     $(document).on("click", ".delete", function () {
 
-        OpenLoadingIcon(LOAD_TYPE_VISIT);
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
         isOperation = true;
 
         // パラメータ作成
@@ -411,7 +419,7 @@ $(function () {
     // 削除解除ボタン押下
     $(document).on("click", ".deleteCancel", function () {
 
-        OpenLoadingIcon(LOAD_TYPE_VISIT);
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
         isOperation = true;
 
         // パラメータ作成
@@ -446,7 +454,7 @@ $(function () {
     // 非通知解除ボタン押下
     $(document).on("click", ".hitutiCancel", function () {
 
-        OpenLoadingIcon(LOAD_TYPE_VISIT);
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
         isOperation = true;
 
         // パラメータ作成
@@ -499,9 +507,6 @@ $(function () {
 
     // 削除押下
     $(document).on("mousedown", ".faceChipDelImg", function () {
-
-        isDeleteFaceChip = true;
-
         // パラメータ作成
         var targetChip = $(this).parents(".faceChip");
 
@@ -519,8 +524,8 @@ var audio = new Audio("../Sound/003.mp3");
 function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cameraCode) {
 
     // ロードアイコン表示
-    OpenLoadingIcon(LOAD_TYPE_VISIT);
-    OpenLoadingIcon(LOAD_TYPE_FACE);
+    OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+    OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
 
     var postParam = {
         KaoTutiId: kaoTutiId,
@@ -556,7 +561,7 @@ function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cam
 function FaceDragDeleteBtn(kaoTutiId) {
 
     // ロードアイコン表示
-    OpenLoadingIcon(LOAD_TYPE_FACE);
+    OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
 
     var postParam = {
         KaoTutiId: kaoTutiId
@@ -573,8 +578,6 @@ function FaceDragDeleteBtn(kaoTutiId) {
 
         // 顔エリア更新
         ReloadFaceArea(false);
-
-        isDeleteFaceChip = false;
     }).fail(function (data) {
     }).always(function (data) {
     });
@@ -612,7 +615,7 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
 
     // ローディングアイコン
     if (!isDispLoading) {
-        OpenLoadingIcon(LOAD_TYPE_VISIT);
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
     }
 
 
@@ -632,7 +635,7 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
     }).fail(function () {
 
     }).always(function() {
-        CloseLoadingIcon(LOAD_TYPE_VISIT);
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
     });
 }
 
@@ -653,7 +656,7 @@ function ReloadFaceArea(isDispLoading) {
 
     // ローディングアイコン
     if (!isDispLoading) {
-        OpenLoadingIcon(LOAD_TYPE_FACE);
+        OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
     }
 
     // 顔情報エリア情報取得        
@@ -668,14 +671,14 @@ function ReloadFaceArea(isDispLoading) {
         $("#FaceListArea").html(data);
     }).fail(function (data) {
     }).always(function (data) {
-        CloseLoadingIcon(LOAD_TYPE_FACE);
+        CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
     });
 }
 
 // cookieに保持している表示対象のゲートカメラ情報を取得する
 function GetDispGateCameraInfo() {
 
-    var camera = $.cookie(KEY_GATE_CAMERA);
+    var camera = $.cookie(SC9L20115.CONST.KEY_GATE_CAMERA);
 
     if (camera == null || camera == "") {
         return [];
@@ -797,13 +800,13 @@ function PushReload(tutiId, cameraCode) {
 function OpenLoadingIcon(dispAreaType) {
 
     switch (dispAreaType) {
-        case LOAD_TYPE_ALL:
+        case SC9L20115.CONST.LOAD_TYPE_ALL:
             $("#divLoadingIcon").show();
             break;
-        case LOAD_TYPE_VISIT:
+        case SC9L20115.CONST.LOAD_TYPE_VISIT:
             $("#visitListLoading").show();
             break;
-        case LOAD_TYPE_FACE:
+        case SC9L20115.CONST.LOAD_TYPE_FACE:
             $("#faceListLoading").show();
             break;
         default:
@@ -814,13 +817,13 @@ function OpenLoadingIcon(dispAreaType) {
 // ローディングアイコン非表示
 function CloseLoadingIcon(dispAreaType) {
     switch (dispAreaType) {
-        case LOAD_TYPE_ALL:
+        case SC9L20115.CONST.LOAD_TYPE_ALL:
             $("#divLoadingIcon").hide();
             break;
-        case LOAD_TYPE_VISIT:
+        case SC9L20115.CONST.LOAD_TYPE_VISIT:
             $("#visitListLoading").hide();
             break;
-        case LOAD_TYPE_FACE:
+        case SC9L20115.CONST.LOAD_TYPE_FACE:
             $("#faceListLoading").hide();
             break;
         default:
@@ -839,9 +842,9 @@ function CloseLoadingIcon(dispAreaType) {
 function ShowMessage(message) {
 
     // ロードアイコン削除
-    CloseLoadingIcon(LOAD_TYPE_ALL);
-    CloseLoadingIcon(LOAD_TYPE_VISIT);
-    CloseLoadingIcon(LOAD_TYPE_FACE);
+    CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_ALL);
+    CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
+    CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
 
     // Message表示
     alert(message);

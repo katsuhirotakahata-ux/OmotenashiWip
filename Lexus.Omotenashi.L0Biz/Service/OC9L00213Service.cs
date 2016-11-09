@@ -8,6 +8,8 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Data;
+using Lexus.Omotenashi.Common.DbUtil;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -50,6 +52,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 visitor.zokugaraKb = dto.zokugaraKb;
                 model.visitorList.Add(visitor);
             }
+
+            DataTable dt = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd);
+            List<Lexus.Omotenashi.L0Biz.Models.OC9L00213Model.FaceChipData> Facelist = new List<Lexus.Omotenashi.L0Biz.Models.OC9L00213Model.FaceChipData>();
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(Facelist, dt);
+            }
+            model.FaceAreaData = Facelist;
+
             return model;
         }
 
