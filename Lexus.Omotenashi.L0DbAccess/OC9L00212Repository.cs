@@ -102,16 +102,16 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  , T2.TM_YOTEI");
                 sb.AppendLine("  , T2.CD_MOKUTEKI");
                 sb.AppendLine("  , T2.KJ_MOKUTEKI");
-                sb.AppendLine("  , T2.DD_HKYOTEI");
-                sb.AppendLine("  , T2.TM_HKYOTEI");
+                sb.AppendLine("  , TO_CHAR(TO_DATE(T2.DD_HKYOTEI,'YYYYMMDD'),'MM/DD') AS DD_HKYOTEI");
+                sb.AppendLine("  , TO_CHAR(TO_DATE(T2.TM_HKYOTEI,'HH24MI'),'HH24:MI') AS TM_HKYOTEI");
                 sb.AppendLine("  , T2.MJ_SMBMEM");
                 sb.AppendLine("  , T1.KB_MATIAZUKARI");
-                sb.AppendLine("  , T1.DD_MODORI");
-                sb.AppendLine("  , T1.TM_MODORI");
+                sb.AppendLine("  , TO_CHAR(TO_DATE(T1.DD_MODORI,'YYYYMMDD'),'MM/DD') AS DD_MODORI");
+                sb.AppendLine("  , TO_CHAR(TO_DATE(T1.TM_MODORI,'HH24MI'),'HH24:MI') AS TM_MODORI");
                 sb.AppendLine("  , T1.MJ_SNTAGYME");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL225T T1");
-                sb.AppendLine("  left JOIN TVWL101T T2");
+                sb.AppendLine("  LEFT JOIN TVWL101T T2");
                 sb.AppendLine("    ON T1.CD_KAISYA = T2.CD_KAISYA");
                 sb.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO");
                 sb.AppendLine("    AND T2.CD_YOYAKU = T1.CD_YOYAKU");
@@ -169,6 +169,23 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                             // SQL構築
                             StringBuilder sql = new StringBuilder();
+
+                            sql.AppendLine("UPDATE TVWL225T");
+                            sql.AppendLine("SET");
+                            sql.AppendLine("  CD_MOKUTEKI = :CD_MOKUTEKI");
+                            sql.AppendLine("  , MJ_MOKUTEKI = :MJ_MOKUTEKI");
+                            sql.AppendLine("  , KB_MATIAZUKARI = :KB_MATIAZUKARI");
+                            sql.AppendLine("  , DD_MODORI = :DD_MODORI");
+                            sql.AppendLine("  , TM_MODORI = :TM_MODORI");
+                            sql.AppendLine("  , MJ_SNTAGYME = :MJ_SNTAGYME");
+                            sql.AppendLine("  , DT_KOSIN = :DT_KOSIN");
+                            sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                            sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                            sql.AppendLine("WHERE");
+                            sql.AppendLine("  CD_KAISYA = :CD_KAISYA");
+                            sql.AppendLine("  AND CD_TENPO = :CD_TENPO");
+                            sql.AppendLine("  AND CD_RTT = :CD_RTT");
+
                             command.CommandText = sql.ToString();
 
                             // パラメータ構築

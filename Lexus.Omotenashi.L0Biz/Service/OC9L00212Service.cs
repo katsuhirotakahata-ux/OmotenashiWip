@@ -113,10 +113,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     //    上記以外		
                     //        【画面表示項目一覧】表示パターン③	
-//待ち/預かり						待ち固定
+                    //待ち/預かり						待ち固定
                     model.matiazukariKb = CONST_MATIAZUKARIKB_MATI;
                     //戻り予定日						本日日付
-                    model.modoriDd = DateTime.Today.Date.ToString();
+                    model.modoriDd = DateTime.Now.ToString("MM/DD");
                     //戻り予定時間						空欄
                     model.modoriTm = string.Empty;
                     //その他ご用命						空欄
