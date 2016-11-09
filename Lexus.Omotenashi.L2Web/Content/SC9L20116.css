@@ -44,15 +44,15 @@
 }
 
 .bookChip1{
-    height: 160px;
+    /*height: 160px;*/
 }
 
 .bookChip2{
-    height: 160px;
+    /*height: 160px;*/
 }
 
 .visitChip{
-    height: 450px;
+    /*height: 450px;*/
 }
 
 .popupContentsArea{
@@ -134,7 +134,7 @@
     background: -ms-linear-gradient(#2476ff, #001ca8);
     background: linear-gradient(#2476ff, #001ca8);
     font-size: 25px;
-    margin: 40px 5px 0px 0px;
+    /*margin: 40px 5px 0px 0px;*/
 }
 
 .inputRow{
@@ -257,6 +257,7 @@
     color: #000000;
     background-color: #ffffff;
     margin-top: 2px;
+    font-size: 20px;
 }
 
 .fright .inputRowBox3{

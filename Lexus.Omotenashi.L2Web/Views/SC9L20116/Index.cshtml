@@ -25,7 +25,8 @@
   <link rel="stylesheet" href="@Url.Content("~/Content/L2Common.css")">
   <link rel="stylesheet" href="@Url.Content("~/Content/L2Common_PopUp.css")">
   <link rel="stylesheet" href="@Url.Content("~/Content/SC9L20116.css")">
-
+    <script type="text/javascript" src="~/Scripts/common.js?1"></script>
+    <script type="text/javascript" src="~/Scripts/L2Common.js?20161025000002"></script>
   <script type="text/javascript" charset="SJIS" src="@Url.Content("~/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00206.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00207.js")"></script>
@@ -53,7 +54,7 @@
                 OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId),
                 OC9L00210.load(kaisyaCd, todoId),
                 OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd),
-                OC9L00211.load(kaisyaCd, tenpoCd, rttCd, mokutekiCd),
+                OC9L00212.load(kaisyaCd, tenpoCd, rttCd, mokutekiCd),
                 OC9L00213.load(kaisyaCd, tenpoCd, rttCd))
             .done(function () {
                 // 全データの読み込みが完了
@@ -74,6 +75,7 @@
             .then(OC9L00209.commit)
             .then(OC9L00210.commit)
             .then(OC9L00211.commit)
+            .then(OC9L00212.commit)
             .then(OC9L00213.commit)
         .done(function () {
             // 全データの保存が完了
@@ -94,6 +96,7 @@
             OC9L00209.setControllerPath('@Url.Content("~/OC9L00209")');
             OC9L00210.setControllerPath('@Url.Content("~/OC9L00210")');
             OC9L00211.setControllerPath('@Url.Content("~/OC9L00211")');
+            OC9L00212.setControllerPath('@Url.Content("~/OC9L00212")');
             OC9L00213.setControllerPath('@Url.Content("~/OC9L00213")');
             loadParts('02', '108', 1, 2, 3, 4, 5, 10);
         });
@@ -162,8 +165,8 @@
                 </div>
                  <div class="popupChip bookChip2">
                     <!-- 受付情報　 -->
-                    @Html.Partial("_OC9L00212")
-                </div>
+                     @Html.Partial("_OC9L00212")
+                 </div>
                <!-- End popupChip -->
                 <!-- popupChip -->
                 <div class="popupChip visitChip">
