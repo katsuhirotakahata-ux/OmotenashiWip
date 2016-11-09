@@ -79,9 +79,10 @@ $(function(){
     });
 
     //face
-    $('.faceList li').on('click', function(e){
-        if($(this).hasClass('faceAdd')){
-            null;//TODO
+    $('.faceList span').on('click', function (e) {
+        if ($(this).hasClass('faceAdd')) {
+            $('#overlay').show();
+            $('.popupAddCompanion').show();
         }else{
             if(!$(this).hasClass('FSelected')){
                 $(this).addClass('FSelected');
@@ -92,6 +93,11 @@ $(function(){
         }
     });
 
-    $('.defaultTab').click();
+    //閉じるボタン
+    $('.closeButton').on('click', function (e) {
+        $('.popupAddCompanion').hide();
+        $('#overlay').hide();
+    });
 
+    $('.defaultTab').click();
 });

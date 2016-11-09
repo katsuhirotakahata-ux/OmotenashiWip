@@ -19,6 +19,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IGetReservationListService _getReservationListService;
         private IGetSettingMasterService _getSettingMasterService;
         private ICustomerDetailsService _customerDetailsService;
+        private IOC9L00212Service _OC9L00212Service;
+        private IOC9L00213Service _OC9L00213Service;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -81,6 +83,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ICustomerDetailsService CustomerDetailsService
         {
             get { return _customerDetailsService ?? (_customerDetailsService = new CustomerDetailsService(this)); }
+        }
+ 
+        /// <summary>
+        /// 受付情報サービスを取得する
+        /// </summary>
+        public IOC9L00212Service OC9L00212
+        {
+            get { return _OC9L00212Service ?? (_OC9L00212Service = new OC9L00212Service(this)); }
+        }
+
+        /// <summary>
+        /// 来店者情報サービスを取得する
+        /// </summary>
+        public IOC9L00213Service OC9L00213
+        {
+            get { return _OC9L00213Service ?? (_OC9L00213Service = new OC9L00213Service(this)); }
         }
         #endregion
     }

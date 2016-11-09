@@ -144,6 +144,8 @@
     <Compile Include="Controllers\OC9L00209Controller.cs" />
     <Compile Include="Controllers\OC9L00210Controller.cs" />
     <Compile Include="Controllers\OC9L00211Controller.cs" />
+    <Compile Include="Controllers\OC9L00212Controller.cs" />
+    <Compile Include="Controllers\OC9L00213Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L20115Controller.cs" />
     <Compile Include="Controllers\SC9L20116Controller.cs" />
@@ -161,9 +163,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00203.js">
-      <Link>Scripts\OC9L00203.js</Link>
-    </Content>
     <Content Include="Content\Common.css" />
     <Content Include="Content\L2Common.css" />
     <Content Include="Content\L2Common_PC.css" />
@@ -308,6 +307,8 @@
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\L2Common.js" />
+    <Content Include="Scripts\OC9L00212.js" />
+    <Content Include="Scripts\OC9L00213.js" />
     <Content Include="Scripts\SC9L20115Draggable.js" />
     <Content Include="Scripts\OC9L00203.js" />
     <Content Include="Scripts\OC9L00206.js" />
@@ -379,6 +380,8 @@
     <Content Include="Views\Shared\_OC9L00211.cshtml" />
     <Content Include="Views\OC9L00206\Index.cshtml" />
     <Content Include="Views\Shared\SC9L00401.cshtml" />
+    <Content Include="Views\Shared\_OC9L00212.cshtml" />
+    <Content Include="Views\Shared\_OC9L00213.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

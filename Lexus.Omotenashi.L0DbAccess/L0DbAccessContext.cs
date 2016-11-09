@@ -18,6 +18,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGeneralNotificationRepository _GeneralPurposeNotification;
         private IGetReservationListRepository _ReservationList;
         private IGetSettingMasterRepository _SettingMaster;
+        private IOC9L00212Repository _OC9L00212;
+        private IOC9L00213Repository _OC9L00213;
         #endregion
 
         #region コンストラクタ
@@ -56,6 +58,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IGetSettingMasterRepository GetSettingMaster
         {
             get { return _SettingMaster ?? (_SettingMaster = new GetSettingMasterRepository(_programId, UserId, _connection)); }
+        }
+        public IOC9L00212Repository OC9L00212
+        {
+            get { return _OC9L00212 ?? (_OC9L00212 = new OC9L00212Repository(_programId, UserId, _connection)); }
+        }
+        public IOC9L00213Repository OC9L00213
+        {
+            get { return _OC9L00213 ?? (_OC9L00213 = new OC9L00213Repository(_programId, UserId, _connection)); }
         }
         #endregion
     }
