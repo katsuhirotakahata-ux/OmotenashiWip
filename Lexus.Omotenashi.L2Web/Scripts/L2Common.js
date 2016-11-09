@@ -46,3 +46,21 @@ L2Common.setTimebox = function (element, interval, position) {
     });
 };
 
+/** 
+* Ajax Post処理
+* @param {string} url アクション(コントローラのメソッド)のURL
+* @param {object} data アクション(コントローラのメソッド)に渡すパラメータ
+* @return {void}
+*/
+L2Common.executePost = function (url, data) {
+
+    var jqXHR = $.ajax({
+        type: "POST",
+        cache: false,
+        url: url,
+        data: data,
+        traditional: true
+    });
+
+    return jqXHR;
+};
