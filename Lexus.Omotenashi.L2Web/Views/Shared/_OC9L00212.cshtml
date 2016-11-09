@@ -1,17 +1,39 @@
-﻿<ul class="inputRow bookinfodetail" >
-    <li class="inputRowBox1 activebtn">待ち</li>
-    <li class="inputRowBox1">外出</li>
+﻿@using Lexus.Omotenashi.L0Biz.Models
+@{
+    var vmodel = (OC9L00212Model)ViewData["person"];
+    if (vmodel == null)
+    {
+        vmodel = new OC9L00212Model();
+    }
+}
+<ul class="inputRow bookinfodetail" >
+    @if (vmodel.matiazukariKb == "1")
+    {
+        <li class="inputRowBox1 activebtn">待ち</li>
+        <li class="inputRowBox1">外出</li>
+    }
+    else
+    {
+        <li class="inputRowBox1">待ち</li>
+        <li class="inputRowBox1 activebtn">外出</li>
+    }
     <li class="inputRowCol1">&nbsp</li>
-    <li class="inputRowBox2">10/14</li>
-    <li class="inputRowBox2">10:30</li>
+    <li><input class="inputRowBox2" type="text" id="modoriDate" value="@vmodel.modoriDd"/></li>
+    <li><input class="inputRowBox2" type="text" id="modoriTime" value="@vmodel.modoriTm"/></li>
 </ul>
-    <ul class="inputRow justcont">
-    <li class="inputRowBox3">エア<br>チェック</li>
+<ul class="inputRow justcont">
+@*    <li class="inputRowBox3">エア<br>チェック</li>
     <li class="inputRowBox3">タッチ<br>アップ</li>
     <li class="inputRowBox3">虫取り</li>
-    <li class="inputRowBox3">タイヤ<br>WAX</li>
-    <li class="inputRowBox3">送り</li>
+    <li class="inputRowBox3">タイヤ<br>WAX</li>*@
+    @if (vmodel.InputAssistanceList != null)
+    {
+        foreach (var item in vmodel.InputAssistanceList)
+        {
+        <li class="inputRowBox3" data-key="@item.SettingKey" data-code="@item.SettingCode">@item.SettingValue</li>
+        }
+    }
 </ul>
 <ul class="inputRow">
-    <li><textarea class="inputRowText">エアチェック</textarea></li>
+    <li><textarea class="inputRowText">@vmodel.sntagymeMj</textarea></li>
 </ul>

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Lexus.Omotenashi.L0DbAccess.DTO;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -29,5 +30,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string modoriTm { get; set; }
         // 受付時その他ご用命(MJ_SNTAGYME)
         public string sntagymeMj { get; set; }
+
+        /// <summary>
+        /// ご用命入力補助
+        /// </summary>
+        public List<SettingMasterDTO> InputAssistanceList { get; set; }
     }
 }

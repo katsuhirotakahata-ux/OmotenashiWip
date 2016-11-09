@@ -44,15 +44,15 @@
 }
 
 .bookChip1{
-    height: 160px;
+    /*height: 160px;*/
 }
 
 .bookChip2{
-    height: 160px;
+    /*height: 160px;*/
 }
 
 .visitChip{
-    height: 450px;
+    /*height: 450px;*/
 }
 
 .popupContentsArea{
@@ -134,7 +134,7 @@
     background: -ms-linear-gradient(#2476ff, #001ca8);
     background: linear-gradient(#2476ff, #001ca8);
     font-size: 25px;
-    margin: 40px 5px 0px 0px;
+    /*margin: 40px 5px 0px 0px;*/
 }
 
 .inputRow{
@@ -257,6 +257,7 @@
     color: #000000;
     background-color: #ffffff;
     margin-top: 2px;
+    font-size: 20px;
 }
 
 .fright .inputRowBox3{
@@ -486,57 +487,12 @@
 
 .popupAddCompanion .faceAuthentication {
     width: 1035px;
-    height: 150px;
-    background: linear-gradient(#bcbcbc, #bcbcbc);
-    border-radius: 10px;
-    display: -ms-flexbox;
 }
 
-.popupAddCompanion .faceListLeftArrow{
-    width: 50px;
-    height: 150px;
-    background: url("../Image/Common/arrow_left.png") repeat-x #333333;
-    background-size: 50px 150px;
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;
-    box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+.popupAddCompanion .faceImg {
+    width: 90px;
+    height: 110px;
 }
-
-.popupAddCompanion .faceList{
-    height: 150px;
-    overflow-x:hidden;
-    display: -ms-flexbox;
-    -ms-flex: 1;
-    -ms-align-items:     center;
-    align-items:         center;
-    background: -ms-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
-    background: linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
-}
-
-.popupAddCompanion .faceListRightArrow{
-    width: 50px;
-    height: 150px;
-    background: url("../Image/Common/arrow_right.png") repeat-x #333333;
-    background-size: 50px 150px;
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
-    box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
-}
-.popupAddCompanion .faceChip{
-    width: 110px;
-    min-width: 110px;
-    height: 130px;
-    margin-left: 10px;
-    border: 5px solid #AAAAAA;
-}
-
-.popupAddCompanion .face001{ background: url('../Image/Face/Face001.png') no-repeat center; background-size:100px 120px;}
-.popupAddCompanion .face002{ background: url('../Image/Face/Face002.png') no-repeat center; background-size:100px 120px;}
-.popupAddCompanion .face003{ background: url('../Image/Face/Face003.png') no-repeat center; background-size:100px 120px;}
-.popupAddCompanion .face004{ background: url('../Image/Face/Face004.png') no-repeat center; background-size:100px 120px;}
-.popupAddCompanion .face005{ background: url('../Image/Face/Face005.png') no-repeat center; background-size:100px 120px;}
-.popupAddCompanion .face006{ background: url('../Image/Face/Face006.png') no-repeat center; background-size:100px 120px;}
-.popupAddCompanion .face007{ background: url('../Image/Face/Face007.png') no-repeat center; background-size:100px 120px;}
 
 .popupAddCompanion .closeButton{
     width: 100px;
