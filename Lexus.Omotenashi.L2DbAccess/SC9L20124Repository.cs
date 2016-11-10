@@ -177,6 +177,58 @@ namespace Lexus.Omotenashi.L2DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 非通知車両の登録情報重複チェックを行う
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="regNoRikusi">登録NO陸支名称</param>
+        /// <param name="regNoSyasyu">登録NO車種コード</param>
+        /// <param name="regNoGyotai">登録NO業態コード</param>
+        /// <param name="regNoSeiri">登録NO整理番号</param>
+        /// <returns>チェック結果</returns>
+        public bool GetNonNotificationInfo(string kaisyaCd, string tenpoCd, string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine("	 COUNT(*) AS COUNT");
+            sql.AppendLine("FROM TVWL228T");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("	CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("AND CD_TENPO = :CD_TENPO");
+            sql.AppendLine("AND TRIM(KJ_RIKUSIM) = :KJ_RIKUSIM");
+            sql.AppendLine("AND TRIM(KB_NOSYASYU) = :KB_NOSYASYU");
+            sql.AppendLine("AND TRIM(CD_NOGYOTAI) = :CD_NOGYOTAI");
+            sql.AppendLine("AND TRIM(NO_NOSEIRI) = :NO_NOSEIRI");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":KJ_RIKUSIM", regNoRikusi);
+            command.Add(":KB_NOSYASYU", regNoSyasyu);
+            command.Add(":CD_NOGYOTAI", regNoGyotai);
+            command.Add(":NO_NOSEIRI", regNoSeiri);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+            //重複チェックの結果
+            bool result = true;
+
+            //重複するレコードが1件以上存在する場合
+            if (dt.Rows[0].Field<decimal>("COUNT") > 0)
+            {
+                result = false;
+            }
+
+            return result;
+        }
+
         #endregion
 
         #region 非公開メソッド

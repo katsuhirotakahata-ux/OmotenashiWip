@@ -121,15 +121,62 @@ OC9L00212.setModel = function (data) {
         showMonth: false,
         dateFormat: 'mm/dd'
     });
+
+    $(".matiazukariKb").click(function () {
+        $(".matiazukariKb").removeClass("activebtn");
+        $(this).addClass("activebtn");
+    });
+
+    $("#InputAssistance li").click(function () {
+        $("#sntagymeMj").val($("#sntagymeMj").val() + $(this).data("value"));
+    });
+
+    $("#sntagymeMj").bind('input propertychange', function (e) {
+        OC9L00212.maxLengthCheck(this, 1024);
+    });
 }
 
 /**
  * 受付情報を画面から取得します。
  * @return {Object} 受付情報
  */
-OC9L00212.getModel = function() {
-  var data = new Object();
-  return data;
+OC9L00212.getModel = function () {
+    var currentDate = $("#modoriDate").datepicker("getDate");
+    var modoriYear = currentDate.getFullYear()
+    var data = {
+        kaisyaCd: OC9L00212.KaisyaCode,
+        tenpoCd: OC9L00212.TenpoCode,
+        rttCd: OC9L00212.RaitenTutiId,
+        mokutekiCd: OC9L00212.RaitenMokutekiCode,
+        mokutekiMj: $("#mokutekiMj").val(),
+        matiazukariKb: $(".matiazukariKb.activebtn").data("kbn"),
+        modoriDd: modoriYear + $("#modoriDate").val().replace("/", ""),
+        modoriTm: $("#modoriTime").val().replace(":", ""),
+        sntagymeMj: $("#sntagymeMj").val()
+    };
+    return data;
+}
+
+/**
+ * 文字列最大桁数入力制限
+ * @return {String} 
+ */
+OC9L00212.maxLengthCheck = function (str, maxLen) {
+    var w = 0;
+    var tempCount = 0;
+    for (var i = 0; i < str.value.length; i++) {
+        var c = str.value.charCodeAt(i);
+        if ((c >= 0x0001 && c <= 0x007e) || (0xff60 <= c && c <= 0xff9f)) {
+            w++;
+        }
+        else {
+            w += 2;
+        }
+        if (w > maxLen) {
+            str.value = str.value.substr(0, i);
+            break;
+        }
+    }
 }
 
 /**

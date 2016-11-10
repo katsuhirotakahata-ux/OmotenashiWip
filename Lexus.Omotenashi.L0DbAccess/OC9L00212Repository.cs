@@ -173,7 +173,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                             sql.AppendLine("UPDATE TVWL225T");
                             sql.AppendLine("SET");
                             sql.AppendLine("  CD_MOKUTEKI = :CD_MOKUTEKI");
-                            sql.AppendLine("  , MJ_MOKUTEKI = :MJ_MOKUTEKI");
+                            sql.AppendLine("  , MJ_MOKUTEKI = ");
+                            sql.AppendLine("      (SELECT");
+                            sql.AppendLine("        MJ_MOKUTEKI");
+                            sql.AppendLine("      FROM");
+                            sql.AppendLine("        TVWL221M");
+                            sql.AppendLine("      WHERE");
+                            sql.AppendLine("        CD_KAISYA = :CD_KAISYA");
+                            sql.AppendLine("        and CD_TENPO = :CD_TENPO");
+                            sql.AppendLine("        and CD_MOKUTEKI = :CD_MOKUTEKI)");
                             sql.AppendLine("  , KB_MATIAZUKARI = :KB_MATIAZUKARI");
                             sql.AppendLine("  , DD_MODORI = :DD_MODORI");
                             sql.AppendLine("  , TM_MODORI = :TM_MODORI");
@@ -193,13 +201,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                             command.Add(":CD_TENPO", tenpoCd);
                             command.Add(":CD_RTT", rttCd);
                             command.Add(":CD_MOKUTEKI", mokutekiCd);
-                            command.Add(":MJ_MOKUTEKI", mokutekiMj);
+                            //command.Add(":MJ_MOKUTEKI", mokutekiMj);
                             command.Add(":KB_MATIAZUKARI", matiazukariKb);
                             command.Add(":DD_MODORI", modoriDd);
                             command.Add(":TM_MODORI", modoriTm);
                             command.Add(":MJ_SNTAGYME", sntagymeMj);
                             command.Add(":CD_KSNSYA", this.UserId);
                             command.Add(":CD_KSNKINO", this.ProgramId);
+                            command.Add(":DT_KOSIN", DateTime.Now);
 
                              ret = this.ExecuteNonQuery(command);
                         }
