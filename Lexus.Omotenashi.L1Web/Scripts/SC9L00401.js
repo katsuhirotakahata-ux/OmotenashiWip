@@ -33,6 +33,15 @@ var headerMenuSettingListCount = 0;
  */
 var selectedHeaderMenuListItem;
 
+/**
+ * 画面遷移メニューのZインデックスを設定する
+ * @param {number} zIndex - Zインデックス
+ */
+function setHeaderMenuZIndex(zIndex) {
+  $('#header-menu li ul').css('z-index', zIndex);
+  $('#header-setting li ul').css('z-index', zIndex);
+}
+
 $(function() {
   $('#header-menu li').hover(function() {
     $(this).children('ul').show();
