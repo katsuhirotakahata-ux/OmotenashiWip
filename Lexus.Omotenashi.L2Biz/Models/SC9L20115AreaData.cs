@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L2Biz.Models
@@ -32,6 +33,55 @@ namespace Lexus.Omotenashi.L2Biz.Models
         #endregion
 
         #region 公開メソッド
+
+        /// <summary>
+        /// 名義人名を取得
+        /// </summary>
+        /// <param name="item">来店通知チップ情報クラス</param>
+        /// <returns>名義人欄表示名</returns>
+        public string GetMeigiMei(SC9L20115VisitChipData item) 
+        {
+            // 新規客の場合
+            if (L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew))
+            {
+                // 表示無し
+                return string.Empty;
+            }
+
+            // 名義人と使用者が同じ場合
+            if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+            {
+                // 表示無し
+                return string.Empty;
+            }
+
+            return GetKokyakuMei(item.KnMeigisei, item.KnMeigimei);
+        }
+
+        /// <summary>
+        /// 使用者名を取得
+        /// </summary>
+        /// <param name="item">来店通知チップ情報クラス</param>
+        /// <returns>名義人欄表示名</returns>
+        public string GetSisyosyaMei(SC9L20115VisitChipData item)
+        {
+            // 新規客の場合
+            if (L2Constant.TVWL225TConst.FG_NEW.New.Equals(item.FgNew))
+            {
+                // 固定文言表示
+                return "新規お客様";
+            }
+
+            // 名義人と使用者が同じ場合
+            if (L2Constant.TVWL225TConst.KB_ONAJI.Same.Equals(item.KbOnaji))
+            {
+                // 名義人名を返却
+                return GetKokyakuMei(item.KnMeigisei, item.KnMeigimei);
+            }
+
+            // 使用者名を返却
+            return GetKokyakuMei(item.KnSiyosei, item.KnSiyomei);
+        }
 
         /// <summary>
         /// 来店チップのStyleClass名を取得
