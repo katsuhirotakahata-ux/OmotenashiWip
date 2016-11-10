@@ -2,7 +2,7 @@
  * @fileoverview 情報共通部品 - 	受付情報関連で利用するJavaScript
  */
 
-OC9L00212 = function() {
+OC9L00212 = function () {
 }
 
 /**
@@ -111,8 +111,16 @@ OC9L00212.setReadOnly = function(readOnly) {
  * 受付情報を画面に設定します。
  * @param {Object} data - 受付情報
  */
-OC9L00212.setModel = function(data) {
+OC9L00212.setModel = function (data) {
+    $(".popupChip.bookChip2").html(data);
 
+    L2Common.setTimebox($("#modoriTime"), 15, { my: "left top", at: "right top", collision: "fit" });
+
+    $('#modoriDate').datepicker({
+        showWeek: false,
+        showMonth: false,
+        dateFormat: 'mm/dd'
+    });
 }
 
 /**

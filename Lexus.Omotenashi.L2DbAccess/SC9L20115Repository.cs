@@ -405,8 +405,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , SUM(CASE WHEN T2.KB_MOKUTEKI = '3' THEN 1 ELSE 0 END) AS NO_CNTNEW "); 
                 sql.AppendLine("      , SUM(CASE WHEN T2.KB_MOKUTEKI = '4' THEN 1 ELSE 0 END) AS NO_CNTOTH "); 
                 sql.AppendLine("   FROM TVWL225T T1 "); 
-                sql.AppendLine("  INNER JOIN TVWL221M T2 "); 
-                sql.AppendLine("     ON T1.CD_MOKUTEKI= T2.CD_MOKUTEKI "); 
+                sql.AppendLine("  INNER JOIN TVWL221M T2 ");
+                sql.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO ");
+                sql.AppendLine("    AND T1.CD_MOKUTEKI = T2.CD_MOKUTEKI "); 
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA "); 
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.KB_RTT = :KB_RTT "); 

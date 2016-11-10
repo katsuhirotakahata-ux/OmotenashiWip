@@ -343,6 +343,12 @@ NonNotifyVclChip */
     top: 0px;
     bottom: 0px;
     margin: auto;
+    box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #838383), color-stop(0.00, #dedede));
+    background: -webkit-linear-gradient(#dedede, #838383);
+    background: -ms-linear-gradient(#dedede, #838383);
+    background: linear-gradient(#dedede, #838383);
+    border-radius:10px;
 }
 
 .footerArea {
