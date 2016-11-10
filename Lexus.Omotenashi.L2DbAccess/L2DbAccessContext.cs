@@ -30,27 +30,27 @@ namespace Lexus.Omotenashi.L2DbAccess
         #region リポジトリ
         public INotifyVisitRepository NotifyVisitRepository
         {
-            get { return _NotifyVisitRepository ?? (_NotifyVisitRepository = new NotifyVisitRepository(_programId, UserId, _connection)); }
+            get { return _NotifyVisitRepository ?? (_NotifyVisitRepository = new NotifyVisitRepository(this)); }
         }
         public ISC9L20124Repository SC9L20124Repository
         {
-            get { return _SC9L20124Repository ?? (_SC9L20124Repository = new SC9L20124Repository(_programId, UserId, _connection)); }
+            get { return _SC9L20124Repository ?? (_SC9L20124Repository = new SC9L20124Repository(this)); }
         }
         public IIC9L20101Repository IC9L20101Repository
         {
-            get { return _IC9L20101Repository ?? (_IC9L20101Repository = new IC9L20101Repository(_programId, UserId, _connection)); }
+            get { return _IC9L20101Repository ?? (_IC9L20101Repository = new IC9L20101Repository(this)); }
         }
         public ISC9L20125Repository SC9L20125Repository
         {
-            get { return _SC9L20125Repository ?? (_SC9L20125Repository = new SC9L20125Repository(_programId, UserId, _connection)); }
+            get { return _SC9L20125Repository ?? (_SC9L20125Repository = new SC9L20125Repository(this)); }
         }
         public ISC9L20115Repository SC9L20115Repository
         {
-            get { return _SC9L20115Repository ?? (_SC9L20115Repository = new SC9L20115Repository(_programId, UserId, _connection)); }
+            get { return _SC9L20115Repository ?? (_SC9L20115Repository = new SC9L20115Repository(this)); }
         }
         public ISC9L20121Repository SC9L20121Repository
         {
-            get { return _SC9L20121Repository ?? (_SC9L20121Repository = new SC9L20121Repository(_programId, UserId, _connection)); }
+            get { return _SC9L20121Repository ?? (_SC9L20121Repository = new SC9L20121Repository(this)); }
         }
         #endregion
     }

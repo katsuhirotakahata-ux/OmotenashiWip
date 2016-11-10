@@ -15,8 +15,8 @@ namespace Lexus.Omotenashi.L0DbAccess
     class GeneralNotificationRepository : BaseRepository, IGeneralNotificationRepository
     {
         #region コンストラクタ
-        public GeneralNotificationRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public GeneralNotificationRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion

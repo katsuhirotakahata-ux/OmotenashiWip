@@ -14,8 +14,8 @@ namespace Lexus.Omotenashi.L0DbAccess
     class GetReservationListRepository : BaseRepository, IGetReservationListRepository
     {
         #region コンストラクタ
-        public GetReservationListRepository(string programId,string userId, DbConnection connection)
-            : base(programId,userId,connection)
+        public GetReservationListRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion

@@ -11,6 +11,7 @@ namespace Lexus.Omotenashi.Common.DbUtil
 {
     public abstract class BaseRepository
     {
+        BaseDbAccessContext _context;
         private string _programId;
         private string _userId;
         private DbConnection _connection;
@@ -21,15 +22,15 @@ namespace Lexus.Omotenashi.Common.DbUtil
         /// 初期化する
         /// </summary>
         /// <param name="connection">データベース接続</param>
-        public BaseRepository(string programId, string userId, DbConnection connection)
+        public BaseRepository(BaseDbAccessContext context)
         {
-            if (connection == null)
+            if (context.Connection == null)
             {
                 throw new ArgumentNullException("connection == null");
             }
-            this._programId = programId;
-            this._userId = userId;
-            this._connection = connection;
+            this._programId = context.ProgramId;
+            this._userId = context.UserId;
+            this._connection = context.Connection;
         }
         #endregion
 
@@ -97,6 +98,10 @@ namespace Lexus.Omotenashi.Common.DbUtil
         /// <returns>データ件数</returns>
         protected int Fill(DataTable dt, DbCommand selectCmd)
         {
+            if (_context.CurrentTransaction != null)
+            {
+                selectCmd.Transaction = _context.CurrentTransaction;
+            }
             ReplaceTableName(selectCmd);
             this.Adapter.SelectCommand = selectCmd;
             return this.Adapter.Fill(dt);
@@ -246,6 +251,10 @@ namespace Lexus.Omotenashi.Common.DbUtil
         /// <returns>実行行数</returns>
         protected int ExecuteNonQuery(DbCommand command)
         {
+            if (_context.CurrentTransaction != null)
+            {
+                command.Transaction = _context.CurrentTransaction;
+            }
             ReplaceTableName(command);
             int ret = this.Execute(new Func<int>(() => command.ExecuteNonQuery()));
             return ret;
