@@ -44,9 +44,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
             var person = l0Context.OC9L00213.Load(KaisyaCode, TenpoCode, RaitenTutiId);
 
+            @ViewData["person"] = person;
+
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-            return person;
+            return PartialView("_OC9L00213");
         }
 
         /// <summary>

@@ -1,4 +1,13 @@
-﻿<div class="popupChipHeader">来店者情報</div>
+﻿@using Lexus.Omotenashi.L0Biz.Models
+@{
+    var vmodel = (OC9L00213Model)ViewData["person"];
+    if (vmodel == null)
+    {
+        vmodel = new OC9L00213Model();
+    }
+}
+
+<div class="popupChipHeader">来店者情報</div>
 <!-- ContentsArea -->
 <div class="popupContentsArea">
     <div class="inputRow">
@@ -57,9 +66,17 @@
             <div class="faceAuthentication">
                 <div class="faceListLeftArrow"></div>
                 <div class="faceList">
-                    <span class="faceChip pac"><img class="faceImg" src="../Image/Face/Face001.png"/></span>
-                    <span class="faceChip pac"><img class="faceImg" src="../Image/Face/Face002.png"/></span>
-                    <span class="faceChip pac"><img class="faceImg" src="../Image/Face/Face003.png"/></span>
+                    @if(vmodel.FaceAreaData != null)
+                    {
+                        for (var i = 0; i < vmodel.FaceAreaData.Count;i++ )
+                        {
+                            if(i < 9){
+                                <span class="faceChip pac"><img id="@vmodel.FaceAreaData[i].CdKaotuti" class="faceImg" src="@vmodel.FaceAreaData[i].MjSkaoimg"/></span>
+                            }else{
+                                <span class="faceChip pac hidden"><img id="@vmodel.FaceAreaData[i].CdKaotuti" class="faceImg" src="@vmodel.FaceAreaData[i].MjSkaoimg"/></span>
+                            }
+                        }
+                    }
                 </div>
                 <div class="faceListRightArrow"></div>
             </div>

@@ -52,7 +52,7 @@ OC9L00213.load = function(KaisyaCode, TenpoCode, RaitenTutiId) {
       'TenpoCode': TenpoCode,
       'RaitenTutiId': RaitenTutiId,
     },
-    success: function(data) {
+    success: function (data) {
       OC9L00213.setModel(data);
       dfd.resolve();
     },
@@ -104,7 +104,49 @@ OC9L00213.setReadOnly = function(readOnly) {
  * @param {Object} data - 来店者情報
  */
 OC9L00213.setModel = function(data) {
+    $(".popupChip.visitChip").html(data);
 
+    //face
+    $('.faceList span:not(.pac)').on('click', function (e) {
+        if ($(this).hasClass('faceAdd')) {
+            $('#overlay').show();
+            $('.popupAddCompanion').show();
+        } else {
+            if (!$(this).hasClass('FSelected')) {
+                $(this).addClass('FSelected');
+                $(this).siblings().removeClass('FSelected');
+                $('.visitorImg001').css('background-image', $(this).css('background-image'));
+                $('.visitorImg001').css('background-repeat', 'no-repeat');
+            }
+        }
+    });
+
+    //閉じるボタン
+    $('.closeButton').on('click', function () {
+        $('.popupAddCompanion').hide();
+        $('#overlay').hide();
+    });
+
+    //リスト左矢印押下
+    $('.popupAddCompanion .faceListLeftArrow').on('click', function () {
+        if ($('.popupAddCompanion .faceList span:first').hasClass('hidden')) {
+            $('.popupAddCompanion .faceList span:not(.hidden):last').addClass('hidden');
+            $('.popupAddCompanion .faceList span:not(.hidden):first').prev().removeClass('hidden');
+        }
+    });
+
+    //リスト右矢印押下
+    $('.popupAddCompanion .faceListRightArrow').on('click', function () {
+        if ($('.popupAddCompanion .faceList span:last').hasClass('hidden')) {
+            $('.popupAddCompanion .faceList span:not(.hidden):first').addClass('hidden');
+            $('.popupAddCompanion .faceList span:not(.hidden):last').next().removeClass('hidden');
+        }
+    });
+
+    //drag&drop
+    $('.popupAddCompanion .faceList span').draggable(
+            
+        );
 }
 
 /**

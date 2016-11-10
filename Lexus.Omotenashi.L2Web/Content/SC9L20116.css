@@ -523,3 +523,7 @@
     color: rgb(191, 191, 191);
     margin: 10px 0px 10px 25px;
 }
+
+.hidden {
+    display:none;
+}
