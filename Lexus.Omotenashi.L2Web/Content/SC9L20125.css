@@ -59,7 +59,7 @@ contentsArea */
 
 
 .NonNotifyVclListScroll{
-	height: 800px;
+	height: 820px;
     overflow-x: hidden;
     overflow-y: auto;
 	scrollbar-base-color:#000;
@@ -352,6 +352,6 @@ NonNotifyVclChip */
 }
 
 .footerArea {
-    margin-top: 20px;
+    margin-top: 10px;
     text-align: center;
 }

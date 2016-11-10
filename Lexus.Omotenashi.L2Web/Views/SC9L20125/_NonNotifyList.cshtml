@@ -23,7 +23,7 @@
                             <div class="NonNofReasonTitle" >種別</div>
                             <input class="NonNofReasonTxt" type="text" readonly value="@item.MjHtnm">
                             <div class="NonNofReasonTitle" >登録日時</div>
-                            <input class="NonNofReasonTxt" type="text" readonly value="@item.DtHttr">
+                            <input class="NonNofReasonTxt" type="text" readonly value="@if(item.DtHttr.Equals(new DateTime(0))){<text>-</text>}else{@item.DtHttr}">
                         </li>
                         <li>
                             <div class="NonNofReasonTitle" >メモ</div>
