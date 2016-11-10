@@ -58,11 +58,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 会社コードを取得します。
+        /// ブランド販売店コードに対応した会社コードを取得します。
         /// </summary>
-        private string KaisyaCode
+        private string GetKaisyaCode(string dealer)
         {
-            get { return ConfigurationManager.AppSettings[KAISYA_CODE]; }
+            foreach (string kaisyaDealer in ConfigurationManager.AppSettings[KAISYA_CODE].Split(','))
+            {
+                var t = kaisyaDealer.Split('@');
+                if (t.Length == 2 && t[1] == dealer)
+                {
+                    return t[0];
+                }
+            }
+            return null;
         }
 
         /// <summary>
@@ -108,7 +116,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return null;
             }
 
-            LoginDTO dto = this.DbContext.AtscLogin.Authenticate(splited[0], KaisyaCode);
+            string kaisyaCode = GetKaisyaCode(splited[1]);
+            if (kaisyaCode == null)
+            {
+                return null;
+            }
+
+            LoginDTO dto = this.DbContext.AtscLogin.Authenticate(splited[0], kaisyaCode);
             if (dto == null || TenpoCodes.Contains(dto.CdSyozoTen) == false)
             {
                 return null;
@@ -192,7 +206,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return null;
             }
 
-            LoginDTO dto = this.DbContext.AtscLogin.GetUserInfo(splited[0], KaisyaCode);
+            string kaisyaCode = GetKaisyaCode(splited[1]);
+            if (kaisyaCode == null)
+            {
+                return null;
+            }
+
+            LoginDTO dto = this.DbContext.AtscLogin.GetUserInfo(splited[0], kaisyaCode);
             if (dto == null || TenpoCodes.Contains(dto.CdSyozoTen) == false)
             {
                 return null;

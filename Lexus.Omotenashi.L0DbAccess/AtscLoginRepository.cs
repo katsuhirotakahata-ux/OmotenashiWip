@@ -46,10 +46,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         public LoginDTO GetUserInfo(string syainCd, string kaisyaCd)
         {
             string sql =
-                "SELECT CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, CD_SYOZOTEN, DD_SAISINUP "
+                "SELECT CD_KAISYA, CD_SYAIN, KJ_SYAINMEI, DD_SAISINUP, "
+                + "CASE WHEN DD_IDO > SYSDATE THEN MJ_KYSYZTNP ELSE CD_SYOZOTEN END CD_SYOZOTEN "
                 + "FROM TBV0214M@ai21j "
                 + "WHERE CD_KAISYA = :CD_KAISYA "
-                + "  AND CD_SYAIN = :CD_SYAIN ";
+                + "  AND CD_SYAIN = :CD_SYAIN "
+                + "  AND (DD_TAISYOKU IS NULL OR DD_TAISYOKU > SYSDATE) ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
