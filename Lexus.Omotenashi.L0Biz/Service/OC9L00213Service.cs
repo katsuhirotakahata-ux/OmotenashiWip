@@ -94,5 +94,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             this.DbContext.OC9L00213.UpdateOC9L00213(list);
         }
+
+        /// <summary>
+        /// 来店客リスト作成
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RelationVal">続柄コード</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, int RaitenTutiId)
+        {
+            int ret = this.DbContext.OC9L00213.InsertFaceDragRelationChip(FaceNotifyId, RelationVal, RaitenTutiId);
+
+            return ret;
+        }
     }
 }

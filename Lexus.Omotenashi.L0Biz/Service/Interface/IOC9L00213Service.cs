@@ -12,5 +12,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         OC9L00213Model Load(string kaisyaCd, string tenpoCd, decimal rttCd);
 
         void Commit(OC9L00213Model model);
+
+        /// <summary>
+        /// 来店客リスト作成
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RelationVal">続柄コード</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, int RaitenTutiId);
     }
 }

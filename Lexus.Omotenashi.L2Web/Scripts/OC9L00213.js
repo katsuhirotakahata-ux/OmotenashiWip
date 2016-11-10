@@ -144,11 +144,61 @@ OC9L00213.setModel = function(data) {
     });
 
     //drag&drop
-    $('.popupAddCompanion .faceList span').draggable(
-            
-        );
+    $('.popupAddCompanion .faceList span').draggable({
+        helper: "clone",
+        containment: "document",
+        start: function (event, ui) {
+            isOperation = true;
+            // ﾄﾞﾗｯｸﾞ対象を半透明へ
+            $(this).css({ opacity: 0.3 });
+        },
+        stop: function (event, ui) {
+            isOperation = false;
+            // ﾄﾞﾗｯｸﾞ対象を半透明から解除
+            $(this).css({ opacity: 1 });
+        }
+    }
+    );
+
+    $('.btn-kankei').droppable({
+        accept: ".faceChip",
+        tolerance: 'intersect',
+        hoverClass: 'dropTargetVisitChip',
+        drop: function (event, ui) {
+            OC9L00213.FaceDragRelationChip($("img", ui.draggable).attr('id'), this.getAttribute('value'), ui.draggable.context.innerHTML);
+        }
+    }
+    );
+
 }
 
+OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {
+    $('#' + dragId).parent().remove();
+    if ($('.popupAddCompanion .faceList span:nth-last-child(2)').hasClass('hidden')) {
+        $('.popupAddCompanion .faceList span:not(:last):not(.hidden)').next().removeClass('hidden');
+    }
+
+    $.ajax({
+        type: 'POST',
+        url: OC9L00213.controllerPath + '/InsertFaceDragRelationChip',
+        data: {
+            'FaceNotifyId': dragId,
+            'RelationVal': dropVal,
+            'RaitenTutiId': OC9L00213.RaitenTutiId,
+        },
+        success: function (data) {
+            if (data == 1) {
+                var html = '<span class="faceChip">' + addHtml + '</span>';
+                $('.faceList:not(.pac):nth-last-child(2)').append(html);
+            }
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.error(XMLHttpRequest);
+        }
+    });
+}
+
+    
 /**
  * 来店者情報を画面から取得します。
  * @return {Object} 来店者情報

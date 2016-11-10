@@ -527,3 +527,8 @@
 .hidden {
     display:none;
 }
+
+.dropTargetVisitChip {
+	transform: rotate(0deg) scale(1.010) skew(0deg) translate(0px);
+    border:5px solid #8df715;
+}

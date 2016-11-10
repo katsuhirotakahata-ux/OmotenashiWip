@@ -181,6 +181,45 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 来店客リスト作成
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RelationVal">続柄コード</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, int RaitenTutiId)
+        {
+            int ret = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // 来店_客リスト 作成
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" INSERT INTO TVWL227T ");
+                sql.AppendLine(" (CD_RTT,CD_KAOTUTI,CD_CSTMR,KB_ZOKUGARA ");
+                sql.AppendLine(" ,DT_SAKUSEI,DT_KOSIN,CD_SKSISYA,CD_KSNSYA,CD_SKSIKINO,CD_KSNKINO) ");
+                sql.AppendLine(" VALUES ");
+                sql.AppendLine(" (:CD_RTT,:CD_KAOTUTI,'0',:KB_ZOKUGARA ");
+                sql.AppendLine(" ,SYSDATE,SYSDATE,:CD_SKSISYA,:CD_KSNSYA,:CD_SKSIKINO,:CD_KSNKINO) ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", RaitenTutiId);
+                command.Add(":CD_KAOTUTI", FaceNotifyId);
+                command.Add(":KB_ZOKUGARA", RelationVal);
+                command.Add(":CD_SKSISYA", this.UserId);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_SKSIKINO", this.ProgramId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+
+            return ret;
+        }
+
         #endregion
     }
 }
