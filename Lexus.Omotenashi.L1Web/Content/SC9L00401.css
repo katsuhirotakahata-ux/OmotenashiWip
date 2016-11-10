@@ -33,6 +33,7 @@
     position: absolute;
     top: 36px;
     width: 500px;
+    z-index: 9000;
   }
 
   #header-menu li ul li {
@@ -94,6 +95,7 @@
     position: absolute;
     top: 36px;
     width: 500px;
+    z-index: 9000;
   }
 
   #header-setting li ul li {
@@ -136,7 +138,7 @@
   padding: 0;
   position: fixed;
   width: 800px;
-  z-index: 99;
+  z-index: 9099;
 }
 
 #header-menu-setting-overlay {
@@ -147,7 +149,7 @@
   position: fixed;
   top: 0;
   width: 100%;
-  z-index: 98;
+  z-index: 9098;
 }
 
 #header-menu-setting-content {

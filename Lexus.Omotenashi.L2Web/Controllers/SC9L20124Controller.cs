@@ -26,6 +26,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 		 
 	    #endregion
 
+        #region プロパティ
+
+        /// <summary>
+        /// 重複チェックエラー
+        /// </summary>
+        private int overlapNonNotificationInfo = -2;
+
+        #endregion
+
         #region 非公開定数
 
         /// <summary>
@@ -92,8 +101,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Info(" 非通知車両情報の登録処理 開始" + logParam);
 
                 // 非通知車両情報を登録
-                this.Context.SC9L20124Service.CreateNonNotificationInfo(regNoRikusi, regNoSyasyu, regNoGyotai,  regNoSeiri,  nonNotifyType,  nonNotifyMemo,  rttCd
+                int result = this.Context.SC9L20124Service.CreateNonNotificationInfo(regNoRikusi, regNoSyasyu, regNoGyotai,  regNoSeiri,  nonNotifyType,  nonNotifyMemo,  rttCd
                                             , UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.KjSyainMei);
+                //重複チェックで登録済みだった場合
+                if (result == overlapNonNotificationInfo)
+                {
+                    ret = "非通知登録済みの車両です。";
+                    Log.Error(" 非通知車両情報 重複チェックエラー");
+                    return Content(ret);
+                }
 
                 // Push通知
                 this.Context.SC9L20124Service.SendPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraCode.TrimEnd());

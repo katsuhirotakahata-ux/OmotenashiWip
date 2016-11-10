@@ -73,7 +73,7 @@
                </ul>
                <ul class="inputRow">
                    <li>
-                       <input id="NonNotifyMemo" class="inputTxt" type="text" maxlength="60" value="">
+                       <input id="NonNotifyMemo" class="inputTxt" type="text" value="">
                    </li>
                </ul>
             </div>
@@ -126,6 +126,7 @@
                         // 異常終了時
                         alert(data);
                         $("#SC9L20124_Loading").hide();
+                        SC9L20124_ClosePopUp();
                     }
                 }
             });
@@ -140,6 +141,32 @@
             }
             window.parent.SC9L20124ClosePopUp();
         }
+
+        //入力文字バイト数チェック
+        $('#NonNotifyMemo').bind('input', function () {
+            //入力文字列を取得
+            var memo = $(this).val();
+            //入力文字列のバイト数保持
+            var w = 0;
+            //文字数分繰り替えす
+            for (var i = 0; i < memo.length; i++) {
+                var c = memo.charCodeAt(i);
+                //半角文字の場合は1バイト加算
+                if ((c >= 0x0001 && c <= 0x007e) || (0xff60 <= c && c <= 0xff9f)) {
+                    w++;
+                }
+                //全角文字の場合は2バイト加算
+                else {
+                    w += 2;
+                }
+                //バイト数が60バイトより大きい場合は末尾の入力文字を除去してテキストボックスに設定
+                if (w > 60) {
+                    memo = memo.substr(0, i);
+                    $(this).val(memo);
+                    break;
+                }
+            }
+        });
 
     });
 </script>

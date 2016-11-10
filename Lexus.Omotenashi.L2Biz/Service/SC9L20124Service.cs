@@ -32,6 +32,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
         #endregion
 
+        #region プロパティ
+
+        /// <summary>
+        /// 重複チェックエラー
+        /// </summary>
+        private int overlapNonNotificationInfo = -2;
+
+        #endregion
+
+
         #region 公開関数
 
         /// <summary>
@@ -92,6 +102,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 DtHttr = nowDate,
                 KjHttrmei = syainNm
             };
+
+            //非通知車両情報の重複チェック
+            bool result = this.DbContext.SC9L20124Repository.GetNonNotificationInfo(kaisyaCd, tenpoCd, regNoRikusi, regNoSyasyu, regNoGyotai, regNoSeiri);
+            //重複する非通知車両情報が存在した場合
+            if(!result)
+            {
+                return overlapNonNotificationInfo;
+            }
 
             // 非通知車両IDを取得
             dto.CdHtsyaryo = this.DbContext.SC9L20124Repository.GetHtsyaryoCd();
