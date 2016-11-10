@@ -39,5 +39,17 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// </summary>
         /// <returns>非通知車両ID</returns>
         decimal GetHtsyaryoCd();
+
+        /// <summary>
+        /// 非通知車両の登録情報重複チェックを行う
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="regNoRikusi">登録NO陸支名称</param>
+        /// <param name="regNoSyasyu">登録NO車種コード</param>
+        /// <param name="regNoGyotai">登録NO業態コード</param>
+        /// <param name="regNoSeiri">登録NO整理番号</param>
+        /// <returns>チェック結果</returns>
+        bool GetNonNotificationInfo(string kaisyaCd, string tenpoCd, string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri);
     }
 }
