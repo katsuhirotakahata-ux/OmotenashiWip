@@ -46,6 +46,35 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.CdKaisya = kaisyaCd;
             model.CdTenpo = tenpoCd;
             model.DtYoyaku = yoyskuDt.Substring(4, 2) + "月" + yoyskuDt.Substring(6, 2) + "日";
+            model.totalReservation = 0;
+            model.totalSensya = 0;
+            model.totalService = 0;
+            model.totalSyoudan = 0;
+            model.totalSonota = 0;
+            foreach (SC9L10101DTO dto in list)
+            {
+                if (dto.CdStatus == "01" || dto.CdStatus == "02")
+                {
+                    model.totalReservation++;
+                    if (dto.CdMokuteki == "10")
+                    {
+                        model.totalService++;
+
+                    }
+                    else if (dto.CdMokuteki == "20")
+                    {
+                        model.totalSensya++;
+                    }
+                    else if (dto.CdMokuteki == "30")
+                    {
+                        model.totalSyoudan++;
+                    }
+                    else if (dto.CdMokuteki == "99")
+                    {
+                        model.totalSonota++;
+                    }
+                }
+            }
             model.reservationList = list;
             return model;
         }
