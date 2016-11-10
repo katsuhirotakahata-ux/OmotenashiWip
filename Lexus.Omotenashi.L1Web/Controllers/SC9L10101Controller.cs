@@ -34,7 +34,6 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             if (string.IsNullOrEmpty(date)) {
                 DateTime today = DateTime.Now;
                 date = today.ToString("MM月dd日");
-                //date = "09月07日";
             }
             try
             {

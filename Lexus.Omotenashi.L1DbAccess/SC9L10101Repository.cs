@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L1DbAccess.DTO;
 using Lexus.Omotenashi.L1DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L1DbAccess
@@ -62,6 +63,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.KJ_HANTENPO");
                 sql.AppendLine("     , TVWL101T.CD_TNTSC");
                 sql.AppendLine("     , TVWL101T.KJ_TANTO");
+                // 右側の()内は担当SCの社員コードから表示情報を持ってくる予定
                 sql.AppendLine("     , TVWL101T.KJ_MEKA");
                 sql.AppendLine("     , TVWL101T.CD_STATUS");
                 sql.AppendLine("  FROM TVWL101T");
@@ -86,6 +88,174 @@ namespace Lexus.Omotenashi.L1DbAccess
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":DT_YOYAKU", yoyskuDt);
+
+                // 実行
+                this.Fill(dt, command);
+
+            }
+            return dt;
+        }
+
+        /// <summary>
+        /// ステータスフィルター情報を取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>ステータスフィルター情報</returns>
+        public DataTable GetStatusFilter(string kaisyaCd, string tenpoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT CD_STATUS");
+                sql.AppendLine("     , MJ_STATUS");
+                sql.AppendLine("  FROM TVWL104M");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine(" ORDER BY CD_STATUS");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+
+                // 実行
+                this.Fill(dt, command);
+
+            }
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店目的フィルター情報取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>来店目的フィルター情報</returns>
+        public DataTable GetMokutekiFilter(string kaisyaCd, string tenpoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT MJ_MOKUTEKI");
+                sql.AppendLine("  FROM TVWL103M");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine(" ORDER BY CD_SVKATEGR");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+
+                // 実行
+                this.Fill(dt, command);
+
+            }
+            return dt;
+        }
+
+        /// <summary>
+        /// 活動フィルター情報取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>活動フィルター情報</returns>
+        public DataTable GetKatudoFilter(string kaisyaCd, string tenpoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT CD_KATUDO");
+                sql.AppendLine("     , MJ_KATUDO");
+                sql.AppendLine("  FROM TVWL105M");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine(" ORDER BY CD_KATUDO");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+
+                // 実行
+                this.Fill(dt, command);
+
+            }
+            return dt;
+        }
+
+        /// <summary>
+        /// 担当SCフィルター情報取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>担当SCフィルター情報</returns>
+        public DataTable GetTantoFilter(string kaisyaCd, string tenpoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT CD_TNTSC");
+                sql.AppendLine("     , KJ_TANTO");
+                sql.AppendLine("  FROM TVWL101T");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("   AND KJ_TANTO IS NOT NULL");
+                sql.AppendLine(" GROUP BY CD_TNTSC");
+                sql.AppendLine("     , KJ_TANTO");
+                sql.AppendLine(" ORDER BY KJ_TANTO");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+
+                // 実行
+                this.Fill(dt, command);
+
+            }
+            return dt;
+        }
+
+        /// <summary>
+        /// サービスフィルター情報取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>サービスフィルター情報</returns>
+        public DataTable GetServiceFilter(string kaisyaCd, string tenpoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT KJ_MEKA");
+                sql.AppendLine("  FROM TVWL101T");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("   AND KJ_MEKA IS NOT NULL");
+                sql.AppendLine(" GROUP BY KJ_MEKA");
+                sql.AppendLine(" ORDER BY KJ_MEKA");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
 
                 // 実行
                 this.Fill(dt, command);

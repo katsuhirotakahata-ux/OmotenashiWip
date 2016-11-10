@@ -81,5 +81,35 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// 来店予定リスト
         /// </summary>
         public List<SC9L10101DTO> reservationList { get; set; }
+
+        /// <summary>
+        /// ステータスフィルター
+        /// </summary>
+        public List<FilterDTO> statusFilter { get; set; }
+
+        /// <summary>
+        /// 来店目的フィルター
+        /// </summary>
+        public List<FilterDTO> mokutekiFilter { get; set; }
+
+        /// <summary>
+        /// 活動フィルター
+        /// </summary>
+        public List<FilterDTO> katudoFilter { get; set; }
+
+        /// <summary>
+        /// 担当SCフィルター
+        /// </summary>
+        public List<FilterDTO> tantoFilter { get; set; }
+
+        /// <summary>
+        /// サービスフィルター
+        /// </summary>
+        public List<FilterDTO> serviceFilter { get; set; }
+
+        /// <summary>
+        /// 来店グラフ
+        /// </summary>
+        public int[][] graph { get; set; }
     }
 }

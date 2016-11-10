@@ -39,8 +39,23 @@ namespace Lexus.Omotenashi.L1Biz.Service
         public SC9L10101Model GetReservationData(string kaisyaCd, string tenpoCd, string yoyskuDt)
         {
             DataTable dtList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
+            DataTable statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
+            DataTable mokutekiFilter = this.DbContext.SC9L10101Repository.GetMokutekiFilter(kaisyaCd, tenpoCd);
+            DataTable katudoFilter = this.DbContext.SC9L10101Repository.GetKatudoFilter(kaisyaCd, tenpoCd);
+            DataTable tantoFilter = this.DbContext.SC9L10101Repository.GetTantoFilter(kaisyaCd, tenpoCd);
+            DataTable serviceFilter = this.DbContext.SC9L10101Repository.GetServiceFilter(kaisyaCd, tenpoCd);
             var list = new List<SC9L10101DTO>();
+            var statusList = new List<FilterDTO>();
+            var mokuteList = new List<FilterDTO>();
+            var katudoList = new List<FilterDTO>();
+            var tantoList = new List<FilterDTO>();
+            var serviceList = new List<FilterDTO>();
             CommonUtil.SetDTOListValueFromDataTable(list, dtList);
+            CommonUtil.SetDTOListValueFromDataTable(statusList, statusFilter);
+            CommonUtil.SetDTOListValueFromDataTable(mokuteList, mokutekiFilter);
+            CommonUtil.SetDTOListValueFromDataTable(katudoList, katudoFilter);
+            CommonUtil.SetDTOListValueFromDataTable(tantoList, tantoFilter);
+            CommonUtil.SetDTOListValueFromDataTable(serviceList, serviceFilter);
             
             var model = new SC9L10101Model();
             model.CdKaisya = kaisyaCd;
@@ -76,6 +91,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
             model.reservationList = list;
+            model.statusFilter = statusList;
+            model.mokutekiFilter = mokuteList;
+            model.katudoFilter = katudoList;
+            model.tantoFilter = tantoList;
+            model.serviceFilter = serviceList;
             return model;
         }
     }

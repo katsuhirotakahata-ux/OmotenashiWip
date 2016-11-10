@@ -80,7 +80,8 @@
     float:left;
     text-align:center;
 }
-.filter{
+.filter,
+.sabFilter{
     width:12vw;
     height:50px;
     margin-top:20px;

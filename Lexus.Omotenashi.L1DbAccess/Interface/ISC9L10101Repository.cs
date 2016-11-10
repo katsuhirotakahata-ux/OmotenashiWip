@@ -18,5 +18,10 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="yoyskuDt">予約年月日</param>
         /// <returns>来店予定リスト</returns>
         DataTable GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt);
+        DataTable GetStatusFilter(string kaisyaCd, string tenpoCd);
+        DataTable GetMokutekiFilter(string kaisyaCd, string tenpoCd);
+        DataTable GetKatudoFilter(string kaisyaCd, string tenpoCd);
+        DataTable GetTantoFilter(string kaisyaCd, string tenpoCd);
+        DataTable GetServiceFilter(string kaisyaCd, string tenpoCd);
     }
 }

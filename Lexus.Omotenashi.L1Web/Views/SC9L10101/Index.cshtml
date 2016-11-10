@@ -37,18 +37,46 @@
         </div>
         <div class="filter-box">
             <select id="main" class="filter">
-                <option>予約ステータス</option>
-                <option>来店目的</option>
-                <option>活動</option>
-                <option>担当SC</option>
-                <option>サービス</option>
+                <option value="1">予約ｽﾃｰﾀｽ</option>
+                <option value="2">来店目的</option>
+                <option value="3">活動</option>
+                <option value="4">担当SC</option>
+                <option value="5">ｻｰﾋﾞｽ</option>
             </select>
-            <select id="sab" class="filter">
-                <option value="01">すべて</option>
-                <option>来店予定</option>
-                <option>未来店</option>
-                <option>来店中</option>
-                <option>退店済</option>
+            <select id="status" class="sabFilter">
+                <option value="すべて">すべて</option>
+                @foreach (var item in Model.statusFilter)
+                {
+                <option value="@item.CdStatus">@item.MjStatus</option>
+                }
+            </select>
+            <select id="mokuteki" class="sabFilter" style="display:none">
+                <option value="すべて">すべて</option>
+                @foreach (var item in Model.mokutekiFilter)
+                {
+                <option value="@item.MjMokuteki">@item.MjMokuteki</option>
+                }
+            </select>
+            <select id="katudo" class="sabFilter" style="display:none">
+                <option value="すべて">すべて</option>
+                @foreach (var item in Model.katudoFilter)
+                {
+                <option value="@item.CdKatudo">@item.MjKatudo</option>
+                }
+            </select>
+            <select id="tanto" class="sabFilter" style="display:none">
+                <option value="すべて">すべて</option>
+                @foreach (var item in Model.tantoFilter)
+                {
+                <option value="@item.CdTntsc">@item.KjTanto</option>
+                }
+            </select>
+            <select id="service" class="sabFilter" style="display:none">
+                <option value="すべて">すべて</option>
+                @foreach (var item in Model.serviceFilter)
+                {
+                <option value="@item.KjMeka">@item.KjMeka</option>
+                }
             </select>
         </div>
         <div class="button-box">
@@ -58,10 +86,6 @@
             <img src="~/Image/graph.png" class="button" id="modal-open"/>
         </div>
     </div>
-    <input id="testmo" type="hidden" value="@Model.reservationList" />
-    <script>
-        var test = document.getElementById('testmo').value;
-    </script>
     <div id="chip-list">
         @if (Model.reservationList != null){
         foreach (var item in Model.reservationList)
@@ -70,11 +94,11 @@
             if (item.CdStatus == "01") {
                 chip = "schedule-chip";
             }
-            else if (item.CdStatus == "02" || item.CdStatus == "03")
+            else
             {
                 chip = "already-chip";
             }
-        <div class="@chip">
+        <div class="@chip @item.CdStatus @item.KjMokuteki @item.CdKatudo @item.CdTntsc @item.KjMeka">
             
             <div class="chip-date">
                 <div class="chip-time">@item.TmYotei.Insert(2, ":")</div>
