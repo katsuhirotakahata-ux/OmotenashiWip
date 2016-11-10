@@ -45,6 +45,7 @@
     <Compile Include="DTO\ReservationDTO.cs" />
     <Compile Include="GetLastestUpdateRepository.cs" />
     <Compile Include="GetRaitenMokutekiConversionRepository.cs" />
+    <Compile Include="DTO\SC9L10101DTO.cs" />
     <Compile Include="GetReservationBatchRepository.cs" />
     <Compile Include="Interface\IGetLastestUpdateRepository.cs" />
     <Compile Include="Interface\IGetRaitenMokutekiConversionRepository.cs" />
@@ -54,6 +55,8 @@
     <Compile Include="L1DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="UpdLastestUpdateRepository.cs" />
+    <Compile Include="Interface\ISC9L10101Repository.cs" />
+    <Compile Include="SC9L10101Repository.cs" />
     <Compile Include="UpdReservationRepository.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -142,6 +142,7 @@
     <Compile Include="Controllers\OC9L00210Controller.cs" />
     <Compile Include="Controllers\OC9L00211Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
+    <Compile Include="Controllers\SC9L10101Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -239,6 +240,7 @@
     <Content Include="Content\themes\base\datepicker.css" />
     <Content Include="Content\themes\base\dialog.css" />
     <Content Include="Content\themes\base\draggable.css" />
+    <Content Include="Content\SC9L10101.css" />
     <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
     <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
     <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
@@ -311,6 +313,19 @@
     </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
+    <Content Include="Image\cake.png" />
+    <Content Include="Image\caution.png" />
+    <Content Include="Image\close.png" />
+    <Content Include="Image\data.png" />
+    <Content Include="Image\e_care.png" />
+    <Content Include="Image\graph.png" />
+    <Content Include="Image\lexus_logo.png" />
+    <Content Include="Image\new.png" />
+    <Content Include="Image\no_image.png" />
+    <Content Include="Image\setting.png" />
+    <Content Include="Image\testDrive.png" />
+    <Content Include="Image\todo.png" />
+    <Content Include="Image\toku.png" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
@@ -361,6 +376,10 @@
     <ProjectReference Include="..\Lexus.Omotenashi.L1Biz\Lexus.Omotenashi.L1Biz.csproj">
       <Project>{8859c59d-a5d9-48a1-adb1-b74547854d48}</Project>
       <Name>Lexus.Omotenashi.L1Biz</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L1DbAccess\Lexus.Omotenashi.L1DbAccess.csproj">
+      <Project>{6f0bdc59-007f-4c3f-ae61-25ee052f6aff}</Project>
+      <Name>Lexus.Omotenashi.L1DbAccess</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

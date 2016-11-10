@@ -1,0 +1,152 @@
+﻿@{
+    ViewBag.Title = "Reservation Board";
+}
+
+
+@section header{
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00203.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css")" />
+  <script type="text/javascript" charset="SJIS" src="@Url.Content("~/Scripts/OC9L00203.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js")"></script>
+}
+<div>
+    <form id="filterForm" name="filterForm" action="SC9L10101" method="get"></form>
+    <div id="menu">
+        <div class="calendar-control">
+            <input name="date" type="text" class="day-picker-j" readonly="readonly" value="@Model.DtYoyaku" onchange="dateSubmit()"/>
+        </div>
+        <div class="schedule-number-box">
+            <div class="schedule-number-top">
+                <div class="schedule-number-total">来店予定</div>
+                <div style="float:right">
+                    <div class="schedule-number-name">洗車</div>
+                    <div class="schedule-number-name">ｻｰﾋﾞｽ</div>
+                    <div class="schedule-number-name">商談</div>
+                    <div class="schedule-number-name">その他</div>
+                </div>
+            </div>
+            <div class="schedule-number-bottom">
+                <div style="float:right">
+                    <div id="yotei-num" class="schedule-number-total">@Model.totalReservation</div>
+                    <div id="sensya-num" class="schedule-number-num">@Model.totalSensya</div>
+                    <div id="sabis-num" class="schedule-number-num">@Model.totalService</div>
+                    <div id="syodan-num" class="schedule-number-num">@Model.totalSyoudan</div>
+                    <div id="sonota-num" class="schedule-number-num">@Model.totalSonota</div>
+                </div>
+            </div>
+        </div>
+        <div class="filter-box">
+            <select id="main" class="filter">
+                <option>予約ステータス</option>
+                <option>来店目的</option>
+                <option>活動</option>
+                <option>担当SC</option>
+                <option>サービス</option>
+            </select>
+            <select id="sab" class="filter">
+                <option value="01">すべて</option>
+                <option>来店予定</option>
+                <option>未来店</option>
+                <option>来店中</option>
+                <option>退店済</option>
+            </select>
+        </div>
+        <div class="button-box">
+            <img src="~/Image/new.png" class="button"/>
+            <img src="~/Image/testDrive.png" class="button"/>
+            <img src="~/Image/data.png" class="button" onclick="csv()"/>
+            <img src="~/Image/graph.png" class="button" id="modal-open"/>
+        </div>
+    </div>
+    <input id="testmo" type="hidden" value="@Model.reservationList" />
+    <script>
+        var test = document.getElementById('testmo').value;
+    </script>
+    <div id="chip-list">
+        @if (Model.reservationList != null){
+        foreach (var item in Model.reservationList)
+        {
+            string chip = "";
+            if (item.CdStatus == "01") {
+                chip = "schedule-chip";
+            }
+            else if (item.CdStatus == "02" || item.CdStatus == "03")
+            {
+                chip = "already-chip";
+            }
+        <div class="@chip">
+            
+            <div class="chip-date">
+                <div class="chip-time">@item.TmYotei.Insert(2, ":")</div>
+            </div>
+            <div class="chip-okyakusama">
+                <div class="chip-okyakusama-name">
+                    <ruby>@item.KjOkyakum1　@item.KjOkyakum2<rt>@item.KnOkyakuse @item.KnOkyakume</rt></ruby>
+                    @if (!string.IsNullOrEmpty(item.MjSiyosya))
+                    {
+                        <div style="font-size:20px">(使用者：@item.MjSiyosya)</div>
+                    }
+                <div style="float:right;margin-right:10px;margin-top:15px;">様</div>
+                </div>
+                <div class="chip-okyakusama-numberPlate"><div style="float:left;width:11vw;margin-top:15px;">@item.KjNorikusime @item.KbNosyasyu @item.CdNogyotai </div><samp class="car-number">@item.NoNoseiri</samp></div>
+            </div>
+            <div class="chip-car">
+                <div class="chip-car-syamei">@item.MjSyamei</div>
+            </div>
+            <div class="chip-car">
+                <div class="chip-car-color">@item.KjColor</div>
+            </div>
+            <div class="chip-content">
+                <div class="chip-work"><div style="width:60%;">@item.KjMokuteki</div><div>@item.MjKatudo</div></div>
+                <div class="chip-loaner">
+                    <div class="chip-title">代車</div>　@item.MjDaisyame　<samp class="car-number">@item.NoDnoseiri</samp>
+                </div>
+            </div>
+            <div class="chip-responsible-title">
+                <div class="chip-tenpo">購入店舗</div>
+                <div class="chip-responsible-party">担当</div>
+            </div>
+            <div class="chip-responsible">
+                <div class="chip-tenpo-name">@item.KjHantenpo</div>
+                <div class="chip-sc">SC：</div>
+                <div class="chip-service">ｻｰﾋﾞｽ：</div>
+            </div>
+            <div class="chip-responsible-name">
+                <input type="hidden" value="@item.CdTntsc" />
+                <div class="chip-sc-name">@item.KjTanto</div>
+                <div class="chip-service-name">@item.KjMeka</div>
+            </div>
+            <div class="chip-notice">
+                <div class="chip-consideration">
+                    @if (false){
+                    <img src="~/Image/caution.png" style="height:80%"/>
+                    }
+                </div>
+                <div class="chip-vip">
+                    @if (false){
+                    <img src="~/Image/toku.png" style="height:80%"/>
+                    }
+                </div>
+                <div class="chip-eCare">
+                    @if (false){
+                    <img src="~/Image/e_care.png" style="height:80%"/>
+                    }
+                </div> 
+            </div>
+            <div class="chip-other">
+                <div class="chip-todo">
+                    @if (false){
+                    <img src="~/Image/todo.png" style="height:80%"/>
+                    }
+                </div>
+                <div class="chip-anniversary">
+                    @if (false){
+                    <img src="~/Image/cake.png" style="height:80%"/>
+                    }
+                </div>
+            </div>
+        </div>
+        }
+        }
+    </div>
+</div>
