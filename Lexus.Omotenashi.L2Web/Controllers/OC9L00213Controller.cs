@@ -44,9 +44,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
             var person = l0Context.OC9L00213.Load(KaisyaCode, TenpoCode, RaitenTutiId);
 
+            @ViewData["person"] = person;
+
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-            return person;
+            return PartialView("_OC9L00213");
         }
 
         /// <summary>
@@ -79,5 +81,27 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 return ex.Message;
             }
         }
+
+        /// <summary>
+        /// 来店客リスト作成
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RelationVal">続柄コード</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        [HttpPost]
+        public int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, int RaitenTutiId)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. FaceNotifyId:{0}, RelationVal:{1}, RaitenTutiId:{2}", FaceNotifyId, RelationVal, RaitenTutiId));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+            int ret = l0Context.OC9L00213.InsertFaceDragRelationChip(FaceNotifyId, RelationVal, RaitenTutiId);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
+        }
+
     }
 }

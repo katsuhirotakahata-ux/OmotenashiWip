@@ -32,7 +32,7 @@
 }
 
 .eCareChip{
-    height: 205px;
+    height: 210px;
 }
 
 .todoChip{
@@ -62,6 +62,9 @@
     text-align: left;
     justify-content:flex-start;
     height: 100%;
+}
+.visitChip .popupContentsArea {
+    height: 405px;
 }
 
 .popupHeaderimg{
@@ -193,47 +196,47 @@
     font-size: 22px;
 }
 
-.fleft .inputRow:nth-child(2n) .inputRowCol2,
-.fleft .inputRow:nth-child(2n) .inputRowCol3,
-.fleft .inputRowCol4,
-.fleft .inputRowCol5{
-    font-size: 25px;
+ .inputRow:nth-child(2n) .inputRowCol2,
+ .inputRow:nth-child(2n) .inputRowCol3,
+ .inputRowCol4,
+ .inputRowCol5{
+    /*font-size: 25px;*/
 }
 
-.fleft .inputRowCol2{
+ .inputRowCol2{
     width: 400px;
 } 
 
-.fleft .inputRow:nth-child(4) .inputRowCol2,
-.fleft .inputRowCol6{
+ .inputRow:nth-child(4) .inputRowCol2,
+ .inputRowCol6{
     font-size: 38px;
 } 
 
-.fleft .inputRowCol3{
+ .inputRowCol3{
     width: 30px;
 } 
 
-.fleft .inputRowCol4{
+ .inputRowCol4{
     text-align: center;
 } 
 
-.fleft .inputRowCol6{
+ .inputRowCol6{
     margin: 5px;
     vertical-align: middle;
 } 
 
-.fleft .imgRowCol{
+ .imgRowCol{
     width: 280px;
 }
 
-.fleft .vSelect{
+ .vSelect{
     font-size: 22px;
     width: 500px;
     height: 45px;
     margin-left: 10px;
 }
 
-.fright .inputRowBox1{
+ .inputRowBox1{
     width: 100px;
     height: 42px;
     text-align: center;
@@ -244,11 +247,11 @@
     background-color: #87CEEB;
 }
 
-.fright .activebtn{
+ .activebtn{
     background-color: #ffd966;
 }
 
-.fright .inputRowBox2{
+ .inputRowBox2{
     width: 100px;
     height: 45px;
     text-align: center;
@@ -260,19 +263,19 @@
     font-size: 20px;
 }
 
-.fright .inputRowBox3{
+ .inputRowBox3{
     display: -ms-flexbox;
     width: 120px;
     height: 60px;
     text-align: center;
     border-radius: 10px;
     background-color: #2a538d;
-    margin: 5px 5px 5px 0px;
+    margin: 0px 5px 0px 0px;
     align-items: center;
     justify-content: center;
 }
 
-.fright .inputRowText{
+ .inputRowText{
     width: 585px;
     height: 100px;
     font-size: 20px;
@@ -280,42 +283,42 @@
     overflow:auto;
 }
 
-.fright .inputRowCol2{
+ .inputRowCol2{
     width: 150px;
 } 
 
-.fright .inputRowCol3{
+ .inputRowCol3{
     width: 200px;
 } 
 
-.fright .inputRowCol4{
+ .inputRowCol4{
     width: 60px;
     text-align: right;
 } 
 
-.fright .inputRowCol5{
+ .inputRowCol5{
     width: 180px;
 } 
 
-.fright .inputRowText1{
+ .inputRowText1{
     width: 300px;
     font-size: 22px;
     margin-left: 20px;
 }
 
-.fright .inputRowBoxArea{
+ .inputRowBoxArea{
     flex-wrap:wrap;
     width: 350px;
     margin-left: 20px;
 }
 
-.fright .visitorImg001{
+ .visitorImg001{
     background: url('../Face/60179_0_L.jpg') no-repeat center;
     background-size:180px 245px;
 }
 
-.fright .visitorChip{
-    position: absolute;
+ .visitorChip{
+    /*position: absolute;*/
     float: right;
     right: 30px;
     bottom: 78px;
@@ -522,4 +525,13 @@
     line-height:70px;
     color: rgb(191, 191, 191);
     margin: 10px 0px 10px 25px;
+}
+
+.hidden {
+    display:none;
+}
+
+.dropTargetVisitChip {
+	transform: rotate(0deg) scale(1.010) skew(0deg) translate(0px);
+    border:5px solid #8df715;
 }

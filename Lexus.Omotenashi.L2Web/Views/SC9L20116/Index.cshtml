@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="@Url.Content("~/Content/Common.css")">
   <link rel="stylesheet" href="@Url.Content("~/Content/L2Common.css")">
   <link rel="stylesheet" href="@Url.Content("~/Content/L2Common_PopUp.css")">
-  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L20116.css")">
+  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L20116.css?2")">
     <script type="text/javascript" src="~/Scripts/common.js?1"></script>
     <script type="text/javascript" src="~/Scripts/L2Common.js?20161025000002"></script>
   <script type="text/javascript" charset="SJIS" src="@Url.Content("~/Scripts/OC9L00203.js")"></script>
@@ -135,6 +135,16 @@
                 </div>
                 <!-- End popupChip -->
                 <!-- popupChip -->
+                <div class="popupChip visitChip">
+                    <!-- 来店者情報　 -->
+                    @Html.Partial("_OC9L00213")
+                </div>
+                <!-- End popupChip -->
+
+            </div>
+            <!-- End fleft -->
+            <div class="fleft">
+                <!-- popupChip -->
                 <div class="popupChip carChip">
                     <!-- 車両情報　 -->
                     @Html.Partial("_OC9L00207")
@@ -144,9 +154,19 @@
                     @Html.Partial("_OC9L00208")
                 </div>
                 <!-- End popupChip -->
+                <!-- popupChip -->
+                <div class="popupChip bookChip1">
+                    <!-- 予約情報　 -->
+                    @Html.Partial("_OC9L00209")
+                </div>
+                <div class="popupChip bookChip2">
+                    <!-- 受付情報　 -->
+                     @Html.Partial("_OC9L00212")
+                 </div>
+               <!-- End popupChip -->
             </div>
             <!-- End fleft -->
-            <div class="fleft">
+            <div class="fright">
                 <!-- popupChip -->
                 <div class="popupChip todoChip">
                     <!-- ToDoリスト -->
@@ -159,25 +179,7 @@
                     @Html.Partial("_OC9L00211")
                 </div>
                 <!-- End popupChip -->
-            </div>
-            <!-- End fleft -->
-            <div class="fright">
-                <!-- popupChip -->
-                <div class="popupChip bookChip1">
-                    <!-- 予約情報　 -->
-                    @Html.Partial("_OC9L00209")
-                </div>
-                <div class="popupChip bookChip2">
-                    <!-- 受付情報　 -->
-                     @Html.Partial("_OC9L00212")
-                 </div>
-               <!-- End popupChip -->
-                <!-- popupChip -->
-                <div class="popupChip visitChip">
-                    <!-- 来店者情報　 -->
-                    @Html.Partial("_OC9L00213")
-                </div>
-                <!-- End popupChip -->
+
             </div>
             <!-- End frigh -->
         </div>

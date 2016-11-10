@@ -52,7 +52,7 @@ OC9L00213.load = function(KaisyaCode, TenpoCode, RaitenTutiId) {
       'TenpoCode': TenpoCode,
       'RaitenTutiId': RaitenTutiId,
     },
-    success: function(data) {
+    success: function (data) {
       OC9L00213.setModel(data);
       dfd.resolve();
     },
@@ -104,9 +104,101 @@ OC9L00213.setReadOnly = function(readOnly) {
  * @param {Object} data - 来店者情報
  */
 OC9L00213.setModel = function(data) {
+    $(".popupChip.visitChip").html(data);
+
+    //face
+    $('.faceList span:not(.pac)').on('click', function (e) {
+        if ($(this).hasClass('faceAdd')) {
+            $('#overlay').show();
+            $('.popupAddCompanion').show();
+        } else {
+            if (!$(this).hasClass('FSelected')) {
+                $(this).addClass('FSelected');
+                $(this).siblings().removeClass('FSelected');
+                $('.visitorImg001').css('background-image', $(this).css('background-image'));
+                $('.visitorImg001').css('background-repeat', 'no-repeat');
+            }
+        }
+    });
+
+    //閉じるボタン
+    $('.closeButton').on('click', function () {
+        $('.popupAddCompanion').hide();
+        $('#overlay').hide();
+    });
+
+    //リスト左矢印押下
+    $('.popupAddCompanion .faceListLeftArrow').on('click', function () {
+        if ($('.popupAddCompanion .faceList span:first').hasClass('hidden')) {
+            $('.popupAddCompanion .faceList span:not(.hidden):last').addClass('hidden');
+            $('.popupAddCompanion .faceList span:not(.hidden):first').prev().removeClass('hidden');
+        }
+    });
+
+    //リスト右矢印押下
+    $('.popupAddCompanion .faceListRightArrow').on('click', function () {
+        if ($('.popupAddCompanion .faceList span:last').hasClass('hidden')) {
+            $('.popupAddCompanion .faceList span:not(.hidden):first').addClass('hidden');
+            $('.popupAddCompanion .faceList span:not(.hidden):last').next().removeClass('hidden');
+        }
+    });
+
+    //drag&drop
+    $('.popupAddCompanion .faceList span').draggable({
+        helper: "clone",
+        containment: "document",
+        start: function (event, ui) {
+            isOperation = true;
+            // ﾄﾞﾗｯｸﾞ対象を半透明へ
+            $(this).css({ opacity: 0.3 });
+        },
+        stop: function (event, ui) {
+            isOperation = false;
+            // ﾄﾞﾗｯｸﾞ対象を半透明から解除
+            $(this).css({ opacity: 1 });
+        }
+    }
+    );
+
+    $('.btn-kankei').droppable({
+        accept: ".faceChip",
+        tolerance: 'intersect',
+        hoverClass: 'dropTargetVisitChip',
+        drop: function (event, ui) {
+            OC9L00213.FaceDragRelationChip($("img", ui.draggable).attr('id'), this.getAttribute('value'), ui.draggable.context.innerHTML);
+        }
+    }
+    );
 
 }
 
+OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {
+    $('#' + dragId).parent().remove();
+    if ($('.popupAddCompanion .faceList span:nth-last-child(2)').hasClass('hidden')) {
+        $('.popupAddCompanion .faceList span:not(:last):not(.hidden)').next().removeClass('hidden');
+    }
+
+    $.ajax({
+        type: 'POST',
+        url: OC9L00213.controllerPath + '/InsertFaceDragRelationChip',
+        data: {
+            'FaceNotifyId': dragId,
+            'RelationVal': dropVal,
+            'RaitenTutiId': OC9L00213.RaitenTutiId,
+        },
+        success: function (data) {
+            if (data == 1) {
+                var html = '<span class="faceChip">' + addHtml + '</span>';
+                $('.faceList:not(.pac):nth-last-child(2)').append(html);
+            }
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.error(XMLHttpRequest);
+        }
+    });
+}
+
+    
 /**
  * 来店者情報を画面から取得します。
  * @return {Object} 来店者情報

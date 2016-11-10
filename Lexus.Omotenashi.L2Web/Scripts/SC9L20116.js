@@ -78,26 +78,5 @@ $(function(){
         window.parent.SC9L20116ClosePopUp()
     });
 
-    //face
-    $('.faceList span:not(.pac)').on('click', function (e) {
-        if ($(this).hasClass('faceAdd')) {
-            $('#overlay').show();
-            $('.popupAddCompanion').show();
-        }else{
-            if(!$(this).hasClass('FSelected')){
-                $(this).addClass('FSelected');
-                $(this).siblings().removeClass('FSelected');
-                $('.visitorImg001').css('background-image',$(this).css('background-image'));
-                $('.visitorImg001').css('background-repeat','no-repeat');
-            }
-        }
-    });
-
-    //閉じるボタン
-    $('.closeButton').on('click', function (e) {
-        $('.popupAddCompanion').hide();
-        $('#overlay').hide();
-    });
-
     $('.defaultTab').click();
 });
