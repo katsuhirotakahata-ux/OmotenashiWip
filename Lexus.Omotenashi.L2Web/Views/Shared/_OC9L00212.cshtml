@@ -9,19 +9,19 @@
 <ul class="inputRow bookinfodetail" >
     @if (vmodel.matiazukariKb == "1")
     {
-        <li class="inputRowBox1 activebtn">待ち</li>
-        <li class="inputRowBox1">外出</li>
+        <li class="matiazukariKb inputRowBox1 activebtn" data-kbn="1">待ち</li>
+        <li class="matiazukariKb inputRowBox1" data-kbn="2">外出</li>
     }
     else
     {
-        <li class="inputRowBox1">待ち</li>
-        <li class="inputRowBox1 activebtn">外出</li>
+        <li class="matiazukariKb inputRowBox1" data-kbn="1">待ち</li>
+        <li class="matiazukariKb inputRowBox1 activebtn" data-kbn="2">外出</li>
     }
     <li class="inputRowCol1">&nbsp</li>
-    <li><input class="inputRowBox2" type="text" id="modoriDate" value="@vmodel.modoriDd"/></li>
-    <li><input class="inputRowBox2" type="text" id="modoriTime" value="@vmodel.modoriTm"/></li>
+    <li><input class="inputRowBox2" type="text" id="modoriDate" value="@vmodel.modoriDd" maxlength="5"/></li>
+    <li><input class="inputRowBox2" type="text" id="modoriTime" value="@vmodel.modoriTm" maxlength="5"/></li>
 </ul>
-<ul class="inputRow justcont">
+<ul class="inputRow justcont"id="InputAssistance">
 @*    <li class="inputRowBox3">エア<br>チェック</li>
     <li class="inputRowBox3">タッチ<br>アップ</li>
     <li class="inputRowBox3">虫取り</li>
@@ -30,10 +30,12 @@
     {
         foreach (var item in vmodel.InputAssistanceList)
         {
-        <li class="inputRowBox3" data-key="@item.SettingKey" data-code="@item.SettingCode">@item.SettingValue</li>
+        <li class="inputRowBox3" data-value="@item.SettingValue" data-code="@item.SettingCode">@item.SettingKey</li>
         }
     }
 </ul>
 <ul class="inputRow">
-    <li><textarea class="inputRowText">@vmodel.sntagymeMj</textarea></li>
+    <li><textarea class="inputRowText" id="sntagymeMj" maxlength="1024">@vmodel.sntagymeMj</textarea></li>
 </ul>
+@Html.Hidden("mokutekiCd", vmodel.mokutekiCd)
+@Html.Hidden("mokutekiMj", vmodel.mokutekiMj)
