@@ -772,6 +772,14 @@ function PushReload(tutiId, cameraCode) {
     if (setList[2] == "1" && selectTub == "1") {
         ReloadChipArea("1", cameraCode, true);
     }
+    else if (setList[2] == "1" && selectTub != "1") {
+        
+        if (tutiId == "2100")
+        {
+            audio.play()
+            $("#VisitListAreaTab").addClass("newNotified");
+        }
+    }
 
     // 「店内」タブ更新
     if (setList[3] == "1" && selectTub == "2") {

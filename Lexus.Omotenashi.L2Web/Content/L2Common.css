@@ -161,7 +161,7 @@ common */
         background: linear-gradient(to bottom, #cccc00 0%, #ffff33 52%, #999900 100%);
         -webkit-animation: hightlightAnimete 0.5s ease-in-out 5; 
         animation: hightlightAnimete 0.5s ease-in-out 5;
-        opacity: 0.7;
+        opacity: 1;
     }
     
     .tabHeader.active {
@@ -237,7 +237,7 @@ common */
     -webkit-animation: newNotifiedAnimete 0.5s ease-in-out 5; 
     animation: newNotifiedAnimete 0.5s ease-in-out 5;
 
-    opacity: 0.7;
+    opacity: 1;
 }
 
 
