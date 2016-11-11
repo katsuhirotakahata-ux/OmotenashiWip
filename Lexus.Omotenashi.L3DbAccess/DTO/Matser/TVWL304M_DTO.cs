@@ -4,18 +4,31 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
 using System.Data;
 
 namespace Lexus.Omotenashi.L3Biz.DTO
 {
     /// <summary>
-    /// 店内カメラマスタ
+    /// Webカメラマスタ
     /// </summary>
     public class TVWL304M_DTO : BaseDTO
     {
         #region カラム名定義
+        /// <summary>カラム名：会社コード</summary>
+        public const string CD_KAISYA = "CD_KAISYA";
+
+        /// <summary>カラム名：店舗コード</summary>
+        public const string CD_TENPO = "CD_TENPO";
+
         /// <summary>カラム名：カメラID</summary>
         public const string CD_CAMERA = "CD_CAMERA";
+
+        /// <summary>カラム名：カメラ区分</summary>
+        public const string KB_CAMERA = "KB_CAMERA";
+
+        /// <summary>カラム名：駐車場エリアCD</summary>
+        public const string CD_PAREA = "CD_PAREA";
 
         /// <summary>カラム名：店内エリアCD</summary>
         public const string CD_TAREA = "CD_TAREA";
@@ -25,9 +38,6 @@ namespace Lexus.Omotenashi.L3Biz.DTO
 
         /// <summary>カラム名：カメラ名称</summary>
         public const string MJ_CNAME = "MJ_CNAME";
-
-        /// <summary>カラム名：有効フラグ</summary>
-        public const string KB_ENABLE = "KB_ENABLE";
 
         /// <summary>カラム名：接続先URL</summary>
         public const string MJ_CONNECT_URL = "MJ_CONNECT_URL";
@@ -49,10 +59,37 @@ namespace Lexus.Omotenashi.L3Biz.DTO
 
         #region 列プロパティ定義
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        [PrimaryKey]
+        [Column(CD_KAISYA)]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [PrimaryKey]
+        [Column(CD_TENPO)]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
         /// カメラID
         /// </summary>
+        [PrimaryKey]
         [Column(CD_CAMERA)]
         public string CdCamera { get; set; }
+
+        /// <summary>
+        /// カメラ区分
+        /// </summary>
+        [Column(KB_CAMERA)]
+        public string KbCamera { get; set; }
+
+        /// <summary>
+        /// 駐車場エリアID
+        /// </summary>
+        [Column(CD_PAREA)]
+        public string CdParea { get; set; }
 
         /// <summary>
         /// 店内エリアID
@@ -71,12 +108,6 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// </summary>
         [Column(MJ_CNAME)]
         public string MjCname { get; set; }
-
-        /// <summary>
-        /// 有効フラグ
-        /// </summary>
-        [Column(KB_ENABLE)]
-        public string KbEnable { get; set; }
 
         /// <summary>
         /// 接続先URL
