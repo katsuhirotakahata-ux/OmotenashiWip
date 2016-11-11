@@ -1,0 +1,430 @@
+﻿using System;
+using System.Collections.Generic;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Api;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3DbAccess;
+
+namespace Lexus.Omotenashi.L3Biz.Service
+{
+    public partial class L3ServiceContext : BaseServiceContext
+    {
+        private IL3PushNotifyService _L3PushNotify = null;
+        public IL3PushNotifyService L3PushNotify
+        {
+            get { return _L3PushNotify ?? (_L3PushNotify = new L3PushNotifyService(this)); }
+        }
+    }
+}
+
+// プッシュ通知定数
+namespace Lexus.Omotenashi.L3Biz.Common
+{
+    /// <summary>
+    /// 通知定数
+    /// </summary>
+    public class PushNotify
+    {
+        #region 通知送信ステータス
+        /// <summary>
+        /// 送信完了
+        /// </summary>
+        public const string OK = "";
+
+        /// <summary>
+        /// 送信失敗
+        /// </summary>
+        public const string ERR = "-1";
+
+        /// <summary>
+        /// パラメータエラー
+        /// </summary>
+        public const string PARA_ERR = "-2";
+	    #endregion
+
+        #region 通知ID
+        public enum ID
+        {
+            #region 担当者紐づけ通知
+            /// <summary>
+            /// 通知ID:4010  担当者紐づけ通知:お客様行先管理 ⇒ お客様行先管理
+            /// </summary>
+            VISITOR_SET_SC_VISITOR = 4010,
+            #endregion
+
+            #region SC在店設定変更通知
+            /// <summary>
+            /// 通知ID:4180  SC在店設定変更通知:お客様行先管理 ⇒ お客様行先管理
+            /// </summary>
+            SC_SCHEDULE_SET_VISITOR = 4180,
+            #endregion
+
+            #region チップコピー通知
+            /// <summary>
+            /// 通知ID:4150  チップコピー通知:お客様行先管理 ⇒ お客様行先管理
+            /// </summary>
+            VISITOR_CHIP_COPY_VISITOR = 4150,
+            #endregion
+
+            #region 呈茶通知
+            /// <summary>
+            /// 通知ID:4020  呈茶通知(1:呈茶指示、2:呈茶指示取消、3:呈茶実績登録):お客様行先管理 ⇒ お客様行先管理
+            /// </summary>
+            TEICYA_VISITOR = 4020,
+            #endregion
+
+            #region 満席通知
+            /// <summary>
+            /// 通知ID:4130  満席登録/取消:お客様行先管理 ⇒ お客様行先管理
+            /// </summary>
+            TENPO_AREA_FULL_VISITOR = 4130,
+            #endregion
+
+            #region 退店登録/取消通知
+            /// <summary>
+            /// 通知ID:4110  退店登録/取消:駐車エリア管理 ⇒ 駐車エリア管理
+            /// </summary>
+            VISITOR_TENPO_OUT_PARKING = 4110,
+            /// <summary>
+            /// 通知ID:4120  退店登録/取消:お客様行先管理 ⇒ お客様行先管理
+            /// </summary>
+            VISITOR_TENPO_OUT_VISITOR = 4120,
+            /// <summary>
+            /// 通知ID:4190  退店登録/取消:お客様行先管理 ⇒ 退店リスト
+            /// </summary>
+            VISITOR_TENPO_OUT_TAITEN = 4190,
+            /// <summary>
+            /// 通知ID:2240  退店登録/取消:お客様行先管理 ⇒ 来店リスト
+            /// </summary>
+            VISITOR_TENPO_OUT_RAITEN = 2240,
+            #endregion
+        }
+        #endregion
+
+        #region 通知キー
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public const string KAISYA_CD = "kaisyaCd";
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public const string TENPO_CD = "tenpoCd";
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public const string RTT_CD = "rttCd";
+
+        /// <summary>
+        /// チップID
+        /// </summary>
+        public const string CHIP_NO = "ChipNo";
+
+        /// <summary>
+        /// 顔通知ID
+        /// </summary>
+        public const string KAOTUTI_CD = "kaotutiCd";
+
+        /// <summary>
+        /// 呈茶指示区分
+        /// </summary>
+        public const string INSTRUCT_KBN = "instructKbn";
+
+        /// <summary>
+        /// 店内エリアCD
+        /// </summary>
+        public const string TAREA_CD = "tAreaCd";
+
+        /// <summary>
+        /// 駐車エリアCD
+        /// </summary>
+        public const string PAREA_CD = "pAreaCd";
+
+        /// <summary>
+        /// 社員CD
+        /// </summary>
+        public const string SYAIN_CD = "syainCd";
+
+        /// <summary>
+        /// SC担当者紐づけ操作区分
+        /// </summary>
+        public const string SC_OPERATION_KBN = "scOperationKbn";
+
+        /// <summary>
+        /// 引き渡し予定時間
+        /// </summary>
+        public const string HAND_OVER_PLAN = "handOverPlan";
+
+        /// <summary>
+        /// 作業ステータスID
+        /// </summary>
+        public const string WORK_STATUS = "workStatus";
+
+        /// <summary>
+        /// 作業遅延区分
+        /// </summary>
+        public const string WORK_DELAY_STATUS = "workDelayStatus";
+
+        /// <summary>
+        /// 来店者在店区分
+        /// </summary>
+        public const string VISITOR_ZAITEN_KB = "visitorZaitenKb";
+
+        /// <summary>
+        /// 車両在店区分
+        /// </summary>
+        public const string VEHICLE_ZAITEN_KB = "vehicleZaitenKb";
+
+        /// <summary>
+        /// 移動前駐車エリアCD
+        /// </summary>
+        public const string MOVE_PREV_PARKING_AREA = "movePrevParkingArea";
+
+        /// <summary>
+        /// 移動先駐車エリアCD
+        /// </summary>
+        public const string MOVE_NEXT_PARKING_AREA = "moveNextParkingArea";
+
+        /// <summary>
+        /// 回送指示区分
+        /// </summary>
+        public const string KAISO_SIJI = "kaisoSiji";
+
+        /// <summary>
+        /// 回送元駐車エリアCD
+        /// </summary>
+        public const string KAISO_PREV_PARKING_AREA = "kaisoPrevParkingArea";
+
+        /// <summary>
+        /// 回送先駐車エリアCD
+        /// </summary>
+        public const string KAISO_NEXT_PARKING_AREA = "kaisoNextParkingArea";
+
+        /// <summary>
+        /// 退店時店内エリアCD
+        /// </summary>
+        public const string TENPO_OUT_AREA = "tenpoOutArea";
+
+        /// <summary>
+        /// 納車時駐車エリアCD
+        /// </summary>
+        public const string DELIVERY_PARKING_AREA = "deliveryParkingArea";
+
+        /// <summary>
+        /// ゲートカメラコードID
+        /// </summary>
+        public const string GATE_CAMERA_CD = "cameraCd";
+        #endregion
+    }
+}
+
+namespace Lexus.Omotenashi.L3Biz.Service.Api
+{
+
+    /// <summary>
+    /// プッシュ通知結果
+    /// </summary>
+    public class PushResult {
+
+        /// <summary>
+        /// 送信結果
+        /// </summary>
+        public string Result = "";
+
+        /// <summary>
+        /// エラー通知ID
+        /// </summary>
+        public PushNotify.ID[] ErrId = { };
+
+        /// <summary>
+        /// エラー通知IDを登録
+        /// </summary>
+        public void SetErrId(PushNotify.ID pushId)
+        {
+            this.Result = PushNotify.ERR;
+            this.ErrId[this.ErrId.Length] = pushId;
+        }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="result"></param>
+        public PushResult(string result = PushNotify.OK)
+        {
+            Result = result;
+        }
+    }
+
+    public class L3PushNotifyService : BaseService<L3ServiceContext, L3DbAccessContext>, IL3PushNotifyService
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
+        public L3PushNotifyService(L3ServiceContext context)
+            : base(context)
+        {
+        }
+
+        /// <summary>
+        /// SC在店設定変更通知
+        /// </summary>
+        public PushResult SendNotifyScScheduleSet(string funcId, CommonKey cmnKey)
+        {
+            // お客様行先管理へ通知送信
+            return SendNotifyCommon(PushNotify.ID.VISITOR_TENPO_OUT_PARKING, funcId, cmnKey);
+        }
+
+        /// <summary>
+        /// チップコピー通知
+        /// </summary>
+        public PushResult SendNotifyVisitorChipCopy(string funcId, CommonKey cmnKey, int rtt, string cdTenpoArea)
+        {
+            // お客様行先管理へ通知送信
+            Dictionary<string, string> param = GetCommonParameter(cmnKey);
+            param[PushNotify.RTT_CD] = rtt.ToString();
+            param[PushNotify.TAREA_CD] = cdTenpoArea.ToString();
+            return SendNotify(PushNotify.ID.VISITOR_CHIP_COPY_VISITOR, funcId, cmnKey, param);
+        }
+
+        /// <summary>
+        /// 呈茶通知
+        /// </summary>
+        public PushResult SendNotifyTeicya(string funcId, CommonKey cmnKey, int rtt, int chipNo)
+        {
+            // お客様行先管理へ通知送信
+            Dictionary<string, string> param = GetCommonParameter(cmnKey);
+            param[PushNotify.RTT_CD] = rtt.ToString();
+            param[PushNotify.CHIP_NO] = chipNo.ToString();
+            return SendNotify(PushNotify.ID.TEICYA_VISITOR, funcId, cmnKey, param);
+        }
+
+        /// <summary>
+        /// 満席通知送信
+        /// </summary>
+        public PushResult SendNotifyTenpoAreaFull(string funcId, CommonKey cmnKey, int rtt, string cdTArea)
+        {
+            // パラメータチェック
+            if (cdTArea == null){
+                Log.Error(LogUtil.CreateCommonMsg(funcId, UserId, "Parameter Err : cdTArea:" + cdTArea));
+                return new PushResult(PushNotify.PARA_ERR);
+            }
+
+            // 駐車エリア管理へ通知送信
+            Dictionary<string, string> param = GetCommonParameter(cmnKey);
+            param[PushNotify.RTT_CD] = rtt.ToString();
+            param[PushNotify.TAREA_CD] = cdTArea;
+            return SendNotify(PushNotify.ID.TENPO_AREA_FULL_VISITOR, funcId, cmnKey, param);
+        }
+
+        /// <summary>
+        /// 退店登録/取消時のプッシュ通知送信
+        /// </summary>
+        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, int rtt, string kbTaiten)
+        {
+            PushNotify.ID pushId;
+            PushResult wPush;
+            PushResult ret = new PushResult();
+
+            // 駐車エリア管理へ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_PARKING;
+            wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
+            if (wPush.Result == PushNotify.ERR) 
+                ret.SetErrId(pushId);
+
+            // お客様行先管理へ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_VISITOR;
+            wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 退店リストへ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_TAITEN;
+            wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            bool Send = true;
+            if (kbTaiten == "1")
+            {
+                // 全ての人が退店したら、通知を送信する必要がある
+            }
+
+            // 来店表示へ通知送信
+            if (Send)
+            {
+                var param = new Dictionary<string, string>();
+                param[PushNotify.GATE_CAMERA_CD] = "来店通知テーブルのゲートカメラコードを入力する";
+                wPush = SendNotify(PushNotify.ID.VISITOR_TENPO_OUT_RAITEN, funcId, cmnKey, param);
+                if (wPush.Result == PushNotify.ERR)
+                    ret.SetErrId(pushId);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 共通通知処理
+        /// </summary>
+        private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonKey cmnKey, int? rtt = null)
+        {
+            // 送信パラメータ追加
+            Dictionary<string, string> param= GetCommonParameter(cmnKey);
+            if (rtt != null)
+                param[PushNotify.RTT_CD] = rtt.ToString();
+
+            // プッシュ通知送信
+            return SendNotify(pushId,funcId,  cmnKey, param);
+        }
+
+        /// <summary>
+        /// 共通パラメータ設定取得
+        /// </summary>
+        private Dictionary<string, string> GetCommonParameter(CommonKey cmnKey)
+        {
+            var param = new Dictionary<string, string>();
+            param[PushNotify.KAISYA_CD] = cmnKey.KaisyaCd;
+            param[PushNotify.TENPO_CD] = cmnKey.TenpoCd;
+            return param;
+        }
+
+        /// <summary>
+        /// プッシュ通知送信処理
+        /// </summary>
+        private PushResult SendNotify(PushNotify.ID pushId, string funcId, CommonKey cmnKey, Dictionary<string, string> param)
+        {
+            // 通知結果情報
+            PushResult ret = new PushResult();
+
+            try
+            {
+                // 通知送信
+                var context = new L0ServiceContext(funcId);
+                context.GeneralPurposeNotification.Notify(cmnKey.KaisyaCd, cmnKey.TenpoCd, ((int)pushId).ToString(), param);
+                Log.Info(LogUtil.CreateCommonMsg(funcId, UserId, "Push Notify Send Complete (Id:" + pushId.ToString() + ")"));
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.getPushFailErrMsg(funcId, UserId, pushId, ex));
+                ret.SetErrId(pushId);
+            }
+            catch (InvalidOperationException ex)
+            {
+                Log.Error(LogUtil.getPushFailErrMsg(funcId, UserId, pushId, ex));
+                ret.SetErrId(pushId);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.getPushFailErrMsg(funcId, UserId, pushId, ex));
+                ret.SetErrId(pushId);
+            }
+            return ret;
+        }
+
+    }
+}

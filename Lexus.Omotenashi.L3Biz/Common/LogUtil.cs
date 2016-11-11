@@ -30,6 +30,17 @@ namespace Lexus.Omotenashi.L3Biz.Common
 
         #region 共通メッセージ
         /// <summary>
+        /// 汎用メッセージ
+        /// </summary>
+        /// <param name="UserId">端末ID</param>
+        /// <param name="optMsg">追加メッセージ</param>
+        /// <returns></returns>
+        public static string CreateCommonMsg(string funcId, string userId, string argMsg)
+        {
+            return CommonMsg(funcId, userId) + "," + argMsg;
+        }
+
+        /// <summary>
         /// コントローラ共通開始メッセージ作成
         /// </summary>
         /// <param name="UserId">端末ID</param>
@@ -219,6 +230,36 @@ namespace Lexus.Omotenashi.L3Biz.Common
             var msg = new StringBuilder(string.Format(CommonMsg(funcId, UserId) + ",ErrCode={0}:プッシュ通知エラー", ERR_CODE.PUSH, funcId));
             return msg.ToString();
         }
+
+        /// <summary>
+        /// PUSH通知エラーメッセージ生成処理
+        /// </summary>
+        public static string getPushFailErrMsg(string funcId, string userId, PushNotify.ID pushId, ArgumentException ex)
+        {
+            return CraetePushFailErrMsg(funcId, userId, pushId, ex.GetType().ToString(), ex.Message, ex.StackTrace);
+        }
+        public static string getPushFailErrMsg(string funcId, string userId, PushNotify.ID pushId, InvalidOperationException ex)
+        {
+            return CraetePushFailErrMsg(funcId, userId, pushId, ex.GetType().ToString(), ex.Message, ex.StackTrace);
+        }
+        public static string getPushFailErrMsg(string funcId, string userId, PushNotify.ID pushId, ApplicationException ex)
+        {
+            return CraetePushFailErrMsg(funcId, userId, pushId, ex.GetType().ToString(), ex.Message, ex.StackTrace);
+        }
+        /// <summary>
+        /// PUSH通知エラーメッセージ生成処理
+        /// </summary>
+        private static string CraetePushFailErrMsg(string funcId, string userId, PushNotify.ID pushId , string type , string msg , string stacktrace)
+        {
+            return String.Format("{0},ErrCode={1}:プッシュ通知エラー,例外=[{2},{3},{4}]",
+                                    CommonMsg(funcId, userId),
+                                    ((int)pushId).ToString("D4"),
+                                    type,
+                                    msg,
+                                    stacktrace);
+        }
+
+
         #endregion
     }
 }

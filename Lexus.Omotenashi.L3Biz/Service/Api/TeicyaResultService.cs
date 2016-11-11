@@ -2,6 +2,7 @@
 using System.Data.Common;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -197,7 +198,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
             var updateTeicyaStatus = new TVWL301T_DTO(FUNC_ID, UserId);
             // 更新内容
-            updateTeicyaStatus.KbTsiji = DBConst.KB_TSIJI.NONE;
+            updateTeicyaStatus.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
             updateTeicyaStatus.KbThuyou = arg.HuyoKbn;
             updateTeicyaStatus.DtKosin = now;
             // 更新条件

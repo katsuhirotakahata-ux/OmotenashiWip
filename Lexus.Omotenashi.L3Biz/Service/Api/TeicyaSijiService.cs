@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -180,11 +181,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
             string flagSetVal = "";
 
             // 呈茶指示区分チェック
-            if (sevInfo.instructKbn == DBConst.KB_TSIJIOPR.REGIST)
+            if (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.REGIST)
             {
-                flagSetVal = DBConst.KB_TSIJI.DOING;
+                flagSetVal = L3Constant.DB.KB_TSIJI.DOING;
             }else{
-                flagSetVal = DBConst.KB_TSIJI.NONE;
+                flagSetVal = L3Constant.DB.KB_TSIJI.NONE;
             }
 
             // 更新内容

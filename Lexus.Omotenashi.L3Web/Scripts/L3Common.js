@@ -48,7 +48,7 @@ L3Common = {
 		})
         //失敗時の処理
         .fail(function (XMLHttpRequest, textStatus, errorThrown) {
-            
+
             if ($.isFunction(errorCallback)) {
                 errorCallback(XMLHttpRequest, textStatus, errorThrown);
             }
@@ -173,10 +173,10 @@ L3Common = {
     /// <param name="obj" type="object">判定対象</param>
     isNullOrEmpty: function (obj) {
         var ret = false;
-        if (obj == null) {
+        if (typeof (obj) == "undefined") {
             ret = true;
         }
-        if (obj == "undefined") {
+        if (obj == null) {
             ret = true;
         }
         return ret;
@@ -201,6 +201,152 @@ L3Common = {
         return ret;
     },
 
+    /**
+     * 日付フォーマット処理
+     * @param {Date} date - 対象
+     * @param {string} format - フォーマット
+     */
+    formatDate: function (date, format) {
+        if (date &&
+            date instanceof Date &&
+            format.length > 0)
+        {
+            format = format.replace(/yyyy/g, date.getFullYear());
+            format = format.replace(/yy/g, date.getYear());
+
+            var heisei = new Date("1989-01-08 00:00");
+            var shouwa = new Date("1926-01-01 00:00");
+            var taisho = new Date("1912-01-01 00:00");
+            var nen = 0;
+            if (date.getTime() < taisho.getTime()) {
+                nen = date.getFullYear() - 1867;
+            }
+            else if (date.getTime() < shouwa.getTime()) {
+                nen = date.getFullYear() - 1911;
+            }
+            else if (date.getTime() < heisei.getTime()) {
+                nen = date.getFullYear() - 1925;
+            }
+            else {
+                nen = date.getFullYear() - 1988;
+            }
+            format = format.replace(/YY/g, ('0' + nen).slice(-2));
+            format = format.replace(/Y/g, nen);
+
+            format = format.replace(/MM/g, ('0' + (date.getMonth() + 1)).slice(-2));
+            format = format.replace(/M/g, date.getMonth() + 1);
+
+            format = format.replace(/dddd/g, '日月火水木金土'.charAt(date.getDay()));
+            format = format.replace(/dd/g, ('0' + date.getDate()).slice(-2));
+            format = format.replace(/d/g, date.getDate());
+
+            format = format.replace(/hh/g, ('0' + date.getHours()).slice(-2));
+            format = format.replace(/h/g, date.getHours());
+
+            format = format.replace(/mm/g, ('0' + date.getMinutes()).slice(-2));
+            format = format.replace(/m/g, date.getMinutes());
+        }
+        return format;
+    },
+
+    /**
+     * 日付計算
+     * @param {Date/String} date - 対象(文字列または日付)
+     * @param {int} diff - 差分
+     * @param {string} type - 差分を計算する単位
+     */
+    caldate: function (aDate, diff, type) {
+
+        var date = null;
+        switch ($.type(aDate)) {
+            case "date":
+                date = aDate;
+                break;
+            case "string":
+                try {
+                    date = new Date(Date.parse(aDate));
+                } catch (e) {}
+                break;
+        }
+
+        if (date != null) {
+            switch (type) {
+                case L3Const.DATE.MINUTE:
+                    date.setDate(date.getMinutes() + diff); break;
+                case L3Const.DATE.HOUR:
+                    date.setDate(date.getHours() + diff);   break;
+                case L3Const.DATE.DAY:
+                    date.setDate(date.getDate() + diff);    break;
+                case L3Const.DATE.MONTH:
+                    date.setDate(date.getMonth() + diff);   break;
+            }
+        }
+        return date;
+    },
+
+    /**
+     * 日付の差分を計算
+     * @param {Date} baseDate - 基点日時
+     * @param {Date} targetDate - 対象日時
+     * @return {number} 差(ms)
+     */
+    calcDateDiff: function (baseDate, targetDate) {
+        var toDate = function (d) {
+            switch ($.type(d)) {
+                case 'string':
+                    return new Date(Date.parse(baseDate));
+                case 'date':
+                    return d;
+            }
+        }
+
+        baseDate = toDate(baseDate);
+        targetDate = toDate(targetDate);
+
+        return targetDate.getTime() - baseDate.getTime();
+    },
+
+    /**
+     * ポップアップ表示
+     * @param {string} id       - ポップアップID
+     * @param {int[]}  size     - iframeのサイズ
+     * @param {int[]}  position - 表示位置
+     * @param {string} src      - URL
+     * @param {int}    zidx     - z-Index
+     */
+    openPopup: function (data) {
+
+        var html = [];
+        html.push('<div id = "' + data.id + '_popup" ');
+        html.push('  style = "position: absolute;');
+        html.push('           top:' + data.posi[0] + '%; left:' + data.posi[1] + '%;');
+        html.push('           z-index:' + data.zidx + ';');
+        html.push('           display:none;"');
+        html.push('  >');
+        html.push('  <iframe id = "' + data.id + '_popupFrame"  ');
+        html.push('         src = "' + data.src + '" ');
+        html.push('       style = "height:' + data.size[0] + 'px;');
+        html.push('                width: ' + data.size[1] + 'px;');
+        html.push('                top: 0; left: 0;');
+        html.push('                border: 0; margin: 0; padding: 0; border-radius: 5px;');
+        html.push('                overflow: hidden;"');
+        html.push('  />');
+        html.push('</div>');
+        html.push('<div id="' + data.id + '_panel" class="L3-WaitPanel" style="z-index:' + (data.zidx - 1) + '"></div>');
+        $('body').append(html.join(''));
+
+        $('#' + data.id + '_popup').fadeIn('fast');
+    },
+    /**
+     * ポップアップ非表示
+     * @param {string} id       - ポップアップID
+     */
+    closePopup: function (id) {
+        $('#' + id + '_popup').fadeOut('fast');
+        $('#' + id + '_panel').remove("");
+        $('#' + id + '_popup').remove("");
+    },
+
 };
 
 /**
@@ -213,6 +359,16 @@ L3Const = {
      */
     ON: "1",
     OFF: "0",
+
+    /**
+     * 日付
+     */
+    DATE:{
+        MINUTE: "0",
+        HOUR: "1",
+        DAY: "2",
+        MONTH: "3"
+    },
 
     /**
      * アラート区分.
@@ -269,3 +425,90 @@ L3Const = {
         SEQUENCE: 9300,             // シーケンスエラー
     },
 };
+
+/**
+ * @classdesc ログ出力処理クラス
+ * @constructor
+ * @param {string} funcId - 機能ID
+ * @param {string} userId - ユーザーID
+ */
+var L3Log = function (funcId, userId) {
+    this.funcId = funcId;
+    this.userId = userId;
+
+    /**
+     * エラーログ出力
+     * @param {string} code
+     * @param {string} msg
+     */
+    this.error = function (code, msg) {
+        var key = this.funcId + '-ERROR';
+        this._output(key, code, msg);
+    };
+
+    /**
+     * 警告ログ出力
+     * @param {string} code
+     * @param {string} msg
+     */
+    this.warning = function (code, msg) {
+        var key = this.funcId + '-WARNING';
+        this._output(key, code, msg);
+    };
+
+    /**
+     * 情報ログ出力
+     * @param {string} code
+     * @param {string} msg
+     */
+    this.info = function (code, msg) {
+        var key = this.funcId + '-INFO';
+        this._output(key, code, msg);
+    };
+
+    /**
+     * 出力
+     * @param {string} key
+     * @param {string} code
+     * @param {string} msg
+     */
+    this._output = function (key, code, msg) {
+        var old = '';
+        if (window.sessionStorage.getItem(key)) {
+            old = window.sessionStorage.getItem(key);
+            if (old.split('\n').length > 3000) {
+                var idx = old.indexOf('\n');
+                if (idx >= 0) {
+                    old = old.substring(idx + 1);
+                }
+            }
+            old += '\n';
+        }
+        var str = (new Date()).toISOString() + ' -- ' + code + ':' + msg;
+        window.sessionStorage.setItem(key, old + str);
+    };
+}
+
+// IEではArray.find()関数が使用できないため以下で実装
+if (!Array.prototype.find) {
+    Array.prototype.find = function (predicate) {
+        if (this === null) {
+            throw new TypeError('Array.prototype.find called on null or undefined');
+        }
+        if (typeof predicate !== 'function') {
+            throw new TypeError('predicate must be a function');
+        }
+        var list = Object(this);
+        var length = list.length >>> 0;
+        var thisArg = arguments[1];
+        var value;
+
+        for (var i = 0; i < length; i++) {
+            value = list[i];
+            if (predicate.call(thisArg, value, i, list)) {
+                return value;
+            }
+        }
+        return undefined;
+    };
+}

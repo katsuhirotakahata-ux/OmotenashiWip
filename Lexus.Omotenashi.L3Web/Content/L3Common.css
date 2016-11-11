@@ -19,7 +19,9 @@
     width: 100%;
     margin: 0;
     padding: 0;
+    background: linear-gradient(top, #000000, #303030);
     background: -ms-linear-gradient(top, #000000, #303030);
+    background: -webkit-linear-gradient(top, #000000, #303030);
 }
 /* メイン画面見出内のdiv */
 .L3-Display-Head > div {
@@ -56,6 +58,26 @@
     border-bottom-right-radius: 6px;
     color: white;
     text-align:center;
+
+    font-size: 18pt;
+    height: 40px;
+    position: relative;
+    padding-top: 5px;
+}
+
+/* ポップアップ画面ヘッダ－ボタン */
+.L3-Popup-Head-btn {
+    display:inline-block; 
+    height: 35px;
+    width: 40px;
+}
+
+/* ポップアップ画面ヘッダークローズ */
+.L3-Popup-Head-btnClose {
+    height:40px;
+    width:40px;
+    vertical-align:middle;
+    margin-top:-5px;
 }
 
 /* 画面項目ヘッダ */
@@ -186,32 +208,51 @@
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px;
+    cursor:pointer;
 }
+
+.L3-btnShadow {
+    background-color: #5a75ef;
+    border-style: none;
+    color: #ffffff;
+    background: -ms-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -moz-linear-gradient(bottom, #36d, #248 50%, #36d);
+    background: -webkit-gradient(linear, left bottom, left top, from(#36d), color-stop(0.5, #248), to(#36d));
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+
+    box-shadow: 2px 2px 6px 1px #0f0f0f;
+    -moz-box-shadow: 2px 2px 6px 1px #0f0f0f;
+    -webkit-box-shadow: 2px 2px 6px 1px #0f0f0f;
+    cursor:pointer;
+}
+
 
 .L3-btn-Disable {
     background-color: silver;
     border: 0px;
     color: white;
+
+    box-shadow: 0px 2px 6px 1px #0f0f0f;
+    -moz-box-shadow: 0px 2px 6px 1px #0f0f0f;
+    -webkit-box-shadow: 0px 2px 6px 1px #0f0f0f;
 }
 
-/* カメラチップ*/
-.L3-Camera {
+.L3_btn_ON {
+    background-color:#FFC000;
+    border-radius:5px;
+    color:#843C0C;
+    text-align:center;
+    cursor:pointer;
 }
 
-/* 上へチップ*/
-.L3-btn-Up {
-}
-
-/* 下へチップ*/
-.L3-btn-Down {
-}
-
-/* 左へチップ*/
-.L3-btn-Left {
-}
-
-/* 右へチップ*/
-.L3-btn-Right {
+.L3_btn_OFF {
+    background-color:#E2F0D9;
+    border-radius:5px;
+    color:#843C0C;
+    text-align:center;
+    cursor:pointer;
 }
 
 /********************************
@@ -244,6 +285,37 @@
     border: white solid 1px;
 }
 
+/********************************
+   サイズ
+********************************/
+.L3-Tab-Select {
+    background-color:#FFF2CC;
+    border-width:2px;
+    border-style:solid;
+    border-color:#FFF2CC;
+    border-top-left-radius:10px;
+    border-top-right-radius:10px;
+    color:black;
+    vertical-align:middle;
+    cursor:pointer;
+}
+.L3-Tab-UnSelect {
+    background-color:#D9D9D9;
+    border-width:2px;
+    border-style:solid;
+    border-color:#70AD47;
+    border-top-left-radius:10px;
+    border-top-right-radius:10px;
+    color:#843C0C;
+    cursor:pointer;
+    vertical-align:middle;
+}
+
+.L3-Tab-body {
+    border-color:#ED7D31;
+    border-width:2px;
+    border-style:solid;
+}
 /********************************
    サイズ
 ********************************/
@@ -289,6 +361,7 @@
     width: 25%;
 }
 
+
 /********************************
    人管理チップ
 ********************************/
@@ -302,13 +375,65 @@
 
 /* 来店者チップ*/
 .L3-Visitor {
-    background: -ms-linear-gradient(top, #000000, #303030, #000000);
     border-radius: 5px;
     box-sizing: border-box;
     color: white;
     margin: 5px;
     overflow: hidden;
     padding: 5px;
+    animation-name: fadein;
+    animation-duration: 1s;
+    display: flex;
+    flex-direction: row;
+    margin: 5px;
+    position: relative;
+}
+@keyframes fadein {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* 来店者子チップ */
+.L3-Child-Visitor {
+    border-radius: 5px;
+    box-sizing: border-box;
+    color: white;
+    margin: 5px;
+    overflow: hidden;
+    padding: 5px;
+    animation-name: fadein;
+    animation-duration: 1s;
+    display: flex;
+    flex-direction: row;
+    margin: 5px;
+    position: relative;
+}
+
+.L3-Chip-Color-Normal {
+    background: linear-gradient(top, #000000, #303030, #000000);
+    background: -ms-linear-gradient(top, #000000, #303030, #000000);
+    background: -webkit-linear-gradient(top, #000000, #303030, #000000);
+}
+
+.L3-Chip-Color-Child {
+    background: -webkit-linear-gradient(top, #5a5a5a, #757070, #5a5a5a);
+    background: -ms-linear-gradient(top, #5a5a5a, #757070, #5a5a5a);
+    background: linear-gradient(top, #5a5a5a, #757070, #5a5a5a);
+}
+
+.L3-Chip-Size-Normal {
+    height: 126px;
+    width: 300px;
+}
+
+.L3-Chip-Size-Large {
+    height: 252px;
+    width: 300px;
 }
 
 /* SC社員チップ*/

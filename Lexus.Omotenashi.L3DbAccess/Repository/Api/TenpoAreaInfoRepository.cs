@@ -1,6 +1,7 @@
 ﻿using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.Interface;
 using Lexus.Omotenashi.L3DbAccess.Repository.Api;
@@ -75,7 +76,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             // パラメータ設定
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":KB_ZAITEN", DBConst.KB_ZAITEN.STAY);
+            command.Add(":KB_ZAITEN", L3Constant.DB.KB_ZAITEN.STAY);
 
             this.Fill(dt, command);
 

@@ -3,6 +3,7 @@ using System.Data.Common;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3Biz.Service.Api;
@@ -196,8 +197,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             insertData.CdKaisya = ck.KaisyaCd;
             insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
-            insertData.CdTarea = DBConst.KB_TAREA.ACCEPT_COMP;
-            insertData.KbZaiten = DBConst.KB_ZAITEN.STAY;
+            insertData.CdTarea = L3Constant.DB.KB_TAREA.ACCEPT_COMP;
+            insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
             DbContext.Insert<TVWL310T_DTO>(insertData, false, txn);
@@ -219,7 +220,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
             insertData.NuSeq = seq;
-            insertData.KbTsiji = DBConst.KB_TSIJI.NONE;
+            insertData.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
             DbContext.Insert<TVWL301T_DTO>(insertData, false, txn);
@@ -240,9 +241,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
             insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
-            insertData.CdSttsWork = DBConst.CD_STTSWORK.WAIT;
-            insertData.KbZaiten = DBConst.KB_ZAITEN.STAY;
-            insertData.KbSttsKaiso = DBConst.KB_KAISOST.NONE;
+            insertData.CdSttsWork = L3Constant.DB.CD_STTSWORK.WAIT;
+            insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
+            insertData.KbSttsKaiso = L3Constant.DB.KB_KAISOST.NONE;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
             DbContext.Insert<TVWL306T_DTO>(insertData, false, txn);

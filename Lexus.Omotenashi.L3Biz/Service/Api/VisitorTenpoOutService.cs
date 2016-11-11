@@ -2,6 +2,7 @@
 using System.Data.Common;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -126,12 +127,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 int count = 0;
 
                 Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, visitor.TableName + String.Format("-Update(在店区分={0})", registOutside.ExistKbn)));
-                if (registOutside.ExistKbn == DBConst.KB_ZAITEN.OUT)
+                if (registOutside.ExistKbn == L3Constant.DB.KB_ZAITEN.OUT)
                 {
                     // 来店者ステータステーブル更新(退店)
                     count = this.DbContext.visitorTenpoOut.UpdateTaiten(visitor, false, txn);
                 }
-                else if (registOutside.ExistKbn == DBConst.KB_ZAITEN.STAY)
+                else if (registOutside.ExistKbn == L3Constant.DB.KB_ZAITEN.STAY)
                 {
                     // 来店者ステータステーブル更新(在店)
                     count = this.DbContext.visitorTenpoOut.UpdateZaiten(visitor, false, txn);
