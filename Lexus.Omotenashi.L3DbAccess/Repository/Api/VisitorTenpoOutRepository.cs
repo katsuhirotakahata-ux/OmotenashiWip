@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="isNeedOpen">DB接続のOpen実行フラグ</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>更新件数</returns>
-        public int UpdateTaiten(TVWL310T_DTO dto, bool isNeedOpen = false, DbTransaction txn = null)
+        public int UpdateTaiten(VisitorTenpoInfoT_DTO dto, bool isNeedOpen = false, DbTransaction txn = null)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -90,7 +90,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="isNeedOpen">DB接続のOpen実行フラグ</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>更新件数</returns>
-        public int UpdateZaiten(TVWL310T_DTO dto, bool isNeedOpen = false, DbTransaction txn = null)
+        public int UpdateZaiten(VisitorTenpoInfoT_DTO dto, bool isNeedOpen = false, DbTransaction txn = null)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =

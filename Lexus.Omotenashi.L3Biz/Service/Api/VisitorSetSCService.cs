@@ -145,7 +145,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         private int UpdateSCLink(CommonKey cmnKey, CombineSCInfo cbSCInfo ,DbTransaction txn)
         {
-            TVWL310T_DTO updateData = new TVWL310T_DTO(FUNC_ID, UserId);
+            VisitorTenpoInfoT_DTO updateData = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
 
             // 紐付け設定時
             if (cbSCInfo.operationKbn == SCLink.REGIST)
@@ -169,7 +169,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // DB更新開始
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateData.TableName + "-Update-UpdateOperation-操作区分 = " + cbSCInfo.operationKbn));
-            int ret = DbContext.Update<TVWL310T_DTO>(updateData, false, txn);
+            int ret = DbContext.Update<VisitorTenpoInfoT_DTO>(updateData, false, txn);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, updateData.TableName + "-Update-UpdateOperation-操作区分 = " + cbSCInfo.operationKbn));
 
             return ret;

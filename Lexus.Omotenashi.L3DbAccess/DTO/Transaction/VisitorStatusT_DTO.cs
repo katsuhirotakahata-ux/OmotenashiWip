@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// 来店者/同伴者ステータステーブル
     /// </summary>
-    public class TVWL301T_DTO : BaseDTO
+    public class VisitorStatusT_DTO : BaseDTO
     {
         #region カラム名定義
         /// <summary>カラム名：会社コード</summary>
@@ -24,8 +24,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>カラム名：来店通知ID</summary>
         public const string CD_RTT = "CD_RTT";
 
-        /// <summary>カラム名：顔通知ID/// </summary>
-        public const string CD_KAOTUTI = "CD_KAOTUTI";
+        /// <summary>カラム名：顧客ID/// </summary>
+        public const string CD_CSTMR = "CD_CSTMR";
 
         /// <summary>カラム名：退店日</summary>
         public const string DD_TAITEN = "DD_TAITEN";
@@ -44,7 +44,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TVWL301T_DTO(string funcId, string user)
+        public VisitorStatusT_DTO(string funcId, string user)
             : base("TVWL301T", funcId, user)
         {
         }
@@ -72,11 +72,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public int CdRtt { get; set; }
 
         /// <summary>
-        /// 顔通知ID
+        /// 顧客ID
         /// </summary>
         [PrimaryKey]
-        [Column(CD_KAOTUTI)]
-        public int CdKaotuti { get; set; }
+        [Column(CD_CSTMR)]
+        public int CdCustomer { get; set; }
 
         /// <summary>
         /// 退店日

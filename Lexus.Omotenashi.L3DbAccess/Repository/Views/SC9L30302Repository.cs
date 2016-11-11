@@ -248,15 +248,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 Connection.Open();
                 using (var reader = cmd.ExecuteReader())
                 {
-                    dt.Columns.Add(new DataColumn(TVWL310T_DTO.CD_RTT, typeof(int)));
-                    dt.Columns.Add(new DataColumn(TVWL310T_DTO.NO_RAITEN_CHIP, typeof(int)));
-                    dt.Columns.Add(new DataColumn(TVWL310T_DTO.CD_TENPO_AREA, typeof(string)));
+                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.CD_RTT, typeof(int)));
+                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, typeof(int)));
+                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.CD_TENPO_AREA, typeof(string)));
 
                     if (reader.HasRows)
                     {
-                        var cdRtt = reader.GetOrdinal(TVWL310T_DTO.CD_RTT);
-                        var noRchip = reader.GetOrdinal(TVWL310T_DTO.NO_RAITEN_CHIP);
-                        var cdTarea = reader.GetOrdinal(TVWL310T_DTO.CD_TENPO_AREA);
+                        var cdRtt = reader.GetOrdinal(VisitorTenpoInfoT_DTO.CD_RTT);
+                        var noRchip = reader.GetOrdinal(VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP);
+                        var cdTarea = reader.GetOrdinal(VisitorTenpoInfoT_DTO.CD_TENPO_AREA);
 
                         var safeStringReader = GenSafeReader<string>(reader, reader.GetString);
                         var safeIntReader = GenSafeReader<int>(reader, reader.GetInt32);
@@ -264,9 +264,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         while (reader.Read())
                         {
                             var row = dt.NewRow();
-                            row[TVWL310T_DTO.CD_RTT] = reader.GetInt32(cdRtt);
-                            row[TVWL310T_DTO.NO_RAITEN_CHIP] = reader.GetInt32(noRchip);
-                            row[TVWL310T_DTO.CD_TENPO_AREA] = safeStringReader(cdTarea, string.Empty);
+                            row[VisitorTenpoInfoT_DTO.CD_RTT] = reader.GetInt32(cdRtt);
+                            row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP] = reader.GetInt32(noRchip);
+                            row[VisitorTenpoInfoT_DTO.CD_TENPO_AREA] = safeStringReader(cdTarea, string.Empty);
                             dt.Rows.Add(row);
                         }
                     }
@@ -392,13 +392,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 Connection.Open();
                 using (var reader = cmd.ExecuteReader())
                 {
-                    dt.Columns.Add(new DataColumn(TVWL310T_DTO.CD_RTT, typeof(int)));
-                    dt.Columns.Add(new DataColumn(TVWL310T_DTO.NO_TABLE, typeof(int)));
-                    dt.Columns.Add(new DataColumn(TVWL310T_DTO.NO_RAITEN_CHIP, typeof(int)));
-                    dt.Columns.Add(new DataColumn(TVWL310T_DTO.KB_RAITEN_CHIP, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL310T_DTO.KB_TEICYA_SIJI, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL301T_DTO.KB_THUYO, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL303T_DTO.DT_TEICYA, typeof(DateTime)));
+                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.CD_RTT, typeof(int)));
+                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.NO_TABLE, typeof(int)));
+                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, typeof(int)));
+                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, typeof(string)));
+                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, typeof(string)));
+                    dt.Columns.Add(new DataColumn(VisitorStatusT_DTO.KB_THUYO, typeof(string)));
+                    dt.Columns.Add(new DataColumn(TeicyaActualHistoryT_DTO.DT_TEICYA, typeof(DateTime)));
                     dt.Columns.Add(new DataColumn(DT_UKETSUKE, typeof(DateTime)));
                     dt.Columns.Add(new DataColumn(NO_NOSEIRI, typeof(string)));
                     dt.Columns.Add(new DataColumn(MJ_SYASYU, typeof(string)));
@@ -416,12 +416,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     if (reader.HasRows)
                     {
                         //var cdOutaisc = reader.GetOrdinal(TVWL310T_DTO.CD_OUTAISC);
-                        var noTable = reader.GetOrdinal(TVWL310T_DTO.NO_TABLE);
-                        var noRchip = reader.GetOrdinal(TVWL310T_DTO.NO_RAITEN_CHIP);
-                        var kbRchip = reader.GetOrdinal(TVWL310T_DTO.KB_RAITEN_CHIP);
-                        var kbTsiji = reader.GetOrdinal(TVWL310T_DTO.KB_TEICYA_SIJI);
-                        var kbThuyo = reader.GetOrdinal(TVWL301T_DTO.KB_THUYO);
-                        var dtTeicya = reader.GetOrdinal(TVWL303T_DTO.DT_TEICYA);
+                        var noTable = reader.GetOrdinal(VisitorTenpoInfoT_DTO.NO_TABLE);
+                        var noRchip = reader.GetOrdinal(VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP);
+                        var kbRchip = reader.GetOrdinal(VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP);
+                        var kbTsiji = reader.GetOrdinal(VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI);
+                        var kbThuyo = reader.GetOrdinal(VisitorStatusT_DTO.KB_THUYO);
+                        var dtTeicya = reader.GetOrdinal(TeicyaActualHistoryT_DTO.DT_TEICYA);
                         var dtUketsuke = reader.GetOrdinal(DT_UKETSUKE);
                         var noNoseiri = reader.GetOrdinal(NO_NOSEIRI);
                         var mjSyasyu = reader.GetOrdinal(MJ_SYASYU);
@@ -443,14 +443,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         while (reader.Read())
                         {
                             var row = dt.NewRow();
-                            row[TVWL310T_DTO.CD_RTT] = rttId;
+                            row[VisitorTenpoInfoT_DTO.CD_RTT] = rttId;
                             //row[TVWL310T_DTO.CD_OUTAISC] = safeReadString(cdOutaisc, string.Empty);
-                            row[TVWL310T_DTO.NO_TABLE] = safeReadInt(noTable, int.MinValue);
-                            row[TVWL310T_DTO.NO_RAITEN_CHIP] = safeReadInt(noRchip, 1);
-                            row[TVWL310T_DTO.KB_RAITEN_CHIP] = reader.GetString(kbRchip);
-                            row[TVWL310T_DTO.KB_TEICYA_SIJI] = safeReadString(kbTsiji, L3Constant.DB.KB_TSIJI.NONE);
-                            row[TVWL301T_DTO.KB_THUYO] = safeReadString(kbThuyo, L3Constant.DB.KB_THUYO.NECESSARY);
-                            row[TVWL303T_DTO.DT_TEICYA] = safeReadDateTime(dtTeicya, DateTime.MinValue);
+                            row[VisitorTenpoInfoT_DTO.NO_TABLE] = safeReadInt(noTable, int.MinValue);
+                            row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP] = safeReadInt(noRchip, 1);
+                            row[VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP] = reader.GetString(kbRchip);
+                            row[VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI] = safeReadString(kbTsiji, L3Constant.DB.KB_TSIJI.NONE);
+                            row[VisitorStatusT_DTO.KB_THUYO] = safeReadString(kbThuyo, L3Constant.DB.KB_THUYO.NECESSARY);
+                            row[TeicyaActualHistoryT_DTO.DT_TEICYA] = safeReadDateTime(dtTeicya, DateTime.MinValue);
                             row[DT_UKETSUKE] = safeReadDateTime(dtUketsuke, DateTime.Parse("00:00"));
                             row[NO_NOSEIRI] = safeReadString(noNoseiri, "0000");
                             row[MJ_SYASYU] = safeReadString(mjSyasyu, string.Empty);

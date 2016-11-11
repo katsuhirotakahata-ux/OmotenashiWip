@@ -148,7 +148,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>更新件数</returns>
         private int UpdateVisitorStatus(CommonKey ck, VisitorAreaInfo arg, DateTime now, DbTransaction txn)
         {
-            var updateData = new TVWL310T_DTO(FUNC_ID, UserId);
+            var updateData = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
             // 更新内容
             updateData.CdTenpoArea = arg.TAreaCd;
             updateData.DtKosin = now;

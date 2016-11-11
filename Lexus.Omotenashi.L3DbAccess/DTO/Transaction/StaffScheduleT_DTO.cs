@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// スタッフスケジュールテーブル
     /// </summary>
-    public class TVWL311T_DTO : BaseDTO
+    public class StaffScheduleT_DTO : BaseDTO
     {
         #region カラム名定義
         /// <summary>カラム名：会社コード</summary>
@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TVWL311T_DTO(string funcId, string user)
+        public StaffScheduleT_DTO(string funcId, string user)
             : base("TVWL311T", funcId, user)
         {
         }

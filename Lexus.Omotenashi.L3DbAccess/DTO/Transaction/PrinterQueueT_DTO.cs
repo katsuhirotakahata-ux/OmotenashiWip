@@ -11,7 +11,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
     /// <summary>
     /// プリンタキューテーブル
     /// </summary>
-    public class TVWL309T_DTO : BaseDTO
+    public class PrinterQueueT_DTO : BaseDTO
     {
         #region カラム名定義
         /// <summary>カラム名：プリンタSEQ_NO</summary>
@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TVWL309T_DTO(string funcId, string user)
+        public PrinterQueueT_DTO(string funcId, string user)
             : base("TVWL309T", funcId, user)
         {
         }

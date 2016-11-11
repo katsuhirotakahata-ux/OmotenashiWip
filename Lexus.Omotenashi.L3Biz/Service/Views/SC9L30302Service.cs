@@ -297,9 +297,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 var row = dt.Rows[0];
                 return new Visitor()
                 {
-                    id = (int)row[TVWL310T_DTO.CD_RTT],
-                    chipNo = (int)row[TVWL310T_DTO.NO_RAITEN_CHIP],
-                    chipType = row[TVWL310T_DTO.KB_RAITEN_CHIP].ToString(),
+                    id = (int)row[VisitorTenpoInfoT_DTO.CD_RTT],
+                    chipNo = (int)row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP],
+                    chipType = row[VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP].ToString(),
                     cstmrId = (int)row[SC9L30302Repository.CD_CSTMR],
                     kanaSei = row[SC9L30302Repository.KN_MEIGISEI].ToString(),
                     kanaMei = row[SC9L30302Repository.KN_MEIGIMEI].ToString(),
@@ -311,11 +311,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     statusCode = string.Empty,  // TODO: ステータスコード
                     purposeCode = row[SC9L30302Repository.CD_MOKUTEKI].ToString(),
                     purpose = row[SC9L30302Repository.MJ_MOKUTEKI].ToString(),
-                    tableNo = (int)row[TVWL310T_DTO.NO_TABLE] == int.MinValue ? string.Empty : row[TVWL310T_DTO.NO_TABLE].ToString(),
-                    teaServing = Int32.Parse(row[TVWL310T_DTO.KB_TEICYA_SIJI].ToString()),
-                    teaRequire = Int32.Parse(row[TVWL301T_DTO.KB_THUYO].ToString()),
+                    tableNo = (int)row[VisitorTenpoInfoT_DTO.NO_TABLE] == int.MinValue ? string.Empty : row[VisitorTenpoInfoT_DTO.NO_TABLE].ToString(),
+                    teaServing = Int32.Parse(row[VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI].ToString()),
+                    teaRequire = Int32.Parse(row[VisitorStatusT_DTO.KB_THUYO].ToString()),
                     facePix = row[SC9L30302Repository.MJ_SKAOIMG].ToString(),
-                    lastTeicyaDate = ((DateTime)row[TVWL303T_DTO.DT_TEICYA]) == DateTime.MinValue ? string.Empty : ((DateTime)row[TVWL303T_DTO.DT_TEICYA]).ToString("HH:mm"),
+                    lastTeicyaDate = ((DateTime)row[TeicyaActualHistoryT_DTO.DT_TEICYA]) == DateTime.MinValue ? string.Empty : ((DateTime)row[TeicyaActualHistoryT_DTO.DT_TEICYA]).ToString("HH:mm"),
                     reports = "繋がり度" + row[SC9L30302Repository.MJ_TUNAGARI].ToString() + "、重要度" + row[SC9L30302Repository.MJ_JUYO].ToString(),
                     notes = string.Empty,
                     // TODO: 来店者メモ取得
@@ -632,7 +632,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 var tarea = row[TVWL301M_DTO.CD_TAREA].ToString();
                 if (dict.ContainsKey(tarea)) {
-                    dict[tarea].visitors.Add(GetVisitorInfo(ck, (int)row[TVWL310T_DTO.CD_RTT], (int)row[TVWL310T_DTO.NO_RAITEN_CHIP]));
+                    dict[tarea].visitors.Add(GetVisitorInfo(ck, (int)row[VisitorTenpoInfoT_DTO.CD_RTT], (int)row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP]));
                 }
             }
             foreach (var kv in dict)

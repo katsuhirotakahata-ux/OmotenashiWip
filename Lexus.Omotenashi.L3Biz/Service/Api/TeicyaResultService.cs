@@ -174,7 +174,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         private void UpdateVisitorStatus(CommonKey ck, ServingResultInfo arg, DbTransaction txn, DateTime now)
         {
-            var updateData = new TVWL310T_DTO(FUNC_ID, UserId);
+            var updateData = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
             // 更新内容
             updateData.NoTable = int.Parse(arg.TableNo);
             updateData.DtKosin = now;
@@ -196,7 +196,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <returns>更新件数</returns>
         private int UpdateTeicyaStatus(CommonKey ck, ServingResultInfo arg, DbTransaction txn, DateTime now)
         {
-            var updateTeicyaStatus = new TVWL301T_DTO(FUNC_ID, UserId);
+            var updateTeicyaStatus = new VisitorStatusT_DTO(FUNC_ID, UserId);
             // 更新内容
             //updateTeicyaStatus.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
             updateTeicyaStatus.KbThuyou = arg.HuyoKbn;
@@ -208,7 +208,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //updateTeicyaStatus.NuSeq = arg.SeqNo;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateTeicyaStatus.TableName + "-UpdateTeicyaStatus"));
-            int count = DbContext.Update<TVWL301T_DTO>(updateTeicyaStatus, false, txn);
+            int count = DbContext.Update<VisitorStatusT_DTO>(updateTeicyaStatus, false, txn);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, updateTeicyaStatus.TableName + "-UpdateTeicyaStatus"));
             return count;
         }
@@ -223,7 +223,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             int seqNumber = DbContext.Visitor.GetMaxTeicyaJissekiRirekiSeqNo(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, arg.RttCd, txn) + 1;
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "TVWL303T-Select-TeicyaJissekiRireki"));
 
-            var insertData = new TVWL303T_DTO(FUNC_ID, UserId);
+            var insertData = new TeicyaActualHistoryT_DTO(FUNC_ID, UserId);
             //insertData.CdKaisya = ck.KaisyaCd;
             //insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
@@ -233,7 +233,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             insertData.DtTeicya = arg.ServingDateTime;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-Insert-TeicyaJissekiRireki"));
-            DbContext.Insert<TVWL303T_DTO>(insertData, false, txn);
+            DbContext.Insert<TeicyaActualHistoryT_DTO>(insertData, false, txn);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-Insert-TeicyaJissekiRireki"));
 
         }

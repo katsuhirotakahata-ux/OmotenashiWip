@@ -193,7 +193,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="txn">トランザクション</param>
         private void InsertVisitorStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
         {
-            var insertData = new TVWL310T_DTO(FUNC_ID, UserId);
+            var insertData = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
             //insertData.CdKaisya = ck.KaisyaCd;
             //insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
@@ -201,7 +201,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
-            DbContext.Insert<TVWL310T_DTO>(insertData, false, txn);
+            DbContext.Insert<VisitorTenpoInfoT_DTO>(insertData, false, txn);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
         }
 
@@ -215,7 +215,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="txn">トランザクション</param>
         private void InsertTeicyaStatus(CommonKey ck, ReceptionInfo arg, int seq, DateTime now, DbTransaction txn)
         {
-            var insertData = new TVWL301T_DTO(FUNC_ID, UserId);
+            var insertData = new VisitorStatusT_DTO(FUNC_ID, UserId);
             insertData.CdKaisya = ck.KaisyaCd;
             insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
@@ -223,7 +223,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //insertData.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
-            DbContext.Insert<TVWL301T_DTO>(insertData, false, txn);
+            DbContext.Insert<VisitorStatusT_DTO>(insertData, false, txn);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
         }
 

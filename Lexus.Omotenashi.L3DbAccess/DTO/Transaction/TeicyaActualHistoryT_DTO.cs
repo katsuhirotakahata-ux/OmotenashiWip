@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
     /// <summary>
     /// 呈茶実績履歴テーブル
     /// </summary>
-    public class TVWL303T_DTO : BaseDTO
+    public class TeicyaActualHistoryT_DTO : BaseDTO
     {
         #region カラム名定義
         /// <summary>カラム名：シーケンス番号</summary>
@@ -27,8 +27,8 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// <summary>カラム名：来店通知ID</summary>
         public const string CD_RTT = "CD_RTT";
 
-        /// <summary>カラム名：顔通知ID/// </summary>
-        public const string CD_KAOTUTI = "CD_KAOTUTI";
+        /// <summary>カラム名：顧客ID/// </summary>
+        public const string CD_CSTMR = "CD_CSTMR";
 
         /// <summary>カラム名：呈茶ドリンクID</summary>
         public const string CD_DRINK = "CD_DRINK";
@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TVWL303T_DTO(string funcId, string user)
+        public TeicyaActualHistoryT_DTO(string funcId, string user)
             : base("TVWL303T", funcId, user)
         {
         }
@@ -79,10 +79,10 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         public int CdRtt { get; set; }
 
         /// <summary>
-        /// 顔通知ID
+        /// 顧客ID
         /// </summary>
-        [Column(CD_KAOTUTI)]
-        public int CdKaotuti { get; set; }
+        [Column(CD_CSTMR)]
+        public int CdCustomer { get; set; }
 
         /// <summary>
         /// 呈茶ドリンクID

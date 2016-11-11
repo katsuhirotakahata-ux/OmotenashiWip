@@ -113,7 +113,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 var now = DateTime.Now;
 
                 // 来店者ステータス
-                var visitor = new TVWL310T_DTO(FUNC_ID, UserId);
+                var visitor = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
 
                 //visitor.KbZaiten = registOutside.ExistKbn;
                 //visitor.CdKaisya = commonKey.KaisyaCd;

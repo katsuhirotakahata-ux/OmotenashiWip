@@ -12,6 +12,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Api
         /// <param name="dto">呈茶ステータスDTO</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>更新対象</returns>
-        int UpdateVisitorStatus(TVWL310T_DTO dto, DbTransaction txn);
+        int UpdateVisitorStatus(VisitorTenpoInfoT_DTO dto, DbTransaction txn);
     }
 }

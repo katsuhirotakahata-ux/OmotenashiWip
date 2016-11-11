@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
     /// <summary>
     /// 呈茶指示履歴テーブル
     /// </summary>
-    public class TVWL302T_DTO : BaseDTO
+    public class TeicyaSijiHistoryT_DTO : BaseDTO
     {
         #region カラム名定義
         /// <summary>カラム名：シーケンス番号</summary>
@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TVWL302T_DTO(string funcId, string user)
+        public TeicyaSijiHistoryT_DTO(string funcId, string user)
             : base("TVWL302T", funcId, user)
         {
         }

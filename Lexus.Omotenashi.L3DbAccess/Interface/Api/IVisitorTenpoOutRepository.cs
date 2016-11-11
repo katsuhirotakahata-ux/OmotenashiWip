@@ -15,7 +15,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="isNeedOpen">DB接続のOpen実行フラグ</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>更新件数</returns>
-        int UpdateTaiten(TVWL310T_DTO dto, bool isNeedOpen = false, DbTransaction txn = null);
+        int UpdateTaiten(VisitorTenpoInfoT_DTO dto, bool isNeedOpen = false, DbTransaction txn = null);
 
         /// <summary>
         /// 退店登録(在店)をする
@@ -24,7 +24,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="isNeedOpen">DB接続のOpen実行フラグ</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>更新件数</returns>
-        int UpdateZaiten(TVWL310T_DTO dto, bool isNeedOpen = false, DbTransaction txn = null);
+        int UpdateZaiten(VisitorTenpoInfoT_DTO dto, bool isNeedOpen = false, DbTransaction txn = null);
 
     }
 }

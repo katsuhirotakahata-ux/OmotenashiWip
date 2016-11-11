@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     /// <summary>
     /// 来店者_店内情報テーブル
     /// </summary>
-    public class TVWL310T_DTO : BaseDTO
+    public class VisitorTenpoInfoT_DTO : BaseDTO
     {
         #region カラム名定義
         /// <summary>カラム名：会社コード</summary>
@@ -27,8 +27,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>カラム名：チップNo</summary>
         public const string NO_RAITEN_CHIP = "NO_RCHIP";
 
-        /// <summary>カラム名：顔通知ID</summary>
-        public const string CD_KAOTUTI = "CD_KAOTUTI";
+        /// <summary>カラム名：顧客ID</summary>
+        public const string CD_CSTMR = "CD_CSTMR";
 
         /// <summary>カラム名：チップ区分/// </summary>
         public const string KB_RAITEN_CHIP = "KB_RCHIP";
@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TVWL310T_DTO(string funcId, string user)
+        public VisitorTenpoInfoT_DTO(string funcId, string user)
             : base("TVWL310T", funcId, user)
         {
         }
@@ -88,10 +88,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public int NoRaitenChip { get; set; }
 
         /// <summary>
-        /// 顔通知ID
+        /// 顧客ID
         /// </summary>
-        [Column(CD_KAOTUTI)]
-        public int CdKaotuti { get; set; }
+        [Column(CD_CSTMR)]
+        public int CdCustomer { get; set; }
 
         /// <summary>
         /// チップ区分
