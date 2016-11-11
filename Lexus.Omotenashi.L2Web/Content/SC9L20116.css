@@ -476,6 +476,7 @@
 
 .popupAddCompanion .popupContentsArea{
     border-radius:inherit;
+    height:415px;
 }
 
 .popupAddCompanion .popupACHeader {

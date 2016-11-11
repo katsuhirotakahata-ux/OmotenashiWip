@@ -189,7 +189,7 @@ OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {
         success: function (data) {
             if (data == 1) {
                 var html = '<span class="faceChip">' + addHtml + '</span>';
-                $('.faceList:not(.pac):nth-last-child(2)').append(html);
+                $('.faceList:not(.pac) span:not(.faceAdd):last').after(html);
             }
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
