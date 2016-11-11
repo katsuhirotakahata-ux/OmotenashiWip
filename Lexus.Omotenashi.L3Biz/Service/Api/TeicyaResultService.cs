@@ -228,7 +228,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
             insertData.NuSeq = arg.SeqNo;
-            insertData.NoJisseq = seqNumber;
+            //insertData.NoJisseq = seqNumber;
             insertData.CdDrink = arg.DrinkId;
             insertData.DtTeicya = arg.ServingDateTime;
 

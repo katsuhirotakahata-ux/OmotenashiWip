@@ -9,6 +9,9 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L3DbAccess.DTO
 {
+    /// <summary>
+    /// 来店者/同伴者ステータステーブル
+    /// </summary>
     public class TVWL301T_DTO : BaseDTO
     {
         #region カラム名定義

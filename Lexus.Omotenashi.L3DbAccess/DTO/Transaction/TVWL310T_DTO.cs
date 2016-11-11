@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace Lexus.Omotenashi.L3DbAccess.DTO
 {
     /// <summary>
-    /// 来店者ステータステーブル
+    /// 来店者_店内情報テーブル
     /// </summary>
     public class TVWL310T_DTO : BaseDTO
     {
@@ -34,7 +34,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string KB_RAITEN_CHIP = "KB_RCHIP";
 
         /// <summary>カラム名：店内エリアCD</summary>
-        public const string CD_TAREA = "CD_TAREA";
+        public const string CD_TENPO_AREA = "CD_TAREA";
 
         /// <summary>カラム名：テーブルNo</summary>
         public const string NO_TABLE = "NO_TABLE";
@@ -102,8 +102,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// 店内エリアCD
         /// </summary>
-        [Column(CD_TAREA)]
-        public string CdTArea { get; set; }
+        [Column(CD_TENPO_AREA)]
+        public string CdTenpoArea { get; set; }
 
         /// <summary>
         /// テーブルNo

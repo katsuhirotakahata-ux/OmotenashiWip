@@ -10,7 +10,7 @@ using System.Data;
 namespace Lexus.Omotenashi.L3Biz.DTO
 {
     /// <summary>
-    /// 呈茶指示テーブル
+    /// 呈茶指示履歴テーブル
     /// </summary>
     public class TVWL302T_DTO : BaseDTO
     {

@@ -4,29 +4,42 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
 using System.Data;
 
 namespace Lexus.Omotenashi.L3Biz.DTO
 {
     /// <summary>
-    /// 呈茶実績テーブル
+    /// 呈茶実績履歴テーブル
     /// </summary>
     public class TVWL303T_DTO : BaseDTO
     {
         #region カラム名定義
+        /// <summary>カラム名：シーケンス番号</summary>
+        public const string NO_SEQ = "NO_SEQ";
+
+        /// <summary>カラム名：会社コード</summary>
+        public const string CD_KAISYA = "CD_KAISYA";
+
+        /// <summary>カラム名：店舗コード</summary>
+        public const string CD_TENPO = "CD_TENPO";
+
         /// <summary>カラム名：来店通知ID</summary>
         public const string CD_RTT = "CD_RTT";
 
-        /// <summary>カラム名：連番</summary>
-        public const string NU_SEQ = "NU_SEQ";
-
-        /// <summary>カラム名：実績SEQ_NO</summary>
-        public const string NO_JISSEQ = "NO_JISSEQ";
+        /// <summary>カラム名：顔通知ID/// </summary>
+        public const string CD_KAOTUTI = "CD_KAOTUTI";
 
         /// <summary>カラム名：呈茶ドリンクID</summary>
         public const string CD_DRINK = "CD_DRINK";
 
-        /// <summary>カラム名：呈茶日時</summary>
+        /// <summary>カラム名：店内エリアCD</summary>
+        public const string CD_TENPO_AREA = "CD_TAREA";
+
+        /// <summary>カラム名：テーブルNo</summary>
+        public const string NO_TABLE = "NO_TABLE";
+
+        /// <summary>カラム名：呈茶実績日時</summary>
         public const string DT_TEICYA = "DT_TEICYA";
         #endregion
 
@@ -39,6 +52,26 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         }
 
         #region 列プロパティ定義
+
+        /// <summary>
+        /// シーケンス番号
+        /// </summary>
+        [PrimaryKey]
+        [Column(NO_SEQ)]
+        public int NuSeq { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column(CD_KAISYA)]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [Column(CD_TENPO)]
+        public string CdTenpo { get; set; }
+
         /// <summary>
         /// 来店通知ID
         /// </summary>
@@ -46,23 +79,29 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         public int CdRtt { get; set; }
 
         /// <summary>
-        /// 連番
+        /// 顔通知ID
         /// </summary>
-        [Column(NU_SEQ)]
-        public int NuSeq { get; set; }
-
-        /// <summary>
-        /// 実績SEQ_NO
-        /// </summary>
-        [Column(NO_JISSEQ)]
-        public int NoJisseq { get; set; }
+        [Column(CD_KAOTUTI)]
+        public int CdKaotuti { get; set; }
 
         /// <summary>
         /// 呈茶ドリンクID
         /// </summary>
         [Column(CD_DRINK)]
         public string CdDrink { get; set; }
-        
+
+        /// <summary>
+        /// 店内エリアCD
+        /// </summary>
+        [Column(CD_TENPO_AREA)]
+        public string CdTArea { get; set; }
+
+        /// <summary>
+        /// テーブルNo
+        /// </summary>
+        [Column(NO_TABLE)]
+        public int? NoTable { get; set; }
+
         /// <summary>
         /// 呈茶日時
         /// </summary>
