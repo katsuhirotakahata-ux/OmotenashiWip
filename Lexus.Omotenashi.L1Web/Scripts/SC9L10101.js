@@ -89,4 +89,13 @@ $(function () {
             $('.' + optionText).show();
         }
     });
+    // グラフ表示
+    $("#graph-open").click(function () {
+                $('#graph').fadeIn('fast');
+    });
+    $('#graph-button').click(function () {
+            $('#graph').fadeOut('fast');
+        });
 });
+
+

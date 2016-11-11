@@ -309,3 +309,150 @@
     font-size:27px;
     text-align:right;
 }
+
+/* 予約詳細画面固有スタイル */
+
+#details-dialog {
+  display: none;
+  z-index: 99;
+}
+
+.details-dialog-out {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 20px;
+  top: 0;
+  left: 0;
+  background-color: rgba(0,0,0,0.75);
+}
+
+.details-dialog-in {
+  width: 100%;
+  height: 100%;
+  background-color: #888;
+  border: 5px solid #aaa;
+  border-radius: 25px;
+  -moz-border-radius: 25px;
+  -webkit-border-radius: 25px;
+}
+
+.details-dialog-title {
+  width: 100%;
+  height: 60px;
+  background-color: #000;
+  border-radius: 25px 25px 0 0;
+  -moz-border-radius: 25px 25px 0 0;
+  -webkit-border-radius: 25px 25px 0 0;
+  text-align: center;
+  font-size: 40px;
+}
+
+.details-dialog-close {
+  position: absolute;
+  top: 35px;
+  right: 45px;
+}
+
+.details-dialog-close:hover {
+  cursor: pointer;
+}
+
+.details-dialog-open:hover {
+  cursor: pointer;
+}
+
+#details-dialog-close-img {
+  width: 42px;
+  height: 42px;
+}
+
+.details-dialog-body-out {
+  position: relative;
+  width :100%;
+  height: 95%;
+  padding: 10px 10px 100px 10px;
+}
+
+.details-dialog-body-in {
+  width: 100%;
+  height: 100%;
+}
+
+.details-dialog-col-out {
+  float: left;
+  width: 33.33%;
+  height: 100%;
+  padding: 1px;
+}
+
+.details-dialog-col-in {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #fff;
+}
+
+.details-dialog-row2 {
+  width: 100%;
+  height: 50%;
+  clear: left;
+}
+
+.details-dialog-row3 {
+  width: 100%;
+  height: 33.33%;
+  clear: left;
+}
+
+.details-dialog-row4 {
+  width: 100%;
+  height: 25%;
+  clear: left;
+}
+
+.details-dialog-subtitle {
+  width: 100%;
+  height: 40px;
+  color: #fff;
+  background-color: #222;
+  text-align: left;
+  position: relative;
+}
+
+.details-dialog-subtitle-left {
+}
+
+.details-dialog-subtitle-center {
+	left: 0;
+	position: absolute;
+	text-align: center;
+	top: 0;
+	width: 100%;
+}
+
+.details-dialog-subtitle-right {
+	left: 0;
+	position: absolute;
+	text-align: right;
+	top: 0;
+	width: 100%;
+  padding-right: 15px;
+}
+
+.details-dialog-subtitle-icon {
+  margin-left: 15px;
+  width: 40px;
+  height: 40px;
+}
+
+.details-dialog-hide-birthday-mark {
+  display: none;
+}
+
+.details-dialog-sub-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 40px 0;
+}

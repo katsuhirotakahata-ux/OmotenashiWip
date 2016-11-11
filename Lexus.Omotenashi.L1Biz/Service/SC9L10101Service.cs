@@ -61,11 +61,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.CdKaisya = kaisyaCd;
             model.CdTenpo = tenpoCd;
             model.DtYoyaku = yoyskuDt.Substring(4, 2) + "月" + yoyskuDt.Substring(6, 2) + "日";
-            model.totalReservation = 0;
-            model.totalSensya = 0;
-            model.totalService = 0;
-            model.totalSyoudan = 0;
-            model.totalSonota = 0;
             StringBuilder sb = new StringBuilder();
             sb.Append("予約時間");
             sb.Append(",");
@@ -120,29 +115,61 @@ namespace Lexus.Omotenashi.L1Biz.Service
             sb.Append("引渡年月日");
             sb.Append(",");
             sb.AppendLine("引渡時間");
+            List<GraphModel> graphList = new List<GraphModel>();
+            GraphModel graphData = new GraphModel();
+            int graphTime = 0;
             foreach (SC9L10101DTO dto in list)
             {
+                while (int.Parse(dto.TmYotei) > graphTime){
+                    if (graphTime > 0)
+                    {
+                        graphData.yoyakuTime = graphTime;
+                        graphList.Add(graphData);
+                        graphData = new GraphModel();
+                        graphTime += 15;
+                    }
+                    else
+                    {
+                        graphTime = (int.Parse(dto.TmYotei) / 100) * 100;
+                    }
+                    if ((graphTime + 40) % 100 == 0)
+                    {
+                        graphTime += 40;
+                    }
+                }
                 // 件数作成
-                if (dto.CdStatus == "01")
+                model.totalReservation++;
+                if (dto.CdMokuteki == "10")
                 {
-                    model.totalReservation++;
-                    if (dto.CdMokuteki == "10")
+                    if (dto.CdStatus == "01")
                     {
                         model.totalService++;
-
                     }
-                    else if (dto.CdMokuteki == "20")
+                    graphData.serviceCount++;
+                }
+                else if (dto.CdMokuteki == "20")
+                {
+                    if (dto.CdStatus == "01")
                     {
                         model.totalSensya++;
                     }
-                    else if (dto.CdMokuteki == "30")
+                    graphData.sensyaCount++;
+                }
+                else if (dto.CdMokuteki == "30")
+                {
+                    if (dto.CdStatus == "01")
                     {
                         model.totalSyoudan++;
                     }
-                    else if (dto.CdMokuteki == "99")
+                    graphData.syodanCount++;
+                }
+                else if (dto.CdMokuteki == "99")
+                {
+                    if (dto.CdStatus == "01")
                     {
                         model.totalSonota++;
                     }
+                    graphData.sonotaCount++;
                 }
 
                 // CSV作成
@@ -200,6 +227,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 sb.Append(",");
                 sb.AppendLine(dto.TmHkyotei);
             }
+            graphList.Add(graphData);
             model.reservationList = list;
             model.statusFilter = statusList;
             model.mokutekiFilter = mokuteList;
@@ -208,6 +236,24 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.serviceFilter = serviceList;
             model.csvName = yoyskuDt + "_来店実績.csv";
             model.csvData = sb.ToString();
+            int[][] graph = new int[45][];
+            for (int i = 0; i < 45; i++)
+            {
+                if (graphList.Count > i)
+                {
+                    int[] baf = {graphList[i].syodanCount,
+                               graphList[i].serviceCount,
+                               graphList[i].sensyaCount,
+                               graphList[i].sonotaCount};
+                    graph[i] = baf;
+                }
+                else
+                {
+                    int[] baf = {0, 0, 0, 0};
+                    graph[i] = baf;
+                }
+            }
+            model.graph = graph;
             return model;
         }
     }

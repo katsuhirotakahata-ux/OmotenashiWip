@@ -39,6 +39,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Models\GraphModel.cs" />
     <Compile Include="Models\ReservationBatchModel.cs" />
     <Compile Include="Models\SC9L10101Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
