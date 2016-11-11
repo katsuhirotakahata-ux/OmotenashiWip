@@ -106,6 +106,46 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             return Decimal.ToInt32(ret);
         }
 
+        /// <summary>
+        /// スタッフスケジュールテーブルの指示SEQ_NOの最大値を取得
+        /// </summary>
+        /// <param name="funcId"></param> 
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="seqNo"></param>
+        /// <param name="txn"></param>
+        /// <returns>指示SEQ_NOの最大値</returns>
+        public int GetMaxSeqNoStaffSchedule(string funcId,
+                                            string kaisyaCd,
+                                            string tenpoCd,
+                                            string syainCd,
+                                            DateTime date,
+                                            DbTransaction txn)
+        {
+            var cmd = this.Connection.CreateCommand();
+            cmd.CommandText =
+                @"-- スタッフスケジュールテーブルの指示SEQ_NOの最大値を取得(" + funcId + @")
+                SELECT
+                    NVL(MAX(NO_SEQ), 0)
+                FROM
+                    TVWL311T L311T
+                WHERE
+                        L311T.CD_KAISYA   = :CD_KAISYA
+                    AND L311T.CD_TENPO    = :CD_TENPO
+                    AND L311T.CD_SYAIN    = :CD_SYAIN
+                    AND L311T.DT_SCHEDULE = :DT_SCHEDULE";
+
+            cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
+            cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));
+            cmd.Parameters.Add(new OracleParameter(":CD_SYAIN", syainCd));
+            cmd.Parameters.Add(new OracleParameter(":DT_SCHEDULE", date));
+            if (txn != null)
+                cmd.Transaction = txn;
+
+            decimal ret = (decimal)cmd.ExecuteScalar();
+            return Decimal.ToInt32(ret);
+        }
         #endregion
     }
 }

@@ -109,6 +109,17 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     return ReturnCode.ERR_DB_UPDATE_L310T;
                 }
 
+                if (arg.TSijiFlag)
+                {
+                    // TODO: 呈茶指示登録API実行
+                    var si = new ServingInstructInfo();
+                    si.rttCd = arg.RttCd;
+                    si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
+                    this.ServiceContext.teicyaSijiService.Set(ck, new[] { si }, txn);
+                }
+
+                // TODO: テーブルNo登録API実行
+
                 if (!isTran)
                 {
                     txn.Commit();
@@ -122,17 +133,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     txn.Rollback();
                 return ReturnCode.ERR_SEQUENCE; // DB例外エラー
             }
-
-            if (arg.TSijiFlag)
-            {
-                // TODO: 呈茶指示登録API実行
-                var si = new ServingInstructInfo();
-                si.rttCd = arg.RttCd;
-                si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
-                this.ServiceContext.teicyaSijiService.Set(ck, new[] { si }, txn);
-            }
-
-            // TODO: テーブルNo登録API実行
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ReturnCode.SUCCESS;

@@ -415,7 +415,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
                     if (reader.HasRows)
                     {
-                        //var cdOutaisc = reader.GetOrdinal(TVWL310T_DTO.CD_OUTAISC);
+                        //var cdOutaisc = reader.GetOrdinal(VisitorTenpoInfoT_DTO.CD_OUTAISC);
                         var noTable = reader.GetOrdinal(VisitorTenpoInfoT_DTO.NO_TABLE);
                         var noRchip = reader.GetOrdinal(VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP);
                         var kbRchip = reader.GetOrdinal(VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP);
@@ -444,7 +444,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         {
                             var row = dt.NewRow();
                             row[VisitorTenpoInfoT_DTO.CD_RTT] = rttId;
-                            //row[TVWL310T_DTO.CD_OUTAISC] = safeReadString(cdOutaisc, string.Empty);
+                            //row[VisitorTenpoInfoT_DTO.CD_OUTAISC] = safeReadString(cdOutaisc, string.Empty);
                             row[VisitorTenpoInfoT_DTO.NO_TABLE] = safeReadInt(noTable, int.MinValue);
                             row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP] = safeReadInt(noRchip, 1);
                             row[VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP] = reader.GetString(kbRchip);

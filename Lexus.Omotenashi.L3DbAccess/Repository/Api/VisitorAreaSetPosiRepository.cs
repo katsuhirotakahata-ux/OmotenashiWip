@@ -36,7 +36,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="dto">来店者ステータステーブル</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>更新件数</returns>
-        public int UpdateVisitorStatus(VisitorTenpoInfoT_DTO dto, DbTransaction txn)
+        public int UpdateVisitorStatus(VisitorTenpoInfoT_DTO dto, DbTransaction txn = null)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =

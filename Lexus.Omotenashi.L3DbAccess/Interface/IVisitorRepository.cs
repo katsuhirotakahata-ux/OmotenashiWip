@@ -37,6 +37,23 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
                                int rttCd,
                                int seqNo,
                      DbTransaction txn);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="syainCd"></param>
+        /// <param name="date"></param>
+        /// <param name="txn"></param>
+        /// <returns></returns>
+        int GetMaxSeqNoStaffSchedule(string funcId,
+                                     string kaisyaCd,
+                                     string tenpoCd,
+                                     string syainCd,
+                                     DateTime date,
+                                     DbTransaction txn);
     }
     #endregion
 }

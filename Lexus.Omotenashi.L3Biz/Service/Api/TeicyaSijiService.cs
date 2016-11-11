@@ -88,10 +88,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             DateTime now = DateTime.Now;
 
             // DB操作
+            bool isTran = true;
             try
             {
                 // トランザクションの確認
-                bool isTran = true;
                 if (txn == null)
                 {
                     isTran = false;
@@ -139,7 +139,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             catch (Exception ex)
             {
                 Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, UserId, ReturnCode.ERR_SEQUENCE, ex));
-                if (txn != null)
+                if (txn != null && !isTran)
                     txn.Rollback();
                 return ReturnCode.ERR_SEQUENCE; // DB例外エラー
             }

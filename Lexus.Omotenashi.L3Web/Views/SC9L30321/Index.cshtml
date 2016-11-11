@@ -14,9 +14,11 @@
 @section scripts {
     <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30321.js")"></script>
-    <script></script>
+    <script>
+        L30321Model.RegistStaff = '@Url.Action("RegistStaffSchedule")';
+    </script>
 }
-<body class="L3-Popup" id="my-body">
+<body class="L3-Popup" id="L30321-body">
     <div class="L3-Popup-Head" id="head">
     ス タ ッ フ 在 店 設 定
     <img id="L30321-img-close" src="/Image/close.png" />
@@ -28,21 +30,21 @@
                   <p>日付</p>
                 </td>
                 <td class="disp-style">
-                  <div id="now_date">2016/10/28 (金)</div>
+                  <div id="now_date">@DateTime.Now.ToString("yyyy/MM/dd (ddd)")</div>
                 </td>
                 <td colspan="1" class="txt-style">
                   <p>スタッフ</p>
                 </td>
                 <td>
-                  <div id="scName" class="disp-style">安藤 学</div>
+                  <div id="scName" class="disp-style">@Model.StaffName</div>
                 </td>
             </tr>
-            <tr id="drop-area">
+            <tr id="L30321-drop-area">
               <td colspan="1" class="txt-style">
                 <p>出退勤状況</p>
               </td>
               <td class="disp-style">
-                  <select id="work_situation" class="select-drop">
+                  <select id="L30321-work-situation" class="select-drop">
                       @foreach(var elm in Model.WorkCategoryList) {
                         <option value="@elm.Code">@elm.Display</option>
                       }
@@ -52,7 +54,7 @@
                 <p>行先</p>
               </td>
               <td class="disp-style">
-                 <input type="text" class="select-drop" id="destination" />
+                 <input disabled type="text" class="select-drop" id="L30302-destination" value="@Model.Destination"/>
               </td>
             </tr>
             <tr id="back-area">
@@ -62,12 +64,16 @@
                 <p>戻時間</p>
               </td>
               <td class="disp-style">
-                  <select id="back_time" class="select-drop">
-                      <option>13:45</option>
-                      <option>14:00</option>
-                      <option>14:15</option>
-                      <option>14:30</option>
-                      <option>14:45</option>
+                  <select id="L30321-back-time" class="select-drop">
+                      @{
+                          // TODO: 戻り時間の候補表示数確認
+                          var now = DateTime.Now;
+                          var round = 15;
+                          var offset = round - (now.Minute % round);
+                      }
+                      @foreach(var date in Enumerable.Range(0, 32).Select(i => i * round).Select(m => now.AddMinutes(offset + m)).Where(d => now.Day == d.Day)) {
+                        <option value="@date.ToString("yyyy/MM/dd HH:mm:00")">@date.ToString("HH:mm")</option>
+                      }
                   </select>
               </td>
             </tr>

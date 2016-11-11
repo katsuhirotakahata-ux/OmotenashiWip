@@ -299,29 +299,29 @@ namespace Lexus.Omotenashi.Common.Constant
             public static class KB_SCHEDULE
             {
                 /// <summary>
-                /// スケジュール区分 0：出勤中
+                /// スケジュール区分 1：出勤中
                 /// </summary>
-                public const string OFFICE_IN = "0";
+                public const string OFFICE_IN = "1";
 
                 /// <summary>
-                /// スケジュール区分 1：外出
+                /// スケジュール区分 2：外出
                 /// </summary>
-                public const string GOING_OUT = "1";
+                public const string GOING_OUT = "2";
 
                 /// <summary>
-                /// スケジュール区分 2：退勤
+                /// スケジュール区分 3：退勤
                 /// </summary>
-                public const string OFFICE_OUT = "2";
+                public const string OFFICE_OUT = "3";
 
                 /// <summary>
-                /// スケジュール区分 3：休暇
+                /// スケジュール区分 4：休暇
                 /// </summary>
-                public const string HOLIDAY = "3";
+                public const string HOLIDAY = "4";
 
                 /// <summary>
-                /// スケジュール区分 4：応対中
+                /// スケジュール区分 5：応対中
                 /// </summary>
-                public const string SERVING = "4";
+                public const string SERVING = "5";
 
             }
             #endregion

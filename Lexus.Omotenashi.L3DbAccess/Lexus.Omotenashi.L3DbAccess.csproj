@@ -65,6 +65,7 @@
     <Compile Include="Interface\IVisitorRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
     <Compile Include="Interface\Views\ISC9L30302Repository.cs" />
+    <Compile Include="Interface\Views\ISC9L30321Repository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\Api\TeicyaResultRepository.cs" />
@@ -74,6 +75,7 @@
     <Compile Include="Repository\L3BaseRepository.cs" />
     <Compile Include="Repository\L3PushNotifyRepository.cs" />
     <Compile Include="Repository\Views\SC9L30302Repository.cs" />
+    <Compile Include="Repository\Views\SC9L30321Repository.cs" />
     <Compile Include="Repository\VisitorRepository.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -128,7 +128,6 @@ var L30302Model;
          */
         closePopup: function(updated) {
             L3Common.closePopup(L30302.POPUP);
-            return;
         }
     };
 
@@ -613,7 +612,9 @@ var L30302Model;
          * @param {string} name
          */
         self.popupStaff = function(scId, name) {
-            var url = L30302Model.Setting.Screen.Staff;
+            var url = L30302Model.Setting.Screen.Staff
+                + '?cdSyain=' + scId
+                + '&staffName=' + name;
             L3Common.openPopup({
                 id: L30302.POPUP,
                 size: [275, 960],

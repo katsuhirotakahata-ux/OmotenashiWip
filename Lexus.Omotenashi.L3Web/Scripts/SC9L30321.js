@@ -30,18 +30,24 @@ var L30321Const;
      * 画面内定数.
      */
     L30321Model = {
+        /**
+         * スタッフスケジュール登録アクションURL
+         * @type {string}
+         */
+        RegistStaff: '',
 
-        // Modelデータを保持する領域 or javascriptで使用するModelを定義
-        /* マスタ登録時のパラメータobjの作成 */
-        _createRegistPara: function (aWorkDate, aScName, aDispNo, aDispChecked) {
-            var obj = {
-                workDate: aWorkDate,
-                scName: aScName,
-                dispNo: aDispNo,
-                dispEnable: L30313Biz._IsChecked(aDispChecked),
-            }
-            return obj;
-        },
+        /**
+         * 内部スケジュールデータ
+         */
+        ScheduleData: {
+            scId: '',
+            name: '',
+            date: {},
+            detail: '',
+            category: '',
+            startDate: {},
+            endDate: {}
+        }
     },
 
     /**
@@ -59,57 +65,35 @@ var L30321Const;
      * 画面処理.
      */
     L30321 = {
-
-        // 画面のイベント処理/画面操作をする処理を記述
-        _setWorkDrop: function (obj) {
-            var work = new Array("出勤","外出","退勤","休暇");
-            for (var i = 0; i < work.length;i++){
-                $('#work_situation').append($('<option></option>')
-                    .val(i)
-                    .text(work[i]))
-            }
-        },
-
-        _setTimeDrop: function () {
-            var backTime = 0;
-            var dispTime = '00';
-            var hour = 13;
-            for (var i = 0; i < 10; i++) {
-                if (backTime != 0) {
-                    if (backTime > 60) {
-                        hour + 1;
-                        dispTime = '00'
-                    } else {
-                        dispTime = backTime.toString();
-                    }
-                };
-                $('#back_time').append($('<option></option>')
-                    .val(i)
-                    .text(hour + ":" + dispTime));
-                backTime + L30321Const.TIME;
-            };
-        },
-
-        _setText: function () {
-            var date = new Date();
-            var year = date.getFullYear();
-            var month = date.getMonth() + 1;
-            var week = date.getDay();
-            var day = date.getDate();
-            var yobi = new Array("日", "月", "火", "水", "木", "金", "土");
-            $('#scName').text("安藤 学");
-            $('#destination').val("江南");
-            $('#now_date').text((year + "/" + month + "/" + day + " " + "(" + yobi[week] + ")"));
-        },
-
-        /* 閉じるボタンイベント */
-        onbtnClose: function () {
+        /**
+         * 閉じるボタンクリックイベント
+         */
+        onbtnClose: function (e) {
 
             // 親画面にクローズの依頼
             parent.L30302.closePopup(false);
             return false;
         },
 
+        /**
+         * 登録ボタンクリックイベント
+         */
+        onBtnRegist: function (e) {
+            var d = L3Common.post(L30321Model.RegistStaff,
+                {
+                    scId: L30321Model.ScheduleData.scId,
+                    date: L30321Model.ScheduleData.date,
+                    category: $('#L30321-work-situation').val(),
+                    detail: $('#L30302-destination').val(),
+                    startDate: new Date(),
+                    endDate: $('#L30321-back-time').val()
+                });
+            d.done(function (response) {
+                if (response == 0) {
+                    setTimeout(function () { parent.L30302.closePopup(false) }, 1);
+                }
+            });
+        }
     },
 
     /**
@@ -126,20 +110,31 @@ var L30321Const;
  * 画面イベント処理.
  */
 $(function () {
+    var params = L3Common.getUrlVars();
+    L30321Model.ScheduleData.scId = params.cdSyain;
+    L30321Model.ScheduleData.name = params.staffName;
 
     /* ボタンイベント */
+
     /* 登録ボタン */
-    $("#btnRegist").on('click', function (e) {
-        return L30321.onbtnRegist(this);
-    });
+    $("#btnRegist").on('click', L30321.onBtnRegist);
+
+    /* キャンセルボタン */
+    $("#btnCancel").on('click', L30321.onbtnClose);
 
     /* 閉じるボタン */
-    $("#btnCancel").on('click', function (e) {
-        return L30321.onbtnClose(false);
+    $("#L30321-img-close").on('click', L30321.onbtnClose);
+
+    /* 出退勤状況 */
+    $('#L30321-work-situation').on('change', function (e) {
+        L30321Model.ScheduleData.category = $('#L30321-work-situation').val();
+
+        $('#L30302-destination').prop('disabled', L30321Model.ScheduleData.category != '2');
     });
 
-    $("#L30321-img-close").on('click', function (e) {
-        return L30321.onbtnClose(false);
+    /* 戻り時間選択 */
+    $('#L30321-back-time').on('change', function (e) {
+        L30321Model.ScheduleData.endDate = $('#L30321-back-time').val();
     });
 });
 

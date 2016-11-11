@@ -16,8 +16,32 @@ namespace Lexus.Omotenashi.L3Biz.Models
         {
             public string Display { get; set; }
             public string Code { get; set; }
+
+            public WorkCategory(string display, string code)
+            {
+                Display = display;
+                Code = code;
+            }
         }
 
+        /// <summary>
+        /// 社員コード
+        /// </summary>
+        public string StaffId { get; set; }
+
+        /// <summary>
+        /// スタッフ名
+        /// </summary>
+        public string StaffName { get; set; }
+
+        /// <summary>
+        /// 行き先
+        /// </summary>
+        public string Destination { get; set; }
+
+        /// <summary>
+        /// 出退勤状況リスト
+        /// </summary>
         public IList<WorkCategory> WorkCategoryList { get; set; }
     }
 }

@@ -1,31 +1,47 @@
-﻿using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.Models;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
+﻿using System;
+using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Web.Mvc;
-using System.Collections.Generic;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
     public class SC9L30321Controller : BaseController<SC9L30321Model>
     {
+        private const string FUNC_ID = "SC9L30321";
+
+        private L3ServiceContext _serviceContext;
+
         public SC9L30321Controller()
             : base(new SC9L30321Model())
         {
+            _serviceContext = new L3ServiceContext(FUNC_ID);
+            _serviceContext.SetUserIdFunc(new Func<string>(() =>
+            {
+                // TODO: ユーザーID取得
+                var userId = Request.Cookies["L3Omotenashi.UserId"];
+                if (userId != null)
+                    return userId.Value;
+                else
+                    return "unknown";
+            }));
         }
 
-        private CommonKey CreateCommonKey(string cdKaisya,
-                                          string cdTenpo)
+        private CommonKey CreateCommonKey()
         {
             // 共通キー
-            CommonKey cmnkey = new CommonKey() { KaisyaCd = cdKaisya, 
-                                                 TenpoCd = cdTenpo };
+            CommonKey cmnkey = new CommonKey()
+            {
+                KaisyaCd = UserInfo.CdKaisya,
+                TenpoCd = UserInfo.CdSyozoTen
+            };
             return cmnkey;
         }
-        //
-        // GET: /VehicleSearchResultList/
 
         /// <summary>
         /// 画面表示
@@ -37,11 +53,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
 
             Model.WorkCategoryList = new List<SC9L30321Model.WorkCategory>();
-            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory() { Display = "出勤", Code = L3Constant.DB.KB_SCHEDULE.OFFICE_IN });
-            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory() { Display = "外出", Code = L3Constant.DB.KB_SCHEDULE.GOING_OUT });
-            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory() { Display = "退勤", Code = L3Constant.DB.KB_SCHEDULE.OFFICE_OUT });
-            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory() { Display = "休暇", Code = L3Constant.DB.KB_SCHEDULE.HOLIDAY });
-            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory() { Display = "応対", Code = L3Constant.DB.KB_SCHEDULE.SERVING });
+            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("出勤", L3Constant.DB.KB_SCHEDULE.OFFICE_IN));
+            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("外出", L3Constant.DB.KB_SCHEDULE.GOING_OUT));
+            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("退勤", L3Constant.DB.KB_SCHEDULE.OFFICE_OUT));
+            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("休暇", L3Constant.DB.KB_SCHEDULE.HOLIDAY));
+            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("応対", L3Constant.DB.KB_SCHEDULE.SERVING));
+
+            Model.StaffId = HttpContext.Request.Params["cdSyain"];
+            Model.StaffName = HttpContext.Request.Params["staffName"];
 
             Log.Info(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
             return View(Model);
@@ -52,14 +71,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="aData">登録データ</param>
         /// <returns>View</returns>
-        public JsonResult RegistMasterTable(string cdKaisya, string cdTenpo, string aData)
+        public ActionResult RegistStaffSchedule(string scId, string date, string detail, string category, string startDate, string endDate)
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
+            var ck = CreateCommonKey();
 
-            // TODO:
-            var ret = 0;
+            Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
+
+            var ret = _serviceContext.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
             
-            Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
+            Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
             return Json(ret);
         }
     }
