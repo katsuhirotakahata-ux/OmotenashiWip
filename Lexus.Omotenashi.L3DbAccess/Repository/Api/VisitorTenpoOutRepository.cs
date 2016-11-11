@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Transaction = txn;
 
             // パラメータ設定
-            cmd.Add(":KB_ZAITEN", dto.KbZaiten);
+            //cmd.Add(":KB_ZAITEN", dto.KbZaiten);
             cmd.Add(":DT_KOSIN", dto.DtKosin);
             cmd.Add(":CD_KSNSYA", dto.CdKsnsya);
             cmd.Add(":CD_KSNKINO", dto.CdKsnkino);
@@ -113,7 +113,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 cmd.Transaction = txn;
 
             // パラメータ設定
-            cmd.Add(":KB_ZAITEN", dto.KbZaiten);
+            //cmd.Add(":KB_ZAITEN", dto.KbZaiten);
             cmd.Add(":DT_KOSIN", dto.DtKosin);
             cmd.Add(":CD_KSNSYA", dto.CdKsnsya);
             cmd.Add(":CD_KSNKINO", dto.CdKsnkino);

@@ -115,7 +115,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // 来店者ステータス
                 var visitor = new TVWL310T_DTO(FUNC_ID, UserId);
 
-                visitor.KbZaiten = registOutside.ExistKbn;
+                //visitor.KbZaiten = registOutside.ExistKbn;
                 //visitor.CdKaisya = commonKey.KaisyaCd;
                 //visitor.CdTenpo = commonKey.TenpoCd;
                 visitor.CdRtt = registOutside.RttCd;

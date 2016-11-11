@@ -59,7 +59,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             //cmd.Add(":kaisyaCd", dto.CdKaisya);
             //cmd.Add(":tenpoCd", dto.CdTenpo);
             cmd.Add(":rttCd", dto.CdRtt);
-            cmd.Add(":tAreaCd", dto.CdTarea);
+            //cmd.Add(":tAreaCd", dto.CdTarea);
             cmd.Add(":tableNo", dto.NoTable);
             cmd.Add(":kosinDt", dto.DtKosin);
             cmd.Add(":ksnsyaCd", dto.CdKsnsya);

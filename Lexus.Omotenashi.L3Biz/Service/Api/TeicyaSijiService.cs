@@ -223,10 +223,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             //insertData.CdKaisya = cmnKey.KaisyaCd;
             //insertData.CdTenpo = cmnKey.TenpoCd;
             insertData.CdRtt = sevInfo.rttCd;
-            insertData.NuSeq = sevInfo.seqNo;
-            insertData.NoTsijiSeq = sijiSeqNumber;
-            insertData.KbTsiji = sevInfo.instructKbn;
-            insertData.DtTsiji = now;
+            //insertData.NuSeq = sevInfo.seqNo;
+            //insertData.NoTsijiSeq = sijiSeqNumber;
+            //insertData.KbTsiji = sevInfo.instructKbn;
+            //insertData.DtTsiji = now;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-Insert-TeicyaSijiRireki"));
             int ret = DbContext.Insert<TVWL302T_DTO>(insertData, false, txn);

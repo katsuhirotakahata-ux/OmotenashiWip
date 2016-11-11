@@ -15,8 +15,23 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     public class TVWL310T_DTO : BaseDTO
     {
         #region カラム名定義
+        /// <summary>カラム名：会社コード</summary>
+        public const string CD_KAISYA = "CD_KAISYA";
+
+        /// <summary>カラム名：店舗コード</summary>
+        public const string CD_TENPO = "CD_TENPO";
+
         /// <summary>カラム名：来店通知ID</summary>
         public const string CD_RTT = "CD_RTT";
+
+        /// <summary>カラム名：チップNo</summary>
+        public const string NO_RAITEN_CHIP = "NO_RCHIP";
+
+        /// <summary>カラム名：顔通知ID/// </summary>
+        public const string CD_KAOTUTI = "CD_KAOTUTI";
+
+        /// <summary>カラム名：チップ区分/// </summary>
+        public const string KB_RAITEN_CHIP = "KB_RCHIP";
 
         /// <summary>カラム名：店内エリアCD</summary>
         public const string CD_TAREA = "CD_TAREA";
@@ -24,14 +39,14 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>カラム名：テーブルNo</summary>
         public const string NO_TABLE = "NO_TABLE";
 
-        /// <summary>カラム名：応対SC社員コード</summary>
-        public const string CD_OUTAISC = "CD_OUTAISC";
+        /// <summary>カラム名：呈茶指示フラグ</summary>
+        public const string KB_TEICYA_SIJI = "KB_TSIJI";
 
-        /// <summary>カラム名：来店者在店区分</summary>
-        public const string KB_ZAITEN = "KB_ZAITEN";
+        /// <summary>カラム名：次回呈茶予定日時</summary>
+        public const string DT_NEXT_TEICYA = "DT_NTEICYA";
 
-        /// <summary>カラム名：退店時店内エリアID</summary>
-        public const string CD_TAITEN = "CD_TAITEN";
+        /// <summary>カラム名：削除フラグ</summary>
+        public const string KB_DELETE = "KB_DELETE";
 
         #endregion
 
@@ -45,6 +60,20 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
 
         #region 列プロパティ定義
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        [PrimaryKey]
+        [Column(CD_KAISYA)]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [PrimaryKey]
+        [Column(CD_TENPO)]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
         /// 来店通知ID
         /// </summary>
         [PrimaryKey]
@@ -52,10 +81,29 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public int CdRtt { get; set; }
 
         /// <summary>
+        /// チップNo
+        /// </summary>
+        [PrimaryKey]
+        [Column(NO_RAITEN_CHIP)]
+        public int NoRaitenChip { get; set; }
+
+        /// <summary>
+        /// 顔通知ID
+        /// </summary>
+        [Column(CD_KAOTUTI)]
+        public int CdKaotuti { get; set; }
+
+        /// <summary>
+        /// チップ区分
+        /// </summary>
+        [Column(KB_RAITEN_CHIP)]
+        public int KbRaitenChip { get; set; }
+
+        /// <summary>
         /// 店内エリアCD
         /// </summary>
         [Column(CD_TAREA)]
-        public string CdTarea { get; set; }
+        public string CdTArea { get; set; }
 
         /// <summary>
         /// テーブルNo
@@ -64,23 +112,22 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public int? NoTable { get; set; }
 
         /// <summary>
-        /// 応対SC社員コード
+        /// 呈茶指示フラグ
         /// </summary>
-        [Column(CD_OUTAISC)]
-        public string CdOutaisc { get; set; }
+        [Column(KB_TEICYA_SIJI)]
+        public string KbTeicyaSiji { get; set; }
 
         /// <summary>
-        /// 在店区分
+        /// 次回呈茶予定時刻
         /// </summary>
-        [Column(KB_ZAITEN)]
-        public string KbZaiten { get; set; }
+        [Column(DT_NEXT_TEICYA)]
+        public string DtNextTeicya { get; set; }
 
         /// <summary>
-        /// 退店時店内エリアID
+        /// 削除フラグ
         /// </summary>
-        [Column(CD_TAITEN)]
-        public string CdTaiten { get; set; }
-
+        [Column(KB_DELETE)]
+        public string KbDelete { get; set; }
         #endregion
     }
 }

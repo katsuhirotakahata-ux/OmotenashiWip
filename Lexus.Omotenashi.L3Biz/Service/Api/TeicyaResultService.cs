@@ -182,7 +182,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //updateData.CdKaisya = ck.KaisyaCd;
             //updateData.CdTenpo = ck.TenpoCd;
             updateData.CdRtt = arg.RttCd;
-            updateData.CdTarea = arg.TAreaCd;
+            //updateData.CdTarea = arg.TAreaCd;
             updateData.NoTable = int.Parse(arg.TableNo);
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateData.TableName + "-UpdateVisitorStatus"));

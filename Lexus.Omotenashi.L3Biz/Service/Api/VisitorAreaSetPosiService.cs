@@ -127,7 +127,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             var updateData = new TVWL310T_DTO(FUNC_ID, UserId);
             // 更新内容
-            updateData.CdTarea = arg.TareaCd;
+            //updateData.CdTarea = arg.TareaCd;
             updateData.DtKosin = now;
             // 更新条件
             //updateData.CdKaisya = ck.KaisyaCd;

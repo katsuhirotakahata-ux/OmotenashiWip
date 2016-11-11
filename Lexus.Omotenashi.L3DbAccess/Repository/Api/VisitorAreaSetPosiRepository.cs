@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
             // パラメータ設定
             cmd.Add(":tableNo", DBNull.Value);
-            cmd.Add(":tAreaCd", dto.CdTarea);
+            //cmd.Add(":tAreaCd", dto.CdTarea);
             cmd.Add(":kosinDt", dto.DtKosin);
             cmd.Add(":ksnkinoCd", dto.CdKsnkino);
             cmd.Add(":ksnsyaCd", dto.CdKsnsya);

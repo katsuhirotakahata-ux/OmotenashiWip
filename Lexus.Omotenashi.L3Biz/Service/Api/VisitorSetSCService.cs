@@ -151,13 +151,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (cbSCInfo.operationKbn == SCLink.REGIST)
             {
                 //更新内容 社員CD
-                updateData.CdOutaisc = cbSCInfo.syainCd;
+                //updateData.CdOutaisc = cbSCInfo.syainCd;
             }
             // 紐付け削除時
             if (cbSCInfo.operationKbn == SCLink.CANCEL)
             {
                 //更新内容 NULL更新
-                updateData.CdOutaisc = DBNull.Value.ToString();
+                //updateData.CdOutaisc = DBNull.Value.ToString();
             }
 
             //更新時間
