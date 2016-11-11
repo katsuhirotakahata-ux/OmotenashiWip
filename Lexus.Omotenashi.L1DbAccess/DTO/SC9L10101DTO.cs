@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 登録NO陸支名称
         /// </summary>
         [Column("KJ_RIKUSIM")]
-        public string KjNorikusime { get; set; }
+        public string KjRikusim { get; set; }
 
         /// <summary>
         /// 登録NO車種区分
@@ -116,6 +116,24 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("MJ_DAISYAME")]
         public string MjDaisyame { get; set; }
+
+        /// <summary>
+        /// 代車登録NO陸支名称
+        /// </summary>
+        [Column("KJ_DRIKUSIM")]
+        public string KjDrikusim { get; set; }
+
+        /// <summary>
+        /// 代車登録NO車種区分
+        /// </summary>
+        [Column("KB_DNOSYASYU")]
+        public string KbDnosyasyu { get; set; }
+
+        /// <summary>
+        /// 代車登録NO業態コード
+        /// </summary>
+        [Column("CD_DNOGYOTAI")]
+        public string CdDnogyotai { get; set; }
 
         /// <summary>
         /// 代車登録NO整理番号
@@ -182,5 +200,35 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("CD_STATUS")]
         public string CdStatus { get; set; }
+
+        /// <summary>
+        /// 車検満了日
+        /// </summary>
+        [Column("DD_SYKNMANR")]
+        public string DdSyknmanr { get; set; }
+
+        /// <summary>
+        /// 初度登録日
+        /// </summary>
+        [Column("DD_SYODOTOR")]
+        public string DdSyodotor { get; set; }
+
+        /// <summary>
+        /// 電話番号
+        /// </summary>
+        [Column("NO_TEL")]
+        public string NoTel { get; set; }
+
+        /// <summary>
+        /// 引渡年月日
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string DdHkyotei { get; set; }
+
+        /// <summary>
+        /// 引渡時間
+        /// </summary>
+        [Column("TM_HKYOTEI")]
+        public string TmHkyotei { get; set; }
     }
 }

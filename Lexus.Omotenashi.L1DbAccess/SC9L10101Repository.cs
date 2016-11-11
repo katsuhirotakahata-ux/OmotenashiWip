@@ -59,13 +59,20 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.CD_KATUDO");
                 sql.AppendLine("     , TVWL105M.MJ_KATUDO");
                 sql.AppendLine("     , TVWL101T.MJ_DAISYAME");
+                sql.AppendLine("     , TVWL101T.KJ_DRIKUSIM");
+                sql.AppendLine("     , TVWL101T.KB_DNOSYASYU");
+                sql.AppendLine("     , TVWL101T.CD_DNOGYOTAI");
                 sql.AppendLine("     , TVWL101T.NO_DNOSEIRI");
                 sql.AppendLine("     , TVWL101T.KJ_HANTENPO");
                 sql.AppendLine("     , TVWL101T.CD_TNTSC");
                 sql.AppendLine("     , TVWL101T.KJ_TANTO");
-                // 右側の()内は担当SCの社員コードから表示情報を持ってくる予定
                 sql.AppendLine("     , TVWL101T.KJ_MEKA");
                 sql.AppendLine("     , TVWL101T.CD_STATUS");
+                sql.AppendLine("     , TVWL101T.DD_SYKNMANR");
+                sql.AppendLine("     , TVWL101T.DD_SYODOTOR");
+                sql.AppendLine("     , TVWL101T.NO_TEL");
+                sql.AppendLine("     , TVWL101T.DD_HKYOTEI");
+                sql.AppendLine("     , TVWL101T.TM_HKYOTEI");
                 sql.AppendLine("  FROM TVWL101T");
                 sql.AppendLine("  LEFT JOIN TVWL105M");
                 sql.AppendLine("    ON TVWL101T.CD_KAISYA = TVWL105M.CD_KAISYA");

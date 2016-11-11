@@ -108,6 +108,16 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public List<FilterDTO> serviceFilter { get; set; }
 
         /// <summary>
+        /// 出力ファイル名
+        /// </summary>
+        public string csvName { get; set; }
+
+        /// <summary>
+        /// 出力データ
+        /// </summary>
+        public string csvData { get; set; }
+
+        /// <summary>
         /// 来店グラフ
         /// </summary>
         public int[][] graph { get; set; }

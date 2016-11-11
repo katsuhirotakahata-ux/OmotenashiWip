@@ -66,9 +66,64 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.totalService = 0;
             model.totalSyoudan = 0;
             model.totalSonota = 0;
+            StringBuilder sb = new StringBuilder();
+            sb.Append("予約時間");
+            sb.Append(",");
+            sb.Append("お客様カナ姓");
+            sb.Append(",");
+            sb.Append("お客様カナ名");
+            sb.Append(",");
+            sb.Append("お客さま名漢字１");
+            sb.Append(",");
+            sb.Append("お客さま名漢字２");
+            sb.Append(",");
+            sb.Append("登録ＮＯ陸支名称");
+            sb.Append(",");
+            sb.Append("登録ＮＯ車種区分");
+            sb.Append(",");
+            sb.Append("登録ＮＯ業態コード");
+            sb.Append(",");
+            sb.Append("登録ＮＯ整理番号");
+            sb.Append(",");
+            sb.Append("車名");
+            sb.Append(",");
+            sb.Append("カラー");
+            sb.Append(",");
+            sb.Append("来店目的名称");
+            sb.Append(",");
+            sb.Append("活動名称");
+            sb.Append(",");
+            sb.Append("代車車名");
+            sb.Append(",");
+            sb.Append("代車登録ＮＯ陸支名称");
+            sb.Append(",");
+            sb.Append("代車登録ＮＯ車種区分");
+            sb.Append(",");
+            sb.Append("代車登録ＮＯ業態コード");
+            sb.Append(",");
+            sb.Append("代車登録ＮＯ整理番号");
+            sb.Append(",");
+            sb.Append("購入店舗");
+            sb.Append(",");
+            sb.Append("担当SC");
+            sb.Append(",");
+            sb.Append("当日メカ");
+            sb.Append(",");
+            sb.Append("車検満了日");
+            sb.Append(",");
+            sb.Append("初度登録日");
+            sb.Append(",");
+            sb.Append("使用者名");
+            sb.Append(",");
+            sb.Append("電話番号");
+            sb.Append(",");
+            sb.Append("引渡年月日");
+            sb.Append(",");
+            sb.AppendLine("引渡時間");
             foreach (SC9L10101DTO dto in list)
             {
-                if (dto.CdStatus == "01" || dto.CdStatus == "02")
+                // 件数作成
+                if (dto.CdStatus == "01")
                 {
                     model.totalReservation++;
                     if (dto.CdMokuteki == "10")
@@ -89,6 +144,61 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         model.totalSonota++;
                     }
                 }
+
+                // CSV作成
+                sb.Append(dto.TmYotei);
+                sb.Append(",");
+                sb.Append(dto.KnOkyakuse);
+                sb.Append(",");
+                sb.Append(dto.KnOkyakume);
+                sb.Append(",");
+                sb.Append(dto.KjOkyakum1);
+                sb.Append(",");
+                sb.Append(dto.KjOkyakum2);
+                sb.Append(",");
+                sb.Append(dto.KjRikusim);
+                sb.Append(",");
+                sb.Append(dto.KbNosyasyu);
+                sb.Append(",");
+                sb.Append(dto.CdNogyotai);
+                sb.Append(",");
+                sb.Append(dto.NoNoseiri);
+                sb.Append(",");
+                sb.Append(dto.MjSyamei);
+                sb.Append(",");
+                sb.Append(dto.KjColor);
+                sb.Append(",");
+                sb.Append(dto.KjMokuteki);
+                sb.Append(",");
+                sb.Append(dto.MjKatudo);
+                sb.Append(",");
+                sb.Append(dto.MjDaisyame);
+                sb.Append(",");
+                sb.Append(dto.KjDrikusim);
+                sb.Append(",");
+                sb.Append(dto.KbDnosyasyu);
+                sb.Append(",");
+                sb.Append(dto.CdDnogyotai);
+                sb.Append(",");
+                sb.Append(dto.NoDnoseiri);
+                sb.Append(",");
+                sb.Append(dto.KjHantenpo);
+                sb.Append(",");
+                sb.Append(dto.KjTanto);
+                sb.Append(",");
+                sb.Append(dto.KjMeka);
+                sb.Append(",");
+                sb.Append(dto.DdSyknmanr);
+                sb.Append(",");
+                sb.Append(dto.DdSyodotor);
+                sb.Append(",");
+                sb.Append(dto.MjSiyosya);
+                sb.Append(",");
+                sb.Append(dto.NoTel);
+                sb.Append(",");
+                sb.Append(dto.DdHkyotei);
+                sb.Append(",");
+                sb.AppendLine(dto.TmHkyotei);
             }
             model.reservationList = list;
             model.statusFilter = statusList;
@@ -96,6 +206,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.katudoFilter = katudoList;
             model.tantoFilter = tantoList;
             model.serviceFilter = serviceList;
+            model.csvName = yoyskuDt + "_来店実績.csv";
+            model.csvData = sb.ToString();
             return model;
         }
     }

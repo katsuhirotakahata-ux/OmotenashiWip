@@ -12,22 +12,29 @@ function dateSubmit() {
 }
 //
 function csv() {
-    var text = 'CSV形式で来店実績のデータを出力します';
-    var name = 'YYYYMMDD_来店実績.csv'
+    var name = document.getElementById('csvName').value;
+    var text = document.getElementById('csvData').value;
+    var bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
 
-    var blob = new Blob([text], { type: 'text/plain' }); // バイナリデータを作ります。
+    //ファイル作成
+    var blob = new Blob([bom, text], {
+        type: 'text/csv'
+    });
 
-    // IEか他ブラウザかの判定
-    if (window.navigator.msSaveBlob) {
-        // IEなら独自関数を使います。
-        window.navigator.msSaveBlob(blob, name);
+    //ダウンロード実行
+    if (window.navigator.msSaveOrOpenBlob) {
+        //IEの場合
+        navigator.msSaveBlob(blob, name);
     } else {
-        // それ以外はaタグを利用してイベントを発火させます
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.target = '_blank';
-        a.download = name;
-        a.click();
+        //IE以外(Chrome, Firefox)
+        var downloadLink = $('<a></a>');
+        downloadLink.attr('href', window.URL.createObjectURL(blob));
+        downloadLink.attr('download', name);
+        downloadLink.attr('target', '_blank');
+
+        $('body').append(downloadLink);
+        downloadLink[0].click();
+        downloadLink.remove();
     }
 }
 //
