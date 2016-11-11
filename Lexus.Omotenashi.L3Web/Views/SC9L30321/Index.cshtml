@@ -1,0 +1,80 @@
+﻿@*スタッフ在店設定(SC9L30321)*@
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30321Model
+@{
+}
+
+@using Lexus.Omotenashi.L3Biz.Models;
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30321.css")" />
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
+    <script src="@Url.Content("~/Scripts/SC9L30321.js")"></script>
+    <script></script>
+}
+<body class="L3-Popup" id="my-body">
+    <div class="L3-Popup-Head" id="head">
+    ス タ ッ フ 在 店 設 定
+    <img id="L30321-img-close" src="/Image/close.png" />
+    </div>
+      <div style="width:100%; height:60%;">
+        <table id="set-option">
+            <tr id="txt-area">
+                <td colspan="1" class="txt-style">
+                  <p>日付</p>
+                </td>
+                <td class="disp-style">
+                  <div id="now_date">2016/10/28 (金)</div>
+                </td>
+                <td colspan="1" class="txt-style">
+                  <p>スタッフ</p>
+                </td>
+                <td>
+                  <div id="scName" class="disp-style">安藤 学</div>
+                </td>
+            </tr>
+            <tr id="drop-area">
+              <td colspan="1" class="txt-style">
+                <p>出退勤状況</p>
+              </td>
+              <td class="disp-style">
+                  <select id="work_situation" class="select-drop">
+                      @foreach(var elm in Model.WorkCategoryList) {
+                        <option value="@elm.Code">@elm.Display</option>
+                      }
+                  </select>
+              </td>
+              <td colspan="1" class="txt-style">
+                <p>行先</p>
+              </td>
+              <td class="disp-style">
+                 <input type="text" class="select-drop" id="destination" />
+              </td>
+            </tr>
+            <tr id="back-area">
+             <td colspan="2">
+             </td>
+             <td colspan="1" class="txt-style">
+                <p>戻時間</p>
+              </td>
+              <td class="disp-style">
+                  <select id="back_time" class="select-drop">
+                      <option>13:45</option>
+                      <option>14:00</option>
+                      <option>14:15</option>
+                      <option>14:30</option>
+                      <option>14:45</option>
+                  </select>
+              </td>
+            </tr>
+        </table>
+      </div>
+    <div id="foot">
+        <input id="btnCancel" class="L3-btn" type="button" value="キャンセル" />
+        <input id="btnRegist" class="L3-btn" type="button" value="登 録" />
+    </div>
+</body>

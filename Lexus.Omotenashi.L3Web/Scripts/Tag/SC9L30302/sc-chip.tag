@@ -1,0 +1,124 @@
+﻿<sc-chip>
+    <!-- SC社員チップ -->
+    <style scoped>
+     scope {
+         display: block;
+     }
+     .L3-Visitor-SC {
+         margin: 10px 0 10px 0;
+         overflow: auto;
+         width: auto;
+     }
+     .L30302-sc-color-work {
+         background: linear-gradient(top, #022263, #2F5597, #022263);
+         background: -ms-linear-gradient(top, #022263, #2F5597, #022263);
+         background: -webkit-linear-gradient(top, #022263, #2F5597, #022263);
+     }
+     .L30302-sc-color-outside {
+         background: linear-gradient(top, #826200, #bc8e00, #826200);
+         background: -ms-linear-gradient(top, #826200, #bc8e00, #826200);
+         background: -webkit-linear-gradient(top, #826200, #bc8e00, #826200);
+     }
+     .L30302-sc-color-holiday {
+         background: linear-gradient(top, #5b5b5b, #7f7f7f, #5b5b5b);
+         background: -ms-linear-gradient(top, #5b5b5b, #7f7f7f, #5b5b5b);
+         background: -webkit-linear-gradient(top, #5b5b5b, #7f7f7f, #5b5b5b);
+     }
+     .L30302-sc-name {
+         display: block;
+         float: left;
+         margin: 0 0 0 5px;
+         text-align: left;
+         vertical-align: middle;
+         width: 25%;
+     }
+     .L30302-sc-status {
+         border-left: white solid 1px;
+         display: inline-block;
+         float: left;
+         margin: 0 5px 0 5px;
+         padding-left: 5px;
+         text-align: left;
+         vertical-align: middle;
+         width: 65%;
+     }
+    </style>
+
+    <div class="L3-Visitor-SC L3-Drop-Shadow {backColor}" draggable="true"
+         onclick="{_onClick}"
+         ondragstart="{_onDragStart}"
+         ondragenter="{_onDragEnter}"
+         ondragend="{_onDragEnd}"
+         ondragover="{_onDragEnter}">
+        <div class="L30302-sc-name"><p>{name}</p></div>
+        <div class="L30302-sc-status"><p>{status}</p></div>
+    </div>
+
+    <script>
+     var self = this;
+     self.app = riot.mixin('App');
+
+     self.id = opts.sc;
+     self.name = opts.name;
+     switch(opts.status) {
+         case '年休':
+             self.backColor = 'L30302-sc-color-holiday';
+             break;
+         case '出勤中':
+             self.backColor = 'L30302-sc-color-work';
+             break;
+         case '外出中':
+             self.backColor = 'L30302-sc-color-outside';
+             break;
+         default:
+             self.backColor = 'L30302-sc-color-work';
+             break;
+     }
+
+     /**
+      * ドラッグ開始イベント
+      */
+     self._onDragStart = function(e) {
+         self.app.setDragging(true);
+         e.dataTransfer.effectAllowed = 'link';
+         var data = {
+             type: 'sc',
+             scId: self.id,
+             scName: self.name
+         }
+         e.dataTransfer.setData('text', JSON.stringify(data));
+         return true;
+     };
+
+     /**
+      * ドラッグ終了イベント
+      */
+     self._onDragEnd = function(e) {
+         self.app.setDragging(false);
+         self.app.ev.trigger('UpdateAll', null);
+     };
+
+     /**
+      * ドラッグエンターイベントハンドラ
+      */
+     self._onDragEnter = function(e) {
+         if (e.dataTransfer.effectAllowed == 'move')
+             e.preventDefault();
+         else
+             return true;
+     };
+
+     /**
+      * クリックイベントハンドラ
+      */
+     self._onClick = function(e) {
+         var data = {
+             scId: self.id,
+             name: self.name
+         };
+         self.app.ev.trigger('StaffPopup', data);
+     };
+
+     self.update();
+    </script>
+</sc-chip>

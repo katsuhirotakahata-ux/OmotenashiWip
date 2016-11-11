@@ -1,0 +1,1308 @@
+﻿//
+// Lexus おもてなし管理
+//
+// SRC_VERSION=00.01.00
+// 作成者：NTPS 伊藤
+// 作成日：2016/09/29
+// 更新履歴      更新日           担当者           内容
+// 00.01.00      2016/09/29       NTPS 伊藤        新規作成
+//
+
+/**
+ *グローバル変数
+ */
+
+// 画面処理
+var L30302;
+// ビジネスロジック
+var L30302Biz;
+// 画面データモデル
+var L30302Model;
+
+(function () {
+    "use strict";
+
+    /**
+     * 画面処理
+     * @namespace
+     */
+    L30302 = {
+        /**
+         * 機能ID
+         */
+        FUNC_ID: 'SC9L30302',
+
+        MIXIN: 'App',
+
+        POPUP: 'popupFrame',
+
+        // イベント名称
+        EVENT: {
+            UPDATE_CHIP: 'UpdateChip',
+            UPDATE_POS_CHIP: 'UpdatePosChip',
+            UPDATE_AREA: 'UpdateArea',
+            UPDATE_ALL: 'UpdateAll'
+        },
+
+        // API名称
+        API: {
+            /**
+             * 店内お客様位置登録
+             */
+            MOVE_VISITOR: 'MoveVisitor',
+            /**
+             * 退店登録
+             */
+            REGIST_OUTSIDE: 'RegistOutside',
+            /**
+             * 応対SC社員紐づけ
+             */
+            BIND_STAFF: 'BindStaff',
+            /**
+             * 応対SC社員紐づけ解除
+             */
+            UNBIND_STAFF: 'UnbindStaff',
+            /**
+             * 簡易スケジュール取得
+             */
+            GET_SCHEDULE: 'GetSchedule',
+            /**
+             * 満席フラグ設定
+             */
+            TOGGLE_MANSEKI: 'ToggleManseki'
+        },
+
+        /**
+         * 通知ID
+         */
+        NOTIFY_ID: {
+            /**
+             * 来店通知
+             */
+            RAITEN: 2030,
+            /**
+             * 担当者通知
+             */
+            TANTOU: 4010,
+            /**
+             * 呈茶通知
+             */
+            TEICHA: 4020,
+            /**
+             * 人エリア移動通知
+             */
+            AREA_MOVE: 4030,
+            /**
+             * 作業状況通知
+             */
+            STATUS: 4050,
+            /**
+             * 作業完了直前通知
+             */
+            COMPLETE: 4060,
+            /**
+             * TODO通知
+             */
+            TODO: 4070,
+            /**
+             * 引渡時間変更通知
+             */
+            CHANGE_TIME: 4080,
+            /**
+             * 納車通知
+             */
+            NOUSYA: 4100,
+            /**
+             * 退店通知
+             */
+            OUTSIDE: 4120,
+            /**
+             * 満席通知
+             */
+            FULL: 4130
+        },
+
+        /**
+         * 子ウインドウからクローズに呼び出される処理
+         * @param {bool} updated - 更新フラグ
+         */
+        closePopup: function(updated) {
+            L3Common.closePopup(L30302.POPUP);
+            return;
+        }
+    };
+
+    /**
+     * 画面データモデル
+     * @namespace
+     */
+    L30302Model = {
+        /**
+         * 設定
+         */
+        Setting: {
+            /**
+             * アプリケーションのベースURL
+             * @type {string}
+             */
+            BaseUrl: '',
+            /**
+             * Action URL
+             * @namespace
+             */
+            Action: {
+                /**
+                 * 全データ取得処理
+                 * @type {string}
+                 */
+                GetAllData: '',
+                /**
+                 * エリア単位データ取得処理
+                 * @type {string}
+                 */
+                GetAreaData: '',
+                /**
+                 * チップ単位データ取得処理
+                 * @type {string}
+                 */
+                GetVisitorInfo: '',
+                /**
+                 * お客様エリア移動処理
+                 * @type {string}
+                 */
+                MoveVisitor: '',
+                /**
+                 * 退店登録処理
+                 * @type {string}
+                 */
+                RegistOutside: '',
+                /**
+                 * スタッフ紐づけ処理
+                 * @type {string}
+                 */
+                BindStaff: '',
+                /**
+                 * スタッフ紐づけ解除処理
+                 * @type {string}
+                 */
+                UnbindStaff: '',
+                /**
+                 * 簡易スケジュール取得
+                 */
+                GetSchedule: '',
+                /**
+                 * 満席フラグ設定
+                 */
+                SetMansekiFlag: '',
+                /**
+                 * チップ削除
+                 */
+                DeleteChip: ''
+            },
+            /**
+             * 他画面のURL
+             * @namespace
+             */
+            Screen: {
+                /**
+                 * お客様詳細画面
+                 * クエリストリング
+                 * cdKaisy: 会社コード
+                 * cdTenpo: 店舗コード
+                 * cdRtt: 来店通知ID
+                 */
+                Detail: '',
+                /**
+                 * 退店客リスト画面
+                 */
+                Outside: '',
+                /**
+                 * 呈茶実績登録画面
+                 */
+                Teicya: '',
+                /**
+                 * スタッフ在店登録画面
+                 */
+                Staff: ''
+            },
+
+            /**
+             * 会社コード
+             */
+            CdKaisya: '',
+            /**
+             * 店舗コード
+             */
+            CdTenpo: ''
+        },
+
+        /**
+         * 来店者情報
+         * @typedef {object} Visitor
+         * @prop {number} id - 来店通知ID
+         * @prop {string} name - 来店者氏名
+         * @prop {string} entryTime - 来店時間
+         */
+        Visitor: function () {
+            /**
+             * 来店通知ID
+             * @type {number}
+             */
+            this.id = null;
+            /**
+             * チップNo
+             * @type {number}
+             */
+            this.chipNo = 0;
+            /**
+             * チップ区分(親・子)
+             * @type {number}
+             */
+            this.chipType = 0;
+            /**
+             * カナ姓
+             * @type {string}
+             */
+            this.kanaSei = '';
+            /**
+             * カナ名
+             * @type {string}
+             */
+            this.kanaMei = '';
+            /**
+             * 法人名
+             * @type {string}
+             */
+            this.company = '';
+            /**
+             * 来店時間
+             * @type {string}
+             */
+            this.entryDate = '';
+            /**
+             * 退店・戻り予定時間
+             * @type {string}
+             */
+            this.outsideDate = '';
+            /**
+             * 車両
+             * @type {string}
+             */
+            this.vehicle = '';
+            /**
+             * 整理番号
+             * @type {string}
+             */
+            this.number = '0000';
+            /**
+             * 来店目的コード
+             * @type {string}
+             */
+            this.purposeCode = '';
+            /**
+             * 来店目的/入庫区分
+             * @type {string}
+             */
+            this.purpose = '';
+            /**
+             * 作業ステータスコード
+             * @type {string}
+             */
+            this.statusCode = '';
+            /**
+             * テーブルNo
+             * @type {number}
+             */
+            this.tableNo = null;
+            /**
+             * 応対SC社員コード
+             * @type {string}
+             */
+            this.scId = '';
+            /**
+             * 応対SC社員名
+             * @type {string}
+             */
+            this.scName = '';
+            /**
+             * メインに表示する来店者写真へのパス
+             * @type {string}
+             */
+            this.facePix = '/image/SC9L30302/face1.png';
+            /**
+             * 呈茶指示
+             * @type {number}
+             */
+            this.teaServing = 0;
+            /**
+             * 呈茶不要区分
+             * @type {number}
+             */
+            this.teaRequire = 1;
+            /**
+             * 最終呈茶実績日時
+             * @type {string}
+             */
+            this.lastTeicyaDate = '';
+            /**
+             * 納車時駐車エリアコード [直前の駐車エリアコード]
+             * @type {string}
+             */
+            this.panousya = '';
+            /**
+             * 特記事項
+             * @type {string}
+             */
+            this.reports = '';
+            /**
+             * 注意事項
+             * @type {string}
+             */
+            this.notes = '';
+            /**
+             * メモ
+             * @type {string}
+             */
+            this.memo = '';
+            /**
+             * 同伴者画像リスト;
+             * @type{Array.<string>}
+             */
+            this.companionImages = [];
+        },
+
+        /**
+         * 汎用エリア情報
+         * @typedef {object} Area
+         * @prop {string} areaCd - 店内エリアCD
+         */
+        Area: function () {
+            /**
+             * 店内エリアCD
+             * @type {string}
+             */
+            this.areaCd = '';
+            /**
+             * 名称
+             * @type {string}
+             */
+            this.name = '';
+            /**
+             * 区分
+             * @type {string}
+             * 01：店内エリア、02：来店、03：外出中、04：商談
+             */
+            this.category = '';
+            /**
+             * 空き席表示形式区分
+             * @type {string}
+             */
+            this.dispCapacityCategory = '';
+            /**
+             * 最大席数
+             * @type {number}
+             */
+            this.max = 0;
+            /**
+             * 空き席数
+             * @type {number}
+             */
+            this.count = 0;
+            /**
+             * 来店者情報リスト
+             * @type {Array.<Visitor>}
+             */
+            this.visitors = [];
+            /**
+             * 表示区画番号
+             * @type {Array.<number>}
+             */
+            this.dispAreaNo = [];
+            /**
+             * 高さ
+             * @type {number}
+             */
+            this.rowSpan = 1;
+            /**
+             * 幅
+             * @type {number}
+             */
+            this.columnSpan = 1;
+            /**
+             * カメラID
+             * @type {string}
+             */
+            this.cdCamera = '';
+            /**
+             * テーブル情報
+             */
+            this.tables = [];
+        },
+
+        /**
+         * 店内エリアテーブル情報
+         * @typedef {object} Table
+         * @prop {number} no - テーブルNo
+         * @prop {number} people - 着席可能人数
+         */
+        Table: function() {
+            /**
+             * テーブルNo
+             * @type {number}
+             */
+            this.no = 0;
+            /**
+             * 着席可能人数
+             * @type {number}
+             */
+            this.people = 0;
+        },
+
+        /**
+         * スタッフ情報
+         * @typedef {object} Staff
+         * @prop {string} id - スタッフID
+         */
+        Staff: function () {
+            /**
+             * スタッフID
+             * @type {string}
+             */
+            this.id = '';
+            /**
+             * スタッフ名称
+             * @type {string}
+             */
+            this.name = '';
+            /**
+             * 出勤状況
+             * @type {string}
+             */
+            this.status = '';
+        }
+    };
+
+    /**
+     * ビジネスロジック
+     * @typedef {object} L30302Biz
+     * @constructor
+     */
+    L30302Biz = function(app) {
+        // thisのバインド
+        var self = this;
+
+        // ログ出力初期化
+        self.log = new L3Log(L30302.FUNC_ID, L30302Model.Setting.PushUser);
+
+        // アプリケーションのベースURL
+        self.baseUrl = '';
+
+        // アプリケーションデータ設定
+        self.app = app;
+
+        /**
+         * ログ出力付きPOST
+         */
+        self.post = function(url, data) {
+            var p = L3Common.post(url, data);
+            p.always(function() {
+                self.log.info('0000', 'POST:' + url + ', DATA:' + data.toString());
+            });
+            return p;
+        };
+
+        /**
+         * ポップアップ表示
+         * @param {string} url
+         * @param {number} height
+         * @param {number} width
+        this._popup = function(url, height, width) {
+            $('#popup').dialog({
+                autoOpen: true,
+                dialogClass: 'no-titlebar L30302-shadow',
+                height: height,
+                modal: true,
+                //position: [46, 52],
+                resizable: false,
+                title: 'お客様詳細',
+                width: width,
+                zIndex: 1000,
+                open: function (event, ui) {
+                    // ポップアップを開く
+                    $('#popup').append('<iframe id="popupFrame1" />');
+                    $("#popupFrame1").attr({
+                        align: 'center',
+                        marginheight: 0,
+                        marginwidth: 0,
+                        scrolling: 'no',
+                        src: url,
+                        style: 'border: 0;' +
+                            'border-radius: 5px;' +
+                            'margin: 0;' +
+                            'padding: 0;' +
+                            'top: 0;' +
+                            'left: 0;' +
+                            'width: ' + (width + 20) + 'px;' +
+                            'height: ' + (height - 2) + 'px;'
+                    });
+                    $("#popupFrame1").load(function() {
+                        $('#popup').css('visibility', 'visible');
+                    });
+                    $('#popup').css('overflow-x', 'hidden');
+                    $('#popup').css('border-radius', '5px');
+
+                    // 閉じるボタンを非表示にする
+                    $('.ui-dialog-titlebar-close').hide();
+
+                    $(".ui-widget-overlay").addClass("L3-WaitPanel");
+
+                    gPushQueue.StopMonitor();
+                },
+                close: function (event) {
+                    // ポップアップを閉じる時のイベント
+                    $('#popupFrame1').remove();
+                    gPushQueue.StartMonitor();
+                }
+            });
+        };
+        */
+
+        /**
+         * お客様詳細ポップアップ
+         * @param {string} cdKaisya - 会社コード
+         * @param {string} cdTenpo - 店舗コード
+         * @param {string} cdRtt - 来店通知ID
+         */
+        self.popupVisitorDetail = function (cdKaisya, cdTenpo, cdRtt) {
+            var url = L30302Model.Setting.Screen.Detail +
+                '?cdKaisya=' + encodeURIComponent(cdKaisya) +
+                '&cdTenpo=' + encodeURIComponent(cdTenpo) +
+                '&cdRtt=' + encodeURIComponent(cdRtt);
+            L3Common.openPopup({
+                id: L30302.POPUP,
+                size: [1080, 1920],
+                posi: ['0', '0'],
+                src: url,
+                zidx: 999
+            });
+        };
+
+        /**
+         * 呈茶実績登録ポップアップ
+         * @param {string} cdKaisya - 会社コード
+         * @param {string} cdTenpo - 店舗コード
+         * @param {number} rttId - 来店通知ID
+         */
+        self.popupTeicya = function(cdKaisya, cdTenpo, rttId) {
+            var url = L30302Model.Setting.Screen.Teicya +
+                '?cdKaisya=' + encodeURIComponent(cdKaisya) +
+                '&cdTenpo=' + encodeURIComponent(cdTenpo) +
+                '&cdRtt=' + encodeURIComponent(rttId);
+            L3Common.openPopup({
+                id: L30302.POPUP,
+                size: [650, 650],
+                posi: ['16', '32'],
+                src: url,
+                zidx: 999
+            });
+        };
+
+        /**
+         * スタッフ在店登録ポップアップ
+         * @param {string} scId
+         * @param {string} name
+         */
+        self.popupStaff = function(scId, name) {
+            var url = L30302Model.Setting.Screen.Staff;
+            L3Common.openPopup({
+                id: L30302.POPUP,
+                size: [275, 960],
+                posi: [37.5, 25],
+                src: url,
+                zidx: 999
+            });
+        };
+
+        /** お客様エリア移動
+         * @param {number} id - 来店通知ID
+         * @param {string} area - 移動先店内エリアCD
+         * @return {Deferred}
+         */
+        self.moveVisitor = function (aId, aChipNo, aPrev, aNext) {
+            // お客様位置登録API実行
+            var p = self.post(L30302Model.Setting.Action.MoveVisitor,
+                {
+                    id: aId,
+                    prev: aPrev,
+                    next: aNext,
+                    chipNo: aChipNo
+                });
+            return p;
+        };
+
+        /** 担当SC紐づけ
+         * @param {number} rttId - 来店通知ID
+         * @param {string} scId - SC社員コード
+         * @return {Deferred}
+         */
+        self.bindStaff = function (rttId, scId) {
+            var p = self.post(L30302Model.Setting.Action.BindStaff,
+                {
+                    rttId: rttId,
+                    scId: scId
+                });
+            return p;
+        };
+
+        /** 担当SC紐づけ解除
+         * @param {number} rttId - 来店通知ID
+         * @param {string} scId - SC社員コード
+         * @return {Deferred}
+         */
+        self.unbindStaff = function (rttId, scId) {
+            var p = self.post(L30302Model.Setting.Action.UnbindStaff,
+                {
+                    rttId: rttId,
+                    scId: scId
+                });
+            return p;
+        };
+
+        /** お客様チップ更新
+         * @param {number} rttId - 来店通知ID
+         * @return {Deferred}
+         */
+        self.updateVisitorChip = function (rttId, aChipNo) {
+            var p = self.post(L30302Model.Setting.Action.GetVisitorInfo,
+                {
+                    rttId: rttId,
+                    chipNo: aChipNo
+                });
+            p.done(function(visitor) {
+                var func = function() {
+                    visitor.teaServing = 1;
+                    var areaCd = self.findChipArea(rttId);
+                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
+                };
+            });
+            return p;
+        };
+
+        /**
+         * 店内エリア更新
+         * @param {string} areaCd - 店内エリアCD
+         * @return {Deferred}
+         */
+        self.updateArea = function (areaCd) {
+            var p = self.post(L30302Model.Setting.Action.GetAreaData,
+                {
+                    areaCd: areaCd
+                });
+            p.done(function (response) {
+                app.areas[areaCd].visitors = response.visitors;
+                app.areas[areaCd].kbManseki = response.kbManseki;
+            });
+            return p;
+        };
+
+        /**
+         * Ajax[GET]通信をします
+         * @param {string} url - 取得URL
+         * @param {function} successCallback - 成功時コールバック
+         * @param {function} errorcallback - 失敗時コールバック
+         */
+        self._get = function (url) {
+            var promise = $.ajax({
+                url: url,
+                type: 'GET',
+                async: true
+            });
+            promise.always(function () {
+                self.log.info('0000', 'GET:' + url);
+            });
+            return promise;
+        };
+
+        /**
+         * 全データ更新
+         * @return {Deferred}
+         */
+        self.updateAll = function () {
+            var p = self._get(L30302Model.Setting.Action.GetAllData);
+            p.done(function (data) {
+                // 取得した店内エリア情報を画面用クラスに詰め替え
+                data.forEach(function (a) {
+                    app.areas[a.areaCd] = a;
+                });
+            });
+            return p;
+        };
+
+        /**
+         * スタッフ情報更新
+         * @return {Deferred}
+         */
+        self.getSchedule = function() {
+            var p = self._get(L30302Model.Setting.Action.GetSchedule);
+            p.done(function(data) {
+                // 取得したスケジュール情報を画面用クラスに詰め替え
+                data.forEach(function (s) {
+                    app.staffs[s.id] = s;
+                });
+            });
+            return p;
+        };
+
+        /**
+         * 退店登録
+         * @param {number} rttId - 来店通知ID
+         */
+        self.registOutside = function (rttId) {
+            var p = self.post(L30302Model.Setting.Action.RegistOutside,
+                {
+                    id: rttId
+                });
+            return p;
+        };
+
+        /**
+         * 満席フラグ設定
+         * @param {string} areaCd - 店内エリアコード
+         * @param {string} flag - 満席フラグ(0:使用可能, 1:満席)
+         */
+        self.setMansekiFlag = function(areaCd, flag) {
+            var p = self.post(L30302Model.Setting.Action.SetMansekiFlag,
+                {
+                    areaCd: areaCd,
+                    flag: flag
+                });
+            return p;
+        };
+
+        /**
+         * 退店リスト遷移
+         */
+        self.moveOutsideVisitorList = function () {
+            window.location.href = L30302Model.Setting.Screen.Outside;
+        };
+
+        /**
+         * 映像表示ポップアップ
+         * @param {string} areaCd - 店内エリアコード
+         */
+        self.popupCameraDisplay = function (areaCd) {
+            // TODO: 映像表示ポップアップ画面表示
+        };
+
+        /**
+         * 呈茶完了チェック
+         * @param {number} rttId - 来店通知ID
+         * @param {number} areaCd - 店内エリアコード
+         * @param {number} tableNo - テーブルNo
+         */
+        self.checkTeaServing = function(rttId, areaCd, tableNo) {
+            // TODO: サーバー処理
+            var visitor = self.findChip(rttId);
+            visitor.teaServing = 0;
+            //
+            // サイズが変わるため表示チップ数やスクロールの有無を変更する可能性が
+            // ある為、エリア単位で更新する
+            app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
+        };
+
+        ///////////////////
+        /// 内部汎用処理
+        ///////////////////
+
+        /**
+         * 指定来店通知IDが存在する店内エリアを検索する
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         * @return {string} エリアコード
+         */
+        self.findChipArea = function (rttId, chipNo) {
+            for (var areaCd in app.areas) {
+                var area = app.areas[areaCd];
+                var r = area.visitors.find(function (visitor) {
+                    return visitor.id == rttId && visitor.chipNo == chipNo;
+                });
+                if (!L3Common.isNullOrEmpty(r)) {
+                    return areaCd;
+                }
+            }
+            return '';
+        };
+
+        /**
+         * 指定エリアコードのエリアを検索する
+         * @param {string} areaCd - エリアコード
+         * @param {Object} areas - エリア情報
+         * @return {Area} 該当エリアデータ
+         */
+        self.findArea = function (areaCd) {
+            return app.areas[areaCd];
+        };
+
+        /**
+         * 指定来店通知IDのチップを検索する
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         * @return {Visitor} 来店者情報
+         */
+        self.findChip = function (rttId, chipNo) {
+            // 店内エリアから検索
+            for (var areaCd in app.areas) {
+                var area = app.areas[areaCd];
+                var r = area.visitors.find(function (visitor) {
+                    return visitor.id == rttId && visitor.chipNo == chipNo;
+                });
+                if (r != undefined)
+                    return r;
+            }
+            return null;
+        };
+
+        /**
+         * 指定来店通知IDのチップを削除する
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         */
+        self.removeChip = function (rttId, chipNo) {
+            /*
+            var newVisitors = [];
+            var matchAreaCd = self.findChipArea(rttId, chipNo);
+            if (matchAreaCd != null) {
+                var area = self.findArea(matchAreaCd);
+                area.visitors = area.visitors.filter(function (item) {
+                    return item.id != rttId && item.chipNo != chipNo;
+                });
+            }
+            */
+            self.post(L30302Model.Setting.Action.DeleteChip,
+                          {
+                              rttId: rttId,
+                              chipNo: chipNo
+                          });
+        };
+
+        /**
+         * 指定来店通知IDのチップを指定エリアに移動する
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         * @param {string} prev - 移動元店内エリアCD
+         * @param {string} next - 移動先店内エリアCD
+         */
+        self.moveChip = function (rttId, chipNo, prev, next) {
+            var target = self.findChip(rttId, chipNo);
+            self.removeChip(rttId, chipNo);
+            var area = self.findArea(next);
+            area.visitors.push(target);
+        };
+    };
+})();
+
+/**
+ * アプリケーションデータ格納オブジェクト
+ */
+var app = {
+    /**
+     * 来店済+店内エリア＋外出中データ
+     * @example {
+     * // key: 店内エリアコード
+     * // value: Areaクラス
+     * areas: {\'TA01\': { areaCd: \'TA01' visitors: [{rttId: 101}, {}]}}
+     * }
+     */
+    areas: {},
+
+    /**
+     * スタッフデータ
+     */
+    // TODO: スタッフスケジュール取得
+    staffs:{
+        '1': {id: '1', name:'スタッフ1', status:'出勤'}
+    },
+
+    /**
+     * ドラッグ操作中フラグ
+     * @type {bool}
+     */
+    _isDragging: false,
+
+    /**
+     * ドラッグ状態設定
+     * @param {bool} flag - ドラッグ状態フラグ
+     */
+    setDragging: function (flag) {
+        this._isDragging = flag;
+        if (flag) {
+            gPushQueue.StopMonitor();
+        }
+        else {
+            gPushQueue.StartMonitor();
+        }
+    },
+
+    /**
+     * ドラッグ状態取得
+     * @return {bool}
+     */
+    getDragging: function () {
+        return this._isDragging;
+    },
+
+    /**
+     * 来店者情報取得
+     * @param {number} rttId - 来店通知ID
+     * @param {number} chipNo - チップNo
+     * @return {Visitor}
+     */
+    getVisitorInfo: function (rttId, chipNo) {
+         var result = null;
+         for (var areaCd in this.areas) {
+             var area = this.areas[areaCd];
+             result = area.visitors.find(function(item) {
+                 return rttId == item.id && chipNo == item.chipNo;
+             });
+             if (!L3Common.isNullOrEmpty(result)) {
+                 return result;
+             }
+         }
+         return result;
+    }
+};
+
+// ページ初期化時処理
+$(function () {
+    app.ev = riot.observable();
+    // ビジネス処理クラス生成
+    biz = new L30302Biz(app);
+
+    // PUSH通知処理初期化
+    if (!L3Common.isNullOrEmpty(icrop)) {
+        icrop.push.C_COMMAND_RAWXML = "icrop:lgin:";
+        // PUSH通知ログインユーザー名を設定
+        icrop.getUser = function () {
+            return L30302.FUNC_ID + '@' + L30302Model.Setting.CdKaisya + L30302Model.Setting.CdTenpo;
+        };
+    }
+
+    gPushQueue.pushIntervalTimer = 5;
+    // メッセージキューコールバックを設定
+    gPushQueue.SetPopCallBack(function (pushData) {
+        pushData.forEach(function (elm) {
+            switch (elm.id) {
+                case L30302.NOTIFY_ID.ids.SC_REGISTER:           // 担当者通知
+                case L30302.NOTIFY_ID.ids.SC_DEL:                // 担当者通知
+                case L30302.NOTIFY_ID.ids.TEICYA_SIJI_REGISTER:  // 呈茶通知
+                case L30302.NOTIFY_ID.ids.TEICYA_SIJI_CANCEL:
+                case L30302.NOTIFY_ID.ids.SAGYO_UPDATE_CUSTOMER: // 作業状況通知
+                case L30302.NOTIFY_ID.ids.SAGYO_UPDATE_CUSTOMER: // 引渡時間変更通知
+                case L30302.NOTIFY_ID.ids.TODO:                  // TODO通知
+                    // チップ単位更新
+                    if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
+                        var p = updateChip(elm.para.rttCd, 1);
+                    }
+                    break;
+                case L30302.NOTIFY_ID.ids.VISIT_PURPOSE_WIN_CUSTOMER:    // 来店通知
+                case L30302.NOTIFY_ID.ids.VISIT_PURPOSE_IPAD_CUSTOMER:   // 来店通知
+                case L30302.NOTIFY_ID.ids.FULL_SEAT:                     // 満席通知
+                    // エリア単位更新
+                    if (L30302.NOTIFY_ID.props.tAreaCd in elm.para) {
+                        var areaCd = elm.para[L30302.NOTIFY_ID.props.tAreaCd];
+                        var p = biz.updateArea(areaCd);
+                        p.done(function () {
+                            app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
+                        });
+                    }
+                    break;
+                case L30302.NOTIFY_ID.ids.VISITOR_POSI:                  // 人エリア移動通知
+                    // 移動元・移動先の2エリアを更新
+                    var prev = L30302.NOTIFY_ID.props.movePrevParkingArea;
+                    if (prev in elm.para) {
+                        var p = biz.updateArea(elm.para[prev]);
+                        p.done(function () {
+                            app.ev.trigger(L30302.EVENT.UPDATE_AREA, elm.para[prev]);
+                        });
+                    }
+                    var next = L30302.NOTIFY_ID.props.moveNextParkingArea;
+                    if (next in elm.para) {
+                        var p = biz.updateArea(elm.para[next]);
+                        p.done(function () {
+                            app.ev.trigger(L30302.EVENT.UPDATE_AREA, elm.para[next]);
+                        });
+                    }
+                    break;
+                case L30302.NOTIFY_ID.ids.NOSYA_REGISTER_CUSTOMER:       // 納車通知
+                case L30302.NOTIFY_ID.ids.NOSYA_CANCEL_CUSTOMER:         // 納車キャンセル通知
+                case L30302.NOTIFY_ID.ids.TENPO_OUT_REGISTER_CUSTOMER:   // 退店通知
+                case L30302.NOTIFY_ID.ids.TENPO_OUT_CANCEL_CUSTOMER:     // 退店通知
+                    // 全体更新
+                    var p = biz.updateAll();
+                    p.done(function () {
+                        app.ev.trigger(L30302.EVENT.UPDATE_ALL);
+                    });
+                    break;
+                default:
+                    var p = biz.updateAll();
+                    p.done(function () {
+                        app.ev.trigger(L30302.EVENT.UPDATE_ALL);
+                    });
+                    break;
+            }
+        });
+    });
+    var d = biz._get(L30302Model.Setting.Action.GetPushNotificationInfo);
+    d.done(function (data, status, xhr) {
+        L30302.NOTIFY_ID = data;
+
+        L3Common.doServerTimeDif(new Date(xhr.getResponseHeader('Date')));
+
+        // 監視対象IDを設定
+        var pushIds = [];   // IDリスト
+        for (var notify in L30302.NOTIFY_ID.ids) {
+            pushIds.push(L30302.NOTIFY_ID.ids[notify]);
+        }
+        gPushQueue.SetPushAbleId(pushIds);
+        // PUSH通知キュー監視開始
+        gPushQueue.StartMonitor();
+    });
+
+
+    // 初回全エリア更新処理実行
+    biz.updateAll().done(function (d) {
+        biz.getSchedule().done(function (s) {
+            ///////////////////
+            /// 初期化
+            ///////////////////
+            riot.mixin(L30302.MIXIN, app);
+            riot.mount('*');
+        });
+    });
+
+    /**
+     * お客様チップ表示更新
+     */
+    var updateChip = function(rttId, chipNo) {
+        var p = biz.updateVisitorChip(rttId, chipNo);
+        p.done(function(response) {
+            var area = biz.findChipArea(rttId);
+            biz.removeChip(rttId);
+            app.areas[area].visitors.push(response);
+            app.ev.trigger(L30302.EVENT.UPDATE_CHIP, rttId);
+        });
+        return p;
+    };
+
+    ///////////////////
+    /// 内部イベントハンドラ
+    ///////////////////
+
+    /**
+     * 退店登録API実行要求イベントハンドラ
+     * @event {RegistOutside}
+     */
+    app.ev.on(L30302.API.REGIST_OUTSIDE, function (data) {
+        var p = biz.registOutside(data.rttId);
+        p.done(function(returnCode) {
+            if (returnCode == 0) {
+                /*
+                var q = biz.updateArea(data.areaCd);
+                q.done(function () {
+                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, data.areaCd);
+                });
+                */
+            }
+            else {
+                biz.log.error(returnCode, '退店登録API実行エラー');
+            }
+        });
+        p.fail(function(jqXHR, textStatus, errorThrown) {
+            biz.log.error(textStatus, '退店登録処理呼び出し失敗');
+        });
+    });
+
+    /**
+     * お客様エリア移動要求イベントハンドラ
+     * @event {MoveVisitor}
+     */
+    app.ev.on(L30302.API.MOVE_VISITOR, function (data) {
+        // お客様位置登録API実行
+        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next);
+        m.done(function (returnCode) {
+            if (returnCode == 0) {
+                /*
+                var p = biz.updateArea(data.prev);
+                p.done(function (pData) {
+                    var n = biz.updateArea(data.next);
+                    n.done(function (nData) {
+                        app.ev.trigger(L30302.EVENT.UPDATE_AREA, data.prev);
+                        app.ev.trigger(L30302.EVENT.UPDATE_AREA, data.next);
+                        //app.ev.trigger(L30302.EVENT.UPDATE_ALL, data.next);
+                    });
+                });
+                */
+            }
+            else {
+                biz.log.error(returnCode, 'エリア移動実行エラー');
+            }
+        });
+        m.fail(function (jqXHR, textStatus, errorThrown) {
+            biz.log.error(textStatus, 'エリア移動処理呼び出し失敗');
+        });
+    });
+
+    /**
+     * SC社員紐づけ処理
+     * @event {BindStaff}
+     * @type {object}
+     * @property {number} rttId - 来店通知ID
+     * @property {string} scId - SC社員ID
+     */
+    app.ev.on(L30302.API.BIND_STAFF, function (data) {
+        if (L3Common.isNullOrEmpty(data.scId))
+            return;
+
+        var promise = biz.bindStaff(data.rttId, data.scId);
+        promise.done(function (returnCode) {
+            if (returnCode == 0) {
+                /*
+                var p = updateChip(data.rttId);
+                p.done(function (response) {
+                    app.ev.trigger(L30302.EVENT.UPDATE_CHIP, data.rttId);
+                });
+                */
+            }
+            else {
+                biz.log.error(returnCode, 'SC社員紐づけAPI実行エラー');
+            }
+        });
+        promise.fail(function(jqXHR, textStatus, errorThrown) {
+            biz.log.error(textStatus, 'SC社員紐づけ処理呼び出し失敗');
+        });
+    });
+
+    /**
+     * SC社員紐づけ解除処理
+     * @event {UnbindStaff}
+     * @type {object}
+     * @property {number} rttId - 来店通知ID
+     */
+    var onUnbindStaff = function(data){
+        var visitor = biz.findChip(data.rttId, app.areas);
+        if (visitor.scId == '')
+            return;
+
+        var promise = biz.unbindStaff(data.rttId, visitor.scId);
+        promise.done(function (response) {
+            if (response == 0) {
+                /*
+                var p = updateChip(data.rttId);
+                p.done(function (response) {
+                    app.ev.trigger(L30302.EVENT.UPDATE_CHIP, data.rttId);
+                });
+                */
+            }
+            else {
+                biz.log.error(returnCode, 'SC社員紐づけ解除API実行エラー');
+            }
+        });
+        promise.fail(function (jqXHR, textStatus, errorThrown) {
+            biz.log.error(textStatus, 'SC社員紐づけ解除処理呼び出し失敗');
+        });
+    };
+    app.ev.on(L30302.API.UNBIND_STAFF, onUnbindStaff);
+
+    /**
+     * 満席状態登録
+     * @event {ToogleManseki}
+     * @type {object}
+     * @property {string} kbManseki - 満席フラグ
+     */
+    var onToggleManseki = function(data) {
+        var p = biz.setMansekiFlag(data.areaCd, data.kbManseki);
+        p.done(function (pr) {
+            if (pr == 0) {
+                /*
+                var m = biz.updateArea(data.areaCd);
+                m.done(function (mr) {
+                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, data.areaCd);
+                });
+                */
+            }
+            else {
+                biz.log.error(returnCode, '満席状態登録API実行エラー');
+            }
+        });
+        p.fail(function(jqXHR, textStatus, errorThrown) {
+            biz.log.error(textStatus, '満席状態登録処理呼び出し失敗');
+        });
+    };
+    app.ev.on(L30302.API.TOGGLE_MANSEKI, onToggleManseki);
+
+    /**
+     * お客様詳細ポップアップ
+     * @event {PopupVisitorDetail}
+     * @type {object}
+     * @property {number} rttId - 来店通知ID
+     */
+    app.ev.on('PopupVisitorDetail', function (data) {
+        biz.popupVisitorDetail(L30302Model.Setting.CdKaisya, L30302Model.Setting.CdTenpo, data.rttId);
+    });
+
+    /**
+     * 退店客リスト画面遷移
+     */
+    app.ev.on('SC9L30305', function() {
+        biz.moveOutsideVisitorList();
+    });
+
+    /**
+     * カメラポップアップ
+     */
+    app.ev.on('CameraPopup', function(data) {
+        biz.popupCameraDisplay(data.areaCd);
+    });
+
+    /**
+     * 呈茶完了チェックイベントハンドラ
+     */
+    app.ev.on('CheckTeaServing', function(data) {
+        biz.checkTeaServing(data.rttId, data.areaCd, data.tableNo);
+    });
+
+    /**
+     * 呈茶実績登録ダイアログ表示イベントハンドラ
+     */
+    app.ev.on('TeicyaPopup', function(data) {
+        biz.popupTeicya(L30302Model.Setting.CdKaisya, L30302Model.Setting.CdTenpo, data.rttId);
+    });
+
+    /**
+     * スタッフ在店登録ダイアログ表示
+     */
+    app.ev.on('StaffPopup', function(data) {
+        biz.popupStaff(data.scId, data.name);
+    });
+
+    /**
+     * コピーチップ合流
+     */
+    app.ev.on('CombineVisitor', function(data) {
+        var ret = window.confirm('コピーチップを統合しますか？');
+        if(ret) {
+            var left = biz.findChip(data.rttId, data.leftChipNo);
+            var right = biz.findChip(data.rttId, data.rightChipNo);
+            if (left.chipType == '2') {
+                biz.removeChip(data.rttId, left.chipNo);
+            }
+            else {
+                biz.removeChip(data.rttId, right.chipNo);
+            }
+        }
+    });
+
+    window.onerror = function (msg, url, line) {
+        biz.log.error('OTHER', 'URL:' + url + ', MSG:' + msg);
+    };
+});

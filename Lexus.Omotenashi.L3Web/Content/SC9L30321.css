@@ -1,0 +1,47 @@
+﻿#mi-body{
+}
+#L30321-img-close{
+  height:40px; 
+  width:40px; 
+  opacity:0.8; 
+  top:5px; 
+  right:10px; 
+  position:absolute;
+}
+#set-option{
+  width:80%; 
+  position:relative; 
+  left:10%;
+  font-family:'Meiryo UI';
+}
+.txt-style{
+  width:10%;
+}
+.disp-style{
+  width:40%;
+  font-size:20px;
+}
+#back-area{
+   width:25%;
+}
+#foot{
+  width:80%; 
+  margin-bottom:2%; 
+  margin-top:3%; 
+  left:10%;  
+  position:relative;
+}
+#btnCancel{
+  width:30%; 
+  height:40px; 
+  margin-left:10%;
+}
+#btnRegist{
+  width:30%; 
+  height:40px; 
+  margin-left:18%;
+}
+.select-drop{
+  font-size: 20pt;
+  width:80%;
+}

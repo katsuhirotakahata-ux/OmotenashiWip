@@ -139,6 +139,8 @@
     <Compile Include="Controllers\OC9L00210Controller.cs" />
     <Compile Include="Controllers\OC9L00211Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
+    <Compile Include="Controllers\SC9L30302Controller.cs" />
+    <Compile Include="Controllers\SC9L30321Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -155,6 +157,8 @@
     <Content Include="Content\OC9L00210.css" />
     <Content Include="Content\OC9L00211.css" />
     <Content Include="Content\SC9L00401.css" />
+    <Content Include="Content\SC9L30302.css" />
+    <Content Include="Content\SC9L30321.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -206,6 +210,17 @@
     <Content Include="Image\e_care.png" />
     <Content Include="Image\lexus_logo.png" />
     <Content Include="Image\no_image.png" />
+    <Content Include="Image\SC9L30302\Cake1.png" />
+    <Content Include="Image\SC9L30302\CustomerIcon1.png" />
+    <Content Include="Image\SC9L30302\Drink1.png" />
+    <Content Include="Image\SC9L30302\Face1.png" />
+    <Content Include="Image\SC9L30302\Info1.png" />
+    <Content Include="Image\SC9L30302\Memo1.png" />
+    <Content Include="Image\SC9L30302\NoImage1.png" />
+    <Content Include="Image\SC9L30302\Staff1.png" />
+    <Content Include="Image\SC9L30302\Todo1.png" />
+    <Content Include="Image\SC9L30302\Vip1.png" />
+    <Content Include="Image\SC9L30302\Warning1.png" />
     <Content Include="Image\setting.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
@@ -235,6 +250,8 @@
     <Content Include="Scripts\OC9L00210.js" />
     <Content Include="Scripts\OC9L00211.js" />
     <Content Include="Scripts\SC9L00401.js" />
+    <Content Include="Scripts\SC9L30302.js" />
+    <Content Include="Scripts\SC9L30321.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -263,6 +280,18 @@
     <Content Include="Views\Shared\_OC9L00211.cshtml" />
     <Content Include="Views\OC9L00206\Index.cshtml" />
     <Content Include="Views\Shared\SC9L00401.cshtml" />
+    <Content Include="Scripts\Tag\chip.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\clock.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\common-area.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\large-chip.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\outside-button.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\pos-chip.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\sc-chip.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\sc-list.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\store-area.tag" />
+    <Content Include="Scripts\Tag\SC9L30305\taiten-list.tag" />
+    <Content Include="Views\SC9L30302\Index.cshtml" />
+    <Content Include="Views\SC9L30321\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

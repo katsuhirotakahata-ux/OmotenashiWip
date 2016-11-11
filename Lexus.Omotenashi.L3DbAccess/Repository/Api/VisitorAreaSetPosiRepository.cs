@@ -52,18 +52,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 WHERE
                       L310T.CD_KAISYA = :kaisyaCd
                   AND L310T.CD_TENPO  = :tenpoCd
-                  AND L310T.CD_RTT    = :rttCd";
+                  AND L310T.CD_RTT    = :rttCd
+                  AND L310T.NO_RCHIP  = :chipNo";
 
             // パラメータ設定
             cmd.Add(":tableNo", DBNull.Value);
-            //cmd.Add(":tAreaCd", dto.CdTarea);
+            cmd.Add(":tAreaCd", dto.CdTenpoArea);
             cmd.Add(":kosinDt", dto.DtKosin);
             cmd.Add(":ksnkinoCd", dto.CdKsnkino);
             cmd.Add(":ksnsyaCd", dto.CdKsnsya);
 
-            //cmd.Add(":kaisyaCd", dto.CdKaisya);
-            //cmd.Add(":tenpoCd", dto.CdTenpo);
+            cmd.Add(":kaisyaCd", dto.CdKaisya);
+            cmd.Add(":tenpoCd", dto.CdTenpo);
             cmd.Add(":rttCd", dto.CdRtt);
+            cmd.Add(":chipNo", dto.NoRaitenChip);
 
             if (txn != null)
                 cmd.Transaction = txn;

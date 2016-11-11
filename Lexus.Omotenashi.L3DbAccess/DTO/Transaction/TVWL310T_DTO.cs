@@ -1,11 +1,11 @@
-﻿using Lexus.Omotenashi.Common.DbUtil.Attribute;
-using Lexus.Omotenashi.L3Biz.DTO;
-using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using Lexus.Omotenashi.L3Biz.DTO;
+using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
 
 namespace Lexus.Omotenashi.L3DbAccess.DTO
 {
@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>カラム名：チップNo</summary>
         public const string NO_RAITEN_CHIP = "NO_RCHIP";
 
-        /// <summary>カラム名：顔通知ID/// </summary>
+        /// <summary>カラム名：顔通知ID</summary>
         public const string CD_KAOTUTI = "CD_KAOTUTI";
 
         /// <summary>カラム名：チップ区分/// </summary>
@@ -118,7 +118,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string KbTeicyaSiji { get; set; }
 
         /// <summary>
-        /// 次回呈茶予定時刻
+        /// 次回呈茶予定日時
         /// </summary>
         [Column(DT_NEXT_TEICYA)]
         public DateTime? DtNextTeicya { get; set; }

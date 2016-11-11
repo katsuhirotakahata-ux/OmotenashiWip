@@ -75,12 +75,9 @@ namespace Lexus.Omotenashi.L3Web
                         "~/Content/themes/base/datepicker.css",
                         "~/Content/themes/base/progressbar.css",
                         "~/Content/themes/base/theme.css"));
-
-            bundles.Add(new StyleBundle("~/Content/SC9L00401").Include("~/Content/SC9L00401.css"));
             var riotBundle = new Bundle("~/bundles/riot-tags", RiotTagTransform.Instance).Include(
                         "~/Scripts/Tag/*.js");
             bundles.Add(riotBundle);
- 
         }
     }
 }

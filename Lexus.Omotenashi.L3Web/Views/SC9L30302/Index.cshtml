@@ -1,0 +1,68 @@
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30302Model
+@{
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    ViewBag.Title = "Customer Info Board";
+}
+
+@section css {
+    @Styles.Render("~/Content/themes/base/css")
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30302.css")" />
+}
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryui")
+    @Scripts.Render("~/bundles/riot")
+    <script src="@Url.Content("~/Scripts/icrop.push.lexus.js")"></script>
+    <script src="@Url.Content("~/Scripts/L3PushNotification.js")"></script>
+    <script src="@Url.Content("~/Scripts/SC9L30302.js")"></script>
+    <script src="@Url.Content("~/Scripts/tag/chip.tag")" type="riot/tag"></script>
+    <script src="@Url.Content("~/Scripts/tag/SC9L30302/pos-chip.tag")" type="riot/tag"></script>
+    <script src="@Url.Content("~/Scripts/tag/SC9L30302/store-area.tag")" type="riot/tag"></script>
+    <script src="@Url.Content("~/Scripts/tag/SC9L30302/common-area.tag")" type="riot/tag"></script>
+    <script src="@Url.Content("~/Scripts/tag/SC9L30302/sc-list.tag")" type="riot/tag"></script>
+    <script src="@Url.Content("~/Scripts/tag/SC9L30302/sc-chip.tag")" type="riot/tag"></script>
+    <script src="@Url.Content("~/Scripts/tag/SC9L30302/outside-button.tag")" type="riot/tag"></script>
+    <script src="@Url.Content("~/Scripts/tag/SC9L30302/clock.tag")" type="riot/tag"></script>
+    <script src="@Url.Content("~/Scripts/tag/SC9L30302/large-chip.tag")" type="riot/tag"></script>
+
+    <script type="text/javascript">
+        L30302Model.Setting.Action.GetAllData = '@Url.Action("GetAllData")'
+        L30302Model.Setting.Action.GetAreaData = '@Url.Action("GetAreaData")'
+        L30302Model.Setting.Action.GetVisitorInfo = '@Url.Action("GetVisitorInfo")'
+        L30302Model.Setting.Action.MoveVisitor = '@Url.Action("MoveVisitor")'
+        L30302Model.Setting.Action.RegistOutside = '@Url.Action("RegistOutside")'
+        L30302Model.Setting.Action.BindStaff = '@Url.Action("BindStaff")'
+        L30302Model.Setting.Action.UnbindStaff = '@Url.Action("UnbindStaff")'
+        L30302Model.Setting.Action.GetSchedule = '@Url.Action("GetSchedule")'
+        L30302Model.Setting.Action.SetMansekiFlag = '@Url.Action("SetMansekiFlag")'
+        L30302Model.Setting.Action.SetTableNo = '@Url.Action("SetTableNo")'
+        L30302Model.Setting.Action.GetPushNotificationInfo = '@Url.Action("GetPushNotificationInfo")'
+        L30302Model.Setting.Action.DeleteChip = '@Url.Action("DeleteChip")'
+
+        L30302Model.Setting.Screen.Detail = '@Url.Action("Index", "SC9L30303")'     // お客様詳細画面
+        L30302Model.Setting.Screen.Outside = '@Url.Action("Index", "SC9L30305")'    // 退店客リスト
+        L30302Model.Setting.Screen.Staff = '@Url.Action("Index", "SC9L30321")'      // スタッフ在店登録
+
+        L30302Model.Setting.CdKaisya = '@ViewBag.CdKaisya'
+        L30302Model.Setting.CdTenpo = '@ViewBag.CdTenpo'
+    </script>
+}
+
+<div id="L30302-main-area" class="L3-Display">
+
+    <!-- 店内エリア -->
+    <store-area id="L30302-store-areas" category="@ViewBag.KbTennaiArea"></store-area>
+
+    <!-- 右端列 -->
+    <div id="L30302-right-area">
+        <!-- SC -->
+        <div>
+            <sc-list></sc-list>
+        </div>
+        <!-- 退店 -->
+        <div style="height: 320px;">
+            <outside-button></outside-button>
+        </div>
+    </div>
+
+</div>

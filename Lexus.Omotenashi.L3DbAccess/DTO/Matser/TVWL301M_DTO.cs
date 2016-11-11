@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using System.Data;
+using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
 
 namespace Lexus.Omotenashi.L3Biz.DTO
 {
@@ -14,6 +15,12 @@ namespace Lexus.Omotenashi.L3Biz.DTO
     public class TVWL301M_DTO : BaseDTO
     {
         #region カラム名定義
+        /// <summary>カラム名：会社コード</summary>
+        public const string CD_KAISYA = "CD_KAISYA";
+
+        /// <summary>カラム名：店舗コード</summary>
+        public const string CD_TENPO = "CD_TENPO";
+
         /// <summary>カラム名：店内エリアCD</summary>
         public const string CD_TAREA = "CD_TAREA";
 
@@ -28,6 +35,9 @@ namespace Lexus.Omotenashi.L3Biz.DTO
 
         /// <summary>カラム名：最大収容組数</summary>
         public const string NU_CAPACITY = "NU_CAPACITY";
+
+        /// <summary>カラム名：満席フラグ</summary>
+        public const string KB_MANSEKI = "KB_MANSEKI";
         #endregion
 
         /// <summary>
@@ -40,8 +50,23 @@ namespace Lexus.Omotenashi.L3Biz.DTO
 
         #region 列プロパティ定義
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        [PrimaryKey]
+        [Column(CD_KAISYA)]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [PrimaryKey]
+        [Column(CD_TENPO)]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
         /// 店内エリアID
         /// </summary>
+        [PrimaryKey]
         [Column(CD_TAREA)]
         public string CdTarea { get; set; }
 
@@ -68,6 +93,12 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// </summary>
         [Column(NU_CAPACITY)]
         public int NuCapacity { get; set; }
+
+        /// <summary>
+        /// 満席フラグ
+        /// </summary>
+        [Column(KB_MANSEKI)]
+        public string KbManseki { get; set; }
         #endregion
     }
 }

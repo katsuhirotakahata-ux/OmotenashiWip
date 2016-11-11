@@ -1,0 +1,784 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.DTO;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
+using Lexus.Omotenashi.L3Biz.Service.Views;
+using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.Common;
+using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
+using Lexus.Omotenashi.L3DbAccess.Repository.Views;
+
+namespace Lexus.Omotenashi.L3Biz.Service
+{
+    public partial class L3ServiceContext : BaseServiceContext
+    {
+        private ISC9L30302Service _SC9L30302 = null;
+
+        public ISC9L30302Service SC9L30302
+        {
+            get { return _SC9L30302 ?? (_SC9L30302 = new SC9L30302Service((L3ServiceContext)this)); }
+        }
+    }
+}
+
+namespace Lexus.Omotenashi.L3Biz.Service.Views
+{
+    /// <summary>
+    /// 店内エリア
+    /// </summary>
+    /// <remarks>
+    /// JavaScript側のオブジェクトにそのまま変換するために
+    /// プロパティの先頭文字を小文字にしています。
+    /// </remarks>
+    public class Area
+    {
+        /// <summary>
+        /// エリアコード
+        /// </summary>
+        public string areaCd { get; set; }
+        /// <summary>
+        /// エリア名称
+        /// </summary>
+        public string name { get; set; }
+        /// <summary>
+        /// 座席数
+        /// </summary>
+        public int max { get; set; }
+        /// <summary>
+        /// 現在使用席数
+        /// </summary>
+        public int count { get; set; }
+        /// <summary>
+        /// 店内エリア区分
+        /// </summary>
+        public string category { get; set; }
+        /// <summary>
+        /// 表示区画番号
+        /// </summary>
+        public IList<int> dispAreaNo { get; set; }
+        /// <summary>
+        /// 表示行数
+        /// </summary>
+        public int rowSpan { get; set; }
+        /// <summary>
+        /// 表示列数
+        /// </summary>
+        public int columnSpan { get; set; }
+        /// <summary>
+        /// カメラID
+        /// </summary>
+        public string cameraCd { get; set; }
+        /// <summary>
+        /// 満席フラグ
+        /// </summary>
+        public string kbManseki { get; set; }
+        /// <summary>
+        /// 空き席数表示形式区分
+        /// </summary>
+        public string seatAvailableCategory { get; set; }
+        /// <summary>
+        /// エリア内の来店者リスト
+        /// </summary>
+        public IList<Visitor> visitors { get; set; }
+        /// <summary>
+        /// テーブルNoリスト
+        /// </summary>
+        public IList<Table> tables { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public Area()
+        {
+            this.dispAreaNo = new List<int>();
+            this.tables = new List<Table>();
+        }
+    }
+
+    /// <summary>
+    /// 来店者
+    /// </summary>
+    /// <remarks>
+    /// JavaScript側のオブジェクトにそのまま変換するために
+    /// プロパティの先頭文字を小文字にしています。
+    /// </remarks>
+    public class Visitor
+    {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public int id { get; set; }
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        public int chipNo { get; set; }
+        /// <summary>
+        /// チップ区分(1:親・2:子)
+        /// </summary>
+        public string chipType { get; set; }
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public int cstmrId { get; set; }
+        /// <summary>
+        /// カナ名
+        /// </summary>
+        public string kanaMei { get; set; }
+        /// <summary>
+        /// カナ姓
+        /// </summary>
+        public string kanaSei { get; set; }
+        /// <summary>
+        /// 入場日時
+        /// </summary>
+        public string entryDate { get; set; }
+        /// <summary>
+        /// 退場予定日時
+        /// </summary>
+        public string outsideDate { get; set; }
+        /// <summary>
+        /// 車両
+        /// </summary>
+        public string vehicle { get; set; }
+        /// <summary>
+        /// 色
+        /// </summary>
+        public string color { get; set; }
+        /// <summary>
+        /// 整理番号(4桁)
+        /// </summary>
+        public string number { get; set; }
+        /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        public string purposeCode { get; set; }
+        /// <summary>
+        /// 来店目的
+        /// </summary>
+        public string purpose { get; set; }
+        /// <summary>
+        /// 作業状況
+        /// </summary>
+        public string statusCode { get; set; }
+        /// <summary>
+        /// テーブルNo
+        /// </summary>
+        public string tableNo { get; set; }
+        /// <summary>
+        /// 担当SC社員コード
+        /// </summary>
+        public string scId { get; set; }
+        /// <summary>
+        /// 呈茶指示区分
+        /// </summary>
+        public int teaServing { get; set; }
+        /// <summary>
+        /// 呈茶不要区分
+        /// </summary>
+        public int teaRequire { get; set; }
+        /// <summary>
+        /// 顔写真画像ファイル名
+        /// </summary>
+        public string facePix { get; set; }
+        /// <summary>
+        /// 最終呈茶実績日時
+        /// </summary>
+        public string lastTeicyaDate { get; set; }
+        /// <summary>
+        /// 特記事項
+        /// </summary>
+        public string reports { get; set; }
+        /// <summary>
+        /// 注意事項
+        /// </summary>
+        public string notes { get; set; }
+        /// <summary>
+        /// メモ
+        /// </summary>
+        public string memo { get; set; }
+        /// <summary>
+        /// 同伴者画像パスリスト
+        /// </summary>
+        public IList<string> companionImages { get; set; }
+    }
+
+    /// <summary>
+    /// スタッフ社員情報
+    /// </summary>
+    /// <remarks>
+    /// JavaScript側のオブジェクトにそのまま変換するために
+    /// プロパティの先頭文字を小文字にしています。
+    /// </remarks>
+    public class Staff
+    {
+        /// <summary>
+        /// 社員コード
+        /// </summary>
+        public string id { get; set; }
+        /// <summary>
+        /// 社員名
+        /// </summary>
+        public string name { get; set; }
+        /// <summary>
+        /// ステータス
+        /// </summary>
+        public string status { get; set; }
+    }
+
+    /// <summary>
+    /// 店内エリアテーブル情報
+    /// </summary>
+    /// <remarks>
+    /// JavaScript側のオブジェクトにそのまま変換するために
+    /// プロパティの先頭文字を小文字にしています。
+    /// </remarks>
+    public class Table
+    {
+        /// <summary>
+        /// テーブル番号
+        /// </summary>
+        public int no { get; set; }
+        /// <summary>
+        /// テーブル着席可能人数
+        /// </summary>
+        public int people { get; set; }
+    }
+
+    public class SC9L30302Service : BaseService<L3ServiceContext, L3DbAccessContext>, ISC9L30302Service
+    {
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        public const string FUNC_ID = "SC9L30302";
+        
+        /// <summary>
+        /// 店内エリア区分: 店内エリア
+        /// </summary>
+        public const string KB_TAREA_TENNAI = L3Constant.DB.KB_TAREA.TENPO_AREA;
+        /// <summary>
+        /// 店内エリア区分: 受付済
+        /// </summary>
+        public const string KB_TAREA_RECEPT = L3Constant.DB.KB_TAREA.RAITEN;
+        /// <summary>
+        /// 店内エリア区分: 外出中
+        /// </summary>
+        public const string KB_TAREA_OUTSIDE = L3Constant.DB.KB_TAREA.TENPO_OUT;
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
+        public SC9L30302Service(L3ServiceContext context)
+            : base(context)
+        {
+        }
+
+        /// <summary>
+        /// 来店者情報取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public Visitor GetVisitorInfo(CommonKey ck, int rttId, int chipNo)
+        {
+            var dt = DbContext.SC9L30302.GetVisitorInfo(ck.KaisyaCd, ck.TenpoCd, rttId, chipNo);
+            if (dt.Rows.Count > 0)
+            {
+                var row = dt.Rows[0];
+                return new Visitor()
+                {
+                    id = (int)row[TVWL310T_DTO.CD_RTT],
+                    chipNo = (int)row[TVWL310T_DTO.NO_RAITEN_CHIP],
+                    chipType = row[TVWL310T_DTO.KB_RAITEN_CHIP].ToString(),
+                    cstmrId = (int)row[SC9L30302Repository.CD_CSTMR],
+                    kanaSei = row[SC9L30302Repository.KN_MEIGISEI].ToString(),
+                    kanaMei = row[SC9L30302Repository.KN_MEIGIMEI].ToString(),
+                    entryDate = ((DateTime)row[SC9L30302Repository.DT_UKETSUKE]).ToString("HH:mm"),
+                    outsideDate = row[SC9L30302Repository.TM_MODORI].ToString().Substring(0, 2) + ":" + row[SC9L30302Repository.TM_MODORI].ToString().Substring(2, 2),
+                    vehicle = row[SC9L30302Repository.MJ_SYASYU].ToString(),
+                    color = row[SC9L30302Repository.MJ_COLOR].ToString(),
+                    number = row[SC9L30302Repository.NO_NOSEIRI].ToString(),
+                    statusCode = string.Empty,  // TODO: ステータスコード
+                    purposeCode = row[SC9L30302Repository.CD_MOKUTEKI].ToString(),
+                    purpose = row[SC9L30302Repository.MJ_MOKUTEKI].ToString(),
+                    tableNo = (int)row[TVWL310T_DTO.NO_TABLE] == int.MinValue ? string.Empty : row[TVWL310T_DTO.NO_TABLE].ToString(),
+                    teaServing = Int32.Parse(row[TVWL310T_DTO.KB_TEICYA_SIJI].ToString()),
+                    teaRequire = Int32.Parse(row[TVWL301T_DTO.KB_THUYO].ToString()),
+                    facePix = row[SC9L30302Repository.MJ_SKAOIMG].ToString(),
+                    lastTeicyaDate = ((DateTime)row[TVWL303T_DTO.DT_TEICYA]) == DateTime.MinValue ? string.Empty : ((DateTime)row[TVWL303T_DTO.DT_TEICYA]).ToString("HH:mm"),
+                    reports = "繋がり度" + row[SC9L30302Repository.MJ_TUNAGARI].ToString() + "、重要度" + row[SC9L30302Repository.MJ_JUYO].ToString(),
+                    notes = string.Empty,
+                    // TODO: 来店者メモ取得
+                    memo = @"濃い目のコーヒー。
+ミルク×１、砂糖×２"
+                };
+            }
+            else
+            {
+                return new Visitor();
+            }
+        }
+
+        /// <summary>
+        /// エリア単位情報取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="areaCd"></param>
+        public Area GetAreaData(CommonKey ck, string areaCd)
+        {
+            var areaData = this.DbContext.SC9L30302.GetAreaData(ck.KaisyaCd, ck.TenpoCd, areaCd);
+            var dict = CreateDict(areaData);
+
+            return JoinVisitorInfo(ck, dict).First();
+        }
+
+        /// <summary>
+        /// 全エリア情報取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public IEnumerable<Area> GetAllAreas(CommonKey ck)
+        {
+            // エリア情報取得
+            var allAreas = this.DbContext.SC9L30302.GetAllAreas(ck.KaisyaCd, ck.TenpoCd);
+            var dict = CreateDict(allAreas);
+
+            return JoinVisitorInfo(ck, dict);
+        }
+
+        /// <summary>
+        /// スタッフスケジュール取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public IEnumerable<Staff> GetStaffData(CommonKey ck)
+        {
+            var staffs = this.DbContext.SC9L30302.GetStaffData(ck.KaisyaCd, ck.TenpoCd);
+
+            foreach (DataRow s in staffs.Rows)
+            {
+                yield return new Staff()
+                {
+                    id = s["CD_SYAIN"].ToString(),
+                    name = s["KJ_SYAINMEI"].ToString(),
+                    status = "年休" // TODO: スケジュール取得
+                };
+            }
+        }
+
+        /// <summary>
+        /// テーブルNo設定
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="tableNo"></param>
+        /// <returns></returns>
+        public int SetTableNo(CommonKey ck, int rttId, string areaCd, int tableNo)
+        {
+            try
+            {
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "Update-TableNo"));
+                DbContext.SC9L30302.SetTableNo(ck.KaisyaCd, ck.TenpoCd, rttId, tableNo);
+                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "Update-TableNo"));
+
+                var context = new L0ServiceContext(FUNC_ID);
+                var param = new Dictionary<string, string>();
+                param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
+                param[PushNotify.TENPO_CD] = ck.TenpoCd;
+                param[PushNotify.RTT_CD] = rttId.ToString();
+                param[PushNotify.TAREA_CD] = areaCd;
+                // TODO: 共通PUSH通知処理実装後書き換え
+                //context.GeneralPurposeNotification.Notify(ck.KaisyaCd, ck.TenpoCd, ((int)PushNotify.ID.TEICYA_JISEKI_REGISTER).ToString(), param);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE, ex));
+                return ReturnCode.ERR_DB_UPDATE;
+            }
+
+            return ReturnCode.SUCCESS;
+        }
+
+        /// <summary>
+        /// 退店登録API呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="ro"></param>
+        /// <returns></returns>
+        public int RegistOutside(CommonKey ck, RegistOutside ro)
+        {
+            var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
+            if (ret == ReturnCode.SUCCESS)
+            {
+                var context = new L0ServiceContext(FUNC_ID);
+                var param = new Dictionary<string, string>();
+                param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
+                param[PushNotify.TENPO_CD] = ck.TenpoCd;
+                param[PushNotify.RTT_CD] = ro.RttCd.ToString();
+                param[PushNotify.VISITOR_ZAITEN_KB] = ro.ExistKbn;
+                try
+                {
+                    this.ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ExistKbn);
+                    return ReturnCode.SUCCESS;
+                }
+                catch (ArgumentException ex)
+                {
+                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
+                }
+                catch (InvalidOperationException ex)
+                {
+                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
+                }
+                catch (ApplicationException ex)
+                {
+                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
+                }
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 店内お客様位置登録API呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <returns></returns>
+        public int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd)
+        {
+            var nextKb = GetAreaData(ck, va.TAreaCd).category;
+            if (nextKb == L3Constant.DB.KB_TAREA.TENPO_AREA)
+            {
+                va.TSijiFlag = true;
+            }
+            
+            var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+            if (ret == ReturnCode.SUCCESS)
+            {
+                // TODO: 共通PUSH通知処理実装後書き換え
+                //var context = new L0ServiceContext(FUNC_ID);
+                //var param = new Dictionary<string, string>();
+                //param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
+                //param[PushNotify.TENPO_CD] = ck.TenpoCd;
+                //param[PushNotify.RTT_CD] = va.RttCd.ToString();
+                //param[PushNotify.MOVE_PREV_PARKING_AREA] = prevTAreaCd;
+                //param[PushNotify.MOVE_NEXT_PARKING_AREA] = va.TAreaCd;
+                //ServiceContext.L3PushNotify.SendNotify(FUNC_ID, ck, va.RttId, va.ChipNo, prevTAreaCd, va.TareaCd);
+                //context.GeneralPurposeNotification.Notify(ck.KaisyaCd, ck.TenpoCd, ((int)PushNotify.ID.VISITOR_POSI).ToString(), param);
+                return ReturnCode.SUCCESS;
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 担当SC紐づけAPI呼び出し
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cs"></param>
+        /// <returns></returns>
+        public int SetStaffBindInfo(CommonKey ck, CombineSCInfo cs)
+        {
+            var ret = ServiceContext.visitorSetSC.Set(ck, cs);
+            if (ret == ReturnCode.SUCCESS)
+            {
+                var context = new L0ServiceContext(FUNC_ID);
+                var param = new Dictionary<string, string>();
+                param[PushNotify.RTT_CD] = cs.rttCd.ToString();
+                param[PushNotify.SYAIN_CD] = cs.syainCd;
+                param[PushNotify.SC_OPERATION_KBN] = cs.operationKbn;
+                try
+                {
+                    // TODO: 共通PUSH通知処理実装後書き換え
+                    //context.GeneralPurposeNotification.Notify(ck.KaisyaCd, ck.TenpoCd, ((int)PushNotify.ID.SC_REGISTER).ToString(), param);
+                    return ReturnCode.SUCCESS;
+                }
+                catch (ArgumentException ex)
+                {
+                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
+                }
+                catch (InvalidOperationException ex)
+                {
+                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
+                }
+                catch (ApplicationException ex)
+                {
+                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
+                }
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 満席フラグ設定
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="kbManseki"></param>
+        /// <returns></returns>
+        public int SetMansekiFlag(CommonKey ck, string areaCd, string kbManseki)
+        {
+            // 入力チェック
+            if (ck == null)
+            {
+                Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG));
+                return ReturnCode.ERR_ARG;
+            }
+            else if (Util.IsNullOrEmpty(ck.KaisyaCd) || ck.KaisyaCd.Length != 2)
+            {
+                Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG));
+                return ReturnCode.ERR_ARG;
+            }
+            else if (Util.IsNullOrEmpty(ck.TenpoCd) || ck.TenpoCd.Length != 3)
+            {
+                Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG));
+                return ReturnCode.ERR_ARG;
+            }
+            else if (Util.IsNullOrEmpty(areaCd))
+            {
+                Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG));
+                return ReturnCode.ERR_ARG;
+            }
+            else if (Util.IsNullOrEmpty(kbManseki))
+            {
+                Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG));
+                return ReturnCode.ERR_ARG;
+            }
+
+            var dto = new TVWL301M_DTO(FUNC_ID, UserId);
+
+            int count = 0;
+            try
+            {
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, dto.TableName + "-Update-KbManseki"));
+                count = DbContext.SC9L30302.SetMansekiFlag(ck.KaisyaCd, ck.TenpoCd, areaCd, kbManseki);
+                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-Update-KbManseki"));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L301M));
+            }
+
+            if (count == 1) // 1件更新
+            {
+                var context = new L0ServiceContext(FUNC_ID);
+                var param = new Dictionary<string, string>();
+                param[PushNotify.TAREA_CD] = areaCd.ToString();
+                try
+                {
+                    // TODO: 共通PUSH通知処理実装後書き換え
+                    //context.GeneralPurposeNotification.Notify(ck.KaisyaCd, ck.TenpoCd, ((int)PushNotify.ID.FULL_SEAT).ToString(), param);
+                    return ReturnCode.SUCCESS;
+                }
+                catch (ArgumentException ex)
+                {
+                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
+                }
+                catch (InvalidOperationException ex)
+                {
+                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
+                }
+                catch (ApplicationException ex)
+                {
+                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
+                }
+            }
+            return ReturnCode.ERR_DB_UPDATE;
+        }
+
+        /// <summary>
+        /// チップ削除
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public int DeleteChip(CommonKey ck, int rttId, int chipNo)
+        {
+            try
+            {
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
+                DbContext.SC9L30302.DeleteChip(ck.KaisyaCd, ck.TenpoCd, rttId, chipNo);
+                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
+            }
+            catch (Exception ex)
+            {
+                return ReturnCode.ERR_DB_UPDATE_L310T;
+            }
+
+            return ReturnCode.SUCCESS;
+        }
+
+        #region 内部処理
+        /// <summary>
+        /// エリア情報に来店者情報を紐づけ
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="dict"></param>
+        /// <returns></returns>
+        private IEnumerable<Area> JoinVisitorInfo(CommonKey ck, Dictionary<string, Area> dict)
+        {
+            // 来店者情報取得
+            var allVisitors = this.DbContext.SC9L30302.GetAllVisitors(ck.KaisyaCd, ck.TenpoCd);
+            foreach (DataRow row in allVisitors.Rows)
+            {
+                var tarea = row[TVWL301M_DTO.CD_TAREA].ToString();
+                if (dict.ContainsKey(tarea)) {
+                    dict[tarea].visitors.Add(GetVisitorInfo(ck, (int)row[TVWL310T_DTO.CD_RTT], (int)row[TVWL310T_DTO.NO_RAITEN_CHIP]));
+                }
+            }
+            foreach (var kv in dict)
+            {
+                dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderByDescending(v => v.teaServing));
+                foreach (var v in dict[kv.Key].visitors)
+                {
+                    // TODO: 同伴者画像
+                    //v.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, v.id)
+                    //    .AsEnumerable()
+                    //    .Select(r => r[SC9L30302Repository.MJ_SKAOIMG].ToString()).ToList();
+                    v.companionImages = new[] {
+                        "/image/sc9l30302/NoImage1.png",
+                        "/image/sc9l30302/NoImage1.png",
+                        "/image/sc9l30302/NoImage1.png",
+                        "/image/sc9l30302/NoImage1.png"
+                    };
+
+                    // 留意事項取得
+                    var notes = DbContext.SC9L30302.GetNotes(ck.KaisyaCd, ck.TenpoCd, v.cstmrId);
+                    if (notes.Rows.Count > 0)
+                    {
+                        v.notes = notes.AsEnumerable().Select(r => r[SC9L30302Repository.MJ_RYUUI].ToString()).Aggregate((a, b) => a + b);
+            }
+                }
+            }
+            return dict.Values;
+        }
+
+        /// <summary>
+        /// 表示区画設定を整形
+        /// </summary>
+        /// <param name="dict"></param>
+        private void FormatDisplayLayout(Dictionary<string, Area> dict)
+        {
+            foreach (var key in dict.Keys)
+            {
+                // 店内エリアのみ対象とする
+                if (dict[key].category != L3Constant.DB.KB_TAREA.TENPO_AREA)
+                    continue;
+
+                // 以下のレイアウトを前提とする
+                // [ 0,  1,  2,  3]
+                // [ 4,  5,  6,  7]
+                // [ 8,  9, 10, 11]
+                var width = 4;
+                var height = 3;
+                List<List<bool>> map = new List<List<bool>>();
+                foreach (var i in Enumerable.Range(0, height))
+                {
+                    var row = new List<bool>();
+                    foreach (var j in Enumerable.Range(0, width))
+                    {
+                        row.Add(false);
+                    }
+                    map.Add(row);
+                }
+
+                dict[key].dispAreaNo.OrderBy(i => i);
+                var nums = dict[key].dispAreaNo;    // エリアの使用区画リストを取得
+                // 使用セルをマーク
+                foreach (var i in nums)
+                {
+                    map[i / width][i % width] = true;
+                }
+
+                // 行内の使用セル数をカウント
+                var countUse = new Func<List<List<bool>>, int>(a =>
+                {
+                    var max = 1;
+                    foreach (var row in a)
+                    {
+                        var count = row.Count(b => b);
+                        if (count > max)
+                        {
+                            max = count;
+                        }
+                    }
+                    return max;
+                });
+
+                // 縦横切替
+                var pivot = new Func<List<List<bool>>, List<List<bool>>>(a =>
+                {
+                    var result = new List<List<bool>>();
+                    foreach (var i in Enumerable.Range(0, width))
+                    {
+                        var newRow = new List<bool>();
+                        foreach (var j in Enumerable.Range(0, height))
+                        {
+                            newRow.Add(a[j][i]);
+                        }
+                        result.Add(newRow);
+                    }
+                    return result;
+                });
+
+                var columnSpan = countUse(map);
+                var rowSpan = countUse(pivot(map));
+
+                dict[key].rowSpan = rowSpan;
+                dict[key].columnSpan = columnSpan;
+            }
+        }
+
+        /// <summary>
+        /// DBからの取得データを辞書に詰め替え
+        /// </summary>
+        /// <param name="areaInfo"></param>
+        /// <returns></returns>
+        private Dictionary<string, Area> CreateDict(DataTable areaInfo)
+        {
+            var dict = new Dictionary<string, Area>();
+            foreach (DataRow row in areaInfo.Rows)
+            {
+                var tarea = row[TVWL301M_DTO.CD_TAREA].ToString();
+                if (!dict.ContainsKey(tarea))
+                {
+                    dict[tarea] = new Area()
+                    {
+                        areaCd = tarea,
+                        name = row[TVWL301M_DTO.MJ_TANAME].ToString(),
+                        category = row[TVWL301M_DTO.KB_TAREA].ToString(),
+                        max = (int)row[TVWL301M_DTO.NU_CAPACITY],
+                        cameraCd = row[TVWL304M_DTO.CD_CAMERA].ToString(),
+                        kbManseki = row[TVWL301M_DTO.KB_MANSEKI].ToString(),
+                        seatAvailableCategory = row[TVWL301M_DTO.KB_DISPCAPA].ToString(),
+                        visitors = new List<Visitor>()
+                    };
+                    dict[tarea].dispAreaNo.Add((int)row[TVWL312M_DTO.NO_DISPAREA]);
+                }
+                else
+                {
+                    dict[tarea].dispAreaNo.Add((int)row[TVWL312M_DTO.NO_DISPAREA]);
+                }
+                var dt = DbContext.SC9L30302.GetTableNums(row[TVWL301M_DTO.CD_KAISYA].ToString(), row[TVWL301M_DTO.CD_TENPO].ToString(), tarea);
+                dict[tarea].tables = dt.AsEnumerable()
+                    .Select(r => new Table { no = (int)r[TVWL302M_DTO.NO_TABLE], people = (int)r["NO_PEOPLE"] })
+                    .ToList();
+            }
+
+            // 表示区画設定を画面側で利用しやすい形に整形
+            FormatDisplayLayout(dict);
+
+            return dict;
+        }
+        #endregion 内部処理
+    }
+}

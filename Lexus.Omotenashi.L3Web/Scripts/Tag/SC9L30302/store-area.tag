@@ -1,0 +1,128 @@
+<store-area>
+    <!-- 店内エリア -->
+    <style scoped>
+     :scope {
+         box-sizing: border-box;
+         display: block;
+     }
+     .L30302-table {
+         box-sizing: border-box;
+         height: 100%;
+         margin: 0;
+         padding: 0;
+         table-layout: fixed;
+     }
+     .L30302-tbody {
+         margin: 0;
+         height: 100%;
+         padding: 0;
+         width: 100%;
+     }
+     .L30302-tr {
+         margin: 0;
+         padding: 0;
+     }
+     .L30302-td {
+         margin: 0;
+         padding: 0;
+     }
+     common-area {
+         box-sizing: border-box;
+         float: none;
+         height: 100%;
+         vertical-align: top;
+         width: 100%;
+     }
+    </style>
+
+    <div style="display: flex; flex-direction: row;">
+        <table class="L30302-tabel" style="width: {width}px;">
+            <tbody class="L30302-tbody">
+                <!-- 来店 -->
+                <tr class="L30302-tr" style="height: {leftHeight}px;">
+                    <td class="L30302-td">
+                        <common-area category="02" tarea="{recept.areaCd}" style="height: {leftHeight}px;">
+                        </common-area>
+                    </td>
+                </tr>
+                <!-- 外出中 -->
+                <tr class="L30302-tr" style="height: {leftHeight}px;">
+                    <td class="L30302-td">
+                        <common-area category="03" tarea="{outgoing.areaCd}" style="height: {leftHeight}px;">
+                        </common-area>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="L30302-table" style="width: {width * 4}px;">
+            <tbody class="L30302-tbody">
+                <tr class="L30302-tr" style="height: {height}px;">
+                    <td class="L30302-td" each="{first}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
+                        <common-area category="{parent.storeCategory}" tarea="{areaCd}" style="height: {maxHeight}px;">
+                        </common-area>
+                    </td>
+                </tr>
+                <tr class="L30302-tr" style="height: {height}px;">
+                    <td class="L30302-td" each="{second}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
+                        <common-area category="{parent.storeCategory}" tarea="{areaCd}" style="height: {maxHeight}px;">
+                        </common-area>
+                    </td>
+                </tr>
+                <tr class="L30302-tr" style="height: {height}px;">
+                    <td class="L30302-td" each="{third}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
+                        <common-area category="{parent.storeCategory}" tarea="{areaCd}" style="height: {maxHeight}px;">
+                        </common-area>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+     var self = this
+     self.app = riot.mixin('App')
+     self.width = 320;
+     self.height = 323;
+     self.leftHeight = 494;
+
+     self.setData = function() {
+         self.recept = {};      // 受付
+         self.outgoing = {};    // 外出中
+         self.first = []
+         self.second = []
+         self.third = []
+         for (var key in self.app.areas) {
+             var area = self.app.areas[key]
+             if (area.category == '01') {
+                 area.maxHeight = self.height * area.rowSpan + (area.rowSpan - 1) * 19
+                 if (area.dispAreaNo[0] < 4) {
+                     self.first.push(area)
+                 }
+                 else if (area.dispAreaNo[0] < 8){
+                     self.second.push(area)
+                 }
+                 else {
+                     self.third.push(area)
+                 }
+             } else if (area.category == '02') {
+                 area.maxHeight = 0;
+                 self.recept = area;
+                 self.recept.columnSpan = 1;
+             } else if (area.category == '03') {
+                 area.maxHeight = 0;
+                 self.outgoing = area;
+                 self.outgoing.columnSpan = 1;
+             }
+         }
+         self.storeCategory = opts.category
+     }
+
+     self.setData()
+     self.update()
+
+     self.app.ev.on('UpdateAll', function(data) {
+         self.setData()
+         self.update()
+     })
+    </script>
+</store-area>

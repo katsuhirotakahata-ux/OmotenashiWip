@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data.Common;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Common;
@@ -29,9 +30,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public int RttCd { get; set; }
 
         /// <summary>
+        /// チップNo
+        /// </summary>
+        public int ChipNo { get; set; }
+
+        /// <summary>
         /// 店内エリアCD
         /// </summary>
-        public string TareaCd { get; set; }
+        public string TAreaCd { get; set; }
+
+        /// <summary>
+        /// 呈茶指示実行フラグ
+        /// </summary>
+        public bool TSijiFlag { get; set; }
     }
     #endregion
 
@@ -68,7 +79,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 Util.IsNullOrEmpty(ck.KaisyaCd, true) ||
                 Util.IsNullOrEmpty(ck.TenpoCd, true) ||
                 arg == null ||
-                Util.IsNullOrEmpty(arg.TareaCd, true))
+                Util.IsNullOrEmpty(arg.TAreaCd, true))
             {
                 Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG, arg));
                 return ReturnCode.ERR_ARG;
@@ -111,6 +122,18 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     txn.Rollback();
                 return ReturnCode.ERR_SEQUENCE; // DB例外エラー
             }
+
+            if (arg.TSijiFlag)
+            {
+                // TODO: 呈茶指示登録API実行
+                var si = new ServingInstructInfo();
+                si.rttCd = arg.RttCd;
+                si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
+                this.ServiceContext.teicyaSijiService.Set(ck, new[] { si }, txn);
+            }
+
+            // TODO: テーブルNo登録API実行
+
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ReturnCode.SUCCESS;
         }
@@ -127,12 +150,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             var updateData = new TVWL310T_DTO(FUNC_ID, UserId);
             // 更新内容
-            //updateData.CdTarea = arg.TareaCd;
+            updateData.CdTenpoArea = arg.TAreaCd;
             updateData.DtKosin = now;
             // 更新条件
-            //updateData.CdKaisya = ck.KaisyaCd;
-            //updateData.CdTenpo = ck.TenpoCd;
+            updateData.CdKaisya = ck.KaisyaCd;
+            updateData.CdTenpo = ck.TenpoCd;
             updateData.CdRtt = arg.RttCd;
+            updateData.NoRaitenChip = arg.ChipNo;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateData.TableName + "-UpdateVisitorStatus"));
             int count = DbContext.visitorAreaSetPosi.UpdateVisitorStatus(updateData, txn);
