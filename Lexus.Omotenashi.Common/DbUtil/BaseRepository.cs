@@ -31,6 +31,7 @@ namespace Lexus.Omotenashi.Common.DbUtil
             this._programId = context.ProgramId;
             this._userId = context.UserId;
             this._connection = context.Connection;
+            this._context = context;
         }
         #endregion
 
