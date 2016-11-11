@@ -65,6 +65,7 @@
     <Compile Include="DTO\Transaction\TVWL308T_DTO.cs" />
     <Compile Include="DTO\Transaction\TVWL309T_DTO.cs" />
     <Compile Include="DTO\Transaction\TVWL310T_DTO.cs" />
+    <Compile Include="DTO\Transaction\TVWL311T_DTO.cs" />
     <Compile Include="Interface\Api\ITeicyaResultRepository.cs" />
     <Compile Include="Interface\Api\ITenpoAreaInfoRepository.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
