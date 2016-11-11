@@ -48,7 +48,6 @@
     <Compile Include="DTO\Matser\TVWL303M_DTO.cs" />
     <Compile Include="DTO\Matser\TVWL304M_DTO.cs" />
     <Compile Include="DTO\Matser\TVWL305M_DTO.cs" />
-    <Compile Include="DTO\Matser\TVWL308M_DTO.cs" />
     <Compile Include="DTO\Matser\TVWL310M_DTO.cs" />
     <Compile Include="DTO\Matser\TVWL312M_DTO.cs" />
     <Compile Include="DTO\Matser\TVWL314M_DTO.cs" />

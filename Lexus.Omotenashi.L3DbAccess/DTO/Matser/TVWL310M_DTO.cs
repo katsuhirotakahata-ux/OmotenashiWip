@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
 using System.Data;
 
 namespace Lexus.Omotenashi.L3Biz.DTO
@@ -14,6 +15,13 @@ namespace Lexus.Omotenashi.L3Biz.DTO
     public class TVWL310M_DTO : BaseDTO
     {
         #region カラム名定義
+
+        /// <summary>カラム名：会社コード</summary>
+        public const string CD_KAISYA = "CD_KAISYA";
+
+        /// <summary>カラム名：店舗コード</summary>
+        public const string CD_TENPO = "CD_TENPO";
+
         /// <summary>カラム名：プリンターID</summary>
         public const string CD_PRINTER = "CD_PRINTER";
 
@@ -37,8 +45,23 @@ namespace Lexus.Omotenashi.L3Biz.DTO
 
         #region 列プロパティ定義
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        [PrimaryKey]
+        [Column(CD_KAISYA)]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [PrimaryKey]
+        [Column(CD_TENPO)]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
         /// プリンターID
         /// </summary>
+        [PrimaryKey]
         [Column(CD_PRINTER)]
         public string CdPrinter { get; set; }
 
