@@ -58,11 +58,6 @@
     <Compile Include="DTO\Transaction\TVWL301T_DTO.cs" />
     <Compile Include="DTO\Transaction\TVWL302T_DTO.cs" />
     <Compile Include="DTO\Transaction\TVWL303T_DTO.cs" />
-    <Compile Include="DTO\Transaction\TVWL304T_DTO.cs" />
-    <Compile Include="DTO\Transaction\TVWL305T_DTO.cs" />
-    <Compile Include="DTO\Transaction\TVWL306T_DTO.cs" />
-    <Compile Include="DTO\Transaction\TVWL307T_DTO.cs" />
-    <Compile Include="DTO\Transaction\TVWL308T_DTO.cs" />
     <Compile Include="DTO\Transaction\TVWL309T_DTO.cs" />
     <Compile Include="DTO\Transaction\TVWL310T_DTO.cs" />
     <Compile Include="DTO\Transaction\TVWL311T_DTO.cs" />

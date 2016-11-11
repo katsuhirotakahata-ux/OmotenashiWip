@@ -104,13 +104,13 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 開始予定日時
         /// </summary>
         [Column(DT_SCHEDULE_START)]
-        public DateTime DtScheduleStart { get; set; }
+        public DateTime? DtScheduleStart { get; set; }
 
         /// <summary>
         /// 終了予定日時
         /// </summary>
         [Column(DT_SCHEDULE_END)]
-        public DateTime DtScheduleEnd { get; set; }
+        public DateTime? DtScheduleEnd { get; set; }
 
         #endregion
     }

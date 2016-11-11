@@ -121,7 +121,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 次回呈茶予定時刻
         /// </summary>
         [Column(DT_NEXT_TEICYA)]
-        public DateTime DtNextTeicya { get; set; }
+        public DateTime? DtNextTeicya { get; set; }
 
         /// <summary>
         /// 削除フラグ

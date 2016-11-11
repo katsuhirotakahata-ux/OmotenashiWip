@@ -82,7 +82,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 退店日
         /// </summary>
         [Column(DD_TAITEN)]
-        public DateTime DdTaiten { get; set; }
+        public DateTime? DdTaiten { get; set; }
 
         /// <summary>
         /// 呈茶不要区分
@@ -94,7 +94,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// 前回呈茶実績日時
         /// </summary>
         [Column(DT_TEICYA_JISSEKI)]
-        public DateTime DtTeicyaJisseki { get; set; }
+        public DateTime? DtTeicyaJisseki { get; set; }
 
         /// <summary>
         /// 前回呈茶ドリンクID

@@ -236,18 +236,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="txn">トランザクション</param>
         private void InsertSyaryoStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
         {
-            var insertData = new TVWL306T_DTO(FUNC_ID, UserId);
-            //insertData.CdKaisya = ck.KaisyaCd;
-            //insertData.CdTenpo = ck.TenpoCd;
-            insertData.CdRtt = arg.RttCd;
-            insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
-            insertData.CdSttsWork = L3Constant.DB.CD_STTSWORK.WAIT;
-            //insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
-            insertData.KbSttsKaiso = L3Constant.DB.KB_KAISOST.NONE;
+            //var insertData = new TVWL306T_DTO(FUNC_ID, UserId);
+            ////insertData.CdKaisya = ck.KaisyaCd;
+            ////insertData.CdTenpo = ck.TenpoCd;
+            //insertData.CdRtt = arg.RttCd;
+            //insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
+            //insertData.CdSttsWork = L3Constant.DB.CD_STTSWORK.WAIT;
+            ////insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
+            //insertData.KbSttsKaiso = L3Constant.DB.KB_KAISOST.NONE;
 
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
-            DbContext.Insert<TVWL306T_DTO>(insertData, false, txn);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
+            //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
+            //DbContext.Insert<TVWL306T_DTO>(insertData, false, txn);
+            //Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
         }
 
         /// <summary>
@@ -259,17 +259,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="txn">トランザクション</param>
         private void InsertSyaryoIdoRirekiStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
         {
-            var insertData = new TVWL307T_DTO(FUNC_ID, UserId);
-            //insertData.CdKaisya = ck.KaisyaCd;
-            //insertData.CdTenpo = ck.TenpoCd;
-            insertData.CdRtt = arg.RttCd;
-            insertData.NoIdouSeq = FIRST_SEQ_NO;
-            insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
-            insertData.DtNyujyo = arg.VisitVehicleInfo.AdmissionDateTime;
+            //var insertData = new TVWL307T_DTO(FUNC_ID, UserId);
+            ////insertData.CdKaisya = ck.KaisyaCd;
+            ////insertData.CdTenpo = ck.TenpoCd;
+            //insertData.CdRtt = arg.RttCd;
+            //insertData.NoIdouSeq = FIRST_SEQ_NO;
+            //insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
+            //insertData.DtNyujyo = arg.VisitVehicleInfo.AdmissionDateTime;
 
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoIdoRirekiStatus"));
-            DbContext.Insert<TVWL307T_DTO>(insertData, false, txn);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoIdoRirekiStatus"));
+            //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoIdoRirekiStatus"));
+            //DbContext.Insert<TVWL307T_DTO>(insertData, false, txn);
+            //Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoIdoRirekiStatus"));
         }
 
         #endregion
