@@ -179,8 +179,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             updateData.NoTable = int.Parse(arg.TableNo);
             updateData.DtKosin = now;
             // 更新条件
-            updateData.CdKaisya = ck.KaisyaCd;
-            updateData.CdTenpo = ck.TenpoCd;
+            //updateData.CdKaisya = ck.KaisyaCd;
+            //updateData.CdTenpo = ck.TenpoCd;
             updateData.CdRtt = arg.RttCd;
             updateData.CdTarea = arg.TAreaCd;
             updateData.NoTable = int.Parse(arg.TableNo);
@@ -198,14 +198,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
             var updateTeicyaStatus = new TVWL301T_DTO(FUNC_ID, UserId);
             // 更新内容
-            updateTeicyaStatus.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
+            //updateTeicyaStatus.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
             updateTeicyaStatus.KbThuyou = arg.HuyoKbn;
             updateTeicyaStatus.DtKosin = now;
             // 更新条件
             updateTeicyaStatus.CdKaisya = ck.KaisyaCd;
             updateTeicyaStatus.CdTenpo = ck.TenpoCd;
             updateTeicyaStatus.CdRtt = arg.RttCd;
-            updateTeicyaStatus.NuSeq = arg.SeqNo;
+            //updateTeicyaStatus.NuSeq = arg.SeqNo;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateTeicyaStatus.TableName + "-UpdateTeicyaStatus"));
             int count = DbContext.Update<TVWL301T_DTO>(updateTeicyaStatus, false, txn);
@@ -224,8 +224,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "TVWL303T-Select-TeicyaJissekiRireki"));
 
             var insertData = new TVWL303T_DTO(FUNC_ID, UserId);
-            insertData.CdKaisya = ck.KaisyaCd;
-            insertData.CdTenpo = ck.TenpoCd;
+            //insertData.CdKaisya = ck.KaisyaCd;
+            //insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
             insertData.NuSeq = arg.SeqNo;
             insertData.NoJisseq = seqNumber;

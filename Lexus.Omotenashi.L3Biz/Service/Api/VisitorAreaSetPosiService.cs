@@ -130,8 +130,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
             updateData.CdTarea = arg.TareaCd;
             updateData.DtKosin = now;
             // 更新条件
-            updateData.CdKaisya = ck.KaisyaCd;
-            updateData.CdTenpo = ck.TenpoCd;
+            //updateData.CdKaisya = ck.KaisyaCd;
+            //updateData.CdTenpo = ck.TenpoCd;
             updateData.CdRtt = arg.RttCd;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateData.TableName + "-UpdateVisitorStatus"));

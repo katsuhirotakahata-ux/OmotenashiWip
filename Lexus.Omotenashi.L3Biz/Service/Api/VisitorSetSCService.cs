@@ -163,8 +163,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //更新時間
             updateData.DtKosin = DateTime.Now;
             // 更新条件
-            updateData.CdKaisya = cmnKey.KaisyaCd;
-            updateData.CdTenpo = cmnKey.TenpoCd;
+            //updateData.CdKaisya = cmnKey.KaisyaCd;
+            //updateData.CdTenpo = cmnKey.TenpoCd;
             updateData.CdRtt = cbSCInfo.rttCd;
 
             // DB更新開始

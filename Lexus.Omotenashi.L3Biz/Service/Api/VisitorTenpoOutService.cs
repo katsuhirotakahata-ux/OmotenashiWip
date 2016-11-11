@@ -116,8 +116,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 var visitor = new TVWL310T_DTO(FUNC_ID, UserId);
 
                 visitor.KbZaiten = registOutside.ExistKbn;
-                visitor.CdKaisya = commonKey.KaisyaCd;
-                visitor.CdTenpo = commonKey.TenpoCd;
+                //visitor.CdKaisya = commonKey.KaisyaCd;
+                //visitor.CdTenpo = commonKey.TenpoCd;
                 visitor.CdRtt = registOutside.RttCd;
                 visitor.DtKosin = now;
 
@@ -127,16 +127,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 int count = 0;
 
                 Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, visitor.TableName + String.Format("-Update(在店区分={0})", registOutside.ExistKbn)));
-                if (registOutside.ExistKbn == L3Constant.DB.KB_ZAITEN.OUT)
-                {
-                    // 来店者ステータステーブル更新(退店)
-                    count = this.DbContext.visitorTenpoOut.UpdateTaiten(visitor, false, txn);
-                }
-                else if (registOutside.ExistKbn == L3Constant.DB.KB_ZAITEN.STAY)
-                {
-                    // 来店者ステータステーブル更新(在店)
-                    count = this.DbContext.visitorTenpoOut.UpdateZaiten(visitor, false, txn);
-                }
+                //if (registOutside.ExistKbn == L3Constant.DB.KB_ZAITEN.OUT)
+                //{
+                //    // 来店者ステータステーブル更新(退店)
+                //    count = this.DbContext.visitorTenpoOut.UpdateTaiten(visitor, false, txn);
+                //}
+                //else if (registOutside.ExistKbn == L3Constant.DB.KB_ZAITEN.STAY)
+                //{
+                //    // 来店者ステータステーブル更新(在店)
+                //    count = this.DbContext.visitorTenpoOut.UpdateZaiten(visitor, false, txn);
+                //}
                 Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, visitor.TableName + String.Format("-Update(在店区分={0})", registOutside.ExistKbn)));
 
                 if (count == 0)

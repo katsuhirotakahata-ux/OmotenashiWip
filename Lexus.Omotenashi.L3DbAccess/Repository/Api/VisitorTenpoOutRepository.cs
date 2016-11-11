@@ -67,8 +67,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             cmd.Add(":DT_KOSIN", dto.DtKosin);
             cmd.Add(":CD_KSNSYA", dto.CdKsnsya);
             cmd.Add(":CD_KSNKINO", dto.CdKsnkino);
-            cmd.Add(":CD_KAISYA", dto.CdKaisya);
-            cmd.Add(":CD_TENPO", dto.CdTenpo);
+            //cmd.Add(":CD_KAISYA", dto.CdKaisya);
+            //cmd.Add(":CD_TENPO", dto.CdTenpo);
             cmd.Add(":CD_RTT", dto.CdRtt);
 
             // コマンド実行
@@ -117,8 +117,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             cmd.Add(":DT_KOSIN", dto.DtKosin);
             cmd.Add(":CD_KSNSYA", dto.CdKsnsya);
             cmd.Add(":CD_KSNKINO", dto.CdKsnkino);
-            cmd.Add(":CD_KAISYA", dto.CdKaisya);
-            cmd.Add(":CD_TENPO", dto.CdTenpo);
+            //cmd.Add(":CD_KAISYA", dto.CdKaisya);
+            //cmd.Add(":CD_TENPO", dto.CdTenpo);
             cmd.Add(":CD_RTT", dto.CdRtt);
 
             // コマンド実行

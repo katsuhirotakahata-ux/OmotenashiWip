@@ -56,8 +56,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                   AND (CD_TAREA <> :tAreaCd
                    OR NO_TABLE  <> :tableNo)";
 
-            cmd.Add(":kaisyaCd", dto.CdKaisya);
-            cmd.Add(":tenpoCd", dto.CdTenpo);
+            //cmd.Add(":kaisyaCd", dto.CdKaisya);
+            //cmd.Add(":tenpoCd", dto.CdTenpo);
             cmd.Add(":rttCd", dto.CdRtt);
             cmd.Add(":tAreaCd", dto.CdTarea);
             cmd.Add(":tableNo", dto.NoTable);

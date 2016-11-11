@@ -76,7 +76,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             // パラメータ設定
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":KB_ZAITEN", L3Constant.DB.KB_ZAITEN.STAY);
+            //command.Add(":KB_ZAITEN", L3Constant.DB.KB_ZAITEN.STAY);
 
             this.Fill(dt, command);
 

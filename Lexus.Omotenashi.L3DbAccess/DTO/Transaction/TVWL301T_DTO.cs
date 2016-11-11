@@ -12,17 +12,30 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
     public class TVWL301T_DTO : BaseDTO
     {
         #region カラム名定義
+        /// <summary>カラム名：会社コード</summary>
+        public const string CD_KAISYA = "CD_KAISYA";
+
+        /// <summary>カラム名：店舗コード</summary>
+        public const string CD_TENPO = "CD_TENPO";
+
         /// <summary>カラム名：来店通知ID</summary>
         public const string CD_RTT = "CD_RTT";
 
-        /// <summary>カラム名：連番/// </summary>
-        public const string NU_SEQ = "NU_SEQ";
+        /// <summary>カラム名：顔通知ID/// </summary>
+        public const string CD_KAOTUTI = "CD_KAOTUTI";
 
-        /// <summary>カラム名：呈茶指示フラグ</summary>
-        public const string KB_TSIJI = "KB_TSIJI";
+        /// <summary>カラム名：退店日</summary>
+        public const string DD_TAITEN = "DD_TAITEN";
 
         /// <summary>カラム名：呈茶不要区分</summary>
         public const string KB_THUYO = "KB_THUYO";
+
+        /// <summary>カラム名：前回呈茶実績</summary>
+        public const string DT_TEICYA_JISSEKI = "DT_TJISSEKI";
+
+        /// <summary>カラム名：前回呈茶ドリンクID</summary>
+        public const string CD_DRINK = "CD_DRINK";
+
         #endregion
 
         /// <summary>
@@ -35,6 +48,20 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
 
         #region 列プロパティ定義
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        [PrimaryKey]
+        [Column(CD_KAISYA)]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [PrimaryKey]
+        [Column(CD_TENPO)]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
         /// 来店通知ID
         /// </summary>
         [PrimaryKey]
@@ -42,23 +69,36 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public int CdRtt { get; set; }
 
         /// <summary>
-        /// 連番
+        /// 顔通知ID
         /// </summary>
         [PrimaryKey]
-        [Column(NU_SEQ)]
-        public int NuSeq { get; set; }
+        [Column(CD_KAOTUTI)]
+        public int CdKaotuti { get; set; }
 
         /// <summary>
-        /// 呈茶指示フラグ
+        /// 退店日
         /// </summary>
-        [Column(KB_TSIJI)]
-        public string KbTsiji { get; set; }
+        [Column(DD_TAITEN)]
+        public string DdTaiten { get; set; }
 
         /// <summary>
         /// 呈茶不要区分
         /// </summary>
         [Column(KB_THUYO)]
         public string KbThuyou { get; set; }
+
+        /// <summary>
+        /// 前回呈茶実績日時
+        /// </summary>
+        [Column(DT_TEICYA_JISSEKI)]
+        public string DtTeicyaJisseki { get; set; }
+
+        /// <summary>
+        /// 前回呈茶ドリンクID
+        /// </summary>
+        [Column(CD_DRINK)]
+        public string CdDrink { get; set; }
+
         #endregion
     }
 }

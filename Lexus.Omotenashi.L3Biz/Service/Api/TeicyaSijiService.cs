@@ -189,12 +189,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             // 更新内容
-            updateData.KbTsiji = flagSetVal;
+            //updateData.KbTsiji = flagSetVal;
             // 更新条件
             updateData.CdKaisya = cmnKey.KaisyaCd;
             updateData.CdTenpo = cmnKey.TenpoCd;
             updateData.CdRtt = sevInfo.rttCd;
-            updateData.NuSeq = sevInfo.seqNo;
+            //updateData.NuSeq = sevInfo.seqNo;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateData.TableName + "-Update-TeicyaSiji"));
             int ret = DbContext.Update<TVWL301T_DTO>(updateData, false, txn);
@@ -220,8 +220,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-Select-TeicyaSiji"));
 
             // 登録処理
-            insertData.CdKaisya = cmnKey.KaisyaCd;
-            insertData.CdTenpo = cmnKey.TenpoCd;
+            //insertData.CdKaisya = cmnKey.KaisyaCd;
+            //insertData.CdTenpo = cmnKey.TenpoCd;
             insertData.CdRtt = sevInfo.rttCd;
             insertData.NuSeq = sevInfo.seqNo;
             insertData.NoTsijiSeq = sijiSeqNumber;

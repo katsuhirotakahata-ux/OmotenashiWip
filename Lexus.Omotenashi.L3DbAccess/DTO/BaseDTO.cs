@@ -12,12 +12,6 @@ namespace Lexus.Omotenashi.L3Biz.DTO
     public abstract class BaseDTO
     {
         #region カラム名定義
-        /// <summary>カラム名：会社コード</summary>
-        public const string CD_KAISYA = "CD_KAISYA";
-
-        /// <summary>カラム名：店舗コード</summary>
-        public const string CD_TENPO = "CD_TENPO";
-
         /// <summary>カラム名：データ作成日時</summary>
         public const string DT_SAKUSEI = "DT_SAKUSEI";
 
@@ -55,20 +49,6 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         }
 
         #region 列プロパティ定義
-        /// <summary>
-        /// 会社コード
-        /// </summary>
-        [PrimaryKey]
-        [Column(CD_KAISYA)]
-        public string CdKaisya { get; set; }
-
-        /// <summary>
-        /// 店舗コード
-        /// </summary>
-        [PrimaryKey]
-        [Column(CD_TENPO)]
-        public string CdTenpo { get; set; }
-
         /// <summary>
         /// データ作成日時
         /// </summary>

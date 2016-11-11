@@ -194,11 +194,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private void InsertVisitorStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
         {
             var insertData = new TVWL310T_DTO(FUNC_ID, UserId);
-            insertData.CdKaisya = ck.KaisyaCd;
-            insertData.CdTenpo = ck.TenpoCd;
+            //insertData.CdKaisya = ck.KaisyaCd;
+            //insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
-            insertData.CdTarea = L3Constant.DB.KB_TAREA.ACCEPT_COMP;
-            insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
+            //insertData.CdTarea = L3Constant.DB.KB_TAREA.ACCEPT_COMP;
+            //insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
             DbContext.Insert<TVWL310T_DTO>(insertData, false, txn);
@@ -219,8 +219,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             insertData.CdKaisya = ck.KaisyaCd;
             insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
-            insertData.NuSeq = seq;
-            insertData.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
+            //insertData.NuSeq = seq;
+            //insertData.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
             DbContext.Insert<TVWL301T_DTO>(insertData, false, txn);
@@ -237,12 +237,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private void InsertSyaryoStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
         {
             var insertData = new TVWL306T_DTO(FUNC_ID, UserId);
-            insertData.CdKaisya = ck.KaisyaCd;
-            insertData.CdTenpo = ck.TenpoCd;
+            //insertData.CdKaisya = ck.KaisyaCd;
+            //insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
             insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
             insertData.CdSttsWork = L3Constant.DB.CD_STTSWORK.WAIT;
-            insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
+            //insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
             insertData.KbSttsKaiso = L3Constant.DB.KB_KAISOST.NONE;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
@@ -260,8 +260,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         private void InsertSyaryoIdoRirekiStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
         {
             var insertData = new TVWL307T_DTO(FUNC_ID, UserId);
-            insertData.CdKaisya = ck.KaisyaCd;
-            insertData.CdTenpo = ck.TenpoCd;
+            //insertData.CdKaisya = ck.KaisyaCd;
+            //insertData.CdTenpo = ck.TenpoCd;
             insertData.CdRtt = arg.RttCd;
             insertData.NoIdouSeq = FIRST_SEQ_NO;
             insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;

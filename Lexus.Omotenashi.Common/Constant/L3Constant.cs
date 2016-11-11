@@ -71,78 +71,6 @@ namespace Lexus.Omotenashi.Common.Constant
 
         public static class DB {
 
-            #region 有効フラグ
-            /// <summary>
-            /// 有効フラグ
-            /// </summary>
-            public static class KB_ENABLE
-            {
-                /// <summary>
-                /// 有効フラグ 0：使用不可
-                /// </summary>
-                public const string NG = "0";
-
-                /// <summary>
-                /// 有効フラグ 1：使用可能
-                /// </summary>
-                public const string OK = "1";
-            }
-            #endregion
-
-            #region 削除フラグ
-            /// <summary>
-            /// 削除フラグ
-            /// </summary>
-            public static class KB_DELETE
-            {
-                /// <summary>
-                /// 削除フラグ 0：未削除
-                /// </summary>
-                public const string NO_DELETE = "0";
-
-                /// <summary>
-                /// 削除フラグ 1：削除
-                /// </summary>
-                public const string DELETE = "1";
-            }
-            #endregion
-
-            #region 表示区分
-            /// <summary>
-            /// 表示区分
-            /// </summary>
-            public static class KB_DISP
-            {
-                /// <summary>
-                /// 表示区分 0：なし
-                /// </summary>
-                public const string NONE = "0";
-
-                /// <summary>
-                /// 表示区分 1：あり
-                /// </summary>
-                public const string DISP = "1";
-            }
-            #endregion
-
-            #region 表示区分(キャパ)
-            /// <summary>
-            /// 表示区分(キャパ)
-            /// </summary>
-            public static class KB_DISPCAPA
-            {
-                /// <summary>
-                /// 表示区分 0：なし
-                /// </summary>
-                public const string NONE = "0";
-
-                /// <summary>
-                /// 表示区分 1：あり
-                /// </summary>
-                public const string DISP = "1";
-            }
-            #endregion
-
             #region 店内エリア区分
             /// <summary>
             /// 店内エリア区分
@@ -155,14 +83,75 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string TENPO_AREA = "01";
 
                 /// <summary>
-                /// 店内エリア区分 02：受付済み
+                /// 店内エリア区分 02：来店
                 /// </summary>
-                public const string ACCEPT_COMP = "02";
+                public const string RAITEN = "02";
 
                 /// <summary>
                 /// 店内エリア区分 03：外出中
                 /// </summary>
                 public const string TENPO_OUT = "03";
+
+                /// <summary>
+                /// 店内エリア区分 04：商談
+                /// </summary>
+                public const string NEGOTIATION = "04";
+            }
+            #endregion
+
+            #region 表示区分
+            /// <summary>
+            /// 表示区分(キャパ)
+            /// </summary>
+            public static class KB_DISPCAPA
+            {
+                /// <summary>
+                /// 表示区分 0：なし
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// 表示区分 1：空テーブル数表示
+                /// </summary>
+                public const string EMPTY_TABLE = "1";
+
+                /// <summary>
+                /// 表示区分 2：空テーブル数表示と人数表示
+                /// </summary>
+                public const string EMPTY_TABLE_PEOPLE = "2";
+            }
+            #endregion
+
+            #region 満席フラグ
+            public static class KB_MANSEKI
+            {
+                /// <summary>
+                /// 使用可能
+                /// </summary>
+                public const string AVAILABLE = "0";
+                /// <summary>
+                /// 満席
+                /// </summary>
+                public const string FULL = "1";
+            }
+            #endregion
+
+            #region カメラ区分
+            /// <summary>
+            /// カメラ区分
+            /// </summary>
+            public static class KB_CAMERA
+            {
+                /// <summary>
+                /// 表示区分 0：駐車場
+                /// </summary>
+                public const string PARKING = "0";
+
+                /// <summary>
+                /// 表示区分 1：店内
+                /// </summary>
+                public const string TENPO = "1";
+
             }
             #endregion
 
@@ -195,21 +184,39 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
-            #region 来店者在店区分
+            #region 表示区分
             /// <summary>
-            /// 来店者在店区分
+            /// 表示区分
             /// </summary>
-            public static class KB_ZAITEN
+            public static class KB_DISP
             {
                 /// <summary>
-                /// 来店者在店区分 0：退店
+                /// 表示区分 0：なし
                 /// </summary>
-                public const string OUT = "0";
+                public const string NONE = "0";
 
                 /// <summary>
-                /// 来店者在店区分 1：在店
+                /// 表示区分 1：あり
                 /// </summary>
-                public const string STAY = "1";
+                public const string DISP = "1";
+            }
+            #endregion
+
+            #region 削除フラグ
+            /// <summary>
+            /// 削除フラグ
+            /// </summary>
+            public static class KB_DELETE
+            {
+                /// <summary>
+                /// 削除フラグ 0：未削除
+                /// </summary>
+                public const string NO_DELETE = "0";
+
+                /// <summary>
+                /// 削除フラグ 1：削除
+                /// </summary>
+                public const string DELETE = "1";
             }
             #endregion
 
@@ -231,6 +238,24 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region 呈茶不要区分
+            /// <summary>
+            /// 呈茶不要区分
+            /// </summary>
+            public static class KB_THUYO
+            {
+                /// <summary>
+                /// 呈茶不要区分 0：呈茶必要
+                /// </summary>
+                public const string NECESSARY = "0";
+
+                /// <summary>
+                /// 呈茶不要区分 1：呈茶不要
+                /// </summary>
+                public const string UN_NECESSARY = "1";
+            }
+            #endregion
+
             #region 呈茶指示区分
             /// <summary>
             /// 呈茶指示区分
@@ -249,21 +274,55 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
-            #region 呈茶不要区分
+            #region 有効フラグ
             /// <summary>
-            /// 呈茶不要区分
+            /// 有効フラグ
             /// </summary>
-            public static class KB_THUYO
+            public static class KB_ENABLE
             {
                 /// <summary>
-                /// 呈茶不要区分 0：呈茶必要
+                /// 有効フラグ 0：使用不可
                 /// </summary>
-                public const string NECESSARY = "0";
+                public const string NG = "0";
 
                 /// <summary>
-                /// 呈茶不要区分 1：呈茶不要
+                /// 有効フラグ 1：使用可能
                 /// </summary>
-                public const string UN_NECESSARY = "1";
+                public const string OK = "1";
+            }
+            #endregion
+
+            #region スケジュール区分
+            /// <summary>
+            /// スケジュール区分
+            /// </summary>
+            public static class KB_SCHEDULE
+            {
+                /// <summary>
+                /// スケジュール区分 0：出勤中
+                /// </summary>
+                public const string OFFICE_IN = "0";
+
+                /// <summary>
+                /// スケジュール区分 1：外出
+                /// </summary>
+                public const string GOING_OUT = "1";
+
+                /// <summary>
+                /// スケジュール区分 2：退勤
+                /// </summary>
+                public const string OFFICE_OUT = "2";
+
+                /// <summary>
+                /// スケジュール区分 3：休暇
+                /// </summary>
+                public const string HOLIDAY = "3";
+
+                /// <summary>
+                /// スケジュール区分 4：応対中
+                /// </summary>
+                public const string SERVING = "4";
+
             }
             #endregion
 
@@ -455,20 +514,6 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 洗車待ち時間取得
                 /// </summary>
                 public const string AC9L3050301 = "01";
-            }
-            #endregion
-
-            #region 満席フラグ
-            public static class KB_MANSEKI
-            {
-                /// <summary>
-                /// 使用可能
-                /// </summary>
-                public const string AVAILABLE = "0";
-                /// <summary>
-                /// 満席
-                /// </summary>
-                public const string FULL = "1";
             }
             #endregion
 
