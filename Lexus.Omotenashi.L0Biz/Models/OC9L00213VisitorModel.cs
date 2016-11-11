@@ -50,5 +50,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 続柄区分(KB_ZOKUGARA)
         /// </summary>
         public int zokugaraKb { get; set; }
+
+        /// <summary>
+        /// 顔画像(S)パス(MJ_SKAOIMG)
+        /// </summary>
+        public string skaoimgMj { get; set; }
+
+        /// <summary>
+        /// 顔画像(L)パス(MJ_LKAOIMG)
+        /// </summary>
+        public string lkaoimgMj { get; set; }
     }
 }

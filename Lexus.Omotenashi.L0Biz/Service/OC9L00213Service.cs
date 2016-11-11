@@ -37,8 +37,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public OC9L00213Model Load(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
-            List<OC9L00213DTO> list = this.DbContext.OC9L00213.GetOC9L00213(kaisyaCd, tenpoCd, rttCd);
             OC9L00213Model model = new OC9L00213Model();
+
+            List<OC9L00213DTO> list = this.DbContext.OC9L00213.GetOC9L00213(kaisyaCd, tenpoCd, rttCd);
             model.visitorList = new List<OC9L00213VisitorModel>();
             foreach (OC9L00213DTO dto in list)
             {
@@ -54,21 +55,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.visitorList.Add(visitor);
             }
 
-            DataTable dt = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd);
-            List<Lexus.Omotenashi.L0Biz.Models.OC9L00213Model.FaceChipData> Facelist = new List<Lexus.Omotenashi.L0Biz.Models.OC9L00213Model.FaceChipData>();
-            if (dt.Rows.Count > 0)
-            {
-                CommonUtil.SetDTOListValueFromDataTable(Facelist, dt);
-            }
+            List<OC9L00213DTO> nplist = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd);
+            model.nopeggingList = new List<OC9L00213VisitorModel>();
 
             // 顔画像パス構築
             string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
-            foreach (var item in Facelist)
-            {
-                item.MjSkaoimg = FacePicPath + item.MjSkaoimg;
-            }
 
-            model.FaceAreaData = Facelist;
+            foreach (OC9L00213DTO dto in nplist)
+            {
+                OC9L00213VisitorModel nopegging = new OC9L00213VisitorModel();
+                nopegging.kaotutiCd = dto.kaotutiCd;
+                nopegging.skaoimgMj = FacePicPath + dto.skaoimgMj;
+                model.nopeggingList.Add(nopegging);
+            }
 
             return model;
         }

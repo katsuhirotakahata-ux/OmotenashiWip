@@ -23,7 +23,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         #region メソッド
         /// <summary>
-        /// 
+        /// 来店者情報を取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
@@ -33,20 +33,37 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
 
             List<OC9L00213DTO> list = new List<OC9L00213DTO>();
+            DataTable dt = new DataTable();
+
             using (DbCommand command = this.Connection.CreateCommand())
             {
-                StringBuilder sb = new StringBuilder();
+                StringBuilder sql = new StringBuilder();
 
-                command.CommandText = sb.ToString();
+                sql.AppendLine(" SELECT T227.CD_RTT ");
+                sql.AppendLine("       ,T227.CD_KAOTUTI ");
+                sql.AppendLine("       ,T227.CD_CSTMR ");
+                sql.AppendLine("       ,T227.KN_OKYAKUSE ");
+                sql.AppendLine("       ,T227.KN_OKYAKUME ");
+                sql.AppendLine("       ,T227.KJ_OKYAKUSE ");
+                sql.AppendLine("       ,T227.KJ_OKYAKUME ");
+                sql.AppendLine("       ,T227.KB_ZOKUGARA ");
+                sql.AppendLine("       ,T226.MJ_SKAOIMG ");
+                sql.AppendLine("       ,T226.MJ_LKAOIMG ");
+                sql.AppendLine("  FROM  TVWL226T T226 ");
+                sql.AppendLine("       ,TVWL227T T227 ");
+                sql.AppendLine(" WHERE  T226.CD_KAOTUTI = T227.CD_KAOTUTI ");
+                sql.AppendLine("   AND  T227.CD_RTT = :CD_RTT ");
+                sql.AppendLine("   AND  T226.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   AND  T226.CD_TENPO = :CD_TENPO ");
+
+                command.CommandText = sql.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", rttCd);
  
-                DataTable dt = new DataTable();
-                // TODO
-                // this.Fill(dt, command);
+                this.Fill(dt, command);
 
-                CommonUtil.SetDTOListValueFromDataTable<OC9L00213DTO>(list, dt);
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
             }
 
             return list;
@@ -125,7 +142,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>未紐づけ顔情報リスト</returns>
-        public DataTable GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd) {
+        public List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd)
+        {
+            List<OC9L00213DTO> list = new List<OC9L00213DTO>();
             DataTable dt = new DataTable();
 
             using (DbCommand command = this.Connection.CreateCommand())
@@ -176,9 +195,11 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                 // 実行
                 this.Fill(dt, command);
+
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
             }
 
-            return dt;
+            return list;
         }
 
         /// <summary>

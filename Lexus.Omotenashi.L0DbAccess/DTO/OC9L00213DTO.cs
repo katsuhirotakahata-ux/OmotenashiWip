@@ -56,5 +56,17 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("KB_ZOKUGARA")]
         public int zokugaraKb { get; set; }
+
+        /// <summary>
+        /// 顔画像(S)パス(MJ_SKAOIMG)
+        /// </summary>
+        [Column("MJ_SKAOIMG")]
+        public string skaoimgMj { get; set; }
+
+        /// <summary>
+        /// 顔画像(L)パス(MJ_LKAOIMG)
+        /// </summary>
+        [Column("MJ_LKAOIMG")]
+        public string lkaoimgMj { get; set; }
     }
 }
