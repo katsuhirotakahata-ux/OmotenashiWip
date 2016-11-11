@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css")" />
   <script type="text/javascript" charset="SJIS" src="@Url.Content("~/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10103.js")"></script>
 }
 <div>
     <input id="csvName" type="hidden" value="@Model.csvName" />
@@ -82,8 +83,8 @@
             </select>
         </div>
         <div class="button-box">
-            <img src="~/Image/new.png" class="button"/>
-            <img src="~/Image/testDrive.png" class="button"/>
+            <img src="~/Image/new.png" class="button" onclick="openShinkiYoyaku()"/>
+            <img src="~/Image/testDrive.png" class="button" onclick="openShijouYoyaku()"/>
             <img src="~/Image/data.png" class="button" onclick="csv()"/>
             <img src="~/Image/graph.png" class="button" id="graph-open"/>
         </div>
@@ -100,7 +101,7 @@
             {
                 chip = "already-chip";
             }
-        <div class="@chip @item.CdStatus @item.KjMokuteki @item.CdKatudo @item.CdTntsc @item.KjMeka">
+        <div class="@chip @item.CdStatus @item.KjMokuteki @item.CdKatudo @item.CdTntsc @item.KjMeka" ondblclick="openDetailsDialog('@Model.CdKaisya', '@Model.CdTenpo', '@item.CdYoyaku')">
             
             <div class="chip-date">
                 <div class="chip-time">@item.TmYotei.Insert(2, ":")</div>

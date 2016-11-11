@@ -98,4 +98,12 @@ $(function () {
         });
 });
 
+// 新規予約画面呼び出し
+function openShinkiYoyaku() {
+    alert('新規予約画面表示');
+}
 
+// 試乗予約画面呼び出し
+function openShijouYoyaku() {
+    alert('試乗予約画面表示');
+}
