@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private IL3PushNotifyRepository _L3PushNotify = null;
         public IL3PushNotifyRepository L3PushNotify
         {
-            get { return _L3PushNotify ?? (_L3PushNotify = new L3PushNotifyRepository(_programId, UserId, _connection)); }
+            get { return _L3PushNotify ?? (_L3PushNotify = new L3PushNotifyRepository(this)); }
         }
     }
 }
@@ -25,8 +25,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
         /// コンストラクタ
         /// </summary>
         /// <param name="con"></param>
-        public L3PushNotifyRepository(string programId, string userId, DbConnection con)
-            : base(programId, userId, con)
+        public L3PushNotifyRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
     }

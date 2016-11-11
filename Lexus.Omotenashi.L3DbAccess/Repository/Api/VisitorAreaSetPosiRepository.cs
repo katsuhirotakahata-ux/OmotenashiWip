@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private IVisitorAreaSetPosiRepository _visitorAreaSetPosi = null;
         public IVisitorAreaSetPosiRepository visitorAreaSetPosi
         {
-            get { return _visitorAreaSetPosi ?? (_visitorAreaSetPosi = new VisitorAreaSetPosiRepository(_programId, UserId, _connection)); }
+            get { return _visitorAreaSetPosi ?? (_visitorAreaSetPosi = new VisitorAreaSetPosiRepository(this)); }
         }
     }
 }
@@ -23,8 +23,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
     {
 
         #region コンストラクタ
-        public VisitorAreaSetPosiRepository(string programId, string userId, DbConnection conn)
-            : base(programId, userId, conn)
+        public VisitorAreaSetPosiRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion

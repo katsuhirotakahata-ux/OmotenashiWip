@@ -35,27 +35,27 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region リポジトリ
         public IAtscLoginRepository AtscLogin
         {
-            get { return _AtscLogin ?? (_AtscLogin = new AtscLoginRepository(_programId, UserId, _connection)); }
+            get { return _AtscLogin ?? (_AtscLogin = new AtscLoginRepository(this)); }
         }
         public IDummyLoginRepository DummyLogin
         {
-            get { return _DummyLogin ?? (_DummyLogin = new DummyLoginRepository(_programId, UserId, _connection)); }
+            get { return _DummyLogin ?? (_DummyLogin = new DummyLoginRepository(this)); }
         }
         public IGetMessageRepository GetMessage
         {
-            get { return _GetMessage ?? (_GetMessage = new GetMessageRepository(_programId, UserId, _connection)); }
+            get { return _GetMessage ?? (_GetMessage = new GetMessageRepository(this)); }
         }
         public IGeneralNotificationRepository GeneralPurposeNotification
         {
-            get { return _GeneralPurposeNotification ?? (_GeneralPurposeNotification = new GeneralNotificationRepository(_programId, UserId, _connection)); }
+            get { return _GeneralPurposeNotification ?? (_GeneralPurposeNotification = new GeneralNotificationRepository(this)); }
         }
         public IGetReservationListRepository GetReservationList
         {
-            get { return _ReservationList ?? (_ReservationList = new GetReservationListRepository(_programId, UserId, _connection)); }
+            get { return _ReservationList ?? (_ReservationList = new GetReservationListRepository(this)); }
         }
         public IGetSettingMasterRepository GetSettingMaster
         {
-            get { return _SettingMaster ?? (_SettingMaster = new GetSettingMasterRepository(_programId, UserId, _connection)); }
+            get { return _SettingMaster ?? (_SettingMaster = new GetSettingMasterRepository(this)); }
         }
         #endregion
     }

@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private IVisitorRepository _visitor = null;
         public IVisitorRepository Visitor
         {
-            get { return _visitor ?? (_visitor = new VisitorRepository(_programId, UserId, _connection)); }
+            get { return _visitor ?? (_visitor = new VisitorRepository(this)); }
         }
     }
 }
@@ -25,8 +25,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
         /// コンストラクタ
         /// </summary>
         /// <param name="con"></param>
-        public VisitorRepository(string programId, string userId, DbConnection con)
-            : base(programId, userId, con)
+        public VisitorRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
 

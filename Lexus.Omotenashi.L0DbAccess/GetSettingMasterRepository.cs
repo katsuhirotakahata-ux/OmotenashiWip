@@ -14,8 +14,8 @@ namespace Lexus.Omotenashi.L0DbAccess
     class GetSettingMasterRepository : BaseRepository, IGetSettingMasterRepository
     {
         #region コンストラクタ
-        public GetSettingMasterRepository(string programId,string userId, DbConnection connection)
-            : base(programId,userId,connection)
+        public GetSettingMasterRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion

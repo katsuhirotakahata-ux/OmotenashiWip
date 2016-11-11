@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private IVisitorTenpoOutRepository _visitorTenpoOut = null;
         public IVisitorTenpoOutRepository visitorTenpoOut
         {
-            get { return _visitorTenpoOut ?? (_visitorTenpoOut = new VisitorTenpoOutRepository(_programId, UserId, _connection)); }
+            get { return _visitorTenpoOut ?? (_visitorTenpoOut = new VisitorTenpoOutRepository(this)); }
         }
     }
 }
@@ -28,8 +28,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// コンストラクタ
         /// </summary>
         /// <param name="con"></param>
-        public VisitorTenpoOutRepository(string programId, string userId, DbConnection con)
-            : base(programId, userId, con)
+        public VisitorTenpoOutRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
 

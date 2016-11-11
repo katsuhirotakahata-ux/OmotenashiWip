@@ -19,8 +19,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="programId"></param>
         /// <param name="userId"></param>
         /// <param name="connection"></param>
-        public AtscLoginRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public AtscLoginRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
 

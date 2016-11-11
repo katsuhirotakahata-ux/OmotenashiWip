@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private ISC9L30302Repository _SC9L30302 = null;
         public ISC9L30302Repository SC9L30302
         {
-            get { return _SC9L30302 ?? (_SC9L30302 = new SC9L30302Repository(this._programId, UserId, _connection)); }
+            get { return _SC9L30302 ?? (_SC9L30302 = new SC9L30302Repository(this)); }
         }
     }
 }
@@ -34,8 +34,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public SC9L30302Repository(string programId, string user, DbConnection conn)
-            : base(programId, user, conn)
+        public SC9L30302Repository(BaseDbAccessContext context)
+            : base(context)
         {
         }
 

@@ -13,7 +13,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private ITeicyaResultRepository _teicyaResult = null;
         public ITeicyaResultRepository teicyaResult
         {
-            get { return _teicyaResult ?? (_teicyaResult = new TeicyaResultRepository(_programId, UserId, _connection)); }
+            get { return _teicyaResult ?? (_teicyaResult = new TeicyaResultRepository(this)); }
         }
     }
 }
@@ -26,8 +26,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// コンストラクタ
         /// </summary>
         /// <param name="conn"></param>
-        public TeicyaResultRepository(string programId, string userId, DbConnection conn)
-            : base(programId, userId, conn)
+        public TeicyaResultRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
 

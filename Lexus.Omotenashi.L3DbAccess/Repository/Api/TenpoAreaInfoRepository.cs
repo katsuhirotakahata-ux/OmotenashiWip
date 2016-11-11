@@ -14,7 +14,7 @@ namespace Lexus.Omotenashi.L3DbAccess
         private ITenpoAreaInfoRepository _tenpoAreaInfo = null;
         public ITenpoAreaInfoRepository tenpoAreaInfo
         {
-            get { return _tenpoAreaInfo ?? (_tenpoAreaInfo = new TenpoAreaInfoRepository(_programId, UserId, _connection)); }
+            get { return _tenpoAreaInfo ?? (_tenpoAreaInfo = new TenpoAreaInfoRepository(this)); }
         }
     }
 }
@@ -30,8 +30,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// コンストラクタ
         /// </summary>
         /// <param name="con"></param>
-        public TenpoAreaInfoRepository(string programId, string userId, DbConnection con)
-            : base(programId, userId, con)
+        public TenpoAreaInfoRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
 
