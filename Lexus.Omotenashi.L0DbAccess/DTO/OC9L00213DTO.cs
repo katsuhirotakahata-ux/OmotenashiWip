@@ -40,16 +40,10 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string okyakumeKn { get; set; }
 
         /// <summary>
-        /// お客様漢字姓(KJ_OKYAKUSE)
+        /// お客さま名漢字(KJ_OKYAKUM)
         /// </summary>
-        [Column("KJ_OKYAKUSE")]
-        public string okyakuseKj { get; set; }
-
-        /// <summary>
-        /// お客様漢字名(KJ_OKYAKUME)
-        /// </summary>
-        [Column("KJ_OKYAKUME")]
-        public string okyakumeKj { get; set; }
+        [Column("KJ_OKYAKUM")]
+        public string okyakumKj { get; set; }
 
         /// <summary>
         /// 続柄区分(KB_ZOKUGARA)

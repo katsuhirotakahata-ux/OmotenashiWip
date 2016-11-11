@@ -7,12 +7,7 @@ $(function(){
             $(this).siblings('.inputRowBox1').removeClass('activebtn');
         }
     });
-    $('.inputRowBoxArea').children('.inputRowBox1').on('click', function(e){
-        if(!$(this).hasClass('activebtn')){
-            $(this).addClass('activebtn');
-            $(this).siblings('.inputRowBox1').removeClass('activebtn');
-        }
-    });
+
 
     //tab
     $('.tabArea').children('.inputRowTab').on('click', function(e){

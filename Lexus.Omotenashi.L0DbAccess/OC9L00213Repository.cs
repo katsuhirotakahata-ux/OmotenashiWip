@@ -44,8 +44,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("       ,T227.CD_CSTMR ");
                 sql.AppendLine("       ,T227.KN_OKYAKUSE ");
                 sql.AppendLine("       ,T227.KN_OKYAKUME ");
-                sql.AppendLine("       ,T227.KJ_OKYAKUSE ");
-                sql.AppendLine("       ,T227.KJ_OKYAKUME ");
+                sql.AppendLine("       ,T227.KJ_OKYAKUM ");
                 sql.AppendLine("       ,T227.KB_ZOKUGARA ");
                 sql.AppendLine("       ,T226.MJ_SKAOIMG ");
                 sql.AppendLine("       ,T226.MJ_LKAOIMG ");
@@ -55,6 +54,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   AND  T227.CD_RTT = :CD_RTT ");
                 sql.AppendLine("   AND  T226.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND  T226.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine(" ORDER BY T227.KB_ZOKUGARA ");
+                sql.AppendLine("         ,T227.CD_KAOTUTI DESC ");
 
                 command.CommandText = sql.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
@@ -106,8 +107,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 command.Add(":CD_CSTMR", dto.cstmrCd);
                                 command.Add(":KN_OKYAKUSE", dto.okyakuseKn);
                                 command.Add(":KN_OKYAKUME", dto.okyakumeKn);
-                                command.Add(":KJ_OKYAKUSE", dto.okyakuseKj);
-                                command.Add(":KJ_OKYAKUME", dto.okyakumeKj);
+                                command.Add(":KJ_OKYAKUME", dto.okyakumKj);
                                 command.Add(":KB_ZOKUGARA", dto.zokugaraKb);
                                 command.Add(":CD_SKSISYA", this.UserId);
                                 command.Add(":CD_KSNSYA", this.UserId);
@@ -171,7 +171,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   LEFT JOIN TVWL013T T3 ");
                 sql.AppendLine("     ON T2.CD_CSTMR = T3.CD_CSTMR ");
                 sql.AppendLine("   LEFT JOIN TVWL010T T4 ");
-                sql.AppendLine("     ON T3.CD_OWCSTMR = T4.CD_CSTMR ");
+                sql.AppendLine("     ON T3.CD_KANRENCSTMR = T4.CD_CSTMR ");
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_4 ");

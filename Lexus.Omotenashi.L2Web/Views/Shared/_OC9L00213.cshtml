@@ -14,47 +14,179 @@
         <div class="faceAuthentication">
             <div class="faceListLeftArrow"></div>
             <div class="faceList">
-                <span class="faceChip face001"></span>
-                <span class="faceChip face002"></span>
-                <span class="faceChip face003"></span>
-                <span class="faceChip faceAdd">⊕</span>
+                @if (vmodel.visitorList != null)
+                {
+                    for (var i = 0; i < vmodel.visitorList.Count; i++)
+                    {
+                        if(i < 4){
+                            <span class="faceChip "><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@vmodel.visitorList[i].skaoimgMj"/></span>
+                        }else{
+                            <span class="faceChip hidden"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@vmodel.visitorList[i].skaoimgMj"/></span>
+                        }
+                    }
+                    if (vmodel.visitorList.Count > 3)
+                    { 
+                      <span class="faceChip faceAdd hidden">⊕</span>
+                    }else{
+                      <span class="faceChip faceAdd">⊕</span>
+                    }
+                }
+               
             </div>
             <div class="faceListRightArrow"></div>
         </div>
     </div>
-    <table>
-        <tr>
-            <td>
-    <ul class="inputRow">
-        <li class="inputRowCol4 inputRowlabel">お名前</li>
-    </ul>
-    <ul class="inputRow">
-        <li class="inputRowCol4 inputRowlabel">カナ</li>
-        <li><input type="text" class="inputRowText1"></input></li>
-    </ul>
-    <ul class="inputRow">
-        <li class="inputRowCol4 inputRowlabel">漢字</li>
-        <li><input type="text" class="inputRowText1"></input></li>
-    </ul>
-    <ul class="inputRow">
-        <li class="inputRowCol5 inputRowlabel">使用者とのご関係</li>
-    </ul>
-    <ul class="inputRow inputRowBoxArea">
-        <li class="inputRowBox1">ご本人</li>
-        <li class="inputRowBox1">配偶者</li>
-        <li class="inputRowBox1">お子様</li>
-        <li class="inputRowBox1">ご両親</li>
-        <li class="inputRowBox1">ご友人</li>
-        <li class="inputRowBox1">その他</li>
-    </ul>
-                </td>
-            <td>
-    <ul class="inputRow">
-        <div class="visitorChip visitorImg001"></div>
-    </ul>
-                </td>
-        </tr>
-    </table>
+    @if (vmodel.visitorList != null && vmodel.visitorList.Count > 0)
+    {
+        <div class="visitorInfoList">
+            @foreach (var item in vmodel.visitorList)
+            {
+                <div class="visitorInfo hidden">
+                    <div class="visitorInfo1">
+                    <ul class="inputRow">
+                        <li class="inputRowCol4 inputRowlabel">お名前</li>
+                    </ul>
+                    @if (@item.zokugaraKb == 0)
+                    {
+                        <ul class="inputRow">
+                            <li class="inputRowCol4 inputRowlabel">カナ</li>
+                            <li class="inputRowText1 ">@item.okyakuseKn</li>
+                            <li class="inputRowText1 ">@item.okyakumeKn</li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="inputRowCol4 inputRowlabel">漢字</li>
+                            <li class="inputRowText2 ">@item.okyakumKj</li>
+                        </ul>
+                    }
+                    else
+                    {
+                        <ul class="inputRow">
+                            <li class="inputRowCol4 inputRowlabel">カナ</li>
+                            <li>
+                                <input type="text" class="inputRowText1" value="@item.okyakuseKn"/></li>
+                            <li>
+                                <input type="text" class="inputRowText1" value="@item.okyakumeKn"/></li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="inputRowCol4 inputRowlabel">漢字</li>
+                            <li>
+                                <input type="text" class="inputRowText2" value="@item.okyakumKj"/></li>
+                        </ul>
+                    }
+                    </div>
+                    <ul class="inputRow">
+                        <li class="inputRowCol5 inputRowlabel">使用者とのご関係</li>
+                    </ul>
+                    @switch (@item.zokugaraKb)
+                    {
+                        case 0:
+                        <ul class="inputRow inputRowBoxArea">
+                            <li class="inputRowBox1 activebtn">ご本人</li>
+                            <li class="inputRowBox1">配偶者</li>
+                            <li class="inputRowBox1">お子様</li>
+                            <li class="inputRowBox1">ご両親</li>
+                            <li class="inputRowBox1">ご友人</li>
+                            <li class="inputRowBox1">その他</li>
+                        </ul>
+                            break;
+                    case 1:
+                        <ul class="inputRow inputRowBoxArea">
+                            <li class="inputRowBox1 ">ご本人</li>
+                            <li class="inputRowBox1 activebtn">配偶者</li>
+                            <li class="inputRowBox1">お子様</li>
+                            <li class="inputRowBox1">ご両親</li>
+                            <li class="inputRowBox1">ご友人</li>
+                            <li class="inputRowBox1">その他</li>
+                        </ul>
+                    break;
+                    case 2:
+                        <ul class="inputRow inputRowBoxArea">
+                            <li class="inputRowBox1 ">ご本人</li>
+                            <li class="inputRowBox1 ">配偶者</li>
+                            <li class="inputRowBox1 activebtn">お子様</li>
+                            <li class="inputRowBox1">ご両親</li>
+                            <li class="inputRowBox1">ご友人</li>
+                            <li class="inputRowBox1">その他</li>
+                        </ul>
+                    break;
+                    case 3:
+                        <ul class="inputRow inputRowBoxArea">
+                            <li class="inputRowBox1 ">ご本人</li>
+                            <li class="inputRowBox1 ">配偶者</li>
+                            <li class="inputRowBox1 ">お子様</li>
+                            <li class="inputRowBox1 activebtn">ご両親</li>
+                            <li class="inputRowBox1">ご友人</li>
+                            <li class="inputRowBox1">その他</li>
+                        </ul>
+                    break;
+                    case 4:
+                        <ul class="inputRow inputRowBoxArea">
+                            <li class="inputRowBox1 ">ご本人</li>
+                            <li class="inputRowBox1 ">配偶者</li>
+                            <li class="inputRowBox1 ">お子様</li>
+                            <li class="inputRowBox1 ">ご両親</li>
+                            <li class="inputRowBox1 activebtn">ご友人</li>
+                            <li class="inputRowBox1">その他</li>
+                        </ul>
+                    break;
+                    default:
+                        <ul class="inputRow inputRowBoxArea">
+                            <li class="inputRowBox1 ">ご本人</li>
+                            <li class="inputRowBox1 ">配偶者</li>
+                            <li class="inputRowBox1 ">お子様</li>
+                            <li class="inputRowBox1 ">ご両親</li>
+                            <li class="inputRowBox1 ">ご友人</li>
+                            <li class="inputRowBox1 activebtn">その他</li>
+                        </ul>
+                    break;
+                    }
+
+                    <ul class="inputRow">
+                        <li class="visitorImg">
+                            <img class="faceImg" src="@item.lkaoimgMj" />
+                        </li>
+                    </ul>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div>
+            <ul class="inputRow">
+                <li class="inputRowCol4 inputRowlabel">お名前</li>
+            </ul>
+            <ul class="inputRow">
+                <li class="inputRowCol4 inputRowlabel">カナ</li>
+                <li>
+                    <input type="text" class="inputRowText1" /></li>
+                <li>
+                    <input type="text" class="inputRowText1" /></li>
+            </ul>
+            <ul class="inputRow">
+                <li class="inputRowCol4 inputRowlabel">漢字</li>
+                <li>
+                    <input type="text" class="inputRowText2" /></li>
+            </ul>
+            <ul class="inputRow">
+                <li class="inputRowCol5 inputRowlabel">使用者とのご関係</li>
+            </ul>
+            <ul class="inputRow inputRowBoxArea">
+                <li class="inputRowBox1">ご本人</li>
+                <li class="inputRowBox1">配偶者</li>
+                <li class="inputRowBox1">お子様</li>
+                <li class="inputRowBox1">ご両親</li>
+                <li class="inputRowBox1">ご友人</li>
+                <li class="inputRowBox1">その他</li>
+            </ul>
+
+            <ul class="inputRow">
+                <li class="visitorImg">
+                    <img class="faceImg" src="../Image/no_image.png"/>
+                </li>
+            </ul>
+        </div>
+    }
 </div>
 <!-- End ContentsArea -->
 
@@ -74,14 +206,14 @@
             <div class="faceAuthentication">
                 <div class="faceListLeftArrow"></div>
                 <div class="faceList pac">
-                    @if(vmodel.FaceAreaData != null)
+                    @if (vmodel.nopeggingList != null)
                     {
-                        for (var i = 0; i < vmodel.FaceAreaData.Count;i++ )
+                        for (var i = 0; i < vmodel.nopeggingList.Count; i++)
                         {
-                            if(i < 9){
-                                <span class="faceChip pac"><img id="@vmodel.FaceAreaData[i].CdKaotuti" class="faceImg" src="@vmodel.FaceAreaData[i].MjSkaoimg"/></span>
+                            if(i < 8){
+                                <span class="faceChip pac"><img id="@vmodel.nopeggingList[i].kaotutiCd" class="faceImg" src="@vmodel.nopeggingList[i].skaoimgMj"/></span>
                             }else{
-                                <span class="faceChip pac hidden"><img id="@vmodel.FaceAreaData[i].CdKaotuti" class="faceImg" src="@vmodel.FaceAreaData[i].MjSkaoimg"/></span>
+                                <span class="faceChip pac hidden"><img id="@vmodel.nopeggingList[i].kaotutiCd" class="faceImg" src="@vmodel.nopeggingList[i].skaoimgMj"/></span>
                             }
                         }
                     }

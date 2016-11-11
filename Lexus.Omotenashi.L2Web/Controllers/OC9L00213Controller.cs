@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 foreach(OC9L00213VisitorModel visitor in model.visitorList)
                 {
                     Log.Trace(string.Format("rttCd:{0}, kaotutiCd:{1}, cstmrCd:{2}, okyakuseKn{3}, okyakumeKn{4}, okyakuseKj{5}, okyakumeKj{6}, zokugaraKb{7}",
-                        visitor.rttCd, visitor.kaotutiCd, visitor.cstmrCd, visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakuseKj, visitor.okyakumeKj, visitor.zokugaraKb));
+                        visitor.rttCd, visitor.kaotutiCd, visitor.cstmrCd, visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb));
                 }
 
                 L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);

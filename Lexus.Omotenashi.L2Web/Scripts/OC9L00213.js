@@ -115,31 +115,33 @@ OC9L00213.setModel = function(data) {
             if (!$(this).hasClass('FSelected')) {
                 $(this).addClass('FSelected');
                 $(this).siblings().removeClass('FSelected');
-                $('.visitorImg001').css('background-image', $(this).css('background-image'));
-                $('.visitorImg001').css('background-repeat', 'no-repeat');
+
+                var index = $('.faceList span').index(this);
+                $('.visitorInfo:not(.hidden)').addClass('hidden');
+                $('.visitorInfo:eq(' + index + ')').removeClass('hidden');
             }
         }
     });
 
     //閉じるボタン
     $('.closeButton').on('click', function () {
-        $('.popupAddCompanion').hide();
+        OC9L00213.load(OC9L00213.KaisyaCode, OC9L00213.TenpoCode, OC9L00213.RaitenTutiId);
         $('#overlay').hide();
     });
 
     //リスト左矢印押下
-    $('.popupAddCompanion .faceListLeftArrow').on('click', function () {
-        if ($('.popupAddCompanion .faceList span:first').hasClass('hidden')) {
-            $('.popupAddCompanion .faceList span:not(.hidden):last').addClass('hidden');
-            $('.popupAddCompanion .faceList span:not(.hidden):first').prev().removeClass('hidden');
+    $('.faceListLeftArrow').on('click', function () {
+        if ($('.faceList span:first', this.parentNode).hasClass('hidden')) {
+            $('.faceList span:not(.hidden):last', this.parentNode).addClass('hidden');
+            $('.faceList span:not(.hidden):first', this.parentNode).prev().removeClass('hidden');
         }
     });
 
     //リスト右矢印押下
-    $('.popupAddCompanion .faceListRightArrow').on('click', function () {
-        if ($('.popupAddCompanion .faceList span:last').hasClass('hidden')) {
-            $('.popupAddCompanion .faceList span:not(.hidden):first').addClass('hidden');
-            $('.popupAddCompanion .faceList span:not(.hidden):last').next().removeClass('hidden');
+    $('.faceListRightArrow').on('click', function () {
+        if ($('.faceList span:last', this.parentNode).hasClass('hidden')) {
+            $('.faceList span:not(.hidden):first', this.parentNode).addClass('hidden');
+            $('.faceList span:not(.hidden):last', this.parentNode).next().removeClass('hidden');
         }
     });
 
@@ -170,6 +172,15 @@ OC9L00213.setModel = function(data) {
     }
     );
 
+    //続柄ボタン
+    $('.inputRowBoxArea').children('.inputRowBox1').on('click', function (e) {
+        if (!$(this).hasClass('activebtn')) {
+            $(this).addClass('activebtn');
+            $(this).siblings('.inputRowBox1').removeClass('activebtn');
+        }
+    });
+
+    $('.faceList:not(.pac) span:first').click();
 }
 
 OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {
@@ -189,7 +200,13 @@ OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {
         success: function (data) {
             if (data == 1) {
                 var html = '<span class="faceChip">' + addHtml + '</span>';
-                $('.faceList:not(.pac) span:not(.faceAdd):last').after(html);
+                var target = $('.faceList:not(.pac) span:not(.faceAdd):last');
+
+                var index = $('.faceList:not(.pac) span:not(.hidden)').index(target);
+                if (index == 2) {
+                    $('.faceList:not(.pac) span:not(.hidden):first').addClass('hidden');
+                }
+                $('.faceList:not(.pac) .faceAdd').before(html);
             }
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {

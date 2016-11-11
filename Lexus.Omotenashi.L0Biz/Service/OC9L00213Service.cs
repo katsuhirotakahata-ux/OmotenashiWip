@@ -39,6 +39,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             OC9L00213Model model = new OC9L00213Model();
 
+            // 顔画像パス構築
+            string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+
             List<OC9L00213DTO> list = this.DbContext.OC9L00213.GetOC9L00213(kaisyaCd, tenpoCd, rttCd);
             model.visitorList = new List<OC9L00213VisitorModel>();
             foreach (OC9L00213DTO dto in list)
@@ -49,17 +52,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 visitor.cstmrCd = dto.cstmrCd;
                 visitor.okyakuseKn = dto.okyakuseKn;
                 visitor.okyakumeKn = dto.okyakumeKn;
-                visitor.okyakuseKj = dto.okyakuseKj;
-                visitor.okyakumeKj = dto.okyakumeKj;
+                visitor.okyakumKj = dto.okyakumKj;
                 visitor.zokugaraKb = dto.zokugaraKb;
+                visitor.skaoimgMj = FacePicPath + dto.skaoimgMj;
+                visitor.lkaoimgMj = FacePicPath + dto.lkaoimgMj;
                 model.visitorList.Add(visitor);
             }
 
             List<OC9L00213DTO> nplist = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd);
             model.nopeggingList = new List<OC9L00213VisitorModel>();
-
-            // 顔画像パス構築
-            string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
 
             foreach (OC9L00213DTO dto in nplist)
             {
@@ -87,8 +88,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.cstmrCd = visitor.cstmrCd;
                 dto.okyakuseKn = visitor.okyakuseKn;
                 dto.okyakumeKn = visitor.okyakumeKn;
-                dto.okyakuseKj = visitor.okyakuseKj;
-                dto.okyakumeKj = visitor.okyakumeKj;
+                dto.okyakumKj = visitor.okyakumKj;
                 dto.zokugaraKb = visitor.zokugaraKb;
             }
             this.DbContext.OC9L00213.UpdateOC9L00213(list);

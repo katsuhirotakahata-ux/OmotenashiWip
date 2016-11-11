@@ -37,14 +37,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string okyakumeKn { get; set; }
 
         /// <summary>
-        /// お客様漢字姓(KJ_OKYAKUSE)
+        /// お客さま名漢字(KJ_OKYAKUM)
         /// </summary>
-        public string okyakuseKj { get; set; }
-
-        /// <summary>
-        /// お客様漢字名(KJ_OKYAKUME)
-        /// </summary>
-        public string okyakumeKj { get; set; }
+        public string okyakumKj { get; set; }
 
         /// <summary>
         /// 続柄区分(KB_ZOKUGARA)
