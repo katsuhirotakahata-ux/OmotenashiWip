@@ -41,9 +41,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public int rttCd { get; set; }
 
         /// <summary>
-        /// 連番
+        /// チップNo(1～99)
         /// </summary>
-        public int seqNo { get; set; }
+        public int chipNo { get; set; }
 
         /// <summary>
         /// 呈茶指示区分(0:取り消し 1:登録)
@@ -106,7 +106,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 for (int i = 0; i < count;i++ )
                 {
                     // 呈茶ステータス更新
-                    int upd_Cnt = UpdateTeicyaSiji(cmnKey, sevInfo[i], txn);
+                    int upd_Cnt = UpdateTeicyaSiji(cmnKey, sevInfo[i], txn, now);
                     if (upd_Cnt == 0)
                     {
                         Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L301T));
@@ -173,31 +173,37 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// 呈茶指示情報を更新する：呈茶ステータス
         /// </summary>
-        private int UpdateTeicyaSiji(CommonKey cmnKey, ServingInstructInfo sevInfo, DbTransaction txn)
+        private int UpdateTeicyaSiji(CommonKey cmnKey, ServingInstructInfo sevInfo, DbTransaction txn, DateTime now)
         {
-            var updateData = new VisitorStatusT_DTO(FUNC_ID, UserId);
+            //var updateData = new VisitorStatusT_DTO(FUNC_ID, UserId);
+            var updateData = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
 
-            // DB登録用変数
-            string flagSetVal = "";
-
-            // 呈茶指示区分チェック
-            if (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.REGIST)
-            {
-                flagSetVal = L3Constant.DB.KB_TSIJI.DOING;
-            }else{
-                flagSetVal = L3Constant.DB.KB_TSIJI.NONE;
-            }
+            //// DB登録用変数
+            //string flagSetVal = "";
+            //// 呈茶指示区分チェック
+            //if (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.REGIST)
+            //{
+            //    flagSetVal = L3Constant.DB.KB_TSIJI.DOING;
+            //}else{
+            //    flagSetVal = L3Constant.DB.KB_TSIJI.NONE;
+            //}
 
             // 更新内容
             //updateData.KbTsiji = flagSetVal;
+            // 呈茶指示区分
+            updateData.KbTeicyaSiji = (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.REGIST) ? L3Constant.DB.KB_TSIJI.DOING : L3Constant.DB.KB_TSIJI.NONE;
+            updateData.DtKosin = now;
+            updateData.CdKsnsya = ServiceContext.ProgramId;
+
             // 更新条件
             updateData.CdKaisya = cmnKey.KaisyaCd;
             updateData.CdTenpo = cmnKey.TenpoCd;
             updateData.CdRtt = sevInfo.rttCd;
-            //updateData.NuSeq = sevInfo.seqNo;
+            updateData.NoRaitenChip = sevInfo.chipNo;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateData.TableName + "-Update-TeicyaSiji"));
-            int ret = DbContext.Update<VisitorStatusT_DTO>(updateData, false, txn);
+            //int ret = DbContext.Update<VisitorStatusT_DTO>(updateData, false, txn);
+            int ret = DbContext.Update<VisitorTenpoInfoT_DTO>(updateData, false, txn);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, updateData.TableName + "-Update-TeicyaSiji"));
             return ret;
         }
@@ -209,24 +215,27 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             // インスタンス生成
             var insertData = new TeicyaSijiHistoryT_DTO(FUNC_ID, UserId);
-            // 呈茶指示履歴テーブルの実績SEQ_NOの最大値 + 1
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-Select-TeicyaSiji"));
-            int sijiSeqNumber = DbContext.Visitor.GetMaxSeqNoSiji(FUNC_ID,
-                                                                  cmnKey.KaisyaCd,
-                                                                  cmnKey.TenpoCd,
-                                                                  sevInfo.rttCd,
-                                                                  sevInfo.seqNo,
-                                                                  txn) + 1;
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-Select-TeicyaSiji"));
+            
+
+            //// 呈茶指示履歴テーブルの実績SEQ_NOの最大値 + 1
+            //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-Select-TeicyaSiji"));
+            //int sijiSeqNumber = DbContext.Visitor.GetMaxSeqNoSiji(FUNC_ID,
+            //                                                      cmnKey.KaisyaCd,
+            //                                                      cmnKey.TenpoCd,
+            //                                                      sevInfo.rttCd,
+            //                                                      sevInfo.chipNo,
+            //                                                      txn) + 1;
+            //Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-Select-TeicyaSiji"));
 
             // 登録処理
-            //insertData.CdKaisya = cmnKey.KaisyaCd;
-            //insertData.CdTenpo = cmnKey.TenpoCd;
+            insertData.CdKaisya = cmnKey.KaisyaCd;
+            insertData.CdTenpo = cmnKey.TenpoCd;
             insertData.CdRtt = sevInfo.rttCd;
-            //insertData.NuSeq = sevInfo.seqNo;
-            //insertData.NoTsijiSeq = sijiSeqNumber;
-            //insertData.KbTsiji = sevInfo.instructKbn;
-            //insertData.DtTsiji = now;
+            insertData.NoRaitenChip = sevInfo.chipNo;
+            insertData.KbTeicyaSiji = sevInfo.instructKbn;
+            insertData.DtTeicyaSiji = now;
+            insertData.DtKosin = now;
+            insertData.CdKsnkino = ServiceContext.ProgramId;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-Insert-TeicyaSijiRireki"));
             int ret = DbContext.Insert<TeicyaSijiHistoryT_DTO>(insertData, false, txn);

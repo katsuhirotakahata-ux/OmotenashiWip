@@ -53,6 +53,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// </summary>
         [PrimaryKey]
         [Column(NO_SEQ)]
+        [Sequence("TVWL302T_SEQ")]
         public int NoSeq { get; set; }
 
         /// <summary>
