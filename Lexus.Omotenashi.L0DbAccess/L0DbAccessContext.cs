@@ -26,8 +26,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
         }
 
-        public L0DbAccessContext(string programId, DbConnection dbConnection)
-            : base(programId, dbConnection)
+        public L0DbAccessContext(string programId, DbConnection dbConnection, TransactionHolder tranHolder)
+            : base(programId, dbConnection, tranHolder)
         {
         }
         #endregion

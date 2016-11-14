@@ -46,6 +46,7 @@
     <Compile Include="DbUtil\BaseDbAccessContext.cs" />
     <Compile Include="DbUtil\BaseRepository.cs" />
     <Compile Include="DbUtil\CommonUtil.cs" />
+    <Compile Include="DbUtil\TransactionHolder.cs" />
     <Compile Include="MVCUtil\BaseService.cs" />
     <Compile Include="MVCUtil\BaseServiceContext.cs" />
     <Compile Include="MVCUtil\FrameworkUtil.cs" />
