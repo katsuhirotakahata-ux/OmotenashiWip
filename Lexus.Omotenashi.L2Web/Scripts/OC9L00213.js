@@ -180,7 +180,7 @@ OC9L00213.setModel = function(data) {
         }
     });
 
-    $('.faceList:not(.pac) span:first').click();
+    $('.faceList:not(.pac) span:not(.faceAdd):first').click();
 }
 
 OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {

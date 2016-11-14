@@ -98,7 +98,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  , T1.CD_UKEST");
                 sb.AppendLine("  , T1.FG_YOTEI");
                 sb.AppendLine("  , T2.TM_YOTEI");
-                sb.AppendLine("  , T2.CD_UMOKUTEKI");
+                sb.AppendLine("  , T2.CD_MOKUTEKI");
                 sb.AppendLine("  , T2.KJ_MOKUTEKI");
                 sb.AppendLine("  , TO_CHAR(TO_DATE(T2.DD_HKYOTEI,'YYYYMMDD'),'MM/DD') AS DD_HKYOTEI");
                 sb.AppendLine("  , TO_CHAR(TO_DATE(T2.TM_HKYOTEI,'HH24MI'),'HH24:MI') AS TM_HKYOTEI");
