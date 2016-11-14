@@ -302,6 +302,8 @@
     <Content Include="Views\SC9L30321\Index.cshtml" />
     <Content Include="Views\SC9L30303\Index.cshtml" />
     <Content Include="Views\SC9L30305\Index.cshtml" />
+    <Content Include="Views\Shared\_MainLayout.cshtml" />
+    <Content Include="Views\Shared\_PopupLayout.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

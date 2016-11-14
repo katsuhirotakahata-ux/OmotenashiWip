@@ -88,10 +88,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             switch (oparationKb) 
             {
                 case OPERATION_COPY:      // 複製
-                    err = SetCopyChip(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
+                    err = SetChipDataCopy(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
                     break;
                 case OPERATION_MARGE:     // 統合
-                    err = SetMargeChip(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
+                    err = SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
                     break;
                 default:
                     // 設定エラー
@@ -113,7 +113,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CstmrCd"></param>
         /// <param name="ChipNo"></param>
         /// <returns></returns>
-        private int SetCopyChip(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, int chipNo)
+        private int SetChipDataCopy(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, int chipNo)
         {
             int err = (int)ErrCode.OK;
             string dbaccess = "";
@@ -140,7 +140,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // コピーチップを作成
                 dbaccess = "SetCopyChip";
                 SqlTraceLog(LogDiv.SQL_START, dbaccess);
-                int cnt = this.DbContext.VisitorChip.SetCopyChip(kaisyaCd, tenpoCd, rttCd, chipNo, ChipMaxNo);
+                int cnt = this.DbContext.VisitorChip.SetChipDataCopy(kaisyaCd, tenpoCd, rttCd, chipNo, ChipMaxNo);
                 SqlTraceLog(LogDiv.SQL_END, dbaccess);
                 if (cnt <= 0)
                     err = (int)ErrCode.ERR_INSERT_TENPO_INFO;
@@ -164,7 +164,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CstmrCd"></param>
         /// <param name="ChipNo"></param>
         /// <returns></returns>
-        private int SetMargeChip(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, int chipNo)
+        private int SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, int chipNo)
         {
             int err = (int)ErrCode.OK;
             string dbaccess = "";
@@ -173,7 +173,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // チップデータに削除フラグを立てる
                 dbaccess = "DelMargeChip";
                 SqlTraceLog(LogDiv.SQL_START, dbaccess);
-                int cnt = this.DbContext.VisitorChip.DelMargeChip(kaisyaCd, tenpoCd, rttCd, chipNo);
+                int cnt = this.DbContext.VisitorChip.SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, chipNo);
                 SqlTraceLog(LogDiv.SQL_END, dbaccess);
                 if (cnt <= 0)
                     err = (int)ErrCode.ERR_UPDATE_TENPO_INFO;

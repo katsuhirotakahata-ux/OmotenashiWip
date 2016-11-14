@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int SetCopyChip(string kaisyaCd, string tenpoCd, int rttCd, int orgChipNo, int destChipNo)
+        public int SetChipDataCopy(string kaisyaCd, string tenpoCd, int rttCd, int orgChipNo, int destChipNo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:作成 (AC9L30322)");
@@ -117,7 +117,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
             cmd.Add(":USER_ID", UserId);
             cmd.Add(":PROGRAM_ID", ProgramId);
-            int count = cmd.ExecuteNonQuery();
+            int count = this.ExecuteNonQuery(cmd);
             return count;
         }
 
@@ -129,7 +129,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int DelMargeChip(string kaisyaCd, string tenpoCd, int rttCd, int chipNo)
+        public int SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:統合 (AC9L30322)");

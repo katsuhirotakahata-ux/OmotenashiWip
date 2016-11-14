@@ -65,10 +65,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             cmd.Add(":ksnsyaCd", dto.CdKsnsya);
             cmd.Add(":ksnkinoCd", dto.CdKsnkino);
 
-            if (txn != null)
-                cmd.Transaction = txn;
-
-            int count = cmd.ExecuteNonQuery();
+            int count = this.ExecuteNonQuery(cmd);
             return count;
         }
     }
