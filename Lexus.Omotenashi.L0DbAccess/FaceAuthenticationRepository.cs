@@ -59,6 +59,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // 来店客リストが0件の場合
                 // 顧客IDを来店通知テーブルから取得する
                 kokyakuId = GetCdCstmrFromRaitenTuti(raitenTutiId);
+
                 // 続柄使用者として作成
                 zokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal;
 

@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// <summary>
             /// 顔画像紐づけ処理
             /// </summary>
-            public static readonly string[] FacePictureAssign = { "2150" };
+            public static readonly string[] FacePictureAssign = { "2150", "4140" };
 
             /// <summary>
             /// 顔画像削除処理
