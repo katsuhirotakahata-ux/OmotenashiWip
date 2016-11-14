@@ -313,6 +313,7 @@
     </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
+    <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\cake.png" />
     <Content Include="Image\caution.png" />
     <Content Include="Image\close.png" />

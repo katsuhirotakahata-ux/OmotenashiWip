@@ -33,14 +33,14 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         {
             if (string.IsNullOrEmpty(date)) {
                 DateTime today = DateTime.Now;
-                date = today.ToString("MM月dd日");
+                date = today.ToString("yyyyMMdd");
             }
             try
             {
                 Log.Info(" 初期表示処理 開始");
                 // 表示用データ取得
-                this.Model = this.Context.SC9L10101Service.GetReservationData("01", "77 ", "2016" + date.Substring(0, 2) + date.Substring(3, 2));
                 
+                this.Model = this.Context.SC9L10101Service.GetReservationData("01", "77 ", date);
                 Log.Info(" 初期表示処理 終了");
                 return View(this.Model);
             }

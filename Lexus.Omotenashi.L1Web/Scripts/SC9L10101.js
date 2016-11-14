@@ -1,14 +1,7 @@
 ﻿//
 function dateSubmit() {
-    var date = $('.day-picker-j').val();
-    var mainOption = $('[id=main] option:selected').val();
-    var sabOption = $('[id=sab] option:selected').val();
-    if (sabOption != '-') {
-        $("#filterForm").append('<input name="date" type="hidden" value="' + date + '" />');
-        $("#filterForm").append('<input name="mainFilter" type="hidden" value="' + mainOption + '" />');
-        $("#filterForm").append('<input name="sabFilter" type="hidden" value="' + sabOption + '" />');
-        $("#filterForm").submit();
-    }
+    $("#divLoadingIcon").show();
+    $("#filterForm").submit();
 }
 //
 function csv() {

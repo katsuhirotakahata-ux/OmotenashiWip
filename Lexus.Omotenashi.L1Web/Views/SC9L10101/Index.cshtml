@@ -10,13 +10,21 @@
   <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10103.js")"></script>
 }
+<!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
+    </div>
 <div>
     <input id="csvName" type="hidden" value="@Model.csvName" />
     <input id="csvData" type="hidden" value="@Model.csvData" />
-    <form id="filterForm" name="filterForm" action="SC9L10101" method="get"></form>
+</div>
+<div>
+    <form id="filterForm" name="filterForm" action="SC9L10101" method="get">
+        <input type="hidden" id="date" name="date"/>
+    </form>
     <div id="menu">
         <div class="calendar-control">
-            <input name="date" type="text" class="day-picker-j" readonly="readonly" value="@Model.DtYoyaku" onchange="dateSubmit()"/>
+            <input type="text" class="day-picker-j" readonly="readonly" value="@Model.DtYoyaku" onchange="dateSubmit()"/>
         </div>
         <div class="schedule-number-box">
             <div class="schedule-number-top">
