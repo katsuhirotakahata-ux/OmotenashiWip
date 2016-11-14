@@ -370,7 +370,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     //顔登録IDが0(新規)以外だった場合、4(登録済み)を設定する
                     if (kaoTourokuId != ItemUpdate.numSinkiZyotaiKb)
                     {
-                        zyotaiKb = ItemUpdate.mjSinkiZyotaiKb;
+                        zyotaiKb = ItemUpdate.mjTourokuZyotaiKb;
                     }
 
                     try
@@ -408,10 +408,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 DataRow dtKokyakuKnarenseiRow = dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex];
                                 //該当データの車両IDを保持
                                 decimal syaryoId = dtKokyakuKnarenseiRow.Field<decimal>("CD_VCL");
-                                //該当データの顧客ID(使用者)を保持する
-                                decimal ownKokyakuId = dtKokyakuKnarenseiRow.Field<decimal>("CD_OWCSTMR");
+                                //該当データの顧客IDを保持する
+                                decimal KokyakuId = dtKokyakuKnarenseiRow.Field<decimal>("CD_CSTMR");
                                 //来店通知の取得
-                                DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, ownKokyakuId);
+                                DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
                                 //来店通知に紐付くデータが存在する場合
                                 if (dtRaitenTuti.Rows.Count > 0)
                                 {
@@ -456,8 +456,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                                     kokyakuId,
                                                     dtKokyakukihonRow.Field<string>("KN_OKYAKUSE"),
                                                     dtKokyakukihonRow.Field<string>("KN_OKYAKUME"),
-                                                    dtKokyakukihonRow.Field<string>("KJ_OKYAKUSE"),
-                                                    dtKokyakukihonRow.Field<string>("KJ_OKYAKUME"),
+                                                    dtKokyakukihonRow.Field<string>("KJ_OKYAKUM"),
                                                     dtKokyakuKnarenseiRow.Field<string>("KB_ZOKUGARA"));
                                             }
                                             catch (Exception ex)
