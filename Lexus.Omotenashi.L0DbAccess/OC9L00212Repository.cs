@@ -62,8 +62,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
-                //command.Add(":CD_RTT", rttCd);
-                //command.Add(":CD_MOKUTEKI", mokutekiCd);
 
                 DataTable dt = new DataTable();
                 // TODO
@@ -100,14 +98,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  , T1.CD_UKEST");
                 sb.AppendLine("  , T1.FG_YOTEI");
                 sb.AppendLine("  , T2.TM_YOTEI");
-                sb.AppendLine("  , T2.CD_MOKUTEKI");
+                sb.AppendLine("  , T2.CD_UMOKUTEKI");
                 sb.AppendLine("  , T2.KJ_MOKUTEKI");
                 sb.AppendLine("  , TO_CHAR(TO_DATE(T2.DD_HKYOTEI,'YYYYMMDD'),'MM/DD') AS DD_HKYOTEI");
                 sb.AppendLine("  , TO_CHAR(TO_DATE(T2.TM_HKYOTEI,'HH24MI'),'HH24:MI') AS TM_HKYOTEI");
                 sb.AppendLine("  , T2.MJ_SMBMEM");
-                sb.AppendLine("  , T1.KB_MATIAZUKARI");
-                sb.AppendLine("  , TO_CHAR(TO_DATE(T1.DD_MODORI,'YYYYMMDD'),'MM/DD') AS DD_MODORI");
-                sb.AppendLine("  , TO_CHAR(TO_DATE(T1.TM_MODORI,'HH24MI'),'HH24:MI') AS TM_MODORI");
+                sb.AppendLine("  , T1.KB_UMATIGAISYUTU");
+                sb.AppendLine("  , TO_CHAR(TO_DATE(T1.DD_UMODORI,'YYYYMMDD'),'MM/DD') AS DD_UMODORI");
+                sb.AppendLine("  , TO_CHAR(TO_DATE(T1.TM_UMODORI,'HH24MI'),'HH24:MI') AS TM_UMODORI");
                 sb.AppendLine("  , T1.MJ_SNTAGYME");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL225T T1");
@@ -128,7 +126,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", rttCd);
                 command.Add(":TODAY", DateTime.Today);
-                //command.Add(":CD_MOKUTEKI", mokutekiCd);
  
                 DataTable dt = new DataTable();
                 // TODO
@@ -172,19 +169,19 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                             sql.AppendLine("UPDATE TVWL225T");
                             sql.AppendLine("SET");
-                            sql.AppendLine("  CD_MOKUTEKI = :CD_MOKUTEKI");
-                            sql.AppendLine("  , MJ_MOKUTEKI = ");
+                            sql.AppendLine("  CD_UMOKUTEKI = :CD_UMOKUTEKI");
+                            sql.AppendLine("  , MJ_UMOKUTEKI = ");
                             sql.AppendLine("      (SELECT");
-                            sql.AppendLine("        MJ_MOKUTEKI");
+                            sql.AppendLine("        MJ_UMOKUTEKI");
                             sql.AppendLine("      FROM");
                             sql.AppendLine("        TVWL221M");
                             sql.AppendLine("      WHERE");
                             sql.AppendLine("        CD_KAISYA = :CD_KAISYA");
                             sql.AppendLine("        and CD_TENPO = :CD_TENPO");
-                            sql.AppendLine("        and CD_MOKUTEKI = :CD_MOKUTEKI)");
-                            sql.AppendLine("  , KB_MATIAZUKARI = :KB_MATIAZUKARI");
-                            sql.AppendLine("  , DD_MODORI = :DD_MODORI");
-                            sql.AppendLine("  , TM_MODORI = :TM_MODORI");
+                            sql.AppendLine("        and CD_UMOKUTEKI = :CD_UMOKUTEKI)");
+                            sql.AppendLine("  , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
+                            sql.AppendLine("  , DD_UMODORI = :DD_UMODORI");
+                            sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
                             sql.AppendLine("  , MJ_SNTAGYME = :MJ_SNTAGYME");
                             sql.AppendLine("  , DT_KOSIN = :DT_KOSIN");
                             sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
@@ -200,11 +197,10 @@ namespace Lexus.Omotenashi.L0DbAccess
                             command.Add(":CD_KAISYA", kaisyaCd);
                             command.Add(":CD_TENPO", tenpoCd);
                             command.Add(":CD_RTT", rttCd);
-                            command.Add(":CD_MOKUTEKI", mokutekiCd);
-                            //command.Add(":MJ_MOKUTEKI", mokutekiMj);
-                            command.Add(":KB_MATIAZUKARI", matiazukariKb);
-                            command.Add(":DD_MODORI", modoriDd);
-                            command.Add(":TM_MODORI", modoriTm);
+                            command.Add(":CD_UMOKUTEKI", mokutekiCd);
+                            command.Add(":KB_UMATIGAISYUTU", matiazukariKb);
+                            command.Add(":DD_UMODORI", modoriDd);
+                            command.Add(":TM_UMODORI", modoriTm);
                             command.Add(":MJ_SNTAGYME", sntagymeMj);
                             command.Add(":CD_KSNSYA", this.UserId);
                             command.Add(":CD_KSNKINO", this.ProgramId);

@@ -21,20 +21,20 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         // 来店通知ID(CD_RTT)
         [Column("CD_RTT")]
         public decimal rttCd { get; set; }
-        // 来店予定リスト．来店目的コード(CD_MOKUTEKI)
-        [Column("CD_MOKUTEKI")]
+        // 来店予定リスト．来店目的コード(CD_UMOKUTEKI)
+        [Column("CD_UMOKUTEKI")]
         public decimal mokutekiCd { get; set; }
-        // 来店予定リスト．来店目的名称(MJ_MOKUTEKI)
-        [Column("MJ_MOKUTEKI")]
+        // 来店予定リスト．来店目的名称(MJ_UMOKUTEKI)
+        [Column("MJ_UMOKUTEKI")]
         public string mokutekiMj { get; set; }
-        // 受付時待ち預かり区分(KB_MATIAZUKARI)
-        [Column("KB_MATIAZUKARI")]
+        // 受付時待ち預かり区分(KB_UMATIGAISYUTU)
+        [Column("KB_UMATIGAISYUTU")]
         public string matiazukariKb { get; set; }
-        // 受付時戻り予定日(DD_MODORI)
-        [Column("DD_MODORI")]
+        // 受付時戻り予定日(DD_UMODORI)
+        [Column("DD_UMODORI")]
         public string modoriDd { get; set; }
-        // 受付時戻り予定時間(TM_MODORI)
-        [Column("TM_MODORI")]
+        // 受付時戻り予定時間(TM_UMODORI)
+        [Column("TM_UMODORI")]
         public string modoriTm { get; set; }
         // 受付時その他ご用命(MJ_SNTAGYME)
         [Column("MJ_SNTAGYME")]

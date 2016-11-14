@@ -18,15 +18,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string tenpoCd { get; set; }
         // 来店通知ID(CD_RTT)
         public decimal rttCd { get; set; }
-        // 受付時来店目的コード(CD_MOKUTEKI)
+        // 受付時来店目的コード(CD_UMOKUTEKI)
         public decimal mokutekiCd { get; set; }
-        // 受付時来店目的名称(MJ_MOKUTEKI)
+        // 受付時来店目的名称(MJ_UMOKUTEKI)
         public string mokutekiMj { get; set; }
-        // 受付時待ち預かり区分(KB_MATIAZUKARI)
+        // 受付時待ち預かり区分(KB_UMATIGAISYUTU)
         public string matiazukariKb { get; set; }
-        // 受付時戻り予定日(DD_MODORI)
+        // 受付時戻り予定日(DD_UMODORI)
         public string modoriDd { get; set; }
-        // 受付時戻り予定時間(TM_MODORI)
+        // 受付時戻り予定時間(TM_UMODORI)
         public string modoriTm { get; set; }
         // 受付時その他ご用命(MJ_SNTAGYME)
         public string sntagymeMj { get; set; }
