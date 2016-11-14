@@ -103,58 +103,46 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public decimal CdCstmr { get; set; }
 
         /// <summary>
-        /// 名義人同一フラグ
+        /// お客様名同一フラグ
         /// </summary>
         [Column("KB_ONAJI")]
         public string KbOnaji { get; set; }
 
         /// <summary>
-        /// 名義人カナ姓
+        /// お客様カナ姓
         /// </summary>
-        [Column("KN_MEIGISEI")]
-        public string KnMeigisei { get; set; }
+        [Column("KN_OKYAKUSE")]
+        public string KnOkyakuse { get; set; }
 
         /// <summary>
-        /// 名義人カナ名
+        /// お客様カナ名
         /// </summary>
-        [Column("KN_MEIGIMEI")]
-        public string KnMeigimei { get; set; }
+        [Column("KN_OKYAKUME")]
+        public string KnOkyakume { get; set; }
 
         /// <summary>
-        /// 名義人漢字姓
+        /// お客さま名漢字
         /// </summary>
-        [Column("KJ_MEIGISEI")]
-        public string KjMeigisei { get; set; }
+        [Column("KJ_OKYAKUM")]
+        public string KjOkyakum { get; set; }
 
         /// <summary>
-        /// 名義人漢字名
-        /// </summary>
-        [Column("KJ_MEIGIMEI")]
-        public string KjMeigimei { get; set; }
-
-        /// <summary>
-        /// 使用者カナ姓
+        /// 使用者名カナ姓
         /// </summary>
         [Column("KN_SIYOSEI")]
         public string KnSiyosei { get; set; }
 
         /// <summary>
-        /// 使用者カナ名
+        /// 使用者名カナ名
         /// </summary>
         [Column("KN_SIYOMEI")]
         public string KnSiyomei { get; set; }
 
         /// <summary>
-        /// 使用者漢字姓
+        /// 使用者名漢字
         /// </summary>
-        [Column("KJ_SIYOSEI")]
-        public string KjSiyosei { get; set; }
-
-        /// <summary>
-        /// 使用者漢字名
-        /// </summary>
-        [Column("KJ_SIYOMEI")]
-        public string KjSiyomei { get; set; }
+        [Column("KJ_SIYOM")]
+        public string KjSiyom { get; set; }
 
         /// <summary>
         /// 担当SC名
@@ -217,7 +205,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public DateTime ?DtShodo { get; set; }
 
         /// <summary>
-        /// 購入店舗
+        /// 購入店舗名
         /// </summary>
         [Column("MJ_KONYUTENPO")]
         public string MjKonyutenpo { get; set; }
@@ -245,6 +233,18 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// </summary>
         [Column("CD_YOYAKU")]
         public decimal CdYoyaku { get; set; }
+
+        /// <summary>
+        /// 複数予約フラグ
+        /// </summary>
+        [Column("FG_YOYAKU")]
+        public string FgYoyaku { get; set; }
+
+        /// <summary>
+        /// 来店通知来店目的名称
+        /// </summary>
+        [Column("MJ_RTMOKUTEKI")]
+        public string MjRtmokuteki { get; set; }
 
         /// <summary>
         /// ToDoリストID
@@ -309,38 +309,56 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// <summary>
         /// 受付時来店目的コード
         /// </summary>
-        [Column("CD_MOKUTEKI")]
-        public string CdMokuteki { get; set; }
+        [Column("CD_UMOKUTEKI")]
+        public string CdUmokuteki { get; set; }
 
         /// <summary>
         /// 受付時来店目的名称
         /// </summary>
-        [Column("MJ_MOKUTEKI")]
-        public string MjMokuteki { get; set; }
+        [Column("MJ_UMOKUTEKI")]
+        public string MjUmokuteki { get; set; }
 
         /// <summary>
-        /// 受付時待ち預かり区分
+        /// 受付時待ち外出区分
         /// </summary>
-        [Column("KB_MATIAZUKARI")]
-        public string KbMatiazukari { get; set; }
+        [Column("KB_UMATIGAISYUTU")]
+        public string KbUmatigaisyutu { get; set; }
 
         /// <summary>
         /// 受付時戻り予定日
         /// </summary>
-        [Column("DD_MODORI")]
-        public string DdModori { get; set; }
+        [Column("DD_UMODORI")]
+        public string DdUmodori { get; set; }
 
         /// <summary>
         /// 受付時戻り予定時間
         /// </summary>
-        [Column("TM_MODORI")]
-        public string TmModori { get; set; }
+        [Column("TM_UMODORI")]
+        public string TmUmodori { get; set; }
 
         /// <summary>
         /// 受付時その他ご用命
         /// </summary>
         [Column("MJ_SNTAGYME")]
         public string MjSntagyme { get; set; }
+
+        /// <summary>
+        /// 応対SC社員コード
+        /// </summary>
+        [Column("CD_OUTAISC")]
+        public string CdOutaisc { get; set; }
+
+        /// <summary>
+        /// 再来店フラグ
+        /// </summary>
+        [Column("FG_SRAITEN")]
+        public string FgSraiten { get; set; }
+
+        /// <summary>
+        /// 前回来店日時
+        /// </summary>
+        [Column("DT_ZRAITEN")]
+        public DateTime ?DtZraiten { get; set; }
 
         /// <summary>
         /// データ作成日時
