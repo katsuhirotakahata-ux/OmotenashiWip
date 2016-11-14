@@ -34,31 +34,31 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns></returns>
         public int UpdateVisitorTable(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TableNo, string TAreaCd) 
         {
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText =
-            @"-- 店内エリア情報登録(AC9L30325)
-                UPDATE
-                  TVWL310T
-                SET
-                  CD_TABLENO = :TableNo
-                 ,CD_TAREA    = :TAreaCd
-                WHERE
-                      CD_KAISYA = :kaisyaCd
-                  AND CD_TENPO  = :tenpoCd
-                  AND CD_RTT    = :RttCd
-                  AND NO_RCHIP  = :ChipNo
-            ";
+            StringBuilder sb = new StringBuilder();
 
-            cmd.Add(":TableNo", ChangeSetNull(TableNo));
-            cmd.Add(":TAreaCd", ChangeSetNull(TAreaCd));
-            cmd.Add(":kaisyaCd",kaisyaCd);
-            cmd.Add(":tenpoCd",tenpoCd);
+            sb.AppendLine("-- 店内エリア情報登録(AC9L30325)  ");
+            sb.AppendLine("  UPDATE                          ");
+            sb.AppendLine("    TVWL310T                      ");
+            sb.AppendLine("  SET                             ");
+            sb.AppendLine("    CD_TABLENO = :TableNo         ");
+            sb.AppendLine("   ,CD_TAREA    = :TAreaCd        ");
+            sb.AppendLine("  WHERE                           ");
+            sb.AppendLine("        CD_KAISYA = :kaisyaCd     ");
+            sb.AppendLine("    AND CD_TENPO  = :tenpoCd      ");
+            sb.AppendLine("    AND CD_RTT    = :RttCd        ");
+            sb.AppendLine("    AND NO_RCHIP  = :ChipNo       ");
+           
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":TableNo", NullSet(TableNo));
+            cmd.Add(":TAreaCd", NullSet(TAreaCd));
+            cmd.Add(":kaisyaCd", kaisyaCd);
+            cmd.Add(":tenpoCd", tenpoCd);
             cmd.Add(":RttCd", RttCd);
             cmd.Add(":ChipNo", ChipNo);
-           
-            int ret = cmd.ExecuteNonQuery();
 
-            return ret;
+            int count = cmd.ExecuteNonQuery();
+            return count;
         }
 
         /// <summary>
@@ -66,7 +66,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="Set"></param>
         /// <returns></returns>
-        private string ChangeSetNull(string Set) {
+        private string NullSet(string Set)
+        {
             string ret = "";
             if (Set == null)
             {
