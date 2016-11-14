@@ -72,7 +72,7 @@
                 <option value="すべて">すべて</option>
                 @foreach (var item in Model.katudoFilter)
                 {
-                <option value="@item.CdKatudo">@item.MjKatudo</option>
+                <option value="@item.MjKatudo">@item.MjKatudo</option>
                 }
             </select>
             <select id="tanto" class="sabFilter" style="display:none">
@@ -109,7 +109,7 @@
             {
                 chip = "already-chip";
             }
-        <div class="@chip @item.CdStatus @item.KjMokuteki @item.CdKatudo @item.CdTntsc @item.KjMeka" ondblclick="openDetailsDialog('@Model.CdKaisya', '@Model.CdTenpo', '@item.CdYoyaku')">
+        <div class="@chip @item.CdStatus @item.KjMokuteki @item.MjKatudo @item.CdTntsc @item.KjMeka" ondblclick="openDetailsDialog('@Model.CdKaisya', '@Model.CdTenpo', '@item.CdYoyaku')">
             
             <div class="chip-date">
                 <div class="chip-time">@item.TmYotei.Insert(2, ":")</div>

@@ -81,6 +81,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" WHERE TVWL101T.CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND TVWL101T.CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU");
+                sql.AppendLine("   AND (TVWL101T.CD_KATUDO = '10'");
+                sql.AppendLine("    OR TVWL101T.CD_KATUDO = '12'");
+                sql.AppendLine("    OR TVWL101T.CD_KATUDO = '14'");
+                sql.AppendLine("    OR TVWL101T.CD_KATUDO = '23'");
+                sql.AppendLine("    OR TVWL101T.CD_KATUDO = '24')");
                 sql.AppendLine(" ORDER BY CASE TVWL101T.CD_STATUS");
                 sql.AppendLine("     WHEN '01' THEN 1");
                 sql.AppendLine("     ELSE 2 END");
@@ -186,6 +191,11 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("  FROM TVWL105M");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("   AND (CD_KATUDO = '10'");
+                sql.AppendLine("    OR CD_KATUDO = '12'");
+                sql.AppendLine("    OR CD_KATUDO = '14'");
+                sql.AppendLine("    OR CD_KATUDO = '23'");
+                sql.AppendLine("    OR CD_KATUDO = '24')");
                 sql.AppendLine(" ORDER BY CD_KATUDO");
 
                 command.CommandText = sql.ToString();
