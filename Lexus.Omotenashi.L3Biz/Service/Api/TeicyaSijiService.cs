@@ -109,10 +109,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     int upd_Cnt = UpdateTeicyaSiji(cmnKey, sevInfo[i], txn, now);
                     if (upd_Cnt == 0)
                     {
-                        Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L301T));
+                        Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L310T));
                         if (txn != null && !isTran)
                             txn.Rollback();
-                        return ReturnCode.ERR_DB_UPDATE_L301T;
+                        return ReturnCode.ERR_DB_UPDATE_L310T;
                     }
                 }
 
@@ -193,7 +193,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 呈茶指示区分
             updateData.KbTeicyaSiji = (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.REGIST) ? L3Constant.DB.KB_TSIJI.DOING : L3Constant.DB.KB_TSIJI.NONE;
             updateData.DtKosin = now;
-            updateData.CdKsnsya = ServiceContext.ProgramId;
+            updateData.CdKsnsya = ServiceContext.UserId;
 
             // 更新条件
             updateData.CdKaisya = cmnKey.KaisyaCd;
