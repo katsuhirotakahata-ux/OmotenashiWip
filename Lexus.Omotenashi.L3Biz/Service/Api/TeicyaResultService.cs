@@ -176,14 +176,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
             var updateData = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
             // 更新内容
-            updateData.NoTable = int.Parse(arg.TableNo);
+            updateData.NoTable = arg.TableNo;
             updateData.DtKosin = now;
             // 更新条件
             //updateData.CdKaisya = ck.KaisyaCd;
             //updateData.CdTenpo = ck.TenpoCd;
             updateData.CdRtt = arg.RttCd;
             //updateData.CdTarea = arg.TAreaCd;
-            updateData.NoTable = int.Parse(arg.TableNo);
+            updateData.NoTable = arg.TableNo;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateData.TableName + "-UpdateVisitorStatus"));
             DbContext.teicyaResult.UpdateVisitorStatus(updateData, txn);

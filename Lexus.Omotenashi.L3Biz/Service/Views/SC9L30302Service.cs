@@ -311,7 +311,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     statusCode = string.Empty,  // TODO: ステータスコード
                     purposeCode = row[SC9L30302Repository.CD_MOKUTEKI].ToString(),
                     purpose = row[SC9L30302Repository.MJ_MOKUTEKI].ToString(),
-                    tableNo = (int)row[VisitorTenpoInfoT_DTO.NO_TABLE] == int.MinValue ? string.Empty : row[VisitorTenpoInfoT_DTO.NO_TABLE].ToString(),
+                    tableNo = (int)row[VisitorTenpoInfoT_DTO.CD_TABLE_NO] == int.MinValue ? string.Empty : row[VisitorTenpoInfoT_DTO.CD_TABLE_NO].ToString(),
                     teaServing = Int32.Parse(row[VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI].ToString()),
                     teaRequire = Int32.Parse(row[VisitorStatusT_DTO.KB_THUYO].ToString()),
                     facePix = row[SC9L30302Repository.MJ_SKAOIMG].ToString(),
@@ -770,7 +770,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 }
                 var dt = DbContext.SC9L30302.GetTableNums(row[TVWL301M_DTO.CD_KAISYA].ToString(), row[TVWL301M_DTO.CD_TENPO].ToString(), tarea);
                 dict[tarea].tables = dt.AsEnumerable()
-                    .Select(r => new Table { no = (int)r[TVWL302M_DTO.NO_TABLE], people = (int)r["NO_PEOPLE"] })
+                    .Select(r => new Table { no = (int)r[TVWL302M_DTO.CD_TABLE_NO], people = (int)r["NO_PEOPLE"] })
                     .ToList();
             }
 
