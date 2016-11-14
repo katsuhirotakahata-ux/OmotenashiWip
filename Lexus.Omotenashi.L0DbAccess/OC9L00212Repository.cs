@@ -176,8 +176,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                             command.Add(":CD_UMOKUTEKI", mokutekiCd);
                             command.Add(":KB_UMATIGAISYUTU", matiazukariKb);
                             command.Add(":DD_UMODORI", modoriDd);
-                            command.Add(":TM_UMODORI", modoriTm);
-                            command.Add(":MJ_SNTAGYME", sntagymeMj);
+                            command.Add(":TM_UMODORI", modoriTm??"");
+                            command.Add(":MJ_SNTAGYME", sntagymeMj??"");
                             command.Add(":CD_KSNSYA", this.UserId);
                             command.Add(":CD_KSNKINO", this.ProgramId);
 
