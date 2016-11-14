@@ -23,8 +23,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="programId">プログラムID</param>
         /// <param name="connection">DbConnection</param>
-        public ReceptionRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public ReceptionRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion
