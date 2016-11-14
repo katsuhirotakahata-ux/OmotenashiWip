@@ -20,6 +20,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="RelationVal">続柄コード</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns></returns>
-        int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, int RaitenTutiId);
+        int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, decimal RaitenTutiId);
+
+        /// <summary>
+        /// 来店客リスト削除
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        int DelFaceChip(string FaceNotifyId, decimal RaitenTutiId);
     }
 }

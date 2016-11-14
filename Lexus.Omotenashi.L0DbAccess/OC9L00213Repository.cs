@@ -86,33 +86,72 @@ namespace Lexus.Omotenashi.L0DbAccess
                 {
                     try
                     {
-                        foreach (OC9L00213DTO dto in list)
+                        using (DbCommand command = this.Connection.CreateCommand())
                         {
-                            using (DbCommand command = this.Connection.CreateCommand())
+                            foreach (OC9L00213DTO dto in list)
                             {
                                 command.Transaction = tx;
 
+                                // 来店_客リスト 作成/更新
                                 // SQL構築
                                 StringBuilder sql = new StringBuilder();
+                                sql.AppendLine(" UPDATE TVWL227T T227 ");
+                                sql.AppendLine("    SET KN_OKYAKUSE = :KN_OKYAKUSE ");
+                                sql.AppendLine("      , KN_OKYAKUME = :KN_OKYAKUME ");
+                                sql.AppendLine("      , KJ_OKYAKUM = :KJ_OKYAKUM ");
+                                sql.AppendLine("      , KB_ZOKUGARA = :KB_ZOKUGARA ");
+                                sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                                sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                                sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+                                sql.AppendLine("    AND CD_KAOTUTI = :CD_KAOTUTI ");
 
                                 command.CommandText = sql.ToString();
-
-                                // 来店_客リスト 作成
-                                // 来店_客リスト 更新
-
 
                                 // パラメータ構築
                                 command.Add(":CD_RTT", dto.rttCd);
                                 command.Add(":CD_KAOTUTI", dto.kaotutiCd);
-                                command.Add(":CD_CSTMR", dto.cstmrCd);
                                 command.Add(":KN_OKYAKUSE", dto.okyakuseKn);
                                 command.Add(":KN_OKYAKUME", dto.okyakumeKn);
-                                command.Add(":KJ_OKYAKUME", dto.okyakumKj);
+                                command.Add(":KJ_OKYAKUM", dto.okyakumKj);
                                 command.Add(":KB_ZOKUGARA", dto.zokugaraKb);
-                                command.Add(":CD_SKSISYA", this.UserId);
                                 command.Add(":CD_KSNSYA", this.UserId);
-                                command.Add(":CD_SKSIKINO", this.ProgramId);
                                 command.Add(":CD_KSNKINO", this.ProgramId);
+
+                                ret = this.ExecuteNonQuery(command);
+
+
+
+                                //おもてなし_顧客基本・顧客関連性を作成／更新する
+                                sql = new StringBuilder();
+                                sql.AppendLine(" MERGE INTO TVWL010T T010 ");
+                                sql.AppendLine(" USING TVWL227T T227 ");
+                                sql.AppendLine("    ON T227.CD_RTT = :CD_RTT ");
+                                sql.AppendLine("   AND T227.CD_CSTMR = T010.CD_CSTMR ");
+                                sql.AppendLine("  WHEN MATCH THEN UPDATE ");
+                                sql.AppendLine("   SET T010.KN_OKYAKUSE = :KN_OKYAKUSE ");
+                                sql.AppendLine("     , T010.KN_OKYAKUME = :KN_OKYAKUME ");
+                                sql.AppendLine("     , T010.KJ_OKYAKUM = :KJ_OKYAKUM ");
+                                sql.AppendLine("     , T010.CD_KAOTOROKU = 0 ");
+                                sql.AppendLine("     , T010.MJ_SKAOIMG = :MJ_SKAOIMG ");
+                                sql.AppendLine("     , T010.MJ_LKAOIMG = :MJ_LKAOIMG ");
+                                sql.AppendLine("  WHEN NO MATCH THEN INSERT INTO TVWL010T ");
+                                sql.AppendLine("  (CD_CSTMR,CD_KAISYA,KN_OKYAKUSE,KN_OKYAKUME,KJ_OKYAKUM,) ");
+                                sql.AppendLine("  (CD_KAOTOROKU,MJ_SKAOIMG,MJ_LKAOIMG) ");
+                                sql.AppendLine("  VALUES ");
+                                sql.AppendLine("  (:CD_CSTMR,:CD_KAISYA,:KN_OKYAKUSE,:KN_OKYAKUME,:KJ_OKYAKUM,) ");
+                                sql.AppendLine("  (:CD_KAOTOROKU,:MJ_SKAOIMG,:MJ_LKAOIMG) ");
+
+                                command.Parameters.Clear();
+
+                                // パラメータ構築
+                                command.Add(":CD_RTT", dto.rttCd);
+                                command.Add(":KN_OKYAKUSE", dto.okyakuseKn);
+                                command.Add(":KN_OKYAKUME", dto.okyakumeKn);
+                                command.Add(":KJ_OKYAKUM", dto.okyakumKj);
+                                command.Add(":MJ_SKAOIMG", dto.skaoimgMj);
+                                command.Add(":MJ_LKAOIMG", dto.lkaoimgMj);
+
 
                                 ret = this.ExecuteNonQuery(command);
                             }
@@ -209,7 +248,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="RelationVal">続柄コード</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns></returns>
-        public int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, int RaitenTutiId)
+        public int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, decimal RaitenTutiId)
         {
             int ret = 0;
             using (DbCommand command = this.Connection.CreateCommand())
@@ -234,6 +273,36 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_SKSIKINO", this.ProgramId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店客リスト削除
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public int DelFaceChip(string FaceNotifyId,  decimal RaitenTutiId)
+        {
+            int ret = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // 来店_客リスト 作成
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" DELETE FROM TVWL227T T227");
+                sql.AppendLine("  WHERE T227.CD_RTT = :CD_RTT ");
+                sql.AppendLine("    AND T227.CD_KAOTUTI = :CD_KAOTUTI ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", RaitenTutiId);
+                command.Add(":CD_KAOTUTI", FaceNotifyId);
 
                 ret = this.ExecuteNonQuery(command);
             }

@@ -167,7 +167,7 @@ OC9L00213.setModel = function(data) {
         tolerance: 'intersect',
         hoverClass: 'dropTargetVisitChip',
         drop: function (event, ui) {
-            OC9L00213.FaceDragRelationChip($("img", ui.draggable).attr('id'), this.getAttribute('value'), ui.draggable.context.innerHTML);
+            OC9L00213.FaceDragRelationChip($("img", ui.draggable).attr('id'), $(this).attr('value'), $(ui.draggable).html());
         }
     }
     );
@@ -177,10 +177,41 @@ OC9L00213.setModel = function(data) {
         if (!$(this).hasClass('activebtn')) {
             $(this).addClass('activebtn');
             $(this).siblings('.inputRowBox1').removeClass('activebtn');
+            if(!$(this).closest('.visitorInfo').hasClass('modified')){
+                $(this).closest('.visitorInfo').addClass('modified');
+            }
         }
     });
 
+    //delボタン
+    $('.delFacebtn').on('click', function (e) {
+        $.ajax({
+            type: 'POST',
+            url: OC9L00213.controllerPath + '/DelFaceChip',
+            data: {
+                'FaceNotifyId': $(this).next('img').attr('id'),
+                'RaitenTutiId': OC9L00213.RaitenTutiId,
+            },
+            success: function (data) {
+                if (data == 1) {
+                    OC9L00213.load(OC9L00213.KaisyaCode, OC9L00213.TenpoCode, OC9L00213.RaitenTutiId);
+                }
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                console.error(XMLHttpRequest);
+            }
+        });
+    });
+
+    //初期表示
     $('.faceList:not(.pac) span:not(.faceAdd):first').click();
+
+    //INPUT修正
+    $('input', '.popupChip.visitChip').change(function () {
+        if (!$(this).closest('.visitorInfo').hasClass('modified')) {
+            $(this).closest('.visitorInfo').addClass('modified');
+        }
+    });
 }
 
 OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {
@@ -221,7 +252,20 @@ OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {
  * @return {Object} 来店者情報
  */
 OC9L00213.getModel = function() {
-  var data = new Object();
+    var data = { visitorList: [] };
+    $('.visitorInfo').each(function (index, element) {
+        if ($(element).hasClass('modified')) {
+            visitorInfo = {
+                rttCd: OC9L00213.RaitenTutiId,
+                kaotutiCd: $('.faceList:not(.pac) span:eq(' + index + ') img').attr('id'),
+                okyakuseKn: $('#kanasei', element).val(),
+                okyakumeKn: $('#kanamei', element).val(),
+                okyakumKj: $('#kanzime', element).val(),
+                zokugaraKb: $('.inputRowBoxArea .activebtn', element).index(),
+            };
+            data['visitorList'].push(visitorInfo);
+        }
+    });
   return data;
 }
 

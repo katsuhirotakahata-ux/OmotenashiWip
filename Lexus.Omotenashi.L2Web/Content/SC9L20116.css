@@ -423,6 +423,7 @@
 .faceList{
     height: 150px;
     overflow-x:hidden;
+    overflow-y:hidden;
     display: -ms-flexbox;
     -ms-flex: 1;
     -ms-align-items:     center;
@@ -537,4 +538,20 @@
 
 .visitorInfo1 {
     height:100px;
+}
+
+.delFacebtn{
+    position: relative;
+    float: left;
+    font-size: 18px;
+    color: #ffffff;
+    width: 25px;
+    height: 25px;
+    border-radius: 25px;
+    border: 2px solid #ffffff;
+    text-align: center;
+    background-color: black;
+    top: -12px;
+    margin-left: 80px;
+    padding: 0px;
 }

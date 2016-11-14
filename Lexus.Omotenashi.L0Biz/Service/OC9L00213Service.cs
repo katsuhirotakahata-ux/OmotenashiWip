@@ -85,11 +85,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 OC9L00213DTO dto = new OC9L00213DTO();
                 dto.rttCd = visitor.rttCd;
                 dto.kaotutiCd = visitor.kaotutiCd;
-                dto.cstmrCd = visitor.cstmrCd;
                 dto.okyakuseKn = visitor.okyakuseKn;
                 dto.okyakumeKn = visitor.okyakumeKn;
                 dto.okyakumKj = visitor.okyakumKj;
-                dto.zokugaraKb = visitor.zokugaraKb;
+                if (visitor.zokugaraKb > 4) { 
+                    dto.zokugaraKb = 9; 
+                } else { 
+                    dto.zokugaraKb = visitor.zokugaraKb;
+                }
+                list.Add(dto);
             }
             this.DbContext.OC9L00213.UpdateOC9L00213(list);
         }
@@ -101,9 +105,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="RelationVal">続柄コード</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns></returns>
-        public int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, int RaitenTutiId)
+        public int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, decimal RaitenTutiId)
         {
             int ret = this.DbContext.OC9L00213.InsertFaceDragRelationChip(FaceNotifyId, RelationVal, RaitenTutiId);
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店客リスト削除
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public int DelFaceChip(string FaceNotifyId, decimal RaitenTutiId)
+        {
+            int ret = this.DbContext.OC9L00213.DelFaceChip(FaceNotifyId, RaitenTutiId);
 
             return ret;
         }

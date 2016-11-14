@@ -36,7 +36,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns>来店者情報</returns>
         [HttpPost]
-        public object Load(string KaisyaCode, string TenpoCode, int RaitenTutiId)
+        public object Load(string KaisyaCode, string TenpoCode, decimal RaitenTutiId)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. KaisyaCode:{0}, TenpoCode:{1}, RaitenTutiId:{2}", KaisyaCode, TenpoCode, RaitenTutiId));
@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 var watch = Stopwatch.StartNew();
                 foreach(OC9L00213VisitorModel visitor in model.visitorList)
                 {
-                    Log.Trace(string.Format("rttCd:{0}, kaotutiCd:{1}, cstmrCd:{2}, okyakuseKn{3}, okyakumeKn{4}, okyakuseKj{5}, okyakumeKj{6}, zokugaraKb{7}",
+                    Log.Trace(string.Format("rttCd:{0}, kaotutiCd:{1}, cstmrCd:{2}, okyakuseKn{3}, okyakumeKn{4}, okyakumKj{5}, zokugaraKb{6}",
                         visitor.rttCd, visitor.kaotutiCd, visitor.cstmrCd, visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb));
                 }
 
@@ -90,13 +90,33 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns></returns>
         [HttpPost]
-        public int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, int RaitenTutiId)
+        public int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, decimal RaitenTutiId)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. FaceNotifyId:{0}, RelationVal:{1}, RaitenTutiId:{2}", FaceNotifyId, RelationVal, RaitenTutiId));
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
             int ret = l0Context.OC9L00213.InsertFaceDragRelationChip(FaceNotifyId, RelationVal, RaitenTutiId);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店客リスト削除
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        [HttpPost]
+        public int DelFaceChip(string FaceNotifyId, decimal RaitenTutiId)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. FaceNotifyId:{0}, RaitenTutiId:{1}", FaceNotifyId, RaitenTutiId));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+            int ret = l0Context.OC9L00213.DelFaceChip(FaceNotifyId, RaitenTutiId);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 

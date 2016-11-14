@@ -141,7 +141,7 @@ OC9L00212.setModel = function (data) {
  * @return {Object} 受付情報
  */
 OC9L00212.getModel = function () {
-    var currentDate = $("#modoriDate").datepicker("getDate");
+    var currentDate = $("#modoriDate").datepicker("getDate") || new Date();
     var modoriYear = currentDate.getFullYear()
     var data = {
         kaisyaCd: OC9L00212.KaisyaCode,
