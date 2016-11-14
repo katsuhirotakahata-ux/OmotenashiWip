@@ -39,14 +39,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         int MergeTVWL011T(TVWL011TDTO dto, DbTransaction tx);
 
         /// <summary>
-        /// 来店通知_eケアテーブル作成処理
-        /// </summary>
-        /// <param name="dto">来店通知_顧客テーブルDTO</param>
-        /// <param name="tx">トランザクション</param>
-        /// <returns>処理結果</returns>
-        int InsertTVWL205T(TVWL205TDTO dto, DbTransaction tx);
-
-        /// <summary>
         /// スタッフ情報を取得
         /// </summary>
         /// <param name="CdKaisya">会社コード</param>
@@ -54,5 +46,14 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="CdSyain">社員コード</param>
         /// <returns>スタッフ情報</returns>
         DataTable GetMailAddress(string CdKaisya, string CdTenpo, string CdSyain);
+
+        /// <summary>
+        ///  同じフラグと使用者情報を取得
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        DataTable GetShiyoSyaInfo(string CdKaisya, decimal CdVcl, decimal CdCstmr, DbTransaction tx);
     }
 }

@@ -28,9 +28,9 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public TVWL010TDTO CustomerInfo { get; set; }
 
         /// <summary>
-        /// 来訪リストテーブルEntity
+        /// 来訪リストテーブルEntityList
         /// </summary>
-        public TVWL223TDTO PlanInfo { get; set; }
+        public List<TVWL223TDTO> PlanInfoList { get; set; }
 
         /// <summary>
         /// 徒歩フラグ（0：徒歩でない、1：徒歩）
