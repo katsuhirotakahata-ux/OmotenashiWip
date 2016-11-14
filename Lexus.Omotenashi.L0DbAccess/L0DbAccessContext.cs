@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
         public IFaceAuthenticationRepository FaceAuthenticationRepository
         {
-            get { return _FaceAuthenticationRepository ?? (_FaceAuthenticationRepository = new FaceAuthenticationRepository(_programId, UserId, _connection)); }
+            get { return _FaceAuthenticationRepository ?? (_FaceAuthenticationRepository = new FaceAuthenticationRepository(this)); }
         }
         #endregion
     }

@@ -19,8 +19,8 @@ namespace Lexus.Omotenashi.L0DbAccess
     class FaceAuthenticationRepository : BaseRepository, IFaceAuthenticationRepository
     {
         #region コンストラクタ
-        public FaceAuthenticationRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public FaceAuthenticationRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion
@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // 顧客IDを来店通知テーブルから取得する
                 kokyakuId = GetCdCstmrFromRaitenTuti(raitenTutiId);
                 // 続柄使用者として作成
-                zokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Other;
+                zokugara = L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal;
 
                 // おもてなし_顧客基本を更新
                 UpdateTVWL010T(kokyakuId, kaoTutiId);
@@ -103,6 +103,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
+
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
@@ -381,9 +382,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // パラメータ構築;
                 command.Add(":CD_CSTMR", kokyakuId);
                 command.Add(":CD_KAOTUTI", kaoTutiId);
-                command.Add(":CD_SKSISYA", this.UserId);
                 command.Add(":CD_KSNSYA", this.UserId);
-                command.Add(":CD_SKSIKINO", this.ProgramId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
 
                 ret = this.ExecuteNonQuery(command);
