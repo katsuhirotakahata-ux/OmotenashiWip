@@ -58,18 +58,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="TAreaCd"></param>
         /// <param name="TableNo"></param>
         /// <returns></returns>
-        int Set(string kaisyaCd, string tenpoCd, int rttCd, int ChipNo, string TAreaCd, int TableNo)
+        int Set(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, int TableNo)
         {
             int err = (int)ErrCode.OK;
 
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}, ChipNo:{4}, oparationKb:{5}"
-                                    , kaisyaCd, tenpoCd, rttCd, ChipNo, TAreaCd, TableNo));
+            Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5}"
+                                    , kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
 
             // 必須項目エラー
             this.IsStringEmpty(kaisyaCd, "kaisyaCd");
             this.IsStringEmpty(tenpoCd, "tenpoCd");
-            this.IsStringEmpty(TAreaCd, "oparationKb");
+            this.IsStringEmpty(RttCd.ToString(), "RttCd");
+            this.IsStringEmpty(ChipNo.ToString(), "ChipNo");
             if (!TAreaCd.Equals(OPERATION_COPY) &&
                  !TAreaCd.Equals(OPERATION_MARGE))
             {

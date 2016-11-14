@@ -57,9 +57,11 @@
     <Compile Include="Interface\IGetReservationListRepository.cs" />
     <Compile Include="Interface\IGetSettingMasterRepository.cs" />
     <Compile Include="Interface\IVisitorChipRepository.cs" />
+    <Compile Include="Interface\IVisitorTableRepository.cs" />
     <Compile Include="L0DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="VisitorChipRepository.cs" />
+    <Compile Include="VisitorTableRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
