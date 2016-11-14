@@ -535,6 +535,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd.PadRight(3, ' '), tutiCd, parameters);
         }
 
+        #region Ｇメール送信メソッド
+        
         private static string ClientId = ConfigurationManager.AppSettings["NotifyMailClientId"];
         private static string ClientSecret = ConfigurationManager.AppSettings["NotifyMailClientSecret"];
         private static string RefreshToken = ConfigurationManager.AppSettings["NotifyMailRefreshToken"];
@@ -699,6 +701,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             string ret = sr.ReadToEnd();
             sr.Close();
         }
+        #endregion
 
         #endregion
     }
