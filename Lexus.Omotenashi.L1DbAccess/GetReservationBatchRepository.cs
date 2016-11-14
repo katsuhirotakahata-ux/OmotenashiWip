@@ -14,8 +14,8 @@ namespace Lexus.Omotenashi.L1DbAccess
     class GetReservationBatchRepository : BaseRepository, IGetReservationBatchRepository
     {
         #region コンストラクタ
-        public GetReservationBatchRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public GetReservationBatchRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion

@@ -14,8 +14,8 @@ namespace Lexus.Omotenashi.L0DbAccess
     public class OC9L00212Repository : BaseRepository, IOC9L00212Repository
     {
         #region コンストラクタ
-        public OC9L00212Repository(string programId, string userId, DbConnection connection)
-            : base(programId,userId,connection)
+        public OC9L00212Repository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion

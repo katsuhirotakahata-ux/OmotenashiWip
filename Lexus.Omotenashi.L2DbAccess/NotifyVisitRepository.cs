@@ -22,8 +22,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="programId">プログラムID</param>
         /// <param name="connection">DbConnection</param>
-        public NotifyVisitRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public NotifyVisitRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion

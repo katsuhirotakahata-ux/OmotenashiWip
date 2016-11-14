@@ -15,8 +15,8 @@ namespace Lexus.Omotenashi.L1DbAccess
     class UpdReservationRepository : BaseRepository, IUpdReservationRepository
     {
         #region コンストラクタ
-        public UpdReservationRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public UpdReservationRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion

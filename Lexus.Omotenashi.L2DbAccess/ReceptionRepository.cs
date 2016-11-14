@@ -23,8 +23,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="programId">プログラムID</param>
         /// <param name="connection">DbConnection</param>
-        public ReceptionRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public ReceptionRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion
@@ -50,17 +50,17 @@ namespace Lexus.Omotenashi.L2DbAccess
                         // 来店通知テーブル更新処理
                         UpdateRaitenTuti(tx, dto);
 
-                        // 顔通知履歴を更新する
-                        UpdateFaceHistory(tx, dto);
+                        //// 顔通知履歴を更新する
+                        //UpdateFaceHistory(tx, dto);
 
-                        // おもてなし_顧客基本を作成/更新する
-                        InsertOrUpdateOmotenashiCustomer(tx, dto);
+                        //// おもてなし_顧客基本を作成/更新する
+                        //InsertOrUpdateOmotenashiCustomer(tx, dto);
 
-                        // 顧客関連性を作成or更新する
-                        InsertOrUpdateCustomerRelationship(tx, dto);
+                        //// 顧客関連性を作成or更新する
+                        //InsertOrUpdateCustomerRelationship(tx, dto);
 
-                        // 来店_客リストを更新する
-                        UpdateRaitenKyakuList(tx, dto);
+                        //// 来店_客リストを更新する
+                        //UpdateRaitenKyakuList(tx, dto);
 
                         // コミット
                         tx.Commit();
@@ -159,12 +159,12 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine(" UPDATE TVWL225T ");
                 sql.AppendLine("    SET CD_UKEST = :CD_UKEST "); 
                 sql.AppendLine("      , DT_UKETSIKE = SYSDATE "); 
-                sql.AppendLine("      , CD_UKESYA = :CD_UKESYA "); 
-                sql.AppendLine("      , CD_MOKUTEKI = :CD_MOKUTEKI "); 
-                sql.AppendLine("      , MJ_MOKUTEKI = :MJ_MOKUTEKI "); 
-                sql.AppendLine("      , KB_MATIAZUKARI = :KB_MATIAZUKARI "); 
-                sql.AppendLine("      , DD_MODORI = :DD_MODORI "); 
-                sql.AppendLine("      , TM_MODORI = :TM_MODORI "); 
+                sql.AppendLine("      , CD_UKESYA = :CD_UKESYA ");
+                sql.AppendLine("      , CD_UMOKUTEKI = :CD_MOKUTEKI ");
+                sql.AppendLine("      , MJ_UMOKUTEKI = :MJ_MOKUTEKI ");
+                sql.AppendLine("      , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
+                sql.AppendLine("      , DD_UMODORI = :DD_MODORI ");
+                sql.AppendLine("      , TM_UMODORI = :TM_MODORI "); 
                 sql.AppendLine("      , DT_KOSIN = SYSDATE "); 
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA "); 
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -177,7 +177,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":CD_UKESYA", dto.UketukeId.Split('@')[0]);
                 command.Add(":CD_MOKUTEKI", dto.RaitenMokutekiCd);
                 command.Add(":MJ_MOKUTEKI", dto.RaitenMokutekiName);
-                command.Add(":KB_MATIAZUKARI", dto.MatiazukariKbn);
+                command.Add(":KB_UMATIGAISYUTU", dto.MatiazukariKbn);
                 command.Add(":DD_MODORI", dto.ModoriDate);
                 command.Add(":TM_MODORI", dto.ModoriTime);
                 command.Add(":CD_KSNSYA", this.UserId);

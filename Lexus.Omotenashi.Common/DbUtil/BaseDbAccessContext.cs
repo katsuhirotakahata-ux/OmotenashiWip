@@ -12,6 +12,7 @@ namespace Lexus.Omotenashi.Common.DbUtil
         protected string _programId;
         private Func<string> _userIdFunc;
         protected DbConnection _connection;                                       // データベース接続
+        protected DbTransaction _currentTransaction = null;
 
         #region コンストラクタ
 
@@ -42,7 +43,15 @@ namespace Lexus.Omotenashi.Common.DbUtil
             this._userIdFunc = func;
         }
 
-        protected string UserId
+        public string ProgramId
+        {
+            get
+            {
+                return _programId;
+            }
+        }
+
+        public string UserId
         {
             get
             {
@@ -63,6 +72,48 @@ namespace Lexus.Omotenashi.Common.DbUtil
             {
                 return _connection;
             }
+        }
+
+        public DbTransaction CurrentTransaction
+        {
+            get
+            {
+                return _currentTransaction;
+            }
+        }
+
+        public void BeginTransaction()
+        {
+            if (_currentTransaction != null)
+            {
+                throw new Exception("A transaction has been started.");
+            }
+            _connection.Open();
+            _currentTransaction = _connection.BeginTransaction();
+        }
+
+        public void Commit()
+        {
+            if (_currentTransaction == null)
+            {
+                throw new Exception("A transaction has not been started.");
+            }
+            _currentTransaction.Commit();
+            _currentTransaction = null;
+            _connection.Close();
+            _connection = null;
+        }
+
+        public void Rollback()
+        {
+            if (_currentTransaction == null)
+            {
+                throw new Exception("A transaction has not been started.");
+            }
+            _currentTransaction.Rollback();
+            _currentTransaction = null;
+            _connection.Close();
+            _connection = null;
         }
 
         #region IDisposable
