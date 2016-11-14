@@ -226,6 +226,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 sb.Append(dto.DdHkyotei);
                 sb.Append(",");
                 sb.AppendLine(dto.TmHkyotei);
+
+                // 車名を短縮する処理
+                dto.MjSyamei = ChangeSyamei(dto.MjSyamei);
             }
             graphList.Add(graphData);
             model.reservationList = list;
@@ -255,6 +258,37 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             model.graph = graph;
             return model;
+        }
+
+        /// <summary>
+        /// 車名に数字がある場合、数字より前の文字列だけに短縮して返します。
+        /// </summary>
+        /// <param name="syamei">車名</param>
+        /// <returns>短縮した車名</returns>
+        private string ChangeSyamei(string syamei)
+        {
+            // 車名がnullの場合、そのまま返します。
+            if (string.IsNullOrEmpty(syamei))
+            {
+                return syamei;
+            }
+
+            StringBuilder sb = new StringBuilder();
+            // 車名を1文字ずつ取出し、数字があるまで変数に格納します。
+            for (int i = 0; syamei.Length > i; i++)
+            {
+                string checkChar = syamei.Substring(i, 1);
+                int result = 0;
+                if (int.TryParse(checkChar, out result))
+                {
+                    break;
+                }
+                else
+                {
+                    sb.Append(checkChar);
+                }
+            }
+                return sb.ToString();
         }
     }
 }
