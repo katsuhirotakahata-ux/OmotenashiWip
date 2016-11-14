@@ -14,13 +14,11 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="mokutekiCd"></param>
         /// <returns></returns>
-        List<SettingMasterDTO> GetInputAssistanceList(string kaisyaCd, string tenpoCd, decimal rttCd, decimal mokutekiCd);
+        List<SettingMasterDTO> GetInputAssistanceList(string kaisyaCd, string tenpoCd);
 
-        OC9L00212DTO GetOC9L00212(string kaisyaCd, string tenpoCd, decimal rttCd, decimal mokutekiCd);
+        OC9L00212DTO GetOC9L00212(string kaisyaCd, string tenpoCd, decimal rttCd);
 
-        int UpdateOC9L00212(string kaisyaCd, string tenpoCd, decimal rttCd, decimal mokutekiCd, string mokutekiMj, string matiazukariKb, string modoriDd, string modoriTm, string sntagymeMj);
+        int UpdateOC9L00212(string kaisyaCd, string tenpoCd, decimal rttCd, decimal mokutekiCd, string matiazukariKb, string modoriDd, string modoriTm, string sntagymeMj);
     }
 }

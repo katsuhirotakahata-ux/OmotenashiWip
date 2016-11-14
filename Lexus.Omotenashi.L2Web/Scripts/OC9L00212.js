@@ -148,7 +148,6 @@ OC9L00212.getModel = function () {
         tenpoCd: OC9L00212.TenpoCode,
         rttCd: OC9L00212.RaitenTutiId,
         mokutekiCd: OC9L00212.RaitenMokutekiCode,
-        mokutekiMj: $("#mokutekiMj").val(),
         matiazukariKb: $(".matiazukariKb.activebtn").data("kbn"),
         modoriDd: modoriYear + $("#modoriDate").val().replace("/", ""),
         modoriTm: $("#modoriTime").val().replace(":", ""),

@@ -21,6 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ICustomerDetailsService _customerDetailsService;
         private IOC9L00212Service _OC9L00212Service;
         private IOC9L00213Service _OC9L00213Service;
+        private IFaceAuthenticationService _FaceAuthenticationService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -99,6 +100,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IOC9L00213Service OC9L00213
         {
             get { return _OC9L00213Service ?? (_OC9L00213Service = new OC9L00213Service(this)); }
+        }
+
+        /// <summary>
+        /// 顔認証関連共通処理サービスを取得する
+        /// </summary>
+        public IFaceAuthenticationService FaceAuthenticationService
+        {
+            get { return _FaceAuthenticationService ?? (_FaceAuthenticationService = new FaceAuthenticationService(this)); }
         }
         #endregion
     }

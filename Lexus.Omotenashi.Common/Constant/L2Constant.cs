@@ -114,17 +114,17 @@ namespace Lexus.Omotenashi.Common.Constant
             }
 
             /// <summary>
-            /// 名義人同一フラグ
+            /// お客様名同一フラグ
             /// </summary>
             public static class KB_ONAJI
             {
                 /// <summary>
-                /// 名義人と違う
+                /// 違う
                 /// </summary>
                 public static readonly string NotSame = "0";
 
                 /// <summary>
-                /// 名義人と同じ
+                /// 同じ
                 /// </summary>
                 public static readonly string Same = "1";
             }
@@ -159,6 +159,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 有
                 /// </summary>
                 public static readonly string On = "1";
+            }
+
+            /// <summary>
+            /// 複数予約フラグ
+            /// </summary>
+            public static class FG_YOYAKU
+            {
+                /// <summary>
+                /// 1件のみ
+                /// </summary>
+                public static readonly string OneItem = "0";
+
+                /// <summary>
+                /// 複数あり
+                /// </summary>
+                public static readonly string MultipleItems = "1";
             }
 
             /// <summary>
@@ -283,9 +299,9 @@ namespace Lexus.Omotenashi.Common.Constant
             }
 
             /// <summary>
-            /// 受付時待ち預かり区分
+            /// 受付時待ち外出区分
             /// </summary>
-            public static class KB_MATIAZUKARI
+            public static class KB_UMATIGAISYUTU
             {
                 /// <summary>
                 /// 待ち
@@ -293,9 +309,25 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string Wait = "1";
 
                 /// <summary>
-                /// 預り
+                /// 外出
                 /// </summary>
-                public static readonly string Custody = "2";
+                public static readonly string GoOut = "2";
+            }
+
+            /// <summary>
+            /// 再来店フラグ
+            /// </summary>
+            public static class FG_SRAITEN
+            {
+                /// <summary>
+                /// 再来店
+                /// </summary>
+                public static readonly string VisitAgain = "1";
+
+                /// <summary>
+                /// 初回来店
+                /// </summary>
+                public static readonly string FirstVisit = "0";
             }
         }
 
