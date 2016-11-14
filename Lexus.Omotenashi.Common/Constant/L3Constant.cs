@@ -12,7 +12,24 @@ namespace Lexus.Omotenashi.Common.Constant
     public class L3Constant
     {
         #region API定数
+        public static class API_CONST
+        {
+            /// <summary>
+            /// 退店区分
+            /// </summary>
+            public static class KB_TAITEN
+            {
+                /// <summary>
+                /// 取消
+                /// </summary>
+                public const string CANCEL = "0";
 
+                /// <summary>
+                /// 登録
+                /// </summary>
+                public const string REGISTER = "1";
+            }
+        }
         #endregion
 
         #region 設定値マスタ
@@ -35,6 +52,16 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 洗車待ち時間取得 :待ち時間
             /// </summary>
             public const string L30503_WASH_WAIT = "ST03";
+
+            /// <summary>
+            /// 次回呈茶予定の間隔
+            /// </summary>
+            public const string NEXT_TEICYA_TIME = "0001";
+
+            /// <summary>
+            /// 時間経過による呈茶必要
+            /// </summary>
+            public const string IS_TEICYA_TIME = "0002";
         }
         #endregion
 
