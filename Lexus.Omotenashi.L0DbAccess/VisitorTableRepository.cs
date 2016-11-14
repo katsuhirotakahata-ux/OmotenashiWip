@@ -22,6 +22,34 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region メソッド
+
+        int SetUpdateTableNo(string kaisyaCd, string tenpoCd, string TAreaCd, string TableNo, int RttCd, int ChipNo) 
+        {
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText =
+            @"-- 店内エリア情報登録(AC9L30325)
+                UPDATE
+                  TVWL310T
+                SET
+                  CD_TABLE_NO = :TableNo
+                  CD_TAREA    = :TAreaCd
+                WHERE
+                      CD_KAISYA = :kaisyaCd
+                  AND CD_TENPO  = :tenpoCd
+                  AND CD_RTT    = :RttCd
+                  AND NO_RCHIP  = :ChipNo
+             ";
+            cmd.Add(":TableNo",TableNo);
+            cmd.Add(":TAreaCd",TAreaCd);
+            cmd.Add(":kaisyaCd",kaisyaCd);
+            cmd.Add(":tenpoCd",tenpoCd);
+            cmd.Add(":RttCd", RttCd);
+            cmd.Add(":ChipNo", ChipNo);
+           
+            int ret = cmd.ExecuteNonQuery();
+
+            return ret;
+        }
         #endregion
     }
 }

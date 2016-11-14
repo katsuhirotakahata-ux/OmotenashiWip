@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="TAreaCd"></param>
         /// <param name="TableNo"></param>
         /// <returns></returns>
-        int Set(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, int TableNo)
+        int Set(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo)
         {
             int err = (int)ErrCode.OK;
 
@@ -71,11 +71,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             this.IsStringEmpty(tenpoCd, "tenpoCd");
             this.IsStringEmpty(RttCd.ToString(), "RttCd");
             this.IsStringEmpty(ChipNo.ToString(), "ChipNo");
-            if (!TAreaCd.Equals(OPERATION_COPY) &&
-                 !TAreaCd.Equals(OPERATION_MARGE))
-            {
-                throw new ArgumentException("oparationKb");
-            }
+
+            
 
 
             Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

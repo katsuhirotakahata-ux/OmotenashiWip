@@ -10,5 +10,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface IVisitorTableRepository
     {
+        int SetUpdateTableNo(string kaisyaCd, string tenpoCd, string TAreaCd, string TableNo, int RttCd, int ChipNo);
     }
 }

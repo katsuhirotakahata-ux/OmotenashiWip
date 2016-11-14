@@ -21,6 +21,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="TAreaCd"></param>
         /// <param name="TableNo"></param>
         /// <returns></returns>
-        int Set(string kaisyaCd, string tenpoCd, int rttCd, int ChipNo, string TAreaCd, int TableNo);
+        int Set(string kaisyaCd, string tenpoCd, int rttCd, int ChipNo, string TAreaCd, string TableNo);
     }
 }
