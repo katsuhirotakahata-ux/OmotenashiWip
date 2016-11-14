@@ -70,8 +70,12 @@
                           var now = DateTime.Now;
                           var round = 15;
                           var offset = round - (now.Minute % round);
+                          IEnumerable<DateTime> dateList = Enumerable.Range(0, 32)
+                              .Select(i => i * round)
+                              .Select(m => now.AddMinutes(offset + m))
+                              .Where(d => now.Day == d.Day);
                       }
-                      @foreach(var date in Enumerable.Range(0, 32).Select(i => i * round).Select(m => now.AddMinutes(offset + m)).Where(d => now.Day == d.Day)) {
+                      @foreach(var date in dateList) {
                         <option value="@date.ToString("yyyy/MM/dd HH:mm:00")">@date.ToString("HH:mm")</option>
                       }
                   </select>

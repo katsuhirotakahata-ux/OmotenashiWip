@@ -220,8 +220,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-Select-TeicyaSiji"));
 
             // 登録処理
-            //insertData.CdKaisya = cmnKey.KaisyaCd;
-            //insertData.CdTenpo = cmnKey.TenpoCd;
+            insertData.CdKaisya = cmnKey.KaisyaCd;
+            insertData.CdTenpo = cmnKey.TenpoCd;
             insertData.CdRtt = sevInfo.rttCd;
             //insertData.NuSeq = sevInfo.seqNo;
             //insertData.NoTsijiSeq = sijiSeqNumber;

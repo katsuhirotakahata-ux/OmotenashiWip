@@ -115,7 +115,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     var si = new ServingInstructInfo();
                     si.rttCd = arg.RttCd;
                     si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
-                    this.ServiceContext.teicyaSijiService.Set(ck, new[] { si }, txn);
+                    var ret = this.ServiceContext.teicyaSijiService.Set(ck, new[] { si }, txn);
+                    if (ret != ReturnCode.SUCCESS)
+                    {
+                        if (txn != null && !isTran)
+                        {
+                            txn.Rollback();
+                        }
+                        return ret;
+                    }
                 }
 
                 // TODO: テーブルNo登録API実行

@@ -60,18 +60,32 @@
 
      self.id = opts.sc;
      self.name = opts.name;
+     self.category = opts.category;
+     self.detail = opts.detail;
      switch(opts.status) {
-         case '年休':
-             self.backColor = 'L30302-sc-color-holiday';
-             break;
-         case '出勤中':
+         case '1':
              self.backColor = 'L30302-sc-color-work';
+             self.status = '出勤';
              break;
-         case '外出中':
+         case '2':
              self.backColor = 'L30302-sc-color-outside';
+             self.status = '外出';
+             break;
+         case '3':
+             self.backColor = 'L30302-sc-color-holiday';
+             self.status = '退勤';
+             break;
+         case '4':
+             self.backColor = 'L30302-sc-color-holiday';
+             self.status = '休暇';
+             break;
+         case '5':
+             self.backColor = 'L30302-sc-color-work';
+             self.status = '応対';
              break;
          default:
              self.backColor = 'L30302-sc-color-work';
+             self.status = 'その他';
              break;
      }
 

@@ -77,7 +77,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
 
+            // SCスケジュール登録
             var ret = _serviceContext.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
+            // SC在店設定変更通知
+            _serviceContext.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
             
             Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
             return Json(ret);

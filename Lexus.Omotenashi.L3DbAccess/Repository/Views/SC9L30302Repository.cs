@@ -57,7 +57,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L302M.CD_KAISYA,
                         L302M.CD_TENPO,
                         L302M.CD_TAREA,
-                        L302M.NO_TABLE,
+                        L302M.CD_TABLENO,
                         L302M.NO_PEOPLE
                       FROM
                         TVWL302M L302M
@@ -75,21 +75,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 using (var reader = cmd.ExecuteReader())
                 {
                     dt.Columns.Add(new DataColumn(TVWL302M_DTO.CD_TAREA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL302M_DTO.CD_TABLE_NO, typeof(int)));
-                    dt.Columns.Add(new DataColumn("NO_PEOPLE", typeof(int)));
+                    dt.Columns.Add(new DataColumn(TVWL302M_DTO.CD_TABLE_NO, typeof(string)));
+                    dt.Columns.Add(new DataColumn(TVWL302M_DTO.NO_PEOPLE, typeof(int)));
 
                     if (reader.HasRows)
                     {
                         var cdTarea = reader.GetOrdinal(TVWL301M_DTO.CD_TAREA);
                         var noTable = reader.GetOrdinal(TVWL302M_DTO.CD_TABLE_NO);
-                        var noPeople = reader.GetOrdinal("NO_PEOPLE");
+                        var noPeople = reader.GetOrdinal(TVWL302M_DTO.NO_PEOPLE);
 
                         while (reader.Read())
                         {
                             var row = dt.NewRow();
                             row[TVWL301M_DTO.CD_TAREA] = reader.GetString(cdTarea);
-                            row[TVWL302M_DTO.CD_TABLE_NO] = reader.GetInt32(noTable);
-                            row["NO_PEOPLE"] = reader.GetInt32(noPeople);
+                            row[TVWL302M_DTO.CD_TABLE_NO] = reader.GetString(noTable);
+                            row[TVWL302M_DTO.NO_PEOPLE] = reader.GetInt32(noPeople);
                             dt.Rows.Add(row);
                         }
                     }
@@ -325,7 +325,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       SELECT
                         L310T.CD_RTT,
                         -- L310T.CD_OUTAISC,
-                        L310T.NO_TABLE,
+                        L310T.CD_TABLENO,
                         L310T.NO_RCHIP,
                         L310T.KB_RCHIP,
                         L301T.CD_RTT,
@@ -393,7 +393,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 using (var reader = cmd.ExecuteReader())
                 {
                     dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.CD_RTT, typeof(int)));
-                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.CD_TABLE_NO, typeof(int)));
+                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.CD_TABLE_NO, typeof(string)));
                     dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, typeof(int)));
                     dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, typeof(string)));
                     dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, typeof(string)));
@@ -445,7 +445,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             var row = dt.NewRow();
                             row[VisitorTenpoInfoT_DTO.CD_RTT] = rttId;
                             //row[VisitorTenpoInfoT_DTO.CD_OUTAISC] = safeReadString(cdOutaisc, string.Empty);
-                            row[VisitorTenpoInfoT_DTO.CD_TABLE_NO] = safeReadInt(noTable, int.MinValue);
+                            row[VisitorTenpoInfoT_DTO.CD_TABLE_NO] = safeReadString(noTable, string.Empty);
                             row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP] = safeReadInt(noRchip, 1);
                             row[VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP] = reader.GetString(kbRchip);
                             row[VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI] = safeReadString(kbTsiji, L3Constant.DB.KB_TSIJI.NONE);
@@ -481,52 +481,83 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public DataTable GetStaffData(string kaisyaCd, string tenpoCd)
         {
             DataTable dt = new DataTable();
-            string today = DateTime.Now.ToString("yyyyMMdd");
+            DateTime today = DateTime.Now;
 
             using (var cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面
                       SELECT
-                        *
+                        L311T.CD_KAISYA,
+                        L311T.CD_TENPO,
+                        L311T.CD_SYAIN,
+                        L311T.DT_SCHEDULE,
+                        L311T.DT_SCHESTAT,
+                        L311T.DT_SCHEEND,
+                        L311T.KB_SCHEDULE,
+                        L311T.MJ_SCHEDULE,
+                        L222M.KJ_SYAINMEI,
+                        T1.MAX_SEQ_NO
                       FROM
-                        TVWL601T L601T
+                        TVWL311T L311T,
+                        TVWL222M L222M,
+                        (select
+                           TVWL311T.CD_SYAIN,
+                           MAX(TVWL311T.NO_SEQ) as MAX_SEQ_NO
+                         FROM
+                           TVWL311T
+                         WHERE
+                               TVWL311T.CD_KAISYA   = :kaisyaCd
+                           AND TVWL311T.CD_TENPO    = :tenpoCd
+                           AND TO_DATE(TVWL311T.DT_SCHEDULE) = TO_DATE(:today)
+                         GROUP BY
+                           TVWL311T.CD_SYAIN) T1
                       WHERE
-                            L601T.CD_KAISYA = :kaisyaCd
-                        AND L601T.CD_TENPO  = :tenpoCd
-                        AND L601T.DD_YOTEI  = :yotei";
+                            L311T.CD_KAISYA            = :kaisyaCd
+                        AND L311T.CD_TENPO             = :tenpoCd
+                        AND TO_DATE(L311T.DT_SCHEDULE) = TO_DATE(:today)
+                        AND L311T.CD_SYAIN             = L222M.CD_SYAIN(+)
+                        AND L311T.CD_SYAIN             = T1.CD_SYAIN(+)";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
-                cmd.Parameters.Add(new OracleParameter(":yotei", today));
+                cmd.Parameters.Add(new OracleParameter(":today", today));
 
                 cmd.Connection.Open();
                 using (var reader = cmd.ExecuteReader())
                 {
                     if (reader.HasRows)
                     {
-                        dt.Columns.Add(new DataColumn("CD_KAISYA", typeof(string)));
-                        dt.Columns.Add(new DataColumn("CD_TENPO", typeof(string)));
-                        dt.Columns.Add(new DataColumn("CD_SYAIN", typeof(string)));
+                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.CD_KAISYA, typeof(string)));
+                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.CD_TENPO, typeof(string)));
+                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.CD_SYAIN, typeof(string)));
+                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.MJ_SCHEDULE, typeof(string)));
+                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.KB_SCHEDULE, typeof(string)));
+                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.DT_SCHEDULE, typeof(DateTime)));
+                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.DT_SCHEDULE_START, typeof(DateTime)));
+                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.DT_SCHEDULE_END, typeof(DateTime)));
                         dt.Columns.Add(new DataColumn("KJ_SYAINMEI", typeof(string)));
-                        dt.Columns.Add(new DataColumn("DD_YOTEI", typeof(string)));
 
                         var safeStringReader = GenSafeReader<string>(reader, reader.GetString);
                         var safeIntReader = GenSafeReader<int>(reader, reader.GetInt32);
                         var safeDateTimeReader = GenSafeReader<DateTime>(reader, reader.GetDateTime);
 
-                        var cdSyain = reader.GetOrdinal("CD_SYAIN");
+                        var cdSyain = reader.GetOrdinal(StaffScheduleT_DTO.CD_SYAIN);
+                        var mjSchedule = reader.GetOrdinal(StaffScheduleT_DTO.MJ_SCHEDULE);
+                        var kbSchedule = reader.GetOrdinal(StaffScheduleT_DTO.KB_SCHEDULE);
+                        var dtSchedule = reader.GetOrdinal(StaffScheduleT_DTO.DT_SCHEDULE);
                         var kjSyainmei = reader.GetOrdinal("KJ_SYAINMEI");
-                        var ddYotei = reader.GetOrdinal("DD_YOTEI");
 
                         while (reader.Read())
                         {
                             var row = dt.NewRow();
-                            row["CD_KAISYA"] = kaisyaCd;
-                            row["CD_TENPO"] = tenpoCd;
-                            row["CD_SYAIN"] = reader.GetString(cdSyain);
-                            row["KJ_SYAINMEI"] = reader.GetString(kjSyainmei);
-                            row["DD_YOTEI"] = reader.GetString(ddYotei);
+                            row[StaffScheduleT_DTO.CD_KAISYA] = kaisyaCd;
+                            row[StaffScheduleT_DTO.CD_TENPO] = tenpoCd;
+                            row[StaffScheduleT_DTO.CD_SYAIN] = reader.GetString(cdSyain);
+                            row[StaffScheduleT_DTO.KB_SCHEDULE] = safeStringReader(kbSchedule, "1");
+                            row[StaffScheduleT_DTO.MJ_SCHEDULE] = safeStringReader(mjSchedule, string.Empty);
+                            row[StaffScheduleT_DTO.DT_SCHEDULE] = reader.GetDateTime(dtSchedule);
+                            row["KJ_SYAINMEI"] = safeStringReader(kjSyainmei, string.Empty);
                             dt.Rows.Add(row);
                         }
                     }
