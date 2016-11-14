@@ -25,11 +25,11 @@ namespace Lexus.Omotenashi.L1DbAccess
         #region リポジトリ
         public IGetReservationBatchRepository GetReservationBatch
         {
-            get { return _GetReservationBatch ?? (_GetReservationBatch = new GetReservationBatchRepository(_programId, UserId, _connection)); }
+            get { return _GetReservationBatch ?? (_GetReservationBatch = new GetReservationBatchRepository(this)); }
         }
         public IUpdReservationRepository Updreservation
         {
-            get { return _UpdReservation ?? (_UpdReservation = new UpdReservationRepository(_programId, UserId, _connection)); }
+            get { return _UpdReservation ?? (_UpdReservation = new UpdReservationRepository(this)); }
         }
         #endregion
     }

@@ -15,8 +15,8 @@ namespace Lexus.Omotenashi.L0DbAccess
     class GetMessageRepository : BaseRepository, IGetMessageRepository
     {
         #region コンストラクタ
-        public GetMessageRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public GetMessageRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion

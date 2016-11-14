@@ -20,8 +20,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="programId">プログラムID</param>
         /// <param name="connection">DbConnection</param>
-        public IC9L20130Repository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public IC9L20130Repository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion
@@ -142,8 +142,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("SELECT CD_CSTMR ");
                 sql.AppendLine("     , KN_OKYAKUSE ");
                 sql.AppendLine("     , KN_OKYAKUME ");
-                sql.AppendLine("     , KJ_OKYAKUSE ");
-                sql.AppendLine("     , KJ_OKYAKUME ");
+                sql.AppendLine("     , KJ_OKYAKUM ");
                 sql.AppendLine("  FROM TVWL010T ");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND CD_KAOTOROKU = :CD_KAOTOROKU ");
@@ -174,10 +173,10 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("SELECT CD_VCL ");
-                sql.AppendLine("     , CD_OWCSTMR ");
+                sql.AppendLine("     , CD_CSTMR ");
                 sql.AppendLine("     , KB_ZOKUGARA ");
                 sql.AppendLine("  FROM TVWL013T ");
-                sql.AppendLine(" WHERE CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine(" WHERE CD_KANRENCSTMR = :CD_CSTMR ");
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
@@ -285,10 +284,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="kokyakuId">顧客ID</param>
         /// <param name="kanaSei">お客様カナ姓</param>
         /// <param name="kanaMei">お客様カナ名</param>
-        /// <param name="knjSei">お客様漢字姓</param>
-        /// <param name="knjMei">お客様漢字名</param>
+        /// <param name="knjSei">お客さま名漢字</param>
         /// <param name="zokugaraKb">続柄区分</param>
-        public void SaveRaitenKyakuList(DbTransaction tx, decimal raitenTutiId, decimal kaoTutiId, decimal kokyakuId, string kanaSei, string kanaMei, string knjSei, string knjMei, string zokugaraKb)
+        public void SaveRaitenKyakuList(DbTransaction tx, decimal raitenTutiId, decimal kaoTutiId, decimal kokyakuId, string kanaSei, string kanaMei, string knjName, string zokugaraKb)
         {
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -303,8 +301,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , CD_CSTMR ");
                 sql.AppendLine("     , KN_OKYAKUSE ");
                 sql.AppendLine("     , KN_OKYAKUME");
-                sql.AppendLine("     , KJ_OKYAKUSE ");
-                sql.AppendLine("     , KJ_OKYAKUME");
+                sql.AppendLine("     , KJ_OKYAKUM");
                 sql.AppendLine("     , KB_ZOKUGARA ");
                 sql.AppendLine("     , DT_SAKUSEI ");
                 sql.AppendLine("     , DT_KOSIN ");
@@ -319,8 +316,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     , :CD_CSTMR ");
                 sql.AppendLine("     , :KN_OKYAKUSE ");
                 sql.AppendLine("     , :KN_OKYAKUME");
-                sql.AppendLine("     , :KJ_OKYAKUSE ");
-                sql.AppendLine("     , :KJ_OKYAKUME");
+                sql.AppendLine("     , :KJ_OKYAKUM");
                 sql.AppendLine("     , :KB_ZOKUGARA ");
                 sql.AppendLine("     , SYSDATE ");
                 sql.AppendLine("     , SYSDATE ");
@@ -336,10 +332,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":CD_RTT", raitenTutiId);
                 command.Add(":CD_KAOTUTI", kaoTutiId);
                 command.Add(":CD_CSTMR", kokyakuId);
-                command.Add(":KN_OKYAKUSE", kanaSei);//TODO: 変数修正
-                command.Add(":KN_OKYAKUME", kanaMei);//TODO: 変数修正
-                command.Add(":KJ_OKYAKUSE", knjSei);//TODO: 変数修正
-                command.Add(":KJ_OKYAKUME", knjMei);//TODO: 変数修正
+                command.Add(":KN_OKYAKUSE", kanaSei);
+                command.Add(":KN_OKYAKUME", kanaMei);
+                command.Add(":KJ_OKYAKUM", knjName);
                 command.Add(":KB_ZOKUGARA", zokugaraKb);
                 command.Add(":CD_SKSISYA", this.UserId);
                 command.Add(":CD_KSNSYA", this.UserId);

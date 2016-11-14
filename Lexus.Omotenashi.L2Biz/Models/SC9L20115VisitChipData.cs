@@ -94,61 +94,49 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 新規フラグ
         /// </summary>
         [Column("FG_NEW")]
-        public string FgNew { get; set; }        
-        
+        public string FgNew { get; set; }
+
         /// <summary>
-        /// 名義人同一フラグ
+        /// お客様名同一フラグ
         /// </summary>
         [Column("KB_ONAJI")]
         public string KbOnaji { get; set; }
 
         /// <summary>
-        /// 名義人名カナ姓
+        /// お客様カナ姓
         /// </summary>
-        [Column("KN_MEIGISEI")]
-        public string KnMeigisei { get; set; }
+        [Column("KN_OKYAKUSE")]
+        public string KnOkyakuse { get; set; }
 
         /// <summary>
-        /// 名義人名カナ名
+        /// お客様カナ名
         /// </summary>
-        [Column("KN_MEIGIMEI")]
-        public string KnMeigimei { get; set; }
+        [Column("KN_OKYAKUME")]
+        public string KnOkyakume { get; set; }
 
         /// <summary>
-        /// 名義人名漢字姓
+        /// お客さま名漢字
         /// </summary>
-        [Column("KJ_MEIGISEI")]
-        public string KjMeigisei { get; set; }
+        [Column("KJ_OKYAKUM")]
+        public string KjOkyakum { get; set; }
 
         /// <summary>
-        /// 名義人名漢字名
-        /// </summary>
-        [Column("KJ_MEIGIMEI")]
-        public string KjMeigimei { get; set; }
-
-        /// <summary>
-        /// 使用者カナ姓
+        /// 使用者名カナ姓
         /// </summary>
         [Column("KN_SIYOSEI")]
         public string KnSiyosei { get; set; }
 
         /// <summary>
-        /// 使用者カナ名
+        /// 使用者名カナ名
         /// </summary>
         [Column("KN_SIYOMEI")]
         public string KnSiyomei { get; set; }
 
         /// <summary>
-        /// 使用者漢字姓
+        /// 使用者名漢字
         /// </summary>
-        [Column("KJ_SIYOSEI")]
-        public string KjSiyosei { get; set; }
-
-        /// <summary>
-        /// 使用者漢字名
-        /// </summary>
-        [Column("KJ_SIYOMEI")]
-        public string KjSiyomei { get; set; }
+        [Column("KJ_SIYOM")]
+        public string KjSiyom { get; set; }
 
         /// <summary>
         /// 登録ＮＯ陸支名称
@@ -203,6 +191,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("KJ_MOKUTEKI")]
         public string MjMokuteki { get; set; }
+
+        /// <summary>
+        /// 来店通知来店目的名称
+        /// </summary>
+        [Column("MJ_RTMOKUTEKI")]
+        public string MjRtmokuteki { get; set; }
         
         /// <summary>
         /// 活動
@@ -247,12 +241,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string KjTntsv { get; set; }
 
         /// <summary>
-        /// 待ち預かり区分
-        /// </summary>
-        [Column("KB_MATIAZUKARI")]
-        public string KbMatiazukari { get; set; }
-
-        /// <summary>
         /// 引渡予定日
         /// </summary>
         [Column("DD_HKYOTEI")]
@@ -263,18 +251,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("TM_HKYOTEI")]
         public string TmHkyotei { get; set; }
-
-        /// <summary>
-        /// 引渡希望日
-        /// </summary>
-        [Column("DD_MODORI")]
-        public string DdModori { get; set; }
-
-        /// <summary>
-        /// 引渡希望時間
-        /// </summary>
-        [Column("TM_MODORI")]
-        public string TmModori { get; set; }
 
         /// <summary>
         /// 受付日時
@@ -328,19 +304,68 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 受付時来店目的コード
         /// </summary>
         [Column("CD_UMOKUTEKI")]
-        public string CdUMokuteki { get; set; }
+        public string CdUmokuteki { get; set; }
 
         /// <summary>
         /// 受付時来店目的名称
         /// </summary>
         [Column("MJ_UMOKUTEKI")]
-        public string MJUMokuteki { get; set; }
+        public string MjUmokuteki { get; set; }
 
         /// <summary>
-        /// 受付時待ち預かり区分
+        /// 受付時待ち外出区分
         /// </summary>
-        [Column("KB_UMATIAZUKARI")]
-        public string KbUMatiazukari { get; set; }
+        [Column("KB_UMATIGAISYUTU")]
+        public string KbUmatigaisyutu { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定日
+        /// </summary>
+        [Column("DD_UMODORI")]
+        public string DdUmodori { get; set; }
+
+        /// <summary>
+        /// 受付時戻り予定時間
+        /// </summary>
+        [Column("TM_UMODORI")]
+        public string TmUmodori { get; set; }
+
+        /// <summary>
+        /// 再来店フラグ
+        /// </summary>
+        [Column("FG_SRAITEN")]
+        public string FgSraiten { get; set; }
+
+        /// <summary>
+        /// 前回来店日時
+        /// </summary>
+        [Column("DT_ZRAITEN")]
+        public DateTime DtZraiten { get; set; }
+
+        /// <summary>
+        /// 非通知種別名称
+        /// </summary>
+        [Column("MJ_HTNM")]
+        public string MjHtnm { get; set; }
+
+        /// <summary>
+        /// 非通知メモ
+        /// </summary>
+        [Column("MJ_HTMEMO")]
+        public string MjHtmemo { get; set; }
+
+        /// <summary>
+        /// 非通知登録日時
+        /// </summary>
+        [Column("DT_HTTR")]
+        public DateTime DtHttr { get; set; }
+
+        /// <summary>
+        /// 非通知登録社員名
+        /// </summary>
+        [Column("KJ_HTTRMEI")]
+        public string KjHttrmei { get; set; }
+
         #endregion
     }
 }

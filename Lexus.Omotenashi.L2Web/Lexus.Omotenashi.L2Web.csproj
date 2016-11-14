@@ -254,6 +254,7 @@
     <Content Include="Image\log2.png" />
     <Content Include="Image\SC9L20115\Car000.png" />
     <Content Include="Image\SC9L20115\DeleteIcon.png" />
+    <Content Include="Image\SC9L20115\FaceMore.png" />
     <Content Include="Image\SC9L20115\NotificationSetting.png" />
     <Content Include="Image\SC9L20115\PrinterSetting.png" />
     <Content Include="Image\SC9L20121\BtnBefore01.png" />

@@ -61,5 +61,20 @@ namespace Lexus.Omotenashi.Common.MVCUtil
         {
             get { return this._userIdFunc; }
         }
+
+        public void Start()
+        {
+            this._context.BeginTransaction();
+        }
+
+        public void Success()
+        {
+            this._context.Commit();
+        }
+
+        public void Abort()
+        {
+            this._context.Rollback();
+        }
     }
 }

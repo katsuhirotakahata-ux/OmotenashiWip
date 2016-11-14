@@ -169,29 +169,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
-        /// 来店通知情報の顔紐づけ情報を更新
-        /// </summary>
-        /// <param name="KaoTutiId">顔通知ID</param>
-        /// <param name="RaitenTutiId">来店通知ID</param>
-        /// <param name="KokyakuId">顧客ID(使用者)</param>
-        /// <param name="KokyakuId">顧客ID</param>
-        /// <returns>更新結果</returns>
-        public string UpdateVisitChipFaceInfo(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId)
-        {
-            // 顔画像の排他チェック
-            if (!KaoHimodukeExclusiveCheck(KaoTutiId))
-            {
-                // 排他エラー
-                return ResultCode.ExclusiveError;
-            }
-
-            // 更新処理
-            this.DbContext.SC9L20115Repository.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId);
-            
-            return ResultCode.Success;
-        }
-
-        /// <summary>
         /// 顔画像情報の削除処理
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>

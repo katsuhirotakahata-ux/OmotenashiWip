@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 
@@ -55,7 +56,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// <summary>
             /// 顔画像紐づけ処理
             /// </summary>
-            public static readonly string[] FacePictureAssign = { "2150" };
+            public static readonly string[] FacePictureAssign = { "2150", "4140" };
 
             /// <summary>
             /// 顔画像削除処理
@@ -215,16 +216,22 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             string resultCode = "0";
             string message = string.Empty;
 
+            string param =
+                string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], UseKokyakuId=[{2}], KokyakuId=[{3}], CameraCode=[{4}])",
+                KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId, CameraCode);
+
+            Log.Info(" 顔写真の紐づけ処理 開始" + param);
+
+            // 更新処理
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L20115", this.Context);
+
             try
             {
-                string param = 
-                    string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], UseKokyakuId=[{2}], KokyakuId=[{3}], CameraCode=[{4}])",
-                    KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId, CameraCode);
+                l0Context.Start();
 
-                Log.Info(" 顔写真の紐づけ処理 開始" + param);
-                
-                // 更新処理
-                resultCode = this.Context.SC9L20115Service.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId);
+                resultCode = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId);
+
+                l0Context.Success();
 
                 if (SC9L20115Service.ResultCode.Success.Equals(resultCode))
                 {
@@ -240,12 +247,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
             catch (Exception e)
             {
+                l0Context.Abort();
+
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
-
+                resultCode = "9999";
                 message = "顔写真の紐づけ処理に失敗しました。再度操作して下さい。";
             }
-
 
             Log.Info(" 顔写真の紐づけ処理 終了");
             return Json(new { ResultCode = resultCode,  Message = message });
@@ -291,6 +299,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
 
+                resultCode = "9999";
                 message = "削除処理に失敗しました。再度操作して下さい。";
             }
 
@@ -355,6 +364,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
 
+                resultCode = "9999";
                 message = "受付完了失敗しました。再度操作して下さい。";
             }
 
@@ -401,7 +411,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 排他エラー
                     Log.Info(" 受付完了処理 排他エラー ");
-                    resultCode = "1";
+                    resultCode = "7000";
                     message = "別端末で更新済の為、画面を最新化します。";
                 }
             }
@@ -410,7 +420,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
 
-                resultCode = "1";
+                resultCode = "9999";
                 message = "来店通知チップ削除処理に失敗しました。再度操作して下さい。";
             }
 
@@ -453,7 +463,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 排他エラー
                     Log.Info(" 受付完了処理 排他エラー ");
                     message = "別端末で更新済の為、画面を最新化します。";
-                    resultCode = "1";
+                    resultCode = "7000";
                 }
             }
             catch (Exception e)
@@ -461,8 +471,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
 
+                resultCode = "9999";
                 message = "来店通知チップ削除取消処理に失敗しました。再度操作して下さい。";
-                resultCode = "1";
             }
 
             Log.Info(" 来店通知チップ削除取消処理 完了");
@@ -503,8 +513,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 排他エラー
                     Log.Info(" 来店通知チップ非通知解除処理 排他エラー ");
+                    resultCode = "7000";
                     message = "既に別端末で更新済の為、受付完了失敗しました。";
-                    resultCode = "1";
                 }
             }
             catch (Exception e)
@@ -512,8 +522,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
 
+                resultCode = "9999";
                 message = "非通知解除処理に失敗しました。再度操作して下さい。";
-                resultCode = "1";
             }
 
             Log.Info(" 来店通知チップ非通知解除処理");
