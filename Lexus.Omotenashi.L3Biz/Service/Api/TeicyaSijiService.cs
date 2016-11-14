@@ -110,7 +110,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     if (upd_Cnt == 0)
                     {
                         Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L301T));
-                        if (txn != null)
+                        if (txn != null && !isTran)
                             txn.Rollback();
                         return ReturnCode.ERR_DB_UPDATE_L301T;
                     }
@@ -124,7 +124,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     if (ins_Cnt == 0)
                     {
                         Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L302T));
-                        if (txn != null)
+                        if (txn != null && !isTran)
                             txn.Rollback();
                         return ReturnCode.ERR_DB_UPDATE_L302T;
                     }

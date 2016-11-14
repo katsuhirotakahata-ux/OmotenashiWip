@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string CD_TENPO_AREA = "CD_TAREA";
 
         /// <summary>カラム名：テーブルNo</summary>
-        public const string NO_TABLE = "NO_TABLE";
+        public const string CD_TABLE_NO = "CD_TABLE_NO";
 
         /// <summary>カラム名：呈茶指示フラグ</summary>
         public const string KB_TEICYA_SIJI = "KB_TSIJI";
@@ -108,8 +108,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// テーブルNo
         /// </summary>
-        [Column(NO_TABLE)]
-        public int? NoTable { get; set; }
+        [Column(CD_TABLE_NO)]
+        public string NoTable { get; set; }
 
         /// <summary>
         /// 呈茶指示フラグ

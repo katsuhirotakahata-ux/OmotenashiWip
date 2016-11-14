@@ -75,8 +75,12 @@
     <Compile Include="Service\Interface\IGetReservationListService.cs" />
     <Compile Include="Service\Interface\IGetSettingMasterService.cs" />
     <Compile Include="Service\Interface\ILoginService.cs" />
+    <Compile Include="Service\Interface\IVisitorChipService.cs" />
+    <Compile Include="Service\Interface\IVisitorTableService.cs" />
     <Compile Include="Service\L0ServiceContext.cs" />
     <Compile Include="Service\LoginService.cs" />
+    <Compile Include="Service\VisitorChipService.cs" />
+    <Compile Include="Service\VisitorTableService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
