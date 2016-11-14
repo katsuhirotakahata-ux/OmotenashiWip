@@ -22,10 +22,7 @@
     <li><input class="inputRowBox2" type="text" id="modoriTime" value="@vmodel.modoriTm" maxlength="5"/></li>
 </ul>
 <ul class="inputRow justcont"id="InputAssistance">
-@*    <li class="inputRowBox3">エア<br>チェック</li>
-    <li class="inputRowBox3">タッチ<br>アップ</li>
-    <li class="inputRowBox3">虫取り</li>
-    <li class="inputRowBox3">タイヤ<br>WAX</li>*@
+
     @if (vmodel.InputAssistanceList != null)
     {
         foreach (var item in vmodel.InputAssistanceList)
@@ -38,4 +35,3 @@
     <li><textarea class="inputRowText" id="sntagymeMj" maxlength="1024">@vmodel.sntagymeMj</textarea></li>
 </ul>
 @Html.Hidden("mokutekiCd", vmodel.mokutekiCd)
-@Html.Hidden("mokutekiMj", vmodel.mokutekiMj)
