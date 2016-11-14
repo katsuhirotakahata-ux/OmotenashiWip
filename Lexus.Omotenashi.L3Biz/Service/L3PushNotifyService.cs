@@ -101,6 +101,13 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VISITOR_TENPO_OUT_RAITEN = 2240,
             #endregion
+
+            #region 店内お客様位置
+            /// <summary>
+            /// 通知ID:4030  エリア移動操作:お客様行先管理 ⇒ お客様行先管理
+            /// </summary>
+            VISITOR_TENPO_POSITION = 4030,
+            #endregion
         }
         #endregion
 
@@ -276,7 +283,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         public PushResult SendNotifyScScheduleSet(string funcId, CommonKey cmnKey)
         {
-            // お客様行先管理へ通知送信
+            // TODO: SC在店設定変更通知
             return SendNotifyCommon(PushNotify.ID.VISITOR_TENPO_OUT_PARKING, funcId, cmnKey);
         }
 
@@ -366,6 +373,32 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
 
             return ret;
+        }
+
+        /// <summary>
+        /// 店内お客様位置通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <param name="cdTareaPrev">移動元店内エリアコード</param>
+        /// <param name="cdTareaNext">移動先店内エリアコード</param>
+        /// <returns></returns>
+        public PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, int rttId, int chipNo, string cdTareaPrev, string cdTareaNext)
+        {
+            if (Util.IsNullOrEmpty(cdTareaPrev) || Util.IsNullOrEmpty(cdTareaNext))
+                return new PushResult(PushNotify.PARA_ERR);
+
+            var pushId = PushNotify.ID.VISITOR_TENPO_POSITION;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
+            param[PushNotify.TENPO_CD] = ck.TenpoCd;
+            param[PushNotify.RTT_CD] = rttId.ToString();
+            param[PushNotify.MOVE_PREV_PARKING_AREA] = cdTareaPrev;
+            param[PushNotify.MOVE_NEXT_PARKING_AREA] = cdTareaNext;
+
+            return SendNotify(pushId, funcId, ck, param);
         }
 
         /// <summary>

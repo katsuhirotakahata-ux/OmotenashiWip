@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         public const string CD_TAREA = "CD_TAREA";
 
         /// <summary>カラム名：テーブルNO</summary>
-        public const string CD_TABLE_NO = "CD_TABLE_NO";
+        public const string CD_TABLE_NO = "CD_TABLENO";
 
         /// <summary>カラム名：テーブル人数</summary>
         public const string NO_PEOPLE = "NO_PEOPLE";

@@ -300,7 +300,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 idDict[aId.ToString()] = (int)aId;
             });
             // 人エリア移動
-            //addId(PushNotify.ID.VISITOR_POSITION_REGIST);
+            addId(PushNotify.ID.VISITOR_TENPO_POSITION);
             //// 来店通知
             //addId(PushNotify.ID.VISIT_PURPOSE_WIN_CUSTOMER);
             //addId(PushNotify.ID.VISIT_PURPOSE_IPAD_CUSTOMER);
@@ -322,6 +322,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             //// 退店
             //addId(PushNotify.ID.VISITOR_TENPO_OUT_VISITOR);
             //addId(PushNotify.ID.TENPO_OUT_CANCEL_CUSTOMER);
+            // SCスケジュール変更
+            addId(PushNotify.ID.SC_SCHEDULE_SET_VISITOR);
             // SMB
             //procID(PushNotify.ID.SMB_START_CUSTOMER_WIN);
             //procID(PushNotify.ID.SMB_COMP_CUSTOMER_WIN);
@@ -331,7 +333,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             //procID(PushNotify.ID.TODO_DELAY_DETECT);
             //procID(PushNotify.ID.TODO_CHECK_REGISTER);
             //procID(PushNotify.ID.SAGYO_COMP_DETECT);
-            //addId(PushNotify.ID.FULL_SEAT);
+            //addId(PushNotify.ID.FULL_SEAT);   
 
             var addProp = new Action<string>((name) =>
             {

@@ -18,7 +18,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGeneralNotificationRepository _GeneralPurposeNotification;
         private IGetReservationListRepository _ReservationList;
         private IGetSettingMasterRepository _SettingMaster;
-        private IVisitorTableRepository _SetTableNo;
+        private IVisitorTableRepository _VisitorTable;
+        private IVisitorChipRepository _VisitorChip;
         #endregion
 
         #region コンストラクタ
@@ -58,9 +59,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _SettingMaster ?? (_SettingMaster = new GetSettingMasterRepository(this)); }
         }
-        public IVisitorTableRepository SetTableNo
+        public IVisitorTableRepository VisitorTable
         {
-            get { return _SetTableNo ?? (_SetTableNo = new VisitorTableRepository(this)); }
+            get { return _VisitorTable ?? (_VisitorTable = new VisitorTableRepository(this)); }
+        }
+        public IVisitorChipRepository VisitorChip
+        {
+            get { return _VisitorChip ?? (_VisitorChip = new VisitorChipRepository(this)); }
         }
         #endregion
     }

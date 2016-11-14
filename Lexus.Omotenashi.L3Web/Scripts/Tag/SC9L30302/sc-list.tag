@@ -47,7 +47,7 @@
             <p class="L30302-sc-title-text">SC</p>
         </div>
         <div class="L30302-staffs">
-            <sc-chip each="{staffs}" sc="{id}" name="{name}" status="{status}"></sc-chip>
+            <sc-chip each="{staffs}" sc="{id}" name="{name}" category="{category}" detail="{detail}"></sc-chip>
         </div>
     </div>
 

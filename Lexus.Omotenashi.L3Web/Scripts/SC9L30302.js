@@ -76,50 +76,8 @@ var L30302Model;
          * 通知ID
          */
         NOTIFY_ID: {
-            /**
-             * 来店通知
-             */
-            RAITEN: 2030,
-            /**
-             * 担当者通知
-             */
-            TANTOU: 4010,
-            /**
-             * 呈茶通知
-             */
-            TEICHA: 4020,
-            /**
-             * 人エリア移動通知
-             */
-            AREA_MOVE: 4030,
-            /**
-             * 作業状況通知
-             */
-            STATUS: 4050,
-            /**
-             * 作業完了直前通知
-             */
-            COMPLETE: 4060,
-            /**
-             * TODO通知
-             */
-            TODO: 4070,
-            /**
-             * 引渡時間変更通知
-             */
-            CHANGE_TIME: 4080,
-            /**
-             * 納車通知
-             */
-            NOUSYA: 4100,
-            /**
-             * 退店通知
-             */
-            OUTSIDE: 4120,
-            /**
-             * 満席通知
-             */
-            FULL: 4130
+            ids: { },
+            props: { },
         },
 
         /**
@@ -310,9 +268,9 @@ var L30302Model;
             this.statusCode = '';
             /**
              * テーブルNo
-             * @type {number}
+             * @type {string}
              */
-            this.tableNo = null;
+            this.tableNo = '';
             /**
              * 応対SC社員コード
              * @type {string}
@@ -447,9 +405,9 @@ var L30302Model;
         Table: function() {
             /**
              * テーブルNo
-             * @type {number}
+             * @type {string}
              */
-            this.no = 0;
+            this.no = '';
             /**
              * 着席可能人数
              * @type {number}
@@ -920,9 +878,7 @@ var app = {
      * スタッフデータ
      */
     // TODO: スタッフスケジュール取得
-    staffs:{
-        '1': {id: '1', name:'スタッフ1', status:'出勤'}
-    },
+    staffs:{ },
 
     /**
      * ドラッグ操作中フラグ
@@ -1017,7 +973,7 @@ $(function () {
                         });
                     }
                     break;
-                case L30302.NOTIFY_ID.ids.VISITOR_POSI:                  // 人エリア移動通知
+                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_POSITION:                  // 人エリア移動通知
                     // 移動元・移動先の2エリアを更新
                     var prev = L30302.NOTIFY_ID.props.movePrevParkingArea;
                     if (prev in elm.para) {

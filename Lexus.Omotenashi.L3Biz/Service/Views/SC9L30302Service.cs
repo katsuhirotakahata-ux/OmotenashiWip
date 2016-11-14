@@ -231,9 +231,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public string name { get; set; }
         /// <summary>
-        /// ステータス
+        /// 区分
         /// </summary>
-        public string status { get; set; }
+        public string category { get; set; }
+        /// <summary>
+        /// 詳細
+        /// </summary>
+        public string detail { get; set; }
     }
 
     /// <summary>
@@ -248,7 +252,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// テーブル番号
         /// </summary>
-        public int no { get; set; }
+        public string no { get; set; }
         /// <summary>
         /// テーブル着席可能人数
         /// </summary>
@@ -311,7 +315,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     statusCode = string.Empty,  // TODO: ステータスコード
                     purposeCode = row[SC9L30302Repository.CD_MOKUTEKI].ToString(),
                     purpose = row[SC9L30302Repository.MJ_MOKUTEKI].ToString(),
-                    tableNo = (int)row[VisitorTenpoInfoT_DTO.CD_TABLE_NO] == int.MinValue ? string.Empty : row[VisitorTenpoInfoT_DTO.CD_TABLE_NO].ToString(),
+                    tableNo = row[VisitorTenpoInfoT_DTO.CD_TABLE_NO].ToString(),
                     teaServing = Int32.Parse(row[VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI].ToString()),
                     teaRequire = Int32.Parse(row[VisitorStatusT_DTO.KB_THUYO].ToString()),
                     facePix = row[SC9L30302Repository.MJ_SKAOIMG].ToString(),
@@ -370,9 +374,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 yield return new Staff()
                 {
-                    id = s["CD_SYAIN"].ToString(),
+                    id = s[StaffScheduleT_DTO.CD_SYAIN].ToString(),
                     name = s["KJ_SYAINMEI"].ToString(),
-                    status = "年休" // TODO: スケジュール取得
+                    category = s[StaffScheduleT_DTO.KB_SCHEDULE].ToString(),
+                    detail = s[StaffScheduleT_DTO.MJ_SCHEDULE].ToString()
                 };
             }
         }
@@ -465,16 +470,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
             if (ret == ReturnCode.SUCCESS)
             {
-                // TODO: 共通PUSH通知処理実装後書き換え
-                //var context = new L0ServiceContext(FUNC_ID);
-                //var param = new Dictionary<string, string>();
-                //param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
-                //param[PushNotify.TENPO_CD] = ck.TenpoCd;
-                //param[PushNotify.RTT_CD] = va.RttCd.ToString();
-                //param[PushNotify.MOVE_PREV_PARKING_AREA] = prevTAreaCd;
-                //param[PushNotify.MOVE_NEXT_PARKING_AREA] = va.TAreaCd;
-                //ServiceContext.L3PushNotify.SendNotify(FUNC_ID, ck, va.RttId, va.ChipNo, prevTAreaCd, va.TareaCd);
-                //context.GeneralPurposeNotification.Notify(ck.KaisyaCd, ck.TenpoCd, ((int)PushNotify.ID.VISITOR_POSI).ToString(), param);
+                // 人エリア移動通知
+                ServiceContext.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, ck, va.RttCd, va.ChipNo, prevTAreaCd, va.TAreaCd);
                 return ReturnCode.SUCCESS;
             }
             return ret;
@@ -770,7 +767,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 }
                 var dt = DbContext.SC9L30302.GetTableNums(row[TVWL301M_DTO.CD_KAISYA].ToString(), row[TVWL301M_DTO.CD_TENPO].ToString(), tarea);
                 dict[tarea].tables = dt.AsEnumerable()
-                    .Select(r => new Table { no = (int)r[TVWL302M_DTO.CD_TABLE_NO], people = (int)r["NO_PEOPLE"] })
+                    .Select(r => new Table { no = r[TVWL302M_DTO.CD_TABLE_NO].ToString(), people = (int)r[TVWL302M_DTO.NO_PEOPLE] })
                     .ToList();
             }
 

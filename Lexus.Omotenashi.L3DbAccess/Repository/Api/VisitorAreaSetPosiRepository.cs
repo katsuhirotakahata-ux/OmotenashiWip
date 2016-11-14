@@ -44,7 +44,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 UPDATE
                   TVWL310T L310T
                 SET
-                  L310T.NO_TABLE     = :tableNo,
+                  L310T.CD_TABLE_NO  = :tableNo,
                   L310T.CD_TAREA     = :tAreaCd,
                   L310T.DT_KOSIN     = :kosinDt,
                   L310T.CD_KSNKINO   = :ksnkinoCd,

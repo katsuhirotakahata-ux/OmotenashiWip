@@ -10,5 +10,33 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface IVisitorChipRepository
     {
+        /// <summary>
+        /// 来店者毎のチップNoの最大値を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        DataTable GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, int rttCd);
+
+        /// <summary>
+        /// コピーチップを作成する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        int SetCopyChip(string kaisyaCd, string tenpoCd, int rttCd, int orgChipNo, int destChipNo);
+
+        /// <summary>
+        /// コピーチップを統合する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        int DelMargeChip(string kaisyaCd, string tenpoCd, int rttCd, int chipNo);
     }
 }
