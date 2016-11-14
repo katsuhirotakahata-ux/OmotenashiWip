@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="TAreaCd"></param>
         /// <param name="TableNo"></param>
         /// <returns></returns>
-        int Set(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo)
+        public int Set(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo)
         {
             int err = (int)ErrCode.OK;
 
@@ -72,8 +72,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             this.IsStringEmpty(RttCd.ToString(), "RttCd");
             this.IsStringEmpty(ChipNo.ToString(), "ChipNo");
 
-            
-
+            int ret = this.DbContext.SetTableNo.SetUpdateTableNo(kaisyaCd, tenpoCd, TAreaCd, TableNo, RttCd, ChipNo);
 
             Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return err;

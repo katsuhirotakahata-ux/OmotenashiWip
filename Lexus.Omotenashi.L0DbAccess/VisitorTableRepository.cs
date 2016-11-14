@@ -23,7 +23,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         #region メソッド
 
-        int SetUpdateTableNo(string kaisyaCd, string tenpoCd, string TAreaCd, string TableNo, int RttCd, int ChipNo) 
+        public int SetUpdateTableNo(string kaisyaCd, string tenpoCd, string TAreaCd, string TableNo, int RttCd, int ChipNo) 
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -39,7 +39,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                   AND CD_RTT    = :RttCd
                   AND NO_RCHIP  = :ChipNo
              ";
+            
             cmd.Add(":TableNo",TableNo);
+
             cmd.Add(":TAreaCd",TAreaCd);
             cmd.Add(":kaisyaCd",kaisyaCd);
             cmd.Add(":tenpoCd",tenpoCd);
