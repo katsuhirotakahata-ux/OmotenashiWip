@@ -50,17 +50,17 @@ namespace Lexus.Omotenashi.L2DbAccess
                         // 来店通知テーブル更新処理
                         UpdateRaitenTuti(tx, dto);
 
-                        // 顔通知履歴を更新する
-                        UpdateFaceHistory(tx, dto);
+                        //// 顔通知履歴を更新する
+                        //UpdateFaceHistory(tx, dto);
 
-                        // おもてなし_顧客基本を作成/更新する
-                        InsertOrUpdateOmotenashiCustomer(tx, dto);
+                        //// おもてなし_顧客基本を作成/更新する
+                        //InsertOrUpdateOmotenashiCustomer(tx, dto);
 
-                        // 顧客関連性を作成or更新する
-                        InsertOrUpdateCustomerRelationship(tx, dto);
+                        //// 顧客関連性を作成or更新する
+                        //InsertOrUpdateCustomerRelationship(tx, dto);
 
-                        // 来店_客リストを更新する
-                        UpdateRaitenKyakuList(tx, dto);
+                        //// 来店_客リストを更新する
+                        //UpdateRaitenKyakuList(tx, dto);
 
                         // コミット
                         tx.Commit();

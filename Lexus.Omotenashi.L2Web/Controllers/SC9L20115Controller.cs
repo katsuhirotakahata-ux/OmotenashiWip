@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 
@@ -215,15 +216,18 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             string resultCode = "0";
             string message = string.Empty;
 
+            string param =
+                string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], UseKokyakuId=[{2}], KokyakuId=[{3}], CameraCode=[{4}])",
+                KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId, CameraCode);
+
+            Log.Info(" 顔写真の紐づけ処理 開始" + param);
             try
             {
-                string param = 
-                    string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], UseKokyakuId=[{2}], KokyakuId=[{3}], CameraCode=[{4}])",
-                    KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId, CameraCode);
-
-                Log.Info(" 顔写真の紐づけ処理 開始" + param);
                 
                 // 更新処理
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L20115", this.Context);
+
+
                 resultCode = this.Context.SC9L20115Service.UpdateVisitChipFaceInfo(KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId);
 
                 if (SC9L20115Service.ResultCode.Success.Equals(resultCode))
