@@ -17,7 +17,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        DataTable GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, int rttCd);
+        int GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, int rttCd);
 
         /// <summary>
         /// コピーチップを作成する

@@ -109,15 +109,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // チップの最大数を取得
             SqlTraceLog(LogDiv.SQL_START, "GetVisitorMaxChipNo");
-            DataTable maxchip = this.DbContext.VisitorChip.GetVisitorMaxChipNo(kaisyaCd, tenpoCd, rttCd);
+            int ret = this.DbContext.VisitorChip.GetVisitorMaxChipNo(kaisyaCd, tenpoCd, rttCd);
             SqlTraceLog(LogDiv.SQL_END, "GetVisitorMaxChipNo");
-            if (maxchip != null && maxchip.Rows.Count > 0)
-            {
-                int.TryParse(maxchip.Rows[0]["MAX_NOCHIP"].ToString(), out ChipMaxNo);
+            if (ret != 0) {
+                // チップNoが99か確認
+                ChipMaxNo = ret;
                 if (ChipMaxNo >= MAX_CHIP_NO)
                     throw new ApplicationException("Copy Chip Create Err (AC9L30322 GetVisitorMaxChipNo " + "パラメータ:" + "ChipMaxNo:" + ChipMaxNo);
 
-                // チップ番号を採番
+                // チップNoを採番
                 ChipMaxNo++;
             }
 

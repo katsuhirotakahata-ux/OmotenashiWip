@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public DataTable GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, int rttCd)
+        public int GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, int rttCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" SELECT MAX(NO_RCHIP) AS MAX_NOCHIP");
@@ -50,7 +50,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            return dt;
+            int MaxChipNo = 0;
+            if (dt != null && dt.Rows.Count > 0)
+                int.TryParse(dt.Rows[0][0].ToString(), out MaxChipNo);
+
+            return MaxChipNo;
         }
 
         /// <summary>
