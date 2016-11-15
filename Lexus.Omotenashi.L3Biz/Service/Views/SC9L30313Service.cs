@@ -66,19 +66,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        private bool IsCmnParameter(CommonKey cmnkey)
+        private void IsParameter(CommonKey cmnkey)
         {
-            bool err = true;
-
             // 会社コード
             if (Util.IsNullOrEmpty(cmnkey.KaisyaCd, true))
-                err = false;
+                throw new ArgumentException("Argment Err (kaisyaCd)");
 
             // 店舗コード
             if (Util.IsNullOrEmpty(cmnkey.TenpoCd, true))
-                err = false;
-
-            return err;
+                throw new ArgumentException("Argment Err (tenpoCd)");
         }
         #endregion
 
@@ -128,34 +124,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             L30313_DrinkData drinkList = new L30313_DrinkData();
             drinkList.Result = ReturnCode.ERR_SEQUENCE;
             
-            // 必須項目の入力があるか確認する
-            if (!IsCmnParameter(cmnkey))
+            // 必須項目の確認
+            IsParameter(cmnkey);
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMaster", (scopeAll == true ? "All" : "Part")));
+            DataTable dt = this.DbContext.SC9L30313.GetTeicyaMaster(cmnkey.KaisyaCd, cmnkey.TenpoCd, scopeAll);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMaster", (scopeAll == true ? "All" : "Part")));
+
+            // DataTableから詰め替える
+            var wDrinkList = new List<L30313_Drink>(0);
+            if (dt.Rows.Count > 0)
             {
-                drinkList.Result = ReturnCode.ERR_ARG;
-                return drinkList;
+                CommonUtil.SetDTOListValueFromDataTable(wDrinkList, dt);
             }
 
-            try {
-
-                DataTable dt = null;
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMaster", (scopeAll == true ? "All" : "Part")));
-                dt = this.DbContext.SC9L30313.GetTeicyaMaster(cmnkey.KaisyaCd, cmnkey.TenpoCd, scopeAll);
-                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMaster", (scopeAll == true ? "All" : "Part")));
-
-                // DataTableから詰め替える
-                var wDrinkList = new List<L30313_Drink>(0);
-                if (dt.Rows.Count > 0)
-                {
-                    CommonUtil.SetDTOListValueFromDataTable(wDrinkList, dt);
-                }
-
-                drinkList.DrinkList = wDrinkList.ToArray();
-                drinkList.Result = ReturnCode.SUCCESS;
-            }
-            catch (Exception ex)
-            {
-                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, UserId, ReturnCode.ERR_SEQUENCE, ex));
-            }
+            drinkList.DrinkList = wDrinkList.ToArray();
+            drinkList.Result = ReturnCode.SUCCESS;
 
             return drinkList;
         }
@@ -177,72 +161,53 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             MemoryStream ms = new MemoryStream(bytes);
             L30313_REGIST_DRINK[] infoc = (L30313_REGIST_DRINK[])serializer.ReadObject(ms);
 
+            // 必須項目の確認
+            IsParameter(cmnkey);
 
-            DbTransaction txn = null;
-            try 
+            // 既存の呈茶マスタの取得
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMasterAll"));
+            DataTable dt = this.DbContext.SC9L30313.GetTeicyaMaster(cmnkey.KaisyaCd, cmnkey.TenpoCd, true);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMasterAll"));
+
+            DateTime now = DateTime.Now;
+
+            // 呈茶マスタの削除フラグを立てる
+            UpdateTeicyaMasterKbnDelete(cmnkey, now);
+
+            // DB側の呈茶マスタとの比較
+            for (var i = 0; i < infoc.Length; i++)
             {
-                DbContext.Connection.Open();
-                txn = DbContext.Connection.BeginTransaction();
-
-                // 既存の呈茶マスタの取得
-                DataTable dt = null;
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMasterAll"));
-                dt = this.DbContext.SC9L30313.GetTeicyaMaster(cmnkey.KaisyaCd, cmnkey.TenpoCd, true, txn);
-                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMasterAll"));
-
-                DateTime now = DateTime.Now;
-
-                // 呈茶マスタの削除フラグを立てる
-                UpdateTeicyaMasterKbnDelete(cmnkey, now, txn);
-
-                // DB側の呈茶マスタとの比較
-                for (var i = 0; i < infoc.Length; i++)
+                var listData = infoc[i].drinkName;
+                var j = 0;
+                for (j = 0; j < dt.Rows.Count; j++)
                 {
-                    var listData = infoc[i].drinkName;
-                    var j = 0;
-                    for (j = 0; j < dt.Rows.Count; j++)
+                    var dbData = dt.Rows[j][1];
+                    // ドリンク名が一致した場合
+                    if(listData.Equals(dbData))
                     {
-                        var dbData = dt.Rows[j][1];
-                        // ドリンク名が一致した場合
-                        if(listData.Equals(dbData))
-                        {
-                            // ドリンク情報の更新
-                            UpdateTeicyaMaster(cmnkey, infoc[i], dt.Rows[j][0].ToString(), now, txn);
-                            break;
-                        }
-                    }
-                    // ドリンク名が一致せず繰り返し処理を終えた場合
-                    if (j == dt.Rows.Count)
-                    {
-                        // ドリンクIDの最大値を取得
-                        Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetMaxTeicyaMasterSeqNo"));
-                        DataTable seq = this.DbContext.SC9L30313.GetMaxTeicyaMasterSeqNo(FUNC_ID, cmnkey.KaisyaCd, cmnkey.TenpoCd, txn);
-                        Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetMaxTeicyaMasterSeqNo"));
-                        string drinkCd = "";
-
-                        if (listData != "呈茶不要")
-                        {
-                            // ドリンクIDの最大値 + 1を設定
-                            drinkCd = String.Format("{0:D2}", int.Parse(seq.Rows[0][0].ToString()) + 1);
-                        }
-                        else
-                        {
-                            // ドリンクIDの最大値
-                            drinkCd = String.Format("{0:D2}", int.Parse(seq.Rows[0][0].ToString()));
-                        }
-                        // ドリンク情報の登録
-                        InsertTeicyaMaster(cmnkey, infoc[i], drinkCd, now, txn);
+                        // ドリンク情報の更新
+                        UpdateTeicyaMaster(cmnkey, infoc[i], dt.Rows[j][0].ToString(), now);
+                        break;
                     }
                 }
-                txn.Commit();
-                DbContext.Connection.Close();
-            }
-            catch (Exception ex)
-            {
-                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, UserId, ReturnCode.ERR_SEQUENCE, ex));
-                if (txn != null)
-                    txn.Rollback();
-                return ReturnCode.ERR_SEQUENCE;
+                // ドリンク名が一致せず繰り返し処理を終えた場合
+                if (j == dt.Rows.Count)
+                {
+                    // ドリンクIDの最大値を取得
+                    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetMaxTeicyaMasterSeqNo"));
+                    int seq = this.DbContext.SC9L30313.GetMaxTeicyaMasterSeqNo(FUNC_ID, cmnkey.KaisyaCd, cmnkey.TenpoCd);
+                    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetMaxTeicyaMasterSeqNo"));
+                    string drinkCd = "";
+
+                    if (listData != "呈茶不要")
+                        seq ++;
+
+                    // ドリンクIDの最大値
+                    drinkCd = String.Format("{0:D2}", seq);
+                    
+                    // ドリンク情報の登録
+                    InsertTeicyaMaster(cmnkey, infoc[i], drinkCd, now);
+                }
             }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -255,7 +220,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="cmnkey">共通キークラス</param>
         /// <param name="now">現在時刻</param>
         /// <param name="txn">トランザクション</param>
-        private void UpdateTeicyaMasterKbnDelete(CommonKey cmnkey, DateTime now, DbTransaction txn)
+        private void UpdateTeicyaMasterKbnDelete(CommonKey cmnkey, DateTime now)
         {
             var updateData = new DrinkM_DTO(FUNC_ID, UserId);
             // 更新対象
@@ -278,7 +243,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="drinkCd">飲み物ID</param>
         /// <param name="now">現在時刻</param>
         /// <param name="txn">トランザクション</param>
-        private void UpdateTeicyaMaster(CommonKey cmnkey, L30313_REGIST_DRINK infoc, string drinkCd, DateTime now, DbTransaction txn)
+        private void UpdateTeicyaMaster(CommonKey cmnkey, L30313_REGIST_DRINK infoc, string drinkCd, DateTime now)
         {
             var updateData = new DrinkM_DTO(FUNC_ID, UserId);
             // 更新対象
@@ -305,7 +270,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="drinkCd">飲み物ID</param>
         /// <param name="now">現在時刻</param>
         /// <param name="txn">トランザクション</param>
-        private void InsertTeicyaMaster(CommonKey cmnkey, L30313_REGIST_DRINK infoc, string drinkCd, DateTime now, DbTransaction txn)
+        private void InsertTeicyaMaster(CommonKey cmnkey, L30313_REGIST_DRINK infoc, string drinkCd, DateTime now)
         {
             var insertData = new DrinkM_DTO(FUNC_ID, UserId);
             insertData.CdKaisya = cmnkey.KaisyaCd;

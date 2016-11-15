@@ -20,11 +20,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="scopeAll">取得範囲</param>
-        DataTable GetTeicyaMaster(string cdKaisya, string cdTenpo, bool scopeAll, DbTransaction txn = null);
+        DataTable GetTeicyaMaster(string cdKaisya, string cdTenpo, bool scopeAll);
 
         /// <summary>
         /// 呈茶マスタのドリンクIDの最大値を取得
         /// </summary>
-        DataTable GetMaxTeicyaMasterSeqNo(string funcId, string kaisyaCd, string tenpoCd, DbTransaction txn);
+        int GetMaxTeicyaMasterSeqNo(string funcId, string kaisyaCd, string tenpoCd);
     }
 }

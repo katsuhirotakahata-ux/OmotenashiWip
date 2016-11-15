@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        public DataTable GetTeicyaMaster(string cdKaisya, string cdTenpo, bool scopeAll, DbTransaction txn = null)
+        public DataTable GetTeicyaMaster(string cdKaisya, string cdTenpo, bool scopeAll)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -70,10 +70,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             cmd.CommandText = cmd.CommandText + @"
                 ORDER BY 
                   NU_DISPORDR ASC";
-            if (txn != null)
-            {
-                cmd.Transaction = txn;
-            }
 
             DataTable dt = new DataTable();
 
@@ -89,7 +85,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <summary>
         /// 呈茶マスタのドリンクIDの最大値を取得
         /// </summary>
-        public DataTable GetMaxTeicyaMasterSeqNo(string funcId, string cdKaisya, string cdTenpo, DbTransaction txn)
+        public int GetMaxTeicyaMasterSeqNo(string funcId, string cdKaisya, string cdTenpo)
         {
             var cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -105,14 +101,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             // パラメータ設定
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);
-            if (txn != null)
-                cmd.Transaction = txn;
 
             DataTable dt = new DataTable();
-
             this.Fill(dt, cmd);
 
-            return dt;
+            // ドリンクIDの最大値を返す
+            int maxNo = 0;
+            if (dt != null && dt.Rows.Count > 0) {
+                int.TryParse(dt.Rows[0][0].ToString(), out maxNo);
+            }
+
+            return maxNo;
         }
     }
 }

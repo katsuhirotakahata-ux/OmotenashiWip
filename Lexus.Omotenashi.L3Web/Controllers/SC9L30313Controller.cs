@@ -19,32 +19,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 機能ID
         /// </summary>
         private readonly string FUNC_ID = "SC9L30313";
-
-        /// <summary>
-        /// サービスコンテキスト
-        /// </summary>
-        private L3ServiceContext _serviceContext = null;
-
         #endregion
 
-
         #region コンストラクタ
-        
         /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30313Controller()
             : base(new SC9L30313Model())
         {
-            _serviceContext = new L3ServiceContext(FUNC_ID);
-            _serviceContext.SetUserIdFunc(new Func<string>(() =>
-            {
-                var userId = Request.Cookies["L3Omotenashi.UserId"];
-                if (userId != null)
-                    return userId.Value;
-                else
-                    return "unknown";
-            }));
         }
         #endregion
 
@@ -57,8 +40,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private CommonKey CreateCommonKey()
         {
             var ck = new CommonKey();
-            ck.KaisyaCd = "T1"; // TODO: 会社コード取得
-            ck.TenpoCd = "I11"; // TODO: 店舗コード取得
+            ck.KaisyaCd = UserInfo.CdKaisya;
+            ck.TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ');
             return ck;
         }
         #region ActionResult
@@ -74,14 +57,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.BaseUrl = "http://" + Request.Url.Authority +
                 Request.ApplicationPath.TrimEnd('/');
 
-            // TODO: 会社コード、店舗コード取得
-            //ViewBag.CdKaisya = UserInfo.CdKaisya;
-            //ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
-            ViewBag.CdKaisya = "T1";
-            ViewBag.CdTenpo = "I11";
-           
-            // 表示項目を取得する
-            Model.DrinkData = _serviceContext.SC9L30313.GetTeicyaMasterDisp(CreateCommonKey());
+            CommonKey cmnKey = CreateCommonKey();
+            ViewBag.CdKaisya = cmnKey.KaisyaCd;
+            ViewBag.CdTenpo = cmnKey.TenpoCd;
+
+            try
+            {
+                // 表示項目を取得する
+                Model.DrinkData = this.Context.SC9L30313.GetTeicyaMasterDisp(CreateCommonKey());
+            }
+            catch (Exception ex) 
+            { 
+                // エラーコードを登録
+                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, this.UserInfo.CdSyain, (int)ReturnCode.ERR_SEQUENCE, ex));
+            }
 
             return View(Model);
         }
@@ -93,8 +82,29 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns>View</returns>
         public JsonResult RegistMasterTable(string cdKaisya, string cdTenpo, string aData)
         {
-            int ret = _serviceContext.SC9L30313.RegistDrinkMaster(CreateCommonKey(), aData);
-            return Json(ret);
+            int result = ReturnCode.SUCCESS;
+
+            try
+            {
+                // トランザクション開始
+                this.Context.Start();
+
+                // ドリンクマスタを登録
+                result = this.Context.SC9L30313.RegistDrinkMaster(CreateCommonKey(), aData);
+
+                // コミット
+                this.Context.Success();
+            }
+            catch (Exception ex)
+            {
+                // エラーコードを登録
+                result = ReturnCode.ERR_SEQUENCE;
+                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, this.UserInfo.CdSyain, result, ex));
+                // ロールバック
+                this.Context.Abort();
+            }
+
+            return Json(result);
         }
 
         #endregion
