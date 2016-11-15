@@ -283,8 +283,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// </summary>
         public PushResult SendNotifyScScheduleSet(string funcId, CommonKey cmnKey)
         {
-            // TODO: SC在店設定変更通知
-            return SendNotifyCommon(PushNotify.ID.VISITOR_TENPO_OUT_PARKING, funcId, cmnKey);
+            // SC在店設定変更通知
+            return SendNotifyCommon(PushNotify.ID.SC_SCHEDULE_SET_VISITOR, funcId, cmnKey);
         }
 
         /// <summary>
@@ -314,7 +314,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 満席通知送信
         /// </summary>
-        public PushResult SendNotifyTenpoAreaFull(string funcId, CommonKey cmnKey, int rtt, string cdTArea)
+        public PushResult SendNotifyTenpoAreaFull(string funcId, CommonKey cmnKey, string cdTArea)
         {
             // パラメータチェック
             if (cdTArea == null){
@@ -324,7 +324,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // 駐車エリア管理へ通知送信
             Dictionary<string, string> param = GetCommonParameter(cmnKey);
-            param[PushNotify.RTT_CD] = rtt.ToString();
             param[PushNotify.TAREA_CD] = cdTArea;
             return SendNotify(PushNotify.ID.TENPO_AREA_FULL_VISITOR, funcId, cmnKey, param);
         }

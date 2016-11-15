@@ -3,6 +3,7 @@ using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
@@ -111,7 +112,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
                 if (arg.TSijiFlag)
                 {
-                    // TODO: 呈茶指示登録API実行
+                    // 呈茶指示登録API実行
                     var si = new ServingInstructInfo();
                     si.rttCd = arg.RttCd;
                     si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
@@ -124,9 +125,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
                         }
                         return ret;
                     }
+                    // 呈茶通知
+                    var pushResult = ServiceContext.L3PushNotify.SendNotifyTeicya(FUNC_ID, ck, arg.RttCd, arg.ChipNo);
+                    if (pushResult.Result != PushNotify.OK)
+                    {
+                    }
                 }
 
                 // TODO: テーブルNo登録API実行
+                var l0 = new L0ServiceContext(FUNC_ID);
+                //l0.VisitorTable.Set(ck.KaisyaCd, ck.TenpoCd, arg.RttCd, arg.ChipNo, arg.TAreaCd, null);
 
                 if (!isTran)
                 {

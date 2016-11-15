@@ -51,7 +51,11 @@
          ondragend="{_onDragEnd}"
          ondragover="{_onDragEnter}">
         <div class="L30302-sc-name"><p>{name}</p></div>
-        <div class="L30302-sc-status"><p>{status}</p></div>
+        <div class="L30302-sc-status">
+            <p>{status} <br if="{category == '2'}"/>
+                <span if="{category == '2'}">{end}戻</span>
+            </p>
+        </div>
     </div>
 
     <script>
@@ -59,17 +63,17 @@
      self.app = riot.mixin('App');
 
      self.id = opts.sc;
-     self.name = opts.name;
-     self.category = opts.category;
-     self.detail = opts.detail;
-     switch(opts.status) {
+     self.name = self.app.staffs[self.id].name;
+     self.category = self.app.staffs[self.id].category;
+     self.detail = self.app.staffs[self.id].detail;
+     switch(self.category) {
          case '1':
              self.backColor = 'L30302-sc-color-work';
-             self.status = '出勤';
+             self.status = '出勤中';
              break;
          case '2':
              self.backColor = 'L30302-sc-color-outside';
-             self.status = '外出';
+             self.status = opts.detail;
              break;
          case '3':
              self.backColor = 'L30302-sc-color-holiday';
@@ -77,11 +81,11 @@
              break;
          case '4':
              self.backColor = 'L30302-sc-color-holiday';
-             self.status = '休暇';
+             self.status = '年休';
              break;
          case '5':
              self.backColor = 'L30302-sc-color-work';
-             self.status = '応対';
+             self.status = '応対中';
              break;
          default:
              self.backColor = 'L30302-sc-color-work';

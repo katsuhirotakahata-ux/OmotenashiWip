@@ -516,6 +516,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             L311T.CD_KAISYA            = :kaisyaCd
                         AND L311T.CD_TENPO             = :tenpoCd
                         AND TO_DATE(L311T.DT_SCHEDULE) = TO_DATE(:today)
+                        AND L311T.NO_SEQ               = T1.MAX_SEQ_NO
                         AND L311T.CD_SYAIN             = L222M.CD_SYAIN(+)
                         AND L311T.CD_SYAIN             = T1.CD_SYAIN(+)";
 
@@ -546,6 +547,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         var mjSchedule = reader.GetOrdinal(StaffScheduleT_DTO.MJ_SCHEDULE);
                         var kbSchedule = reader.GetOrdinal(StaffScheduleT_DTO.KB_SCHEDULE);
                         var dtSchedule = reader.GetOrdinal(StaffScheduleT_DTO.DT_SCHEDULE);
+                        var dtStart = reader.GetOrdinal(StaffScheduleT_DTO.DT_SCHEDULE_START);
+                        var dtEnd = reader.GetOrdinal(StaffScheduleT_DTO.DT_SCHEDULE_END);
                         var kjSyainmei = reader.GetOrdinal("KJ_SYAINMEI");
 
                         while (reader.Read())
@@ -554,9 +557,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             row[StaffScheduleT_DTO.CD_KAISYA] = kaisyaCd;
                             row[StaffScheduleT_DTO.CD_TENPO] = tenpoCd;
                             row[StaffScheduleT_DTO.CD_SYAIN] = reader.GetString(cdSyain);
-                            row[StaffScheduleT_DTO.KB_SCHEDULE] = safeStringReader(kbSchedule, "1");
+                            row[StaffScheduleT_DTO.KB_SCHEDULE] = safeStringReader(kbSchedule, "1").Trim();
                             row[StaffScheduleT_DTO.MJ_SCHEDULE] = safeStringReader(mjSchedule, string.Empty);
                             row[StaffScheduleT_DTO.DT_SCHEDULE] = reader.GetDateTime(dtSchedule);
+                            row[StaffScheduleT_DTO.DT_SCHEDULE_START] = reader.GetDateTime(dtStart);
+                            row[StaffScheduleT_DTO.DT_SCHEDULE_END] = reader.GetDateTime(dtEnd);
                             row["KJ_SYAINMEI"] = safeStringReader(kjSyainmei, string.Empty);
                             dt.Rows.Add(row);
                         }

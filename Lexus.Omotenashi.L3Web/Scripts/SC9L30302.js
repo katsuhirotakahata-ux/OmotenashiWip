@@ -41,7 +41,8 @@ var L30302Model;
             UPDATE_CHIP: 'UpdateChip',
             UPDATE_POS_CHIP: 'UpdatePosChip',
             UPDATE_AREA: 'UpdateArea',
-            UPDATE_ALL: 'UpdateAll'
+            UPDATE_ALL: 'UpdateAll',
+            UPDATE_SCHEDULE: 'UpdateSchedule'
         },
 
         // API名称
@@ -672,7 +673,7 @@ var L30302Model;
          */
         self._get = function (url) {
             var promise = $.ajax({
-                url: url,
+                url: url + '?' + (new Date()).getTime(),
                 type: 'GET',
                 async: true
             });
@@ -705,9 +706,10 @@ var L30302Model;
             var p = self._get(L30302Model.Setting.Action.GetSchedule);
             p.done(function(data) {
                 // 取得したスケジュール情報を画面用クラスに詰め替え
-                data.forEach(function (s) {
-                    app.staffs[s.id] = s;
+                data.forEach(function(elm) {
+                    app.staffs[elm.id] = elm;
                 });
+                app.ev.trigger(L30302.EVENT.UPDATE_SCHEDULE);
             });
             return p;
         };
@@ -877,8 +879,7 @@ var app = {
     /**
      * スタッフデータ
      */
-    // TODO: スタッフスケジュール取得
-    staffs:{ },
+    staffs: {},
 
     /**
      * ドラッグ操作中フラグ
@@ -963,7 +964,7 @@ $(function () {
                     break;
                 case L30302.NOTIFY_ID.ids.VISIT_PURPOSE_WIN_CUSTOMER:    // 来店通知
                 case L30302.NOTIFY_ID.ids.VISIT_PURPOSE_IPAD_CUSTOMER:   // 来店通知
-                case L30302.NOTIFY_ID.ids.FULL_SEAT:                     // 満席通知
+                case L30302.NOTIFY_ID.ids.TENPO_AREA_FULL_VISITOR:       // 満席通知
                     // エリア単位更新
                     if (L30302.NOTIFY_ID.props.tAreaCd in elm.para) {
                         var areaCd = elm.para[L30302.NOTIFY_ID.props.tAreaCd];
@@ -999,6 +1000,10 @@ $(function () {
                     p.done(function () {
                         app.ev.trigger(L30302.EVENT.UPDATE_ALL);
                     });
+                    break;
+                case L30302.NOTIFY_ID.ids.SC_SCHEDULE_SET_VISITOR:
+                    // SC在店設定変更通知
+                    var p = biz.getSchedule();
                     break;
                 default:
                     var p = biz.updateAll();

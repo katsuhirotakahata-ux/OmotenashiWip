@@ -369,7 +369,6 @@
     <Content Include="Scripts\Tag\SC9L30302\common-area.tag" />
     <Content Include="Scripts\Tag\SC9L30302\large-chip.tag" />
     <Content Include="Scripts\Tag\SC9L30302\outside-button.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\pos-chip.tag" />
     <Content Include="Scripts\Tag\SC9L30302\sc-chip.tag" />
     <Content Include="Scripts\Tag\SC9L30302\sc-list.tag" />
     <Content Include="Scripts\Tag\SC9L30302\store-area.tag" />

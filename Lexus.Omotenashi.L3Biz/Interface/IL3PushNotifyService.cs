@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rtt"></param>
         /// <param name="cdTarea"></param>
         /// <returns></returns>
-        PushResult SendNotifyTenpoAreaFull(string funcId, CommonKey cmnKey, int rtt, string cdTarea);
+        PushResult SendNotifyTenpoAreaFull(string funcId, CommonKey cmnKey, string cdTarea);
 
         /// <summary>
         /// 呈茶通知

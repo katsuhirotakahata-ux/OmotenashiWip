@@ -238,6 +238,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 詳細
         /// </summary>
         public string detail { get; set; }
+        /// <summary>
+        /// 終了予定時刻
+        /// </summary>
+        public string end { get; set; }
     }
 
     /// <summary>
@@ -376,8 +380,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 {
                     id = s[StaffScheduleT_DTO.CD_SYAIN].ToString(),
                     name = s["KJ_SYAINMEI"].ToString(),
-                    category = s[StaffScheduleT_DTO.KB_SCHEDULE].ToString(),
-                    detail = s[StaffScheduleT_DTO.MJ_SCHEDULE].ToString()
+                    category = s[StaffScheduleT_DTO.KB_SCHEDULE].ToString().Trim(),
+                    detail = s[StaffScheduleT_DTO.MJ_SCHEDULE].ToString(),
+                    end = ((DateTime)s[StaffScheduleT_DTO.DT_SCHEDULE_END]).ToString("HH:mm")
                 };
             }
         }
@@ -567,27 +572,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             if (count == 1) // 1件更新
             {
-                var context = new L0ServiceContext(FUNC_ID);
-                var param = new Dictionary<string, string>();
-                param[PushNotify.TAREA_CD] = areaCd.ToString();
-                try
-                {
-                    // TODO: 共通PUSH通知処理実装後書き換え
-                    //context.GeneralPurposeNotification.Notify(ck.KaisyaCd, ck.TenpoCd, ((int)PushNotify.ID.FULL_SEAT).ToString(), param);
-                    return ReturnCode.SUCCESS;
-                }
-                catch (ArgumentException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
-                catch (InvalidOperationException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
-                catch (ApplicationException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
+                ServiceContext.L3PushNotify.SendNotifyTenpoAreaFull(FUNC_ID, ck, areaCd);
+                return ReturnCode.SUCCESS;
             }
             return ReturnCode.ERR_DB_UPDATE;
         }

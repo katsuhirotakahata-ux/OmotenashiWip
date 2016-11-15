@@ -47,14 +47,30 @@
             <p class="L30302-sc-title-text">SC</p>
         </div>
         <div class="L30302-staffs">
-            <sc-chip each="{staffs}" sc="{id}" name="{name}" category="{category}" detail="{detail}"></sc-chip>
+            <div each="{list}">
+                <sc-chip sc="{id}"></sc-chip>
+            </div>
         </div>
     </div>
 
     <script>
      var self = this;
      self.app = riot.mixin('App');
+     self.list = [];
 
+     self.refresh = function() {
+         self.list = [];
+         for(var key in self.app.staffs) {
+             self.list.push(self.app.staffs[key]);
+         }
+         self.update();
+     }
+
+     self.refresh();
+
+     /**
+      * ドラッグエンターイベント
+      */
      self._onDragEnter = function(e) {
          if (e.dataTransfer.effectAllowed == 'move')
              e.preventDefault();
@@ -73,10 +89,11 @@
          }
      };
 
-     self.staffs = [];
-     for (var s in self.app.staffs) {
-         self.staffs.push(self.app.staffs[s]);
-     }
-     self.update();
+     /**
+      * スタッフスケジュール更新
+      */
+     self.app.ev.on('UpdateSchedule', function (data) {
+         self.refresh();
+     });
     </script>
 </sc-list>
