@@ -4,19 +4,19 @@
     <ul id="header-setting">
       <li>
         <span id="header-time">0000年00月00日 00:00</span>
-        <img id="header-setting-icon" class="header-setting-icon" src="@Url.Content("~/Image/setting.png")" alt="Setting" />
+        <img id="header-setting-icon" class="header-setting-icon" src="@Url.Content(WebUtil.PathPrefix + "/Image/setting.png")" alt="Setting" />
         <ul>
-          <li><a id="header-menu-setting-open" onclick="OpenHeaderMenuSetting('@Url.Content("~/HeaderMenu.html")')">画面遷移メニュー設定</a></li>
+          <li><a id="header-menu-setting-open" onclick="OpenHeaderMenuSetting('@Url.Content(WebUtil.PathPrefix + "/HeaderMenu.html")')">画面遷移メニュー設定</a></li>
         </ul>
       </li>
     </ul>
   </div>
   <div class="log">
       <ul id="header-menu">
-        <li><img id="header-logo" class="header-logo" src="@Url.Content("~/Image/lexus_logo.png")" alt="LEXUS" />
+        <li><img id="header-logo" class="header-logo" src="@Url.Content(WebUtil.PathPrefix + "/Image/lexus_logo.png")" alt="LEXUS" />
           <ul id="header-menu-list">
             <script type="text/javascript">
-                writeHeaderMenu('@Url.Content("~/HeaderMenu.html")');
+                writeHeaderMenu('@Url.Content(WebUtil.PathPrefix + "/HeaderMenu.html")');
             </script>
           </ul>
         </li>
@@ -65,7 +65,7 @@
 
       <div class="bottom-buttons">
         <button id="header-menu-setting-cancel" class="btn" style="width: 49%">キャンセル</button>
-        <button id="header-menu-setting-regist" class="btn" style="width: 49%" onclick="WriteHeaderMenuSetting('@Url.Content("~/SC9L00401")')">登録</button>
+        <button id="header-menu-setting-regist" class="btn" style="width: 49%" onclick="WriteHeaderMenuSetting('@Url.Content(WebUtil.PathPrefix + "/SC9L00401")')">登録</button>
       </div>
     </div>
   </div>
