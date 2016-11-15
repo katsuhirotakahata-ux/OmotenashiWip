@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
         public ITenpoAreaRepository VisitorTable
         {
-            get { return _VisitorTable ?? (_VisitorTable = new VisitorTableRepository(this)); }
+            get { return _VisitorTable ?? (_VisitorTable = new TenpoAreaRepository(this)); }
         }
         public IVisitorChipRepository VisitorChip
         {
