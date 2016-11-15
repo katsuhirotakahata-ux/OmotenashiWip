@@ -227,11 +227,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             try
             {
-                l0Context.Start();
+                this.Context.Start();
 
                 resultCode = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId);
 
-                l0Context.Success();
+                this.Context.Success();
 
                 if (SC9L20115Service.ResultCode.Success.Equals(resultCode))
                 {
@@ -247,7 +247,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
             catch (Exception e)
             {
-                l0Context.Abort();
+                this.Context.Abort();
 
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
