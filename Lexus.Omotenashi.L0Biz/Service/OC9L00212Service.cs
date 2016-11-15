@@ -86,8 +86,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (dto.mokutekiCd == CONST_MOKUTEKICD_10 || dto.mokutekiCd == CONST_MOKUTEKICD_20)
                     {
                         //【画面表示項目一覧】表示パターン①
-                        //待ち/預かり						TODO判断方法未定	
-                        model.matiazukariKb = dto.matiazukariKb;
+                        //待ち/預かり						待ち固定	
+                        model.matiazukariKb = CONST_MATIAZUKARIKB_MATI;
                         //戻り予定日						来店予定リスト．引渡年月日	
                         model.modoriDd = dto.ddHkyotei;
                         //戻り予定時間						来店予定リスト．引渡時間
