@@ -18,8 +18,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGeneralNotificationRepository _GeneralPurposeNotification;
         private IGetReservationListRepository _ReservationList;
         private IGetSettingMasterRepository _SettingMaster;
-        private IOC9L00212Repository _OC9L00212;
         private ICustomerDetailsRepository _CustomerDetails;
+        private IOC9L00212Repository _OC9L00212;
         private IOC9L00213Repository _OC9L00213;
         private IFaceAuthenticationRepository _FaceAuthenticationRepository;
         #endregion
@@ -61,13 +61,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _SettingMaster ?? (_SettingMaster = new GetSettingMasterRepository(this)); }
         }
-        public IOC9L00212Repository OC9L00212
-        {
-            get { return _OC9L00212 ?? (_OC9L00212 = new OC9L00212Repository(this)); }
-        }
         public ICustomerDetailsRepository CustomerDetails
         {
             get { return _CustomerDetails ?? (_CustomerDetails = new CustomerDetailsRepository(this)); }
+        }        public IOC9L00212Repository OC9L00212
+        {
+            get { return _OC9L00212 ?? (_OC9L00212 = new OC9L00212Repository(this)); }
         }
         public IOC9L00213Repository OC9L00213
         {
