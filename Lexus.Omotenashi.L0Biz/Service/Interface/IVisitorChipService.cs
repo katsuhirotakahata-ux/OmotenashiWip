@@ -21,6 +21,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttCd"></param>
         /// <param name="CstmrCd"></param>
         /// <returns></returns>
-        int SetCopyChip(string kaisyaCd, string tenpoCd, int rttCd, int CstmrCd, int ChipNo, string oparationKb);
+        void SetCopyChip(string kaisyaCd, string tenpoCd, int rttCd, int CstmrCd, int ChipNo, string oparationKb);
     }
 }

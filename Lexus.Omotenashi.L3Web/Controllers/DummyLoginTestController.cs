@@ -21,26 +21,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private readonly string FUNC_ID = "DummyLoginTest";
 
         /// <summary>
-        /// サービスコンテキスト
-        /// </summary>
-        private L3ServiceContext _serviceContext = null;
-
-        /// <summary>
         /// コンストラクタ
         /// </summary>
         public DummyLoginTestController()
             : base(new UserInfo())
         {
-            _serviceContext = new L3ServiceContext(FUNC_ID);
-            _serviceContext.SetUserIdFunc(new Func<string>(() =>
-            {
-                // TODO: ユーザーID取得
-                var userId = Request.Cookies["L3Omotenashi.UserId"];
-                if (userId != null)
-                    return userId.Value;
-                else
-                    return "unknown";
-            }));
         }
 
         //
@@ -59,13 +44,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             this.Model = this.UserInfo;
 
-            _serviceContext.Start();
-
-
-            L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
-
             try
             {
+                this.Context.Start();
+                L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
 
                 int rtt, cstmr, chip;
                 int.TryParse(cdRtt, out rtt);
@@ -74,14 +56,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // コピーチップ作成
                 a.VisitorChipService.SetCopyChip(cdKaisya, cdTenpo, rtt, cstmr, chip, cdOpa);
-
-                _serviceContext.Success();
+                this.Context.Success();
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
-                _serviceContext.Abort();
+                this.Context.Abort();
             }
-
             return View(this.Model);
         }
 
