@@ -28,14 +28,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #endregion
 
         #region 定数
-        public enum ErrCode {
-            OK = 0,
-            ERR_ARG = 1000,                    /* 引数エラー                 */
-            ERR_VALUE = 4000,                  /* 値チェックエラー           */
-            ERR_UPDATE_TENPO_INFO = 9010,      /* 来店者_店内情報更新エラー  */
-            ERR_EXCEPTION = 9300               /* 例外エラー                 */
-        }
-
         public enum LogDiv
         {
             SQL_START = 0,
@@ -55,9 +47,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="TAreaCd"></param>
         /// <param name="TableNo"></param>
         /// <returns></returns>
-        public int SetTenpoAreaInfo(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo)
+        public void SetTenpoAreaInfo(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo)
         {
-            int err = (int)ErrCode.OK;
             string dbaccess = "";
 
             var watch = Stopwatch.StartNew();
@@ -65,37 +56,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                     , kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
 
             // 必須項目エラー
-            ErrCode paraErr = IsParameter(kaisyaCd, tenpoCd);
-            if (paraErr != ErrCode.OK)
-                return err = (int)ErrCode.ERR_ARG;
-
-            dbaccess = "UpdateVisitorTable";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            int cnt = this.DbContext.VisitorTable.UpdateVisitorTable(kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
-            if (cnt <= 0){
-                err = (int)ErrCode.ERR_UPDATE_TENPO_INFO;
-                throw new ApplicationException("DB Update Err (AC9L30325 " + dbaccess + 
-                                 string.Format(" kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5} )",
-                                               kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
-            }
-
-            Log.Info(string.Format("SetTenpoAreaInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            return err;
-
-        }
-
-        /// <summary>
-        /// 必須項目のチェック
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="oparationKb"></param>
-        /// <returns></returns>
-        private ErrCode IsParameter(string kaisyaCd, string tenpoCd)
-        {
-            ErrCode err = ErrCode.OK;
             if (String.IsNullOrEmpty(kaisyaCd))
             {
                 throw new ArgumentException("Argment Err (AC9L30325 kaisyaCd)");
@@ -105,7 +65,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("Argment Err (AC9L30325 tenpoCd)");
             }
-            return err;
+
+            dbaccess = "UpdateVisitorTable";
+            SqlTraceLog(LogDiv.SQL_START, dbaccess);
+            int cnt = this.DbContext.VisitorTable.UpdateVisitorTable(kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo);
+            SqlTraceLog(LogDiv.SQL_END, dbaccess);
+            if (cnt <= 0){
+                throw new ApplicationException("DB Update Err (AC9L30325 " + dbaccess + 
+                                 string.Format(" kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5} )",
+                                               kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
+            }
+
+            Log.Info(string.Format("SetTenpoAreaInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
         #region "ログ出力"
@@ -128,26 +99,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     break;
             }
         }
-
-        /// <summary>
-        /// 例外ログ出力
-        /// </summary>
-        /// <param name="logdiv"></param>
-        /// <param name="errCode"></param>
-        /// <param name="sqlName"></param>
-        /// <param name="ex"></param>
-        private void ExceptionErrLog(int errCode, string sqlName, Exception ex)
-        {
-            // 例外発生時のログ
-            string msg = String.Format("{0},ErrCode={1}:シーケンスチェックエラー,例外=[{2},{3},{4}]",
-                                       (this.ProgramId == null ? "機能ID:<null>" : this.ProgramId) + ", ユーザID:" + UserId,
-                                        errCode.ToString("D4"),
-                                        ex.GetType().ToString(),
-                                        ex.Message,
-                                        ex.StackTrace);
-            Log.Trace(msg);
-        }
-
         #endregion
         #endregion
     }
