@@ -24,22 +24,21 @@
                             <span class="faceChip hidden"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@vmodel.visitorList[i].skaoimgMj"/></span>
                         }
                     }
-                    if (vmodel.visitorList.Count > 3)
-                    { 
-                      <span class="faceChip faceAdd hidden">⊕</span>
-                    }else{
-                      <span class="faceChip faceAdd">⊕</span>
-                    }
+
                 }
                
             </div>
             <div class="faceListRightArrow"></div>
+         </div>
+        <div class="facebtn">
+            <ul class="faceAdd"></ul>
+            <ul class="faceSplit"></ul>
         </div>
     </div>
-    @if (vmodel.visitorList != null && vmodel.visitorList.Count > 0)
-    {
-        <div class="visitorInfoList">
-            @foreach (var item in vmodel.visitorList)
+    <div class="visitorInfoList">
+        @if (vmodel.visitorList != null && vmodel.visitorList.Count > 0)
+        {
+            foreach (var item in vmodel.visitorList)
             {
                 <div class="visitorInfo hidden">
                     <div class="visitorInfo1">
@@ -89,7 +88,7 @@
                             <li class="inputRowBox1">その他</li>
                         </ul>
                             break;
-                    case 1:
+                        case 1:
                         <ul class="inputRow inputRowBoxArea">
                             <li class="inputRowBox1 ">ご本人</li>
                             <li class="inputRowBox1 activebtn">配偶者</li>
@@ -98,8 +97,8 @@
                             <li class="inputRowBox1">ご友人</li>
                             <li class="inputRowBox1">その他</li>
                         </ul>
-                    break;
-                    case 2:
+                            break;
+                        case 2:
                         <ul class="inputRow inputRowBoxArea">
                             <li class="inputRowBox1 ">ご本人</li>
                             <li class="inputRowBox1 ">配偶者</li>
@@ -108,8 +107,8 @@
                             <li class="inputRowBox1">ご友人</li>
                             <li class="inputRowBox1">その他</li>
                         </ul>
-                    break;
-                    case 3:
+                            break;
+                        case 3:
                         <ul class="inputRow inputRowBoxArea">
                             <li class="inputRowBox1 ">ご本人</li>
                             <li class="inputRowBox1 ">配偶者</li>
@@ -118,8 +117,8 @@
                             <li class="inputRowBox1">ご友人</li>
                             <li class="inputRowBox1">その他</li>
                         </ul>
-                    break;
-                    case 4:
+                            break;
+                        case 4:
                         <ul class="inputRow inputRowBoxArea">
                             <li class="inputRowBox1 ">ご本人</li>
                             <li class="inputRowBox1 ">配偶者</li>
@@ -128,8 +127,8 @@
                             <li class="inputRowBox1 activebtn">ご友人</li>
                             <li class="inputRowBox1">その他</li>
                         </ul>
-                    break;
-                    default:
+                            break;
+                        default:
                         <ul class="inputRow inputRowBoxArea">
                             <li class="inputRowBox1 ">ご本人</li>
                             <li class="inputRowBox1 ">配偶者</li>
@@ -138,7 +137,7 @@
                             <li class="inputRowBox1 ">ご友人</li>
                             <li class="inputRowBox1 activebtn">その他</li>
                         </ul>
-                    break;
+                            break;
                     }
 
                     <ul class="inputRow">
@@ -148,26 +147,25 @@
                     </ul>
                 </div>
             }
-        </div>
-    }
-    else
-    {
-        <div>
-            <ul class="inputRow">
-                <li class="inputRowCol4 inputRowlabel">お名前</li>
-            </ul>
-            <ul class="inputRow">
-                <li class="inputRowCol4 inputRowlabel">カナ</li>
-                <li>
-                    <input type="text" class="inputRowText1" /></li>
-                <li>
-                    <input type="text" class="inputRowText1" /></li>
-            </ul>
-            <ul class="inputRow">
-                <li class="inputRowCol4 inputRowlabel">漢字</li>
-                <li>
-                    <input type="text" class="inputRowText2" /></li>
-            </ul>
+        }
+        <div class="visitorinitInfo hidden">
+            <div class="visitorInfo1">
+                <ul class="inputRow">
+                    <li class="inputRowCol4 inputRowlabel">お名前</li>
+                </ul>
+                <ul class="inputRow">
+                    <li class="inputRowCol4 inputRowlabel">カナ</li>
+                    <li>
+                        <input type="text" class="inputRowText1" /></li>
+                    <li>
+                        <input type="text" class="inputRowText1" /></li>
+                </ul>
+                <ul class="inputRow">
+                    <li class="inputRowCol4 inputRowlabel">漢字</li>
+                    <li>
+                        <input type="text" class="inputRowText2" /></li>
+                </ul>
+            </div>
             <ul class="inputRow">
                 <li class="inputRowCol5 inputRowlabel">使用者とのご関係</li>
             </ul>
@@ -182,11 +180,11 @@
 
             <ul class="inputRow">
                 <li class="visitorImg">
-                    <img class="faceImg" src="../Image/no_image.png"/>
+                    <img class="faceImg" src="../Image/no_image.png" />
                 </li>
             </ul>
         </div>
-    }
+    </div>
 </div>
 <!-- End ContentsArea -->
 
@@ -210,9 +208,12 @@
                     {
                         for (var i = 0; i < vmodel.nopeggingList.Count; i++)
                         {
-                            if(i < 8){
+                            if (i < 8)
+                            {
                                 <span class="faceChip pac"><img id="@vmodel.nopeggingList[i].kaotutiCd" class="faceImg" src="@vmodel.nopeggingList[i].skaoimgMj"/></span>
-                            }else{
+                            }
+                            else
+                            {
                                 <span class="faceChip pac hidden"><img id="@vmodel.nopeggingList[i].kaotutiCd" class="faceImg" src="@vmodel.nopeggingList[i].skaoimgMj"/></span>
                             }
                         }

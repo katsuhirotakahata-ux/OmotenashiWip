@@ -323,7 +323,7 @@
     position: absolute;
     float: left;
     left: 420px;
-    bottom: 65px;
+    bottom: 108px;
     width: 180px;
     height: 240px;
     border: 5px solid #AAAAAA;
@@ -401,7 +401,7 @@
 }
 
 .faceAuthentication {
-    width: 580px;
+    width: 528px;
     height: 150px;
     background: -ms-linear-gradient(#bcbcbc, #bcbcbc);
     background: linear-gradient(#bcbcbc, #bcbcbc);
@@ -444,28 +444,42 @@
 .faceChip{
     width: 100px;
     height: 120px;
-    margin-left: 15px;
+    margin-left: 5px;
+    margin-right: 3px;
     border: 5px solid #AAAAAA;
 }
 
 .faceAdd{
-    background: url('../Image/Common/man_bg.png') no-repeat center;
-    background-size:100px 120px;
-    font-size: 75px;
-    text-align: center;
-    color: #808080;
+    background-image: url("../Image/Common/ChipIcon01.png"), linear-gradient(#2476ff, #001ca8);
+    background-size:cover;
+    background-position: center;
     border-radius: 10px;
+    height:50px;
+    width:50px;
+    margin-left:8px;
+    margin-top:20px;
+}
+
+.faceSplit{
+    background-image: url("../Image/Common/ChipIcon01.png"), linear-gradient(#2476ff, #001ca8);
+    background-size:cover;
+    background-position: center;
+    border-radius: 10px;
+    height:50px;
+    width:50px;
+    margin-left:8px;
+    margin-top:20px;
 }
 
 .FSelected{
     border: 5px solid #09c302;
-    transform: rotate(0deg) scale(1.10) skew(0deg) translate(0px);
+    transform: rotate(0deg) scale(1.05) skew(0deg) translate(0px);
 }
 
 .popupAddCompanion {
     position:absolute;
     float:left;
-    width:1090px;
+    width:1058px;
     height:425px;
     left:500px;
     top:120px;
@@ -479,7 +493,7 @@
 }
 
 .popupAddCompanion .popupACHeader {
-    width: 1035px;
+    width: 980px;
     background-color: #3c3c3c;
     margin-top:25px;
     margin-left:20px;
@@ -489,7 +503,7 @@
 }
 
 .popupAddCompanion .faceAuthentication {
-    width: 1035px;
+    width: 980px;
 }
 
 .faceImg {
@@ -541,7 +555,7 @@
 }
 
 .delFacebtn{
-    position: relative;
+    position: absolute;
     float: left;
     font-size: 18px;
     color: #ffffff;
@@ -551,7 +565,11 @@
     border: 2px solid #ffffff;
     text-align: center;
     background-color: black;
-    top: -12px;
-    margin-left: 80px;
+    margin-top: -12px;
+    margin-left: 75px;
     padding: 0px;
+}
+
+.facebtn {
+    background-color:#4c4c4c;
 }

@@ -106,26 +106,29 @@ OC9L00213.setReadOnly = function(readOnly) {
 OC9L00213.setModel = function(data) {
     $(".popupChip.visitChip").html(data);
 
+    //同伴者追加ボタン
+    $('.faceAdd').on('click', function () {
+        $('#overlay').show();
+        $('.popupAddCompanion').show();
+    });
+
     //face
     $('.faceList span:not(.pac)').on('click', function (e) {
-        if ($(this).hasClass('faceAdd')) {
-            $('#overlay').show();
-            $('.popupAddCompanion').show();
-        } else {
-            if (!$(this).hasClass('FSelected')) {
-                $(this).addClass('FSelected');
-                $(this).siblings().removeClass('FSelected');
 
-                var index = $('.faceList span').index(this);
-                $('.visitorInfo:not(.hidden)').addClass('hidden');
-                $('.visitorInfo:eq(' + index + ')').removeClass('hidden');
-            }
+        if (!$(this).hasClass('FSelected')) {
+            $(this).addClass('FSelected');
+            $(this).siblings().removeClass('FSelected');
+
+            var index = $('.faceList span').index(this);
+            $('.visitorInfo:not(.hidden)').addClass('hidden');
+            $('.visitorInfo:eq(' + index + ')').removeClass('hidden');
         }
     });
 
     //閉じるボタン
     $('.closeButton').on('click', function () {
-        OC9L00213.load(OC9L00213.KaisyaCode, OC9L00213.TenpoCode, OC9L00213.RaitenTutiId);
+        //OC9L00213.load(OC9L00213.KaisyaCode, OC9L00213.TenpoCode, OC9L00213.RaitenTutiId);
+        $('.popupAddCompanion').hide();
         $('#overlay').hide();
     });
 
@@ -150,12 +153,10 @@ OC9L00213.setModel = function(data) {
         helper: "clone",
         containment: "document",
         start: function (event, ui) {
-            isOperation = true;
             // ﾄﾞﾗｯｸﾞ対象を半透明へ
             $(this).css({ opacity: 0.3 });
         },
         stop: function (event, ui) {
-            isOperation = false;
             // ﾄﾞﾗｯｸﾞ対象を半透明から解除
             $(this).css({ opacity: 1 });
         }
@@ -184,27 +185,10 @@ OC9L00213.setModel = function(data) {
     });
 
     //delボタン
-    $('.delFacebtn').on('click', function (e) {
-        $.ajax({
-            type: 'POST',
-            url: OC9L00213.controllerPath + '/DelFaceChip',
-            data: {
-                'FaceNotifyId': $(this).next('img').attr('id'),
-                'RaitenTutiId': OC9L00213.RaitenTutiId,
-            },
-            success: function (data) {
-                if (data == 1) {
-                    OC9L00213.load(OC9L00213.KaisyaCode, OC9L00213.TenpoCode, OC9L00213.RaitenTutiId);
-                }
-            },
-            error: function (XMLHttpRequest, textStatus, errorThrown) {
-                console.error(XMLHttpRequest);
-            }
-        });
-    });
+    $('.delFacebtn').on('click', delbtnClick);
 
     //初期表示
-    $('.faceList:not(.pac) span:not(.faceAdd):first').click();
+    $('.faceList:not(.pac) span:first').click();
 
     //INPUT修正
     $('input', '.popupChip.visitChip').change(function () {
@@ -214,36 +198,75 @@ OC9L00213.setModel = function(data) {
     });
 }
 
+delbtnClick = function (e) {
+    var index = $('.faceList:not(.pac) span').index($(this).parent());
+    $(this).parent().remove();
+    if ($('.faceList:not(.pac) span:last').hasClass('hidden')) {
+        $('.faceList:not(.pac) span:not(.hidden):last').next().removeClass('hidden');
+    } else {
+        $('.faceList:not(.pac) span:not(.hidden):first').prev().removeClass('hidden');
+    }
+    $('.visitorInfo:eq(' + index + ')').remove();
+    if ($(this).parent().hasClass('FSelected')) {
+        var target = $('.faceList:not(.pac):not(.hidden) span:first');
+        if ($(target).length == 0) {
+            $('.visitorinitInfo').show();
+        } else {
+            $(target).click();
+        }
+    }
+}
+
+facechipClick = function (e) {
+        
+    if (!$(this).hasClass('FSelected')) {
+        $(this).addClass('FSelected');
+        $(this).siblings().removeClass('FSelected');
+
+        var index = $('.faceList span').index(this);
+        $('.visitorInfo:not(.hidden)').addClass('hidden');
+        $('.visitorInfo:eq(' + index + ')').removeClass('hidden');
+    }
+}
+
 OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {
     $('#' + dragId).parent().remove();
     if ($('.popupAddCompanion .faceList span:nth-last-child(2)').hasClass('hidden')) {
         $('.popupAddCompanion .faceList span:not(:last):not(.hidden)').next().removeClass('hidden');
+    } else {
+        $('.popupAddCompanion .faceList span:not(.hidden):first').prev().removeClass('hidden');
     }
 
-    $.ajax({
-        type: 'POST',
-        url: OC9L00213.controllerPath + '/InsertFaceDragRelationChip',
-        data: {
-            'FaceNotifyId': dragId,
-            'RelationVal': dropVal,
-            'RaitenTutiId': OC9L00213.RaitenTutiId,
-        },
-        success: function (data) {
-            if (data == 1) {
-                var html = '<span class="faceChip">' + addHtml + '</span>';
-                var target = $('.faceList:not(.pac) span:not(.faceAdd):last');
+    var visitorhtml = '<div class="visitorInfo hidden">' + $('.visitorinitInfo').html() + '</div>'
+    $('.visitorInfoList').append(visitorhtml);
 
-                var index = $('.faceList:not(.pac) span:not(.hidden)').index(target);
-                if (index == 2) {
-                    $('.faceList:not(.pac) span:not(.hidden):first').addClass('hidden');
-                }
-                $('.faceList:not(.pac) .faceAdd').before(html);
-            }
-        },
-        error: function (XMLHttpRequest, textStatus, errorThrown) {
-            console.error(XMLHttpRequest);
+    var html = "";
+    var target = $('.faceList:not(.pac) span:last');
+
+    if ($(target).length == 0) {
+        html = '<span class="faceChip"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
+        $('.faceList:not(.pac)').append(html);
+        //face
+        $('.faceList span:not(.pac)').on('click', facechipClick);
+        $('.faceList:not(.pac) span').click();
+    } else {
+        var index = $('.faceList:not(.pac) span:not(.hidden)').index(target);
+        if (index > 2 || index == -1) {
+            html = '<span class="faceChip hidden"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
+        } else {
+            html = '<span class="faceChip"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
         }
-    });
+        $(target).after(html);
+        //face
+        $('.faceList span:not(.pac)').off();
+        $('.faceList span:not(.pac)').on('click', facechipClick);
+    }
+
+    //delボタン
+    $('.delFacebtn').off();
+    $('.delFacebtn').on('click', delbtnClick);
+
+    $('.visitorinitInfo').hide();
 }
 
     
