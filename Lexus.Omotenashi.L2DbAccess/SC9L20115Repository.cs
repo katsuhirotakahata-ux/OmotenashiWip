@@ -478,50 +478,26 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             int ret;
 
-            try
+            using (DbCommand command = this.Connection.CreateCommand())
             {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        DbCommand command = this.Connection.CreateCommand();
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE TVWL226T ");
+                sql.AppendLine("    SET KB_ZYOUTAI = :KB_ZYOUTAI ");
+                sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE CD_KAOTUTI = :CD_KAOTUTI ");
 
-                        command.Transaction = tx;
+                command.CommandText = sql.ToString();
 
-                        // SQL構築
-                        StringBuilder sql = new StringBuilder(); 
-                        sql.AppendLine(" UPDATE TVWL226T ");
-                        sql.AppendLine("    SET KB_ZYOUTAI = :KB_ZYOUTAI ");
-                        sql.AppendLine("      , DT_KOSIN = SYSDATE ");
-                        sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
-                        sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                        sql.AppendLine("  WHERE CD_KAOTUTI = :CD_KAOTUTI ");
+                // パラメータ構築
+                command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_KAOTUTI", KaoTutiId);
 
-                        command.CommandText = sql.ToString();
-
-                        // パラメータ構築
-                        command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete);
-                        command.Add(":CD_KSNSYA", this.UserId);
-                        command.Add(":CD_KSNKINO", this.ProgramId);
-                        command.Add(":CD_KAOTUTI", KaoTutiId);
-
-                        ret = this.ExecuteNonQuery(command);
-
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
+                ret = this.ExecuteNonQuery(command);
             }
 
             return ret;
