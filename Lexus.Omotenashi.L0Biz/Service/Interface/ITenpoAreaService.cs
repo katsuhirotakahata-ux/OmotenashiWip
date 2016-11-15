@@ -9,7 +9,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
-    public interface IVisitorTableService
+    public interface ITenpoAreaService
     {
         /// <summary>
         /// 店内エリアの情報を登録する
@@ -21,6 +21,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="TAreaCd"></param>
         /// <param name="TableNo"></param>
         /// <returns></returns>
-        int Set(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo);
+        int SetTenpoAreaInfo(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo);
     }
 }

@@ -20,7 +20,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IGetSettingMasterService _getSettingMasterService;
         private ICustomerDetailsService _customerDetailsService;
         private IVisitorChipService _visitorChipService;
-        private IVisitorTableService _visitorTableService;
+        private ITenpoAreaService _tenpoAreaService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -92,9 +92,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 店内エリア情報サービスを取得する
         /// </summary>
-        public IVisitorTableService VisitorTableService
+        public ITenpoAreaService TenpoAreaService
         {
-            get { return _visitorTableService ?? (_visitorTableService = new VisitorTableService(this)); }
+            get { return _tenpoAreaService ?? (_tenpoAreaService = new TenpoAreaService(this)); }
         }
         #endregion
     }

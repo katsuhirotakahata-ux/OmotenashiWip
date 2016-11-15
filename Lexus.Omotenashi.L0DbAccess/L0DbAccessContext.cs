@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGetReservationListRepository _ReservationList;
         private IGetSettingMasterRepository _SettingMaster;
         private ICustomerDetailsRepository _CustomerDetails;
-        private IVisitorTableRepository _VisitorTable;
+        private ITenpoAreaRepository _VisitorTable;
         private IVisitorChipRepository _VisitorChip;
         #endregion
 
@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _CustomerDetails ?? (_CustomerDetails = new CustomerDetailsRepository(this)); }
         }
-        public IVisitorTableRepository VisitorTable
+        public ITenpoAreaRepository VisitorTable
         {
             get { return _VisitorTable ?? (_VisitorTable = new VisitorTableRepository(this)); }
         }
