@@ -85,7 +85,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// <summary>
     /// マスタ登録時のパラメータ
     /// </summary>
-    //[System.Runtime.Serialization.DataContract]
+    [System.Runtime.Serialization.DataContract]
     class L30313_REGIST_DRINK
     {
         /// <summary>
@@ -97,25 +97,25 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// ドリンク名
         /// </summary>
-   //     [System.Runtime.Serialization.DataMember()]
+        [System.Runtime.Serialization.DataMember()]
         public string drinkName { get; set; }
 
         /// <summary>
         /// 表示順
         /// </summary>
-     //   [System.Runtime.Serialization.DataMember()]
+        [System.Runtime.Serialization.DataMember()]
         public string dispNo { get; set; }
 
         /// <summary>
         /// 表示 or 非表示
         /// </summary>
-     //   [System.Runtime.Serialization.DataMember()]
+        [System.Runtime.Serialization.DataMember()]
         public string dispEnable { get; set; }
 
         /// <summary>
         /// 削除フラグ
         /// </summary>
-      //  [System.Runtime.Serialization.DataMember()]
+        [System.Runtime.Serialization.DataMember()]
         public string dispDelete { get; set; }
 
     }

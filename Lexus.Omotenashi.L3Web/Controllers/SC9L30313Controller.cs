@@ -81,7 +81,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.CdTenpo = "I11";
            
             // 表示項目を取得する
-          //  Model.DrinkData = _serviceContext.SC9L30313.GetTeicyaMasterDisp(CreateCommonKey());
+            Model.DrinkData = _serviceContext.SC9L30313.GetTeicyaMasterDisp(CreateCommonKey());
 
             return View(Model);
         }
@@ -93,8 +93,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns>View</returns>
         public JsonResult RegistMasterTable(string cdKaisya, string cdTenpo, string aData)
         {
-            var ret = 0;
-      //      int ret = _serviceContext.SC9L30313.RegistDrinkMaster(CreateCommonKey(), aData);
+            int ret = _serviceContext.SC9L30313.RegistDrinkMaster(CreateCommonKey(), aData);
             return Json(ret);
         }
 

@@ -32,6 +32,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -78,6 +79,7 @@
     <Compile Include="Service\Views\SC9L30302Service.cs" />
     <Compile Include="Service\Views\SC9L30303Service.cs" />
     <Compile Include="Service\Views\SC9L30305Service.cs" />
+    <Compile Include="Service\Views\SC9L30313Service.cs" />
     <Compile Include="Service\Views\SC9L30321Service.cs" />
   </ItemGroup>
   <ItemGroup>
