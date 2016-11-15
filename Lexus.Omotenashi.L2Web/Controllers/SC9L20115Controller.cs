@@ -41,12 +41,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// <summary>
             /// 来店通知チップの削除処理
             /// </summary>
-            public static readonly string[] RitenChipDelete = { "2120" };
+            public static readonly string[] RitenChipDelete = { "2120", "4220", "4230" };
 
             /// <summary>
             /// 来店通知チップの削除取消処理
             /// </summary>
-            public static readonly string[] RitenChipDeleteCancel = { "2130" };
+            public static readonly string[] RitenChipDeleteCancel = { "2130", "4220", "4230" };
 
             /// <summary>
             /// 来店通知チップの受付完了処理
@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// <summary>
             /// 来店通知チップの非通知取消処理
             /// </summary>
-            public static readonly string[] RitenChipHitutiCancel = { "2170", "2260" };
+            public static readonly string[] RitenChipHitutiCancel = { "2170", "2260", "4220", "4230" };
         }
         #endregion
 
