@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
@@ -19,26 +21,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private readonly string FUNC_ID = "SC9L30302";
 
         /// <summary>
-        /// サービスコンテキスト
-        /// </summary>
-        private L3ServiceContext _serviceContext = null;
-
-        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30302Controller()
             : base(new SC9L30302Model())
         {
-            _serviceContext = new L3ServiceContext(FUNC_ID);
-            _serviceContext.SetUserIdFunc(new Func<string>(() =>
-            {
-                // TODO: ユーザーID取得
-                var userId = Request.Cookies["L3Omotenashi.UserId"];
-                if (userId != null)
-                    return userId.Value;
-                else
-                    return "unknown";
-            }));
         }
 
         /// <summary>
@@ -55,8 +42,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private IEnumerable<Area> GetAllDataRaw()
         {
             var ck = CreateCommonKey();
-            var ret = _serviceContext.SC9L30302.GetAllAreas(ck);
-            var available = _serviceContext.tenpoAreaInfo.Get(ck);
+            var ret = Context.SC9L30302.GetAllAreas(ck);
+            var available = Context.tenpoAreaInfo.Get(ck);
             if (available.Result == 0)
             {
                 foreach (var r in ret)
@@ -70,6 +57,35 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 }
             }
             return ret;
+        }
+
+        private ActionResult Wrapper(Func<ActionResult> action)
+        {
+            try
+            {
+                Context.Start();
+
+                var ret = action();
+
+                Context.Success();
+
+                return ret;
+            }
+            catch (ArgumentException ex)
+            {
+                Context.Abort();
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Context.Abort();
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
 
         //
@@ -87,12 +103,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Request.ApplicationPath.TrimEnd('/');
 
             this.Model = new SC9L30302Model();
+            /*
             var areas = GetAllDataRaw();
             this.Model.Areas = new Dictionary<string, Area>();
             foreach (var area in areas)
             {
                 this.Model.Areas[area.areaCd] = area;
             }
+            */
 
             ViewBag.CdKaisya = UserInfo.CdKaisya;
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
@@ -107,7 +125,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpGet]
         public ActionResult GetAllData()
         {
+            Context.DbContext.Connection.Open();
             var ret = GetAllDataRaw();
+            Context.DbContext.Connection.Close();
 
             return Json(ret, JsonRequestBehavior.AllowGet);
         }
@@ -121,8 +141,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult GetAreaData(string areaCd)
         {
             var ck = CreateCommonKey();
-            var ret = _serviceContext.SC9L30302.GetAreaData(ck, areaCd);
-            var available = _serviceContext.tenpoAreaInfo.Get(ck);
+            var ret = Context.SC9L30302.GetAreaData(ck, areaCd);
+            var available = Context.tenpoAreaInfo.Get(ck);
             if (available.Result == 0)
             {
                 var seat = Array.Find(available.SeatsInfo, (s) => s.Cd == ret.areaCd.Trim());
@@ -132,7 +152,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     ret.max = seat.MaxCount;
                 }
             }
-
             return Json(ret);
         }
 
@@ -144,7 +163,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult GetAvailablesSeats()
         {
             var ck = CreateCommonKey();
-            var ret = _serviceContext.tenpoAreaInfo.Get(ck);
+            var ret = Context.tenpoAreaInfo.Get(ck);
             return Json(ret, JsonRequestBehavior.AllowGet);
         }
 
@@ -160,7 +179,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var cd = 0;
             var no = Int32.Parse(chipNo);
             Int32.TryParse(rttCd, out cd);
-            var ret = _serviceContext.SC9L30302.GetVisitorInfo(ck, cd, no);
+            var ret = Context.SC9L30302.GetVisitorInfo(ck, cd, no);
 
             return Json(ret);
         }
@@ -174,16 +193,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult MoveVisitor(string id, string chipNo, string prev, string next)
         {
-            var ck = CreateCommonKey();
+            var func = new Func<ActionResult>(() =>
+            {
+                var ck = CreateCommonKey();
 
-            // 店内お客様位置登録API呼び出し
-            var va = new VisitorAreaInfo();
-            va.RttCd = Int32.Parse(id);
-            va.ChipNo = Int32.Parse(chipNo);
-            va.TAreaCd = next;
-            var ret = _serviceContext.SC9L30302.MoveVisitor(ck, va, prev);
+                // 店内お客様位置登録API呼び出し
+                var va = new VisitorAreaInfo();
+                va.RttCd = Int32.Parse(id);
+                va.ChipNo = Int32.Parse(chipNo);
+                va.TAreaCd = next;
+                var ret = Context.SC9L30302.MoveVisitor(ck, va, prev);
 
-            return Json(ret);
+                return Json(ret);
+            });
+            return Wrapper(func);
         }
 
         /// <summary>
@@ -194,14 +217,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult RegistOutside(string id)
         {
-            var ck = CreateCommonKey();
+            var func = new Func<ActionResult>(() =>
+            {
+                var ck = CreateCommonKey();
 
-            var outsideInfo = new RegistOutside();
-            outsideInfo.RttCd = Int32.Parse(id);
-            outsideInfo.ExistKbn = "0";
-            var ret = _serviceContext.SC9L30302.RegistOutside(ck, outsideInfo);
+                var outsideInfo = new RegistOutside();
+                outsideInfo.RttCd = Int32.Parse(id);
+                outsideInfo.ExistKbn = "0";
+                var ret = Context.SC9L30302.RegistOutside(ck, outsideInfo);
 
-            return Json(ret);
+                return Json(ret);
+            });
+            return Wrapper(func);
         }
 
         /// <summary>
@@ -213,14 +240,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult BindStaff(string rttId, string scId)
         {
-            var ck = CreateCommonKey();
-            var cs = new CombineSCInfo();
-            cs.rttCd = Int32.Parse(rttId);
-            cs.syainCd = scId;
-            cs.operationKbn = "0";
-            var ret = _serviceContext.SC9L30302.SetStaffBindInfo(ck, cs);
+            var func = new Func<ActionResult>(() =>
+            {
+                var ck = CreateCommonKey();
+                var cs = new CombineSCInfo();
+                cs.rttCd = Int32.Parse(rttId);
+                cs.syainCd = scId;
+                cs.operationKbn = "0";
+                var ret = Context.SC9L30302.SetStaffBindInfo(ck, cs);
 
-            return Json(ret);
+                return Json(ret);
+            });
+            return Wrapper(func);
         }
 
         /// <summary>
@@ -232,14 +263,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult UnbindStaff(string rttId, string scId)
         {
-            var ck = CreateCommonKey();
-            var cs = new CombineSCInfo();
-            cs.rttCd = Int32.Parse(rttId);
-            cs.syainCd = scId;
-            cs.operationKbn = "1";
-            var ret = _serviceContext.SC9L30302.SetStaffBindInfo(ck, cs);
+            var func = new Func<ActionResult>(() =>
+            {
+                var ck = CreateCommonKey();
+                var cs = new CombineSCInfo();
+                cs.rttCd = Int32.Parse(rttId);
+                cs.syainCd = scId;
+                cs.operationKbn = "1";
+                var ret = Context.SC9L30302.SetStaffBindInfo(ck, cs);
 
-            return Json(ret);
+                return Json(ret);
+            });
+            return Wrapper(func);
         }
 
         /// <summary>
@@ -251,7 +286,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             //TBV0214M@ai21j
             var ck = CreateCommonKey();
-            var ret = _serviceContext.SC9L30302.GetStaffData(ck);
+            var ret = Context.SC9L30302.GetStaffData(ck);
             return Json(ret, JsonRequestBehavior.AllowGet);
         }
 
@@ -264,10 +299,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult SetMansekiFlag(string areaCd, string flag)
         {
-            var ck = CreateCommonKey();
-            var ret = _serviceContext.SC9L30302.SetMansekiFlag(ck, areaCd, flag);
+            var func = new Func<ActionResult>(() =>
+            {
+                var ck = CreateCommonKey();
+                var ret = Context.SC9L30302.SetMansekiFlag(ck, areaCd, flag);
+                return Json(ret);
+            });
 
-            return Json(ret);
+            return Wrapper(func);
         }
 
         /// <summary>
@@ -279,10 +318,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult SetTableNo(string rttId, string areaCd, string tableNo)
         {
-            var ck = CreateCommonKey();
-            var ret = _serviceContext.SC9L30302.SetTableNo(ck, Int32.Parse(rttId), areaCd, Int32.Parse(tableNo));
+            var func = new Func<ActionResult>(() =>
+            {
+                var ck = CreateCommonKey();
+                var ret = Context.SC9L30302.SetTableNo(ck, Int32.Parse(rttId), areaCd, Int32.Parse(tableNo));
 
-            return Json(ret);
+                return Json(ret);
+            });
+
+            return Wrapper(func);
         }
 
         /// <summary>
@@ -301,27 +345,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             });
             // 人エリア移動
             addId(PushNotify.ID.VISITOR_TENPO_POSITION);
-            //// 来店通知
-            //addId(PushNotify.ID.VISIT_PURPOSE_WIN_CUSTOMER);
-            //addId(PushNotify.ID.VISIT_PURPOSE_IPAD_CUSTOMER);
-            //// 担当者通知
-            //addId(PushNotify.ID.SC_REGISTER);
-            //addId(PushNotify.ID.SC_DEL);
-            //// 呈茶
-            //addId(PushNotify.ID.TEICYA_SIJI_REGISTER);
-            //addId(PushNotify.ID.TEICYA_SIJI_CANCEL);
-            //addId(PushNotify.ID.TEICYA_JISEKI_REGISTER);
-            //addId(PushNotify.ID.FACE_READ);
-            //addId(PushNotify.ID.VISITOR_RFID_READ_CUSTOMER);
-            //// 作業状況
+            // 来店通知
+            addId(PushNotify.ID.VISITOR_INCOMING);
+            // 来店受付通知
+            addId(PushNotify.ID.VISITOR_RECEPTION);
+            // 担当者通知
+            addId(PushNotify.ID.VISITOR_SET_SC_VISITOR);
+            // 呈茶
+            addId(PushNotify.ID.TEICYA_VISITOR);
+            // 作業状況
             //addId(PushNotify.ID.SAGYO_UPDATE_CUSTOMER);
-            //addId(PushNotify.ID.NOSYA_REGISTER_CUSTOMER);
-            //// 納車
+            // 引渡時間変更通知
+            addId(PushNotify.ID.DELIVERY_TIME_CHANGE);
+            // 納車
             //addId(PushNotify.ID.NOSYA_REGISTER_CUSTOMER);
             //addId(PushNotify.ID.NOSYA_CANCEL_CUSTOMER);
-            //// 退店
-            //addId(PushNotify.ID.VISITOR_TENPO_OUT_VISITOR);
-            //addId(PushNotify.ID.TENPO_OUT_CANCEL_CUSTOMER);
+            // 退店
+            addId(PushNotify.ID.VISITOR_TENPO_OUT_VISITOR);
             // SCスケジュール変更
             addId(PushNotify.ID.SC_SCHEDULE_SET_VISITOR);
             // SMB
@@ -334,8 +374,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             //procID(PushNotify.ID.TODO_CHECK_REGISTER);
             //procID(PushNotify.ID.SAGYO_COMP_DETECT);
             //addId(PushNotify.ID.FULL_SEAT);
+            // テーブルNo変更通知
+            addId(PushNotify.ID.VISITOR_TENPO_TABLE);
             // 満席
             addId(PushNotify.ID.TENPO_AREA_FULL_VISITOR);
+            // チップコピー通知
+            addId(PushNotify.ID.VISITOR_CHIP_COPY_VISITOR);
+            // 使用者変更通知
+            addId(PushNotify.ID.VISITOR_MODIFY_USER);
+            // 本人変更通知
+            addId(PushNotify.ID.VISITOR_MODIFY_PERSON);
+            // 顔写真紐づけ通知
+            addId(PushNotify.ID.FACE_PHOTO_BIND);
 
             var addProp = new Action<string>((name) =>
             {
@@ -344,7 +394,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             addProp(PushNotify.KAISYA_CD);
             addProp(PushNotify.TENPO_CD);
             addProp(PushNotify.RTT_CD);
-            //addProp(PushNotify.NO_RCHIP);
+            addProp(PushNotify.CHIP_NO);
             addProp(PushNotify.SYAIN_CD);
             addProp(PushNotify.SC_OPERATION_KBN);
             addProp(PushNotify.TAREA_CD);

@@ -15,21 +15,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
     {
         private const string FUNC_ID = "SC9L30321";
 
-        private L3ServiceContext _serviceContext;
-
         public SC9L30321Controller()
             : base(new SC9L30321Model())
         {
-            _serviceContext = new L3ServiceContext(FUNC_ID);
-            _serviceContext.SetUserIdFunc(new Func<string>(() =>
-            {
-                // TODO: ユーザーID取得
-                var userId = Request.Cookies["L3Omotenashi.UserId"];
-                if (userId != null)
-                    return userId.Value;
-                else
-                    return "unknown";
-            }));
         }
 
         private CommonKey CreateCommonKey()
@@ -78,9 +66,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
 
             // SCスケジュール登録
-            var ret = _serviceContext.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
+            var ret = Context.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
             // SC在店設定変更通知
-            _serviceContext.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
+            Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
             
             Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
             return Json(ret);

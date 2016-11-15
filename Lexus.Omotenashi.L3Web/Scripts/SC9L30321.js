@@ -123,7 +123,7 @@ $(function () {
     $("#btnCancel").on('click', L30321.onbtnClose);
 
     /* 閉じるボタン */
-    $("#L30321-img-close").on('click', L30321.onbtnClose);
+    $("#L3_btnPopUpClose").on('click', L30321.onbtnClose);
 
     /* 出退勤状況 */
     $('#L30321-work-situation').on('change', function (e) {

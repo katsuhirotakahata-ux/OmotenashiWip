@@ -299,37 +299,49 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public Visitor GetVisitorInfo(CommonKey ck, int rttId, int chipNo)
         {
+            var wrapper = new Func<DataRow, string, object, object>((row, colName, def) =>
+            {
+                if (row[colName] == DBNull.Value)
+                {
+                    return def;
+                }
+                else
+                {
+                    return row[colName];
+                }
+            });
+
             var dt = DbContext.SC9L30302.GetVisitorInfo(ck.KaisyaCd, ck.TenpoCd, rttId, chipNo);
             if (dt.Rows.Count > 0)
             {
                 var row = dt.Rows[0];
-                return new Visitor()
-                {
-                    id = (int)row[VisitorTenpoInfoT_DTO.CD_RTT],
-                    chipNo = (int)row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP],
-                    chipType = row[VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP].ToString(),
-                    cstmrId = (int)row[SC9L30302Repository.CD_CSTMR],
-                    kanaSei = row[SC9L30302Repository.KN_MEIGISEI].ToString(),
-                    kanaMei = row[SC9L30302Repository.KN_MEIGIMEI].ToString(),
-                    entryDate = ((DateTime)row[SC9L30302Repository.DT_UKETSUKE]).ToString("HH:mm"),
-                    outsideDate = row[SC9L30302Repository.TM_MODORI].ToString().Substring(0, 2) + ":" + row[SC9L30302Repository.TM_MODORI].ToString().Substring(2, 2),
-                    vehicle = row[SC9L30302Repository.MJ_SYASYU].ToString(),
-                    color = row[SC9L30302Repository.MJ_COLOR].ToString(),
-                    number = row[SC9L30302Repository.NO_NOSEIRI].ToString(),
-                    statusCode = string.Empty,  // TODO: ステータスコード
-                    purposeCode = row[SC9L30302Repository.CD_MOKUTEKI].ToString(),
-                    purpose = row[SC9L30302Repository.MJ_MOKUTEKI].ToString(),
-                    tableNo = row[VisitorTenpoInfoT_DTO.CD_TABLE_NO].ToString(),
-                    teaServing = Int32.Parse(row[VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI].ToString()),
-                    teaRequire = Int32.Parse(row[VisitorStatusT_DTO.KB_THUYO].ToString()),
-                    facePix = row[SC9L30302Repository.MJ_SKAOIMG].ToString(),
-                    lastTeicyaDate = ((DateTime)row[TeicyaActualHistoryT_DTO.DT_TEICYA]) == DateTime.MinValue ? string.Empty : ((DateTime)row[TeicyaActualHistoryT_DTO.DT_TEICYA]).ToString("HH:mm"),
-                    reports = "繋がり度" + row[SC9L30302Repository.MJ_TUNAGARI].ToString() + "、重要度" + row[SC9L30302Repository.MJ_JUYO].ToString(),
-                    notes = string.Empty,
-                    // TODO: 来店者メモ取得
-                    memo = @"濃い目のコーヒー。
-ミルク×１、砂糖×２"
-                };
+                var visitor = new Visitor();
+
+                visitor.id = Decimal.ToInt32((decimal)wrapper(row, VisitorTenpoInfoT_DTO.CD_RTT, 0m));
+                visitor.chipNo = Decimal.ToInt32((decimal)wrapper(row, VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, 1m));
+                visitor.chipType = wrapper(row, VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, "1").ToString();
+                visitor.cstmrId = Decimal.ToInt32((decimal)wrapper(row, SC9L30302Repository.CD_CSTMR, 0m));
+                visitor.kanaSei = wrapper(row, SC9L30302Repository.KN_MEIGISEI, string.Empty).ToString();
+                visitor.kanaMei = wrapper(row, SC9L30302Repository.KN_MEIGIMEI, string.Empty).ToString();
+                visitor.entryDate = ((DateTime)wrapper(row, SC9L30302Repository.DT_UKETSUKE, DateTime.Now)).ToString("HH:mm");
+                visitor.outsideDate = wrapper(row, SC9L30302Repository.TM_MODORI, "0000").ToString().Substring(0, 2) + ":" +
+                    wrapper(row, SC9L30302Repository.TM_MODORI, "0000").ToString().Substring(2, 2);
+                visitor.vehicle = wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString();
+                visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();
+                visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();
+                visitor.statusCode = string.Empty;  // TODO: ステータスコード
+                visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();
+                visitor.purpose = wrapper(row, SC9L30302Repository.MJ_MOKUTEKI, string.Empty).ToString();
+                visitor.tableNo = wrapper(row, VisitorTenpoInfoT_DTO.CD_TABLE_NO, string.Empty).ToString();
+                visitor.teaServing = Int32.Parse(wrapper(row, VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, "0").ToString());
+                visitor.teaRequire = Int32.Parse(wrapper(row, VisitorStatusT_DTO.KB_THUYO, "0").ToString());
+                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, "/image/sc9l30302/noimage1.png").ToString();
+                //visitor.reports = "繋がり度" + row[SC9L30302Repository.MJ_TUNAGARI].ToString() + "、重要度" + row[SC9L30302Repository.MJ_JUYO].ToString();
+                visitor.notes = string.Empty;
+                // TODO: 来店者メモ取得
+                visitor.memo = @"濃い目のコーヒー。
+ミルク×１、砂糖×２";
+                return visitor;
             }
             else
             {
@@ -431,29 +443,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
             if (ret == ReturnCode.SUCCESS)
             {
-                var context = new L0ServiceContext(FUNC_ID);
-                var param = new Dictionary<string, string>();
-                param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
-                param[PushNotify.TENPO_CD] = ck.TenpoCd;
-                param[PushNotify.RTT_CD] = ro.RttCd.ToString();
-                param[PushNotify.VISITOR_ZAITEN_KB] = ro.ExistKbn;
-                try
-                {
-                    this.ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ExistKbn);
-                    return ReturnCode.SUCCESS;
-                }
-                catch (ArgumentException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
-                catch (InvalidOperationException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
-                catch (ApplicationException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ExistKbn);
+                return ReturnCode.SUCCESS;
             }
             return ret;
         }
@@ -471,7 +462,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 va.TSijiFlag = true;
             }
-            
+
             var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
             if (ret == ReturnCode.SUCCESS)
             {
@@ -533,49 +524,45 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             if (ck == null)
             {
                 Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG));
-                return ReturnCode.ERR_ARG;
+                throw new ArgumentException("CommonKey");
             }
             else if (Util.IsNullOrEmpty(ck.KaisyaCd) || ck.KaisyaCd.Length != 2)
             {
                 Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG));
-                return ReturnCode.ERR_ARG;
+                throw new ArgumentException("CommonKey.KaisyaCd");
             }
             else if (Util.IsNullOrEmpty(ck.TenpoCd) || ck.TenpoCd.Length != 3)
             {
                 Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG));
-                return ReturnCode.ERR_ARG;
+                throw new ArgumentException("CommonKey.TenpoCd");
             }
             else if (Util.IsNullOrEmpty(areaCd))
             {
                 Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG));
-                return ReturnCode.ERR_ARG;
+                throw new ArgumentException("areaCd");
             }
             else if (Util.IsNullOrEmpty(kbManseki))
             {
                 Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG));
-                return ReturnCode.ERR_ARG;
+                throw new ArgumentException("kbManseki");
             }
 
             var dto = new TenpoAreaM_DTO(FUNC_ID, UserId);
 
             int count = 0;
-            try
-            {
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, dto.TableName + "-Update-KbManseki"));
-                count = DbContext.SC9L30302.SetMansekiFlag(ck.KaisyaCd, ck.TenpoCd, areaCd, kbManseki);
-                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-Update-KbManseki"));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L301M));
-            }
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, dto.TableName + "-Update-KbManseki"));
+            count = DbContext.SC9L30302.SetMansekiFlag(ck.KaisyaCd, ck.TenpoCd, areaCd, kbManseki);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-Update-KbManseki"));
 
             if (count == 1) // 1件更新
             {
                 ServiceContext.L3PushNotify.SendNotifyTenpoAreaFull(FUNC_ID, ck, areaCd);
                 return ReturnCode.SUCCESS;
             }
-            return ReturnCode.ERR_DB_UPDATE;
+            else
+            {
+                throw new ApplicationException();
+            }
         }
 
         /// <summary>
@@ -615,7 +602,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 var tarea = row[TenpoAreaM_DTO.CD_TAREA].ToString();
                 if (dict.ContainsKey(tarea)) {
-                    dict[tarea].visitors.Add(GetVisitorInfo(ck, (int)row[VisitorTenpoInfoT_DTO.CD_RTT], (int)row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP]));
+                    dict[tarea].visitors.Add(GetVisitorInfo(ck, Decimal.ToInt32((decimal)row[VisitorTenpoInfoT_DTO.CD_RTT]), Decimal.ToInt32((decimal)row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP])));
                 }
             }
             foreach (var kv in dict)
@@ -739,21 +726,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                         areaCd = tarea,
                         name = row[TenpoAreaM_DTO.MJ_TANAME].ToString(),
                         category = row[TenpoAreaM_DTO.KB_TAREA].ToString(),
-                        max = (int)row[TenpoAreaM_DTO.NU_CAPACITY],
+                        max = Decimal.ToInt32((decimal)row[TenpoAreaM_DTO.NU_CAPACITY]),
                         cameraCd = row[WebCameraM_DTO.CD_CAMERA].ToString(),
                         kbManseki = row[TenpoAreaM_DTO.KB_MANSEKI].ToString(),
                         seatAvailableCategory = row[TenpoAreaM_DTO.KB_DISPCAPA].ToString(),
                         visitors = new List<Visitor>()
                     };
-                    dict[tarea].dispAreaNo.Add((int)row[VisitorDispAreaM_DTO.NO_DISPAREA]);
+                    dict[tarea].dispAreaNo.Add(Decimal.ToInt32((decimal)row[VisitorDispAreaM_DTO.NO_DISPAREA]));
                 }
                 else
                 {
-                    dict[tarea].dispAreaNo.Add((int)row[VisitorDispAreaM_DTO.NO_DISPAREA]);
+                    dict[tarea].dispAreaNo.Add(Decimal.ToInt32((decimal)row[VisitorDispAreaM_DTO.NO_DISPAREA]));
                 }
                 var dt = DbContext.SC9L30302.GetTableNums(row[TenpoAreaM_DTO.CD_KAISYA].ToString(), row[TenpoAreaM_DTO.CD_TENPO].ToString(), tarea);
                 dict[tarea].tables = dt.AsEnumerable()
-                    .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = (int)r[TenpoAreaTableM_DTO.NO_PEOPLE] })
+                    .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = Decimal.ToInt32((decimal)r[TenpoAreaTableM_DTO.NO_PEOPLE]) })
                     .ToList();
             }
 
