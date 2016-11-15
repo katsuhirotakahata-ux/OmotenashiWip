@@ -3,11 +3,27 @@
 }
 
 <!DOCTYPE html>
-
 <html>
 <head>
     <meta name="viewport" content="width=device-width" />
     <title>DummyLoginテストページ</title>
+    
+    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+    <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
+    <script>
+
+        $(function () {
+            // コピーチップ：送信ボタン
+            $("#AC9L3022_Send").on("click", function () {
+                L3Common.post('@Url.Action("SetVisitorChipCopy")',
+                           {   cdKaisya: $("#KaisyaCode").val(), cdTenpo: $("#TenpoCd").val(), cdRtt: $("#AC9L3022_rtt").val(), NoChip: $("#AC9L3022_ChipNo").val(),
+                               cdCstmr: $("#AC9L3022_cstmr").val(), cdOpa: $("#AC9L3022_oparation").val(),
+                           });
+            });
+        });
+
+</script>
+
 </head>
 <body>
 <h1>ようこそ @Model.KjSyainMei さん</h1>
@@ -17,5 +33,24 @@
     <li>店舗コード…@Model.CdSyozoTen</li>
     <li>ディーラーコード…@Model.CdDealer</li>
   </ul>
+
+    
+  <!-- 共通 -->
+  <div>【共通】</div>
+  <div>
+      <span>会社コード：</span><input id="KaisyaCode" type="text" value="@Model.CdKaisya"/>
+      <span>店舗コード：</span><input id="TenpoCd" type="text" value="@Model.CdSyozoTen"/>
+  </div>
+
+  <!-- コピーチップ作成API -->
+  <div id="AC9L3022" style="margin-top:10px">【コピーチップ作成API】</div>
+  <div>
+      <span>来店通知ID：</span><input id="AC9L3022_rtt" type="text" value=""/>
+      <span>チップNo　：</span><input id="AC9L3022_ChipNo" type="text" value=""/>
+      <span>顧客ID　  ：</span><input id="AC9L3022_cstmr" type="text" value=""/>
+      <span>操作区分　：</span><select id="AC9L3022_oparation"><option value="0">複製</option><option value="1">統合</option></select>
+      <input id="AC9L3022_Send" type="button" value="送信"/>
+  </div>
+      
 </body>
 </html>

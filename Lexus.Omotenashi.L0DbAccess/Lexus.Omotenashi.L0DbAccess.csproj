@@ -40,17 +40,21 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AtscLoginRepository.cs" />
+    <Compile Include="CustomerDetailsRepository.cs" />
     <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DTO\MessageDTO.cs" />
     <Compile Include="DTO\NotificationDestinationDTO.cs" />
     <Compile Include="DTO\ReservationDTO.cs" />
     <Compile Include="DTO\SettingMasterDTO.cs" />
+    <Compile Include="DTO\StaffDTO.cs" />
+    <Compile Include="DTO\TodoDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
     <Compile Include="GetMessageRepository.cs" />
     <Compile Include="GetReservationRepository.cs" />
     <Compile Include="GetSettingMasterRepository.cs" />
     <Compile Include="Interface\IAtscLoginRepository.cs" />
+    <Compile Include="Interface\ICustomerDetailsRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
     <Compile Include="Interface\IGeneralNotificationRepository.cs" />
     <Compile Include="Interface\IGetMessageRepository.cs" />
@@ -58,12 +62,12 @@
     <Compile Include="Interface\IGetSettingMasterRepository.cs" />
     <Compile Include="Interface\ITeicyaSijiRepository.cs" />
     <Compile Include="Interface\IVisitorChipRepository.cs" />
-    <Compile Include="Interface\IVisitorTableRepository.cs" />
+    <Compile Include="Interface\ITenpoAreaRepository.cs" />
     <Compile Include="L0DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TeicyaSijiRepository.cs" />
     <Compile Include="VisitorChipRepository.cs" />
-    <Compile Include="VisitorTableRepository.cs" />
+    <Compile Include="TenpoAreaRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

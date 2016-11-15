@@ -8,7 +8,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
-    public interface IVisitorTableRepository
+    public interface ITenpoAreaRepository
     {
         int UpdateVisitorTable(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo);
     }

@@ -1,21 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Data;
-using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L0DbAccess.Interface;
-using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
-    class VisitorTableRepository : BaseRepository, IVisitorTableRepository
+    class TenpoAreaRepository : BaseRepository, ITenpoAreaRepository
     {
         #region コンストラクタ
-        public VisitorTableRepository(BaseDbAccessContext context)
+        public TenpoAreaRepository(BaseDbAccessContext context)
             : base(context)
         {
         }
@@ -50,34 +50,23 @@ namespace Lexus.Omotenashi.L0DbAccess
            
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
-            cmd.Add(":TableNo", NullSet(TableNo));
-            cmd.Add(":TAreaCd", NullSet(TAreaCd));
+            if(TableNo == null){
+                cmd.Add(":TableNo", DBNull.Value);
+            }else{
+                cmd.Add(":TableNo", TableNo);
+            }
+            if(TAreaCd == null){
+                cmd.Add(":TAreaCd", DBNull.Value);
+            }else{
+                cmd.Add(":TAreaCd", TAreaCd);
+            }
             cmd.Add(":kaisyaCd", kaisyaCd);
             cmd.Add(":tenpoCd", tenpoCd);
             cmd.Add(":RttCd", RttCd);
             cmd.Add(":ChipNo", ChipNo);
-
-            int count = cmd.ExecuteNonQuery();
+           
+            int count = this.ExecuteNonQuery(cmd);
             return count;
-        }
-
-        /// <summary>
-        /// null値の場合DBNullへ変更
-        /// </summary>
-        /// <param name="Set"></param>
-        /// <returns></returns>
-        private string NullSet(string Set)
-        {
-            string ret = "";
-            if (Set == null)
-            {
-                ret = DBNull.Value.ToString();
-            }
-            else 
-            {
-                ret = Set;
-            }
-            return ret;
         }
         #endregion
     }

@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int SetCopyChip(string kaisyaCd, string tenpoCd, int rttCd, int orgChipNo, int destChipNo)
+        public int SetChipDataCopy(string kaisyaCd, string tenpoCd, int rttCd, int orgChipNo, int destChipNo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:作成 (AC9L30322)");
@@ -76,11 +76,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     CD_TABLENO,");
             sb.AppendLine("     KB_TSIJI,");
             sb.AppendLine("     KB_DELETE,");
-            sb.AppendLine("     DT_SAKUSEI");
-            sb.AppendLine("     DT_KOSIN");
-            sb.AppendLine("     CD_SKSISYA");
-            sb.AppendLine("     CD_KSNSYA");
-            sb.AppendLine("     CD_SKSIKINO");
+            sb.AppendLine("     DT_SAKUSEI,");
+            sb.AppendLine("     DT_KOSIN,");
+            sb.AppendLine("     CD_SKSISYA,");
+            sb.AppendLine("     CD_KSNSYA,");
+            sb.AppendLine("     CD_SKSIKINO,");
             sb.AppendLine("     CD_KSNKINO)");
             sb.AppendLine(" SELECT");
             sb.AppendLine("     CD_KAISYA,");
@@ -92,7 +92,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     CD_TAREA,");
             sb.AppendLine("     CD_TABLENO,");
             sb.AppendLine("     :KB_TSIJI,");
-            sb.AppendLine("     :KB_DELETE");
+            sb.AppendLine("     :KB_DELETE,");
             sb.AppendLine("     SYSTIMESTAMP,");
             sb.AppendLine("     SYSTIMESTAMP,");
             sb.AppendLine("     USER_ID,");
@@ -117,7 +117,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
             cmd.Add(":USER_ID", UserId);
             cmd.Add(":PROGRAM_ID", ProgramId);
-            int count = cmd.ExecuteNonQuery();
+            int count = this.ExecuteNonQuery(cmd);
             return count;
         }
 
@@ -129,7 +129,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int DelMargeChip(string kaisyaCd, string tenpoCd, int rttCd, int chipNo)
+        public int SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:統合 (AC9L30322)");

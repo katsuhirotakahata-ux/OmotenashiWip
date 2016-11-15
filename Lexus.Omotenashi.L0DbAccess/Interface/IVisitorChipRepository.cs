@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        int SetCopyChip(string kaisyaCd, string tenpoCd, int rttCd, int orgChipNo, int destChipNo);
+        int SetChipDataCopy(string kaisyaCd, string tenpoCd, int rttCd, int orgChipNo, int destChipNo);
 
         /// <summary>
         /// コピーチップを統合する
@@ -37,6 +37,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        int DelMargeChip(string kaisyaCd, string tenpoCd, int rttCd, int chipNo);
+        int SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo);
     }
 }

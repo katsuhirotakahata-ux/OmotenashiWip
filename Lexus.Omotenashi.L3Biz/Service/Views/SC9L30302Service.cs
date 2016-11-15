@@ -238,6 +238,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 詳細
         /// </summary>
         public string detail { get; set; }
+        /// <summary>
+        /// 終了予定時刻
+        /// </summary>
+        public string end { get; set; }
     }
 
     /// <summary>
@@ -376,8 +380,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 {
                     id = s[StaffScheduleT_DTO.CD_SYAIN].ToString(),
                     name = s["KJ_SYAINMEI"].ToString(),
-                    category = s[StaffScheduleT_DTO.KB_SCHEDULE].ToString(),
-                    detail = s[StaffScheduleT_DTO.MJ_SCHEDULE].ToString()
+                    category = s[StaffScheduleT_DTO.KB_SCHEDULE].ToString().Trim(),
+                    detail = s[StaffScheduleT_DTO.MJ_SCHEDULE].ToString(),
+                    end = ((DateTime)s[StaffScheduleT_DTO.DT_SCHEDULE_END]).ToString("HH:mm")
                 };
             }
         }
@@ -551,7 +556,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 return ReturnCode.ERR_ARG;
             }
 
-            var dto = new TVWL301M_DTO(FUNC_ID, UserId);
+            var dto = new TenpoAreaM_DTO(FUNC_ID, UserId);
 
             int count = 0;
             try
@@ -567,27 +572,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             if (count == 1) // 1件更新
             {
-                var context = new L0ServiceContext(FUNC_ID);
-                var param = new Dictionary<string, string>();
-                param[PushNotify.TAREA_CD] = areaCd.ToString();
-                try
-                {
-                    // TODO: 共通PUSH通知処理実装後書き換え
-                    //context.GeneralPurposeNotification.Notify(ck.KaisyaCd, ck.TenpoCd, ((int)PushNotify.ID.FULL_SEAT).ToString(), param);
-                    return ReturnCode.SUCCESS;
-                }
-                catch (ArgumentException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
-                catch (InvalidOperationException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
-                catch (ApplicationException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
+                ServiceContext.L3PushNotify.SendNotifyTenpoAreaFull(FUNC_ID, ck, areaCd);
+                return ReturnCode.SUCCESS;
             }
             return ReturnCode.ERR_DB_UPDATE;
         }
@@ -627,7 +613,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var allVisitors = this.DbContext.SC9L30302.GetAllVisitors(ck.KaisyaCd, ck.TenpoCd);
             foreach (DataRow row in allVisitors.Rows)
             {
-                var tarea = row[TVWL301M_DTO.CD_TAREA].ToString();
+                var tarea = row[TenpoAreaM_DTO.CD_TAREA].ToString();
                 if (dict.ContainsKey(tarea)) {
                     dict[tarea].visitors.Add(GetVisitorInfo(ck, (int)row[VisitorTenpoInfoT_DTO.CD_RTT], (int)row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP]));
                 }
@@ -745,29 +731,29 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var dict = new Dictionary<string, Area>();
             foreach (DataRow row in areaInfo.Rows)
             {
-                var tarea = row[TVWL301M_DTO.CD_TAREA].ToString();
+                var tarea = row[TenpoAreaM_DTO.CD_TAREA].ToString();
                 if (!dict.ContainsKey(tarea))
                 {
                     dict[tarea] = new Area()
                     {
                         areaCd = tarea,
-                        name = row[TVWL301M_DTO.MJ_TANAME].ToString(),
-                        category = row[TVWL301M_DTO.KB_TAREA].ToString(),
-                        max = (int)row[TVWL301M_DTO.NU_CAPACITY],
-                        cameraCd = row[TVWL304M_DTO.CD_CAMERA].ToString(),
-                        kbManseki = row[TVWL301M_DTO.KB_MANSEKI].ToString(),
-                        seatAvailableCategory = row[TVWL301M_DTO.KB_DISPCAPA].ToString(),
+                        name = row[TenpoAreaM_DTO.MJ_TANAME].ToString(),
+                        category = row[TenpoAreaM_DTO.KB_TAREA].ToString(),
+                        max = (int)row[TenpoAreaM_DTO.NU_CAPACITY],
+                        cameraCd = row[WebCameraM_DTO.CD_CAMERA].ToString(),
+                        kbManseki = row[TenpoAreaM_DTO.KB_MANSEKI].ToString(),
+                        seatAvailableCategory = row[TenpoAreaM_DTO.KB_DISPCAPA].ToString(),
                         visitors = new List<Visitor>()
                     };
-                    dict[tarea].dispAreaNo.Add((int)row[TVWL312M_DTO.NO_DISPAREA]);
+                    dict[tarea].dispAreaNo.Add((int)row[VisitorDispAreaM_DTO.NO_DISPAREA]);
                 }
                 else
                 {
-                    dict[tarea].dispAreaNo.Add((int)row[TVWL312M_DTO.NO_DISPAREA]);
+                    dict[tarea].dispAreaNo.Add((int)row[VisitorDispAreaM_DTO.NO_DISPAREA]);
                 }
-                var dt = DbContext.SC9L30302.GetTableNums(row[TVWL301M_DTO.CD_KAISYA].ToString(), row[TVWL301M_DTO.CD_TENPO].ToString(), tarea);
+                var dt = DbContext.SC9L30302.GetTableNums(row[TenpoAreaM_DTO.CD_KAISYA].ToString(), row[TenpoAreaM_DTO.CD_TENPO].ToString(), tarea);
                 dict[tarea].tables = dt.AsEnumerable()
-                    .Select(r => new Table { no = r[TVWL302M_DTO.CD_TABLE_NO].ToString(), people = (int)r[TVWL302M_DTO.NO_PEOPLE] })
+                    .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = (int)r[TenpoAreaTableM_DTO.NO_PEOPLE] })
                     .ToList();
             }
 

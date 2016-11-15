@@ -17,8 +17,8 @@ namespace Lexus.Omotenashi.L3DbAccess
     public abstract class L3BaseRepository : BaseRepository, IL3BaseRepository
     {
         #region コンストラクタ
-        public L3BaseRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public L3BaseRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion

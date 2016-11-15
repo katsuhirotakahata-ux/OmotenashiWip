@@ -333,7 +333,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             //procID(PushNotify.ID.TODO_DELAY_DETECT);
             //procID(PushNotify.ID.TODO_CHECK_REGISTER);
             //procID(PushNotify.ID.SAGYO_COMP_DETECT);
-            //addId(PushNotify.ID.FULL_SEAT);   
+            //addId(PushNotify.ID.FULL_SEAT);
+            // 満席
+            addId(PushNotify.ID.TENPO_AREA_FULL_VISITOR);
 
             var addProp = new Action<string>((name) =>
             {

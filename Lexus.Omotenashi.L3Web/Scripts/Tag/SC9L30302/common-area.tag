@@ -195,9 +195,12 @@
             <!-- エリア名称 -->
             <div class="L30302-title">{name}</div>
             <!-- 空き情報 -->
-            <div if="{area.seatAvailableCategory == '1' || area.seatAvailableCategory == '2'}"
-                 class="L30302-count L3-Drop-Shadow {area.kbManseki == '1' ? 'L30302-manseki' : ''}"
+            <div if="{area.kbManseki == '1'}" class="L3-Drop-Shadow L30302-count L30302-manseki"
                  onclick="{_onClickCount}">
+                {seatStatus}
+            </div>
+            <div if="{area.kbManseki == '0' && (area.seatAvailableCategory == '1' || area.seatAvailableCategory == '2')}"
+                 class="L30302-count L3-Drop-Shadow" onclick="{_onClickCount}">
                 <!-- 空き席数のみの表示 -->
                 <span if="{area.seatAvailableCategory == '1'}">
                     {seatStatus}

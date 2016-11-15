@@ -18,7 +18,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IGeneralNotificationRepository _GeneralPurposeNotification;
         private IGetReservationListRepository _ReservationList;
         private IGetSettingMasterRepository _SettingMaster;
-        private IVisitorTableRepository _VisitorTable;
+        private ICustomerDetailsRepository _CustomerDetails;
+        private ITenpoAreaRepository _VisitorTable;
         private IVisitorChipRepository _VisitorChip;
         private ITeicyaSijiRepository _TeicyaSiji;
         #endregion
@@ -29,8 +30,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
         }
 
-        public L0DbAccessContext(string programId, DbConnection dbConnection)
-            : base(programId, dbConnection)
+        public L0DbAccessContext(string programId, DbConnection dbConnection, TransactionHolder tranHolder)
+            : base(programId, dbConnection, tranHolder)
         {
         }
         #endregion
@@ -60,9 +61,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _SettingMaster ?? (_SettingMaster = new GetSettingMasterRepository(this)); }
         }
-        public IVisitorTableRepository VisitorTable
+        public ICustomerDetailsRepository CustomerDetails
         {
-            get { return _VisitorTable ?? (_VisitorTable = new VisitorTableRepository(this)); }
+            get { return _CustomerDetails ?? (_CustomerDetails = new CustomerDetailsRepository(this)); }
+        }
+        public ITenpoAreaRepository VisitorTable
+        {
+            get { return _VisitorTable ?? (_VisitorTable = new TenpoAreaRepository(this)); }
         }
         public IVisitorChipRepository VisitorChip
         {

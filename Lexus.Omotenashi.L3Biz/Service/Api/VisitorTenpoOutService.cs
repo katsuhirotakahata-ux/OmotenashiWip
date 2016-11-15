@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Data.Common;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
@@ -7,7 +6,6 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
-using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
@@ -35,10 +33,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
         public int RttCd { get; set; }
 
         /// <summary>
-        /// 在店区分
-        /// （0：退店、1：在店）
+        /// 退店区分
+        /// （0：取消、1：登録）
         /// </summary>
         public string ExistKbn { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public int[] CstmrCd { get; set; }
     }
     #endregion
 }
@@ -67,95 +70,54 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         #region メソッド
         /// <summary>
-        /// 引数チェック
-        /// </summary>
-        /// <param name="args"></param>
-        /// <returns></returns>
-        private int CheckArgs(CommonKey commonKey, RegistOutside registOutside)
-        {
-            if (commonKey == null ||
-                Util.IsNullOrEmpty(commonKey.KaisyaCd) ||
-                Util.IsNullOrEmpty(commonKey.TenpoCd) ||
-                registOutside == null ||
-                Util.IsNullOrEmpty(registOutside.ExistKbn))
-                return ReturnCode.ERR_ARG;
-            else
-                return ReturnCode.SUCCESS;
-        }
-
-        /// <summary>
         /// 退店登録
         /// </summary>
-        /// <param name="commonKey">共通キークラス</param>
+        /// <param name="ck">共通キークラス</param>
         /// <param name="registOutside">退店登録クラス</param>
-        /// <returns></returns>
-        public int Set(CommonKey commonKey, RegistOutside registOutside)
+        /// <returns>終了コード</returns>
+        public int Set(CommonKey ck, RegistOutside registOutside)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            // NULLチェック
-            int error = CheckArgs(commonKey, registOutside);
-            if (error != ReturnCode.SUCCESS)
+            // 入力チェック
+            if (ck == null ||
+                Util.IsNullOrEmpty(ck.KaisyaCd) ||
+                Util.IsNullOrEmpty(ck.TenpoCd) ||
+                registOutside == null ||
+                Util.IsNullOrEmpty(registOutside.ExistKbn))
             {
-                Log.Error(
-                    LogUtil.CreateArgErrMsg(
-                    FUNC_ID,
-                    UserId,
-                    error,
-                    commonKey,
-                    registOutside));
-                return error;
+                Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG, registOutside));
+                return ReturnCode.ERR_ARG;
             }
 
-            DbTransaction txn = null;
-            try
+            // 来店者/同伴者ステータスの生成、情報設定
+            var visitor = new VisitorStatusT_DTO(FUNC_ID, UserId);
+            visitor.CdKaisya = ck.KaisyaCd;
+            visitor.CdTenpo = ck.TenpoCd;
+            visitor.CdRtt = registOutside.RttCd;
+
+            int count = 0;
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, visitor.TableName + String.Format("-Update(退店区分={0})", registOutside.ExistKbn)));
+            // 退店区分が　0　の場合
+            if (registOutside.ExistKbn == L3Constant.API_CONST.KB_TAITEN.CANCEL)
             {
-                var now = DateTime.Now;
-
-                // 来店者ステータス
-                var visitor = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
-
-                //visitor.KbZaiten = registOutside.ExistKbn;
-                //visitor.CdKaisya = commonKey.KaisyaCd;
-                //visitor.CdTenpo = commonKey.TenpoCd;
-                visitor.CdRtt = registOutside.RttCd;
-                visitor.DtKosin = now;
-
-                DbContext.Connection.Open();
-                txn = DbContext.Connection.BeginTransaction();
-
-                int count = 0;
-
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, visitor.TableName + String.Format("-Update(在店区分={0})", registOutside.ExistKbn)));
-                //if (registOutside.ExistKbn == L3Constant.DB.KB_ZAITEN.OUT)
-                //{
-                //    // 来店者ステータステーブル更新(退店)
-                //    count = this.DbContext.visitorTenpoOut.UpdateTaiten(visitor, false, txn);
-                //}
-                //else if (registOutside.ExistKbn == L3Constant.DB.KB_ZAITEN.STAY)
-                //{
-                //    // 来店者ステータステーブル更新(在店)
-                //    count = this.DbContext.visitorTenpoOut.UpdateZaiten(visitor, false, txn);
-                //}
-                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, visitor.TableName + String.Format("-Update(在店区分={0})", registOutside.ExistKbn)));
-
-                if (count == 0)
-                {
-                    Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE, visitor));
-                    if (txn != null)
-                        txn.Rollback();
-                    return ReturnCode.ERR_DB_UPDATE_L310T;
-                }
-                
-                txn.Commit();
-                DbContext.Connection.Close();
+                // 退店取消
+                count = this.DbContext.visitorTenpoOut.CancelTaiten(visitor, registOutside.CstmrCd);
             }
-            catch (Exception ex)
+            // 退店区分が　1　の場合
+            else if (registOutside.ExistKbn == L3Constant.API_CONST.KB_TAITEN.REGISTER)
             {
-                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, UserId, ReturnCode.ERR_SEQUENCE, ex));
-                if (txn != null)
-                    txn.Rollback();
-                return ReturnCode.ERR_SEQUENCE;
+                // 退店登録
+                count = this.DbContext.visitorTenpoOut.RegisterTaiten(visitor, registOutside.CstmrCd);
+            }
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, visitor.TableName + String.Format("-Update(退店区分={0})", registOutside.ExistKbn)));
+
+            // 更新チェック
+            if (count == 0)
+            {
+                Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L301T, visitor));
+                return ReturnCode.ERR_DB_UPDATE_L301T;
             }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));

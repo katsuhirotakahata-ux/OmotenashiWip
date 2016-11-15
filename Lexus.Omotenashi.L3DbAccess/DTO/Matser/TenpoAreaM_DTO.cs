@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
     /// <summary>
     /// 店内エリアマスタ
     /// </summary>
-    public class TVWL301M_DTO : BaseDTO
+    public class TenpoAreaM_DTO : BaseDTO
     {
         #region カラム名定義
         /// <summary>カラム名：会社コード</summary>
@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TVWL301M_DTO(string funcId, string user)
+        public TenpoAreaM_DTO(string funcId, string user)
             : base("TVWL301M", funcId, user)
         {
         }

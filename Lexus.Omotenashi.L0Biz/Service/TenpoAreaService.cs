@@ -16,11 +16,11 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    public class VisitorTableService : BaseService<L0ServiceContext, L0DbAccessContext>, IVisitorTableService
+    public class TenpoAreaService : BaseService<L0ServiceContext, L0DbAccessContext>, ITenpoAreaService
     {
 
         #region コンストラクタ
-        public VisitorTableService(L0ServiceContext serviceContext)
+        public TenpoAreaService(L0ServiceContext serviceContext)
             : base(serviceContext)
         {
         }
@@ -54,22 +54,22 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="TAreaCd"></param>
         /// <param name="TableNo"></param>
         /// <returns></returns>
-        public int Set(string kaisyaCd, string tenpoCd, int RttCd,int ChipNo, string TAreaCd, string TableNo)
+        public int SetTenpoAreaInfo(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo)
         {
             int err = (int)ErrCode.OK;
             string dbaccess = "";
 
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5}"
+            Log.Info(string.Format("SetTenpoAreaInfo Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5}"
                                     , kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
 
             // 必須項目エラー
-            ErrCode paraErr = IsParameter(kaisyaCd, tenpoCd, RttCd, ChipNo);
+            ErrCode paraErr = IsParameter(kaisyaCd, tenpoCd);
             if (paraErr != ErrCode.OK)
                 return err = (int)ErrCode.ERR_ARG;
             try
             {
-                dbaccess = "-UpdateVisitorTable";
+                dbaccess = "UpdateVisitorTable";
                 SqlTraceLog(LogDiv.SQL_START, dbaccess);
                 int cnt = this.DbContext.VisitorTable.UpdateVisitorTable(kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo);
                 SqlTraceLog(LogDiv.SQL_END, dbaccess);
@@ -81,7 +81,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 err = (int)ErrCode.ERR_EXCEPTION;
                 ExceptionErrLog(err, dbaccess, ex);
             }
-            Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Info(string.Format("SetTenpoAreaInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return err;
 
@@ -94,7 +94,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="oparationKb"></param>
         /// <returns></returns>
-        private ErrCode IsParameter(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo)
+        private ErrCode IsParameter(string kaisyaCd, string tenpoCd)
         {
             ErrCode err = ErrCode.OK;
             if (String.IsNullOrEmpty(kaisyaCd))
@@ -108,19 +108,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Error(string.Format("Argment Err (tenpoCd)"));
                 err = ErrCode.ERR_ARG;
             }
-
-            if (String.IsNullOrEmpty(RttCd.ToString()))
-            {
-                Log.Error(string.Format("Argment Err (RttCd)"));
-                err = ErrCode.ERR_ARG;
-            }
-
-            if (String.IsNullOrEmpty(ChipNo.ToString()))
-            {
-                Log.Error(string.Format("Argment Err (ChipNo)"));
-                err = ErrCode.ERR_ARG;
-            }
-
             return err;
         }
 

@@ -57,6 +57,7 @@
     <Compile Include="Interface\Views\ISC9L30303Service.cs" />
     <Compile Include="Interface\Views\ISC9L30305Service.cs" />
     <Compile Include="Interface\Views\ISC9L30321Service.cs" />
+    <Compile Include="Models\DummyLoginTestModel.cs" />
     <Compile Include="Models\SC9L30302Model.cs" />
     <Compile Include="Models\SC9L30303Model.cs" />
     <Compile Include="Models\SC9L30305Model.cs" />
@@ -89,7 +90,9 @@
       <Name>Lexus.Omotenashi.L3DbAccess</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="DTO\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

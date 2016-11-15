@@ -44,7 +44,7 @@ OC9L00209.load = function(kaisyaCd, tenpoCd, yoyakuId) {
   OC9L00209.kaisyaCd = kaisyaCd;
   OC9L00209.tenpoCd = tenpoCd;
   OC9L00209.yoyakuId = yoyakuId;
-  var dfd = jQuery.Deferred();
+  var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
     url: OC9L00209.controllerPath + '/Load',
@@ -69,8 +69,8 @@ OC9L00209.load = function(kaisyaCd, tenpoCd, yoyakuId) {
  * 予約情報を保存します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00209.Commit = function() {
-  var dfd = jQuery.Deferred();
+OC9L00209.commit = function() {
+  var dfd = new jQuery.Deferred();
   var data = OC9L00209.getReservation();
   var result = $.ajax({
     type: 'POST',

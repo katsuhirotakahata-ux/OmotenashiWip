@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
     /// <summary>
     /// Webカメラマスタ
     /// </summary>
-    public class TVWL304M_DTO : BaseDTO
+    public class WebCameraM_DTO : BaseDTO
     {
         #region カラム名定義
         /// <summary>カラム名：会社コード</summary>
@@ -52,7 +52,7 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TVWL304M_DTO(string funcId, string user)
+        public WebCameraM_DTO(string funcId, string user)
             : base("TVWL304M", funcId, user)
         {
         }

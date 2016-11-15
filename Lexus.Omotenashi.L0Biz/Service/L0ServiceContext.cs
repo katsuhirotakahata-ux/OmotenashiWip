@@ -21,6 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ICustomerDetailsService _customerDetailsService;
         private IVisitorChipService _visitorChipService;
         private ITeicyaSijiService _teicyaSijiService;
+        private ITenpoAreaService _tenpoAreaService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -28,13 +29,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
         }
 
-        public L0ServiceContext(string programId,  BaseDbAccessContext dbContext)
-            : base(programId, dbContext)
-        {
-        }
-
         public L0ServiceContext(string programId, BaseServiceContext serviceContext)
-            : base(programId, new L0DbAccessContext(programId, serviceContext.DbContext.Connection))
+            : base(programId, new L0DbAccessContext(programId, serviceContext.DbContext.Connection,
+                serviceContext.DbContext.TransactionHolder))
         {
             this.SetUserIdFunc(serviceContext.UserIdFunc);
         }
@@ -101,6 +98,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _teicyaSijiService ?? (_teicyaSijiService = new TeicyaSijiService(this)); }
         }
 
+
+        /// <summary>
+        /// 店内エリア情報サービスを取得する
+        /// </summary>
+        public ITenpoAreaService TenpoAreaService
+        {
+            get { return _tenpoAreaService ?? (_tenpoAreaService = new TenpoAreaService(this)); }
+        }
         #endregion
     }
 }
