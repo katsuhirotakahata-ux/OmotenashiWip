@@ -111,12 +111,31 @@ $(function () {
             // 表示中の場合は閉じる
             SC9L20116ClosePopUp();
         }
+
+        // 顧客車両検索画面
+        if ($('#POPUP_SC9L20123').is(':visible')) {
+            // 表示中の場合は閉じる
+            SC9L20123ClosePopUp();
+        }
     });
 
     /////////////////////////////////////////////////////////////////////////
     // 管理ボタン操作イベント
     /////////////////////////////////////////////////////////////////////////
+    // 来店チップ作成ボタン押下
+    $(document).on("click", "#MngBtnAdd", function () {
 
+        var frame = $('<iframe id="POPUP_SC9L20123" class="popup" src="../SC9L20123/Index" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+
+        $("#mainArea").append(frame);
+        $('#divLoadingIcon').show();
+
+        frame.load(function () {
+            $('#divLoadingIcon').hide();
+            $('#overlay').show();
+            $(this).show();
+        })
+    });
 
     /////////////////////////////////////////////////////////////////////////
     // 検索エリア操作イベント
@@ -877,5 +896,15 @@ function SC9L20116ClosePopUp() {
 
     setTimeout(function () {
         $("#POPUP_SC9L20116").remove();
+    }, 1000);
+}
+
+// SC9L20123 顧客車両検索画面クローズ
+function SC9L20123ClosePopUp() {
+    $("#POPUP_SC9L20123").hide();
+    $('#overlay').hide();
+
+    setTimeout(function () {
+        $("#POPUP_SC9L20123").remove();
     }, 1000);
 }

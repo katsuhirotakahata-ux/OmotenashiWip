@@ -1352,6 +1352,18 @@ LoadingIcon */
     border-radius: 20px;
     display:none;
  }
+  
+ #POPUP_SC9L20123 {
+    position:absolute;
+    z-index:501;
+    width:1300px;
+    height:900px;  
+    top: 50%;  /*上端を中央に*/
+    left: 50%;  /*左端を中央に*/
+    margin: -450px 0 0 -650px;  /*縦横の半分をネガティブマージンでずらす*/
+    border-radius: 20px;
+    display:none;
+ }
 
     .visIconBottonArea .visIconBotton.stopDisabled {
         background-image: url("../Image/SC9L20115/ChipIcon02.png"), -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #bababa), color-stop(0.00, #474747));

@@ -39,12 +39,16 @@ $(function(){
     
     // 新規ボタン押下
     $('#createVcl').on('click', function(e){
-        //TODO
-        
-        parent.Common.closePopUp("04", true);
+        if ((typeof window.parent.SC9L20123ClosePopUp) !== "function") {
+            return;
+        }
+        window.parent.SC9L20123ClosePopUp();
     });
 
-    $('.closebtn').on('click', function(e){
-        parent.Common.closePopUp('04',true);
+    $('.closebtn').on('click', function (e) {
+        if ((typeof window.parent.SC9L20123ClosePopUp) !== "function") {
+            return;
+        }
+        window.parent.SC9L20123ClosePopUp();
     });
 });
