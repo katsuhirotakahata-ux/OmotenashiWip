@@ -14,6 +14,9 @@ namespace Lexus.Omotenashi.L1DbAccess
         #region 変数定義
         private IGetReservationBatchRepository _GetReservationBatch;
         private IUpdReservationRepository _UpdReservation;
+        private IGetLastestUpdateRepository _GetLastestUpdate;
+        private IUpdLastestUpdateRepository _UpdLastestUpdate;
+        private IGetRaitenMokutekiConversionRepository _GetRaitenMokutekiConversion;
         #endregion
 
         #region コンストラクタ
@@ -30,6 +33,18 @@ namespace Lexus.Omotenashi.L1DbAccess
         public IUpdReservationRepository Updreservation
         {
             get { return _UpdReservation ?? (_UpdReservation = new UpdReservationRepository(this)); }
+        }
+        public IGetLastestUpdateRepository LastestUpdate
+        {
+            get { return _GetLastestUpdate ?? (_GetLastestUpdate = new GetLastestUpdateRepository(this)); }
+        }
+        public IUpdLastestUpdateRepository UpdLastestUpdate
+        {
+            get { return _UpdLastestUpdate ?? (_UpdLastestUpdate = new UpdLastestUpdateRepository(this)); }
+        }
+        public IGetRaitenMokutekiConversionRepository GetRaitenMokutekiConversion
+        {
+            get { return _GetRaitenMokutekiConversion ?? (_GetRaitenMokutekiConversion = new GetRaitenMokutekiConversionRepository(this)); }
         }
         #endregion
     }

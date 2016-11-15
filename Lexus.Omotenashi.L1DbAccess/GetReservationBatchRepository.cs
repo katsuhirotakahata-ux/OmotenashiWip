@@ -22,18 +22,22 @@ namespace Lexus.Omotenashi.L1DbAccess
 
         #region メソッド
         /// <summary>
-        /// 渡された文字列に法人名がある場合、略称に置換して返します。
+        /// SMBの予約情報を抽出し、ストール予約テーブルの更新日時の昇順でリストを返します。
+        /// 抽出条件：対象の会社コード、店舗コードと一致するものかつ
+        /// 　　　　　ストール予約テーブルの更新日時が最新更新日マスタの最新更新日自から最新更新日至のものかつ
+        /// 　　　　　ストール予約テーブルの入庫、出庫予定日が処理当日以降のもの
+        /// 整列条件：SMB更新日時の昇順（一番新しい更新日時を最新更新日マスタに登録するため）
         /// </summary>
         /// <param name="CD_Kaisya">会社コード</param>
         /// <param name="CD_Tenpo">店舗コード</param>
-        /// <param name="CD_Kaisya">検索開始日</param>
-        /// <param name="CD_Kaisya">検索終了日</param>
+        /// <param name="DD_NowDate">処理当日</param>
+        /// <param name="CD_Kaisya">最新更新日自</param>
+        /// <param name="CD_Kaisya">最新更新日至</param>
         /// <returns>検索した他シスＤＢのリスト</returns>
-        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_SearchSt, string DD_SearchEd)
+        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
-            // 検索期間はプロトタイプ版では『当日』
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("select");
+            sb.AppendLine("SELECT");
             sb.AppendLine(" S.DT_NYUUKOYT");
             sb.AppendLine(",S.DT_SYUKOYT");
             sb.AppendLine(",NVL(R.DD_YOTEI,TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT ELSE S.DT_NYUUKOYT END,'YYYYMMDD')) DD_YOTEI");
@@ -46,12 +50,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",SR.NO_SAGYJUN");
             sb.AppendLine(",SR.KB_KOUTEI");
             sb.AppendLine(",R.KB_SNYUUKO");
-            sb.AppendLine(",CM2.MJ_KUBUNNAI MJ_SNYUUKO");
             sb.AppendLine(",SR.KB_NYUUKO");
             sb.AppendLine(",SR.NO_SYOHIN");
             sb.AppendLine(",TSM.KJ_SYOHINM");
             sb.AppendLine(",SR.CD_TEITENSB");
             sb.AppendLine(",TSB.KJ_SEIBIMEI");
+            sb.AppendLine(",D.DT_YOYAKSTA");
             sb.AppendLine(",DM.MJ_DAISYAME");
             sb.AppendLine(",DM.CD_NORIKUSI CD_DNORIKUSI");
             sb.AppendLine(",RKDD.KJ_RIKUSIM KJ_DRIKUSIM");
@@ -59,8 +63,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",DM.CD_NOGYOTAI CD_DNOGYOTAI");
             sb.AppendLine(",DM.NO_NOSEIRI NO_DNOSEIRI");
             sb.AppendLine(",S.MJ_ICHKKKJ");
-            sb.AppendLine(",SRM.MJ_SYAMEMO1");
-            sb.AppendLine(",SRM.MJ_SYAMEMO2");
             sb.AppendLine(",S.CD_NORIKUSI");
             sb.AppendLine(",RKD.KJ_RIKUSIM");
             sb.AppendLine(",S.KB_NOSYASYU");
@@ -69,7 +71,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",SR.MJ_SYAMEI");
             sb.AppendLine(",SR.CD_COLOR");
             sb.AppendLine(",SYND.KJ_SYAINMEI");
-            sb.AppendLine(",SRM.KB_SYAYOBI1");
+            sb.AppendLine(",SYND.CD_SYAIN");
             sb.AppendLine(",SR.KB_SINCYU");
             sb.AppendLine(",SYND2.KJ_SYAINMEI STALL_KJ_SYAINMEI");
             sb.AppendLine(",TO_CHAR(SR.DD_SYODOTOR,'YYYY/MM/DD') DD_SYODOTOR");
@@ -86,6 +88,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S.MJ_YOYKMEMO");
             sb.AppendLine(",SR.CD_YOYKMSAI");
             sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN");
+            sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM");
             sb.AppendLine(",SR.MJ_GYME");
             sb.AppendLine(",NVL(S.NO_YOYAKUID,R.CD_RAITENID) CD_RAITENID");
             sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'YYYYMMDD') H_DATE");
@@ -100,68 +103,70 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",KM.KN_OKYAKUME");
             sb.AppendLine(",KM.KJ_OKYAKUM1");
             sb.AppendLine(",KM.KJ_OKYAKUM2");
+            sb.AppendLine(",KM.NO_TEL");
             sb.AppendLine(",KF.DD_SEINEN");
             sb.AppendLine(",TO_CHAR(SF.DD_NOUSYA,'YYYY/MM/DD') DD_NOUSYA");
             sb.AppendLine(",TMHN.KJ_TENTANMS");
             sb.AppendLine(",TSA.CD_SVKATEGR");
             sb.AppendLine(",TSA.MJ_KATEGRME");
-            sb.AppendLine(" from TBSA001G@ai21j S ");
-            sb.AppendLine(" left join TBSA003G@ai21j SD on SD.CD_KAISYA=S.CD_KAISYA and SD.CD_TENPO=S.CD_TENPO and SD.NO_YOYAKUID=S.NO_YOYAKUID and SD.MJ_SAKUJYO='0'");
-            sb.AppendLine(" left join TBSA005G@ai21j SR on SR.CD_KAISYA=S.CD_KAISYA and SR.CD_TENPO=S.CD_TENPO and SR.NO_YOYAKUID=S.NO_YOYAKUID and SR.MJ_SAKUJYO='0' and SR.NO_SAGYJUN='1' ");
-            sb.AppendLine(" left join (select * from TBSA005G@ai21j  where KB_KOUTEI='2' and MJ_SAKUJYO='0') S2 on S2.CD_KAISYA=S.CD_KAISYA and S2.CD_TENPO=S.CD_TENPO and S2.NO_YOYAKUID=S.NO_YOYAKUID");
-            sb.AppendLine(" left join (select * from TBSA005G@ai21j  where KB_KOUTEI='3' and MJ_SAKUJYO='0') S3 on S3.CD_KAISYA=S.CD_KAISYA and S3.CD_TENPO=S.CD_TENPO and S3.NO_YOYAKUID=S.NO_YOYAKUID");
-            sb.AppendLine(" left join TBTLC14G@ai21j R on R.CD_KAISYA=S.CD_KAISYA and R.CD_TENPO=S.CD_TENPO and R.NO_YOYAKUID=S.NO_YOYAKUID and R.KB_SNYUUKO <> '9'");
-            sb.AppendLine(" left join TBTLC14G@ai21j R2 on R2.CD_KAISYA=S.CD_KAISYA and R2.CD_TENPO=S.CD_TENPO and R2.NO_YOYAKUID=S.NO_YOYAKUID and R2.KB_SNYUUKO <> '9' and R2.CD_KATUMOKU='14'");
-            sb.AppendLine(" left join TBV0231M@ai21j CM on CM.CD_KAISYA=S.CD_KAISYA and CM.MJ_KUBUNID='0030' and CM.MJ_BLOCKID='09' and CM.CD_KUBUN=S.KB_NOUSYA");
-            sb.AppendLine(" left join TBV0231M@ai21j CM2 on CM2.CD_KAISYA=R.CD_KAISYA and CM2.MJ_KUBUNID='0364' and CM2.MJ_BLOCKID='08' and CM2.CD_KUBUN=R.KB_SNYUUKO");
-            sb.AppendLine(" left join TBSA015M@ai21j TSM on TSM.CD_KAISYA=SR.CD_KAISYA and TSM.CD_TENPO = SR.CD_TENPO and TSM.NO_SYOHIN=SR.NO_SYOHIN");
-            sb.AppendLine(" left join TBSA006M@ai21j TSA on TSA.CD_KAISYA = TSM.CD_KAISYA and TSA.CD_SVKATEGR = TSM.CD_SVKATEGR and TSA.MJ_YOYKRNKE = '1'");
-            sb.AppendLine(" left join TBFY222M@ai21j TSB on TSB.CD_KAISYA=SR.CD_KAISYA and TSB.CD_TEITENSB=SR.CD_TEITENSB and TSB.KB_DUO='6'");
-            sb.AppendLine(" left join TBFY232M@ai21j TSS on TSS.CD_KAISYA=SR.CD_KAISYA and TSS.KB_NYUUKO=SR.KB_NYUUKO and SR.MJ_SAKUJYO='0' and SR.NO_SAGYJUN='1' ");
-            sb.AppendLine(" left join TBTPK00G@ai21j D on D.CD_KAISYA=S.CD_KAISYA and D.CD_SYUTENPO=S.CD_TENPO and D.CD_OKYAKU=S.CD_OKYAKU and D.DT_YOYAKSTA <= TO_DATE(:DD_SearchEd || '23:59:59','YYYY/MM/DD HH24:MI:SS') and D.DT_YOYAKEND >= TO_DATE(:DD_SearchSt || '00:00:00','YYYY/MM/DD HH24:MI:SS')");
-            sb.AppendLine(" left join TBTPK01M@ai21j DM on DM.CD_KAISYA=D.CD_KAISYA and DM.CD_SYUTENPO=D.CD_SYUTENPO and DM.NO_DAISYA=D.NO_DAISYA");
-            sb.AppendLine(" left join TBV0213M@ai21j RKDD on RKDD.CD_KAISYA=DM.CD_KAISYA and RKDD.CD_RIKUSI=DM.CD_NORIKUSI");
-            sb.AppendLine(" left join TBAZ017M@ai21j SR on SR.CD_KAISYA=S.CD_KAISYA and SR.CD_NORIKUSI =S.CD_NORIKUSI and SR.KB_NOSYASYU =S.KB_NOSYASYU and SR.CD_NOGYOTAI =S.CD_NOGYOTAI and SR.NO_NOSEIRI =S.NO_NOSEIRI");
-            sb.AppendLine(" left join TBAZ020M@ai21j SRM on SRM.CD_KAISYA=S.CD_KAISYA and SRM.CD_NORIKUSI =S.CD_NORIKUSI and SRM.KB_NOSYASYU =S.KB_NOSYASYU and SRM.CD_NOGYOTAI =S.CD_NOGYOTAI and SRM.NO_NOSEIRI =S.NO_NOSEIRI");
-            sb.AppendLine(" left join TBV0201M@ai21j TM on TM.CD_KAISYA=S.CD_KAISYA and TM.CD_TENPO=S.CD_TENPO");
-            sb.AppendLine(" left join TBAZ006M@ai21j KTD on KTD.CD_KAISYA=S.CD_KAISYA and KTD.CD_OKYAKU=S.CD_OKYAKU and (KTD.KB_TANTOBUN='1' OR KTD.KB_TANTOBUN IS NULL)");
-            sb.AppendLine(" left join TBV0201M@ai21j TM2 on TM2.CD_KAISYA=KTD.CD_KAISYA and TM2.CD_TENPO=KTD.CD_STAFFTEN");
-            sb.AppendLine(" left join TBV0214M@ai21j SYND on SYND.CD_KAISYA=KTD.CD_KAISYA and SYND.CD_SYAIN=KTD.CD_STAFF");
-            sb.AppendLine(" left join TBAZ032M@ai21j NYKR on NYKR.CD_KAISYA=S.CD_KAISYA and NYKR.CD_OKYAKU =S.CD_OKYAKU and NYKR.CD_NORIKUSI =S.CD_NORIKUSI and NYKR.KB_NOSYASYU =S.KB_NOSYASYU and NYKR.CD_NOGYOTAI =S.CD_NOGYOTAI and NYKR.NO_NOSEIRI =S.NO_NOSEIRI");
-            sb.AppendLine(" left join (select CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI,min(CD_SYAIN) CD_SYAIN from TBSA012G@ai21j group by CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI) EP on EP.CD_KAISYA=SR.CD_KAISYA and EP.CD_TENPO=SR.CD_TENPO and EP.NO_YOYAKUID=SR.NO_YOYAKUID and EP.CD_YOYKMSAI=SR.CD_YOYKMSAI");
-            sb.AppendLine(" left join TBV0214M@ai21j SYND2 on SYND2.CD_KAISYA=EP.CD_KAISYA and SYND2.CD_SYAIN=EP.CD_SYAIN");
-            sb.AppendLine(" left join TBSA012G@ai21j EP2 on EP2.CD_KAISYA=S2.CD_KAISYA and EP2.CD_TENPO=S2.CD_TENPO and EP2.NO_YOYAKUID=S2.NO_YOYAKUID and EP2.CD_YOYKMSAI=S2.CD_YOYKMSAI");
-            sb.AppendLine(" left join TBV0214M@ai21j SY3 on SY3.CD_KAISYA=EP2.CD_KAISYA and SY3.CD_SYAIN=EP2.CD_SYAIN");
-            sb.AppendLine(" left join TBSA012G@ai21j EP3 on EP3.CD_KAISYA=S3.CD_KAISYA and EP3.CD_TENPO=S3.CD_TENPO and EP3.NO_YOYAKUID=S3.NO_YOYAKUID and EP3.CD_YOYKMSAI=S3.CD_YOYKMSAI");
-            sb.AppendLine(" left join TBV0214M@ai21j SY4 on SY4.CD_KAISYA=EP3.CD_KAISYA and SY4.CD_SYAIN=EP3.CD_SYAIN");
-            sb.AppendLine(" left join TBTEC00G@ai21j JYM on JYM.CD_KAISYA=S.CD_KAISYA and JYM.CD_OKYAKU=S.CD_OKYAKU");
-            sb.AppendLine(" left join (select CD_KAISYA,CD_OKYAKU,sum(NO_POINT) NO_POINT from TBAZ024M@ai21j TCD group by CD_KAISYA,CD_OKYAKU) TCD_SUM on TCD_SUM.CD_KAISYA=S.CD_KAISYA and TCD_SUM.CD_OKYAKU=S.CD_OKYAKU");
-            sb.AppendLine(" left join TBV0213M@ai21j RKD on RKD.CD_KAISYA=S.CD_KAISYA and RKD.CD_RIKUSI=S.CD_NORIKUSI");
-            sb.AppendLine(" left join TBAZ000M@ai21j KM on KM.CD_KAISYA=S.CD_KAISYA and KM.CD_OKYAKU=S.CD_OKYAKU");
-            sb.AppendLine(" left join TBAZ001M@ai21j KF on KF.CD_KAISYA=S.CD_KAISYA and KF.CD_OKYAKU=S.CD_OKYAKU");
-            sb.AppendLine(" left join TBAZ018M@ai21j SF on SF.CD_KAISYA = s.CD_KAISYA and SF.CD_OKYAKU=S.CD_OKYAKU and SF.CD_NORIKUSI=S.CD_NORIKUSI and SF.KB_NOSYASYU=S.KB_NOSYASYU and SF.CD_NOGYOTAI=S.CD_NOGYOTAI and SF.NO_NOSEIRI=S.NO_NOSEIRI");
-            sb.AppendLine(" left join TBV0201M@ai21j TMHN on TMHN.CD_KAISYA=SF.CD_KAISYA and TMHN.CD_TENPO = SF.CD_HANTENPO");
-            sb.AppendLine(" where S.CD_KAISYA=:CD_Kaisya and S.CD_TENPO=:CD_Tenpo ");
-            sb.AppendLine(" and ((S.DT_NYUUKOYT BETWEEN TO_DATE(:DD_SearchSt || '00:00:00','YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_SearchEd || '23:59:59','YYYY/MM/DD HH24:MI:SS'))");
-            sb.AppendLine(" OR (S.DT_SYUKOYT BETWEEN TO_DATE(:DD_SearchSt || '00:00:00','YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_SearchEd || '23:59:59','YYYY/MM/DD HH24:MI:SS')))");
-            sb.AppendLine(" and ((NYKR.DT_KOSIN=(select max(DT_KOSIN) from TBAZ032M@ai21j XXX where XXX.CD_KAISYA=S.CD_KAISYA and XXX.CD_OKYAKU=S.CD_OKYAKU and XXX.CD_NORIKUSI=S.CD_NORIKUSI and XXX.KB_NOSYASYU=S.KB_NOSYASYU and XXX.CD_NOGYOTAI=S.CD_NOGYOTAI and XXX.NO_NOSEIRI=S.NO_NOSEIRI)) or NYKR.DT_KOSIN IS NULL)");
-            sb.AppendLine(" and ((JYM.DT_KOSIN=(select max(DT_KOSIN) from TBTEC00G@ai21j YYY where YYY.CD_KAISYA=S.CD_KAISYA and YYY.CD_OKYAKU=S.CD_OKYAKU)) or JYM.DT_KOSIN IS NULL)");
-            sb.AppendLine(" and S.MJ_SAKUJYO='0'  and S.KB_NOUSYA <> '9' and S.KB_CANCEL='0' and (S.KB_NOUSYA <> '4' or (S.KB_NOUSYA='4' and (R.CD_KATUMOKU='13' or R.CD_KATUMOKU IS NULL)))");
-            sb.AppendLine(" and SR.CD_YOYKMSAI IS NOT NULL");
-
+            sb.AppendLine(",S.DT_KOSIN");
+            sb.AppendLine(",SF.MJ_SIYOSYA");
+            sb.AppendLine(" FROM TBSA001G@ai21j S ");
+            sb.AppendLine(" LEFT JOIN TBSA003G@ai21j SD ON SD.CD_KAISYA=S.CD_KAISYA AND SD.CD_TENPO=S.CD_TENPO AND SD.NO_YOYAKUID=S.NO_YOYAKUID AND SD.MJ_SAKUJYO='0'");
+            sb.AppendLine(" LEFT JOIN TBSA005G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.NO_YOYAKUID AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
+            sb.AppendLine(" LEFT JOIN (SELECT * FROM TBSA005G@ai21j WHERE KB_KOUTEI='2' AND MJ_SAKUJYO='0') S2 ON S2.CD_KAISYA=S.CD_KAISYA AND S2.CD_TENPO=S.CD_TENPO AND S2.NO_YOYAKUID=S.NO_YOYAKUID");
+            sb.AppendLine(" LEFT JOIN (SELECT * FROM TBSA005G@ai21j WHERE KB_KOUTEI='3' AND MJ_SAKUJYO='0') S3 ON S3.CD_KAISYA=S.CD_KAISYA AND S3.CD_TENPO=S.CD_TENPO AND S3.NO_YOYAKUID=S.NO_YOYAKUID");
+            sb.AppendLine(" LEFT JOIN TBTLC14G@ai21j R ON R.CD_KAISYA=S.CD_KAISYA AND R.CD_TENPO=S.CD_TENPO AND R.NO_YOYAKUID=S.NO_YOYAKUID AND R.KB_SNYUUKO <> '9'");
+            sb.AppendLine(" LEFT JOIN TBTLC14G@ai21j R2 ON R2.CD_KAISYA=S.CD_KAISYA AND R2.CD_TENPO=S.CD_TENPO AND R2.NO_YOYAKUID=S.NO_YOYAKUID AND R2.KB_SNYUUKO <> '9' AND R2.CD_KATUMOKU='14'");
+            sb.AppendLine(" LEFT JOIN TBV0231M@ai21j CM ON CM.CD_KAISYA=S.CD_KAISYA AND CM.MJ_KUBUNID='0030' AND CM.MJ_BLOCKID='09' AND CM.CD_KUBUN=S.KB_NOUSYA");
+            sb.AppendLine(" LEFT JOIN TBSA015M@ai21j TSM ON TSM.CD_KAISYA=SR.CD_KAISYA AND TSM.CD_TENPO=SR.CD_TENPO AND TSM.NO_SYOHIN=SR.NO_SYOHIN");
+            sb.AppendLine(" LEFT JOIN TBSA006M@ai21j TSA ON TSA.CD_KAISYA=TSM.CD_KAISYA AND TSA.CD_SVKATEGR=TSM.CD_SVKATEGR AND TSA.MJ_YOYKRNKE='1'");
+            sb.AppendLine(" LEFT JOIN TBFY222M@ai21j TSB ON TSB.CD_KAISYA=SR.CD_KAISYA AND TSB.CD_TEITENSB=SR.CD_TEITENSB AND TSB.KB_DUO='6'");
+            sb.AppendLine(" LEFT JOIN TBFY232M@ai21j TSS ON TSS.CD_KAISYA=SR.CD_KAISYA AND TSS.KB_NYUUKO=SR.KB_NYUUKO AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
+            sb.AppendLine(" LEFT JOIN TBTPK00G@ai21j D ON D.CD_KAISYA=S.CD_KAISYA AND D.CD_SYUTENPO=S.CD_TENPO AND D.CD_OKYAKU=S.CD_OKYAKU AND TO_CHAR(D.DT_YOYAKSTA,'YYYY/MM/DD') <= TO_CHAR(S.DT_NYUUKOYT,'YYYY/MM/DD') AND TO_CHAR(D.DT_YOYAKEND,'YYYY/MM/DD') >= TO_CHAR(S.DT_NYUUKOYT,'YYYY/MM/DD') ");
+            sb.AppendLine(" LEFT JOIN TBTPK01M@ai21j DM ON DM.CD_KAISYA=D.CD_KAISYA AND DM.CD_SYUTENPO=D.CD_SYUTENPO AND DM.NO_DAISYA=D.NO_DAISYA");
+            sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKDD ON RKDD.CD_KAISYA=DM.CD_KAISYA AND RKDD.CD_RIKUSI=DM.CD_NORIKUSI");
+            sb.AppendLine(" LEFT JOIN TBAZ017M@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_NORIKUSI=S.CD_NORIKUSI AND SR.KB_NOSYASYU=S.KB_NOSYASYU AND SR.CD_NOGYOTAI=S.CD_NOGYOTAI AND SR.NO_NOSEIRI=S.NO_NOSEIRI");
+            sb.AppendLine(" LEFT JOIN TBV0201M@ai21j TM ON TM.CD_KAISYA=S.CD_KAISYA AND TM.CD_TENPO=S.CD_TENPO");
+            sb.AppendLine(" LEFT JOIN TBAZ006M@ai21j KTD ON KTD.CD_KAISYA=S.CD_KAISYA AND KTD.CD_OKYAKU=S.CD_OKYAKU AND (KTD.KB_TANTOBUN='1' OR KTD.KB_TANTOBUN IS NULL)");
+            sb.AppendLine(" LEFT JOIN TBV0201M@ai21j TM2 ON TM2.CD_KAISYA=KTD.CD_KAISYA AND TM2.CD_TENPO=KTD.CD_STAFFTEN");
+            sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND ON SYND.CD_KAISYA=KTD.CD_KAISYA AND SYND.CD_SYAIN=KTD.CD_STAFF");
+            sb.AppendLine(" LEFT JOIN TBAZ032M@ai21j NYKR ON NYKR.CD_KAISYA=S.CD_KAISYA AND NYKR.CD_OKYAKU=S.CD_OKYAKU AND NYKR.CD_NORIKUSI=S.CD_NORIKUSI AND NYKR.KB_NOSYASYU=S.KB_NOSYASYU AND NYKR.CD_NOGYOTAI=S.CD_NOGYOTAI AND NYKR.NO_NOSEIRI=S.NO_NOSEIRI");
+            sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI,MIN(CD_SYAIN) CD_SYAIN FROM TBSA012G@ai21j GROUP BY CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI) EP ON EP.CD_KAISYA=SR.CD_KAISYA AND EP.CD_TENPO=SR.CD_TENPO AND EP.NO_YOYAKUID=SR.NO_YOYAKUID AND EP.CD_YOYKMSAI=SR.CD_YOYKMSAI");
+            sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND2 ON SYND2.CD_KAISYA=EP.CD_KAISYA AND SYND2.CD_SYAIN=EP.CD_SYAIN");
+            sb.AppendLine(" LEFT JOIN TBSA012G@ai21j EP2 ON EP2.CD_KAISYA=S2.CD_KAISYA AND EP2.CD_TENPO=S2.CD_TENPO AND EP2.NO_YOYAKUID=S2.NO_YOYAKUID AND EP2.CD_YOYKMSAI=S2.CD_YOYKMSAI");
+            sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SY3 ON SY3.CD_KAISYA=EP2.CD_KAISYA AND SY3.CD_SYAIN=EP2.CD_SYAIN");
+            sb.AppendLine(" LEFT JOIN TBSA012G@ai21j EP3 ON EP3.CD_KAISYA=S3.CD_KAISYA AND EP3.CD_TENPO=S3.CD_TENPO AND EP3.NO_YOYAKUID=S3.NO_YOYAKUID AND EP3.CD_YOYKMSAI=S3.CD_YOYKMSAI");
+            sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SY4 ON SY4.CD_KAISYA=EP3.CD_KAISYA AND SY4.CD_SYAIN=EP3.CD_SYAIN");
+            sb.AppendLine(" LEFT JOIN TBSA011G@ai21j SSW ON SSW.CD_KAISYA=SR.CD_KAISYA and SSW.CD_TENPO=SR.CD_TENPO AND SSW.NO_STALL=SR.NO_STALL AND TO_CHAR(SSW.DT_SAGYO, 'YYYY/MM/DD') = TO_CHAR(SR.DT_SIYOST ,'YYYY/MM/DD')");
+            sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYNS ON SYNS.CD_KAISYA=SSW.CD_KAISYA AND SYNS.CD_SYAIN=SSW.CD_SYAIN");
+            sb.AppendLine(" LEFT JOIN TBTEC00G@ai21j JYM ON JYM.CD_KAISYA=S.CD_KAISYA AND JYM.CD_OKYAKU=S.CD_OKYAKU");
+            sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,CD_OKYAKU,SUM(NO_POINT) NO_POINT FROM TBAZ024M@ai21j TCD GROUP BY CD_KAISYA,CD_OKYAKU) TCD_SUM ON TCD_SUM.CD_KAISYA=S.CD_KAISYA AND TCD_SUM.CD_OKYAKU=S.CD_OKYAKU");
+            sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKD ON RKD.CD_KAISYA=S.CD_KAISYA AND RKD.CD_RIKUSI=S.CD_NORIKUSI");
+            sb.AppendLine(" LEFT JOIN TBAZ000M@ai21j KM ON KM.CD_KAISYA=S.CD_KAISYA AND KM.CD_OKYAKU=S.CD_OKYAKU");
+            sb.AppendLine(" LEFT JOIN TBAZ001M@ai21j KF ON KF.CD_KAISYA=S.CD_KAISYA AND KF.CD_OKYAKU=S.CD_OKYAKU");
+            sb.AppendLine(" LEFT JOIN TBAZ018M@ai21j SF ON SF.CD_KAISYA=S.CD_KAISYA AND SF.CD_OKYAKU=S.CD_OKYAKU AND SF.CD_NORIKUSI=S.CD_NORIKUSI AND SF.KB_NOSYASYU=S.KB_NOSYASYU AND SF.CD_NOGYOTAI=S.CD_NOGYOTAI AND SF.NO_NOSEIRI=S.NO_NOSEIRI");
+            sb.AppendLine(" LEFT JOIN TBV0201M@ai21j TMHN ON TMHN.CD_KAISYA=SF.CD_KAISYA AND TMHN.CD_TENPO=SF.CD_HANTENPO");
+            sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo AND S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" AND ((S.DT_NYUUKOYT >= TO_DATE(:DD_NowDate || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" OR (S.DT_SYUKOYT >= TO_DATE(:DD_NowDate || '00:00:00','YYYY/MM/DD HH24:MI:SS'))))");
+            sb.AppendLine(" AND ((NYKR.DT_KOSIN=(SELECT MAX(DT_KOSIN) FROM TBAZ032M@ai21j XXX WHERE XXX.CD_KAISYA=S.CD_KAISYA AND XXX.CD_OKYAKU=S.CD_OKYAKU AND XXX.CD_NORIKUSI=S.CD_NORIKUSI AND XXX.KB_NOSYASYU=S.KB_NOSYASYU AND XXX.CD_NOGYOTAI=S.CD_NOGYOTAI AND XXX.NO_NOSEIRI=S.NO_NOSEIRI)) or NYKR.DT_KOSIN IS NULL)");
+            sb.AppendLine(" AND ((JYM.DT_KOSIN=(SELECT MAX(DT_KOSIN) FROM TBTEC00G@ai21j YYY WHERE YYY.CD_KAISYA=S.CD_KAISYA AND YYY.CD_OKYAKU=S.CD_OKYAKU)) or JYM.DT_KOSIN IS NULL)");
+            sb.AppendLine(" AND S.MJ_SAKUJYO='0' AND S.KB_NOUSYA <> '9' AND S.KB_CANCEL='0' AND (S.KB_NOUSYA <> '4' or (S.KB_NOUSYA='4' AND (R.CD_KATUMOKU='13' or R.CD_KATUMOKU IS NULL)))");
+            sb.AppendLine(" AND SR.CD_YOYKMSAI IS NOT NULL");
+            sb.AppendLine(" ORDER BY S.DT_KOSIN");
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
-            command.Add(":DD_SearchSt", DD_SearchSt);
-            command.Add(":DD_SearchEd", DD_SearchEd);
+            command.Add(":DD_NowDate", DD_CurrentDate);
+            command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
+            command.Add(":DD_LastupdateTo", DD_LastupdateTo);
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);
-
             var list = new List<GetReservationBatchDTO>();
             CommonUtil.SetDTOListValueFromDataTable<GetReservationBatchDTO>(list, dt);
-
             return list;
         }
         #endregion
