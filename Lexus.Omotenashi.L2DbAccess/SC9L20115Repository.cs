@@ -414,6 +414,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  ORDER BY ");
                 sql.AppendLine("        T1.CD_RTT ");
                 sql.AppendLine("      , T1.KB_ZOKUGARA ");
+                sql.AppendLine("      , T1.DT_SAKUSEI ");
 
                 command.CommandText = sql.ToString();
 

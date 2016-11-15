@@ -488,7 +488,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("  INNER JOIN TVWL013T T2 ");
                 sql.AppendLine("     ON T2.CD_VCL = T1.CD_VCL ");
                 sql.AppendLine("    AND T2.CD_CSTMR = T1.CD_CSTMR ");
-                sql.AppendLine("    AND T2.KB_ZOKUGARA = '0' ");
+                sql.AppendLine("    AND T2.KB_ZOKUGARA = :KB_ZOKUGARA ");
                 sql.AppendLine("  INNER JOIN TVWL010T T3 ");
                 sql.AppendLine("     ON T3.CD_CSTMR = T2.CD_KANRENCSTMR ");
                 sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT "); 
