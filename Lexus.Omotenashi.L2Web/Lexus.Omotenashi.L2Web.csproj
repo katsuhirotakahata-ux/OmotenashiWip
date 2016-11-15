@@ -235,6 +235,12 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00211.js">
       <Link>Scripts\OC9L00211.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00212.js">
+      <Link>Scripts\OC9L00212.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00213.js">
+      <Link>Scripts\OC9L00213.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
@@ -402,6 +408,12 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\OC9L00206\Index.cshtml">
       <Link>Views\OC9L00206\Index.cshtml</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00212.cshtml">
+      <Link>Views\Shared\_OC9L00212.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213.cshtml">
+      <Link>Views\Shared\_OC9L00213.cshtml</Link>
+    </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
@@ -411,8 +423,6 @@
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\L2Common.js" />
-    <Content Include="Scripts\OC9L00212.js" />
-    <Content Include="Scripts\OC9L00213.js" />
     <Content Include="Scripts\SC9L20115Draggable.js" />
     <Content Include="Scripts\ReceptionBoardJson.js" />
     <Content Include="Scripts\SC9L20115.js" />
@@ -465,8 +475,6 @@
     <Content Include="Views\SC9L20123\Index.cshtml" />
     <Content Include="Views\SC9L20123\_Detail.cshtml" />
     <Content Include="Views\OC9L00206\Index.cshtml" />
-    <Content Include="Views\Shared\_OC9L00212.cshtml" />
-    <Content Include="Views\Shared\_OC9L00213.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
