@@ -88,13 +88,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                     {
                         using (DbCommand command = this.Connection.CreateCommand())
                         {
+                            StringBuilder sql = new StringBuilder();
                             foreach (OC9L00213DTO dto in list)
                             {
                                 command.Transaction = tx;
 
                                 // 来店_客リスト 作成/更新
                                 // SQL構築
-                                StringBuilder sql = new StringBuilder();
+                                sql = new StringBuilder();
                                 sql.AppendLine(" UPDATE TVWL227T T227 ");
                                 sql.AppendLine("    SET KN_OKYAKUSE = :KN_OKYAKUSE ");
                                 sql.AppendLine("      , KN_OKYAKUME = :KN_OKYAKUME ");
@@ -109,6 +110,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 command.CommandText = sql.ToString();
 
                                 // パラメータ構築
+                                command.Parameters.Clear();
+
                                 command.Add(":CD_RTT", dto.rttCd);
                                 command.Add(":CD_KAOTUTI", dto.kaotutiCd);
                                 command.Add(":KN_OKYAKUSE", dto.okyakuseKn);
@@ -120,38 +123,88 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                                 ret = this.ExecuteNonQuery(command);
 
+                            }
 
+                            if (list.Count > 0)
+                            {
 
-                                //おもてなし_顧客基本・顧客関連性を作成／更新する
+                                //おもてなし_顧客基本を作成／更新する
                                 sql = new StringBuilder();
                                 sql.AppendLine(" MERGE INTO TVWL010T T010 ");
-                                sql.AppendLine(" USING TVWL227T T227 ");
-                                sql.AppendLine("    ON T227.CD_RTT = :CD_RTT ");
-                                sql.AppendLine("   AND T227.CD_CSTMR = T010.CD_CSTMR ");
-                                sql.AppendLine("  WHEN MATCH THEN UPDATE ");
-                                sql.AppendLine("   SET T010.KN_OKYAKUSE = :KN_OKYAKUSE ");
-                                sql.AppendLine("     , T010.KN_OKYAKUME = :KN_OKYAKUME ");
-                                sql.AppendLine("     , T010.KJ_OKYAKUM = :KJ_OKYAKUM ");
+                                sql.AppendLine(" USING (SELECT T227.CD_CSTMR ");
+                                sql.AppendLine("             , T227.KN_OKYAKUSE ");
+                                sql.AppendLine("             , T227.KN_OKYAKUME ");
+                                sql.AppendLine("             , T227.KJ_OKYAKUM ");
+                                sql.AppendLine("             , T226.CD_KAISYA ");
+                                sql.AppendLine("             , T226.MJ_SKAOIMG ");
+                                sql.AppendLine("             , T226.MJ_LKAOIMG ");
+                                sql.AppendLine("          FROM TVWL227T T227 ");
+                                sql.AppendLine("             , TVWL226T T226 ");
+                                sql.AppendLine("         WHERE T227.CD_RTT = :CD_RTT ");
+                                sql.AppendLine("           AND T227.CD_KAOTUTI = T226.CD_KAOTUTI ");
+                                sql.AppendLine("       ) T1  ");
+                                sql.AppendLine("    ON (T1.CD_CSTMR = T010.CD_CSTMR) ");
+                                sql.AppendLine("  WHEN MATCHED THEN UPDATE ");
+                                sql.AppendLine("   SET T010.KN_OKYAKUSE = T1.KN_OKYAKUSE ");
+                                sql.AppendLine("     , T010.KN_OKYAKUME = T1.KN_OKYAKUME ");
+                                sql.AppendLine("     , T010.KJ_OKYAKUM = T1.KJ_OKYAKUM ");
                                 sql.AppendLine("     , T010.CD_KAOTOROKU = 0 ");
-                                sql.AppendLine("     , T010.MJ_SKAOIMG = :MJ_SKAOIMG ");
-                                sql.AppendLine("     , T010.MJ_LKAOIMG = :MJ_LKAOIMG ");
-                                sql.AppendLine("  WHEN NO MATCH THEN INSERT INTO TVWL010T ");
-                                sql.AppendLine("  (CD_CSTMR,CD_KAISYA,KN_OKYAKUSE,KN_OKYAKUME,KJ_OKYAKUM,) ");
-                                sql.AppendLine("  (CD_KAOTOROKU,MJ_SKAOIMG,MJ_LKAOIMG) ");
+                                sql.AppendLine("     , T010.MJ_SKAOIMG = T1.MJ_SKAOIMG ");
+                                sql.AppendLine("     , T010.MJ_LKAOIMG = T1.MJ_LKAOIMG ");
+                                sql.AppendLine("     , T010.DT_KOSIN = SYSDATE ");
+                                sql.AppendLine("     , T010.CD_KSNSYA = :CD_KSNSYA ");
+                                sql.AppendLine("     , T010.CD_KSNKINO = :CD_KSNKINO ");
+                                sql.AppendLine("  WHEN NOT MATCHED THEN INSERT ");
+                                sql.AppendLine("  (CD_CSTMR,CD_KAISYA,KN_OKYAKUSE,KN_OKYAKUME,KJ_OKYAKUM, ");
+                                sql.AppendLine("   CD_KAOTOROKU,MJ_SKAOIMG,MJ_LKAOIMG,DT_SAKUSEI,DT_KOSIN,CD_SKSISYA,CD_KSNSYA,CD_SKSIKINO,CD_KSNKINO) ");
                                 sql.AppendLine("  VALUES ");
-                                sql.AppendLine("  (:CD_CSTMR,:CD_KAISYA,:KN_OKYAKUSE,:KN_OKYAKUME,:KJ_OKYAKUM,) ");
-                                sql.AppendLine("  (:CD_KAOTOROKU,:MJ_SKAOIMG,:MJ_LKAOIMG) ");
+                                sql.AppendLine("  (SEQ_CD_CSTMR.NEXTVAL,T1.CD_KAISYA,T1.KN_OKYAKUSE,T1.KN_OKYAKUME,T1.KJ_OKYAKUM, ");
+                                sql.AppendLine("   0,T1.MJ_SKAOIMG,T1.MJ_LKAOIMG,SYSDATE,SYSDATE,:CD_KSNSYA,:CD_KSNSYA,:CD_KSNKINO,:CD_KSNKINO) ");
 
+                                command.CommandText = sql.ToString();
                                 command.Parameters.Clear();
 
                                 // パラメータ構築
-                                command.Add(":CD_RTT", dto.rttCd);
-                                command.Add(":KN_OKYAKUSE", dto.okyakuseKn);
-                                command.Add(":KN_OKYAKUME", dto.okyakumeKn);
-                                command.Add(":KJ_OKYAKUM", dto.okyakumKj);
-                                command.Add(":MJ_SKAOIMG", dto.skaoimgMj);
-                                command.Add(":MJ_LKAOIMG", dto.lkaoimgMj);
+                                command.Add(":CD_RTT", list[0].rttCd);
+                                command.Add(":CD_KSNSYA", this.UserId);
+                                command.Add(":CD_KSNKINO", this.ProgramId);
 
+                                ret = this.ExecuteNonQuery(command);
+
+                                //顧客関連性を作成／更新する
+                                sql = new StringBuilder();
+                                sql.AppendLine(" MERGE INTO TVWL013T T013 ");
+                                sql.AppendLine(" USING (SELECT T227.KB_ZOKUGARA ");
+                                sql.AppendLine("             , T227.CD_CSTMR ");
+                                sql.AppendLine("             , T225.CD_VCL ");
+                                sql.AppendLine("             , T225.CD_CSTMR AS CD_KANRENCSTMR ");
+                                sql.AppendLine("          FROM TVWL227T T227 ");
+                                sql.AppendLine("             , TVWL225T T225 ");
+                                sql.AppendLine("         WHERE T227.CD_RTT = :CD_RTT ");
+                                sql.AppendLine("           AND T225.CD_RTT = T227.CD_RTT ");
+                                sql.AppendLine("       ) T1  ");
+                                sql.AppendLine("    ON (T013.CD_VCL = T1.CD_VCL ");
+                                sql.AppendLine("   AND  T013.CD_KANRENCSTMR = T1.CD_KANRENCSTMR ");
+                                sql.AppendLine("   AND  T013.CD_CSTMR = T1.CD_CSTMR) ");
+                                sql.AppendLine("  WHEN MATCHED THEN UPDATE ");
+                                sql.AppendLine("   SET T013.KB_ZOKUGARA = T1.KB_ZOKUGARA ");
+                                sql.AppendLine("     , T013.DT_KOSIN = SYSDATE ");
+                                sql.AppendLine("     , T013.CD_KSNSYA = :CD_KSNSYA ");
+                                sql.AppendLine("     , T013.CD_KSNKINO = :CD_KSNKINO ");
+                                sql.AppendLine("  WHEN NOT MATCHED THEN INSERT ");
+                                sql.AppendLine("  (CD_VCL,CD_CSTMR,CD_KANRENCSTMR,KB_ZOKUGARA, ");
+                                sql.AppendLine("   DT_SAKUSEI,DT_KOSIN,CD_SKSISYA,CD_KSNSYA,CD_SKSIKINO,CD_KSNKINO) ");
+                                sql.AppendLine("  VALUES ");
+                                sql.AppendLine("  (T1.CD_VCL,T1.CD_CSTMR,T1.CD_KANRENCSTMR,T1.KB_ZOKUGARA, ");
+                                sql.AppendLine("   SYSDATE,SYSDATE,:CD_KSNSYA,:CD_KSNSYA,:CD_KSNKINO,:CD_KSNKINO) ");
+
+                                command.CommandText = sql.ToString();
+                                command.Parameters.Clear();
+
+                                // パラメータ構築
+                                command.Add(":CD_RTT", list[0].rttCd);
+                                command.Add(":CD_KSNSYA", this.UserId);
+                                command.Add(":CD_KSNKINO", this.ProgramId);
 
                                 ret = this.ExecuteNonQuery(command);
                             }
