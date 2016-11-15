@@ -184,9 +184,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
             //3)	各種端末に通知
-            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0 && info.PlanInfoList.FindAll(t => t.MjKatudo != "13").Count == 0)
+            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0 && info.PlanInfoList.FindAll(t => t.CdKatudo != "13").Count == 0)
             {
-                var planEntity = new TVWL223TDTO() { CdMokuteki = "0" };
+                var planEntity = new TVWL101TDTO() { CdMokuteki = "0" };
 
                 foreach (var item in info.PlanInfoList)
                 {
@@ -222,7 +222,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 if (planEntity != null)
                 {
                     // 来店目的
-                    Parameter["MOKUTEKI"] = ChangeNulltoEmpty(planEntity.MjMokuteki);
+                    Parameter["MOKUTEKI"] = ChangeNulltoEmpty(planEntity.CdMokuteki);
                 }
 
                 if (vehicleEntity != null)
@@ -259,7 +259,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //3-3.	来店通知eMailを送信する									
             // おもてなし_顧客基本.担当SCのメールアドレスを取得する
-            var dto = GetMailAddress(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdTntsc);
+            var dto = GetMailAddress(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
             
             //取得したメールアドレス宛にメールを送信する
             // TODO 発信者、件名、内容未定
@@ -342,7 +342,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var notifyEntity = info.Notification;
             var carEntity = info.VehicleInfo;
             var customerEntity = info.CustomerInfo;
-            var reservationEntity = new TVWL223TDTO() { CdMokuteki = "0" };
+            var reservationEntity = new TVWL101TDTO() { CdMokuteki = "0" };
 
             if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
             {
@@ -378,8 +378,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         //notifyEntity.KjSiyosei = customerEntity.KjOkyakuse;
                         //notifyEntity.KjSiyomei = customerEntity.KjOkyakume;
                         notifyEntity.KbOnaji = "1";
-                        notifyEntity.KjTanscmei = customerEntity.CdTntsc;
-                        notifyEntity.KjTanscpmei = customerEntity.CdTntsc;
+                        notifyEntity.KjTanscmei = customerEntity.CdStaff;
+                        notifyEntity.KjTanscpmei = customerEntity.CdStaff;
                         notifyEntity.CdVcl = carEntity.CdVcl;
                         notifyEntity.MjSyasyu = carEntity.MjSyamei;
                         notifyEntity.MjColor = carEntity.MjColor;

@@ -297,6 +297,31 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return dataTable;
         }
+
+        /// <summary>
+        /// 受信ナンバーからi-CROP-Jの車両情報と顧客情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        public DataTable GetCarAndCostomerInfoForICJ(string kaisyaCd, string tenpoCd, string rikusimKj,
+            string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            DataTable dataTable = this.DbContext.IC9L20101Repository.GetCarAndCostomerInfoForICJ(
+                kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
+
+            // 該当無の場合
+            if (dataTable.Rows.Count <= 0)
+            {
+                return null;
+            }
+
+            return dataTable;
+        }
  
         /// <summary>
         /// 受信ナンバーからおもてなし_顧客基本とおもてなし_車両基本を取得する
@@ -396,7 +421,99 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return result;
         }
-   
+
+        /// <summary>
+        /// 来店状況として「来店中」または「再来店」の判断をするための情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="CdVcl"></param>
+        /// <param name="CdCstmr"></param>
+        /// <returns></returns>
+        public int GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr)
+        {
+            DataTable dt = this.DbContext.IC9L20101Repository.GetRaitenStatusInfo(kaisyaCd, tenpoCd, CdVcl, CdCstmr);
+            if (dt.Rows[0][0].ToString() != "0")
+            {
+                return int.Parse(dt.Rows[0][1].ToString());
+            }
+            else
+            {
+                return -1;
+            }
+        }
+
+        /// <summary>
+        /// おもてなしDB更新処理
+        /// </summary>
+        /// <param name="customerEntity">おもてなし_顧客基本</param>
+        /// <param name="carEntity">おもてなし_車両基本</param>
+        /// <returns></returns>
+        public int RegistNotifyVisitinfo(TVWL010TDTO customerEntity, TVWL011TDTO carEntity, TVWL013TDTO renkeiEntity)
+        {
+            if (DbContext.Connection.State != System.Data.ConnectionState.Open)
+            {
+                DbContext.Connection.Open();
+            }
+            using (var transaction = DbContext.Connection.BeginTransaction())
+            {
+                if (carEntity != null)
+                {
+                    try
+                    {
+                        var tvwl216mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL011T(carEntity, transaction);
+
+                        if (tvwl216mCnt == 0)
+                        {
+                            transaction.Rollback();
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                    }
+                }
+
+                //来店通知_顧客
+                //TODO 存在有無確認方法は要確認
+                if (customerEntity != null)
+                {
+                    try
+                    {
+                        var tvwl215mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL010T(customerEntity, transaction);
+
+                        if (tvwl215mCnt == 0)
+                        {
+                            transaction.Rollback();
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                    }
+                }
+
+                if (renkeiEntity != null)
+                {
+                    try
+                    {
+                        var tvwl215mCnt = this.DbContext.IC9L20101Repository.SetRenkeiCustomerInfo(renkeiEntity, transaction);
+
+                        if (tvwl215mCnt == 0)
+                        {
+                            transaction.Rollback();
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                    }
+                }
+                transaction.Commit();
+            }
+            return 0;
+        }
+
         #region TODO
         /// <summary>
         /// 来店通知_顧客の作成 

@@ -63,6 +63,19 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
             string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
 
         /// <summary>
+        /// 受信ナンバーからi-CROP-Jの車両情報と顧客情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        DataTable GetCarAndCostomerInfoForICJ(string kaisyaCd, string tenpoCd, string rikusimKj,
+            string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+
+        /// <summary>
         /// 受信ナンバーからおもてなし_顧客基本とおもてなし_車両基本を取得する
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -93,6 +106,24 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="costomerID">顧客ID</param>
         /// <returns>顧客情報</returns>
         TVWL203TDTO GetUnRegisteredCostomerInfo(string costomerID);
+
+        /// <summary>
+        /// 来店状況として「来店中」または「再来店」の判断をするための情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="CdVcl"></param>
+        /// <param name="CdCstmr"></param>
+        /// <returns></returns>
+        int GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// おもてなしDB更新処理
+        /// </summary>
+        /// <param name="customerEntity">おもてなし_顧客基本</param>
+        /// <param name="carEntity">おもてなし_車両基本</param>
+        /// <returns></returns>
+        int RegistNotifyVisitinfo(TVWL010TDTO customerEntity, TVWL011TDTO carEntity, TVWL013TDTO renkeiEntity);
 
         /// <summary>
         /// 来店通知情報の登録
