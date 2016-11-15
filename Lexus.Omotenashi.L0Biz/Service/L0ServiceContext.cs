@@ -20,6 +20,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IGetSettingMasterService _getSettingMasterService;
         private ICustomerDetailsService _customerDetailsService;
         private IVisitorChipService _visitorChipService;
+        private ITeicyaSijiService _teicyaSijiService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -91,6 +92,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _visitorChipService ?? (_visitorChipService = new VisitorChipService(this)); }
         }
+
+        /// <summary>
+        /// 呈茶指示登録サービスを取得する
+        /// </summary>
+        public ITeicyaSijiService TeicyaSijiService
+        {
+            get { return _teicyaSijiService ?? (_teicyaSijiService = new TeicyaSijiService(this)); }
+        }
+
         #endregion
     }
 }
