@@ -41,12 +41,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// <summary>
             /// 来店通知チップの削除処理
             /// </summary>
-            public static readonly string[] RitenChipDelete = { "2120" };
+            public static readonly string[] RitenChipDelete = { "2120", "4220", "4230" };
 
             /// <summary>
             /// 来店通知チップの削除取消処理
             /// </summary>
-            public static readonly string[] RitenChipDeleteCancel = { "2130" };
+            public static readonly string[] RitenChipDeleteCancel = { "2130", "4220", "4230" };
 
             /// <summary>
             /// 来店通知チップの受付完了処理
@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// <summary>
             /// 来店通知チップの非通知取消処理
             /// </summary>
-            public static readonly string[] RitenChipHitutiCancel = { "2170", "2260" };
+            public static readonly string[] RitenChipHitutiCancel = { "2170", "2260", "4220", "4230" };
         }
         #endregion
 
@@ -216,22 +216,25 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             string resultCode = "0";
             string message = string.Empty;
 
-            string param =
-                string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], UseKokyakuId=[{2}], KokyakuId=[{3}], CameraCode=[{4}])",
-                KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId, CameraCode);
-
-            Log.Info(" 顔写真の紐づけ処理 開始" + param);
-
-            // 更新処理
-            L0ServiceContext l0Context = new L0ServiceContext("SC9L20115", this.Context);
 
             try
             {
-                l0Context.Start();
+                string param =
+                    string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], UseKokyakuId=[{2}], KokyakuId=[{3}], CameraCode=[{4}])",
+                    KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId, CameraCode);
+
+                Log.Info(" 顔写真の紐づけ処理 開始" + param);
+
+                // 更新処理
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L20115", this.Context);
+
+                // トランザクション開始
+                this.Context.Start();
 
                 resultCode = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId);
 
-                l0Context.Success();
+                // トランザクション終了[コミット]
+                this.Context.Success();
 
                 if (SC9L20115Service.ResultCode.Success.Equals(resultCode))
                 {
@@ -247,7 +250,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
             catch (Exception e)
             {
-                l0Context.Abort();
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
 
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
@@ -279,8 +283,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("(param:KaoTutiId=[{0}]", KaoTutiId);
                 Log.Info(" 顔写真削除処理 開始" + param);
 
+                // トランザクション開始
+                this.Context.Start();
+
                 // 更新処理
                 resultCode = this.Context.SC9L20115Service.DeleteFaceChip(KaoTutiId);
+
+                // トランザクション終了[コミット]
+                this.Context.Success();
 
                 if (SC9L20115Service.ResultCode.Success.Equals(resultCode))
                 {
@@ -296,6 +306,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
             catch (Exception e)
             {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
 
@@ -343,9 +356,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 DateTime.TryParseExact(ModoriDate, "MM/dd", null, System.Globalization.DateTimeStyles.None, out mDate);
                 DateTime.TryParseExact(ModoriTime, "HH:mm", null, System.Globalization.DateTimeStyles.None, out mTime);
 
+                // トランザクション開始
+                this.Context.Start();
+
                 // 受付完了処理
                 resultCode = this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
                         , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, mDate.ToString("yyyyMMdd"), mTime.ToString("HHmm"), UserInfo.CdSyain);
+
+                // トランザクション終了[コミット]
+                this.Context.Success();
 
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
@@ -361,6 +380,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
             catch (Exception e)
             {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
 
@@ -397,12 +419,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
                                         , L2Constant.TVWL225TConst.CD_UKEST.Welcome
                                         , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+                // トランザクション開始
+                this.Context.Start();
 
                 if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, uketukeStaus))
                 {
                     // 更新可能な場合
                     // 来店通知チップ削除処理
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
+
+                    // トランザクション終了[コミット]
+                    this.Context.Success();
 
                     // Push通知
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.RitenChipDelete);
@@ -417,6 +444,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
             catch (Exception e)
             {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
 
@@ -449,11 +479,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("(param:RaitenTutiId=[{0}],CameraCode=[{1}]", RaitenTutiId, CameraCode);
                 Log.Info(" 来店通知チップ削除取消処理 開始" + param);
 
+                // トランザクション開始
+                this.Context.Start();
+
                 // 受付ステータスが更新可能なステータスかどうかチェック
                 if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, new string[] { L2Constant.TVWL225TConst.CD_UKEST.Delete }))
                 {
                     // 来店通知チップ削除取消処理
                     this.Context.SC9L20115Service.DeleteCancelVisitChip(RaitenTutiId);
+
+                    // トランザクション終了[コミット]
+                    this.Context.Success();
 
                     // Push通知
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.RitenChipDeleteCancel);
@@ -468,6 +504,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
             catch (Exception e)
             {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
 
@@ -500,11 +539,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 string param = string.Format("(param:RaitenTutiId=[{0}],HtSyaryoId=[{1}],CameraCode=[{2}]", RaitenTutiId, HtSyaryoId, CameraCode);
                 Log.Info(" 来店通知チップ非通知解除処理 開始" + param);
 
+                // トランザクション開始
+                this.Context.Start();
+
                 // 受付ステータスが更新可能なステータスかどうかチェック
                 if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, new string[] { L2Constant.TVWL225TConst.CD_UKEST.NonNotification }))
                 {
                     // 来店通知チップ削除取消処理
                     this.Context.SC9L20115Service.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId);
+
+                    // トランザクション終了[コミット]
+                    this.Context.Success();
 
                     // Push通知
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.RitenChipHitutiCancel);
@@ -519,6 +564,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
             catch (Exception e)
             {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
 

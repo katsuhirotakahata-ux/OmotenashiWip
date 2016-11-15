@@ -478,50 +478,26 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             int ret;
 
-            try
+            using (DbCommand command = this.Connection.CreateCommand())
             {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        DbCommand command = this.Connection.CreateCommand();
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE TVWL226T ");
+                sql.AppendLine("    SET KB_ZYOUTAI = :KB_ZYOUTAI ");
+                sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE CD_KAOTUTI = :CD_KAOTUTI ");
 
-                        command.Transaction = tx;
+                command.CommandText = sql.ToString();
 
-                        // SQL構築
-                        StringBuilder sql = new StringBuilder(); 
-                        sql.AppendLine(" UPDATE TVWL226T ");
-                        sql.AppendLine("    SET KB_ZYOUTAI = :KB_ZYOUTAI ");
-                        sql.AppendLine("      , DT_KOSIN = SYSDATE ");
-                        sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
-                        sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                        sql.AppendLine("  WHERE CD_KAOTUTI = :CD_KAOTUTI ");
+                // パラメータ構築
+                command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_KAOTUTI", KaoTutiId);
 
-                        command.CommandText = sql.ToString();
-
-                        // パラメータ構築
-                        command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete);
-                        command.Add(":CD_KSNSYA", this.UserId);
-                        command.Add(":CD_KSNKINO", this.ProgramId);
-                        command.Add(":CD_KAOTUTI", KaoTutiId);
-
-                        ret = this.ExecuteNonQuery(command);
-
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
+                ret = this.ExecuteNonQuery(command);
             }
 
             return ret;
@@ -534,33 +510,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <returns>更新結果</returns>
         public int DeleteVisitChip(decimal RaitenTutiId)
         {
-            int ret;
-
-            try
-            {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        //　受付ステータス更新
-                        ret = UpdateUketukeStatus(tx, RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Delete);
-
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
-            }
+            //　受付ステータス更新
+            int ret = UpdateUketukeStatus(RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Delete);
 
             return ret;
         }
@@ -572,33 +523,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <returns>更新結果</returns>
         public int DeleteCancelVisitChip(decimal RaitenTutiId)
         {
-            int ret;
-
-            try
-            {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        //　受付ステータス更新
-                        ret = UpdateUketukeStatus(tx, RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Untreated);
-
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
-            }
+            //　受付ステータス更新
+            int ret = UpdateUketukeStatus(RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Untreated);
 
             return ret;
         }
@@ -688,34 +614,11 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             int ret;
 
-            try
-            {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        // 受付ステータス更新
-                        ret = UpdateUketukeStatus(tx, RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+            // 受付ステータス更新
+            ret = UpdateUketukeStatus(RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Untreated);
 
-                        // 非通知車両を削除
-                        ret = DeleteHitutiSyaryo(tx, HtSyaryoId);
-
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
-            }
+            // 非通知車両を削除
+            ret = DeleteHitutiSyaryo(HtSyaryoId);
 
             return ret;
         }
@@ -808,18 +711,15 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 来店通知の受付ステータスを更新
         /// </summary>
-        /// <param name="tx">トランザクション</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <param name="ukStatus">受付ステータス</param>
         /// <returns></returns>
-        private int UpdateUketukeStatus(DbTransaction tx, decimal RaitenTutiId, string ukStatus)
+        private int UpdateUketukeStatus(decimal RaitenTutiId, string ukStatus)
         {
             int ret = 0;
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
-                command.Transaction = tx;
-
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
@@ -831,7 +731,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     // 削除の場合は以下も更新
                     sql.AppendLine("      , DT_UKETSIKE = SYSDATE ");
                     sql.AppendLine("      , CD_UKESYA = :CD_UKESYA ");
-                    command.Add(":CD_UKEST", this.UserId.Split('@')[0]);
+                    command.Add(":CD_UKESYA", this.UserId.Split('@')[0]);
                 }
 
                 sql.AppendLine("      , DT_KOSIN = SYSDATE ");
@@ -855,18 +755,15 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 非通知車両の削除処理
         /// </summary>
-        /// <param name="tx">トランザクション</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <param name="ukStatus">受付ステータス</param>
         /// <returns></returns>
-        private int DeleteHitutiSyaryo(DbTransaction tx, decimal HtSyaryoId)
+        private int DeleteHitutiSyaryo(decimal HtSyaryoId)
         {
             int ret = 0;
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
-                command.Transaction = tx;
-
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 

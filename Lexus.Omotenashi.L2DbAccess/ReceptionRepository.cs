@@ -40,43 +40,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             int ret = 0;
 
-            try
-            {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        // 来店通知テーブル更新処理
-                        UpdateRaitenTuti(tx, dto);
-
-                        //// 顔通知履歴を更新する
-                        //UpdateFaceHistory(tx, dto);
-
-                        //// おもてなし_顧客基本を作成/更新する
-                        //InsertOrUpdateOmotenashiCustomer(tx, dto);
-
-                        //// 顧客関連性を作成or更新する
-                        //InsertOrUpdateCustomerRelationship(tx, dto);
-
-                        //// 来店_客リストを更新する
-                        //UpdateRaitenKyakuList(tx, dto);
-
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
-            }
+            // 来店通知テーブル更新処理
+            ret = UpdateRaitenTuti(dto);
 
             return ret;
         }
@@ -132,9 +97,6 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
 
             return ret;
-        
-        
-        
         }
         #endregion
 
@@ -143,17 +105,14 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 来店通知を更新
         /// </summary>
-        /// <param name="tx">トランザクション</param>
         /// <param name="dto">受付完了処理DTO</param>
         /// <returns>処理結果</returns>
-        private int UpdateRaitenTuti(DbTransaction tx, ReceptionCompletionDTO dto)
+        private int UpdateRaitenTuti(ReceptionCompletionDTO dto)
         {
             int ret = 0;
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
-                command.Transaction = tx;
-
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine(" UPDATE TVWL225T ");

@@ -3,39 +3,39 @@
 }
 
 @section header{
-  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00203.css")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00206.css")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00207.css")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00208.css")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00209.css")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00210.css")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00211.css")" />
-  <script type="text/javascript" charset="SJIS" src="@Url.Content("~/Scripts/OC9L00203.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00206.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00207.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00208.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00209.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00210.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00211.js")"></script>
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00206.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00207.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00208.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00209.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00210.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00211.css")" />
+  <script type="text/javascript" charset="SJIS" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00206.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00207.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00208.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00209.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00210.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00211.js")"></script>
 }
 
 @section scripts{
 <script>
 
   $(function() {
-    OC9L00206.setControllerPath('@Url.Content("~/OC9L00206")');
-    OC9L00207.setControllerPath('@Url.Content("~/OC9L00207")');
-    OC9L00208.setControllerPath('@Url.Content("~/OC9L00208")');
-    OC9L00209.setControllerPath('@Url.Content("~/OC9L00209")');
-    OC9L00210.setControllerPath('@Url.Content("~/OC9L00210")');
-    OC9L00211.setControllerPath('@Url.Content("~/OC9L00211")');
+    OC9L00206.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00206")');
+    OC9L00207.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00207")');
+    OC9L00208.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00208")');
+    OC9L00209.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00209")');
+    OC9L00210.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00210")');
+    OC9L00211.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00211")');
 
     /**
      * 予約詳細ダイアログを開く
      */
     $('.common-details-open').click(function() {
       $('#common-details').fadeIn('fast');
-      loadCustomerDetailsSample('02', '108', 1, 2, 3, 4, 5);
+      loadCustomerDetailsSample('02', '108', 1, 2, 3, 109, 23);
     });
 
     /**
@@ -59,12 +59,11 @@
   function loadCustomerDetailsSample(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, rttCd, yoyakuId) {
     // 並列に読み込み
     $.when(
-     
       OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),
       OC9L00207.load(kaisyaCd, vclCd, cstmrCd),
       OC9L00208.load(kaisyaCd, vclCd, cstmrCd),
       OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId),
-      OC9L00210.load(kaisyaCd, todoId),
+      OC9L00210.load(kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd),
       OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd))
     .done(function() {
       // 全データの読み込みが完了
@@ -108,7 +107,7 @@
     <div class="common-details-title">
       <span>予約詳細</span>
       <div class="common-details-close">
-        <img id="common-details-close-img" src="@Url.Content("~/Image/close.png")" alt="✖" />
+        <img id="common-details-close-img" src="@Url.Content(WebUtil.PathPrefix + "/Image/close.png")" alt="✖" />
       </div>
     </div>
     <div class="common-details-body-out">

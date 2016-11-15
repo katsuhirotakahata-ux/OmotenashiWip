@@ -128,11 +128,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20124");
 
-            // SC9L20115 管理ﾓﾆﾀｰへPush通知
             Dictionary<string, string> pushParams = new Dictionary<string, string>();
             pushParams.Add("CAMERACODE", cameraCode);
 
-            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2170", pushParams);
+            // SC9L20115 管理ﾓﾆﾀｰへPush通知
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2190", pushParams);
+
+            // SC9L20125 非通知設定管理へPush通知
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2300", null);
+
+            // SC9L30302 お客様行先管理へPush通知
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "4220", null);
+
+            // SC9L30402 駐車エリア管理へPush通知
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "4230", null);
         }
         #endregion
 
