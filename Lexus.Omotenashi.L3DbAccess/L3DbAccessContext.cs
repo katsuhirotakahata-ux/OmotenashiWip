@@ -24,8 +24,8 @@ namespace Lexus.Omotenashi.L3DbAccess
         {
         }
 
-        public L3DbAccessContext(string programId, DbConnection dbConnection)
-            : base(programId, dbConnection)
+        public L3DbAccessContext(string programId, DbConnection dbConnection, TransactionHolder tranHolder)
+            : base(programId, dbConnection, tranHolder)
         {
         }
         #endregion
@@ -112,10 +112,10 @@ namespace Lexus.Omotenashi.L3DbAccess
             var insColumns = props
                 .Where(p => p.GetCustomAttribute(typeof(SequenceAttribute), true) == null)
                 .Select(p =>
-            {
-                var attr = p.GetCustomAttribute(typeof(ColumnAttribute), true) as ColumnAttribute;
-                return attr.ColumnName;
-            });
+                {
+                    var attr = p.GetCustomAttribute(typeof(ColumnAttribute), true) as ColumnAttribute;
+                    return attr.ColumnName;
+                });
             return insColumns;
         }
 
@@ -188,9 +188,9 @@ namespace Lexus.Omotenashi.L3DbAccess
                     columnNames.Select(c => c).Concat(seqColumns.Select(c => c.Name))));
             sb.Append(" VALUES ");
 
-            sb.Append(string.Join(",", 
+            sb.Append(string.Join(",",
                 dtoList
-                .Select((d, i) => new { DTO = d, Index = i})
+                .Select((d, i) => new { DTO = d, Index = i })
                 .Select(set => sb.AppendFormat("({0})",
                         columnNames
                         .Select(c => ":" + c + set.Index)

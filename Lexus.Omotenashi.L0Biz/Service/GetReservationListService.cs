@@ -16,6 +16,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 {
     public class GetReservationListService : BaseService<L0ServiceContext, L0DbAccessContext>, IGetReservationListService
     {
+        // 店舗コードの項目長定義
+        const int tenpoItemLength = 3;
+        
+        // 車種区分項目長定義
+        const int syasyuItemLength = 3;
+
         #region コンストラクタ
         public GetReservationListService(L0ServiceContext serviceContext)
             : base(serviceContext)
@@ -36,7 +42,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </sammary>
         public List<ReservationModel> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo)
         {
-
             // kaisyaCd, tenpoCd, yoteiDdいずれかがNULLあるいは空白の場合、例外処理
             if (String.IsNullOrEmpty(kaisyaCd))
             {
@@ -50,7 +55,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 throw new ArgumentException("yoyakuDt");
             }
-
             // 引数チェック(NULLの場合空白に変換)            
             rikusiMe = rikusiMe ?? string.Empty;
             syasyuKb = syasyuKb ?? string.Empty;
@@ -58,13 +62,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             seiriNo = seiriNo ?? string.Empty;
 
             //CHAR型桁合わせ
-            string tenpoCode = tenpoCd.PadRight(3);
+            string tenpoCode = tenpoCd.PadRight(tenpoItemLength);
             string rikusiMei = rikusiMe.Trim();
-            string syasyuKubun = syasyuKb.PadRight(3);
+            string syasyuKubun = syasyuKb.PadRight(syasyuItemLength);
 
             // DBアクセス層の呼び出し
             var reservarionList = this.DbContext.GetReservationList.GetReservationList(kaisyaCd, tenpoCode, yoyakuDt, rikusiMei, syasyuKubun, gyotaiCd, seiriNo);
-
             List<ReservationModel> list = new List<ReservationModel>();
 
             //レコード件数分モデルに格納する
@@ -81,32 +84,42 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     KnOkyakume = dto.KnOkyakume,
                     KjOkyakum1 = dto.KjOkyakum1,
                     KjOkyakum2 = dto.KjOkyakum2,
-                    KjNorikusime = dto.KjNorikusime,
+                    KjRikusim = dto.KjRikusim,
                     KbNosyasyu = dto.KbNosyasyu,
                     CdNogyotai = dto.CdNogyotai,
                     NoNoseiri = dto.NoNoseiri,
                     MjSyamei = dto.MjSyamei,
                     KjColor = dto.KjColor,
                     CdColor = dto.CdColor,
+                    KjSyaryopoint = dto.KjSyaryopoint,
                     CdMokuteki = dto.CdMokuteki,
                     KjMokuteki = dto.KjMokuteki,
-                    KjKatsudo = dto.KjKatsudo,
+                    KjTutimoku = dto.KjTutimoku,
+                    CdKatudo = dto.CdKatudo,
                     MjDaisyame = dto.MjDaisyame,
-                    KjBunrui = dto.KjBunrui,
+                    KjDrikusim = dto.KjDrikusim,
+                    KbDnosyasyu = dto.KbDnosyasyu,
+                    CdDnogyotai = dto.CdDnogyotai,
+                    NoDnoseiri = dto.NoDnoseiri,
+                    KjHantenpo = dto.KjHantenpo,
                     KjTanto = dto.KjTanto,
                     KjMeka = dto.KjMeka,
-                    KbRoyal = dto.KbRoyal,
-                    KbFreechk = dto.KbFreechk,
                     DdSyknmanr = dto.DdSyknmanr,
                     DdSyodotor = dto.DdSyodotor,
                     NuSokoukm = dto.NuSokoukm,
                     MjZyuyomem = dto.MjZyuyomem,
-                    MjSmbmem = dto.MjSmbmem
+                    MjSiyosya = dto.MjSiyosya,
+                    CdStatus = dto.CdStatus,
+                    CdVcl = dto.CdVcl,
+                    CdCstmr = dto.CdCstmr,
+                    CdTodoid = dto.CdTodoid,
+                    CdTntsc = dto.CdTntsc,
+                    NoTel = dto.NoTel,
+                    DdHkyotei = dto.DdHkyotei,
+                    TmHkyotei = dto.TmHkyotei,
                 };
-
                 list.Add(reservationModel);
             }
-
             return list;
         }
         #endregion

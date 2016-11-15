@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.Common.DbUtil
         protected string _programId;
         private Func<string> _userIdFunc;
         protected DbConnection _connection;                                       // データベース接続
-        protected DbTransaction _currentTransaction = null;
+        protected TransactionHolder _currentTransaction = new TransactionHolder();
 
         #region コンストラクタ
 
@@ -26,15 +26,17 @@ namespace Lexus.Omotenashi.Common.DbUtil
             DbProviderFactory factory = DbProviderFactories.GetFactory(settings.ProviderName);
             _connection = factory.CreateConnection();
             _connection.ConnectionString = settings.ConnectionString;
+
         }
 
         /// <summary>
         /// DBAccessContextを初期化する
         /// </summary>
-        public BaseDbAccessContext(string programId, DbConnection dbConnection)
+        public BaseDbAccessContext(string programId, DbConnection dbConnection, TransactionHolder tranHolder)
         {
             this._programId = programId;
             _connection = dbConnection;
+            _currentTransaction = tranHolder;
         }
         #endregion
 
@@ -74,7 +76,7 @@ namespace Lexus.Omotenashi.Common.DbUtil
             }
         }
 
-        public DbTransaction CurrentTransaction
+        public TransactionHolder TransactionHolder
         {
             get
             {
@@ -82,23 +84,31 @@ namespace Lexus.Omotenashi.Common.DbUtil
             }
         }
 
+        public DbTransaction CurrentTransaction
+        {
+            get
+            {
+                return _currentTransaction.Transaction;
+            }
+        }
+
         public void BeginTransaction()
         {
-            if (_currentTransaction != null)
+            if (_currentTransaction.Transaction != null)
             {
                 throw new Exception("A transaction has been started.");
             }
             _connection.Open();
-            _currentTransaction = _connection.BeginTransaction();
+            _currentTransaction.Transaction = _connection.BeginTransaction();
         }
 
         public void Commit()
         {
-            if (_currentTransaction == null)
+            if (_currentTransaction.Transaction == null)
             {
                 throw new Exception("A transaction has not been started.");
             }
-            _currentTransaction.Commit();
+            _currentTransaction.Transaction.Commit();
             _currentTransaction = null;
             _connection.Close();
             _connection = null;
@@ -106,11 +116,11 @@ namespace Lexus.Omotenashi.Common.DbUtil
 
         public void Rollback()
         {
-            if (_currentTransaction == null)
+            if (_currentTransaction.Transaction == null)
             {
                 throw new Exception("A transaction has not been started.");
             }
-            _currentTransaction.Rollback();
+            _currentTransaction.Transaction.Rollback();
             _currentTransaction = null;
             _connection.Close();
             _connection = null;

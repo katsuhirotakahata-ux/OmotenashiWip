@@ -44,7 +44,7 @@ OC9L00208.load = function(kaisyaCd, vclCd, cstmrCd) {
   OC9L00208.kaisyaCd = kaisyaCd;
   OC9L00208.vclCd = vclCd;
   OC9L00208.cstmrCd = cstmrCd;
-  var dfd = jQuery.Deferred();
+  var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
     url: OC9L00208.controllerPath + '/Load',

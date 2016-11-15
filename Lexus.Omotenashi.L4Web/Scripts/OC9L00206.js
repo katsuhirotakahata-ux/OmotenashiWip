@@ -50,7 +50,7 @@ OC9L00206.load = function(kaisyaCd, vclCd, cstmrCd, rttCd) {
   OC9L00206.vclCd = vclCd;
   OC9L00206.cstmrCd = cstmrCd;
   OC9L00206.rttCd = rttCd;
-  var dfd = jQuery.Deferred();
+  var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
     url: OC9L00206.controllerPath + '/Load',
@@ -77,7 +77,7 @@ OC9L00206.load = function(kaisyaCd, vclCd, cstmrCd, rttCd) {
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
 OC9L00206.commit = function() {
-  var dfd = jQuery.Deferred();
+  var dfd = new jQuery.Deferred();
   var data = OC9L00206.getPerson();
   var result = $.ajax({
     type: 'POST',

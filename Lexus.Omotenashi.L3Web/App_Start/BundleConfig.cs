@@ -45,7 +45,7 @@ namespace Lexus.Omotenashi.L3Web
                         "~/Scripts/jquery.validate*"));
 
             bundles.Add(new ScriptBundle("~/bundles/SC9L00401").Include(
-                        "~/Scripts/SC9L00401.js"));
+                       "~/Scripts/SC9L00401.js"));
 
 
             bundles.Add(new ScriptBundle("~/bundles/riot").Include(
@@ -60,8 +60,6 @@ namespace Lexus.Omotenashi.L3Web
                         "~/Content/site.css",
                         "~/Content/Common.css"));
 
-            bundles.Add(new StyleBundle("~/Content/SC9L00401").Include("~/Content/SC9L00401.css"));
-
             bundles.Add(new StyleBundle("~/Content/themes/base/css").Include(
                         "~/Content/themes/base/core.css",
                         "~/Content/themes/base/resizable.css",
@@ -75,8 +73,11 @@ namespace Lexus.Omotenashi.L3Web
                         "~/Content/themes/base/datepicker.css",
                         "~/Content/themes/base/progressbar.css",
                         "~/Content/themes/base/theme.css"));
+
+            bundles.Add(new StyleBundle("~/Content/SC9L00401").Include("~/Content/SC9L00401.css"));
+
             var riotBundle = new Bundle("~/bundles/riot-tags", RiotTagTransform.Instance).Include(
-                        "~/Scripts/Tag/*.js");
+                "~/Scripts/Tag/*.js");
             bundles.Add(riotBundle);
         }
     }

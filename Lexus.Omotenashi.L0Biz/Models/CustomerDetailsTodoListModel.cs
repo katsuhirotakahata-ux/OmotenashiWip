@@ -28,10 +28,28 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string CdKaisya { get; set; }
 
         /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [JsonProperty(PropertyName = "tenpoCd")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
         /// ToDoリストID
         /// </summary>
         [JsonProperty(PropertyName = "todoId")]
-        public int CdTodoId { get; set; }
+        public decimal? CdTodoId { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        [JsonProperty(PropertyName = "yoyakuId")]
+        public decimal? CdYoyaku { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [JsonProperty(PropertyName = "rttCd")]
+        public decimal? CdRtt { get; set; }
 
         /// <summary>
         /// ToDoリスト
