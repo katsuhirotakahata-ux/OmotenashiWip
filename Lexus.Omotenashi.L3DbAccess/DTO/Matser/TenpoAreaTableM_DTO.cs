@@ -10,36 +10,32 @@ using System.Data;
 namespace Lexus.Omotenashi.L3Biz.DTO
 {
     /// <summary>
-    /// プリンタマスタ
+    /// 店内エリアテーブルマスタ
     /// </summary>
-    public class TVWL310M_DTO : BaseDTO
+    public class TenpoAreaTableM_DTO : BaseDTO
     {
         #region カラム名定義
-
         /// <summary>カラム名：会社コード</summary>
         public const string CD_KAISYA = "CD_KAISYA";
 
         /// <summary>カラム名：店舗コード</summary>
         public const string CD_TENPO = "CD_TENPO";
 
-        /// <summary>カラム名：プリンターID</summary>
-        public const string CD_PRINTER = "CD_PRINTER";
+        /// <summary>カラム名：店内エリアCD</summary>
+        public const string CD_TAREA = "CD_TAREA";
 
-        /// <summary>カラム名：IPアドレス</summary>
-        public const string MJ_IP = "MJ_IP";
+        /// <summary>カラム名：テーブルNO</summary>
+        public const string CD_TABLE_NO = "CD_TABLENO";
 
-        /// <summary>カラム名：ポート番号</summary>
-        public const string MJ_PORT = "MJ_PORT";
-
-        /// <summary>カラム名：有効フラグ</summary>
-        public const string KB_ENABLE = "KB_ENABLE"; // TODO: 削除される予定
+        /// <summary>カラム名：テーブル人数</summary>
+        public const string NO_PEOPLE = "NO_PEOPLE";
         #endregion
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TVWL310M_DTO(string funcId, string user)
-            : base("TVWL310M", funcId, user)
+        public TenpoAreaTableM_DTO(string funcId, string user)
+            : base("TVWL302M", funcId, user)
         {
         }
 
@@ -59,29 +55,24 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         public string CdTenpo { get; set; }
 
         /// <summary>
-        /// プリンターID
+        /// 店内エリアID
         /// </summary>
         [PrimaryKey]
-        [Column(CD_PRINTER)]
-        public string CdPrinter { get; set; }
+        [Column(CD_TAREA)]
+        public string CdTarea { get; set; }
 
         /// <summary>
-        /// IPアドレス：ポート
+        /// テーブルNO
         /// </summary>
-        [Column(MJ_IP)]
-        public string MjIpAddress { get; set; }
+        [PrimaryKey]
+        [Column(CD_TABLE_NO)]
+        public string NoTable { get; set; }
 
         /// <summary>
-        /// ポート番号
+        /// テーブル人数
         /// </summary>
-        [Column(MJ_PORT)]
-        public string MjPort { get; set; }
-
-        /// <summary>
-        /// 有効フラグ
-        /// </summary>
-        [Column(KB_ENABLE)]
-        public string KbEnable { get; set; }
+        [Column(NO_PEOPLE)]
+        public int? NoPeople { get; set; }
         #endregion
     }
 }

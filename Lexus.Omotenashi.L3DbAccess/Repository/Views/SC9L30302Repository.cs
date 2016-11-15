@@ -74,22 +74,22 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 Connection.Open();
                 using (var reader = cmd.ExecuteReader())
                 {
-                    dt.Columns.Add(new DataColumn(TVWL302M_DTO.CD_TAREA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL302M_DTO.CD_TABLE_NO, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL302M_DTO.NO_PEOPLE, typeof(int)));
+                    dt.Columns.Add(new DataColumn(TenpoAreaTableM_DTO.CD_TAREA, typeof(string)));
+                    dt.Columns.Add(new DataColumn(TenpoAreaTableM_DTO.CD_TABLE_NO, typeof(string)));
+                    dt.Columns.Add(new DataColumn(TenpoAreaTableM_DTO.NO_PEOPLE, typeof(int)));
 
                     if (reader.HasRows)
                     {
-                        var cdTarea = reader.GetOrdinal(TVWL301M_DTO.CD_TAREA);
-                        var noTable = reader.GetOrdinal(TVWL302M_DTO.CD_TABLE_NO);
-                        var noPeople = reader.GetOrdinal(TVWL302M_DTO.NO_PEOPLE);
+                        var cdTarea = reader.GetOrdinal(TenpoAreaM_DTO.CD_TAREA);
+                        var noTable = reader.GetOrdinal(TenpoAreaTableM_DTO.CD_TABLE_NO);
+                        var noPeople = reader.GetOrdinal(TenpoAreaTableM_DTO.NO_PEOPLE);
 
                         while (reader.Read())
                         {
                             var row = dt.NewRow();
-                            row[TVWL301M_DTO.CD_TAREA] = reader.GetString(cdTarea);
-                            row[TVWL302M_DTO.CD_TABLE_NO] = reader.GetString(noTable);
-                            row[TVWL302M_DTO.NO_PEOPLE] = reader.GetInt32(noPeople);
+                            row[TenpoAreaM_DTO.CD_TAREA] = reader.GetString(cdTarea);
+                            row[TenpoAreaTableM_DTO.CD_TABLE_NO] = reader.GetString(noTable);
+                            row[TenpoAreaTableM_DTO.NO_PEOPLE] = reader.GetInt32(noPeople);
                             dt.Rows.Add(row);
                         }
                     }
@@ -158,27 +158,27 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 Connection.Open();
                 using (var reader = cmd.ExecuteReader())
                 {
-                    dt.Columns.Add(new DataColumn(TVWL312M_DTO.NO_DISPAREA, typeof(int)));
-                    dt.Columns.Add(new DataColumn(TVWL301M_DTO.CD_KAISYA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL301M_DTO.CD_TENPO, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL301M_DTO.CD_TAREA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL301M_DTO.MJ_TANAME, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL301M_DTO.KB_TAREA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL301M_DTO.KB_DISPCAPA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL301M_DTO.NU_CAPACITY, typeof(int)));
-                    dt.Columns.Add(new DataColumn(TVWL304M_DTO.CD_CAMERA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TVWL301M_DTO.KB_MANSEKI, typeof(string)));
+                    dt.Columns.Add(new DataColumn(VisitorDispAreaM_DTO.NO_DISPAREA, typeof(int)));
+                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.CD_KAISYA, typeof(string)));
+                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.CD_TENPO, typeof(string)));
+                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.CD_TAREA, typeof(string)));
+                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.MJ_TANAME, typeof(string)));
+                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.KB_TAREA, typeof(string)));
+                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.KB_DISPCAPA, typeof(string)));
+                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.NU_CAPACITY, typeof(int)));
+                    dt.Columns.Add(new DataColumn(WebCameraM_DTO.CD_CAMERA, typeof(string)));
+                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.KB_MANSEKI, typeof(string)));
 
                     if (reader.HasRows)
                     {
-                        var cdTarea = reader.GetOrdinal(TVWL301M_DTO.CD_TAREA);
-                        var mjTaname = reader.GetOrdinal(TVWL301M_DTO.MJ_TANAME);
-                        var kbTarea = reader.GetOrdinal(TVWL301M_DTO.KB_TAREA);
-                        var max = reader.GetOrdinal(TVWL301M_DTO.NU_CAPACITY);
-                        var noDispArea = reader.GetOrdinal(TVWL312M_DTO.NO_DISPAREA);
-                        var cdCamera = reader.GetOrdinal(TVWL304M_DTO.CD_CAMERA);
-                        var kbManseki = reader.GetOrdinal(TVWL301M_DTO.KB_MANSEKI);
-                        var kbDispCapa = reader.GetOrdinal(TVWL301M_DTO.KB_DISPCAPA);
+                        var cdTarea = reader.GetOrdinal(TenpoAreaM_DTO.CD_TAREA);
+                        var mjTaname = reader.GetOrdinal(TenpoAreaM_DTO.MJ_TANAME);
+                        var kbTarea = reader.GetOrdinal(TenpoAreaM_DTO.KB_TAREA);
+                        var max = reader.GetOrdinal(TenpoAreaM_DTO.NU_CAPACITY);
+                        var noDispArea = reader.GetOrdinal(VisitorDispAreaM_DTO.NO_DISPAREA);
+                        var cdCamera = reader.GetOrdinal(WebCameraM_DTO.CD_CAMERA);
+                        var kbManseki = reader.GetOrdinal(TenpoAreaM_DTO.KB_MANSEKI);
+                        var kbDispCapa = reader.GetOrdinal(TenpoAreaM_DTO.KB_DISPCAPA);
 
                         var safeStringReader = GenSafeReader<string>(reader, reader.GetString);
                         var safeIntReader = GenSafeReader<int>(reader, reader.GetInt32);
@@ -186,16 +186,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         while (reader.Read())
                         {
                             var row = dt.NewRow();
-                            row[TVWL301M_DTO.CD_KAISYA] = kaisyaCd;
-                            row[TVWL301M_DTO.CD_TENPO] = tenpoCd;
-                            row[TVWL301M_DTO.CD_TAREA] = reader.GetString(cdTarea);
-                            row[TVWL301M_DTO.MJ_TANAME] = reader.GetString(mjTaname);
-                            row[TVWL301M_DTO.KB_TAREA] = reader.GetString(kbTarea);
-                            row[TVWL301M_DTO.NU_CAPACITY] = reader.GetInt32(max);
-                            row[TVWL312M_DTO.NO_DISPAREA] = safeIntReader(noDispArea, 0);
-                            row[TVWL304M_DTO.CD_CAMERA] = safeStringReader(cdCamera, string.Empty);
-                            row[TVWL301M_DTO.KB_MANSEKI] = safeStringReader(kbManseki, L3Constant.DB.KB_MANSEKI.AVAILABLE);
-                            row[TVWL301M_DTO.KB_DISPCAPA] = safeStringReader(kbDispCapa, "0");
+                            row[TenpoAreaM_DTO.CD_KAISYA] = kaisyaCd;
+                            row[TenpoAreaM_DTO.CD_TENPO] = tenpoCd;
+                            row[TenpoAreaM_DTO.CD_TAREA] = reader.GetString(cdTarea);
+                            row[TenpoAreaM_DTO.MJ_TANAME] = reader.GetString(mjTaname);
+                            row[TenpoAreaM_DTO.KB_TAREA] = reader.GetString(kbTarea);
+                            row[TenpoAreaM_DTO.NU_CAPACITY] = reader.GetInt32(max);
+                            row[VisitorDispAreaM_DTO.NO_DISPAREA] = safeIntReader(noDispArea, 0);
+                            row[WebCameraM_DTO.CD_CAMERA] = safeStringReader(cdCamera, string.Empty);
+                            row[TenpoAreaM_DTO.KB_MANSEKI] = safeStringReader(kbManseki, L3Constant.DB.KB_MANSEKI.AVAILABLE);
+                            row[TenpoAreaM_DTO.KB_DISPCAPA] = safeStringReader(kbDispCapa, "0");
                             dt.Rows.Add(row);
                         }
                     }

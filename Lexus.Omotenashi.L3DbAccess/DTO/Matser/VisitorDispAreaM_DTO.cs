@@ -5,14 +5,14 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
-using System.Data;
+using Lexus.Omotenashi.L3Biz.DTO;
 
-namespace Lexus.Omotenashi.L3Biz.DTO
+namespace Lexus.Omotenashi.L3DbAccess.DTO.Matser
 {
     /// <summary>
-    /// 店内エリアテーブルマスタ
+    /// お客様行先管理画面表示区分テーブル
     /// </summary>
-    public class TVWL302M_DTO : BaseDTO
+    public class VisitorDispAreaM_DTO : BaseDTO
     {
         #region カラム名定義
         /// <summary>カラム名：会社コード</summary>
@@ -21,21 +21,24 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// <summary>カラム名：店舗コード</summary>
         public const string CD_TENPO = "CD_TENPO";
 
-        /// <summary>カラム名：店内エリアCD</summary>
+        /// <summary>カラム名：表示区画番号</summary>
+        public const string NO_DISPAREA = "NO_DISPAREA";
+
+        /// <summary>カラム名：店内エリアコード</summary>
         public const string CD_TAREA = "CD_TAREA";
 
-        /// <summary>カラム名：テーブルNO</summary>
-        public const string CD_TABLE_NO = "CD_TABLENO";
+        /// <summary>カラム名：表示高</summary>
+        public const string NU_HEIGHT = "NU_HEIGHT";
 
-        /// <summary>カラム名：テーブル人数</summary>
-        public const string NO_PEOPLE = "NO_PEOPLE";
+        /// <summary>カラム名：表示幅</summary>
+        public const string NU_WIDTH = "NU_WIDTH";
         #endregion
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public TVWL302M_DTO(string funcId, string user)
-            : base("TVWL302M", funcId, user)
+        public VisitorDispAreaM_DTO(string funcId, string user)
+            : base("TVWL312M", funcId, user)
         {
         }
 
@@ -55,24 +58,29 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         public string CdTenpo { get; set; }
 
         /// <summary>
-        /// 店内エリアID
+        /// 表示区画番号
         /// </summary>
         [PrimaryKey]
+        [Column(NO_DISPAREA)]
+        public int CdClass { get; set; }
+
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
         [Column(CD_TAREA)]
         public string CdTarea { get; set; }
 
         /// <summary>
-        /// テーブルNO
+        /// 高さ
         /// </summary>
-        [PrimaryKey]
-        [Column(CD_TABLE_NO)]
-        public string NoTable { get; set; }
+        [Column(NU_HEIGHT)]
+        public int NuHeight { get; set; }
 
         /// <summary>
-        /// テーブル人数
+        /// 幅
         /// </summary>
-        [Column(NO_PEOPLE)]
-        public int? NoPeople { get; set; }
+        [Column(NU_WIDTH)]
+        public int NuWidth { get; set; }
         #endregion
     }
 }
