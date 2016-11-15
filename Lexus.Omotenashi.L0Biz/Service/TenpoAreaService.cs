@@ -4,6 +4,7 @@ using System.Data;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
+using System.Web.Management;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
@@ -67,20 +68,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             ErrCode paraErr = IsParameter(kaisyaCd, tenpoCd);
             if (paraErr != ErrCode.OK)
                 return err = (int)ErrCode.ERR_ARG;
-            try
-            {
-                dbaccess = "UpdateVisitorTable";
-                SqlTraceLog(LogDiv.SQL_START, dbaccess);
-                int cnt = this.DbContext.VisitorTable.UpdateVisitorTable(kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo);
-                SqlTraceLog(LogDiv.SQL_END, dbaccess);
-                if (cnt <= 0)
-                    err = (int)ErrCode.ERR_UPDATE_TENPO_INFO;
+
+            dbaccess = "UpdateVisitorTable";
+            SqlTraceLog(LogDiv.SQL_START, dbaccess);
+            int cnt = this.DbContext.VisitorTable.UpdateVisitorTable(kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo);
+            SqlTraceLog(LogDiv.SQL_END, dbaccess);
+            if (cnt <= 0){
+                err = (int)ErrCode.ERR_UPDATE_TENPO_INFO;
+                throw new ApplicationException("DB Update Err (AC9L30325 " + dbaccess + 
+                                 string.Format(" kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5} )",
+                                               kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
             }
-            catch (Exception ex)
-            {
-                err = (int)ErrCode.ERR_EXCEPTION;
-                ExceptionErrLog(err, dbaccess, ex);
-            }
+
             Log.Info(string.Format("SetTenpoAreaInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return err;
@@ -99,14 +98,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             ErrCode err = ErrCode.OK;
             if (String.IsNullOrEmpty(kaisyaCd))
             {
-                Log.Error(string.Format("Argment Err (kaisyaCd)"));
-                err = ErrCode.ERR_ARG;
+                throw new ArgumentException("Argment Err (AC9L30325 kaisyaCd)");
             }
 
             if (String.IsNullOrEmpty(tenpoCd))
             {
-                Log.Error(string.Format("Argment Err (tenpoCd)"));
-                err = ErrCode.ERR_ARG;
+                throw new ArgumentException("Argment Err (AC9L30325 tenpoCd)");
             }
             return err;
         }
