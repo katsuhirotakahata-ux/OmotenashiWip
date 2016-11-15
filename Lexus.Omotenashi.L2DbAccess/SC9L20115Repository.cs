@@ -163,7 +163,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T4.CD_MOKUTEKI  ");
                 sql.AppendLine("      , T4.KJ_MOKUTEKI ");
                 sql.AppendLine("      , T1.MJ_RTMOKUTEKI ");
-                sql.AppendLine("      , T5.MJ_KATUDO ");
+                sql.AppendLine("      , T5.MJ_NYUSYUKKO AS MJ_KATUDO ");
                 sql.AppendLine("      , T4.MJ_DAISYAME ");
                 sql.AppendLine("      , T4.NO_DNOSEIRI ");
                 sql.AppendLine("      , T1.MJ_KONYUTENPO ");
@@ -206,7 +206,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("   LEFT JOIN TVWL105M T5 ");
                 sql.AppendLine("     ON T1.CD_KAISYA = T5.CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = T5.CD_TENPO ");
-                sql.AppendLine("    AND T4.CD_KATUDO = T5.CD_KATUDO ");
+                sql.AppendLine("    AND T4.CD_NYUSYUKKO = T5.CD_NYUSYUKKO ");
                 sql.AppendLine("   LEFT JOIN TVWL228T T6 ");
                 sql.AppendLine("     ON T6.CD_KAISYA = T1.CD_KAISYA ");
                 sql.AppendLine("    AND T6.CD_TENPO = T1.CD_TENPO ");

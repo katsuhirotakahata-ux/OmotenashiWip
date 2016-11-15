@@ -67,8 +67,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 return ResultCode.ExclusiveError;
             }
 
-            // 来店_客リスト取得
-            int ret = this.DbContext.FaceAuthenticationRepository.LinkFacePicToVisitChip(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
+            // 顔紐づけ処理
+            this.DbContext.FaceAuthenticationRepository.LinkFacePicToVisitChip(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
 
             return ResultCode.Success;
         }
@@ -88,9 +88,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public string UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
             , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn) 
         {
-
-
-
+            // 顔情報更新処理
+            this.DbContext.FaceAuthenticationRepository.UpdateFacePicFromVisitChip(kaisyaCd, tenpoCd, raitenTutiId
+                , kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
 
             return ResultCode.Success;
         }
@@ -109,11 +109,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 排他エラー
                 return ResultCode.ExclusiveError;
             }
-
-
-
-
-
+            
+            // 顔情報紐づけ解除処理
+            this.DbContext.FaceAuthenticationRepository.UnLinkFacePicFromVisitChip(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
 
             return ResultCode.Success;
         }

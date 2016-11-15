@@ -504,6 +504,7 @@ $(function () {
 
     // 削除押下
     $(document).on("mousedown", ".faceChipDelImg", function () {
+
         // パラメータ作成
         var targetChip = $(this).parents(".faceChip");
 
@@ -523,6 +524,7 @@ function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cam
     // ロードアイコン表示
     OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
     OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
+    isOperation = true;
 
     var postParam = {
         KaoTutiId: kaoTutiId,
@@ -558,6 +560,7 @@ function FaceDragDeleteBtn(kaoTutiId) {
 
     // ロードアイコン表示
     OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
+    isOperation = true;
 
     var postParam = {
         KaoTutiId: kaoTutiId
