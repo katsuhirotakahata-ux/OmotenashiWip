@@ -142,6 +142,7 @@
     <Compile Include="Controllers\SC9L30302Controller.cs" />
     <Compile Include="Controllers\SC9L30303Controller.cs" />
     <Compile Include="Controllers\SC9L30305Controller.cs" />
+    <Compile Include="Controllers\SC9L30313Controller.cs" />
     <Compile Include="Controllers\SC9L30321Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -229,6 +230,7 @@
     <Content Include="Content\SC9L30302.css" />
     <Content Include="Content\SC9L30303.css" />
     <Content Include="Content\SC9L30305.css" />
+    <Content Include="Content\SC9L30313.css" />
     <Content Include="Content\SC9L30321.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
@@ -347,6 +349,7 @@
     <Content Include="Scripts\SC9L30302.js" />
     <Content Include="Scripts\SC9L30303.js" />
     <Content Include="Scripts\SC9L30305.js" />
+    <Content Include="Scripts\SC9L30313.js" />
     <Content Include="Scripts\SC9L30321.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Web.config" />
@@ -379,6 +382,7 @@
     <Content Include="Views\SC9L30321\Index.cshtml" />
     <Content Include="Views\Shared\_MainLayout.cshtml" />
     <Content Include="Views\Shared\_PopupLayout.cshtml" />
+    <Content Include="Views\SC9L30313\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
