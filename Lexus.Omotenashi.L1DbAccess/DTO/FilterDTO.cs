@@ -22,6 +22,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string MjStatus { get; set; }
 
         /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        [Column("CD_MOKUTEKI")]
+        public string CdMokuteki { get; set; }
+
+        /// <summary>
         /// 来店目的名称
         /// </summary>
         [Column("MJ_MOKUTEKI")]
@@ -30,14 +36,14 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 活動コード
         /// </summary>
-        [Column("CD_KATUDO")]
-        public string CdKatudo { get; set; }
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
 
         /// <summary>
         /// 活動名称
         /// </summary>
-        [Column("MJ_KATUDO")]
-        public string MjKatudo { get; set; }
+        [Column("MJ_NYUSYUKKO")]
+        public string MjNyusyukko { get; set; }
 
         /// <summary>
         /// 担当SC社員コード

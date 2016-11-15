@@ -22,34 +22,40 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string TmYotei { get; set; }
 
         /// <summary>
-        /// お客様カナ姓
+        /// 名義人カナ姓
         /// </summary>
-        [Column("KN_OKYAKUSE")]
-        public string KnOkyakuse { get; set; }
+        [Column("MEIGI.KN_OKYAKUSE")]
+        public string MeigiKnOkyakuse { get; set; }
 
         /// <summary>
-        /// お客様カナ名
+        /// 名義人カナ名
         /// </summary>
-        [Column("KN_OKYAKUME")]
-        public string KnOkyakume { get; set; }
+        [Column("MEIGI.KN_OKYAKUME")]
+        public string MeigiKnOkyakume { get; set; }
 
         /// <summary>
-        /// お客さま名漢字１
+        /// 名義人名漢字
         /// </summary>
-        [Column("KJ_OKYAKUM1")]
-        public string KjOkyakum1 { get; set; }
+        [Column("MEIGI.KJ_OKYAKUM")]
+        public string MeigiKjOkyakum { get; set; }
 
         /// <summary>
-        /// お客さま名漢字２
+        /// 使用者カナ姓
         /// </summary>
-        [Column("KJ_OKYAKUM2")]
-        public string KjOkyakum2 { get; set; }
+        [Column("SIYOSYA.KN_OKYAKUSE")]
+        public string SiyosyaKnOkyakuse { get; set; }
 
         /// <summary>
-        /// 使用者名
+        /// 使用者カナ名
         /// </summary>
-        [Column("MJ_SIYOSYA")]
-        public string MjSiyosya { get; set; }
+        [Column("SIYOSYA.KN_OKYAKUME")]
+        public string SiyosyaKnOkyakume { get; set; }
+
+        /// <summary>
+        /// 使用者名漢字
+        /// </summary>
+        [Column("SIYOSYA.KJ_OKYAKUM")]
+        public string SiyosyaKjOkyakum { get; set; }
 
         /// <summary>
         /// 登録NO陸支名称
@@ -102,14 +108,14 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 活動コード
         /// </summary>
-        [Column("CD_KATUDO")]
-        public string CdKatudo { get; set; }
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
 
         /// <summary>
         /// 活動名称
         /// </summary>
-        [Column("MJ_KATUDO")]
-        public string MjKatudo { get; set; }
+        [Column("MJ_NYUSYUKKO")]
+        public string MjNyusyukko { get; set; }
 
         /// <summary>
         /// 代車車名
@@ -158,6 +164,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("KJ_TANTO")]
         public string KjTanto { get; set; }
+
+        /// <summary>
+        /// ペアAS
+        /// </summary>
+        [Column("KJ_SYAINMEI")]
+        public string KjSyainmei { get; set; }
 
         /// <summary>
         /// 当日メカ（サービス）

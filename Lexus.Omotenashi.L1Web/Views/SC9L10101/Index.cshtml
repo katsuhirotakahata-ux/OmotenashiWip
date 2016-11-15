@@ -72,7 +72,7 @@
                 <option value="すべて">すべて</option>
                 @foreach (var item in Model.katudoFilter)
                 {
-                <option value="@item.MjKatudo">@item.MjKatudo</option>
+                <option value="@item.MjNyusyukko">@item.MjNyusyukko</option>
                 }
             </select>
             <select id="tanto" class="sabFilter" style="display:none">
@@ -109,17 +109,17 @@
             {
                 chip = "already-chip";
             }
-        <div class="@chip @item.CdStatus @item.KjMokuteki @item.MjKatudo @item.CdTntsc @item.KjMeka" ondblclick="openDetailsDialog('@Model.CdKaisya', '@Model.CdTenpo', '@item.CdYoyaku')">
+        <div class="reservation-chip @chip @item.CdStatus @item.CdMokuteki @item.MjNyusyukko @item.CdTntsc @item.KjMeka" ondblclick="openDetailsDialog('@Model.CdKaisya', '@Model.CdTenpo', '@item.CdYoyaku')">
             
             <div class="chip-date">
                 <div class="chip-time">@item.TmYotei.Insert(2, ":")</div>
             </div>
             <div class="chip-okyakusama">
                 <div class="chip-okyakusama-name">
-                    <ruby>@item.KjOkyakum1　@item.KjOkyakum2<rt>@item.KnOkyakuse @item.KnOkyakume</rt></ruby>
-                    @if (!string.IsNullOrEmpty(item.MjSiyosya))
+                    <div>@item.MeigiKnOkyakuse @item.MeigiKnOkyakume</div>
+                    @if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum)
                     {
-                        <div style="font-size:20px">(使用者：@item.MjSiyosya)</div>
+                        <div style="font-size:20px">(使用者：@item.SiyosyaKnOkyakuse @item.SiyosyaKnOkyakume)</div>
                     }
                 <div style="float:right;margin-right:10px;margin-top:15px;">様</div>
                 </div>
@@ -132,9 +132,11 @@
                 <div class="chip-car-color">@item.KjColor</div>
             </div>
             <div class="chip-content">
-                <div class="chip-work"><div style="width:60%;">@item.KjMokuteki</div><div>@item.MjKatudo</div></div>
+                <div class="chip-work"><div style="width:50%;">@item.KjMokuteki</div><div>@item.MjNyusyukko</div></div>
                 <div class="chip-loaner">
-                    <div class="chip-title">代車</div>　@item.MjDaisyame　<samp class="car-number">@item.NoDnoseiri</samp>
+                    @if (!string.IsNullOrEmpty(item.MjDaisyame)){
+                    <div class="chip-title">代車</div><div>　　@item.MjDaisyame　<samp class="car-number">@item.NoDnoseiri</samp></div>
+                    }
                 </div>
             </div>
             <div class="chip-responsible-title">
@@ -148,7 +150,7 @@
             </div>
             <div class="chip-responsible-name">
                 <input type="hidden" value="@item.CdTntsc" />
-                <div class="chip-sc-name">@item.KjTanto</div>
+                <div class="chip-sc-name">@item.KjTanto@if (!string.IsNullOrEmpty(item.KjSyainmei)) {@item.KjSyainmei}</div>
                 <div class="chip-service-name">@item.KjMeka</div>
             </div>
             <div class="chip-notice">
