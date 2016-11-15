@@ -59,10 +59,34 @@ namespace Lexus.Omotenashi.Common.Constant
             public const string NEXT_TEICYA_TIME = "0001";
 
             /// <summary>
-            /// 時間経過による呈茶必要
+            /// 時間経過による呈茶必要/不要区分
             /// </summary>
             public const string IS_TEICYA_TIME = "0002";
         }
+
+
+        /// <summary>
+        /// 設定値マスタ
+        /// </summary>
+        public static class MJ_SETVALUE
+        {
+            /// <summary>
+            /// 時間経過による呈茶必要/不要区分
+            /// </summary>
+            public static class ID_0002
+            {
+                /// <summary>
+                /// 不要
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// 必要
+                /// </summary>
+                public const string ACT = "1";
+            }
+        }
+
         #endregion
 
         #region DB定数
