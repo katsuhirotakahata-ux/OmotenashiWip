@@ -201,7 +201,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
-            DbContext.Insert<VisitorTenpoInfoT_DTO>(insertData, false, txn);
+            DbContext.Insert<VisitorTenpoInfoT_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
         }
 
@@ -223,7 +223,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //insertData.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
-            DbContext.Insert<VisitorStatusT_DTO>(insertData, false, txn);
+            DbContext.Insert<VisitorStatusT_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
         }
 

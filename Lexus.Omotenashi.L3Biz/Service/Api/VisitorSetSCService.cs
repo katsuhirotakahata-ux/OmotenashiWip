@@ -169,7 +169,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // DB更新開始
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateData.TableName + "-Update-UpdateOperation-操作区分 = " + cbSCInfo.operationKbn));
-            int ret = DbContext.Update<VisitorTenpoInfoT_DTO>(updateData, false, txn);
+            int ret = DbContext.Update<VisitorTenpoInfoT_DTO>(updateData, false, DbContext.TransactionHolder.Transaction);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, updateData.TableName + "-Update-UpdateOperation-操作区分 = " + cbSCInfo.operationKbn));
 
             return ret;

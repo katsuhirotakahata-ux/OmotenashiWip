@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             int ret = ReturnCode.SUCCESS;
             try
             {
-                if (1 == DbContext.Insert<StaffScheduleT_DTO>(dto, false, txn))
+                if (1 == DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction))
                 {
                     txn.Commit();
                 }

@@ -197,7 +197,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             //updateData.NuSeq = sevInfo.seqNo;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateData.TableName + "-Update-TeicyaSiji"));
-            int ret = DbContext.Update<VisitorStatusT_DTO>(updateData, false, txn);
+            int ret = DbContext.Update<VisitorStatusT_DTO>(updateData, false, DbContext.TransactionHolder.Transaction);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, updateData.TableName + "-Update-TeicyaSiji"));
             return ret;
         }
@@ -229,7 +229,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             //insertData.DtTsiji = now;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-Insert-TeicyaSijiRireki"));
-            int ret = DbContext.Insert<TeicyaSijiHistoryT_DTO>(insertData, false, txn);
+            int ret = DbContext.Insert<TeicyaSijiHistoryT_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-Insert-TeicyaSijiRireki"));
 
             return ret;
