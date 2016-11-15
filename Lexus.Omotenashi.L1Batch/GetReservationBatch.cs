@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L1Batch
             Log.Info(string.Format("GetReservationBatchStart. "));
 
             // 来店予定取得API（他システムDB抽出）呼び出し
-            L1ServiceContext cont = new L1ServiceContext("AC9L10102");
+            L1ServiceContext cont = new L1ServiceContext("BC9L10104");
             string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
             string[] tenpoCodes = ConfigurationManager.AppSettings["TenpoCode"].Split(',');
             foreach (string tenpoCode in tenpoCodes)
