@@ -143,11 +143,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:統合 (AC9L30322)");
             sb.AppendLine("UPDATE TVWL310T ");
-            sb.AppendLine("   SET KB_DELETE = :KB_DELETE ");
-            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("   AND CD_TENPO  = :CD_TENPO  ");
-            sb.AppendLine("   AND CD_RTT    = :CD_RTT    ");
-            sb.AppendLine("   AND NO_RCHIP  = :NO_RCHIP  ");
+            sb.AppendLine("   SET KB_DELETE  = :KB_DELETE   ");
+            sb.AppendLine("     , DT_KOSIN   = SYSTIMESTAMP ");
+            sb.AppendLine("     , CD_KSNSYA  = :CD_KSNSYA   ");
+            sb.AppendLine("     , CD_KSNKINO = :CD_KSNKINO  ");
+            sb.AppendLine(" WHERE CD_KAISYA  = :CD_KAISYA   ");
+            sb.AppendLine("   AND CD_TENPO   = :CD_TENPO    ");
+            sb.AppendLine("   AND CD_RTT     = :CD_RTT      ");
+            sb.AppendLine("   AND NO_RCHIP   = :NO_RCHIP    ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -156,6 +159,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":NO_RCHIP", chipNo);
+            cmd.Add(":CD_KSNSYA", UserId);
+            cmd.Add(":CD_KSNKINO", ProgramId);
 
             int count = this.ExecuteNonQuery(cmd);
             return count;

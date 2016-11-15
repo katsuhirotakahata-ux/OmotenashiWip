@@ -17,7 +17,7 @@
             $("#AC9L3022_Send").on("click", function () {
                 L3Common.post('@Url.Action("SetVisitorChipCopy")',
                            {   cdKaisya: $("#KaisyaCode").val(), cdTenpo: $("#TenpoCd").val(), cdRtt: $("#AC9L3022_rtt").val(), NoChip: $("#AC9L3022_ChipNo").val(),
-                               cdCstmr: $("#AC9L3022_cstmr").val(), cdOpa: $("#AC9L3022_oparation").val(),
+                           cdCstmr: $("#AC9L3022_cstmr").val(), cdOpa: $("#AC9L3022_oparation").val(), stringType: $("#AC9L3022_stringType").val()
                            });
             });
         });
@@ -45,10 +45,11 @@
   <!-- コピーチップ作成API -->
   <div id="AC9L3022" style="margin-top:10px">【コピーチップ作成API】</div>
   <div>
-      <span>来店通知ID：</span><input id="AC9L3022_rtt" type="text" value=""/>
-      <span>チップNo　：</span><input id="AC9L3022_ChipNo" type="text" value=""/>
-      <span>顧客ID　  ：</span><input id="AC9L3022_cstmr" type="text" value=""/>
-      <span>操作区分　：</span><select id="AC9L3022_oparation"><option value="0">複製</option><option value="1">統合</option></select>
+      <select id="AC9L3022_stringType"><option value="0">Value</option><option value="1">null</option><option value="2">Empty</option></select>
+      <span>来店通知ID：</span><input id="AC9L3022_rtt" type="text" value="1"/>
+      <span>チップNo　：</span><input id="AC9L3022_ChipNo" type="text" value="1"/>
+      <span>顧客ID　  ：</span><input id="AC9L3022_cstmr" type="text" value="1"/>
+      <span>操作区分　：</span><select id="AC9L3022_oparation"><option value="">null</option><option value="0">複製</option><option value="1">統合</option><option value="2">範囲外</option></select>
       <input id="AC9L3022_Send" type="button" value="送信"/>
   </div>
       

@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 機能ID
         /// </summary>
-        private readonly string FUNC_ID = "DummyLoginTest";
+        private readonly string FUNC_ID = "DummyTest";
 
         /// <summary>
         /// コンストラクタ
@@ -37,10 +37,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return View(this.Model);
         }
 
+        private string IsString(string para, bool flag = true) {
+            string ret = null;
+            if (flag) {
+                ret = string.Empty;
+            }
+            if (!string.IsNullOrEmpty(para)) {
+                ret = para;
+            }
+            return ret;
+        }
+
         /// <summary>
         /// コピーチップ作成API
         /// </summary>
-        public ActionResult SetVisitorChipCopy(string cdKaisya, string cdTenpo, string cdRtt, string NoChip, string cdCstmr, string cdOpa)
+        public ActionResult SetVisitorChipCopy(string cdKaisya, string cdTenpo, string cdRtt, string NoChip, string cdCstmr, string cdOpa, string stringType)
         {
             this.Model = this.UserInfo;
 
@@ -53,6 +64,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 int.TryParse(cdRtt, out rtt);
                 int.TryParse(NoChip, out chip);
                 int.TryParse(cdCstmr, out cstmr);
+
+                switch (stringType) { 
+                    case "1":
+                        cdKaisya = IsString(cdKaisya, false);
+                        cdTenpo = IsString(cdTenpo, false);
+                        cdOpa = IsString(cdOpa, false);
+                        break;
+                    case "2":
+                        cdKaisya = IsString(cdKaisya);
+                        cdTenpo = IsString(cdTenpo);
+                        cdOpa = IsString(cdOpa);
+                        break;
+                }
 
                 // コピーチップ作成
                 a.VisitorChipService.SetCopyChip(cdKaisya, cdTenpo, rtt, cstmr, chip, cdOpa);
