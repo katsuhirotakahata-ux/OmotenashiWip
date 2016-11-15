@@ -47,6 +47,7 @@
     <Compile Include="DTO\ReservationDTO.cs" />
     <Compile Include="DTO\SettingMasterDTO.cs" />
     <Compile Include="DTO\StaffDTO.cs" />
+    <Compile Include="DTO\TenpoAreaDTO.cs" />
     <Compile Include="DTO\TodoDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
