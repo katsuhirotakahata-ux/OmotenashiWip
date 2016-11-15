@@ -1,5 +1,4 @@
 ﻿@{
-  ViewBag.Title = "顧客情報詳細部品";
 }
 
 @section header{
@@ -24,13 +23,12 @@
 
     $(function () {
 
-
-        // OC9L00206.setControllerPath('@Url.Content("~/OC9L00206")');
-        // OC9L00207.setControllerPath('@Url.Content("~/OC9L00207")');
-        // OC9L00208.setControllerPath('@Url.Content("~/OC9L00208")');
-        // OC9L00209.setControllerPath('@Url.Content("~/OC9L00209")');
-        // OC9L00210.setControllerPath('@Url.Content("~/OC9L00210")');
-        // OC9L00211.setControllerPath('@Url.Content("~/OC9L00211")');
+        OC9L00206.setControllerPath('@Url.Content("~/OC9L00206")');
+        OC9L00207.setControllerPath('@Url.Content("~/OC9L00207")');
+        OC9L00208.setControllerPath('@Url.Content("~/OC9L00208")');
+        OC9L00209.setControllerPath('@Url.Content("~/OC9L00209")');
+        OC9L00210.setControllerPath('@Url.Content("~/OC9L00210")');
+        OC9L00211.setControllerPath('@Url.Content("~/OC9L00211")');
 
         $('#common-details').fadeIn('fast');
 
@@ -66,12 +64,12 @@
       // 並列に読み込み
       $.when(
 
-        // OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),
-        // OC9L00207.load(kaisyaCd, vclCd, cstmrCd),
-        // OC9L00208.load(kaisyaCd, vclCd, cstmrCd),
-        // OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId),
-        // OC9L00210.load(kaisyaCd, todoId),
-        // OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd)
+        OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),
+        OC9L00207.load(kaisyaCd, vclCd, cstmrCd),
+        OC9L00208.load(kaisyaCd, vclCd, cstmrCd),
+        OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId),
+        OC9L00210.load(kaisyaCd, todoId),
+        OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd)
         )
       .done(function () {
           // 全データの読み込みが完了
@@ -110,7 +108,7 @@
 <div id="common-details">
   <div class="common-details-border">
     <div class="common-details-title">
-      <span>予約詳細</span>
+      <span>詳 細 情 報</span>
       <div class="common-details-close">
         <img id="common-details-close-img" src="@Url.Content("~/Image/close.png")" alt="✖" />
       </div>
@@ -118,26 +116,24 @@
     <div class="common-details-body-out">
       <div class="common-details-body-in">
         <div class="common-details-col-out">
-          <div class="common-details-row2">
-            <div class="common-details-col-in">
+          <div class="common-details-col-in">
+            <div class="common-details-row2">
               <!-- お客様情報 -->
-              @*@Html.Partial("_OC9L00206")*@
+              @Html.Partial("_OC9L00206")
+            </div>
+            <div class="common-details-row4">
+              <!-- 車両情報　 -->
+              @Html.Partial("_OC9L00207")
+            </div>
+            <div class="common-details-row4">
             </div>
           </div>
         </div>
         <div class="common-details-col-out">
           <div class="common-details-col-in">
-            <div class="common-details-row4">
-              <!-- 車両情報　 -->
-              @*@Html.Partial("_OC9L00207")*@
-            </div>
-            <div class="common-details-row4">
-              <!-- ｅケア　　 -->
-              @*@Html.Partial("_OC9L00208")*@
+            <div class="common-details-row2">
             </div>
             <div class="common-details-row2">
-              <!-- 予約情報　 -->
-              @*@Html.Partial("_OC9L00209")*@
             </div>
           </div>
         </div>
@@ -145,11 +141,11 @@
           <div class="common-details-col-in">
             <div class="common-details-row2">
               <!-- ToDoリスト -->
-              @*@Html.Partial("_OC9L00210")*@
+              @Html.Partial("_OC9L00210")
             </div>
             <div class="common-details-row2">
               <!-- 留意事項　 -->
-              @*@Html.Partial("_OC9L00211")*@
+              @Html.Partial("_OC9L00211")
             </div>
           </div>
         </div>
