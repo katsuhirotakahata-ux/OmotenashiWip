@@ -166,10 +166,6 @@ OC9L00208.getDummyData = function() {
   ecare2.date = '2016/07/21';
   ecare2.status = '連絡済';
   reservation.ecare.push(ecare2);
-  reservation.ecare.push(ecare1);
-  reservation.ecare.push(ecare2);
-  reservation.ecare.push(ecare1);
-  reservation.ecare.push(ecare2);
 
   return reservation;
 }

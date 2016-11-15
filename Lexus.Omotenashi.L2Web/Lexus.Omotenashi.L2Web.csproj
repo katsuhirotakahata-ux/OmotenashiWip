@@ -243,14 +243,6 @@
     <Content Include="Content\L2Common_PC.css" />
     <Content Include="Content\L2Common_PopUp.css" />
     <Content Include="Content\Management_PC.css" />
-    <Content Include="Content\OC9L00203.css" />
-    <Content Include="Content\OC9L00206.css" />
-    <Content Include="Content\OC9L00207.css" />
-    <Content Include="Content\OC9L00208.css" />
-    <Content Include="Content\OC9L00209.css" />
-    <Content Include="Content\OC9L00210.css" />
-    <Content Include="Content\OC9L00211.css" />
-    <Content Include="Content\SC9L00401.css" />
     <Content Include="Content\SC9L20115.css" />
     <Content Include="Content\SC9L20116.css" />
     <Content Include="Content\SC9L20121.css" />
@@ -422,13 +414,6 @@
     <Content Include="Scripts\OC9L00212.js" />
     <Content Include="Scripts\OC9L00213.js" />
     <Content Include="Scripts\SC9L20115Draggable.js" />
-    <Content Include="Scripts\OC9L00203.js" />
-    <Content Include="Scripts\OC9L00206.js" />
-    <Content Include="Scripts\OC9L00207.js" />
-    <Content Include="Scripts\OC9L00208.js" />
-    <Content Include="Scripts\OC9L00209.js" />
-    <Content Include="Scripts\OC9L00210.js" />
-    <Content Include="Scripts\OC9L00211.js" />
     <Content Include="Scripts\ReceptionBoardJson.js" />
     <Content Include="Scripts\SC9L20115.js" />
     <Content Include="Scripts\SC9L20116.js" />
@@ -479,18 +464,7 @@
     <Content Include="Views\SC9L20115\_GateCameraSetting.cshtml" />
     <Content Include="Views\SC9L20123\Index.cshtml" />
     <Content Include="Views\SC9L20123\_Detail.cshtml" />
-    <Content Include="Views\Shared\_OC9L00206.cshtml" />
-    <Content Include="Views\Shared\_OC9L00206_Anniversary.cshtml" />
-    <Content Include="Views\Shared\_OC9L00206_Info.cshtml" />
-    <Content Include="Views\Shared\_OC9L00206_PurchaseHistory.cshtml" />
-    <Content Include="Views\Shared\_OC9L00206_VisitHistory.cshtml" />
-    <Content Include="Views\Shared\_OC9L00207.cshtml" />
-    <Content Include="Views\Shared\_OC9L00208.cshtml" />
-    <Content Include="Views\Shared\_OC9L00209.cshtml" />
-    <Content Include="Views\Shared\_OC9L00210.cshtml" />
-    <Content Include="Views\Shared\_OC9L00211.cshtml" />
     <Content Include="Views\OC9L00206\Index.cshtml" />
-    <Content Include="Views\Shared\SC9L00401.cshtml" />
     <Content Include="Views\Shared\_OC9L00212.cshtml" />
     <Content Include="Views\Shared\_OC9L00213.cshtml" />
   </ItemGroup>
