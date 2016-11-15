@@ -77,6 +77,24 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 来店チップに紐づく顔画像情報の更新処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kaoTutiId">顔通知ID</param>
+        /// <param name="okyakuSeiKana">お客様カナ姓</param>
+        /// <param name="okyakuMeiKana">お客様カナ名</param>
+        /// <param name="okyakuMeiKanji">お客さま名漢字</param>
+        /// <param name="zokugaraKbn">続柄区分</param>
+        /// <returns>処理結果</returns>
+        public int UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
+            , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn)
+        {
+            return 0;
+        }
+
+        /// <summary>
         /// 来店チップに紐づく顔画像の紐づけ解除処理
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
