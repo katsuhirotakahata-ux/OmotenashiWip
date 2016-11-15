@@ -62,6 +62,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// 終了コード：データチェックエラー(徒歩フラグ)
         /// </summary>
         private const string ResultCodeCheckError_FgToho = "1004";
+        /// <summary>
+        /// 終了コード：データチェックエラー(徒歩フラグ)
+        /// </summary>
+        private const string ResultCodeCheckError_FgSraiten = "1005";
+        /// <summary>
+        /// 終了コード：データチェックエラー(徒歩フラグ)
+        /// </summary>
+        private const string ResultCodeCheckError_DtZraiten = "1006";
 
         /// <summary>
         /// 終了コード：データ更新エラー(来店通知)
@@ -112,6 +120,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// 通知ID(来店通知 人管理モニター（受付PC）)
         /// </summary>
         private const string TUTI_ID_RAITEN_4200 = "4200";
+
+        /// <summary>
+        /// 通知ID(3-3.	駐車エリア管理へ来店通知する)
+        /// </summary>
+        private const string TUTI_ID_RAITEN_4210 = "4210";
 
         /// <summary>
         /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20104:来店表示(受付タブレット))
@@ -217,8 +230,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // 0埋め
                 Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
 
-
-
                 if (planEntity != null)
                 {
                     // 来店目的
@@ -257,21 +268,56 @@ namespace Lexus.Omotenashi.L2Biz.Service
             SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200);
             Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
 
+            //3-3.	駐車エリア管理へ来店通知する
+            Log.Trace(" 駐車エリア管理へ来店通知 開始");
+            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4210);
+            Log.Trace(" 駐車エリア管理へ来店通知 終了");
+
             //3-3.	来店通知eMailを送信する									
             // おもてなし_顧客基本.担当SCのメールアドレスを取得する
             var dto = GetMailAddress(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
             
             //取得したメールアドレス宛にメールを送信する
-            // TODO 発信者、件名、内容未定
             Log.Trace(" 来店通知eMailを送信 開始");
             if (dto != null)
             {
                 //送信先
                 var recipientMail = dto.MjMail;
+
+                //設定値マスタ取得APIからメール送信設定を取得する
+                //Gmail　認可コード	TODO
+                l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0001");
+                //Subjectフォーマット
+                var subjectFormat = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0002");
+                //Bodyフォーマット
+                var bodyFormat = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0003");
+
                 //件名
-                var subject = ConfigurationManager.AppSettings[NOTIFY_MAIL_SUBJECT];
+                var subject = string.Format(subjectFormat.SettingValue, notifyEntity.KjSiyom, notifyEntity.MjRtmokuteki);
+                
+                var planEntity = new TVWL101TDTO() { CdMokuteki = "0" };
+
+                foreach (var item in info.PlanInfoList)
+                {
+                    if (planEntity.CdMokuteki.CompareTo(item.CdMokuteki) == 1)
+                    {
+                        planEntity = item;
+                    }
+                }
+
                 //内容
-                var body = ConfigurationManager.AppSettings[NOTIFY_MAIL_BODY];
+                var body = string.Format(bodyFormat.SettingValue,
+                    notifyEntity.DtKenti,
+                    notifyEntity.KjOkyakum, 
+                    notifyEntity.KjSiyom, 
+                    notifyEntity.MjRtmokuteki,
+                    planEntity.CdKatudo,
+                    notifyEntity.MjSyasyu,
+                    notifyEntity.MjColor,
+                    notifyEntity.KjRikusim,
+                    notifyEntity.KbNosyasyu,
+                    notifyEntity.CdNogyotai,
+                    notifyEntity.NoNoseiri);
 
                 SendGMail(recipientMail, "", subject, body, new Attachment[] { });
             }
@@ -312,7 +358,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 return ResultCodeCheckError_Notify;
             }
-            else if (info.VehicleInfo == null)
+            else if (info.VehicleInfo == null && info.FgToho != "1")
             {
                 return ResultCodeCheckError_Vehicle;
             }
@@ -323,6 +369,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
             else if (string.IsNullOrEmpty(info.FgToho))
             {
                 return ResultCodeCheckError_FgToho;
+            }
+            else if (string.IsNullOrEmpty(info.FgSraiten))
+            {
+                return ResultCodeCheckError_FgSraiten;
+            }
+            else if (info.DtZraiten == null && info.FgSraiten == "1")
+            {
+                return ResultCodeCheckError_DtZraiten;
             }
 
             // 上記以外は任意項目の為、チェックしない。
@@ -439,47 +493,47 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         return ResultCodeNotificationDbUpdate;
                     }
 
-                    //来店通知_車両
-                    //TODO 存在有無確認方法は要確認
-                    if (carEntity != null)
-                    {
-                        try
-                        {
-                            var tvwl216mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL011T(carEntity, transaction);
+                    ////来店通知_車両
+                    ////TODO 存在有無確認方法は要確認
+                    //if (carEntity != null)
+                    //{
+                    //    try
+                    //    {
+                    //        var tvwl216mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL011T(carEntity, transaction);
 
-                            if (tvwl216mCnt == 0)
-                            {
-                                transaction.Rollback();
-                                return ResultCodeVehicleInfoDbUpdate;
-                            }
-                        }
-                        catch (Exception)
-                        {
-                            transaction.Rollback();
-                            return ResultCodeVehicleInfoDbUpdate;
-                        }
-                    }
+                    //        if (tvwl216mCnt == 0)
+                    //        {
+                    //            transaction.Rollback();
+                    //            return ResultCodeVehicleInfoDbUpdate;
+                    //        }
+                    //    }
+                    //    catch (Exception)
+                    //    {
+                    //        transaction.Rollback();
+                    //        return ResultCodeVehicleInfoDbUpdate;
+                    //    }
+                    //}
 
-                    //来店通知_顧客
-                    //TODO 存在有無確認方法は要確認
-                    if (customerEntity != null)
-                    {
-                        try
-                        {
-                            var tvwl215mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL010T(customerEntity, transaction);
+                    ////来店通知_顧客
+                    ////TODO 存在有無確認方法は要確認
+                    //if (customerEntity != null)
+                    //{
+                    //    try
+                    //    {
+                    //        var tvwl215mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL010T(customerEntity, transaction);
 
-                            if (tvwl215mCnt == 0)
-                            {
-                                transaction.Rollback();
-                                return ResultCodeCustomerInfoDbUpdate;
-                            }
-                        }
-                        catch (Exception)
-                        {
-                            transaction.Rollback();
-                            return ResultCodeCustomerInfoDbUpdate;
-                        }
-                    }
+                    //        if (tvwl215mCnt == 0)
+                    //        {
+                    //            transaction.Rollback();
+                    //            return ResultCodeCustomerInfoDbUpdate;
+                    //        }
+                    //    }
+                    //    catch (Exception)
+                    //    {
+                    //        transaction.Rollback();
+                    //        return ResultCodeCustomerInfoDbUpdate;
+                    //    }
+                    //}
 
                     //来訪リストテーブルEntity
                     //TODO 仕様待ち
