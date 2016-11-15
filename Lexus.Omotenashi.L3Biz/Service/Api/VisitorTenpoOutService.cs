@@ -70,15 +70,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
         #region メソッド
         /// <summary>
-        /// 関数名取得
-        /// </summary>
-        /// <returns>関数名</returns>
-        public string GetFuncID()
-        {
-            return FUNC_ID;
-        }
-
-        /// <summary>
         /// 退店登録
         /// </summary>
         /// <param name="ck">共通キークラス</param>
