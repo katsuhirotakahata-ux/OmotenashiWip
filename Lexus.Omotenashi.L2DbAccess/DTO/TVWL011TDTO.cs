@@ -85,40 +85,40 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string DdSyotoro { get; set; }
 
         /// <summary>
-        /// 購入店舗
+        /// 販売店舗コード
+        /// </summary>
+        [Column("CD_HANTENPO")]
+        public string CdHantenpo { get; set; }
+
+        /// <summary>
+        /// 購入店舗名
         /// </summary>
         [Column("MJ_KONYUTENPO")]
         public string MjKonyutenpo { get; set; }
 
         /// <summary>
-        /// 名義人名漢字１
+        /// フレーム型式
         /// </summary>
-        [Column("KJ_MEIGIME1")]
-        public string KjMeigime1 { get; set; }
+        [Column("MJ_FRAMEKAT")]
+        public string MjFramekat { get; set; }
 
         /// <summary>
-        /// 名義人名漢字2
+        /// フレームＮＯ
         /// </summary>
-        [Column("KJ_MEIGIME2")]
-        public string KjMeigime2 { get; set; }
-
-        /// <summary>
-        /// 使用者名
-        /// </summary>
-        [Column("MJ_SIYOSYA")]
-        public string MjSiyosya { get; set; }
+        [Column("NO_FRAME")]
+        public string NoFrame { get; set; }
 
         /// <summary>
         /// データ作成日時
         /// </summary>
         [Column("DT_SAKUSEI")]
-        public DateTime DtSakusei { get; set; }
+        public DateTime ?DtSakusei { get; set; }
 
         /// <summary>
         /// テータ更新日時
         /// </summary>
         [Column("DT_KOSIN")]
-        public DateTime DtKosin { get; set; }
+        public DateTime ?DtKosin { get; set; }
 
         /// <summary>
         /// データ作成ユーザーID

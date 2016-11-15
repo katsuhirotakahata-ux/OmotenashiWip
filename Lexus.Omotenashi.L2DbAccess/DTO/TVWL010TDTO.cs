@@ -43,34 +43,40 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string KnOkyakume { get; set; }
 
         /// <summary>
-        /// お客様漢字姓
+        /// お客さま名漢字
         /// </summary>
-        [Column("KJ_OKYAKUSE")]
-        public string KjOkyakuse { get; set; }
+        [Column("KJ_OKYAKUM")]
+        public string KjOkyakum { get; set; }
 
         /// <summary>
-        /// お客様漢字名
+        /// 担当店舗コード
         /// </summary>
-        [Column("KJ_OKYAKUME")]
-        public string KjOkyakume { get; set; }
+        [Column("CD_STAFFTEN")]
+        public string CdStafften { get; set; }
 
         /// <summary>
-        /// 担当SCコード
+        /// 担当スタッフコード
         /// </summary>
-        [Column("CD_TNTSC")]
-        public string CdTntsc { get; set; }
-  
-        /// <summary>
-        /// 担当SC
-        /// </summary>
-        [Column("KJ_TNTSC")]
-        public string KjTntsc { get; set; }
+        [Column("CD_STAFF")]
+        public string CdStaff { get; set; }
 
         /// <summary>
         /// 電話番号
         /// </summary>
         [Column("NO_TEL")]
         public string NoTel { get; set; }
+
+        /// <summary>
+        /// 携帯電話番号
+        /// </summary>
+        [Column("NO_KEITAI")]
+        public string NoKeitai { get; set; }
+
+        /// <summary>
+        /// 性別
+        /// </summary>
+        [Column("KB_SEX")]
+        public string KbSex { get; set; }
 
         /// <summary>
         /// 顧客予備区分タイトル1
@@ -115,16 +121,22 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string MjLkaoimg { get; set; }
 
         /// <summary>
+        /// 来店者メモ
+        /// </summary>
+        [Column("MJ_RTMEMO")]
+        public string MjRtmemo { get; set; }
+
+        /// <summary>
         /// データ作成日時
         /// </summary>
         [Column("DT_SAKUSEI")]
-        public DateTime DtSakusei { get; set; }
+        public DateTime ?DtSakusei { get; set; }
 
         /// <summary>
         /// テータ更新日時
         /// </summary>
         [Column("DT_KOSIN")]
-        public DateTime DtKosin { get; set; }
+        public DateTime ?DtKosin { get; set; }
 
         /// <summary>
         /// データ作成ユーザーID
@@ -149,7 +161,6 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
-
     }
 }
 

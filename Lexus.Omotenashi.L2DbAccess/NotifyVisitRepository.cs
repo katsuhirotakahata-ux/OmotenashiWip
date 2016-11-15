@@ -355,7 +355,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":KN_OKYAKUSE", ChangeNulltoDBNull(dto.KnOkyakuse));        // お客様カナ姓
             command.Add(":KN_OKYAKUME", ChangeNulltoDBNull(dto.KnOkyakume));        // お客様カナ名
             //command.Add(":KJ_OKYAKUSE", ChangeNulltoDBNull(dto.KjOkyakuse));        // お客様漢字姓
-            command.Add(":KJ_OKYAKUM", ChangeNulltoDBNull(dto.KjOkyakume));        // お客様漢字名
+            command.Add(":KJ_OKYAKUM", ChangeNulltoDBNull(dto.KjOkyakum));        // お客様漢字名
             //command.Add(":CD_TNTSC", ChangeNulltoDBNull(dto.CdTntsc));        // 担当SCコード
             command.Add(":NO_TEL", ChangeNulltoDBNull(dto.NoTel));        // 電話番号
             command.Add(":KJ_KYYOBIT1", ChangeNulltoDBNull(dto.KjKyyobit1));        // 顧客予備区分タイトル1
@@ -486,7 +486,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="CdVcl">車両ID</param>
         /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
-        public DataTable GetShiyoSyaInfo(string CdKaisya, decimal CdVcl, decimal CdCstmr,DbTransaction tx)
+        public DataTable GetShiyoSyaInfo(string CdKaisya, decimal CdVcl, decimal CdCstmr, DbTransaction tx)
         {
             DbCommand command = this.Connection.CreateCommand();
             command.Transaction = tx;

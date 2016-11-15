@@ -30,12 +30,22 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 来訪リストテーブルEntityList
         /// </summary>
-        public List<TVWL223TDTO> PlanInfoList { get; set; }
+        public List<TVWL101TDTO> PlanInfoList { get; set; }
 
         /// <summary>
         /// 徒歩フラグ（0：徒歩でない、1：徒歩）
         /// </summary>
         public string FgToho { get; set; }
+
+        /// <summary>
+        /// 再来店フラグ
+        /// </summary>
+        public string FgSraiten { get; set; }
+
+        /// <summary>
+        /// 前回来店日時
+        /// </summary>
+        public DateTime? DtZraiten { get; set; }
 
         #region STEP1廃止
         
