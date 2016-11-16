@@ -18,12 +18,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 機能ID
         /// </summary>
-        private readonly string FUNC_ID = "DummyLoginTest";
-
-        /// <summary>
-        /// サービスコンテキスト
-        /// </summary>
-        private L3ServiceContext _serviceContext = null;
+        private readonly string FUNC_ID = "DummyTest";
 
         /// <summary>
         /// コンストラクタ
@@ -42,6 +37,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return View(this.Model);
         }
 
+        private string IsString(string para, bool flag = true) {
+            string ret = null;
+            if (flag) {
+                ret = string.Empty;
+            }
+            if (!string.IsNullOrEmpty(para)) {
+                ret = para;
+            }
+            return ret;
+        }
 
         /// <summary>
         /// 呈茶指示登録
@@ -89,33 +94,41 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 /// <summary>
         /// コピーチップ作成API
         /// </summary>
-        public ActionResult SetVisitorChipCopy(string cdKaisya, string cdTenpo, string cdRtt, string NoChip, string cdCstmr, string cdOpa)
+        public ActionResult SetVisitorChipCopy(string cdKaisya, string cdTenpo, string cdRtt, string NoChip, string cdCstmr, string cdOpa, string stringType)
         {
             this.Model = this.UserInfo;
 
-            _serviceContext.Start();
-
-
-            L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
-
             try
             {
+                this.Context.Start();
+                L0ServiceContext a = new L0ServiceContext(FUNC_ID, this.Context);
 
                 int rtt, cstmr, chip;
                 int.TryParse(cdRtt, out rtt);
                 int.TryParse(NoChip, out chip);
                 int.TryParse(cdCstmr, out cstmr);
 
+                switch (stringType) { 
+                    case "1":
+                        cdKaisya = IsString(cdKaisya, false);
+                        cdTenpo = IsString(cdTenpo, false);
+                        cdOpa = IsString(cdOpa, false);
+                        break;
+                    case "2":
+                        cdKaisya = IsString(cdKaisya);
+                        cdTenpo = IsString(cdTenpo);
+                        cdOpa = IsString(cdOpa);
+                        break;
+                }
+
                 // コピーチップ作成
                 a.VisitorChipService.SetCopyChip(cdKaisya, cdTenpo, rtt, cstmr, chip, cdOpa);
-
-                _serviceContext.Success();
+                this.Context.Success();
             }
             catch (Exception ex) 
             {
-                _serviceContext.Abort();
+                this.Context.Abort();
             }
-
             return View(this.Model);
         }
 

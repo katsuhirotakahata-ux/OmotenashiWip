@@ -70,32 +70,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":areaCd", areaCd));
 
                 var dt = new DataTable();
-
-                Connection.Open();
-                using (var reader = cmd.ExecuteReader())
-                {
-                    dt.Columns.Add(new DataColumn(TenpoAreaTableM_DTO.CD_TAREA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TenpoAreaTableM_DTO.CD_TABLE_NO, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TenpoAreaTableM_DTO.NO_PEOPLE, typeof(int)));
-
-                    if (reader.HasRows)
-                    {
-                        var cdTarea = reader.GetOrdinal(TenpoAreaM_DTO.CD_TAREA);
-                        var noTable = reader.GetOrdinal(TenpoAreaTableM_DTO.CD_TABLE_NO);
-                        var noPeople = reader.GetOrdinal(TenpoAreaTableM_DTO.NO_PEOPLE);
-
-                        while (reader.Read())
-                        {
-                            var row = dt.NewRow();
-                            row[TenpoAreaM_DTO.CD_TAREA] = reader.GetString(cdTarea);
-                            row[TenpoAreaTableM_DTO.CD_TABLE_NO] = reader.GetString(noTable);
-                            row[TenpoAreaTableM_DTO.NO_PEOPLE] = reader.GetInt32(noPeople);
-                            dt.Rows.Add(row);
-                        }
-                    }
-                    Connection.Close();
-                    return dt;
-                }
+                Fill(dt, cmd);
+                return dt;
             }
         }
 
@@ -110,7 +86,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         {
             using (var cmd = this.Connection.CreateCommand())
             {
-
                 cmd.CommandText =
                     @"-- お客様行先管理画面(SC9L30302)
                       SELECT
@@ -152,56 +127,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 {
                     cmd.Parameters.Add(new OracleParameter(":areaCd", areaCd));
                 }
-
                 var dt = new DataTable();
 
-                Connection.Open();
-                using (var reader = cmd.ExecuteReader())
-                {
-                    dt.Columns.Add(new DataColumn(VisitorDispAreaM_DTO.NO_DISPAREA, typeof(int)));
-                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.CD_KAISYA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.CD_TENPO, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.CD_TAREA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.MJ_TANAME, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.KB_TAREA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.KB_DISPCAPA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.NU_CAPACITY, typeof(int)));
-                    dt.Columns.Add(new DataColumn(WebCameraM_DTO.CD_CAMERA, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TenpoAreaM_DTO.KB_MANSEKI, typeof(string)));
-
-                    if (reader.HasRows)
-                    {
-                        var cdTarea = reader.GetOrdinal(TenpoAreaM_DTO.CD_TAREA);
-                        var mjTaname = reader.GetOrdinal(TenpoAreaM_DTO.MJ_TANAME);
-                        var kbTarea = reader.GetOrdinal(TenpoAreaM_DTO.KB_TAREA);
-                        var max = reader.GetOrdinal(TenpoAreaM_DTO.NU_CAPACITY);
-                        var noDispArea = reader.GetOrdinal(VisitorDispAreaM_DTO.NO_DISPAREA);
-                        var cdCamera = reader.GetOrdinal(WebCameraM_DTO.CD_CAMERA);
-                        var kbManseki = reader.GetOrdinal(TenpoAreaM_DTO.KB_MANSEKI);
-                        var kbDispCapa = reader.GetOrdinal(TenpoAreaM_DTO.KB_DISPCAPA);
-
-                        var safeStringReader = GenSafeReader<string>(reader, reader.GetString);
-                        var safeIntReader = GenSafeReader<int>(reader, reader.GetInt32);
-
-                        while (reader.Read())
-                        {
-                            var row = dt.NewRow();
-                            row[TenpoAreaM_DTO.CD_KAISYA] = kaisyaCd;
-                            row[TenpoAreaM_DTO.CD_TENPO] = tenpoCd;
-                            row[TenpoAreaM_DTO.CD_TAREA] = reader.GetString(cdTarea);
-                            row[TenpoAreaM_DTO.MJ_TANAME] = reader.GetString(mjTaname);
-                            row[TenpoAreaM_DTO.KB_TAREA] = reader.GetString(kbTarea);
-                            row[TenpoAreaM_DTO.NU_CAPACITY] = reader.GetInt32(max);
-                            row[VisitorDispAreaM_DTO.NO_DISPAREA] = safeIntReader(noDispArea, 0);
-                            row[WebCameraM_DTO.CD_CAMERA] = safeStringReader(cdCamera, string.Empty);
-                            row[TenpoAreaM_DTO.KB_MANSEKI] = safeStringReader(kbManseki, L3Constant.DB.KB_MANSEKI.AVAILABLE);
-                            row[TenpoAreaM_DTO.KB_DISPCAPA] = safeStringReader(kbDispCapa, "0");
-                            dt.Rows.Add(row);
-                        }
-                    }
-                    Connection.Close();
-                    return dt;
-                }
+                Fill(dt, cmd);
+                return dt;
             }
         }
 
@@ -244,34 +173,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":undelete", L3Constant.DB.KB_DELETE.NO_DELETE));
 
                 var dt = new DataTable();
-
-                Connection.Open();
-                using (var reader = cmd.ExecuteReader())
-                {
-                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.CD_RTT, typeof(int)));
-                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, typeof(int)));
-                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.CD_TENPO_AREA, typeof(string)));
-
-                    if (reader.HasRows)
-                    {
-                        var cdRtt = reader.GetOrdinal(VisitorTenpoInfoT_DTO.CD_RTT);
-                        var noRchip = reader.GetOrdinal(VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP);
-                        var cdTarea = reader.GetOrdinal(VisitorTenpoInfoT_DTO.CD_TENPO_AREA);
-
-                        var safeStringReader = GenSafeReader<string>(reader, reader.GetString);
-                        var safeIntReader = GenSafeReader<int>(reader, reader.GetInt32);
-
-                        while (reader.Read())
-                        {
-                            var row = dt.NewRow();
-                            row[VisitorTenpoInfoT_DTO.CD_RTT] = reader.GetInt32(cdRtt);
-                            row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP] = reader.GetInt32(noRchip);
-                            row[VisitorTenpoInfoT_DTO.CD_TENPO_AREA] = safeStringReader(cdTarea, string.Empty);
-                            dt.Rows.Add(row);
-                        }
-                    }
-                }
-                Connection.Close();
+                Fill(dt, cmd);
                 return dt;
             }
         }
@@ -308,6 +210,29 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             });
         }
 
+        public class VisitorInfoDTO
+        {
+            public int CD_RTT { get; set; }
+            public int CD_TABLENO { get; set; }
+            public int NO_RCHIP { get; set; }
+            public string KB_RCHIP { get; set; }
+            public string KB_TSIJI { get; set; }
+            public string KB_THUYO { get; set; }
+            public DateTime DT_UKETSIKE { get; set; }
+            public int NO_NOSEIRI { get; set; }
+            public int CD_CSTMR { get; set; }
+            public string KN_MEIGISEI { get; set; }
+            public string KN_MEIGIMEI { get; set; }
+            public string MJ_SYASYU { get; set; }
+            public string MJ_COLOR { get; set; }
+            public string CD_MOKUTEKI { get; set; }
+            public string MJ_MOKUTEKI { get; set; }
+            public string TM_MODORI { get; set; }
+            public string CD_KAOTUTI { get; set; }
+            public string MJ_SKAOIMG { get; set; }
+            public DateTime DT_TEICYA { get; set; }
+        }
+
         /// <summary>
         /// 来店者情報取得
         /// </summary>
@@ -324,7 +249,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     @"-- お客様行先管理画面(SC9L30302)
                       SELECT
                         L310T.CD_RTT,
-                        -- L310T.CD_OUTAISC,
                         L310T.CD_TABLENO,
                         L310T.NO_RCHIP,
                         L310T.KB_RCHIP,
@@ -337,16 +261,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.CD_CSTMR,
                         L225T.KN_MEIGISEI,
                         L225T.KN_MEIGIMEI,
-                        -- L225T.KJ_MEIGISEI,
-                        -- L225T.KJ_MEIGIMEI,
-                        -- L225T.KN_SIYOSEI,
-                        -- L225T.KN_SIYOMEI,
-                        -- L225T.KJ_SIYOSEI,
-                        -- L225T.KJ_SIYOMEI,
-                        -- L225T.KJ_TANSCMEI,
-                        -- L225T.KJ_TANSCPMEI,
-                        -- L225T.MJ_TUNAGARI,
-                        -- L225T.MJ_JUYO,
                         L225T.MJ_SYASYU,
                         L225T.MJ_COLOR,
                         L225T.CD_MOKUTEKI,
@@ -389,87 +303,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
 
                 var dt = new DataTable();
-                Connection.Open();
-                using (var reader = cmd.ExecuteReader())
-                {
-                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.CD_RTT, typeof(int)));
-                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.CD_TABLE_NO, typeof(string)));
-                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, typeof(int)));
-                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, typeof(string)));
-                    dt.Columns.Add(new DataColumn(VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, typeof(string)));
-                    dt.Columns.Add(new DataColumn(VisitorStatusT_DTO.KB_THUYO, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TeicyaActualHistoryT_DTO.DT_TEICYA, typeof(DateTime)));
-                    dt.Columns.Add(new DataColumn(DT_UKETSUKE, typeof(DateTime)));
-                    dt.Columns.Add(new DataColumn(NO_NOSEIRI, typeof(string)));
-                    dt.Columns.Add(new DataColumn(MJ_SYASYU, typeof(string)));
-                    dt.Columns.Add(new DataColumn(MJ_COLOR, typeof(string)));
-                    dt.Columns.Add(new DataColumn(MJ_SKAOIMG, typeof(string)));
-                    dt.Columns.Add(new DataColumn(CD_MOKUTEKI, typeof(string)));
-                    dt.Columns.Add(new DataColumn(MJ_MOKUTEKI, typeof(string)));
-                    dt.Columns.Add(new DataColumn(TM_MODORI, typeof(string)));
-                    dt.Columns.Add(new DataColumn(KN_MEIGIMEI, typeof(string)));
-                    dt.Columns.Add(new DataColumn(KN_MEIGISEI, typeof(string)));
-                    dt.Columns.Add(new DataColumn(MJ_TUNAGARI, typeof(string)));
-                    dt.Columns.Add(new DataColumn(MJ_JUYO, typeof(string)));
-                    dt.Columns.Add(new DataColumn(CD_CSTMR, typeof(int)));
-
-                    if (reader.HasRows)
-                    {
-                        //var cdOutaisc = reader.GetOrdinal(VisitorTenpoInfoT_DTO.CD_OUTAISC);
-                        var noTable = reader.GetOrdinal(VisitorTenpoInfoT_DTO.CD_TABLE_NO);
-                        var noRchip = reader.GetOrdinal(VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP);
-                        var kbRchip = reader.GetOrdinal(VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP);
-                        var kbTsiji = reader.GetOrdinal(VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI);
-                        var kbThuyo = reader.GetOrdinal(VisitorStatusT_DTO.KB_THUYO);
-                        var dtTeicya = reader.GetOrdinal(TeicyaActualHistoryT_DTO.DT_TEICYA);
-                        var dtUketsuke = reader.GetOrdinal(DT_UKETSUKE);
-                        var noNoseiri = reader.GetOrdinal(NO_NOSEIRI);
-                        var mjSyasyu = reader.GetOrdinal(MJ_SYASYU);
-                        var mjColor = reader.GetOrdinal(MJ_COLOR);
-                        var mjSkaoimg = reader.GetOrdinal(MJ_SKAOIMG);
-                        var cdMokuteki = reader.GetOrdinal(CD_MOKUTEKI);
-                        var mjMokuteki = reader.GetOrdinal(MJ_MOKUTEKI);
-                        var tmModori = reader.GetOrdinal(TM_MODORI);
-                        var knMeigimei = reader.GetOrdinal(KN_MEIGIMEI);
-                        var knMeigisei = reader.GetOrdinal(KN_MEIGISEI);
-                        //var mjTunagari = reader.GetOrdinal(MJ_TUNAGARI);
-                        //var mjJuyo = reader.GetOrdinal(MJ_JUYO);
-                        var cdCstmr = reader.GetOrdinal(CD_CSTMR);
-
-                        var safeReadString = GenSafeReader<string>(reader, reader.GetString);
-                        var safeReadInt = GenSafeReader<int>(reader, reader.GetInt32);
-                        var safeReadDateTime = GenSafeReader<DateTime>(reader, reader.GetDateTime);
-
-                        while (reader.Read())
-                        {
-                            var row = dt.NewRow();
-                            row[VisitorTenpoInfoT_DTO.CD_RTT] = rttId;
-                            //row[VisitorTenpoInfoT_DTO.CD_OUTAISC] = safeReadString(cdOutaisc, string.Empty);
-                            row[VisitorTenpoInfoT_DTO.CD_TABLE_NO] = safeReadString(noTable, string.Empty);
-                            row[VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP] = safeReadInt(noRchip, 1);
-                            row[VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP] = reader.GetString(kbRchip);
-                            row[VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI] = safeReadString(kbTsiji, L3Constant.DB.KB_TSIJI.NONE);
-                            row[VisitorStatusT_DTO.KB_THUYO] = safeReadString(kbThuyo, L3Constant.DB.KB_THUYO.NECESSARY);
-                            row[TeicyaActualHistoryT_DTO.DT_TEICYA] = safeReadDateTime(dtTeicya, DateTime.MinValue);
-                            row[DT_UKETSUKE] = safeReadDateTime(dtUketsuke, DateTime.Parse("00:00"));
-                            row[NO_NOSEIRI] = safeReadString(noNoseiri, "0000");
-                            row[MJ_SYASYU] = safeReadString(mjSyasyu, string.Empty);
-                            row[MJ_COLOR] = safeReadString(mjColor, string.Empty);
-                            row[MJ_SKAOIMG] = safeReadString(mjSkaoimg, "/image/sc9l30302/NoImage1.png");
-                            row[CD_MOKUTEKI] = safeReadString(cdMokuteki, "9");
-                            row[MJ_MOKUTEKI] = safeReadString(mjMokuteki, "洗車");
-                            row[TM_MODORI] = safeReadString(tmModori, "2359");
-                            row[KN_MEIGIMEI] = safeReadString(knMeigimei, string.Empty);
-                            row[KN_MEIGISEI] = safeReadString(knMeigisei, string.Empty);
-                            row[MJ_TUNAGARI] = ""; //safeReadString(mjTunagari, string.Empty);
-                            row[MJ_JUYO] = ""; //safeReadString(mjJuyo, string.Empty);
-                            row[CD_CSTMR] = safeReadInt(cdCstmr, 1);
-                            dt.Rows.Add(row);
-                        }
-                    }
-                }
-                Connection.Close();
-
+                Fill(dt, cmd);
                 return dt;
             }
         }
@@ -524,50 +358,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":today", today));
 
-                cmd.Connection.Open();
-                using (var reader = cmd.ExecuteReader())
-                {
-                    if (reader.HasRows)
-                    {
-                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.CD_KAISYA, typeof(string)));
-                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.CD_TENPO, typeof(string)));
-                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.CD_SYAIN, typeof(string)));
-                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.MJ_SCHEDULE, typeof(string)));
-                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.KB_SCHEDULE, typeof(string)));
-                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.DT_SCHEDULE, typeof(DateTime)));
-                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.DT_SCHEDULE_START, typeof(DateTime)));
-                        dt.Columns.Add(new DataColumn(StaffScheduleT_DTO.DT_SCHEDULE_END, typeof(DateTime)));
-                        dt.Columns.Add(new DataColumn("KJ_SYAINMEI", typeof(string)));
-
-                        var safeStringReader = GenSafeReader<string>(reader, reader.GetString);
-                        var safeIntReader = GenSafeReader<int>(reader, reader.GetInt32);
-                        var safeDateTimeReader = GenSafeReader<DateTime>(reader, reader.GetDateTime);
-
-                        var cdSyain = reader.GetOrdinal(StaffScheduleT_DTO.CD_SYAIN);
-                        var mjSchedule = reader.GetOrdinal(StaffScheduleT_DTO.MJ_SCHEDULE);
-                        var kbSchedule = reader.GetOrdinal(StaffScheduleT_DTO.KB_SCHEDULE);
-                        var dtSchedule = reader.GetOrdinal(StaffScheduleT_DTO.DT_SCHEDULE);
-                        var dtStart = reader.GetOrdinal(StaffScheduleT_DTO.DT_SCHEDULE_START);
-                        var dtEnd = reader.GetOrdinal(StaffScheduleT_DTO.DT_SCHEDULE_END);
-                        var kjSyainmei = reader.GetOrdinal("KJ_SYAINMEI");
-
-                        while (reader.Read())
-                        {
-                            var row = dt.NewRow();
-                            row[StaffScheduleT_DTO.CD_KAISYA] = kaisyaCd;
-                            row[StaffScheduleT_DTO.CD_TENPO] = tenpoCd;
-                            row[StaffScheduleT_DTO.CD_SYAIN] = reader.GetString(cdSyain);
-                            row[StaffScheduleT_DTO.KB_SCHEDULE] = safeStringReader(kbSchedule, "1").Trim();
-                            row[StaffScheduleT_DTO.MJ_SCHEDULE] = safeStringReader(mjSchedule, string.Empty);
-                            row[StaffScheduleT_DTO.DT_SCHEDULE] = reader.GetDateTime(dtSchedule);
-                            row[StaffScheduleT_DTO.DT_SCHEDULE_START] = reader.GetDateTime(dtStart);
-                            row[StaffScheduleT_DTO.DT_SCHEDULE_END] = reader.GetDateTime(dtEnd);
-                            row["KJ_SYAINMEI"] = safeStringReader(kjSyainmei, string.Empty);
-                            dt.Rows.Add(row);
-                        }
-                    }
-                }
-                cmd.Connection.Close();
+                Fill(dt, cmd);
             }
 
             return dt;
@@ -608,23 +399,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":cdTenpo", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":cdTarea", areaCd));
 
-                DbTransaction txn = null;
                 int count = 0;
-                Connection.Open();
-                try
-                {
-                    txn = Connection.BeginTransaction();
-                    cmd.Transaction = txn;
-
-                    count = cmd.ExecuteNonQuery();
-                    txn.Commit();
-                }
-                catch (Exception ex)
-                {
-                    if (txn != null)
-                        txn.Rollback();
-                }
-                Connection.Close();
+                count = ExecuteNonQuery(cmd);
                 return count;
             }
         }
@@ -667,21 +443,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
                 DbTransaction txn = null;
                 int count = 0;
-                Connection.Open();
-                try
-                {
-                    txn = Connection.BeginTransaction();
-                    cmd.Transaction = txn;
-
-                    count = cmd.ExecuteNonQuery();
-                    txn.Commit();
-                }
-                catch (Exception ex)
-                {
-                    if (txn != null)
-                        txn.Rollback();
-                }
-                Connection.Close();
+                count = ExecuteNonQuery(cmd);
                 return count;
             }
         }
@@ -722,8 +484,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
 
-                cmd.Connection.Open();
-                using (var reader = cmd.ExecuteReader())
+                using (var reader = ExecuteReader(cmd))
                 {
                     if (reader.HasRows)
                     {
@@ -749,7 +510,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         }
                     }
                 }
-                cmd.Connection.Close();
             }
 
             return dt;
@@ -784,34 +544,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":cstmrCd", cstmrCd));
 
-                cmd.Connection.Open();
-                using (var reader = cmd.ExecuteReader())
-                {
-                    if (reader.HasRows)
-                    {
-                        dt.Columns.Add(new DataColumn("CD_KAISYA", typeof(string)));
-                        dt.Columns.Add(new DataColumn("CD_TENPO", typeof(string)));
-                        dt.Columns.Add(new DataColumn(CD_CSTMR, typeof(int)));
-                        dt.Columns.Add(new DataColumn(MJ_RYUUI, typeof(string)));
-
-                        var safeStringReader = GenSafeReader<string>(reader, reader.GetString);
-                        var safeIntReader = GenSafeReader<int>(reader, reader.GetInt32);
-                        var safeDateTimeReader = GenSafeReader<DateTime>(reader, reader.GetDateTime);
-
-                        var mjRyuui = reader.GetOrdinal(MJ_RYUUI);
-
-                        while (reader.Read())
-                        {
-                            var row = dt.NewRow();
-                            row["CD_KAISYA"] = kaisyaCd;
-                            row["CD_TENPO"] = tenpoCd;
-                            row[CD_CSTMR] = cstmrCd;
-                            row[MJ_RYUUI] = reader.GetString(mjRyuui);
-                            dt.Rows.Add(row);
-                        }
-                    }
-                }
-                cmd.Connection.Close();
+                Fill(dt, cmd);
             }
 
             return dt;
@@ -855,23 +588,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
                 cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.DELETE));
 
-                DbTransaction txn = null;
                 int count = 0;
-                Connection.Open();
-                try
-                {
-                    txn = Connection.BeginTransaction();
-                    cmd.Transaction = txn;
-
-                    count = cmd.ExecuteNonQuery();
-                    txn.Commit();
-                }
-                catch (Exception ex)
-                {
-                    if (txn != null)
-                        txn.Rollback();
-                }
-                Connection.Close();
+                count = ExecuteNonQuery(cmd);
                 return count;
             }
         }

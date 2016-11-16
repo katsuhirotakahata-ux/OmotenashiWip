@@ -28,16 +28,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #endregion
 
         #region 定数
-        public enum ErrCode
-        {
-            OK = 0,
-            ERR_ARG = 1000,                    /* 引数エラー                 */
-            ERR_VALUE = 4000,                  /* 値チェックエラー           */
-            ERR_CHIP_OVER = 5000,              /* チップ登録可能限度オーバー */
-            ERR_UPDATE_TENPO_INFO = 9010,      /* 来店者_店内情報更新エラー  */
-            ERR_INSERT_TENPO_INFO = 9110,      /*      〃        登録エラー  */
-            ERR_EXCEPTION = 9300               /* 例外エラー                 */
-        }
         public enum LogDiv
         {
             SQL_START = 0,
@@ -71,37 +61,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="ChipNo"></param>
         /// <param name="oparationKb"></param>
         /// <returns></returns>
-        public int SetCopyChip(string kaisyaCd, string tenpoCd, int rttCd, int CstmrCd, int ChipNo, string oparationKb)
+        public void SetCopyChip(string kaisyaCd, string tenpoCd, int rttCd, int CstmrCd, int ChipNo, string oparationKb)
         {
-            int err = (int)ErrCode.OK;
-
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}, ChipNo:{4}, oparationKb:{5}"
                                     , kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo, oparationKb));
 
             // 必須項目チェック
-            ErrCode paraErr = IsParameter(kaisyaCd, tenpoCd, oparationKb);
-            if (paraErr != ErrCode.OK)
-                return err = (int)ErrCode.ERR_ARG;
+            if (String.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException("Argment Err (kaisyaCd)");
+
+            if (String.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException("Argment Err (tenpoCd)");
+
+            if (String.IsNullOrEmpty(oparationKb))
+                throw new ArgumentException("Argment Err (oparationKb)");
 
             // 各処理へ
             switch (oparationKb) 
             {
                 case OPERATION_COPY:      // 複製
-                    err = SetChipDataCopy(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
+                    SetChipDataCopy(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
                     break;
                 case OPERATION_MARGE:     // 統合
-                    err = SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
+                    SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
                     break;
                 default:
                     // 設定エラー
-                    Log.Error(string.Format("Argment Value Err (oparationKb:" + oparationKb + ")"));
-                    err = (int)ErrCode.ERR_VALUE;
-                    break;
+                    throw new ArgumentException("Argment Err (oparationKb:" + oparationKb + ")");
             }
 
             Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            return err;
         }
 
         /// <summary>
@@ -113,46 +103,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CstmrCd"></param>
         /// <param name="ChipNo"></param>
         /// <returns></returns>
-        private int SetChipDataCopy(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, int chipNo)
+        private void SetChipDataCopy(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, int chipNo)
         {
-            int err = (int)ErrCode.OK;
-            string dbaccess = "";
+            int ChipMaxNo = 2;         /* No1はメインチップで使用のため、2から採番 */
 
-            try
-            {
-                int ChipMaxNo = 2;         /* No1はメインチップで使用のため、2から採番 */
+            // チップの最大数を取得
+            SqlTraceLog(LogDiv.SQL_START, "GetVisitorMaxChipNo");
+            int ret = this.DbContext.VisitorChip.GetVisitorMaxChipNo(kaisyaCd, tenpoCd, rttCd);
+            SqlTraceLog(LogDiv.SQL_END, "GetVisitorMaxChipNo");
+            if (ret != 0) {
+                // チップNoが99か確認
+                ChipMaxNo = ret;
+                if (ChipMaxNo >= MAX_CHIP_NO)
+                    throw new ApplicationException("Copy Chip Create Err (AC9L30322 GetVisitorMaxChipNo " + "パラメータ:" + "ChipMaxNo:" + ChipMaxNo);
 
-                // チップの最大数を取得
-                dbaccess = "GetVisitorMaxChipNo";
-                SqlTraceLog(LogDiv.SQL_START, dbaccess);
-                DataTable maxchip = this.DbContext.VisitorChip.GetVisitorMaxChipNo(kaisyaCd, tenpoCd, rttCd);
-                SqlTraceLog(LogDiv.SQL_END, dbaccess);
-                if (maxchip != null && maxchip.Rows.Count > 0)
-                {
-                    int.TryParse(maxchip.Rows[0]["MAX_NOCHIP"].ToString(), out ChipMaxNo);
-                    if (ChipMaxNo >= MAX_CHIP_NO)
-                        return err = (int)ErrCode.ERR_CHIP_OVER;
-
-                    // チップ番号を採番
-                    ChipMaxNo++;
-                }
-
-                // コピーチップを作成
-                dbaccess = "SetCopyChip";
-                SqlTraceLog(LogDiv.SQL_START, dbaccess);
-                int cnt = this.DbContext.VisitorChip.SetChipDataCopy(kaisyaCd, tenpoCd, rttCd, chipNo, ChipMaxNo);
-                SqlTraceLog(LogDiv.SQL_END, dbaccess);
-                if (cnt <= 0)
-                    err = (int)ErrCode.ERR_INSERT_TENPO_INFO;
-
-            }
-            catch (Exception ex)
-            {
-                err = (int)ErrCode.ERR_EXCEPTION;
-                ExceptionErrLog(err, dbaccess, ex);
+                // チップNoを採番
+                ChipMaxNo++;
             }
 
-            return err;
+            // コピーチップを作成
+            SqlTraceLog(LogDiv.SQL_START, "SetCopyChip");
+            int cnt = this.DbContext.VisitorChip.SetChipDataCopy(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo, ChipMaxNo);
+            SqlTraceLog(LogDiv.SQL_END, "SetCopyChip");
+            if (cnt <= 0)
+                throw new ApplicationException("DB Insert Err (AC9L30322 SetChipDataCopy " +
+                                                               "パラメータ:" + "kaisyaCd:" + kaisyaCd +
+                                                               " tenpoCd:" + tenpoCd +
+                                                               " rttCd:" + rttCd.ToString() +
+                                                               " chipNo:" + chipNo.ToString() +
+                                                               " ChipMaxNo:" + ChipMaxNo.ToString());
         }
 
         /// <summary>
@@ -164,58 +143,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CstmrCd"></param>
         /// <param name="ChipNo"></param>
         /// <returns></returns>
-        private int SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, int chipNo)
+        private void SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, int chipNo)
         {
-            int err = (int)ErrCode.OK;
-            string dbaccess = "";
-            try
-            {
-                // チップデータに削除フラグを立てる
-                dbaccess = "DelMargeChip";
-                SqlTraceLog(LogDiv.SQL_START, dbaccess);
-                int cnt = this.DbContext.VisitorChip.SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, chipNo);
-                SqlTraceLog(LogDiv.SQL_END, dbaccess);
-                if (cnt <= 0)
-                    err = (int)ErrCode.ERR_UPDATE_TENPO_INFO;
-
-            }
-            catch (Exception ex)
-            {
-                err = (int)ErrCode.ERR_EXCEPTION;
-                ExceptionErrLog(err, dbaccess, ex);
-            }
-            return err;
-        }
-
-        /// <summary>
-        /// 必須項目のチェック
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="oparationKb"></param>
-        /// <returns></returns>
-        private ErrCode IsParameter(string kaisyaCd, string tenpoCd, string oparationKb)
-        {
-            ErrCode err = ErrCode.OK;
-            if (String.IsNullOrEmpty(kaisyaCd)) 
-            {
-                Log.Error(string.Format("Argment Err (kaisyaCd)"));
-                err = ErrCode.ERR_ARG;
-            }
-
-            if (String.IsNullOrEmpty(tenpoCd)) 
-            {
-                Log.Error(string.Format("Argment Err (tenpoCd)"));
-                err = ErrCode.ERR_ARG;
-            }
-
-            if (String.IsNullOrEmpty(oparationKb))
-            {
-                Log.Error(string.Format("Argment Err (oparationKb)"));
-                err = ErrCode.ERR_ARG;
-            }
-
-            return err;
+            // チップデータに削除フラグを立てる
+            SqlTraceLog(LogDiv.SQL_START, "DelMargeChip");
+            int cnt = this.DbContext.VisitorChip.SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, chipNo);
+            SqlTraceLog(LogDiv.SQL_END, "DelMargeChip");
+            if (cnt <= 0)
+                throw new ApplicationException("DB Update Err (AC9L30322 SetChipDataMarge " +
+                                                               "パラメータ:" + "kaisyaCd:" + kaisyaCd + 
+                                                               " tenpoCd:" + tenpoCd + 
+                                                               " rttCd:" + rttCd.ToString() + 
+                                                               " chipNo:" + chipNo.ToString());
         }
 
         #region "ログ出力"
@@ -238,24 +177,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
         }
 
-        /// <summary>
-        /// 例外ログ出力
-        /// </summary>
-        /// <param name="logdiv"></param>
-        /// <param name="errCode"></param>
-        /// <param name="sqlName"></param>
-        /// <param name="ex"></param>
-        private void ExceptionErrLog(int errCode, string sqlName, Exception ex)
-        {
-            // 例外発生時のログ
-            string msg = String.Format("{0},ErrCode={1}:シーケンスチェックエラー,例外=[{2},{3},{4}]",
-                                       (this.ProgramId == null ? "機能ID:<null>" : this.ProgramId) + ", ユーザID:" + UserId,
-                                        errCode.ToString("D4"),
-                                        ex.GetType().ToString(),
-                                        ex.Message,
-                                        ex.StackTrace);
-            Log.Trace(msg);
-        }
         #endregion
 
         #endregion

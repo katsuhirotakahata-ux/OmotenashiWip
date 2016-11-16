@@ -517,8 +517,11 @@
          self.app.ev.trigger('PopupVisitorDetail', arg);
      }
 
-     self.app.ev.on('UpdateChip', function(rttId) {
-         if (self.id == rttId)
+     /**
+      * チップ更新
+      */
+     self.app.ev.on('UpdateChip', function(rttId, chipNo) {
+         if (self.id == rttId && self.no == chipNo)
             self.refresh();
      })
 

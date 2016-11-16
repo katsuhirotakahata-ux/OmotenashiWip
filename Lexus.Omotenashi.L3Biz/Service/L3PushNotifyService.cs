@@ -48,6 +48,29 @@ namespace Lexus.Omotenashi.L3Biz.Common
         #region 通知ID
         public enum ID
         {
+            #region 来店通知
+            /// <summary>
+            /// 通知ID:4200  来店通知
+            /// </summary>
+            VISITOR_INCOMING = 4200,
+            /// <summary>
+            /// 通知ID:4220  非通知
+            /// </summary>
+            VISITOR_NOT_NOTIFY = 4220,
+            /// <summary>
+            /// 通知ID:4210  使用者変更
+            /// </summary>
+            VISITOR_MODIFY_USER = 4210,
+            /// <summary>
+            /// 通知ID:4240  本人変更
+            /// </summary>
+            VISITOR_MODIFY_PERSON = 4240,
+            /// <summary>
+            /// 通知ID:2030  来店受付通知：来店表示 ⇒ お客様行先管理
+            /// </summary>
+            VISITOR_RECEPTION = 2030,
+            #endregion
+
             #region 担当者紐づけ通知
             /// <summary>
             /// 通知ID:4010  担当者紐づけ通知:お客様行先管理 ⇒ お客様行先管理
@@ -62,25 +85,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
             SC_SCHEDULE_SET_VISITOR = 4180,
             #endregion
 
-            #region チップコピー通知
-            /// <summary>
-            /// 通知ID:4150  チップコピー通知:お客様行先管理 ⇒ お客様行先管理
-            /// </summary>
-            VISITOR_CHIP_COPY_VISITOR = 4150,
-            #endregion
-
             #region 呈茶通知
             /// <summary>
             /// 通知ID:4020  呈茶通知(1:呈茶指示、2:呈茶指示取消、3:呈茶実績登録):お客様行先管理 ⇒ お客様行先管理
             /// </summary>
             TEICYA_VISITOR = 4020,
-            #endregion
-
-            #region 満席通知
-            /// <summary>
-            /// 通知ID:4130  満席登録/取消:お客様行先管理 ⇒ お客様行先管理
-            /// </summary>
-            TENPO_AREA_FULL_VISITOR = 4130,
             #endregion
 
             #region 退店登録/取消通知
@@ -102,11 +111,34 @@ namespace Lexus.Omotenashi.L3Biz.Common
             VISITOR_TENPO_OUT_RAITEN = 2240,
             #endregion
 
-            #region 店内お客様位置
+            #region お客様位置行先管理
             /// <summary>
             /// 通知ID:4030  エリア移動操作:お客様行先管理 ⇒ お客様行先管理
             /// </summary>
             VISITOR_TENPO_POSITION = 4030,
+            /// <summary>
+            /// 通知ID:4130  満席登録/取消:お客様行先管理 ⇒ お客様行先管理
+            /// </summary>
+            TENPO_AREA_FULL_VISITOR = 4130,
+            /// <summary>
+            /// 通知ID:4150  チップコピー通知:お客様行先管理 ⇒ お客様行先管理
+            /// </summary>
+            VISITOR_CHIP_COPY_VISITOR = 4150,
+            /// <summary>
+            /// 通知ID: 4160  テーブルNo変更通知
+            /// </summary>
+            VISITOR_TENPO_TABLE = 4160,
+            #endregion
+
+            #region 来店情報管理
+            /// <summary>
+            /// 通知ID:4140  顔写真紐づけ通知
+            /// </summary>
+            FACE_PHOTO_BIND = 4140,
+            /// <summary>
+            /// 通知ID:4080  引渡時間変更通知
+            /// </summary>
+            DELIVERY_TIME_CHANGE = 4080
             #endregion
         }
         #endregion

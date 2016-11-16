@@ -73,7 +73,7 @@
              break;
          case '2':
              self.backColor = 'L30302-sc-color-outside';
-             self.status = opts.detail;
+             self.status = self.detail;
              break;
          case '3':
              self.backColor = 'L30302-sc-color-holiday';

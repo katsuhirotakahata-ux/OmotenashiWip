@@ -17,17 +17,19 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        DataTable GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, int rttCd);
+        int GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, int rttCd);
 
         /// <summary>
         /// コピーチップを作成する
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
+        /// <param name="cstmrCd"></param>
         /// <param name="rttCd"></param>
-        /// <param name="chipNo"></param>
+        /// <param name="orgChipNo"></param>
+        /// <param name="destChipNo"></param>
         /// <returns></returns>
-        int SetChipDataCopy(string kaisyaCd, string tenpoCd, int rttCd, int orgChipNo, int destChipNo);
+        int SetChipDataCopy(string kaisyaCd, string tenpoCd, int cstmrCd, int rttCd, int orgChipNo, int destChipNo);
 
         /// <summary>
         /// コピーチップを統合する

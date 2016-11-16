@@ -1,0 +1,112 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
+using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+
+
+namespace Lexus.Omotenashi.L3Web.Controllers
+{
+    public class SC9L30313Controller : BaseController<SC9L30313Model>
+    {
+        #region 変数
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private readonly string FUNC_ID = "SC9L30313";
+        #endregion
+
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30313Controller()
+            : base(new SC9L30313Model())
+        {
+        }
+        #endregion
+
+        //
+        // GET: /VehicleSearchResultList/
+
+        /// <summary>
+        /// 共通キー情報取得
+        /// </summary>
+        private CommonKey CreateCommonKey()
+        {
+            var ck = new CommonKey();
+            ck.KaisyaCd = UserInfo.CdKaisya;
+            ck.TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ');
+            return ck;
+        }
+        #region ActionResult
+
+        /// <summary>
+        /// Index()
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult Index()
+        {
+
+            // アプリケーションパス
+            ViewBag.BaseUrl = "http://" + Request.Url.Authority +
+                Request.ApplicationPath.TrimEnd('/');
+
+            CommonKey cmnKey = CreateCommonKey();
+            ViewBag.CdKaisya = cmnKey.KaisyaCd;
+            ViewBag.CdTenpo = cmnKey.TenpoCd;
+
+            try
+            {
+                // 表示項目を取得する
+                Model.DrinkData = this.Context.SC9L30313.GetTeicyaMasterDisp(CreateCommonKey());
+            }
+            catch (Exception ex) 
+            { 
+                // エラーコードを登録
+                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, this.UserInfo.CdSyain, (int)ReturnCode.ERR_SEQUENCE, ex));
+            }
+
+            return View(Model);
+        }
+
+        /// <summary>
+        /// マスタテーブル登録処理
+        /// </summary>
+        /// <param name="aData">登録データ</param>
+        /// <returns>View</returns>
+        public JsonResult RegistMasterTable(string cdKaisya, string cdTenpo, string aData)
+        {
+            int result = ReturnCode.SUCCESS;
+
+            try
+            {
+                // トランザクション開始
+                this.Context.Start();
+
+                // ドリンクマスタを登録
+                result = this.Context.SC9L30313.RegistDrinkMaster(CreateCommonKey(), aData);
+
+                // コミット
+                this.Context.Success();
+            }
+            catch (Exception ex)
+            {
+                // エラーコードを登録
+                result = ReturnCode.ERR_SEQUENCE;
+                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, this.UserInfo.CdSyain, result, ex));
+                // ロールバック
+                this.Context.Abort();
+            }
+
+            return Json(result);
+        }
+
+        #endregion
+    }
+}

@@ -71,7 +71,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="arg">来店者位置クラス</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>終了コード</returns>
-        public int Set(CommonKey ck, VisitorAreaInfo arg, DbTransaction txn = null)
+        public int Set(CommonKey ck, VisitorAreaInfo arg)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -83,73 +83,46 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 Util.IsNullOrEmpty(arg.TAreaCd, true))
             {
                 Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG, arg));
-                return ReturnCode.ERR_ARG;
+                throw new ArgumentException();
             }
 
             DateTime now = DateTime.Now; // 現在時刻
 
-            // DB操作
-            bool isTran = true;
-            try
+            // 来店者ステータス情報の更新
+            int count = UpdateVisitorStatus(ck, arg, now);
+            if (count == 0)
             {
-                // トランザクションの確認
-                if (txn == null)
-                {
-                    isTran = false;
-                    DbContext.Connection.Open();
-                    txn = DbContext.Connection.BeginTransaction();
-                }
+                Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L310T));
+                throw new ApplicationException();
+            }
 
-                // 来店者ステータス情報の更新
-                int count = UpdateVisitorStatus(ck, arg, now, txn);
-                if (count == 0)
+            /*
+            if (arg.TSijiFlag)
+            {
+                // 呈茶指示登録API実行
+                var si = new ServingInstructInfo();
+                si.rttCd = arg.RttCd;
+                si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
+                var ret = this.ServiceContext.teicyaSijiService.Set(ck, new[] { si }, txn);
+                if (ret != ReturnCode.SUCCESS)
                 {
-                    Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L310T));
                     if (txn != null && !isTran)
-                        txn.Rollback();
-                    return ReturnCode.ERR_DB_UPDATE_L310T;
-                }
-
-                if (arg.TSijiFlag)
-                {
-                    // 呈茶指示登録API実行
-                    var si = new ServingInstructInfo();
-                    si.rttCd = arg.RttCd;
-                    si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
-                    //2016-11-16 一時的にコメントアウト todo[以下の処理は復旧する事 kurahashi]
-                    //var ret = this.ServiceContext.teicyaSijiService.Set(ck, new[] { si }, txn);
-                    //if (ret != ReturnCode.SUCCESS)
-                    //{
-                    //    if (txn != null && !isTran)
-                    //    {
-                    //        txn.Rollback();
-                    //    }
-                    //    return ret;
-                    //}
-                    // 呈茶通知
-                    var pushResult = ServiceContext.L3PushNotify.SendNotifyTeicya(FUNC_ID, ck, arg.RttCd, arg.ChipNo);
-                    if (pushResult.Result != PushNotify.OK)
                     {
+                        txn.Rollback();
                     }
+                    return ret;
                 }
-
-                // TODO: テーブルNo登録API実行
-                var l0 = new L0ServiceContext(FUNC_ID);
-                //l0.VisitorTable.Set(ck.KaisyaCd, ck.TenpoCd, arg.RttCd, arg.ChipNo, arg.TAreaCd, null);
-
-                if (!isTran)
+                // 呈茶通知
+                var pushResult = ServiceContext.L3PushNotify.SendNotifyTeicya(FUNC_ID, ck, arg.RttCd, arg.ChipNo);
+                if (pushResult.Result != PushNotify.OK)
                 {
-                    txn.Commit();
-                    DbContext.Connection.Close();
                 }
             }
-            catch (Exception ex)
-            {
-                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, UserId, ReturnCode.ERR_SEQUENCE, ex));
-                if (txn != null && !isTran)
-                    txn.Rollback();
-                return ReturnCode.ERR_SEQUENCE; // DB例外エラー
-            }
+             */
+
+            // TODO: テーブルNo登録API実行
+            var l0 = new L0ServiceContext(FUNC_ID);
+            l0.TenpoAreaService.SetTenpoAreaInfo(ck.KaisyaCd, ck.TenpoCd, arg.RttCd, arg.ChipNo, arg.TAreaCd, null);
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ReturnCode.SUCCESS;
@@ -163,7 +136,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="now">現在時刻</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>更新件数</returns>
-        private int UpdateVisitorStatus(CommonKey ck, VisitorAreaInfo arg, DateTime now, DbTransaction txn)
+        private int UpdateVisitorStatus(CommonKey ck, VisitorAreaInfo arg, DateTime now)
         {
             var updateData = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
             // 更新内容
@@ -176,7 +149,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             updateData.NoRaitenChip = arg.ChipNo;
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateData.TableName + "-UpdateVisitorStatus"));
-            int count = DbContext.visitorAreaSetPosi.UpdateVisitorStatus(updateData, txn);
+            int count = DbContext.visitorAreaSetPosi.UpdateVisitorStatus(updateData);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, updateData.TableName + "-UpdateVisitorStatus"));
             return count;
         }

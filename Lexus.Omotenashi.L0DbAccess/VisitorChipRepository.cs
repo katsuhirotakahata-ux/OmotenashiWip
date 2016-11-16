@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public DataTable GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, int rttCd)
+        public int GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, int rttCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" SELECT MAX(NO_RCHIP) AS MAX_NOCHIP");
@@ -50,7 +50,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            return dt;
+            int MaxChipNo = 0;
+            if (dt != null && dt.Rows.Count > 0)
+                int.TryParse(dt.Rows[0][0].ToString(), out MaxChipNo);
+
+            return MaxChipNo;
         }
 
         /// <summary>
@@ -58,10 +62,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
+        /// <param name="cstmrCd"></param>
         /// <param name="rttCd"></param>
-        /// <param name="chipNo"></param>
+        /// <param name="orgChipNo"></param>
+        /// <param name="destChipNo"></param>
         /// <returns></returns>
-        public int SetChipDataCopy(string kaisyaCd, string tenpoCd, int rttCd, int orgChipNo, int destChipNo)
+        public int SetChipDataCopy(string kaisyaCd, string tenpoCd, int cstmrCd, int rttCd, int orgChipNo, int destChipNo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:作成 (AC9L30322)");
@@ -75,6 +81,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     CD_TAREA,");
             sb.AppendLine("     CD_TABLENO,");
             sb.AppendLine("     KB_TSIJI,");
+            sb.AppendLine("     DT_NTEICYA,");
             sb.AppendLine("     KB_DELETE,");
             sb.AppendLine("     DT_SAKUSEI,");
             sb.AppendLine("     DT_KOSIN,");
@@ -86,19 +93,20 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     CD_KAISYA,");
             sb.AppendLine("     CD_TENPO,");
             sb.AppendLine("     CD_RTT,");
-            sb.AppendLine("     NO_RCHIP,");
-            sb.AppendLine("     CD_CSTMR,");
             sb.AppendLine("     :DEST_NO_RCHIP,");
+            sb.AppendLine("     :CD_CSTMR,");
+            sb.AppendLine("     :KB_RCHIP,");
             sb.AppendLine("     CD_TAREA,");
             sb.AppendLine("     CD_TABLENO,");
             sb.AppendLine("     :KB_TSIJI,");
+            sb.AppendLine("     NULL,");
             sb.AppendLine("     :KB_DELETE,");
             sb.AppendLine("     SYSTIMESTAMP,");
             sb.AppendLine("     SYSTIMESTAMP,");
-            sb.AppendLine("     USER_ID,");
-            sb.AppendLine("     USER_ID,");
-            sb.AppendLine("     PROGRAM_ID,");
-            sb.AppendLine("     PROGRAM_ID)");
+            sb.AppendLine("     :USER_ID,");
+            sb.AppendLine("     :USER_ID,");
+            sb.AppendLine("     :PROGRAM_ID,");
+            sb.AppendLine("     :PROGRAM_ID");
             sb.AppendLine("   FROM TVWL310T");
             sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("    AND CD_TENPO  = :CD_TENPO");
@@ -110,6 +118,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
+            cmd.Add(":CD_CSTMR", cstmrCd);
             cmd.Add(":ORG_NO_RCHIP", orgChipNo);
             cmd.Add(":DEST_NO_RCHIP", destChipNo);
             cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.CHILD);
@@ -134,11 +143,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:統合 (AC9L30322)");
             sb.AppendLine("UPDATE TVWL310T ");
-            sb.AppendLine("   SET KB_DELETE = :KB_DELETE ");
-            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("   AND CD_TENPO  = :CD_TENPO  ");
-            sb.AppendLine("   AND CD_RTT    = :CD_RTT    ");
-            sb.AppendLine("   AND NO_RCHIP  = :NO_RCHIP  ");
+            sb.AppendLine("   SET KB_DELETE  = :KB_DELETE   ");
+            sb.AppendLine("     , DT_KOSIN   = SYSTIMESTAMP ");
+            sb.AppendLine("     , CD_KSNSYA  = :CD_KSNSYA   ");
+            sb.AppendLine("     , CD_KSNKINO = :CD_KSNKINO  ");
+            sb.AppendLine(" WHERE CD_KAISYA  = :CD_KAISYA   ");
+            sb.AppendLine("   AND CD_TENPO   = :CD_TENPO    ");
+            sb.AppendLine("   AND CD_RTT     = :CD_RTT      ");
+            sb.AppendLine("   AND NO_RCHIP   = :NO_RCHIP    ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -147,8 +159,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":NO_RCHIP", chipNo);
+            cmd.Add(":CD_KSNSYA", UserId);
+            cmd.Add(":CD_KSNKINO", ProgramId);
 
-            int count = cmd.ExecuteNonQuery();
+            int count = this.ExecuteNonQuery(cmd);
             return count;
         }
 
