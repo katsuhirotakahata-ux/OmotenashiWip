@@ -112,10 +112,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
                 if (arg.TSijiFlag)
                 {
-                    //// 呈茶指示登録API実行
-                    //var si = new ServingInstructInfo();
-                    //si.rttCd = arg.RttCd;
-                    //si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
+                    // 呈茶指示登録API実行
+                    var si = new ServingInstructInfo();
+                    si.rttCd = arg.RttCd;
+                    si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
+                    //2016-11-16 一時的にコメントアウト todo[以下の処理は復旧する事 kurahashi]
                     //var ret = this.ServiceContext.teicyaSijiService.Set(ck, new[] { si }, txn);
                     //if (ret != ReturnCode.SUCCESS)
                     //{

@@ -52,31 +52,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
 
             this.Model = this.UserInfo;
-
             this.Context.Start();
 
-
-            L0ServiceContext a = new L0ServiceContext("AC9L30320", this.Context);
+            L0ServiceContext a = new L0ServiceContext("AC9L30310", this.Context);
 
             try
             {
 
-                Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo[] sevInfo = new Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo[3];
+                Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo[] sevInfo = new Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo[1];
 
                 for (int i = 0; i < sevInfo.Count<Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo>(); i++)
                 {
                     var sev = new Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo();
-                    sev.rttCd = (20 + i);
+                    sev.rttCd = 20 + i;
                     sev.chipNo = 20 + i;
                     sev.instructKbn = "1";
                     sevInfo[i] = sev;
                 }
 
-                //Lexus.Omotenashi.L0Biz.Service.L0ServiceContext _L0ServiceContext = new Lexus.Omotenashi.L0Biz.Service.L0ServiceContext("AC9L30320", this.Context);
-
-                var ret = a.TeicyaSijiService.Set("01", "001", sevInfo);
-
-
+                var ret = a.TeicyaSijiService.Set("001", "001", sevInfo);
 
                 this.Context.Success();
                 return Json(ret, JsonRequestBehavior.AllowGet);
@@ -85,37 +79,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (Exception ex)
             {
                 this.Context.Abort();
-                return Json("", JsonRequestBehavior.AllowGet);
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
             }
-
-            
-            //Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo[] sevInfo = new Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo[3];
-            
-            //for (int i = 0; i < sevInfo.Count<Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo>(); i++)
-            //{
-            //    var sev = new Lexus.Omotenashi.L0Biz.Service.ServingInstructInfo();
-            //    sev.rttCd = (20 + i);
-            //    sev.chipNo = 20 + i;
-            //    sev.instructKbn = "1";
-            //    sevInfo[i] = sev;
-            //}
-
-            
-
-            ////_serviceContext.SetUserIdFunc(new Func<string>(() =>
-            ////{
-            ////    return "TEST_FUNC_ID";
-            ////}));
-
-
-            //this.Context.Start();
-
-            //Lexus.Omotenashi.L0Biz.Service.L0ServiceContext _L0ServiceContext = new Lexus.Omotenashi.L0Biz.Service.L0ServiceContext("AC9L30320", this.Context);
-
-            //var ret = _L0ServiceContext.TeicyaSijiService.Set("01", "001", sevInfo);
-
-            //this.Context.Success();
-            //return Json(ret, JsonRequestBehavior.AllowGet);
+           
         }
 
 
