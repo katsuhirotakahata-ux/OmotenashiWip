@@ -6,7 +6,6 @@ using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.Common.Util;
 using System.Collections.Generic;
-using System.Data;
 using System.Configuration;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Globalization;
@@ -115,7 +114,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20115:来店表示(管理モニター))
         /// </summary>
         private const string TUTI_ID_RAITEN_SC9L20115 = "2100";
- 
+
         /// <summary>
         /// 通知ID(来店通知 人管理モニター（受付PC）)
         /// </summary>
@@ -197,13 +196,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
 
             //3)	各種端末に通知
-            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0 && info.PlanInfoList.FindAll(t => t.CdKatudo != "13").Count == 0)
+            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0
+                && info.PlanInfoList.FindAll(t => t.CdKatudo != "11" && t.CdKatudo != "13").Count == 0)
             {
+                //予定リストテーブルEntity.活動コードが「１１、１３」のみである場合は処理をしない
                 var planEntity = new TVWL101TDTO() { CdMokuteki = "0" };
 
                 foreach (var item in info.PlanInfoList)
                 {
-                    if (planEntity.CdMokuteki.CompareTo(item.CdMokuteki) == 1)
+                    if (string.Compare(planEntity.CdMokuteki, item.CdMokuteki) == 1)
                     {
                         planEntity = item;
                     }
@@ -276,7 +277,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             //3-3.	来店通知eMailを送信する									
             // おもてなし_顧客基本.担当SCのメールアドレスを取得する
             var dto = GetMailAddress(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
-            
+
             //取得したメールアドレス宛にメールを送信する
             Log.Trace(" 来店通知eMailを送信 開始");
             if (dto != null)
@@ -286,38 +287,40 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 //設定値マスタ取得APIからメール送信設定を取得する
                 //Gmail　認可コード	TODO
-                l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0001");
+                var settings = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0001");
                 //Subjectフォーマット
                 var subjectFormat = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0002");
                 //Bodyフォーマット
                 var bodyFormat = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0003");
 
                 //件名
-                var subject = string.Format(subjectFormat.SettingValue, notifyEntity.KjSiyom, notifyEntity.MjRtmokuteki);
-                
+                var subject = subjectFormat != null ? subjectFormat.SettingValue : string.Empty;
+                StringFormatKey2Value(ref subject, "KJ_SIYOM", notifyEntity.KjSiyom);
+                StringFormatKey2Value(ref subject, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+
                 var planEntity = new TVWL101TDTO() { CdMokuteki = "0" };
 
                 foreach (var item in info.PlanInfoList)
                 {
-                    if (planEntity.CdMokuteki.CompareTo(item.CdMokuteki) == 1)
+                    if (string.Compare(planEntity.CdMokuteki,item.CdMokuteki) == 1)
                     {
                         planEntity = item;
                     }
                 }
 
                 //内容
-                var body = string.Format(bodyFormat.SettingValue,
-                    notifyEntity.DtKenti,
-                    notifyEntity.KjOkyakum, 
-                    notifyEntity.KjSiyom, 
-                    notifyEntity.MjRtmokuteki,
-                    planEntity.CdKatudo,
-                    notifyEntity.MjSyasyu,
-                    notifyEntity.MjColor,
-                    notifyEntity.KjRikusim,
-                    notifyEntity.KbNosyasyu,
-                    notifyEntity.CdNogyotai,
-                    notifyEntity.NoNoseiri);
+                var body = bodyFormat != null ? bodyFormat.SettingValue : string.Empty;
+                StringFormatKey2Value(ref body, "DT_KENTI：YYYY年MM月DD日 hh24:mm", ((DateTime)notifyEntity.DtKenti).ToString("YYYY年MM月DD日 hh24:mm"));
+                StringFormatKey2Value(ref body, "KJ_OKYAKUM", notifyEntity.KjOkyakum);
+                StringFormatKey2Value(ref body, "KJ_SIYOM", notifyEntity.KjSiyom);
+                StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+                StringFormatKey2Value(ref body, "MJ_KATUDO", planEntity.CdKatudo);
+                StringFormatKey2Value(ref body, "MJ_SYASYU", notifyEntity.MjSyasyu);
+                StringFormatKey2Value(ref body, "MJ_COLOR", notifyEntity.MjColor);
+                StringFormatKey2Value(ref body, "KJ_RIKUSIM", notifyEntity.KjRikusim);
+                StringFormatKey2Value(ref body, "KB_NOSYASYU", notifyEntity.KbNosyasyu);
+                StringFormatKey2Value(ref body, "CD_NOGYOTAI", notifyEntity.CdNogyotai);
+                StringFormatKey2Value(ref body, "NO_NOSEIRI", notifyEntity.NoNoseiri);
 
                 SendGMail(recipientMail, "", subject, body, new Attachment[] { });
             }
@@ -337,7 +340,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="value">変換前文字列</param>
         /// <returns>変換後文字列</returns>
         private string ChangeNulltoEmpty(string value)
-        { 
+        {
             if (string.IsNullOrEmpty(value))
             {
                 return string.Empty;
@@ -402,7 +405,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 foreach (var item in info.PlanInfoList)
                 {
-                    if (reservationEntity.CdMokuteki.CompareTo(item.CdMokuteki) == 1)
+                    if (string.Compare(reservationEntity.CdMokuteki, item.CdMokuteki) == 1)
                     {
                         reservationEntity = item;
                     }
@@ -438,7 +441,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         notifyEntity.MjSyasyu = carEntity.MjSyamei;
                         notifyEntity.MjColor = carEntity.MjColor;
                         var dtShodo = new DateTime();
-                        if (DateTime.TryParseExact(carEntity.DdSyotoro,"yyyyMMdd",null,DateTimeStyles.None, out dtShodo))
+                        if (DateTime.TryParseExact(carEntity.DdSyotoro, "yyyyMMdd", null, DateTimeStyles.None, out dtShodo))
                         {
                             notifyEntity.DtShodo = dtShodo;
                         }
@@ -589,8 +592,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
             l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd.PadRight(3, ' '), tutiCd, parameters);
         }
 
+        /// <summary>
+        /// 文字列を指定された書式文字列で整形する
+        /// </summary>
+        /// <param name="input"></param>
+        /// <param name="key"></param>
+        /// <param name="val"></param>
+        private void StringFormatKey2Value(ref string input, string key, string val)
+        {
+            input = input.Replace("{" + key + "}", val);
+        }
+
         #region Ｇメール送信メソッド
-        
+
         private static string ClientId = ConfigurationManager.AppSettings["NotifyMailClientId"];
         private static string ClientSecret = ConfigurationManager.AppSettings["NotifyMailClientSecret"];
         private static string RefreshToken = ConfigurationManager.AppSettings["NotifyMailRefreshToken"];
