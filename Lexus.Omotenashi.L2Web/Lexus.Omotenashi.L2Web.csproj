@@ -184,6 +184,12 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00211.css">
       <Link>Content\OC9L00211.css</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00212.css">
+      <Link>Content\OC9L00212.css</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00213.css">
+      <Link>Content\OC9L00213.css</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
     </Content>
