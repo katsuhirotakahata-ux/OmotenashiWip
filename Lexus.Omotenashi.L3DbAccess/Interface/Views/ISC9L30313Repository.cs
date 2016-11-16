@@ -5,6 +5,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
 {
@@ -20,7 +21,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
         /// <param name="scopeAll">取得範囲</param>
-        DataTable GetTeicyaMaster(string cdKaisya, string cdTenpo, bool scopeAll);
+        List<SC9L30313_DTO> GetTeicyaMaster(string cdKaisya, string cdTenpo, bool scopeAll);
 
         /// <summary>
         /// 呈茶マスタのドリンクIDの最大値を取得

@@ -51,6 +51,7 @@
     <Compile Include="DTO\Matser\VisitorDispAreaM_DTO.cs" />
     <Compile Include="DTO\Matser\NameDivM_DTO.cs" />
     <Compile Include="DTO\SC9L30303_DTO.cs" />
+    <Compile Include="DTO\SC9L30313_DTO.cs" />
     <Compile Include="DTO\Transaction\PrinterQueueT_DTO.cs" />
     <Compile Include="DTO\Transaction\StaffScheduleT_DTO.cs" />
     <Compile Include="DTO\Transaction\TeicyaActualHistoryT_DTO.cs" />

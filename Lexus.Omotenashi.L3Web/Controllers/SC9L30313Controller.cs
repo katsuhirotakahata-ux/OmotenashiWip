@@ -52,10 +52,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
+            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId));
 
             // アプリケーションパス
-            ViewBag.BaseUrl = "http://" + Request.Url.Authority +
-                Request.ApplicationPath.TrimEnd('/');
+            ViewBag.BaseUrl = "http://" + Request.Url.Authority + Request.ApplicationPath.TrimEnd('/');
 
             CommonKey cmnKey = CreateCommonKey();
             ViewBag.CdKaisya = cmnKey.KaisyaCd;
@@ -67,11 +67,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Model.DrinkData = this.Context.SC9L30313.GetTeicyaMasterDisp(CreateCommonKey());
             }
             catch (Exception ex) 
-            { 
+            {
                 // エラーコードを登録
-                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, this.UserInfo.CdSyain, (int)ReturnCode.ERR_SEQUENCE, ex));
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
 
+            Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId));
             return View(Model);
         }
 
@@ -82,6 +83,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns>View</returns>
         public JsonResult RegistMasterTable(string cdKaisya, string cdTenpo, string aData)
         {
+            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, aData));
             int result = ReturnCode.SUCCESS;
 
             try
@@ -97,13 +99,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
-                // エラーコードを登録
                 result = ReturnCode.ERR_SEQUENCE;
-                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, this.UserInfo.CdSyain, result, ex));
-                // ロールバック
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
 
+            Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo, aData));
             return Json(result);
         }
 

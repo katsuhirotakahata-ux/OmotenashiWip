@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (ArgumentException ex)
             {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID , this.Context.UserId, ex));
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
             catch (ApplicationException ex)
             {

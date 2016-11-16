@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
@@ -12,10 +13,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// </summary>
     public class SC9L30313Model
     {
-        /// <summary>
-        /// 処理結果
-        /// </summary>
-        public int Result { get; set; }
 
         /// <summary>
         /// 呈茶マスタ(DB内)
@@ -29,6 +26,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         {
             DrinkData = null;
         }
+
     }
 
     /// <summary>
@@ -37,13 +35,32 @@ namespace Lexus.Omotenashi.L3Biz.Models
     public class L30313_DrinkData
     {
         /// <summary>
-        /// 処理結果
-        /// </summary>
-        public int Result { get; set; }
-        /// <summary>
         /// 呈茶マスタ(編集)
         /// </summary>
         public L30313_Drink[] DrinkList { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public void SetRepository(List<SC9L30313_DTO> list)
+        {
+            List<L30313_Drink> wData = new List<L30313_Drink>(0);
+            if (list != null && list.Count > 0)
+            {
+                for (int i = 0; i < list.Count; i++)
+                {
+                    L30313_Drink data = new L30313_Drink();
+                    data.cdDrink = list[i].cdDrink;
+                    data.dispOrder = list[i].dispOrder;
+                    data.drinkName = list[i].drinkName;
+                    data.isDelete = list[i].isDelete;
+                    data.kbDisp = list[i].kbDisp;
+                    wData.Add(data);
+                }
+            }
+            DrinkList = wData.ToArray();
+        }
+
     }
 
     /// <summary>

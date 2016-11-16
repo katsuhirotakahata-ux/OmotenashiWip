@@ -3,7 +3,8 @@
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30313Model
 @{
     Layout = "~/Views/Shared/_PopupLayout.cshtml";
-    ViewBag.Title = "Customer Info Board";
+    ViewBag.Title = "呈茶マスタ設定";
+    ViewBag.PopupSize = 2;   /* ポップアップ：小 */
 }
 
 @using Lexus.Omotenashi.L3Biz.Models;
@@ -24,13 +25,7 @@
         L30313Model.Setting.CdTenpo = '@ViewBag.CdTenpo'
     </script>
 }
-<div class="L3-Popup L30313-Popup">
-    <header class="L3-Popup-Head L30313-Popup-Head">
-        <span class="L30313-Title">呈茶マスタ設定</span>
-        <span class="L30313-Delete">
-            <input class="L3-Popup-Head-btnClose" id="L3_btnPopUpClose" type="image" src="/Image/close.png">
-        </span>
-    </header>
+<div class="L30313-Popup">
 
 <table id="headerTable">
     <tr class="L30313_tr_list">
