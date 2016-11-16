@@ -726,6 +726,57 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
         /// <summary>
+        /// 顧客予備区分のタイトルと値名称の取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="CdCstmr"></param>
+        /// <param name="MjBlockid"></param>
+        /// <param name="MjKubunid"></param>
+        /// <returns></returns>
+        public DataTable GetCustomersYobiKbn(string kaisyaCd, string CdCstmr, string MjBlockid, string MjKubunid)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  T2.MJ_KUBUNMEI AS KJ_KYYOBIT1");
+            sb.AppendLine("  , T2.MJ_KUBUNNAI AS KJ_KYAYOBI1");
+            sb.AppendLine("  , T3.MJ_KUBUNMEI AS KJ_KYYOBIT2");
+            sb.AppendLine("  , T3.MJ_KUBUNNAI AS KJ_KYAYOBI2");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TBAZ015M@ai21j T1");
+            sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T2");
+            sb.AppendLine("    ON T2.CD_KAISYA = T1.CD_KAISYA");
+            sb.AppendLine("    AND T1.KB_KYAYOBI1 = T2.CD_KUBUN");
+            sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T3");
+            sb.AppendLine("    ON T3.CD_KAISYA = T1.CD_KAISYA");
+            sb.AppendLine("    AND T1.KB_KYAYOBI2 = T3.CD_KUBUN");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("  AND T1.CD_OKYAKU = :CD_OKYAKU");
+            sb.AppendLine("  AND T2.MJ_BLOCKID = :MJ_BLOCKID");
+            sb.AppendLine("  AND T2.MJ_KUBUNID = :MJ_KUBUNID");
+            sb.AppendLine("  AND T3.MJ_BLOCKID = :MJ_BLOCKID");
+            sb.AppendLine("  AND T3.MJ_KUBUNID = :MJ_KUBUNID");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_OKYAKU", CdCstmr);
+            command.Add(":MJ_BLOCKID", MjBlockid);
+            command.Add(":MJ_KUBUNID", MjKubunid);
+
+            // 実行
+            DataTable dt = new DataTable();
+            //this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
         /// 顧客関連性を登録
         /// </summary>
         /// <param name="dto">顧客関連性DTO</param>

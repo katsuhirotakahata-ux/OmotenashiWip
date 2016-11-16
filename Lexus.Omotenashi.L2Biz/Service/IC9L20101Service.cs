@@ -478,6 +478,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 //TODO 存在有無確認方法は要確認
                 if (customerEntity != null)
                 {
+                    var yobiKbnInfo = this.DbContext.IC9L20101Repository.GetCustomersYobiKbn(customerEntity.CdKaisya, customerEntity.CdDcstmr, "02", "");
+                    Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(customerEntity, yobiKbnInfo);
+
                     try
                     {
                         var tvwl215mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL010T(customerEntity, transaction);
