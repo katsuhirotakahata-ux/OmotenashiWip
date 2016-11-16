@@ -231,16 +231,17 @@ relationClick = function (e) {
     }
 }
 
-OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {
+OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
+    var limgPath = $('#' + dragId).attr('data-limg');
     $('#' + dragId).parent().remove();
     if ($('.popupAddCompanion .faceList span:nth-last-child(2)').hasClass('hidden')) {
         $('.popupAddCompanion .faceList span:not(:last):not(.hidden)').next().removeClass('hidden');
     } else {
         $('.popupAddCompanion .faceList span:not(.hidden):first').prev().removeClass('hidden');
     }
-
-    $('.visitorinitInfo')
-    var visitorhtml = '<div class="visitorInfo hidden">' + $('.visitorinitInfo').html() + '</div>'
+    
+    var visitorhtml = $('<div class="visitorInfo hidden"></div>').html($('.visitorinitInfo').html())
+    $('.faceImg', visitorhtml).attr('src', limgPath);
     $('.visitorInfoList').append(visitorhtml);
 
     var html = "";
