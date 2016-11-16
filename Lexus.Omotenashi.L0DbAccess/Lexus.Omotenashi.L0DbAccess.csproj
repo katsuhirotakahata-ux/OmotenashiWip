@@ -67,14 +67,14 @@
     <Compile Include="Interface\IOC9L00213Repository.cs" />
     <Compile Include="Interface\ITeicyaSijiRepository.cs" />
     <Compile Include="Interface\ITenpoAreaRepository.cs" />
-    <Compile Include="Interface\IVisitorChipRepository.cs" />
+    <Compile Include="Interface\IChipRepository.cs" />
     <Compile Include="L0DbAccessContext.cs" />
     <Compile Include="OC9L00212Repository.cs" />
     <Compile Include="OC9L00213Repository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TeicyaSijiRepository.cs" />
     <Compile Include="TenpoAreaRepository.cs" />
-    <Compile Include="VisitorChipRepository.cs" />
+    <Compile Include="ChipRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

@@ -17,11 +17,11 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    public class VisitorChipService : BaseService<L0ServiceContext, L0DbAccessContext>, IVisitorChipService
+    public class ChipService : BaseService<L0ServiceContext, L0DbAccessContext>, IChipService
     {
 
         #region コンストラクタ
-        public VisitorChipService(L0ServiceContext serviceContext)
+        public ChipService(L0ServiceContext serviceContext)
             : base(serviceContext)
         {
         }

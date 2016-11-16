@@ -9,7 +9,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
-    public interface IVisitorChipService
+    public interface IChipService
     {
         /// <summary>
         /// お客様チップを複製、統合する
