@@ -34,13 +34,13 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// ŒŸ’m“ú
         /// </summary>
         [Column("DT_KENTI")]
-        public DateTime ?DtKenti { get; set; }
+        public DateTime? DtKenti { get; set; }
 
         /// <summary>
         /// ó•t“ú
         /// </summary>
         [Column("DT_UKETSIKE")]
-        public DateTime ?DtUketsike { get; set; }
+        public DateTime? DtUketsike { get; set; }
 
         /// <summary>
         /// “o˜^‚m‚n—¤x–¼Ì
@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// ‰“x“o˜^“ú
         /// </summary>
         [Column("DT_SHODO")]
-        public DateTime ?DtShodo { get; set; }
+        public DateTime? DtShodo { get; set; }
 
         /// <summary>
         /// w“ü“X•Ü–¼
@@ -286,7 +286,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// ‚¨oŒ}‚¦‰“š“ú
         /// </summary>
         [Column("DT_WEL")]
-        public DateTime ?DtWel { get; set; }
+        public DateTime? DtWel { get; set; }
 
         /// <summary>
         /// ‚¨oŒ}‚¦ƒXƒ^ƒbƒtƒR[ƒh
@@ -358,7 +358,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// ‘O‰ñ—ˆ“X“ú
         /// </summary>
         [Column("DT_ZRAITEN")]
-        public DateTime ?DtZraiten { get; set; }
+        public DateTime? DtZraiten { get; set; }
 
         /// <summary>
         /// ƒf[ƒ^ì¬“ú
