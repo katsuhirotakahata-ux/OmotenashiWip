@@ -122,7 +122,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 }
 
                 // コピーチップ作成
-                a.VisitorChipService.SetCopyChip(cdKaisya, cdTenpo, rtt, cstmr, chip, cdOpa);
+                a.ChipService.SetCopyChip(cdKaisya, cdTenpo, rtt, cstmr, chip, cdOpa);
                 this.Context.Success();
             }
             catch (Exception ex) 

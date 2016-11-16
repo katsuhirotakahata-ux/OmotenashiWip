@@ -46,6 +46,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// チップ区分：統合
         /// </summary>
         public const string OPERATION_MARGE = "1";
+        /// <summary>
+        /// チップ区分：登録
+        /// </summary>
+        public const string OPERATION_REGIST = "0";
+        /// <summary>
+        /// チップ区分：削除
+        /// </summary>
+        public const string OPERATION_DELETE = "1";
+        /// <summary>
+        /// チップ区分：復元
+        /// </summary>
+        public const string OPERATION_RESTORE = "2";
 
         #endregion
 
@@ -157,6 +169,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                                " chipNo:" + chipNo.ToString());
         }
 
+        public int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, int RttCd, int CstmrCd)
+        {
+            var ret = 0;
+            return ret;
+        }
         #region "ログ出力"
         /// <summary>
         /// Sqlログ出力

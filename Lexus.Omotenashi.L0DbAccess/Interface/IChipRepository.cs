@@ -62,21 +62,39 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int SetCreateChip_L301T(string kaisyaCd, string tenpoCd, int RttCd, int CstmrCd);
 
         /// <summary>
-        /// お客様チップを削除 (TVWL310T)
+        /// お客様チップの削除区分を１にする (TVWL310T)
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <returns></returns>
-        int SetDeleteChip_L310T(string kaisyaCd, string tenpoCd, int RttCd);
+        int SetUpdateChipDel_L310T(string kaisyaCd, string tenpoCd, int RttCd);
 
         /// <summary>
-        /// お客様チップを削除 (TVWL301T)
+        /// お客様チップの削除区分を１にする (TVWL301T)
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <returns></returns>
-        int SetDeleteChip_L301T(string kaisyaCd, string tenpoCd, int RttCd);
+        int SetUpdateChipDel_L301T(string kaisyaCd, string tenpoCd, int RttCd);
+
+        /// <summary>
+        /// お客様チップを復元する (TVWL310T)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <returns></returns>
+        int SetUpdateChipRes_L310T(string kaisyaCd, string tenpoCd, int RttCd);
+
+        /// <summary>
+        /// お客様チップを復元する (TVWL301T)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <returns></returns>
+        int SetUpdateChipRes_L301T(string kaisyaCd, string tenpoCd, int RttCd);
     }
 }

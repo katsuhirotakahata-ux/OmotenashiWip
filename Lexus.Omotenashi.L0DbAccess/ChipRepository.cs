@@ -167,42 +167,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// コピーチップを統合する
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="chipNo"></param>
-        /// <returns></returns>
-        public int SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine(" -- コピーチップ登録:統合 (AC9L30322)");
-            sb.AppendLine("UPDATE TVWL310T ");
-            sb.AppendLine("   SET KB_DELETE  = :KB_DELETE   ");
-            sb.AppendLine("     , DT_KOSIN   = SYSTIMESTAMP ");
-            sb.AppendLine("     , CD_KSNSYA  = :CD_KSNSYA   ");
-            sb.AppendLine("     , CD_KSNKINO = :CD_KSNKINO  ");
-            sb.AppendLine(" WHERE CD_KAISYA  = :CD_KAISYA   ");
-            sb.AppendLine("   AND CD_TENPO   = :CD_TENPO    ");
-            sb.AppendLine("   AND CD_RTT     = :CD_RTT      ");
-            sb.AppendLine("   AND NO_RCHIP   = :NO_RCHIP    ");
-
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
-            cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.DELETE);
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_RTT", rttCd);
-            cmd.Add(":NO_RCHIP", chipNo);
-            cmd.Add(":CD_KSNSYA", UserId);
-            cmd.Add(":CD_KSNKINO", ProgramId);
-
-            int count = this.ExecuteNonQuery(cmd);
-            return count;
-        }
-
-        /// <summary>
         /// お客様チップを作成する TVWL310T
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -233,13 +197,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_SKSIKINO,     ");
             sb.AppendLine("      CD_KSNKINO)      ");
             sb.AppendLine("  SELECT               ");
-            sb.AppendLine("     (CD_KAISYA,      ");
-            sb.AppendLine("      CD_TENPO,       ");
+            sb.AppendLine("     (CD_KAISYA,       ");
+            sb.AppendLine("      CD_TENPO,        ");
             sb.AppendLine("      :CD_RTT,         ");
             sb.AppendLine("      :CD_CSTMR,       ");
             sb.AppendLine("      :NO_RCHIP,       ");
             sb.AppendLine("      :KB_RCHIP,       ");
-            sb.AppendLine("      :CD_TAREA,       ");
+            sb.AppendLine("      CD_TAREA,        ");
             sb.AppendLine("      NULL,            ");
             sb.AppendLine("      :KB_TSIJI,       ");
             sb.AppendLine("      NULL,            ");
@@ -253,7 +217,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  FROM TVWL301M        ");
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("   AND CD_TENPO  = :CD_TENPO ");
-            sb.AppendLine("   AND ");
+            sb.AppendLine("   AND KB_TAREA  = :KB_TAREA ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -262,6 +226,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_RTT", RttCd);
             cmd.Add(":CD_CSTMR", CstmrCd);
             cmd.Add(":NO_RCHIP", 1);
+            cmd.Add(":KB_TAREA", L3Constant.DB.KB_TAREA.RAITEN);
             cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
             cmd.Add(":KB_TSIJI", L3Constant.DB.KB_TSIJI.NONE);
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
@@ -330,20 +295,20 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// お客様チップを削除する TVWL310T
+        /// お客様チップの削除区分を１にする TVWL310T
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <returns></returns>
-        public int SetDeleteChip_L310T(string kaisyaCd, string tenpoCd, int RttCd)
+        public int SetUpdateChipDel_L310T(string kaisyaCd, string tenpoCd, int RttCd)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("  --お客様チップの削除 (TVWL310T) ");
-            sb.AppendLine("  DELETE FRON TVWL310T ");
-            sb.AppendLine("   WHERE CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("     AND CD_TENPO  = :CD_TENPO  ");
-            sb.AppendLine("     AND CD_RTT    = :CD_RTT    ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -356,20 +321,20 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// お客様チップを削除する TVWL301T
+        /// お客様チップの削除区分を１にする TVWL301T
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <returns></returns>
-        public int SetDeleteChip_L301T(string kaisyaCd, string tenpoCd, int RttCd)
+        public int SetUpdateChipDel_L301T(string kaisyaCd, string tenpoCd, int RttCd)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("  --お客様チップの削除 (TVWL301T) ");
-            sb.AppendLine("  DELETE FROM TVWL301T  ");
-            sb.AppendLine("     AND CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("     AND CD_TENPO  = :CD_TENPO  ");
-            sb.AppendLine("     AND CD_RTT    = :CD_RTT    ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -381,6 +346,43 @@ namespace Lexus.Omotenashi.L0DbAccess
             return count;
         }
 
+        public int SetUpdateChipRes_L310T(string kaisyaCd, string tenpoCd, int RttCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_RTT", RttCd);
+
+            int count = this.ExecuteNonQuery(cmd);
+            return count;
+        }
+
+        public int SetUpdateChipRes_L301T(string kaisyaCd, string tenpoCd, int RttCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+            sb.AppendLine("  ");
+
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_RTT", RttCd);
+
+            int count = this.ExecuteNonQuery(cmd);
+            return count;
+        }
         #endregion
     }
 }
