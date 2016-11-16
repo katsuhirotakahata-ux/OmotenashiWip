@@ -162,6 +162,8 @@
     <Content Include="Content\OC9L00209.css" />
     <Content Include="Content\OC9L00210.css" />
     <Content Include="Content\OC9L00211.css" />
+    <Content Include="Content\OC9L00212.css" />
+    <Content Include="Content\OC9L00213.css" />
     <Content Include="Content\SC9L00401.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
