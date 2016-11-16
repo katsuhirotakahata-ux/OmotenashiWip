@@ -29,9 +29,37 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
         }
 
-        public ActionResult Index()
+        /// <summary>
+        /// 詳細画面初期描画
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdRtt"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public ActionResult Index(string cdKaisya, string cdTenpo, string cdRtt, string chipNo)
         {
-            return View();
+            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo));
+
+            try
+            {
+                //this.Context.SC9L30303.
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID , this.Context.UserId, ex));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            catch (Exception ex) 
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            
+            Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo));
+            return View(this.Model);
         }
     }
 }

@@ -8,5 +8,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
     /// </summary>
     public interface ISC9L30303Service
     {
+        /// <summary>
+        /// 共通部h人
+        /// </summary>
+        /// <param name="CdKaisya"></param>
+        /// <param name="CdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        SC9L30303Model GetParameter(string CdKaisya, string CdTenpo, int rttId);
     }
 }

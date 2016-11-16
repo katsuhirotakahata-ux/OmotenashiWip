@@ -41,6 +41,42 @@ namespace Lexus.Omotenashi.L3Biz.Common
         }
 
         /// <summary>
+        /// 例外時のエラーメッセージ表示(Exception)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="userId"></param>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public static string CreateCommonErrMsg(string funcId, string userId, Exception ex)
+        {
+            return String.Format("{0}, ErrMsg:{1}, StackTrace:{2}", CommonMsg(funcId, userId), ex.Message, ex.StackTrace);
+        }
+
+        /// <summary>
+        /// 例外時のエラーメッセージ表示(ApplicationException)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="userId"></param>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public static string CreateCommonErrMsg(string funcId, string userId, ApplicationException ex)
+        {
+            return String.Format("{0}, ErrMsg:{1}, StackTrace:{2}", CommonMsg(funcId, userId), ex.Message, ex.StackTrace);
+        }
+
+        /// <summary>
+        /// 例外時のエラーメッセージ表示(ArgumentException)
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="userId"></param>
+        /// <param name="ex"></param>
+        /// <returns></returns>
+        public static string CreateCommonErrMsg(string funcId, string userId, ArgumentException ex)
+        {
+            return String.Format("{0}, ErrMsg:{1}, StackTrace:{2}", CommonMsg(funcId, userId), ex.Message, ex.StackTrace);
+        }
+
+        /// <summary>
         /// コントローラ共通開始メッセージ作成
         /// </summary>
         /// <param name="UserId">端末ID</param>
