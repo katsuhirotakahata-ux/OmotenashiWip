@@ -44,6 +44,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Constant\L0Constant.cs" />
     <Compile Include="Constant\L2Constant.cs" />
     <Compile Include="DbUtil\Attribute\ColumnAttribute.cs" />
     <Compile Include="DbUtil\BaseDbAccessContext.cs" />
