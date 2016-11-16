@@ -38,7 +38,6 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Net.Http" />
-    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -61,6 +60,9 @@
     <Compile Include="Models\CustomerDetailsTodoModel.cs" />
     <Compile Include="Models\CustomerDetailsTodoStaffModel.cs" />
     <Compile Include="Models\LoginModel.cs" />
+    <Compile Include="Models\OC9L00212Model.cs" />
+    <Compile Include="Models\OC9L00213Model.cs" />
+    <Compile Include="Models\OC9L00213VisitorModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
@@ -77,14 +79,18 @@
     <Compile Include="Service\Interface\IGetReservationListService.cs" />
     <Compile Include="Service\Interface\IGetSettingMasterService.cs" />
     <Compile Include="Service\Interface\ILoginService.cs" />
+    <Compile Include="Service\Interface\IOC9L00212Service.cs" />
+    <Compile Include="Service\Interface\IOC9L00213Service.cs" />
     <Compile Include="Service\Interface\ITeicyaSijiService.cs" />
-    <Compile Include="Service\Interface\IVisitorChipService.cs" />
     <Compile Include="Service\Interface\ITenpoAreaService.cs" />
+    <Compile Include="Service\Interface\IVisitorChipService.cs" />
     <Compile Include="Service\L0ServiceContext.cs" />
     <Compile Include="Service\LoginService.cs" />
+    <Compile Include="Service\OC9L00212Service.cs" />
+    <Compile Include="Service\OC9L00213Service.cs" />
     <Compile Include="Service\TeicyaSijiService.cs" />
-    <Compile Include="Service\VisitorChipService.cs" />
     <Compile Include="Service\TenpoAreaService.cs" />
+    <Compile Include="Service\VisitorChipService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

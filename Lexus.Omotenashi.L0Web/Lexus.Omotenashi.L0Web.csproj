@@ -141,6 +141,8 @@
     <Compile Include="Controllers\OC9L00209Controller.cs" />
     <Compile Include="Controllers\OC9L00210Controller.cs" />
     <Compile Include="Controllers\OC9L00211Controller.cs" />
+    <Compile Include="Controllers\OC9L00212Controller.cs" />
+    <Compile Include="Controllers\OC9L00213Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -231,6 +233,8 @@
     <Content Include="Scripts\OC9L00209.js" />
     <Content Include="Scripts\OC9L00210.js" />
     <Content Include="Scripts\OC9L00211.js" />
+    <Content Include="Scripts\OC9L00212.js" />
+    <Content Include="Scripts\OC9L00213.js" />
     <Content Include="Scripts\SC9L00401.js" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
@@ -280,6 +284,8 @@
     <Content Include="Views\Shared\_OC9L00207.cshtml" />
     <Content Include="Views\Shared\_OC9L00206_Info.cshtml" />
     <Content Include="Views\Shared\_OC9L00206.cshtml" />
+    <Content Include="Views\Shared\_OC9L00212.cshtml" />
+    <Content Include="Views\Shared\_OC9L00213.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
