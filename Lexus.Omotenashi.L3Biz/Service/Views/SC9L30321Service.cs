@@ -53,9 +53,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int RegistStaffSchedule(CommonKey ck, string cdSyain, string dst, string category, string startDate, string endDate)
         {
-            DbContext.Connection.Open();
-            DbTransaction txn = DbContext.Connection.BeginTransaction();
-
             var now = DateTime.Now;
             var sd = DateTime.Parse(startDate);
             var dto = new StaffScheduleT_DTO(FUNC_ID, UserId);
@@ -68,30 +65,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 dto.MjSchedule = dst;
             }
             dto.DtSchedule = sd.Date;
-            dto.NoSeq = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, cdSyain.PadRight(6), sd.Date, txn) + 1;
+            dto.NoSeq = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, cdSyain.PadRight(6), sd.Date, DbContext.TransactionHolder.Transaction) + 1;
             dto.DtScheduleStart = DateTime.Parse(startDate);
             dto.DtScheduleEnd = DateTime.Parse(endDate);
             dto.DtSakusei = now;
             dto.DtKosin = now;
 
-            int ret = ReturnCode.SUCCESS;
-            try
-            {
-                if (1 == DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction))
-                {
-                    txn.Commit();
-                }
-            }
-            catch (Exception ex)
-            {
-                txn.Rollback();
-                ret = ReturnCode.ERR_DB_DUPLICATE;
-            }
-            finally
-            {
-                DbContext.Connection.Close();
-            }
-            return ret;
+            DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            return ReturnCode.SUCCESS;
         }
     }
 }

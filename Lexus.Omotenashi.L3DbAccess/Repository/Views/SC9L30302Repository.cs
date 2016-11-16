@@ -322,37 +322,52 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText =
                     @"-- お客様行先管理画面
                       SELECT
-                        L311T.CD_KAISYA,
-                        L311T.CD_TENPO,
-                        L311T.CD_SYAIN,
-                        L311T.DT_SCHEDULE,
-                        L311T.DT_SCHESTAT,
-                        L311T.DT_SCHEEND,
-                        L311T.KB_SCHEDULE,
-                        L311T.MJ_SCHEDULE,
+                        L222M.CD_KAISYA,
+                        L222M.CD_TENPO,
+                        L222M.CD_SYAIN,
                         L222M.KJ_SYAINMEI,
-                        T1.MAX_SEQ_NO
+                        T2.DT_SCHEDULE,
+                        T2.DT_SCHESTAT,
+                        T2.DT_SCHEEND,
+                        T2.KB_SCHEDULE,
+                        T2.MJ_SCHEDULE
                       FROM
-                        TVWL311T L311T,
                         TVWL222M L222M,
-                        (select
-                           TVWL311T.CD_SYAIN,
-                           MAX(TVWL311T.NO_SEQ) as MAX_SEQ_NO
-                         FROM
-                           TVWL311T
+                        (SELECT
+                          L222M.CD_KAISYA,
+                          L222M.CD_TENPO,
+                          L222M.CD_SYAIN,
+                          L222M.KJ_SYAINMEI,
+                          L311T.CD_KAISYA,
+                          L311T.CD_TENPO,
+                          L311T.DT_SCHEDULE,
+                          L311T.DT_SCHESTAT,
+                          L311T.DT_SCHEEND,
+                          L311T.KB_SCHEDULE,
+                          L311T.MJ_SCHEDULE,
+                          T1.MAX_SEQ_NO
+                        FROM
+                          TVWL222M L222M,
+                          TVWL311T L311T,
+                          (select
+                             TVWL311T.CD_SYAIN,
+                             MAX(TVWL311T.NO_SEQ) as MAX_SEQ_NO
+                           FROM
+                             TVWL311T
+                           WHERE
+                                 TVWL311T.CD_KAISYA   = :kaisyaCd
+                             AND TVWL311T.CD_TENPO    = :tenpoCd
+                             AND TO_DATE(TVWL311T.DT_SCHEDULE) = TO_DATE(:today)
+                           GROUP BY
+                             TVWL311T.CD_SYAIN) T1
                          WHERE
-                               TVWL311T.CD_KAISYA   = :kaisyaCd
-                           AND TVWL311T.CD_TENPO    = :tenpoCd
-                           AND TO_DATE(TVWL311T.DT_SCHEDULE) = TO_DATE(:today)
-                         GROUP BY
-                           TVWL311T.CD_SYAIN) T1
-                      WHERE
-                            L311T.CD_KAISYA            = :kaisyaCd
-                        AND L311T.CD_TENPO             = :tenpoCd
-                        AND TO_DATE(L311T.DT_SCHEDULE) = TO_DATE(:today)
-                        AND L311T.NO_SEQ               = T1.MAX_SEQ_NO
-                        AND L311T.CD_SYAIN             = L222M.CD_SYAIN(+)
-                        AND L311T.CD_SYAIN             = T1.CD_SYAIN(+)";
+                               L222M.CD_KAISYA            = :kaisyaCd
+                           AND L222M.CD_TENPO             = :tenpoCd
+                           AND L222M.CD_SYAIN             = L311T.CD_SYAIN(+)
+                           AND L311T.NO_SEQ               = T1.MAX_SEQ_NO
+                           AND TO_DATE(L311T.DT_SCHEDULE) = TO_DATE(:today)) T2
+                       WHERE
+                         L222M.CD_SYAIN = T2.CD_SYAIN(+)";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));

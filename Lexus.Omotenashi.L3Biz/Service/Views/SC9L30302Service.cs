@@ -384,17 +384,29 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public IEnumerable<Staff> GetStaffData(CommonKey ck)
         {
+            var wrapper = new Func<DataRow, string, object, object>((row, colName, def) =>
+            {
+                if (row[colName] == DBNull.Value)
+                {
+                    return def;
+                }
+                else
+                {
+                    return row[colName];
+                }
+            });
+
             var staffs = this.DbContext.SC9L30302.GetStaffData(ck.KaisyaCd, ck.TenpoCd);
 
             foreach (DataRow s in staffs.Rows)
             {
                 yield return new Staff()
                 {
-                    id = s[StaffScheduleT_DTO.CD_SYAIN].ToString(),
-                    name = s["KJ_SYAINMEI"].ToString(),
-                    category = s[StaffScheduleT_DTO.KB_SCHEDULE].ToString().Trim(),
-                    detail = s[StaffScheduleT_DTO.MJ_SCHEDULE].ToString(),
-                    end = ((DateTime)s[StaffScheduleT_DTO.DT_SCHEDULE_END]).ToString("HH:mm")
+                    id = wrapper(s, StaffScheduleT_DTO.CD_SYAIN, "").ToString(),
+                    name = wrapper(s, "KJ_SYAINMEI", "").ToString(),
+                    category = wrapper(s, StaffScheduleT_DTO.KB_SCHEDULE, "1").ToString().Trim(),
+                    detail = wrapper(s, StaffScheduleT_DTO.MJ_SCHEDULE, "").ToString(),
+                    end = ((DateTime)wrapper(s, StaffScheduleT_DTO.DT_SCHEDULE_END, DateTime.Now)).ToString("HH:mm")
                 };
             }
         }

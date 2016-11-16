@@ -143,7 +143,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             if (txn != null)
                 cmd.Transaction = txn;
 
-            decimal ret = (decimal)cmd.ExecuteScalar();
+            decimal ret = (decimal)ExecuteScalar(cmd);
             return Decimal.ToInt32(ret);
         }
         #endregion

@@ -61,16 +61,37 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns>View</returns>
         public ActionResult RegistStaffSchedule(string scId, string date, string detail, string category, string startDate, string endDate)
         {
-            var ck = CreateCommonKey();
+            int ret = ReturnCode.SUCCESS;
+            try
+            {
+                Context.Start();
+                var ck = CreateCommonKey();
 
-            Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
+                Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
 
-            // SCスケジュール登録
-            var ret = Context.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
-            // SC在店設定変更通知
-            Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
-            
-            Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
+                // SCスケジュール登録
+                ret = Context.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
+                // SC在店設定変更通知
+                Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
+
+                Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
+                Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                Context.Abort();
+                ret = ReturnCode.ERR_ARG;
+            }
+            catch (ApplicationException ex)
+            {
+                Context.Abort();
+                ret = ReturnCode.ERR_SEQUENCE;
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                ret = ReturnCode.ERR_SEQUENCE;
+            }
             return Json(ret);
         }
     }
