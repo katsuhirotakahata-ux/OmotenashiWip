@@ -118,7 +118,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        public int id { get; set; }
+        public decimal id { get; set; }
         /// <summary>
         /// チップNo
         /// </summary>
@@ -321,7 +321,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 var row = dt.Rows[0];
                 var visitor = new Visitor();
 
-                visitor.id = Decimal.ToInt32((decimal)wrapper(row, VisitorTenpoInfoT_DTO.CD_RTT, 0m));
+                visitor.id = (decimal)wrapper(row, VisitorTenpoInfoT_DTO.CD_RTT, 0m);
                 visitor.chipNo = Decimal.ToInt32((decimal)wrapper(row, VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, 1m));
                 visitor.chipType = wrapper(row, VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, "1").ToString();
                 visitor.cstmrId = Decimal.ToInt32((decimal)wrapper(row, SC9L30302Repository.CD_CSTMR, 0m));
@@ -508,29 +508,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var ret = ServiceContext.visitorSetSC.Set(ck, cs);
             if (ret == ReturnCode.SUCCESS)
             {
-                var context = new L0ServiceContext(FUNC_ID);
-                var param = new Dictionary<string, string>();
-                param[PushNotify.RTT_CD] = cs.rttCd.ToString();
-                param[PushNotify.SYAIN_CD] = cs.syainCd;
-                param[PushNotify.SC_OPERATION_KBN] = cs.operationKbn;
-                try
-                {
-                    // TODO: 共通PUSH通知処理実装後書き換え
-                    //context.GeneralPurposeNotification.Notify(ck.KaisyaCd, ck.TenpoCd, ((int)PushNotify.ID.SC_REGISTER).ToString(), param);
-                    return ReturnCode.SUCCESS;
-                }
-                catch (ArgumentException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
-                catch (InvalidOperationException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
-                catch (ApplicationException ex)
-                {
-                    Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                }
+                var result = ServiceContext.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, ck, cs.rttCd);
+                return ReturnCode.SUCCESS;
             }
             return ret;
         }

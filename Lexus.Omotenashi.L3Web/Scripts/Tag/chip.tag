@@ -521,9 +521,10 @@
      /**
       * チップ更新
       */
-     self.app.ev.on('UpdateChip', function(rttId, chipNo) {
-         if (self.id == rttId && self.no == chipNo)
-            self.refresh();
+     self.app.ev.on('UpdateChip', function(arg) {
+         if (self.id == arg.rttId && self.no == arg.chipNo) {
+             self.refresh();
+        }
      })
 
      ///

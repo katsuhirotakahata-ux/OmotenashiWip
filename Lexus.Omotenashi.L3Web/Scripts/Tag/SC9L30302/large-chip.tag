@@ -376,8 +376,8 @@
      /**
       * チップ更新
       */
-     self.app.ev.on('UpdateChip', function(rttId) {
-         if (self.id == rttId)
+     self.app.ev.on('UpdateChip', function(arg) {
+         if (self.id == arg.rttId && self.no == arg.chipNo)
              self.refresh();
      })
 

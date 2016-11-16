@@ -5,6 +5,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
     public interface IL3PushNotifyService
     {
         /// <summary>
+        /// 担当者紐づけ通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVisitorSetSc(string funcId, CommonKey ck, int rttId);
+
+        /// <summary>
         /// SC在店設定変更通知
         /// </summary>
         PushResult SendNotifyScScheduleSet(string funcId, CommonKey cmnKey);

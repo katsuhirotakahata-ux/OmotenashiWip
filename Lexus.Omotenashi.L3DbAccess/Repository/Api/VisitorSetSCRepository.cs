@@ -48,7 +48,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                         TVWL225T.CD_RTT = :rttId";
 
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":outaiSc", outaiSc));
+                if (outaiSc == null)
+                    cmd.Parameters.Add(new OracleParameter(":outaiSc", DBNull.Value));
+                else
+                    cmd.Parameters.Add(new OracleParameter(":outaiSc", outaiSc));
                 cmd.Parameters.Add(new OracleParameter(":now", DateTime.Now));
                 cmd.Parameters.Add(new OracleParameter(":funcId", FUNC_ID));
                 cmd.Parameters.Add(new OracleParameter(":userId", UserId));

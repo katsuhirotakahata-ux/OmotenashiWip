@@ -311,6 +311,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         /// <summary>
+        /// 応対SC紐づけ通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyVisitorSetSc(string funcId, CommonKey ck, int rttId)
+        {
+            Dictionary<string, string> param = GetCommonParameter(ck);
+            param[PushNotify.RTT_CD] = rttId.ToString();
+            return SendNotify(PushNotify.ID.VISITOR_SET_SC_VISITOR, funcId, ck, param);
+        }
+
+        /// <summary>
         /// SC在店設定変更通知
         /// </summary>
         public PushResult SendNotifyScScheduleSet(string funcId, CommonKey cmnKey)

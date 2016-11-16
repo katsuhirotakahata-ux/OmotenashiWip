@@ -257,6 +257,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L310T.CD_CSTMR,
                         L310T.KB_RCHIP,
                         L310T.KB_TSIJI,
+                        L310T.KB_DELETE,
 
                         L301T.CD_RTT,
                         L301T.KB_THUYO,
@@ -302,6 +303,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         AND L310T.CD_KAISYA  = :kaisyaCd
                         AND L310T.CD_TENPO   = :tenpoCd
                         AND L310T.NO_RCHIP   = :chipNo
+                        AND L310T.KB_DELETE  = :kbDelete
                         AND L310T.CD_RTT     = L301T.CD_RTT(+)
                         AND L310T.CD_RTT     = L225T.CD_RTT(+)
                         AND L310T.CD_CSTMR   = L010T.CD_CSTMR(+)
@@ -310,6 +312,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
                 cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
+                cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
