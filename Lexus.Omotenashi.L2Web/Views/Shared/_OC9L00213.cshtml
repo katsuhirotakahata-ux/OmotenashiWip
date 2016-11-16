@@ -147,8 +147,8 @@
                     </ul>
                 </div>
             }
-        }
-        <div class="visitorinitInfo hidden">
+         }
+         <div class="visitorinitInfo hidden">
             <div class="visitorInfo1">
                 <ul class="inputRow">
                     <li class="inputRowCol4 inputRowlabel">お名前</li>
@@ -199,7 +199,7 @@
                 <div class="btn-kankei" value="2">お子様</div>
                 <div class="btn-kankei" value="3">ご両親</div>
                 <div class="btn-kankei" value="4">ご友人</div>
-                <div class="btn-kankei" value="9">その他</div>
+                <div class="btn-kankei" value="5">その他</div>
             </div>
             <div class="faceAuthentication">
                 <div class="faceListLeftArrow"></div>
@@ -210,11 +210,11 @@
                         {
                             if (i < 8)
                             {
-                                <span class="faceChip pac"><img id="@vmodel.nopeggingList[i].kaotutiCd" class="faceImg" src="@vmodel.nopeggingList[i].skaoimgMj"/></span>
+                                <span class="faceChip pac"><img id="@vmodel.nopeggingList[i].kaotutiCd" class="faceImg" src="@vmodel.nopeggingList[i].skaoimgMj" data-Limg="@vmodel.nopeggingList[i].lkaoimgMj"/></span>
                             }
                             else
                             {
-                                <span class="faceChip pac hidden"><img id="@vmodel.nopeggingList[i].kaotutiCd" class="faceImg" src="@vmodel.nopeggingList[i].skaoimgMj"/></span>
+                                <span class="faceChip pac hidden"><img id="@vmodel.nopeggingList[i].kaotutiCd" class="faceImg" src="@vmodel.nopeggingList[i].skaoimgMj" data-Limg="@vmodel.nopeggingList[i].lkaoimgMj"/></span>
                             }
                         }
                     }

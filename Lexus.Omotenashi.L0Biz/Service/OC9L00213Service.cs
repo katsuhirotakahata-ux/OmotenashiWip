@@ -67,6 +67,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 OC9L00213VisitorModel nopegging = new OC9L00213VisitorModel();
                 nopegging.kaotutiCd = dto.kaotutiCd;
                 nopegging.skaoimgMj = FacePicPath + dto.skaoimgMj;
+                nopegging.lkaoimgMj = FacePicPath + dto.lkaoimgMj;
                 model.nopeggingList.Add(nopegging);
             }
 

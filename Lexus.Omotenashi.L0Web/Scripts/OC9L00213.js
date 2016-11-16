@@ -113,17 +113,7 @@ OC9L00213.setModel = function(data) {
     });
 
     //face
-    $('.faceList span:not(.pac)').on('click', function (e) {
-
-        if (!$(this).hasClass('FSelected')) {
-            $(this).addClass('FSelected');
-            $(this).siblings().removeClass('FSelected');
-
-            var index = $('.faceList span').index(this);
-            $('.visitorInfo:not(.hidden)').addClass('hidden');
-            $('.visitorInfo:eq(' + index + ')').removeClass('hidden');
-        }
-    });
+    $('.faceList span:not(.pac)').on('click', facechipClick);
 
     //閉じるボタン
     $('.closeButton').on('click', function () {
@@ -174,21 +164,17 @@ OC9L00213.setModel = function(data) {
     );
 
     //続柄ボタン
-    $('.inputRowBoxArea').children('.inputRowBox1').on('click', function (e) {
-        if (!$(this).hasClass('activebtn')) {
-            $(this).addClass('activebtn');
-            $(this).siblings('.inputRowBox1').removeClass('activebtn');
-            if(!$(this).closest('.visitorInfo').hasClass('modified')){
-                $(this).closest('.visitorInfo').addClass('modified');
-            }
-        }
-    });
+    $('.inputRowBoxArea').children('.inputRowBox1').on('click', relationClick);
 
     //delボタン
     $('.delFacebtn').on('click', delbtnClick);
 
     //初期表示
-    $('.faceList:not(.pac) span:first').click();
+    if ($('.faceList:not(.pac) span:first').length == 0) {
+        $('.visitorinitInfo').show();
+    } else {
+        $('.faceList:not(.pac) span:first').click();
+    }
 
     //INPUT修正
     $('input', '.popupChip.visitChip').change(function () {
@@ -229,15 +215,33 @@ facechipClick = function (e) {
     }
 }
 
-OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {
+relationClick = function (e) {
+    if (!$(this).hasClass('activebtn')) {
+        //本人の場合
+        if ($(this).index() == 0) {
+            $('.inputRowBoxArea li:last', '.original').click();
+            $('.original').removeClass('original');
+            $(this).closest('.visitorInfo').addClass('original');
+        }
+        $(this).addClass('activebtn');
+        $(this).siblings('.inputRowBox1').removeClass('activebtn');
+        if(!$(this).closest('.visitorInfo').hasClass('modified')){
+            $(this).closest('.visitorInfo').addClass('modified');
+        }
+    }
+}
+
+OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
+    var limgPath = $('#' + dragId).attr('data-limg');
     $('#' + dragId).parent().remove();
     if ($('.popupAddCompanion .faceList span:nth-last-child(2)').hasClass('hidden')) {
         $('.popupAddCompanion .faceList span:not(:last):not(.hidden)').next().removeClass('hidden');
     } else {
         $('.popupAddCompanion .faceList span:not(.hidden):first').prev().removeClass('hidden');
     }
-
-    var visitorhtml = '<div class="visitorInfo hidden">' + $('.visitorinitInfo').html() + '</div>'
+    
+    var visitorhtml = $('<div class="visitorInfo hidden"></div>').html($('.visitorinitInfo').html())
+    $('.faceImg', visitorhtml).attr('src', limgPath);
     $('.visitorInfoList').append(visitorhtml);
 
     var html = "";
@@ -265,6 +269,11 @@ OC9L00213.FaceDragRelationChip = function(dragId, dropVal,addHtml) {
     //delボタン
     $('.delFacebtn').off();
     $('.delFacebtn').on('click', delbtnClick);
+
+    //続柄ボタン
+    $('.inputRowBoxArea').children('.inputRowBox1').off();
+    $('.inputRowBoxArea').children('.inputRowBox1').on('click', relationClick);
+    $('.inputRowBoxArea li:eq(' + dropVal + ')', '.visitorInfo:last').click();
 
     $('.visitorinitInfo').hide();
 }
