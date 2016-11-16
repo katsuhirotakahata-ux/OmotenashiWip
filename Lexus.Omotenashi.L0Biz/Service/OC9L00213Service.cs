@@ -56,6 +56,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 visitor.zokugaraKb = dto.zokugaraKb;
                 visitor.skaoimgMj = FacePicPath + dto.skaoimgMj;
                 visitor.lkaoimgMj = FacePicPath + dto.lkaoimgMj;
+                visitor.ukestCd = dto.ukestCd;
                 model.visitorList.Add(visitor);
             }
 
@@ -72,31 +73,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             return model;
-        }
-
-        /// <summary>
-        /// 保存
-        /// </summary>
-        /// <param name="model">保存データ</param>
-        public void Commit(OC9L00213Model model)
-        {
-            List<OC9L00213DTO> list = new List<OC9L00213DTO>();
-            foreach (OC9L00213VisitorModel visitor in model.visitorList)
-            {
-                OC9L00213DTO dto = new OC9L00213DTO();
-                dto.rttCd = visitor.rttCd;
-                dto.kaotutiCd = visitor.kaotutiCd;
-                dto.okyakuseKn = visitor.okyakuseKn;
-                dto.okyakumeKn = visitor.okyakumeKn;
-                dto.okyakumKj = visitor.okyakumKj;
-                if (visitor.zokugaraKb > 4) { 
-                    dto.zokugaraKb = 9; 
-                } else { 
-                    dto.zokugaraKb = visitor.zokugaraKb;
-                }
-                list.Add(dto);
-            }
-            this.DbContext.OC9L00213.UpdateOC9L00213(list);
         }
 
         /// <summary>
