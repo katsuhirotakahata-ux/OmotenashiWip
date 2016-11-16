@@ -74,7 +74,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     switch (visitor.actionFlg)
                     {
                         case 0://add
-                            l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd);
+                            l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
+                                                                                           visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
                             break;
                         case 1://modify
                             l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
