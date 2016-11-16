@@ -91,7 +91,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
 
 
-                /// <summary>
+        /// <summary>
         /// コピーチップ作成API
         /// </summary>
         public ActionResult SetVisitorChipCopy(string cdKaisya, string cdTenpo, string cdRtt, string NoChip, string cdCstmr, string cdOpa, string stringType)

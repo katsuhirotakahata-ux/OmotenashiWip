@@ -59,6 +59,7 @@
     <Compile Include="Interface\Api\ITeicyaResultRepository.cs" />
     <Compile Include="Interface\Api\ITenpoAreaInfoRepository.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
+    <Compile Include="Interface\Api\IVisitorSetSCRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
     <Compile Include="Interface\IL3PushNotifyRepository.cs" />
@@ -73,6 +74,7 @@
     <Compile Include="Repository\Api\TeicyaResultRepository.cs" />
     <Compile Include="Repository\Api\TenpoAreaInfoRepository.cs" />
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
+    <Compile Include="Repository\Api\VisitorSetSCRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
     <Compile Include="Repository\L3PushNotifyRepository.cs" />
     <Compile Include="Repository\Views\SC9L30302Repository.cs" />

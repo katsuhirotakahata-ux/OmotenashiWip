@@ -176,9 +176,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public string tableNo { get; set; }
         /// <summary>
-        /// 担当SC社員コード
+        /// 応対SC社員コード
         /// </summary>
         public string scId { get; set; }
+        /// <summary>
+        /// 応対SC社員名
+        /// </summary>
+        public string scName { get; set; }
         /// <summary>
         /// 呈茶指示区分
         /// </summary>
@@ -324,7 +328,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.kanaSei = wrapper(row, SC9L30302Repository.KN_MEIGISEI, string.Empty).ToString();
                 visitor.kanaMei = wrapper(row, SC9L30302Repository.KN_MEIGIMEI, string.Empty).ToString();
                 visitor.entryDate = ((DateTime)wrapper(row, SC9L30302Repository.DT_UKETSUKE, DateTime.Now)).ToString("HH:mm");
-                visitor.outsideDate = wrapper(row, SC9L30302Repository.TM_MODORI, "0000").ToString().Substring(0, 2) + ":" +
+                visitor.outsideDate =
+                    wrapper(row, SC9L30302Repository.TM_MODORI, "0000").ToString().Substring(0, 2) +
+                    ":" +
                     wrapper(row, SC9L30302Repository.TM_MODORI, "0000").ToString().Substring(2, 2);
                 visitor.vehicle = wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString();
                 visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();
@@ -336,11 +342,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.teaServing = Int32.Parse(wrapper(row, VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, "0").ToString());
                 visitor.teaRequire = Int32.Parse(wrapper(row, VisitorStatusT_DTO.KB_THUYO, "0").ToString());
                 visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, "/image/sc9l30302/noimage1.png").ToString();
-                //visitor.reports = "繋がり度" + row[SC9L30302Repository.MJ_TUNAGARI].ToString() + "、重要度" + row[SC9L30302Repository.MJ_JUYO].ToString();
+                visitor.reports =
+                    wrapper(row, SC9L30302Repository.KJ_KYYOBIT1, "繋がり度").ToString() +
+                    wrapper(row, SC9L30302Repository.KJ_KYAYOBI1, string.Empty).ToString() +
+                    "、" +
+                    wrapper(row, SC9L30302Repository.KJ_KYYOBIT2, "重要度").ToString() +
+                    wrapper(row, SC9L30302Repository.KJ_KYAYOBI2, string.Empty).ToString();
                 visitor.notes = string.Empty;
-                // TODO: 来店者メモ取得
-                visitor.memo = @"濃い目のコーヒー。
-ミルク×１、砂糖×２";
+                visitor.memo = wrapper(row, SC9L30302Repository.MJ_RTMEMO, string.Empty).ToString();
+                visitor.scId = wrapper(row, "CD_OUTAISC", string.Empty).ToString();
+                visitor.scName = wrapper(row, "KJ_SYAINMEI", string.Empty).ToString();
+                
                 return visitor;
             }
             else

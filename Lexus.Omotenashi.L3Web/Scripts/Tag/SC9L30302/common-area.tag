@@ -501,6 +501,8 @@
      ///
 
      // optsからメンバー変数に値を格納
+     if (opts.tarea === undefined)
+        return;
      self.areaCd = opts.tarea;
      self.category = opts.category;   // 店内エリア区分:店内エリアのコード値
      self.area = self.app.areas[self.areaCd];

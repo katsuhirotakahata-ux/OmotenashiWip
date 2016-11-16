@@ -530,12 +530,14 @@ var L30302Model;
          * @param {string} cdKaisya - 会社コード
          * @param {string} cdTenpo - 店舗コード
          * @param {string} cdRtt - 来店通知ID
+         * @param {string} chipNo - チップNo
          */
-        self.popupVisitorDetail = function (cdKaisya, cdTenpo, cdRtt) {
+        self.popupVisitorDetail = function (cdKaisya, cdTenpo, cdRtt, chipNo) {
             var url = L30302Model.Setting.Screen.Detail +
                 '?cdKaisya=' + encodeURIComponent(cdKaisya) +
                 '&cdTenpo=' + encodeURIComponent(cdTenpo) +
-                '&cdRtt=' + encodeURIComponent(cdRtt);
+                '&cdRtt=' + encodeURIComponent(cdRtt) +
+                '&chipNo=' + encodeURIComponent(chipNo);
             L3Common.openPopup({
                 id: L30302.POPUP,
                 size: [1080, 1920],
@@ -1245,7 +1247,7 @@ $(function () {
      * @property {number} rttId - 来店通知ID
      */
     app.ev.on('PopupVisitorDetail', function (data) {
-        biz.popupVisitorDetail(L30302Model.Setting.CdKaisya, L30302Model.Setting.CdTenpo, data.rttId);
+        biz.popupVisitorDetail(L30302Model.Setting.CdKaisya, L30302Model.Setting.CdTenpo, data.rttId, data.chipNo);
     });
 
     /**

@@ -191,9 +191,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string KN_MEIGIMEI = "KN_MEIGIMEI";    // 名義カナ名
         public const string KN_SIYOSEI = "KN_SIYOSEI";      // 使用者カナ姓
         public const string KN_SIYOMEI = "KN_SIYOMEI";      // 使用者カナ名
-        public const string MJ_TUNAGARI = "MJ_TUNAGARI";    // 繋がり度
-        public const string MJ_JUYO = "MJ_JUYO";            // 重要度
         public const string MJ_SKAOIMG = "MJ_SKAOIMG";      // 顔写真パス
+        public const string KJ_KYYOBIT1 = "KJ_KYYOBIT1"; 
+        public const string KJ_KYAYOBI1 = "KJ_KYAYOBI1";
+        public const string KJ_KYYOBIT2 = "KJ_KYYOBIT2";
+        public const string KJ_KYAYOBI2 = "KJ_KYAYOBI2";
+        public const string MJ_RTMEMO = "MJ_RTMEMO";        // 来店メモ
 
         /// <summary>
         /// DBNullをチェックして返す関数を生成する
@@ -251,42 +254,49 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L310T.CD_RTT,
                         L310T.CD_TABLENO,
                         L310T.NO_RCHIP,
+                        L310T.CD_CSTMR,
                         L310T.KB_RCHIP,
-                        L301T.CD_RTT,
                         L310T.KB_TSIJI,
+
+                        L301T.CD_RTT,
                         L301T.KB_THUYO,
+                        
                         L225T.CD_RTT,
                         L225T.DT_UKETSIKE,
                         L225T.NO_NOSEIRI,
                         L225T.CD_CSTMR,
                         L225T.KN_MEIGISEI,
                         L225T.KN_MEIGIMEI,
+                        L225T.KJ_KYYOBIT1,
+                        L225T.KJ_KYAYOBI1,
+                        L225T.KJ_KYYOBIT2,
+                        L225T.KJ_KYAYOBI2,
                         L225T.MJ_SYASYU,
                         L225T.MJ_COLOR,
                         L225T.CD_MOKUTEKI,
                         L225T.MJ_MOKUTEKI,
+                        L225T.CD_TODOID,
+                        L225T.FG_RYUUI,
+                        L225T.FG_TOKUBETU,
+                        L225T.FG_TANJYOBI,
                         L225T.TM_MODORI,
-                        L226T.CD_KAOTUTI,
-                        L226T.MJ_SKAOIMG,
-                        L227T.CD_RTT,
-                        L227T.CD_KAOTUTI,
-                        T1.DT_TEICYA
+                        L225T.CD_OUTAISC,
+
+                        L222M.CD_SYAIN,
+                        L222M.KJ_SYAINMEI,
+                        
+                        L010T.CD_CSTMR,
+                        L010T.KB_SEX,
+                        L010T.MJ_SKAOIMG,
+                        L010T.MJ_RTMEMO
                       FROM
+                        TVWL010T L010T,
                         TVWL310T L310T,
                         TVWL301T L301T,
+                        TVWL222M L222M,
                         TVWL225T L225T,
                         TVWL226T L226T,
-                        TVWL227T L227T,
-                        (SELECT
-                           L303T.CD_RTT,
-                           MAX(L303T.DT_TEICYA) as DT_TEICYA
-                         FROM
-                           TVWL303T L303T
-                         WHERE
-                               L303T.CD_RTT    = :rttId
-                           AND L303T.CD_KAISYA = :kaisyaCd
-                           AND L303T.CD_TENPO  = :tenpoCd
-                         GROUP BY L303T.CD_RTT) T1
+                        TVWL227T L227T
                       WHERE
                             L310T.CD_RTT     = :rttId
                         AND L310T.CD_KAISYA  = :kaisyaCd
@@ -294,9 +304,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         AND L310T.NO_RCHIP   = :chipNo
                         AND L310T.CD_RTT     = L301T.CD_RTT(+)
                         AND L310T.CD_RTT     = L225T.CD_RTT(+)
-                        AND L310T.CD_RTT     = T1.CD_RTT(+)
-                        AND L225T.CD_RTT     = L227T.CD_RTT(+)
-                        AND L227T.CD_KAOTUTI = L226T.CD_KAOTUTI(+)";
+                        AND L310T.CD_CSTMR   = L010T.CD_CSTMR(+)
+                        AND L225T.CD_OUTAISC = L222M.CD_SYAIN(+)";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));

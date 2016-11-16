@@ -33,12 +33,19 @@
      .L30302-sc-title-text {
         margin: 0;
      }
+     .L30302-staffs-outer {
+         height: 698px;
+         overflow: hidden;
+         width: 300px;
+     }
      .L30302-staffs {
          box-sizing: border-box;
          display: block;
          float: none;
          height: 100%;
          padding: 10px;
+         overflow-y: scroll;
+         width: 320px;
      }
     </style>
 
@@ -46,9 +53,11 @@
         <div class="L30302-sc-title-area">
             <p class="L30302-sc-title-text">SC</p>
         </div>
-        <div class="L30302-staffs">
-            <div each="{list}">
-                <sc-chip sc="{id}"></sc-chip>
+        <div class="L30302-staffs-outer">
+            <div class="L30302-staffs">
+                <div each="{list}">
+                    <sc-chip sc="{id}"></sc-chip>
+                </div>
             </div>
         </div>
     </div>

@@ -19,10 +19,12 @@
          width: 100%;
      }
      .L30302-tr {
+         height: 100%;
          margin: 0;
          padding: 0;
      }
      .L30302-td {
+         height: 100%;
          margin: 0;
          padding: 0;
      }
@@ -31,7 +33,6 @@
          float: none;
          height: 100%;
          vertical-align: top;
-         width: 100%;
      }
     </style>
 
@@ -58,19 +59,19 @@
             <tbody class="L30302-tbody">
                 <tr class="L30302-tr" style="height: {height}px;">
                     <td class="L30302-td" each="{first}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
-                        <common-area category="{parent.storeCategory}" tarea="{areaCd}" style="height: {maxHeight}px;">
+                        <common-area category="01" tarea="{areaCd}" style="height: {maxHeight}px;">
                         </common-area>
                     </td>
                 </tr>
                 <tr class="L30302-tr" style="height: {height}px;">
                     <td class="L30302-td" each="{second}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
-                        <common-area category="{parent.storeCategory}" tarea="{areaCd}" style="height: {maxHeight}px;">
+                        <common-area category="01" tarea="{areaCd}" style="height: {maxHeight}px;">
                         </common-area>
                     </td>
                 </tr>
                 <tr class="L30302-tr" style="height: {height}px;">
                     <td class="L30302-td" each="{third}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
-                        <common-area category="{parent.storeCategory}" tarea="{areaCd}" style="height: {maxHeight}px;">
+                        <common-area category="01" tarea="{areaCd}" style="height: {maxHeight}px;">
                         </common-area>
                     </td>
                 </tr>
@@ -79,30 +80,35 @@
     </div>
 
     <script>
-     var self = this
-     self.app = riot.mixin('App')
+     var self = this;
+     self.app = riot.mixin('App');
      self.width = 320;
-     self.height = 323;
-     self.leftHeight = 494;
+     self.height = 330;
+     self.leftHeight = 495;
 
      self.setData = function() {
-         self.recept = {};      // 受付
+         self.recept = {};      // 来店
          self.outgoing = {};    // 外出中
-         self.first = []
-         self.second = []
-         self.third = []
+         var Cell = function() {
+             this.columnSpan = 1;
+             this.rowSpan = 1;
+         };
+         self.first = [];
+         self.second = [];
+         self.third = [];
          for (var key in self.app.areas) {
-             var area = self.app.areas[key]
+             var area = self.app.areas[key];
              if (area.category == '01') {
-                 area.maxHeight = self.height * area.rowSpan + (area.rowSpan - 1) * 19
-                 if (area.dispAreaNo[0] < 4) {
-                     self.first.push(area)
+                 area.maxHeight = self.height * area.rowSpan
+                 var j = area.dispAreaNo[0];
+                 if (j < 4) {
+                     self.first.push(area);
                  }
-                 else if (area.dispAreaNo[0] < 8){
-                     self.second.push(area)
+                 else if (j < 8){
+                     self.second.push(area);
                  }
                  else {
-                     self.third.push(area)
+                     self.third.push(area);
                  }
              } else if (area.category == '02') {
                  area.maxHeight = 0;
@@ -114,15 +120,15 @@
                  self.outgoing.columnSpan = 1;
              }
          }
-         self.storeCategory = opts.category
+         self.storeCategory = opts.category;
      }
 
-     self.setData()
-     self.update()
+     self.setData();
+     self.update();
 
      self.app.ev.on('UpdateAll', function(data) {
-         self.setData()
-         self.update()
+         self.setData();
+         self.update();
      })
     </script>
 </store-area>

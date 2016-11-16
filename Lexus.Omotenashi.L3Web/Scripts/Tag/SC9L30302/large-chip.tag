@@ -14,7 +14,7 @@
          color: white;
          display: flex;
          flex-direction: column;
-         height: 262px;
+         height: 242px;
          justify-content: flex-start;
          margin: 5px;
          overflow: hidden;
@@ -181,7 +181,7 @@
                      <img class="L30302-face-size" src="/image/sc9l30302/Drink1.png" draggable="false"/>
                  </div>
                  <div if="{visitor.scId != null && visitor.scId != ''}" class="L30302-staff-name">
-                     <p style="margin: 5px;">{visitor.scName}スタッフ名</p>
+                     <p style="margin: 5px;">{visitor.scName}</p>
                  </div>
             </div>
             <div style="display: flex; flex-direction: column; width: auto; height: 100%; justify-content: space-between;">

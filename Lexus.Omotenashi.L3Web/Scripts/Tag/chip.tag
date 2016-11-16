@@ -195,7 +195,7 @@
                 draggable="false"/>
              </div>
              <div if="{visitor.scId != ''}" class="L30302-staff-name">
-                 <p style="margin: 5px;">{visitor.scName}スタッフ名</p>
+                 <p style="margin: 5px;">{visitor.scName}</p>
              </div>
         </div>
         <!-- 右 -->
@@ -511,7 +511,8 @@
       */
      self._onclick = function(e) {
          var arg = {
-             rttId: self.id
+             rttId: self.id,
+             chipNo: self.no
          }
          // お客様詳細ポップアップ
          self.app.ev.trigger('PopupVisitorDetail', arg);

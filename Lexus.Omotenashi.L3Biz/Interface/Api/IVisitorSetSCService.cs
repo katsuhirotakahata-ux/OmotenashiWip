@@ -15,6 +15,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cmnKey"></param>
         /// <param name="cbSCInfo"></param>
         /// <returns></returns>
-        int Set(CommonKey cmnKey, CombineSCInfo cbSCInfo, DbTransaction txn = null);
+        int Set(CommonKey cmnKey, CombineSCInfo cbSCInfo);
     }
 }

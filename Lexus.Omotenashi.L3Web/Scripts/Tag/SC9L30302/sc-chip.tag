@@ -5,6 +5,12 @@
          display: block;
      }
      .L3-Visitor-SC {
+         align-content: center;
+         align-items: center;
+         display: flex;
+         flex-direction: row;
+         height: 48px;
+         justify-content: flex-start;
          margin: 10px 0 10px 0;
          overflow: auto;
          width: auto;
@@ -25,17 +31,21 @@
          background: -webkit-linear-gradient(top, #5b5b5b, #7f7f7f, #5b5b5b);
      }
      .L30302-sc-name {
-         display: block;
-         float: left;
+         align-items: center;
+         display: flex;
+         flex-direction: row;
+         height: 100%;
          margin: 0 0 0 5px;
          text-align: left;
          vertical-align: middle;
          width: 25%;
      }
      .L30302-sc-status {
+         align-items: center;
          border-left: white solid 1px;
-         display: inline-block;
-         float: left;
+         display: flex;
+         flex-direction: row;
+         height: 100%;
          margin: 0 5px 0 5px;
          padding-left: 5px;
          text-align: left;
