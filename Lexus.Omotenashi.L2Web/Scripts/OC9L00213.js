@@ -33,6 +33,11 @@ OC9L00213.TenpoCode = 0;
 OC9L00213.RaitenTutiId = 0;
 
 /**
+ * 削除データ情報
+ */
+OC9L00213.DelFace = [];
+
+/**
  * 来店者情報を読み込みます。
  * @param {string} KaisyaCode - 会社コード
  * @param {string} TenpoCode - 会社コード
@@ -185,6 +190,7 @@ OC9L00213.setModel = function(data) {
 }
 
 delbtnClick = function (e) {
+
     var index = $('.faceList:not(.pac) span').index($(this).parent());
     $(this).parent().remove();
     if ($('.faceList:not(.pac) span:last').hasClass('hidden')) {
@@ -192,7 +198,20 @@ delbtnClick = function (e) {
     } else {
         $('.faceList:not(.pac) span:not(.hidden):first').prev().removeClass('hidden');
     }
+
+    if (!$('.visitorInfo:eq(' + index + ')').hasClass('added')) {
+        var visitorInfo = {
+            kaiyaCd: OC9L00213.KaisyaCode,
+            tenpoCd: OC9L00213.TenpoCode,
+            rttCd: OC9L00213.RaitenTutiId,
+            kaotutiCd: $('img', $(this).parent()).attr('id'),
+            actionFlg: 2,    //del
+        };
+        OC9L00213.DelFace.push(visitorInfo);
+    }
+
     $('.visitorInfo:eq(' + index + ')').remove();
+
     if ($(this).parent().hasClass('FSelected')) {
         var target = $('.faceList:not(.pac):not(.hidden) span:first');
         if ($(target).length == 0) {
@@ -220,12 +239,14 @@ relationClick = function (e) {
         //本人の場合
         if ($(this).index() == 0) {
             $('.inputRowBoxArea li:last', '.original').click();
+            $('input', '.original').attr('readonly', false);
             $('.original').removeClass('original');
             $(this).closest('.visitorInfo').addClass('original');
+            $('input', '.original').attr('readonly', true);
         }
         $(this).addClass('activebtn');
         $(this).siblings('.inputRowBox1').removeClass('activebtn');
-        if(!$(this).closest('.visitorInfo').hasClass('modified')){
+        if (!$(this).closest('.visitorInfo').hasClass('modified') && !$(this).closest('.visitorInfo').hasClass('added')) {
             $(this).closest('.visitorInfo').addClass('modified');
         }
     }
@@ -240,8 +261,12 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
         $('.popupAddCompanion .faceList span:not(.hidden):first').prev().removeClass('hidden');
     }
     
-    var visitorhtml = $('<div class="visitorInfo hidden"></div>').html($('.visitorinitInfo').html())
+    var visitorhtml = $('<div class="visitorInfo added hidden"></div>').html($('.visitorinitInfo').html())
     $('.faceImg', visitorhtml).attr('src', limgPath);
+    if (dropVal == 0) {
+        $('#kanasei', visitorhtml).val($('#common-details-meiginin-kana').html());
+        $('#kanzime', visitorhtml).val($('#common-details-meiginin').html());
+    }
     $('.visitorInfoList').append(visitorhtml);
 
     var html = "";
@@ -283,21 +308,46 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
  * 来店者情報を画面から取得します。
  * @return {Object} 来店者情報
  */
-OC9L00213.getModel = function() {
+OC9L00213.getModel = function () {
+    var actionFlg = 0;
     var data = { visitorList: [] };
     $('.visitorInfo').each(function (index, element) {
-        if ($(element).hasClass('modified')) {
+        var zokugaraKb = $('.inputRowBoxArea .activebtn', element).index();
+        if (zokugaraKb > 4) { zokugaraKb = 9 };
+
+        if ($(element).hasClass('added')) {
             visitorInfo = {
+                kaiyaCd: OC9L00213.KaisyaCode,
+                tenpoCd: OC9L00213.TenpoCode,
                 rttCd: OC9L00213.RaitenTutiId,
                 kaotutiCd: $('.faceList:not(.pac) span:eq(' + index + ') img').attr('id'),
                 okyakuseKn: $('#kanasei', element).val(),
                 okyakumeKn: $('#kanamei', element).val(),
                 okyakumKj: $('#kanzime', element).val(),
                 zokugaraKb: $('.inputRowBoxArea .activebtn', element).index(),
+                actionFlg: 0, //added
+            };
+            data['visitorList'].push(visitorInfo);
+        }
+
+        if ($(element).hasClass('modified')) {
+            visitorInfo = {
+                kaiyaCd: OC9L00213.KaisyaCode,
+                tenpoCd: OC9L00213.TenpoCode,
+                rttCd: OC9L00213.RaitenTutiId,
+                kaotutiCd: $('.faceList:not(.pac) span:eq(' + index + ') img').attr('id'),
+                okyakuseKn: $('#kanasei', element).val(),
+                okyakumeKn: $('#kanamei', element).val(),
+                okyakumKj: $('#kanzime', element).val(),
+                zokugaraKb: $('.inputRowBoxArea .activebtn', element).index(),
+                actionFlg: 1,  //modified
             };
             data['visitorList'].push(visitorInfo);
         }
     });
+
+    Array.prototype.push.apply(data['visitorList'], OC9L00213.DelFace);
+
   return data;
 }
 

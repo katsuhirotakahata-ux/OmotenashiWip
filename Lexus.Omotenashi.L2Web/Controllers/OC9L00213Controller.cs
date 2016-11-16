@@ -68,8 +68,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         visitor.rttCd, visitor.kaotutiCd, visitor.cstmrCd, visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb));
                 }
 
-                L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
-                l0Context.OC9L00213.Commit(model);
+                L0ServiceContext l0Context = new L0ServiceContext("FaceAuthenticationService", this.Context);
+                foreach (OC9L00213VisitorModel visitor in model.visitorList)
+                {
+                    switch (visitor.actionFlg)
+                    {
+                        case 0://add
+                            l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd);
+                            break;
+                        case 1://modify
+                            l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
+                                                                                           visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
+                            break;
+                        case 2://del
+                            l0Context.FaceAuthenticationService.UnLinkFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd);
+                            break;
+                    }
+                }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 

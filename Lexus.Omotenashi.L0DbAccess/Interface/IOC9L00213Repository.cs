@@ -12,8 +12,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     {
         List<OC9L00213DTO> GetOC9L00213(string kaisyaCd, string tenpoCd, decimal rttCd);
 
-        int UpdateOC9L00213(List<OC9L00213DTO> list);
-
         List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd);
 
         /// <summary>
