@@ -69,8 +69,8 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// お客様漢字名
         /// </summary>
-        [Column("KJ_OKYAKUME")]
-        public string KjOkyakume { get; set; }
+        [Column("KJ_OKYAKUM")]
+        public string KjOkyakum { get; set; }
 
         /// <summary>
         /// 電話番号
@@ -79,10 +79,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string NoTel { get; set; }
 
         /// <summary>
-        /// 購入店舗
+        /// 店舗名
         /// </summary>
-        [Column("MJ_KONYUTENPO")]
-        public string MjKonyutenpo { get; set; }
+        [Column("KJ_TENPOMEI")]
+        public string KjTenpomei { get; set; }
 
         /// <summary>
         /// 担当SC

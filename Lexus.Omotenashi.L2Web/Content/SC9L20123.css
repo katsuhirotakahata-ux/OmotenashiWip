@@ -88,6 +88,12 @@
     font-size: 38px;
 }
 
+.cstinfoTxt2{
+    width: 285px;
+    height: 60px;
+    font-size: 38px;
+}
+
 .active{
     background-color: rgb(255, 217, 102);
 }

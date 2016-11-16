@@ -5,12 +5,20 @@ $(function(){
         var noSyasyuKb = $("#noSyasyuKb").val();
         var noGyotaiCd = $("#noGyotaiCd").val();
         var noSeiriNo = $("#noSeiriNo").val();
+        var KnOkyakuse = $("#KnOkyakuse").val();
+        var KnOkyakume = $("#KnOkyakume").val();
+        var KjOkyakum = $("#KjOkyakum").val();
+        var NoTel = $("#NoTel").val();
         $.post("SC9L20123/Search",
             {
                 rikusimKj: rikusimKj,
                 noSyasyuKb: noSyasyuKb,
                 noGyotaiCd: noGyotaiCd,
-                noSeiriNo: noSeiriNo
+                noSeiriNo: noSeiriNo,
+                KnOkyakuse: KnOkyakuse,
+                KnOkyakume: KnOkyakume,
+                KjOkyakum: KjOkyakum,
+                NoTel: NoTel
             },
             function (data) {
                 $('.searchResultDetail').html(data);

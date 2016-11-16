@@ -29,6 +29,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="tuutiDt">通知日</param>
         /// <returns></returns>
-        List<SC9L20123Detail> SearchDetail(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
+        List<SC9L20123Detail> SearchDetail(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel);
     }
 }
