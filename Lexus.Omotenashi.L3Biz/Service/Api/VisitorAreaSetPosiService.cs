@@ -76,15 +76,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             // 入力チェック
-            if (ck == null ||
-                Util.IsNullOrEmpty(ck.KaisyaCd, true) ||
-                Util.IsNullOrEmpty(ck.TenpoCd, true) ||
-                arg == null ||
-                Util.IsNullOrEmpty(arg.TAreaCd, true))
-            {
-                Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG, arg));
-                throw new ArgumentException();
-            }
+            if (ck == null)
+                throw new ArgumentException("Argment Err (AC9L30301 CommonKey)");
+            if (Util.IsNullOrEmpty(ck.KaisyaCd, true))
+                throw new ArgumentException("Argment Err (AC9L30301 KaisyaCd)");
+            if (Util.IsNullOrEmpty(ck.TenpoCd, true))
+                throw new ArgumentException("Argment Err (AC9L30301 TenpoCd)");
+            if (arg == null)
+                throw new ArgumentException("Argment Err (AC9L30301 VisitorAreaInfo)");
+            if (Util.IsNullOrEmpty(arg.TAreaCd, true))
+                throw new ArgumentException("Argment Err (AC9L30301 TAreaCd)");
 
             DateTime now = DateTime.Now; // 現在時刻
 
@@ -120,9 +121,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
              */
 
-            // TODO: テーブルNo登録API実行
-            var l0 = new L0ServiceContext(FUNC_ID);
-            l0.TenpoAreaService.SetTenpoAreaInfo(ck.KaisyaCd, ck.TenpoCd, arg.RttCd, arg.ChipNo, arg.TAreaCd, null);
+            // テーブルNo登録API実行
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            l0context.TenpoAreaService.SetTenpoAreaInfo(ck.KaisyaCd, ck.TenpoCd, arg.RttCd, arg.ChipNo, arg.TAreaCd, null);
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ReturnCode.SUCCESS;
