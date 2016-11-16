@@ -57,8 +57,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="kaoTutiId">顔通知ID</param>
+        /// <param name="okyakuSeiKana">お客様カナ姓</param>
+        /// <param name="okyakuMeiKana">お客様カナ名</param>
+        /// <param name="okyakuMeiKanji">お客さま名漢字</param>
+        /// <param name="zokugaraKbn">続柄区分</param>
         /// <returns>処理結果</returns>
-        public string LinkFacePicToVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId)
+        public string LinkFacePicToVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
+            , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn)
         {
             // 顔画像の排他チェック
             if (!KaoHimodukeExclusiveCheck(kaoTutiId))
@@ -68,7 +73,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 顔紐づけ処理
-            this.DbContext.FaceAuthenticationRepository.LinkFacePicToVisitChip(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
+            this.DbContext.FaceAuthenticationRepository.LinkFacePicToVisitChip(kaisyaCd, tenpoCd, raitenTutiId
+                , kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
 
             return ResultCode.Success;
         }
