@@ -40,5 +40,43 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="chipNo"></param>
         /// <returns></returns>
         int SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo);
+
+        /// <summary>
+        /// お客様チップを登録 (TVWL310T)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <param name="CstmrCd"></param>
+        /// <returns></returns>
+        int SetCreateChip_L310T(string kaisyaCd, string tenpoCd, int RttCd, int CstmrCd);
+
+        /// <summary>
+        /// お客様チップを登録 (TVWL301T)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <param name="CstmrCd"></param>
+        /// <returns></returns>
+        int SetCreateChip_L301T(string kaisyaCd, string tenpoCd, int RttCd, int CstmrCd);
+
+        /// <summary>
+        /// お客様チップを削除 (TVWL310T)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <returns></returns>
+        int SetDeleteChip_L310T(string kaisyaCd, string tenpoCd, int RttCd);
+
+        /// <summary>
+        /// お客様チップを削除 (TVWL301T)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <returns></returns>
+        int SetDeleteChip_L301T(string kaisyaCd, string tenpoCd, int RttCd);
     }
 }

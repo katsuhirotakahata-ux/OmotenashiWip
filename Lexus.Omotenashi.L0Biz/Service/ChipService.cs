@@ -109,7 +109,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // チップの最大数を取得
             SqlTraceLog(LogDiv.SQL_START, "GetVisitorMaxChipNo");
-            int ret = this.DbContext.VisitorChip.GetVisitorMaxChipNo(kaisyaCd, tenpoCd, rttCd);
+            int ret = this.DbContext.ChipRepository.GetVisitorMaxChipNo(kaisyaCd, tenpoCd, rttCd);
             SqlTraceLog(LogDiv.SQL_END, "GetVisitorMaxChipNo");
             if (ret != 0) {
                 // チップNoが99か確認
@@ -123,7 +123,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // コピーチップを作成
             SqlTraceLog(LogDiv.SQL_START, "SetCopyChip");
-            int cnt = this.DbContext.VisitorChip.SetChipDataCopy(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo, ChipMaxNo);
+            int cnt = this.DbContext.ChipRepository.SetChipDataCopy(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo, ChipMaxNo);
             SqlTraceLog(LogDiv.SQL_END, "SetCopyChip");
             if (cnt <= 0)
                 throw new ApplicationException("DB Insert Err (AC9L30322 SetChipDataCopy " +
@@ -147,7 +147,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // チップデータに削除フラグを立てる
             SqlTraceLog(LogDiv.SQL_START, "DelMargeChip");
-            int cnt = this.DbContext.VisitorChip.SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, chipNo);
+            int cnt = this.DbContext.ChipRepository.SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, chipNo);
             SqlTraceLog(LogDiv.SQL_END, "DelMargeChip");
             if (cnt <= 0)
                 throw new ApplicationException("DB Update Err (AC9L30322 SetChipDataMarge " +
