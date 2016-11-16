@@ -15,6 +15,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="CdTenpo"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        SC9L30303Model GetParameter(string CdKaisya, string CdTenpo, int rttId);
+        SC9L30303Model GetParameter(string CdKaisya, string CdTenpo, decimal rttId);
     }
 }

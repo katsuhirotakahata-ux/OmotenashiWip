@@ -18,12 +18,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30303
         /// 車両ID
         /// </summary>
         [Column("CD_VCL")]
-        public int? cdVehicle { get; set; }
+        public decimal? idVehicle { get; set; }
 
         /// <summary>
         /// 顧客ID    
         /// </summary>
         [Column("CD_CSTMR")]
-        public int? cdCustomer { get; set; }
+        public decimal? idCustomer { get; set; }
+
+        /// <summary>
+        /// ToDoID    
+        /// </summary>
+        [Column("CD_TODOID")]
+        public decimal? idTodo { get; set; }
     }
 }

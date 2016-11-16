@@ -28,26 +28,41 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30303
         /// <summary>
         /// 車両ID
         /// </summary>
-        public int? cdVehicle { get; set; }
+        public decimal? idVehicle { get; set; }
 
         /// <summary>
         /// 顧客ID    
         /// </summary>
-        public int? cdCustomer { get; set; }
+        public decimal? idCustomer { get; set; }
 
         /// <summary>
         /// 来店通知ID    
         /// </summary>
-        public int idRtt { get; set; }
+        public decimal? idRtt { get; set; }
 
+
+        /// <summary>
+        /// ToDoID    
+        /// </summary>
+        public decimal? idTodo { get; set; }
 
         /// <summary>
         /// パラメータを設定
         /// </summary>
         public void setParameter(SC9L30303_DTO para) 
         {
-            this.cdVehicle = para.cdVehicle;       /* 車両ID */
-            this.cdCustomer = para.cdCustomer;     /* 顧客ID */
+
+            this.idVehicle = para.idVehicle;       /* 車両ID */
+            if (para.idVehicle == null)
+                this.idVehicle = 0;
+
+            this.idCustomer = para.idCustomer;     /* 顧客ID */
+            if (para.idCustomer == null)
+                this.idCustomer = 0;
+
+            this.idTodo = para.idTodo;             /* ToDoID */
+            if (para.idTodo == null)
+                this.idTodo = 0;
         }
     }
 }

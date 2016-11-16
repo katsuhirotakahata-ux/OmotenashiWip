@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30303;
 
 
 namespace Lexus.Omotenashi.L3Biz.Service
@@ -61,9 +62,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="CdTenpo"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public SC9L30303Model GetParameter(string CdKaisya, string CdTenpo, int rttId) 
+        public SC9L30303Model GetParameter(string CdKaisya, string CdTenpo, decimal rttId) 
         {
             SC9L30303Model ret = new SC9L30303Model();
+            ret.cdKaisya = CdKaisya;         /* 会社ｺｰﾄﾞ   */
+            ret.cdTenpo = CdTenpo;           /* 店舗ｺｰﾄﾞ   */
+            ret.idRtt = rttId;               /* 来店通知ID */
+
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             // 会社コード
@@ -75,7 +80,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 throw new ArgumentException("Argment Err (SC9L30303:GetParameter  CdTenpo)");
 
             // 詳細画面で必要なパラメータをDBから取得
-            this.DbContext.SC9L30303.GetParameter(CdKaisya, CdKaisya, rttId);
+            SC9L30303_DTO rData =  this.DbContext.SC9L30303.GetParameter(CdKaisya, CdTenpo, rttId);
+            ret.setParameter(rData);
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
 

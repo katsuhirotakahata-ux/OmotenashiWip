@@ -1,21 +1,26 @@
-﻿@{
+﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30303.SC9L30303Model
+@{
 }
 
 @section header{
   <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00203.css")" />
   <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00206.css")" />
   <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00207.css")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00208.css")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00209.css")" />
   <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00210.css")" />
   <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00211.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00212.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00213.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L30303.css")" />
+
   <script type="text/javascript" charset="SJIS" src="@Url.Content("~/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00206.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00207.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00208.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00209.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00210.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00211.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00212.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00213.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L30303.js")"></script>
+
 }
 
 @section scripts{
@@ -25,83 +30,24 @@
 
         OC9L00206.setControllerPath('@Url.Content("~/OC9L00206")');
         OC9L00207.setControllerPath('@Url.Content("~/OC9L00207")');
-        OC9L00208.setControllerPath('@Url.Content("~/OC9L00208")');
-        OC9L00209.setControllerPath('@Url.Content("~/OC9L00209")');
         OC9L00210.setControllerPath('@Url.Content("~/OC9L00210")');
         OC9L00211.setControllerPath('@Url.Content("~/OC9L00211")');
 
+        /* 共通パラメータ登録 */
+        L30303Model.Setting.cdKaisya = '@Model.cdKaisya';
+        L30303Model.Setting.cdTenpo = '@Model.cdTenpo';
+        L30303Model.Setting.idVehicle = @Model.idVehicle
+        L30303Model.Setting.idCustomer = @Model.idCustomer
+        L30303Model.Setting.idRtt = @Model.idRtt
+        L30303Model.Setting.idTodo = @Model.idTodo
+        
+        /* 画面描画開始 */
+        L30303.Load();
+
         $('#common-details').fadeIn('fast');
 
-
-      /**
-       * 予約詳細ダイアログを開く
-       */
-      $('.common-details-open').click(function () {
-          $('#common-details').fadeIn('fast');
-          loadCustomerDetailsSample('02', '108', 1, 2, 3, 4, 5);
-      });
-
-      /**
-       * 予約詳細ダイアログを閉じる
-       */
-      $('.common-details-close').click(function () {
-          //$('#common-details').fadeOut('fast');
-          // 親画面にクローズの依頼
-      });
-
-      /**
-       * 入力データを登録して、予約詳細ダイアログを閉じる
-       */
-      $('.common-details-regist').click(function () {
-          commitCustomerDetailsSample();
-      });
   });
 
-  /**
-   * 顧客情報詳細部品の全データを読み込むサンプル関数です。
-   */
-  function loadCustomerDetailsSample(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, rttCd, yoyakuId) {
-      // 並列に読み込み
-      $.when(
-
-        OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),
-        OC9L00207.load(kaisyaCd, vclCd, cstmrCd),
-        OC9L00208.load(kaisyaCd, vclCd, cstmrCd),
-        OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId),
-        OC9L00210.load(kaisyaCd, todoId),
-        OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd)
-        )
-      .done(function () {
-          // 全データの読み込みが完了
-      })
-      .fail(function (msg) {
-          // エラーが発生
-          alert(msg);
-      });
-  }
-
-  /**
-  * 顧客情報詳細部品の全データを保存するサンプル関数です。
-  */
-  function commitCustomerDetailsSample() {
-
-      parent.L30302.closePopup(false);
-
-      //// 順番に保存
-      //OC9L00206.commit()
-      ////.then(OC9L00207.commit)
-      ////.then(OC9L00209.commit)
-      ////.then(OC9L00210.commit)
-      ////.then(OC9L00211.commit)
-      //.done(function () {
-      //    // 全データの保存が完了
-      //    $('#common-details').fadeOut('fast');
-      //})
-      //.fail(function (msg) {
-      //    // エラーが発生
-      //    alert(msg);
-      //});
-  }
 </script>
 }
 
@@ -132,6 +78,8 @@
         <div class="common-details-col-out">
           <div class="common-details-col-in">
             <div class="common-details-row2">
+              <!-- 車両情報　 -->
+              @Html.Partial("_OC9L00213")
             </div>
             <div class="common-details-row2">
             </div>
@@ -152,7 +100,12 @@
       </div>
     </div>
     <div class="common-details-buttons">
-      <button class="btn common-details-regist">登 　 録</button>
+      <div class="L30303_foot">
+      <button class="btn common-details-regist" id="L30303_close" >閉 じ る</button>
+      </div>
+      <div class="L30303_foot">
+      <button class="btn common-details-regist" id="L30303_regist">登 　 録</button>
+      </div>
     </div>
   </div>
 </div>

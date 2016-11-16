@@ -15,7 +15,7 @@ namespace Lexus.Omotenashi.L3Web
 
             routes.MapRoute(
                 name: "Default",
-                url: "L3/{controller}/{action}/{id}",
+                url: "{controller}/{action}/{id}",
                 defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }
             );
         }
