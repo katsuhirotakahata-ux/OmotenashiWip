@@ -22,6 +22,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IOC9L00212Repository _OC9L00212;
         private IOC9L00213Repository _OC9L00213;
         private IFaceAuthenticationRepository _FaceAuthenticationRepository;
+        private IOmotenashiKokyakuRepository _OmotenashiKokyakuRepository;
+        private IOmotenashiSyaryoRepository _OmotenashiSyaryoRepository;
+        private INotifyVisitInfomationRepository _NotifyVisitInfomationRepository;
         #endregion
 
         #region コンストラクタ
@@ -75,6 +78,18 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IFaceAuthenticationRepository FaceAuthenticationRepository
         {
             get { return _FaceAuthenticationRepository ?? (_FaceAuthenticationRepository = new FaceAuthenticationRepository(this)); }
+        }
+        public IOmotenashiKokyakuRepository OmotenashiKokyaku
+        {
+            get { return _OmotenashiKokyakuRepository ?? (_OmotenashiKokyakuRepository = new OmotenashiKokyakuRepository(this)); }
+        }
+        public IOmotenashiSyaryoRepository OmotenashiSyaryo
+        {
+            get { return _OmotenashiSyaryoRepository ?? (_OmotenashiSyaryoRepository = new OmotenashiSyaryoRepository(this)); }
+        }
+        public INotifyVisitInfomationRepository NotifyVisitInfomation
+        {
+            get { return _NotifyVisitInfomationRepository ?? (_NotifyVisitInfomationRepository = new NotifyVisitInfomationRepository(this)); }
         }
         #endregion
     }

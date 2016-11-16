@@ -50,6 +50,11 @@
     <Compile Include="DTO\SettingMasterDTO.cs" />
     <Compile Include="DTO\StaffDTO.cs" />
     <Compile Include="DTO\TodoDTO.cs" />
+    <Compile Include="DTO\TVWL010TDTO.cs" />
+    <Compile Include="DTO\TVWL011TDTO.cs" />
+    <Compile Include="DTO\TVWL225TDTO.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="FaceAuthenticationRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
@@ -64,11 +69,17 @@
     <Compile Include="Interface\IGetMessageRepository.cs" />
     <Compile Include="Interface\IGetReservationListRepository.cs" />
     <Compile Include="Interface\IGetSettingMasterRepository.cs" />
+    <Compile Include="Interface\INotifyVisitInfomationRepository.cs" />
     <Compile Include="Interface\IOC9L00212Repository.cs" />
     <Compile Include="Interface\IOC9L00213Repository.cs" />
+    <Compile Include="Interface\IOmotenashiKokyakuRepository.cs" />
+    <Compile Include="Interface\IOmotenashiSyaryoRepository.cs" />
     <Compile Include="L0DbAccessContext.cs" />
+    <Compile Include="NotifyVisitInfomationRepository.cs" />
     <Compile Include="OC9L00212Repository.cs" />
     <Compile Include="OC9L00213Repository.cs" />
+    <Compile Include="OmotenashiKokyakuRepository.cs" />
+    <Compile Include="OmotenashiSyaryoRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

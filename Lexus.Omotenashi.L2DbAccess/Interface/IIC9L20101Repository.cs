@@ -129,5 +129,16 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="dto">顧客関連性DTO</param>
         /// <returns></returns>
         int SetRenkeiCustomerInfo(TVWL013TDTO dto, DbTransaction tx);
+
+        
+        /// <summary>
+        /// 顧客予備区分のタイトルと値名称の取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="CdCstmr"></param>
+        /// <param name="MjBlockid"></param>
+        /// <param name="MjKubunid"></param>
+        /// <returns></returns>
+        DataTable GetCustomersYobiKbn(string kaisyaCd, string CdCstmr, string MjBlockid, string MjKubunid);
     }
 }

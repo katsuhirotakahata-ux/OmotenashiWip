@@ -430,10 +430,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         notifyEntity.CdRtt = seq;
                         notifyEntity.CdCstmr = customerEntity.CdCstmr;
-                        notifyEntity.KnSiyosei = customerEntity.KnOkyakuse;
-                        notifyEntity.KnSiyomei = customerEntity.KnOkyakume;
-                        //notifyEntity.KjSiyosei = customerEntity.KjOkyakuse;
-                        //notifyEntity.KjSiyomei = customerEntity.KjOkyakume;
+                        notifyEntity.KnOkyakuse = customerEntity.KnOkyakuse;
+                        notifyEntity.KnOkyakume = customerEntity.KnOkyakume;
+                        notifyEntity.KjOkyakum = customerEntity.KjOkyakum;
                         notifyEntity.KbOnaji = "1";
                         notifyEntity.KjTanscmei = customerEntity.CdStaff;
                         notifyEntity.KjTanscpmei = customerEntity.CdStaff;
@@ -451,7 +450,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         }
                         notifyEntity.MjKonyutenpo = carEntity.MjKonyutenpo;
                         //基幹顧客ID IS NULL　なら1、以外は0
-                        if (string.IsNullOrEmpty(customerEntity.CdDcstmr))
+                        if (string.IsNullOrWhiteSpace(customerEntity.KnOkyakuse) 
+                            && string.IsNullOrWhiteSpace(customerEntity.KnOkyakume) 
+                            && string.IsNullOrWhiteSpace(customerEntity.KjOkyakum))
                         {
                             notifyEntity.FgNew = "1";
                         }
@@ -469,8 +470,23 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         {
                             notifyEntity.FgYotei = "0";
                         }
+
                         notifyEntity.FgToho = info.FgToho;
+                        notifyEntity.CdYoyaku = reservationEntity.CdYoyaku;
+
+                        //複数予約フラグ
+                        if (info.PlanInfoList != null && info.PlanInfoList.Count > 1)
+                        {
+                            notifyEntity.FgYoyaku = "1";
+                        }
+                        else
+                        {
+                            notifyEntity.FgYotei = "0";
+                        }
                         notifyEntity.CdUkest = "00";
+                        notifyEntity.CdTodoid = reservationEntity.CdTodoid;
+                        notifyEntity.FgSraiten = info.FgSraiten;
+                        notifyEntity.DtZraiten = info.DtZraiten;
                         notifyEntity.DtSakusei = DateTime.Now;
                         notifyEntity.DtKosin = DateTime.Now;
                         notifyEntity.CdSksisya = ProgramId;
@@ -481,6 +497,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         var siyosyaInfo = this.DbContext.NotifyVisitRepository.GetShiyoSyaInfo(notifyEntity.CdKaisya, notifyEntity.CdVcl, notifyEntity.CdCstmr, transaction);
 
                         Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(notifyEntity, siyosyaInfo);
+
+                        var yobiKbnInfo = this.DbContext.IC9L20101Repository.GetCustomersYobiKbn(customerEntity.CdKaisya, customerEntity.CdDcstmr, "02", "");
+                        Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(notifyEntity, yobiKbnInfo);
 
                         var tvwl225tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL225T(notifyEntity, transaction);
 
