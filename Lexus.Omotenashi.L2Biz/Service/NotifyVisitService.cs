@@ -204,7 +204,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 foreach (var item in info.PlanInfoList)
                 {
-                    if (planEntity.CdMokuteki.CompareTo(item.CdMokuteki) == 1)
+                    if (string.Compare(planEntity.CdMokuteki, item.CdMokuteki) == 1)
                     {
                         planEntity = item;
                     }
@@ -302,7 +302,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 foreach (var item in info.PlanInfoList)
                 {
-                    if (planEntity.CdMokuteki.CompareTo(item.CdMokuteki) == 1)
+                    if (string.Compare(planEntity.CdMokuteki,item.CdMokuteki) == 1)
                     {
                         planEntity = item;
                     }
@@ -405,7 +405,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 foreach (var item in info.PlanInfoList)
                 {
-                    if (reservationEntity.CdMokuteki.CompareTo(item.CdMokuteki) == 1)
+                    if (string.Compare(reservationEntity.CdMokuteki, item.CdMokuteki) == 1)
                     {
                         reservationEntity = item;
                     }
