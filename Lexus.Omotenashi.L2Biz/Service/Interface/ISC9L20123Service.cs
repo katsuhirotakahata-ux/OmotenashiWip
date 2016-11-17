@@ -30,5 +30,21 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="tuutiDt">通知日</param>
         /// <returns></returns>
         List<SC9L20123Detail> SearchDetail(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel);
+ 
+        /// <summary>
+        /// おもてなし顧客新規作成（おもてなしDB更新・追加）
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rikusimKj"></param>
+        /// <param name="noSyasyuKb"></param>
+        /// <param name="noGyotaiCd"></param>
+        /// <param name="noSeiriNo"></param>
+        /// <param name="KnOkyakuse"></param>
+        /// <param name="KnOkyakume"></param>
+        /// <param name="KjOkyakum"></param>
+        /// <param name="NoTel"></param>
+        /// <returns></returns>
+        int CreateNewCustomer(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel);
     }
 }
