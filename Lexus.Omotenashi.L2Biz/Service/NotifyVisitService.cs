@@ -436,7 +436,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         notifyEntity.KnOkyakuse = customerEntity.KnOkyakuse;
                         notifyEntity.KnOkyakume = customerEntity.KnOkyakume;
                         notifyEntity.KjOkyakum = customerEntity.KjOkyakum;
-                        notifyEntity.KbOnaji = "1";
+                        //notifyEntity.KbOnaji = "1";
                         notifyEntity.KjTanscmei = customerEntity.CdStaff;
                         notifyEntity.KjTanscpmei = customerEntity.CdStaff;
                         notifyEntity.CdVcl = carEntity.CdVcl;
@@ -484,7 +484,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         }
                         else
                         {
-                            notifyEntity.FgYotei = "0";
+                            notifyEntity.FgYoyaku = "0";
                         }
                         notifyEntity.CdUkest = "00";
                         notifyEntity.CdTodoid = reservationEntity.CdTodoid;
