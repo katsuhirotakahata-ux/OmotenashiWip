@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // 過去に顔登録されているの顔情報の場合
                     // 続柄「その他」として
                     // 登録されている顧客情報を元に来店客リストを作成する
-                    InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+                    InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
                 }
             }
             else
@@ -517,7 +517,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kaoTutiId">顔通知ID</param>
         /// <param name="zokugaraKbn">続柄区分</param>
         /// <returns></returns>
-        private int InsertTVWL227TFromOmotenashiCustomer(decimal raitenTutiId, decimal kaoTutiId, string zokugaraKbn)
+        private int InsertTVWL227TFromPrincipal(decimal raitenTutiId, decimal kaoTutiId, string zokugaraKbn)
         {
             int ret = 0;
 
@@ -586,7 +586,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="kaoTutiId">顔通知ID</param>
         /// <param name="zokugaraKbn">続柄区分</param>
         /// <returns></returns>
-        private int InsertTVWL227TFromPrincipal(decimal raitenTutiId, decimal kaoTutiId, string zokugaraKbn)
+        private int InsertTVWL227TFromOmotenashiCustomer(decimal raitenTutiId, decimal kaoTutiId, string zokugaraKbn)
         {
             int ret = 0;
 
@@ -704,9 +704,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":CD_RTT", raitenTutiId);
                 command.Add(":CD_KAOTUTI", kaoTutiId);
                 command.Add(":CD_CSTMR", kokyakuId);
-                command.Add(":KN_OKYAKUSE", okyakuSeiKana);
-                command.Add(":KN_OKYAKUME", okyakuMeiKana);
-                command.Add(":KJ_OKYAKUM", okyakuMeiKanji);
+                command.Add(":KN_OKYAKUSE", okyakuSeiKana ?? string.Empty);
+                command.Add(":KN_OKYAKUME", okyakuMeiKana ?? string.Empty);
+                command.Add(":KJ_OKYAKUM", okyakuMeiKanji ?? string.Empty);
                 command.Add(":KB_ZOKUGARA", zokugaraKbn);
                 command.Add(":CD_SKSISYA", this.UserId);
                 command.Add(":CD_KSNSYA", this.UserId);
@@ -750,9 +750,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築;
-                command.Add(":KN_OKYAKUSE", okyakuSeiKana);
-                command.Add(":KN_OKYAKUME", okyakuMeiKana);
-                command.Add(":KJ_OKYAKUM", okyakuMeiKanji);
+                command.Add(":KN_OKYAKUSE", okyakuSeiKana ?? string.Empty);
+                command.Add(":KN_OKYAKUME", okyakuMeiKana ?? string.Empty);
+                command.Add(":KJ_OKYAKUM", okyakuMeiKanji ?? string.Empty);
                 command.Add(":KB_ZOKUGARA", zokugaraKbn);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
