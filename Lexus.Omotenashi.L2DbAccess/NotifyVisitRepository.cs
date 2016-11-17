@@ -8,6 +8,7 @@ using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L2DbAccess.Interface;
 using Lexus.Omotenashi.L2DbAccess.DTO;
+using System.Globalization;
 
 namespace Lexus.Omotenashi.L2DbAccess
 {
@@ -152,7 +153,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("    AND T1.CD_KAISYA = T2.CD_KAISYA");
             sb.AppendLine("WHERE");
             sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
-            sb.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");
+            //sb.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");
             sb.AppendLine("  AND T1.CD_SYAIN = :KJ_TANSCPMEI)");
             sb.AppendLine("  , :KJ_KYYOBIT1");
             sb.AppendLine("  , :KJ_KYAYOBI1");
@@ -491,7 +492,15 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":NO_NOSEIRI", ChangeNulltoDBNull(dto.NoNoseiri));        // 登録ＮＯ整理番号 
             command.Add(":MJ_SYAMEI", ChangeNulltoDBNull(dto.MjSyamei));        // 車名 
             command.Add(":MJ_COLOR", ChangeNulltoDBNull(dto.MjColor));        // カラー名称 
-            command.Add(":DD_SYOTORO", ChangeNulltoDBNull(dto.DdSyotoro));        // 初度登録年月日 
+            var dtShodo = new DateTime();
+            if (DateTime.TryParseExact(dto.DdSyotoro, "yyyyMMdd", null, DateTimeStyles.None, out dtShodo))
+            {
+                command.Add(":DD_SYOTORO", ChangeNulltoDBNull(dtShodo));        // 初度登録年月日 
+            }
+            else
+            {
+                command.Add(":DD_SYOTORO", DBNull.Value);        // 初度登録年月日 
+            }
             command.Add(":CD_HANTENPO", ChangeNulltoDBNull(dto.CdHantenpo));        // 販売店舗コード 
             command.Add(":MJ_FRAMEKAT", ChangeNulltoDBNull(dto.MjFramekat));        // フレーム型式 
             command.Add(":NO_FRAME", ChangeNulltoDBNull(dto.NoFrame));        // フレームＮＯ 

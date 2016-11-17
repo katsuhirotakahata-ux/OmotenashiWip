@@ -300,11 +300,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 var planEntity = new TVWL101TDTO() { CdMokuteki = "0" };
 
-                foreach (var item in info.PlanInfoList)
+                if (info.PlanInfoList != null)
                 {
-                    if (string.Compare(planEntity.CdMokuteki,item.CdMokuteki) == 1)
+                    foreach (var item in info.PlanInfoList)
                     {
-                        planEntity = item;
+                        if (string.Compare(planEntity.CdMokuteki, item.CdMokuteki) == 1)
+                        {
+                            planEntity = item;
+                        }
                     }
                 }
 
@@ -433,7 +436,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         notifyEntity.KnOkyakuse = customerEntity.KnOkyakuse;
                         notifyEntity.KnOkyakume = customerEntity.KnOkyakume;
                         notifyEntity.KjOkyakum = customerEntity.KjOkyakum;
-                        notifyEntity.KbOnaji = "1";
+                        //notifyEntity.KbOnaji = "1";
                         notifyEntity.KjTanscmei = customerEntity.CdStaff;
                         notifyEntity.KjTanscpmei = customerEntity.CdStaff;
                         notifyEntity.CdVcl = carEntity.CdVcl;
@@ -481,7 +484,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         }
                         else
                         {
-                            notifyEntity.FgYotei = "0";
+                            notifyEntity.FgYoyaku = "0";
                         }
                         notifyEntity.CdUkest = "00";
                         notifyEntity.CdTodoid = reservationEntity.CdTodoid;
