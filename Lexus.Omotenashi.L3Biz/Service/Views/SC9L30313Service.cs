@@ -17,6 +17,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.Common;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 
 
 namespace Lexus.Omotenashi.L3Biz.Service
@@ -121,25 +122,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns>表示飲み物マスタリスト</returns>
         private L30313_DrinkData GetTeicyaMaster(CommonKey cmnkey, bool scopeAll)
         {
-            L30313_DrinkData drinkList = new L30313_DrinkData();
-            drinkList.Result = ReturnCode.ERR_SEQUENCE;
-            
             // 必須項目の確認
             IsParameter(cmnkey);
 
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMaster", (scopeAll == true ? "All" : "Part")));
-            DataTable dt = this.DbContext.SC9L30313.GetTeicyaMaster(cmnkey.KaisyaCd, cmnkey.TenpoCd, scopeAll);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMaster", (scopeAll == true ? "All" : "Part")));
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "GetTeicyaMaster", (scopeAll == true ? "All" : "Part")));
+            List<SC9L30313_DTO> List = this.DbContext.SC9L30313.GetTeicyaMaster(cmnkey.KaisyaCd, cmnkey.TenpoCd, scopeAll);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "GetTeicyaMaster", (scopeAll == true ? "All" : "Part")));
 
-            // DataTableから詰め替える
-            var wDrinkList = new List<L30313_Drink>(0);
-            if (dt.Rows.Count > 0)
-            {
-                CommonUtil.SetDTOListValueFromDataTable(wDrinkList, dt);
-            }
-
-            drinkList.DrinkList = wDrinkList.ToArray();
-            drinkList.Result = ReturnCode.SUCCESS;
+            // データをモデル詰め替える
+            L30313_DrinkData drinkList = new L30313_DrinkData();
+            drinkList.SetRepository(List);
 
             return drinkList;
         }
@@ -165,9 +157,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             IsParameter(cmnkey);
 
             // 既存の呈茶マスタの取得
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMasterAll"));
-            DataTable dt = this.DbContext.SC9L30313.GetTeicyaMaster(cmnkey.KaisyaCd, cmnkey.TenpoCd, true);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMasterAll"));
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "GetTeicyaMasterAll"));
+            List<SC9L30313_DTO> List = this.DbContext.SC9L30313.GetTeicyaMaster(cmnkey.KaisyaCd, cmnkey.TenpoCd, true);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "GetTeicyaMasterAll"));
 
             DateTime now = DateTime.Now;
 
@@ -175,38 +167,33 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             UpdateTeicyaMasterKbnDelete(cmnkey, now);
 
             // DB側の呈茶マスタとの比較
-            for (var i = 0; i < infoc.Length; i++)
+            int i, j = 0;
+            for (i = 0; i < infoc.Length; i++)
             {
                 var listData = infoc[i].drinkName;
-                var j = 0;
-                for (j = 0; j < dt.Rows.Count; j++)
+                for (j = 0; j < List.Count; j++)
                 {
-                    var dbData = dt.Rows[j][1];
                     // ドリンク名が一致した場合
-                    if(listData.Equals(dbData))
+                    if(listData.Equals(List[j].drinkName))
                     {
                         // ドリンク情報の更新
-                        UpdateTeicyaMaster(cmnkey, infoc[i], dt.Rows[j][0].ToString(), now);
+                        UpdateTeicyaMaster(cmnkey, infoc[i], List[j].cdDrink, now);
                         break;
                     }
                 }
                 // ドリンク名が一致せず繰り返し処理を終えた場合
-                if (j == dt.Rows.Count)
+                if (j == List.Count)
                 {
                     // ドリンクIDの最大値を取得
-                    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetMaxTeicyaMasterSeqNo"));
+                    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "GetMaxTeicyaMasterSeqNo"));
                     int seq = this.DbContext.SC9L30313.GetMaxTeicyaMasterSeqNo(FUNC_ID, cmnkey.KaisyaCd, cmnkey.TenpoCd);
-                    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetMaxTeicyaMasterSeqNo"));
-                    string drinkCd = "";
+                    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "GetMaxTeicyaMasterSeqNo"));
 
                     if (listData != "呈茶不要")
                         seq ++;
-
-                    // ドリンクIDの最大値
-                    drinkCd = String.Format("{0:D2}", seq);
                     
                     // ドリンク情報の登録
-                    InsertTeicyaMaster(cmnkey, infoc[i], drinkCd, now);
+                    InsertTeicyaMaster(cmnkey, infoc[i], String.Format("{0:D2}", seq), now);
                 }
             }
 
@@ -230,9 +217,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             updateData.CdKaisya = cmnkey.KaisyaCd;
             updateData.CdTenpo = cmnkey.TenpoCd;
 
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateTeicyaMasterKbnDelete"));
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "UpdateTeicyaMasterKbnDelete"));
             DbContext.Update<DrinkM_DTO>(updateData, false, DbContext.TransactionHolder.Transaction);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateTeicyaMasterKbnDelete"));
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "UpdateTeicyaMasterKbnDelete"));
         }
 
         /// <summary>
@@ -257,9 +244,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             updateData.CdTenpo = cmnkey.TenpoCd;
             updateData.CdDrink = drinkCd;
 
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateTeicyaMaster"));
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "UpdateTeicyaMaster"));
             DbContext.Update<DrinkM_DTO>(updateData, false, DbContext.TransactionHolder.Transaction);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateTeicyaMaster"));
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "UpdateTeicyaMaster"));
         }
 
         /// <summary>
@@ -283,9 +270,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             insertData.DtKosin = now;
             insertData.KbDelete = L3Constant.DB.KB_DELETE.NO_DELETE;
 
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-InsertTeicyaMaster"));
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "InsertTeicyaMaster"));
             DbContext.Insert<DrinkM_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-InsertTeicyaMaster"));
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "InsertTeicyaMaster"));
         }
 
         #endregion

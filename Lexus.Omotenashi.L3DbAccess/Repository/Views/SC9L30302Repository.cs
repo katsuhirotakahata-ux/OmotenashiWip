@@ -282,6 +282,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.FG_TANJYOBI,
                         L225T.TM_MODORI,
                         L225T.CD_OUTAISC,
+                        L225T.CD_TODOID,
+                        L225T.FG_RYUUI,
+                        L225T.FG_TOKUBETU,
+                        L225T.FG_TANJYOBI,
+
 
                         L222M.CD_SYAIN,
                         L222M.KJ_SYAINMEI,
@@ -482,7 +487,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, int rttId)
+        public DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId)
         {
             DataTable dt = new DataTable();
 
@@ -492,51 +497,23 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     @"-- お客様行先管理画面
                       SELECT
                         L227T.CD_RTT,
-                        L227T.CD_KAOTUTI,
-                        L226T.CD_KAISYA,
-                        L226T.CD_TENPO,
-                        L226T.CD_KAOTUTI,
-                        L226T.MJ_SKAOIMG
+                        L227T.CD_CSTMR,
+                        L227T.KB_ZOKUGARA,
+                        L010T.CD_KAISYA,
+                        L010T.CD_CSTMR,
+                        L010T.MJ_SKAOIMG
                       FROM
                         TVWL227T L227T,
-                        TVWL226T L226T
+                        TVWL010T L010T
                       WHERE
-                            L226T.CD_KAISYA   = :kaisyaCd
-                        AND L226T.CD_TENPO    = :tenpoCd
-                        AND L227T.CD_RTT      = :rttId
-                        AND L227T.CD_KAOTUTI  = L226T.CD_KAOTUTI(+)
-                        AND L227T.KB_ZOKUGARA <> '0'";
+                            L227T.CD_RTT      = :rttId
+                        AND L227T.CD_CSTMR    = L010T.CD_CSTMR(+)
+                        AND L010T.CD_KAISYA   = :kaisyaCd";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
-                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
 
-                using (var reader = ExecuteReader(cmd))
-                {
-                    if (reader.HasRows)
-                    {
-                        dt.Columns.Add(new DataColumn("CD_KAISYA", typeof(string)));
-                        dt.Columns.Add(new DataColumn("CD_TENPO", typeof(string)));
-                        dt.Columns.Add(new DataColumn("CD_RTT", typeof(int)));
-                        dt.Columns.Add(new DataColumn(MJ_SKAOIMG, typeof(string)));
-
-                        var safeStringReader = GenSafeReader<string>(reader, reader.GetString);
-                        var safeIntReader = GenSafeReader<int>(reader, reader.GetInt32);
-                        var safeDateTimeReader = GenSafeReader<DateTime>(reader, reader.GetDateTime);
-
-                        var cdSkaoimg = reader.GetOrdinal(MJ_SKAOIMG);
-
-                        while (reader.Read())
-                        {
-                            var row = dt.NewRow();
-                            row["CD_KAISYA"] = kaisyaCd;
-                            row["CD_TENPO"] = tenpoCd;
-                            row["CD_RTT"] = rttId;
-                            row[MJ_SKAOIMG] = reader.GetString(cdSkaoimg);
-                            dt.Rows.Add(row);
-                        }
-                    }
-                }
+                Fill(dt, cmd);
             }
 
             return dt;
@@ -565,7 +542,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             L012M.CD_KAISYA = :kaisyaCd
                         AND L012M.CD_TENPO  = :tenpoCd
-                        AND L012M.CD_CSTMR  = :cstmrCd";
+                        AND L012M.CD_CSTMR  = :cstmrCd
+                        AND L012M.CD_KOTEI  = '2'";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));

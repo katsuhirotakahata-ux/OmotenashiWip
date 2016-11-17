@@ -51,6 +51,8 @@
     <Compile Include="DTO\StaffDTO.cs" />
     <Compile Include="DTO\TenpoAreaDTO.cs" />
     <Compile Include="DTO\TodoDTO.cs" />
+    <Compile Include="DTO\VisitorMemoInfoDTO.cs" />
+    <Compile Include="DTO\VehicleWorkStatusDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
     <Compile Include="GetMessageRepository.cs" />
@@ -67,14 +69,18 @@
     <Compile Include="Interface\IOC9L00213Repository.cs" />
     <Compile Include="Interface\ITeicyaSijiRepository.cs" />
     <Compile Include="Interface\ITenpoAreaRepository.cs" />
-    <Compile Include="Interface\IChipRepository.cs" />
+    <Compile Include="Interface\IVisitorChipRepository.cs" />
+    <Compile Include="Interface\ICustomerDetailsWorkStatusRepository.cs" />
+    <Compile Include="Interface\ICustomerDetailsMemoInfoRepository.cs" />
     <Compile Include="L0DbAccessContext.cs" />
     <Compile Include="OC9L00212Repository.cs" />
     <Compile Include="OC9L00213Repository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TeicyaSijiRepository.cs" />
     <Compile Include="TenpoAreaRepository.cs" />
-    <Compile Include="ChipRepository.cs" />
+    <Compile Include="VisitorChipRepository.cs" />
+    <Compile Include="CustomerDetailsWorkStatusRepository.cs" />
+    <Compile Include="CustomerDetailsMemoInfoRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

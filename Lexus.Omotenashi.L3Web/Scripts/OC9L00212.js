@@ -1,0 +1,299 @@
+/**
+ * @fileoverview 情報共通部品 - 	受付情報関連で利用するJavaScript
+ */
+
+OC9L00212 = function () {
+}
+
+/**
+ * 受付情報を管理するコントローラへのパスを設定します。
+ */
+OC9L00212.setControllerPath = function(path) {
+  OC9L00212.controllerPath = path;
+}
+
+/**
+ * 受付情報を管理するコントローラへのパス
+ */
+OC9L00212.controllerPath = 'OC9L00212';
+
+/**
+ * 対象データの会社コード
+ */
+OC9L00212.KaisyaCode = '';
+
+/**
+ * 対象データの店舗コード
+ */
+OC9L00212.TenpoCode = 0;
+
+/**
+ * 対象データの来店通知ID
+ */
+OC9L00212.RaitenTutiId = 0;
+
+/**
+ * 対象データの来店目的コード
+ */
+OC9L00212.RaitenMokutekiCode = 0;
+
+/**
+ * 受付情報を読み込みます。
+ * @param {string} KaisyaCode - 会社コード
+ * @param {string} TenpoCode - 会社コード
+ * @param {number} RaitenTutiId - 来店通知ID
+ * @param {number} RaitenMokutekiCode - 来店目的コード
+ * @return {Object} jQuery.Deferred の promise オブジェクト
+ */
+OC9L00212.load = function(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode) {
+  OC9L00212.KaisyaCode = KaisyaCode;
+  OC9L00212.TenpoCode = TenpoCode;
+  OC9L00212.RaitenTutiId = RaitenTutiId;
+  OC9L00212.RaitenMokutekiCode = RaitenMokutekiCode;
+  var dfd = jQuery.Deferred();
+  $.ajax({
+    type: 'POST',
+    url: OC9L00212.controllerPath + '/Load',
+    data: {
+      'KaisyaCode': KaisyaCode,
+      'TenpoCode': TenpoCode,
+      'RaitenTutiId': RaitenTutiId,
+      'RaitenMokutekiCode': RaitenMokutekiCode,
+    },
+    success: function(data) {
+      OC9L00212.setModel(data);
+      dfd.resolve();
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      dfd.reject('受付情報の読み込みに失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
+  return dfd.promise();
+}
+
+/**
+ * 受付情報を保存します。
+ * @return {Object} jQuery.Deferred の promise オブジェクト
+ */
+OC9L00212.commit = function() {
+  var dfd = jQuery.Deferred();
+  var data = OC9L00212.getModel();
+  var result = $.ajax({
+    type: 'POST',
+    url: OC9L00212.controllerPath + '/Commit',
+    contentType: 'application/json',
+    data: JSON.stringify(data),
+    success: function(msg) {
+      if (msg == 'OK') {
+        dfd.resolve();
+      } else {
+        console.error(msg);
+        dfd.reject('受付情報の保存に失敗: ' + msg);
+      }
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      dfd.reject('受付情報の保存に失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
+  return dfd.promise();
+}
+
+/**
+ * 受付情報の入力を制御します。
+ * @param {boolean} readOnly - true の場合は読み込み専用。false なら編集可能
+ */
+OC9L00212.setReadOnly = function(readOnly) {
+}
+
+/**
+ * 受付情報を画面に設定します。
+ * @param {Object} data - 受付情報
+ */
+OC9L00212.setModel = function (data) {
+    $(".popupChip.bookChip2").html(data);
+
+    L2Common.setTimebox($("#modoriTime"), 15, { my: "left top", at: "right top", collision: "fit" });
+
+    $('#modoriDate').datepicker({
+        showWeek: false,
+        showMonth: false,
+        dateFormat: 'mm/dd'
+    });
+
+    $(".matiazukariKb").click(function () {
+        $(".matiazukariKb").removeClass("activebtn");
+        $(this).addClass("activebtn");
+    });
+
+    $("#InputAssistance li").click(function () {
+        $("#sntagymeMj").val($("#sntagymeMj").val() + $(this).data("value"));
+    });
+
+    $("#sntagymeMj").bind('input propertychange', function (e) {
+        OC9L00212.maxLengthCheck(this, 1024);
+    });
+}
+
+/**
+ * 受付情報を画面から取得します。
+ * @return {Object} 受付情報
+ */
+OC9L00212.getModel = function () {
+    var currentDate = $("#modoriDate").datepicker("getDate") || new Date();
+    var modoriYear = currentDate.getFullYear()
+    var data = {
+        kaisyaCd: OC9L00212.KaisyaCode,
+        tenpoCd: OC9L00212.TenpoCode,
+        rttCd: OC9L00212.RaitenTutiId,
+        mokutekiCd: OC9L00212.RaitenMokutekiCode,
+        matiazukariKb: $(".matiazukariKb.activebtn").data("kbn"),
+        modoriDd: modoriYear + $("#modoriDate").val().replace("/", ""),
+        modoriTm: $("#modoriTime").val().replace(":", ""),
+        sntagymeMj: $("#sntagymeMj").val()
+    };
+    return data;
+}
+
+/**
+ * 文字列最大桁数入力制限
+ * @return {String} 
+ */
+OC9L00212.maxLengthCheck = function (str, maxLen) {
+    var w = 0;
+    var tempCount = 0;
+    for (var i = 0; i < str.value.length; i++) {
+        var c = str.value.charCodeAt(i);
+        if ((c >= 0x0001 && c <= 0x007e) || (0xff60 <= c && c <= 0xff9f)) {
+            w++;
+        }
+        else {
+            w += 2;
+        }
+        if (w > maxLen) {
+            str.value = str.value.substr(0, i);
+            break;
+        }
+    }
+}
+
+/**
+ * 一週間を示すミリ秒
+ * @const {number}
+ */
+var ONE_WEEK_MILLISECONDS = 1000 * 60 * 60 * 24 * 7;
+
+
+
+/**
+ * 現在時刻を設定する
+ */
+function setHeaderDateTime() {
+  $('#header-time').text(formatDateTime(new Date()));
+}
+
+/**
+ * 現在の日付を取得する
+ * @return {string} yyyy/MM/dd にフォーマットされた文字列
+ */
+function getCurrentDateString() {
+  return getDateString(new Date());
+}
+
+/**
+ * 日付を yyyy/MM/dd のフォーマットで取得する
+ * @param {Date} date - 対象日付
+ * @return {string} yyyy/MM/dd にフォーマットされた文字列
+ */
+function getDateString(date) {
+  var text = '';
+  if (date) {
+    text += date.getFullYear() + '/';
+    text += ('0' + (date.getMonth() + 1)).slice(-2) + '/';
+    text += ('0' + date.getDate()).slice(-2);
+  }
+  return text;
+}
+
+/**
+ * 日付を MM/dd のフォーマットで取得する
+ * @param {Date} date - 対象日付
+ * @return {string} MM/dd にフォーマットされた文字列
+ */
+function getMonthDayString(date) {
+  var text = '';
+  if (date) {
+    text += ('0' + (date.getMonth() + 1)).slice(-2) + '/';
+    text += ('0' + date.getDate()).slice(-2);
+  }
+  return text;
+}
+
+/**
+ * 時刻を hh:mm のフォーマットで取得する
+ * @param {Date} time - 対象時刻
+ * @return {string} hh:mm にフォーマットされた文字列
+ */
+function getTimeString(time) {
+  var text = '';
+  if (time) {
+    text += ('0' + time.getHours()).slice(-2) + ':';
+    text += ('0' + time.getMinutes()).slice(-2);
+  }
+  return text;
+}
+
+/**
+ * 日付を 元号○年○月○日 のフォーマットで取得する
+ * @param {Date} date - 対象日付
+ * @return {string} 元号○年○月○日 にフォーマットされた文字列
+ */
+function getWarekiDateString(date) {
+  var wareki = '';
+  if (date) {
+    wareki = date.toLocaleDateString('ja-JP-u-ca-japanese',
+      { era: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    // IE11では取得した和暦が'月‎月'の3文字(中央に不明な空白文字)となる場合がある
+    // ※文字コード '月'8206 '‎'24180 '月'8206
+    wareki = wareki.replace('月‎月', '月');
+  }
+  return wareki;
+}
+
+/**
+ * yyyyMMdd形式の日付文字列をMM/dd形式の日付文字列に変換する
+ * @param {string} yyyymmdd - yyyyMMdd形式の日付文字列
+ * @return {string} MM/dd形式の日付文字列
+ */
+function convertYYMMDDtoMMsDD(yyyymmdd) {
+  if (yyyymmdd) {
+    return yyyymmdd.substr(4, 2) + '/' + yyyymmdd.substr(6, 2);
+  }
+  return '';
+}
+
+/**
+ * hhmm形式の時刻文字列をhh:mm形式の時刻文字列に変換する
+ * @param {string} hhmm - hhmm形式の時刻文字列
+ * @return {string} hh:mm形式の時刻文字列
+ */
+function convertHHMMtoHHcMM(hhmm) {
+  if (hhmm) {
+    return hhmm.substr(0, 2) + ':' + hhmm.substr(2, 2);
+  }
+  return '';
+}
+
+/**
+ * Ajax の通信で発生したエラーメッセージを取得します。
+ * @param {Object} XMLHttpRequest - 
+ */
+function getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown) {
+  if (errorThrown && errorThrown.message) {
+    return errorThrown.message;
+  }
+  if (XMLHttpRequest.statusText) {
+    return XMLHttpRequest.statusText;
+  }
+}

@@ -21,7 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ICustomerDetailsService _customerDetailsService;
         private IOC9L00212Service _OC9L00212Service;
         private IOC9L00213Service _OC9L00213Service;
-        private IChipService _chipService;
+        private IVisitorChipService _visitorChipService;
         private ITeicyaSijiService _teicyaSijiService;
         private ITenpoAreaService _tenpoAreaService;
         #endregion
@@ -102,9 +102,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 来店者チップサービスを取得する
         /// </summary>
-        public IChipService ChipService
+        public IVisitorChipService VisitorChipService
         {
-            get { return _chipService ?? (_chipService = new ChipService(this)); }
+            get { return _visitorChipService ?? (_visitorChipService = new VisitorChipService(this)); }
         }
 
         /// <summary>

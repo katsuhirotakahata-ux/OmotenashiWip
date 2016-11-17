@@ -1,12 +1,6 @@
 ﻿/**
  * @fileOverview 呈茶マスタ設定(SC9L30313).
  */
-body {
-    background-color: transparent;
-    height: 660px;
-    width: 590px;
-      vertical-align:middle;
-}
 .L30313-Popup {
     height: 100%;
     font-size:20px;

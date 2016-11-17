@@ -37,17 +37,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="cdRtt"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public ActionResult Index(string cdKaisya, string cdTenpo, string cdRtt, string chipNo)
+        public ActionResult Index(string cdKaisya, string cdTenpo, decimal cdRtt, string chipNo)
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo));
+            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, cdRtt, chipNo));
 
             try
             {
-                //this.Context.SC9L30303.
+                // パラメータ取得
+                this.Model =  this.Context.SC9L30303.GetParameter(cdKaisya, cdTenpo, cdRtt);
+
             }
             catch (ArgumentException ex)
             {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID , this.Context.UserId, ex));
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
             catch (ApplicationException ex)
             {

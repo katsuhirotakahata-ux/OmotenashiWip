@@ -11,5 +11,23 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface ITenpoAreaRepository
     {
         int UpdateVisitorTable(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo);
+
+        /// <summary>
+        /// 店内エリアの空き情報を取得して返却する(エリア単位)
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tAreaCd">店内エリアコード</param>
+        /// <returns>データテーブル</returns>
+        List<TenpoAreaDTO> GetAreaCapacity(string kaisyaCd, string tenpoCd, string[] tAreaCd);
+
+        /// <summary>
+        /// 店内エリアの空き情報を取得して返却する(テーブル単位)
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tAreaCd">店内エリアコード</param>
+        /// <returns>取得情報</returns>
+        List<TenpoAreaDTO> GetTableCapacity(string kaisyaCd, string tenpoCd, string[] tAreaCd);
     }
 }

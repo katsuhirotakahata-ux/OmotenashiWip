@@ -51,6 +51,8 @@
     <Compile Include="DTO\Matser\VisitorDispAreaM_DTO.cs" />
     <Compile Include="DTO\Matser\NameDivM_DTO.cs" />
     <Compile Include="DTO\SC9L30303_DTO.cs" />
+    <Compile Include="DTO\SC9L30304_DTO.cs" />
+    <Compile Include="DTO\SC9L30313_DTO.cs" />
     <Compile Include="DTO\Transaction\PrinterQueueT_DTO.cs" />
     <Compile Include="DTO\Transaction\StaffScheduleT_DTO.cs" />
     <Compile Include="DTO\Transaction\TeicyaActualHistoryT_DTO.cs" />
@@ -67,6 +69,7 @@
     <Compile Include="Interface\IVisitorRepository.cs" />
     <Compile Include="Interface\Views\ISC9L30302Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30303Repository.cs" />
+    <Compile Include="Interface\Views\ISC9L30304Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30305Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30313Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30321Repository.cs" />
@@ -81,6 +84,7 @@
     <Compile Include="Repository\L3PushNotifyRepository.cs" />
     <Compile Include="Repository\Views\SC9L30302Repository.cs" />
     <Compile Include="Repository\Views\SC9L30303Repository.cs" />
+    <Compile Include="Repository\Views\SC9L30304Repository.cs" />
     <Compile Include="Repository\Views\SC9L30305Repository..cs" />
     <Compile Include="Repository\Views\SC9L30313Repository.cs" />
     <Compile Include="Repository\Views\SC9L30321Repository.cs" />

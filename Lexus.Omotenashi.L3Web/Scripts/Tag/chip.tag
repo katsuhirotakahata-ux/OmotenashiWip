@@ -244,7 +244,7 @@
                       style="display: flex; width: 70%;">
                     <!-- 特記事項 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.reports != ''}" src="/image/sc9l30302/Vip1.png"
+                        <img if="{visitor.reports != ''}" src="/image/toku.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 通常警戒 -->
@@ -254,12 +254,12 @@
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                        <img if="{true}" src="/image/sc9l30302/Todo1.png"
+                        <img if="{true}" src="/image/todo.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
                     <div class="L30302-info-icon">
-                        <img if="{true}" src="/image/sc9l30302/Cake1.png"
+                        <img if="{true}" src="/image/cake.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                 </div>

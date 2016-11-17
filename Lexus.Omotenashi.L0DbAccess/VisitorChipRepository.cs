@@ -13,10 +13,10 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
-    class ChipRepository : BaseRepository, IChipRepository
+    class VisitorChipRepository : BaseRepository, IVisitorChipRepository
     {
         #region コンストラクタ
-        public ChipRepository(BaseDbAccessContext context)
+        public VisitorChipRepository(BaseDbAccessContext context)
             : base(context)
         {
         }

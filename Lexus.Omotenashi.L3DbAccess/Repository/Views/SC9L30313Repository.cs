@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Data;
 using System.Data.Common;
+using System.Collections.Generic;
 using System.Data.OracleClient;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3DbAccess.Common;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
 
@@ -35,13 +37,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             : base(context)
         {
         }
-        
+
         /// <summary>
         /// 呈茶マスタを取得する
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdTenpo">店舗コード</param>
-        public DataTable GetTeicyaMaster(string cdKaisya, string cdTenpo, bool scopeAll)
+        public List<SC9L30313_DTO> GetTeicyaMaster(string cdKaisya, string cdTenpo, bool scopeAll)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -71,15 +73,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 ORDER BY 
                   NU_DISPORDR ASC";
 
-            DataTable dt = new DataTable();
-
             // パラメータ設定
             cmd.Add(":CD_KAISYA", cdKaisya);
             cmd.Add(":CD_TENPO", cdTenpo);
 
+            DataTable dt = new DataTable();
             this.Fill(dt, cmd);
 
-            return dt;
+            List<SC9L30313_DTO> list = new List<SC9L30313_DTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
         }
 
         /// <summary>

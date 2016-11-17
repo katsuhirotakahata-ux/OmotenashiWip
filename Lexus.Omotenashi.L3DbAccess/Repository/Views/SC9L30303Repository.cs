@@ -47,19 +47,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public SC9L30303_DTO GetParameter(string kaisyaCd, string tenpoCd, int rttID)
+        public SC9L30303_DTO GetParameter(string kaisyaCd, string tenpoCd, decimal rttID)
         {
             using (var cmd = this.Connection.CreateCommand())
             {
 
                 cmd.CommandText =
-                    @"-- 詳細画面(SC9L30303) " +
-                     " SELECT CD_VCL    " + 
-                     "      , CD_CSTMR  " + 
-                     "   FROM TVWL225T  " +
-                     "  WHERE CD_KAISYA = :CD_KAISYA  " +
-                     "    AND CD_TENPO  = :CD_TENPO  " +
-                     "    AND CD_RTT    = :CD_RTT  ";
+                    @"-- 詳細画面(SC9L30303) 
+                      SELECT CD_VCL  
+                           , CD_CSTMR 
+                           , CD_TODOID
+                        FROM TVWL225T 
+                       WHERE CD_KAISYA = :CD_KAISYA  
+                         AND CD_TENPO  = :CD_TENPO
+                         AND CD_RTT    = :CD_RTT  ";
+
                 cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttID));

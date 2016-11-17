@@ -204,13 +204,30 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public string reports { get; set; }
         /// <summary>
-        /// 注意事項
+        /// 留意事項
         /// </summary>
         public string notes { get; set; }
         /// <summary>
-        /// メモ
+        /// 来店メモ
         /// </summary>
         public string memo { get; set; }
+        /// <summary>
+        /// TODO ID
+        /// </summary>
+        public decimal? todo { get; set; }
+        /// <summary>
+        /// 特記事項フラグ
+        /// </summary>
+        public string reportsFlag {get; set; }
+        /// <summary>
+        /// 留意事項フラグ
+        /// </summary>
+        public string notesFlag { get; set; }
+        /// <summary>
+        /// 誕生日フラグ
+        /// </summary>
+        public string birthdayFlag { get; set; }
+
         /// <summary>
         /// 同伴者画像パスリスト
         /// </summary>
@@ -341,17 +358,32 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.tableNo = wrapper(row, VisitorTenpoInfoT_DTO.CD_TABLE_NO, string.Empty).ToString();
                 visitor.teaServing = Int32.Parse(wrapper(row, VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, "0").ToString());
                 visitor.teaRequire = Int32.Parse(wrapper(row, VisitorStatusT_DTO.KB_THUYO, "0").ToString());
-                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, "/image/sc9l30302/noimage1.png").ToString();
+                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, "/image/no_image.png").ToString();
+                visitor.reportsFlag = wrapper(row, "FG_TOKUBETU", "0").ToString();
                 visitor.reports =
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT1, "繋がり度").ToString() +
                     wrapper(row, SC9L30302Repository.KJ_KYAYOBI1, string.Empty).ToString() +
                     "、" +
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT2, "重要度").ToString() +
                     wrapper(row, SC9L30302Repository.KJ_KYAYOBI2, string.Empty).ToString();
-                visitor.notes = string.Empty;
+                visitor.notesFlag = wrapper(row, "FG_RYUUI", "0").ToString(); 
+                visitor.notes = string.Empty;   // TODO: 留意事項
                 visitor.memo = wrapper(row, SC9L30302Repository.MJ_RTMEMO, string.Empty).ToString();
                 visitor.scId = wrapper(row, "CD_OUTAISC", string.Empty).ToString();
                 visitor.scName = wrapper(row, "KJ_SYAINMEI", string.Empty).ToString();
+                visitor.todo = (decimal?)wrapper(row, "CD_TODOID", null);
+
+                // 同伴者画像
+                visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id)
+                    .AsEnumerable()
+                    .Select(r => r[SC9L30302Repository.MJ_SKAOIMG].ToString()).ToList();
+                
+                // 留意事項取得
+                var notes = DbContext.SC9L30302.GetNotes(ck.KaisyaCd, ck.TenpoCd, visitor.cstmrId);
+                if (notes.Rows.Count > 0)
+                {
+                    visitor.notes = notes.AsEnumerable().Select(r => r[SC9L30302Repository.MJ_RYUUI].ToString()).Aggregate((a, b) => a + b);
+                }
                 
                 return visitor;
             }
@@ -611,26 +643,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             foreach (var kv in dict)
             {
                 dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderByDescending(v => v.teaServing));
-                foreach (var v in dict[kv.Key].visitors)
-                {
-                    // TODO: 同伴者画像
-                    //v.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, v.id)
-                    //    .AsEnumerable()
-                    //    .Select(r => r[SC9L30302Repository.MJ_SKAOIMG].ToString()).ToList();
-                    v.companionImages = new[] {
-                        "/image/sc9l30302/NoImage1.png",
-                        "/image/sc9l30302/NoImage1.png",
-                        "/image/sc9l30302/NoImage1.png",
-                        "/image/sc9l30302/NoImage1.png"
-                    };
-
-                    // 留意事項取得
-                    var notes = DbContext.SC9L30302.GetNotes(ck.KaisyaCd, ck.TenpoCd, v.cstmrId);
-                    if (notes.Rows.Count > 0)
-                    {
-                        v.notes = notes.AsEnumerable().Select(r => r[SC9L30302Repository.MJ_RYUUI].ToString()).Aggregate((a, b) => a + b);
-            }
-                }
             }
             return dict.Values;
         }

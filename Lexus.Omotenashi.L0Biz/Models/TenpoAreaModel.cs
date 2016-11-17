@@ -35,9 +35,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
             public int FullFlg;
 
             /// <summary>
+            /// 使用中テーブル数
+            /// </summary>
+            public int UsingTable;
+
+            /// <summary>
             /// 空きテーブル数
             /// </summary>
-            public int Table;
+            public int EmptyTable;
         }
 
         /// <summary>
@@ -53,7 +58,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             /// <summary>
             /// 店内エリア空き情報配列
             /// </summary>
-            public FreeAreaData[] AreaData;
+            public FreeAreaData[] FreeAreaData;
         }
         #endregion
 
@@ -69,9 +74,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
             public int Steat;
 
             /// <summary>
+            /// 使用中テーブル数
+            /// </summary>
+            public int UsingTable;
+
+            /// <summary>
             /// 空きテーブル数
             /// </summary>
-            public int Table;
+            public int EmptyTable;
         }
 
         /// <summary>
@@ -95,7 +105,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             public int FullFlg;
 
             /// <summary>
-            /// 空きテーブル数
+            /// テーブル情報クラス
             /// </summary>
             public TableData[] TableData;
         }
