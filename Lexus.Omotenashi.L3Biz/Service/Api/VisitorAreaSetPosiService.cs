@@ -96,21 +96,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L310T));
                 throw new ApplicationException();
             }
-
-            /*
+            
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            
             if (arg.TSijiFlag)
             {
                 // 呈茶指示登録API実行
                 var si = new ServingInstructInfo();
                 si.rttCd = arg.RttCd;
+                si.chipNo = arg.ChipNo;
                 si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
-                var ret = this.ServiceContext.teicyaSijiService.Set(ck, new[] { si }, txn);
+                var ret = l0context.TeicyaService.Set(ck.KaisyaCd, ck.TenpoCd, new[] { si });
                 if (ret != ReturnCode.SUCCESS)
                 {
-                    if (txn != null && !isTran)
-                    {
-                        txn.Rollback();
-                    }
                     return ret;
                 }
                 // 呈茶通知
@@ -119,10 +117,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 {
                 }
             }
-             */
-
+            
             // テーブルNo登録API実行
-            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             l0context.TenpoAreaService.SetTenpoAreaInfo(ck.KaisyaCd, ck.TenpoCd, arg.RttCd, arg.ChipNo, arg.TAreaCd, null);
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));

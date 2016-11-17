@@ -191,7 +191,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="area"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveVisitor(string id, string chipNo, string prev, string next)
+        public ActionResult MoveVisitor(string id, string chipNo, string prev, string next, string tsiji)
         {
             var func = new Func<ActionResult>(() =>
             {
@@ -202,6 +202,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.RttCd = Int32.Parse(id);
                 va.ChipNo = Int32.Parse(chipNo);
                 va.TAreaCd = next;
+                va.TSijiFlag = Boolean.Parse(tsiji);
                 var ret = Context.SC9L30302.MoveVisitor(ck, va, prev);
 
                 return Json(ret);
@@ -215,7 +216,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="id"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistOutside(string id)
+        public ActionResult RegistOutside(string id, string cstmr)
         {
             var func = new Func<ActionResult>(() =>
             {
@@ -223,7 +224,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var outsideInfo = new RegistOutside();
                 outsideInfo.RttCd = Int32.Parse(id);
-                outsideInfo.ExistKbn = "0";
+                outsideInfo.CstmrCd = new[] { Int32.Parse(cstmr) };
+                outsideInfo.ExistKbn = "1";
                 var ret = Context.SC9L30302.RegistOutside(ck, outsideInfo);
 
                 return Json(ret);

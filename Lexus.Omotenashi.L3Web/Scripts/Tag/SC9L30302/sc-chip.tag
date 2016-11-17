@@ -62,8 +62,8 @@
          ondragover="{_onDragEnter}">
         <div class="L30302-sc-name"><p>{name}</p></div>
         <div class="L30302-sc-status">
-            <p>{status} <br if="{category == '2'}"/>
-                <span if="{category == '2'}">{end}戻</span>
+            <p>{status} <br if="{isDisplayEnd}"/>
+                <span if="{isDisplayEnd}">{end}戻</span>
             </p>
         </div>
     </div>
@@ -76,6 +76,7 @@
      self.name = self.app.staffs[self.id].name;
      self.category = self.app.staffs[self.id].category;
      self.detail = self.app.staffs[self.id].detail;
+     self.isDisplayEnd = false;
      switch(self.category) {
          case '1':
              self.backColor = 'L30302-sc-color-work';
@@ -83,7 +84,13 @@
              break;
          case '2':
              self.backColor = 'L30302-sc-color-outside';
-             self.status = self.detail;
+             self.isDisplayEnd = self.app.staffs[self.id].end != '';
+             if (self.detail != '') {
+                 self.status = self.detail;
+             }
+             else {
+                 self.status = '外出中';
+             }
              break;
          case '3':
              self.backColor = 'L30302-sc-color-holiday';

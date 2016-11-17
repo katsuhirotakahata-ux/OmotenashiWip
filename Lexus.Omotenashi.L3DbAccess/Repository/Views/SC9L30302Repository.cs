@@ -161,13 +161,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L310T.CD_RTT,
                         L310T.CD_TAREA,
                         L310T.NO_RCHIP,
-                        L310T.KB_DELETE
+                        L310T.KB_DELETE,
+
+                        L301T.DD_TAITEN
                       FROM
-                        TVWL310T L310T
+                        TVWL310T L310T,
+                        TVWL301T L301T
                       WHERE
                             L310T.CD_KAISYA = :kaisyaCd
                         AND L310T.CD_TENPO  = :tenpoCd
-                        AND L310T.KB_DELETE = :undelete";
+                        AND L310T.KB_DELETE = :undelete
+                        AND L310T.CD_RTT    = L301T.CD_RTT(+)
+                        AND L310T.CD_CSTMR  = L301T.CD_CSTMR(+)
+                        AND L301T.DD_TAITEN IS NULL";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":undelete", L3Constant.DB.KB_DELETE.NO_DELETE));
@@ -286,7 +292,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.FG_RYUUI,
                         L225T.FG_TOKUBETU,
                         L225T.FG_TANJYOBI,
-
 
                         L222M.CD_SYAIN,
                         L222M.KJ_SYAINMEI,
@@ -533,17 +538,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText =
                     @"-- お客様行先管理画面
                       SELECT
-                        L012M.CD_KAISYA,
-                        L012M.CD_TENPO,
-                        L012M.CD_CSTMR,
-                        L012M.MJ_RYUUI
+                        L012T.CD_KAISYA,
+                        L012T.CD_TENPO,
+                        L012T.CD_CSTMR,
+                        L012T.MJ_RYUUI
                       FROM
-                        TVWL012M L012M
+                        TVWL012T L012T
                       WHERE
-                            L012M.CD_KAISYA = :kaisyaCd
-                        AND L012M.CD_TENPO  = :tenpoCd
-                        AND L012M.CD_CSTMR  = :cstmrCd
-                        AND L012M.CD_KOTEI  = '2'";
+                            L012T.CD_KAISYA = :kaisyaCd
+                        AND L012T.CD_TENPO  = :tenpoCd
+                        AND L012T.CD_CSTMR  = :cstmrCd
+                        AND L012T.CD_KOTEI  = '2'";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));

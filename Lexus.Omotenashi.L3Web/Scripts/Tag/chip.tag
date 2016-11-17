@@ -40,11 +40,14 @@
      }
      /* 呈茶指示アイコン */
      .L30302-tea-serving {
-         height: 100%;
          left: 0px;
          margin: 0;
          position: absolute;
          top: 0px;
+     }
+     .L30302-face-size {
+         flex: 0 1 auto;
+         height: 100%;
          width: auto;
      }
      .L30302-staff-name {
@@ -179,7 +182,7 @@
          width: 100%;
      }
     </style>
-    <div class="L3-Drop-Shadow L3-Visitor L3-Chip-Size-Normal {chipColor}"
+    <div class="L3-Drop-Shadow L3-Visitor L3-Chip-Size-Normal {chipColor} {isAlert ? 'L30302-blinking' : ''}"
          draggable="true"
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
@@ -187,12 +190,12 @@
         <!-- 左 -->
         <div class="L30302-avatar">
             <!-- 写真 -->
-            <div class="L30302-face">
+            <div class="L30302-face L30302-face-size">
                 <img src="{visitor.facePix}" style="width: auto; height: 100%;" draggable="false"/>
             </div>
-            <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving">
+            <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size">
                 <img src="/image/sc9l30302/Drink1.png" if="{visitor.teaServing == 1}"
-                draggable="false"/>
+                     draggable="false" class="L30302-face-size"/>
              </div>
              <div if="{visitor.scId != ''}" class="L30302-staff-name">
                  <p style="margin: 5px;">{visitor.scName}</p>
@@ -265,9 +268,6 @@
                 </div>
             </div>
         </div>
-
-        <!-- 警告用点滅マスク -->
-        <div if="{isAlert}" class="L30302-blinking L30302-alert"></div>
     </div>
 
     <script>
@@ -374,6 +374,9 @@
 
          self.visitor.purpose = self.getPurpose(self.visitor.purposeCode);
 
+         var now = new Date();
+         self.isAlert = now.getHours() + ':' + now.getMinutes() > self.visitor.outDate;
+
          self.update();
      };
 
@@ -448,7 +451,8 @@
              areaCd: self.areaCd,
              rttId: self.id,
              chipNo: self.visitor.chipNo,
-             chipType: self.visitor.chipType
+             chipType: self.visitor.chipType,
+             cstmr: self.visitor.cstmrId
          }
          // IEだと"text/plain"を指定すると例外が発生する
          //e.dataTransfer.setData("text/plain", JSON.stringify(data));
