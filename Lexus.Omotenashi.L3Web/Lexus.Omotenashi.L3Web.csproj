@@ -145,6 +145,7 @@
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L30302Controller.cs" />
     <Compile Include="Controllers\SC9L30303Controller.cs" />
+    <Compile Include="Controllers\SC9L30304Controller.cs" />
     <Compile Include="Controllers\SC9L30305Controller.cs" />
     <Compile Include="Controllers\SC9L30313Controller.cs" />
     <Compile Include="Controllers\SC9L30321Controller.cs" />
@@ -257,6 +258,7 @@
     <Content Include="Content\L3Common.css" />
     <Content Include="Content\SC9L30302.css" />
     <Content Include="Content\SC9L30303.css" />
+    <Content Include="Content\SC9L30304.css" />
     <Content Include="Content\SC9L30305.css" />
     <Content Include="Content\SC9L30313.css" />
     <Content Include="Content\SC9L30321.css" />
@@ -384,6 +386,7 @@
     <Content Include="Scripts\SC9L00401.js" />
     <Content Include="Scripts\SC9L30302.js" />
     <Content Include="Scripts\SC9L30303.js" />
+    <Content Include="Scripts\SC9L30304.js" />
     <Content Include="Scripts\SC9L30305.js" />
     <Content Include="Scripts\SC9L30313.js" />
     <Content Include="Scripts\SC9L30321.js" />
@@ -419,6 +422,7 @@
     <Content Include="Views\Shared\_MainLayout.cshtml" />
     <Content Include="Views\Shared\_PopupLayout.cshtml" />
     <Content Include="Views\SC9L30313\Index.cshtml" />
+    <Content Include="Views\SC9L30304\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
