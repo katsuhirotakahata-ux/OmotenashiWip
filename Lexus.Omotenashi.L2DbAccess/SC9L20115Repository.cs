@@ -127,10 +127,11 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("         SELECT T1.CD_RTT ");
                 sql.AppendLine("              , MIN(CASE WHEN T2.DD_TAITEN IS NULL THEN 0 ELSE 1 END) AS FG_ALLTAITEN  ");
                 sql.AppendLine("           FROM RAITEN T1 ");
-                sql.AppendLine("          LEFT JOIN TVWL301T T2 ");
+                sql.AppendLine("          LEFT JOIN TVWL310T T2 ");
                 sql.AppendLine("            ON T2.CD_KAISYA = T1.CD_KAISYA ");
                 sql.AppendLine("           AND T2.CD_TENPO = T1.CD_TENPO ");
                 sql.AppendLine("           AND T2.CD_RTT = T1.CD_RTT ");
+                sql.AppendLine("           AND T2.KB_RCHIP = '1' ");
                 sql.AppendLine("         GROUP BY T1.CD_RTT    ");
                 sql.AppendLine("     ) ");
                 sql.AppendLine(" SELECT T1.CD_RTT ");
@@ -567,10 +568,11 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("         SELECT T1.CD_RTT ");
                 sql.AppendLine("              , MIN(CASE WHEN T2.DD_TAITEN IS NULL THEN 0 ELSE 1 END) AS FG_ALLTAITEN  ");
                 sql.AppendLine("           FROM RAITEN T1 ");
-                sql.AppendLine("          LEFT JOIN TVWL301T T2 ");
+                sql.AppendLine("          LEFT JOIN TVWL310T T2 ");
                 sql.AppendLine("            ON T2.CD_KAISYA = T1.CD_KAISYA ");
                 sql.AppendLine("           AND T2.CD_TENPO = T1.CD_TENPO ");
                 sql.AppendLine("           AND T2.CD_RTT = T1.CD_RTT ");
+                sql.AppendLine("           AND T2.KB_RCHIP = '1' ");
                 sql.AppendLine("         GROUP BY T1.CD_RTT    ");
                 sql.AppendLine("     ) ");
                 sql.AppendLine(" SELECT DISTINCT ");
