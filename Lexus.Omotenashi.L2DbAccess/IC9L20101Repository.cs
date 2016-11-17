@@ -830,7 +830,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":CD_KSNKINO", ChangeNulltoDBNull(dto.CdKsnkino));        // データ更新アプリＩＤ 
 
             // 実行
-            return this.ExecuteNonQuery(command); ;
+            return this.ExecuteNonQuery(command);
         }
 
         #endregion

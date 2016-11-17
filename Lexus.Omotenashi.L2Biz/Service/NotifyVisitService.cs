@@ -432,13 +432,31 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     try
                     {
                         notifyEntity.CdRtt = seq;
+                        notifyEntity.KbRtt = "0";
                         notifyEntity.CdCstmr = (decimal)customerEntity.CdCstmr;
+                        var kanrencstmr = this.DbContext.NotifyVisitRepository.GetCdkanrencstmr(carEntity.CdVcl, carEntity.CdCstmr);
+                        if (kanrencstmr == carEntity.CdCstmr)
+                        {
+                            notifyEntity.KbOnaji = "1";
+                        }
+                        else {
+                            notifyEntity.KbOnaji = "0";
+                        }
                         notifyEntity.KnOkyakuse = customerEntity.KnOkyakuse;
                         notifyEntity.KnOkyakume = customerEntity.KnOkyakume;
                         notifyEntity.KjOkyakum = customerEntity.KjOkyakum;
-                        //notifyEntity.KbOnaji = "1";
-                        notifyEntity.KjTanscmei = customerEntity.CdStaff;
-                        notifyEntity.KjTanscpmei = customerEntity.CdStaff;
+                        var siyosyaMe = this.DbContext.NotifyVisitRepository.GetSiyosyaMe(kanrencstmr);
+                        if (siyosyaMe != null && siyosyaMe.Rows.Count > 0)
+                        {
+                            notifyEntity.KnSiyosei = siyosyaMe.Rows[0]["KN_OKYAKUSE"].ToString();
+                            notifyEntity.KnSiyomei = siyosyaMe.Rows[0]["KN_OKYAKUME"].ToString();
+                            notifyEntity.KjSiyom = siyosyaMe.Rows[0]["KJ_OKYAKUM"].ToString();
+                        }
+                        notifyEntity.KjTanscmei = this.DbContext.NotifyVisitRepository.GetStaffMe(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
+                        notifyEntity.KjTanscpmei = this.DbContext.NotifyVisitRepository.GetPStaffMe(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
+
+                        //顧客予備区分notifyEntityから取得
+
                         notifyEntity.CdVcl = (decimal)carEntity.CdVcl;
                         notifyEntity.MjSyasyu = carEntity.MjSyamei;
                         notifyEntity.MjColor = carEntity.MjColor;
@@ -451,7 +469,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         {
                             notifyEntity.DtShodo = null;
                         }
+
+                        //購入店舗名修正要TODO
                         notifyEntity.MjKonyutenpo = carEntity.MjKonyutenpo;
+
+
                         //基幹顧客ID IS NULL　なら1、以外は0
                         if (string.IsNullOrWhiteSpace(customerEntity.KnOkyakuse) 
                             && string.IsNullOrWhiteSpace(customerEntity.KnOkyakume) 
@@ -475,6 +497,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         }
 
                         notifyEntity.FgToho = info.FgToho;
+
+
                         notifyEntity.CdYoyaku = reservationEntity.CdYoyaku;
 
                         //複数予約フラグ
@@ -486,6 +510,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         {
                             notifyEntity.FgYoyaku = "0";
                         }
+
+                        //来店予定有フラグ
+                        if (info.PlanInfoList != null && info.PlanInfoList.Count > 0)
+                        {
+                            notifyEntity.FgYoyaku = "1";
+                        }
+                        else
+                        {
+                            notifyEntity.FgYoyaku = "0";
+                        }
+
+                        //留意事項有無フラグ
+                        notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(carEntity.CdVcl, carEntity.CdCstmr);
+
                         notifyEntity.CdUkest = "00";
                         notifyEntity.CdTodoid = reservationEntity.CdTodoid;
                         notifyEntity.FgSraiten = info.FgSraiten;

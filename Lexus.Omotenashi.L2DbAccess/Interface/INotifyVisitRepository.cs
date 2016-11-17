@@ -55,5 +55,46 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
         DataTable GetShiyoSyaInfo(string CdKaisya, decimal CdVcl, decimal CdCstmr, DbTransaction tx);
+
+        /// <summary>
+        /// お客様名同一フラグ判定
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        decimal GetCdkanrencstmr(decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 使用者名取得
+        /// </summary>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        DataTable GetSiyosyaMe(decimal CdCstmr);
+
+        /// <summary>
+        /// スタッフ名取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="CdStaff">担当スタッフコード</param>
+        /// <returns></returns>
+        String GetStaffMe(string kaisyaCd, string tenpoCd, string CdStaff);
+
+        /// <summary>
+        /// スタッフ名取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="CdStaff">担当スタッフコード</param>
+        /// <returns></returns>
+        String GetPStaffMe(string kaisyaCd, string tenpoCd, string CdStaff);
+
+        /// <summary>
+        /// 留意事項有無フラグ
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        string GetFgRyuui(decimal CdVcl, decimal CdCstmr);
     }
 }

@@ -618,6 +618,184 @@ namespace Lexus.Omotenashi.L2DbAccess
             return value;
         }
 
+        /// <summary>
+        /// お客様名同一フラグ判定
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public decimal GetCdkanrencstmr(decimal CdVcl, decimal CdCstmr)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine(" SELECT CD_KANRENCSTMR ");
+            sb.AppendLine(" FROM");
+            sb.AppendLine("   TVWL013T ");
+            sb.AppendLine(" WHERE");
+            sb.AppendLine("       CD_VCL = :CD_VCL ");
+            sb.AppendLine("   AND CD_CSTMR = :CD_CSTMR ");
+            sb.AppendLine("   AND KB_ZOKUGARA = '0' ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_VCL", CdVcl);
+            command.Add(":CD_CSTMR", CdCstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 0)
+            {
+                return 0;
+            }
+            else
+            {
+                return Convert.ToDecimal(dt.Rows[0]["CD_KANRENCSTMR"]);
+            }
+        }
+
+        /// <summary>
+        /// 使用者名取得
+        /// </summary>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public DataTable GetSiyosyaMe(decimal CdCstmr)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine(" SELECT KN_OKYAKUSE ");
+            sb.AppendLine("      , KN_OKYAKUME ");
+            sb.AppendLine("      , KJ_OKYAKUM ");
+            sb.AppendLine(" FROM");
+            sb.AppendLine("   TVWL010T ");
+            sb.AppendLine(" WHERE");
+            sb.AppendLine("   CD_CSTMR = :CD_CSTMR ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_CSTMR", CdCstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// スタッフ名取得
+        /// </summary>
+        /// <param name="CdStaff">担当スタッフコード</param>
+        /// <returns></returns>
+        public String GetStaffMe(string kaisyaCd, string tenpoCd, string CdStaff)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine(" SELECT KJ_SYAINMEI ");
+            sb.AppendLine(" FROM");
+            sb.AppendLine("   TVWL224V ");
+            sb.AppendLine(" WHERE");
+            sb.AppendLine("   CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("  AND CD_TENPO = :CD_TENPO ");
+            sb.AppendLine("  AND CD_SYAIN = :CD_SYAIN ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_SYAIN", CdStaff);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt.Rows[0]["KJ_SYAINMEI"].ToString();
+        }
+
+        /// <summary>
+        /// スタッフ名取得
+        /// </summary>
+        /// <param name="CdStaff">担当スタッフコード</param>
+        /// <returns></returns>
+        public String GetPStaffMe(string kaisyaCd, string tenpoCd, string CdStaff)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine(" SELECT KJ_SYAINMEI ");
+            sb.AppendLine(" FROM");
+            sb.AppendLine("   TVWL224V ");
+            sb.AppendLine(" WHERE");
+            sb.AppendLine("   CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("  AND CD_TENPO = :CD_TENPO ");
+            sb.AppendLine("  AND CD_PEASYAIN = :CD_SYAIN ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_SYAIN", CdStaff);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt.Rows[0]["KJ_SYAINMEI"].ToString();
+        }
+
+        /// <summary>
+        /// 留意事項有無フラグ
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public string GetFgRyuui(decimal CdVcl, decimal CdCstmr)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine(" SELECT 1 ");
+            sb.AppendLine(" FROM");
+            sb.AppendLine("   TVWL012T ");
+            sb.AppendLine(" WHERE");
+            sb.AppendLine("      CD_VCL = :CD_VCL ");
+            sb.AppendLine("  AND CD_CSTMR = :CD_CSTMR ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_VCL", CdVcl);
+            command.Add(":CD_CSTMR", CdCstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if(dt.Rows.Count == 0){
+                return "0";
+            }else{
+                return "1";
+            }
+        }
+
         #endregion
     }
 }
