@@ -9,7 +9,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
-    public interface IChipService
+    public interface IVisitorChipService
     {
         /// <summary>
         /// お客様チップを複製、統合する
@@ -32,6 +32,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="RttCd"></param>
         /// <param name="CstmrCd"></param>
         /// <returns></returns>
-        int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, int RttCd, int CstmrCd);
+        void SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, int RttCd, int CstmrCd);
     }
 }

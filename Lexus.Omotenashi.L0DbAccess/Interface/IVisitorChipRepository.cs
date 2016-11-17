@@ -8,7 +8,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
-    public interface IChipRepository
+    public interface IVisitorChipRepository
     {
         /// <summary>
         /// 来店者毎のチップNoの最大値を取得

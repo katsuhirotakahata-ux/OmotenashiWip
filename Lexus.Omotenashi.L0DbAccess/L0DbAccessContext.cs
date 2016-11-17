@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IOC9L00212Repository _OC9L00212;
         private IOC9L00213Repository _OC9L00213;
         private ITenpoAreaRepository _VisitorTable;
-        private IChipRepository _ChipRepository;
+        private IVisitorChipRepository _VisitorChipRepository;
         private ITeicyaSijiRepository _TeicyaSiji;
         #endregion
 
@@ -79,9 +79,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _VisitorTable ?? (_VisitorTable = new TenpoAreaRepository(this)); }
         }
-        public IChipRepository ChipRepository
+        public IVisitorChipRepository VisitorChipRepository
         {
-            get { return _ChipRepository ?? (_ChipRepository = new ChipRepository(this)); }
+            get { return _VisitorChipRepository ?? (_VisitorChipRepository = new VisitorChipRepository(this)); }
         }
         public ITeicyaSijiRepository TeicyaSiji
         {
