@@ -300,11 +300,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 var planEntity = new TVWL101TDTO() { CdMokuteki = "0" };
 
-                foreach (var item in info.PlanInfoList)
+                if (info.PlanInfoList != null)
                 {
-                    if (string.Compare(planEntity.CdMokuteki,item.CdMokuteki) == 1)
+                    foreach (var item in info.PlanInfoList)
                     {
-                        planEntity = item;
+                        if (string.Compare(planEntity.CdMokuteki, item.CdMokuteki) == 1)
+                        {
+                            planEntity = item;
+                        }
                     }
                 }
 
