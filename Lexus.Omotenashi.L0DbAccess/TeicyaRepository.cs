@@ -14,10 +14,10 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
-    class TeicyaSijiRepository : BaseRepository, ITeicyaSijiRepository
+    class TeicyaRepository : BaseRepository, ITeicyaRepository
     {
         #region コンストラクタ
-        public TeicyaSijiRepository(BaseDbAccessContext context)
+        public TeicyaRepository(BaseDbAccessContext context)
             : base(context)
         {
         }

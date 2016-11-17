@@ -75,7 +75,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     sevInfo[i] = sev;
                 }
 
-                var ret = a.TeicyaSijiService.Set("001", "001", sevInfo);
+                var ret = a.TeicyaService.Set("01", "001", sevInfo);
 
                 this.Context.Success();
                 return Json(ret, JsonRequestBehavior.AllowGet);

@@ -8,7 +8,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
-    public interface ITeicyaSijiRepository
+    public interface ITeicyaRepository
     {
                 /// <summary>
         /// 呈茶指示登録 (来店者_店内情報テーブル:作成)

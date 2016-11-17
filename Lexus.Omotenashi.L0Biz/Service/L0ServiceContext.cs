@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IOC9L00212Service _OC9L00212Service;
         private IOC9L00213Service _OC9L00213Service;
         private IVisitorChipService _visitorChipService;
-        private ITeicyaSijiService _teicyaSijiService;
+        private ITeicyaService _teicyaSijiService;
         private ITenpoAreaService _tenpoAreaService;
         #endregion
 
@@ -110,9 +110,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 呈茶指示登録サービスを取得する
         /// </summary>
-        public ITeicyaSijiService TeicyaSijiService
+        public ITeicyaService TeicyaService
         {
-            get { return _teicyaSijiService ?? (_teicyaSijiService = new TeicyaSijiService(this)); }
+            get { return _teicyaSijiService ?? (_teicyaSijiService = new TeicyaService(this)); }
         }
 
 

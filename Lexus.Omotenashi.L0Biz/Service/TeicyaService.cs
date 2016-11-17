@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
     #endregion
 
-    public class TeicyaSijiService : BaseService<L0ServiceContext, L0DbAccessContext>, ITeicyaSijiService
+    public class TeicyaService : BaseService<L0ServiceContext, L0DbAccessContext>, ITeicyaService
     {
 
         #region 定数
@@ -67,7 +67,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #endregion
 
         #region コンストラクタ
-        public TeicyaSijiService(L0ServiceContext serviceContext)
+        public TeicyaService(L0ServiceContext serviceContext)
             : base(serviceContext)
         {
 
@@ -140,7 +140,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             string dbaccess = "UpdateTeicyaSiji";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            int ret = this.DbContext.TeicyaSiji.UpdateTeicyaSiji(kaisyaCd, tenpoCd, sevInfo.rttCd, sevInfo.chipNo, KbTeicyaSiji, now);
+            int ret = this.DbContext.TeicyaRepository.UpdateTeicyaSiji(kaisyaCd, tenpoCd, sevInfo.rttCd, sevInfo.chipNo, KbTeicyaSiji, now);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             return ret;
@@ -153,7 +153,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             string dbaccess = "InsertTeicyaSiji";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            int ret = this.DbContext.TeicyaSiji.InsertTeicyaSiji1(kaisyaCd, tenpoCd, sevInfo.rttCd, sevInfo.chipNo, sevInfo.instructKbn, now);
+            int ret = this.DbContext.TeicyaRepository.InsertTeicyaSiji1(kaisyaCd, tenpoCd, sevInfo.rttCd, sevInfo.chipNo, sevInfo.instructKbn, now);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             return ret;

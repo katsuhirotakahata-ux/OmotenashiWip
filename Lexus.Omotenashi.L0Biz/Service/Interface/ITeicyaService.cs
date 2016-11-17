@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
-    public interface ITeicyaSijiService
+    public interface ITeicyaService
     {
         //int Set(CommonKey cmnKey, ServingInstructInfo[] sevInfo, DbTransaction txn);
         
