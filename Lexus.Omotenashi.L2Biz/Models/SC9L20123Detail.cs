@@ -61,10 +61,16 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string MjColor { get; set; }
 
         /// <summary>
-        /// お客様漢字姓
+        /// お客様カナ姓
         /// </summary>
-        [Column("KJ_OKYAKUSE")]
-        public string KjOkyakuse { get; set; }
+        [Column("KN_OKYAKUSE")]
+        public string KnOkyakuse { get; set; }
+
+        /// <summary>
+        /// お客様カナ名
+        /// </summary>
+        [Column("KN_OKYAKUME")]
+        public string KnOkyakume { get; set; }
 
         /// <summary>
         /// お客様漢字名

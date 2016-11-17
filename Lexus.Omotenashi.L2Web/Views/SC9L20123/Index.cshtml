@@ -15,7 +15,7 @@
 	
 	<!-- Script -->
 	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
-	<script type="text/javascript" src="~/Scripts/SC9L20123.js"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L20123.js?5"></script>
 	
 </head>
 <body>
@@ -45,10 +45,10 @@
                       <div class="inputTitle">ナンバー</div>
                   </li>
                   <li>
-                      <input id="rikusimKj" class="regnumTxt" type="text" value="" >
-                      <input id="noSyasyuKb" class="regnumTxt" type="text" value="" >
-                      <input id="noGyotaiCd" class="regnumTxt" type="text" value="" >
-                      <input id="noSeiriNo" class="regnumTxt" type="text" value="" >
+                      <input id="rikusimKj" class="regnumTxt" maxlength="4" type="text" value="">
+                      <input id="noSyasyuKb" class="regnumTxt" maxlength="3" type="text" value="">
+                      <input id="noGyotaiCd" class="regnumTxt" maxlength="1" type="text" value="">
+                      <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
                   </li>
                </ul>
                <ul class="inputRow">
@@ -56,8 +56,8 @@
                       <div class="inputTitle">カナ氏名</div>
                   </li>
                   <li>
-                      <input id="KnOkyakuse" class="cstinfoTxt2" type="text" value="">
-                      <input id="KnOkyakume" class="cstinfoTxt2" type="text" value="">
+                      <input id="KnOkyakuse" class="cstinfoTxt2" maxlength="30" type="text" value="">
+                      <input id="KnOkyakume" class="cstinfoTxt2" maxlength="30" type="text" value="">
                   </li>
                 </ul>
                 <ul class="inputRow">
@@ -65,7 +65,7 @@
                       <div class="inputTitle">漢字氏名</div>
                   </li>
                   <li>
-                      <input id="KjOkyakum" class="cstinfoTxt" type="text" value=""/>
+                      <input id="KjOkyakum" class="cstinfoTxt" maxlength="120" type="text" value="" />
                   </li>
                 </ul>
                 <ul class="inputRow">
@@ -73,7 +73,7 @@
                       <div class="inputTitle">TEL</div>
                   </li>
                   <li>
-                      <input id="NoTel" class="cstinfoTxt" type="text" value=""/>
+                      <input id="NoTel" class="cstinfoTxt" maxlength="20" type="text" value="" />
                   </li>
                </ul>
                <ul class="searchResultRow">

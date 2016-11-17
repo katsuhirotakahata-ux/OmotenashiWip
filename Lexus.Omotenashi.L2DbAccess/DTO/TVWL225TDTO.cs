@@ -250,7 +250,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// ToDoリストID
         /// </summary>
         [Column("CD_TODOID")]
-        public decimal CdTodoid { get; set; }
+        public decimal? CdTodoid { get; set; }
 
         /// <summary>
         /// 留意事項有無フラグ

@@ -68,7 +68,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                         visitor.rttCd, visitor.kaotutiCd, visitor.cstmrCd, visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb));
                 }
 
-                L0ServiceContext l0Context = new L0ServiceContext("FaceAuthenticationService", this.Context);
+                L0ServiceContext l0Context = new L0ServiceContext("SC9L20116", this.Context);
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
                     switch (visitor.actionFlg)

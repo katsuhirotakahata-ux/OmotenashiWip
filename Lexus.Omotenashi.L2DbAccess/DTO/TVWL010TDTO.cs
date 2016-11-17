@@ -106,7 +106,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// Šç“o˜^ID
         /// </summary>
         [Column("CD_KAOTOROKU")]
-        public decimal CdKaotoroku { get; set; }
+        public decimal? CdKaotoroku { get; set; }
 
         /// <summary>
         /// Šç‰æ‘œ(S)ƒpƒX

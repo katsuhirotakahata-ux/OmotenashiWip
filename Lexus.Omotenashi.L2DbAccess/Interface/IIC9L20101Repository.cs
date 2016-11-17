@@ -140,5 +140,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="MjKubunid"></param>
         /// <returns></returns>
         DataTable GetCustomersYobiKbn(string kaisyaCd, string CdCstmr, string MjBlockid, string MjKubunid);
+
     }
 }
