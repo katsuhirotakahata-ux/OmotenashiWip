@@ -353,7 +353,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報</returns>
-        public DataTable GetCarAndCostomerInfoListForAi21(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel)
+        public DataTable GetCarAndCostomerInfoListForAi21(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -472,7 +472,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報</returns>
-        public DataTable GetCarAndCostomerInfoListForICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel)
+        public DataTable GetCarAndCostomerInfoListForICJ(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -591,7 +591,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報</returns>
-        public DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel)
+        public DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -602,8 +602,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  T1.*");
             sql.AppendLine("  , T2.*");
             sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL011T T1");
-            sql.AppendLine("  INNER JOIN TVWL010T T2");
+            sql.AppendLine("  TVWL010T T1");
+            sql.AppendLine("  LEFT JOIN TVWL011T T2");
             sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
             sql.AppendLine("WHERE");
             sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
@@ -614,21 +614,21 @@ namespace Lexus.Omotenashi.L2DbAccess
             //sql.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
             if (!string.IsNullOrEmpty(rikusimKj))
             {
-                sql.AppendLine("          AND TRIM(T1.KJ_RIKUSIM) = :KJ_RIKUSIM ");
+                sql.AppendLine("          AND TRIM(T2.KJ_RIKUSIM) = :KJ_RIKUSIM ");
                 // 登録NO陸支名称(右全角スペース埋め)
                 string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
                 command.Add(":KJ_RIKUSIM", keyRikusimKj);
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
             {
-                sql.AppendLine("          AND TRIM(T1.KB_NOSYASYU) = :KB_NOSYASYU ");
+                sql.AppendLine("          AND TRIM(T2.KB_NOSYASYU) = :KB_NOSYASYU ");
                 // 登録NO車種区分(右半角スペース埋め)
                 string keyNoSyasyuKb = noSyasyuKb.PadRight(3);
                 command.Add(":KB_NOSYASYU", keyNoSyasyuKb);
             }
             if (!string.IsNullOrEmpty(noGyotaiCd))
             {
-                sql.AppendLine("          AND TRIM(T1.CD_NOGYOTAI) = :CD_NOGYOTAI ");
+                sql.AppendLine("          AND TRIM(T2.CD_NOGYOTAID) = :CD_NOGYOTAI ");
                 // 登録NO業態コード(半角カナ変換)
                 string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
                             Microsoft.VisualBasic.VbStrConv.Katakana |
@@ -638,11 +638,17 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             if (!string.IsNullOrEmpty(noSeiriNo))
             {
-                sql.AppendLine("          AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
+                sql.AppendLine("          AND TRIM(T2.NO_NOSEIRI) = :NO_NOSEIRI");
                 // 登録NO整理番号(左0埋め)
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
             }
+            if (!string.IsNullOrEmpty(CdDcstmr))
+            {
+                sql.AppendLine("          AND T1.CD_DCSTMR = :CD_DCSTMR");
+                command.Add(":CD_DCSTMR", CdDcstmr);
+            }
+
 
             command.CommandText = sql.ToString();
 

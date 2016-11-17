@@ -102,5 +102,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         [Column("TODO")]
         public string TODO { get; set; }
 
+        /// <summary>
+        /// 基幹顧客ID
+        /// </summary>
+        [Column("CD_DCSTMR")]
+        public string CdDcstmr { get; set; }
+
     }
 }

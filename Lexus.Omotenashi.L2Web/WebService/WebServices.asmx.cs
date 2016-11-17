@@ -452,9 +452,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                             //おもてなしＤＢ更新・新規
                             var renkeiEntity = new TVWL013TDTO();
-                            renkeiEntity.CdVcl = carEntity.CdVcl;
-                            renkeiEntity.CdCstmr = carEntity.CdCstmr;
-                            renkeiEntity.CdKanrencstmr = carEntity.CdCstmr;
+                            renkeiEntity.CdVcl = (decimal)carEntity.CdVcl;
+                            renkeiEntity.CdCstmr = (decimal)carEntity.CdCstmr;
+                            renkeiEntity.CdKanrencstmr = (decimal)carEntity.CdCstmr;
                             renkeiEntity.KbZokugara = "0";
                             renkeiEntity.DtSakusei = DateTime.Now;
                             renkeiEntity.DtKosin = DateTime.Now;
@@ -479,7 +479,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                             //8)	来店状況の取得	
                             //おもてなしDBの車両・顧客情報の検索で該当があった場合に実施	
-                            int cnt = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, carEntity.CdVcl, customerEntity.CdCstmr);
+                            int cnt = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, (decimal)carEntity.CdVcl, (decimal)customerEntity.CdCstmr);
                             if (cnt != -1)
                             {
                                 if (cnt > 0)

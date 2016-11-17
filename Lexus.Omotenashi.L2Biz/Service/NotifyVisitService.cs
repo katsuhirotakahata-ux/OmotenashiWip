@@ -432,14 +432,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     try
                     {
                         notifyEntity.CdRtt = seq;
-                        notifyEntity.CdCstmr = customerEntity.CdCstmr;
+                        notifyEntity.CdCstmr = (decimal)customerEntity.CdCstmr;
                         notifyEntity.KnOkyakuse = customerEntity.KnOkyakuse;
                         notifyEntity.KnOkyakume = customerEntity.KnOkyakume;
                         notifyEntity.KjOkyakum = customerEntity.KjOkyakum;
                         //notifyEntity.KbOnaji = "1";
                         notifyEntity.KjTanscmei = customerEntity.CdStaff;
                         notifyEntity.KjTanscpmei = customerEntity.CdStaff;
-                        notifyEntity.CdVcl = carEntity.CdVcl;
+                        notifyEntity.CdVcl = (decimal)carEntity.CdVcl;
                         notifyEntity.MjSyasyu = carEntity.MjSyamei;
                         notifyEntity.MjColor = carEntity.MjColor;
                         var dtShodo = new DateTime();

@@ -79,7 +79,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 新規
         /// </summary>
         /// <returns></returns>
-        public string Create(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel)
+        public string Create(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr)
         {
             try
             {
@@ -91,7 +91,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 WebServiceUtil.CheckItemValue(noSyasyuKb, "0002", WebServiceUtil.ItemType.MANDATORY, 3, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
 
                 // 車番エンジン認識業態コード
-                WebServiceUtil.CheckItemValue(noGyotaiCd, "0003", WebServiceUtil.ItemType.MANDATORY, 1, WebServiceUtil.ValueType.FULLWIDTH);
+                WebServiceUtil.CheckItemValue(noGyotaiCd, "0003", WebServiceUtil.ItemType.MANDATORY, 1, WebServiceUtil.ValueType.OTHER);
 
                 // 車番エンジン認識整理番号
                 WebServiceUtil.CheckItemValue(noSeiriNo, "0004", WebServiceUtil.ItemType.MANDATORY, 4, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
@@ -102,13 +102,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 WebServiceUtil.CheckItemValue(KjOkyakum, "0007", WebServiceUtil.ItemType.MANDATORY, 120, WebServiceUtil.ValueType.OTHER);
 
-                WebServiceUtil.CheckItemValue(NoTel, "0008", WebServiceUtil.ItemType.MANDATORY, 20, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
+                WebServiceUtil.CheckItemValue(NoTel, "0008", WebServiceUtil.ItemType.MANDATORY, 20, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
             }
             catch (L2WebServiceException ex)
             {
                 return ex.ResultCode;
             }
-            this.Context.SC9L20123Service.CreateNewCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel);
+            this.Context.SC9L20123Service.CreateNewCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr);
             return WebServiceUtil.Succeed;
         }
         #endregion

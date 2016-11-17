@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// ŒÚ‹qID
         /// </summary>
         [Column("CD_CSTMR")]
-        public decimal CdCstmr { get; set; }
+        public decimal? CdCstmr { get; set; }
 
         /// <summary>
         /// ŠîŠ²ŒÚ‹qID

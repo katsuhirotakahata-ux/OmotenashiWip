@@ -84,7 +84,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="KjOkyakum"></param>
         /// <param name="NoTel"></param>
         /// <returns></returns>
-        public int CreateNewCustomer(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel)
+        public int CreateNewCustomer(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr)
         {
 
             var customerEntity = new TVWL010TDTO();
@@ -98,7 +98,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                      rikusimKj,
                      noSyasyuKb,
                      noGyotaiCd,
-                     noSeiriNo, null, null, null, null);
+                     noSeiriNo, null, null, null, null, CdDcstmr);
 
             //i-CROP-J車両情報顧客情報取得
             DataTable dtIcj = this.DbContext.SC9L20123Repository.GetCarAndCostomerInfoListForICJ(
@@ -107,7 +107,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                      rikusimKj,
                      noSyasyuKb,
                      noGyotaiCd,
-                     noSeiriNo, null, null, null, null);
+                     noSeiriNo, null, null, null, null, CdDcstmr);
 
             //おもてなし車両情報顧客情報取得
             DataTable dtOmtns = this.DbContext.SC9L20123Repository.GetCarAndCostomerInfoListForOmtns(
@@ -116,7 +116,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                      rikusimKj,
                      noSyasyuKb,
                      noGyotaiCd,
-                     noSeiriNo, null, null, null, null);
+                     noSeiriNo, null, null, null, null,CdDcstmr);
 
             L2ServiceContext l2ServiceContext = new L2ServiceContext(ProgramId);
 
@@ -124,7 +124,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 || (dtIcj != null && dtIcj.Rows.Count != 0))
             {
                 // 顧客情報を保持
-                var CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
 
                 customerEntity = new TVWL010TDTO();
                 carEntity = new TVWL011TDTO();
@@ -141,29 +140,55 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
                 }
 
+                if (dtOmtns != null && dtOmtns.Rows.Count != 0)
+                {
+                    var customer = new TVWL010TDTO();
+                    var car = new TVWL011TDTO();
+                    CommonUtil.SetDTOValueFromDataTable(customer, dtOmtns);
+                    CommonUtil.SetDTOValueFromDataTable(car, dtOmtns);
+                    if (customer.CdCstmr!=null)
+                    {
+                        customerEntity.CdCstmr = customer.CdCstmr;
+                    }
+                    else
+                    {
+                        customerEntity.CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
+                    }
+                    if (car.CdVcl!=null)
+                    {
+                        carEntity.CdVcl = car.CdVcl;
+                    }
+                    else
+                    {
+                        carEntity.CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
+                    }
+                }
+                else
+                {
+                    customerEntity.CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
+                    carEntity.CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
+                }
+
                 customerEntity.CdKaisya = kaisyaCd;
-                customerEntity.CdCstmr = CdCstmr;
                 customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum);
                 customerEntity.DtSakusei = DateTime.Now;
                 customerEntity.DtKosin = DateTime.Now;
-                customerEntity.CdSksisya = ProgramId;
-                customerEntity.CdKsnsya = ProgramId;
+                customerEntity.CdSksisya = userId;
+                customerEntity.CdKsnsya = userId;
                 customerEntity.CdSksikino = ProgramId;
                 customerEntity.CdKsnkino = ProgramId;
 
-                var CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
                 // 店舗コード
                 carEntity.CdKaisya = kaisyaCd;
-                carEntity.CdVcl = CdVcl;
-                carEntity.CdCstmr = CdCstmr;
+                carEntity.CdCstmr = customerEntity.CdCstmr;
                 carEntity.KjRikusim = rikusimKj;
                 carEntity.CdNogyotaid = noGyotaiCd;
                 carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);
                 //車両情報を保持
                 carEntity.DtSakusei = DateTime.Now;
                 carEntity.DtKosin = DateTime.Now;
-                carEntity.CdSksisya = ProgramId;
-                carEntity.CdKsnsya = ProgramId;
+                carEntity.CdSksisya = userId;
+                carEntity.CdKsnsya = userId;
                 carEntity.CdSksikino = ProgramId;
                 carEntity.CdKsnkino = ProgramId;
             }
@@ -181,8 +206,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 customerEntity.CdCstmr = CdCstmr;
                 customerEntity.DtSakusei = DateTime.Now;
                 customerEntity.DtKosin = DateTime.Now;
-                customerEntity.CdSksisya = ProgramId;
-                customerEntity.CdKsnsya = ProgramId;
+                customerEntity.CdSksisya = userId;
+                customerEntity.CdKsnsya = userId;
                 customerEntity.CdSksikino = ProgramId;
                 customerEntity.CdKsnkino = ProgramId;
 
@@ -208,8 +233,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 carEntity.DtSakusei = DateTime.Now;
                 carEntity.DtKosin = DateTime.Now;
-                carEntity.CdSksisya = ProgramId;
-                carEntity.CdKsnsya = ProgramId;
+                carEntity.CdSksisya = userId;
+                carEntity.CdKsnsya = userId;
                 carEntity.CdSksikino = ProgramId;
                 carEntity.CdKsnkino = ProgramId;
             }
@@ -222,14 +247,14 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 //おもてなしＤＢ更新・新規
                 renkeiEntity = new TVWL013TDTO();
-                renkeiEntity.CdVcl = carEntity.CdVcl;
-                renkeiEntity.CdCstmr = carEntity.CdCstmr;
-                renkeiEntity.CdKanrencstmr = carEntity.CdCstmr;
+                renkeiEntity.CdVcl = (decimal)carEntity.CdVcl;
+                renkeiEntity.CdCstmr = (decimal)carEntity.CdCstmr;
+                renkeiEntity.CdKanrencstmr = (decimal)carEntity.CdCstmr;
                 renkeiEntity.KbZokugara = "0";
                 renkeiEntity.DtSakusei = DateTime.Now;
                 renkeiEntity.DtKosin = DateTime.Now;
-                renkeiEntity.CdSksisya = ProgramId;
-                renkeiEntity.CdKsnsya = ProgramId;
+                renkeiEntity.CdSksisya = userId;
+                renkeiEntity.CdKsnsya = userId;
                 renkeiEntity.CdSksikino = ProgramId;
                 renkeiEntity.CdKsnkino = ProgramId;
             }

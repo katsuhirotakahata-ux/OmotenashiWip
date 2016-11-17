@@ -92,6 +92,7 @@ function BindRowCliceEvent() {
         var KnOkyakume = $("#item_KnOkyakume", this).val();
         var KjOkyakum = $("#item_KjOkyakum", this).val();
         var NoTel = $("#item_NoTel", this).val();
+        var CdDcstmr = $("#item_CdDcstmr", this).val();
         $.post("SC9L20123/Create",
             {
                 rikusimKj: rikusimKj,
@@ -101,7 +102,8 @@ function BindRowCliceEvent() {
                 KnOkyakuse: KnOkyakuse,
                 KnOkyakume: KnOkyakume,
                 KjOkyakum: KjOkyakum,
-                NoTel: NoTel
+                NoTel: NoTel,
+                CdDcstmr: CdDcstmr
             },
             function (data) {
                 if (data != "0") {

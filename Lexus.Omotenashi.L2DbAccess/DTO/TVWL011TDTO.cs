@@ -16,13 +16,13 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// é‘óºID
         /// </summary>
         [Column("CD_VCL")]
-        public decimal CdVcl { get; set; }
+        public decimal? CdVcl { get; set; }
 
         /// <summary>
         /// å⁄ãqID
         /// </summary>
         [Column("CD_CSTMR")]
-        public decimal CdCstmr { get; set; }
+        public decimal? CdCstmr { get; set; }
 
         /// <summary>
         /// âÔé–ÉRÅ[Éh
