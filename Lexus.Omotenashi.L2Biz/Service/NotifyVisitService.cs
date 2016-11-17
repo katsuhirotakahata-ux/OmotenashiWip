@@ -434,7 +434,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         notifyEntity.CdRtt = seq;
                         notifyEntity.KbRtt = "0";
                         notifyEntity.CdCstmr = (decimal)customerEntity.CdCstmr;
-                        var kanrencstmr = this.DbContext.NotifyVisitRepository.GetCdkanrencstmr(carEntity.CdVcl, carEntity.CdCstmr);
+                        var kanrencstmr = this.DbContext.NotifyVisitRepository.GetCdkanrencstmr((decimal)carEntity.CdVcl, (decimal)carEntity.CdCstmr);
                         if (kanrencstmr == carEntity.CdCstmr)
                         {
                             notifyEntity.KbOnaji = "1";
@@ -522,7 +522,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         }
 
                         //留意事項有無フラグ
-                        notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(carEntity.CdVcl, carEntity.CdCstmr);
+                        notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui((decimal)carEntity.CdVcl, (decimal)carEntity.CdCstmr);
 
                         notifyEntity.CdUkest = "00";
                         notifyEntity.CdTodoid = reservationEntity.CdTodoid;
