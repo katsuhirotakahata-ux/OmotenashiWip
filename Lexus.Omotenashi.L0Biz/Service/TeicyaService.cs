@@ -50,11 +50,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public enum ErrCode
         {
             OK = 0                            /* Errなし                    */
-            //ERR_ARG = 1000,                    /* 引数エラー                 */
-            //SETTING = 1001,                    /* 設定エラー                 */
-            //ERR_UPDATE_TENPO_INFO = 9010,      /* 来店者_店内情報更新エラー  */
-            //ERR_INSERT_DUPLICATE = 9001,       /*      〃        重複エラー  */
-            //ERR_EXCEPTION = 9300               /* 例外エラー                 */
         }
 
         public enum LogDiv
@@ -77,14 +72,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region メソッド
 
+
+        #region 呈茶指示登録 メソッド
         /// <summary>
-        /// 
+        /// 呈茶指示
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="sevInfo"></param>
         /// <returns></returns>
-        public int Set(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo)
+        public int SetSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo)
         {
             int err = (int)ErrCode.OK;
             var watch = Stopwatch.StartNew();
@@ -131,8 +128,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
 
         /// <summary>
-        /// 呈茶指示情報を更新する：呈茶ステータス
+        /// 呈茶指示情報を更新する
         /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="sevInfo"></param>
+        /// <param name="now"></param>
+        /// <returns></returns>
         private int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo sevInfo, DateTime now)
         {
             // 呈茶指示区分
@@ -146,19 +148,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;
         }
 
+
         /// <summary>
         /// 呈茶指示履歴テーブルを追加する
         /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="sevInfo"></param>
+        /// <param name="now"></param>
+        /// <returns></returns>
         private int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo sevInfo, DateTime now)
         {
             string dbaccess = "InsertTeicyaSiji";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            int ret = this.DbContext.TeicyaRepository.InsertTeicyaSiji1(kaisyaCd, tenpoCd, sevInfo.rttCd, sevInfo.chipNo, sevInfo.instructKbn, now);
+            int ret = this.DbContext.TeicyaRepository.InsertTeicyaSiji(kaisyaCd, tenpoCd, sevInfo.rttCd, sevInfo.chipNo, sevInfo.instructKbn, now);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             return ret;
         }
 
+        #endregion
+
+        #region 呈茶実績登録　メソッド
+        #endregion
 
         /// <summary>
         /// 必須項目のチェック

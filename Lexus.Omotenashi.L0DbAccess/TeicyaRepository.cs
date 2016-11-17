@@ -26,6 +26,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region メソッド
 
 
+        #region 呈茶指示登録　メソッド
+
         /// <summary>
         /// 呈茶指示登録 (来店者_店内情報テーブル:作成)
         /// </summary>
@@ -76,7 +78,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="instructKbn"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        public int InsertTeicyaSiji1(string kaisyaCd, string tenpoCd, int rttCd, int chipNo, string instructKbn, DateTime now)
+        public int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, int rttCd, int chipNo, string instructKbn, DateTime now)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 呈茶指示履歴:登録 (AC9L30310) --");
@@ -125,7 +127,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             return count;
         }
 
+        #endregion
 
+        #region 呈茶実績登録　メソッド
+
+        #endregion
 
 
         #endregion

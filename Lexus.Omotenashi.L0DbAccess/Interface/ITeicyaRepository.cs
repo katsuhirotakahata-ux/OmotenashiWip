@@ -10,7 +10,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface ITeicyaRepository
     {
-                /// <summary>
+
+        #region 呈茶指示登録
+        /// <summary>
         /// 呈茶指示登録 (来店者_店内情報テーブル:作成)
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -33,7 +35,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="instructKbn"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        int InsertTeicyaSiji1(string kaisyaCd, string tenpoCd, int rttCd, int chipNo, string instructKbn, DateTime now);
+        int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, int rttCd, int chipNo, string instructKbn, DateTime now);
+
+        #endregion
+
+
+        #region 呈茶実績登録
+        #endregion
 
     }
 }

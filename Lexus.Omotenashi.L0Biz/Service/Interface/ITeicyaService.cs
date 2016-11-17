@@ -12,12 +12,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         //int Set(CommonKey cmnKey, ServingInstructInfo[] sevInfo, DbTransaction txn);
         
         /// <summary>
-        /// 
+        /// 呈茶指示
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="sevInfo"></param>
         /// <returns></returns>
-        int Set(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo);
+        int SetSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo);
     }
 }
