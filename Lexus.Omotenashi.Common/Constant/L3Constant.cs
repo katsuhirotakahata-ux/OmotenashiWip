@@ -14,21 +14,6 @@ namespace Lexus.Omotenashi.Common.Constant
         #region API定数
         public static class API_CONST
         {
-            /// <summary>
-            /// 退店区分
-            /// </summary>
-            public static class KB_TAITEN
-            {
-                /// <summary>
-                /// 取消
-                /// </summary>
-                public const string CANCEL = "0";
-
-                /// <summary>
-                /// 登録
-                /// </summary>
-                public const string REGISTER = "1";
-            }
         }
         #endregion
 

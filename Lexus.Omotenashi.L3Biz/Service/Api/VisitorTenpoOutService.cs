@@ -55,6 +55,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// 機能ID
         /// </summary>
         private readonly string FUNC_ID = "AC9L30703";
+
+        /// <summary>
+        /// 退店区分
+        /// </summary>
+        public static class KB_TAITEN
+        {
+            /// <summary>
+            /// 取消
+            /// </summary>
+            public const string CANCEL = "0";
+
+            /// <summary>
+            /// 登録
+            /// </summary>
+            public const string REGISTER = "1";
+        }
         #endregion
 
         #region コンストラクタ
@@ -100,13 +116,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, visitor.TableName + String.Format("-Update(退店区分={0})", registOutside.ExistKbn)));
             // 退店区分が　0　の場合
-            if (registOutside.ExistKbn == L3Constant.API_CONST.KB_TAITEN.CANCEL)
+            if (registOutside.ExistKbn == KB_TAITEN.CANCEL)
             {
                 // 退店取消
                 count = this.DbContext.visitorTenpoOut.CancelTaiten(visitor, registOutside.CstmrCd);
             }
             // 退店区分が　1　の場合
-            else if (registOutside.ExistKbn == L3Constant.API_CONST.KB_TAITEN.REGISTER)
+            else if (registOutside.ExistKbn == KB_TAITEN.REGISTER)
             {
                 // 退店登録
                 count = this.DbContext.visitorTenpoOut.RegisterTaiten(visitor, registOutside.CstmrCd);
