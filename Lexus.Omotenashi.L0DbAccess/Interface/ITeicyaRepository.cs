@@ -41,6 +41,45 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 
 
         #region 呈茶実績登録
+
+        /// <summary>
+        /// 来店者_店内情報の更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="tableNo"></param>
+        /// <param name="teicyaSijiKb"></param>
+        /// <param name="nextTeicyaTime"></param>
+        /// <param name="isTeicyaTime"></param>
+        /// <returns></returns>
+        int UpdateVisitorTenpoInfo(string kaisyaCd, string tenpoCd, int rttCd, string tableNo, string teicyaSijiKb, string nextTeicyaTime, string isTeicyaTime);
+
+        /// <summary>
+        /// 来店者/同伴者ステータスを更新する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <param name="thuyoKb"></param>
+        /// <param name="drinkCd"></param>
+        /// <returns></returns>
+        int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, string thuyoKb, string drinkCd);
+
+        /// <summary>
+        /// 呈茶実績履歴を追加する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <param name="drinkCd"></param>
+        /// <param name="tareaCd"></param>
+        /// <param name="tableNo"></param>
+        /// <returns></returns>
+        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, string drinkCd, string tareaCd, string tableNo);
+
         #endregion
 
     }

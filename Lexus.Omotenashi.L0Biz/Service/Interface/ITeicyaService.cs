@@ -19,5 +19,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="sevInfo"></param>
         /// <returns></returns>
         int SetSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo);
+
+        /// <summary>
+        /// 呈茶実績登録
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="arg"></param>
+        /// <returns></returns>
+        int SetJiseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg);
     }
 }
