@@ -12,6 +12,11 @@
   @Scripts.Render("~/bundles/jqueryui")
   @Scripts.Render("~/bundles/SC9L00401")
   @RenderSection("header", required: false)
+
+  <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
+  @RenderSection("css", required: false)
+  <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
+
 </head>
 <body>
   @Html.Partial("SC9L00401")
