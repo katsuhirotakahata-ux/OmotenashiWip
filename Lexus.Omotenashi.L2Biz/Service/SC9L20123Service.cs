@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Configuration;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -20,7 +21,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
     public class SC9L20123Service : BaseService<L2ServiceContext, L2DbAccessContext>, ISC9L20123Service
     {
         #region コンストラクタ
-        
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -33,7 +34,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         #endregion
 
         #region 公開関数
-        
+
         /// <summary>
         /// 初期表示用の画面表示情報を取得
         /// </summary>
@@ -67,6 +68,173 @@ namespace Lexus.Omotenashi.L2Biz.Service
             CommonUtil.SetDTOListValueFromDataTable(dto, AllInOne);
 
             return dto;
+        }
+
+        /// <summary>
+        /// おもてなし顧客新規作成（おもてなしDB更新・追加）
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rikusimKj"></param>
+        /// <param name="noSyasyuKb"></param>
+        /// <param name="noGyotaiCd"></param>
+        /// <param name="noSeiriNo"></param>
+        /// <param name="KnOkyakuse"></param>
+        /// <param name="KnOkyakume"></param>
+        /// <param name="KjOkyakum"></param>
+        /// <param name="NoTel"></param>
+        /// <returns></returns>
+        public int CreateNewCustomer(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel)
+        {
+
+            var customerEntity = new TVWL010TDTO();
+            var carEntity = new TVWL011TDTO();
+            TVWL013TDTO renkeiEntity = null;
+
+            //AI21車両情報顧客情報取得
+            DataTable dtAi21j = this.DbContext.SC9L20123Repository.GetCarAndCostomerInfoListForAi21(
+                     kaisyaCd,
+                     tenpoCd,
+                     rikusimKj,
+                     noSyasyuKb,
+                     noGyotaiCd,
+                     noSeiriNo, null, null, null, null);
+
+            //i-CROP-J車両情報顧客情報取得
+            DataTable dtIcj = this.DbContext.SC9L20123Repository.GetCarAndCostomerInfoListForICJ(
+                     kaisyaCd,
+                     tenpoCd,
+                     rikusimKj,
+                     noSyasyuKb,
+                     noGyotaiCd,
+                     noSeiriNo, null, null, null, null);
+
+            //おもてなし車両情報顧客情報取得
+            DataTable dtOmtns = this.DbContext.SC9L20123Repository.GetCarAndCostomerInfoListForOmtns(
+                     kaisyaCd,
+                     tenpoCd,
+                     rikusimKj,
+                     noSyasyuKb,
+                     noGyotaiCd,
+                     noSeiriNo, null, null, null, null);
+
+            L2ServiceContext l2ServiceContext = new L2ServiceContext(ProgramId);
+
+            if ((dtAi21j != null && dtAi21j.Rows.Count != 0)
+                || (dtIcj != null && dtIcj.Rows.Count != 0))
+            {
+                // 顧客情報を保持
+                var CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
+
+                customerEntity = new TVWL010TDTO();
+                carEntity = new TVWL011TDTO();
+                if (dtAi21j != null && dtAi21j.Rows.Count != 0)
+                {
+                    // ai21Jのデータからおもてなしデータを作成する
+                    CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
+                    CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
+                }
+                else if (dtIcj != null && dtIcj.Rows.Count != 0)
+                {
+                    // i-CROP-Jのデータからおもてなしデータを作成する
+                    CommonUtil.SetDTOValueFromDataTable(carEntity, dtIcj);
+                    CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
+                }
+
+                customerEntity.CdKaisya = kaisyaCd;
+                customerEntity.CdCstmr = CdCstmr;
+                customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum);
+                customerEntity.DtSakusei = DateTime.Now;
+                customerEntity.DtKosin = DateTime.Now;
+                customerEntity.CdSksisya = ProgramId;
+                customerEntity.CdKsnsya = ProgramId;
+                customerEntity.CdSksikino = ProgramId;
+                customerEntity.CdKsnkino = ProgramId;
+
+                var CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
+                // 店舗コード
+                carEntity.CdKaisya = kaisyaCd;
+                carEntity.CdVcl = CdVcl;
+                carEntity.CdCstmr = CdCstmr;
+                carEntity.KjRikusim = rikusimKj;
+                carEntity.CdNogyotaid = noGyotaiCd;
+                carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);
+                //車両情報を保持
+                carEntity.DtSakusei = DateTime.Now;
+                carEntity.DtKosin = DateTime.Now;
+                carEntity.CdSksisya = ProgramId;
+                carEntity.CdKsnsya = ProgramId;
+                carEntity.CdSksikino = ProgramId;
+                carEntity.CdKsnkino = ProgramId;
+            }
+            else if (dtOmtns == null || dtOmtns.Rows.Count == 0)
+            {
+                //新規顧客/車両でおもてなしデータを作成する
+                // 顧客情報を保持
+                var CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
+                customerEntity = new TVWL010TDTO();
+                customerEntity.CdKaisya = kaisyaCd;
+                customerEntity.KnOkyakuse = KnOkyakuse;
+                customerEntity.KnOkyakume = KnOkyakume;
+                customerEntity.KjOkyakum = KjOkyakum;
+                customerEntity.NoTel = NoTel;
+                customerEntity.CdCstmr = CdCstmr;
+                customerEntity.DtSakusei = DateTime.Now;
+                customerEntity.DtKosin = DateTime.Now;
+                customerEntity.CdSksisya = ProgramId;
+                customerEntity.CdKsnsya = ProgramId;
+                customerEntity.CdSksikino = ProgramId;
+                customerEntity.CdKsnkino = ProgramId;
+
+                //車両情報を保持
+                var CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
+                carEntity = new TVWL011TDTO();
+                carEntity.CdKaisya = kaisyaCd;
+                //carEntity.CdTenpo = CdTenpo;
+                carEntity.CdVcl = CdVcl;
+                carEntity.CdCstmr = CdCstmr;
+                carEntity.KjRikusim = rikusimKj;
+                carEntity.CdNogyotai = noGyotaiCd;
+                carEntity.KbNosyasyu = noSyasyuKb;
+                // 登録NO業態コード(半角カナ変換)
+                string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                            Microsoft.VisualBasic.VbStrConv.Katakana |
+                            Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                carEntity.CdNogyotaid = keyNoGyotaiCd;
+                // 登録NO整理番号(左0埋め)
+                string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
+                carEntity.NoNoseiri = keyNoSeiriNo;
+
+                carEntity.DtSakusei = DateTime.Now;
+                carEntity.DtKosin = DateTime.Now;
+                carEntity.CdSksisya = ProgramId;
+                carEntity.CdKsnsya = ProgramId;
+                carEntity.CdSksikino = ProgramId;
+                carEntity.CdKsnkino = ProgramId;
+            }
+            else
+            {
+                return 0;
+            }
+
+            if (dtOmtns == null || dtOmtns.Rows.Count == 0)
+            {
+                //おもてなしＤＢ更新・新規
+                renkeiEntity = new TVWL013TDTO();
+                renkeiEntity.CdVcl = carEntity.CdVcl;
+                renkeiEntity.CdCstmr = carEntity.CdCstmr;
+                renkeiEntity.CdKanrencstmr = carEntity.CdCstmr;
+                renkeiEntity.KbZokugara = "0";
+                renkeiEntity.DtSakusei = DateTime.Now;
+                renkeiEntity.DtKosin = DateTime.Now;
+                renkeiEntity.CdSksisya = ProgramId;
+                renkeiEntity.CdKsnsya = ProgramId;
+                renkeiEntity.CdSksikino = ProgramId;
+                renkeiEntity.CdKsnkino = ProgramId;
+            }
+
+            return l2ServiceContext.IC9L20101Service.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
         }
 
         #endregion
