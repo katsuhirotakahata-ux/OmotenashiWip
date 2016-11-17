@@ -144,10 +144,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private string FormatBirthday(FamilyBirthdayDTO dto)
         {
-            if (dto != null)
+            if (dto != null && dto.DdSeinen != null)
             {
                 var ymd = dto.DdSeinen.Trim();
-                if (ymd.Length == 8)
+                if (ymd.Length == 8 && ymd != "00000000")
                 {
                     return string.Format("{0}/{1}/{2}",
                         ymd.Substring(0, 4), ymd.Substring(4, 2), ymd.Substring(6, 2));

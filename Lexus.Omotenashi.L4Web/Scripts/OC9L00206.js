@@ -160,6 +160,7 @@ OC9L00206.setReadOnly = function(readOnly) {
     $('#OC9L00206-user-name-input').hide();
     $('.OC9L00206-user-edit').show();
 
+    $('#OC9L00206-staff').show();
     $('#OC9L00206-staff-select').hide();
   } else {
     $('#OC9L00206-holder-kana').hide();
@@ -175,6 +176,7 @@ OC9L00206.setReadOnly = function(readOnly) {
     $('#OC9L00206-user-name-input').show();
     $('.OC9L00206-user-edit').hide();
 
+    $('#OC9L00206-staff').hide();
     $('#OC9L00206-staff-select').show();
   }
 };

@@ -62,6 +62,7 @@
 
 .OC9L00206-person-suffix {
   text-align: right;
+  width: 30px;
 }
 
 .OC9L00206-picture {
@@ -157,13 +158,13 @@
 /*------------*/
 
 .OC9L00206-family-name-col {
-  width: 30%;
+  width: 45%;
 }
 
 .OC9L00206-family-name {
   background: none;
   border: none;
-  width: 120px;
+  width: 240px;
 }
 
 .OC9L00206-family-relation-col {
