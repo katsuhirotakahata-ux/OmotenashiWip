@@ -22,5 +22,23 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="TableNo"></param>
         /// <returns></returns>
         void SetTenpoAreaInfo(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo);
+
+        /// <summary>
+        /// 店内エリアの空き情報を取得して返却する（エリア単位）
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tAreaCd">店内エリアコード</param>
+        /// <returns>店内空きテーブルクラス</returns>
+        TenpoAreaModel.AreaCapacity GetAreaCapacity(string kaisyaCd, string tenpoCd, string[] tAreaCd = null);
+
+        /// <summary>
+        /// 店内エリアの空き情報を取得して返却する（テーブル単位）
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tAreaCd">店内エリアコード</param>
+        /// <returns>店内空きテーブルクラス</returns>
+        TenpoAreaModel.TableCapacity GetTableCapacity(string kaisyaCd, string tenpoCd, string[] tAreaCd = null);
     }
 }
