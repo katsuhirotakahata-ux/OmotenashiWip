@@ -106,7 +106,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 si.rttCd = arg.RttCd;
                 si.chipNo = arg.ChipNo;
                 si.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
-                var ret = l0context.TeicyaService.Set(ck.KaisyaCd, ck.TenpoCd, new[] { si });
+                var ret = l0context.TeicyaService.SetSiji(ck.KaisyaCd, ck.TenpoCd, new[] { si });
                 if (ret != ReturnCode.SUCCESS)
                 {
                     return ret;
