@@ -48,12 +48,15 @@
         </div>
         <div class="filter-box">
             <select id="main" class="filter">
-                <option value="1">予約ｽﾃｰﾀｽ</option>
+                <option value="0">お客様名</option>
+                <option value="1" selected="selected">予約ｽﾃｰﾀｽ</option>
                 <option value="2">来店目的</option>
-                <option value="3">活動</option>
+                <option value="3">入出庫区分</option>
                 <option value="4">担当SC</option>
-                <option value="5">ｻｰﾋﾞｽ</option>
+                <option value="5">担当ｻｰﾋﾞｽ</option>
             </select>
+            <input type="text" id="okyaku" style="display:none"/>
+            <input type="button" id="kensaku" value="検索" style="display:none"/>
             <select id="status" class="sabFilter">
                 <option value="すべて">すべて</option>
                 @foreach (var item in Model.statusFilter)
@@ -65,7 +68,7 @@
                 <option value="すべて">すべて</option>
                 @foreach (var item in Model.mokutekiFilter)
                 {
-                <option value="@item.MjMokuteki">@item.MjMokuteki</option>
+                <option value="@item.CdMokuteki">@item.MjMokuteki</option>
                 }
             </select>
             <select id="katudo" class="sabFilter" style="display:none">
@@ -92,7 +95,7 @@
         </div>
         <div class="button-box">
             <img src="~/Image/new.png" class="button" onclick="openShinkiYoyaku()"/>
-            <img src="~/Image/testDrive.png" class="button" onclick="openShijouYoyaku()"/>
+            <img src="~/Image/testDrive.png" class="button" onclick="openShijouYoyaku()" style="display:none"/>
             <img src="~/Image/data.png" class="button" onclick="csv()"/>
             <img src="~/Image/graph.png" class="button" id="graph-open"/>
         </div>
@@ -116,8 +119,9 @@
             </div>
             <div class="chip-okyakusama">
                 <div class="chip-okyakusama-name">
-                    <div>@item.MeigiKnOkyakuse @item.MeigiKnOkyakume</div>
-                    @if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum)
+                    @if (!string.IsNullOrEmpty(item.MeigiKnOkyakuse) || !string.IsNullOrEmpty(item.MeigiKnOkyakume)) {
+                    <div class="mojitest">@item.MeigiKnOkyakuse @item.MeigiKnOkyakume</div>
+                    if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum)
                     {
                         <div style="font-size:20px">(使用者：@item.SiyosyaKnOkyakuse @item.SiyosyaKnOkyakume)</div>
                     }
@@ -155,29 +159,34 @@
             </div>
             <div class="chip-notice">
                 <div class="chip-consideration">
-                    @if (false){
+                    @if (!string.IsNullOrEmpty(item.CdRyui))
+                    {
                     <img src="~/Image/caution.png" style="height:80%"/>
                     }
                 </div>
                 <div class="chip-vip">
-                    @if (false){
+                    @if (item.KbExvip == "1")
+                    {
                     <img src="~/Image/toku.png" style="height:80%"/>
                     }
                 </div>
                 <div class="chip-eCare">
-                    @if (false){
+                    @if (item.KbExtecare == "1")
+                    {
                     <img src="~/Image/e_care.png" style="height:80%"/>
                     }
                 </div> 
             </div>
             <div class="chip-other">
                 <div class="chip-todo">
-                    @if (false){
+                    @if (!string.IsNullOrEmpty(item.CdTodoid))
+                    {
                     <img src="~/Image/todo.png" style="height:80%"/>
                     }
                 </div>
                 <div class="chip-anniversary">
-                    @if (false){
+                    @if (item.KbExtbirth == "1")
+                    {
                     <img src="~/Image/cake.png" style="height:80%"/>
                     }
                 </div>
