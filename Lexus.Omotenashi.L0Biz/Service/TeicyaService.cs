@@ -234,15 +234,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int err = (int)ErrCode.OK;
             var watch = Stopwatch.StartNew();
 
-            Log.Info(string.Format("Set TeicyaSijiService Begin. kaisyaCd:{0}, tenpoCd:{1}"
+            Log.Info(string.Format("Set TeicyaJisekiService Begin. kaisyaCd:{0}, tenpoCd:{1}"
                         , kaisyaCd, tenpoCd));
 
             // 入力チェック
-            IsCustomerInfo(kaisyaCd, tenpoCd, arg);
+            IsServingResultInfo(kaisyaCd, tenpoCd, arg);
 
             // 設定値マスタの情報を取得
             string dbaccess = "GetSettingMaster";
-            string L03Block = "L03";
+            string L03Block = "L03";  // TODO:
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             var settingMaster = this.DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L03Block);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
@@ -298,7 +298,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 InsertTeicyaActualHistory(kaisyaCd, tenpoCd, arg, arg.CustomerInfoArray[i]);
             }
 
-            Log.Info(string.Format("Set TeicyaSijiService End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Info(string.Format("Set TeicyaJisekiService End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return err;
         }
 
@@ -308,7 +308,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="resultInfo">呈茶実績データクラス</param>
-        private void IsCustomerInfo(string kaisyaCd, string tenpoCd, ServingResultInfo resultInfo)
+        private void IsServingResultInfo(string kaisyaCd, string tenpoCd, ServingResultInfo resultInfo)
         {
             if (String.IsNullOrEmpty(kaisyaCd))
             {
