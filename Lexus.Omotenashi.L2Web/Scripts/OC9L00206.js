@@ -551,6 +551,98 @@ OC9L00206.createInputTextCol = function(className, value, readonly, fn) {
   return td;
 };
 
+/**
+ * 半角カナ変換の制御フラグ
+ */
+OC9L00206.hankakuKanaMode = true;
+
+/**
+ * 入力を半角カナのみに制御します。
+ * @param {string} id - 制御対象のID
+ * @param {number} maxLength - 最大文字数
+ */
+OC9L00206.onlyHankakuKana = function(id, maxLength) {
+  var text = $('#' + id);
+
+  // 日本語入力中は制御しない
+  text.on('compositionstart', function() {
+    OC9L00206.hankakuKanaMode = false;
+  });
+
+  // 日本語入力確定で半角カナ変換を行う
+  text.on('compositionend', function() {
+    OC9L00206.hankakuKanaMode = true;
+    OC9L00206.convertHankakuKana(this, maxLength);
+  });
+
+  // 日本語入力中でない文字入力で半角カナ変換を行う
+  text.on('keyup', function() {
+    if (OC9L00206.hankakuKanaMode) {
+      OC9L00206.convertHankakuKana(this, maxLength);
+    }
+  });
+
+  // フォーカス喪失時は必ず半角カナ変換を行う
+  text.on('blur', function() {
+    OC9L00206.convertHankakuKana(this, maxLength);
+  });
+};
+
+/**
+ * 全角カナを半角カナに変換する際に利用する全角カナ定義
+ */
+OC9L00206.zenKana = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン' +
+    'ァィゥェォャュョッー―－‐-ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポヴ';
+
+/**
+ * 全角カナを半角カナに変換する際に利用する半角カナ定義
+ */
+OC9L00206.hanKana = new Array('ｱ', 'ｲ', 'ｳ', 'ｴ', 'ｵ', 'ｶ', 'ｷ', 'ｸ', 'ｹ', 'ｺ', 'ｻ', 'ｼ', 'ｽ', 'ｾ', 'ｿ',
+    'ﾀ', 'ﾁ', 'ﾂ', 'ﾃ', 'ﾄ', 'ﾅ', 'ﾆ', 'ﾇ', 'ﾈ', 'ﾉ', 'ﾊ', 'ﾋ', 'ﾌ', 'ﾍ', 'ﾎ',
+    'ﾏ', 'ﾐ', 'ﾑ', 'ﾒ', 'ﾓ', 'ﾔ', 'ﾕ', 'ﾖ', 'ﾗ', 'ﾘ', 'ﾙ', 'ﾚ', 'ﾛ', 'ﾜ', 'ｦ', 'ﾝ',
+    'ｧ', 'ｨ', 'ｩ', 'ｪ', 'ｫ', 'ｬ', 'ｭ', 'ｮ', 'ｯ', 'ｰ', 'ｰ', 'ｰ', 'ｰ', 'ｰ',
+    'ｶﾞ', 'ｷﾞ', 'ｸﾞ', 'ｹﾞ', 'ｺﾞ', 'ｻﾞ', 'ｼﾞ', 'ｽﾞ', 'ｾﾞ', 'ｿﾞ', 'ﾀﾞ', 'ﾁﾞ', 'ﾂﾞ', 'ﾃﾞ', 'ﾄﾞ',
+    'ﾊﾞ', 'ﾋﾞ', 'ﾌﾞ', 'ﾍﾞ', 'ﾎﾞ', 'ﾊﾟ', 'ﾋﾟ', 'ﾌﾟ', 'ﾍﾟ', 'ﾎﾟ', 'ｳﾞ');
+
+/**
+ * 入力された文字列を半角カナに変換します。
+ * @param {Object} text - 対象のテキストボックス
+ * @param {number} maxLength - 最大文字数
+ */
+OC9L00206.convertHankakuKana = function(text, maxLength) {
+  var s = $(text).val();
+
+  // ひらがなを全角カナに変換
+  s = s.replace(/[\u3041-\u3096]/g, function(match) {
+    return String.fromCharCode(match.charCodeAt(0) + 0x60);
+  });
+
+  // 全角カナを半角カナに変換
+  var han = '';
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charAt(i);
+    var pos = OC9L00206.zenKana.indexOf(c, 0);
+    if (pos == -1) {
+      han += c;
+    } else {
+      han += OC9L00206.hanKana[pos];
+    }
+  }
+
+  // 半角カナ以外を削除
+  han = han.replace(/[^ｱ-ﾝﾞﾟｦｧ-ｫｬ-ｮｯｰ]/g, '');
+
+  if (han.length > maxLength) {
+    han = han.substr(0, maxLength);
+  }
+
+  if ($(text).val() != han) {
+    var cp = text.selectionStart;
+    $(text).val(han);
+    text.setSelectionRange(cp, cp);
+  }
+};
+
 $(function() {
   // タブの生成
   $('#OC9L00206-tab').tabs();
@@ -623,6 +715,12 @@ $(function() {
   $('#OC9L00206-user-name-input').change(function() {
     OC9L00206.changeValue();
   });
+
+  // 半角カナの入力制御
+  OC9L00206.onlyHankakuKana('OC9L00206-holder-sei-kana-input', 30);
+  OC9L00206.onlyHankakuKana('OC9L00206-holder-mei-kana-input', 30);
+  OC9L00206.onlyHankakuKana('OC9L00206-user-sei-kana-input', 30);
+  OC9L00206.onlyHankakuKana('OC9L00206-user-mei-kana-input', 30);
 });
 
 /**
