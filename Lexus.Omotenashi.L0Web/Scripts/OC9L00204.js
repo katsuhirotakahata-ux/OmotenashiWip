@@ -1,4 +1,4 @@
-/*
+ï»¿/*
  evol-colorpicker 3.2.6
  ColorPicker widget for jQuery UI
 
@@ -107,7 +107,7 @@
             transparentColor: false,
             history: false,
             defaultPalette: 'theme', // possible values: 'theme', 'web'
-            strings: ',,Ú×ƒJƒ‰[,Šî–{ƒJƒ‰[,–ß‚é,—š—ğ,—š—ğ‚Í—L‚è‚Ü‚¹‚ñ.'
+            strings: ',,è©³ç´°ã‚«ãƒ©ãƒ¼,åŸºæœ¬ã‚«ãƒ©ãƒ¼,æˆ»ã‚‹,å±¥æ­´,å±¥æ­´ã¯æœ‰ã‚Šã¾ã›ã‚“.'
         },
 
         // this is only true while showing the palette until color is chosen
@@ -229,7 +229,7 @@
         _colorIndHTML: function(c) {
             var css = isIE ? 'evo-colorbox-ie ' : '',
                 style = '',
-                select = '<div style="float:none">‘I‘ğÏ</div>';
+                select = '<div style="float:none">é¸æŠæ¸ˆ</div>';
 
             if (c) {
                 if (c === transColor) {
@@ -238,7 +238,7 @@
                     style = 'background-color:' + c;
                 }
             } else {
-                select = '<div style="float:none">‘I‘ğ’†</div>';
+                select = '<div style="float:none">é¸æŠä¸­</div>';
                 //style='display:none';
             }
             return '<div style="float:left">' +
@@ -664,54 +664,54 @@
     });
 })(jQuery);
 /**
- * evol-colorpicker‚ğƒJƒXƒ^ƒ}ƒCƒY‚µA‹@”\‚ğ’Ç‰Á‚ğs‚¢‚Ü‚·B
+ * evol-colorpickerã‚’ã‚«ã‚¹ã‚¿ãƒã‚¤ã‚ºã—ã€æ©Ÿèƒ½ã‚’è¿½åŠ ã‚’è¡Œã„ã¾ã™ã€‚
  */
 $(function() {
     /**
-    * F•\¦‚È‚µA‰Šú•\¦‚ªŠî–{ƒJƒ‰[‰æ–Ê‚ÌƒJƒ‰[ƒsƒbƒJ[‚ğ•\¦‚·‚éB
+    * è‰²è¡¨ç¤ºãªã—ã€åˆæœŸè¡¨ç¤ºãŒåŸºæœ¬ã‚«ãƒ©ãƒ¼ç”»é¢ã®ã‚«ãƒ©ãƒ¼ãƒ”ãƒƒã‚«ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
     *
-    * @param {boolean} hideButton F•\¦‚ğ”ñ•\¦‚É‚·‚é^‹U’l‚Å‚·B
-    * @param {string} defaultPalette ‰Šú•\¦‚ğİ’è‚·‚é€–Ú‚Å‚·B
+    * @param {boolean} hideButton è‰²è¡¨ç¤ºã‚’éè¡¨ç¤ºã«ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {string} defaultPalette åˆæœŸè¡¨ç¤ºã‚’è¨­å®šã™ã‚‹é …ç›®ã§ã™ã€‚
     */
     $('.default-color-picker').colorpicker({
         hideButton: true,
         defaultPalette: 'theme'
     });
     /**
-    * F•\¦‚È‚µA‰Šú•\¦‚ªÚ×ƒJƒ‰[‰æ–Ê‚ÌƒJƒ‰[ƒsƒbƒJ[‚ğ•\¦‚·‚éB
+    * è‰²è¡¨ç¤ºãªã—ã€åˆæœŸè¡¨ç¤ºãŒè©³ç´°ã‚«ãƒ©ãƒ¼ç”»é¢ã®ã‚«ãƒ©ãƒ¼ãƒ”ãƒƒã‚«ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
     *
-    * @param {boolean} hideButton F•\¦‚ğ”ñ•\¦‚É‚·‚é^‹U’l‚Å‚·B
-    * @param {string} defaultPalette ‰Šú•\¦‚ğİ’è‚·‚é€–Ú‚Å‚·B
+    * @param {boolean} hideButton è‰²è¡¨ç¤ºã‚’éè¡¨ç¤ºã«ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {string} defaultPalette åˆæœŸè¡¨ç¤ºã‚’è¨­å®šã™ã‚‹é …ç›®ã§ã™ã€‚
     */
     $('.detail-color-picker').colorpicker({
         hideButton: true,
         defaultPalette: 'web'
     });
     /**
-    * F•\¦‚ ‚èA‰Šú•\¦‚ªŠî–{ƒJƒ‰[‰æ–Ê‚ÌƒJƒ‰[ƒsƒbƒJ[‚ğ•\¦‚·‚éB
+    * è‰²è¡¨ç¤ºã‚ã‚Šã€åˆæœŸè¡¨ç¤ºãŒåŸºæœ¬ã‚«ãƒ©ãƒ¼ç”»é¢ã®ã‚«ãƒ©ãƒ¼ãƒ”ãƒƒã‚«ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
     *
-    * @param {boolean} hideButton F•\¦‚ğ”ñ•\¦‚É‚·‚é^‹U’l‚Å‚·B
-    * @param {string} defaultPalette ‰Šú•\¦‚ğİ’è‚·‚é€–Ú‚Å‚·B
+    * @param {boolean} hideButton è‰²è¡¨ç¤ºã‚’éè¡¨ç¤ºã«ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {string} defaultPalette åˆæœŸè¡¨ç¤ºã‚’è¨­å®šã™ã‚‹é …ç›®ã§ã™ã€‚
     */
     $('.default-color-picker-plus').colorpicker({
         hideButton: false,
         defaultPalette: 'theme'
     });
     /**
-    * F•\¦‚ ‚èA‰Šú•\¦‚ªÚ×ƒJƒ‰[‰æ–Ê‚ÌƒJƒ‰[ƒsƒbƒJ[‚ğ•\¦‚·‚éB
+    * è‰²è¡¨ç¤ºã‚ã‚Šã€åˆæœŸè¡¨ç¤ºãŒè©³ç´°ã‚«ãƒ©ãƒ¼ç”»é¢ã®ã‚«ãƒ©ãƒ¼ãƒ”ãƒƒã‚«ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
     *
-    * @param {boolean} hideButton F•\¦‚ğ”ñ•\¦‚É‚·‚é^‹U’l‚Å‚·B
-    * @param {string} defaultPalette ‰Šú•\¦‚ğİ’è‚·‚é€–Ú‚Å‚·B
+    * @param {boolean} hideButton è‰²è¡¨ç¤ºã‚’éè¡¨ç¤ºã«ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {string} defaultPalette åˆæœŸè¡¨ç¤ºã‚’è¨­å®šã™ã‚‹é …ç›®ã§ã™ã€‚
     */
     $('.detail-color-picker-plus').colorpicker({
         hideButton: false,
         defaultPalette: 'web'
     });
     /**
-    * F•\¦‚È‚µA‰Šú•\¦‚ªƒJƒXƒ^ƒ€‰æ–Ê‚ÌƒJƒ‰[ƒsƒbƒJ[‚ğ•\¦‚·‚éB
+    * è‰²è¡¨ç¤ºãªã—ã€åˆæœŸè¡¨ç¤ºãŒã‚«ã‚¹ã‚¿ãƒ ç”»é¢ã®ã‚«ãƒ©ãƒ¼ãƒ”ãƒƒã‚«ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
     *
-    * @param {boolean} hideButton F•\¦‚ğ”ñ•\¦‚É‚·‚é^‹U’l‚Å‚·B
-    * @param {string} defaultPalette ‰Šú•\¦‚ğİ’è‚·‚é€–Ú‚Å‚·B
+    * @param {boolean} hideButton è‰²è¡¨ç¤ºã‚’éè¡¨ç¤ºã«ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {string} defaultPalette åˆæœŸè¡¨ç¤ºã‚’è¨­å®šã™ã‚‹é …ç›®ã§ã™ã€‚
     */
     $('.custom-color-picker').colorpicker({
         hideButton: true,
@@ -721,10 +721,10 @@ $(function() {
                       'yellow', 'green', 'lightblue', 'blue', 'purple']
     });
     /**
-    * F•\¦‚ ‚èA‰Šú•\¦‚ªƒJƒXƒ^ƒ€‰æ–Ê‚ÌƒJƒ‰[ƒsƒbƒJ[‚ğ•\¦‚·‚éB
+    * è‰²è¡¨ç¤ºã‚ã‚Šã€åˆæœŸè¡¨ç¤ºãŒã‚«ã‚¹ã‚¿ãƒ ç”»é¢ã®ã‚«ãƒ©ãƒ¼ãƒ”ãƒƒã‚«ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
     *
-    * @param {boolean} hideButton F•\¦‚ğ”ñ•\¦‚É‚·‚é^‹U’l‚Å‚·B
-    * @param {string} defaultPalette ‰Šú•\¦‚ğİ’è‚·‚é€–Ú‚Å‚·B
+    * @param {boolean} hideButton è‰²è¡¨ç¤ºã‚’éè¡¨ç¤ºã«ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {string} defaultPalette åˆæœŸè¡¨ç¤ºã‚’è¨­å®šã™ã‚‹é …ç›®ã§ã™ã€‚
     */
     $('.custom-color-picker-plus').colorpicker({
         hideButton: false,
@@ -737,25 +737,25 @@ $(function() {
 
 function ChangeColor(color) {
     if (color.match(/white/)) {
-        color = '”’';
+        color = 'ç™½';
     } else if (color.match(/silver/)) {
-        color = '‹â';
+        color = 'éŠ€';
     } else if (color.match(/black/)) {
-        color = '•';
+        color = 'é»’';
     } else if (color.match(/red/)) {
-        color = 'Ô';
+        color = 'èµ¤';
     } else if (color.match(/orange/)) {
-        color = 'ò';
+        color = 'æ©™';
     } else if (color.match(/yellow/)) {
-        color = '‰©';
+        color = 'é»„';
     } else if (color.match(/green/)) {
-        color = '—Î';
+        color = 'ç·‘';
     } else if (color.match(/lightblue/)) {
-        color = '…F';
+        color = 'æ°´è‰²';
     } else if (color.match(/blue/)) {
-        color = 'Â';
+        color = 'é’';
     } else if (color.match(/purple/)) {
-        color = '‡';
+        color = 'ç´«';
     }
     return color;
 }
