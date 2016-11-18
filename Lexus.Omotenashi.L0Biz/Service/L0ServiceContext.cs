@@ -24,6 +24,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IVisitorChipService _visitorChipService;
         private ITeicyaService _teicyaSijiService;
         private ITenpoAreaService _tenpoAreaService;
+
+        private ICustomerDetailsWorkStatusService _customerDetailsWorkStatusService;
+
         #endregion
 
         public L0ServiceContext(string programId)
@@ -99,6 +102,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _OC9L00213Service ?? (_OC9L00213Service = new OC9L00213Service(this)); }
         }
+
         /// <summary>
         /// 来店者チップサービスを取得する
         /// </summary>
@@ -115,7 +119,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _teicyaSijiService ?? (_teicyaSijiService = new TeicyaService(this)); }
         }
 
-
         /// <summary>
         /// 店内エリア情報サービスを取得する
         /// </summary>
@@ -123,6 +126,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _tenpoAreaService ?? (_tenpoAreaService = new TenpoAreaService(this)); }
         }
+
+        /// <summary>
+        /// 顧客詳細情報 - 作業状況サービスを取得する
+        /// </summary>
+        public ICustomerDetailsWorkStatusService CustomerDetailsWorkStatusService
+        {
+            get { return _customerDetailsWorkStatusService ?? (_customerDetailsWorkStatusService = new CustomerDetailsWorkStatusService(this)); }
+        }
+
         #endregion
     }
 }

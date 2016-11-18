@@ -139,8 +139,14 @@
          height: 100%;
          margin: 0;
          padding: 0;
-         overflow-y: hidden;
+         overflow: hidden;
          position: relative;
+     }
+     .L30302-chip-area-inner {
+         height: 100%;
+         margin: 0;
+         overflow-y: scroll;
+         padding: 0;
      }
      /* お客様チップ + お客様位置チップ */
      .L30302-visitor {
@@ -175,7 +181,7 @@
     </style>
 
     <div class="L3-Size-Max L30302-block L30302-area L3-Drop-Shadow {backColor}"
-         ondrop="{_onDrop}" ondragenter="{_onDragEnter}" onwheel="{_onWheel}"
+         ondrop="{_onDrop}" ondragenter="{_onDragEnter}" 
          ondragover="{_onDragEnter}" ondragleave="{_onDragLeave}"
          style="max-height: {maxHeight}px;">
         <!-- タイトル -->
@@ -216,27 +222,29 @@
         </div>
         <!-- 上スクロールボタン -->
         <div class="L30302-scroll-up"
-             disable="{!isScroll || scrollIndex == 0}"
+             disable="{!isScroll}"
              onclick="{_onClickUp}">
-            <img class="L30302-scroll-image L30302-scroll-image-up" if="{isScroll && scrollIndex != 0}"
+            <img class="L30302-scroll-image L30302-scroll-image-up" if="{isScroll}"
                  src="/image/UpArrow1.png"></img>
         </div>
         <!-- お客様チップ表示エリア -->
         <div class="L30302-block L30302-chip-area" style="width: {visitorWidth}px;">
-            <div class="L30302-block L30302-visitor" each="{chips}">
-                <div if="{teaServing == 0}">
-                    <chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></chip>
-                </div>
-                <div if="{teaServing == 1}">
-                    <large-chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></large-chip>
+            <div id="L30302-chip-scroll-{area.areaCd}" class="L30302-block L30302-chip-area-inner" style="width: {visitorWidth + 17}px;">
+                <div class="L30302-block L30302-visitor" each="{visitors}">
+                    <div if="{teaServing == 0 || area.category != '01'}">
+                        <chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></chip>
+                    </div>
+                    <div if="{teaServing == 1 && area.category == '01'}">
+                        <large-chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></large-chip>
+                    </div>
                 </div>
             </div>
         </div>
         <!-- 下スクロール -->
         <div class="L30302-scroll-down"
-             disable="{!isScroll || scrollIndex > lastIndex}"
+             disable="{!isScroll}"
              onclick="{_onClickDown}">
-            <img class="L30302-scroll-image L30302-scroll-image-down" if="{isScroll && scrollIndex < lastIndex}"
+            <img class="L30302-scroll-image L30302-scroll-image-down" if="{isScroll}"
                  src="/image/UpArrow1.png"></img>
         </div>
     </div>
@@ -304,9 +312,20 @@
       * @return {bool} - スクロールボタン有効フラグ
       */
      self.getScroll = function(rows, rowNum) {
+         var element = $('#L30302-chip-scroll-' + self.area.areaCd);
+         if (element.length == 0) {
+             return false;
+         }
+         else {
+             var s = element.attr('scrollHeight');
+             var o = element.attr('offsetHeight');
+             return o < s;
+         }
+         /*
          return rowNum < rows.reduce(function (p, c) {
             return p + c.height;
-        }, 0);
+         }, 0);
+         */
      }
 
      /**
@@ -402,7 +421,8 @@
       */
      self.countAlert = function() {
          return self.visitors.reduce(function(p, c, index, array) {
-             if (c.teaServing == 1)
+             var now = new Date();
+             if (c.teaServing == 1 || c.outsideDate < now.getHours() + ':' + now.getMinutes())
                  return p + 1;
              else
                  return p;
@@ -562,13 +582,15 @@
       * ドロップイベント
       */
      self._onDrop = function(eventArg) {
-         var data = JSON.parse(eventArg.dataTransfer.getData("text"));
+         var data = JSON.parse(eventArg.dataTransfer.getData('text'));
          if ('rttId' in data) {
              var arg = {
                  id: data.rttId,
                  chipNo: data.chipNo,
                  prev: data.areaCd,
-                 next: self.areaCd
+                 next: self.areaCd,
+                 tsiji: self.app.areas[data.areaCd].category == '02' &&
+                        self.app.areas[self.areaCd].category == '01'
              }
              self.app.ev.trigger('MoveVisitor', arg);
 
@@ -620,10 +642,14 @@
      }
 
      self._scrollUp = function() {
+         var cur = $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop();
+         $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur - 20);
+         /*
          self.scrollIndex--;
          if (self.scrollIndex < 0)
              self.scrollIndex = 0;
          self.refresh();
+         */
      }
 
      /**
@@ -634,26 +660,16 @@
      };
 
      self._scrollDown = function() {
+         var cur = $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop();
+         $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur + 20);
+         /*
          self.scrollIndex++;
          if (self.scrollIndex > self.lastIndex) {
              self.scrollIndex = self.lastIndex;
          }
          self.refresh();
+         */
      }
-
-     /**
-      * マウスホイールイベント
-      */
-     self._onWheel = function(e) {
-         if (self.isScroll) {
-             if (e.deltaY > 0) {
-                 self._scrollDown();
-             }
-             else if (e.deltaY < 0) {
-                 self._scrollUp();
-             }
-         }
-     };
 
      /**
       * 空き情報領域クリック

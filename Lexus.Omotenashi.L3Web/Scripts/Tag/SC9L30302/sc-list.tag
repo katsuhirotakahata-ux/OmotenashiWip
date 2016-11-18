@@ -72,6 +72,22 @@
          for(var key in self.app.staffs) {
              self.list.push(self.app.staffs[key]);
          }
+         self.list = [].concat(
+             self.list.filter(function (item) {
+                 return item.category == '1';
+             }),
+             self.list.filter(function (item) {
+                 return item.category == '5';
+             }),
+             self.list.filter(function (item) {
+                 return item.category == '2';
+             }),
+             self.list.filter(function (item) {
+                 return item.category == '3';
+             }),
+             self.list.filter(function (item) {
+                 return item.category == '4';
+             }));
          self.update();
      }
 

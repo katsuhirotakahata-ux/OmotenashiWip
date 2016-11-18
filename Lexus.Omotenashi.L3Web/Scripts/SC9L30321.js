@@ -44,7 +44,7 @@ var L30321Const;
             name: '',
             date: {},
             detail: '',
-            category: '',
+            category: '1',
             startDate: {},
             endDate: {}
         }
@@ -79,6 +79,14 @@ var L30321Const;
          * 登録ボタンクリックイベント
          */
         onBtnRegist: function (e) {
+            var end;
+            if (L3Common.isNullOrEmpty($('#L30321-back-time').val()) ||
+                $('#L30321-back-time').val() == 0) {
+                end = null;
+            }
+            else {
+                end = $('#L30321-back-time').val();
+            }
             var d = L3Common.post(L30321Model.RegistStaff,
                 {
                     scId: L30321Model.ScheduleData.scId,
@@ -86,7 +94,7 @@ var L30321Const;
                     category: $('#L30321-work-situation').val(),
                     detail: $('#L30302-destination').val(),
                     startDate: new Date(),
-                    endDate: $('#L30321-back-time').val()
+                    endDate: end
                 });
             d.done(function (response) {
                 if (response == 0) {
@@ -110,6 +118,17 @@ var L30321Const;
  * 画面イベント処理.
  */
 $(function () {
+    var setControlActivate = function () {
+        if (L30321Model.ScheduleData.category == '2') {
+            $('#L30321-destination').removeAttr('disabled');
+            $('#L30321-back-time').removeAttr('disabled');
+        }
+        else {
+            $('#L30321-destination').attr('disabled', true);
+            $('#L30321-back-time').attr('disabled', true);
+        }
+    };
+
     var params = L3Common.getUrlVars();
     L30321Model.ScheduleData.scId = params.cdSyain;
     L30321Model.ScheduleData.name = params.staffName;
@@ -128,14 +147,15 @@ $(function () {
     /* 出退勤状況 */
     $('#L30321-work-situation').on('change', function (e) {
         L30321Model.ScheduleData.category = $('#L30321-work-situation').val();
-
-        $('#L30302-destination').prop('disabled', L30321Model.ScheduleData.category != '2');
+        setControlActivate();
     });
 
     /* 戻り時間選択 */
     $('#L30321-back-time').on('change', function (e) {
-        L30321Model.ScheduleData.endDate = $('#L30321-back-time').val();
+
     });
+
+    setControlActivate();
 });
 
 

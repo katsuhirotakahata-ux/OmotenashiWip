@@ -590,14 +590,15 @@ var L30302Model;
          * @param {string} area - 移動先店内エリアCD
          * @return {Deferred}
          */
-        self.moveVisitor = function (aId, aChipNo, aPrev, aNext) {
+        self.moveVisitor = function (aId, aChipNo, aPrev, aNext, aTsiji) {
             // お客様位置登録API実行
             var p = self.post(L30302Model.Setting.Action.MoveVisitor,
                 {
                     id: aId,
                     prev: aPrev,
                     next: aNext,
-                    chipNo: aChipNo
+                    chipNo: aChipNo,
+                    tsiji: aTsiji
                 });
             return p;
         };
@@ -719,11 +720,13 @@ var L30302Model;
         /**
          * 退店登録
          * @param {number} rttId - 来店通知ID
+         * @param {number} cstmr - 顧客ID
          */
-        self.registOutside = function (rttId) {
+        self.registOutside = function (rttId, cstmr) {
             var p = self.post(L30302Model.Setting.Action.RegistOutside,
                 {
-                    id: rttId
+                    id: rttId,
+                    cstmr: cstmr
                 });
             return p;
         };
@@ -1009,8 +1012,18 @@ $(function () {
                         });
                     }
                     break;
-                case L30302.NOTIFY_ID.ids.TEICYA_VISITOR:        // 呈茶通知
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:     // 退店通知
+                    if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
+                        biz.findChips(elm.para.rttCd).forEach(function (item) {
+                            var areaCd = biz.findChipArea(item.id, item.chipNo);
+                            var p = biz.updateArea(areaCd);
+                            p.done(function () {
+                                app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
+                            });
+                        });
+                    }
+                    break;
+                case L30302.NOTIFY_ID.ids.TEICYA_VISITOR:        // 呈茶通知
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para &&
                         L30302.NOTIFY_ID.props.chipNo in elm.para) {
@@ -1098,7 +1111,7 @@ $(function () {
             var area = biz.findChipArea(rttId, chipNo);
             //biz.removeChip(rttId, chipNo);
             var index = app.areas[area].visitors.findIndex(function (elm, index, array) {
-                return elm.id == rttId && elm.chipNo == chipNo
+                return elm.id == rttId && elm.chipNo == chipNo;
             });
             app.areas[area].visitors[index] = response;
             app.ev.trigger(L30302.EVENT.UPDATE_CHIP, { rttId: rttId, chipNo: chipNo });
@@ -1115,7 +1128,7 @@ $(function () {
      * @event {RegistOutside}
      */
     app.ev.on(L30302.API.REGIST_OUTSIDE, function (data) {
-        var p = biz.registOutside(data.rttId);
+        var p = biz.registOutside(data.rttId, data.cstmr);
         p.done(function (returnCode) {
             if (returnCode == 0) {
                 /*
@@ -1140,7 +1153,7 @@ $(function () {
      */
     app.ev.on(L30302.API.MOVE_VISITOR, function (data) {
         // お客様位置登録API実行
-        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next);
+        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
         m.done(function (returnCode) {
             if (returnCode == 0) {
                 /*

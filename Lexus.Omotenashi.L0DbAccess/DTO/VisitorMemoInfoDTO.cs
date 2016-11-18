@@ -8,9 +8,78 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 namespace Lexus.Omotenashi.L0DbAccess.DTO
 {
     /// <summary>
-    /// 
+    /// テーブル情報
     /// </summary>
-    public class ICustomerDetailsMemoInfoDTO
+    public class CustomerDetailsMemoInfoTableInfoDTO
     {
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string cdTArea { get; set; }
+
+        /// <summary>
+        /// 店内エリア名称
+        /// </summary>
+        [Column("MJ_TANAME")]
+        public string mjTAreaName { get; set; }
+
+        /// <summary>
+        /// テーブルNo区分
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string cdTableNo { get; set; }
     }
+
+    /// <summary>
+    /// 来店者メモ情報
+    /// </summary>
+    public class CustomerDetailsMemoInfoVisitorInfoDTO
+    {
+
+        /// <summary>
+        /// 対象レコード件数
+        /// </summary>
+        public int cnt { get; set; }
+
+        /// <summary>
+        /// 前回呈茶名称
+        /// </summary>
+        [Column("MJ_DRINK")]
+        public string mjDrink { get; set; }
+
+        /// <summary>
+        /// 前回呈茶実績
+        /// </summary>
+        [Column("DT_TJISSEKI")]
+        public string dtTJisseki { get; set; }
+
+        /// <summary>
+        /// 来店者メモ
+        /// </summary>
+        [Column("MJ_RTMEMO")]
+        public string mjRtMemo { get; set; }
+
+    }
+
+    /// <summary>
+    /// チップ情報
+    /// </summary>
+    public class CustomerDetailsMemoInfoChipInfoDTO
+    {
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string cdTArea { get; set; }
+
+        /// <summary>
+        /// テーブルNo区分
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string cdTableNo { get; set; }
+
+    }
+
 }
+

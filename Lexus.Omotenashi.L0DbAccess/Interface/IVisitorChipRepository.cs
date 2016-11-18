@@ -39,7 +39,28 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        int SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo);
+        int SetChipDataMerge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo);
+
+
+
+
+        /// <summary>
+        /// 新規登録か確認
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="RttCd"></param>
+        /// <returns></returns>
+        bool GetCountChip_L310T(string kaisyaCd, string tenpoCd, int RttCd);
+
+        /// <summary>
+        /// 顧客IDが存在するか確認
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="CstmrCd"></param>
+        /// <returns></returns>
+        bool GetCountChip_L301T(string kaisyaCd, string tenpoCd, int CstmrCd);
 
         /// <summary>
         /// お客様チップを登録 (TVWL310T)
@@ -59,42 +80,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="RttCd"></param>
         /// <param name="CstmrCd"></param>
         /// <returns></returns>
-        int SetCreateChip_L301T(string kaisyaCd, string tenpoCd, int RttCd, int CstmrCd);
+        int SetCreateChip_L301T(string kaisyaCd, string tenpoCd, int CstmrCd);
 
         /// <summary>
-        /// お客様チップの削除区分を１にする (TVWL310T)
+        /// お客様チップの削除/復元
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <returns></returns>
-        int SetUpdateChipDel_L310T(string kaisyaCd, string tenpoCd, int RttCd);
-
-        /// <summary>
-        /// お客様チップの削除区分を１にする (TVWL301T)
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="RttCd"></param>
-        /// <returns></returns>
-        int SetUpdateChipDel_L301T(string kaisyaCd, string tenpoCd, int RttCd);
-
-        /// <summary>
-        /// お客様チップを復元する (TVWL310T)
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="RttCd"></param>
-        /// <returns></returns>
-        int SetUpdateChipRes_L310T(string kaisyaCd, string tenpoCd, int RttCd);
-
-        /// <summary>
-        /// お客様チップを復元する (TVWL301T)
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="RttCd"></param>
-        /// <returns></returns>
-        int SetUpdateChipRes_L301T(string kaisyaCd, string tenpoCd, int RttCd);
+        int SetUpdateChip(string kaisyaCd, string tenpoCd, int RttCd, string deleteKb);
     }
 }

@@ -67,7 +67,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             dto.DtSchedule = sd.Date;
             dto.NoSeq = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, cdSyain.PadRight(6), sd.Date, DbContext.TransactionHolder.Transaction) + 1;
             dto.DtScheduleStart = DateTime.Parse(startDate);
-            dto.DtScheduleEnd = DateTime.Parse(endDate);
+            if (String.IsNullOrEmpty(endDate))
+            {
+                dto.DtScheduleEnd = DateTime.MinValue;
+            }
+            else
+            {
+                dto.DtScheduleEnd = DateTime.Parse(endDate);
+            }
             dto.DtSakusei = now;
             dto.DtKosin = now;
 

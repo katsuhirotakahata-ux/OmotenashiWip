@@ -31,6 +31,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 {
     public class SC9L30302Repository : L3BaseRepository, ISC9L30302Repository
     {
+        private readonly string FUNC_ID = "SC9L30302";
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -167,7 +169,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             L310T.CD_KAISYA = :kaisyaCd
                         AND L310T.CD_TENPO  = :tenpoCd
-                        AND L310T.KB_DELETE = :undelete";
+                        AND L310T.KB_DELETE = :undelete
+                        AND L310T.DD_TAITEN IS NULL";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":undelete", L3Constant.DB.KB_DELETE.NO_DELETE));
@@ -259,7 +262,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L310T.KB_TSIJI,
                         L310T.KB_DELETE,
 
-                        L301T.CD_RTT,
+                        L301T.CD_CSTMR,
                         L301T.KB_THUYO,
                         
                         L225T.CD_RTT,
@@ -287,7 +290,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.FG_TOKUBETU,
                         L225T.FG_TANJYOBI,
 
-
                         L222M.CD_SYAIN,
                         L222M.KJ_SYAINMEI,
                         
@@ -309,7 +311,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         AND L310T.CD_TENPO   = :tenpoCd
                         AND L310T.NO_RCHIP   = :chipNo
                         AND L310T.KB_DELETE  = :kbDelete
-                        AND L310T.CD_RTT     = L301T.CD_RTT(+)
+                        AND L310T.CD_KAISYA  = L301T.CD_KAISYA(+)
+                        AND L310T.CD_TENPO   = L301T.CD_TENPO(+)
+                        AND L310T.CD_CSTMR   = L301T.CD_CSTMR(+)
                         AND L310T.CD_RTT     = L225T.CD_RTT(+)
                         AND L310T.CD_CSTMR   = L010T.CD_CSTMR(+)
                         AND L225T.CD_OUTAISC = L222M.CD_SYAIN(+)";
@@ -339,22 +343,22 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText =
                     @"-- お客様行先管理画面
                       SELECT
-                        L222M.CD_KAISYA,
-                        L222M.CD_TENPO,
-                        L222M.CD_SYAIN,
-                        L222M.KJ_SYAINMEI,
+                        L224V.CD_KAISYA,
+                        L224V.CD_TENPO,
+                        L224V.CD_SYAIN,
+                        L224V.KJ_SYAINMEI,
                         T2.DT_SCHEDULE,
                         T2.DT_SCHESTAT,
                         T2.DT_SCHEEND,
                         T2.KB_SCHEDULE,
                         T2.MJ_SCHEDULE
                       FROM
-                        TVWL222M L222M,
+                        TVWL224V L224V,
                         (SELECT
-                          L222M.CD_KAISYA,
-                          L222M.CD_TENPO,
-                          L222M.CD_SYAIN,
-                          L222M.KJ_SYAINMEI,
+                          L224V.CD_KAISYA,
+                          L224V.CD_TENPO,
+                          L224V.CD_SYAIN,
+                          L224V.KJ_SYAINMEI,
                           L311T.CD_KAISYA,
                           L311T.CD_TENPO,
                           L311T.DT_SCHEDULE,
@@ -364,7 +368,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                           L311T.MJ_SCHEDULE,
                           T1.MAX_SEQ_NO
                         FROM
-                          TVWL222M L222M,
+                          TVWL224V L224V,
                           TVWL311T L311T,
                           (select
                              TVWL311T.CD_SYAIN,
@@ -378,13 +382,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            GROUP BY
                              TVWL311T.CD_SYAIN) T1
                          WHERE
-                               L222M.CD_KAISYA            = :kaisyaCd
-                           AND L222M.CD_TENPO             = :tenpoCd
-                           AND L222M.CD_SYAIN             = L311T.CD_SYAIN(+)
+                               L224V.CD_KAISYA            = :kaisyaCd
+                           AND L224V.CD_TENPO             = :tenpoCd
+                           AND L224V.CD_SYAIN             = L311T.CD_SYAIN(+)
                            AND L311T.NO_SEQ               = T1.MAX_SEQ_NO
                            AND TO_DATE(L311T.DT_SCHEDULE) = TO_DATE(:today)) T2
                        WHERE
-                         L222M.CD_SYAIN = T2.CD_SYAIN(+)";
+                         L224V.CD_SYAIN = T2.CD_SYAIN(+)";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
@@ -413,9 +417,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL301M
                       SET
                         KB_MANSEKI = :kbManseki,
-                        DT_KOSIN = :now,
-                        CD_KSNSYA = :funcId,
-                        CD_KSNKINO = :userId
+                        DT_KOSIN   = :now,
+                        CD_KSNKINO = :funcId,
+                        CD_KSNSYA  = :userId
                       WHERE
                             TVWL301M.CD_KAISYA = :cdKaisya
                         AND TVWL301M.CD_TENPO  = :cdTenpo
@@ -424,7 +428,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":kbManseki", kbManseki));
                 cmd.Parameters.Add(new OracleParameter(":now", DateTime.Now));
                 cmd.Parameters.Add(new OracleParameter(":userId", UserId));
-                cmd.Parameters.Add(new OracleParameter(":funcId", "SC9L30302"));
+                cmd.Parameters.Add(new OracleParameter(":funcId", FUNC_ID));
 
 
                 cmd.Parameters.Add(new OracleParameter(":cdKaisya", kaisyaCd));
@@ -454,10 +458,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       UPDATE
                         TVWL310M
                       SET
-                        NO_TABLE = :tableNo,
-                        DT_KOSIN = :now,
-                        CD_KSNSYA = :funcId,
-                        CD_KSNKINO = :userId
+                        NO_TABLE   = :tableNo,
+                        DT_KOSIN   = :now,
+                        CD_KSNKINO = :funcId,
+                        CD_KSNSYA  = :userId
                       WHERE
                             TVWL310M.CD_KAISYA = :cdKaisya
                         AND TVWL310M.CD_TENPO  = :cdTenpo
@@ -466,7 +470,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":tableNo", tableNo));
                 cmd.Parameters.Add(new OracleParameter(":now", DateTime.Now));
                 cmd.Parameters.Add(new OracleParameter(":userId", UserId));
-                cmd.Parameters.Add(new OracleParameter(":funcId", "SC9L30302"));
+                cmd.Parameters.Add(new OracleParameter(":funcId", FUNC_ID));
 
 
                 cmd.Parameters.Add(new OracleParameter(":cdKaisya", kaisyaCd));
@@ -503,12 +507,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L010T.CD_CSTMR,
                         L010T.MJ_SKAOIMG
                       FROM
-                        TVWL227T L227T,
-                        TVWL010T L010T
+                        TVWL227T L227T, -- 来店/客リストテーブル
+                        TVWL010T L010T, -- おもてなし/顧客基本
+                        TVWL310T L310T  -- 来店者/店内情報
                       WHERE
-                            L227T.CD_RTT      = :rttId
-                        AND L227T.CD_CSTMR    = L010T.CD_CSTMR(+)
-                        AND L010T.CD_KAISYA   = :kaisyaCd";
+                            L227T.CD_RTT    = :rttId
+                        AND L227T.CD_RTT    = L310T.CD_RTT(+)
+                        AND L227T.CD_CSTMR  = L310T.CD_CSTMR(+)
+                        AND (L310T.KB_RCHIP IS NULL OR L310T.KB_RCHIP  = '2')
+                        AND L310T.DD_TAITEN IS NULL
+                        AND L310T.CD_CSTMR  = L010T.CD_CSTMR(+)
+                        AND (L010T.CD_KAISYA IS NULL OR L010T.CD_KAISYA = :kaisyaCd)";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
@@ -533,17 +542,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText =
                     @"-- お客様行先管理画面
                       SELECT
-                        L012M.CD_KAISYA,
-                        L012M.CD_TENPO,
-                        L012M.CD_CSTMR,
-                        L012M.MJ_RYUUI
+                        L012T.CD_KAISYA,
+                        L012T.CD_TENPO,
+                        L012T.CD_CSTMR,
+                        L012T.MJ_RYUUI
                       FROM
-                        TVWL012M L012M
+                        TVWL012T L012T
                       WHERE
-                            L012M.CD_KAISYA = :kaisyaCd
-                        AND L012M.CD_TENPO  = :tenpoCd
-                        AND L012M.CD_CSTMR  = :cstmrCd
-                        AND L012M.CD_KOTEI  = '2'";
+                            L012T.CD_KAISYA = :kaisyaCd
+                        AND L012T.CD_TENPO  = :tenpoCd
+                        AND L012T.CD_CSTMR  = :cstmrCd
+                        AND L012T.CD_KOTEI  = '2'";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));

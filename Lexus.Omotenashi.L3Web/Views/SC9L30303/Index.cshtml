@@ -8,8 +8,9 @@
   <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00207.css")" />
   <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00210.css")" />
   <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00211.css")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00212.css")" />
   <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00213.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00214.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00215.css")" />
   <link rel="stylesheet" href="@Url.Content("~/Content/SC9L30303.css")" />
 
   <script type="text/javascript" charset="SJIS" src="@Url.Content("~/Scripts/OC9L00203.js")"></script>
@@ -17,8 +18,9 @@
   <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00207.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00210.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00211.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00212.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00213.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00214.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00215.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L30303.js")"></script>
 
 }
@@ -32,6 +34,7 @@
         OC9L00207.setControllerPath('@Url.Content("~/OC9L00207")');
         OC9L00210.setControllerPath('@Url.Content("~/OC9L00210")');
         OC9L00211.setControllerPath('@Url.Content("~/OC9L00211")');
+        OC9L00213.setControllerPath('@Url.Content("~/OC9L00213")');
 
         /* 共通パラメータ登録 */
         L30303Model.Setting.cdKaisya = '@Model.cdKaisya';
@@ -72,6 +75,8 @@
               @Html.Partial("_OC9L00207")
             </div>
             <div class="common-details-row4">
+              <!-- 作業状況 -->
+              @Html.Partial("_OC9L00214")
             </div>
           </div>
         </div>
@@ -82,6 +87,8 @@
               @Html.Partial("_OC9L00213")
             </div>
             <div class="common-details-row2">
+              <!-- 来店者メモ -->
+              @Html.Partial("_OC9L00215")
             </div>
           </div>
         </div>

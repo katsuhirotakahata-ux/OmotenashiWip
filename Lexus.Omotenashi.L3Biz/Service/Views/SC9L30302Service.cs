@@ -95,6 +95,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// テーブルNoリスト
         /// </summary>
         public IList<Table> tables { get; set; }
+        /// <summary>
+        /// テーブル単位空き情報
+        /// </summary>
+        public Dictionary<string, int> tableSeatInfo { get; set; }
 
         /// <summary>
         /// コンストラクタ
@@ -103,6 +107,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             this.dispAreaNo = new List<int>();
             this.tables = new List<Table>();
+            this.tableSeatInfo = new Dictionary<string, int>();
         }
     }
 
@@ -304,6 +309,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public const string KB_TAREA_OUTSIDE = L3Constant.DB.KB_TAREA.TENPO_OUT;
 
+        public readonly string NO_IMAGE = "/image/no_image.png";
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -358,7 +365,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.tableNo = wrapper(row, VisitorTenpoInfoT_DTO.CD_TABLE_NO, string.Empty).ToString();
                 visitor.teaServing = Int32.Parse(wrapper(row, VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, "0").ToString());
                 visitor.teaRequire = Int32.Parse(wrapper(row, VisitorStatusT_DTO.KB_THUYO, "0").ToString());
-                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, "/image/no_image.png").ToString();
+                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();
                 visitor.reportsFlag = wrapper(row, "FG_TOKUBETU", "0").ToString();
                 visitor.reports =
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT1, "繋がり度").ToString() +
@@ -367,7 +374,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT2, "重要度").ToString() +
                     wrapper(row, SC9L30302Repository.KJ_KYAYOBI2, string.Empty).ToString();
                 visitor.notesFlag = wrapper(row, "FG_RYUUI", "0").ToString(); 
-                visitor.notes = string.Empty;   // TODO: 留意事項
                 visitor.memo = wrapper(row, SC9L30302Repository.MJ_RTMEMO, string.Empty).ToString();
                 visitor.scId = wrapper(row, "CD_OUTAISC", string.Empty).ToString();
                 visitor.scName = wrapper(row, "KJ_SYAINMEI", string.Empty).ToString();
@@ -376,12 +382,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 // 同伴者画像
                 visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id)
                     .AsEnumerable()
-                    .Select(r => r[SC9L30302Repository.MJ_SKAOIMG].ToString()).ToList();
+                    .Select(r =>
+                        {
+                            if (r[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
+                                return NO_IMAGE;
+                            else
+                                return r[SC9L30302Repository.MJ_SKAOIMG].ToString();
+                        })
+                    .ToList();
                 
                 // 留意事項取得
-                var notes = DbContext.SC9L30302.GetNotes(ck.KaisyaCd, ck.TenpoCd, visitor.cstmrId);
-                if (notes.Rows.Count > 0)
+                if (visitor.notesFlag == "1")
                 {
+                    var notes = DbContext.SC9L30302.GetNotes(ck.KaisyaCd, ck.TenpoCd, visitor.cstmrId);
                     visitor.notes = notes.AsEnumerable().Select(r => r[SC9L30302Repository.MJ_RYUUI].ToString()).Aggregate((a, b) => a + b);
                 }
                 
@@ -444,13 +457,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             foreach (DataRow s in staffs.Rows)
             {
+                var endDate = (DateTime)wrapper(s, StaffScheduleT_DTO.DT_SCHEDULE_END, DateTime.MinValue);
+                var endStr = endDate == DateTime.MinValue ? string.Empty : endDate.ToString("HH:mm");
+
                 yield return new Staff()
                 {
                     id = wrapper(s, StaffScheduleT_DTO.CD_SYAIN, "").ToString(),
                     name = wrapper(s, "KJ_SYAINMEI", "").ToString(),
                     category = wrapper(s, StaffScheduleT_DTO.KB_SCHEDULE, "1").ToString().Trim(),
                     detail = wrapper(s, StaffScheduleT_DTO.MJ_SCHEDULE, "").ToString(),
-                    end = ((DateTime)wrapper(s, StaffScheduleT_DTO.DT_SCHEDULE_END, DateTime.Now)).ToString("HH:mm")
+                    end = endStr
                 };
             }
         }

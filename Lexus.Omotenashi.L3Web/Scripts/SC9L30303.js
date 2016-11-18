@@ -80,13 +80,15 @@ var L30303Const;
             var todoId = L30303Model.Setting.idTodo;
             var rttCd = L30303Model.Setting.idRtt;
 
+
             // 並列に読み込み
             $.when(
-                OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),
+                //OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),
                 OC9L00207.load(kaisyaCd, vclCd, cstmrCd),
-                OC9L00210.load(kaisyaCd, todoId),
-                OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd),
-                OC9L00213.load(kaisyaCd, tenpoCd, rttCd)
+                //OC9L00210.load(kaisyaCd, todoId),
+                //OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd),
+                //OC9L00213.load(kaisyaCd, tenpoCd, rttCd),
+                OC9L00214.load(kaisyaCd, tenpoCd, rttCd)
             )
             .done(function () {
                 // 全データの読み込みが完了

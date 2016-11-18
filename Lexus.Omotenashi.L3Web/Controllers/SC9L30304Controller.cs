@@ -55,20 +55,45 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <returns>View</returns>
         public ActionResult Index(
-            string cdKaisya = "L3",
-            string cdTenpo = "391",
-            int rttCd = 1,
-            string tAreaCd = "10")
+            string kaisyaCd = "L3",
+            string tenpoCd = "304",
+            int rttCd = 304001,
+            int rchipNo = 1)
         {
 
-            Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
+            Log.Info(LogUtil.CreateCommonStartMsg(kaisyaCd, tenpoCd));
 
-            CommonKey ck = CreateCommonKey(cdKaisya, cdTenpo);
+            try
+            {
+                // トランザクション開始
+                this.Context.Start();
 
-            // 表示項目を取得する
-            Model = _serviceContext.SC9L30304.GetTeicyaJissekiInfo(ck, rttCd, tAreaCd);
+                // 表示項目を取得する
+                Model = _serviceContext.SC9L30304.GetTeicyaJissekiInfo(kaisyaCd, tenpoCd, rttCd, rchipNo);
 
-            Log.Info(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
+                // コミット
+                this.Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                Model.Result = ReturnCode.ERR_ARG;
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                this.Context.Abort();
+            }
+            catch (ApplicationException ex)
+            {
+                Model.Result = ReturnCode.ERR_DB_UPDATE;
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                this.Context.Abort();
+            }
+            catch (Exception ex)
+            {
+                Model.Result = ReturnCode.ERR_SEQUENCE;
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                this.Context.Abort();
+            }
+
+            Log.Info(LogUtil.CreateCommonEndMsg(kaisyaCd, tenpoCd));
             return View(Model);
         }
     }
