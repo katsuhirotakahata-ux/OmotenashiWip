@@ -793,6 +793,53 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
         }
 
+        /// <summary>
+        /// 誕生日フラグ
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <returns></returns>
+        public string GetFgTanjyobi(string kaisyaCd, string CdDcstmr) {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("     SELECT M201.KJ_TENTANMS ");
+            sb.AppendLine("      FROM");
+            sb.AppendLine("           TVWL011T T011 ");
+            sb.AppendLine(" LEFT JOIN TBV0200M@AI21J M200 ");
+            sb.AppendLine("        ON ");
+            sb.AppendLine("           T011.CD_KAISYA = M200.CD_KAISYA ");
+            sb.AppendLine("       AND T011.CD_HANKAISY = M200.CD_HANBAITN ");
+            sb.AppendLine(" LEFT JOIN TBV0201M@AI21J M201 ");
+            sb.AppendLine("        ON ");
+            sb.AppendLine("           M201.CD_KAISYA = M200.CD_KAISYA ");
+            sb.AppendLine("       AND M201.CD_TENPO = T011.CD_HANTENPO ");
+            sb.AppendLine("     WHERE ");
+            sb.AppendLine("           T011.CD_VCL = :CD_VCL ");
+            sb.AppendLine("       AND T011.CD_CSTMR = :CD_CSTMR ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_VCL", kaisyaCd);
+            command.Add(":CD_CSTMR", CdDcstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 0)
+            {
+                return "";
+            }
+            else
+            {
+                return dt.Rows[0]["KJ_TENTANMS"].ToString();
+            }
+        }
+
         #endregion
     }
 }

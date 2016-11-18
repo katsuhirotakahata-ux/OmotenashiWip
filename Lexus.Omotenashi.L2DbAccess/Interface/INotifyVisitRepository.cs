@@ -20,7 +20,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="dto">来店通知テーブルDTO</param>
         /// <param name="tx">トランザクション</param>
         /// <returns>処理結果</returns>
-        int InsertTVWL225T(TVWL225TDTO dto, DbTransaction tx);
+        int InsertTVWL225T(TVWL225TDTO dto, DbTransaction tx = null);
 
         /// <summary>
         /// 顧客基本テーブル作成処理
@@ -95,5 +95,13 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
         string GetMjKonyutenpo(decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 誕生日フラグ
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <returns></returns>
+        string GetFgTanjyobi(string kaisyaCd, string CdDcstmr);
     }
 }
