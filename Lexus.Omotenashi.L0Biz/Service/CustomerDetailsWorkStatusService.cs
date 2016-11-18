@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 作業状況表示データ取得
+        /// 作業状況を取得する
         /// </summary>
         /// <param name="CdKaisya"></param>
         /// <param name="CdTenpo"></param>

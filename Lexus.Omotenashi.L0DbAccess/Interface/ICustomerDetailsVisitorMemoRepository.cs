@@ -1,0 +1,40 @@
+﻿using Lexus.Omotenashi.L0DbAccess.DTO;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lexus.Omotenashi.L0DbAccess.Interface
+{
+    public interface ICustomerDetailsVisitorMemoRepository
+    {
+
+        /// <summary>
+        /// 店内テーブル情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        List<CustomerDetailsMemoInfoTableInfoDTO> GetTableInfo(string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// 来店者情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cstnrId"></param>
+        /// <returns></returns>
+        CustomerDetailsMemoInfoVisitorInfoDTO GetVisitorInfo(string cdKaisya, string cdTenpo, string cstnrId);
+
+        /// <summary>
+        /// チップ情報を取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        CustomerDetailsMemoInfoChipInfoDTO GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, string chipNo);
+    }
+}
