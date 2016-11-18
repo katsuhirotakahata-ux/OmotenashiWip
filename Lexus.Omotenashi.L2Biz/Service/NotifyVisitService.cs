@@ -410,14 +410,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             decimal carVclCd = 0;
             decimal carCstmr = 0;
-            if (carEntity != null && carEntity.CdVcl != null)
-            {
-                carVclCd = (decimal)carEntity.CdVcl;
-            }
+            string carFramekat = "";
+            string carNoFrame = "";
 
-            if (carEntity != null && carEntity.CdCstmr != null)
+            if (carEntity != null)
             {
-                carCstmr = (decimal)carEntity.CdCstmr;
+                if (carEntity.CdVcl != null)
+                {
+                    carVclCd = (decimal)carEntity.CdVcl;
+                }
+
+                if (carEntity.CdCstmr != null)
+                {
+                    carCstmr = (decimal)carEntity.CdCstmr;
+                }
+                carFramekat = carEntity.MjFramekat;
+                carNoFrame = carEntity.NoFrame;
             }
 
             try
@@ -532,7 +540,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 notifyEntity.FgTanjyobi = this.DbContext.NotifyVisitRepository.GetFgTanjyobi(notifyEntity.CdKaisya, customerEntity.CdDcstmr);
 
                 //eケア有無フラグ
-
+                notifyEntity.FgEkea = this.DbContext.NotifyVisitRepository.GetFgEkea(notifyEntity.CdKaisya, carFramekat, carNoFrame);
 
                 notifyEntity.CdUkest = "00";
                 notifyEntity.FgSraiten = info.FgSraiten;

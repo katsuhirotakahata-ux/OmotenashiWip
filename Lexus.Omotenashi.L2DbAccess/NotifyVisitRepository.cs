@@ -805,26 +805,27 @@ namespace Lexus.Omotenashi.L2DbAccess
             // SQL構築
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine("     SELECT M201.KJ_TENTANMS ");
-            sb.AppendLine("      FROM");
-            sb.AppendLine("           TVWL011T T011 ");
-            sb.AppendLine(" LEFT JOIN TBV0200M@AI21J M200 ");
-            sb.AppendLine("        ON ");
-            sb.AppendLine("           T011.CD_KAISYA = M200.CD_KAISYA ");
-            sb.AppendLine("       AND T011.CD_HANKAISY = M200.CD_HANBAITN ");
-            sb.AppendLine(" LEFT JOIN TBV0201M@AI21J M201 ");
-            sb.AppendLine("        ON ");
-            sb.AppendLine("           M201.CD_KAISYA = M200.CD_KAISYA ");
-            sb.AppendLine("       AND M201.CD_TENPO = T011.CD_HANTENPO ");
+            sb.AppendLine("    SELECT T1.CD_KAISYA ");
+            sb.AppendLine("      FROM ");
+            sb.AppendLine("           TBAZ016M@AI21J T1 ");
             sb.AppendLine("     WHERE ");
-            sb.AppendLine("           T011.CD_VCL = :CD_VCL ");
-            sb.AppendLine("       AND T011.CD_CSTMR = :CD_CSTMR ");
+            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
+            sb.AppendLine("       AND T1.DD_SEINEN BETWEEN TO_CHAR(SYSDATE - 7 , 'YYYYMMDD') AND TO_CHAR(SYSDATE + 7 , 'YYYYMMDD') ");
+            sb.AppendLine("    UNION ALL ");
+            sb.AppendLine("    SELECT T1.CD_KAISYA ");
+            sb.AppendLine("      FROM ");
+            sb.AppendLine("           TBTEC10G@AI21J T1 ");
+            sb.AppendLine("     WHERE ");
+            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
+            sb.AppendLine("       AND T1.DD_SEINEN BETWEEN TO_CHAR(SYSDATE - 7 , 'YYYYMMDD') AND TO_CHAR(SYSDATE + 7 , 'YYYYMMDD') ");
 
             command.CommandText = sb.ToString();
 
             // パラメータ構築
-            command.Add(":CD_VCL", kaisyaCd);
-            command.Add(":CD_CSTMR", CdDcstmr);
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_OKYAKU", CdDcstmr);
 
             // 実行
             DataTable dt = new DataTable();
@@ -836,8 +837,18 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             else
             {
-                return dt.Rows[0]["KJ_TENTANMS"].ToString();
+                return "1";
             }
+        }
+
+        /// <summary>
+        /// eケア有無フラグ
+        /// </summary>
+        /// <param name="MjFramekat">フレーム型式</param>
+        /// <param name="NoFrame">フレームＮＯ</param>
+        /// <returns></returns>
+        public string GetFgEkea(string kaisyaCd, string MjFramekat, string NoFrame) {
+            return "1";
         }
 
         #endregion
