@@ -107,9 +107,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <summary>
         /// eケア有無フラグ
         /// </summary>
-        /// <param name="MjFramekat">フレーム型式</param>
-        /// <param name="NoFrame">フレームＮＯ</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
-        string GetFgEkea(string kaisyaCd, string MjFramekat, string NoFrame);
+        string GetFgEkea(string kaisyaCd, decimal CdVcl, decimal CdCstmr);
     }
 }

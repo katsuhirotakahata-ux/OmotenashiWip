@@ -40,18 +40,21 @@ namespace Lexus.Omotenashi.L2DbAccess
         public int InsertTVWL225T(TVWL225TDTO dto, DbTransaction tx)
         {
             DbCommand command = this.Connection.CreateCommand();
-            command.Transaction = tx;
+
+            if (tx != null)
+            {
+                command.Transaction = tx;
+            }
 
             // SQL構築
             StringBuilder sb = new StringBuilder();
 
             sb.AppendLine("INSERT");
             sb.AppendLine("INTO TVWL225T(");
-            sb.AppendLine("  CD_RTT");
+            sb.AppendLine("    CD_RTT");
             sb.AppendLine("  , CD_KAISYA");
             sb.AppendLine("  , CD_TENPO");
             sb.AppendLine("  , DT_KENTI");
-            sb.AppendLine("  , DT_UKETSIKE");
             sb.AppendLine("  , KJ_RIKUSIM");
             sb.AppendLine("  , KB_NOSYASYU");
             sb.AppendLine("  , CD_NOGYOTAI");
@@ -92,17 +95,6 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , FG_TANJYOBI");
             sb.AppendLine("  , FG_EKEA");
             sb.AppendLine("  , CD_UKEST");
-            sb.AppendLine("  , DT_WEL");
-            sb.AppendLine("  , CD_WELST");
-            sb.AppendLine("  , MJ_WELST");
-            sb.AppendLine("  , CD_UKESYA");
-            sb.AppendLine("  , CD_UMOKUTEKI");
-            sb.AppendLine("  , MJ_UMOKUTEKI");
-            sb.AppendLine("  , KB_UMATIGAISYUTU");
-            sb.AppendLine("  , DD_UMODORI");
-            sb.AppendLine("  , TM_UMODORI");
-            sb.AppendLine("  , MJ_SNTAGYME");
-            sb.AppendLine("  , CD_OUTAISC");
             sb.AppendLine("  , FG_SRAITEN");
             sb.AppendLine("  , DT_ZRAITEN");
             sb.AppendLine("  , DT_SAKUSEI");
@@ -113,11 +105,10 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , CD_KSNKINO");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
-            sb.AppendLine("  :CD_RTT");
+            sb.AppendLine("  SEQ_CD_RTT.NEXTVAL");
             sb.AppendLine("  , :CD_KAISYA");
             sb.AppendLine("  , :CD_TENPO");
             sb.AppendLine("  , :DT_KENTI");
-            sb.AppendLine("  , :DT_UKETSIKE");
             sb.AppendLine("  , :KJ_RIKUSIM");
             sb.AppendLine("  , :KB_NOSYASYU");
             sb.AppendLine("  , :CD_NOGYOTAI");
@@ -135,26 +126,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , :KN_SIYOSEI");
             sb.AppendLine("  , :KN_SIYOMEI");
             sb.AppendLine("  , :KJ_SIYOM");
-            sb.AppendLine("  , (");
-            sb.AppendLine("SELECT");
-            sb.AppendLine("  T1.KJ_SYAINMEI");
-            sb.AppendLine("FROM");
-            sb.AppendLine("  TVWL224V T1");
-            sb.AppendLine("WHERE");
-            sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
-            sb.AppendLine("  AND T1.CD_SYAIN = :KJ_TANSCMEI)");
-            sb.AppendLine("  , (");
-            sb.AppendLine("SELECT");
-            sb.AppendLine("  T2.KJ_SYAINMEI");
-            sb.AppendLine("FROM");
-            sb.AppendLine("  TVWL224V T1");
-            sb.AppendLine("  LEFT JOIN TVWL224V T2");
-            sb.AppendLine("    ON T1.CD_PEASYAIN = T2.CD_SYAIN");
-            sb.AppendLine("    AND T1.CD_KAISYA = T2.CD_KAISYA");
-            sb.AppendLine("WHERE");
-            sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
-            //sb.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");
-            sb.AppendLine("  AND T1.CD_SYAIN = :KJ_TANSCPMEI)");
+            sb.AppendLine("  , :KJ_TANSCMEI");
+            sb.AppendLine("  , :KJ_TANSCPMEI");
             sb.AppendLine("  , :KJ_KYYOBIT1");
             sb.AppendLine("  , :KJ_KYAYOBI1");
             sb.AppendLine("  , :KJ_KYYOBIT2");
@@ -171,35 +144,15 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , :FG_YOYAKU");
             sb.AppendLine("  , :MJ_RTMOKUTEKI");
             sb.AppendLine("  , :CD_TODOID");
-            sb.AppendLine("  , (");
-            sb.AppendLine("SELECT");
-            sb.AppendLine("CASE WHEN COUNT(*) <> 0 THEN 1 ELSE 0 END");
-            sb.AppendLine("FROM");
-            sb.AppendLine("  TVWL012T");
-            sb.AppendLine("WHERE");
-            sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
-            sb.AppendLine("  AND CD_TENPO = :CD_TENPO");
-            sb.AppendLine("  AND CD_VCL = :CD_VCL");
-            sb.AppendLine("  AND CD_CSTMR = :CD_CSTMR)");
+            sb.AppendLine("  , :FG_RYUUI");
             sb.AppendLine("  , :FG_TOKUBETU");
             sb.AppendLine("  , :FG_TANJYOBI");
             sb.AppendLine("  , :FG_EKEA");
             sb.AppendLine("  , :CD_UKEST");
-            sb.AppendLine("  , :DT_WEL");
-            sb.AppendLine("  , :CD_WELST");
-            sb.AppendLine("  , :MJ_WELST");
-            sb.AppendLine("  , :CD_UKESYA");
-            sb.AppendLine("  , :CD_UMOKUTEKI");
-            sb.AppendLine("  , :MJ_UMOKUTEKI");
-            sb.AppendLine("  , :KB_UMATIGAISYUTU");
-            sb.AppendLine("  , :DD_UMODORI");
-            sb.AppendLine("  , :TM_UMODORI");
-            sb.AppendLine("  , :MJ_SNTAGYME");
-            sb.AppendLine("  , :CD_OUTAISC");
             sb.AppendLine("  , :FG_SRAITEN");
             sb.AppendLine("  , :DT_ZRAITEN");
-            sb.AppendLine("  , :DT_SAKUSEI");
-            sb.AppendLine("  , :DT_KOSIN");
+            sb.AppendLine("  , SYSDATE");
+            sb.AppendLine("  , SYSDATE");
             sb.AppendLine("  , :CD_SKSISYA");
             sb.AppendLine("  , :CD_KSNSYA");
             sb.AppendLine("  , :CD_SKSIKINO");
@@ -209,11 +162,9 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
-            command.Add(":CD_RTT", ChangeNulltoDBNull(dto.CdRtt));// 来店通知ID
             command.Add(":CD_KAISYA", ChangeNulltoDBNull(dto.CdKaisya));// 会社コード
             command.Add(":CD_TENPO", ChangeNulltoDBNull(dto.CdTenpo));// 店舗コード
             command.Add(":DT_KENTI", ChangeNulltoDBNull(dto.DtKenti));// 検知日時
-            command.Add(":DT_UKETSIKE", ChangeNulltoDBNull(dto.DtUketsike));// 受付日時
             command.Add(":KJ_RIKUSIM", ChangeNulltoDBNull(dto.KjRikusim));// 登録ＮＯ陸支名称
             command.Add(":KB_NOSYASYU", ChangeNulltoDBNull(dto.KbNosyasyu));// 登録ＮＯ車種区分
             command.Add(":CD_NOGYOTAI", ChangeNulltoDBNull(dto.CdNogyotai));// 登録ＮＯ業態コード(表示)
@@ -249,30 +200,17 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":FG_YOYAKU", ChangeNulltoDBNull(dto.FgYoyaku));// 複数予約フラグ
             command.Add(":MJ_RTMOKUTEKI", ChangeNulltoDBNull(dto.MjRtmokuteki));// 来店通知来店目的名称
             command.Add(":CD_TODOID", ChangeNulltoDBNull(dto.CdTodoid));// ToDoリストID
-            //command.Add(":FG_RYUUI", ChangeNulltoDBNull(dto.FgRyuui));// 留意事項有無フラグ
+            command.Add(":FG_RYUUI", ChangeNulltoDBNull(dto.FgRyuui));// 留意事項有無フラグ
             command.Add(":FG_TOKUBETU", ChangeNulltoDBNull(dto.FgTokubetu));// 特別関係有無フラグ
             command.Add(":FG_TANJYOBI", ChangeNulltoDBNull(dto.FgTanjyobi));// 誕生日フラグ
             command.Add(":FG_EKEA", ChangeNulltoDBNull(dto.FgEkea));// eケア有無フラグ
             command.Add(":CD_UKEST", ChangeNulltoDBNull(dto.CdUkest));// 受付ステータス
-            command.Add(":DT_WEL", ChangeNulltoDBNull(dto.DtWel));// お出迎え応答日時
-            command.Add(":CD_WELST", ChangeNulltoDBNull(dto.CdWelst));// お出迎えスタッフコード
-            command.Add(":MJ_WELST", ChangeNulltoDBNull(dto.MjWelst));// お出迎えスタッフ名称
-            command.Add(":CD_UKESYA", ChangeNulltoDBNull(dto.CdUkesya));// 受付ユーザーID
-            command.Add(":CD_UMOKUTEKI", ChangeNulltoDBNull(dto.CdUmokuteki));// 受付時来店目的コード
-            command.Add(":MJ_UMOKUTEKI", ChangeNulltoDBNull(dto.MjUmokuteki));// 受付時来店目的名称
-            command.Add(":KB_UMATIGAISYUTU", ChangeNulltoDBNull(dto.KbUmatigaisyutu));// 受付時待ち外出区分
-            command.Add(":DD_UMODORI", ChangeNulltoDBNull(dto.DdUmodori));// 受付時戻り予定日
-            command.Add(":TM_UMODORI", ChangeNulltoDBNull(dto.TmUmodori));// 受付時戻り予定時間
-            command.Add(":MJ_SNTAGYME", ChangeNulltoDBNull(dto.MjSntagyme));// 受付時その他ご用命
-            command.Add(":CD_OUTAISC", ChangeNulltoDBNull(dto.CdOutaisc));// 応対SC社員コード
             command.Add(":FG_SRAITEN", ChangeNulltoDBNull(dto.FgSraiten));// 再来店フラグ
             command.Add(":DT_ZRAITEN", ChangeNulltoDBNull(dto.DtZraiten));// 前回来店日時
-            command.Add(":DT_SAKUSEI", ChangeNulltoDBNull(dto.DtSakusei));// データ作成日時
-            command.Add(":DT_KOSIN", ChangeNulltoDBNull(dto.DtKosin));// テータ更新日時
-            command.Add(":CD_SKSISYA", ChangeNulltoDBNull(dto.CdSksisya));// データ作成ユーザーID
-            command.Add(":CD_KSNSYA", ChangeNulltoDBNull(dto.CdKsnsya));// データ更新ユーザーID
-            command.Add(":CD_SKSIKINO", ChangeNulltoDBNull(dto.CdSksikino));// データ作成アプリＩＤ
-            command.Add(":CD_KSNKINO", ChangeNulltoDBNull(dto.CdKsnkino));// データ更新アプリＩＤ
+            command.Add(":CD_SKSISYA", this.ProgramId);// データ作成ユーザーID
+            command.Add(":CD_KSNSYA", this.ProgramId);// データ更新ユーザーID
+            command.Add(":CD_SKSIKINO", this.ProgramId);// データ作成アプリＩＤ
+            command.Add(":CD_KSNKINO", this.ProgramId);// データ更新アプリＩＤ
 
             return this.ExecuteNonQuery(command);
         }
@@ -705,7 +643,14 @@ namespace Lexus.Omotenashi.L2DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            return dt.Rows[0]["KJ_SYAINMEI"].ToString();
+            if (dt.Rows.Count == 0)
+            {
+                return "";
+            }
+            else
+            {
+                return dt.Rows[0]["KJ_SYAINMEI"].ToString();
+            }
         }
 
         /// <summary>
@@ -844,10 +789,10 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// eケア有無フラグ
         /// </summary>
-        /// <param name="MjFramekat">フレーム型式</param>
-        /// <param name="NoFrame">フレームＮＯ</param>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
-        public string GetFgEkea(string kaisyaCd, string MjFramekat, string NoFrame) {
+        public string GetFgEkea(string kaisyaCd, decimal CdVcl, decimal CdCstmr) {
             return "1";
         }
 

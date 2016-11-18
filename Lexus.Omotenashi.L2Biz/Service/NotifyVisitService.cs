@@ -410,8 +410,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             decimal carVclCd = 0;
             decimal carCstmr = 0;
-            string carFramekat = "";
-            string carNoFrame = "";
 
             if (carEntity != null)
             {
@@ -424,17 +422,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 {
                     carCstmr = (decimal)carEntity.CdCstmr;
                 }
-                carFramekat = carEntity.MjFramekat;
-                carNoFrame = carEntity.NoFrame;
             }
 
             try
             {
-
-                //来店通知ID採番
-                var seq = this.DbContext.IC9L20101Repository.GetRttCd();
                 //来店通知
-                notifyEntity.CdRtt = seq;
                 notifyEntity.KbRtt = "0";
                 notifyEntity.CdCstmr = (decimal)customerEntity.CdCstmr;
                 var kanrencstmr = this.DbContext.NotifyVisitRepository.GetCdkanrencstmr(carVclCd, carCstmr);
@@ -512,9 +504,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 //来店通知来店目的名称
                 foreach (var PlanInfo in info.PlanInfoList)
                 {
-                    notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + '/' + PlanInfo.CdMokuteki;
+                    notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + '/' + PlanInfo.KjMokuteki;
                 }
-                notifyEntity.MjRtmokuteki.Remove(50);
+                if (notifyEntity.MjRtmokuteki.Length > 50)
+                {
+                    notifyEntity.MjRtmokuteki.Remove(50);
+                }
 
                 //ToDoリストID
                 if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
@@ -526,21 +521,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(carVclCd, carCstmr);
 
                 //特別関係有無フラグ
-                if ((notifyEntity.KjKyayobi1 != null && notifyEntity.KjKyayobi1.Trim() != "") ||
-                    (notifyEntity.KjKyayobi2 != null && notifyEntity.KjKyayobi2.Trim() != ""))
+                if (string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi1) && string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi2))
                 {
-                    notifyEntity.FgTokubetu = "1";
+                    notifyEntity.FgTokubetu = "0";
                 }
                 else
                 {
-                    notifyEntity.FgTokubetu = "0";
+                    notifyEntity.FgTokubetu = "1";
                 }
 
                 //誕生日フラグ
                 notifyEntity.FgTanjyobi = this.DbContext.NotifyVisitRepository.GetFgTanjyobi(notifyEntity.CdKaisya, customerEntity.CdDcstmr);
 
                 //eケア有無フラグ
-                notifyEntity.FgEkea = this.DbContext.NotifyVisitRepository.GetFgEkea(notifyEntity.CdKaisya, carFramekat, carNoFrame);
+                notifyEntity.FgEkea = this.DbContext.NotifyVisitRepository.GetFgEkea(notifyEntity.CdKaisya, carVclCd, carCstmr);
 
                 notifyEntity.CdUkest = "00";
                 notifyEntity.FgSraiten = info.FgSraiten;
