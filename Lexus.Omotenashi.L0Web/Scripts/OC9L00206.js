@@ -230,7 +230,7 @@ OC9L00206.setPerson = function(data) {
   if (data.holderCstmrCd != 0 && (data.holderDcstmrCd)) {
     // 基幹顧客情報を表示
     $('#OC9L00206-kounyu-tenpo-head').text('購入店舗');
-    $('#OC9L00206-kounyu-tenpo').text(OC9L00206.getText(data.staffTenpoName));
+    $('#OC9L00206-kounyu-tenpo').text(OC9L00206.getText(data.storeName));
 
     $('.OC9L00206-tel').show();
     $('#OC9L00206-tel-no').text(OC9L00206.getText(data.telNo));

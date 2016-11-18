@@ -152,23 +152,28 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 店舗短縮名称を取得します。
+        /// 販売店舗短縮名称を取得します。
         /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <returns>店舗短縮名称</returns>
-        public string GetTenpoName(string cdKaisya, string cdTenpo)
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>販売店舗短縮名称</returns>
+        public string GetHanbaiTenpoName(decimal cdVcl, decimal cdCstmr)
         {
             string sql =
-                "SELECT KJ_TENTANMS "
-              + "FROM TBV0201M@ai21j "
-              + "WHERE CD_KAISYA = :CD_KAISYA "
-              + "  AND CD_TENPO = :CD_TENPO ";
+                "SELECT t3.KJ_TENTANMS "
+              + "FROM TVWL011T t1 "
+              + " JOIN TBV0200M@ai21j t2 "
+              + "   ON t2.CD_HANBAITN = t1.CD_HANKAISY "
+              + " JOIN TBV0201M@ai21j t3 "
+              + "   ON t3.CD_KAISYA = t2.CD_KAISYA "
+              + "  AND t3.CD_TENPO = t1.CD_HANTENPO "
+              + "WHERE t1.CD_VCL = :CD_VCL "
+              + "  AND t1.CD_CSTMR = :CD_CSTMR ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
-            command.Add(":CD_KAISYA", cdKaisya);
-            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
 
             var dt = new DataTable();
             this.Fill(dt, command);
@@ -178,7 +183,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 return dt.Rows[0].Field<string>(0);
             }
 
-            return cdTenpo;
+            return string.Empty;
         }
 
         /// <summary>

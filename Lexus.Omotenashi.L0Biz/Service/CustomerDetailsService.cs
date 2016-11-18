@@ -53,10 +53,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     data.UserKjOkyakuM = holder.KjOkyakum;
 
                     data.CdStaffTen = holder.CdStafften;
-                    if (!string.IsNullOrWhiteSpace(holder.CdStafften))
-                    {
-                        data.KjStaffTenMei = this.DbContext.CustomerDetails.GetTenpoName(cdKaisya, holder.CdStafften);
-                    }
                     data.CdStaff = holder.CdStaff;
                     data.NoTel = holder.NoTel;
                     data.NoKeitai = holder.NoKeitai;
@@ -125,6 +121,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             data.UserKjOkyakuM = user.KjOkyakum;
                         }
                     }
+
+                    // 販売店舗取得
+                    data.KjHanTenpoMei = this.DbContext.CustomerDetails.GetHanbaiTenpoName(cdVcl.Value, cdCstmr.Value);
                 }
             }
 

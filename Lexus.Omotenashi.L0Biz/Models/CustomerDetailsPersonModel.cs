@@ -96,16 +96,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string UserKjOkyakuM { get; set; }
 
         /// <summary>
+        /// 販売店舗名
+        /// </summary>
+        [JsonProperty(PropertyName = "storeName")]
+        public string KjHanTenpoMei { get; set; }
+
+        /// <summary>
         /// 担当店舗コード
         /// </summary>
         [JsonProperty(PropertyName = "staffTenpoCd")]
         public string CdStaffTen { get; set; }
-
-        /// <summary>
-        /// 担当店舗名
-        /// </summary>
-        [JsonProperty(PropertyName = "staffTenpoName")]
-        public string KjStaffTenMei { get; set; }
 
         /// <summary>
         /// 担当スタッフコード
