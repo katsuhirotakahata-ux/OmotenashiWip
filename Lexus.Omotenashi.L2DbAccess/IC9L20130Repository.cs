@@ -110,7 +110,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
-            sql.AppendLine("SELECT SEQ_CD_KAOTUTI.NEXTVAL AS CD_KAOTUTI ");
+            sql.AppendLine("SELECT TVWL226S.NEXTVAL AS CD_KAOTUTI ");
             sql.AppendLine("  FROM DUAL ");
 
             command.CommandText = sql.ToString();

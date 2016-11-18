@@ -529,7 +529,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
-            sql.AppendLine("SELECT SEQ_CD_RTT.NEXTVAL AS CD_RTT ");
+            sql.AppendLine("SELECT TVWL225S.NEXTVAL AS CD_RTT ");
             sql.AppendLine("  FROM DUAL ");
 
             command.CommandText = sql.ToString();
@@ -569,7 +569,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
-            sql.AppendLine("SELECT SEQ_CD_CSTMR.NEXTVAL AS CD_CSTMR ");
+            sql.AppendLine("SELECT TVWL010S.NEXTVAL AS CD_CSTMR ");
             sql.AppendLine("  FROM DUAL ");
 
             command.CommandText = sql.ToString();
@@ -609,7 +609,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
-            sql.AppendLine("SELECT SEQ_CD_VCL.NEXTVAL AS CD_VCL ");
+            sql.AppendLine("SELECT TVWL011S.NEXTVAL AS CD_VCL ");
             sql.AppendLine("  FROM DUAL ");
 
             command.CommandText = sql.ToString();
@@ -734,7 +734,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="MjBlockid"></param>
         /// <param name="MjKubunid"></param>
         /// <returns></returns>
-        public DataTable GetCustomersYobiKbn(string kaisyaCd, string CdCstmr, string MjBlockid, string MjKubunid)
+        public DataTable GetCustomersYobiKbn(string kaisyaCd, string CdCstmr, bool ai21kbn,
+            string MjBlockid1, string MjKubunid1, string column1
+            , string MjBlockid2, string MjKubunid2, string column2)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -747,28 +749,37 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , T3.MJ_KUBUNMEI AS KJ_KYYOBIT2");
             sb.AppendLine("  , T3.MJ_KUBUNNAI AS KJ_KYAYOBI2");
             sb.AppendLine("FROM");
-            sb.AppendLine("  TBAZ015M@ai21j T1");
+            if (ai21kbn)
+            {
+                sb.AppendLine("  TBAZ015M@ai21j T1");
+            }
+            else
+            {
+                sb.AppendLine("  TBTEC13G@ai21j T1");
+            }
             sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T2");
             sb.AppendLine("    ON T2.CD_KAISYA = T1.CD_KAISYA");
-            sb.AppendLine("    AND T1.KB_KYAYOBI1 = T2.CD_KUBUN");
+            sb.AppendLine("    AND T1." + column1 + " = T2.CD_KUBUN");
             sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T3");
             sb.AppendLine("    ON T3.CD_KAISYA = T1.CD_KAISYA");
-            sb.AppendLine("    AND T1.KB_KYAYOBI2 = T3.CD_KUBUN");
+            sb.AppendLine("    AND T1." + column2 + " = T3.CD_KUBUN");
             sb.AppendLine("WHERE");
             sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND T1.CD_OKYAKU = :CD_OKYAKU");
-            sb.AppendLine("  AND T2.MJ_BLOCKID = :MJ_BLOCKID");
-            sb.AppendLine("  AND T2.MJ_KUBUNID = :MJ_KUBUNID");
-            sb.AppendLine("  AND T3.MJ_BLOCKID = :MJ_BLOCKID");
-            sb.AppendLine("  AND T3.MJ_KUBUNID = :MJ_KUBUNID");
+            sb.AppendLine("  AND T2.MJ_BLOCKID = :MJ_BLOCKID1");
+            sb.AppendLine("  AND T2.MJ_KUBUNID = :MJ_KUBUNID1");
+            sb.AppendLine("  AND T3.MJ_BLOCKID = :MJ_BLOCKID2");
+            sb.AppendLine("  AND T3.MJ_KUBUNID = :MJ_KUBUNID2");
 
             command.CommandText = sb.ToString();
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_OKYAKU", CdCstmr);
-            command.Add(":MJ_BLOCKID", MjBlockid);
-            command.Add(":MJ_KUBUNID", MjKubunid);
+            command.Add(":MJ_BLOCKID1", MjBlockid1);
+            command.Add(":MJ_KUBUNID1", MjKubunid1);
+            command.Add(":MJ_BLOCKID2", MjBlockid2);
+            command.Add(":MJ_KUBUNID2", MjKubunid2);
 
             // 実行
             DataTable dt = new DataTable();

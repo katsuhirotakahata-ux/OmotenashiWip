@@ -174,6 +174,25 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         TVWL203TDTO CreateCostomerInfo(decimal rttCd, string kaisyaCd, string tenpoCd, string cstmrId, string tnstCd, string tnstnmKj, string shasinMj, string meigimeKn, string meigimeKj, string tntscKyotenMj, string tntscKj, string seibetuCd, decimal nendaiNu, decimal dhdanseiNu, decimal dhjoseiNu, decimal dhkodomoNu, DateTime sakuseiDt, DateTime kosinDt, string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd);
 
         /// <summary>
+        /// ai21、またはi-CROP-Jの検索結果.お客様コードからおもてなし顧客基本を検索
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="CdDcstmr">顧客ＩＤ</param>
+        /// <returns></returns>
+        DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string CdDcstmr);
+
+        /// <summary>
+        /// ai21、またはi-CROP-Jの顧客予備区分のタイトルと値名称の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="ai21Kbn">true:ai21 false:i-CROP-J</param>
+        /// <param name="CdDcstmr">顧客ID</param>
+        /// <param name="customerEntity">顧客Entity</param>
+        /// <returns></returns>
+        void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity);
+        
+        /// <summary>
         /// オプション項目の値の取得
         /// </summary>
         /// <param name="xml">受信データ</param>

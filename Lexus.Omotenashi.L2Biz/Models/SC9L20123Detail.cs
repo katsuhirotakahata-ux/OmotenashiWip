@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {
@@ -41,6 +43,20 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("CD_NOGYOTAI")]
         public string CdNogyotai { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ業態コード表示用
+        /// </summary>
+        public string CdNogyotaid
+        {
+            get
+            {
+                return Microsoft.VisualBasic.Strings.StrConv(this.CdNogyotai,
+                    Microsoft.VisualBasic.VbStrConv.Hiragana |
+                    Microsoft.VisualBasic.VbStrConv.Wide,
+                    0x411);
+            }
+        }
 
         /// <summary>
         /// 登録ＮＯ整理番号
@@ -97,10 +113,31 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string KjTntsc { get; set; }
 
         /// <summary>
-        /// 本日予約 TODO
+        /// 来店予定有フラグ
         /// </summary>
-        [Column("TODO")]
-        public string TODO { get; set; }
+        public string FgYotei
+        {
+            get
+            {
+                string str = string.Empty;
+                L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L20123");
+                //List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
+                //        CdKaisya,
+                //        CdTenpo,
+                //        DateTime.Now.Date.ToString("yyyyMMdd"),
+                //        KjRikusim,
+                //        KbNosyasyu,
+                //        CdNogyotai,
+                //        NoNoseiri);
+
+                //if (resInfoList.Count!=0)
+                if (true)
+                {
+                    str = "有";
+                }
+                return str;
+            }
+        }
 
         /// <summary>
         /// 基幹顧客ID

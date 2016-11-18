@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT SEQ_CD_CSTMR.NEXTVAL AS CD_CSTMR ");
+                sql.AppendLine("SELECT TVWL010S.NEXTVAL AS CD_CSTMR ");
                 sql.AppendLine("  FROM DUAL ");
 
                 command.CommandText = sql.ToString();
