@@ -362,6 +362,7 @@
     <Content Include="Image\Memo1.png" />
     <Content Include="Image\SC9L30302\Warning1.png" />
     <Content Include="Image\SC9L30304\woman.png" />
+    <Content Include="Image\SC9L30305\back.png" />
     <Content Include="Image\UpArrow1.png" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
