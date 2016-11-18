@@ -84,22 +84,21 @@ body {
     transform: rotate( 90deg );
 }
 .L30304-TableNo-Select2 .L30304-TableNo-Data {
-    /*background-color: blue;*/
     display: inline-block;
     font-size: 1.3em;
     padding: 6px 0 5px 0;
     width: 10%;
 }
 /*↓ テスト用のデータ ↓*/
-.L30304-TableNo-Select2 #L30304-TableNo-Data-11,
+/*.L30304-TableNo-Select2 #L30304-TableNo-Data-11,
 .L30304-TableNo-Select2 #L30304-TableNo-Data-18,
 .L30304-TableNo-Select2 #L30304-TableNo-Data-19,
 .L30304-TableNo-Select2 #L30304-TableNo-Data-20 {
     display: none;
-}
+}*/
 .L30304-TableNo-Select2 #L30304-TableNo-Data-12 {
-    border: double 1px #ff3c00;
-    background: rgba(237,125,49,0.4);
+    /*border: double 1px #ff3c00;
+    background: rgba(237,125,49,0.4);*/
 }
 /*↑ テスト用のデータ ↑*/
 .L30304-TableNo-Select .L30304-TableNo-Select-Triangle-Left,

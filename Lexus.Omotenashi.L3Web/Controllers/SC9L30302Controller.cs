@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
@@ -43,16 +44,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             var ck = CreateCommonKey();
             var ret = Context.SC9L30302.GetAllAreas(ck);
-            var available = Context.tenpoAreaInfo.Get(ck);
+            var l0context = new L0ServiceContext(FUNC_ID, Context);
+            var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd,
+                ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE).Select(a => a.areaCd).ToArray());
             if (available.Result == 0)
             {
                 foreach (var r in ret)
                 {
-                    var seat = Array.Find(available.SeatsInfo, (s) => s.Cd == r.areaCd.Trim());
+                    var seat = Array.Find(available.FreeAreaData, (s) => s.Cd == r.areaCd.Trim());
                     if (seat != null)
                     {
-                        r.count = seat.Count;
-                        r.max = seat.MaxCount;
+                        r.count = seat.UsingTable;
+                        r.max = seat.UsingTable + seat.EmptyTable;
+                    }
+                }
+            }
+            var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd,
+                ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE_PEOPLE).Select(a => a.areaCd).ToArray());
+            if (tableInfo.Result == ReturnCode.SUCCESS)
+            {
+                foreach (var r in ret)
+                {
+                    var seat = Array.Find(tableInfo.AreaData, a => a.Cd == r.areaCd.Trim());
+                    if (seat != null)
+                    {
+                        foreach (var ti in seat.TableData)
+                        {
+                            r.tableSeatInfo[ti.Steat.ToString()] = ti.UsingTable;
+                        }
                     }
                 }
             }
@@ -125,9 +144,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpGet]
         public ActionResult GetAllData()
         {
-            Context.DbContext.Connection.Open();
             var ret = GetAllDataRaw();
-            Context.DbContext.Connection.Close();
 
             return Json(ret, JsonRequestBehavior.AllowGet);
         }
@@ -142,14 +159,26 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             var ck = CreateCommonKey();
             var ret = Context.SC9L30302.GetAreaData(ck, areaCd);
-            var available = Context.tenpoAreaInfo.Get(ck);
-            if (available.Result == 0)
+            var l0context = new L0ServiceContext(FUNC_ID, Context);
+            var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd, new [] { areaCd });
+            if (available.Result == ReturnCode.SUCCESS)
             {
-                var seat = Array.Find(available.SeatsInfo, (s) => s.Cd == ret.areaCd.Trim());
+                var seat = Array.Find(available.FreeAreaData, (s) => s.Cd == ret.areaCd.Trim());
                 if (seat != null)
                 {
-                    ret.count = seat.Count;
-                    ret.max = seat.MaxCount;
+                    ret.count = seat.EmptyTable;
+                }
+            }
+            var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd, new[] { areaCd });
+            if (tableInfo.Result == ReturnCode.SUCCESS)
+            {
+                var seat = Array.Find(tableInfo.AreaData, a => a.Cd == ret.areaCd.Trim());
+                if (seat != null)
+                {
+                    foreach (var ti in seat.TableData)
+                    {
+                        ret.tableSeatInfo[ti.Steat.ToString()] = ti.UsingTable;
+                    }
                 }
             }
             return Json(ret);
@@ -163,8 +192,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult GetAvailablesSeats()
         {
             var ck = CreateCommonKey();
-            var ret = Context.tenpoAreaInfo.Get(ck);
-            return Json(ret, JsonRequestBehavior.AllowGet);
+            //var ret = Context.tenpoAreaInfo.Get(ck);
+            //return Json(ret, JsonRequestBehavior.AllowGet);
+            return Json(0, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>

@@ -31,6 +31,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 {
     public class SC9L30302Repository : L3BaseRepository, ISC9L30302Repository
     {
+        private readonly string FUNC_ID = "SC9L30302";
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -309,8 +311,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         AND L310T.CD_TENPO   = :tenpoCd
                         AND L310T.NO_RCHIP   = :chipNo
                         AND L310T.KB_DELETE  = :kbDelete
-                        AND L310T.CD_CSTMR   = L301T.CD_KAISYA(+)
-                        AND L310T.CD_CSTMR   = L301T.CD_TENPO(+)
+                        AND L310T.CD_KAISYA  = L301T.CD_KAISYA(+)
+                        AND L310T.CD_TENPO   = L301T.CD_TENPO(+)
                         AND L310T.CD_CSTMR   = L301T.CD_CSTMR(+)
                         AND L310T.CD_RTT     = L225T.CD_RTT(+)
                         AND L310T.CD_CSTMR   = L010T.CD_CSTMR(+)
@@ -415,9 +417,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL301M
                       SET
                         KB_MANSEKI = :kbManseki,
-                        DT_KOSIN = :now,
-                        CD_KSNSYA = :funcId,
-                        CD_KSNKINO = :userId
+                        DT_KOSIN   = :now,
+                        CD_KSNKINO = :funcId,
+                        CD_KSNSYA  = :userId
                       WHERE
                             TVWL301M.CD_KAISYA = :cdKaisya
                         AND TVWL301M.CD_TENPO  = :cdTenpo
@@ -426,7 +428,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":kbManseki", kbManseki));
                 cmd.Parameters.Add(new OracleParameter(":now", DateTime.Now));
                 cmd.Parameters.Add(new OracleParameter(":userId", UserId));
-                cmd.Parameters.Add(new OracleParameter(":funcId", "SC9L30302"));
+                cmd.Parameters.Add(new OracleParameter(":funcId", FUNC_ID));
 
 
                 cmd.Parameters.Add(new OracleParameter(":cdKaisya", kaisyaCd));
@@ -456,10 +458,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       UPDATE
                         TVWL310M
                       SET
-                        NO_TABLE = :tableNo,
-                        DT_KOSIN = :now,
-                        CD_KSNSYA = :funcId,
-                        CD_KSNKINO = :userId
+                        NO_TABLE   = :tableNo,
+                        DT_KOSIN   = :now,
+                        CD_KSNKINO = :funcId,
+                        CD_KSNSYA  = :userId
                       WHERE
                             TVWL310M.CD_KAISYA = :cdKaisya
                         AND TVWL310M.CD_TENPO  = :cdTenpo
@@ -468,7 +470,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":tableNo", tableNo));
                 cmd.Parameters.Add(new OracleParameter(":now", DateTime.Now));
                 cmd.Parameters.Add(new OracleParameter(":userId", UserId));
-                cmd.Parameters.Add(new OracleParameter(":funcId", "SC9L30302"));
+                cmd.Parameters.Add(new OracleParameter(":funcId", FUNC_ID));
 
 
                 cmd.Parameters.Add(new OracleParameter(":cdKaisya", kaisyaCd));

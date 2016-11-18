@@ -95,6 +95,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// テーブルNoリスト
         /// </summary>
         public IList<Table> tables { get; set; }
+        /// <summary>
+        /// テーブル単位空き情報
+        /// </summary>
+        public Dictionary<string, int> tableSeatInfo { get; set; }
 
         /// <summary>
         /// コンストラクタ
@@ -103,6 +107,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             this.dispAreaNo = new List<int>();
             this.tables = new List<Table>();
+            this.tableSeatInfo = new Dictionary<string, int>();
         }
     }
 

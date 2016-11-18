@@ -1,13 +1,16 @@
 ﻿@*呈茶実績登録(SC9L30304)*@
 
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30304Model
+
 @{
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
 }
 
 @using Lexus.Omotenashi.L3Biz.Models;
 
 @section css {
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
+    @*@Styles.Render("~/Content/themes/base/css")*@
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30304.css")" />
 }
 
@@ -15,6 +18,11 @@
     <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30304.js")"></script>
     <script>
+
+        $(function () {
+            
+        });
+
     </script>
 }
 <div class="L3-Popup L30304-Popup">
@@ -41,29 +49,28 @@
         </div>
         <div class="L30304-Tag-TableNo">
             <div class="L30304-Tag-TArea">
-                テーブルNo.／ブースNo.　　　　1Fラウンジ
+                テーブルNo.／ブースNo.　　　　@Model.MjTaname
             </div>
         </div>
-       @* <div class="L30304-TableNo-Select">
-            <span class="L30304-TableNo-Select-Triangle-Left">▲</span>
-             03 
-            <span class="L30304-TableNo-Select-Modding-bg">| 04 |</span>
-             05 | 06 | 07 | 08 | 09 | 
-            <span class="L30304-TableNo-Select-Triangle-Right">▲</span>
-        </div>*@
 
         <div class="L30304-TableNo-Select2">
             <div class="L30304-TableNo-Arrow-Before">▲</div>
-            <div class="L30304-TableNo-Data" id="L30304-TableNo-Data-11">11</div>
-            <div class="L30304-TableNo-Data" id="L30304-TableNo-Data-12">12</div>
-            <div class="L30304-TableNo-Data" id="L30304-TableNo-Data-13">13</div>
-            <div class="L30304-TableNo-Data" id="L30304-TableNo-Data-14">14</div>
-            <div class="L30304-TableNo-Data" id="L30304-TableNo-Data-15">15</div>
-            <div class="L30304-TableNo-Data" id="L30304-TableNo-Data-16">16</div>
-            <div class="L30304-TableNo-Data" id="L30304-TableNo-Data-17">17</div>
-            <div class="L30304-TableNo-Data" id="L30304-TableNo-Data-18">18</div>
-            <div class="L30304-TableNo-Data" id="L30304-TableNo-Data-19">19</div>
-            <div class="L30304-TableNo-Data" id="L30304-TableNo-Data-20">20</div>
+            @if (Model.CdTableNoData != null)
+            {
+                for (int i = 0; i < Model.CdTableNoData.Length; i++)
+                {
+                    <div class="L30304-TableNo-Data" 
+                        id="L30304-TableNo-Data-@Model.CdTableNoData[i]" 
+                        style=
+                            "@( @Model.CdTableNoData[i] == @Model.CdTableNo ? 
+                                @"border: double 1px #ff3c00;
+                                  background: rgba(237,125,49,0.4);" : "" )
+                             @( int.Parse(@Model.CdTableNoData[i]) >= 7 ?
+                                "display: none;" : "")">
+                        @Model.CdTableNoData[i]
+                    </div>
+                }
+            }
             <div class="L30304-TableNo-Arrow-Next">▲</div>
         </div>
 
@@ -89,7 +96,7 @@
                                 {
                                     for (int j = 0; j < Model.DrinkData.Length; j++)
                                     {
-                                        L30304_Drink dData = Model.DrinkData[j];
+                                        DrinkData dData = Model.DrinkData[j];
                                         <option value="@dData.cdDrink" @(@Model.VisitorData[i].cdDrink == Model.DrinkData[j].cdDrink ? "selected" : "")>@dData.drinkName</option>
                                     }
                                 }
