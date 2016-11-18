@@ -111,5 +111,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
         string GetFgEkea(string kaisyaCd, decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 活動名称
+        /// </summary>
+        /// <param name="mjKatudo">活動コード</param>
+        /// <returns></returns>
+        string GetMjKatudo(string kaisyaCd, string tenpoCd, string mjKatudo);
     }
 }

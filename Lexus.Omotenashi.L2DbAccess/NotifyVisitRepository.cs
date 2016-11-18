@@ -105,7 +105,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , CD_KSNKINO");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
-            sb.AppendLine("  SEQ_CD_RTT.NEXTVAL");
+            sb.AppendLine("  TVWL225S.NEXTVAL");
             sb.AppendLine("  , :CD_KAISYA");
             sb.AppendLine("  , :CD_TENPO");
             sb.AppendLine("  , :DT_KENTI");
@@ -794,6 +794,47 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <returns></returns>
         public string GetFgEkea(string kaisyaCd, decimal CdVcl, decimal CdCstmr) {
             return "1";
+        }
+
+        /// <summary>
+        /// 活動名称
+        /// </summary>
+        /// <param name="mjKatudo">活動コード</param>
+        /// <returns></returns>
+        public string GetMjKatudo(string kaisyaCd, string tenpoCd,string CdKatudo)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("    SELECT T1.MJ_KATUDO ");
+            sb.AppendLine("      FROM ");
+            sb.AppendLine("           TVWL105M@AI21J T1 ");
+            sb.AppendLine("     WHERE ");
+            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("       AND T1.CD_TENPO = :CD_TENPO ");
+            sb.AppendLine("       AND T1.CD_KATUDO = :CD_KATUDO ");
+          
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_KATUDO", CdKatudo);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 0)
+            {
+                return "";
+            }
+            else
+            {
+                return dt.Rows[0]["MJ_KATUDO"].ToString();
+            }
         }
 
         #endregion

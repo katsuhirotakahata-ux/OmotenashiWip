@@ -286,38 +286,37 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 var recipientMail = dto.MjMail;
 
                 //設定値マスタ取得APIからメール送信設定を取得する
-                //Gmail　認可コード	TODO
-                var settings = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0001");
+                //Gmail
+                var GmClientIdM = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0001");
+                var GmClientId = GmClientIdM == null ? string.Empty : GmClientIdM.SettingValue;
+                var GmClientSecretM = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0002");
+                var GmClientSecret = GmClientSecretM == null ? string.Empty : GmClientSecretM.SettingValue;
+                var GmRefreshTokenM = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0003");
+                var GmRefreshToken = GmRefreshTokenM == null ? string.Empty : GmRefreshTokenM.SettingValue;
                 //Subjectフォーマット
-                var subjectFormat = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0002");
+                var subjectFormat = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0004");
                 //Bodyフォーマット
-                var bodyFormat = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0003");
+                var bodyFormat = l0ServiceContent.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0005");
 
                 //件名
                 var subject = subjectFormat != null ? subjectFormat.SettingValue : string.Empty;
                 StringFormatKey2Value(ref subject, "KJ_SIYOM", notifyEntity.KjSiyom);
                 StringFormatKey2Value(ref subject, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
 
-                var planEntity = new TVWL101TDTO() { CdMokuteki = "0" };
-
+                string mjKatudo = string.Empty;
                 if (info.PlanInfoList != null)
                 {
-                    foreach (var item in info.PlanInfoList)
-                    {
-                        if (string.Compare(planEntity.CdMokuteki, item.CdMokuteki) == 1)
-                        {
-                            planEntity = item;
-                        }
-                    }
+                    info.PlanInfoList.Sort();
+                    mjKatudo = this.DbContext.NotifyVisitRepository.GetMjKatudo(notifyEntity.CdKaisya, notifyEntity.CdTenpo, info.PlanInfoList[0].CdKatudo);
                 }
 
                 //内容
                 var body = bodyFormat != null ? bodyFormat.SettingValue : string.Empty;
                 StringFormatKey2Value(ref body, "DT_KENTI：YYYY年MM月DD日 hh24:mm", ((DateTime)notifyEntity.DtKenti).ToString("YYYY年MM月DD日 hh24:mm"));
                 StringFormatKey2Value(ref body, "KJ_OKYAKUM", notifyEntity.KjOkyakum);
-                StringFormatKey2Value(ref body, "KJ_SIYOM", notifyEntity.KjSiyom);
+                StringFormatKey2Value(ref body, "KJ_SIYOM", notifyEntity.KjSiyom == notifyEntity.KjOkyakum ? string.Empty : notifyEntity.KjSiyom);
                 StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
-                StringFormatKey2Value(ref body, "MJ_KATUDO", planEntity.CdKatudo);
+                StringFormatKey2Value(ref body, "MJ_KATUDO", mjKatudo);
                 StringFormatKey2Value(ref body, "MJ_SYASYU", notifyEntity.MjSyasyu);
                 StringFormatKey2Value(ref body, "MJ_COLOR", notifyEntity.MjColor);
                 StringFormatKey2Value(ref body, "KJ_RIKUSIM", notifyEntity.KjRikusim);
@@ -325,7 +324,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 StringFormatKey2Value(ref body, "CD_NOGYOTAI", notifyEntity.CdNogyotai);
                 StringFormatKey2Value(ref body, "NO_NOSEIRI", notifyEntity.NoNoseiri);
 
-                SendGMail(recipientMail, "", subject, body, new Attachment[] { });
+                SendGMail(recipientMail, "", GmClientId, GmClientSecret, GmRefreshToken,subject, body, new Attachment[] { });
             }
             Log.Trace(" 来店通知eMailを送信 正常終了");
 
@@ -502,13 +501,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
 
                 //来店通知来店目的名称
-                foreach (var PlanInfo in info.PlanInfoList)
+                if (info.PlanInfoList != null)
                 {
-                    notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + '/' + PlanInfo.KjMokuteki;
-                }
-                if (notifyEntity.MjRtmokuteki.Length > 50)
-                {
-                    notifyEntity.MjRtmokuteki.Remove(50);
+                    foreach (var PlanInfo in info.PlanInfoList)
+                    {
+                        notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + '/' + PlanInfo.KjMokuteki;
+                    }
+                    if (notifyEntity.MjRtmokuteki.Length > 50)
+                    {
+                        notifyEntity.MjRtmokuteki.Remove(50);
+                    }
                 }
 
                 //ToDoリストID
@@ -608,9 +610,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
         #region Ｇメール送信メソッド
 
-        private static string ClientId = ConfigurationManager.AppSettings["NotifyMailClientId"];
-        private static string ClientSecret = ConfigurationManager.AppSettings["NotifyMailClientSecret"];
-        private static string RefreshToken = ConfigurationManager.AppSettings["NotifyMailRefreshToken"];
         private static string RefreshUrl = ConfigurationManager.AppSettings["NotifyMailRefreshUrl"];
         private static string PostUrl = ConfigurationManager.AppSettings["NotifyMailPostUrl"];
 
@@ -647,7 +646,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
 
-        private static string GetAccessToken()
+        private static string GetAccessToken(string ClientId, string ClientSecret, string RefreshToken)
         {
             var paramDic = new Dictionary<string, string>();
 
@@ -699,9 +698,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return dest;
         }
 
-        static void SendGMail(string toAddresses, string fromAddress, string subject, string body, Attachment[] attachment)
+        static void SendGMail(string toAddresses, string fromAddress, string gmClientId, string gmClientSecret, string gmRefreshToken, string subject, string body, Attachment[] attachment)
         {
-            string accessToken = GetAccessToken();
+            string accessToken = GetAccessToken(gmClientId, gmClientSecret, gmRefreshToken);
             string boundary = null;
             string contentType;
             if (attachment.Length == 0)
