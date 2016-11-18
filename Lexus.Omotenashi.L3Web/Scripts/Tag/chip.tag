@@ -375,7 +375,7 @@
          self.visitor.purpose = self.getPurpose(self.visitor.purposeCode);
 
          var now = new Date();
-         self.isAlert = now.getHours() + ':' + now.getMinutes() > self.visitor.outDate;
+         self.isAlert = now.getHours() + ':' + now.getMinutes() > self.visitor.outsideDate;
 
          self.update();
      };

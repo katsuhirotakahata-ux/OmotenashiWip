@@ -421,7 +421,8 @@
       */
      self.countAlert = function() {
          return self.visitors.reduce(function(p, c, index, array) {
-             if (c.teaServing == 1 || c.outDate < c.entryDate)
+             var now = new Date();
+             if (c.teaServing == 1 || c.outsideDate < now.getHours() + ':' + now.getMinutes())
                  return p + 1;
              else
                  return p;
@@ -581,7 +582,7 @@
       * ドロップイベント
       */
      self._onDrop = function(eventArg) {
-         var data = JSON.parse(eventArg.dataTransfer.getData("text"));
+         var data = JSON.parse(eventArg.dataTransfer.getData('text'));
          if ('rttId' in data) {
              var arg = {
                  id: data.rttId,
