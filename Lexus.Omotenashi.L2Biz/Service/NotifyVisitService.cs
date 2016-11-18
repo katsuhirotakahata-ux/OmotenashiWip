@@ -402,219 +402,162 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var notifyEntity = info.Notification;
             var carEntity = info.VehicleInfo;
             var customerEntity = info.CustomerInfo;
-            var reservationEntity = new TVWL101TDTO() { CdMokuteki = "0" };
 
             if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
             {
-                foreach (var item in info.PlanInfoList)
+                info.PlanInfoList.Sort();
+            }
+
+            decimal carVclCd = 0;
+            decimal carCstmr = 0;
+
+            if (carEntity != null)
+            {
+                if (carEntity.CdVcl != null)
                 {
-                    if (string.Compare(reservationEntity.CdMokuteki, item.CdMokuteki) == 1)
-                    {
-                        reservationEntity = item;
-                    }
+                    carVclCd = (decimal)carEntity.CdVcl;
+                }
+
+                if (carEntity.CdCstmr != null)
+                {
+                    carCstmr = (decimal)carEntity.CdCstmr;
                 }
             }
 
-            //var ecareEntity = info.EcareInfos;
             try
             {
-
-                if (DbContext.Connection.State != System.Data.ConnectionState.Open)
+                //来店通知
+                notifyEntity.KbRtt = "0";
+                notifyEntity.CdCstmr = (decimal)customerEntity.CdCstmr;
+                var kanrencstmr = this.DbContext.NotifyVisitRepository.GetCdkanrencstmr(carVclCd, carCstmr);
+                if (kanrencstmr == carEntity.CdCstmr)
                 {
-                    DbContext.Connection.Open();
+                    notifyEntity.KbOnaji = "1";
                 }
-                using (var transaction = DbContext.Connection.BeginTransaction())
+                else
                 {
+                    notifyEntity.KbOnaji = "0";
+                }
+                notifyEntity.KnOkyakuse = customerEntity.KnOkyakuse;
+                notifyEntity.KnOkyakume = customerEntity.KnOkyakume;
+                notifyEntity.KjOkyakum = customerEntity.KjOkyakum;
+                var siyosyaMe = this.DbContext.NotifyVisitRepository.GetSiyosyaMe(kanrencstmr);
+                if (siyosyaMe != null && siyosyaMe.Rows.Count > 0)
+                {
+                    notifyEntity.KnSiyosei = siyosyaMe.Rows[0]["KN_OKYAKUSE"].ToString();
+                    notifyEntity.KnSiyomei = siyosyaMe.Rows[0]["KN_OKYAKUME"].ToString();
+                    notifyEntity.KjSiyom = siyosyaMe.Rows[0]["KJ_OKYAKUM"].ToString();
+                }
+                notifyEntity.KjTanscmei = this.DbContext.NotifyVisitRepository.GetStaffMe(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
+                notifyEntity.KjTanscpmei = this.DbContext.NotifyVisitRepository.GetPStaffMe(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
 
-                    //来店通知ID採番
-                    var seq = this.DbContext.IC9L20101Repository.GetRttCd(transaction);
-                    //来店通知
-                    try
-                    {
-                        notifyEntity.CdRtt = seq;
-                        notifyEntity.KbRtt = "0";
-                        notifyEntity.CdCstmr = (decimal)customerEntity.CdCstmr;
-                        var kanrencstmr = this.DbContext.NotifyVisitRepository.GetCdkanrencstmr((decimal)carEntity.CdVcl, (decimal)carEntity.CdCstmr);
-                        if (kanrencstmr == carEntity.CdCstmr)
-                        {
-                            notifyEntity.KbOnaji = "1";
-                        }
-                        else {
-                            notifyEntity.KbOnaji = "0";
-                        }
-                        notifyEntity.KnOkyakuse = customerEntity.KnOkyakuse;
-                        notifyEntity.KnOkyakume = customerEntity.KnOkyakume;
-                        notifyEntity.KjOkyakum = customerEntity.KjOkyakum;
-                        var siyosyaMe = this.DbContext.NotifyVisitRepository.GetSiyosyaMe(kanrencstmr);
-                        if (siyosyaMe != null && siyosyaMe.Rows.Count > 0)
-                        {
-                            notifyEntity.KnSiyosei = siyosyaMe.Rows[0]["KN_OKYAKUSE"].ToString();
-                            notifyEntity.KnSiyomei = siyosyaMe.Rows[0]["KN_OKYAKUME"].ToString();
-                            notifyEntity.KjSiyom = siyosyaMe.Rows[0]["KJ_OKYAKUM"].ToString();
-                        }
-                        notifyEntity.KjTanscmei = this.DbContext.NotifyVisitRepository.GetStaffMe(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
-                        notifyEntity.KjTanscpmei = this.DbContext.NotifyVisitRepository.GetPStaffMe(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
+                //顧客予備区分notifyEntityから取得
 
-                        //顧客予備区分notifyEntityから取得
+                notifyEntity.CdVcl = (decimal)carEntity.CdVcl;
+                notifyEntity.MjSyasyu = carEntity.MjSyamei;
+                notifyEntity.MjColor = carEntity.MjColor;
+                notifyEntity.DtShodo = carEntity.DdSyotoro;
 
-                        notifyEntity.CdVcl = (decimal)carEntity.CdVcl;
-                        notifyEntity.MjSyasyu = carEntity.MjSyamei;
-                        notifyEntity.MjColor = carEntity.MjColor;
-                        var dtShodo = new DateTime();
-                        if (DateTime.TryParseExact(carEntity.DdSyotoro, "yyyyMMdd", null, DateTimeStyles.None, out dtShodo))
-                        {
-                            notifyEntity.DtShodo = dtShodo;
-                        }
-                        else
-                        {
-                            notifyEntity.DtShodo = null;
-                        }
-
-                        //購入店舗名修正要TODO
-                        notifyEntity.MjKonyutenpo = carEntity.MjKonyutenpo;
+                //購入店舗名
+                notifyEntity.MjKonyutenpo = this.DbContext.NotifyVisitRepository.GetMjKonyutenpo(carVclCd, carCstmr);
 
 
-                        //基幹顧客ID IS NULL　なら1、以外は0
-                        if (string.IsNullOrWhiteSpace(customerEntity.KnOkyakuse) 
-                            && string.IsNullOrWhiteSpace(customerEntity.KnOkyakume) 
-                            && string.IsNullOrWhiteSpace(customerEntity.KjOkyakum))
-                        {
-                            notifyEntity.FgNew = "1";
-                        }
-                        else
-                        {
-                            notifyEntity.FgNew = "0";
-                        }
+                //基幹顧客ID IS NULL　なら1、以外は0
+                if (string.IsNullOrWhiteSpace(customerEntity.KnOkyakuse)
+                    && string.IsNullOrWhiteSpace(customerEntity.KnOkyakume)
+                    && string.IsNullOrWhiteSpace(customerEntity.KjOkyakum))
+                {
+                    notifyEntity.FgNew = "1";
+                }
+                else
+                {
+                    notifyEntity.FgNew = "0";
+                }
 
-                        //レコード1件以上ありなら1、以外は0
-                        if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
-                        {
-                            notifyEntity.FgYotei = "1";
-                        }
-                        else
-                        {
-                            notifyEntity.FgYotei = "0";
-                        }
+                //来店予定有フラグレコード1件以上ありなら1、以外は0
+                if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                {
+                    notifyEntity.FgYotei = "1";
+                }
+                else
+                {
+                    notifyEntity.FgYotei = "0";
+                }
 
-                        notifyEntity.FgToho = info.FgToho;
+                notifyEntity.FgToho = info.FgToho;
 
+                if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                {
+                    notifyEntity.CdYoyaku = info.PlanInfoList[0].CdYoyaku;
+                }
 
-                        notifyEntity.CdYoyaku = reservationEntity.CdYoyaku;
+                //複数予約フラグ
+                if (info.PlanInfoList != null && info.PlanInfoList.Count > 1)
+                {
+                    notifyEntity.FgYoyaku = "1";
+                }
+                else
+                {
+                    notifyEntity.FgYoyaku = "0";
+                }
 
-                        //複数予約フラグ
-                        if (info.PlanInfoList != null && info.PlanInfoList.Count > 1)
-                        {
-                            notifyEntity.FgYoyaku = "1";
-                        }
-                        else
-                        {
-                            notifyEntity.FgYoyaku = "0";
-                        }
+                //来店通知来店目的名称
+                foreach (var PlanInfo in info.PlanInfoList)
+                {
+                    notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + '/' + PlanInfo.KjMokuteki;
+                }
+                if (notifyEntity.MjRtmokuteki.Length > 50)
+                {
+                    notifyEntity.MjRtmokuteki.Remove(50);
+                }
 
-                        //来店予定有フラグ
-                        if (info.PlanInfoList != null && info.PlanInfoList.Count > 0)
-                        {
-                            notifyEntity.FgYoyaku = "1";
-                        }
-                        else
-                        {
-                            notifyEntity.FgYoyaku = "0";
-                        }
+                //ToDoリストID
+                if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                {
+                    notifyEntity.CdTodoid = info.PlanInfoList[0].CdTodoid;
+                }
 
-                        //留意事項有無フラグ
-                        notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui((decimal)carEntity.CdVcl, (decimal)carEntity.CdCstmr);
+                //留意事項有無フラグ
+                notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(carVclCd, carCstmr);
 
-                        notifyEntity.CdUkest = "00";
-                        notifyEntity.CdTodoid = reservationEntity.CdTodoid;
-                        notifyEntity.FgSraiten = info.FgSraiten;
-                        notifyEntity.DtZraiten = info.DtZraiten;
-                        notifyEntity.DtSakusei = DateTime.Now;
-                        notifyEntity.DtKosin = DateTime.Now;
-                        notifyEntity.CdSksisya = ProgramId;
-                        notifyEntity.CdKsnsya = ProgramId;
-                        notifyEntity.CdSksikino = ProgramId;
-                        notifyEntity.CdKsnkino = ProgramId;
+                //特別関係有無フラグ
+                if (string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi1) && string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi2))
+                {
+                    notifyEntity.FgTokubetu = "0";
+                }
+                else
+                {
+                    notifyEntity.FgTokubetu = "1";
+                }
 
-                        var siyosyaInfo = this.DbContext.NotifyVisitRepository.GetShiyoSyaInfo(notifyEntity.CdKaisya, notifyEntity.CdVcl, notifyEntity.CdCstmr, transaction);
+                //誕生日フラグ
+                notifyEntity.FgTanjyobi = this.DbContext.NotifyVisitRepository.GetFgTanjyobi(notifyEntity.CdKaisya, customerEntity.CdDcstmr);
 
-                        Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(notifyEntity, siyosyaInfo);
+                //eケア有無フラグ
+                notifyEntity.FgEkea = this.DbContext.NotifyVisitRepository.GetFgEkea(notifyEntity.CdKaisya, carVclCd, carCstmr);
 
-                        var yobiKbnInfo = this.DbContext.IC9L20101Repository.GetCustomersYobiKbn(customerEntity.CdKaisya, customerEntity.CdDcstmr, "02", "");
-                        Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(notifyEntity, yobiKbnInfo);
+                notifyEntity.CdUkest = "00";
+                notifyEntity.FgSraiten = info.FgSraiten;
+                notifyEntity.DtZraiten = info.DtZraiten;
+                notifyEntity.DtSakusei = DateTime.Now;
+                notifyEntity.DtKosin = DateTime.Now;
+                notifyEntity.CdSksisya = ProgramId;
+                notifyEntity.CdKsnsya = ProgramId;
+                notifyEntity.CdSksikino = ProgramId;
+                notifyEntity.CdKsnkino = ProgramId;
 
-                        var tvwl225tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL225T(notifyEntity, transaction);
+                var tvwl225tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL225T(notifyEntity);
 
-                        if (tvwl225tCnt == 0)
-                        {
-                            transaction.Rollback();
-                            return ResultCodeNotificationDbUpdate;
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        return ResultCodeNotificationDbUpdate;
-                    }
-
-                    ////来店通知_車両
-                    ////TODO 存在有無確認方法は要確認
-                    //if (carEntity != null)
-                    //{
-                    //    try
-                    //    {
-                    //        var tvwl216mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL011T(carEntity, transaction);
-
-                    //        if (tvwl216mCnt == 0)
-                    //        {
-                    //            transaction.Rollback();
-                    //            return ResultCodeVehicleInfoDbUpdate;
-                    //        }
-                    //    }
-                    //    catch (Exception)
-                    //    {
-                    //        transaction.Rollback();
-                    //        return ResultCodeVehicleInfoDbUpdate;
-                    //    }
-                    //}
-
-                    ////来店通知_顧客
-                    ////TODO 存在有無確認方法は要確認
-                    //if (customerEntity != null)
-                    //{
-                    //    try
-                    //    {
-                    //        var tvwl215mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL010T(customerEntity, transaction);
-
-                    //        if (tvwl215mCnt == 0)
-                    //        {
-                    //            transaction.Rollback();
-                    //            return ResultCodeCustomerInfoDbUpdate;
-                    //        }
-                    //    }
-                    //    catch (Exception)
-                    //    {
-                    //        transaction.Rollback();
-                    //        return ResultCodeCustomerInfoDbUpdate;
-                    //    }
-                    //}
-
-                    //来訪リストテーブルEntity
-                    //TODO 仕様待ち
-
-                    transaction.Commit();
+                if (tvwl225tCnt == 0)
+                {
+                    return ResultCodeNotificationDbUpdate;
                 }
             }
             catch (Exception)
             {
-                return "9999";
+                return ResultCodeNotificationDbUpdate;
             }
-            finally
-            {
-                if (DbContext.Connection.State != System.Data.ConnectionState.Closed)
-                {
-                    DbContext.Connection.Close();
-                }
-            }
+                
             Log.Info(" 来店通知IF 来店情報の登録処理 終了");
             return ResultCodeSuccess;
         }

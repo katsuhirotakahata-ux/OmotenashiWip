@@ -20,7 +20,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="dto">来店通知テーブルDTO</param>
         /// <param name="tx">トランザクション</param>
         /// <returns>処理結果</returns>
-        int InsertTVWL225T(TVWL225TDTO dto, DbTransaction tx);
+        int InsertTVWL225T(TVWL225TDTO dto, DbTransaction tx = null);
 
         /// <summary>
         /// 顧客基本テーブル作成処理
@@ -48,15 +48,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         DataTable GetMailAddress(string CdKaisya, string CdTenpo, string CdSyain);
 
         /// <summary>
-        ///  同じフラグと使用者情報を取得
-        /// </summary>
-        /// <param name="CdKaisya">会社コード</param>
-        /// <param name="CdVcl">車両ID</param>
-        /// <param name="CdCstmr">顧客ID</param>
-        /// <returns></returns>
-        DataTable GetShiyoSyaInfo(string CdKaisya, decimal CdVcl, decimal CdCstmr, DbTransaction tx);
-
-        /// <summary>
         /// お客様名同一フラグ判定
         /// </summary>
         /// <param name="CdVcl">車両ID</param>
@@ -78,7 +69,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="CdStaff">担当スタッフコード</param>
         /// <returns></returns>
-        String GetStaffMe(string kaisyaCd, string tenpoCd, string CdStaff);
+        string GetStaffMe(string kaisyaCd, string tenpoCd, string CdStaff);
 
         /// <summary>
         /// スタッフ名取得
@@ -87,7 +78,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="CdStaff">担当スタッフコード</param>
         /// <returns></returns>
-        String GetPStaffMe(string kaisyaCd, string tenpoCd, string CdStaff);
+        string GetPStaffMe(string kaisyaCd, string tenpoCd, string CdStaff);
 
         /// <summary>
         /// 留意事項有無フラグ
@@ -96,5 +87,29 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
         string GetFgRyuui(decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 購入店舗名
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        string GetMjKonyutenpo(decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 誕生日フラグ
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <returns></returns>
+        string GetFgTanjyobi(string kaisyaCd, string CdDcstmr);
+
+        /// <summary>
+        /// eケア有無フラグ
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        string GetFgEkea(string kaisyaCd, decimal CdVcl, decimal CdCstmr);
     }
 }
