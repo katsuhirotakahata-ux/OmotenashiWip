@@ -23,5 +23,53 @@ namespace Lexus.Omotenashi.L0DbAccess
             : base(context)
         {
         }
+
+        /// <summary>
+        /// 作業状況を取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdRtt"></param>
+        /// <returns></returns>
+        public CustomerDetailsWorkStatusDTO GetCustomerDetailsWorkStatus(string cdKaisya, string cdTenpo, decimal cdRtt)
+        {
+
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" SELECT L225T.MJ_MOKUTEKI     -- 来店目的");
+            sb.AppendLine("      , L105M.MJ_NYUSYUKKO    -- 入出庫区分");
+            sb.AppendLine("      , L225T.CD_OUTAISC      -- 応対SC社員コード(後で変更)");
+            sb.AppendLine("      , L225T.DD_MODORI       -- 引渡し日");
+            sb.AppendLine("      , L225T.TM_MODORI       -- 引渡し時間");
+            sb.AppendLine("      , L101T.MJ_DAISYAME     -- 代車車名");
+            sb.AppendLine("      , L101T.KJ_DRIKUSIM     -- 代車登録ＮＯ陸支名称");
+            sb.AppendLine("      , L101T.KB_DNOSYASYU    -- 代車登録ＮＯ車種区分");
+            sb.AppendLine("      , L101T.CD_DNOGYOTAI    -- 代車登録ＮＯ業態コード");
+            sb.AppendLine("      , L101T.NO_DNOSEIRI     -- 代車登録ＮＯ整理番号");
+            sb.AppendLine("   FROM TVWL225T L225T");
+            sb.AppendLine("      , TVWL101T L101T");
+            sb.AppendLine("      , TVWL105M L105M");
+            sb.AppendLine("  WHERE ");
+            sb.AppendLine("        L225T.CD_YOYAKU    = L101T.CD_YOYAKU(+)");
+            sb.AppendLine("    AND L225T.CD_KAISYA    = L105M.CD_KAISYA(+)");
+            sb.AppendLine("    AND L225T.CD_TENPO     = L105M.CD_TENPO(+)");
+            sb.AppendLine("    AND L101T.CD_NYUSYUKKO = L105M.CD_NYUSYUKKO(+)");
+            sb.AppendLine("    AND L225T.CD_KAISYA    = :CD_KAISYA");
+            sb.AppendLine("    AND L225T.CD_TENPO     = :CD_TENPO");
+            sb.AppendLine("    AND L225T.CD_RTT       = :CD_RTT");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_RTT", cdRtt);
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            var data = new CustomerDetailsWorkStatusDTO();
+            CommonUtil.SetDTOValueFromDataTable(data, dt);
+            return data;
+        }
+
     }
 }

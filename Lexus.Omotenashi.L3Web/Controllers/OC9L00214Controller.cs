@@ -35,10 +35,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="TenpoCode">店舗コード</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns>来店者情報</returns>
-        [HttpPost]
-        public object Load(string KaisyaCode, string TenpoCode, decimal RaitenTutiId)
+        public object Load(string kaisyaCd, string tenpoCd, decimal rttId)
         {
-            return PartialView("_OC9L00213");
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rrtId:{2}", kaisyaCd, tenpoCd, rttId));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00214", this.Context);
+            var car = l0Context.CustomerDetailsWorkStatusService.GetWorkStatus(kaisyaCd, tenpoCd, rttId);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return Json(car);
         }
     }
 }
