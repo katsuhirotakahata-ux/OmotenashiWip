@@ -162,7 +162,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.MJ_COLOR ");
                 sql.AppendLine("      , T1.FG_YOTEI ");
                 sql.AppendLine("      , T4.CD_MOKUTEKI  ");
-                sql.AppendLine("      , T4.KJ_MOKUTEKI ");
+                sql.AppendLine("      , T4.MJ_MOKUP AS KJ_MOKUTEKI ");
                 sql.AppendLine("      , T1.MJ_RTMOKUTEKI ");
                 sql.AppendLine("      , T5.MJ_NYUSYUKKO AS MJ_KATUDO ");
                 sql.AppendLine("      , T4.MJ_DAISYAME ");
@@ -341,8 +341,16 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("   FROM TVWL226T T1 ");
                 sql.AppendLine("   LEFT JOIN TVWL010T T2 ");
                 sql.AppendLine("     ON T1.CD_KAOTOROKU = T2.CD_KAOTOROKU ");
-                sql.AppendLine("   LEFT JOIN TVWL013T T3 ");
-                sql.AppendLine("     ON T2.CD_CSTMR = T3.CD_KANRENCSTMR ");
+                sql.AppendLine("   LEFT JOIN ( ");
+                sql.AppendLine("         SELECT CD_VCL ");
+                sql.AppendLine("              , CD_CSTMR ");
+                sql.AppendLine("              , CD_KANRENCSTMR ");
+                sql.AppendLine("              , KB_ZOKUGARA ");
+                sql.AppendLine("              , DT_KOSIN ");
+                sql.AppendLine("              , RANK() OVER(PARTITION BY CD_KANRENCSTMR ORDER BY DT_KOSIN) AS YUNSEN ");
+                sql.AppendLine("           FROM TVWL013T) T3 ");
+                sql.AppendLine("     ON T3.CD_KANRENCSTMR = T2.CD_CSTMR ");
+                sql.AppendLine("    AND T3.YUNSEN= 1 "); 
                 sql.AppendLine("   LEFT JOIN TVWL010T T4 ");
                 sql.AppendLine("     ON T3.CD_CSTMR = T4.CD_CSTMR ");
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
