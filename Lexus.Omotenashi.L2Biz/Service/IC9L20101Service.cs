@@ -517,6 +517,23 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return 0;
         }
 
+        /// <summary>
+        /// ai21、またはi-CROP-Jの検索結果.お客様コードからおもてなし顧客基本を検索
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="CdDcstmr"></param>
+        /// <returns></returns>
+        public DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string CdDcstmr)
+        {
+            DataTable dtOmtns = this.DbContext.SC9L20123Repository.GetCarAndCostomerInfoListForOmtns(
+                        kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr);
+
+            if (dtOmtns == null && dtOmtns.Rows.Count == 0)
+            {
+                return null;
+            }
+            return dtOmtns;
+        }
         #region TODO
         /// <summary>
         /// 来店通知_顧客の作成 
