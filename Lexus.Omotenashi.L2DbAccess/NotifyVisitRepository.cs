@@ -426,6 +426,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("   MJ_SYAMEI = :MJ_SYAMEI");
             sb.AppendLine("  , MJ_COLOR = :MJ_COLOR");
             sb.AppendLine("  , DD_SYOTORO = :DD_SYOTORO");
+            sb.AppendLine("  , CD_HANKAISY = :CD_HANKAISY");
             sb.AppendLine("  , CD_HANTENPO = :CD_HANTENPO");
             sb.AppendLine("  , DT_KOSIN = :DT_KOSIN");
             sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
@@ -444,6 +445,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , MJ_SYAMEI");
             sb.AppendLine("  , MJ_COLOR");
             sb.AppendLine("  , DD_SYOTORO");
+            sb.AppendLine("  , CD_HANKAISY");
             sb.AppendLine("  , CD_HANTENPO");
             sb.AppendLine("  , MJ_FRAMEKAT");
             sb.AppendLine("  , NO_FRAME");
@@ -467,6 +469,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , :MJ_SYAMEI");
             sb.AppendLine("  , :MJ_COLOR");
             sb.AppendLine("  , :DD_SYOTORO");
+            sb.AppendLine("  , :CD_HANKAISY");
             sb.AppendLine("  , :CD_HANTENPO");
             sb.AppendLine("  , :MJ_FRAMEKAT");
             sb.AppendLine("  , :NO_FRAME");
@@ -492,15 +495,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":NO_NOSEIRI", ChangeNulltoDBNull(dto.NoNoseiri));        // 登録ＮＯ整理番号 
             command.Add(":MJ_SYAMEI", ChangeNulltoDBNull(dto.MjSyamei));        // 車名 
             command.Add(":MJ_COLOR", ChangeNulltoDBNull(dto.MjColor));        // カラー名称 
-            var dtShodo = new DateTime();
-            if (DateTime.TryParseExact(dto.DdSyotoro, "yyyyMMdd", null, DateTimeStyles.None, out dtShodo))
-            {
-                command.Add(":DD_SYOTORO", ChangeNulltoDBNull(dtShodo));        // 初度登録年月日 
-            }
-            else
-            {
-                command.Add(":DD_SYOTORO", DBNull.Value);        // 初度登録年月日 
-            }
+            command.Add(":DD_SYOTORO", ChangeNulltoDBNull(dto.DdSyotoro));        // 初度登録年月日 
+            command.Add(":CD_HANKAISY", ChangeNulltoDBNull(dto.CdHankaisy));        // 販売会社 
             command.Add(":CD_HANTENPO", ChangeNulltoDBNull(dto.CdHantenpo));        // 販売店舗コード 
             command.Add(":MJ_FRAMEKAT", ChangeNulltoDBNull(dto.MjFramekat));        // フレーム型式 
             command.Add(":NO_FRAME", ChangeNulltoDBNull(dto.NoFrame));        // フレームＮＯ 

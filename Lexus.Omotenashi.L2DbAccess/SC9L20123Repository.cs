@@ -281,10 +281,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("      AND T10.CD_DCSTMR IS NULL");
             if (!string.IsNullOrEmpty(rikusimKj))
             {
-                sql.AppendLine("          AND RPAD(T11.KJ_RIKUSIM,8,'　') = :KJ_RIKUSIM ");
-                // 登録NO陸支名称(右全角スペース埋め)
-                string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
-                command.Add(":KJ_RIKUSIM", keyRikusimKj);
+                sql.AppendLine("          AND RTRIM(T11.KJ_RIKUSIM,'　') = :KJ_RIKUSIM ");
+                command.Add(":KJ_RIKUSIM", rikusimKj);
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
             {
@@ -368,7 +366,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , T05.KB_NOSYASYU");
             sql.AppendLine("  , T05.CD_NOGYOTAI");
             sql.AppendLine("  , T05.NO_NOSEIRI");
-            //sql.AppendLine("  , TO_CHAR(T05.DD_SYODOTOR, 'YYYYMMDD') AS DD_SYOTORO");
+            sql.AppendLine("  , T05.DD_SYODOTOR AS DD_SYOTORO");
             sql.AppendLine("  , T05.MJ_SYAMEI");
             sql.AppendLine("  , T05.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("  , P008.CD_STAFF");
@@ -382,6 +380,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME");
             sql.AppendLine("  , TRIM(T04.KJ_OKYAKUM1) AS KJ_OKYAKUM1");
             sql.AppendLine("  , TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM2");
+            sql.AppendLine("  , M018.CD_HANKAISY AS CD_HANKAISY");
             sql.AppendLine("  , M018.CD_HANTENPO AS CD_HANTENPO");
             sql.AppendLine("  , M201.KJ_TENPOMEI");
             sql.AppendLine("FROM");
@@ -487,7 +486,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , T05.KB_NOSYASYU");
             sql.AppendLine("  , T05.CD_NOGYOTAI");
             sql.AppendLine("  , T05.NO_NOSEIRI");
-            //sql.AppendLine("  , T05.DD_SYOTORO");
+            sql.AppendLine("  , TO_DATE(T05.DD_SYOTORO,'YYYYMMDD') AS DD_SYOTORO");
             sql.AppendLine("  , T05.MJ_SYAMEI");
             sql.AppendLine("  , T05.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("  , T08.CD_JTSTAFF AS CD_STAFF");
@@ -614,10 +613,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             //sql.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
             if (!string.IsNullOrEmpty(rikusimKj))
             {
-                sql.AppendLine("          AND TRIM(T2.KJ_RIKUSIM) = :KJ_RIKUSIM ");
-                // 登録NO陸支名称(右全角スペース埋め)
-                string keyRikusimKj = (rikusimKj + "　　　").Substring(0, 4);
-                command.Add(":KJ_RIKUSIM", keyRikusimKj);
+                sql.AppendLine("          AND RTRIM(T2.KJ_RIKUSIM, ' 　') = :KJ_RIKUSIM ");
+                command.Add(":KJ_RIKUSIM", rikusimKj);
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
             {

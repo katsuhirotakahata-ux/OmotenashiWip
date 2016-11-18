@@ -119,6 +119,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , TRIM(T04.KN_OKYAKUME) AS KN_OKYAKUME");
             sql.AppendLine("  , TRIM(T04.KJ_OKYAKUM1) AS KJ_OKYAKUM1");
             sql.AppendLine("  , TRIM(T04.KJ_OKYAKUM2) AS KJ_OKYAKUM2");
+            sql.AppendLine("  , M018.CD_HANKAISY AS CD_HANKAISY");
             sql.AppendLine("  , M018.CD_HANTENPO AS CD_HANTENPO");
             sql.AppendLine(" FROM");
             sql.AppendLine("  ( ");
@@ -132,7 +133,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("          , T05.CD_OKYAKU AS ID_CSTMR");
             sql.AppendLine("          , T05.MJ_SYAMEI");
             sql.AppendLine("          , T05.CD_COLOR");
-            sql.AppendLine("          , TO_CHAR(T05.DD_SYODOTOR,'YYYYMMDD') AS DD_SYOTORO ");
+            sql.AppendLine("          , T05.DD_SYODOTOR AS DD_SYOTORO ");
             sql.AppendLine("        FROM");
             sql.AppendLine("          TBAZ017M@ai21j T05  /*車両基本ＤＢ*/");
             sql.AppendLine("          INNER JOIN TBV0213M@ai21j P044 /*陸支コードDB*/");
@@ -221,7 +222,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , VHC.KB_NOSYASYU");
             sql.AppendLine("  , VHC.CD_NOGYOTAI");
             sql.AppendLine("  , VHC.NO_NOSEIRI");
-            sql.AppendLine("  , VHC.DD_SYOTORO");
+            sql.AppendLine("  , TO_DATE(VHC.DD_SYOTORO,'YYYYMMDD') AS DD_SYOTORO");
             sql.AppendLine("  , VHC.MJ_SYAMEI");
             sql.AppendLine("  , VHC.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("  , T08.CD_JTTENPO AS CD_STAFFTEN");
