@@ -361,21 +361,36 @@ $(function () {
     // 詳細ボタン押下
     $(document).on("click", ".detailBtn", function () {
 
-        // TODO:浅野 仮実装
+        isOperation = true;
+
         // パラメータ作成
+        // TODO:浅野 仮実装
         var targetChip = $(this).parents(".visitChip");
         var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
+        var DispArea = $(".tabHeader.active").data("idx") + "";
 
-        var frame = $('<iframe id="POPUP_SC9L20116" class="popup" src="../SC9L20116/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+        var postParam = {
+            areaCode: DispArea,
+            RaitenTutiId: RaitenTutiId
+        };
 
-        $("#mainArea").append(frame);
-        $('#divLoadingIcon').show();
+        L2Common.executePost(
+            "CanOpenDetails",
+            postParam
+        ).done(function (data) {
+            if (data.ResultCode != "0") {
+                // 異常終了時
+                ShowMessage(data.Message);
 
-        frame.load(function () {
-            $('#divLoadingIcon').hide();
-            $('#overlay').show();
-            $(this).show();
-        })
+                // 来店エリア更新
+                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+            }
+            else
+            {
+                // 受付詳細表示
+                OpenReceptionDetail();
+            }
+        });
     });
 
     // 削除ボタン押下
@@ -598,6 +613,26 @@ function FaceDragDeleteBtn(kaoTutiId) {
         ReloadFaceArea(false);
     }).fail(function (data) {
     }).always(function (data) {
+    });
+}
+
+// 受付詳細表示
+function OpenReceptionDetail()
+{
+    // パラメータ作成
+    // TODO:浅野 仮実装
+    var targetChip = $(this).parents(".visitChip");
+    var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
+
+    var frame = $('<iframe id="POPUP_SC9L20116" class="popup" src="../SC9L20116/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+
+    $("#mainArea").append(frame);
+    $('#divLoadingIcon').show();
+
+    frame.load(function () {
+        $('#divLoadingIcon').hide();
+        $('#overlay').show();
+        $(this).show();
     });
 }
 

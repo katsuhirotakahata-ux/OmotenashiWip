@@ -396,6 +396,62 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
+        /// 受付詳細を開く際の排他制御
+        /// </summary>
+        /// <param name="areaCode">エリアコード</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public ActionResult CanOpenDetails(string areaCode, decimal RaitenTutiId)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(" 受付詳細を開く際の排他制御 Not Ajax");
+                return new EmptyResult();
+            }
+
+
+            string resultCode = "0";
+            string message = string.Empty;
+            try
+            {
+                string param = string.Format("(param:RaitenTutiId=[{0}]", RaitenTutiId);
+                Log.Info(" 受付詳細を開く際の排他制御処理 開始" + param);
+
+                if (areaCode == "1")
+                {
+                    // 受付ステータスが更新可能なステータスかどうかチェック
+                    string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                        , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                        , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+                    if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, uketukeStaus))
+                    {
+                        // 更新可能な場合
+                        resultCode = "0";
+                    }
+                    else
+                    {
+                        // 排他エラー
+                        Log.Info(" 受付詳細を開く際の排他制御処理 排他エラー ");
+                        resultCode = "7000";
+                        message = "別端末で更新済の為、画面を最新化します。";
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                resultCode = "9999";
+                message = "受付詳細を開く際の排他制御処理失敗しました。再度操作して下さい。";
+            }
+
+            Log.Info(" 受付詳細を開く際の排他制御処理終了");
+            return Json(new { ResultCode = resultCode, Message = message });
+        }
+
+        /// <summary>
         /// 来店通知チップ削除処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
@@ -674,6 +730,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Log.Info(" 洗車待ち時間取得処理 終了");
             return Content(waitTime);
         }
+
         #endregion
 
         #region 非公開メソッド
