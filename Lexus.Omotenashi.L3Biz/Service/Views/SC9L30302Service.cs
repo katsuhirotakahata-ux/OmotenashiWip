@@ -309,6 +309,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public const string KB_TAREA_OUTSIDE = L3Constant.DB.KB_TAREA.TENPO_OUT;
 
+        public readonly string NO_IMAGE = "/image/no_image.png";
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -363,7 +365,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.tableNo = wrapper(row, VisitorTenpoInfoT_DTO.CD_TABLE_NO, string.Empty).ToString();
                 visitor.teaServing = Int32.Parse(wrapper(row, VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, "0").ToString());
                 visitor.teaRequire = Int32.Parse(wrapper(row, VisitorStatusT_DTO.KB_THUYO, "0").ToString());
-                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, "/image/no_image.png").ToString();
+                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();
                 visitor.reportsFlag = wrapper(row, "FG_TOKUBETU", "0").ToString();
                 visitor.reports =
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT1, "繋がり度").ToString() +
@@ -380,7 +382,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 // 同伴者画像
                 visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id)
                     .AsEnumerable()
-                    .Select(r => r[SC9L30302Repository.MJ_SKAOIMG].ToString()).ToList();
+                    .Select(r =>
+                        {
+                            if (r[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
+                                return NO_IMAGE;
+                            else
+                                return r[SC9L30302Repository.MJ_SKAOIMG].ToString();
+                        })
+                    .ToList();
                 
                 // 留意事項取得
                 if (visitor.notesFlag == "1")

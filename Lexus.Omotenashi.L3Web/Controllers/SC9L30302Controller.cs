@@ -40,73 +40,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return ck;
         }
 
-        private IEnumerable<Area> GetAllDataRaw()
-        {
-            var ck = CreateCommonKey();
-            var ret = Context.SC9L30302.GetAllAreas(ck);
-            var l0context = new L0ServiceContext(FUNC_ID, Context);
-            var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd,
-                ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE).Select(a => a.areaCd).ToArray());
-            if (available.Result == 0)
-            {
-                foreach (var r in ret)
-                {
-                    var seat = Array.Find(available.FreeAreaData, (s) => s.Cd == r.areaCd.Trim());
-                    if (seat != null)
-                    {
-                        r.count = seat.UsingTable;
-                        r.max = seat.UsingTable + seat.EmptyTable;
-                    }
-                }
-            }
-            var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd,
-                ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE_PEOPLE).Select(a => a.areaCd).ToArray());
-            if (tableInfo.Result == ReturnCode.SUCCESS)
-            {
-                foreach (var r in ret)
-                {
-                    var seat = Array.Find(tableInfo.AreaData, a => a.Cd == r.areaCd.Trim());
-                    if (seat != null)
-                    {
-                        foreach (var ti in seat.TableData)
-                        {
-                            r.tableSeatInfo[ti.Steat.ToString()] = ti.UsingTable;
-                        }
-                    }
-                }
-            }
-            return ret;
-        }
-
-        private ActionResult Wrapper(Func<ActionResult> action)
-        {
-            try
-            {
-                Context.Start();
-
-                var ret = action();
-
-                Context.Success();
-
-                return ret;
-            }
-            catch (ArgumentException ex)
-            {
-                Context.Abort();
-                return Json(ReturnCode.ERR_ARG);
-            }
-            catch (ApplicationException ex)
-            {
-                Context.Abort();
-                return Json(ReturnCode.ERR_SEQUENCE);
-            }
-            catch (Exception ex)
-            {
-                Context.Abort();
-                return Json(ReturnCode.ERR_SEQUENCE);
-            }
-        }
-
         //
         // GET: /SC9L30302/
 
@@ -463,5 +396,85 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 return new EmptyResult();
             }
         }
+
+        #region private method
+
+        /// <summary>
+        /// 全データ取得
+        /// </summary>
+        /// <returns></returns>
+        private IEnumerable<Area> GetAllDataRaw()
+        {
+            var ck = CreateCommonKey();
+            var ret = Context.SC9L30302.GetAllAreas(ck);
+            var l0context = new L0ServiceContext(FUNC_ID, Context);
+            var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd,
+                ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE).Select(a => a.areaCd).ToArray());
+            if (available.Result == 0)
+            {
+                foreach (var r in ret)
+                {
+                    var seat = Array.Find(available.FreeAreaData, (s) => s.Cd == r.areaCd.Trim());
+                    if (seat != null)
+                    {
+                        r.count = seat.UsingTable;
+                        r.max = seat.UsingTable + seat.EmptyTable;
+                    }
+                }
+            }
+            var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd,
+                ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE_PEOPLE).Select(a => a.areaCd).ToArray());
+            if (tableInfo.Result == ReturnCode.SUCCESS)
+            {
+                foreach (var r in ret)
+                {
+                    var seat = Array.Find(tableInfo.AreaData, a => a.Cd == r.areaCd.Trim());
+                    if (seat != null)
+                    {
+                        foreach (var ti in seat.TableData)
+                        {
+                            r.tableSeatInfo[ti.Steat.ToString()] = ti.UsingTable;
+                        }
+                    }
+                }
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// トランザクション処理ラッパー
+        /// </summary>
+        /// <param name="action"></param>
+        /// <returns></returns>
+        private ActionResult Wrapper(Func<ActionResult> action)
+        {
+            try
+            {
+                Context.Start();
+
+                var ret = action();
+
+                Context.Success();
+
+                return ret;
+            }
+            catch (ArgumentException ex)
+            {
+                Context.Abort();
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Context.Abort();
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+        }
+
+        #endregion private method
     }
 }

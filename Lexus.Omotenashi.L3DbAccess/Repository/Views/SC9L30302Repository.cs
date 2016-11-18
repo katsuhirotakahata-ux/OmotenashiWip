@@ -507,12 +507,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L010T.CD_CSTMR,
                         L010T.MJ_SKAOIMG
                       FROM
-                        TVWL227T L227T,
-                        TVWL010T L010T
+                        TVWL227T L227T, -- 来店/客リストテーブル
+                        TVWL010T L010T, -- おもてなし/顧客基本
+                        TVWL310T L310T  -- 来店者/店内情報
                       WHERE
-                            L227T.CD_RTT      = :rttId
-                        AND L227T.CD_CSTMR    = L010T.CD_CSTMR(+)
-                        AND L010T.CD_KAISYA   = :kaisyaCd";
+                            L227T.CD_RTT    = :rttId
+                        AND L227T.CD_RTT    = L310T.CD_RTT(+)
+                        AND L227T.CD_CSTMR  = L310T.CD_CSTMR(+)
+                        AND (L310T.KB_RCHIP IS NULL OR L310T.KB_RCHIP  = '2')
+                        AND L310T.DD_TAITEN IS NULL
+                        AND L310T.CD_CSTMR  = L010T.CD_CSTMR(+)
+                        AND (L010T.CD_KAISYA IS NULL OR L010T.CD_KAISYA = :kaisyaCd)";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
