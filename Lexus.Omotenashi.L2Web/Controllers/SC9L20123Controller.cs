@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2Biz;
+using Lexus.Omotenashi.L2Biz.Service;
+using System.Text.RegularExpressions;
+using System.Text;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -81,33 +84,109 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public string Create(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr)
         {
-            try
+            //チェック
+            // 車番エンジン認識陸支名称
+            //陸支コードDB存在チェック
+            if (!string.IsNullOrEmpty(rikusimKj))
             {
-                //チェック
-                // 車番エンジン認識陸支名称
-                WebServiceUtil.CheckItemValue(rikusimKj, "0001", WebServiceUtil.ItemType.MANDATORY, 4, WebServiceUtil.ValueType.FULLWIDTH);
+                int rikushCount = this.Context.IC9L20101Service.CheckRikush(rikusimKj);
 
-                // 車番エンジン認識車種区分
-                WebServiceUtil.CheckItemValue(noSyasyuKb, "0002", WebServiceUtil.ItemType.MANDATORY, 3, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
-
-                // 車番エンジン認識業態コード
-                WebServiceUtil.CheckItemValue(noGyotaiCd, "0003", WebServiceUtil.ItemType.MANDATORY, 1, WebServiceUtil.ValueType.OTHER);
-
-                // 車番エンジン認識整理番号
-                WebServiceUtil.CheckItemValue(noSeiriNo, "0004", WebServiceUtil.ItemType.MANDATORY, 4, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
-
-                WebServiceUtil.CheckItemValue(KnOkyakuse, "0005", WebServiceUtil.ItemType.MANDATORY, 30, WebServiceUtil.ValueType.OTHER);
-
-                WebServiceUtil.CheckItemValue(KnOkyakume, "0006", WebServiceUtil.ItemType.MANDATORY, 30, WebServiceUtil.ValueType.OTHER);
-
-                WebServiceUtil.CheckItemValue(KjOkyakum, "0007", WebServiceUtil.ItemType.MANDATORY, 120, WebServiceUtil.ValueType.OTHER);
-
-                WebServiceUtil.CheckItemValue(NoTel.Replace("-",""), "0008", WebServiceUtil.ItemType.MANDATORY, 20, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
+                if (rikushCount < 1)
+                {
+                    return "陸支名がマスタに存在しません。";
+                }
             }
-            catch (L2WebServiceException ex)
+
+            // 車番エンジン認識車種区分
+            if (!string.IsNullOrEmpty(noSyasyuKb))
             {
-                return ex.ResultCode;
+                Regex regex = new Regex(@"^[0-9]+$");
+                if (!regex.IsMatch(noSyasyuKb))
+                {
+                    return "車両区分は数字で入力してください。";
+                }
             }
+
+            // 車番エンジン認識業態コード
+            if (!string.IsNullOrEmpty(noGyotaiCd))
+            {
+                Regex regex = new Regex(@"^[a-zA-Zあ-を]+$");
+                if (!regex.IsMatch(noGyotaiCd))
+                {
+                    return "業態コードはひらがな・英字で入力してください。";
+                }
+            }
+
+            // 車番エンジン認識整理番号
+            if (!string.IsNullOrEmpty(noSeiriNo))
+            {
+                Regex regex = new Regex(@"^[0-9]+$");
+                if (!regex.IsMatch(noSeiriNo))
+                {
+                    return "整理番号は数字で入力してください。";
+                }
+            }
+            else
+            {
+                return "整理番号は必須です。";
+            }
+
+            //カナ氏名（性）
+            if (!string.IsNullOrEmpty(KnOkyakuse))
+            {
+                Regex regex = new Regex(@"^[ア-ヲ]+$");
+                if (!regex.IsMatch(KnOkyakuse))
+                {
+                    return "カナ氏名(性)はカタカナで入力してください。";
+                }
+                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KnOkyakuse) > 30)
+                {
+                    return "カナ氏名(性)は30バイト以内で入力してください。";
+                }
+            }
+
+            //カナ氏名（名）
+            if (!string.IsNullOrEmpty(KnOkyakume))
+            {
+                Regex regex = new Regex(@"^[ア-ヲ]+$");
+                if (!regex.IsMatch(KnOkyakume))
+                {
+                    return "カナ氏名(名)はカタカナで入力してください。";
+                }
+                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KnOkyakume) > 30)
+                {
+                    return "カナ氏名(名)は30バイト以内で入力してください。";
+                }
+            }
+
+            //漢字氏名
+            if (!string.IsNullOrEmpty(KjOkyakum))
+            {
+                string[] notShitJis;
+                if (!Validator.IsShiftJIS(KjOkyakum, out notShitJis))
+                {
+                    var str = string.Empty;
+                    foreach (var item in notShitJis)
+                    {
+                        str = str + "," + item;
+                    }
+                    return string.Format("漢字氏名で登録できない文字「{0}」が含まれています。", str.Substring(1));
+                }
+                if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KjOkyakum) > 120)
+                {
+                    return "漢字氏名は120バイト以内で入力してください。";
+                }
+            }
+
+            //電話番号
+            if (!string.IsNullOrEmpty(NoTel))
+            {
+              if (Encoding.GetEncoding("Shift_JIS").GetByteCount(NoTel) > 20)
+                {
+                    return "電話番号は20バイト以内で入力してください。";
+                }
+            }
+
             this.Context.SC9L20123Service.CreateNewCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr);
             return WebServiceUtil.Succeed;
         }
