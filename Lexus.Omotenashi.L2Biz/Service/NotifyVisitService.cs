@@ -464,15 +464,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         notifyEntity.CdVcl = (decimal)carEntity.CdVcl;
                         notifyEntity.MjSyasyu = carEntity.MjSyamei;
                         notifyEntity.MjColor = carEntity.MjColor;
-                        var dtShodo = new DateTime();
-                        if (DateTime.TryParseExact(carEntity.DdSyotoro, "yyyyMMdd", null, DateTimeStyles.None, out dtShodo))
-                        {
-                            notifyEntity.DtShodo = dtShodo;
-                        }
-                        else
-                        {
-                            notifyEntity.DtShodo = null;
-                        }
+                        notifyEntity.DtShodo = carEntity.DdSyotoro;
 
                         //購入店舗名
                         notifyEntity.MjKonyutenpo = this.DbContext.NotifyVisitRepository.GetMjKonyutenpo(carVclCd, carCstmr);

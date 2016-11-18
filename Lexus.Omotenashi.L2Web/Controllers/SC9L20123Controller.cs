@@ -102,7 +102,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 WebServiceUtil.CheckItemValue(KjOkyakum, "0007", WebServiceUtil.ItemType.MANDATORY, 120, WebServiceUtil.ValueType.OTHER);
 
-                WebServiceUtil.CheckItemValue(NoTel, "0008", WebServiceUtil.ItemType.MANDATORY, 20, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
+                WebServiceUtil.CheckItemValue(NoTel.Replace("-",""), "0008", WebServiceUtil.ItemType.MANDATORY, 20, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
             }
             catch (L2WebServiceException ex)
             {
