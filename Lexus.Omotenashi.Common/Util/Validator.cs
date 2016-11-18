@@ -14,7 +14,7 @@ namespace Lexus.Omotenashi.Common.Util
         /// </summary>
         /// <param name="str">判定対象の文字列</param>
         /// <returns>Shift-JISで表現可能な場合にtrue</returns>
-        static bool IsShiftJIS(string srcStr)
+        public static bool IsShiftJIS(string srcStr)
         {
             string[] badChars;
 
@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.Common.Util
         /// <param name="badChars">Shift-JIS範囲外の文字列の配列</param>
         /// <returns>Shift-JISで表現可能な場合にtrue</returns>
         /// 
-        static bool IsShiftJIS(string srcStr, out string[] badChars)
+        public static bool IsShiftJIS(string srcStr, out string[] badChars)
         {
             Encoding enc = Encoding.GetEncoding("shift_jis");
             byte[] bytes = enc.GetBytes(srcStr);
