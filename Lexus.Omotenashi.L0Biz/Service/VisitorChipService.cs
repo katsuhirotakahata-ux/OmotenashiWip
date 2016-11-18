@@ -189,7 +189,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("SetVisitorChip Begin. kaisyaCd:{0}, tenpoCd:{1}, operationKb:{2}, RttCd:{3}, CstmrCd:{4}"
                                     , kaisyaCd, tenpoCd, operationKb, RttCd, CstmrCd));
-
+            
             // 必須項目チェック
             if (String.IsNullOrEmpty(kaisyaCd))
                 throw new ArgumentException("Argment Err (kaisyaCd)");
@@ -202,21 +202,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             switch(operationKb){
                 case OPERATION.CREATE:  //作成
-                    SetChipCre_L310T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
-                    SetChipCre_L301T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
+                    if(!GetCountChip_L310T(kaisyaCd, tenpoCd, RttCd)){ //存在確認
+                        SetChipCre_L310T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
+                    }
+                    if (!GetCountChip_L301T(kaisyaCd, tenpoCd, CstmrCd)){ //存在確認
+                        SetChipCre_L301T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
+                    }
                     break;
                 case OPERATION.DELETE:  //削除
-                    SetChipDel_L310T(kaisyaCd, tenpoCd, RttCd);
-                    SetChipDel_L301T(kaisyaCd, tenpoCd, RttCd);
+                    var KbDelete = "1";
+                    SetUpdateChip(kaisyaCd, tenpoCd, RttCd, KbDelete);
                     break;
                 case OPERATION.RESTORE: //復元
-                    SetChipRes_L310T(kaisyaCd, tenpoCd, RttCd);
-                    SetChipRes_L301T(kaisyaCd, tenpoCd, RttCd);
+                    var KbRestore = "0";
+                    SetUpdateChip(kaisyaCd, tenpoCd, RttCd, KbRestore);
                     break;
                 default:
                     // 設定エラー
                     throw new ArgumentException("Argment Err (oparationKb:" + operationKb + ")");
             }
+
             Log.Info(string.Format("SetVisitorChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
@@ -252,7 +257,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // チップデータの作成を行う
             SqlTraceLog(LogDiv.SQL_START, "SetChipCre_L301T");
-            var cnt = this.DbContext.VisitorChipRepository.SetCreateChip_L301T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
+            var cnt = this.DbContext.VisitorChipRepository.SetCreateChip_L301T(kaisyaCd, tenpoCd, CstmrCd);
             SqlTraceLog(LogDiv.SQL_END, "SetChipCre_L301T");
             if (cnt <= 0)
                 throw new ApplicationException("DB Insert Err (AC9L30323 SetChipCre_L301T " +
@@ -263,16 +268,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// お客様チップの削除 来店者_店内情報テーブル
+        /// お客様チップの削除/復元
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
-        private void SetChipDel_L310T(string kaisyaCd, string tenpoCd, int RttCd)
+        private void SetUpdateChip(string kaisyaCd, string tenpoCd, int RttCd, string deleteKb)
         {
             // チップデータに削除フラグを立てる
             SqlTraceLog(LogDiv.SQL_START, "SetChipDel_L310T");
-            var cnt = this.DbContext.VisitorChipRepository.SetUpdateChipDel_L310T(kaisyaCd, tenpoCd, RttCd);
+            var cnt = this.DbContext.VisitorChipRepository.SetUpdateChip(kaisyaCd, tenpoCd, RttCd, deleteKb);
             SqlTraceLog(LogDiv.SQL_END, "SetChipDel_L310T");
             if (cnt <= 0)
                 throw new ApplicationException("DB Update Err (AC9L30323 SetChipDel_L310T " +
@@ -282,61 +287,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// お客様チップの削除 来店者_同伴者ステータステーブル
+        /// 新規確認 来店者_店内情報テーブル
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
-        private void SetChipDel_L301T(string kaisyaCd, string tenpoCd, int RttCd)
+        /// <returns></returns>
+        private bool GetCountChip_L310T(string kaisyaCd, string tenpoCd, int RttCd)
         {
-            // チップデータに削除フラグを立てる
-            SqlTraceLog(LogDiv.SQL_START, "DelMargeChip");
-            var cnt = this.DbContext.VisitorChipRepository.SetUpdateChipDel_L301T(kaisyaCd, tenpoCd, RttCd);
-            SqlTraceLog(LogDiv.SQL_END, "DelMargeChip");
-            if (cnt <= 0)
-                throw new ApplicationException("DB Update Err (AC9L30323 SetChipDel_L301T " +
-                                                               "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-                                                               " tenpoCd:" + tenpoCd +
-                                                               " RttCd:" + RttCd.ToString());
+            SqlTraceLog(LogDiv.SQL_START, "GetCountChip_L310T");
+            bool ret = this.DbContext.VisitorChipRepository.GetCountChip_L310T(kaisyaCd, tenpoCd, RttCd);
+            SqlTraceLog(LogDiv.SQL_END, "GetCountChip_L310T");
+            return ret;
         }
 
         /// <summary>
-        /// お客様チップの復元 来店者_店内情報テーブル
+        /// 新規確認 来店者_同伴者ステータステーブル
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
-        /// <param name="RttCd"></param>
-        private void SetChipRes_L310T(string kaisyaCd, string tenpoCd, int RttCd)
+        /// <param name="CstmrCd"></param>
+        /// <returns></returns>
+        private bool GetCountChip_L301T(string kaisyaCd, string tenpoCd, int CstmrCd)
         {
-            // チップデータの削除フラグを削除
-            SqlTraceLog(LogDiv.SQL_START, "SetChipRes_L310T");
-            var cnt = this.DbContext.VisitorChipRepository.SetUpdateChipRes_L310T(kaisyaCd, tenpoCd, RttCd);
-            SqlTraceLog(LogDiv.SQL_END, "SetChipRes_L310T");
-            if (cnt <= 0)
-                throw new ApplicationException("DB Update Err (AC9L30323 SetChipRes_L310T " +
-                                                               "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-                                                               " tenpoCd:" + tenpoCd +
-                                                               " RttCd:" + RttCd.ToString());
+            SqlTraceLog(LogDiv.SQL_START, "GetCountChip_L310T");
+            bool ret = this.DbContext.VisitorChipRepository.GetCountChip_L301T(kaisyaCd, tenpoCd, CstmrCd);
+            SqlTraceLog(LogDiv.SQL_END, "GetCountChip_L310T");
+            return ret;
         }
 
-        /// <summary>
-        /// お客様チップの復元 来店者_同伴者ステータステーブル
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="RttCd"></param>
-        private void SetChipRes_L301T(string kaisyaCd, string tenpoCd, int RttCd)
-        {
-            // チップデータの削除フラグを削除
-            SqlTraceLog(LogDiv.SQL_START, "SetChipRes_L301T");
-            var cnt = this.DbContext.VisitorChipRepository.SetUpdateChipRes_L301T(kaisyaCd, tenpoCd, RttCd);
-            SqlTraceLog(LogDiv.SQL_END, "SetChipRes_L301T");
-            if (cnt <= 0)
-                throw new ApplicationException("DB Update Err (AC9L30323 SetChipRes_L301T " +
-                                                               "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-                                                               " tenpoCd:" + tenpoCd +
-                                                               " RttCd:" + RttCd.ToString());
-        }
         #region "ログ出力"
         /// <summary>
         /// Sqlログ出力
