@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2Biz.Util;
@@ -478,9 +479,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 //TODO 存在有無確認方法は要確認
                 if (customerEntity != null)
                 {
-                    var yobiKbnInfo = this.DbContext.IC9L20101Repository.GetCustomersYobiKbn(customerEntity.CdKaisya, customerEntity.CdDcstmr, "02", "");
-                    Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(customerEntity, yobiKbnInfo);
-
                     try
                     {
                         var tvwl215mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL010T(customerEntity, transaction);
@@ -534,6 +532,35 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
             return dtOmtns;
         }
+
+        /// <summary>
+        /// ai21、またはi-CROP-Jの顧客予備区分のタイトルと値名称の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="ai21Kbn">true:ai21 false:i-CROP-J</param>
+        /// <param name="CdDcstmr">顧客ID</param>
+        /// <param name="customerEntity">顧客Entity</param>
+        /// <returns></returns>
+        public void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity)
+        {
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+            var column1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0001");
+            var kbnId1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0002");
+            var column2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0003");
+            var kbnId2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0004");
+            if (column1 == null || kbnId1 == null || column2 == null || kbnId2 == null)
+            {
+                return;
+            }
+            //顧客予備区分のタイトルと値名称の取得  i-CROP-J
+            var yobiKbnInfo = this.DbContext.IC9L20101Repository.GetCustomersYobiKbn(
+               kaisyaCd, CdDcstmr, ai21Kbn,
+                "02", kbnId1.SettingValue, column1.SettingValue,
+                "02", kbnId2.SettingValue, column2.SettingValue);
+            Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(customerEntity, yobiKbnInfo);
+        }
+
         #region TODO
         /// <summary>
         /// 来店通知_顧客の作成 

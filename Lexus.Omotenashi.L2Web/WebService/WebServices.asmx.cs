@@ -377,12 +377,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     // ai21Jのデータからおもてなしデータを作成する
                                     CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
                                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
+                                    l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
                                 }
                                 else if (dtIcj != null)
                                 {
                                     // i-CROP-Jのデータからおもてなしデータを作成する
                                     CommonUtil.SetDTOValueFromDataTable(carEntity, dtIcj);
                                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
+                                    l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
                                 }
 
                                 //※車両はなくても顧客情報は別の車両来店時に作成されている可能性があるので検索して判断
@@ -554,12 +556,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             // ai21Jのデータからおもてなしデータを作成する
                                             CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
                                             CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
+                                            l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
                                         }
                                         else if (dtIcj != null)
                                         {
                                             // i-CROP-Jのデータからおもてなしデータを作成する
                                             CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtIcj);
                                             CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtIcj);
+                                            l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
                                         }
 
                                         //customerEntity.KnSimei = Trim(customerEntityAi21j.KnSimei);
@@ -603,12 +607,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         // ai21Jのデータからおもてなしデータを作成する
                                         CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
                                         CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
+                                        l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
                                     }
                                     else if (dtIcj != null)
                                     {
                                         // i-CROP-Jのデータからおもてなしデータを作成する
                                         CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtIcj);
                                         CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtIcj);
+                                        l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
                                     }
 
                                     //customerEntity.KnSimei = Trim(customerEntityAi21j.KnSimei);

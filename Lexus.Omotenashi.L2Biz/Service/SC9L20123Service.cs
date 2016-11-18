@@ -12,6 +12,7 @@ using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Configuration;
 using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -124,7 +125,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 || (dtIcj != null && dtIcj.Rows.Count != 0))
             {
                 // 顧客情報を保持
-
                 customerEntity = new TVWL010TDTO();
                 carEntity = new TVWL011TDTO();
                 if (dtAi21j != null && dtAi21j.Rows.Count != 0)
@@ -132,12 +132,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     // ai21Jのデータからおもてなしデータを作成する
                     CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
+
+                    //顧客予備区分のタイトルと値名称の取得  ai21J
+                    l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(kaisyaCd, tenpoCd, true, customerEntity.CdDcstmr,ref customerEntity);
                 }
                 else if (dtIcj != null && dtIcj.Rows.Count != 0)
                 {
                     // i-CROP-Jのデータからおもてなしデータを作成する
                     CommonUtil.SetDTOValueFromDataTable(carEntity, dtIcj);
                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
+
+                    //顧客予備区分のタイトルと値名称の取得  i-CROP-J
+                    l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(kaisyaCd, tenpoCd, false, customerEntity.CdDcstmr, ref customerEntity);
                 }
 
                 if (dtOmtns != null && dtOmtns.Rows.Count != 0)

@@ -7,13 +7,13 @@
         foreach (var item in Model.Detail)
         {
         <tr>
-            <td>@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai @item.NoNoseiri</td>
+            <td>@item.KjRikusim @item.KbNosyasyu @item.CdNogyotaid @item.NoNoseiri</td>
             <td>@item.MjSyamei ( @ChangeUtility.ChangeColorName(item.MjColor) )</td>
             <td>@item.KjOkyakum</td>
             <td>@item.NoTel</td>
             <td>@item.KjTenpomei</td>
             <td>@item.KjTntsc</td>
-            <td>@item.TODO</td>
+            <td>@item.FgYotei</td>
             @Html.HiddenFor(model => item.KjRikusim)
             @Html.HiddenFor(model => item.KbNosyasyu)
             @Html.HiddenFor(model => item.CdNogyotai)

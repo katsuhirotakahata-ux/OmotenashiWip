@@ -49,6 +49,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             sql.AppendLine("SELECT");
             sql.AppendLine("  NVL(T1.CD_KAISYA, T2.CD_KAISYA) AS CD_KAISYA");
+            sql.AppendLine("  , :CD_TENPO AS CD_TENPO");
             sql.AppendLine("  , NVL(T1.CD_DCSTMR, T2.CD_DCSTMR) AS CD_DCSTMR");
             sql.AppendLine("  , NVL(T1.CD_NORIKUSI, T2.CD_NORIKUSI) AS CD_NORIKUSI");
             sql.AppendLine("  , NVL(T1.KJ_RIKUSIM, T2.KJ_RIKUSIM) AS KJ_RIKUSIM");
@@ -124,7 +125,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("      AND T05.KB_SYAMASSY <> '1'");
             if (!string.IsNullOrEmpty(rikusimKj))
             {
-                sql.AppendLine("          AND P044.KJ_RIKUSIM = :KJ_RIKUSIM ");
+                sql.AppendLine("          AND RTRIM(P044.KJ_RIKUSIM,' 　') = :KJ_RIKUSIM ");
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
             {
@@ -246,6 +247,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  UNION");
             sql.AppendLine("    SELECT");
             sql.AppendLine("      T10.CD_KAISYA");
+            sql.AppendLine("      , :CD_TENPO AS CD_TENPO");
             sql.AppendLine("      , T10.CD_DCSTMR");
             sql.AppendLine("      , T11.CD_NORIKUSI");
             sql.AppendLine("      , T11.KJ_RIKUSIM");
@@ -333,6 +335,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
 
             // 実行
             DataTable dt = new DataTable();

@@ -182,6 +182,17 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string CdDcstmr);
 
         /// <summary>
+        /// ai21、またはi-CROP-Jの顧客予備区分のタイトルと値名称の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="ai21Kbn">true:ai21 false:i-CROP-J</param>
+        /// <param name="CdDcstmr">顧客ID</param>
+        /// <param name="customerEntity">顧客Entity</param>
+        /// <returns></returns>
+        void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity);
+        
+        /// <summary>
         /// オプション項目の値の取得
         /// </summary>
         /// <param name="xml">受信データ</param>
