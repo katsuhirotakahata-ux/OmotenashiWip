@@ -250,7 +250,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , CD_SKSIKINO ");
                 sql.AppendLine("      , CD_KSNKINO ");
                 sql.AppendLine(" ) VALUES ( ");
-                sql.AppendLine("        SEQ_CD_CSTMR.NEXTVAL ");
+                sql.AppendLine("        TVWL010S.NEXTVAL ");
                 sql.AppendLine("      , :CD_KAISYA ");
                 sql.AppendLine("      , UI.KN_OKYAKUSE ");
                 sql.AppendLine("      , UI.KN_OKYAKUME ");

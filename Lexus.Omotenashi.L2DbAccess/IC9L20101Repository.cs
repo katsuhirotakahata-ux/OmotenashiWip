@@ -528,7 +528,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
-            sql.AppendLine("SELECT SEQ_CD_RTT.NEXTVAL AS CD_RTT ");
+            sql.AppendLine("SELECT TVWL225S.NEXTVAL AS CD_RTT ");
             sql.AppendLine("  FROM DUAL ");
 
             command.CommandText = sql.ToString();
@@ -568,7 +568,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
-            sql.AppendLine("SELECT SEQ_CD_CSTMR.NEXTVAL AS CD_CSTMR ");
+            sql.AppendLine("SELECT TVWL010S.NEXTVAL AS CD_CSTMR ");
             sql.AppendLine("  FROM DUAL ");
 
             command.CommandText = sql.ToString();
@@ -608,7 +608,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // SQL構築
             StringBuilder sql = new StringBuilder();
-            sql.AppendLine("SELECT SEQ_CD_VCL.NEXTVAL AS CD_VCL ");
+            sql.AppendLine("SELECT TVWL011S.NEXTVAL AS CD_VCL ");
             sql.AppendLine("  FROM DUAL ");
 
             command.CommandText = sql.ToString();
