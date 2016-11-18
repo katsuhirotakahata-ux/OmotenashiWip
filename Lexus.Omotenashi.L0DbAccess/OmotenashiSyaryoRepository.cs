@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT SEQ_CD_VCL.NEXTVAL AS SEQ_CD_VCL ");
+                sql.AppendLine("SELECT TVWL011S.NEXTVAL AS SEQ_CD_VCL ");
                 sql.AppendLine("  FROM DUAL ");
 
                 command.CommandText = sql.ToString();

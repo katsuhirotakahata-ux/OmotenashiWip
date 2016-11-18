@@ -103,5 +103,13 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="CdDcstmr">基幹顧客ID</param>
         /// <returns></returns>
         string GetFgTanjyobi(string kaisyaCd, string CdDcstmr);
+
+        /// <summary>
+        /// eケア有無フラグ
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        string GetFgEkea(string kaisyaCd, decimal CdVcl, decimal CdCstmr);
     }
 }
