@@ -6,13 +6,21 @@
   width: 500px;
 }
 
+.OC9L00210-content-col-all {
+  width: 580px;
+}
+
 .OC9L00210-content {
   background: none;
   border: none;
-  width: 500px;
+  width: 580px;
 }
 
 .OC9L00210-proc-col {
+  display: none;
+}
+
+.OC9L00210-proc-col-all {
   width: 80px;
 }
 
@@ -23,6 +31,10 @@
 }
 
 .OC9L00210-notice-col {
+  display: none;
+}
+
+.OC9L00210-notice-col-all {
   display: none;
 }
 
@@ -37,6 +49,10 @@
   display: none;
 }
 
+.OC9L00210-staff-col-all {
+  display: none;
+}
+
 .OC9L00210-staff {
   background: none;
   border: none;
@@ -48,6 +64,10 @@
   display: none;
 }
 
+.OC9L00210-check-col-all {
+  display: none;
+}
+
 .OC9L00210-check {
   display: none;
   width: 0;
@@ -55,4 +75,26 @@
 
 .OC9L00210-checked-row {
   color: #f00;
+}
+
+.OC9L00210-list {
+  height: 100%;
+  padding: 0 0 40px 0;
+  position: relative;
+  width: 100%;
+}
+
+.OC9L00210-list-scroll {
+  height: 100%;
+  overflow-y: auto;
+  width: 100%;
+}
+
+.OC9L00210-buttons {
+  position: absolute;
+  text-align: right;
+  width: 100%;
+  height: 30px;
+  left: 0;
+  bottom: 5px;
 }
