@@ -501,13 +501,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
 
                 //来店通知来店目的名称
-                foreach (var PlanInfo in info.PlanInfoList)
+                if (info.PlanInfoList != null)
                 {
-                    notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + '/' + PlanInfo.KjMokuteki;
-                }
-                if (notifyEntity.MjRtmokuteki.Length > 50)
-                {
-                    notifyEntity.MjRtmokuteki.Remove(50);
+                    foreach (var PlanInfo in info.PlanInfoList)
+                    {
+                        notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + '/' + PlanInfo.KjMokuteki;
+                    }
+                    if (notifyEntity.MjRtmokuteki.Length > 50)
+                    {
+                        notifyEntity.MjRtmokuteki.Remove(50);
+                    }
                 }
 
                 //ToDoリストID
