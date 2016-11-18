@@ -511,53 +511,6 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
         /// <summary>
-        ///  同じフラグと使用者情報を取得
-        /// </summary>
-        /// <param name="CdKaisya">会社コード</param>
-        /// <param name="CdVcl">車両ID</param>
-        /// <param name="CdCstmr">顧客ID</param>
-        /// <returns></returns>
-        public DataTable GetShiyoSyaInfo(string CdKaisya, decimal CdVcl, decimal CdCstmr, DbTransaction tx)
-        {
-            DbCommand command = this.Connection.CreateCommand();
-            command.Transaction = tx;
-
-            // SQL構築
-            StringBuilder sb = new StringBuilder();
-
-            sb.AppendLine("SELECT");
-            sb.AppendLine("  CASE");
-            sb.AppendLine("    WHEN T1.CD_CSTMR = T1.CD_KANRENCSTMR");
-            sb.AppendLine("    THEN '1'");
-            sb.AppendLine("    ELSE '0'");
-            sb.AppendLine("    END AS KB_ONAJI");
-            sb.AppendLine("  , T2.KN_OKYAKUSE AS KN_SIYOSEI");
-            sb.AppendLine("  , T2.KN_OKYAKUME AS KN_SIYOMEI");
-            sb.AppendLine("  , T2.KJ_OKYAKUM AS KJ_SIYOM");
-            sb.AppendLine("FROM");
-            sb.AppendLine("  TVWL013T T1");
-            sb.AppendLine("  LEFT JOIN TVWL010T T2");
-            sb.AppendLine("    ON T1.CD_KANRENCSTMR = T2.CD_CSTMR");
-            sb.AppendLine("    AND T2.CD_KAISYA = :CD_KAISYA");
-            sb.AppendLine("WHERE");
-            sb.AppendLine("  T1.CD_VCL = :CD_VCL");
-            sb.AppendLine("  AND T1.CD_CSTMR = :CD_CSTMR");
-            sb.AppendLine("  AND T1.KB_ZOKUGARA = '0'");
-
-            command.CommandText = sb.ToString();
-
-            // パラメータ構築
-            command.Add(":CD_KAISYA", CdKaisya);
-            command.Add(":CD_VCL", CdVcl);
-            command.Add(":CD_CSTMR", CdCstmr);
-
-            DataTable dt = new DataTable();
-            this.Fill(dt, command);
-
-            return dt;
-        }
-
-        /// <summary>
         /// スタッフ情報を取得
         /// </summary>
         /// <param name="CdKaisya">会社コード</param>
@@ -692,7 +645,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="CdStaff">担当スタッフコード</param>
         /// <returns></returns>
-        public String GetStaffMe(string kaisyaCd, string tenpoCd, string CdStaff)
+        public string GetStaffMe(string kaisyaCd, string tenpoCd, string CdStaff)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -726,7 +679,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="CdStaff">担当スタッフコード</param>
         /// <returns></returns>
-        public String GetPStaffMe(string kaisyaCd, string tenpoCd, string CdStaff)
+        public string GetPStaffMe(string kaisyaCd, string tenpoCd, string CdStaff)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -789,6 +742,101 @@ namespace Lexus.Omotenashi.L2DbAccess
                 return "0";
             }else{
                 return "1";
+            }
+        }
+
+        /// <summary>
+        /// 購入店舗名
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public string GetMjKonyutenpo(decimal CdVcl, decimal CdCstmr)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("     SELECT M201.KJ_TENTANMS ");
+            sb.AppendLine("      FROM");
+            sb.AppendLine("           TVWL011T T011 ");
+            sb.AppendLine(" LEFT JOIN TBV0200M@AI21J M200 ");
+            sb.AppendLine("        ON ");
+            sb.AppendLine("           T011.CD_KAISYA = M200.CD_KAISYA ");
+            sb.AppendLine("       AND T011.CD_HANKAISY = M200.CD_HANBAITN ");
+            sb.AppendLine(" LEFT JOIN TBV0201M@AI21J M201 ");
+            sb.AppendLine("        ON ");
+            sb.AppendLine("           M201.CD_KAISYA = M200.CD_KAISYA ");
+            sb.AppendLine("       AND M201.CD_TENPO = T011.CD_HANTENPO ");
+            sb.AppendLine("     WHERE ");
+            sb.AppendLine("           T011.CD_VCL = :CD_VCL ");
+            sb.AppendLine("       AND T011.CD_CSTMR = :CD_CSTMR ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_VCL", CdVcl);
+            command.Add(":CD_CSTMR", CdCstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 0)
+            {
+                return "";
+            }
+            else
+            {
+                return dt.Rows[0]["KJ_TENTANMS"].ToString();
+            }
+        }
+
+        /// <summary>
+        /// 誕生日フラグ
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <returns></returns>
+        public string GetFgTanjyobi(string kaisyaCd, string CdDcstmr) {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("     SELECT M201.KJ_TENTANMS ");
+            sb.AppendLine("      FROM");
+            sb.AppendLine("           TVWL011T T011 ");
+            sb.AppendLine(" LEFT JOIN TBV0200M@AI21J M200 ");
+            sb.AppendLine("        ON ");
+            sb.AppendLine("           T011.CD_KAISYA = M200.CD_KAISYA ");
+            sb.AppendLine("       AND T011.CD_HANKAISY = M200.CD_HANBAITN ");
+            sb.AppendLine(" LEFT JOIN TBV0201M@AI21J M201 ");
+            sb.AppendLine("        ON ");
+            sb.AppendLine("           M201.CD_KAISYA = M200.CD_KAISYA ");
+            sb.AppendLine("       AND M201.CD_TENPO = T011.CD_HANTENPO ");
+            sb.AppendLine("     WHERE ");
+            sb.AppendLine("           T011.CD_VCL = :CD_VCL ");
+            sb.AppendLine("       AND T011.CD_CSTMR = :CD_CSTMR ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_VCL", kaisyaCd);
+            command.Add(":CD_CSTMR", CdDcstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 0)
+            {
+                return "";
+            }
+            else
+            {
+                return dt.Rows[0]["KJ_TENTANMS"].ToString();
             }
         }
 

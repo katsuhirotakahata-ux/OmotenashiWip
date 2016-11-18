@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
     /// <summary> 
     /// —ˆ“X—\’èƒŠƒXƒgDTO
     /// </summary> 
-    public class TVWL101TDTO
+    public class TVWL101TDTO : IComparable<TVWL101TDTO>
     {
         /// <summary>
         /// —\–ñID
@@ -347,6 +347,11 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
+
+        public int CompareTo(TVWL101TDTO other)
+        {
+            return this.CdMokuteki.CompareTo(other.CdMokuteki);
+        }
     }
 }
 
