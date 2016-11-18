@@ -99,7 +99,8 @@
             OC9L00211.setControllerPath('@Url.Content("~/OC9L00211")');
             OC9L00212.setControllerPath('@Url.Content("~/OC9L00212")');
             OC9L00213.setControllerPath('@Url.Content("~/OC9L00213")');
-            loadParts('02', '108', 1, 2, 3, 4, 5, 10);
+            //loadParts('02', '108', 1, 2, 3, 4, 5, 10);
+            loadParts(@Model.kaiyaCd, @Model.tenpoCd, 1, 2, 3, @Model.rttCd, 5, 10);
         });
 
         // 登録ボタン押下
