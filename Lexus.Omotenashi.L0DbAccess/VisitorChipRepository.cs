@@ -88,7 +88,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     CD_SKSISYA,");
             sb.AppendLine("     CD_KSNSYA,");
             sb.AppendLine("     CD_SKSIKINO,");
-            sb.AppendLine("     CD_KSNKINO)");
+            sb.AppendLine("     CD_KSNKINO,");
+            sb.AppendLine("     DD_TAITEN)");
             sb.AppendLine(" SELECT");
             sb.AppendLine("     CD_KAISYA,");
             sb.AppendLine("     CD_TENPO,");
@@ -106,7 +107,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     :USER_ID,");
             sb.AppendLine("     :USER_ID,");
             sb.AppendLine("     :PROGRAM_ID,");
-            sb.AppendLine("     :PROGRAM_ID");
+            sb.AppendLine("     :PROGRAM_ID,");
+            sb.AppendLine("     NULL");
             sb.AppendLine("   FROM TVWL310T");
             sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("    AND CD_TENPO  = :CD_TENPO");
@@ -138,7 +140,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo)
+        public int SetChipDataMerge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:統合 (AC9L30322)");

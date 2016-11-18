@@ -166,7 +166,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // チップデータに削除フラグを立てる
             SqlTraceLog(LogDiv.SQL_START, "DelMargeChip");
-            int cnt = this.DbContext.VisitorChipRepository.SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, chipNo);
+            int cnt = this.DbContext.VisitorChipRepository.SetChipDataMerge(kaisyaCd, tenpoCd, rttCd, chipNo);
             SqlTraceLog(LogDiv.SQL_END, "DelMargeChip");
             if (cnt <= 0)
                 throw new ApplicationException("DB Update Err (AC9L30322 SetChipDataMarge " +

@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        int SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo);
+        int SetChipDataMerge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo);
 
         /// <summary>
         /// お客様チップを登録 (TVWL310T)
