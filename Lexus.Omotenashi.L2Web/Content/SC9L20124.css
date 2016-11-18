@@ -208,3 +208,11 @@ popupFooter */
     -webkit-tap-highlight-color: #000000;
     border-radius: 20px;
 }
+.closebtn{
+    position: absolute;
+    float: right;
+    color: #AAAAAA;
+    right: 15px;
+    top: 5px;
+    font-size: 30px;
+}

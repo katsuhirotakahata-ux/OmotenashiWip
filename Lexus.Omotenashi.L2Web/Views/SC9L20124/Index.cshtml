@@ -28,6 +28,7 @@
 
     <div class="popup">
         <input type="hidden" id="RttCd" value="@Model.RttCd" />
+        <div class="closebtn">ⓧ</div>
         <div class="popupHeader">非通知ナンバー 追加</div>
         <div class="popupContentsArea">
             <div class="popupInputArea">
@@ -92,6 +93,9 @@
     $(function () {
         // Cancelボタン押下
         $('#popupCancel').on('click', function (e) {
+            SC9L20124_ClosePopUp();
+        });
+        $('.closebtn').on('click', function (e) {
             SC9L20124_ClosePopUp();
         });
 
