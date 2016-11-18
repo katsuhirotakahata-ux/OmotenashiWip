@@ -10,6 +10,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30304;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -40,108 +41,59 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// コンストラクタ
         /// </summary>
         /// <param name="serviceContext">サービスコンテキスト</param>
-        public SC9L30304Service(L3ServiceContext serviceContext) : base(serviceContext)
+        public SC9L30304Service(L3ServiceContext serviceContext)
+            : base(serviceContext)
         {
         }
         #endregion
 
         #region メソッド
+
         /// <summary>
         /// 呈茶実績画面の画面情報取得
         /// </summary>
-        /// <param name="ck">共通キークラス</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rttCd">来店通知ID</param>
-        /// <param name="tAreaCd">店内エリアコード</param>
+        /// <param name="rchipNo">チップNo</param>
         /// <returns>呈茶実績登録画面モデル</returns>
-        public SC9L30304Model GetTeicyaJissekiInfo(CommonKey ck, int rttCd, string tAreaCd)
+        public SC9L30304Model GetTeicyaJissekiInfo(string kaisyaCd, string tenpoCd, int rttCd, int rchipNo)
         {
+            // ログ
+
             SC9L30304Model model = new SC9L30304Model();
-            // 入力チェック
-            if (ck == null ||
-                Util.IsNullOrEmpty(ck.KaisyaCd) ||
-                Util.IsNullOrEmpty(ck.TenpoCd)) //||
-                /*kaotutiCds == null)*/
-            {
-                model.Result = ReturnCode.ERR_ARG;
-                return model;
-            }
 
-            try
-            {
-                // 呈茶マスタ情報の取得
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMaster"));
-                DataTable teicyaMaster = DbContext.SC9L30304.GetTeicyaMaster(ck.KaisyaCd, ck.TenpoCd);
-                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetTeicyaMaster"));
+            // 会社コード
+            if (string.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException("Argment Err (SC9L30304:GetTeicyaJissekiInfo  kaisyaCd)");
 
-                var drinkData = new List<L30304_Drink>(0);
-                if (teicyaMaster.Rows.Count > 0)
-                {
-                    CommonUtil.SetDTOListValueFromDataTable(drinkData, teicyaMaster);
-                }
+            // 店舗コード
+            if (string.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException("Argment Err (SC9L30304:GetTeicyaJissekiInfo  CdTenpo)");
 
-                // 来店者情報の取得
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCustomerData"));
-                DataTable customerData = DbContext.SC9L30304.GetCustomerData(ck.KaisyaCd, ck.TenpoCd, rttCd/*, kaotutiCds*/);
-                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetCustomerData"));
+            // 呈茶マスタ情報の取得
+            // ログ
+            List<SC9L30304_Drink_DTO> teicyaMaster = DbContext.SC9L30304.GetTeicyaMaster(kaisyaCd, tenpoCd);
+            // ログ
 
-                var customerList = new List<L30304_Visitor>();
-                if (teicyaMaster.Rows.Count > 0)
-                {
-                    //CommonUtil.SetDTOListValueFromDataTable(customerList, customerData);
-                    for (int i = 0; i < customerData.Rows.Count; i++)
-                    {
-                        L30304_Visitor customer = new L30304_Visitor();
-                        customer.mjSkaoimg = customerData.Rows[i]["MJ_SKAOIMG"].ToString();
-                        customer.kbZokugara = ConfigureRelationship(customerData.Rows[i]["KB_ZOKUGARA"].ToString());
-                        customer.cdDrink = customerData.Rows[i]["CD_DRINK"].ToString();
-                        customerList.Add(customer);
-                    }
-                }
+            // 来店者情報の取得
+            // ログ
+            List<SC9L30304_Visitor_DTO> customerData = DbContext.SC9L30304.GetCustomerData(kaisyaCd, tenpoCd, rttCd);
+            // ログ
 
-                // テーブルNoの取得
+            // テーブルNoの取得
+            // ログ
+            List<SC9L30304_TableNo_DTO> tableList = DbContext.SC9L30304.GetTableNo(kaisyaCd, tenpoCd, rttCd);
+            // ログ
 
-                model.DrinkData = drinkData.ToArray();
-                model.VisitorData = customerList.ToArray();
-                model.Result = ReturnCode.SUCCESS;
-            }
-            catch (Exception ex)
-            {
-                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, UserId, ReturnCode.ERR_SEQUENCE, ex));
-            }
+            model.SetRepository(teicyaMaster, customerData, tableList);
+            model.Result = ReturnCode.SUCCESS;
+
+            // ログ
+
             return model;
         }
 
-        /// <summary>
-        /// 続柄の設定
-        /// </summary>
-        /// <param name="zokugara">続柄区分</param>
-        /// <returns>続柄名称</returns>
-        private String ConfigureRelationship(string zokugara)
-        {
-            string relationship = "";
-            switch (zokugara) // TODO: L2の定数で実装されると考えられる
-            {
-                case "0":
-                    relationship = "ご本人";
-                    break;
-                case "1":
-                    relationship = "配偶者";
-                    break;
-                case "2":
-                    relationship = "お子様";
-                    break;
-                case "3":
-                    relationship = "ご両親";
-                    break;
-                case "4":
-                    relationship = "ご友人";
-                    break;
-                default:
-                    relationship = "その他";
-                    break;
-            }
-            return relationship;
-        }
         #endregion
     }
 }

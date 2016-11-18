@@ -1,4 +1,7 @@
-﻿using Lexus.Omotenashi.Common.DbUtil.Attribute;
+﻿using System;
+using System.Collections.Generic;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30304;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
@@ -13,66 +16,157 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public int Result { get; set; }
 
         /// <summary>
-        ///  顧客情報の集合
+        /// 店内エリア名
         /// </summary>
-        public L30304_Visitor[] VisitorData { get; set; }
+        public string MjTaname { get; set; }
 
         /// <summary>
-        /// 呈茶マスタリスト
+        /// 現在着席しているテーブルNO
         /// </summary>
-        public L30304_Drink[] DrinkData { get; set; }
+        public string CdTableNo { get; set; }
+
+        /// <summary>
+        ///  顧客情報の集合
+        /// </summary>
+        public VisitorData[] VisitorData { get; set; }
+
+        /// <summary>
+        /// 呈茶リスト
+        /// </summary>
+        public DrinkData[] DrinkData { get; set; }
+
+        /// <summary>
+        /// 現在エリアに存在するテーブルNO情報
+        /// </summary>
+        public string[] CdTableNoData { get; set; }
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public SC9L30304Model()
+        public void SetRepository(
+            List<SC9L30304_Drink_DTO> drinkDTO,
+            List<SC9L30304_Visitor_DTO> visitorDTO,
+            List<SC9L30304_TableNo_DTO> tableNoDTO)
         {
-            VisitorData = null;
-            DrinkData = null;
+            // 呈茶リストの格納
+            List<DrinkData> dList = new List<DrinkData>(0);
+            if (drinkDTO != null && drinkDTO.Count > 0)
+            {
+                for (int i = 0; i < drinkDTO.Count; i++)
+                {
+                    DrinkData data = new DrinkData();
+                    data.cdDrink = drinkDTO[i].cdDrink;
+                    data.drinkName = drinkDTO[i].drinkName;
+                    dList.Add(data);
+                }
+            }
+            DrinkData = dList.ToArray();
+
+            // 顧客情報の集合の格納
+            List<VisitorData> vList = new List<VisitorData>(0);
+            if (visitorDTO != null && visitorDTO.Count > 0)
+            {
+                // 店内エリア名の格納
+                MjTaname = visitorDTO[0].MjTaname;
+                // テーブルNOの格納
+                CdTableNo = visitorDTO[0].CdTableNo;
+                for (int i = 0; i < visitorDTO.Count; i++)
+                {
+                    VisitorData data = new VisitorData();
+                    data.cdCstmr = visitorDTO[i].CdCstmr;
+                    data.cdDrink = visitorDTO[i].CdDrink;
+                    data.kbZokugara = ConfigureRelationship(visitorDTO[i].KbZokugara);
+                    data.mjSkaoimg = visitorDTO[i].MjSkaoimg;
+                    vList.Add(data);
+                }
+            }
+            VisitorData = vList.ToArray();
+
+            // テーブルNOリストの格納
+            List<string> tList = new List<string>(0);
+            if (tableNoDTO != null && tableNoDTO.Count > 0)
+            {
+                for (int i = 0; i < tableNoDTO.Count; i++)
+                {
+                    string data = tableNoDTO[i].noTable;
+                    tList.Add(data);
+                }
+            }
+            CdTableNoData = tList.ToArray();
+        }
+
+        /// <summary>
+        /// 続柄の設定
+        /// </summary>
+        /// <param name="zokugara">続柄区分</param>
+        /// <returns>続柄名称</returns>
+        private String ConfigureRelationship(string zokugara)
+        {
+            string relationship = "";
+            switch (zokugara) // TODO: L2の定数で実装されると考えられる
+            {
+                case "0":
+                    relationship = "ご本人";
+                    break;
+                case "1":
+                    relationship = "配偶者";
+                    break;
+                case "2":
+                    relationship = "お子様";
+                    break;
+                case "3":
+                    relationship = "ご両親";
+                    break;
+                case "4":
+                    relationship = "ご友人";
+                    break;
+                default:
+                    relationship = "その他";
+                    break;
+            }
+            return relationship;
         }
     }
 
     /// <summary>
-    /// 顧客情報
+    /// 顧客情報の集合
     /// </summary>
-    public class L30304_Visitor
+    public class VisitorData
     {
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public int cdCstmr { get; set; }
+
         /// <summary>
         /// 顔画像(S)パス
         /// </summary>
-        [Column("MJ_SKAOIMG")]
         public string mjSkaoimg { get; set; }
 
         /// <summary>
         /// 続柄
         /// </summary>
-        [Column("KB_ZOKUGARA")]
         public string kbZokugara { get; set; }
 
         /// <summary>
         /// ドリンクID
         /// </summary>
-        [Column("CD_DRINK")]
         public string cdDrink { get; set; }
-
     }
 
     /// <summary>
-    /// 呈茶マスタリスト
+    /// 呈茶リスト
     /// </summary>
-    public class L30304_Drink
+    public class DrinkData
     {
         /// <summary>
         /// ドリンクID
         /// </summary>
-        [Column("CD_DRINK")]
         public string cdDrink { get; set; }
 
         /// <summary>
         /// ドリンク名称
         /// </summary>
-        [Column("MJ_DNAME")]
         public string drinkName { get; set; }
     }
-
 }

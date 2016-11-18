@@ -29,7 +29,22 @@ var L30304Const;
     /**
      * 画面Model.
      */
-    L30304Model = {},
+    L30304Model = {
+
+        ///* 設定 */
+        //Setting: {
+
+        //    /* 会社コード */
+        //    kaisyaCd: '',
+
+        //    /* 店舗コード */
+        //    tenpoCd: '',
+
+        //    /* 来店通知ID */
+        //    rttCd: -1,
+
+        //},
+    },
 
     /**
      * 画面内定数.
@@ -40,6 +55,15 @@ var L30304Const;
      * 画面処理.
      */
     L30304 = {
+
+        Load: function () {
+            ///* 各パラメータ設定 */
+            //var kaisyaCd = L30304Model.Setting.kaisyaCd;
+            //var tenpoCd = L30304Model.Setting.tenpoCd;
+            //var rttCd = L30304Model.Setting.rttCd;
+
+            //console.log(kaisyaCd);
+        },
 
         /**
          * 呈茶マスタ設定画面を呼び出す処理
@@ -192,8 +216,8 @@ $(function () {
 
         if (minInline != minBase) {
             minInline -= 1;
-            $("#L30304-TableNo-Data-" + minInline).css('display', 'inline-block');
-            $("#L30304-TableNo-Data-" + maxInline).css('display', 'none');
+            $("#L30304-TableNo-Data-" + ("0" + minInline).slice(-2) ).css('display', 'inline-block');
+            $("#L30304-TableNo-Data-" + ("0" + maxInline).slice(-2) ).css('display', 'none');
         }
     });
 
@@ -214,8 +238,8 @@ $(function () {
 
         if (maxInline != maxBase) {
             maxInline += 1;
-            $("#L30304-TableNo-Data-" + minInline).css('display', 'none');
-            $("#L30304-TableNo-Data-" + maxInline).css('display', 'inline-block');
+            $("#L30304-TableNo-Data-" + ("0" + minInline).slice(-2) ).css('display', 'none');
+            $("#L30304-TableNo-Data-" + ("0" + maxInline).slice(-2) ).css('display', 'inline-block');
         }
     });
 
