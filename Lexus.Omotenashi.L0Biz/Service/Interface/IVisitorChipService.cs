@@ -32,6 +32,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="RttCd"></param>
         /// <param name="CstmrCd"></param>
         /// <returns></returns>
-        void SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, int RttCd, int CstmrCd);
+        int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, int RttCd, int CstmrCd);
     }
 }

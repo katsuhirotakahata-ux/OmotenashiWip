@@ -34,6 +34,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             SQL_END
         }
 
+        public enum ErrCode
+        {
+            OK = 0                            /* Errなし                    */
+        }
         /// <summary>
         /// 登録可能なチップの最大数
         /// </summary>
@@ -85,7 +89,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}, ChipNo:{4}, operationKb:{5}"
                                     , kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo, operationKb));
-
+            
             // 必須項目チェック
             if (String.IsNullOrEmpty(kaisyaCd))
                 throw new ArgumentException("Argment Err (kaisyaCd)");
@@ -111,6 +115,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
         }
 
         /// <summary>
@@ -184,12 +189,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="operationKb"></param>
         /// <param name="RttCd"></param>
         /// <param name="CstmrCd"></param>
-        public void SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, int RttCd, int CstmrCd)
+        public int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, int RttCd, int CstmrCd)
         {
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("SetVisitorChip Begin. kaisyaCd:{0}, tenpoCd:{1}, operationKb:{2}, RttCd:{3}, CstmrCd:{4}"
                                     , kaisyaCd, tenpoCd, operationKb, RttCd, CstmrCd));
-            
+
+            var ret = (int)ErrCode.OK;
             // 必須項目チェック
             if (String.IsNullOrEmpty(kaisyaCd))
                 throw new ArgumentException("Argment Err (kaisyaCd)");
@@ -210,7 +216,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     }
                     break;
                 case OPERATION.DELETE:  //削除
-                    var KbDelete = "1";
+                    var KbDelete = "2";
                     SetUpdateChip(kaisyaCd, tenpoCd, RttCd, KbDelete);
                     break;
                 case OPERATION.RESTORE: //復元
@@ -223,6 +229,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             Log.Info(string.Format("SetVisitorChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
         }
 
         /// <summary>

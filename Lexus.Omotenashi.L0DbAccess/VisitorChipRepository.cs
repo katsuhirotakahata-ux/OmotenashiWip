@@ -319,7 +319,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("  --お客様チップ作成 (TVWL301T) ");
-            sb.AppendLine("  INSERT INTO TVWL301T ");
+            sb.AppendLine("  INSERT INTO TVWL301 ");
             sb.AppendLine("   (CD_KAISYA,         ");
             sb.AppendLine("    CD_TENPO,          ");
             sb.AppendLine("    CD_CSTMR,          ");
@@ -379,7 +379,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_RTT", RttCd);
+            cmd.Add(":CD_RT", RttCd);
             cmd.Add(":KB_DELETE", deleteKb);
 
             int count = this.ExecuteNonQuery(cmd);
