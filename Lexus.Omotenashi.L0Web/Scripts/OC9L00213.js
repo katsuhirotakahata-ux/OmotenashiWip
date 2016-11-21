@@ -37,6 +37,25 @@ OC9L00213.RaitenTutiId = 0;
 OC9L00213.CustomerId = 0;
 
 /**
+ * コールバック関数
+ */
+var fCallBackVisitorChage = null;
+var fCallBackVisitorDelete = null;
+var fCallBackCommit = null;
+
+OC9L00213.SetCallBackVisitorChage = function(CallBackVisitorChage){
+    fCallBackVisitorChage = CallBackVisitorChage;
+}
+
+OC9L00213.SetCallBackVisitorChage = function(CallBackVisitorChage){
+    fCallBackVisitorDelete = CallBackVisitorDelete;
+}
+
+OC9L00213.SetCallBackVisitorChage = function (CallBackVisitorChage) {
+    fCallBackCommit = CallBackCommit;
+}
+
+/**
  * 削除データ情報
  */
 OC9L00213.DelFace = [];
@@ -229,6 +248,14 @@ delbtnClick = function (e) {
             $(target).click();
         }
     }
+
+    if (fCallBackVisitorDelete && (typeof fCallBackVisitorDelete === 'function')) {
+        var ob = {
+            cstmrId: $(this).parent().attr('id'),
+            kaotutiId: $('img', $(this).parent()).attr('id'),
+        };
+        fCallBackVisitorDelete(ob);
+    }
 }
 
 facechipClick = function (e) {
@@ -240,6 +267,14 @@ facechipClick = function (e) {
         var index = $('.faceList span').index(this);
         $('.visitorInfo:not(.hidden)').addClass('hidden');
         $('.visitorInfo:eq(' + index + ')').removeClass('hidden');
+
+        if(fCallBackVisitorChage && (typeof fCallBackVisitorChage === 'function')){
+            var ob = {
+                cstmrId:$(this).attr('id'),
+                kaotutiId:$('img',$(this)).attr('id'),
+            };
+            fCallBackVisitorChage(ob);
+        }
     }
 }
 
