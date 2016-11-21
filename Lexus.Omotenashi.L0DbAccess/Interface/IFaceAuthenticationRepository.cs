@@ -21,8 +21,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="okyakuMeiKana">お客様カナ名</param>
         /// <param name="okyakuMeiKanji">お客さま名漢字</param>
         /// <param name="zokugaraKbn">続柄区分</param>
-        /// <returns>処理結果</returns>
-        int LinkFacePicToVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
+        /// <returns>来店チップへ紐づけた顧客ID</returns>
+        decimal LinkFacePicToVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
             , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
 
         /// <summary>
@@ -36,8 +36,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="okyakuMeiKana">お客様カナ名</param>
         /// <param name="okyakuMeiKanji">お客さま名漢字</param>
         /// <param name="zokugaraKbn">続柄区分</param>
-        /// <returns>処理結果</returns>
-        int UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
+        /// <returns>更新した顧客ID</returns>
+        decimal UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
 
 
         /// <summary>
