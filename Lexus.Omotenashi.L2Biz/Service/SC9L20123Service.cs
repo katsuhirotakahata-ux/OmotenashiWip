@@ -13,6 +13,7 @@ using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Configuration;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L2Biz.Util;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
@@ -85,7 +86,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="KjOkyakum"></param>
         /// <param name="NoTel"></param>
         /// <returns></returns>
-        public int CreateNewCustomer(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr)
+        public string CreateNewCustomer(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string flgToho, string visitPurposeSel,string mode, ref decimal? OutCdVcl, ref decimal? OutCdCstmr)
         {
 
             var customerEntity = new TVWL010TDTO();
@@ -246,7 +247,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
             else
             {
-                return 0;
+                return WebServiceUtil.Succeed;
             }
 
             if (dtOmtns == null || dtOmtns.Rows.Count == 0)
@@ -265,7 +266,42 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 renkeiEntity.CdKsnkino = ProgramId;
             }
 
-            return l2ServiceContext.IC9L20101Service.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+            OutCdCstmr = customerEntity.CdCstmr;
+            OutCdVcl = carEntity.CdVcl;
+
+            var cnt = l2ServiceContext.IC9L20101Service.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+            if (string.IsNullOrEmpty(mode))
+            {
+                return WebServiceUtil.Succeed;
+            }
+
+            TVWL225TDTO notifyEntity = new TVWL225TDTO()
+            {
+                CdKaisya = kaisyaCd,
+                CdTenpo = tenpoCd,
+                DtKenti = DateTime.Now,
+                KjRikusim = rikusimKj,
+                KbNosyasyu = noSyasyuKb,
+                CdNogyotai = noGyotaiCd,
+                NoNoseiri = noSeiriNo,
+                CdGcamera = visitPurposeSel,
+                KbSyasyu = null,
+                MjVclpicnm = null,
+                KbInout = null,
+                KbRtt = "0"
+            };
+
+            var resultCode = l2ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+            {
+                Notification = notifyEntity,
+                VehicleInfo = carEntity,
+                CustomerInfo = customerEntity,
+                FgToho = flgToho ?? "0",
+                FgSraiten = "0",
+                DtZraiten = null
+            });
+
+            return resultCode;
         }
 
         #endregion

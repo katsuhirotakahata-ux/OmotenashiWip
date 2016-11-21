@@ -38,6 +38,26 @@ OC9L00212.RaitenTutiId = 0;
 OC9L00212.RaitenMokutekiCode = 0;
 
 /**
+ * 対象データの来店目的名称
+ */
+OC9L00212.RaitenMokutekiName = "";
+
+/**
+ * 対象データの待ち/外出区分
+ */
+OC9L00212.MatiGaisyutuKbn = 0;
+
+/**
+ * 対象データの戻り予定日(dd/mm形式の文字列)
+ */
+OC9L00212.ModoriDate = "";
+
+/**
+ * 対象データの戻り予定時間(ｈｈ/mi形式の文字列)
+ */
+OC9L00212.ModoriTime = "";
+
+/**
  * 受付情報を読み込みます。
  * @param {string} KaisyaCode - 会社コード
  * @param {string} TenpoCode - 会社コード
@@ -45,11 +65,15 @@ OC9L00212.RaitenMokutekiCode = 0;
  * @param {number} RaitenMokutekiCode - 来店目的コード
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00212.load = function(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode) {
+OC9L00212.load = function(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode, RaitenMokutekiName, MatiGaisyutuKbn, ModoriDate, ModoriTime) {
   OC9L00212.KaisyaCode = KaisyaCode;
   OC9L00212.TenpoCode = TenpoCode;
   OC9L00212.RaitenTutiId = RaitenTutiId;
   OC9L00212.RaitenMokutekiCode = RaitenMokutekiCode;
+  OC9L00212.RaitenMokutekiName = RaitenMokutekiName;
+  OC9L00212.MatiGaisyutuKbn = MatiGaisyutuKbn;
+  OC9L00212.ModoriDate = ModoriDate;
+  OC9L00212.ModoriTime = ModoriTime;
   var dfd = jQuery.Deferred();
   $.ajax({
     type: 'POST',
@@ -59,6 +83,10 @@ OC9L00212.load = function(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCod
       'TenpoCode': TenpoCode,
       'RaitenTutiId': RaitenTutiId,
       'RaitenMokutekiCode': RaitenMokutekiCode,
+      'RaitenMokutekiName': RaitenMokutekiName,
+      'MatiGaisyutuKbn': MatiGaisyutuKbn,
+      'ModoriDate': ModoriDate,
+      'ModoriTime': ModoriTime,
     },
     success: function(data) {
       OC9L00212.setModel(data);

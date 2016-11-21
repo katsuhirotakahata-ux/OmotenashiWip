@@ -31,6 +31,29 @@ OC9L00213.TenpoCode = 0;
  * 対象データの来店通知ID
  */
 OC9L00213.RaitenTutiId = 0;
+/**
+ * 対象データの顧客ID
+ */
+OC9L00213.CustomerId = 0;
+
+/**
+ * コールバック関数
+ */
+var fCallBackVisitorChage = null;
+var fCallBackVisitorDelete = null;
+var fCallBackCommit = null;
+
+OC9L00213.SetCallBackVisitorChage = function(CallBackVisitorChage){
+    fCallBackVisitorChage = CallBackVisitorChage;
+}
+
+OC9L00213.SetCallBackVisitorChage = function(CallBackVisitorChage){
+    fCallBackVisitorDelete = CallBackVisitorDelete;
+}
+
+OC9L00213.SetCallBackVisitorChage = function (CallBackVisitorChage) {
+    fCallBackCommit = CallBackCommit;
+}
 
 /**
  * 削除データ情報
@@ -44,29 +67,30 @@ OC9L00213.DelFace = [];
  * @param {number} RaitenTutiId - 来店通知ID
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00213.load = function(KaisyaCode, TenpoCode, RaitenTutiId) {
-  OC9L00213.KaisyaCode = KaisyaCode;
-  OC9L00213.TenpoCode = TenpoCode;
-  OC9L00213.RaitenTutiId = RaitenTutiId;
-  var dfd = jQuery.Deferred();
-  $.ajax({
-    type: 'POST',
-    url: OC9L00213.controllerPath + '/Load',
-    data: {
-      'KaisyaCode': KaisyaCode,
-      'TenpoCode': TenpoCode,
-      'RaitenTutiId': RaitenTutiId,
-    },
-    success: function (data) {
-      OC9L00213.setModel(data);
-      dfd.resolve();
-    },
-    error: function(XMLHttpRequest, textStatus, errorThrown) {
-      console.error(XMLHttpRequest);
-      dfd.reject('来店者情報の読み込みに失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-    }
-  });
-  return dfd.promise();
+OC9L00213.load = function(KaisyaCode, TenpoCode, RaitenTutiId,CustomerId) {
+    OC9L00213.KaisyaCode = KaisyaCode;
+    OC9L00213.TenpoCode = TenpoCode;
+    OC9L00213.RaitenTutiId = RaitenTutiId;
+    OC9L00213.CustomerId = CustomerId;
+    var dfd = jQuery.Deferred();
+    $.ajax({
+        type: 'POST',
+        url: OC9L00213.controllerPath + '/Load',
+        data: {
+            'KaisyaCode': KaisyaCode,
+            'TenpoCode': TenpoCode,
+            'RaitenTutiId': RaitenTutiId,
+        },
+        success: function (data) {
+            OC9L00213.setModel(data);
+            dfd.resolve();
+        },
+        error: function(XMLHttpRequest, textStatus, errorThrown) {
+            console.error(XMLHttpRequest);
+            dfd.reject('来店者情報の読み込みに失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        }
+    });
+    return dfd.promise();
 }
 
 /**
@@ -178,7 +202,11 @@ OC9L00213.setModel = function(data) {
     if ($('.faceList:not(.pac) span:first').length == 0) {
         $('.visitorinitInfo').show();
     } else {
-        $('.faceList:not(.pac) span:first').click();
+        if (OC9L00213.CustomerId == null || $('#' + OC9L00213.CustomerId).length == 0) {
+            $('.faceList:not(.pac) span:first').click();
+        } else {
+            $('#' + OC9L00213.CustomerId).click();
+        }
     }
 
     //INPUT修正
@@ -220,6 +248,14 @@ delbtnClick = function (e) {
             $(target).click();
         }
     }
+
+    if (fCallBackVisitorDelete && (typeof fCallBackVisitorDelete === 'function')) {
+        var ob = {
+            cstmrId: $(this).parent().attr('id'),
+            kaotutiId: $('img', $(this).parent()).attr('id'),
+        };
+        fCallBackVisitorDelete(ob);
+    }
 }
 
 facechipClick = function (e) {
@@ -231,6 +267,14 @@ facechipClick = function (e) {
         var index = $('.faceList span').index(this);
         $('.visitorInfo:not(.hidden)').addClass('hidden');
         $('.visitorInfo:eq(' + index + ')').removeClass('hidden');
+
+        if(fCallBackVisitorChage && (typeof fCallBackVisitorChage === 'function')){
+            var ob = {
+                cstmrId:$(this).attr('id'),
+                kaotutiId:$('img',$(this)).attr('id'),
+            };
+            fCallBackVisitorChage(ob);
+        }
     }
 }
 
