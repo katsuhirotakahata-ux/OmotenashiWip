@@ -164,12 +164,24 @@
          margin: 0;
          width: 100%;
      }
+     .L30302-main-info {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: space-between;
+        width: auto;
+     }
+     .L30302-name-area {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+     }
     </style>
 
     <div class="L3-Drop-Shadow L3-Chip-Size-Large L30302-large-chip {chipColor}"
          draggable="true"
-         ondragstart="{_onDragStart}"
-         ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
+         ondragstart="{_onDragStart}" ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
          ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}">
         <!-- 上段 -->
         <div class="L30302-top">
@@ -186,15 +198,22 @@
                     <p style="margin: 5px;">{visitor.scName}</p>
                 </div>
             </div>
-            <div style="display: flex; flex-direction: column; width: auto; height: 100%; justify-content: space-between;">
-                <div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+            <div class="L30302-main-info">
+                <div class="L30302-name-area">
                     <!-- 名前 -->
-                    <span if="{visitor.same != '1'}" class="L30302-company-name">
-                        {visitor.userSei}
-                    </span>
-                    <span class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
-                        {visitor.kanaSei} 様
-                    </span>
+                    <div if="{visitor.newFlag == '1'}">
+                        <span class="L30302-name L30302-name-large">
+                            新規お客様
+                        </span>
+                    </div>
+                    <div if="{visitor.newFlag != '1'}">
+                        <span if="{visitor.same != '1'}" class="L30302-company-name">
+                            {visitor.userSei}
+                        </span>
+                        <span class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
+                            {visitor.kanaSei} 様
+                        </span>
+                    </div>
                 </div>
                 <!-- 同伴者写真 -->
                 <div class="L30302-row" style="justify-content: flex-start;  width: 100%; margin: 0;">

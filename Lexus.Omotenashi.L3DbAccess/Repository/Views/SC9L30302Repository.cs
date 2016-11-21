@@ -194,6 +194,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string MJ_RYUUI = "MJ_RYUUI";          // 留意事項区分
         public const string FG_TOKUBETU = "FG_TOKUBETU";    // 特記事項有無フラグ
         public const string FG_TANJYOBI = "FG_TANJYOBI";    // 誕生日フラグ
+        public const string FG_NEW = "FG_NEW";              // 新規フラグ
         public const string KB_ONAJI = "KB_ONAJI";          // お客様名同一フラグ
         public const string KN_OKYAKUSE = "KN_OKYAKUSE";    // 名義カナ姓
         public const string KN_OKYAKUME = "KN_OKYAKUME";    // 名義カナ名
@@ -334,6 +335,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.FG_RYUUI,
                         L225T.FG_TOKUBETU,
                         L225T.FG_TANJYOBI,
+                        L225T.FG_NEW,
 
                         L222M.CD_SYAIN,
                         L222M.KJ_SYAINMEI,

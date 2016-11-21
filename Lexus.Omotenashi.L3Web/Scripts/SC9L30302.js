@@ -572,7 +572,7 @@ var L30302Model;
                 '&NO_RCHIP=' + encodeURIComponent(chipNo);
             L3Common.openPopup({
                 id: L30302.POPUP,
-                size: [650, 650],
+                size: [900, 650],
                 posi: ['16', '32'],
                 src: url,
                 zidx: 999

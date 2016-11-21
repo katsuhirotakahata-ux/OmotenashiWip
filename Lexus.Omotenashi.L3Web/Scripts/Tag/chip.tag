@@ -149,7 +149,6 @@
          font-size: 10px;
          padding: 0;
      }
-     }
      .L30302-info-icon-area {
          align-content: center;
          display: flex;
@@ -172,16 +171,8 @@
          padding: 0;
          width: 100%;
      }
-     .L30302-alert {
-         background: rgba(255, 128, 128, 0.5);
-         border-radius: 5px;
-         height: 100%;
-         left: 0;
-         position: absolute;
-         top: 0;
-         width: 100%;
-     }
     </style>
+
     <div class="L3-Drop-Shadow L3-Visitor L3-Chip-Size-Normal {chipColor} {isAlert ? 'L30302-blinking' : ''}"
          draggable="true"
          ondragstart="{_onDragStart}"
@@ -212,18 +203,25 @@
                 </div>
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
-                    <!-- 法人名 -->
-                    <div class="L30302-row" if="{visitor.same != '1'}">
-                        <div class="L30302-name-display-small">
-                            {visitor.userSei} {visitor.userMei}
+                    <div if="{visitor.newFlag == '1'}">
+                        <div class="L30302-row L30302-name-display-normal">
+                            新規お客様
                         </div>
                     </div>
-                    <!-- 氏名 -->
-                    <div class="L30302-row {visitor.same == '1' ? 'L30302-name-display-normal' : 'L30302-name-display-small' }">
-                        <div>
-                            {visitor.kanaSei} {visitor.kanaMei}
+                    <div if="{visitor.newFlag != '1'}">
+                        <!-- 使用者名 -->
+                        <div class="L30302-row" if="{visitor.same != '1'}">
+                            <div class="L30302-name-display-small">
+                                {visitor.userSei} {visitor.userMei}
+                            </div>
                         </div>
-                        <div> 様</div>
+                        <!-- 氏名 -->
+                        <div class="L30302-row {visitor.same == '1' ? 'L30302-name-display-normal' : 'L30302-name-display-small' }">
+                            <div>
+                                {visitor.kanaSei} {visitor.kanaMei}
+                            </div>
+                            <div> 様</div>
+                        </div>
                     </div>
                     <div class="L30302-row">
                         <span>{visitor.vehicle}</span>

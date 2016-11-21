@@ -244,6 +244,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 誕生日フラグ
         /// </summary>
         public string birthdayFlag { get; set; }
+        /// <summary>
+        /// 新規フラグ
+        /// </summary>
+        public string newFlag { get; set; }
 
         /// <summary>
         /// 同伴者画像パスリスト
@@ -397,6 +401,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.scName = wrapper(row, SC9L30302Repository.KJ_SYAINMEI, string.Empty).ToString();                        // 応対スタッフ社員名
                 visitor.todo = (decimal?)wrapper(row, SC9L30302Repository.CD_TODOID, null);                                     // TODO ID
                 visitor.birthdayFlag = wrapper(row, SC9L30302Repository.FG_TANJYOBI, "0").ToString();                           // 誕生日有無フラグ
+                visitor.newFlag = wrapper(row, SC9L30302Repository.FG_NEW, "0").ToString();                                     // 新規フラグ
 
                 // 同伴者画像
                 visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id, chipNo)
