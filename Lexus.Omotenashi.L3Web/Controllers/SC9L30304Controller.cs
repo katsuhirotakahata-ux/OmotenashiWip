@@ -6,6 +6,7 @@ using System.Runtime.Serialization;
 using System.Web.Mvc;
 using Lexus.Omotenashi.L3Biz.Service;
 using System;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -36,17 +37,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 共通キー情報取得
+        /// Test
         /// </summary>
-        private CommonKey CreateCommonKey(string cdKaisya, string cdTenpo)
+        public ActionResult Test()
         {
-            CommonKey cmnkey = new CommonKey()
-            {
-                KaisyaCd = cdKaisya,
-                TenpoCd = cdTenpo
-            };
-            return cmnkey;
+            L0ServiceContext L0service = new L0ServiceContext("SC9L30304");
+            var ret = L0service.OC9L00216.GetTeicyaJissekiInfo("L3", "304", 304001, 1);
+            //L0service.OC9L00216.
+            return View(ret);
+            //this.Context.
         }
+        
 
         // GET: /VehicleSearchResultList/
 
