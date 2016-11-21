@@ -330,14 +330,69 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
         }
 
-        public CustomerDetailsCautionListModel LoadCustomerDetailsCautionList(string cdKaisya, string cdTenpo, int cdVcl, int cdCstmr)
+        /// <summary>
+        /// 留意事項を読み込みます。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="date">対象日</param>
+        /// <returns></returns>
+        public CustomerDetailsCautionListModel LoadCustomerDetailsCautionList(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, DateTime date)
         {
             var data = new CustomerDetailsCautionListModel();
+
+            if (cdVcl.HasValue && cdVcl.Value != 0 && cdCstmr.HasValue && cdCstmr.Value != 0)
+            {
+                var cationList = DbContext.CustomerDetails.GetCautionList(cdKaisya, cdTenpo, cdVcl.Value, cdCstmr.Value);
+                foreach (var cationDto in cationList)
+                {
+                    if (!string.IsNullOrEmpty(cationDto.MjRyuui))
+                    {
+                        foreach (var s in cationDto.MjRyuui.Split(','))
+                        {
+                            data.CautionList.Add(new CustomerDetailsCautionModel(cationDto, s));
+                        }
+                    }
+                }
+
+                data.MjZyuyoMem = DbContext.CustomerDetails.GetZyuyoMemo(cdKaisya, cdCstmr.Value);
+                data.MjSmbMem = DbContext.CustomerDetails.GetSmbMemo(cdKaisya, cdVcl.Value, cdCstmr.Value, date);
+            }
+
             return data;
         }
 
+        /// <summary>
+        /// 留意事項を保存します。
+        /// </summary>
+        /// <param name="cautionList"></param>
         public void CommitCustomerDetailsCautionList(CustomerDetailsCautionListModel cautionList)
         {
+            foreach (string kotei in CustomerDetailsCautionProc.All)
+            {
+                // 全店舗共通の留意事項
+                // ※現時点では画面で店舗選択が無いので、店舗は null(DTO上はstring.Empty) で登録
+                CautionDTO dto = new CautionDTO();
+                dto.CdKaisya = cautionList.CdKaisya;
+                dto.CdTenpo = string.Empty;
+                dto.CdVcl = cautionList.CdVcl;
+                dto.CdCstmr = cautionList.CdCstmr;
+                dto.CdKotei = kotei;
+                dto.MjRyuui = string.Join(",", cautionList.CautionList
+                    .Where(caution => (caution.CdKotei == kotei) &&
+                        !string.IsNullOrEmpty(caution.MjRyuui))
+                    .Select(caution => caution.EscapeRyuui));
+                if (string.IsNullOrEmpty(dto.MjRyuui))
+                {
+                    DbContext.CustomerDetails.DeleteCautionList(dto);
+                }
+                else
+                {
+                    DbContext.CustomerDetails.UpdateCautionList(dto);
+                }
+            }
         }
     }
 }

@@ -24,5 +24,11 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         void UpdateTodoList(TodoDTO todo);
         void UpdateReservationListTodoId(decimal cdYoyaku, decimal? cdTodoId);
         void UpdateRaitenTsuchiListTodoId(decimal cdRtt, decimal? cdTodoId);
+
+        List<CautionDTO> GetCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr);
+        string GetZyuyoMemo(string cdKaisya, decimal cdCstmr);
+        string GetSmbMemo(string cdKaisya, decimal cdVcl, decimal cdCstmr, DateTime date);
+        void DeleteCautionList(CautionDTO caution);
+        void UpdateCautionList(CautionDTO caution);
     }
 }

@@ -497,5 +497,264 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             this.ExecuteNonQuery(command);
         }
+
+        /// <summary>
+        /// 留意事項を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>留意事項</returns>
+        public List<CautionDTO> GetCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr)
+        {
+            string sql =
+                "SELECT CD_RYUI, CD_KAISYA, CD_TENPO, "
+              + "CD_VCL, CD_CSTMR, CD_KOTEI, MJ_RYUUI "
+              + "FROM TVWL012T "
+              + "WHERE CD_KAISYA = :CD_KAISYA "
+              + "  AND (CD_TENPO IS NULL";
+            if (!string.IsNullOrEmpty(cdTenpo))
+            {
+                sql = sql + " OR CD_TENPO = : CD_TENPO";
+            }
+            sql = sql + ") "
+              + "  AND CD_VCL = :CD_VCL "
+              + "  AND CD_CSTMR = :CD_CSTMR ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+            if (!string.IsNullOrEmpty(cdTenpo))
+            {
+                command.Add(":CD_TENPO", cdTenpo.PadRight(3));
+            }
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            var list = new List<CautionDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+        }
+
+        /// <summary>
+        /// 重要メモを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public string GetZyuyoMemo(string cdKaisya, decimal cdCstmr)
+        {
+            string sql =
+                "SELECT g00.MJ_ZYUYOMEM "
+              + "FROM TVWL010T t10 "
+              + "JOIN TBTEC00G@ai21j g00 "
+              + "  ON g00.CD_KAISYA = t10.CD_KAISYA "
+              + " AND g00.CD_OKYAKU = t10.CD_DCSTMR "
+              + " AND g00.MJ_ZYUYOMEM IS NOT NULL "
+              + "WHERE t10.CD_KAISYA = :CD_KAISYA "
+              + "  AND t10.CD_CSTMR = :CD_CSTMR "
+              + "ORDER BY g00.DD_JYMTKYMD, g00.TM_SAKUSEI ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+            command.Add(":CD_CSTMR", cdCstmr);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    sb.AppendLine(dt.Rows[i].Field<string>(0));
+                }
+                return sb.ToString();
+            }
+
+            return string.Empty;
+        }
+
+        /// <summary>
+        /// SMBメモを取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="date">対象日</param>
+        /// <returns>SMBメモ</returns>
+        public string GetSmbMemo(string cdKaisya, decimal cdVcl, decimal cdCstmr, DateTime date)
+        {
+            DateTime st = date.Date;
+            DateTime ed = st.AddDays(1);
+            string sql =
+                "SELECT g01.MJ_YOYKMEMO "
+              + "FROM TVWL011T t11 "
+              + "JOIN TVWL010T t10 "
+              + "  ON t10.CD_CSTMR = t11.CD_CSTMR "
+              + "JOIN TBSA001G@ai21j g01 "
+              + "  ON g01.CD_KAISYA = t11.CD_KAISYA "
+              + " AND g01.CD_OKYAKU = t10.CD_DCSTMR "
+              + " AND g01.CD_NORIKUSI = t11.CD_NORIKUSI "
+              + " AND g01.KB_NOSYASYU = t11.KB_NOSYASYU "
+              + " AND g01.CD_NOGYOTAI = t11.CD_NOGYOTAI "
+              + " AND g01.NO_NOSEIRI = t11.NO_NOSEIRI "
+              + " AND g01.MJ_SAKUJYO = '0' "
+              + " AND g01.KB_CANCEL = '0' "
+              + " AND g01.MJ_YOYKMEMO IS NOT NULL "
+              + "WHERE t11.CD_KAISYA = :CD_KAISYA "
+              + "  AND t11.CD_VCL = :CD_VCL "
+              + "  AND t11.CD_CSTMR = :CD_CSTMR "
+              + "  AND g01.DT_NYUUKOYT >= :DT_NYUUKOYT_ST "
+              + "  AND g01.DT_NYUUKOYT < :DT_NYUUKOYT_ED "
+              + "ORDER BY g01.DT_NYUUKOYT, g01.DT_SAKUSEI ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
+            command.Add(":DT_NYUUKOYT_ST", date.Date);
+            command.Add(":DT_NYUUKOYT_ED", date.Date.AddDays(1));
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                return dt.Rows[0].Field<string>(0);
+            }
+
+            return string.Empty;
+        }
+
+        /// <summary>
+        /// 留意事項を削除します。
+        /// </summary>
+        /// <param name="caution"></param>
+        public void DeleteCautionList(CautionDTO caution)
+        {
+            string sql =
+                "DELETE TVWL012T "
+              + "WHERE CD_KAISYA = :CD_KAISYA ";
+            if (string.IsNullOrEmpty(caution.CdTenpo))
+            {
+                sql = sql + "AND CD_TENPO IS NULL ";
+            }
+            else
+            {
+                sql = sql + "AND CD_TENPO = :CD_TENPO ";
+            }
+            sql = sql
+              + "  AND CD_VCL = :CD_VCL "
+              + "  AND CD_CSTMR = :CD_CSTMR "
+              + "  AND CD_KOTEI = :CD_KOTEI ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", caution.CdKaisya.PadRight(2));
+            if (!string.IsNullOrEmpty(caution.CdTenpo))
+            {
+                command.Add(":CD_TENPO", caution.CdTenpo.PadRight(3));
+            }
+            command.Add(":CD_VCL", caution.CdVcl);
+            command.Add(":CD_CSTMR", caution.CdCstmr);
+            command.Add(":CD_KOTEI", caution.CdKotei);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 留意事項を更新します。
+        /// </summary>
+        /// <param name="caution"></param>
+        public void UpdateCautionList(CautionDTO caution)
+        {
+            // MERGE INTO 文では既存データを更新するだけでも
+            // シーケンス(TVWL012S)の値が進み欠番が発生するので、
+            // UPDATE と INSERT に分ける
+
+            string updateSql = 
+                "UPDATE TVWL012T SET "
+              + "  MJ_RYUUI = :MJ_RYUUI, "
+              + "  DT_KOSIN = SYSDATE, "
+              + "  CD_KSNSYA = :CD_SYA, "
+              + "  CD_KSNKINO = :CD_KINO "
+              + "WHERE CD_KAISYA = :CD_KAISYA ";
+            if (string.IsNullOrEmpty(caution.CdTenpo))
+            {
+                updateSql += "AND CD_TENPO IS NULL ";
+            }
+            else
+            {
+                updateSql += "AND CD_TENPO = :CD_TENPO ";
+            }
+            updateSql = updateSql
+              + "  AND CD_VCL = :CD_VCL "
+              + "  AND CD_CSTMR = :CD_CSTMR "
+              + "  AND CD_KOTEI = :CD_KOTEI ";
+
+            DbCommand updateCommand = this.Connection.CreateCommand();
+            updateCommand.CommandText = updateSql;
+            updateCommand.Add(":MJ_RYUUI", caution.MjRyuui);
+            updateCommand.Add(":CD_SYA", this.UserId);
+            updateCommand.Add(":CD_KINO", this.ProgramId);
+            updateCommand.Add(":CD_KAISYA", caution.CdKaisya);
+            if (!string.IsNullOrEmpty(caution.CdTenpo))
+            {
+                updateCommand.Add(":CD_TENPO", caution.CdTenpo);
+            }
+            updateCommand.Add(":CD_VCL", caution.CdVcl);
+            updateCommand.Add(":CD_CSTMR", caution.CdCstmr);
+            updateCommand.Add(":CD_KOTEI", caution.CdKotei);
+
+            if (this.ExecuteNonQuery(updateCommand) > 0)
+            {
+                return;
+            }
+
+            string insertSql =
+                "INSERT INTO TVWL012T ( "
+              + "  CD_RYUI, "
+              + "  CD_KAISYA, "
+              + "  CD_TENPO, "
+              + "  CD_VCL, "
+              + "  CD_CSTMR, "
+              + "  CD_KOTEI, "
+              + "  MJ_RYUUI, "
+              + "  DT_SAKUSEI, "
+              + "  CD_SKSISYA, "
+              + "  CD_SKSIKINO "
+              + ") VALUES ( "
+              + "  TVWL012S.NEXTVAL, "
+              + "  :CD_KAISYA, "
+              + "  :CD_TENPO, "
+              + "  :CD_VCL, "
+              + "  :CD_CSTMR, "
+              + "  :CD_KOTEI, "
+              + "  :MJ_RYUUI, "
+              + "  SYSDATE, "
+              + "  :CD_SYA, "
+              + "  :CD_KINO "
+              + ") ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = insertSql;
+            command.Add(":CD_KAISYA", caution.CdKaisya);
+            command.Add(":CD_TENPO", caution.CdTenpo);
+            command.Add(":CD_VCL", caution.CdVcl);
+            command.Add(":CD_CSTMR", caution.CdCstmr);
+            command.Add(":CD_KOTEI", caution.CdKotei);
+            command.Add(":MJ_RYUUI", caution.MjRyuui);
+            command.Add(":CD_SYA", this.UserId);
+            command.Add(":CD_KINO", this.ProgramId);
+
+            this.ExecuteNonQuery(command);
+        }
     }
 }

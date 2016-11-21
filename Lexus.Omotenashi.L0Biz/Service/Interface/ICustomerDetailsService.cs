@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 
         void CommitCustomerDetailsTodoList(CustomerDetailsTodoListModel todoList);
 
-        CustomerDetailsCautionListModel LoadCustomerDetailsCautionList(string cdKaisya, string cdTenpo, int cdVcl, int cdCstmr);
+        CustomerDetailsCautionListModel LoadCustomerDetailsCautionList(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, DateTime date);
 
         void CommitCustomerDetailsCautionList(CustomerDetailsCautionListModel cautionList);
     }
