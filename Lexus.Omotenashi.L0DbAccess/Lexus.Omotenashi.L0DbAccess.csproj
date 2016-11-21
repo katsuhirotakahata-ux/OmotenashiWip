@@ -74,6 +74,7 @@
     <Compile Include="Interface\IVisitorChipRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsWorkStatusRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsVisitorMemoRepository.cs" />
+    <Compile Include="Interface\IVisitorRepository.cs" />
     <Compile Include="L0DbAccessContext.cs" />
     <Compile Include="OC9L00212Repository.cs" />
     <Compile Include="OC9L00213Repository.cs" />
@@ -84,6 +85,7 @@
     <Compile Include="VisitorChipRepository.cs" />
     <Compile Include="CustomerDetailsWorkStatusRepository.cs" />
     <Compile Include="CustomerDetailsVisitorMemoRepository.cs" />
+    <Compile Include="VisitorRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
