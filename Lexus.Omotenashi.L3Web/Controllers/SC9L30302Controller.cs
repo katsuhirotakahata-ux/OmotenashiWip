@@ -411,17 +411,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="chipNo"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult GetAreaCode(string rttId, string chipNo)
+        public ActionResult GetAreaCode(string rttId)
         {
             var func = new Func<ActionResult>(() =>
             {
                 int id = 0;
-                int no = 1;
-                if (Int32.TryParse(rttId, out id) &&
-                    Int32.TryParse(chipNo, out no))
+                if (Int32.TryParse(rttId, out id))
                 {
                     var ck = CreateCommonKey();
-                    var ret = Context.SC9L30302.GetAreaCode(ck, id, no);
+                    var ret = Context.SC9L30302.GetAreaCode(ck, id);
                     return Json(ret);
                 }
                 else

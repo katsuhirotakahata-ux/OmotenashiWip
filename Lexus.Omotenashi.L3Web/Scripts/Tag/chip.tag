@@ -248,22 +248,22 @@
                       style="display: flex; width: 70%;">
                     <!-- 特記事項 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.reports != ''}" src="/image/toku.png"
+                        <img if="{visitor.reportsFlag == '1'}" src="/image/toku.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.note != ''}" src="/image/sc9l30302/Warning1.png"
+                        <img if="{visitor.notesFlag == '1'}" src="/image/sc9l30302/Warning1.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                        <img if="{true}" src="/image/todo.png"
+                        <img if="{visitor.todo != null}" src="/image/todo.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
                     <div class="L30302-info-icon">
-                        <img if="{true}" src="/image/cake.png"
+                        <img if="{visitor.birthdayFlag == '1'}" src="/image/cake.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                 </div>
@@ -325,10 +325,12 @@
                  deadline.setSeconds(0);
 
                  if (now.getTime() >= deadline.getTime()) {
+                     self.isAlert = true;
                      // 遅延
                      return 'L30302-status-delay';
                  }
                  else if (now.getTime() >= deadline.getTime() - 1000 * 60 * 5) {
+                     self.isAlert = true;
                      // 警告
                      return 'L30302-status-warning';
                  }
@@ -339,9 +341,9 @@
          }
      };
 
-     // 来店者データ取得
-     self.getVisitorInfo = function(rttId) {};
-
+     /**
+      * 来店目的名称取得
+      */
      self.getPurpose = function(code) {
          // 来店目的設定
          if (code != undefined) {
@@ -402,7 +404,7 @@
          self.visitor.purpose = self.getPurpose(self.visitor.purposeCode);
 
          var now = new Date();
-         self.isAlert = L3Common.formatDate(now, 'hh:mm') > self.visitor.outsideDate;
+         self.isAlert = self.isAlert || L3Common.formatDate(now, 'hh:mm') > self.visitor.outsideDate;
 
          self.update();
      };

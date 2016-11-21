@@ -898,13 +898,12 @@ var L30302Model;
          * チップが存在するエリアのリストを取得する
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
-         * @return {jQuery.Deferred} 
+         * @return {jQuery.Deferred}
          */
-        self.getAreaCodeFromServer = function (rttId, chipNo) {
+        self.getAreaCodeFromServer = function (rttId) {
             var deferred = self.post(L30302Model.Setting.Action.GetAreaCode,
                     {
-                            rttId: rttId,
-                            chipNo: chipNo
+                            rttId: rttId
                     });
             return deferred;
         };
@@ -1034,6 +1033,15 @@ $(function () {
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
+                        var d = biz.getAreaCodeFromServer(rttCd);
+                        d.done(function (response) {
+                            response.forEach(function (areaCd) {
+                                var p = biz.updateArea(areaCd);
+                                p.done(function () {
+                                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
+                                });
+                            });
+                        });
                     }
                     break;
                 case L30302.NOTIFY_ID.ids.TENPO_AREA_FULL_VISITOR:    // 満席通知

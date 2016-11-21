@@ -193,6 +193,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string FG_RYUUI = "FG_RYUUI";          // 留意事項有無フラグ
         public const string MJ_RYUUI = "MJ_RYUUI";          // 留意事項区分
         public const string FG_TOKUBETU = "FG_TOKUBETU";    // 特記事項有無フラグ
+        public const string FG_TANJYOBI = "FG_TANJYOBI";    // 誕生日フラグ
         public const string KB_ONAJI = "KB_ONAJI";          // お客様名同一フラグ
         public const string KN_OKYAKUSE = "KN_OKYAKUSE";    // 名義カナ姓
         public const string KN_OKYAKUME = "KN_OKYAKUME";    // 名義カナ名
@@ -301,6 +302,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L310T.KB_RCHIP,
                         L310T.KB_TSIJI,
                         L310T.KB_DELETE,
+                        L310T.DT_NTEICYA,
 
                         L301T.CD_CSTMR,
                         L301T.KB_THUYO,
@@ -620,7 +622,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public string GetAreaCode(string kaisyaCd, string tenpoCd, int rttId, int chipNo)
+        public IEnumerable<string> GetAreaCode(string kaisyaCd, string tenpoCd, int rttId)
         {
             DataTable dt = new DataTable();
 
@@ -635,18 +637,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             L310T.CD_KAISYA = :kaisyaCd
                         AND L310T.CD_TENPO  = :tenpoCd
-                        AND L310T.CD_RTT    = :rttId
-                        AND L310T.NO_RCHIP  = :chipNo";
+                        AND L310T.CD_RTT    = :rttId";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
-
+                
                 Fill(dt, cmd);
             }
 
-            return dt.Rows[0][VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString();
+            foreach (DataRow row in dt.Rows)
+            {
+                yield return row[VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString();
+            }
         }
     }
 }

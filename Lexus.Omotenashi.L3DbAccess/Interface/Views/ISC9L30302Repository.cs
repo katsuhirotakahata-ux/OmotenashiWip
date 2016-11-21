@@ -97,6 +97,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        string GetAreaCode(string kaisyaCd, string tenpoCd, int rttId, int chipNo);
+        IEnumerable<string> GetAreaCode(string kaisyaCd, string tenpoCd, int rttId);
     }
 }

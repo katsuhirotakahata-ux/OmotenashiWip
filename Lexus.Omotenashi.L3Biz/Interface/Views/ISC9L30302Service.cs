@@ -92,6 +92,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        string GetAreaCode(CommonKey ck, int rttId, int chipNo);
+        IEnumerable<string> GetAreaCode(CommonKey ck, int rttId);
     }
 }

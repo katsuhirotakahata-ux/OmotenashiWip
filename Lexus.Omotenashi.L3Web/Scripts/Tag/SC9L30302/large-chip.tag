@@ -204,13 +204,13 @@
             </div>
         </div>
         <!-- 特記事項 -->
-        <div class="L30302-row" if="{visitor.reportsFlag != '1'}">
+        <div class="L30302-row" if="{visitor.reportsFlag == '1'}">
             <img src="/image/toku.png" draggable="false"
                  class="L30302-icon L30302-warning" />
             <span class="L30302-memo">{visitor.reports}</span>
         </div>
         <!-- 注意事項 -->
-        <div class="L30302-row" if="{visitor.notesFlag != '1'}">
+        <div class="L30302-row" if="{visitor.notesFlag == '1'}">
             <img src="/image/sc9l30302/Warning1.png" draggable="false"
                  class="L30302-icon L30302-vip" />
             <span class="L30302-memo">{visitor.notes}</span>

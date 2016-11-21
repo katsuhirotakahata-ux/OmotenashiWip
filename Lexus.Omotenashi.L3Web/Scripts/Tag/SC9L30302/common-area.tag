@@ -182,7 +182,7 @@
     </style>
 
     <div class="L3-Size-Max L30302-block L30302-area L3-Drop-Shadow {backColor}"
-         ondrop="{_onDrop}" ondragenter="{_onDragEnter}" 
+         ondrop="{_onDrop}" ondragenter="{_onDragEnter}"
          ondragover="{_onDragEnter}" ondragleave="{_onDragLeave}"
          style="max-height: {maxHeight}px;">
         <!-- タイトル -->
@@ -480,8 +480,20 @@
       * データ更新・再描画
       */
      self.refresh = function() {
-         // 呈茶指示のあるものを先頭に並び替え
          self.visitors = self.area.visitors;
+
+         // 自動呈茶指示
+         var now = new Date();
+         self.visitors.forEach(function (visitor) {
+             if (!L3Common.isNullOrEmpty(visitor.nextTeicyaDate)) {
+                 var nt = new Date(parseInt(visitor.nextTeicyaDate.replace("/Date(", "").replace(")/",""), 10));
+                 if (nt.getTime() < now.getTime()) {
+                     visitor.teaServing = '1';
+                 }
+             }
+         });
+
+         // 呈茶指示のあるものを先頭に並び替え
          var comp = function (a, b) {
              if (a.teaServing > b.teaServing) {
                  return -1;
