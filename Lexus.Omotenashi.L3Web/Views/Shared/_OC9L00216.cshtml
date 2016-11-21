@@ -1,0 +1,92 @@
+﻿@using Lexus.Omotenashi.L0Biz.Models;
+
+<div class="L3-Popup L00216-Popup">
+    <header class="L3-Popup-Head">
+        <div class="L00216-Title-Bar">
+            <span class="L00216-Title">呈茶実績登録</span>
+            <span class="L00216-Delete">
+                <input class="L3-Popup-Head-btnClose" id="L3_btnPopUpClose" type="image" src="/Image/close.png">
+            </span>
+        </div>
+        
+    </header>
+    <div class="L00216-Body">
+        <!-- 呈茶マスタ設定ボタン -->
+        <div style="padding-top: 6px">
+            <div class="L00216-Settings-Body" id="L00216_btnTeicyMaster">
+                <div class="L00216-Settings-Title">
+                    設定
+                </div>
+                <div class="L00216-Settings-Gear">
+                    <input type="image" src="/Image/Config3.png">
+                </div>
+            </div>
+        </div>
+        <div class="L00216-Tag-TableNo">
+            <div class="L00216-Tag-TArea">
+                テーブルNo.／ブースNo.　　　　@Model.MjTaname
+            </div>
+        </div>
+
+        <div class="L00216-TableNo-Select2">
+            <div class="L00216-TableNo-Arrow-Before">▲</div>
+            @if (Model.CdTableNoData != null)
+            {
+                for (int i = 0; i < Model.CdTableNoData.Length; i++)
+                {
+                    <div class="L00216-TableNo-Data" 
+                        id="L00216-TableNo-Data-@Model.CdTableNoData[i]" 
+                        style=
+                            "@( @Model.CdTableNoData[i] == @Model.CdTableNo ? 
+                                @"border: double 1px #ff3c00;
+                                  background: rgba(237,125,49,0.4);" : "" )
+                             @( int.Parse(@Model.CdTableNoData[i]) >= 7 ?
+                                "display: none;" : "")">
+                        @Model.CdTableNoData[i]
+                    </div>
+                }
+            }
+            <div class="L00216-TableNo-Arrow-Next">▲</div>
+        </div>
+
+        <div class="L00216-Scrollbar">
+            <table class="L00216-Table">
+                <tr class="L3-tbl-Head L00216-Table-Head">
+                    <td class="L3-tblCell">来店者</td>
+                    <td class="L3-tblCell">飲物</td>
+                </tr>
+                @if (Model.VisitorData != null)
+                {
+                    for (int i = 0; i < Model.VisitorData.Length; i++)
+                    {
+                    <tr class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even") L00216-Table-Row" id="L00216-Tr-@Model.VisitorData[i].cdCstmr">
+                        <td class="L3-tblCell L00216-Table-Column-Left">
+                            <input id="L00216-Table-Image" type="image" src="@Model.VisitorData[i].mjSkaoimg"/>
+                        </td>
+                        <td class="L3-tblCell L00216-Table-Column-Right">
+                            @Model.VisitorData[i].kbZokugara
+                            <select name="drink">
+                                <option value=""></option>
+                                @if (Model.DrinkData != null)
+                                {
+                                    for (int j = 0; j < Model.DrinkData.Length; j++)
+                                    {
+                                        DrinkData dData = Model.DrinkData[j];
+                                        <option value="@dData.cdDrink" @(@Model.VisitorData[i].cdDrink == Model.DrinkData[j].cdDrink ? "selected" : "")>@dData.drinkName</option>
+                                    }
+                                }
+                            </select>
+                        </td>
+                    </tr>
+                }
+            }
+            </table>
+        </div>
+
+        <div class="L00216-Buttons">
+            <input class="L3-btnShadow L00216-btnCancel" type="button" name="btnSijiCancel" value="呈茶指示取消" />
+            <input class="L3-btnShadow L00216-btnRegist" type="button" name="btnSijiRegist" value="登　　　　　　録" />
+        </div>
+
+    </div>
+</div>
