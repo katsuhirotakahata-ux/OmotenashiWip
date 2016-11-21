@@ -29,6 +29,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        int DilVisitor(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd);
+        int DilVisitor(string kaisyaCd, string tenpoCd, int rttCd, int[] cstmrCd);
+
+        /// <summary>
+        /// メインチップに表示する顧客の顔写真情報を登録する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        int SetPicture(string kaisyaCd, string tenpoCd, int rttCd);
     }
 }

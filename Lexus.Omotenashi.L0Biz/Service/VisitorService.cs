@@ -45,7 +45,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #region メソッド
 
         /// <summary>
-        /// 受付後、人・車管理で必要な情報を作成する
+        /// 受付後、人・車管理で必要な情報を作成する //TODO 2016/11/21 復元をお願い致します。
         /// </summary>
         /// <param name="commonKey">共通キークラス</param>
         /// <param name="arg">受付情報データクラス</param>
@@ -66,12 +66,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             
             DateTime now = DateTime.Now; // 現在時刻
-
-            //todo 復元をお願い致します。API統合前のソースコードの為、ソースコードの修正をお願い致します。
-
-
-
-
 
             //// 来店者情報を作成
             //if (arg.VisitorInfo != null)
@@ -101,9 +95,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
          
         }
 
-        public int DilVisitor(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
+        /// <summary>
+        /// 来店者単位でデータを削除する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        public int DilVisitor(string kaisyaCd, string tenpoCd, int rttCd, int[] cstmrCd)
         {
-            Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+            var ret = (int)ErrCode.OK;
+            Log.Info(string.Format("DilVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
             var watch = Stopwatch.StartNew();
             // 必須項目チェック
@@ -113,21 +116,62 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
-            var ret = 0;
+            //顧客IDの数だけループ開始
+            for (int i = 0; i < cstmrCd.Length; i++ )
+            {
+                int cnt = 0;
+                cnt += DelUpdeatVisitor(kaisyaCd, tenpoCd, rttCd, cstmrCd[i]);
+                if (cnt == 0)
+                     throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
+                                                              "パラメータ:" + "kaisyaCd:" + kaisyaCd +
+                                                              " tenpoCd:" + tenpoCd +
+                                                              " RttCd:" + rttCd.ToString() + 
+                                                              " cstmrCd:" + cstmrCd[i].ToString());
+            }
 
-            Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            //TODO 顔写真登録を呼び出す
+            var set = SetPicture(kaisyaCd, tenpoCd, rttCd);
+            if(set == 0)
+                //TODO 顔写真登録をを呼び出して戻り値が失敗の場合記述
+
+            Log.Info(string.Format("DilVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
-
+        
         private int DelUpdeatVisitor(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
         {
             SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
-            var ret = 0;
+            var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
             SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
             return ret;
         }
 
-        //todo 下記は使用不可
+        /// <summary>
+        /// メインチップに表示する顧客の顔写真情報を登録する //TODO 2016/11/21 修正をお願い致します。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        public int SetPicture(string kaisyaCd, string tenpoCd, int rttCd)
+        {
+            Log.Info(string.Format("SetPicture Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+                                  , kaisyaCd, tenpoCd, rttCd));
+            var watch = Stopwatch.StartNew();
+            var ret = (int)ErrCode.OK;
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException("Argment Err (kaisyaCd)");
+
+            if (String.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException("Argment Err (tenpoCd)");
+
+
+            Log.Info(string.Format("SetPicture End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return ret;
+        }
+
+        //TODO 下記は使用不可
 
         /// <summary>
         /// 来店者ステータスに新規レコード作成

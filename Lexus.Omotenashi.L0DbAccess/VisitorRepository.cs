@@ -26,32 +26,30 @@ namespace Lexus.Omotenashi.L0DbAccess
         public int UpdateVisitorDel(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("  --来店者情報登録_削除(AC9L30312) ");
-            sb.AppendLine(" UPDATE TVWL310T L310T ");
-            sb.AppendLine("    SET L310T.CD_CSTMR = (SELECT L225T.CD_CSTMR ");
-            sb.AppendLine("                            FROM TVWL225T L225T ");
-            sb.AppendLine("                           WHERE L225T.CD_RTT = :CD_RTT ");
-            sb.AppendLine("                             AND L225T.CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("                             AND L225T.CD_TENPO = :CD_TENPO) ");
-            sb.AppendLine("  WHERE L310T.CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("    AND L310T.CD_TENPO = :CD_TENPO ");
-            sb.AppendLine("    AND L310T.CD_RTT = :CD_RTT ");
-            sb.AppendLine("    AND L310T.CD_CSTMR = :CD_CSTMR ");
-            sb.AppendLine("    AND L310T.KB_RCHIP = :KB_RCHIP ");
-            sb.AppendLine("    AND L310T.KB_DELETE = :KB_DELETE ");
-            sb.AppendLine("    AND L310T.CD_RTT = (SELECT L225T.CD_RTT ");
-            sb.AppendLine("                          FROM TVWL225T L225T ");
-            sb.AppendLine("                         WHERE L225T.CD_RTT = :CD_RTT ");
-            sb.AppendLine("                           AND L225T.CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("                           AND L225T.CD_TENPO = :CD_TENPO); ");
-
+            sb.AppendLine("  --来店者情報_削除(AC9L30312) ");
+            sb.AppendLine("  UPDATE ");
+            sb.AppendLine("  (SELECT L310T.CD_CSTMR L3CSTMR, ");
+            sb.AppendLine("          L225T.CD_CSTMR L2CSTMR ");
+            sb.AppendLine("     FROM TVWL310T L310T, ");
+            sb.AppendLine("          TVWL225T L225T ");
+            sb.AppendLine("    WHERE L310T.CD_RTT = L225T.CD_RTT(+) ");
+            sb.AppendLine("      AND L310T.CD_KAISYA = L225T.CD_KAISYA(+) ");
+            sb.AppendLine("      AND L310T.CD_TENPO = L225T.CD_TENPO(+) ");
+            sb.AppendLine("      AND L310T.CD_CSTMR = :CD_CSTMR ");
+            sb.AppendLine("      AND L310T.CD_KAISYA =  :CD_KAISYA");
+            sb.AppendLine("      AND L310T.CD_TENPO = :CD_TENPO ");
+            sb.AppendLine("      AND L310T.KB_DELETE = :KB_DELETE ");
+            sb.AppendLine("      AND L310T.KB_RCHIP = :KB_RCHIP ");
+            sb.AppendLine("      AND L310T.CD_RTT = :CD_RTT) ");
+            sb.AppendLine("   SET L3CSTMR = L2CSTMR ");
+          
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":CD_CSTMR", cstmrCd);
-            cmd.Add(":CD_RCHIP", L3Constant.DB.KB_RCHIP.CHILD);
+            cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.CHILD);
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
             
             int count = this.ExecuteNonQuery(cmd);
