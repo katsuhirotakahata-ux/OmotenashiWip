@@ -58,28 +58,29 @@ namespace Lexus.Omotenashi.L0DbAccess
        
 
         //顔写真取得SQL1
-        public List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetCstmrDate(int rttCd)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine(" SELECT ");
-            sb.AppendLine("        CD_RTT ");
-            sb.AppendLine("       ,CD_CSTMR ");
-            sb.AppendLine("       ,KB_ZOKUGARA ");
-            sb.AppendLine("       ,DT_SAKUSEI ");
-            sb.AppendLine("   FROM TVWL227T  ");
-            sb.AppendLine("  WHERE CD_RTT = :CD_RTT");
+        //public void GetCstmrDate(int rttCd)
+        //{
+           
+        ////    StringBuilder sb = new StringBuilder();
+        //    sb.AppendLine(" SELECT ");
+        //    sb.AppendLine("        CD_RTT ");
+        //    sb.AppendLine("       ,CD_CSTMR ");
+        //    sb.AppendLine("       ,KB_ZOKUGARA ");
+        //    sb.AppendLine("       ,DT_SAKUSEI ");
+        //    sb.AppendLine("   FROM TVWL227T  ");
+        //    sb.AppendLine("  WHERE CD_RTT = :CD_RTT");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
-            cmd.Add(":CD_RTT", rttCd);
+        //    DbCommand cmd = this.Connection.CreateCommand();
+        //    cmd.CommandText = sb.ToString();
+        //    cmd.Add(":CD_RTT", rttCd);
 
-            List<OC9L00216DTO.OC9L00216_Visitor_DTO> date = new List<OC9L00216DTO.OC9L00216_Visitor_DTO>();
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
+        //    List<OC9L00216DTO.OC9L00216_Visitor_DTO> date = new List<OC9L00216DTO.OC9L00216_Visitor_DTO>();
+        //    DataTable dt = new DataTable();
+        //    this.Fill(dt, cmd);
 
-            CommonUtil.SetDTOListValueFromDataTable(date, dt);
-            return date;
-        }
+        //    CommonUtil.SetDTOListValueFromDataTable(date, dt);
+        //    return date;
+        //}
 
         //顔写真取得SQL2
 

@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
+using System.Data.Common;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
@@ -170,7 +170,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             
             //SQL呼び出し
-            var cnt = GetCstmr(rttCd);
+           // var cnt = GetCstmr(rttCd);
             //SQL呼び出し
 
             //SQL呼び出し
@@ -183,20 +183,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
 
-        private int GetCstmr(int rttCd)
-        {
-            List<OC9L00216DTO.OC9L00216_Visitor_DTO> getDate = new List<OC9L00216DTO.OC9L00216_Visitor_DTO>();
-            SqlTraceLog(LogDiv.SQL_START, "GetCstmr");
+        //private int GetCstmr(int rttCd)
+        //{
+        //    List<> getDate = new List<OC9L00216DTO.OC9L00216_Visitor_DTO>();
+        //    SqlTraceLog(LogDiv.SQL_START, "GetCstmr");
 
-            getDate = this.DbContext.VisitorRepository.GetCstmrDate(rttCd);
+        //    getDate = this.DbContext.VisitorRepository.GetCstmrDate(rttCd);
             
-            if (getDate.Count == 0)
-                throw new ApplicationException("DB Select Err (AC9L30312 DelUpdeatVisitor " + " RttCd:" + rttCd.ToString());
-            SqlTraceLog(LogDiv.SQL_END, "GetCstmr");
-            return getDate.Count;
-        }
+        //    if (getDate.Count == 0)
+        //        throw new ApplicationException("DB Select Err (AC9L30312 DelUpdeatVisitor " + " RttCd:" + rttCd.ToString());
+        //    SqlTraceLog(LogDiv.SQL_END, "GetCstmr");
+        //    return getDate.Count;
+        //}
 
-        //private int GetPicture(int rttCd)
+        ////private int GetPicture(int rttCd)
         //{
         //    SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
         //    var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);

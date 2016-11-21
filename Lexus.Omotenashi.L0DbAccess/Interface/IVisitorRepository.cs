@@ -25,6 +25,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetCstmrDate(int rttCd);
+       // List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetCstmrDate(int rttCd);
     }
 }
