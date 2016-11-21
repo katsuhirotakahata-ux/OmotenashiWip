@@ -9,7 +9,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     public interface IOC9L00212Service
     {
-        OC9L00212Model Load(string kaisyaCd, string tenpoCd, decimal rttCd, decimal mokutekiCd);
+        OC9L00212Model Load(string kaisyaCd, string tenpoCd, decimal rttCd, decimal mokutekiCd,
+            string mokutekiName, string MatiGaisyutuKbn, string ModoriDate, string ModoriTime);
 
         void Commit(OC9L00212Model model);
     }
