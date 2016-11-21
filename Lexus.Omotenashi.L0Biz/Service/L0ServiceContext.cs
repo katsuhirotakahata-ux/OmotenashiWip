@@ -25,6 +25,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IVisitorChipService _visitorChipService;
         private ITeicyaService _teicyaSijiService;
         private ITenpoAreaService _tenpoAreaService;
+        private IVisitorService _visitorService;
 
         private ICustomerDetailsWorkStatusService _customerDetailsWorkStatusService;
 
@@ -140,7 +141,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _customerDetailsWorkStatusService ?? (_customerDetailsWorkStatusService = new CustomerDetailsWorkStatusService(this)); }
         }
-
+        public IVisitorService VisitorService
+        {
+            get { return _visitorService ?? (_visitorService = new VisitorService(this)); }
+        }
         #endregion
     }
 }

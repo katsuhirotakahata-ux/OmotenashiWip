@@ -103,9 +103,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         public int DilVisitor(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
         {
-            int ret = (int)ErrCode.OK;
+            Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+                                   , kaisyaCd, tenpoCd, rttCd, cstmrCd));
+            var watch = Stopwatch.StartNew();
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException("Argment Err (kaisyaCd)");
+
+            if (String.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException("Argment Err (tenpoCd)");
+
+            var ret = 0;
+
+            Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
+
+        private int DelUpdeatVisitor(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
+        {
+            SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
+            var ret = this.DbContext.;
+            SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
+            return ret;
+        }
+
         //todo 下記は使用不可
 
         /// <summary>

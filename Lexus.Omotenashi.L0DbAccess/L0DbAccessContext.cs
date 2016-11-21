@@ -26,6 +26,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ITenpoAreaRepository _VisitorTable;
         private IVisitorChipRepository _VisitorChipRepository;
         private ITeicyaRepository _TeicyaRepository;
+        private IVisitorRepository _VisitorRepository;
         #endregion
 
         #region コンストラクタ
@@ -96,6 +97,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public ITeicyaRepository TeicyaRepository
         {
             get { return _TeicyaRepository ?? (_TeicyaRepository = new TeicyaRepository(this)); }
+        }
+        public IVisitorRepository VisitorRepository
+        {
+            get { return _VisitorRepository ?? (_VisitorRepository = new VisitorRepository(this)); }
         }
         #endregion
     }
