@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -189,17 +190,23 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string CD_MOKUTEKI = "CD_MOKUTEKI";    // 来店目的コード
         public const string MJ_MOKUTEKI = "MJ_MOKUTEKI";    // 来店目的
         public const string TM_MODORI = "TM_MODORI";        // 受付時戻り予定時間
+        public const string FG_RYUUI = "FG_RYUUI";          // 留意事項有無フラグ
         public const string MJ_RYUUI = "MJ_RYUUI";          // 留意事項区分
-        public const string KN_MEIGISEI = "KN_MEIGISEI";    // 名義カナ姓
-        public const string KN_MEIGIMEI = "KN_MEIGIMEI";    // 名義カナ名
-        public const string KN_SIYOSEI = "KN_SIYOSEI";      // 使用者カナ姓
-        public const string KN_SIYOMEI = "KN_SIYOMEI";      // 使用者カナ名
+        public const string FG_TOKUBETU = "FG_TOKUBETU";    // 特記事項有無フラグ
+        public const string KB_ONAJI = "KB_ONAJI";          // お客様名同一フラグ
+        public const string KN_OKYAKUSE = "KN_OKYAKUSE";    // 名義カナ姓
+        public const string KN_OKYAKUME = "KN_OKYAKUME";    // 名義カナ名
+        public const string KN_SIYOSEI = "KN_SIYOSE";       // 使用者カナ姓
+        public const string KN_SIYOMEI = "KN_SIYOME";       // 使用者カナ名
         public const string MJ_SKAOIMG = "MJ_SKAOIMG";      // 顔写真パス
         public const string KJ_KYYOBIT1 = "KJ_KYYOBIT1"; 
         public const string KJ_KYAYOBI1 = "KJ_KYAYOBI1";
         public const string KJ_KYYOBIT2 = "KJ_KYYOBIT2";
         public const string KJ_KYAYOBI2 = "KJ_KYAYOBI2";
         public const string MJ_RTMEMO = "MJ_RTMEMO";        // 来店メモ
+        public const string CD_TODOID = "CD_TODOID";        // TODO ID
+        public const string CD_OUTAISC = "CD_OUTAISC";      // 応対SCスタッフ社員コード
+        public const string KJ_SYAINMEI = "KJ_SYAINMEI";    // 応対SCスタッフ社員名
 
         /// <summary>
         /// DBNullをチェックして返す関数を生成する
@@ -218,25 +225,58 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
         public class VisitorInfoDTO
         {
+            #region TVWL310T
+            /// <summary>来店通知ID</summary>
+            [Column("CD_RTT")]
             public int CD_RTT { get; set; }
+            /// <summary>テーブルNo</summary>
+            [Column("CD_TABLENO")]
             public int CD_TABLENO { get; set; }
-            public int NO_RCHIP { get; set; }
-            public string KB_RCHIP { get; set; }
-            public string KB_TSIJI { get; set; }
-            public string KB_THUYO { get; set; }
-            public DateTime DT_UKETSIKE { get; set; }
-            public int NO_NOSEIRI { get; set; }
+            /// <summary>顧客ID</summary>
+            [Column("CD_CSTMR")]
             public int CD_CSTMR { get; set; }
+            /// <summary>チップNo</summary>
+            [Column("NO_RCHIP")]
+            public int NO_RCHIP { get; set; }
+            /// <summary>チップ区分</summary>
+            [Column("KB_RCHIP")]
+            public string KB_RCHIP { get; set; }
+            /// <summary>呈茶指示</summary>
+            [Column("KB_TSIJI")]
+            public string KB_TSIJI { get; set; }
+            /// <summary>削除区分</summary>
+            [Column("KB_DELETE")]
+            public string KB_DELETE { get; set; }
+            #endregion
+            #region TVWL301T
+            /// <summary>呈茶不要区分</summary>
+            [Column("KB_THUYO")]
+            public string KB_THUYO { get; set; }
+            #endregion
+            #region TVWL225T
+            [Column("DT_UKETSIKE")]
+            public DateTime DT_UKETSIKE { get; set; }
+            [Column("NO_NOSEIRI")]
+            public int NO_NOSEIRI { get; set; }
+            [Column("KN_MEIGISEI")]
             public string KN_MEIGISEI { get; set; }
+            [Column("KN_MEIGIMEI")]
             public string KN_MEIGIMEI { get; set; }
+            [Column("MJ_SYASYU")]
             public string MJ_SYASYU { get; set; }
+            [Column("MJ_COLOR")]
             public string MJ_COLOR { get; set; }
+            [Column("CD_MOKUTEKI")]
             public string CD_MOKUTEKI { get; set; }
+            [Column("MJ_MOKUTEKI")]
             public string MJ_MOKUTEKI { get; set; }
+            [Column("TM_MODORI")]
             public string TM_MODORI { get; set; }
-            public string CD_KAOTUTI { get; set; }
+            #endregion
+            #region TVWL010T
+            [Column("MJ_SKAOIMG")]
             public string MJ_SKAOIMG { get; set; }
-            public DateTime DT_TEICYA { get; set; }
+            #endregion
         }
 
         /// <summary>
@@ -269,8 +309,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.DT_UKETSIKE,
                         L225T.NO_NOSEIRI,
                         L225T.CD_CSTMR,
-                        L225T.KN_MEIGISEI,
-                        L225T.KN_MEIGIMEI,
+                        L225T.KB_ONAJI,     -- お客様名同一フラグ
+                        L225T.KN_OKYAKUSE,
+                        L225T.KN_OKYAKUME,
+                        L225T.KN_SIYOSE,
+                        L225T.KN_SIYOME,
                         L225T.KJ_KYYOBIT1,
                         L225T.KJ_KYAYOBI1,
                         L225T.KJ_KYYOBIT2,
