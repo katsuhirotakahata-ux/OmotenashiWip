@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// テーブル情報
     /// </summary>
-    public class CustomerDetailsMemoInfoTableInfoDTO
+    public class CustomerDetailsVisitorMemoTableInfoDTO
     {
         /// <summary>
         /// 店内エリアコード
@@ -34,7 +34,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// 来店者メモ情報
     /// </summary>
-    public class CustomerDetailsMemoInfoVisitorInfoDTO
+    public class CustomerDetailsVisitorMemoVisitorInfoDTO
     {
 
         /// <summary>
@@ -43,16 +43,22 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public int cnt { get; set; }
 
         /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal? cstmrId { get; set; }
+
+        /// <summary>
         /// 前回呈茶名称
         /// </summary>
-        [Column("MJ_DRINK")]
+        [Column("MJ_DNAME")]
         public string mjDrink { get; set; }
 
         /// <summary>
         /// 前回呈茶実績
         /// </summary>
         [Column("DT_TJISSEKI")]
-        public string dtTJisseki { get; set; }
+        public DateTime? dtTJisseki { get; set; }
 
         /// <summary>
         /// 来店者メモ
@@ -65,8 +71,14 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// チップ情報
     /// </summary>
-    public class CustomerDetailsMemoInfoChipInfoDTO
+    public class CustomerDetailsVisitorMemoChipInfoDTO
     {
+        /// <summary>
+        /// 顔通知ID
+        /// </summary>
+        [Column("CD_KAOTUTI")]
+        public decimal KaotutiId { get; set; }
+
         /// <summary>
         /// 店内エリアコード
         /// </summary>

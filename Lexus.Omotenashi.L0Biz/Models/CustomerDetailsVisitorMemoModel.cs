@@ -1,10 +1,11 @@
-﻿using Lexus.Omotenashi.L0DbAccess.DTO;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
@@ -14,61 +15,130 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class CustomerDetailsVisitorMemoModel
     {
         /// <summary>
-        /// コンストラクタ
+        /// チップ情報クラス
         /// </summary>
-        public CustomerDetailsVisitorMemoModel()
-        {
-        }
-
+        public CustomerDetailsVisitorMemoChipInfo chipInfo { get; set; }
 
         /// <summary>
-        /// チップの店内エリアコード
+        /// 来店者情報クラス
         /// </summary>
-        public string cdTArea { get; set; }
-
-        /// <summary>
-        /// チップのテーブルNo区分
-        /// </summary>
-        public string cdTableNo { get; set; }
-
-        /// <summary>
-        /// 来店者/同伴者ステータスのレコード件数
-        /// </summary>
-        public int cnt { get; set; }
-
-        /// <summary>
-        /// 来店者の前回呈茶名称
-        /// </summary>
-        public string mjDrink { get; set; }
-
-        /// <summary>
-        /// 来店者の前回呈茶実績
-        /// </summary>
-        public string dtTJisseki { get; set; }
-
-        /// <summary>
-        /// 来店者メモ
-        /// </summary>
-        public string mjRtMemo { get; set; }
+        public CustomerDetailsVisitorMemoVisitorInfo visitorInfo { get; set; }
 
         /// <summary>
         /// テーブル情報
         /// </summary>
-        public List<CustomerDetailsVisitorMemoTableInfo> TableInfo { get; set; }
+        public List<CustomerDetailsVisitorMemoTableInfo> tableInfo { get; set; }
+
+        /// <summary>
+        /// データ登録情報
+        /// </summary>
+        public CustomerDetailsVisitorMemoSetData VisitorData { get; set; }
     }
 
     /// <summary>
-    /// 顧客詳細のToDo担当者を扱うクラス
+    /// 店内エリア情報
     /// </summary>
     public class CustomerDetailsVisitorMemoTableInfo
     {
         /// <summary>
-        /// コンストラクタ
+        /// 店内エリアコード
         /// </summary>
-        public CustomerDetailsVisitorMemoTableInfo()
-        {
-        }
+        public string cdTArea { get; set; }
+
+        /// <summary>
+        /// 店内エリア名称
+        /// </summary>
+        public string mjTAreaName { get; set; }
+
+        /// <summary>
+        /// テーブルNo区分
+        /// </summary>
+        public List<string> cdTableNo { get; set; }
     }
 
+    /// <summary>
+    /// チップ情報クラス
+    /// </summary>
+    public class CustomerDetailsVisitorMemoChipInfo
+    {
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        public decimal? ChipNo { get; set; }
+
+        /// <summary>
+        /// チップの店内エリアコード
+        /// </summary>
+        public string CdTArea { get; set; }
+
+        /// <summary>
+        /// チップのテーブルNo区分
+        /// </summary>
+        public string CdTableNo { get; set; }
+
+    }
+
+    /// <summary>
+    /// 来店者情報クラス
+    /// </summary>
+    public class CustomerDetailsVisitorMemoVisitorInfo
+    {
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal? cstmrId { get; set; }
+
+        /// <summary>
+        /// 顔通知ID
+        /// </summary>
+        public decimal? KaotutiId { get; set; }
+
+        /// <summary>
+        /// 来店者の前回呈茶実績
+        /// </summary>
+        public string BeforTeicya { get; set; }
+
+        /// <summary>
+        /// 来店者メモ
+        /// </summary>
+        public string MjRtMemo { get; set; }
+    }
+
+    /// <summary>
+    /// DB登録情報
+    /// </summary>
+    public class CustomerDetailsVisitorMemoSetData
+    {
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string cdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string cdTenpo { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal? rttId { get; set; }
+
+        /// <summary>
+        /// チップ情報
+        /// </summary>
+        CustomerDetailsVisitorMemoChipInfo chip { get; set; }
+
+        /// <summary>
+        /// 呈茶指示フラグ
+        /// </summary>
+        public string TeicyaSiji { get; set; }
+
+        /// <summary>
+        /// 来店者情報
+        /// </summary>
+        List<CustomerDetailsVisitorMemoVisitorInfo> visitor { get; set; }
+    }
 
 }

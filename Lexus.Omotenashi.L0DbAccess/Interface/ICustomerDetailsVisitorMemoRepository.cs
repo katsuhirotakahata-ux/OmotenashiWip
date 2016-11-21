@@ -16,16 +16,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        List<CustomerDetailsMemoInfoTableInfoDTO> GetTableInfo(string cdKaisya, string cdTenpo);
+        List<CustomerDetailsVisitorMemoTableInfoDTO> GetTableInfo(string cdKaisya, string cdTenpo);
 
         /// <summary>
         /// 来店者情報を取得する
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
-        /// <param name="cstnrId"></param>
+        /// <param name="cstmrId"></param>
         /// <returns></returns>
-        CustomerDetailsMemoInfoVisitorInfoDTO GetVisitorInfo(string cdKaisya, string cdTenpo, string cstnrId);
+        CustomerDetailsVisitorMemoVisitorInfoDTO GetVisitorInfo(string cdKaisya, string cdTenpo, decimal cstmrId);
 
         /// <summary>
         /// チップ情報を取得する
@@ -35,6 +35,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        CustomerDetailsMemoInfoChipInfoDTO GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, string chipNo);
+        CustomerDetailsVisitorMemoChipInfoDTO GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo);
     }
 }

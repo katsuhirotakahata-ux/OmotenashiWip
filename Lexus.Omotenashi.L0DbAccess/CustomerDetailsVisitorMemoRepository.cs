@@ -30,10 +30,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        public List<CustomerDetailsMemoInfoTableInfoDTO> GetTableInfo(string cdKaisya, string cdTenpo)
+        public List<CustomerDetailsVisitorMemoTableInfoDTO> GetTableInfo(string cdKaisya, string cdTenpo)
         {
 
             StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 来店者メモ情報(SC9L00215-1)");
             sb.AppendLine(" SELECT L301M.CD_TAREA  , ");
             sb.AppendLine("        L301M.MJ_TANAME , ");
             sb.AppendLine("        L302M.CD_TABLENO  ");
@@ -44,6 +45,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND L301M.CD_TAREA  = L302M.CD_TAREA(+) ");
             sb.AppendLine("    AND L301M.CD_KAISYA = :CD_KAISYA        ");
             sb.AppendLine("    AND L301M.CD_TENPO  = :CD_TENPO         ");
+            sb.AppendLine("  ORDER BY CD_TAREA , CD_TABLENO            ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
@@ -53,7 +55,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            var data = new List<CustomerDetailsMemoInfoTableInfoDTO>();
+            var data = new List<CustomerDetailsVisitorMemoTableInfoDTO>();
             CommonUtil.SetDTOListValueFromDataTable(data, dt);
             return data;
         }
@@ -64,11 +66,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        public CustomerDetailsMemoInfoVisitorInfoDTO GetVisitorInfo(string cdKaisya, string cdTenpo, string cstnrId)
+        public CustomerDetailsVisitorMemoVisitorInfoDTO GetVisitorInfo(string cdKaisya, string cdTenpo, decimal cstmrId)
         {
 
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine(" SELECT L303M.MJ_DNAME   ");
+            sb.AppendLine(" -- 来店者メモ情報(SC9L00215-2)");
+            sb.AppendLine(" SELECT L301T.CD_CSTMR   ");
+            sb.AppendLine("      , L303M.MJ_DNAME   ");
             sb.AppendLine("      , L301T.DT_TJISSEKI");
             sb.AppendLine("      , L010T.MJ_RTMEMO  ");
             sb.AppendLine("   FROM TVWL301T L301T   ");
@@ -86,12 +90,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
-            command.Add(":CD_CSTMR", cstnrId);
+            command.Add(":CD_CSTMR", cstmrId);
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            var data = new CustomerDetailsMemoInfoVisitorInfoDTO();
+            var data = new CustomerDetailsVisitorMemoVisitorInfoDTO();
             CommonUtil.SetDTOValueFromDataTable(data, dt);
 
             // レコード数を設定する
@@ -105,17 +109,22 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        public CustomerDetailsMemoInfoChipInfoDTO GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, string chipNo)
+        public CustomerDetailsVisitorMemoChipInfoDTO GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo)
         {
 
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine(" SELECT CD_TAREA   ");
-            sb.AppendLine("      , CD_TABLENO ");
-            sb.AppendLine("   FROM TVWL310T   ");
-            sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("    AND CD_TENPO  = :CD_TENPO  ");
-            sb.AppendLine("    AND CD_RTT    = :CD_RTT    ");
-            sb.AppendLine("    AND NO_RCHIP  = :NO_RCHIP  ");
+            sb.AppendLine(" -- 来店者メモ情報(SC9L00215-3)");
+            sb.AppendLine(" SELECT L227T.CD_KAOTUTI");
+            sb.AppendLine("      , L310T.CD_TAREA  ");
+            sb.AppendLine("      , L310T.CD_TABLENO");
+            sb.AppendLine("   FROM TVWL310T L310T, ");
+            sb.AppendLine("        TVWL227T L227T  ");
+            sb.AppendLine("  WHERE L310T.CD_RTT    = L227T.CD_RTT(+)  ");
+            sb.AppendLine("    AND L310T.CD_CSTMR  = L227T.CD_CSTMR(+)");
+            sb.AppendLine("    AND L310T.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("    AND L310T.CD_TENPO  = :CD_TENPO  ");
+            sb.AppendLine("    AND L310T.CD_RTT    = :CD_RTT    ");
+            sb.AppendLine("    AND L310T.NO_RCHIP  = :NO_RCHIP  ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
@@ -127,7 +136,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            var data = new CustomerDetailsMemoInfoChipInfoDTO();
+            var data = new CustomerDetailsVisitorMemoChipInfoDTO();
             CommonUtil.SetDTOValueFromDataTable(data, dt);
             
             return data;
