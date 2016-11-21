@@ -56,7 +56,7 @@
                 OC9L00210.load(kaisyaCd, todoId),
                 OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd),
                 OC9L00212.load(kaisyaCd, tenpoCd, rttCd, mokutekiCd),
-                OC9L00213.load(kaisyaCd, tenpoCd, rttCd))
+                OC9L00213.load(kaisyaCd, tenpoCd, rttCd , cstmrCd))
             .done(function () {
                 // 全データの読み込みが完了
             })
@@ -100,7 +100,7 @@
             OC9L00212.setControllerPath('@Url.Content("~/OC9L00212")');
             OC9L00213.setControllerPath('@Url.Content("~/OC9L00213")');
             //loadParts('02', '108', 1, 2, 3, 4, 5, 10);
-            loadParts(@Model.kaiyaCd, @Model.tenpoCd, 1, 2, 3, @Model.rttCd, 5, 10);
+            loadParts('@Model.kaiyaCd', '@Model.tenpoCd', 1, 2, 3, @Model.rttCd, 5, 10);
         });
 
         // 登録ボタン押下

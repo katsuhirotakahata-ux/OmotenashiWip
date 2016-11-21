@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("   AND  T226.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND  T226.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine(" ORDER BY T227.KB_ZOKUGARA ");
-                sql.AppendLine("         ,T227.CD_KAOTUTI DESC ");
+                sql.AppendLine("         ,T227.DT_SAKUSEI ");
 
                 command.CommandText = sql.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);

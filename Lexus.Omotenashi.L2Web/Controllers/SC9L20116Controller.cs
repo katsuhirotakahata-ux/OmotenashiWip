@@ -46,7 +46,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
                     this.Model.kaiyaCd = UserInfo.CdKaisya;
                     this.Model.tenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ');
-                    this.Model.rttCd = decimal.Parse(Request["NotifyVisitId"]);
+                    if (!string.IsNullOrEmpty(Request["RaitenTutiId"]))
+                    {
+                        this.Model.rttCd = decimal.Parse(Request["RaitenTutiId"]);
+                    }
                 }
 
 
