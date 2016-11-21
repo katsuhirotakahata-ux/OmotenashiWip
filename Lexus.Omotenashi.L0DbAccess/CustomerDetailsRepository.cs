@@ -299,7 +299,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>ToDoリストID</returns>
         public decimal GetTodoId()
         {
-            string sql = "SELECT SEQ_CD_TODOID.NEXTVAL AS CD_TODOID FROM DUAL ";
+            string sql = "SELECT TVWL014S.NEXTVAL AS CD_TODOID FROM DUAL ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
