@@ -122,7 +122,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private int DelUpdeatVisitor(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
         {
             SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
-            var ret = this.DbContext.;
+            var ret = 0;
             SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
             return ret;
         }
