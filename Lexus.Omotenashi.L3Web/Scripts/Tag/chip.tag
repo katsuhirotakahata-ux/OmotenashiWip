@@ -138,15 +138,15 @@
          display: flex;
          flex-direction: row;
          justify-content: space-between;
-         margin: 2px;
+         margin: 1px;
          padding: 0;
      }
      .L30302-name-display-normal {
          font-size: 14px;
          padding: 0;
      }
-     .L30302-name-display-large {
-         font-size: 20px;
+     .L30302-name-display-small {
+         font-size: 10px;
          padding: 0;
      }
      }
@@ -213,12 +213,13 @@
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
                     <!-- 法人名 -->
-                    <div class="L30302-row"
-                         if="{!L3Common.isNullOrEmpty(visitor.company) && visitor.company.trim() != ''}">
-                        <div class="L30302-company-name" style="margin: 0 5px 0 5px;">{visitor.company}</div>
+                    <div class="L30302-row" if="{visitor.same != '1'}">
+                        <div class="L30302-name-display-small">
+                            {visitor.userSei} {visitor.userMei}
+                        </div>
                     </div>
                     <!-- 氏名 -->
-                    <div class="L30302-row {(!L3Common.isNullOrEmpty(visitor.company) && visitor.company.trim() != '') ? 'L30302-name-display-normal' : 'L30302-name-display-large' }">
+                    <div class="L30302-row {visitor.same == '1' ? 'L30302-name-display-normal' : 'L30302-name-display-small' }">
                         <div>
                             {visitor.kanaSei} {visitor.kanaMei}
                         </div>
@@ -239,7 +240,7 @@
             <div style="display: flex; flex-direction: row; align-content: center; width: 100%; height: auto;">
                 <!-- ステータス -->
                 <div class="L3-Drop-Shadow L30302-status {statusColor}"
-                      style="">
+                      onclick="{_onStatusClick}">
                     <p class="L30302-status-label">{visitor.purpose}</p>
                 </div>
                 <!-- 情報アイコンエリア -->
@@ -281,6 +282,7 @@
       * @param {string} code - ステータス区分
       */
      self.getStatusColor = function(code) {
+         /*
          switch(code) {
              case '01': // 待ち
                  return 'L30302-status-wait';
@@ -310,6 +312,30 @@
                  return 'L30302-status-complete';
              default:
                  return 'L30302-status-normal';
+         }
+         */
+         switch(code) {
+             case '30':
+                 return 'L30302-status-normal';
+             default:
+                 var now = new Date();
+                 var deadline = new Date();
+                 deadline.setHours(parseInt(self.visitor.outsideDate.split(":")[0]));
+                 deadline.setMinutes(parseInt(self.visitor.outsideDate.split(":")[1]));
+                 deadline.setSeconds(0);
+
+                 if (now.getTime() >= deadline.getTime()) {
+                     // 遅延
+                     return 'L30302-status-delay';
+                 }
+                 else if (now.getTime() >= deadline.getTime() - 1000 * 60 * 5) {
+                     // 警告
+                     return 'L30302-status-warning';
+                 }
+                 else {
+                     // 正常
+                     return 'L30302-status-wait';
+                 }
          }
      };
 
@@ -356,15 +382,16 @@
              self.chipColor = 'L3-Chip-Color-Child';
          }
 
-
          // 作業ステータス設定
          if (!L3Common.isNullOrEmpty(self.visitor.statusCode)) {
-             self.statusColor = self.getStatusColor(self.visitor.statusCode);
+             //self.statusColor = self.getStatusColor(self.visitor.statusCode);
+             self.statusColor = self.getStatusColor(self.visitor.purposeCode);
              if (self.statusColorTimer != undefined) {
                  window.clearInterval(self.statusColorTimer);
              }
              self.statusColorTimer = window.setInterval(function() {
-                 self.statusColor = self.getStatusColor(self.visitor.statusCode);
+                 //self.statusColor = self.getStatusColor(self.visitor.statusCode);
+                 self.statusColor = self.getStatusColor(self.visitor.purposeCode);
                  self.update();
              }, 1000);
          }
@@ -520,6 +547,18 @@
          }
          // お客様詳細ポップアップ
          self.app.ev.trigger('PopupVisitorDetail', arg);
+     }
+
+     /**
+      * ステータス表示クリックイベントハンドラ
+      */
+     self._onStatusClick = function(e) {
+         if(localStorage != null) {
+            localStorage.setItem(self.id.toString(), true);
+         }
+         e.preventDefault();
+         e.stopPropagation();
+         return false;
      }
 
      /**

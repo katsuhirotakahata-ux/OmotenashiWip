@@ -644,6 +644,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return ReturnCode.SUCCESS;
         }
 
+        /// <summary>
+        /// 指定チップの店内エリアコードを取得する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public string GetAreaCode(CommonKey ck, int rttId, int chipNo)
+        {
+            return DbContext.SC9L30302.GetAreaCode(ck.KaisyaCd, ck.TenpoCd, rttId, chipNo);
+        }
+
         #region 内部処理
         /// <summary>
         /// エリア情報に来店者情報を紐づけ

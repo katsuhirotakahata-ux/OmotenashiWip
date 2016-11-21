@@ -545,6 +545,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       SELECT
                         L227T.CD_RTT,
                         L227T.CD_CSTMR,
+                        L227T.KB_ZOKUGARA,
                         L010T.CD_KAISYA,
                         L010T.CD_CSTMR,
                         L010T.MJ_SKAOIMG
@@ -561,7 +562,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                              L310T.NO_RCHIP  IS NULL)
                         AND L227T.CD_CSTMR   =  L010T.CD_CSTMR(+)
                         AND (L010T.CD_KAISYA IS NULL OR
-                             L010T.CD_KAISYA =  :kaisyaCd)";
+                             L010T.CD_KAISYA =  :kaisyaCd)
+                      ORDER BY
+                        L227T.KB_ZOKUGARA ASC";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
@@ -607,6 +610,43 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             }
 
             return dt;
-        } 
+        }
+
+        /// <summary>
+        /// 指定チップの店内エリアコードを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public string GetAreaCode(string kaisyaCd, string tenpoCd, int rttId, int chipNo)
+        {
+            DataTable dt = new DataTable();
+
+            using (var cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- お客様行先管理画面
+                      SELECT
+                        L310T.CD_TAREA
+                      FROM
+                        TVWL310T L310T
+                      WHERE
+                            L310T.CD_KAISYA = :kaisyaCd
+                        AND L310T.CD_TENPO  = :tenpoCd
+                        AND L310T.CD_RTT    = :rttId
+                        AND L310T.NO_RCHIP  = :chipNo";
+
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
+
+                Fill(dt, cmd);
+            }
+
+            return dt.Rows[0][VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString();
+        }
     }
 }

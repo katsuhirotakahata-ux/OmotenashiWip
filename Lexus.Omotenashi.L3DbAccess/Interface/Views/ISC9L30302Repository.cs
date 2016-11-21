@@ -89,5 +89,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
         DataTable GetNotes(string kaisyaCd, string tenpoCd, int cstmrCd);
+        /// <summary>
+        /// 指定チップの店内エリアコードを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        string GetAreaCode(string kaisyaCd, string tenpoCd, int rttId, int chipNo);
     }
 }

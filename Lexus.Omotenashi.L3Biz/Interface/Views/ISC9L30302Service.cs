@@ -85,5 +85,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// コピーチップ統合時などにチップを削除するた
         /// </remarks>
         int DeleteChip(CommonKey ck, int rttId, int cstmrId, int chipNo);
+        /// <summary>
+        /// 指定チップの店内エリアコードを取得する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        string GetAreaCode(CommonKey ck, int rttId, int chipNo);
     }
 }

@@ -404,6 +404,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return Wrapper(func);
         }
 
+        /// <summary>
+        /// 店内エリアコード取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetAreaCode(string rttId, string chipNo)
+        {
+            var func = new Func<ActionResult>(() =>
+            {
+                int id = 0;
+                int no = 1;
+                if (Int32.TryParse(rttId, out id) &&
+                    Int32.TryParse(chipNo, out no))
+                {
+                    var ck = CreateCommonKey();
+                    var ret = Context.SC9L30302.GetAreaCode(ck, id, no);
+                    return Json(ret);
+                }
+                else
+                    return new EmptyResult();
+            });
+            return Wrapper(func);
+        }
+
         #region private method
 
         /// <summary>

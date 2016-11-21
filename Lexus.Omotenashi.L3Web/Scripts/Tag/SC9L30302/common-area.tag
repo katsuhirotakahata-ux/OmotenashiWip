@@ -7,6 +7,7 @@
      }
      /* 汎用エリア */
      .L30302-area {
+         align-items: center;
          border-radius: 5px;
          display: flex;
          flex-direction: column;

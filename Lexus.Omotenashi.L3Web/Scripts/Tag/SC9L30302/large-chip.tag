@@ -34,8 +34,8 @@
      }
      .L30302-avatar {
          display: flex;
-         flex-direction: row;
          flex: 0 2 auto;
+         flex-direction: row;
          height: 100%;
          justify-content: center;
          margin: 0;
@@ -90,7 +90,7 @@
      }
      /* 法人名 */
      .L30302-company-name {
-         font-size: 14px;
+         font-size: 18px;
          margin: 0 5px 0 5px;
      }
      /* 氏名 */
@@ -98,18 +98,20 @@
          align-self: center;
          display: flex;
          flex-wrap: nowrap;
-         font-size: 29px;
          height: 100%;
          margin: 0 5px 0 5px;
          overflow: hidden;
          vertical-align: bottom;
      }
+     .L30302-name-normal {
+         font-size: 18px;
+     }
      .L30302-name-large {
          font-size: 36px;
      }
      .L30302-name-end {
-        align-self: flex-end;
-        margin: 0 10px 0 10px;
+         align-self: flex-end;
+         margin: 0 10px 0 10px;
      }
      /* 情報表示内行 */
      .L30302-row {
@@ -165,8 +167,8 @@
     </style>
 
     <div class="L3-Drop-Shadow L3-Chip-Size-Large L30302-large-chip {chipColor}"
-         ondragstart="{_onDragStart}"
          draggable="true"
+         ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
          ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}">
         <!-- 上段 -->
@@ -178,24 +180,25 @@
                 </div>
                 <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size"
                      if="{visitor.teaServing == 1}">
-                     <img class="L30302-face-size" src="/image/sc9l30302/Drink1.png" draggable="false"/>
-                 </div>
-                 <div if="{visitor.scId != null && visitor.scId != ''}" class="L30302-staff-name">
-                     <p style="margin: 5px;">{visitor.scName}</p>
-                 </div>
+                    <img class="L30302-face-size" src="/image/sc9l30302/Drink1.png" draggable="false"/>
+                </div>
+                <div if="{visitor.scId != null && visitor.scId != ''}" class="L30302-staff-name">
+                    <p style="margin: 5px;">{visitor.scName}</p>
+                </div>
             </div>
             <div style="display: flex; flex-direction: column; width: auto; height: 100%; justify-content: space-between;">
-                <div class="L30302-row" style="justify-content: space-between; height: 100%;">
+                <div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                     <!-- 名前 -->
-                    <span if="{visitor.company != ''}"
-                          class="L30302-company-name">
-                        {visitor.company}
+                    <span if="{visitor.same != '1'}" class="L30302-company-name">
+                        {visitor.userSei}
                     </span>
-                    <span class="L30302-name">{visitor.kanaSei} 様</span>
+                    <span class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
+                        {visitor.kanaSei} 様
+                    </span>
                 </div>
                 <!-- 同伴者写真 -->
                 <div class="L30302-row" style="justify-content: flex-start;  width: 100%; margin: 0;">
-                    <img class="L30302-companion-face" each="{img in visitor.companionImages}" src="{img}"
+                    <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 5)}" src="{img}"
                          draggable="false"/>
                 </div>
             </div>
@@ -203,24 +206,24 @@
         <!-- 特記事項 -->
         <div class="L30302-row" if="{visitor.reportsFlag != '1'}">
             <img src="/image/toku.png" draggable="false"
-            class="L30302-icon L30302-warning" />
+                 class="L30302-icon L30302-warning" />
             <span class="L30302-memo">{visitor.reports}</span>
         </div>
         <!-- 注意事項 -->
         <div class="L30302-row" if="{visitor.notesFlag != '1'}">
             <img src="/image/sc9l30302/Warning1.png" draggable="false"
-            class="L30302-icon L30302-vip" />
+                 class="L30302-icon L30302-vip" />
             <span class="L30302-memo">{visitor.notes}</span>
         </div>
         <!-- メモ -->
         <div class="L30302-row" if="{visitor.memo != ''}">
             <img src="/image/Memo1.png" draggable="false" class="L30302-icon" />
             <div class="L30302-memo-body">
-                <span class="L30302-memo" each="{str in visitor.memo.split('\n')}">{str}<br></span>
+                <span class="L30302-memo" each="{str in visitor.memo.split('\n')}">{str}<br>
+                </span>
             </div>
         </div>
     </div>
-</div>
 
     <script>
      var self = this;
@@ -367,10 +370,11 @@
       */
      self._onclick = function(e) {
          var arg = {
-             rttId: self.id
-         }
-         // TODO: 呈茶実績登録ポップアップ
-         //self.app.ev.trigger('PopupVisitorDetail', arg);
+            rttId: self.id,
+            chipNo: self.cihpNo
+         };
+         // 呈茶実績登録ポップアップ
+         self.app.ev.trigger('TeicyaPopup', arg);
      }
 
      /**

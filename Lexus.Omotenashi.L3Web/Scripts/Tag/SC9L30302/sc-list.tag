@@ -3,7 +3,7 @@
     <style scoped>
      :scope {
          display: flex;
-         height: 752px
+         height: 754px
      }
      .L30302-sc-area {
          background-color: #b3b3b3;
