@@ -151,10 +151,10 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string KjTutimoku { get; set; }
 
         /// <summary>
-        /// 活動コード
+        /// 入出庫区分
         /// </summary>
-        [Column("CD_KATUDO")]
-        public string CdKatudo { get; set; }
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyusyukko { get; set; }
 
         /// <summary>
         /// 代車車名
@@ -350,7 +350,26 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
 
         public int CompareTo(TVWL101TDTO other)
         {
-            return this.CdMokuteki.CompareTo(other.CdMokuteki);
+            if (this.CdMokuteki.CompareTo(other.CdMokuteki) > 0) {
+                return 1;
+            }
+            else if (this.CdMokuteki.CompareTo(other.CdMokuteki) < 0)
+            {
+                return -1;
+            }
+            else {
+                if (this.CdYoyaku > other.CdYoyaku)
+                {
+                    return 1;
+                }
+                else if (this.CdYoyaku < other.CdYoyaku)
+                {
+                    return -1;
+                }
+                else {
+                    return 0;
+                }
+            }
         }
     }
 }

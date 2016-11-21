@@ -39,15 +39,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         int MergeTVWL011T(TVWL011TDTO dto, DbTransaction tx);
 
         /// <summary>
-        /// スタッフ情報を取得
-        /// </summary>
-        /// <param name="CdKaisya">会社コード</param>
-        /// <param name="CdTenpo">店舗コード</param>
-        /// <param name="CdSyain">社員コード</param>
-        /// <returns>スタッフ情報</returns>
-        DataTable GetMailAddress(string CdKaisya, string CdTenpo, string CdSyain);
-
-        /// <summary>
         /// お客様名同一フラグ判定
         /// </summary>
         /// <param name="CdVcl">車両ID</param>
@@ -86,7 +77,7 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="CdVcl">車両ID</param>
         /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
-        string GetFgRyuui(decimal CdVcl, decimal CdCstmr);
+        string GetFgRyuui(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr);
 
         /// <summary>
         /// 購入店舗名
@@ -113,10 +104,28 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         string GetFgEkea(string kaisyaCd, decimal CdVcl, decimal CdCstmr);
 
         /// <summary>
-        /// 活動名称
+        /// 入出庫区分名称
         /// </summary>
-        /// <param name="mjKatudo">活動コード</param>
+        /// <param name="CdNyusyukko">入出庫区分</param>
         /// <returns></returns>
-        string GetMjKatudo(string kaisyaCd, string tenpoCd, string mjKatudo);
+        string GetCdNyusyukko(string kaisyaCd, string tenpoCd, string CdNyusyukko);
+
+        /// <summary>
+        /// メールマスタ取得
+        /// </summary>
+        /// <returns></returns>
+        DataTable GetMailSettingMaster(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// メール文面マスタ取得
+        /// </summary>
+        /// <returns></returns>
+        DataTable GetMailSettingBMMaster(string kaisyaCd, string tenpoCd,string blockCd,string mailCd);
+
+        /// <summary>
+        /// メールaddress取得
+        /// </summary>
+        /// <returns></returns>
+        string GetMailAddress(string kaisyaCd, string tenpoCd, string CdStaff);
     }
 }

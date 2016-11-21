@@ -449,49 +449,6 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
         /// <summary>
-        /// スタッフ情報を取得
-        /// </summary>
-        /// <param name="CdKaisya">会社コード</param>
-        /// <param name="CdTenpo">店舗コード</param>
-        /// <param name="CdSyain">社員コード</param>
-        /// <returns>スタッフ情報</returns>
-        public DataTable GetMailAddress(string CdKaisya, string CdTenpo, string CdSyain)
-        {
-            DbCommand command = this.Connection.CreateCommand();
-
-            // SQL構築
-            StringBuilder sql = new StringBuilder();
-
-            sql.AppendLine("SELECT");
-            sql.AppendLine("  CD_KAISYA");
-            sql.AppendLine("  , CD_TENPO");
-            sql.AppendLine("  , CD_SYAIN");
-            sql.AppendLine("  , KJ_SYAINMEI");
-            sql.AppendLine("  , DD_TAISYOKU");
-            sql.AppendLine("  , MJ_MAIL");
-            sql.AppendLine("  , CD_PEASYAIN");
-            sql.AppendLine("FROM");
-            sql.AppendLine("  TVWL224V");
-            sql.AppendLine("WHERE");
-            sql.AppendLine("  CD_KAISYA = :CD_KAISYA");
-            sql.AppendLine("  and CD_TENPO = :CD_TENPO");
-            sql.AppendLine("  and CD_SYAIN = :CD_SYAIN");
-
-            command.CommandText = sql.ToString();
-
-            // パラメータ構築
-            command.Add(":CD_KAISYA", ChangeNulltoDBNull(CdKaisya));
-            command.Add(":CD_TENPO", ChangeNulltoDBNull(CdTenpo));
-            command.Add(":CD_SYAIN", ChangeNulltoDBNull(CdSyain));
-
-            // 実行
-            DataTable dt = new DataTable();
-            this.Fill(dt, command);
-
-            return dt;
-        }
-
-        /// <summary>
         /// nullをDBNullに変換して返す
         /// </summary>
         /// <param name="value">object</param>
@@ -659,34 +616,39 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="CdVcl">車両ID</param>
         /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
-        public string GetFgRyuui(decimal CdVcl, decimal CdCstmr)
+        public string GetFgRyuui(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr)
         {
             DbCommand command = this.Connection.CreateCommand();
 
             // SQL構築
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine(" SELECT 1 ");
+            sb.AppendLine(" SELECT MJ_RYUUI ");
             sb.AppendLine(" FROM");
             sb.AppendLine("   TVWL012T ");
             sb.AppendLine(" WHERE");
             sb.AppendLine("      CD_VCL = :CD_VCL ");
             sb.AppendLine("  AND CD_CSTMR = :CD_CSTMR ");
+            sb.AppendLine("  AND CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("  AND CD_TENPO = :CD_TENPO ");
+            sb.AppendLine("  AND CD_KOTEI = '1' ");
 
             command.CommandText = sb.ToString();
 
             // パラメータ構築
             command.Add(":CD_VCL", CdVcl);
             command.Add(":CD_CSTMR", CdCstmr);
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
 
             // 実行
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
             if(dt.Rows.Count == 0){
-                return "0";
+                return "";
             }else{
-                return "1";
+                return dt.Rows[0]["MJ_RYUUI"].ToString();
             }
         }
 
@@ -797,31 +759,31 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
         /// <summary>
-        /// 活動名称
+        /// 入出庫区分
         /// </summary>
-        /// <param name="mjKatudo">活動コード</param>
+        /// <param name="CdNyusyukko">入出庫区分</param>
         /// <returns></returns>
-        public string GetMjKatudo(string kaisyaCd, string tenpoCd,string CdKatudo)
+        public string GetCdNyusyukko(string kaisyaCd, string tenpoCd, string CdNyusyukko)
         {
             DbCommand command = this.Connection.CreateCommand();
 
             // SQL構築
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine("    SELECT T1.MJ_KATUDO ");
+            sb.AppendLine("    SELECT T1.MJ_NYUSYUKKO ");
             sb.AppendLine("      FROM ");
-            sb.AppendLine("           TVWL105M@AI21J T1 ");
+            sb.AppendLine("           TVWL105M T1 ");
             sb.AppendLine("     WHERE ");
             sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
             sb.AppendLine("       AND T1.CD_TENPO = :CD_TENPO ");
-            sb.AppendLine("       AND T1.CD_KATUDO = :CD_KATUDO ");
+            sb.AppendLine("       AND T1.CD_NYUSYUKKO = :CD_NYUSYUKKO ");
           
             command.CommandText = sb.ToString();
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":CD_KATUDO", CdKatudo);
+            command.Add(":CD_NYUSYUKKO", CdNyusyukko);
 
             // 実行
             DataTable dt = new DataTable();
@@ -833,7 +795,120 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             else
             {
-                return dt.Rows[0]["MJ_KATUDO"].ToString();
+                return dt.Rows[0]["MJ_NYUSYUKKO"].ToString();
+            }
+        }
+
+        /// <summary>
+        /// メールマスタ取得
+        /// </summary>
+        /// <returns></returns>
+        public DataTable GetMailSettingMaster(string kaisyaCd, string tenpoCd) {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("    SELECT T1.MJ_SETTING1 ");
+            sb.AppendLine("          ,T1.MJ_SETTING2 ");
+            sb.AppendLine("          ,T1.MJ_SETTING3 ");
+            sb.AppendLine("          ,T1.MJ_SETTING4 ");
+            sb.AppendLine("          ,T1.MJ_SETTING5 ");
+            sb.AppendLine("      FROM ");
+            sb.AppendLine("           TVWL005M T1 ");
+            sb.AppendLine("     WHERE ");
+            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("       AND T1.CD_TENPO = :CD_TENPO ");
+            sb.AppendLine("       AND T1.CD_MAIL = '1' ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+
+        }
+
+        /// <summary>
+        /// メール文面マスタ取得
+        /// </summary>
+        /// <returns></returns>
+        public DataTable GetMailSettingBMMaster(string kaisyaCd, string tenpoCd,string blockCd,string mailCd) {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("    SELECT T1.MJ_SUBJECT ");
+            sb.AppendLine("          ,T1.MJ_BODY ");
+            sb.AppendLine("          ,T1.MJ_FROM ");
+            sb.AppendLine("          ,T1.MJ_REPLYTO ");
+            sb.AppendLine("      FROM ");
+            sb.AppendLine("           TVWL006M T1 ");
+            sb.AppendLine("     WHERE ");
+            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("       AND T1.CD_TENPO = :CD_TENPO ");
+            sb.AppendLine("       AND T1.CD_GMBLOCK = :CD_GMBLOCK ");
+            sb.AppendLine("       AND T1.CD_MAIL = :CD_MAIL ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_GMBLOCK", blockCd);
+            command.Add(":CD_MAIL", mailCd);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        
+        }
+
+        /// <summary>
+        /// メールaddress取得
+        /// </summary>
+        /// <returns></returns>
+        public string GetMailAddress(string kaisyaCd, string tenpoCd, string CdStaff) {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT");
+            sql.AppendLine("  , MJ_MAIL");
+            sql.AppendLine("FROM");
+            sql.AppendLine("  TVWL224V");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("  CD_KAISYA = :CD_KAISYA");
+            sql.AppendLine("  and CD_TENPO = :CD_TENPO");
+            sql.AppendLine("  and CD_SYAIN = :CD_SYAIN");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_SYAIN", CdStaff);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 0)
+            {
+                return "";
+            }
+            else {
+                return dt.Rows[0]["MJ_MAIL"].ToString();
             }
         }
 
