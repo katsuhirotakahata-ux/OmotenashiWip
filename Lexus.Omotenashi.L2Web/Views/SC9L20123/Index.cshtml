@@ -19,38 +19,58 @@
 	
 </head>
 <body>
-	
-	<!-- MainArea -->
+	@Html.HiddenFor(model => model.displayMode)
+    @Html.HiddenFor(model => model.flgToho)
+    <!-- MainArea -->
     <div class="popupMain">
         <div class="closebtn">ⓧ</div>
         <div class="popupHeader">顧客車両情報検索</div>
         <!-- ContentsArea -->
         <div class="popupContentsArea">
             <div class="popupInputArea">
-               <ul class="inputRow">
-                   <li>
-                       <div class="inputTitle"></div>
-                    <li>
-                   <li><div class="popupButton">徒歩</div></li>
-                   <li>
-                       <label for="visitPurposeSel">来店入口</label>
-                        <select id="visitPurposeSel" class="visitPurposeSel" size="1">
-                            <option value="00">1F駐車場</option>
-                            <option value="01">2F駐車場</option>
-                        </select>
-                   </li>
-               </ul>
-               <ul class="inputRow">
-                  <li>
-                      <div class="inputTitle">ナンバー</div>
-                  </li>
-                  <li>
-                      <input id="rikusimKj" class="regnumTxt" maxlength="4" type="text" value="">
-                      <input id="noSyasyuKb" class="regnumTxt" maxlength="3" type="text" value="">
-                      <input id="noGyotaiCd" class="regnumTxt" maxlength="1" type="text" value="">
-                      <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
-                  </li>
-               </ul>
+                @if (!string.IsNullOrEmpty(Model.displayMode))
+                {
+                    <ul class="inputRow">
+                        <li>
+                            <div class="inputTitle"></div>
+                        </li>
+                        <li>
+                            <div class="popupButton">徒歩</div>
+                        </li>
+                        <li>
+                            <label for="visitPurposeSel">来店入口</label>
+                            <select id="visitPurposeSel" class="visitPurposeSel" size="1">
+                                <option value="00">1F駐車場</option>
+                                <option value="01">2F駐車場</option>
+                            </select>
+                        </li>
+                    </ul>
+                    <ul class="inputRow">
+                        <li>
+                            <div class="inputTitle">ナンバー</div>
+                        </li>
+                        <li>
+                            <input id="rikusimKj" class="regnumTxt" maxlength="4" type="text" value="">
+                            <input id="noSyasyuKb" class="regnumTxt" maxlength="3" type="text" value="">
+                            <input id="noGyotaiCd" class="regnumTxt" maxlength="1" type="text" value="">
+                            <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
+                        </li>
+                    </ul>
+                }
+                else
+                {
+                    <ul class="inputRow">
+                    </ul>
+                    <ul class="inputRow">
+                        <li>
+                            <div class="inputTitle">ナンバー</div>
+                        </li>
+                        <li>
+                            <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
+                        </li>
+                    </ul>
+                }
+               
                <ul class="inputRow">
                   <li>
                       <div class="inputTitle">カナ氏名</div>

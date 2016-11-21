@@ -38,7 +38,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 電話番号
         /// </summary>
         public string tel { get; set; }
-        
+
+        /// <summary>
+        /// 画面表示モード
+        /// </summary>
+        public string displayMode { get; set; }
+
         /// <summary>
         /// 明細部
         /// </summary>

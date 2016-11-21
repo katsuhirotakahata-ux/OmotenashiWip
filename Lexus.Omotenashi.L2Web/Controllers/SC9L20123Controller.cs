@@ -58,6 +58,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
                 }
 
+                //引数：画面表示モード
+                this.Model.displayMode = Request.Params["displayMode"];
+                this.Model.flgToho = "0";
+
                 Log.Info("顧客車両情報検索： 初期表示処理 終了");
                 return View(this.Model);
             }
@@ -82,7 +86,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 新規
         /// </summary>
         /// <returns></returns>
-        public string Create(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr)
+        public string Create(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string flgToho, string visitPurposeSel, string mode)
         {
             //チェック
             // 車番エンジン認識陸支名称
@@ -93,7 +97,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 if (rikushCount < 1)
                 {
-                    return "陸支名がマスタに存在しません。";
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"陸支名がマスタに存在しません。\"" + "})";
                 }
             }
 
@@ -103,7 +107,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Regex regex = new Regex(@"^[0-9]+$");
                 if (!regex.IsMatch(noSyasyuKb))
                 {
-                    return "車両区分は数字で入力してください。";
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"車両区分は数字で入力してください。\"" + "})";
                 }
             }
 
@@ -113,7 +117,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Regex regex = new Regex(@"^[a-zA-Zあ-を]+$");
                 if (!regex.IsMatch(noGyotaiCd))
                 {
-                    return "業態コードはひらがな・英字で入力してください。";
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"業態コードはひらがな・英字で入力してください。\"" + "})";
                 }
             }
 
@@ -123,12 +127,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Regex regex = new Regex(@"^[0-9]+$");
                 if (!regex.IsMatch(noSeiriNo))
                 {
-                    return "整理番号は数字で入力してください。";
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"整理番号は数字で入力してください。\"" + "})";
                 }
             }
             else
             {
-                return "整理番号は必須です。";
+                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"整理番号は必須です。\"" + "})";
             }
 
             //カナ氏名（性）
@@ -137,11 +141,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Regex regex = new Regex(@"^[ア-ヲ]+$");
                 if (!regex.IsMatch(KnOkyakuse))
                 {
-                    return "カナ氏名(性)はカタカナで入力してください。";
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(性)はカタカナで入力してください。\"" + "})";
                 }
                 if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KnOkyakuse) > 30)
                 {
-                    return "カナ氏名(性)は30バイト以内で入力してください。";
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(性)は30バイト以内で入力してください。\"" + "})";
                 }
             }
 
@@ -151,11 +155,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Regex regex = new Regex(@"^[ア-ヲ]+$");
                 if (!regex.IsMatch(KnOkyakume))
                 {
-                    return "カナ氏名(名)はカタカナで入力してください。";
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(名)はカタカナで入力してください。\"" + "})";
                 }
                 if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KnOkyakume) > 30)
                 {
-                    return "カナ氏名(名)は30バイト以内で入力してください。";
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"ナ氏名(名)は30バイト以内で入力してください。\"" + "})";
                 }
             }
 
@@ -170,11 +174,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     {
                         str = str + "," + item;
                     }
-                    return string.Format("漢字氏名で登録できない文字「{0}」が含まれています。", str.Substring(1));
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + string.Format("漢字氏名で登録できない文字「{0}」が含まれています。", str.Substring(1)) + "\"" + "})";
                 }
                 if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KjOkyakum) > 120)
                 {
-                    return "漢字氏名は120バイト以内で入力してください。";
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"漢字氏名は120バイト以内で入力してください。\"" + "})";
                 }
             }
 
@@ -183,12 +187,21 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
               if (Encoding.GetEncoding("Shift_JIS").GetByteCount(NoTel) > 20)
                 {
-                    return "電話番号は20バイト以内で入力してください。";
+                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"電話番号は20バイト以内で入力してください。\"" + "})";
                 }
             }
 
-            this.Context.SC9L20123Service.CreateNewCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr);
-            return WebServiceUtil.Succeed;
+            //登録したの車両番号と顧客番号
+            decimal? OutCdVcl = null;
+            decimal? OutCdCstmr = null;
+
+            var ResultCode = this.Context.SC9L20123Service.CreateNewCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr, flgToho, visitPurposeSel, mode, ref OutCdVcl, ref OutCdCstmr);
+
+            if (ResultCode != WebServiceUtil.Succeed)
+            {
+                return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"通知登録に失敗しました。\"" + "})";
+            }
+            return "({" + "\"ResultCode\":\"" + WebServiceUtil.Succeed + "\",\"CdVcl\":\"" + OutCdVcl + "\",\"CdCstmr\":\"" + OutCdCstmr + "\"})";
         }
         #endregion
     }
