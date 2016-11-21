@@ -44,6 +44,158 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region メソッド
 
+        /// <summary>
+        /// 受付後、人・車管理で必要な情報を作成する
+        /// </summary>
+        /// <param name="commonKey">共通キークラス</param>
+        /// <param name="arg">受付情報データクラス</param>
+        /// <param name="txn">トランザクション</param>
+        /// <returns>終了コード</returns>
+        public int Regist(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
+        {
+            Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+                                   , kaisyaCd, tenpoCd, rttCd, cstmrCd));
+            var watch = Stopwatch.StartNew();
+            var ret = (int)ErrCode.OK;
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException("Argment Err (kaisyaCd)");
+
+            if (String.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException("Argment Err (tenpoCd)");
+
+            
+            DateTime now = DateTime.Now; // 現在時刻
+
+            //todo 復元をお願い致します。API統合前のソースコードの為、ソースコードの修正をお願い致します。
+
+
+
+
+
+            //// 来店者情報を作成
+            //if (arg.VisitorInfo != null)
+            //{
+            //    // 来店者ステータスに新規レコード作成
+            //    InsertVisitorStatus(ck, arg, now, txn);
+
+            //    // 呈茶ステータスに来店者の数だけ新規レコード作成
+            //    for (var seq = 1; seq <= arg.VisitorInfo.VisitorCount; seq++)
+            //    {
+            //        InsertTeicyaStatus(ck, arg, seq, now, txn);
+            //    }
+            //}
+
+            //// 車両情報を作成
+            //if (arg.VisitVehicleInfo != null)
+            //{
+            //    // 車両ステータステーブルに新規レコード作成
+            //    InsertSyaryoStatus(ck, arg, now, txn);
+
+            //    // 車両移動履歴テーブルに新規レコード作成
+            //    InsertSyaryoIdoRirekiStatus(ck, arg, now, txn);
+            //}
+
+            Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return ret;
+         
+        }
+
+        public int DilVisitor(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
+        {
+            int ret = (int)ErrCode.OK;
+            return ret;
+        }
+        //todo 下記は使用不可
+
+        /// <summary>
+        /// 来店者ステータスに新規レコード作成
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="arg">受付情報データクラス</param>
+        /// <param name="now">現在時刻</param>
+        /// <param name="txn">トランザクション</param>
+        //private void InsertVisitorStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
+        //{
+        //    var insertData = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
+        //    //insertData.CdKaisya = ck.KaisyaCd;
+        //    //insertData.CdTenpo = ck.TenpoCd;
+        //    insertData.CdRtt = arg.RttCd;
+        //    //insertData.CdTarea = L3Constant.DB.KB_TAREA.ACCEPT_COMP;
+        //    //insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
+
+        //    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
+        //    DbContext.Insert<VisitorTenpoInfoT_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
+        //    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
+        //}
+
+        /// <summary>
+        /// 呈茶ステータスに新規レコード作成
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="arg">受付情報データクラス</param>
+        /// <param name="seq">連番</param>
+        /// <param name="now">現在時刻</param>
+        /// <param name="txn">トランザクション</param>
+        //private void InsertTeicyaStatus(CommonKey ck, ReceptionInfo arg, int seq, DateTime now, DbTransaction txn)
+        //{
+        //    var insertData = new VisitorStatusT_DTO(FUNC_ID, UserId);
+        //    insertData.CdKaisya = ck.KaisyaCd;
+        //    insertData.CdTenpo = ck.TenpoCd;
+        //    insertData.CdRtt = arg.RttCd;
+        //    //insertData.NuSeq = seq;
+        //    //insertData.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
+
+        //    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
+        //    DbContext.Insert<VisitorStatusT_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
+        //    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
+        //}
+
+        /// <summary>
+        /// 車両ステータステーブルに新規レコード作成
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="arg">受付情報データクラス</param>
+        /// <param name="now">現在時刻</param>
+        /// <param name="txn">トランザクション</param>
+        //private void InsertSyaryoStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
+        //{
+        //    //var insertData = new TVWL306T_DTO(FUNC_ID, UserId);
+        //    ////insertData.CdKaisya = ck.KaisyaCd;
+        //    ////insertData.CdTenpo = ck.TenpoCd;
+        //    //insertData.CdRtt = arg.RttCd;
+        //    //insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
+        //    //insertData.CdSttsWork = L3Constant.DB.CD_STTSWORK.WAIT;
+        //    ////insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
+        //    //insertData.KbSttsKaiso = L3Constant.DB.KB_KAISOST.NONE;
+
+        //    //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
+        //    //DbContext.Insert<TVWL306T_DTO>(insertData, false, txn);
+        //    //Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
+        //}
+
+        /// <summary>
+        /// 車両移動履歴テーブルに新規レコード作成
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="arg">受付情報データクラス</param>
+        /// <param name="now">現在時刻</param>
+        /// <param name="txn">トランザクション</param>
+        //private void InsertSyaryoIdoRirekiStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
+        //{
+        //    //var insertData = new TVWL307T_DTO(FUNC_ID, UserId);
+        //    ////insertData.CdKaisya = ck.KaisyaCd;
+        //    ////insertData.CdTenpo = ck.TenpoCd;
+        //    //insertData.CdRtt = arg.RttCd;
+        //    //insertData.NoIdouSeq = FIRST_SEQ_NO;
+        //    //insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
+        //    //insertData.DtNyujyo = arg.VisitVehicleInfo.AdmissionDateTime;
+
+        //    //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoIdoRirekiStatus"));
+        //    //DbContext.Insert<TVWL307T_DTO>(insertData, false, txn);
+        //    //Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoIdoRirekiStatus"));
+        //}
+                
        
 
         #region "ログ出力"

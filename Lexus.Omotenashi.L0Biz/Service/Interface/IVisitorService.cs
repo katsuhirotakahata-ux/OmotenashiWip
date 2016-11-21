@@ -11,6 +11,24 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     public interface IVisitorService
     {
-       
+        /// <summary>
+        /// 受付後、人・車管理で必要な情報を作成する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        int Regist(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd);
+
+        /// <summary>
+        /// 来店者単位でデータを削除する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        int DilVisitor(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd);
     }
 }
