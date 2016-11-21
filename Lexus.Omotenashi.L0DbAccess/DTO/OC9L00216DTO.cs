@@ -34,6 +34,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
             public string CdDrink { get; set; }
 
             /// <summary>
+            /// 店内エリアコード
+            /// </summary>
+            [Column("CD_TAREA")]
+            public string CdTarea { get; set; }
+
+            /// <summary>
             /// 店内エリア名
             /// </summary>
             [Column("MJ_TANAME")]

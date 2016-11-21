@@ -70,6 +70,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L227T.KB_ZOKUGARA,");
             sb.AppendLine("  L301T.CD_DRINK,");
             sb.AppendLine("  L310T.CD_TABLENO,");
+            sb.AppendLine("  L310T.CD_TAREA,");
             sb.AppendLine("  L301M.MJ_TANAME");
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL226T L226T,");

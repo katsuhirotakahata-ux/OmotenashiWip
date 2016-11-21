@@ -229,7 +229,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="arg"></param>
         /// <returns></returns>
-        public int SetJiseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg)
+        public int SetJisseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg)
         {
             int err = (int)ErrCode.OK;
             var watch = Stopwatch.StartNew();

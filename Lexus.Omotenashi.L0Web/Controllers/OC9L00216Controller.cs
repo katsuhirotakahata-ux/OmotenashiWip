@@ -23,7 +23,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
         ///
         [HttpPost]
-        public object Load()
+        public object Load(string kaisyaCd, string tenpoCd, int rttCd, int rchipNo)
         {
             return PartialView("_OC9L00216");
         }

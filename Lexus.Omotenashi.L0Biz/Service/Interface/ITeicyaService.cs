@@ -27,6 +27,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="arg"></param>
         /// <returns></returns>
-        int SetJiseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg);
+        int SetJisseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg);
     }
 }

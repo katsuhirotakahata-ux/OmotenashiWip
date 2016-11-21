@@ -44,6 +44,7 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Data.Entity" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -360,6 +361,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00215.cshtml">
       <Link>Views\Shared\_OC9L00215.cshtml</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00216.cshtml">
+      <Link>Views\Shared\_OC9L00216.cshtml</Link>
+    </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\Camera1.png" />
@@ -430,7 +434,6 @@
     <Content Include="Views\Shared\_PopupLayout.cshtml" />
     <Content Include="Views\SC9L30313\Index.cshtml" />
     <Content Include="Views\SC9L30304\Index.cshtml" />
-    <Content Include="Views\Shared\_OC9L00216.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

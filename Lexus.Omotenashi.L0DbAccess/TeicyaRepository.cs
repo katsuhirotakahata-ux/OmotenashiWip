@@ -224,7 +224,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("WHERE");
             sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
-            sb.AppendLine("  AND CD_RTT    = :CD_RTT");
             sb.AppendLine("  AND CD_CSTMR  = :CD_CSTMR");
 
             DbCommand cmd = this.Connection.CreateCommand();
@@ -239,7 +238,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             // 更新条件
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":CD_CSTMR", cstmrCd);
             cmd.Add(":THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
 

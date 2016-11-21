@@ -18,6 +18,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public int Result { get; set; }
 
         /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        public string CdTarea { get; set; }
+
+        /// <summary>
         /// 店内エリア名
         /// </summary>
         public string MjTaname { get; set; }
@@ -68,6 +73,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
             List<VisitorData> vList = new List<VisitorData>(0);
             if (visitorDTO != null && visitorDTO.Count > 0)
             {
+                // 店内エリアコードの格納
+                CdTarea = visitorDTO[0].CdTarea;
                 // 店内エリア名の格納
                 MjTaname = visitorDTO[0].MjTaname;
                 // テーブルNOの格納
