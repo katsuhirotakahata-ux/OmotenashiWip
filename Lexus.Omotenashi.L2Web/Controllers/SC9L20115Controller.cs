@@ -42,33 +42,58 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             /// <summary>
             /// 来店通知チップの削除処理
             /// </summary>
-            public static readonly string[] RitenChipDelete = { "2120", "4220", "4230" };
+            public static readonly Dictionary<string, string> RitenChipDelete = new Dictionary<string, string>()
+            {
+                {"SC9L20115", "2120"},
+                {"SC9L30302", "4200"}
+            };
 
             /// <summary>
             /// 来店通知チップの削除取消処理
             /// </summary>
-            public static readonly string[] RitenChipDeleteCancel = { "2130", "4220", "4230" };
+            public static readonly Dictionary<string, string> RitenChipDeleteCancel = new Dictionary<string, string>()
+            {
+                {"SC9L20115", "2130"},
+                {"SC9L30302", "4200"}
+            };
 
             /// <summary>
             /// 来店通知チップの受付完了処理
             /// </summary>
-            public static readonly string[] RitenChipUketukeComplete = { "2140", "2030", "2080" };
+            public static readonly Dictionary<string, string> RitenChipUketukeComplete = new Dictionary<string, string>()
+            {
+                {"SC9L20115","2140"},
+                {"SC9L30302","2030"},
+                {"AppleWatch","2080"}
+            };
 
             /// <summary>
             /// 顔画像紐づけ処理
             /// </summary>
-            public static readonly string[] FacePictureAssign = { "2150", "4140" };
+            public static readonly Dictionary<string, string> FacePictureAssign = new Dictionary<string, string>()
+            {
+                {"SC9L20115","2150"},
+                {"SC9L30302","4140"}
+            };
 
             /// <summary>
             /// 顔画像削除処理
             /// </summary>
-            public static readonly string[] FacePictureDelete = { "2160" };
+            public static readonly Dictionary<string, string> FacePictureDelete = new Dictionary<string, string>()
+            {
+                {"SC9L20115","2160"}
+            };
 
             /// <summary>
             /// 来店通知チップの非通知取消処理
             /// </summary>
-            public static readonly string[] RitenChipHitutiCancel = { "2170", "2260", "4220", "4230" };
+            public static readonly Dictionary<string, string> RitenChipHitutiCancel = new Dictionary<string, string>()
+            {
+                {"SC9L20115","2170"},
+                {"SC9L30302","4220"}
+            };
         }
+
         #endregion
 
         #region 公開関数
@@ -232,8 +257,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
+                // 受付完了処理
                 l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId
                     , string.Empty, string.Empty, string.Empty, string.Empty);
+
+                // AC9L30312_来店者情報登録APIの呼び出し
+                // TODO：浅野 提供後実装
+
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
@@ -369,11 +399,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 resultCode = this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
                         , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, mDate.ToString("yyyyMMdd"), mTime.ToString("HHmm"), UserInfo.CdSyain);
 
-                // トランザクション終了[コミット]
-                this.Context.Success();
-
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
+                    // AC9L30312_来店者情報登録APIの呼び出し
+                    // TODO：浅野 提供後実装
+
+                    // トランザクション終了[コミット]
+                    this.Context.Success();
+
                     // Push通知
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.RitenChipUketukeComplete);
                 }
@@ -490,6 +523,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 来店通知チップ削除処理
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 
+                    // AC9L30323_お客様チップAPIの呼び出し
+                    // TODO：浅野 提供後実装
+
                     // トランザクション終了[コミット]
                     this.Context.Success();
 
@@ -550,6 +586,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 来店通知チップ削除取消処理
                     this.Context.SC9L20115Service.DeleteCancelVisitChip(RaitenTutiId);
 
+                    // AC9L30323_お客様チップAPIの呼び出し
+                    // TODO：浅野 提供後実装
+
                     // トランザクション終了[コミット]
                     this.Context.Success();
 
@@ -609,6 +648,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 来店通知チップ削除取消処理
                     this.Context.SC9L20115Service.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId);
+
+                    // AC9L30323_お客様チップAPIの呼び出し
+                    // TODO：浅野 提供後実装
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
