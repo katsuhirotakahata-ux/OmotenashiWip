@@ -312,6 +312,7 @@
       * @return {bool} - スクロールボタン有効フラグ
       */
      self.getScroll = function(rows, rowNum) {
+         /*
          var element = $('#L30302-chip-scroll-' + self.area.areaCd);
          if (element.length == 0) {
              return false;
@@ -321,11 +322,10 @@
              var o = element.attr('offsetHeight');
              return o < s;
          }
-         /*
-         return rowNum < rows.reduce(function (p, c) {
-            return p + c.height;
-         }, 0);
          */
+         return (rowNum * 126) < rows.reduce(function (p, c) {
+            return p + c.height;
+         }, 0) * 126;
      }
 
      /**

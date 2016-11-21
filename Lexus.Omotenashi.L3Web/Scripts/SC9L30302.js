@@ -286,7 +286,7 @@ var L30302Model;
              * メインに表示する来店者写真へのパス
              * @type {string}
              */
-            this.facePix = '/image/SC9L30302/face1.png';
+            this.facePix = '/image/no_image.png';
             /**
              * 呈茶指示
              * @type {number}
@@ -845,7 +845,7 @@ var L30302Model;
         };
 
         /**
-         * 指定来店通知IDのチップを削除する
+         * 指定来店通知IDのチップを統合(削除)する
          * @param {number} rttId - 来店通知ID
          * @param {number} chipNo - チップNo
          */
@@ -863,7 +863,8 @@ var L30302Model;
             self.post(L30302Model.Setting.Action.DeleteChip,
                           {
                               rttId: rttId,
-                              chipNo: chipNo
+                              chipNo: chipNo,
+                              cstmrCd: self.findChip(rttId, chipNo).cstmrId
                           });
         };
 

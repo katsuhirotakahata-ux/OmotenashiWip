@@ -24,9 +24,10 @@
          padding: 0;
      }
      .L30302-td {
-         height: 100%;
+         height: auto;
          margin: 0;
          padding: 0;
+         vertical-align: top;
      }
      common-area {
          box-sizing: border-box;
@@ -55,7 +56,7 @@
                 </tr>
             </tbody>
         </table>
-        <table class="L30302-table" style="width: {width * 4}px;">
+        <table class="L30302-table" style="width: {width * 4}px; height: {height * 3}px;">
             <tbody class="L30302-tbody">
                 <tr class="L30302-tr" style="height: {height}px;">
                     <td class="L30302-td" each="{first}" rowSpan="{rowSpan}" colSpan="{columnSpan}">

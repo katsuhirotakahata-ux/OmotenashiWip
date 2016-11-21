@@ -84,6 +84,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <remarks>
         /// コピーチップ統合時などにチップを削除するた
         /// </remarks>
-        int DeleteChip(CommonKey ck, int rttId, int chipNo);
+        int DeleteChip(CommonKey ck, int rttId, int cstmrId, int chipNo);
     }
 }

@@ -381,20 +381,27 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="chipNo"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult DeleteChip(string rttId, string chipNo)
+        public ActionResult DeleteChip(string rttId, string cstmrCd, string chipNo)
         {
-            int id = 0;
-            int no = 1;
-            if (Int32.TryParse(rttId, out id) && Int32.TryParse(chipNo, out no))
+            var func = new Func<ActionResult>(() =>
             {
-                var ck = CreateCommonKey();
-                var ret = Context.SC9L30302.DeleteChip(ck, id, no);
-                return Json(ret);
-            }
-            else
-            {
-                return new EmptyResult();
-            }
+                int id = 0;
+                int cstmr = 0;
+                int no = 1;
+                if (Int32.TryParse(rttId, out id) &&
+                    Int32.TryParse(cstmrCd, out cstmr) &&
+                    Int32.TryParse(chipNo, out no))
+                {
+                    var ck = CreateCommonKey();
+                    var ret = Context.SC9L30302.DeleteChip(ck, id, cstmr, no);
+                    return Json(ret);
+                }
+                else
+                {
+                    return new EmptyResult();
+                }
+            });
+            return Wrapper(func);
         }
 
         #region private method

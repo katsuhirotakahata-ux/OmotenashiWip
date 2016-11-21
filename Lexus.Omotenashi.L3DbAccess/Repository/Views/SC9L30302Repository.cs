@@ -6,8 +6,8 @@ using System.Data.OracleClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -491,7 +491,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId)
+        public DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo)
         {
             DataTable dt = new DataTable();
 
@@ -502,7 +502,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       SELECT
                         L227T.CD_RTT,
                         L227T.CD_CSTMR,
-                        L227T.KB_ZOKUGARA,
                         L010T.CD_KAISYA,
                         L010T.CD_CSTMR,
                         L010T.MJ_SKAOIMG
@@ -511,16 +510,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL010T L010T, -- おもてなし/顧客基本
                         TVWL310T L310T  -- 来店者/店内情報
                       WHERE
-                            L227T.CD_RTT    = :rttId
-                        AND L227T.CD_RTT    = L310T.CD_RTT(+)
-                        AND L227T.CD_CSTMR  = L310T.CD_CSTMR(+)
-                        AND (L310T.KB_RCHIP IS NULL OR L310T.KB_RCHIP  = '2')
-                        AND L310T.DD_TAITEN IS NULL
-                        AND L310T.CD_CSTMR  = L010T.CD_CSTMR(+)
-                        AND (L010T.CD_KAISYA IS NULL OR L010T.CD_KAISYA = :kaisyaCd)";
+                            L227T.CD_RTT     =  :rttId
+                        AND L227T.CD_RTT     =  L310T.CD_RTT(+)
+                        AND L227T.CD_CSTMR   =  L310T.CD_CSTMR(+)
+                        AND L310T.DD_TAITEN  IS NULL
+                        AND (L310T.NO_RCHIP  <> :chipNo OR
+                             L310T.NO_RCHIP  IS NULL)
+                        AND L227T.CD_CSTMR   =  L010T.CD_CSTMR(+)
+                        AND (L010T.CD_KAISYA IS NULL OR
+                             L010T.CD_KAISYA =  :kaisyaCd)";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
 
                 Fill(dt, cmd);
             }
@@ -562,50 +564,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             }
 
             return dt;
-        }
-
-        /// <summary>
-        /// チップ削除
-        /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="rttId"></param>
-        /// <param name="chipNo"></param>
-        /// <returns></returns>
-        /// <remarks>論理削除</remarks>
-        public int DeleteChip(string kaisyaCd, string tenpoCd, int rttId, int chipNo)
-        {
-            using (var cmd = this.Connection.CreateCommand())
-            {
-                cmd.CommandText =
-                    @"-- お客様行先管理画面
-                      UPDATE
-                        TVWL310T
-                      SET
-                        KB_DELETE = :kbDelete,
-                        DT_KOSIN = :now,
-                        CD_KSNSYA = :funcId,
-                        CD_KSNKINO = :userId
-                      WHERE
-                            TVWL310T.CD_KAISYA = :cdKaisya
-                        AND TVWL310T.CD_TENPO  = :cdTenpo
-                        AND TVWL310T.CD_RTT    = :rttId
-                        AND TVWL310T.NO_RCHIP  = :chipNo";
-
-                cmd.Parameters.Add(new OracleParameter(":now", DateTime.Now));
-                cmd.Parameters.Add(new OracleParameter(":userId", UserId.Split('@')[0]));
-                cmd.Parameters.Add(new OracleParameter(":funcId", "SC9L30302"));
-
-                cmd.Parameters.Add(new OracleParameter(":cdKaisya", kaisyaCd));
-                cmd.Parameters.Add(new OracleParameter(":cdTenpo", tenpoCd));
-                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
-                cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.DELETE));
-
-                int count = 0;
-                count = ExecuteNonQuery(cmd);
-                return count;
-            }
-        }
+        } 
     }
 }

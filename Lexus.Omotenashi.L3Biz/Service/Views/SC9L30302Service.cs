@@ -347,7 +347,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
                 visitor.id = (decimal)wrapper(row, VisitorTenpoInfoT_DTO.CD_RTT, 0m);
                 visitor.chipNo = Decimal.ToInt32((decimal)wrapper(row, VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, 1m));
-                visitor.chipType = wrapper(row, VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, "1").ToString();
+                visitor.chipType = wrapper(row, VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, L3Constant.DB.KB_RCHIP.PARENT).ToString();
                 visitor.cstmrId = Decimal.ToInt32((decimal)wrapper(row, SC9L30302Repository.CD_CSTMR, 0m));
                 visitor.kanaSei = wrapper(row, SC9L30302Repository.KN_MEIGISEI, string.Empty).ToString();
                 visitor.kanaMei = wrapper(row, SC9L30302Repository.KN_MEIGIMEI, string.Empty).ToString();
@@ -380,7 +380,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.todo = (decimal?)wrapper(row, "CD_TODOID", null);
 
                 // 同伴者画像
-                visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id)
+                visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id, chipNo)
                     .AsEnumerable()
                     .Select(r =>
                         {
@@ -529,12 +529,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd)
         {
-            var nextKb = GetAreaData(ck, va.TAreaCd).category;
-            if (nextKb == L3Constant.DB.KB_TAREA.TENPO_AREA)
-            {
-                va.TSijiFlag = true;
-            }
-
             var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
             if (ret == ReturnCode.SUCCESS)
             {
@@ -622,19 +616,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int DeleteChip(CommonKey ck, int rttId, int chipNo)
+        public int DeleteChip(CommonKey ck, int rttId, int cstmrCd, int chipNo)
         {
-            try
-            {
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
-                DbContext.SC9L30302.DeleteChip(ck.KaisyaCd, ck.TenpoCd, rttId, chipNo);
-                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
-            }
-            catch (Exception ex)
-            {
-                return ReturnCode.ERR_DB_UPDATE_L310T;
-            }
-
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            l0context.VisitorChipService.SetCopyChip(ck.KaisyaCd, ck.TenpoCd, rttId, 0, chipNo, "1");
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
             return ReturnCode.SUCCESS;
         }
 
