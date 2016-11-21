@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
@@ -250,7 +251,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 排他エラー ");
                     resultCode = appEx.Message;
-                    message = "別端末で更新済の為、画面を最新化します。";
+                    message = Message[Msg.MSG20115001];
                 }
             }
             catch (Exception e)
@@ -261,7 +262,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.Message);
                 Log.Error(e.StackTrace);
                 resultCode = "9999";
-                message = "顔写真の紐づけ処理に失敗しました。再度操作して下さい。";
+                message = Message[Msg.MSG20115002];
             }
 
             Log.Info(" 顔写真の紐づけ処理 終了");
@@ -306,7 +307,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 排他エラー
                     Log.Info(" 顔写真削除処理 排他エラー ");
-                    message = "別端末で更新済の為、画面を最新化します。";
+                    message = Message[Msg.MSG20115001];
                 }
             }
             catch (Exception e)
@@ -318,7 +319,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
 
                 resultCode = "9999";
-                message = "削除処理に失敗しました。再度操作して下さい。";
+                message = Message[Msg.MSG20115003];
             }
 
             Log.Info(" 顔写真削除処理 終了");
@@ -380,7 +381,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 排他エラー
                     Log.Info(" 受付完了処理 排他エラー ");
-                    message = "別端末で更新済の為、画面を最新化します。";
+                    message = Message[Msg.MSG20115001];
                 }
             }
             catch (Exception e)
@@ -392,7 +393,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
 
                 resultCode = "9999";
-                message = "受付完了失敗しました。再度操作して下さい。";
+                message = Message[Msg.MSG20115004];
             }
 
             Log.Info(" 受付完了処理終了");
@@ -438,7 +439,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         // 排他エラー
                         Log.Info(" 受付詳細を開く際の排他制御処理 排他エラー ");
                         resultCode = "7000";
-                        message = "別端末で更新済の為、画面を最新化します。";
+                        message = Message[Msg.MSG20115001];
                     }
                 }
             }
@@ -500,7 +501,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 排他エラー
                     Log.Info(" 受付完了処理 排他エラー ");
                     resultCode = "7000";
-                    message = "別端末で更新済の為、画面を最新化します。";
+                    message = Message[Msg.MSG20115001];
                 }
             }
             catch (Exception e)
@@ -512,7 +513,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
 
                 resultCode = "9999";
-                message = "来店通知チップ削除処理に失敗しました。再度操作して下さい。";
+                message = Message[Msg.MSG20115005];
             }
 
             Log.Info(" 来店通知チップ削除処理");
@@ -559,8 +560,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     // 排他エラー
                     Log.Info(" 受付完了処理 排他エラー ");
-                    message = "別端末で更新済の為、画面を最新化します。";
                     resultCode = "7000";
+                    message = Message[Msg.MSG20115001];
                 }
             }
             catch (Exception e)
@@ -572,7 +573,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
 
                 resultCode = "9999";
-                message = "来店通知チップ削除取消処理に失敗しました。再度操作して下さい。";
+                message = Message[Msg.MSG20115006];
             }
 
             Log.Info(" 来店通知チップ削除取消処理 完了");
@@ -620,7 +621,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 排他エラー
                     Log.Info(" 来店通知チップ非通知解除処理 排他エラー ");
                     resultCode = "7000";
-                    message = "既に別端末で更新済の為、受付完了失敗しました。";
+                    message = Message[Msg.MSG20115001];
                 }
             }
             catch (Exception e)
@@ -632,7 +633,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
 
                 resultCode = "9999";
-                message = "非通知解除処理に失敗しました。再度操作して下さい。";
+                message = Message[Msg.MSG20115007];
             }
 
             Log.Info(" 来店通知チップ非通知解除処理");
