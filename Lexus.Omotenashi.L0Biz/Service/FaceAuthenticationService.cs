@@ -61,22 +61,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="okyakuMeiKana">お客様カナ名</param>
         /// <param name="okyakuMeiKanji">お客さま名漢字</param>
         /// <param name="zokugaraKbn">続柄区分</param>
-        /// <returns>処理結果</returns>
-        public string LinkFacePicToVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
+        /// <returns>来店チップへ紐づけた顧客ID</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
+        public decimal LinkFacePicToVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
             , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn)
         {
+            // ログパラメータ作成
+            string param =
+                string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], raitenTutiId=[{2}], kaoTutiId=[{3}], okyakuSeiKana=[{4}], okyakuMeiKana=[{5}], okyakuMeiKanji=[{6}], zokugaraKbn=[{7}])",
+                kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+
+            Log.Info(" 顔画像の来店チップへの紐づけ処理 開始" + param);
+
+            // 引数チェック
+            CommonParamCheak(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
+
             // 顔画像の排他チェック
             if (!KaoHimodukeExclusiveCheck(kaoTutiId))
             {
+                Log.Info(" 顔画像の来店チップへの紐づけ処理 終了 [排他エラー]");
+
                 // 排他エラー
-                return ResultCode.ExclusiveError;
+                throw new ApplicationException(ResultCode.ExclusiveError);
             }
 
             // 顔紐づけ処理
-            this.DbContext.FaceAuthenticationRepository.LinkFacePicToVisitChip(kaisyaCd, tenpoCd, raitenTutiId
-                , kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+            decimal ret = this.DbContext.FaceAuthenticationRepository.LinkFacePicToVisitChip(kaisyaCd, tenpoCd, raitenTutiId
+                          , kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
 
-            return ResultCode.Success;
+            Log.Info(string.Format(" 顔画像の来店チップへの紐づけ処理 終了 [{0}]", ret));
+            return ret;
         }
 
         /// <summary>
@@ -90,15 +105,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="okyakuMeiKana">お客様カナ名</param>
         /// <param name="okyakuMeiKanji">お客さま名漢字</param>
         /// <param name="zokugaraKbn">続柄区分</param>
-        /// <returns>処理結果</returns>
-        public string UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
-            , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn) 
+        /// <returns>来店チップへ紐づけた顧客ID</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
+        public decimal UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
+            , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn)
         {
+            // ログパラメータ作成
+            string param =
+                string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], raitenTutiId=[{2}], kaoTutiId=[{3}], okyakuSeiKana=[{4}], okyakuMeiKana=[{5}], okyakuMeiKanji=[{6}], zokugaraKbn=[{7}])",
+                kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+
+            Log.Info(" 来店チップに紐づく顔画像情報の更新処理 開始" + param);
+
+            // 引数チェック
+            CommonParamCheak(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
+
             // 顔情報更新処理
-            this.DbContext.FaceAuthenticationRepository.UpdateFacePicFromVisitChip(kaisyaCd, tenpoCd, raitenTutiId
+            decimal ret = this.DbContext.FaceAuthenticationRepository.UpdateFacePicFromVisitChip(kaisyaCd, tenpoCd, raitenTutiId
                 , kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
 
-            return ResultCode.Success;
+            Log.Info(string.Format(" 来店チップに紐づく顔画像情報の更新処理 終了 [{0}]", ret));
+
+            return ret;
         }
 
         /// <summary>
@@ -107,18 +136,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="kaoTutiId">顔通知ID</param>
         /// <returns>処理結果</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
         public string UnLinkFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId)
         {
+            // ログパラメータ作成
+            string param =
+                string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], raitenTutiId=[{2}], kaoTutiId=[{3}])",
+                kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
+
+            Log.Info(" 来店チップに紐づく顔画像の紐づけ解除処理 開始" + param);
+
+            // 引数チェック
+            CommonParamCheak(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
+
             // 顔画像の排他チェック
             if (!KaoHimodukeExclusiveCheck(kaoTutiId))
             {
+                Log.Info(" 来店チップに紐づく顔画像の紐づけ解除処理 終了 [排他エラー]");
+
                 // 排他エラー
-                return ResultCode.ExclusiveError;
+                throw new ApplicationException(ResultCode.ExclusiveError);
             }
             
             // 顔情報紐づけ解除処理
             this.DbContext.FaceAuthenticationRepository.UnLinkFacePicFromVisitChip(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
 
+            Log.Info(" 来店チップに紐づく顔画像の紐づけ解除処理 終了");
             return ResultCode.Success;
         }
 
@@ -145,6 +189,57 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return true;
         }
+
+        #endregion
+
+        #region 非公開関数
+
+        /// <summary>
+        /// 共通引数入力チェック
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kaoTutiId">顔通知ID</param>
+        private void CommonParamCheak(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId)
+        {
+            Log.Info("共通引数チェック 開始");
+
+            // 引数チェック
+            // 会社コード
+            if (string.IsNullOrWhiteSpace(kaisyaCd))
+            {
+                Log.Info("共通引数チェック 終了 [kaisyaCd] 異常");
+                throw new ArgumentException("Invalid value of argument [kaisyaCd]");
+            }
+            
+            // 引数チェック
+            // 店舗コード
+            if (string.IsNullOrWhiteSpace(tenpoCd))
+            {
+                Log.Info("共通引数チェック 終了 [tenpoCd] 異常");
+                throw new ArgumentException("Invalid value of argument [tenpoCd]");
+            }
+            
+            // 引数チェック
+            // 来店通知ID
+            if (raitenTutiId == 0)
+            {
+                Log.Info("共通引数チェック 終了 [raitenTutiId] 異常");
+                throw new ArgumentException("Invalid value of argument [raitenTutiId]");
+            }
+            
+            // 引数チェック
+            // 顔通知ID
+            if (kaoTutiId == 0)
+            {
+                Log.Info("共通引数チェック 終了 [kaoTutiId] 異常");
+                throw new ArgumentException("Invalid value of argument [kaoTutiId]");
+            }
+            
+            Log.Info("共通引数チェック 終了");
+        }
+
         #endregion
     }
 }

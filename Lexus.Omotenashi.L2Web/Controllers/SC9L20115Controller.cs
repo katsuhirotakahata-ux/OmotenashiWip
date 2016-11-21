@@ -231,21 +231,25 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
-                resultCode = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId
+                l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId
                     , string.Empty, string.Empty, string.Empty, string.Empty);
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
 
-                if (SC9L20115Service.ResultCode.Success.Equals(resultCode))
+                // Push通知
+                this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssign);
+            }
+            catch (ApplicationException appEx)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                // 排他エラー
+                if (SC9L20115Service.ResultCode.Success.Equals(appEx.Message))
                 {
-                    // Push通知
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssign);
-                }
-                else
-                {
-                    // 排他エラー
                     Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 排他エラー ");
+                    resultCode = appEx.Message;
                     message = "別端末で更新済の為、画面を最新化します。";
                 }
             }

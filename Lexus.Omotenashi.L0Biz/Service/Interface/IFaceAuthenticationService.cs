@@ -19,8 +19,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="okyakuMeiKana">お客様カナ名</param>
         /// <param name="okyakuMeiKanji">お客さま名漢字</param>
         /// <param name="zokugaraKbn">続柄区分</param>
-        /// <returns>処理結果</returns>
-        string LinkFacePicToVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
+        /// <returns>来店チップへ紐づけた顧客ID</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
+        decimal LinkFacePicToVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
 
         /// <summary>
         /// 来店チップに紐づく顔画像情報の更新処理
@@ -33,8 +35,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="okyakuMeiKana">お客様カナ名</param>
         /// <param name="okyakuMeiKanji">お客さま名漢字</param>
         /// <param name="zokugaraKbn">続柄区分</param>
-        /// <returns>処理結果</returns>
-        string UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
+        /// <returns>来店チップへ紐づけた顧客ID</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
+        decimal UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
 
         /// <summary>
         /// 来店チップに紐づく顔画像の紐づけ解除処理
@@ -44,6 +48,8 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="kaoTutiId">顔通知ID</param>
         /// <returns>処理結果</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
         string UnLinkFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId);
 
         /// <summary>
