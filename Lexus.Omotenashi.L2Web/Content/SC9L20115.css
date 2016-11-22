@@ -401,6 +401,11 @@ visitNotifyList */
     background: -webkit-linear-gradient(#ea4945, #9f0000);
     background: -ms-linear-gradient(#ea4945, #9f0000);
     background: linear-gradient(#ea4945, #9f0000);
+    justify-content: center;
+}
+
+.comebackAgain > div {
+    margin-left:5px;
 }
 
 #answering, #hurryUp, #complete {

@@ -122,7 +122,7 @@ select::-ms-expand {
 .searchResultDetail {
     -ms-overflow-style: -ms-autohiding-scrollbar;
     overflow-y: auto;
-    height: 600px;
+    height: 350px;
 }
 
     .searchResultDetail::-webkit-scrollbar {
