@@ -138,17 +138,16 @@
          display: flex;
          flex-direction: row;
          justify-content: space-between;
-         margin: 2px;
+         margin: 1px;
          padding: 0;
      }
      .L30302-name-display-normal {
          font-size: 14px;
          padding: 0;
      }
-     .L30302-name-display-large {
-         font-size: 20px;
+     .L30302-name-display-small {
+         font-size: 10px;
          padding: 0;
-     }
      }
      .L30302-info-icon-area {
          align-content: center;
@@ -172,16 +171,8 @@
          padding: 0;
          width: 100%;
      }
-     .L30302-alert {
-         background: rgba(255, 128, 128, 0.5);
-         border-radius: 5px;
-         height: 100%;
-         left: 0;
-         position: absolute;
-         top: 0;
-         width: 100%;
-     }
     </style>
+
     <div class="L3-Drop-Shadow L3-Visitor L3-Chip-Size-Normal {chipColor} {isAlert ? 'L30302-blinking' : ''}"
          draggable="true"
          ondragstart="{_onDragStart}"
@@ -212,17 +203,25 @@
                 </div>
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
-                    <!-- 法人名 -->
-                    <div class="L30302-row"
-                         if="{!L3Common.isNullOrEmpty(visitor.company) && visitor.company.trim() != ''}">
-                        <div class="L30302-company-name" style="margin: 0 5px 0 5px;">{visitor.company}</div>
-                    </div>
-                    <!-- 氏名 -->
-                    <div class="L30302-row {(!L3Common.isNullOrEmpty(visitor.company) && visitor.company.trim() != '') ? 'L30302-name-display-normal' : 'L30302-name-display-large' }">
-                        <div>
-                            {visitor.kanaSei} {visitor.kanaMei}
+                    <div if="{visitor.newFlag == '1'}">
+                        <div class="L30302-row L30302-name-display-normal">
+                            新規お客様
                         </div>
-                        <div> 様</div>
+                    </div>
+                    <div if="{visitor.newFlag != '1'}">
+                        <!-- 使用者名 -->
+                        <div class="L30302-row" if="{visitor.same != '1'}">
+                            <div class="L30302-name-display-small">
+                                {visitor.userSei} {visitor.userMei}
+                            </div>
+                        </div>
+                        <!-- 氏名 -->
+                        <div class="L30302-row {visitor.same == '1' ? 'L30302-name-display-normal' : 'L30302-name-display-small' }">
+                            <div>
+                                {visitor.kanaSei} {visitor.kanaMei}
+                            </div>
+                            <div> 様</div>
+                        </div>
                     </div>
                     <div class="L30302-row">
                         <span>{visitor.vehicle}</span>
@@ -239,7 +238,7 @@
             <div style="display: flex; flex-direction: row; align-content: center; width: 100%; height: auto;">
                 <!-- ステータス -->
                 <div class="L3-Drop-Shadow L30302-status {statusColor}"
-                      style="">
+                      onclick="{_onStatusClick}">
                     <p class="L30302-status-label">{visitor.purpose}</p>
                 </div>
                 <!-- 情報アイコンエリア -->
@@ -247,22 +246,22 @@
                       style="display: flex; width: 70%;">
                     <!-- 特記事項 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.reports != ''}" src="/image/toku.png"
+                        <img if="{visitor.reportsFlag == '1'}" src="/image/toku.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.note != ''}" src="/image/sc9l30302/Warning1.png"
+                        <img if="{visitor.notesFlag == '1'}" src="/image/sc9l30302/Warning1.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                        <img if="{true}" src="/image/todo.png"
+                        <img if="{visitor.todo != null}" src="/image/todo.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
                     <div class="L30302-info-icon">
-                        <img if="{true}" src="/image/cake.png"
+                        <img if="{visitor.birthdayFlag == '1'}" src="/image/cake.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                 </div>
@@ -281,6 +280,7 @@
       * @param {string} code - ステータス区分
       */
      self.getStatusColor = function(code) {
+         /*
          switch(code) {
              case '01': // 待ち
                  return 'L30302-status-wait';
@@ -311,11 +311,37 @@
              default:
                  return 'L30302-status-normal';
          }
+         */
+         switch(code) {
+             case '30':
+                 return 'L30302-status-normal';
+             default:
+                 var now = new Date();
+                 var deadline = new Date();
+                 deadline.setHours(parseInt(self.visitor.outsideDate.split(":")[0]));
+                 deadline.setMinutes(parseInt(self.visitor.outsideDate.split(":")[1]));
+                 deadline.setSeconds(0);
+
+                 if (now.getTime() >= deadline.getTime()) {
+                     self.isAlert = true;
+                     // 遅延
+                     return 'L30302-status-delay';
+                 }
+                 else if (now.getTime() >= deadline.getTime() - 1000 * 60 * 5) {
+                     self.isAlert = true;
+                     // 警告
+                     return 'L30302-status-warning';
+                 }
+                 else {
+                     // 正常
+                     return 'L30302-status-wait';
+                 }
+         }
      };
 
-     // 来店者データ取得
-     self.getVisitorInfo = function(rttId) {};
-
+     /**
+      * 来店目的名称取得
+      */
      self.getPurpose = function(code) {
          // 来店目的設定
          if (code != undefined) {
@@ -356,15 +382,16 @@
              self.chipColor = 'L3-Chip-Color-Child';
          }
 
-
          // 作業ステータス設定
          if (!L3Common.isNullOrEmpty(self.visitor.statusCode)) {
-             self.statusColor = self.getStatusColor(self.visitor.statusCode);
+             //self.statusColor = self.getStatusColor(self.visitor.statusCode);
+             self.statusColor = self.getStatusColor(self.visitor.purposeCode);
              if (self.statusColorTimer != undefined) {
                  window.clearInterval(self.statusColorTimer);
              }
              self.statusColorTimer = window.setInterval(function() {
-                 self.statusColor = self.getStatusColor(self.visitor.statusCode);
+                 //self.statusColor = self.getStatusColor(self.visitor.statusCode);
+                 self.statusColor = self.getStatusColor(self.visitor.purposeCode);
                  self.update();
              }, 1000);
          }
@@ -375,7 +402,7 @@
          self.visitor.purpose = self.getPurpose(self.visitor.purposeCode);
 
          var now = new Date();
-         self.isAlert = now.getHours() + ':' + now.getMinutes() > self.visitor.outsideDate;
+         self.isAlert = self.isAlert || L3Common.formatDate(now, 'hh:mm') > self.visitor.outsideDate;
 
          self.update();
      };
@@ -520,6 +547,18 @@
          }
          // お客様詳細ポップアップ
          self.app.ev.trigger('PopupVisitorDetail', arg);
+     }
+
+     /**
+      * ステータス表示クリックイベントハンドラ
+      */
+     self._onStatusClick = function(e) {
+         if(localStorage != null) {
+            localStorage.setItem(self.id.toString(), true);
+         }
+         e.preventDefault();
+         e.stopPropagation();
+         return false;
      }
 
      /**

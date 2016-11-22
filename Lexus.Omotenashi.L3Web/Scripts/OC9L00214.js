@@ -52,7 +52,7 @@ OC9L00214.setModel = function (data) {
     // データ表示
     OC9L00214.SetText("OC9L00214_Request" , data.mjMokuteki);               /* 来店目的     */
     OC9L00214.SetText("OC9L00214_Request_Stat" , data.mjNyusyukko);         /* 入庫区分     */
-    OC9L00214.SetText("OC9L00214_Grade", data.DaisyaName);             /* 車のグレード */
+    OC9L00214.SetText("OC9L00214_Grade", data.DaisyaName);                  /* 車のグレード */
     OC9L00214.SetText("OC9L00214_AddNo", data.DaisyaAddNumber);             /* 登録番号     */
     OC9L00214.SetText("OC9L00214_Place", data.DaisyaPlace);                 /* 駐車位置     */
     var str = convertYYMMDDtoMMsDD(data.DtDelivery) + "  " + convertHHMMtoHHcMM(data.TmDelivery)

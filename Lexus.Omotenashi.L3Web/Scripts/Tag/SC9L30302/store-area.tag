@@ -24,20 +24,22 @@
          padding: 0;
      }
      .L30302-td {
-         height: 100%;
+         box-sizing: border-box;
+         height: auto;
          margin: 0;
          padding: 0;
+         vertical-align: top;
      }
      common-area {
-         box-sizing: border-box;
          float: none;
          height: 100%;
          vertical-align: top;
+         width: 100%;
      }
     </style>
 
     <div style="display: flex; flex-direction: row;">
-        <table class="L30302-tabel" style="width: {width}px;">
+        <table class="L30302-tabel" style="width: {width}px; height: {leftHeight * 2}px;">
             <tbody class="L30302-tbody">
                 <!-- 来店 -->
                 <tr class="L30302-tr" style="height: {leftHeight}px;">
@@ -55,23 +57,26 @@
                 </tr>
             </tbody>
         </table>
-        <table class="L30302-table" style="width: {width * 4}px;">
+        <table class="L30302-table" style="width: 1280px; height: {height * 3}px;">
             <tbody class="L30302-tbody">
                 <tr class="L30302-tr" style="height: {height}px;">
                     <td class="L30302-td" each="{first}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
-                        <common-area category="01" tarea="{areaCd}" style="height: {maxHeight}px;">
+                        <common-area category="01" tarea="{areaCd}"
+                                     style="width: {parent.width * columnSpan}px; height: {maxHeight}px;">
                         </common-area>
                     </td>
                 </tr>
                 <tr class="L30302-tr" style="height: {height}px;">
                     <td class="L30302-td" each="{second}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
-                        <common-area category="01" tarea="{areaCd}" style="height: {maxHeight}px;">
+                        <common-area category="01" tarea="{areaCd}"
+                                     style="width: {parent.width * columnSpan}px; height: {maxHeight}px;">
                         </common-area>
                     </td>
                 </tr>
                 <tr class="L30302-tr" style="height: {height}px;">
                     <td class="L30302-td" each="{third}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
-                        <common-area category="01" tarea="{areaCd}" style="height: {maxHeight}px;">
+                        <common-area category="01" tarea="{areaCd}"
+                                     style="width: {parent.width * columnSpan}px; height: {maxHeight}px;">
                         </common-area>
                     </td>
                 </tr>
@@ -83,23 +88,19 @@
      var self = this;
      self.app = riot.mixin('App');
      self.width = 320;
-     self.height = 330;
+     self.height = 331;
      self.leftHeight = 495;
 
      self.setData = function() {
          self.recept = {};      // 来店
          self.outgoing = {};    // 外出中
-         var Cell = function() {
-             this.columnSpan = 1;
-             this.rowSpan = 1;
-         };
          self.first = [];
          self.second = [];
          self.third = [];
          for (var key in self.app.areas) {
              var area = self.app.areas[key];
              if (area.category == '01') {
-                 area.maxHeight = self.height * area.rowSpan
+                 area.maxHeight = self.height * area.rowSpan + (area.rowSpan - 2) * 5;
                  var j = area.dispAreaNo[0];
                  if (j < 4) {
                      self.first.push(area);

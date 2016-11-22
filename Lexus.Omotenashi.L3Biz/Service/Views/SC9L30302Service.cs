@@ -137,6 +137,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public int cstmrId { get; set; }
         /// <summary>
+        /// お客様名同一フラグ
+        /// </summary>
+        public string same { get; set; }
+        /// <summary>
         /// カナ名
         /// </summary>
         public string kanaMei { get; set; }
@@ -144,6 +148,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// カナ姓
         /// </summary>
         public string kanaSei { get; set; }
+        /// <summary>
+        /// 使用者カナ名
+        /// </summary>
+        public string userMei { get; set; }
+        /// <summary>
+        /// 使用者カナ姓
+        /// </summary>
+        public string userSei { get; set; }
         /// <summary>
         /// 入場日時
         /// </summary>
@@ -201,9 +213,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public string facePix { get; set; }
         /// <summary>
-        /// 最終呈茶実績日時
+        /// 次回呈茶日時
         /// </summary>
-        public string lastTeicyaDate { get; set; }
+        public DateTime nextTeicyaDate { get; set; }
         /// <summary>
         /// 特記事項
         /// </summary>
@@ -232,6 +244,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 誕生日フラグ
         /// </summary>
         public string birthdayFlag { get; set; }
+        /// <summary>
+        /// 新規フラグ
+        /// </summary>
+        public string newFlag { get; set; }
 
         /// <summary>
         /// 同伴者画像パスリスト
@@ -345,42 +361,50 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 var row = dt.Rows[0];
                 var visitor = new Visitor();
 
-                visitor.id = (decimal)wrapper(row, VisitorTenpoInfoT_DTO.CD_RTT, 0m);
-                visitor.chipNo = Decimal.ToInt32((decimal)wrapper(row, VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, 1m));
-                visitor.chipType = wrapper(row, VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, "1").ToString();
-                visitor.cstmrId = Decimal.ToInt32((decimal)wrapper(row, SC9L30302Repository.CD_CSTMR, 0m));
-                visitor.kanaSei = wrapper(row, SC9L30302Repository.KN_MEIGISEI, string.Empty).ToString();
-                visitor.kanaMei = wrapper(row, SC9L30302Repository.KN_MEIGIMEI, string.Empty).ToString();
-                visitor.entryDate = ((DateTime)wrapper(row, SC9L30302Repository.DT_UKETSUKE, DateTime.Now)).ToString("HH:mm");
+                visitor.id = (decimal)wrapper(row, VisitorTenpoInfoT_DTO.CD_RTT, 0m);                                           // 来店通知ID
+                visitor.chipNo = Decimal.ToInt32((decimal)wrapper(row, VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, 1m));              // チップNo
+                visitor.chipType = wrapper(row, VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, L3Constant.DB.KB_RCHIP.PARENT).ToString();// チップ区分
+                visitor.tableNo = wrapper(row, VisitorTenpoInfoT_DTO.CD_TABLE_NO, string.Empty).ToString();                     // テーブルNo
+                visitor.teaServing = Int32.Parse(wrapper(row, VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, "0").ToString());           // 呈茶指示
+                visitor.nextTeicyaDate = (DateTime)wrapper(row, VisitorTenpoInfoT_DTO.DT_NEXT_TEICYA, DateTime.MaxValue);       // 次回呈茶予定日時
+
+                visitor.teaRequire = Int32.Parse(wrapper(row, VisitorStatusT_DTO.KB_THUYO, "0").ToString());                    // 呈茶不要区分
+                
+                visitor.cstmrId = Decimal.ToInt32((decimal)wrapper(row, SC9L30302Repository.CD_CSTMR, 0m));                     // 顧客ID
+                visitor.same = wrapper(row, SC9L30302Repository.KB_ONAJI, "1").ToString();                                      // お客様名同一フラグ
+                visitor.kanaSei = wrapper(row, SC9L30302Repository.KN_OKYAKUSE, string.Empty).ToString();                       // お客様カナ姓
+                visitor.kanaMei = wrapper(row, SC9L30302Repository.KN_OKYAKUME, string.Empty).ToString();                       // お客様カナ名
+                visitor.userSei = wrapper(row, SC9L30302Repository.KN_SIYOSEI, string.Empty).ToString();                        // 使用者カナ姓
+                visitor.userMei = wrapper(row, SC9L30302Repository.KN_SIYOMEI, string.Empty).ToString();                        // 使用者カナ名
+                visitor.entryDate = ((DateTime)wrapper(row, SC9L30302Repository.DT_UKETSUKE, DateTime.Now)).ToString("HH:mm");  // 受付日時
                 visitor.outsideDate =
                     wrapper(row, SC9L30302Repository.TM_MODORI, "0000").ToString().Substring(0, 2) +
                     ":" +
                     wrapper(row, SC9L30302Repository.TM_MODORI, "0000").ToString().Substring(2, 2);
-                visitor.vehicle = wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString();
-                visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();
-                visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();
-                visitor.statusCode = string.Empty;  // TODO: ステータスコード
-                visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();
-                visitor.purpose = wrapper(row, SC9L30302Repository.MJ_MOKUTEKI, string.Empty).ToString();
-                visitor.tableNo = wrapper(row, VisitorTenpoInfoT_DTO.CD_TABLE_NO, string.Empty).ToString();
-                visitor.teaServing = Int32.Parse(wrapper(row, VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, "0").ToString());
-                visitor.teaRequire = Int32.Parse(wrapper(row, VisitorStatusT_DTO.KB_THUYO, "0").ToString());
-                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();
-                visitor.reportsFlag = wrapper(row, "FG_TOKUBETU", "0").ToString();
+                visitor.vehicle = wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString();                         // 車種
+                visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();                            // 色
+                visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();                         // 整理番号
+                visitor.statusCode = string.Empty;  // TODO: ステータスコード                                                   // 
+                visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();                           // 来店目的コード
+                visitor.purpose = wrapper(row, SC9L30302Repository.MJ_MOKUTEKI, string.Empty).ToString();                       // 来店目的
+                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();                            // 顔画像パス
+                visitor.reportsFlag = wrapper(row, SC9L30302Repository.FG_TOKUBETU, "0").ToString();                            // 特別事項有無フラグ  
                 visitor.reports =
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT1, "繋がり度").ToString() +
                     wrapper(row, SC9L30302Repository.KJ_KYAYOBI1, string.Empty).ToString() +
                     "、" +
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT2, "重要度").ToString() +
                     wrapper(row, SC9L30302Repository.KJ_KYAYOBI2, string.Empty).ToString();
-                visitor.notesFlag = wrapper(row, "FG_RYUUI", "0").ToString(); 
-                visitor.memo = wrapper(row, SC9L30302Repository.MJ_RTMEMO, string.Empty).ToString();
-                visitor.scId = wrapper(row, "CD_OUTAISC", string.Empty).ToString();
-                visitor.scName = wrapper(row, "KJ_SYAINMEI", string.Empty).ToString();
-                visitor.todo = (decimal?)wrapper(row, "CD_TODOID", null);
+                visitor.notesFlag = wrapper(row, SC9L30302Repository.FG_RYUUI, "0").ToString();                                 // 留意事項有無フラグ 
+                visitor.memo = wrapper(row, SC9L30302Repository.MJ_RTMEMO, string.Empty).ToString();                            // 来店者メモ
+                visitor.scId = wrapper(row, SC9L30302Repository.CD_OUTAISC, string.Empty).ToString();                           // 応対スタッフ社員コード
+                visitor.scName = wrapper(row, SC9L30302Repository.KJ_SYAINMEI, string.Empty).ToString();                        // 応対スタッフ社員名
+                visitor.todo = (decimal?)wrapper(row, SC9L30302Repository.CD_TODOID, null);                                     // TODO ID
+                visitor.birthdayFlag = wrapper(row, SC9L30302Repository.FG_TANJYOBI, "0").ToString();                           // 誕生日有無フラグ
+                visitor.newFlag = wrapper(row, SC9L30302Repository.FG_NEW, "0").ToString();                                     // 新規フラグ
 
                 // 同伴者画像
-                visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id)
+                visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id, chipNo)
                     .AsEnumerable()
                     .Select(r =>
                         {
@@ -529,12 +553,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd)
         {
-            var nextKb = GetAreaData(ck, va.TAreaCd).category;
-            if (nextKb == L3Constant.DB.KB_TAREA.TENPO_AREA)
-            {
-                va.TSijiFlag = true;
-            }
-
             var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
             if (ret == ReturnCode.SUCCESS)
             {
@@ -622,20 +640,27 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int DeleteChip(CommonKey ck, int rttId, int chipNo)
+        public int DeleteChip(CommonKey ck, int rttId, int cstmrCd, int chipNo)
         {
-            try
-            {
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
-                DbContext.SC9L30302.DeleteChip(ck.KaisyaCd, ck.TenpoCd, rttId, chipNo);
-                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
-            }
-            catch (Exception ex)
-            {
-                return ReturnCode.ERR_DB_UPDATE_L310T;
-            }
+            var integration = "1";
 
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            l0context.VisitorChipService.SetCopyChip(ck.KaisyaCd, ck.TenpoCd, rttId, cstmrCd, chipNo, integration);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
             return ReturnCode.SUCCESS;
+        }
+
+        /// <summary>
+        /// 指定チップの店内エリアコードを取得する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public IEnumerable<string> GetAreaCode(CommonKey ck, int rttId)
+        {
+            return DbContext.SC9L30302.GetAreaCode(ck.KaisyaCd, ck.TenpoCd, rttId);
         }
 
         #region 内部処理

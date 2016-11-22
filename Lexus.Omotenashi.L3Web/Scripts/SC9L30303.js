@@ -49,8 +49,11 @@ var L30303Const;
             /* 来店通知ID */
             idRtt: -1,
 
-            /* 来店通知ID */
+            /* ToDoID */
             idTodo: -1,
+
+            /* チップID */
+            chipNo: -1,
         },
     },
 
@@ -80,6 +83,10 @@ var L30303Const;
             var todoId = L30303Model.Setting.idTodo;
             var rttCd = L30303Model.Setting.idRtt;
 
+            /* クエリストリングを取得 */
+            var query = L3Common.getUrlVars();
+            L30303Model.Setting.chipNo = query.chipNo;
+            var chipNo = L30303Model.Setting.chipNo;
 
             // 並列に読み込み
             $.when(
@@ -88,7 +95,8 @@ var L30303Const;
                 //OC9L00210.load(kaisyaCd, todoId),
                 //OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd),
                 //OC9L00213.load(kaisyaCd, tenpoCd, rttCd),
-                OC9L00214.load(kaisyaCd, tenpoCd, rttCd)
+                OC9L00214.load(kaisyaCd, tenpoCd, rttCd),
+                OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo)
             )
             .done(function () {
                 // 全データの読み込みが完了

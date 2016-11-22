@@ -9,5 +9,25 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     public interface ICustomerDetailsVisitorMemoService
     {
+
+        /// <summary>
+        /// チップ/来店者/情報を取得する
+        /// </summary>
+        /// <param name="CdKaisya"></param>
+        /// <param name="CdTenpo"></param>
+        /// <param name="CstmrId"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        CustomerDetailsVisitorMemoModel GetVisitorChipInfo(string CdKaisya, string CdTenpo, decimal CstmrId, decimal rttId, decimal chipNo);
+
+        /// <summary>
+        /// 来店者情報を取得
+        /// </summary>
+        /// <param name="CdKaisya"></param>
+        /// <param name="CdTenpo"></param>
+        /// <param name="CstmrId"></param>
+        /// <returns></returns>
+        CustomerDetailsVisitorMemoVisitorInfo GetVisitorInfo(string CdKaisya, string CdTenpo, decimal CstmrId);
     }
 }

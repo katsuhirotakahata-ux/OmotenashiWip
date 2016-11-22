@@ -80,7 +80,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId);
+        DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo);
         /// <summary>
         /// 留意事項取得
         /// </summary>
@@ -90,13 +90,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <returns></returns>
         DataTable GetNotes(string kaisyaCd, string tenpoCd, int cstmrCd);
         /// <summary>
-        /// チップ削除
+        /// 指定チップの店内エリアコードを取得する
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        int DeleteChip(string kaisyaCd, string tenpoCd, int rttId, int chipNo);
+        IEnumerable<string> GetAreaCode(string kaisyaCd, string tenpoCd, int rttId);
     }
 }

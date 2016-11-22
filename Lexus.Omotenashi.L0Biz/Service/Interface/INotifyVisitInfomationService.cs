@@ -1,0 +1,54 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
+
+namespace Lexus.Omotenashi.L0Biz.Service.Interface
+{
+    /// <summary>
+    /// 来店通知情報操作APIインターフェース
+    /// </summary>
+    public interface INotifyVisitInfomationService
+    {
+        /// <summary>
+        /// 来店通知IDから来店通知テーブルの情報を取得する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>来店通知情報取得</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        NotifyVisitModel Select(decimal NotifyVisitID);
+
+        /// <summary>
+        /// 来店通知テーブルの応対SC社員コードを更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="OutaiSc">応対SC社員コード</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        string UpdateOutaiSC(decimal NotifyVisitID, string OutaiSc);
+
+        /// <summary>
+        /// 来店通知テーブルの顧客情報に関連する部分を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="Kokyaku">おもてなし_顧客基本Model(名義人用)</param>
+        /// <param name="Siyosha">おもてなし_顧客基本Model(使用者用)</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        string UpdateCstmr(decimal NotifyVisitID, OmotenashiKokyakuModel Kokyaku, OmotenashiKokyakuModel Siyosha);
+
+        /// <summary>
+        /// 来店通知テーブルの車両情報に関連する部分を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="Syaryo">おもてなし_車両基本Model</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        string UpdateVcl(decimal NotifyVisitID, OmotenashiSyaryoModel Syaryo);
+    }
+}

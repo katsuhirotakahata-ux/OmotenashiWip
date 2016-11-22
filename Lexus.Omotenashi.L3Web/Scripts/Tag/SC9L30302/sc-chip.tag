@@ -98,7 +98,7 @@
              break;
          case '4':
              self.backColor = 'L30302-sc-color-holiday';
-             self.status = '年休';
+             self.status = '休暇';
              break;
          case '5':
              self.backColor = 'L30302-sc-color-work';

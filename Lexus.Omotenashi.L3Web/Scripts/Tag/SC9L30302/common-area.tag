@@ -7,6 +7,7 @@
      }
      /* 汎用エリア */
      .L30302-area {
+         align-items: center;
          border-radius: 5px;
          display: flex;
          flex-direction: column;
@@ -181,7 +182,7 @@
     </style>
 
     <div class="L3-Size-Max L30302-block L30302-area L3-Drop-Shadow {backColor}"
-         ondrop="{_onDrop}" ondragenter="{_onDragEnter}" 
+         ondrop="{_onDrop}" ondragenter="{_onDragEnter}"
          ondragover="{_onDragEnter}" ondragleave="{_onDragLeave}"
          style="max-height: {maxHeight}px;">
         <!-- タイトル -->
@@ -312,6 +313,7 @@
       * @return {bool} - スクロールボタン有効フラグ
       */
      self.getScroll = function(rows, rowNum) {
+         /*
          var element = $('#L30302-chip-scroll-' + self.area.areaCd);
          if (element.length == 0) {
              return false;
@@ -321,11 +323,10 @@
              var o = element.attr('offsetHeight');
              return o < s;
          }
-         /*
-         return rowNum < rows.reduce(function (p, c) {
-            return p + c.height;
-         }, 0);
          */
+         return (rowNum * 126) < rows.reduce(function (p, c) {
+            return p + c.height;
+         }, 0) * 126;
      }
 
      /**
@@ -479,8 +480,20 @@
       * データ更新・再描画
       */
      self.refresh = function() {
-         // 呈茶指示のあるものを先頭に並び替え
          self.visitors = self.area.visitors;
+
+         // 自動呈茶指示
+         var now = new Date();
+         self.visitors.forEach(function (visitor) {
+             if (!L3Common.isNullOrEmpty(visitor.nextTeicyaDate)) {
+                 var nt = new Date(parseInt(visitor.nextTeicyaDate.replace("/Date(", "").replace(")/",""), 10));
+                 if (nt.getTime() < now.getTime()) {
+                     visitor.teaServing = '1';
+                 }
+             }
+         });
+
+         // 呈茶指示のあるものを先頭に並び替え
          var comp = function (a, b) {
              if (a.teaServing > b.teaServing) {
                  return -1;

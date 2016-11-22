@@ -6,8 +6,9 @@ using System.Data.OracleClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -189,17 +190,25 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string CD_MOKUTEKI = "CD_MOKUTEKI";    // 来店目的コード
         public const string MJ_MOKUTEKI = "MJ_MOKUTEKI";    // 来店目的
         public const string TM_MODORI = "TM_MODORI";        // 受付時戻り予定時間
+        public const string FG_RYUUI = "FG_RYUUI";          // 留意事項有無フラグ
         public const string MJ_RYUUI = "MJ_RYUUI";          // 留意事項区分
-        public const string KN_MEIGISEI = "KN_MEIGISEI";    // 名義カナ姓
-        public const string KN_MEIGIMEI = "KN_MEIGIMEI";    // 名義カナ名
-        public const string KN_SIYOSEI = "KN_SIYOSEI";      // 使用者カナ姓
-        public const string KN_SIYOMEI = "KN_SIYOMEI";      // 使用者カナ名
+        public const string FG_TOKUBETU = "FG_TOKUBETU";    // 特記事項有無フラグ
+        public const string FG_TANJYOBI = "FG_TANJYOBI";    // 誕生日フラグ
+        public const string FG_NEW = "FG_NEW";              // 新規フラグ
+        public const string KB_ONAJI = "KB_ONAJI";          // お客様名同一フラグ
+        public const string KN_OKYAKUSE = "KN_OKYAKUSE";    // 名義カナ姓
+        public const string KN_OKYAKUME = "KN_OKYAKUME";    // 名義カナ名
+        public const string KN_SIYOSEI = "KN_SIYOSE";       // 使用者カナ姓
+        public const string KN_SIYOMEI = "KN_SIYOME";       // 使用者カナ名
         public const string MJ_SKAOIMG = "MJ_SKAOIMG";      // 顔写真パス
         public const string KJ_KYYOBIT1 = "KJ_KYYOBIT1"; 
         public const string KJ_KYAYOBI1 = "KJ_KYAYOBI1";
         public const string KJ_KYYOBIT2 = "KJ_KYYOBIT2";
         public const string KJ_KYAYOBI2 = "KJ_KYAYOBI2";
         public const string MJ_RTMEMO = "MJ_RTMEMO";        // 来店メモ
+        public const string CD_TODOID = "CD_TODOID";        // TODO ID
+        public const string CD_OUTAISC = "CD_OUTAISC";      // 応対SCスタッフ社員コード
+        public const string KJ_SYAINMEI = "KJ_SYAINMEI";    // 応対SCスタッフ社員名
 
         /// <summary>
         /// DBNullをチェックして返す関数を生成する
@@ -218,25 +227,58 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
         public class VisitorInfoDTO
         {
+            #region TVWL310T
+            /// <summary>来店通知ID</summary>
+            [Column("CD_RTT")]
             public int CD_RTT { get; set; }
+            /// <summary>テーブルNo</summary>
+            [Column("CD_TABLENO")]
             public int CD_TABLENO { get; set; }
-            public int NO_RCHIP { get; set; }
-            public string KB_RCHIP { get; set; }
-            public string KB_TSIJI { get; set; }
-            public string KB_THUYO { get; set; }
-            public DateTime DT_UKETSIKE { get; set; }
-            public int NO_NOSEIRI { get; set; }
+            /// <summary>顧客ID</summary>
+            [Column("CD_CSTMR")]
             public int CD_CSTMR { get; set; }
+            /// <summary>チップNo</summary>
+            [Column("NO_RCHIP")]
+            public int NO_RCHIP { get; set; }
+            /// <summary>チップ区分</summary>
+            [Column("KB_RCHIP")]
+            public string KB_RCHIP { get; set; }
+            /// <summary>呈茶指示</summary>
+            [Column("KB_TSIJI")]
+            public string KB_TSIJI { get; set; }
+            /// <summary>削除区分</summary>
+            [Column("KB_DELETE")]
+            public string KB_DELETE { get; set; }
+            #endregion
+            #region TVWL301T
+            /// <summary>呈茶不要区分</summary>
+            [Column("KB_THUYO")]
+            public string KB_THUYO { get; set; }
+            #endregion
+            #region TVWL225T
+            [Column("DT_UKETSIKE")]
+            public DateTime DT_UKETSIKE { get; set; }
+            [Column("NO_NOSEIRI")]
+            public int NO_NOSEIRI { get; set; }
+            [Column("KN_MEIGISEI")]
             public string KN_MEIGISEI { get; set; }
+            [Column("KN_MEIGIMEI")]
             public string KN_MEIGIMEI { get; set; }
+            [Column("MJ_SYASYU")]
             public string MJ_SYASYU { get; set; }
+            [Column("MJ_COLOR")]
             public string MJ_COLOR { get; set; }
+            [Column("CD_MOKUTEKI")]
             public string CD_MOKUTEKI { get; set; }
+            [Column("MJ_MOKUTEKI")]
             public string MJ_MOKUTEKI { get; set; }
+            [Column("TM_MODORI")]
             public string TM_MODORI { get; set; }
-            public string CD_KAOTUTI { get; set; }
+            #endregion
+            #region TVWL010T
+            [Column("MJ_SKAOIMG")]
             public string MJ_SKAOIMG { get; set; }
-            public DateTime DT_TEICYA { get; set; }
+            #endregion
         }
 
         /// <summary>
@@ -261,6 +303,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L310T.KB_RCHIP,
                         L310T.KB_TSIJI,
                         L310T.KB_DELETE,
+                        L310T.DT_NTEICYA,
 
                         L301T.CD_CSTMR,
                         L301T.KB_THUYO,
@@ -269,8 +312,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.DT_UKETSIKE,
                         L225T.NO_NOSEIRI,
                         L225T.CD_CSTMR,
-                        L225T.KN_MEIGISEI,
-                        L225T.KN_MEIGIMEI,
+                        L225T.KB_ONAJI,     -- お客様名同一フラグ
+                        L225T.KN_OKYAKUSE,
+                        L225T.KN_OKYAKUME,
+                        L225T.KN_SIYOSE,
+                        L225T.KN_SIYOME,
                         L225T.KJ_KYYOBIT1,
                         L225T.KJ_KYAYOBI1,
                         L225T.KJ_KYYOBIT2,
@@ -289,6 +335,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.FG_RYUUI,
                         L225T.FG_TOKUBETU,
                         L225T.FG_TANJYOBI,
+                        L225T.FG_NEW,
 
                         L222M.CD_SYAIN,
                         L222M.KJ_SYAINMEI,
@@ -491,7 +538,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId)
+        public DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo)
         {
             DataTable dt = new DataTable();
 
@@ -511,16 +558,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL010T L010T, -- おもてなし/顧客基本
                         TVWL310T L310T  -- 来店者/店内情報
                       WHERE
-                            L227T.CD_RTT    = :rttId
-                        AND L227T.CD_RTT    = L310T.CD_RTT(+)
-                        AND L227T.CD_CSTMR  = L310T.CD_CSTMR(+)
-                        AND (L310T.KB_RCHIP IS NULL OR L310T.KB_RCHIP  = '2')
-                        AND L310T.DD_TAITEN IS NULL
-                        AND L310T.CD_CSTMR  = L010T.CD_CSTMR(+)
-                        AND (L010T.CD_KAISYA IS NULL OR L010T.CD_KAISYA = :kaisyaCd)";
+                            L227T.CD_RTT     =  :rttId
+                        AND L227T.CD_RTT     =  L310T.CD_RTT(+)
+                        AND L227T.CD_CSTMR   =  L310T.CD_CSTMR(+)
+                        AND L310T.DD_TAITEN  IS NULL
+                        AND (L310T.NO_RCHIP  <> :chipNo OR
+                             L310T.NO_RCHIP  IS NULL)
+                        AND L227T.CD_CSTMR   =  L010T.CD_CSTMR(+)
+                        AND (L010T.CD_KAISYA IS NULL OR
+                             L010T.CD_KAISYA =  :kaisyaCd)
+                      ORDER BY
+                        L227T.KB_ZOKUGARA ASC";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
 
                 Fill(dt, cmd);
             }
@@ -565,46 +617,40 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         }
 
         /// <summary>
-        /// チップ削除
+        /// 指定チップの店内エリアコードを取得する
         /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        /// <remarks>論理削除</remarks>
-        public int DeleteChip(string kaisyaCd, string tenpoCd, int rttId, int chipNo)
+        public IEnumerable<string> GetAreaCode(string kaisyaCd, string tenpoCd, int rttId)
         {
+            DataTable dt = new DataTable();
+
             using (var cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面
-                      UPDATE
-                        TVWL310T
-                      SET
-                        KB_DELETE = :kbDelete,
-                        DT_KOSIN = :now,
-                        CD_KSNSYA = :funcId,
-                        CD_KSNKINO = :userId
+                      SELECT
+                        L310T.CD_TAREA
+                      FROM
+                        TVWL310T L310T
                       WHERE
-                            TVWL310T.CD_KAISYA = :cdKaisya
-                        AND TVWL310T.CD_TENPO  = :cdTenpo
-                        AND TVWL310T.CD_RTT    = :rttId
-                        AND TVWL310T.NO_RCHIP  = :chipNo";
+                            L310T.CD_KAISYA = :kaisyaCd
+                        AND L310T.CD_TENPO  = :tenpoCd
+                        AND L310T.CD_RTT    = :rttId";
 
-                cmd.Parameters.Add(new OracleParameter(":now", DateTime.Now));
-                cmd.Parameters.Add(new OracleParameter(":userId", UserId.Split('@')[0]));
-                cmd.Parameters.Add(new OracleParameter(":funcId", "SC9L30302"));
-
-                cmd.Parameters.Add(new OracleParameter(":cdKaisya", kaisyaCd));
-                cmd.Parameters.Add(new OracleParameter(":cdTenpo", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
-                cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.DELETE));
+                
+                Fill(dt, cmd);
+            }
 
-                int count = 0;
-                count = ExecuteNonQuery(cmd);
-                return count;
+            foreach (DataRow row in dt.Rows)
+            {
+                yield return row[VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString();
             }
         }
     }
