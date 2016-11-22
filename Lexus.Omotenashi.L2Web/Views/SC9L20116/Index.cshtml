@@ -46,7 +46,7 @@
          * 共通部品の全データ読込
 
          */
-        function loadParts(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, rttCd, yoyakuId, mokutekiCd) {
+        function loadParts(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, rttCd, yoyakuId, mokutekiCode, mokutekiName, matiGaisyutuKbn, modoriDate, modoriTime) {
             // 並列に読み込み
             $.when(
                 OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),
@@ -54,9 +54,9 @@
                 OC9L00208.load(kaisyaCd, vclCd, cstmrCd),
                 OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId),
                 OC9L00210.load(kaisyaCd, todoId),
-                OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd),
-                OC9L00212.load(kaisyaCd, tenpoCd, rttCd, mokutekiCd,"目的名",2,"12/27","11:15"),
-                OC9L00213.load(kaisyaCd, tenpoCd, rttCd , cstmrCd))
+                OC9L00211.load(kaisyaCd, tenpoCd, vclCd, cstmrCd),
+                OC9L00212.load(kaisyaCd, tenpoCd, rttCd, mokutekiCode, mokutekiName, matiGaisyutuKbn, modoriDate, modoriTime),
+                OC9L00213.load(kaisyaCd, tenpoCd, vclCd , null))
             .done(function () {
                 // 全データの読み込みが完了
             })
@@ -88,6 +88,12 @@
           });
         }
 
+        /**
+       * 排他チェック
+       */
+        function checkExclusive() {
+            
+        }
 
           // 初回処理
         $(document).ready(function () {
@@ -100,7 +106,18 @@
             OC9L00212.setControllerPath('@Url.Content("~/OC9L00212")');
             OC9L00213.setControllerPath('@Url.Content("~/OC9L00213")');
             //loadParts('02', '108', 1, 2, 3, 4, 5, 10);
-            loadParts('@Model.kaiyaCd', '@Model.tenpoCd', 1, 2, 3, @Model.rttCd, 5, 10);
+            loadParts('@Model.kaiyaCd', 
+                '@Model.tenpoCd', 
+                @Model.notifyEntity.CdVcl,
+                @Model.notifyEntity.CdCstmr, 
+                '@Model.notifyEntity.CdTodoid', 
+                @Model.RaitenTutiId, 
+                '@Model.notifyEntity.CdYoyaku',
+                '@Model.RaitenMokutekiCode',
+                '@Model.RaitenMokutekiName',
+                '@Model.MatiGaisyutuKbn',
+                '@Model.ModoriDate',
+                '@Model.ModoriTime');
         });
 
         // 登録ボタン押下

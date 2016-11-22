@@ -55,9 +55,6 @@ OC9L00213.SetCallBackVisitorChage = function (CallBackVisitorChage) {
     fCallBackCommit = CallBackCommit;
 }
 
-fCallBackCommit = function () {
-    alert("1");
-}
 
 /**
  * 削除データ情報

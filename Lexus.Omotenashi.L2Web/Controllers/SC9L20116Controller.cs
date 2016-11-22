@@ -48,8 +48,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.tenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ');
                     if (!string.IsNullOrEmpty(Request["RaitenTutiId"]))
                     {
-                        this.Model.rttCd = decimal.Parse(Request["RaitenTutiId"]);
+                        this.Model.RaitenTutiId = decimal.Parse(Request["RaitenTutiId"]);
                     }
+                    this.Model.RaitenMokutekiCode = Request["RaitenMokutekiCode"];
+                    this.Model.RaitenMokutekiName = Request["RaitenMokutekiName"];
+                    this.Model.MatiGaisyutuKbn = Request["MatiGaisyutuKbn"];
+                    this.Model.ModoriDate = Request["ModoriDate"];
+                    this.Model.notifyEntity = this.Context.SC9L20116Service.GetNotifyVisitInfo(this.Model.RaitenTutiId);
                 }
 
 
@@ -61,6 +66,24 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e);
                 throw;
             }
+        }
+
+        /// <summary>
+        /// 来店通知チップのステータスチェック
+        /// </summary>
+        /// <returns>true/false</returns>
+        public bool CheckNotifyVisitInfo(decimal notifyVisitId)
+        {
+            return this.Context.SC9L20116Service.CheckNotifyVisitInfo(notifyVisitId);
+        }
+
+        /// <summary>
+        /// 来店目的情報を更新する
+        /// </summary>
+        /// <returns>true/false</returns>
+        public void UpdateNotifyVisitInfo(decimal notifyVisitId)
+        {
+            this.Context.SC9L20116Service.UpdateNotifyVisitInfo(notifyVisitId, DateTime.Now, "30", UserInfo.CdSyain);
         }
 
         #endregion
