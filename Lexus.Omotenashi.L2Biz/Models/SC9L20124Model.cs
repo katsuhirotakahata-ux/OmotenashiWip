@@ -51,6 +51,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string CdGkamera { get; set; }
 
         /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
         /// 非通知種別情報リスト
         /// </summary>
         public List<NonNotifyTypeData> NonNotificationTypeList { get; set; }

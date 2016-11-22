@@ -119,7 +119,8 @@
                     nonNotifyType: $('#NonNotifyType').val(),
                     nonNotifyMemo: $('#NonNotifyMemo').val(),
                     rttCd: $('#RttCd').val(),
-                    cameraCode: $('#CD_GCAMERA').val()
+                    cameraCode: $('#CD_GCAMERA').val(),
+                    CstmrCd: @Model.CdCstmr
                 },
                 success: function (data) {
                     if (data == "0") {

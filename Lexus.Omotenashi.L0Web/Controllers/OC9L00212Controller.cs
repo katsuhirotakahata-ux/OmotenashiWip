@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="RaitenMokutekiCode">来店目的コード</param>
         /// <returns>来店者情報</returns>
         [HttpPost]
-        public ActionResult Load(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, int RaitenMokutekiCode,
+        public ActionResult Load(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, decimal RaitenMokutekiCode,
             string RaitenMokutekiName, string MatiGaisyutuKbn, string ModoriDate, string ModoriTime)
         {
             var watch = Stopwatch.StartNew();

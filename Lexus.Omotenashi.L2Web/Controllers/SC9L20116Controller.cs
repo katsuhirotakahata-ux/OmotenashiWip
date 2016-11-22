@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L2Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -54,6 +55,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.RaitenMokutekiName = Request["RaitenMokutekiName"];
                     this.Model.MatiGaisyutuKbn = Request["MatiGaisyutuKbn"];
                     this.Model.ModoriDate = Request["ModoriDate"];
+                    this.Model.ModoriTime = Request["ModoriTime"];
                     this.Model.notifyEntity = this.Context.SC9L20116Service.GetNotifyVisitInfo(this.Model.RaitenTutiId);
                 }
 
@@ -81,9 +83,32 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 来店目的情報を更新する
         /// </summary>
         /// <returns>true/false</returns>
-        public void UpdateNotifyVisitInfo(decimal notifyVisitId)
+        public void UpdateNotifyVisitInfo(decimal notifyVisitId, decimal cstmrCd, string cameraCd)
         {
             this.Context.SC9L20116Service.UpdateNotifyVisitInfo(notifyVisitId, DateTime.Now, "30", UserInfo.CdSyain);
+
+            L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20116");
+
+            //AC9L30312_来店者情報登録APIの呼び出し
+            l0ServiceContent.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, cstmrCd);
+
+            Dictionary<string, string> pushParams = new Dictionary<string, string>();
+
+            // SC9L20115 来店表示(管理モニター)へのPush通知
+            pushParams.Add("CAMERACODE", cameraCd);
+            l0ServiceContent.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2180", pushParams);
+
+            // SC9L30302 お客様行先管理へのPush通知
+            pushParams = new Dictionary<string, string>();
+            pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
+            pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
+            pushParams.Add("rttCd", notifyVisitId.ToString());
+            l0ServiceContent.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2030", pushParams);
+
+            // SC9L20128 来店通知(AS、警備用）へのPush通知
+            pushParams = new Dictionary<string, string>();
+            pushParams.Add("rttCd", notifyVisitId.ToString());
+            l0ServiceContent.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2080", pushParams);
         }
 
         #endregion

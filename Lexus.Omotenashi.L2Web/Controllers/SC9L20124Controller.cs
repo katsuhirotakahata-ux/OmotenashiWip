@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -83,7 +84,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 非通知車両情報の登録処理
         /// </summary>
         /// <returns></returns>
-        public ActionResult Resister(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType, string nonNotifyMemo, decimal rttCd, string cameraCode)
+        public ActionResult Resister(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType, string nonNotifyMemo, decimal rttCd, string cameraCode, decimal CstmrCd)
         {
             string ret = "0";
             try
@@ -110,6 +111,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     Log.Error(" 非通知車両情報 重複チェックエラー");
                     return Content(ret);
                 }
+
+                //「AC9L30323_お客様チップ」APIを呼び出す
+                L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20124");
+                l0ServiceContent.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", rttCd, CstmrCd);
 
                 // Push通知
                 this.Context.SC9L20124Service.SendPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraCode.TrimEnd());

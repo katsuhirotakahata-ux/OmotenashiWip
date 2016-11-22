@@ -45,6 +45,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("     , CD_NOGYOTAI");
             sql.AppendLine("     , NO_NOSEIRI");
             sql.AppendLine("     , CD_GCAMERA");
+            sql.AppendLine("     , CD_CSTMR");
             sql.AppendLine("  FROM TVWL225T");
             sql.AppendLine(" WHERE CD_RTT = :CD_RTT");
 

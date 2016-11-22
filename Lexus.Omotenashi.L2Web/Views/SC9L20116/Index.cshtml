@@ -81,18 +81,25 @@
         .done(function () {
             // 全データの保存が完了
             $('#common-details').fadeOut('fast');
+            $.ajax({
+                type: 'POST',
+                url: '../SC9L20116/UpdateNotifyVisitInfo',
+                data: {
+                    'notifyVisitId': @Model.RaitenTutiId,
+                    'cstmrCd': @Model.notifyEntity.CdCstmr,
+                    'cameraCd': '@Model.notifyEntity.CdGcamera',
+                },
+                success: function(data) {
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.error(XMLHttpRequest);
+                }
+            });
         })
           .fail(function (msg) {
               // エラーが発生
               alert(msg);
           });
-        }
-
-        /**
-       * 排他チェック
-       */
-        function checkExclusive() {
-            
         }
 
           // 初回処理
@@ -122,8 +129,25 @@
 
         // 登録ボタン押下
         $("#sc9l20116-regist-button").on('click', function (e) {
-            alert("sc9l20116-regist-button");
-            commitParts();
+            //来店通知チップのステータスチェック
+            $.ajax({
+                type: 'POST',
+                url: '../SC9L20116/CheckNotifyVisitInfo',
+                data: {
+                    'notifyVisitId': '@Model.RaitenTutiId'
+                },
+                success: function(data) {
+                    if (data=="True") {
+                        commitParts();
+                    }else {
+                        alert("MSG20116001");
+                    }
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.error(XMLHttpRequest);
+                }
+            });
+
             return false;
         });
 

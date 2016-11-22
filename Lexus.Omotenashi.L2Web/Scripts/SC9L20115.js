@@ -375,6 +375,8 @@ $(function () {
             RaitenTutiId: RaitenTutiId
         };
 
+        var obj = this;
+
         L2Common.executePost(
             "CanOpenDetails",
             postParam
@@ -389,7 +391,7 @@ $(function () {
             else
             {
                 // 受付詳細表示
-                OpenReceptionDetail();
+                OpenReceptionDetail(obj);
             }
         });
     });
@@ -621,14 +623,20 @@ function FaceDragDeleteBtn(kaoTutiId) {
 }
 
 // 受付詳細表示
-function OpenReceptionDetail()
+function OpenReceptionDetail(obj)
 {
     // パラメータ作成
     // TODO:浅野 仮実装
-    var targetChip = $(this).parents(".visitChip");
+    var targetChip = $(obj).parents(".visitChip");
     var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
+    var param = "?RaitenTutiId=" + RaitenTutiId
+        + "&RaitenMokutekiCode=" + $(targetChip).find(".visitPurposeSel").val()
+    + "&RaitenMokutekiName=" + $(targetChip).find(".visitPurposeSel").val()
+    + "&MatiGaisyutuKbn=" + $(targetChip).find(".mokutekiTub.active").data("matiazukbn")
+    + "&ModoriDate=" + $(targetChip).find(".hkYoteiDate").val()
+    + "&ModoriTime=" + $(targetChip).find(".hkYoteiTime").val();
 
-    var frame = $('<iframe id="POPUP_SC9L20116" class="popup" src="../SC9L20116/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    var frame = $('<iframe id="POPUP_SC9L20116" class="popup" src="../SC9L20116/Index' + param + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
     $("#mainArea").append(frame);
     $('#divLoadingIcon').show();
