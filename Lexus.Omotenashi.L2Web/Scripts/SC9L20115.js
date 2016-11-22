@@ -125,7 +125,7 @@ $(function () {
     // 来店チップ作成ボタン押下
     $(document).on("click", "#MngBtnAdd", function () {
 
-        var frame = $('<iframe id="POPUP_SC9L20123" class="popup" src="../SC9L20123/Index" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+        var frame = $('<iframe id="POPUP_SC9L20123" class="popup" src="../SC9L20123/Index?displayMode=1" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
         $("#mainArea").append(frame);
         $('#divLoadingIcon').show();
@@ -936,6 +936,16 @@ function SC9L20116ClosePopUp() {
 
 // SC9L20123 顧客車両検索画面クローズ
 function SC9L20123ClosePopUp() {
+    $("#POPUP_SC9L20123").hide();
+    $('#overlay').hide();
+
+    setTimeout(function () {
+        $("#POPUP_SC9L20123").remove();
+    }, 1000);
+}
+
+// SC9L20123 顧客車両検索画面(共通用)クローズ
+function SC9L20123ClosePopUp(CdVcl, CdCstmr) {
     $("#POPUP_SC9L20123").hide();
     $('#overlay').hide();
 
