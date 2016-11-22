@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Service;
@@ -226,30 +227,33 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 return;
             }
 
-            L0ServiceContext l0SvcCnt = new L0ServiceContext("SC9L20115");
+            L0ServiceContext l0SvcCnt = new L0ServiceContext(this.ProgramId);
 
-            foreach (var item in TutiIdList)
+            Task pushTask = Task.Run(() =>
             {
-                switch (item.Key)
+                foreach (var item in TutiIdList)
                 {
-                    case "SC9L20115":
-                        // SC9L20115 来店表示(管理モニター)への通知処理
-                        SendPushToSC9L20115(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, cameraCode);
-                        break;
-                    case "SC9L30302":
-                        // SC9L30302 お客様行先管理への通知処理
-                        SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId);
-                        break;
-                    case "AppleWatch":
-                        // AppleWatchへの通知処理
-                        SendPushToAppleWatch(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId);
-                        break;
-                    default:
-                        // 上記以外へ通知処理
-                        SendPushCommon(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, null);
-                        break;
+                    switch (item.Key)
+                    {
+                        case "SC9L20115":
+                            // SC9L20115 来店表示(管理モニター)への通知処理
+                            SendPushToSC9L20115(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, cameraCode);
+                            break;
+                        case "SC9L30302":
+                            // SC9L30302 お客様行先管理への通知処理
+                            SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId);
+                            break;
+                        case "AppleWatch":
+                            // AppleWatchへの通知処理
+                            SendPushToAppleWatch(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, raitenTutiId);
+                            break;
+                        default:
+                            // 上記以外へ通知処理
+                            SendPushCommon(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, null);
+                            break;
+                    }
                 }
-            }
+            });
         }
 
         /// <summary>
@@ -447,6 +451,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="tutiId">通知ID</param>
         private void SendPushCommon(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, Dictionary<string, string> param)
         {
+            string logParam = string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], tutiId=[{2}]", kaisyaCd, tenpoCd, tutiId);
+            Log.Info("SendPush " + logParam);
+
             // Push通知
             svcCon.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, tutiId, param);
         }
