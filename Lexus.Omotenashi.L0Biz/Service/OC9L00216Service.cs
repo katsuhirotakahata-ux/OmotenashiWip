@@ -76,6 +76,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 DbContext.OC9L00216.GetCustomerData(kaisyaCd, tenpoCd, rttCd);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
+            // 現在座席情報の取得
+            dbaccess = "GetMyLocation";
+            SqlTraceLog(LogDiv.SQL_START, dbaccess);
+            OC9L00216DTO.OC9L00216_SeatDTO seatData =
+                DbContext.OC9L00216.GetMyLocation(kaisyaCd, tenpoCd, rttCd, rchipNo);
+            SqlTraceLog(LogDiv.SQL_END, dbaccess);
+
             // テーブルNoの取得
             dbaccess = "GetTableNo";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
@@ -83,7 +90,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 DbContext.OC9L00216.GetTableNo(kaisyaCd, tenpoCd, rttCd);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
-            model.SetRepository(teicyaMaster, customerData, tableList);
+            // 結果の格納
+            model.SetRepository(teicyaMaster, customerData, tableList, seatData);
             model.Result = (int)ErrCode.OK;
 
             Log.Info(string.Format("GetTeicyaJissekiInfo OC9L00216Service End. elapsed:{0}"
@@ -112,25 +120,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Log.Trace(msg + ",Sql End   [" + sqlName + "]");
                     break;
             }
-        }
-
-        /// <summary>
-        /// 例外ログ出力
-        /// </summary>
-        /// <param name="logdiv"></param>
-        /// <param name="errCode"></param>
-        /// <param name="sqlName"></param>
-        /// <param name="ex"></param>
-        private void ExceptionErrLog(int errCode, string sqlName, Exception ex)
-        {
-            // 例外発生時のログ
-            string msg = String.Format("{0},ErrCode={1}:シーケンスチェックエラー,例外=[{2},{3},{4}]",
-                                       (this.ProgramId == null ? "機能ID:<null>" : this.ProgramId) + ", ユーザID:" + UserId,
-                                        errCode.ToString("D4"),
-                                        ex.GetType().ToString(),
-                                        ex.Message,
-                                        ex.StackTrace);
-            Log.Trace(msg);
         }
         #endregion
     }

@@ -5,6 +5,31 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     public class OC9L00216DTO
     {
         /// <summary>
+        /// 現在位置情報DTO
+        /// </summary>
+        public class OC9L00216_SeatDTO
+        {
+            /// <summary>
+            /// 店内エリアコード
+            /// </summary>
+            [Column("CD_TAREA")]
+            public string CdTarea { get; set; }
+
+            /// <summary>
+            /// 店内エリア名
+            /// </summary>
+            [Column("MJ_TANAME")]
+            public string MjTaname { get; set; }
+
+            /// <summary>
+            /// テーブルNO
+            /// </summary>
+            [Column("CD_TABLENO")]
+            public string CdTableNo { get; set; }
+
+        }
+
+        /// <summary>
         /// 顧客情報DTO
         /// </summary>
         public class OC9L00216_Visitor_DTO
@@ -33,23 +58,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
             [Column("CD_DRINK")]
             public string CdDrink { get; set; }
 
-            /// <summary>
-            /// 店内エリアコード
-            /// </summary>
-            [Column("CD_TAREA")]
-            public string CdTarea { get; set; }
-
-            /// <summary>
-            /// 店内エリア名
-            /// </summary>
-            [Column("MJ_TANAME")]
-            public string MjTaname { get; set; }
-
-            /// <summary>
-            /// テーブルNO
-            /// </summary>
-            [Column("CD_TABLENO")]
-            public string CdTableNo { get; set; }
         }
 
         /// <summary>
