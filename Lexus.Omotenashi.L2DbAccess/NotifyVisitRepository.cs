@@ -725,7 +725,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("     WHERE ");
             sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
             sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
-            sb.AppendLine("       AND T1.DD_SEINEN BETWEEN TO_CHAR(SYSDATE - 7 , 'YYYYMMDD') AND TO_CHAR(SYSDATE + 7 , 'YYYYMMDD') ");
+            sb.AppendLine("       AND SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'MMDD') AND TO_CHAR(SYSDATE + 7 , 'MMDD') ");
             sb.AppendLine("    UNION ALL ");
             sb.AppendLine("    SELECT T1.CD_KAISYA ");
             sb.AppendLine("      FROM ");
@@ -733,7 +733,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("     WHERE ");
             sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
             sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
-            sb.AppendLine("       AND T1.DD_SEINEN BETWEEN TO_CHAR(SYSDATE - 7 , 'YYYYMMDD') AND TO_CHAR(SYSDATE + 7 , 'YYYYMMDD') ");
+            sb.AppendLine("       AND SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'MMDD') AND TO_CHAR(SYSDATE + 7 , 'MMDD') ");
 
             command.CommandText = sb.ToString();
 
@@ -762,7 +762,42 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
         public string GetFgEkea(string kaisyaCd, decimal CdVcl, decimal CdCstmr) {
-            return "1";
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("    SELECT 1 ");
+            sb.AppendLine("      FROM ");
+            sb.AppendLine("           TVWL901T T1 ");
+            sb.AppendLine("          ,TVWL011T T2 ");
+            sb.AppendLine("     WHERE ");
+            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("       AND T1.MJ_FRAMEKAT = T2.MJ_FRAMEKAT ");
+            sb.AppendLine("       AND T1.NO_FRAME = T2.NO_FRAME ");
+            sb.AppendLine("       AND T2.CD_VCL = :CD_VCL ");
+            sb.AppendLine("       AND T2.CD_CSTMR = :CD_CSTMR ");
+            sb.AppendLine("       AND T1.DT_WNGHASEI >= ADD_MONTHS(SYSDATE,-6) ");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_VCL", CdVcl);
+            command.Add(":CD_CSTMR", CdCstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count == 0)
+            {
+                return "0";
+            }
+            else
+            {
+                return "1";
+            }
         }
 
         /// <summary>
