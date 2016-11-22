@@ -362,7 +362,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             //procID(PushNotify.ID.SMB_CHANGE_CUSTOMER_WIN);
             //procID(PushNotify.ID.SMB_DEL_CUSTOMER_WIN);
             // TODO管理
-            //procID(PushNotify.ID.TODO_DELAY_DETECT);
+            addId(PushNotify.ID.VISITOR_TODO);
             //procID(PushNotify.ID.TODO_CHECK_REGISTER);
             //procID(PushNotify.ID.SAGYO_COMP_DETECT);
             //addId(PushNotify.ID.FULL_SEAT);

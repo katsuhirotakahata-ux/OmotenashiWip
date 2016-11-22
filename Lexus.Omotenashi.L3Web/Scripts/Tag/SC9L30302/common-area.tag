@@ -324,9 +324,14 @@
              return o < s;
          }
          */
-         return (rowNum * 126) < rows.reduce(function (p, c) {
-            return p + c.height;
-         }, 0) * 126;
+         if (self.area.category == '01') {
+            return (rowNum * 126) < rows.reduce(function (p, c) {
+                return p + c.height;
+            }, 0) * 126;
+         }
+         else {
+            return rowNum < rows.length;
+         }
      }
 
      /**
