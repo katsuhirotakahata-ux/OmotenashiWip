@@ -21,7 +21,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="TAreaCd"></param>
         /// <param name="TableNo"></param>
         /// <returns></returns>
-        void SetTenpoAreaInfo(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo);
+        void SetTenpoAreaInfo(string kaisyaCd, string tenpoCd, decimal RttCd, decimal ChipNo, string TAreaCd, string TableNo);
 
         /// <summary>
         /// 店内エリアの空き情報を取得して返却する（エリア単位）

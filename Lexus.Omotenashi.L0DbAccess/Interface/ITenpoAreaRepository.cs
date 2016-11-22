@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface ITenpoAreaRepository
     {
-        int UpdateVisitorTable(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo);
+        int UpdateVisitorTable(string kaisyaCd, string tenpoCd, decimal RttCd, decimal ChipNo, string TAreaCd, string TableNo);
 
         /// <summary>
         /// 店内エリアの空き情報を取得して返却する(エリア単位)
