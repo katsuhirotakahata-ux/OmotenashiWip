@@ -42,13 +42,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         //
         // GET: /SC9L30302/
-
         public ActionResult Index()
         {
             // 定数引き渡し
-            ViewBag.KbTennaiArea = SC9L30302Service.KB_TAREA_TENNAI;
-            ViewBag.KbTennaiRecept = SC9L30302Service.KB_TAREA_RECEPT;
-            ViewBag.KbTennaiOutside = SC9L30302Service.KB_TAREA_OUTSIDE;
+            ViewBag.KbTennaiArea = L3Constant.DB.KB_TAREA.TENPO_AREA;
+            ViewBag.KbTennaiRecept = L3Constant.DB.KB_TAREA.RAITEN;
+            ViewBag.KbTennaiOutside = L3Constant.DB.KB_TAREA.TENPO_OUT;
 
             // アプリケーションパス
             ViewBag.BaseUrl = "http://" + Request.Url.Authority +
@@ -179,7 +178,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="id"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistOutside(string id, string cstmr)
+        public ActionResult RegistOutside(string id, string chipNo)
         {
             var func = new Func<ActionResult>(() =>
             {
@@ -187,7 +186,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var outsideInfo = new RegistOutside();
                 outsideInfo.RttCd = Int32.Parse(id);
-                //outsideInfo.CstmrCd = new[] { Int32.Parse(cstmr) };
+                outsideInfo.ChipNo = Int32.Parse(chipNo);
                 outsideInfo.ExistKbn = "1";
                 var ret = Context.SC9L30302.RegistOutside(ck, outsideInfo);
 
@@ -289,6 +288,34 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var ret = Context.SC9L30302.SetTableNo(ck, Int32.Parse(rttId), areaCd, Int32.Parse(tableNo));
 
                 return Json(ret);
+            });
+
+            return Wrapper(func);
+        }
+
+        /// <summary>
+        /// TODOステータスの設定を行なう
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="category"></param>
+        /// <param name="done"></param>
+        /// <returns></returns>
+        public ActionResult SetTodoStatus(string rttId, string category, bool done)
+        {
+            var func = new Func<ActionResult>(() =>
+            {
+                var ck = CreateCommonKey();
+                int id = 0;
+                if (Int32.TryParse(rttId, out id))
+                {
+                    var ret = Context.SC9L30302.SetTodoStatus(ck, id, category, done);
+
+                    return Json(ret);
+                }
+                else
+                {
+                    return new EmptyResult();
+                }
             });
 
             return Wrapper(func);

@@ -339,6 +339,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
                         L222M.CD_SYAIN,
                         L222M.KJ_SYAINMEI,
+
+                        -- 暫定ステータス取得処理
+                        L307T.CD_KAISYA,
+                        L307T.CD_TENPO,
+                        L307T.CD_RTT,
+                        L307T.KB_YOTEI,
+                        L307T.KB_KANRYO,
                         
                         L010T.CD_CSTMR,
                         L010T.KB_SEX,
@@ -348,6 +355,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL010T L010T,
                         TVWL310T L310T,
                         TVWL301T L301T,
+                        TVWL307T L307T,
                         TVWL222M L222M,
                         TVWL225T L225T,
                         TVWL226T L226T,
@@ -363,6 +371,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         AND L310T.CD_CSTMR   = L301T.CD_CSTMR(+)
                         AND L310T.CD_RTT     = L225T.CD_RTT(+)
                         AND L310T.CD_CSTMR   = L010T.CD_CSTMR(+)
+                        AND L310T.CD_KAISYA  = L307T.CD_KAISYA(+)
+                        AND L310T.CD_TENPO   = L307T.CD_TENPO(+)
+                        AND L310T.CD_RTT     = L307T.CD_RTT(+)
                         AND L225T.CD_OUTAISC = L222M.CD_SYAIN(+)";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
@@ -651,6 +662,41 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             foreach (DataRow row in dt.Rows)
             {
                 yield return row[VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString();
+            }
+        }
+
+        public int SetTodoStatus(string kaisyaCd, string tenpoCd, int rttId, string category, string val)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- お客様行先管理画面
+                      UPDATE
+                        TVWL307T
+                      SET ";
+                switch (category)
+                {
+                    case "0":
+                        cmd.CommandText += "KB_YOTEI";
+                        break;
+                    case "1":
+                    default:
+                        cmd.CommandText += "KB_KANRYO";
+                        break;
+                }
+                cmd.CommandText +=
+                    @" = :val
+                      WHERE
+                            TVWL307T.CD_KAISYA = :kaisyaCd
+                        AND TVWL307T.CD_TENPO  = :tenpoCd
+                        AND TVWL307T.CD_RTT    = :rttCd";
+
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":rttCd", rttId));
+                cmd.Parameters.Add(new OracleParameter(":val", val));
+
+                return ExecuteNonQuery(cmd);
             }
         }
     }

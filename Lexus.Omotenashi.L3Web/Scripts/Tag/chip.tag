@@ -226,7 +226,7 @@
                     <div class="L30302-row">
                         <span>{visitor.vehicle}</span>
                         <span>{visitor.number}</span>
-                        <span>テーブル：{visitor.tableNo.no}</span>
+                        <span>テーブル：{L3Common.isNullOrEmpty(visitor.tableNo.no) ? '' : visitor.tableNo.no}</span>
                     </div>
                     <div class="L30302-row">
                         <span>IN) {visitor.entryDate}</span>
@@ -312,6 +312,9 @@
                  return 'L30302-status-normal';
          }
          */
+         if (self.app.areas[self.areaCd].category == '04') {
+             return 'L30302-status-normal';
+         }
          switch(code) {
              case '30':
                  return 'L30302-status-normal';
@@ -323,12 +326,12 @@
                  deadline.setSeconds(0);
 
                  if (now.getTime() >= deadline.getTime()) {
-                     self.isAlert = true;
+                     self.isAlert = true && self.visitor.isConfirmDelay == '0';
                      // 遅延
                      return 'L30302-status-delay';
                  }
                  else if (now.getTime() >= deadline.getTime() - 1000 * 60 * 5) {
-                     self.isAlert = true;
+                     self.isAlert = true && self.visitor.isConfirmDelay == '0';
                      // 警告
                      return 'L30302-status-warning';
                  }
@@ -343,6 +346,10 @@
       * 来店目的名称取得
       */
      self.getPurpose = function(code) {
+         if (self.app.areas[self.areaCd].category == '04') {
+             return '商談';
+         }
+
          // 来店目的設定
          if (code != undefined) {
              switch(code) {
@@ -402,7 +409,8 @@
          self.visitor.purpose = self.getPurpose(self.visitor.purposeCode);
 
          var now = new Date();
-         self.isAlert = self.isAlert || L3Common.formatDate(now, 'hh:mm') > self.visitor.outsideDate;
+         self.isAlert = (self.isAlert || L3Common.formatDate(now, 'hh:mm') > self.visitor.outsideDate) &&
+                        self.visitor.isConfirmDelay == '0';
 
          self.update();
      };
@@ -553,9 +561,11 @@
       * ステータス表示クリックイベントハンドラ
       */
      self._onStatusClick = function(e) {
-         if(localStorage != null) {
-            localStorage.setItem(self.id.toString(), true);
-         }
+         self.app.ev.trigger('SetTodoStatus',
+         {
+                 rttId: self.id,
+                 category: '0',
+         });
          e.preventDefault();
          e.stopPropagation();
          return false;

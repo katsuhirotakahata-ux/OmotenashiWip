@@ -26,6 +26,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
     {
         private const string FUNC_ID = "AC9L30704";
 
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
         public VisitorSetSCRepository(BaseDbAccessContext context)
             : base(context)
         {

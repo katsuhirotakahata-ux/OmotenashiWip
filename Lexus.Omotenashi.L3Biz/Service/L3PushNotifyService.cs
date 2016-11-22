@@ -138,7 +138,15 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// <summary>
             /// 通知ID:4080  引渡時間変更通知
             /// </summary>
-            DELIVERY_TIME_CHANGE = 4080
+            DELIVERY_TIME_CHANGE = 4080,
+            /// <summary>
+            /// 通知ID:4060  作業完了直前通知
+            /// </summary>
+            BEFORE_COMPLETE_TASK = 4060,
+            /// <summary>
+            /// 通知ID:4070  TODO通知
+            /// </summary>
+            VISITOR_TODO = 4070
             #endregion
         }
         #endregion
@@ -443,6 +451,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param[PushNotify.MOVE_PREV_PARKING_AREA] = cdTareaPrev;
             param[PushNotify.MOVE_NEXT_PARKING_AREA] = cdTareaNext;
 
+            return SendNotify(pushId, funcId, ck, param);
+        }
+
+        /// <summary>
+        /// TODO通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyTodo(string funcId, CommonKey ck, int rttId)
+        {
+            var pushId = PushNotify.ID.VISITOR_TODO;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.RTT_CD] = rttId.ToString();
             return SendNotify(pushId, funcId, ck, param);
         }
 
