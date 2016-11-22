@@ -486,8 +486,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
-            command.Add(":CD_VCL", CdVcl);
-            command.Add(":CD_CSTMR", CdCstmr);
+            command.Add(":CD_VCL", ChangeNulltoDBNull(CdVcl));
+            command.Add(":CD_CSTMR", ChangeNulltoDBNull(CdCstmr));
 
             // 実行
             DataTable dt = new DataTable();
@@ -526,7 +526,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
-            command.Add(":CD_CSTMR", CdCstmr);
+            command.Add(":CD_CSTMR", ChangeNulltoDBNull(CdCstmr));
 
             // 実行
             DataTable dt = new DataTable();
@@ -560,13 +560,20 @@ namespace Lexus.Omotenashi.L2DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":CD_SYAIN", CdStaff);
+            command.Add(":CD_SYAIN", ChangeNulltoDBNull(CdStaff));
 
             // 実行
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            return dt.Rows[0]["KJ_SYAINMEI"].ToString();
+            if (dt.Rows.Count == 0)
+            {
+                return "";
+            }
+            else
+            {
+                return dt.Rows[0]["KJ_SYAINMEI"].ToString();
+            }
         }
 
         /// <summary>
@@ -594,7 +601,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":CD_SYAIN", CdStaff);
+            command.Add(":CD_SYAIN", ChangeNulltoDBNull(CdStaff));
 
             // 実行
             DataTable dt = new DataTable();
@@ -636,8 +643,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
-            command.Add(":CD_VCL", CdVcl);
-            command.Add(":CD_CSTMR", CdCstmr);
+            command.Add(":CD_VCL",  ChangeNulltoDBNull(CdVcl));
+            command.Add(":CD_CSTMR",  ChangeNulltoDBNull(CdCstmr));
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
 
@@ -683,8 +690,8 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
-            command.Add(":CD_VCL", CdVcl);
-            command.Add(":CD_CSTMR", CdCstmr);
+            command.Add(":CD_VCL",  ChangeNulltoDBNull(CdVcl));
+            command.Add(":CD_CSTMR",  ChangeNulltoDBNull(CdCstmr));
 
             // 実行
             DataTable dt = new DataTable();
@@ -732,7 +739,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
-            command.Add(":CD_OKYAKU", CdDcstmr);
+            command.Add(":CD_OKYAKU",  ChangeNulltoDBNull(CdDcstmr));
 
             // 実行
             DataTable dt = new DataTable();
@@ -783,7 +790,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":CD_NYUSYUKKO", CdNyusyukko);
+            command.Add(":CD_NYUSYUKKO", ChangeNulltoDBNull(CdNyusyukko));
 
             // 実行
             DataTable dt = new DataTable();
@@ -884,7 +891,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             StringBuilder sql = new StringBuilder();
 
             sql.AppendLine("SELECT");
-            sql.AppendLine("  , MJ_MAIL");
+            sql.AppendLine("   MJ_MAIL");
             sql.AppendLine("FROM");
             sql.AppendLine("  TVWL224V");
             sql.AppendLine("WHERE");
@@ -897,7 +904,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
-            command.Add(":CD_SYAIN", CdStaff);
+            command.Add(":CD_SYAIN",  ChangeNulltoDBNull(CdStaff));
 
             // 実行
             DataTable dt = new DataTable();
