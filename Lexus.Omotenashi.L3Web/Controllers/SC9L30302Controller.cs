@@ -187,7 +187,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var outsideInfo = new RegistOutside();
                 outsideInfo.RttCd = Int32.Parse(id);
-                outsideInfo.CstmrCd = new[] { Int32.Parse(cstmr) };
+                //outsideInfo.CstmrCd = new[] { Int32.Parse(cstmr) };
                 outsideInfo.ExistKbn = "1";
                 var ret = Context.SC9L30302.RegistOutside(ck, outsideInfo);
 

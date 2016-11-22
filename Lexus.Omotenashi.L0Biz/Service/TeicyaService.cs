@@ -159,8 +159,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     throw new ApplicationException("DB  Update Err (SC9L30310 UpdateTeicyaSiji " 
                                                         + " kaisyaCd:"            + kaisyaCd 
                                                         + " tenpoCd:"             + tenpoCd
-                                                        + " sevinfo.rttCd:"       + sevInfo[i].rttCd
-                                                        + " sevinfo.chipNo:"      + sevInfo[i].chipNo
+                                                        + " sevinfo.rttCd:"       + sevInfo[i].rttCd.ToString()
+                                                        + " sevinfo.chipNo:"      + sevInfo[i].chipNo.ToString()
                                                         + " sevinfo.instructKbn:" + sevInfo[i].instructKbn);
 
                 // 呈茶指示履歴登録
@@ -169,8 +169,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     throw new ApplicationException("DB  Insert Err (SC9L30310 InsertTeicyaSiji "
                                                         + " kaisyaCd:"            + kaisyaCd
                                                         + " tenpoCd:"             + tenpoCd
-                                                        + " sevinfo.rttCd:"       + sevInfo[i].rttCd
-                                                        + " sevinfo.chipNo:"      + sevInfo[i].chipNo
+                                                        + " sevinfo.rttCd:"       + sevInfo[i].rttCd.ToString()
+                                                        + " sevinfo.chipNo:"      + sevInfo[i].chipNo.ToString()
                                                         + " sevinfo.instructKbn:" + sevInfo[i].instructKbn);
             }
 

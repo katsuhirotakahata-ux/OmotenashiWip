@@ -90,6 +90,49 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
 
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult TaitenService()
+        {
+
+            this.Model = this.UserInfo;
+            this.Context.Start();
+
+            L3ServiceContext a = new L3ServiceContext("AC9L30319");
+
+            try
+            {
+                Lexus.Omotenashi.L3Biz.Service.Interface.CommonKey ck = new CommonKey();
+                ck.KaisyaCd = "L3";
+                ck.TenpoCd = "319";
+                Lexus.Omotenashi.L3Biz.Service.RegistOutside reg = new RegistOutside();
+                reg.RttCd = 1;
+                reg.ExistKbn = "";  //0:取消 1:登録
+                reg.ChipNo = 1;
+
+                var ret = a.visitorTenpoOut.Set(ck, reg);
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    this.Context.Success();
+                }
+                else
+                {
+                    this.Context.Abort();
+                }
+                return Json(ret, JsonRequestBehavior.AllowGet);
+
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
+            }
+
+        }
+
 
         /// <summary>
         /// コピーチップ作成API
