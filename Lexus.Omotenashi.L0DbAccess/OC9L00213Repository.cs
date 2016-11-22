@@ -158,7 +158,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                                 sql.AppendLine("  (CD_CSTMR,CD_KAISYA,KN_OKYAKUSE,KN_OKYAKUME,KJ_OKYAKUM, ");
                                 sql.AppendLine("   CD_KAOTOROKU,MJ_SKAOIMG,MJ_LKAOIMG,DT_SAKUSEI,DT_KOSIN,CD_SKSISYA,CD_KSNSYA,CD_SKSIKINO,CD_KSNKINO) ");
                                 sql.AppendLine("  VALUES ");
-                                sql.AppendLine("  (SEQ_CD_CSTMR.NEXTVAL,T1.CD_KAISYA,T1.KN_OKYAKUSE,T1.KN_OKYAKUME,T1.KJ_OKYAKUM, ");
+                                sql.AppendLine("  (TVWL010S.NEXTVAL,T1.CD_KAISYA,T1.KN_OKYAKUSE,T1.KN_OKYAKUME,T1.KJ_OKYAKUM, ");
                                 sql.AppendLine("   0,T1.MJ_SKAOIMG,T1.MJ_LKAOIMG,SYSDATE,SYSDATE,:CD_KSNSYA,:CD_KSNSYA,:CD_KSNKINO,:CD_KSNKINO) ");
 
                                 command.CommandText = sql.ToString();

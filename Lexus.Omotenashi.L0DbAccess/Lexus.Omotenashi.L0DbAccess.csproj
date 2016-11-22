@@ -41,6 +41,8 @@
   <ItemGroup>
     <Compile Include="AtscLoginRepository.cs" />
     <Compile Include="CustomerDetailsRepository.cs" />
+    <Compile Include="CustomerDetailsVisitorMemoRepository.cs" />
+    <Compile Include="CustomerDetailsWorkStatusRepository.cs" />
     <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DTO\MessageDTO.cs" />
     <Compile Include="DTO\NotificationDestinationDTO.cs" />
@@ -52,9 +54,14 @@
     <Compile Include="DTO\StaffDTO.cs" />
     <Compile Include="DTO\TenpoAreaDTO.cs" />
     <Compile Include="DTO\TodoDTO.cs" />
-    <Compile Include="DTO\VisitorMemoInfoDTO.cs" />
+    <Compile Include="DTO\TVWL010TDTO.cs" />
+    <Compile Include="DTO\TVWL011TDTO.cs" />
+    <Compile Include="DTO\TVWL225TDTO.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="DTO\VehicleWorkStatusDTO.cs" />
     <Compile Include="DTO\VisitorCustomerInfoDTO.cs" />
+    <Compile Include="DTO\VisitorMemoInfoDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
     <Compile Include="GetMessageRepository.cs" />
@@ -62,30 +69,34 @@
     <Compile Include="GetSettingMasterRepository.cs" />
     <Compile Include="Interface\IAtscLoginRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsRepository.cs" />
+    <Compile Include="Interface\ICustomerDetailsVisitorMemoRepository.cs" />
+    <Compile Include="Interface\ICustomerDetailsWorkStatusRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
     <Compile Include="Interface\IGeneralNotificationRepository.cs" />
     <Compile Include="Interface\IGetMessageRepository.cs" />
     <Compile Include="Interface\IGetReservationListRepository.cs" />
     <Compile Include="Interface\IGetSettingMasterRepository.cs" />
+    <Compile Include="Interface\INotifyVisitInfomationRepository.cs" />
     <Compile Include="Interface\IOC9L00212Repository.cs" />
     <Compile Include="Interface\IOC9L00213Repository.cs" />
     <Compile Include="Interface\IOC9L00216Repository.cs" />
     <Compile Include="Interface\ITeicyaRepository.cs" />
     <Compile Include="Interface\ITenpoAreaRepository.cs" />
     <Compile Include="Interface\IVisitorChipRepository.cs" />
-    <Compile Include="Interface\ICustomerDetailsWorkStatusRepository.cs" />
-    <Compile Include="Interface\ICustomerDetailsVisitorMemoRepository.cs" />
     <Compile Include="Interface\IVisitorRepository.cs" />
+    <Compile Include="Interface\IOmotenashiKokyakuRepository.cs" />
+    <Compile Include="Interface\IOmotenashiSyaryoRepository.cs" />
     <Compile Include="L0DbAccessContext.cs" />
+    <Compile Include="NotifyVisitInfomationRepository.cs" />
     <Compile Include="OC9L00212Repository.cs" />
     <Compile Include="OC9L00213Repository.cs" />
     <Compile Include="OC9L00216Repository.cs" />
+    <Compile Include="OmotenashiKokyakuRepository.cs" />
+    <Compile Include="OmotenashiSyaryoRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TeicyaRepository.cs" />
     <Compile Include="TenpoAreaRepository.cs" />
     <Compile Include="VisitorChipRepository.cs" />
-    <Compile Include="CustomerDetailsWorkStatusRepository.cs" />
-    <Compile Include="CustomerDetailsVisitorMemoRepository.cs" />
     <Compile Include="VisitorRepository.cs" />
   </ItemGroup>
   <ItemGroup>

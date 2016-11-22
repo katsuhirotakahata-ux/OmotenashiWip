@@ -23,7 +23,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region メソッド
-        public int UpdateVisitorDel(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
+        public int UpdateVisitorDel(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("  --来店者情報_削除(AC9L30312) ");
@@ -58,53 +58,31 @@ namespace Lexus.Omotenashi.L0DbAccess
        
 
         //顔写真取得SQL1
-        public List<VisitorCustomerInfoDTO> GetCstmrDate(int rttCd)
-        {
+        //public void GetCstmrDate(int rttCd)
+        //{
+           
+        ////    StringBuilder sb = new StringBuilder();
+        //    sb.AppendLine(" SELECT ");
+        //    sb.AppendLine("        CD_RTT ");
+        //    sb.AppendLine("       ,CD_CSTMR ");
+        //    sb.AppendLine("       ,KB_ZOKUGARA ");
+        //    sb.AppendLine("       ,DT_SAKUSEI ");
+        //    sb.AppendLine("   FROM TVWL227T  ");
+        //    sb.AppendLine("  WHERE CD_RTT = :CD_RTT");
 
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine(" SELECT ");
-            sb.AppendLine("        CD_RTT ");
-            sb.AppendLine("       ,CD_CSTMR ");
-            sb.AppendLine("       ,KB_ZOKUGARA ");
-            sb.AppendLine("       ,DT_SAKUSEI ");
-            sb.AppendLine("   FROM TVWL227T  ");
-            sb.AppendLine("  WHERE CD_RTT = :CD_RTT");
+        //    DbCommand cmd = this.Connection.CreateCommand();
+        //    cmd.CommandText = sb.ToString();
+        //    cmd.Add(":CD_RTT", rttCd);
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
-            cmd.Add(":CD_RTT", rttCd);
+        //    List<OC9L00216DTO.OC9L00216_Visitor_DTO> date = new List<OC9L00216DTO.OC9L00216_Visitor_DTO>();
+        //    DataTable dt = new DataTable();
+        //    this.Fill(dt, cmd);
 
-            List<VisitorCustomerInfoDTO> date = new List<VisitorCustomerInfoDTO>();
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
-
-            CommonUtil.SetDTOListValueFromDataTable(date, dt);
-            return date;
-        }
+        //    CommonUtil.SetDTOListValueFromDataTable(date, dt);
+        //    return date;
+        //}
 
         //顔写真取得SQL2
-        public List<VisitorCustomerInfoDTO> GetMinCstmr(string zokugaraKb, DateTime sakuseiDt)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.AppendLine(" SELECT  ");
-            sb.AppendLine("        CD_CSTMR ");
-            sb.AppendLine("   FROM TVWL227T ");
-            sb.AppendLine("  WHERE ");
-            sb.AppendLine("        KB_ZOKUGARA = :KB_ZOKUGARA  ");
-            sb.AppendLine("        DT_SAKSUEI  = :DT_SAKUSEI  ");
-
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
-            cmd.Add(":KB_ZOKUGARA", zokugaraKb);
-            cmd.Add(":DT_SAKUSEI", sakuseiDt);
-
-            List<VisitorCustomerInfoDTO> date = new List<VisitorCustomerInfoDTO>();
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
-
-            CommonUtil.SetDTOListValueFromDataTable(date, dt);
-            return date;
-        }
 
         //顔写真更新SQL1
 

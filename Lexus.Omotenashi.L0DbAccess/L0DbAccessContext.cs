@@ -28,6 +28,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IVisitorChipRepository _VisitorChipRepository;
         private ITeicyaRepository _TeicyaRepository;
         private IVisitorRepository _VisitorRepository;
+        private IOmotenashiKokyakuRepository _OmotenashiKokyakuRepository;
+        private IOmotenashiSyaryoRepository _OmotenashiSyaryoRepository;
+        private INotifyVisitInfomationRepository _NotifyVisitInfomationRepository;
         #endregion
 
         #region コンストラクタ
@@ -106,6 +109,18 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IVisitorRepository VisitorRepository
         {
             get { return _VisitorRepository ?? (_VisitorRepository = new VisitorRepository(this)); }
+        }
+        public IOmotenashiKokyakuRepository OmotenashiKokyaku
+        {
+            get { return _OmotenashiKokyakuRepository ?? (_OmotenashiKokyakuRepository = new OmotenashiKokyakuRepository(this)); }
+        }
+        public IOmotenashiSyaryoRepository OmotenashiSyaryo
+        {
+            get { return _OmotenashiSyaryoRepository ?? (_OmotenashiSyaryoRepository = new OmotenashiSyaryoRepository(this)); }
+        }
+        public INotifyVisitInfomationRepository NotifyVisitInfomation
+        {
+            get { return _NotifyVisitInfomationRepository ?? (_NotifyVisitInfomationRepository = new NotifyVisitInfomationRepository(this)); }
         }
         #endregion
     }
