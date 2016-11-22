@@ -80,10 +80,14 @@
     <Compile Include="Service\Interface\ILoginService.cs" />
     <Compile Include="Service\Interface\IOC9L00212Service.cs" />
     <Compile Include="Service\Interface\IOC9L00213Service.cs" />
+    <Compile Include="Service\Interface\IVisitorChipService.cs" />
+    <Compile Include="Service\Interface\IVisitorService.cs" />
     <Compile Include="Service\L0ServiceContext.cs" />
     <Compile Include="Service\LoginService.cs" />
     <Compile Include="Service\OC9L00212Service.cs" />
     <Compile Include="Service\OC9L00213Service.cs" />
+    <Compile Include="Service\VisitorChipService.cs" />
+    <Compile Include="Service\VisitorService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
