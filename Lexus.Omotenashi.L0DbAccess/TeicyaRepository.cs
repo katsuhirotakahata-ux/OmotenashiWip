@@ -279,7 +279,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  CD_KSNKINO");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
-            sb.AppendLine("  Teicya_Actual_History_SeqNo.NEXTVAL,");
+            sb.AppendLine("  TVWL303S.NEXTVAL,");
             sb.AppendLine("  :CD_KAISYA,");
             sb.AppendLine("  :CD_TENPO,");
             sb.AppendLine("  :CD_RTT,");

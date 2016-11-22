@@ -27,20 +27,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// サービスコンテキスト
         /// </summary>
-        //private L3ServiceContext _serviceContext = null;
-
         public SC9L30304Controller()
             : base(new OC9L00216Model())
         {
-            //_serviceContext = new L3ServiceContext(FUNC_ID);
-            //_serviceContext.SetUserIdFunc(new Func<string>(() =>
-            //{
-            //    var userId = Request.Cookies["L3Omotenashi.UserId"];
-            //    if (userId != null)
-            //        return userId.Value;
-            //    else
-            //        return "unknown";
-            //}));
         }
 
         // GET: /VehicleSearchResultList/
@@ -51,15 +40,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns>View</returns>
         public ActionResult Index(string CD_KAISYA, string CD_TENPO, decimal CD_RTT, int NO_RCHIP)
         {
-
-            /////////////////////////////////////////
-            // TODO: 動作確認用
-            CD_KAISYA = "L3";
-            CD_TENPO = "304";
-            CD_RTT = 304001;
-            NO_RCHIP = 1;
-            /////////////////////////////////////////
-            
             Log.Info(LogUtil.CreateCommonStartMsg(CD_KAISYA, CD_TENPO));
 
             try
@@ -68,7 +48,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 // 表示項目を取得する
-                L0ServiceContext L0Service = new L0ServiceContext("SC9L30304");
+                L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
                 Model = L0Service.OC9L00216.GetTeicyaJissekiInfo(CD_KAISYA, CD_TENPO, CD_RTT, NO_RCHIP);
 
 
@@ -116,24 +96,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             MemoryStream ms = new MemoryStream(bytes);
             ServingInstructInfo[] dataList = (ServingInstructInfo[])serializer.ReadObject(ms);
 
-            /////////////////////////////////////////
-            // TODO: 動作確認用
-            kaisyaCd = "L3";
-            tenpoCd = "304";
-            for (int i = 0; i < dataList.Length; i++)
-            {
-                dataList[i].rttCd = 303001;
-                dataList[i].chipNo = 1;
-            }
-            /////////////////////////////////////////
-
             int ret = 0;
             try
             {
                 // トランザクション開始
                 this.Context.Start();
 
-                L0ServiceContext L0Service = new L0ServiceContext("SC9L30304");
+                L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
                 ret = L0Service.TeicyaService.SetSiji(kaisyaCd, tenpoCd, dataList);
 
                 // コミット
@@ -180,21 +149,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             MemoryStream ms = new MemoryStream(bytes);
             ServingResultInfo dataList = (ServingResultInfo)serializer.ReadObject(ms);
 
-            /////////////////////////////////////////
-            // TODO: 動作確認用
-            kaisyaCd = "L3";
-            tenpoCd = "304";
-            dataList.RttCd = 304001;
-            dataList.RchipNo = 1;
-            /////////////////////////////////////////
-
             int ret = 0;
             try
             {
                 // トランザクション開始
                 this.Context.Start();
 
-                L0ServiceContext L0Service = new L0ServiceContext("SC9L30304");
+                L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
                 ret = L0Service.TeicyaService.SetJisseki(kaisyaCd, tenpoCd, dataList);
 
                 // コミット
