@@ -28,6 +28,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             return View();
         }
 
+        private L0ServiceContext l0ServiceContent = null;
+
         /// <summary>
         /// 来店者情報を読み込みます。
         /// </summary>
@@ -62,13 +64,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             {
                 Log.Trace(string.Format("Begin."));
                 var watch = Stopwatch.StartNew();
-                foreach(OC9L00213VisitorModel visitor in model.visitorList)
+                foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
                     Log.Trace(string.Format("rttCd:{0}, kaotutiCd:{1}, cstmrCd:{2}, okyakuseKn{3}, okyakumeKn{4}, okyakumKj{5}, zokugaraKb{6}",
                         visitor.rttCd, visitor.kaotutiCd, visitor.cstmrCd, visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb));
                 }
 
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L20116", this.Context);
+                var modifyFlg = false;
+                var deleteFlg = false;
+
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
                     switch (visitor.actionFlg)
@@ -79,12 +84,44 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                             break;
                         case 1://modify
                             l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
-                                                                                           visitor.okyakuseKn,visitor.okyakumeKn,visitor.okyakumKj,visitor.zokugaraKb.ToString());
+                                                                                           visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
+                            if (!modifyFlg)
+                            {
+                                modifyFlg = true;
+                            }
                             break;
                         case 2://del
                             l0Context.FaceAuthenticationService.UnLinkFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd);
+                            if (!deleteFlg)
+                            {
+                                deleteFlg = true;
+                            }
                             break;
                     }
+                }
+
+                Dictionary<string, string> Parameter = new Dictionary<string, string>();
+                if (modifyFlg || deleteFlg)
+                {
+                    Parameter["KAIYACD"] = model.visitorList[0].kaiyaCd;
+                    Parameter["TENPOCD"] = model.visitorList[0].tenpoCd.PadRight(3, ' ');
+                    Parameter["TUTI"] = model.visitorList[0].rttCd.ToString();
+                }
+
+                if (modifyFlg)
+                {
+                    l0ServiceContent.GeneralPurposeNotification.Notify(model.visitorList[0].kaiyaCd
+                                                                     , model.visitorList[0].tenpoCd.PadRight(3, ' ')
+                                                                     , "4240"
+                                                                     , Parameter);
+                }
+
+                if (deleteFlg)
+                {
+                    l0ServiceContent.GeneralPurposeNotification.Notify(model.visitorList[0].kaiyaCd
+                                                                     , model.visitorList[0].tenpoCd.PadRight(3, ' ')
+                                                                     , "4250"
+                                                                     , Parameter);
                 }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

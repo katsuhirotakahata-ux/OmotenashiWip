@@ -71,7 +71,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
 
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L20116", this.Context);
-                var modiflyFlg = false;
+                var modifyFlg = false;
                 var deleteFlg = false;
 
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
@@ -99,26 +99,27 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
                 }
 
-                if (modiflyFlg || deleteFlg)
+                Dictionary<string, string> Parameter = new Dictionary<string, string>();
+                if (modifyFlg || deleteFlg)
                 {
-                    Dictionary<string, string> Parameter = new Dictionary<string, string>();
                     Parameter["KAIYACD"] = model.visitorList[0].kaiyaCd;
                     Parameter["TENPOCD"] = model.visitorList[0].tenpoCd.PadRight(3, ' ');
-                    Parameter["TUTI"] = model.visitorList[0].rttCd;
+                    Parameter["TUTI"] = model.visitorList[0].rttCd.ToString();
                 }
 
-                if (modiflyFlg) {
+                if (modifyFlg)
+                {
                     l0ServiceContent.GeneralPurposeNotification.Notify(model.visitorList[0].kaiyaCd
                                                                      , model.visitorList[0].tenpoCd.PadRight(3, ' ')
                                                                      , "4240"
-                                                                     , parameters);
+                                                                     , Parameter);
                 }
 
                 if (deleteFlg) {
                     l0ServiceContent.GeneralPurposeNotification.Notify(model.visitorList[0].kaiyaCd
                                                                      , model.visitorList[0].tenpoCd.PadRight(3, ' ')
                                                                      , "4250"
-                                                                     , parameters);
+                                                                     , Parameter);
                 }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
