@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        int SetInitStatus(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd);
+        int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd);
 
         /// <summary>
         /// 来店者単位でデータを削除する
@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        int DelVisitor(string kaisyaCd, string tenpoCd, int rttCd, int[] cstmrCd);
+        int DelVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal[] cstmrCd);
 
         /// <summary>
         /// メインチップに表示する顧客の顔写真情報を登録する
@@ -38,6 +38,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        int SetMainChipCustomer(string kaisyaCd, string tenpoCd, int rttCd);
+        int SetMainChipCustomer(string kaisyaCd, string tenpoCd, decimal rttCd);
     }
 }

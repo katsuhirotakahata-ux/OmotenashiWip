@@ -84,7 +84,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="ChipNo"></param>
         /// <param name="oparationKb"></param>
         /// <returns></returns>
-        public void SetCopyChip(string kaisyaCd, string tenpoCd, int rttCd, int CstmrCd, int ChipNo, string operationKb)
+        public void SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal CstmrCd, decimal ChipNo, string operationKb)
         {
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}, ChipNo:{4}, operationKb:{5}"
@@ -127,7 +127,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CstmrCd"></param>
         /// <param name="ChipNo"></param>
         /// <returns></returns>
-        private void SetChipDataCopy(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, int chipNo)
+        private void SetChipDataCopy(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal chipNo)
         {
             int ChipMaxNo = 2;         /* No1はメインチップで使用のため、2から採番 */
 
@@ -167,7 +167,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CstmrCd"></param>
         /// <param name="ChipNo"></param>
         /// <returns></returns>
-        private void SetChipDataMarge(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, int chipNo)
+        private void SetChipDataMarge(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal chipNo)
         {
             // チップデータに削除フラグを立てる
             SqlTraceLog(LogDiv.SQL_START, "DelMargeChip");
@@ -189,7 +189,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="operationKb"></param>
         /// <param name="RttCd"></param>
         /// <param name="CstmrCd"></param>
-        public int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, int RttCd, int CstmrCd)
+        public int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, decimal RttCd, decimal CstmrCd)
         {
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("SetVisitorChip Begin. kaisyaCd:{0}, tenpoCd:{1}, operationKb:{2}, RttCd:{3}, CstmrCd:{4}"
@@ -240,7 +240,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <param name="CstmrCd"></param>
-        private void SetChipCre_L310T(string kaisyaCd, string tenpoCd, int RttCd, int CstmrCd)
+        private void SetChipCre_L310T(string kaisyaCd, string tenpoCd, decimal RttCd, decimal CstmrCd)
         {
             // チップデータを作成する
             SqlTraceLog(LogDiv.SQL_START, "SetChipCre_L310T");
@@ -261,7 +261,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <param name="CstmrCd"></param>
-        private void SetChipCre_L301T(string kaisyaCd, string tenpoCd, int RttCd, int CstmrCd)
+        private void SetChipCre_L301T(string kaisyaCd, string tenpoCd, decimal RttCd, decimal CstmrCd)
         {
             // チップデータの作成を行う
             SqlTraceLog(LogDiv.SQL_START, "SetChipCre_L301T");
@@ -281,7 +281,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
-        private void SetUpdateChip(string kaisyaCd, string tenpoCd, int RttCd, string deleteKb)
+        private void SetUpdateChip(string kaisyaCd, string tenpoCd, decimal RttCd, string deleteKb)
         {
             // チップデータに削除フラグを立てる
             SqlTraceLog(LogDiv.SQL_START, "SetChipDel_L310T");
@@ -301,7 +301,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <returns></returns>
-        private bool GetCountChip_L310T(string kaisyaCd, string tenpoCd, int RttCd)
+        private bool GetCountChip_L310T(string kaisyaCd, string tenpoCd, decimal RttCd)
         {
             SqlTraceLog(LogDiv.SQL_START, "GetCountChip_L310T");
             bool ret = this.DbContext.VisitorChipRepository.GetCountChip_L310T(kaisyaCd, tenpoCd, RttCd);
@@ -316,7 +316,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="CstmrCd"></param>
         /// <returns></returns>
-        private bool GetCountChip_L301T(string kaisyaCd, string tenpoCd, int CstmrCd)
+        private bool GetCountChip_L301T(string kaisyaCd, string tenpoCd, decimal CstmrCd)
         {
             SqlTraceLog(LogDiv.SQL_START, "GetCountChip_L310T");
             bool ret = this.DbContext.VisitorChipRepository.GetCountChip_L301T(kaisyaCd, tenpoCd, CstmrCd);

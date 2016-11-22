@@ -52,7 +52,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="arg">受付情報データクラス</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>終了コード</returns>
-        public int SetInitStatus(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
+        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
             Log.Info(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        public int DelVisitor(string kaisyaCd, string tenpoCd, int rttCd, int[] cstmrCd)
+        public int DelVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal[] cstmrCd)
         {
             var ret = (int)ErrCode.OK;
             Log.Info(string.Format("DilVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
@@ -133,8 +133,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Info(string.Format("DilVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
-        
-        private int DelUpdeatVisitor(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
+
+        private int DelUpdeatVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
             SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
             var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
@@ -155,7 +155,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public int SetMainChipCustomer(string kaisyaCd, string tenpoCd, int rttCd)
+        public int SetMainChipCustomer(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
             Log.Info(string.Format("SetPicture Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
                                   , kaisyaCd, tenpoCd, rttCd));

@@ -17,7 +17,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        int GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, int rttCd);
+        int GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, decimal rttCd);
 
         /// <summary>
         /// コピーチップを作成する
@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="orgChipNo"></param>
         /// <param name="destChipNo"></param>
         /// <returns></returns>
-        int SetChipDataCopy(string kaisyaCd, string tenpoCd, int cstmrCd, int rttCd, int orgChipNo, int destChipNo);
+        int SetChipDataCopy(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal rttCd, decimal orgChipNo, decimal destChipNo);
 
         /// <summary>
         /// コピーチップを統合する
@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        int SetChipDataMerge(string kaisyaCd, string tenpoCd, int rttCd, int chipNo);
+        int SetChipDataMerge(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo);
 
 
 
@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <returns></returns>
-        bool GetCountChip_L310T(string kaisyaCd, string tenpoCd, int RttCd);
+        bool GetCountChip_L310T(string kaisyaCd, string tenpoCd, decimal RttCd);
 
         /// <summary>
         /// 顧客IDが存在するか確認
@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="CstmrCd"></param>
         /// <returns></returns>
-        bool GetCountChip_L301T(string kaisyaCd, string tenpoCd, int CstmrCd);
+        bool GetCountChip_L301T(string kaisyaCd, string tenpoCd, decimal CstmrCd);
 
         /// <summary>
         /// お客様チップを登録 (TVWL310T)
@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="RttCd"></param>
         /// <param name="CstmrCd"></param>
         /// <returns></returns>
-        int SetCreateChip_L310T(string kaisyaCd, string tenpoCd, int RttCd, int CstmrCd);
+        int SetCreateChip_L310T(string kaisyaCd, string tenpoCd, decimal RttCd, decimal CstmrCd);
 
         /// <summary>
         /// お客様チップを登録 (TVWL301T)
@@ -80,7 +80,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="RttCd"></param>
         /// <param name="CstmrCd"></param>
         /// <returns></returns>
-        int SetCreateChip_L301T(string kaisyaCd, string tenpoCd, int CstmrCd);
+        int SetCreateChip_L301T(string kaisyaCd, string tenpoCd, decimal CstmrCd);
 
         /// <summary>
         /// お客様チップの削除/復元
@@ -89,6 +89,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <returns></returns>
-        int SetUpdateChip(string kaisyaCd, string tenpoCd, int RttCd, string deleteKb);
+        int SetUpdateChip(string kaisyaCd, string tenpoCd, decimal RttCd, string deleteKb);
     }
 }

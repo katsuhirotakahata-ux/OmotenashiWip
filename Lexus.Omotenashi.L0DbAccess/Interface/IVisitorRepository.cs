@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        int UpdateVisitorDel(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd);
+        int UpdateVisitorDel(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd);
 
         /// <summary>
         /// 顧客情報取得
