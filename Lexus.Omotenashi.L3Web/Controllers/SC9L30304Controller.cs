@@ -43,33 +43,24 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             //}));
         }
 
-        /// <summary>
-        /// Test
-        /// </summary>
-        public ActionResult Test()
-        {
-            L0ServiceContext L0service = new L0ServiceContext("SC9L30304");
-            var ret = L0service.OC9L00216.GetTeicyaJissekiInfo("L3", "304", 304001, 1);
-            //L0service.OC9L00216.
-            return View(ret);
-            //this.Context.
-        }
-        
-
         // GET: /VehicleSearchResultList/
 
         /// <summary>
         /// 画面表示
         /// </summary>
         /// <returns>View</returns>
-        public ActionResult Index(
-            string kaisyaCd = "L3",
-            string tenpoCd = "304",
-            int rttCd = 304001,
-            int rchipNo = 1)
+        public ActionResult Index(string CD_KAISYA, string CD_TENPO, decimal CD_RTT, int NO_RCHIP)
         {
 
-            Log.Info(LogUtil.CreateCommonStartMsg(kaisyaCd, tenpoCd));
+            /////////////////////////////////////////
+            // TODO: 動作確認用
+            CD_KAISYA = "L3";
+            CD_TENPO = "304";
+            CD_RTT = 304001;
+            NO_RCHIP = 1;
+            /////////////////////////////////////////
+            
+            Log.Info(LogUtil.CreateCommonStartMsg(CD_KAISYA, CD_TENPO));
 
             try
             {
@@ -78,7 +69,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 表示項目を取得する
                 L0ServiceContext L0Service = new L0ServiceContext("SC9L30304");
-                Model = L0Service.OC9L00216.GetTeicyaJissekiInfo(kaisyaCd, tenpoCd, rttCd, rchipNo);
+                Model = L0Service.OC9L00216.GetTeicyaJissekiInfo(CD_KAISYA, CD_TENPO, CD_RTT, NO_RCHIP);
 
 
                 // コミット
@@ -103,7 +94,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Abort();
             }
 
-            Log.Info(LogUtil.CreateCommonEndMsg(kaisyaCd, tenpoCd));
+            Log.Info(LogUtil.CreateCommonEndMsg(CD_KAISYA, CD_TENPO));
             return View(Model);
         }
 
@@ -125,6 +116,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             MemoryStream ms = new MemoryStream(bytes);
             ServingInstructInfo[] dataList = (ServingInstructInfo[])serializer.ReadObject(ms);
 
+            /////////////////////////////////////////
+            // TODO: 動作確認用
+            kaisyaCd = "L3";
+            tenpoCd = "304";
+            for (int i = 0; i < dataList.Length; i++)
+            {
+                dataList[i].rttCd = 303001;
+                dataList[i].chipNo = 1;
+            }
+            /////////////////////////////////////////
+
             int ret = 0;
             try
             {
@@ -139,19 +141,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (ArgumentException ex)
             {
-                Model.Result = ReturnCode.ERR_ARG;
+                ret = ReturnCode.ERR_ARG;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
             catch (ApplicationException ex)
             {
-                Model.Result = ReturnCode.ERR_DB_UPDATE;
+                ret = ReturnCode.ERR_DB_UPDATE;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
             catch (Exception ex)
             {
-                Model.Result = ReturnCode.ERR_SEQUENCE;
+                ret = ReturnCode.ERR_SEQUENCE;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
@@ -178,6 +180,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             MemoryStream ms = new MemoryStream(bytes);
             ServingResultInfo dataList = (ServingResultInfo)serializer.ReadObject(ms);
 
+            /////////////////////////////////////////
+            // TODO: 動作確認用
+            kaisyaCd = "L3";
+            tenpoCd = "304";
+            dataList.RttCd = 304001;
+            dataList.RchipNo = 1;
+            /////////////////////////////////////////
+
             int ret = 0;
             try
             {
@@ -192,19 +202,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (ArgumentException ex)
             {
-                Model.Result = ReturnCode.ERR_ARG;
+                ret = ReturnCode.ERR_ARG;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
             catch (ApplicationException ex)
             {
-                Model.Result = ReturnCode.ERR_DB_UPDATE;
+                ret = ReturnCode.ERR_DB_UPDATE;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
             catch (Exception ex)
             {
-                Model.Result = ReturnCode.ERR_SEQUENCE;
+                ret = ReturnCode.ERR_SEQUENCE;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }

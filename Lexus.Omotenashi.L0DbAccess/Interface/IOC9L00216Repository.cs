@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>お顧客情報DTO</returns>
-        List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetCustomerData(string kaisyaCd, string tenpoCd, int rttCd);
+        List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetCustomerData(string kaisyaCd, string tenpoCd, decimal rttCd);
 
         /// <summary>
         /// 店内エリア内のテーブルNoの取得
@@ -31,6 +31,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>テーブルNo</returns>
-        List<OC9L00216DTO.OC9L00216_TableNo_DTO> GetTableNo(string kaisyaCd, string tenpoCd, int rttCd);
+        List<OC9L00216DTO.OC9L00216_TableNo_DTO> GetTableNo(string kaisyaCd, string tenpoCd, decimal rttCd);
     }
 }

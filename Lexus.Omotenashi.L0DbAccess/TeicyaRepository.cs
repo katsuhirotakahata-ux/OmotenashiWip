@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tsiji"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        public int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, int rttCd, int chipNo, string tsiji, DateTime now)
+        public int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, int chipNo, string tsiji, DateTime now)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 来店者_店内情報テーブル:更新 (AC9L30310) --");
@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="instructKbn"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        public int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, int rttCd, int chipNo, string instructKbn, DateTime now)
+        public int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, int chipNo, string instructKbn, DateTime now)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 呈茶指示履歴:登録 (AC9L30310) --");
@@ -143,7 +143,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="isTeicyaTime"></param>
         /// <returns></returns>
         public int UpdateVisitorTenpoInfo(
-            string kaisyaCd, string tenpoCd, int rttCd, string tableNo, 
+            string kaisyaCd, string tenpoCd, decimal rttCd, string tableNo, 
             string teicyaSijiKb, string nextTeicyaTime, string isTeicyaTime)
         {
             StringBuilder sb = new StringBuilder();
@@ -198,7 +198,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="thuyoKb"></param>
         /// <param name="drinkCd"></param>
         /// <returns></returns>
-        public int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, string thuyoKb, string drinkCd)
+        public int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("-- 呈茶実績登録(AC9L30316) --");
@@ -257,7 +257,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tareaCd"></param>
         /// <param name="tableNo"></param>
         /// <returns></returns>
-        public int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, string drinkCd, string tareaCd, string tableNo)
+        public int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string drinkCd, string tareaCd, string tableNo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("-- 呈茶実績登録(AC9L30316) --");

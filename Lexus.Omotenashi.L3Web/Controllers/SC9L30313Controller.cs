@@ -50,21 +50,26 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// Index()
         /// </summary>
         /// <returns></returns>
-        public ActionResult Index()
+        public ActionResult Index(string CdKaisya, string CdTenpo)
         {
             Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId));
 
             // アプリケーションパス
             ViewBag.BaseUrl = "http://" + Request.Url.Authority + Request.ApplicationPath.TrimEnd('/');
 
-            CommonKey cmnKey = CreateCommonKey();
-            ViewBag.CdKaisya = cmnKey.KaisyaCd;
-            ViewBag.CdTenpo = cmnKey.TenpoCd;
+            //CommonKey cmnKey = CreateCommonKey();
+            //ViewBag.CdKaisya = cmnKey.KaisyaCd;
+            //ViewBag.CdTenpo = cmnKey.TenpoCd;
+            CommonKey cmnKey = new CommonKey
+            {
+                KaisyaCd = CdKaisya,
+                TenpoCd = CdTenpo
+            };
 
             try
             {
                 // 表示項目を取得する
-                Model.DrinkData = this.Context.SC9L30313.GetTeicyaMasterDisp(CreateCommonKey());
+                Model.DrinkData = this.Context.SC9L30313.GetTeicyaMasterDisp(cmnKey);
             }
             catch (Exception ex) 
             {
@@ -86,13 +91,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, aData));
             int result = ReturnCode.SUCCESS;
 
+            CommonKey cmnKey = new CommonKey
+            {
+                KaisyaCd = cdKaisya,
+                TenpoCd = cdTenpo
+            };
+
             try
             {
                 // トランザクション開始
                 this.Context.Start();
 
                 // ドリンクマスタを登録
-                result = this.Context.SC9L30313.RegistDrinkMaster(CreateCommonKey(), aData);
+                result = this.Context.SC9L30313.RegistDrinkMaster(cmnKey, aData);
 
                 // コミット
                 this.Context.Success();

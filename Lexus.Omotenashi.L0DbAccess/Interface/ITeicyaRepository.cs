@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tsiji"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, int rttCd, int chipNo, string tsiji, DateTime now);
+        int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, int chipNo, string tsiji, DateTime now);
 
 
         /// <summary>
@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="instructKbn"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, int rttCd, int chipNo, string instructKbn, DateTime now);
+        int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, int chipNo, string instructKbn, DateTime now);
 
         #endregion
 
@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="nextTeicyaTime"></param>
         /// <param name="isTeicyaTime"></param>
         /// <returns></returns>
-        int UpdateVisitorTenpoInfo(string kaisyaCd, string tenpoCd, int rttCd, string tableNo, string teicyaSijiKb, string nextTeicyaTime, string isTeicyaTime);
+        int UpdateVisitorTenpoInfo(string kaisyaCd, string tenpoCd, decimal rttCd, string tableNo, string teicyaSijiKb, string nextTeicyaTime, string isTeicyaTime);
 
         /// <summary>
         /// 来店者/同伴者ステータスを更新する
@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="thuyoKb"></param>
         /// <param name="drinkCd"></param>
         /// <returns></returns>
-        int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, string thuyoKb, string drinkCd);
+        int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd);
 
         /// <summary>
         /// 呈茶実績履歴を追加する
@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tareaCd"></param>
         /// <param name="tableNo"></param>
         /// <returns></returns>
-        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd, string drinkCd, string tareaCd, string tableNo);
+        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string drinkCd, string tareaCd, string tableNo);
 
         #endregion
 

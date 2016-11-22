@@ -1,5 +1,12 @@
 ﻿@*呈茶実績登録(SC9L30304)*@
 
+@{
+    Layout = "~/Views/Shared/_PopupLayout.cshtml";
+    ViewBag.Title = "呈茶実績登録";
+    ViewBag.PopupSize = 2;   /* ポップアップ：小 */
+}
+
+
 @section css {
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/OC9L00216.css")" />
 }
@@ -7,13 +14,14 @@
 @section scripts {
     <script src="@Url.Content("~/Scripts/OC9L00216.js")"></script>
     <script type="text/javascript">
-        L00216Model.Setting.Action.SetSiji = '@Url.Action("SetSiji")'
-        L00216Model.Setting.Action.SetJisseki = '@Url.Action("SetJisseki")'
+        L00216Model.Setting.Action.SetSiji = '@Url.Action("SetSiji")';
+        L00216Model.Setting.Action.SetJisseki = '@Url.Action("SetJisseki")';
+        L00216Model.Setting.Action.TeicyaMaster = '@Url.Action("../SC9L30313")';
 
         /* 共通パラメータ登録 */
-        //L00216Model.Setting.kaisyaCd = '@ViewBag.k';
         L00216Model.Setting.tAreaCd = '@Model.CdTarea';
         L00216Model.Setting.tableNo = '@Model.CdTableNo';
+        L00216.Load();
     </script>
 }
 

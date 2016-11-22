@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>お顧客情報DTO</returns>
-        public List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetCustomerData(string kaisyaCd, string tenpoCd, int rttCd)
+        public List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetCustomerData(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("-- 呈茶実績登録画面(OC9L00216)");
@@ -112,7 +112,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="tAreaCd">店内エリアコード</param>
         /// <returns>テーブルNo</returns>
-        public List<OC9L00216DTO.OC9L00216_TableNo_DTO> GetTableNo(string kaisyaCd, string tenpoCd, int rttCd)
+        public List<OC9L00216DTO.OC9L00216_TableNo_DTO> GetTableNo(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("-- 呈茶実績登録画面(OC9L00216)");
