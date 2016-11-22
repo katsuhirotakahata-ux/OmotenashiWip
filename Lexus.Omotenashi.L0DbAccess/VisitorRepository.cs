@@ -23,7 +23,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         #endregion
 
         #region メソッド
-        public int UpdateVisitorDel(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
+        public int UpdateVisitorDel(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("  --来店者情報_削除(AC9L30312) ");
