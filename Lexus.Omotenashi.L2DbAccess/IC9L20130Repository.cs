@@ -225,6 +225,56 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return dt;
         }
+ 
+        /// <summary>
+        /// 来店_客リストを取得する
+        /// </summary>
+        /// <param name="kaoTutiId">顔通知ID</param>
+        /// <param name="kokyakuId">顧客ID</param>
+        /// <returns>取得結果</returns>
+        public DataTable GetRaitenKyakuList(decimal kokyakuId, decimal kaoTutiId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT");
+                sql.AppendLine("  CD_RTT");
+                sql.AppendLine("  , CD_KAOTUTI");
+                sql.AppendLine("  , CD_CSTMR");
+                sql.AppendLine("  , KN_OKYAKUSE");
+                sql.AppendLine("  , KN_OKYAKUME");
+                sql.AppendLine("  , KJ_OKYAKUM");
+                sql.AppendLine("  , KB_ZOKUGARA");
+                sql.AppendLine("  , DT_SAKUSEI");
+                sql.AppendLine("  , DT_KOSIN");
+                sql.AppendLine("  , CD_SKSISYA");
+                sql.AppendLine("  , CD_KSNSYA");
+                sql.AppendLine("  , CD_SKSIKINO");
+                sql.AppendLine("  , CD_KSNKINO");
+                sql.AppendLine("FROM");
+                sql.AppendLine("  TVWL227T");
+                sql.AppendLine("WHERE");
+                sql.AppendLine("  CD_RTT = :CD_RTT");
+                sql.AppendLine("  and CD_KAOTUTI = :CD_KAOTUTI");
+                sql.AppendLine("ORDER BY");
+                sql.AppendLine("  CD_RTT");
+                sql.AppendLine("  , CD_KAOTUTI");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", kokyakuId);
+                command.Add(":CD_KAOTUTI", kaoTutiId);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
 
         /// <summary>
         /// おもてなし_顧客基本を更新する

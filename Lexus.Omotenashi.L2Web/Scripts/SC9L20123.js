@@ -120,7 +120,7 @@ function BindRowCliceEvent() {
         var visitPurposeSel = $("#visitPurposeSel").val();
         var mode = $("#displayMode").val();
 
-        $.post("SC9L20123/Create",
+        $.post("../SC9L20123/Create",
             {
                 rikusimKj: rikusimKj,
                 noSyasyuKb: noSyasyuKb,

@@ -412,9 +412,21 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 decimal KokyakuId = dtKokyakuKnarenseiRow.Field<decimal>("CD_CSTMR");
                                 //来店通知の取得
                                 DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
+
                                 //来店通知に紐付くデータが存在する場合
                                 if (dtRaitenTuti.Rows.Count > 0)
                                 {
+                                    //来店客リストを取得する	
+                                    DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(KokyakuId, kaotutiCd);
+                                    //※ 該当データが取得できない場合、終了コードへ「正常終了」を設定し次の繰り返しへ
+                                    if (RaitenKyakuList.Rows.Count == 0)
+                                    {
+                                        result.resultCode = WebServiceUtil.Succeed;
+                                        result.resultMessage = string.Empty;
+                                        resultList.Add(result);
+                                        continue;
+                                    }
+
                                     //おもてなし_顧客基本の更新と来店_客リストの登録を実施
                                     try
                                     {

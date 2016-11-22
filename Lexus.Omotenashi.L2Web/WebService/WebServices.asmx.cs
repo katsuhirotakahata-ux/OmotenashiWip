@@ -978,11 +978,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                         //来店表示（管理モニター）への通知
                         parameters.Add("CAMERACODE", dto.CdGcamera);
+                        parameters.Add("TUTI", dto.CdRtt.ToString());
                         l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.KaisyaCode, xmlData.TenpoCode.PadRight(3, ' '), "2200", parameters);
-
-                        //来店通知（AS,警備用）への通知
-                        parameters = new Dictionary<string, string>();//TODO 仕様待ち
-                        l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.KaisyaCode, xmlData.TenpoCode.PadRight(3, ' '), "2070", parameters);
                     }
                 }
             }
