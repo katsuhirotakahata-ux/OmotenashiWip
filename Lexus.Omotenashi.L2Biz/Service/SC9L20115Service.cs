@@ -100,6 +100,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
             SC9L20115AreaData ret = new SC9L20115AreaData();
 
             ret.dispAreaType = areaType;
+            ret.kaisyaCode = kaisyaCd;
+            ret.tenpoCode = tenpoCd;
             ret.VisitChipList = GetRaitenInfoList(kaisyaCd, tenpoCd, areaType, searchType, searchValue, cameraCd);
             ret.RaitenMokutekiList = GetRaitenmokutekiList(kaisyaCd, tenpoCd);
 
@@ -237,7 +239,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         case "SC9L20115":
                             // SC9L20115 来店表示(管理モニター)への通知処理
-                            SendPushToSC9L20115(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, cameraCode);
+                            SendPushToSC9L20115(l0SvcCnt, kaisyaCd, tenpoCd, item.Value, cameraCode, raitenTutiId);
                             break;
                         case "SC9L30302":
                             // SC9L30302 お客様行先管理への通知処理
@@ -466,13 +468,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="tutiId">通知ID</param>
         /// <param name="cameraCode">ゲートカメラコード</param>
-        private void SendPushToSC9L20115(L0ServiceContext svcCon , string kaisyaCd, string tenpoCd, string tutiId, string cameraCode)
+        private void SendPushToSC9L20115(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, string cameraCode, decimal raitenTutiId)
         {
             // パラメータ作成
             Dictionary<string, string> param = new Dictionary<string, string>();
 
             // ゲートカメラコード
             param.Add("CAMERACODE", cameraCode);
+
+            // 来店通知ID
+            param.Add("TUTI", raitenTutiId.ToString());
 
             // Push通知
             SendPushCommon(svcCon, kaisyaCd, tenpoCd, tutiId, param);

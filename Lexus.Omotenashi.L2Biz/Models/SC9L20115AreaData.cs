@@ -21,6 +21,16 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string dispAreaType { get; set; }
 
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string kaisyaCode { get; set; }
+
+        /// <summary>
+        /// 会社店舗コード
+        /// </summary>
+        public string tenpoCode { get; set; }
+
+        /// <summary>
         /// 来店通知情報リスト
         /// </summary>
         public List<SC9L20115VisitChipData> VisitChipList { get; set; }

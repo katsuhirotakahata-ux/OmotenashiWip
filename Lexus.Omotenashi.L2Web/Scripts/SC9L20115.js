@@ -125,7 +125,7 @@ $(function () {
     // 来店チップ作成ボタン押下
     $(document).on("click", "#MngBtnAdd", function () {
 
-        var frame = $('<iframe id="POPUP_SC9L20123" class="popup" src="../SC9L20123/Index" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+        var frame = $('<iframe id="POPUP_SC9L20123" class="popup" src="../SC9L20123/Index?displayMode=1" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
         $("#mainArea").append(frame);
         $('#divLoadingIcon').show();
@@ -365,7 +365,6 @@ $(function () {
         isOperation = true;
 
         // パラメータ作成
-        // TODO:浅野 仮実装
         var targetChip = $(this).parents(".visitChip");
         var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
         var DispArea = $(".tabHeader.active").data("idx") + "";
@@ -389,7 +388,7 @@ $(function () {
             else
             {
                 // 受付詳細表示
-                OpenReceptionDetail();
+                OpenReceptionDetail(targetChip);
             }
         });
     });
@@ -621,14 +620,28 @@ function FaceDragDeleteBtn(kaoTutiId) {
 }
 
 // 受付詳細表示
-function OpenReceptionDetail()
+function OpenReceptionDetail(targetChip)
 {
     // パラメータ作成
-    // TODO:浅野 仮実装
-    var targetChip = $(this).parents(".visitChip");
+    var KaisyaCode = $(targetChip).find("#KaisyaCode").val();
+    var TenpoCode = $(targetChip).find("#TenpoCode").val();
     var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
+    var RaitenMokutekiCode = $(targetChip).find(".visitPurposeSel").val();
+    var RaitenMokutekiName = $(targetChip).find(".visitPurposeSel option:selected").text();
+    var MatiGaisyutuKbn = $(targetChip).find(".mokutekiTub.active").data("matiazukbn");
+    var ModoriDate = $(targetChip).find(".hkYoteiDate").val();
+    var ModoriTime = $(targetChip).find(".hkYoteiTime").val();
 
-    var frame = $('<iframe id="POPUP_SC9L20116" class="popup" src="../SC9L20116/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    var frame =
+        $('<iframe id="POPUP_SC9L20116" class="popup" src="../SC9L20116/Index?KaisyaCode=' + KaisyaCode
+            + '&TenpoCode=' + TenpoCode
+            + '&RaitenTutiId=' + RaitenTutiId
+            + '&RaitenMokutekiCode=' + RaitenMokutekiCode
+            + '&RaitenMokutekiName=' + RaitenMokutekiName
+            + '&MatiGaisyutuKbn=' + MatiGaisyutuKbn
+            + '&ModoriDate=' + ModoriDate
+            + '&ModoriTime=' + ModoriTime
+            + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
     $("#mainArea").append(frame);
     $('#divLoadingIcon').show();
