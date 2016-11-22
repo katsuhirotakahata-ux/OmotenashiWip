@@ -62,11 +62,5 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_LKAOIMG")]
         public string lkaoimgMj { get; set; }
-
-        /// <summary>
-        /// 作成日時
-        /// </summary>
-        [Column("DT_SAKUSEI")]
-        public DateTime? sakuseiDt { get; set; }
     }
 }
