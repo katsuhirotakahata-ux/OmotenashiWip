@@ -1,0 +1,58 @@
+﻿/*--------------------------------------------------
+  情報共通部品 - ToDoリスト関連で利用するスタイル
+---------------------------------------------------*/
+
+.OC9L00210-content-col {
+  width: 500px;
+}
+
+.OC9L00210-content {
+  background: none;
+  border: none;
+  width: 500px;
+}
+
+.OC9L00210-proc-col {
+  width: 80px;
+}
+
+.OC9L00210-proc {
+  background: none;
+  border: none;
+  width: 80px;
+}
+
+.OC9L00210-notice-col {
+  display: none;
+}
+
+.OC9L00210-notice {
+  background: none;
+  border: none;
+  display: none;
+  width: 0;
+}
+
+.OC9L00210-staff-col {
+  display: none;
+}
+
+.OC9L00210-staff {
+  background: none;
+  border: none;
+  display: none;
+  width: 0;
+}
+
+.OC9L00210-check-col {
+  display: none;
+}
+
+.OC9L00210-check {
+  display: none;
+  width: 0;
+}
+
+.OC9L00210-checked-row {
+  color: #f00;
+}

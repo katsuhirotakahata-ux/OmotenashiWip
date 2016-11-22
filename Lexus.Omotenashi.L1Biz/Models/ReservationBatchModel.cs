@@ -8,12 +8,6 @@ namespace Lexus.Omotenashi.L1Biz.Models
 {
     class ReservationBatchModel
     {
-        //　抽出した他システムデータをおもてなし（来店予定リスト：TVWL101T）
-        // 項目未確定部分
-        //「予約ID」：DBに定義する必要があるか
-        //「来店目的コード」：NSKさんからの依頼であるが（1:サービス,2:洗車,3:商談,9:その他)、どこから取得するか不明
-        //「当日メカ」：星が丘独自の仕様。他の店舗はストール単位なので、ストール名称を代入する？
-
         /// <summary>
         /// 会社コード
         /// </summary>
@@ -35,9 +29,9 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public string DtYoyaku { get; set; }
 
         /// <summary>
-        /// 予約ID？
+        /// 来店予約ID
         /// </summary>
-        public string Cdraitenid { get; set; }
+        public string CdSmbyoyaku { get; set; }
 
         /// <summary>
         /// 予約時間
@@ -72,7 +66,7 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// <summary>
         /// 登録NO陸支名称
         /// </summary>
-        public string KjNorikusime { get; set; }
+        public string KjRikusime { get; set; }
 
         /// <summary>
         /// 登録NO車種区分
@@ -183,7 +177,6 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// フリーチェック
         /// </summary>
         public string KbFreechk { get; set; }
-
 
         /// <summary>
         /// 車検満了日

@@ -14,8 +14,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
     {
         #region 変数定義
         private ILoginService _loginService;
+        private IGetMessageService _getMessageService;
         private IGeneralNotificationService _generalPurposeNotificationService;
         private IGetReservationListService _getReservationListService;
+        private IGetSettingMasterService _getSettingMasterService;
+        private ICustomerDetailsService _customerDetailsService;
+        private IOC9L00212Service _OC9L00212Service;
+        private IOC9L00213Service _OC9L00213Service;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -23,13 +28,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
         }
 
-        public L0ServiceContext(string programId,  BaseDbAccessContext dbContext)
-            : base(programId, dbContext)
-        {
-        }
-
         public L0ServiceContext(string programId, BaseServiceContext serviceContext)
-            : base(programId, new L0DbAccessContext(programId, serviceContext.DbContext.Connection))
+            : base(programId, new L0DbAccessContext(programId, serviceContext.DbContext.Connection,
+                serviceContext.DbContext.TransactionHolder))
         {
             this.SetUserIdFunc(serviceContext.UserIdFunc);
         }
@@ -42,6 +43,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public ILoginService Login
         {
             get { return _loginService ?? (_loginService = new LoginService((L0ServiceContext)this)); }
+        }
+
+        public IGetMessageService GetMessage
+        {
+            get { return _getMessageService ?? (_getMessageService = new GetMessageService((L0ServiceContext)this)); }
         }
 
         /// <summary>
@@ -59,7 +65,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _getReservationListService ?? (_getReservationListService = new GetReservationListService(this)); }
         }
+        /// <summary>
+        /// 設定値マスタサービスを取得する
+        /// </summary>
+        public IGetSettingMasterService SettingMaster
+        {
+            get { return _getSettingMasterService ?? (_getSettingMasterService = new GetSettingMasterService(this)); }
+        }
 
+        /// <summary>
+        /// 顧客詳細情報サービスを取得する
+        /// </summary>
+        public ICustomerDetailsService CustomerDetailsService
+        {
+            get { return _customerDetailsService ?? (_customerDetailsService = new CustomerDetailsService(this)); }
+        }
+
+        /// <summary>
+        /// 受付情報サービスを取得する
+        /// </summary>
+        public IOC9L00212Service OC9L00212
+        {
+            get { return _OC9L00212Service ?? (_OC9L00212Service = new OC9L00212Service(this)); }
+        }
+
+        /// <summary>
+        /// 来店者情報サービスを取得する
+        /// </summary>
+        public IOC9L00213Service OC9L00213
+        {
+            get { return _OC9L00213Service ?? (_OC9L00213Service = new OC9L00213Service(this)); }
+        }
         #endregion
     }
 }

@@ -1,0 +1,93 @@
+#ui-datepicker-div {
+	border: 1px solid #555555;
+    background: black url();
+	color: white;
+
+}
+#ui-datepicker-div .ui-widget-header {
+	border: 1px solid #333333;
+	background: #444444 url("themes/base/images/ui-bg_highlight-soft_44_444444_1x100.png") 50% 50% repeat-x;
+	color: white;
+	font-weight: bold;
+}
+.ui-datepicker-calendar .ui-state-default
+ {
+	border: 1px solid #444444;
+	background: #222222 url("themes/base/images/ui-bg_highlight-soft_35_222222_1x100.png") 50% 50% repeat-x;
+	font-weight: normal;
+	color: #eeeeee;
+}
+.ui-datepicker-calendar .ui-state-hover,
+.ui-datepicker-header .ui-state-hover,
+#ui-datepicker-div .ui-button-left:hover,
+#ui-datepicker-div .ui-button-left:focus,
+#ui-datepicker-div .ui-button-right:hover,
+#ui-datepicker-div .ui-button-right:focus,
+#ui-datepicker-div .ui-button-cancel:hover,
+#ui-datepicker-div .ui-button-cancel:focus
+ {
+	border: 1px solid #0b93d5;
+	background: #003147 url("themes/base/images/ui-bg_highlight-soft_33_003147_1x100.png") 50% 50% repeat-x;
+	font-weight: normal;
+	color: white;
+}
+.ui-datepicker-calendar .ui-state-active {
+	border: 1px solid #26b3f7;
+	background: #0972a5 url("themes/base/images/ui-bg_highlight-hard_20_0972a5_1x100.png") 50% 50% repeat-x;
+	font-weight: normal;
+	color: white;
+}
+.ui-datepicker-calendar .ui-state-highlight{
+	border: 1px solid #cccccc;
+	background: #eeeeee url("themes/base/images/ui-bg_highlight-soft_80_eeeeee_1x100.png") 50% top repeat-x;
+	color: #2e7db2;
+}
+.ui-datepicker-header .ui-icon {
+	background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
+}
+
+.ui-datepicker-week-col{
+    text-decoration:underline;
+}
+#ui-datepicker-div .ui-button-left{
+    width:32%;
+    margin-bottom:0.4em;
+	background: #444444 url("themes/base/images/ui-bg_highlight-soft_44_444444_1x100.png") 50% 50% repeat-x;
+    border-color:gray;
+    border-width:1px;
+    color:white;
+    float:left;
+    margin-left:10%;
+}
+#ui-datepicker-div .ui-button-right{
+    width:32%;
+    margin-bottom:0.4em;
+    background: #444444 url("themes/base/images/ui-bg_highlight-soft_44_444444_1x100.png") 50% 50% repeat-x;
+    border-color:gray;
+    border-width:1px;
+    color:white;
+    float:right;
+    margin-right:10%;
+}
+#ui-datepicker-div .ui-button-cancel{
+    width:32%;
+    margin-bottom:0.4em;
+    background: #444444 url("themes/base/images/ui-bg_highlight-soft_44_444444_1x100.png") 50% 50% repeat-x;
+    border-color:gray;
+    border-width:1px;
+    color:white;
+    float:left;
+    margin-left:34%;
+}
+.ui-datepicker-title select.ui-datepicker-year,
+.ui-datepicker-title select.ui-datepicker-month{
+    background: #444444 url("themes/base/images/ui-bg_highlight-soft_44_444444_1x100.png") 50% 50% repeat-x;
+    color: white;
+    border: 1px solid rgb(169, 169, 169);
+}
+.ui-datepicker-title select.ui-datepicker-year::-ms-expand,
+.ui-datepicker-title select.ui-datepicker-month::-ms-expand{
+    background: #444444 url("themes/base/images/ui-bg_highlight-soft_44_444444_1x100.png") 50% 50% repeat-x;
+    color: white;
+    border: 0px;
+}

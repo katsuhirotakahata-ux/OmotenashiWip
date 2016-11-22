@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <script src="../../Scripts/jquery-2.2.4.js"></script>
+    <script src="../../Scripts/OC9L00203.js" charset="SJIS"></script>
+    <link href="../../Content/themes/base/jquery-ui.css" rel="stylesheet">
+    <link href="../../Content/OC9L00203.css" rel="stylesheet">
+    <title>カレンダー</title>
+    <script>
+        // onchangeイベントが動作しているかの確認用
+        function testOnChange(value, id) {
+            document.getElementById(id).textContent = value;
+        }
+    </script>
+</head>
+<body>
+    <p id="testNoWeekSelect">週選択無し</p>
+    <div>
+        <button style="float:left;" onclick="back('calendar01')">◀</button>
+        <input type="text" class="day-picker" name="calendar01" style="float:left;text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testNoWeekSelect');" readonly="readonly" />
+        <button style="float:none;" onclick="next('calendar01')">▶</button>
+    </div>
+    <p id="testWeekSelect">週選択有り</p>
+    <div>
+        <button style="float:left;" onclick="back('calendar02')">◀</button>
+        <input type="text" class="week-picker" name="calendar02" style="float:left;text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testWeekSelect');" readonly="readonly" />
+        <button style="float:none;" onclick="next('calendar02')">▶</button>
+    </div>
+    <p id="testJapanDisp">○○月○○日表示</p>
+    <div>
+        <input type="text" class="day-picker-j" style="text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testJapanDisp');" readonly="readonly" />
+    </div>
+    <p id="testPeriodSelect">年月選択可能</p>
+    <div>
+        <input type="text" class="periodSelect-picker" value="1950/01/01" style="text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testPeriodSelect');" readonly="readonly" />
+    </div>
+    <p id="testCancelButton">キャンセルボタンのみ</p>
+    <div>
+        <input type="text" class="cancelButton-picker" style="text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testCancelButton');" readonly="readonly" />
+    </div>
+    <p id="testTodayButton">今日ボタンのみ</p>
+    <div>
+        <input type="text" class="todayButton-picker" style="text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testTodayButton');" readonly="readonly" />
+    </div>
+    <p id="testNoButton">ボタン無し</p>
+    <div>
+        <input type="text" class="noButton-picker" style="text-align:center;height:17.5px;" onchange="testOnChange(this.value, 'testNoButton');" readonly="readonly" />
+    </div>
+</body>
+</html>

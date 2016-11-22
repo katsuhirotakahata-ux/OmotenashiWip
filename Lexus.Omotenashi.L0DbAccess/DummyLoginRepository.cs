@@ -15,8 +15,8 @@ namespace Lexus.Omotenashi.L0DbAccess
     class DummyLoginRepository : BaseRepository, IDummyLoginRepository
     {
         #region コンストラクタ
-        public DummyLoginRepository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public DummyLoginRepository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion
