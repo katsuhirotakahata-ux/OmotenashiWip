@@ -22,7 +22,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tsiji"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, int chipNo, string tsiji, DateTime now);
+        int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo, string tsiji, DateTime now);
 
 
         /// <summary>
@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="instructKbn"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, int chipNo, string instructKbn, DateTime now);
+        int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo, string instructKbn, DateTime now);
 
         #endregion
 

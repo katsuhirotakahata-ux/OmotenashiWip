@@ -26,7 +26,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// チップNo(1～99)
         /// </summary>
-        public int chipNo { get; set; }
+        public decimal chipNo { get; set; }
 
         /// <summary>
         /// 呈茶指示区分(0:取り消し 1:登録)
@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// チップNo
         /// </summary>
-        public int RchipNo { get; set; }
+        public decimal RchipNo { get; set; }
 
         /// <summary>
         /// お客様情報配列

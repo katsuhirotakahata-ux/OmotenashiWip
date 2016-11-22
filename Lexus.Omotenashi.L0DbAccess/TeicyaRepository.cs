@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tsiji"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        public int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, int chipNo, string tsiji, DateTime now)
+        public int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo, string tsiji, DateTime now)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 来店者_店内情報テーブル:更新 (AC9L30310) --");
@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="instructKbn"></param>
         /// <param name="now"></param>
         /// <returns></returns>
-        public int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, int chipNo, string instructKbn, DateTime now)
+        public int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo, string instructKbn, DateTime now)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 呈茶指示履歴:登録 (AC9L30310) --");
