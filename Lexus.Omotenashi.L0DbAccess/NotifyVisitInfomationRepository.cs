@@ -126,6 +126,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , KJ_KYAYOBI1  = :KJ_KYAYOBI1 ");
                     sql.AppendLine("      , KJ_KYYOBIT2  = :KJ_KYYOBIT2 ");
                     sql.AppendLine("      , KJ_KYAYOBI2  = :KJ_KYAYOBI2 ");
+                    sql.AppendLine("      , FG_NEW       = :FG_NEW ");
+                    sql.AppendLine("      , FG_TOKUBETU  = :FG_TOKUBETU ");
                     sql.AppendLine("      , DT_KOSIN     = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA    = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO   = :CD_KSNKINO ");
@@ -153,6 +155,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":KJ_KYAYOBI1", dto.KjKyayobi1);
                     command.Add(":KJ_KYYOBIT2", dto.KjKyyobit2);
                     command.Add(":KJ_KYAYOBI2", dto.KjKyayobi2);
+                    command.Add(":FG_NEW", dto.FgNew);
+                    command.Add(":FG_TOKUBETU", dto.FgTokubetu);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":CD_RTT", dto.CdRtt);
