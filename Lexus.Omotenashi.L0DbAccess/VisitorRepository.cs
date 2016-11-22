@@ -32,15 +32,15 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("          L225T.CD_CSTMR L2CSTMR ");
             sb.AppendLine("     FROM TVWL310T L310T, ");
             sb.AppendLine("          TVWL225T L225T ");
-            sb.AppendLine("    WHERE L310T.CD_RTT = L225T.CD_RTT(+) ");
+            sb.AppendLine("    WHERE L310T.CD_RTT    = L225T.CD_RTT(+) ");
             sb.AppendLine("      AND L310T.CD_KAISYA = L225T.CD_KAISYA(+) ");
-            sb.AppendLine("      AND L310T.CD_TENPO = L225T.CD_TENPO(+) ");
-            sb.AppendLine("      AND L310T.CD_CSTMR = :CD_CSTMR ");
+            sb.AppendLine("      AND L310T.CD_TENPO  = L225T.CD_TENPO(+) ");
+            sb.AppendLine("      AND L310T.CD_CSTMR  = :CD_CSTMR ");
             sb.AppendLine("      AND L310T.CD_KAISYA =  :CD_KAISYA");
-            sb.AppendLine("      AND L310T.CD_TENPO = :CD_TENPO ");
+            sb.AppendLine("      AND L310T.CD_TENPO  = :CD_TENPO ");
             sb.AppendLine("      AND L310T.KB_DELETE = :KB_DELETE ");
-            sb.AppendLine("      AND L310T.KB_RCHIP = :KB_RCHIP ");
-            sb.AppendLine("      AND L310T.CD_RTT = :CD_RTT) ");
+            sb.AppendLine("      AND L310T.KB_RCHIP  = :KB_RCHIP ");
+            sb.AppendLine("      AND L310T.CD_RTT    = :CD_RTT) ");
             sb.AppendLine("   SET L3CSTMR = L2CSTMR ");
           
             DbCommand cmd = this.Connection.CreateCommand();
@@ -57,37 +57,86 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
        
 
-        //顔写真取得SQL1
-        //public void GetCstmrDate(int rttCd)
-        //{
+        //顧客情報取得
+        public List<VisitorCustomerInfoDTO> GetCstmrDate(decimal rttCd)
+        {
+
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" --顧客情報取得(AC9L30312) ");
+            sb.AppendLine(" SELECT ");
+            sb.AppendLine("        CD_RTT ");
+            sb.AppendLine("       ,CD_CSTMR ");
+            sb.AppendLine("       ,KB_ZOKUGARA ");
+            sb.AppendLine("       ,DT_SAKUSEI ");
+            sb.AppendLine("   FROM TVWL227T  ");
+            sb.AppendLine("  WHERE CD_RTT = :CD_RTT");
+            sb.AppendLine("  ORDER BY KB_ZOKUGARA ,DT_SAKUSEI");
+
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_RTT", rttCd);
+
+            List<VisitorCustomerInfoDTO> date = new List<VisitorCustomerInfoDTO>();
+            DataTable dt = new DataTable();
+            this.Fill(dt, cmd);
+
+            CommonUtil.SetDTOListValueFromDataTable(date, dt);
+            return date;
+        }
+
+        //来店者情報更新 最少の続柄の顧客IDで更新
+        public int UpdateCustomerMin(string kaisyaCd, string tenpoCd, decimal rttCd ,decimal cstmrCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" --来店者情報_最少顧客ID更新(AC9L30312)");
+            sb.AppendLine(" UPDATE TVWL310T ");
+            sb.AppendLine("    SET CD_CSTMR  = :CD_CSTMR ");
+            sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("    AND CD_TENPO  = :CD_TENPO ");
+            sb.AppendLine("    AND CD_RTT    = :CD_RTT ");
+            sb.AppendLine("    AND KB_RCHIP  = :KB_RCHIP ");
            
-        ////    StringBuilder sb = new StringBuilder();
-        //    sb.AppendLine(" SELECT ");
-        //    sb.AppendLine("        CD_RTT ");
-        //    sb.AppendLine("       ,CD_CSTMR ");
-        //    sb.AppendLine("       ,KB_ZOKUGARA ");
-        //    sb.AppendLine("       ,DT_SAKUSEI ");
-        //    sb.AppendLine("   FROM TVWL227T  ");
-        //    sb.AppendLine("  WHERE CD_RTT = :CD_RTT");
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_RTT", rttCd);
+            cmd.Add(":CD_CSTMR", cstmrCd);
+            cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
 
-        //    DbCommand cmd = this.Connection.CreateCommand();
-        //    cmd.CommandText = sb.ToString();
-        //    cmd.Add(":CD_RTT", rttCd);
+            int count = this.ExecuteNonQuery(cmd);
+            return count;
+        }
 
-        //    List<OC9L00216DTO.OC9L00216_Visitor_DTO> date = new List<OC9L00216DTO.OC9L00216_Visitor_DTO>();
-        //    DataTable dt = new DataTable();
-        //    this.Fill(dt, cmd);
+        //来店者情報 メインチップ更新
+        public int UpdateCustomerMeinChip(string kaisyaCd, string tenpoCd, decimal rttCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("  --来店者情報_メインチップ更新(AC9L30312) ");
+            sb.AppendLine("  UPDATE ");
+            sb.AppendLine("  (SELECT L310T.CD_CSTMR L3CSTMR, ");
+            sb.AppendLine("          L225T.CD_CSTMR L2CSTMR ");
+            sb.AppendLine("     FROM TVWL310T L310T, ");
+            sb.AppendLine("          TVWL225T L225T ");
+            sb.AppendLine("    WHERE L310T.CD_RTT    = L225T.CD_RTT(+) ");
+            sb.AppendLine("      AND L310T.CD_KAISYA = L225T.CD_KAISYA(+) ");
+            sb.AppendLine("      AND L310T.CD_TENPO  = L225T.CD_TENPO(+) ");
+            sb.AppendLine("      AND L310T.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("      AND L310T.CD_TENPO  = :CD_TENPO ");
+            sb.AppendLine("      AND L310T.KB_RCHIP  = :KB_RCHIP ");
+            sb.AppendLine("      AND L310T.CD_RTT    = :CD_RTT) ");
+            sb.AppendLine("   SET L3CSTMR = L2CSTMR ");
 
-        //    CommonUtil.SetDTOListValueFromDataTable(date, dt);
-        //    return date;
-        //}
-
-        //顔写真取得SQL2
-
-        //顔写真更新SQL1
-
-        //顔写真更新SQL2
-
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_RTT", rttCd);
+            cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+            
+            int count = this.ExecuteNonQuery(cmd);
+            return count;
+        }
         #endregion
     }
 }

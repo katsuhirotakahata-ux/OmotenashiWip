@@ -107,7 +107,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public int DelVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal[] cstmrCd)
         {
             var ret = (int)ErrCode.OK;
-            Log.Info(string.Format("DilVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+            Log.Info(string.Format("DelVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
             var watch = Stopwatch.StartNew();
             // 必須項目チェック
@@ -120,21 +120,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //顧客IDの数だけループ開始
             for (int i = 0; i < cstmrCd.Length; i++ )
             {
-                int cnt = 0;
-                cnt = DelUpdeatVisitor(kaisyaCd, tenpoCd, rttCd, cstmrCd[i]);
-                
+                DelUpdeatVisitor(kaisyaCd, tenpoCd, rttCd, cstmrCd[i]);
             }
 
-            //TODO 顔写真登録を呼び出す
-            var set = SetMainChipCustomer(kaisyaCd, tenpoCd, rttCd);
-            if(set == 0)
-                //TODO 顔写真登録をを呼び出して戻り値が失敗の場合記述
-
-            Log.Info(string.Format("DilVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            // 顔写真登録を呼び出す
+            ret = SetMainChipCustomer(kaisyaCd, tenpoCd, rttCd);
+            
+            Log.Info(string.Format("DelVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
 
-        private int DelUpdeatVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
+        /// <summary>
+        /// 来店者削除 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        private void DelUpdeatVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
             SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
             var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
@@ -145,11 +148,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                          " RttCd:" + rttCd.ToString() +
                                                          " cstmrCd:" + cstmrCd.ToString());
             SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
-            return ret;
         }
 
         /// <summary>
-        /// メインチップに表示する顧客の顔写真情報を登録する //TODO 2016/11/21 未実装
+        /// メインチップに表示する顧客の顔写真情報を登録する 
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
@@ -168,75 +170,79 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
-            
-            //SQL呼び出し
-           // var cnt = GetCstmr(rttCd);
-            //SQL呼び出し
+            List<VisitorCustomerInfoDTO> list = new List<VisitorCustomerInfoDTO>();
 
-            //SQL呼び出し
-            
-            //SQL呼び出し
+            //来店客情報取得
+            list = GetCustomerAll(rttCd);
 
+            if(list.Count >= 1){
+                //来店者情報_最少の続柄で顧客IDを更新
+                SetCustomerMin(kaisyaCd, tenpoCd, rttCd, list[0].cstmrCd);
+            }else if(list.Count == 0){
+                //来店者情報_メインチップ更新
+                SetCustomerMeinChip(kaisyaCd, tenpoCd, rttCd);
+            }
 
             Log.Info(string.Format("SetPicture End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
 
+        /// <summary>
+        /// 来店客情報取得
+        /// </summary>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        private List<VisitorCustomerInfoDTO> GetCustomerAll(decimal rttCd)
+        {
+            List<VisitorCustomerInfoDTO> getDate = new List<VisitorCustomerInfoDTO>();
+            SqlTraceLog(LogDiv.SQL_START, "GetCustomerAll");
 
-        //private int GetCstmr(int rttCd)
-        //{
-        //    List<> getDate = new List<OC9L00216DTO.OC9L00216_Visitor_DTO>();
-        //    SqlTraceLog(LogDiv.SQL_START, "GetCstmr");
-
-        //    getDate = this.DbContext.VisitorRepository.GetCstmrDate(rttCd);
+            getDate = this.DbContext.VisitorRepository.GetCstmrDate(rttCd);
             
-        //    if (getDate.Count == 0)
-        //        throw new ApplicationException("DB Select Err (AC9L30312 DelUpdeatVisitor " + " RttCd:" + rttCd.ToString());
-        //    SqlTraceLog(LogDiv.SQL_END, "GetCstmr");
-        //    return getDate.Count;
-        //}
+            if (getDate.Count == 0)
+                throw new ApplicationException("DB Select Err (AC9L30312 GetCustomerAll " + 
+                                                               " RttCd:" + rttCd.ToString());
+            SqlTraceLog(LogDiv.SQL_END, "GetCustomerAll");
+            return getDate;
+        }
 
-        ////private int GetPicture(int rttCd)
-        //{
-        //    SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
-        //    var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
-        //    if (ret == 0)
-        //        throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
-        //                                                 "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-        //                                                 " tenpoCd:" + tenpoCd +
-        //                                                 " RttCd:" + rttCd.ToString() +
-        //                                                 " cstmrCd:" + cstmrCd.ToString());
-        //    SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
-        //    return ret;
-        //}
+        /// <summary>
+        /// 来店者情報_最少の続柄で顧客IDを更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        private void SetCustomerMin(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
+        {
+            SqlTraceLog(LogDiv.SQL_START, "SetCustomerMin");
+            var ret = this.DbContext.VisitorRepository.UpdateCustomerMin(kaisyaCd, tenpoCd, rttCd, cstmrCd);
+            if (ret == 0)
+                throw new ApplicationException("DB Update Err (AC9L30312 SetCustomerMin " +
+                                                         " パラメータ:" + "kaisyaCd:" + kaisyaCd + 
+                                                         " tenpoCd:" + tenpoCd + 
+                                                         " rttCd:" + rttCd.ToString() + 
+                                                         " cstmrCd:" + cstmrCd.ToString());
+            SqlTraceLog(LogDiv.SQL_END, "SetCustomerMin");
+        }
 
-        //private int GetPicture(int rttCd)
-        //{
-        //    SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
-        //    var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
-        //    if (ret == 0)
-        //        throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
-        //                                                 "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-        //                                                 " tenpoCd:" + tenpoCd +
-        //                                                 " RttCd:" + rttCd.ToString() +
-        //                                                 " cstmrCd:" + cstmrCd.ToString());
-        //    SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
-        //    return ret;
-        //}
-
-        //private int GetPicture(int rttCd)
-        //{
-        //    SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
-        //    var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
-        //    if (ret == 0)
-        //        throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
-        //                                                 "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-        //                                                 " tenpoCd:" + tenpoCd +
-        //                                                 " RttCd:" + rttCd.ToString() +
-        //                                                 " cstmrCd:" + cstmrCd.ToString());
-        //    SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
-        //    return ret;
-        //}
+        /// <summary>
+        /// 来店者情報_メインチップ更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        private void SetCustomerMeinChip(string kaisyaCd, string tenpoCd, decimal rttCd)
+        {
+            SqlTraceLog(LogDiv.SQL_START, "SetCustomerMeinChip");
+            var ret = this.DbContext.VisitorRepository.UpdateCustomerMeinChip(kaisyaCd, tenpoCd, rttCd);
+            if (ret == 0)
+                throw new ApplicationException("DB Update Err (AC9L30312 SetCustomerMeinChip " +
+                                                         "パラメータ:" + "kaisyaCd:" + kaisyaCd +
+                                                         " tenpoCd:" + tenpoCd +
+                                                         " RttCd:" + rttCd.ToString());
+            SqlTraceLog(LogDiv.SQL_END, "SetCustomerMeinChip");
+        }
 
         //TODO 下記は使用不可
 
