@@ -284,6 +284,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //3-2.	人管理モニター（受付PC）へ来店通知する	
             Log.Trace(" 人管理モニター（受付PC）へ来店通知 開始");
+            l0ServiceContent.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
             SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200);
             Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
 
