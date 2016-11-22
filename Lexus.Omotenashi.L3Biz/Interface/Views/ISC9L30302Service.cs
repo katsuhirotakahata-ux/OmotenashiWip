@@ -98,8 +98,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// </summary>
         /// <param name="rttId"></param>
         /// <param name="category"></param>
-        /// <param name="done"></param>
         /// <returns></returns>
-        int SetTodoStatus(CommonKey ck, int rttId, string category, bool done);
+        int SetTodoStatus(CommonKey ck, int rttId, string category);
     }
 }

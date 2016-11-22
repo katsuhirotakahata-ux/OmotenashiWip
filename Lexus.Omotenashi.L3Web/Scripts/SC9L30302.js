@@ -766,13 +766,13 @@ var L30302Model;
         /**
          * 退店登録
          * @param {number} rttId - 来店通知ID
-         * @param {number} cstmr - 顧客ID
+         * @param {number} aChipNo - チップNo
          */
-        self.registOutside = function (rttId, cstmr) {
+        self.registOutside = function (rttId, aChipNo) {
             var p = self.post(L30302Model.Setting.Action.RegistOutside,
                 {
                     id: rttId,
-                    cstmr: cstmr
+                    chipNo: aChipNo
                 });
             return p;
         };
@@ -952,8 +952,7 @@ var L30302Model;
             var deferred = self.post(L30302Model.Setting.Action.SetTodoStatus,
                 {
                     rttId: rttId,
-                    category: category,
-                    done: val
+                    category: category
                 });
             return deferred;
         };
@@ -1051,36 +1050,20 @@ $(function () {
                 case L30302.NOTIFY_ID.ids.VISITOR_SET_SC_VISITOR:       // 担当者通知
                 case L30302.NOTIFY_ID.ids.VISITOR_TODO:                 // TODO通知
                 case L30302.NOTIFY_ID.ids.BEFORE_COMPLETE_TASK:         // 作業完了直前通知
-                    // 来店通知単位更新
-                    if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
-                        biz.findChips(elm.para.rttCd).forEach(function (item) {
-                            var p = updateChip(item.id, item.chipNo);
-                            p.done(function () {
-                                app.ev.trigger(L30302.EVENT.UPDATE_CHIP, { rttId: item.id, chipNo: item.chipNo });
-                            });
-                        });
-                    }
-                    break;
                 case L30302.NOTIFY_ID.ids.VISITOR_MODIFY_USER:          // 使用者変更通知
                 case L30302.NOTIFY_ID.ids.VISITOR_MODIFY_PERSON:        // 本人変更通知
                 //case L30302.NOTIFY_ID.ids.SAGYO_UPDATE_CUSTOMER:      // 作業状況通知
                 case L30302.NOTIFY_ID.ids.FACE_PHOTO_BIND:              // 顔写真紐づけ通知
                 case L30302.NOTIFY_ID.ids.DELIVERY_TIME_CHANGE:         // 引渡時間変更通知
-                    // チップ単位更新
-                    if (L30302.NOTIFY_ID.props.rttCd in elm.para &&
-                        L30302.NOTIFY_ID.props.chipNo in elm.para) {
-                        var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
-                        var chipNo = elm.para[L30302.NOTIFY_ID.props.chipNo];
-                        var p = updateChip(rttCd, chipNo);
-                        p.done(function () {
-                            app.ev.trigger(L30302.EVENT.UPDATE_CHIP, { rttId: rttCd, chipNo: chipNo });
-                        });
-                    }
-                    break;
                 case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:             // 来店通知
                 case L30302.NOTIFY_ID.ids.VISITOR_RECEPTION:            // 来店受付通知
                 case L30302.NOTIFY_ID.ids.VISITOR_CHIP_COPY_VISITOR:    // チップコピー通知
                 case L30302.NOTIFY_ID.ids.TEICYA_VISITOR:               // 呈茶通知
+                case L30302.NOTIFY_ID.ids.TENPO_AREA_FULL_VISITOR:      // 満席通知
+                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:     // 退店通知
+                case L30302.NOTIFY_ID.ids.NOSYA_REGISTER_CUSTOMER:       // 納車通知
+                case L30302.NOTIFY_ID.ids.NOSYA_CANCEL_CUSTOMER:         // 納車キャンセル通知
+                case L30302.NOTIFY_ID.ids.SC_SCHEDULE_SET_VISITOR:       // SC在店設定変更通知
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
@@ -1095,27 +1078,7 @@ $(function () {
                         });
                     }
                     break;
-                case L30302.NOTIFY_ID.ids.TENPO_AREA_FULL_VISITOR:      // 満席通知
-                    // エリア単位更新
-                    if (L30302.NOTIFY_ID.props.tAreaCd in elm.para) {
-                        var areaCd = elm.para[L30302.NOTIFY_ID.props.tAreaCd];
-                        var p = biz.updateArea(areaCd);
-                        p.done(function () {
-                            app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                        });
-                    }
-                    break;
-                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:     // 退店通知
-                    if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
-                        biz.findChips(elm.para.rttCd).forEach(function (item) {
-                            var areaCd = biz.findChipArea(item.id, item.chipNo);
-                            var p = biz.updateArea(areaCd);
-                            p.done(function () {
-                                app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                            });
-                        });
-                    }
-                    break;
+                /*
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_POSITION:       // 人エリア移動通知
                     // 移動元・移動先の2エリアを更新
                     var prev = L30302.NOTIFY_ID.props.movePrevParkingArea;
@@ -1133,19 +1096,10 @@ $(function () {
                         });
                     }
                     break;
-                case L30302.NOTIFY_ID.ids.NOSYA_REGISTER_CUSTOMER:       // 納車通知
-                case L30302.NOTIFY_ID.ids.NOSYA_CANCEL_CUSTOMER:         // 納車キャンセル通知
-                    // 全体更新
-                    var p = biz.updateAll();
-                    p.done(function () {
-                        app.ev.trigger(L30302.EVENT.UPDATE_ALL);
-                    });
-                    break
-                case L30302.NOTIFY_ID.ids.SC_SCHEDULE_SET_VISITOR:       // SC在店設定変更通知
-                    // スケジュール更新
-                    var p = biz.getSchedule();
-                    break;
+                */
+                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_POSITION:       // 人エリア移動通知
                 default:
+                    // 全体更新
                     var p = biz.updateAll();
                     p.done(function () {
                         app.ev.trigger(L30302.EVENT.UPDATE_ALL);
@@ -1382,8 +1336,11 @@ $(function () {
         });
     });
 
+    /**
+     * TODO応答設定処理
+     */
     app.ev.on('SetTodoStatus', function(data) {
-        biz.setTodoStatus(data.rttId, data.category, true);
+        biz.setTodoStatus(data.rttId, data.category);
     });
 
     window.onerror = function (msg, url, line) {

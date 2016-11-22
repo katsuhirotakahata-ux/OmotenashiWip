@@ -298,9 +298,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="rttId"></param>
         /// <param name="category"></param>
-        /// <param name="done"></param>
         /// <returns></returns>
-        public ActionResult SetTodoStatus(string rttId, string category, bool done)
+        public ActionResult SetTodoStatus(string rttId, string category)
         {
             var func = new Func<ActionResult>(() =>
             {
@@ -308,7 +307,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 int id = 0;
                 if (Int32.TryParse(rttId, out id))
                 {
-                    var ret = Context.SC9L30302.SetTodoStatus(ck, id, category, done);
+                    var ret = Context.SC9L30302.SetTodoStatus(ck, id, category);
 
                     return Json(ret);
                 }

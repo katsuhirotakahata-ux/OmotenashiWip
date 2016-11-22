@@ -411,6 +411,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.birthdayFlag = wrapper(row, SC9L30302Repository.FG_TANJYOBI, "0").ToString();                           // 誕生日有無フラグ
                 visitor.newFlag = wrapper(row, SC9L30302Repository.FG_NEW, "0").ToString();                                     // 新規フラグ
                 visitor.isConfirmDelay = wrapper(row, "KB_YOTEI", "0").ToString();
+                visitor.isConfirmComplete = wrapper(row, "KB_KANRYO", "0").ToString();
 
                 // 同伴者画像
                 visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id, chipNo)
@@ -694,14 +695,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         /// <param name="rttId"></param>
         /// <param name="category"></param>
-        /// <param name="done"></param>
         /// <returns></returns>
-        public int SetTodoStatus(CommonKey ck, int rttId, string category, bool done)
+        public int SetTodoStatus(CommonKey ck, int rttId, string category)
         {
             var dto = new TodoHistoryT_DTO(FUNC_ID, UserId);
-            string val = done ? "1" : "0";
-            dto.KbYotei = val;
-            dto.KbKanryo = val;
+            if (category == "1")
+            {
+                dto.KbYotei = "1";
+                dto.KbKanryo = "1";
+            }
+            else
+            {
+                dto.KbYotei = "1";
+                dto.KbKanryo = "0";
+            }
             dto.CdKaisya = ck.KaisyaCd;
             dto.CdTenpo = ck.TenpoCd;
             dto.CdRtt = rttId;

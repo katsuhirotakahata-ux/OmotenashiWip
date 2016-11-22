@@ -98,13 +98,5 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="chipNo"></param>
         /// <returns></returns>
         IEnumerable<string> GetAreaCode(string kaisyaCd, string tenpoCd, int rttId);
-        /// <summary>
-        /// TODOステータス設定
-        /// </summary>
-        /// <param name="rttId"></param>
-        /// <param name="category"></param>
-        /// <param name="val"></param>
-        /// <returns></returns>
-        int SetTodoStatus(string kaisyaCd, string tenpoCd, int rttId, string category, string val);
     }
 }
