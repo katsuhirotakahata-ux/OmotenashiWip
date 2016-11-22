@@ -38,6 +38,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        int SetPicture(string kaisyaCd, string tenpoCd, int rttCd);
+        int SetMainChipCustomer(string kaisyaCd, string tenpoCd, int rttCd);
     }
 }

@@ -40,7 +40,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             OK = 0                            /* Errなし                    */
         }
        
-                   
         #endregion
 
         #region メソッド
@@ -121,12 +120,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             for (int i = 0; i < cstmrCd.Length; i++ )
             {
                 int cnt = 0;
-                cnt = DelUpdeatVisitor(kaisyaCd, tenpoCd, rttCd, cstmrCd[i]);
+                cnt = DelUpdateVisitor(kaisyaCd, tenpoCd, rttCd, cstmrCd[i]);
                 
             }
 
             //TODO 顔写真登録を呼び出す
-            var set = SetPicture(kaisyaCd, tenpoCd, rttCd);
+            var set = SetMainChipCustomer(kaisyaCd, tenpoCd, rttCd);
             if(set == 0)
                 //TODO 顔写真登録をを呼び出して戻り値が失敗の場合記述
 
@@ -134,17 +133,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;
         }
         
-        private int DelUpdeatVisitor(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
+        private int DelUpdateVisitor(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
         {
-            SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
+            SqlTraceLog(LogDiv.SQL_START, "DelUpdateVisitor");
             var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
             if (ret == 0)
-                throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
+                throw new ApplicationException("DB Update Err (AC9L30312 DelUpdateVisitor " +
                                                          "パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                          " tenpoCd:" + tenpoCd +
                                                          " RttCd:" + rttCd.ToString() +
                                                          " cstmrCd:" + cstmrCd.ToString());
-            SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
+            SqlTraceLog(LogDiv.SQL_END, "DelUpdateVisitor");
             return ret;
         }
 
@@ -155,7 +154,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public int SetPicture(string kaisyaCd, string tenpoCd, int rttCd)
+        public int SetMainChipCustomer(string kaisyaCd, string tenpoCd, int rttCd)
         {
             Log.Info(string.Format("SetPicture Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
                                   , kaisyaCd, tenpoCd, rttCd));
@@ -173,7 +172,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<OC9L00213DTO> list = new List<OC9L00213DTO>();
             list = GetCstmr(rttCd);
             if(list.Count >= 1){
-
+                for (int i = 0; i < list.Count; i++ )
+                {
+                    
+                }
             }
 
             //SQL呼び出し
@@ -194,7 +196,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             getDate = this.DbContext.VisitorRepository.GetCstmrDate(rttCd);
             
             if (getDate.Count == 0)
-                throw new ApplicationException("DB Select Err (AC9L30312 DelUpdeatVisitor " + " RttCd:" + rttCd.ToString());
+                throw new ApplicationException("DB Select Err (AC9L30312 GetCstmr " + " RttCd:" + rttCd.ToString());
             SqlTraceLog(LogDiv.SQL_END, "GetCstmr");
             return getDate;
         }
@@ -203,10 +205,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             List<OC9L00213DTO> list = new List<OC9L00213DTO>();
             SqlTraceLog(LogDiv.SQL_START, "MinZokugara");
-            //list = this.DbContext.VisitorRepository.
-
+            list = this.DbContext.VisitorRepository.GetMinCstmr(zokugaraKb, sakuseiDt);
             if (list.Count == 0)
-                throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
+                throw new ApplicationException("DB Update Err (AC9L30312 MinZokugara " +
                                                          "パラメータ:" + "zokugaraKb:" + zokugaraKb +
                                                          " sakuseiDt:" + sakuseiDt);
             SqlTraceLog(LogDiv.SQL_END, "MinZokugara");

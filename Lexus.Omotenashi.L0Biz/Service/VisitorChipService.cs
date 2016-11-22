@@ -209,10 +209,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             switch(operationKb){
                 case OPERATION.CREATE:  //作成
                     if(!GetCountChip_L310T(kaisyaCd, tenpoCd, RttCd)){ //存在確認
-                        SetChipCre_L310T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
+                        SetChipCreate_L310T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
                     }
                     if (!GetCountChip_L301T(kaisyaCd, tenpoCd, CstmrCd)){ //存在確認
-                        SetChipCre_L301T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
+                        SetChipCreate_L301T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
                     }
                     break;
                 case OPERATION.DELETE:  //削除
@@ -240,14 +240,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <param name="CstmrCd"></param>
-        private void SetChipCre_L310T(string kaisyaCd, string tenpoCd, int RttCd, int CstmrCd)
+        private void SetChipCreate_L310T(string kaisyaCd, string tenpoCd, int RttCd, int CstmrCd)
         {
             // チップデータを作成する
-            SqlTraceLog(LogDiv.SQL_START, "SetChipCre_L310T");
+            SqlTraceLog(LogDiv.SQL_START, "SetChipCreate_L310T");
             var cnt = this.DbContext.VisitorChipRepository.SetCreateChip_L310T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
-            SqlTraceLog(LogDiv.SQL_END, "SetChipCre_L310T");
+            SqlTraceLog(LogDiv.SQL_END, "SetChipCreate_L310T");
             if (cnt <= 0)
-                throw new ApplicationException("DB Insert Err (AC9L30323 SetChipCre_L310T " +
+                throw new ApplicationException("DB Insert Err (AC9L30323 SetChipCreate_L310T " +
                                                                "パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                                " tenpoCd:" + tenpoCd +
                                                                " RttCd:" + RttCd.ToString() + 
@@ -261,14 +261,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="RttCd"></param>
         /// <param name="CstmrCd"></param>
-        private void SetChipCre_L301T(string kaisyaCd, string tenpoCd, int RttCd, int CstmrCd)
+        private void SetChipCreate_L301T(string kaisyaCd, string tenpoCd, int RttCd, int CstmrCd)
         {
             // チップデータの作成を行う
-            SqlTraceLog(LogDiv.SQL_START, "SetChipCre_L301T");
+            SqlTraceLog(LogDiv.SQL_START, "SetChipCreate_L301T");
             var cnt = this.DbContext.VisitorChipRepository.SetCreateChip_L301T(kaisyaCd, tenpoCd, CstmrCd);
-            SqlTraceLog(LogDiv.SQL_END, "SetChipCre_L301T");
+            SqlTraceLog(LogDiv.SQL_END, "SetChipCreate_L301T");
             if (cnt <= 0)
-                throw new ApplicationException("DB Insert Err (AC9L30323 SetChipCre_L301T " +
+                throw new ApplicationException("DB Insert Err (AC9L30323 SetChipCreate_L301T " +
                                                                "パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                                " tenpoCd:" + tenpoCd +
                                                                " RttCd:" + RttCd.ToString() + 
@@ -284,11 +284,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void SetUpdateChip(string kaisyaCd, string tenpoCd, int RttCd, string deleteKb)
         {
             // チップデータに削除フラグを立てる
-            SqlTraceLog(LogDiv.SQL_START, "SetChipDel_L310T");
+            SqlTraceLog(LogDiv.SQL_START, "SetUpdateChip");
             var cnt = this.DbContext.VisitorChipRepository.SetUpdateChip(kaisyaCd, tenpoCd, RttCd, deleteKb);
-            SqlTraceLog(LogDiv.SQL_END, "SetChipDel_L310T");
+            SqlTraceLog(LogDiv.SQL_END, "SetUpdateChip");
             if (cnt <= 0)
-                throw new ApplicationException("DB Update Err (AC9L30323 SetChipDel_L310T " +
+                throw new ApplicationException("DB Update Err (AC9L30323 SetUpdateChip " +
                                                                "パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                                " tenpoCd:" + tenpoCd +
                                                                " RttCd:" + RttCd.ToString());
