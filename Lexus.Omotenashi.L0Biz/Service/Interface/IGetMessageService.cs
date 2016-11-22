@@ -13,6 +13,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         MSG00000003, // DB接続エラー
         MSG00000004, // DB接続エラー
         MSG00000005, // DB接続エラー
+
+        // L2関連メッセージ
+        MSG20115001,
+        MSG20115002,
+        MSG20115003,
+        MSG20115004,
+        MSG20115005,
+        MSG20115006,
+        MSG20115007,
+        MSG20116001,
     }
 
     public interface IGetMessageService

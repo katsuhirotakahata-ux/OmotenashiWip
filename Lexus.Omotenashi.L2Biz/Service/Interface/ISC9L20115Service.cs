@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="cameraCode">更新した来店チップのカメラコード</param>
         /// <param name="TutiIdList">通知IDリスト</param>
-        void ExecutPush(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string cameraCode, string[] TutiIdList);
+        void ExecutPush(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string cameraCode, Dictionary<string, string> TutiIdList);
 
         /// <summary>
         /// 来店通知チップ削除処理
