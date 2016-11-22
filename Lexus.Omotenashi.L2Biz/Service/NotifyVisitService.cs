@@ -196,79 +196,84 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             var customerEntity = info.CustomerInfo;
             var vehicleEntity = info.VehicleInfo;
-            var planInfoListTarget = info.PlanInfoList.FindAll(t => t.CdNyusyukko != "11" && t.CdNyusyukko != "13");
 
             //3)	各種端末に通知
             //予定リストテーブルEntity.活動コードが「１１、１３」のみである場合は処理をしない
-            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0
-                && planInfoListTarget.Count != 0)
+            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
             {
-                // パラメータ配列
-                Dictionary<string, string> Parameter = new Dictionary<string, string>();
-                // 来店通知ID
-                Parameter["TUTI"] = notifyEntity.CdRtt.ToString();
-                // 来店時刻
-                Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
-                // カメラコード
-                Parameter["CAMERA"] = notifyEntity.CdGcamera;
-                // お客様カナ姓
-                Parameter["OKYAKUSEI"] = customerEntity.KnOkyakuse;
-                // お客様カナ名
-                Parameter["OKYAKUMEI"] = customerEntity.KnOkyakume;
-                // 使用者カナ姓
-                Parameter["SHIYOUSYASEI"] = customerEntity.KnOkyakuse;
-                // 使用者カナ名
-                Parameter["SHIYOUSYAMEI"] = customerEntity.KnOkyakume;
-                // 登録番号
-                Parameter["SYABAN"] = notifyEntity.NoNoseiri;
-                // 0埋め
-                Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+                var planInfoListTarget = info.PlanInfoList.FindAll(t => t.CdNyusyukko != "11" && t.CdNyusyukko != "13");
 
-                if (vehicleEntity != null)
+                if (planInfoListTarget.Count != 0)
                 {
-                    // 車種
-                    Parameter["SYASYU"] = vehicleEntity.MjSyamei;
-                    // 車色
-                    Parameter["IRO"] =vehicleEntity.MjColor;
-                    // 留意事項
-                    Parameter["RYUI"] = this.DbContext.NotifyVisitRepository.GetFgRyuui(
-                        notifyEntity.CdKaisya,notifyEntity.CdTenpo,
-                        (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr);
-                }
+                    // パラメータ配列
+                    Dictionary<string, string> Parameter = new Dictionary<string, string>();
+                    // 来店通知ID
+                    Parameter["TUTI"] = notifyEntity.CdRtt.ToString();
+                    // 来店時刻
+                    Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
+                    // カメラコード
+                    Parameter["CAMERA"] = notifyEntity.CdGcamera;
+                    // お客様カナ姓
+                    Parameter["OKYAKUSEI"] = customerEntity.KnOkyakuse;
+                    // お客様カナ名
+                    Parameter["OKYAKUMEI"] = customerEntity.KnOkyakume;
+                    // 使用者カナ姓
+                    Parameter["SHIYOUSYASEI"] = customerEntity.KnOkyakuse;
+                    // 使用者カナ名
+                    Parameter["SHIYOUSYAMEI"] = customerEntity.KnOkyakume;
+                    // 登録番号
+                    Parameter["SYABAN"] = notifyEntity.NoNoseiri;
+                    // 0埋め
+                    Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
 
-                // 応対スタッフ名
-                Parameter["OTAI"] = "";
-                // 予定リストのレコード数
-                Parameter["MAXYOTEI"] = planInfoListTarget.Count.ToString();
-
-                int i = 1;
-                planInfoListTarget.Sort();
-                var pNameCon = new string[] { "MOKUTEKI", "KATUDO", "YOTEI", "HIKYOTEI", "MEM" };
-                var pName = new string[] { "MOKUTEKI", "KATUDO", "YOTEI", "HIKYOTEI", "MEM" };
-                foreach (var planInfo in planInfoListTarget) {
-                    if (i != 1) {
-                        for (var n = 0; n < pName.Length; n++)
-                        {
-                            pName[n] = pNameCon[n] + i.ToString();
-                        }
+                    if (vehicleEntity != null)
+                    {
+                        // 車種
+                        Parameter["SYASYU"] = vehicleEntity.MjSyamei;
+                        // 車色
+                        Parameter["IRO"] = vehicleEntity.MjColor;
+                        // 留意事項
+                        Parameter["RYUI"] = this.DbContext.NotifyVisitRepository.GetFgRyuui(
+                            notifyEntity.CdKaisya, notifyEntity.CdTenpo,
+                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr);
                     }
 
-                    Parameter[pName[0]] = planInfo.KjMokuteki;
-                    Parameter[pName[1]] = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, planInfo.CdNyusyukko);
-                    Parameter[pName[2]] = planInfo.TmYotei;
-                    Parameter[pName[3]] = planInfo.TmHkyotei;
-                    Parameter[pName[4]] = planInfo.MjZyuyomem;
+                    // 応対スタッフ名
+                    Parameter["OTAI"] = "";
+                    // 予定リストのレコード数
+                    Parameter["MAXYOTEI"] = planInfoListTarget.Count.ToString();
 
-                    i++;
+                    int i = 1;
+                    planInfoListTarget.Sort();
+                    var pNameCon = new string[] { "MOKUTEKI", "KATUDO", "YOTEI", "HIKYOTEI", "MEM" };
+                    var pName = new string[] { "MOKUTEKI", "KATUDO", "YOTEI", "HIKYOTEI", "MEM" };
+                    foreach (var planInfo in planInfoListTarget)
+                    {
+                        if (i != 1)
+                        {
+                            for (var n = 0; n < pName.Length; n++)
+                            {
+                                pName[n] = pNameCon[n] + i.ToString();
+                            }
+                        }
+
+                        Parameter[pName[0]] = planInfo.KjMokuteki;
+                        Parameter[pName[1]] = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, planInfo.CdNyusyukko);
+                        Parameter[pName[2]] = planInfo.TmYotei;
+                        Parameter[pName[3]] = planInfo.TmHkyotei;
+                        Parameter[pName[4]] = planInfo.MjZyuyomem;
+
+                        i++;
+                    }
+
+                    //3-1.	iPhone（AS用)へ来店通知する
+                    Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
+                    SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
+                    //3-2.	iPhone（警備員用)へ来店通知する
+                    SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_KEIBI, Parameter);
+                    Log.Info(" iPhone（AppleWatch用)へ来店通知 終了");
+
                 }
-
-                //3-1.	iPhone（AS用)へ来店通知する
-                Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
-                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
-                //3-2.	iPhone（警備員用)へ来店通知する
-                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_KEIBI, Parameter);
-                Log.Info(" iPhone（AppleWatch用)へ来店通知 終了");
-
             }
 
             //3-1.	管理モニター（受付PC）へ来店通知する
@@ -279,6 +284,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             //3-2.	人管理モニター（受付PC）へ来店通知する	
             Log.Trace(" 人管理モニター（受付PC）へ来店通知 開始");
+            l0ServiceContent.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
             SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200);
             Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
 

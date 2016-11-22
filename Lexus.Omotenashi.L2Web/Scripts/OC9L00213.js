@@ -113,11 +113,11 @@ OC9L00213.commit = function() {
           //他部品との連携処理
           if (fCallBackCommit && (typeof fCallBackCommit === 'function')) {
               var obA = [];
-              for (var item in data['visitorList']) {
-                  if (item.actionFlg < 2) {
+              for (var item in data.visitorList) {
+                  if (data.visitorList[item].actionFlg < 2) {
                       var obit = {
-                          cstmrId: item.cstmrId,
-                          kaotutiId: item.kaotutiId,
+                          cstmrId: data.visitorList[item].cstmrCd,
+                          kaotutiId: data.visitorList[item].kaotutiCd,
                       };
                       obA.push(obit);
                   }

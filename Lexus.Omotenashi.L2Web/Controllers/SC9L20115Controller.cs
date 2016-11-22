@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Reflection;
+using System.Diagnostics;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
@@ -106,7 +108,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             try
             {
-                Log.Info(" 初期表示処理 開始");
+                var watch = Stopwatch.StartNew();
+                Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
 
                 // モデル作成
                 // プッシュID登録
@@ -128,7 +131,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.FaceAreaInitDispType = "02";
                 }
 
-                Log.Info(" 初期表示処理 終了");
+                Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
                 return View(this.Model);
             }
@@ -152,13 +155,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" 来店通知情報エリア（部分更新）取得 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+
+            ActionResult ret;
             try
             {
-                return GetAreaData(areaCode, cameraList, searchType, searchValue);
+                ret =  GetAreaData(areaCode, cameraList, searchType, searchValue);
             }
             catch (Exception e)
             {
@@ -166,6 +173,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
                 throw;
             }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
         }
 
         /// <summary>
@@ -176,16 +187,16 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" アンドンエリア（部分更新）取得 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+
             try
             {
-                Log.Info(" アンドンエリア（部分更新）取得 開始");
                 this.Model.AndonData = this.Context.SC9L20115Service.GetAndonData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
-                Log.Info(" アンドンエリア（部分更新）取得 終了");
-                return PartialView("_AndonArea", this.Model);
             }
             catch (Exception e)
             {
@@ -193,6 +204,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
                 throw;
             }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return PartialView("_AndonArea", this.Model);
         }
 
         /// <summary>
@@ -204,16 +218,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" 顔認識エリア（部分更新）取得 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
             try
             {
-                Log.Info(" 顔認識エリア（部分更新）取得 開始");
                 this.Model.FaceAreaData = this.Context.SC9L20115Service.GetFaceAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, timeType);
-                Log.Info(" 顔認識エリア（部分更新）取得 終了");
-                return PartialView("_FaceList", this.Model);
             }
             catch (Exception e)
             {
@@ -221,6 +234,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
                 throw;
             }
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return PartialView("_FaceList", this.Model);
         }
 
         /// <summary>
@@ -235,7 +250,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" 顔写真の紐づけ処理 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
@@ -243,27 +258,27 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             string message = string.Empty;
 
 
+            var watch = Stopwatch.StartNew();
             try
             {
                 string param =
                     string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], UseKokyakuId=[{2}], KokyakuId=[{3}], CameraCode=[{4}])",
                     KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId, CameraCode);
 
-                Log.Info(" 顔写真の紐づけ処理 開始" + param);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // 更新処理
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L20115", this.Context);
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
 
                 // トランザクション開始
                 this.Context.Start();
 
-                // 受付完了処理
+                // 顔紐づけ処理
                 l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId
                     , string.Empty, string.Empty, string.Empty, string.Empty);
 
                 // AC9L30312_来店者情報登録APIの呼び出し
-                // TODO：浅野 提供後実装
-
+                l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
@@ -279,7 +294,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // 排他エラー
                 if (SC9L20115Service.ResultCode.Success.Equals(appEx.Message))
                 {
-                    Log.Info(" 顔画像ドラッグ＆ドロップ時の更新処理 排他エラー ");
+                    Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     resultCode = appEx.Message;
                     message = Message[Msg.MSG20115001];
                 }
@@ -295,7 +310,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 message = Message[Msg.MSG20115002];
             }
 
-            Log.Info(" 顔写真の紐づけ処理 終了");
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return Json(new { ResultCode = resultCode,  Message = message });
         }
 
@@ -308,16 +323,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" 顔写真削除処理 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
             string resultCode = "0";
             string message = string.Empty;
+            var watch = Stopwatch.StartNew();
             try
             {
                 string param = string.Format("(param:KaoTutiId=[{0}]", KaoTutiId);
-                Log.Info(" 顔写真削除処理 開始" + param);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // トランザクション開始
                 this.Context.Start();
@@ -336,7 +352,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 else
                 {
                     // 排他エラー
-                    Log.Info(" 顔写真削除処理 排他エラー ");
+                    Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     message = Message[Msg.MSG20115001];
                 }
             }
@@ -352,7 +368,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 message = Message[Msg.MSG20115003];
             }
 
-            Log.Info(" 顔写真削除処理 終了");
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return Json(new { ResultCode = resultCode, Message = message });
         }
 
@@ -374,23 +390,26 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" 受付完了処理 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
             string resultCode = "0";
             string message = string.Empty;
+            var watch = Stopwatch.StartNew();
             try
             {
                 string param = string.Format("(param:RaitenTutiId=[{0}],KokyakuId=[{1}],SyaryoId=[{2}],CameraCode=[{3}],RaitenMokutekiCd=[{4}],RaitenMokutekiCd=[{5}],MatiAzukariKbn=[{6}],ModoriDate=[{7}],ModoriTime=[{8}]"
                     , RaitenTutiId, KokyakuId, SyaryoId, CameraCode, RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ModoriDate, ModoriTime);
-                Log.Info(" 受付完了処理 開始" + param);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // 引渡し希望日時をDateTime型へ変換
                 DateTime mDate;
                 DateTime mTime;
                 DateTime.TryParseExact(ModoriDate, "MM/dd", null, System.Globalization.DateTimeStyles.None, out mDate);
                 DateTime.TryParseExact(ModoriTime, "HH:mm", null, System.Globalization.DateTimeStyles.None, out mTime);
+
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.Context);
 
                 // トランザクション開始
                 this.Context.Start();
@@ -402,7 +421,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
                     // AC9L30312_来店者情報登録APIの呼び出し
-                    // TODO：浅野 提供後実装
+                    l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
@@ -413,7 +432,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 else
                 {
                     // 排他エラー
-                    Log.Info(" 受付完了処理 排他エラー ");
+                    Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     message = Message[Msg.MSG20115001];
                 }
             }
@@ -429,7 +448,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 message = Message[Msg.MSG20115004];
             }
 
-            Log.Info(" 受付完了処理終了");
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return Json(new { ResultCode = resultCode, Message = message });
         }
 
@@ -494,8 +513,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <param name="CameraCode">カメラコード</param>
+        /// <param name="KokyakuId">顧客ID</param>
         /// <returns></returns>
-        public ActionResult DeleteVisitChip(decimal RaitenTutiId, string CameraCode)
+        public ActionResult DeleteVisitChip(decimal RaitenTutiId, string CameraCode, decimal KokyakuId)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -505,15 +525,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             string resultCode = "0";
             string message = string.Empty;
+            var watch = Stopwatch.StartNew();
             try
             {
                 string param = string.Format("(param:RaitenTutiId=[{0}],CameraCode=[{1}]", RaitenTutiId, CameraCode);
-                Log.Info(" 来店通知チップ削除処理 開始" + param);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // 受付ステータスが更新可能なステータスかどうかチェック
                 string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
                                         , L2Constant.TVWL225TConst.CD_UKEST.Welcome
                                         , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+                // 更新処理
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
+
                 // トランザクション開始
                 this.Context.Start();
 
@@ -524,7 +549,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 
                     // AC9L30323_お客様チップAPIの呼び出し
-                    // TODO：浅野 提供後実装
+                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", RaitenTutiId, KokyakuId);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
@@ -535,7 +560,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 else
                 {
                     // 排他エラー
-                    Log.Info(" 受付完了処理 排他エラー ");
+                    Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     resultCode = "7000";
                     message = Message[Msg.MSG20115001];
                 }
@@ -552,7 +577,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 message = Message[Msg.MSG20115005];
             }
 
-            Log.Info(" 来店通知チップ削除処理");
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return Json(new { ResultCode = resultCode, Message = message });
         }
 
@@ -561,21 +586,25 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <param name="CameraCode">カメラコード</param>
+        /// <param name="KokyakuId">顧客ID</param>
         /// <returns></returns>
-        public ActionResult DeleteCancelVisitChip(decimal RaitenTutiId, string CameraCode)
+        public ActionResult DeleteCancelVisitChip(decimal RaitenTutiId, string CameraCode, decimal KokyakuId)
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" 来店通知チップ非通知解除処理 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
             string resultCode = "0";
             string message = string.Empty;
+            var watch = Stopwatch.StartNew();
             try
             {
                 string param = string.Format("(param:RaitenTutiId=[{0}],CameraCode=[{1}]", RaitenTutiId, CameraCode);
-                Log.Info(" 来店通知チップ削除取消処理 開始" + param);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
 
                 // トランザクション開始
                 this.Context.Start();
@@ -587,7 +616,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.SC9L20115Service.DeleteCancelVisitChip(RaitenTutiId);
 
                     // AC9L30323_お客様チップAPIの呼び出し
-                    // TODO：浅野 提供後実装
+                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", RaitenTutiId, KokyakuId);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
@@ -598,7 +627,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 else
                 {
                     // 排他エラー
-                    Log.Info(" 受付完了処理 排他エラー ");
+                    Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     resultCode = "7000";
                     message = Message[Msg.MSG20115001];
                 }
@@ -615,7 +644,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 message = Message[Msg.MSG20115006];
             }
 
-            Log.Info(" 来店通知チップ削除取消処理 完了");
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return Json(new { ResultCode = resultCode, Message = message });
         }
 
@@ -624,21 +653,25 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <param name="CameraCode">カメラコード</param>
+        /// <param name="KokyakuId">顧客ID</param>
         /// <returns></returns>
-        public ActionResult HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId, string CameraCode)
+        public ActionResult HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId, string CameraCode, decimal KokyakuId)
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" 来店通知チップ非通知解除処理 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
             string resultCode = "0";
             string message = string.Empty;
+            var watch = Stopwatch.StartNew();
             try
             {
                 string param = string.Format("(param:RaitenTutiId=[{0}],HtSyaryoId=[{1}],CameraCode=[{2}]", RaitenTutiId, HtSyaryoId, CameraCode);
-                Log.Info(" 来店通知チップ非通知解除処理 開始" + param);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
 
                 // トランザクション開始
                 this.Context.Start();
@@ -650,7 +683,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.SC9L20115Service.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId);
 
                     // AC9L30323_お客様チップAPIの呼び出し
-                    // TODO：浅野 提供後実装
+                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", RaitenTutiId, KokyakuId);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
@@ -661,7 +694,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 else
                 {
                     // 排他エラー
-                    Log.Info(" 来店通知チップ非通知解除処理 排他エラー ");
+                    Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     resultCode = "7000";
                     message = Message[Msg.MSG20115001];
                 }
@@ -678,7 +711,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 message = Message[Msg.MSG20115007];
             }
 
-            Log.Info(" 来店通知チップ非通知解除処理");
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return Json(new { ResultCode = resultCode, Message = message });
         }
 
@@ -692,18 +725,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" ゲートカメラ情報取得処理 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
             try
             {
-                Log.Info(" ゲートカメラ情報取得処理 開始");
-
                 this.Model.GateCameraList = this.Context.SC9L20115Service.GetGateCameraList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
-
-                Log.Info(" ゲートカメラ情報取得処理");
-                return PartialView("_GateCameraSetting", this.Model);
             }
             catch (Exception e)
             {
@@ -711,6 +741,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
                 throw;
             }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return PartialView("_GateCameraSetting", this.Model);
         }
 
         /// <summary>
@@ -725,18 +758,16 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             if (!Request.IsAjaxRequest())
             {
-                Log.Info(" 来店通知チップの検索処理 Not Ajax");
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                 return new EmptyResult();
             }
 
             string ret = string.Empty;
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
             try
             {
-                Log.Info(" 来店通知チップの検索処理 開始");
-
                 ret = this.Context.SC9L20115Service.SearchRaitenChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, searchType, searchValue, cameraList);
-
-                Log.Info(" 来店通知チップの検索処理 終了");
             }
             catch (Exception e)
             {
@@ -744,6 +775,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Error(e.StackTrace);
                 throw;
             }
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return Content(ret);
         }
 
@@ -798,27 +830,19 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             switch (areaCode)
             {
                 case "1":
-                    Log.Info(" 来店エリア（部分更新）取得 開始");
                     this.Model.VisitAreaData = areaData;
-                    Log.Info(" 来店エリア（部分更新）取得 終了");
                     return PartialView("_NotifyVisitList", this.Model);
 
                 case "2":
-                    Log.Info(" 店内エリア（部分更新）取得 開始");
                     this.Model.ComingStoreAreaData = areaData;
-                    Log.Info(" 店内エリア（部分更新）取得 終了");
                     return PartialView("_ComingStoreList", this.Model);
 
                 case "3":
-                    Log.Info(" 退店エリア（部分更新）取得 開始");
                     this.Model.ClosedAreaData = areaData;
-                    Log.Info(" 退店エリア（部分更新）取得 終了");
                     return PartialView("_ClosedList", this.Model);
 
                 case "4":
-                    Log.Info(" 削除/非通知エリア（部分更新）取得 開始");
                     this.Model.DeleteAreaData = areaData;
-                    Log.Info(" 削除/非通知エリア（部分更新）取得 終了");
                     return PartialView("_DeleteList", this.Model);
                 
                 default:

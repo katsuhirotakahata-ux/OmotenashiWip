@@ -28,6 +28,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return View();
         }
 
+        private L0ServiceContext l0ServiceContent = null;
+
         /// <summary>
         /// 来店者情報を読み込みます。
         /// </summary>
@@ -69,6 +71,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 L0ServiceContext l0Context = new L0ServiceContext("OC9L00212", this.Context);
                 l0Context.OC9L00212.Commit(model);
+
+                Dictionary<string, string> Parameter = new Dictionary<string, string>();
+
+                Parameter["KAIYACD"] = model.kaisyaCd;
+                Parameter["TENPOCD"] = model.tenpoCd;
+                Parameter["TUTI"] = model.rttCd.ToString();
+
+                l0ServiceContent.GeneralPurposeNotification.Notify(model.kaisyaCd
+                                                                     , model.tenpoCd
+                                                                     , "4080"
+                                                                     , Parameter);
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 

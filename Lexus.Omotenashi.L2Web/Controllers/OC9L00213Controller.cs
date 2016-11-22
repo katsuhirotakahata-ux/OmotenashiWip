@@ -62,9 +62,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         {
             try
             {
-                 Log.Trace(string.Format("Begin."));
+                Log.Trace(string.Format("Begin."));
                 var watch = Stopwatch.StartNew();
-                foreach(OC9L00213VisitorModel visitor in model.visitorList)
+                foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
                     Log.Trace(string.Format("rttCd:{0}, kaotutiCd:{1}, cstmrCd:{2}, okyakuseKn{3}, okyakumeKn{4}, okyakumKj{5}, zokugaraKb{6}",
                         visitor.rttCd, visitor.kaotutiCd, visitor.cstmrCd, visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb));
@@ -73,6 +73,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L20116", this.Context);
                 var modifyFlg = false;
                 var deleteFlg = false;
+                List<decimal> deleteList = new List<decimal>();
 
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
@@ -85,7 +86,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         case 1://modify
                             l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
                                                                                            visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
-                            if (!modifyFlg) {
+                            if (!modifyFlg)
+                            {
                                 modifyFlg = true;
                             }
                             break;
@@ -95,6 +97,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                             {
                                 deleteFlg = true;
                             }
+                            deleteList.Add(visitor.cstmrCd);
                             break;
                     }
                 }
@@ -109,13 +112,21 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 if (modifyFlg)
                 {
+                    l0ServiceContent.VisitorService.SetMainChipCustomer(model.visitorList[0].kaiyaCd
+                                                                     , model.visitorList[0].tenpoCd.PadRight(3, ' ')
+                                                                     , model.visitorList[0].rttCd);
                     l0ServiceContent.GeneralPurposeNotification.Notify(model.visitorList[0].kaiyaCd
                                                                      , model.visitorList[0].tenpoCd.PadRight(3, ' ')
                                                                      , "4240"
                                                                      , Parameter);
                 }
 
-                if (deleteFlg) {
+                if (deleteFlg)
+                {
+                    l0ServiceContent.VisitorService.DelVisitor(model.visitorList[0].kaiyaCd
+                                                                     , model.visitorList[0].tenpoCd.PadRight(3, ' ')
+                                                                     , model.visitorList[0].rttCd
+                                                                     , deleteList.ToArray());
                     l0ServiceContent.GeneralPurposeNotification.Notify(model.visitorList[0].kaiyaCd
                                                                      , model.visitorList[0].tenpoCd.PadRight(3, ' ')
                                                                      , "4250"
