@@ -52,9 +52,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="arg">受付情報データクラス</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>終了コード</returns>
-        public int Regist(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
+        public int SetInitStatus(string kaisyaCd, string tenpoCd, int rttCd, int cstmrCd)
         {
-            Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+            Log.Info(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
             var watch = Stopwatch.StartNew();
             var ret = (int)ErrCode.OK;
@@ -91,7 +91,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //    InsertSyaryoIdoRirekiStatus(ck, arg, now, txn);
             //}
 
-            Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Info(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
          
         }
@@ -170,8 +170,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             
             //SQL呼び出し
-           // var cnt = GetCstmr(rttCd);
-            //SQL呼び出し
+            List<OC9L00213DTO> list = new List<OC9L00213DTO>();
+            list = GetCstmr(rttCd);
+            if(list.Count >= 1){
+
+            }
 
             //SQL呼び出し
             
@@ -183,34 +186,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
 
-        //private int GetCstmr(int rttCd)
-        //{
-        //    List<> getDate = new List<OC9L00216DTO.OC9L00216_Visitor_DTO>();
-        //    SqlTraceLog(LogDiv.SQL_START, "GetCstmr");
+        private List<OC9L00213DTO> GetCstmr(int rttCd)
+        {
+            List<OC9L00213DTO> getDate = new List<OC9L00213DTO>();
+            SqlTraceLog(LogDiv.SQL_START, "GetCstmr");
 
-        //    getDate = this.DbContext.VisitorRepository.GetCstmrDate(rttCd);
+            getDate = this.DbContext.VisitorRepository.GetCstmrDate(rttCd);
             
-        //    if (getDate.Count == 0)
-        //        throw new ApplicationException("DB Select Err (AC9L30312 DelUpdeatVisitor " + " RttCd:" + rttCd.ToString());
-        //    SqlTraceLog(LogDiv.SQL_END, "GetCstmr");
-        //    return getDate.Count;
-        //}
+            if (getDate.Count == 0)
+                throw new ApplicationException("DB Select Err (AC9L30312 DelUpdeatVisitor " + " RttCd:" + rttCd.ToString());
+            SqlTraceLog(LogDiv.SQL_END, "GetCstmr");
+            return getDate;
+        }
+
+        private List<OC9L00213DTO> MinZokugara(string zokugaraKb, DateTime sakuseiDt)
+        {
+            List<OC9L00213DTO> list = new List<OC9L00213DTO>();
+            SqlTraceLog(LogDiv.SQL_START, "MinZokugara");
+            //list = this.DbContext.VisitorRepository.
+
+            if (ret == 0)
+                throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
+                                                         "パラメータ:" + "zokugaraKb:" + zokugaraKb +
+                                                         " sakuseiDt:" + sakuseiDt);
+            SqlTraceLog(LogDiv.SQL_END, "MinZokugara");
+            return ret;
+        }
 
         ////private int GetPicture(int rttCd)
-        //{
-        //    SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
-        //    var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
-        //    if (ret == 0)
-        //        throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
-        //                                                 "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-        //                                                 " tenpoCd:" + tenpoCd +
-        //                                                 " RttCd:" + rttCd.ToString() +
-        //                                                 " cstmrCd:" + cstmrCd.ToString());
-        //    SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
-        //    return ret;
-        //}
-
-        //private int GetPicture(int rttCd)
         //{
         //    SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
         //    var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
