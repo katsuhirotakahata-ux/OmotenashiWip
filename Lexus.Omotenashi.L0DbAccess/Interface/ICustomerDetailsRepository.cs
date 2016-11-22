@@ -11,7 +11,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     {
         CustomerDTO GetCustomer(decimal cdCstmr);
         FamilyBirthdayDTO GetCustomerBirthday(string cdKaisya, string cdOkyaku);
-        List<FamilyBirthdayDTO> GetCustomerFamilyBirthday(string cdKaisya, string cdOkyaku);
+        List<FamilyBirthdayDTO> GetCustomerFamilyBirthday(string cdKaisya, string cdOkyaku, bool includeCustomer);
         decimal GetUserCstmrCd(decimal cdVcl, decimal cdCstmr);
         string GetHanbaiTenpoName(decimal cdVcl, decimal cdCstmr);
         List<StaffDTO> GetStaffPairList(string cdKaisya, string cdTenpo);

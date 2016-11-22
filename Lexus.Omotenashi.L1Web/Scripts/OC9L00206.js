@@ -72,6 +72,11 @@ OC9L00206.person = null;
 OC9L00206.staffList = new Array();
 
 /**
+ * 誕生日マークの表示基準となる予約日
+ */
+OC9L00206.yoyakuDate = new Date();
+
+/**
  * お客様情報を読み込みます。
  * @param {string} kaisyaCd - 会社コード
  * @param {string} tenpoCd - 店舗コード
@@ -179,6 +184,15 @@ OC9L00206.setReadOnly = function(readOnly) {
     $('#OC9L00206-staff').hide();
     $('#OC9L00206-staff-select').show();
   }
+};
+
+/**
+ * 誕生日マークの表示基準となる予約日を設定します。
+ * @param {string} yoyaku - 予約日
+ */
+OC9L00206.setYoyakuDate = function(yoyaku) {
+  OC9L00206.yoyakuDate = new Date(yoyaku);
+  OC9L00206.updateBirthdayMark();
 };
 
 /**
@@ -473,7 +487,7 @@ OC9L00206.isBirthdayWithinOneWeek = function() {
  * @return {boolean} 一週間以内の場合は true
  */
 OC9L00206.isWithinOneWeek = function(date) {
-  var ndt = new Date();
+  var ndt = OC9L00206.yoyakuDate;
   var bdt = new Date(date);
   var nd = new Date(ndt.getFullYear(), ndt.getMonth(), ndt.getDate());
   var bd = new Date(ndt.getFullYear(), bdt.getMonth(), bdt.getDate());

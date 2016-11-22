@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             data.Anniversaries.Add(anniversary);
                         }
 
-                        var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cdKaisya, holder.CdDcstmr);
+                        var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cdKaisya, holder.CdDcstmr, (birthday == null));
                         foreach (var family in list)
                         {
                             var familyBirthday = FormatBirthday(family);

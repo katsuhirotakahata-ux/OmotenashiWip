@@ -23,6 +23,11 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 続柄コード：本人
+        /// </summary>
+        private const string ZOKUGARA_HONNIN = "10";
+
+        /// <summary>
         /// おもてなし_顧客基本を取得します。
         /// ※ 更新時に全データをAPIに渡す必要があるため、お客様情報画面に関係無いデータも全て取得
         /// </summary>
@@ -92,12 +97,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdOkyaku">お客様コード</param>
+        /// <param name="includeCustomer">顧客本人を含めるか否か</param>
         /// <returns>家族の誕生日</returns>
-        public List<FamilyBirthdayDTO> GetCustomerFamilyBirthday(string cdKaisya, string cdOkyaku)
+        public List<FamilyBirthdayDTO> GetCustomerFamilyBirthday(string cdKaisya, string cdOkyaku, bool includeCustomer)
         {
             string sql =
-                "SELECT t1.KJ_SEIMEI KJ_SEIMEI, t1.DD_SEINEN DD_SEINEN, t2.MJ_KUBUNMEI MJ_ZOKUGARA "
-              + "FROM AI21.TBAZ016M@ai21j t1 "
+                "SELECT t1.KJ_SEIMEI KJ_SEIMEI, t1.DD_SEINEN DD_SEINEN, t2.MJ_KUBUNNAI MJ_ZOKUGARA "
+              + "FROM TBAZ016M@ai21j t1 "
               + "LEFT JOIN TBV0231M@ai21j t2 "
               + "  ON  t2.CD_KAISYA = t1.CD_KAISYA "
               + "  AND t2.MJ_BLOCKID = '02' "
@@ -105,6 +111,10 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  AND t2.CD_KUBUN = t1.CD_ZOKUGARA "
               + "WHERE t1.CD_KAISYA = :CD_KAISYA "
               + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
+            if (!includeCustomer)
+            {
+                sql = sql + "  AND t1.CD_ZOKUGARA <> '" + ZOKUGARA_HONNIN + "' ";
+            }
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
