@@ -169,13 +169,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             
             //SQL呼び出し
-            List<OC9L00213DTO> list = new List<OC9L00213DTO>();
+            List<VisitorCustomerInfoDTO> list = new List<VisitorCustomerInfoDTO>();
             list = GetCstmr(rttCd);
             if(list.Count >= 1){
-                for (int i = 0; i < list.Count; i++ )
-                {
-                    
-                }
             }
 
             //SQL呼び出し
@@ -188,9 +184,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
 
-        private List<OC9L00213DTO> GetCstmr(int rttCd)
+        private List<VisitorCustomerInfoDTO> GetCstmr(int rttCd)
         {
-            List<OC9L00213DTO> getDate = new List<OC9L00213DTO>();
+            List<VisitorCustomerInfoDTO> getDate = new List<VisitorCustomerInfoDTO>();
             SqlTraceLog(LogDiv.SQL_START, "GetCstmr");
 
             getDate = this.DbContext.VisitorRepository.GetCstmrDate(rttCd);
@@ -201,9 +197,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return getDate;
         }
 
-        private List<OC9L00213DTO> MinZokugara(string zokugaraKb, DateTime sakuseiDt)
+        private List<VisitorCustomerInfoDTO> MinZokugara(string zokugaraKb, DateTime sakuseiDt)
         {
-            List<OC9L00213DTO> list = new List<OC9L00213DTO>();
+            List<VisitorCustomerInfoDTO> list = new List<VisitorCustomerInfoDTO>();
             SqlTraceLog(LogDiv.SQL_START, "MinZokugara");
             list = this.DbContext.VisitorRepository.GetMinCstmr(zokugaraKb, sakuseiDt);
             if (list.Count == 0)

@@ -54,6 +54,7 @@
     <Compile Include="DTO\TodoDTO.cs" />
     <Compile Include="DTO\VisitorMemoInfoDTO.cs" />
     <Compile Include="DTO\VehicleWorkStatusDTO.cs" />
+    <Compile Include="DTO\VisitorCustomerInfoDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
     <Compile Include="GetMessageRepository.cs" />

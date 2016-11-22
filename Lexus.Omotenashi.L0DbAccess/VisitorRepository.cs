@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L0DbAccess
        
 
         //顔写真取得SQL1
-        public List<OC9L00213DTO> GetCstmrDate(int rttCd)
+        public List<VisitorCustomerInfoDTO> GetCstmrDate(int rttCd)
         {
 
             StringBuilder sb = new StringBuilder();
@@ -74,7 +74,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_RTT", rttCd);
 
-            List<OC9L00213DTO> date = new List<OC9L00213DTO>();
+            List<VisitorCustomerInfoDTO> date = new List<VisitorCustomerInfoDTO>();
             DataTable dt = new DataTable();
             this.Fill(dt, cmd);
 
@@ -83,7 +83,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         //顔写真取得SQL2
-        public List<OC9L00213DTO> GetMinCstmr(string zokugaraKb, DateTime sakuseiDt)
+        public List<VisitorCustomerInfoDTO> GetMinCstmr(string zokugaraKb, DateTime sakuseiDt)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" SELECT  ");
@@ -98,7 +98,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":KB_ZOKUGARA", zokugaraKb);
             cmd.Add(":DT_SAKUSEI", sakuseiDt);
 
-            List<OC9L00213DTO> date = new List<OC9L00213DTO>();
+            List<VisitorCustomerInfoDTO> date = new List<VisitorCustomerInfoDTO>();
             DataTable dt = new DataTable();
             this.Fill(dt, cmd);
 

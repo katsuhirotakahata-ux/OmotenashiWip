@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        List<OC9L00213DTO> GetCstmrDate(int rttCd);
+        List<VisitorCustomerInfoDTO> GetCstmrDate(int rttCd);
 
         /// <summary>
         /// 最少顧客ID取得
@@ -33,6 +33,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="zokugaraKb"></param>
         /// <param name="sakuseiDt"></param>
         /// <returns></returns>
-        List<OC9L00213DTO> GetMinCstmr(string zokugaraKb, DateTime sakuseiDt);
+        List<VisitorCustomerInfoDTO> GetMinCstmr(string zokugaraKb, DateTime sakuseiDt);
     }
 }
