@@ -9,7 +9,7 @@ $(function(){
         var KnOkyakume = $("#KnOkyakume").val();
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
-        $.post("SC9L20123/Search",
+        $.post("../SC9L20123/Search",
             {
                 rikusimKj: rikusimKj,
                 noSyasyuKb: noSyasyuKb,
@@ -55,7 +55,7 @@ $(function(){
         var flgToho = $("#flgToho").val();
         var visitPurposeSel = $("#visitPurposeSel").val();
         var mode = $("#displayMode").val();
-        $.post("SC9L20123/Create",
+        $.post("../SC9L20123/Create",
             {
                 rikusimKj: rikusimKj,
                 noSyasyuKb: noSyasyuKb,
@@ -94,8 +94,12 @@ $(function(){
             return;
         }
         if ($("#displayMode").val() != "") {
-            //
+            //画面表示モードに指定あり（通知追加用）の場合
             window.parent.SC9L20123ClosePopUp();
+        } else {
+            //画面表示モードに指定なし（共通用）の場合
+            //登録した「車両ID」「顧客ID」を呼び出し元画面へ返却して終了する
+            window.parent.SC9L20123ClosePopUp(data.CdVcl, data.CdCstmr);
         }
     });
 });

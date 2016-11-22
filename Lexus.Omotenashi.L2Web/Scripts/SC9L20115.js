@@ -960,3 +960,13 @@ function SC9L20123ClosePopUp() {
         $("#POPUP_SC9L20123").remove();
     }, 1000);
 }
+
+// SC9L20123 顧客車両検索画面(共通用)クローズ
+function SC9L20123ClosePopUp(CdVcl, CdCstmr) {
+    $("#POPUP_SC9L20123").hide();
+    $('#overlay').hide();
+
+    setTimeout(function () {
+        $("#POPUP_SC9L20123").remove();
+    }, 1000);
+}

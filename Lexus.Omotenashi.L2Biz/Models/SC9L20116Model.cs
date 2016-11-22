@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Lexus.Omotenashi.L2DbAccess.DTO;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,6 +22,36 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// <summary>
         /// 来店通知ID			
         /// </summary>
-        public decimal rttCd { get; set; }
+        public decimal RaitenTutiId { get; set; }
+
+        /// <summary>
+        /// 来店目的コード			
+        /// </summary>
+        public string RaitenMokutekiCode { get; set; }
+
+        /// <summary>
+        /// 来店目的名称			
+        /// </summary>
+        public string RaitenMokutekiName { get; set; }
+
+        /// <summary>
+        /// 待ち/外出区分		
+        /// </summary>
+        public string MatiGaisyutuKbn { get; set; }
+
+        /// <summary>
+        /// 戻り予定日(dd/mm形式の文字列)	
+        /// </summary>
+        public string ModoriDate { get; set; }
+
+        /// <summary>
+        /// 戻り予定時間(ｈｈ/mi形式の文字列)	
+        /// </summary>
+        public string ModoriTime { get; set; }
+
+        /// <summary>
+        /// 来店通知Entity	
+        /// </summary>
+        public TVWL225TDTO notifyEntity { get; set; }
     }
 }

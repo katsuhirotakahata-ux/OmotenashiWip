@@ -96,6 +96,7 @@
     <Compile Include="Service\Interface\ISC9L20121Service.cs" />
     <Compile Include="Service\Interface\IIC9L20137Service.cs" />
     <Compile Include="Service\Interface\ISC9L20123Service.cs" />
+    <Compile Include="Service\Interface\ISC9L20116Service.cs" />
     <Compile Include="Service\L2ServiceContext.cs" />
     <Compile Include="Service\NotifyVisitService.cs" />
     <Compile Include="Service\ReceptionService.cs" />
@@ -105,6 +106,7 @@
     <Compile Include="Service\SC9L20121Service.cs" />
     <Compile Include="Service\IC9L20137Service.cs" />
     <Compile Include="Service\SC9L20123Service.cs" />
+    <Compile Include="Service\SC9L20116Service.cs" />
     <Compile Include="Util\WebServiceUtil.cs" />
   </ItemGroup>
   <ItemGroup>

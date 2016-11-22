@@ -82,6 +82,7 @@
     <Compile Include="Interface\IIC9L20136Repository.cs" />
     <Compile Include="Interface\IIC9L20137Repository.cs" />
     <Compile Include="Interface\ISC9L20123Repository.cs" />
+    <Compile Include="Interface\ISC9L20116Repository.cs" />
     <Compile Include="L2DbAccessContext.cs" />
     <Compile Include="NotifyVisitRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -93,6 +94,7 @@
     <Compile Include="IC9L20136Repository.cs" />
     <Compile Include="IC9L20137Repository.cs" />
     <Compile Include="SC9L20123Repository.cs" />
+    <Compile Include="SC9L20116Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
