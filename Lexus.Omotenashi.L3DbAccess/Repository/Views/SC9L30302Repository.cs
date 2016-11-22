@@ -102,7 +102,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L301M.MJ_TANAME,
                         L301M.KB_TAREA,
                         L301M.KB_DISPCAPA,
-                        L301M.NU_CAPACITY,
                         L301M.KB_MANSEKI,
                         L304M.CD_CAMERA
                       FROM

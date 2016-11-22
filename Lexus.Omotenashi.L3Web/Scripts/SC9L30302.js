@@ -19,6 +19,13 @@ var L30302Biz;
 // 画面データモデル
 var L30302Model;
 
+/**
+ * 呈茶実績入力ウインドウを閉じる
+ * @callback
+ * @param {bool} updated - 更新フラグ
+ */
+var closePopUpTeicyaJisseki;
+
 (function () {
     "use strict";
 
@@ -600,10 +607,10 @@ var L30302Model;
          */
         self.popupTeicya = function (cdKaisya, cdTenpo, rttId, chipNo) {
             var url = L30302Model.Setting.Screen.Teicya +
-                '?CD_KAISYA=' + encodeURIComponent(cdKaisya) +
-                '&CD_TENPO=' + encodeURIComponent(cdTenpo) +
-                '&CD_RTT=' + encodeURIComponent(rttId) +
-                '&NO_RCHIP=' + encodeURIComponent(chipNo);
+                '?cdKaisya=' + encodeURIComponent(cdKaisya) +
+                '&cdTenpo=' + encodeURIComponent(cdTenpo) +
+                '&cdRtt=' + encodeURIComponent(rttId) +
+                '&chipNo=' + encodeURIComponent(chipNo);
             L3Common.openPopup({
                 id: L30302.POPUP,
                 size: [900, 650],
@@ -1342,6 +1349,14 @@ $(function () {
     app.ev.on('SetTodoStatus', function(data) {
         biz.setTodoStatus(data.rttId, data.category);
     });
+
+    /**
+     * 呈茶実績クローズ
+     */
+    closePopUpTeicyaJisseki = function(bool) {
+            L3Common.closePopup(L30302.POPUP);
+    };
+
 
     window.onerror = function (msg, url, line) {
         biz.log.error('OTHER', 'URL:' + url + ', MSG:' + msg);

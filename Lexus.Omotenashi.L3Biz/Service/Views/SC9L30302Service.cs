@@ -842,7 +842,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                         areaCd = tarea,
                         name = row[TenpoAreaM_DTO.MJ_TANAME].ToString(),
                         category = row[TenpoAreaM_DTO.KB_TAREA].ToString(),
-                        max = Decimal.ToInt32((decimal)row[TenpoAreaM_DTO.NU_CAPACITY]),
                         cameraCd = row[WebCameraM_DTO.CD_CAMERA].ToString(),
                         kbManseki = row[TenpoAreaM_DTO.KB_MANSEKI].ToString(),
                         seatAvailableCategory = row[TenpoAreaM_DTO.KB_DISPCAPA].ToString(),
