@@ -31,6 +31,9 @@ var L30303Const;
      */
     L30303Model = {
 
+        /* */
+        CommitAction: "0",
+
         /* 設定 */
         Setting: {
             
@@ -61,6 +64,13 @@ var L30303Const;
      * 画面内定数.
      */
     L30303Const = {
+
+        /* 更新トリガー */
+        ACTION: {
+            NONE: "0",
+            TEICYA_JISSEKI: "1",
+            UPDATE_BUTTON: "2"
+        }
 
     },
 
@@ -105,10 +115,25 @@ var L30303Const;
                 // エラーが発生
                 alert(msg);
             });
+
+            // 来店者変更時のコールバック関数設定
+            OC9L00213.SetCallBackVisitorChage(OC9L00215.CallBackVisitorChange);
+
+            // 来店者削除時のコールバック関数設定
+            OC9L00213.SetCallBackVisitorDelete(OC9L00215.CallBackVisitorDelete);
+
+            // 来店者情報コミット時
+            OC9L00213.SetCallBackCommit(L30303.OC9L00215_Commit);
+
+            // 呈茶実績ボタンをおされた時のコールバック関数
+            OC9L00215.SetCallbackTeicya(L30303.OnClickActual);
+
+            // コミットが成功した時のコールバック関数
+            OC9L00215.SetCallbackCommit(L30303.Close);
         },
 
         /**
-         * 更新
+         * 各ビューを更新(来店者メモ情報以外)
          */
         Commit: function () {
 
@@ -127,31 +152,54 @@ var L30303Const;
         },
         
         /**
+         * 来店者メモ情報を更新
+         */
+        OC9L00215_Commit: function (obj) {
+
+            var action = false;
+            if (L30303Model.CommitAction == L30303Const.ACTION.TEICYA_JISSEKI) {
+                action = true;
+            }
+
+            //// 順番に保存
+            OC9L00215.commit(obj, action)             // お客様情報
+            .done(function () {
+            })
+            .fail(function (msg) {
+                // エラーが発生
+                alert(msg);
+            });
+        },
+        /**
          * 更新ボタンをクリック
          */
         OnClickRegist: function () {
+
+            // 更新ボタンからの処理
+            L30303Model.CommitAction = L30303Const.ACTION.UPDATE_BUTTON;
+
+            // 各ビューの更新処理
+            L30303.Commit();
         },
         
         /**
          * 呈茶実績ボタンをクリック
          */
         OnClickActual: function () {
-            /* 変更内容の登録 */
+
+            // 実績ボタンからの処理
+            L30303Model.CommitAction = L30303Const.ACTION.TEICYA_JISSEKI;
+
+            // 来店者情報コミット時
             L30303.Commit();
         },
 
         /**
          * 画面を閉じる
          */
-        OpenPopupTeicyaJisseki: function (bool) {
-            parent.L30302.closePopup(bool);
-        },
-
-        /**
-         * 画面を閉じる
-         */
         Close: function (bool) {
-            parent.L30302.closePopup(bool);
+            /* 遅延しないとjQueryでエラーとなる (objectがnullと。。。) */
+            setTimeout(function () { parent.L30302.closePopup(false) }, 1);
         }
     },
 
@@ -170,7 +218,7 @@ var L30303Const;
 $(function () {
 
     /* 更新ボタン */
-    $("#30303_regist").on("click", function () {
+    $("#L30303_regist").on("click", function () {
         L30303.OnClickRegist();
     }),
 

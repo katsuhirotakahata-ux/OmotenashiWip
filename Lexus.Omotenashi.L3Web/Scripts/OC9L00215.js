@@ -321,6 +321,16 @@ OC9L00215.CallBackVisitorDelete = function (obj) {
  */
 OC9L00215.CallbackVisitorCommit = function (obj) {
 
+    
+    /* DBにコミット */
+    return OC9L00215.Commit();
+}
+
+/**
+ * 来店者情報画面コールバック関数  来店者情報登録完了時
+ */
+OC9L00215.commit = function (obj, openPopup) {
+
     /* 変更内容を保存 */
     OC9L00215.SaveVisitorInfo();
 
@@ -337,15 +347,6 @@ OC9L00215.CallbackVisitorCommit = function (obj) {
             }
         }
     }
-    
-    /* DBにコミット */
-    return OC9L00215.Commit();
-}
-
-/**
- * 来店者情報画面コールバック関数  来店者情報登録完了時
- */
-OC9L00215.Commit = function () {
 
     var dfd = new jQuery.Deferred();
     var data = OC9L00215.getModel();
@@ -357,6 +358,15 @@ OC9L00215.Commit = function () {
         data: JSON.stringify(data),
         success: function (msg) {
             if (msg == 'OK') {
+
+                // 呈茶実績登録画面遷移
+                if (openPopup == true) {
+                    OC9L00215.openPopupTeicya();   // 呈茶実績画面を表示
+                } else {
+                    if ($.isFunction(OC9L00215.CallbackCommit)) {
+                        OC9L00215.CallbackCommit();
+                    }
+                }
                 dfd.resolve();
             } else {
                 console.error(msg);
@@ -370,7 +380,6 @@ OC9L00215.Commit = function () {
         }
     });
     return dfd.promise();
-    return true;
 }
 
 OC9L00215.getModel = function () {
@@ -459,6 +468,7 @@ $(function () {
         
         // 呈茶実績ボタンを押した時のコールバック
         if ($.isFunction(OC9L00215.CallbackTeicya)) {
+            OC9L00215.ActTeicyaFlg = true;
             OC9L00215.CallbackTeicya();
         } else {
             OC9L00215.openPopupTeicya();

@@ -32,6 +32,22 @@ OC9L00213.TenpoCode = 0;
  */
 OC9L00213.RaitenTutiId = 0;
 
+
+/* Debug */
+// 来店者変更時のコールバック関数設定
+OC9L00213.CallBackVisitorChage = null;
+OC9L00213.SetCallBackVisitorChage = function (func) {
+    OC9L00213.CallBackVisitorChage = func
+};
+OC9L00213.CallBackVisitorDelete = null;
+OC9L00213.SetCallBackVisitorDelete = function (func) {
+    OC9L00213.CallBackVisitorDelete = func
+};
+OC9L00213.CallBackCommit = null;
+OC9L00213.SetCallBackCommit = function (func) {
+    OC9L00213.CallBackCommit = func
+};
+
 /**
  * 来店者情報を読み込みます。
  * @param {string} KaisyaCode - 会社コード
@@ -68,7 +84,12 @@ OC9L00213.load = function(KaisyaCode, TenpoCode, RaitenTutiId) {
  * 来店者情報を保存します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00213.commit = function() {
+OC9L00213.commit = function () {
+
+
+    OC9L00213.CallBackCommit();
+    return;
+
   var dfd = jQuery.Deferred();
   var data = OC9L00213.getModel();
   var result = $.ajax({
@@ -77,7 +98,8 @@ OC9L00213.commit = function() {
     contentType: 'application/json',
     data: JSON.stringify(data),
     success: function(msg) {
-      if (msg == 'OK') {
+        if (msg == 'OK') {
+            OC9L00213.CallBackCommit();
         dfd.resolve();
       } else {
         console.error(msg);
