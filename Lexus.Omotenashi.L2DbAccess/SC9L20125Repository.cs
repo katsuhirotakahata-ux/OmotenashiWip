@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.Interface;
 
@@ -163,47 +164,99 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             try
             {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        DbCommand command = this.Connection.CreateCommand();
+                DbCommand command = this.Connection.CreateCommand();
 
-                        command.Transaction = tx;
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("DELETE ");
+                sql.AppendLine("  FROM TVWL228T ");
+                sql.AppendLine(" WHERE CD_HTSYARYO = :CD_HTSYARYO ");
 
-                        // SQL構築
-                        StringBuilder sql = new StringBuilder();
-                        sql.AppendLine("DELETE ");
-                        sql.AppendLine("  FROM TVWL228T ");
-                        sql.AppendLine(" WHERE CD_HTSYARYO = :CD_HTSYARYO ");
+                command.CommandText = sql.ToString();
 
-                        command.CommandText = sql.ToString();
+                // パラメータ構築
+                command.Add(":CD_HTSYARYO", htsyaryoCd);
 
-                        // パラメータ構築
-                        command.Add(":CD_HTSYARYO", htsyaryoCd);
-
-                        ret = this.ExecuteNonQuery(command);
-
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
+                ret = this.ExecuteNonQuery(command);
             }
-            finally
+            catch (Exception)
             {
-                this.Connection.Close();
+                throw;
             }
 
             return ret;
         }
 
+        /// <summary>
+        /// 非通知車両情報から来店通知情報を取得
+        /// </summary>
+        /// <param name="htsyaryoCd">非通知車両ID</param>
+        /// <returns>処理結果</returns>
+        public DataTable GetRaitenTuti(decimal htsyaryoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T2.* ");
+                sql.AppendLine("   FROM TVWL228T T1 ");
+                sql.AppendLine("  INNER JOIN TVWL225T T2 ");
+                sql.AppendLine("     ON T2.KJ_RIKUSIM = T1.KJ_RIKUSIM ");
+                sql.AppendLine("    AND T2.KB_NOSYASYU = T1.KB_NOSYASYU ");
+                sql.AppendLine("    AND T2.CD_NOGYOTAI = T1.CD_NOGYOTAI ");
+                sql.AppendLine("    AND T2.NO_NOSEIRI = T1.NO_NOSEIRI ");
+                sql.AppendLine("    AND T2.CD_UKEST = :CD_UKEST ");
+                sql.AppendLine("    AND TO_CHAR(T2.DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                sql.AppendLine("  WHERE T1.CD_HTSYARYO = :CD_HTSYARYO "); 
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.NonNotification);
+                command.Add(":CD_HTSYARYO", htsyaryoCd);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店通知情報を更新する
+        /// </summary>
+        /// <param name="raintenTutiId">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        public int UpdateRaitenTuti(decimal raintenTutiId)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" UPDATE TVWL225T ");
+                sql.AppendLine("    SET CD_UKEST = :CD_UKEST ");
+                sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", raintenTutiId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
         #endregion
     }
 }

@@ -59,6 +59,7 @@
     <Compile Include="Models\IC9L20136RequestXmlData.cs" />
     <Compile Include="Models\IC9L20136ResponseXmlData.cs" />
     <Compile Include="Models\NonNotifyTypeData.cs" />
+    <Compile Include="Models\SC9L20125VisitInfoModel.cs" />
     <Compile Include="Models\SC9L20115AndonAreaData.cs" />
     <Compile Include="Models\SC9L20115AreaData.cs" />
     <Compile Include="Models\SC9L20115FaceAreaData.cs" />
