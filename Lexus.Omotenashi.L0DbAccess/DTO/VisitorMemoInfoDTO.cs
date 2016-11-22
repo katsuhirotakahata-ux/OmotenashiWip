@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 顧客ID
         /// </summary>
         [Column("CD_CSTMR")]
-        public decimal? cstmrId { get; set; }
+        public decimal cstmrId { get; set; }
 
         /// <summary>
         /// 前回呈茶名称

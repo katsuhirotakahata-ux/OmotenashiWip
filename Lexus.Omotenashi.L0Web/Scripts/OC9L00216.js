@@ -240,12 +240,10 @@ var L00216Const;
         },
 
         /* ポップアップのクローズ依頼 */
-        _requestClosePopup: function () {
-            if (parent.L30302 == null) {
-                parent.L30303.closePopup(true);
-            } else {
-                parent.L30302.closePopup(true);
-            }
+        _requestClosePopup: function (bool) {
+
+            /* 本画面を閉じる */
+            parent.closePopUpTeicyaJisseki(bool);
             return false;
         }
     }

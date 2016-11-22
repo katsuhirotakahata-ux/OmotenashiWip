@@ -29,5 +29,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="CstmrId"></param>
         /// <returns></returns>
         CustomerDetailsVisitorMemoVisitorInfo GetVisitorInfo(string CdKaisya, string CdTenpo, decimal CstmrId);
+
+        /// <summary>
+        /// 来店者メモ情報を登録
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="visitorMemo"></param>
+        /// <returns></returns>
+        int SetVisitorMemoInfo(string cdKaisya, string cdTenpo, List<CustomerDetailsVisitorMemoVisitorInfo> visitorMemo);
+
     }
 }

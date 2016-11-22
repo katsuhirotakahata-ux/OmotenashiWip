@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="cdRtt"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public ActionResult Index(string cdKaisya, string cdTenpo, decimal cdRtt, string chipNo)
+        public ActionResult Index(string cdKaisya, string cdTenpo, decimal cdRtt, decimal chipNo)
         {
             Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, cdRtt, chipNo));
 

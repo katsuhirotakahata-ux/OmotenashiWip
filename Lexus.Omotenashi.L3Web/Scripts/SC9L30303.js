@@ -90,13 +90,13 @@ var L30303Const;
 
             // 並列に読み込み
             $.when(
-                //OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),
-                OC9L00207.load(kaisyaCd, vclCd, cstmrCd),
-                //OC9L00210.load(kaisyaCd, todoId),
-                //OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd),
-                //OC9L00213.load(kaisyaCd, tenpoCd, rttCd),
-                OC9L00214.load(kaisyaCd, tenpoCd, rttCd),
-                OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo)
+                //OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),             // お客様情報
+                OC9L00207.load(kaisyaCd, vclCd, cstmrCd),                    // 車両情報
+                OC9L00214.load(kaisyaCd, tenpoCd, rttCd),                    // 作業状況
+                OC9L00213.load(kaisyaCd, tenpoCd, rttCd),                    // 来店者情報
+                OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo)//,   // 来店者メモ情報
+                //OC9L00210.load(kaisyaCd, todoId)//,                            // 留意事項
+                //OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd)               // ToDoリスト 
             )
             .done(function () {
                 // 全データの読み込みが完了
@@ -113,18 +113,38 @@ var L30303Const;
         Commit: function () {
 
           //// 順番に保存
-          OC9L00206.commit()
-          .then(OC9L00207.commit)
-          .then(OC9L00210.commit)
-          .then(OC9L00211.commit)
-          .then(OC9L00212.commit)
+          OC9L00206.commit()             // お客様情報
+          .then(OC9L00213.commit)        // 来店者情報
+          //.then(OC9L00210.commit)        // 留意事項
+          //.then(OC9L00211.commit)        // ToDoリスト 
           .done(function () {
-              L30303.Close(true);
+              //
           })
           .fail(function (msg) {
               // エラーが発生
               alert(msg);
           });
+        },
+        
+        /**
+         * 更新ボタンをクリック
+         */
+        OnClickRegist: function () {
+        },
+        
+        /**
+         * 呈茶実績ボタンをクリック
+         */
+        OnClickActual: function () {
+            /* 変更内容の登録 */
+            L30303.Commit();
+        },
+
+        /**
+         * 画面を閉じる
+         */
+        OpenPopupTeicyaJisseki: function (bool) {
+            parent.L30302.closePopup(bool);
         },
 
         /**
@@ -151,9 +171,7 @@ $(function () {
 
     /* 更新ボタン */
     $("#30303_regist").on("click", function () {
-
-        /* 変更内容の登録 */
-        L30303.Commit();
+        L30303.OnClickRegist();
     }),
 
     /* 閉じるボタン */

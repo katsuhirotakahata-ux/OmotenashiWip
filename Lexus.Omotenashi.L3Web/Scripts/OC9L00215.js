@@ -16,6 +16,7 @@ OC9L00215.setControllerPath = function (path) {
  * 来店者メモ情報を管理するコントローラへのパス
  */
 OC9L00215.controllerPath = 'OC9L00215';
+OC9L00215.TeicyacontrollerPath = 'SC9L30304';
 
 /**
  * 内部メモリ
@@ -35,8 +36,8 @@ OC9L00215.ChangeMemoInfo = [];           /* 変更されたメモ情報         
 /**
  * コールバック関数
  */
-OC9L00215.CallbackIsMemoInput = null;    /* 変更されたメモ情報の入力が正しい */
-OC9L00215.CallbackCommit = null;         /* コミット後のコールバック関数     */
+OC9L00215.CallbackTeicya = null;         /* 呈茶実績ボタンを押した時のコールバック関数 */
+OC9L00215.CallbackCommit = null;         /* コミット後のコールバック関数               */
 
 OC9L00215.GetString = function (str) {
     var ret = "";
@@ -97,8 +98,8 @@ OC9L00215.setModel = function (data) {
     OC9L00215.InitNoTable = OC9L00215.GetString(data.chipInfo.CdTableNo);
 
     // 選択中の来店者情報を保持
-    OC9L00215.SelectVisitorInfo = OC9L00215.GetVisitorInfoObj(data.CstmrId,
-                                                              data.chipInfo.KaotutiId,
+    OC9L00215.SelectVisitorInfo = OC9L00215.GetVisitorInfoObj(data.visitorInfo.cstmrId,
+                                                              data.visitorInfo.KaotutiId,
                                                               data.visitorInfo.BeforTeicya,
                                                               data.visitorInfo.MjRtMemo);
 
@@ -110,7 +111,7 @@ OC9L00215.setModel = function (data) {
 
     // テーブルエリアコードを設定
     OC9L00215.SetTableNo(OC9L00215.InitCdTArea);
-    
+
     // エリアの初期選択
     if (OC9L00215.InitCdTArea == "") {
         $('#OC9L00215_ddArea').val(OC9L00215.TArea[0].cdTArea);
@@ -118,6 +119,8 @@ OC9L00215.setModel = function (data) {
         $('#OC9L00215_ddArea').val(OC9L00215.InitCdTArea);
     }
     $('#OC9L00215_ddTable').val(OC9L00215.InitNoTable);
+
+
 }
 
 /**
@@ -163,17 +166,17 @@ OC9L00215.SetTableNo = function (cdTArea) {
 }
 
 /**
- * 来店者メモの入力チェックのコールバック関数
- */
-OC9L00215.SetCallbackIsMemoInput = function (func) {
-    OC9L00215.CallbackIsMemoInput = func;
-}
-
-/**
  * 来店者メモの更新後のコールバック関数
  */
 OC9L00215.SetCallbackCommit = function (func) {
     OC9L00215.CallbackCommit = func;
+}
+
+/**
+ * 呈茶実績ボタンを押した時のコールバック処理
+ */
+OC9L00215.SetCallbackTeicya = function (func) {
+    OC9L00215.CallbackTeicya = func;
 }
 
 /**
@@ -358,6 +361,7 @@ OC9L00215.Commit = function () {
             } else {
                 console.error(msg);
                 dfd.reject('来店者メモ情報登録に失敗: ' + msg);
+                alert(msg);
             }
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -370,41 +374,74 @@ OC9L00215.Commit = function () {
 }
 
 OC9L00215.getModel = function () {
-    var data = {
-        chipInfo: null,
-        TeicyaSiji: null,
-        visitor: []
-    };
+
+    // パラメータ設定
+    var ret = {
+        wrtData: {
+            cdKaisya: OC9L00215.cdKaisya,
+            cdTenpo: OC9L00215.cdTenpo,
+            rttId: OC9L00215.rttId,
+            chipNo: OC9L00215.chipNo,
+            IsAreaChange: false,
+            cdTArea: null,
+            cdTableNo: null,
+            kbTeicya: "0"
+        },
+        visitorMemo: []
+    }
 
     // テーブル情報セット
-    if (($('#OC9L00215_ddTable option:selected').val() != OC9L00215.InitCdTArea) ||
-        ($('#OC9L00215_ddArea option:selected').val() != OC9L00215.InitNoTable)) {
-        area = {
-            cdTarea: $('#OC9L00215_ddArea option:selected').val(),
-            cdTableNo: $('#OC9L00215_ddTable option:selected').val(),
-        };
+    ret.wrtData.cdTArea = $('#OC9L00215_ddArea option:selected').val();
+    ret.wrtData.cdTableNo = $('#OC9L00215_ddTable option:selected').val();
+
+    if ((ret.wrtData.cdTArea != OC9L00215.InitCdTArea) || (ret.wrtData.cdTableNo != OC9L00215.InitNoTable)) {
+        ret.wrtData.IsAreaChange = true;
     }
 
     // 呈茶指示
     if ($('#OC9L00215_TeicyaSiji:checked').val() == "on") {
-        data.TeicyaSiji = "1";
+        ret.wrtData.kbTeicya = "1";    // 指示
     }
 
+    // 来店者メモ情報(変更分)
     if (OC9L00215.ChangeMemoInfo.length > 0) {
-
-        // 来店者情報セット
         for (var i = 0; i < OC9L00215.ChangeMemoInfo.length ; i++) {
-            var obj = {
-                cstmrId: "1",
+            ret.visitorMemo.push({
+                cstmrId: OC9L00215.ChangeMemoInfo[i].cstmrId,
                 KaotutiId: OC9L00215.ChangeMemoInfo[i].kaotutiId,
                 BeforTeicya: OC9L00215.ChangeMemoInfo[i].befTeicya,
                 MjRtMemo: OC9L00215.ChangeMemoInfo[i].memo
-            };
-            data.visitor.push(obj);
+            });
         }
     }
 
-    return { VisitorData: data };
+    return ret;
+}
+
+OC9L00215.openPopupTeicya = function () {
+    
+    var html = [];
+    html.push('<div id = "OC9L00215_Teicya_popup" ');
+    html.push('  style = "position: absolute;');
+    html.push('           top:15%; left:30%;');
+    html.push('           z-index:2000;"');
+    html.push('  >');
+    html.push('  <iframe id = "OC9L00215_Teicya_popupFrame"  ');
+    html.push('         src = "' + OC9L00215.TeicyacontrollerPath + '?cdKaisya=' + OC9L00215.cdKaisya + '&cdTenpo=' + OC9L00215.cdTenpo + '&cdRtt=' + OC9L00215.rttId + '&chipNo=' + OC9L00215.chipNo + '" ');
+    html.push('       style = "height:800px;');
+    html.push('                width: 650px;');
+    html.push('                top: 0; left: 0;');
+    html.push('                border: 0; margin: 0; padding: 0; border-radius: 5px;');
+    html.push('                overflow: hidden;"');
+    html.push('  />');
+    html.push('</div>');
+    html.push('<div id="OC9L00215_Teicya_panel" class="L3-WaitPanel" style="z-index:1999"></div>');
+    $('body').append(html.join(''));
+}
+
+OC9L00215.closePopupTeicya = function () {
+    $('#OC9L00215_Teicya_panel').remove("");
+    $('#OC9L00215_Teicya_popup').remove("");
 }
 
 /**
@@ -415,6 +452,18 @@ $(function () {
     /* テーブルエリア変更 */
     $('#OC9L00215_ddArea').on('change', function () {
         OC9L00215.SetTableNo($('#OC9L00215_ddArea option:selected').val());
+    })
+
+    /* 呈茶実績ボタン */
+    $('#OC9L00215_TeicyaActual').on('click', function () {
+        
+        // 呈茶実績ボタンを押した時のコールバック
+        if ($.isFunction(OC9L00215.CallbackTeicya)) {
+            OC9L00215.CallbackTeicya();
+        } else {
+            OC9L00215.openPopupTeicya();
+        }
+
     })
 
 
@@ -439,11 +488,7 @@ $(function () {
     })
     $('#commit').on('click', function () {
 
-        var obj = [{ cstmrId: 1, kaotutiId: 1 },
-                   { cstmrId: 2, kaotutiId: 2 },
-                   { cstmrId: 3, kaotutiId: 3 },
-                   { cstmrId: 4, kaotutiId: 4 },
-                   { cstmrId: 5, kaotutiId: 5 }];
+        var obj = [];
 
 
         OC9L00215.CallbackVisitorCommit(obj);
@@ -451,6 +496,10 @@ $(function () {
 
 });
 
+/* 呈茶実績画面を閉じる */
+function closePopUpTeicyaJisseki(bool) {
+    OC9L00215.closePopupTeicya();
+}
 
 /**
  * 一週間を示すミリ秒

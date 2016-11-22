@@ -38,9 +38,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 画面表示
         /// </summary>
         /// <returns>View</returns>
-        public ActionResult Index(string CD_KAISYA, string CD_TENPO, decimal CD_RTT, int NO_RCHIP)
+        public ActionResult Index(string cdKaisya, string cdTenpo, decimal cdRtt, int chipNo)
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(CD_KAISYA, CD_TENPO));
+            Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
 
             try
             {
@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 表示項目を取得する
                 L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
-                Model = L0Service.OC9L00216.GetTeicyaJissekiInfo(CD_KAISYA, CD_TENPO, CD_RTT, NO_RCHIP);
+                Model = L0Service.OC9L00216.GetTeicyaJissekiInfo(cdKaisya, cdTenpo, cdRtt, chipNo);
 
 
                 // コミット
@@ -74,7 +74,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Abort();
             }
 
-            Log.Info(LogUtil.CreateCommonEndMsg(CD_KAISYA, CD_TENPO));
+            Log.Info(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
             return View(Model);
         }
 

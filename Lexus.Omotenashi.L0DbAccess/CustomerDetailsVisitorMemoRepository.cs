@@ -142,5 +142,34 @@ namespace Lexus.Omotenashi.L0DbAccess
             return data;
         }
 
+        /// <summary>
+        /// 来店者メモ情報を更新
+        /// </summary>
+        /// <param name="cstmrId"></param>
+        /// <param name="memo"></param>
+        /// <returns></returns>
+        public int SetVisitorMemo(decimal cstmrId, string memo)
+        {
+
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 来店者メモ更新(SC9L00215-4)");
+            sb.AppendLine(" UPDATE TVWL010T               ");
+            sb.AppendLine("    SET MJ_RTMEMO = :MJ_RTMEMO ");
+            sb.AppendLine("  WHERE CD_CSTMR  = :CD_CSTMR  ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_CSTMR", cstmrId);
+            if (memo == null)
+            {
+                command.Add(":MJ_RTMEMO", DBNull.Value);
+            }
+            else 
+            {
+                command.Add(":MJ_RTMEMO", memo);
+            }
+
+            return this.ExecuteNonQuery(command);
+        }
     }
 }

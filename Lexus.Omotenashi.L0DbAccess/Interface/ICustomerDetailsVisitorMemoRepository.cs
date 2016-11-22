@@ -36,5 +36,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="chipNo"></param>
         /// <returns></returns>
         CustomerDetailsVisitorMemoChipInfoDTO GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo);
+
+        /// <summary>
+        /// 来店者情報を登録
+        /// </summary>
+        /// <param name="cstmrId"></param>
+        /// <param name="memo"></param>
+        /// <returns></returns>
+        int SetVisitorMemo(decimal cstmrId, string memo);
+
     }
 }
