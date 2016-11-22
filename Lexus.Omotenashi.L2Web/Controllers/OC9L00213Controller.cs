@@ -28,6 +28,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return View();
         }
 
+        private L0ServiceContext l0ServiceContent = null;
+
         /// <summary>
         /// 来店者情報を読み込みます。
         /// </summary>
@@ -69,6 +71,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
 
                 L0ServiceContext l0Context = new L0ServiceContext("SC9L20116", this.Context);
+                var modiflyFlg = false;
+                var deleteFlg = false;
+
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
                     switch (visitor.actionFlg)
@@ -80,11 +85,40 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         case 1://modify
                             l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
                                                                                            visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
+                            if (!modifyFlg) {
+                                modifyFlg = true;
+                            }
                             break;
                         case 2://del
                             l0Context.FaceAuthenticationService.UnLinkFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd);
+                            if (!deleteFlg)
+                            {
+                                deleteFlg = true;
+                            }
                             break;
                     }
+                }
+
+                if (modiflyFlg || deleteFlg)
+                {
+                    Dictionary<string, string> Parameter = new Dictionary<string, string>();
+                    Parameter["KAIYACD"] = model.visitorList[0].kaiyaCd;
+                    Parameter["TENPOCD"] = model.visitorList[0].tenpoCd.PadRight(3, ' ');
+                    Parameter["TUTI"] = model.visitorList[0].rttCd;
+                }
+
+                if (modiflyFlg) {
+                    l0ServiceContent.GeneralPurposeNotification.Notify(model.visitorList[0].kaiyaCd
+                                                                     , model.visitorList[0].tenpoCd.PadRight(3, ' ')
+                                                                     , "4240"
+                                                                     , parameters);
+                }
+
+                if (deleteFlg) {
+                    l0ServiceContent.GeneralPurposeNotification.Notify(model.visitorList[0].kaiyaCd
+                                                                     , model.visitorList[0].tenpoCd.PadRight(3, ' ')
+                                                                     , "4250"
+                                                                     , parameters);
                 }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

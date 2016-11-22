@@ -55,6 +55,10 @@ OC9L00213.SetCallBackVisitorChage = function (CallBackVisitorChage) {
     fCallBackCommit = CallBackCommit;
 }
 
+fCallBackCommit = function () {
+    alert("1");
+}
+
 /**
  * 削除データ情報
  */
@@ -107,7 +111,24 @@ OC9L00213.commit = function() {
     data: JSON.stringify(data),
     success: function(msg) {
       if (msg == 'OK') {
-        dfd.resolve();
+          dfd.resolve();
+
+          //他部品との連携処理
+          if (fCallBackCommit && (typeof fCallBackCommit === 'function')) {
+              var obA = [];
+              for (var item in data['visitorList']) {
+                  if (item.actionFlg < 2) {
+                      var obit = {
+                          cstmrId: item.cstmrId,
+                          kaotutiId: item.kaotutiId,
+                      };
+                      obA.push(obit);
+                  }
+              }
+              var ob = JSON.stringify(obA);
+              fCallBackCommit(ob);
+          }
+
       } else {
         console.error(msg);
         dfd.reject('来店者情報の保存に失敗: ' + msg);
@@ -365,6 +386,7 @@ OC9L00213.getModel = function () {
                 tenpoCd: OC9L00213.TenpoCode,
                 rttCd: OC9L00213.RaitenTutiId,
                 kaotutiCd: $('.faceList:not(.pac) span:eq(' + index + ') img').attr('id'),
+                cstmrCd:$('.faceList:not(.pac) span:eq(' + index + ')').attr('id'),
                 okyakuseKn: $('#kanasei', element).val(),
                 okyakumeKn: $('#kanamei', element).val(),
                 okyakumKj: $('#kanzime', element).val(),
@@ -380,6 +402,7 @@ OC9L00213.getModel = function () {
                 tenpoCd: OC9L00213.TenpoCode,
                 rttCd: OC9L00213.RaitenTutiId,
                 kaotutiCd: $('.faceList:not(.pac) span:eq(' + index + ') img').attr('id'),
+                cstmrCd: $('.faceList:not(.pac) span:eq(' + index + ')').attr('id'),
                 okyakuseKn: $('#kanasei', element).val(),
                 okyakumeKn: $('#kanamei', element).val(),
                 okyakumKj: $('#kanzime', element).val(),
