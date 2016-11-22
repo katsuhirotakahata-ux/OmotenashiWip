@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        public int DilVisitor(string kaisyaCd, string tenpoCd, int rttCd, int[] cstmrCd)
+        public int DelVisitor(string kaisyaCd, string tenpoCd, int rttCd, int[] cstmrCd)
         {
             var ret = (int)ErrCode.OK;
             Log.Info(string.Format("DilVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
@@ -205,12 +205,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             SqlTraceLog(LogDiv.SQL_START, "MinZokugara");
             //list = this.DbContext.VisitorRepository.
 
-            if (ret == 0)
+            if (list.Count == 0)
                 throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
                                                          "パラメータ:" + "zokugaraKb:" + zokugaraKb +
                                                          " sakuseiDt:" + sakuseiDt);
             SqlTraceLog(LogDiv.SQL_END, "MinZokugara");
-            return ret;
+            return list;
         }
 
         ////private int GetPicture(int rttCd)
