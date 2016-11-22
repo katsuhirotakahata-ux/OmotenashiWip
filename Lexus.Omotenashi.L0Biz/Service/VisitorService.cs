@@ -106,7 +106,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public int DelVisitor(string kaisyaCd, string tenpoCd, int rttCd, int[] cstmrCd)
         {
             var ret = (int)ErrCode.OK;
-            Log.Info(string.Format("DilVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+            Log.Info(string.Format("DelVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
             var watch = Stopwatch.StartNew();
             // 必須項目チェック
@@ -129,7 +129,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if(set == 0)
                 //TODO 顔写真登録をを呼び出して戻り値が失敗の場合記述
 
-            Log.Info(string.Format("DilVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                Log.Info(string.Format("DelVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
         
