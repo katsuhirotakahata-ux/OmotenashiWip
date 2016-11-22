@@ -284,8 +284,9 @@ $(function () {
         nowShowArea.html("");
 
         // 選択されたエリアを表示する。
-        $(".tabHeader.active").removeClass("active").removeClass("seach");
+        $(".tabHeader.active").removeClass("active").removeClass("seach").removeClass("newNotified");
 
+        $(this).removeClass("active").removeClass("seach").removeClass("newNotified");
         $(this).addClass("active");
         var idx = $(this).data("idx");
         $("[data-detail='" + idx + "']").show();
@@ -403,7 +404,8 @@ $(function () {
         var targetChip = $(this).parents(".visitChip");
         var postParam = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
-            CameraCode: $(targetChip).find("#GCameraCode").val()
+            CameraCode: $(targetChip).find("#GCameraCode").val(),
+            KokyakuId: $(targetChip).find("#KokyakuId").val()
         };
 
         L2Common.executePost(
@@ -458,7 +460,8 @@ $(function () {
 
         var postParam = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
-            CameraCode: $(targetChip).find("#GCameraCode").val()
+            CameraCode: $(targetChip).find("#GCameraCode").val(),
+            KokyakuId: $(targetChip).find("#KokyakuId").val()
         };
 
         L2Common.executePost(
@@ -494,7 +497,8 @@ $(function () {
         var postParam = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),
             HtSyaryoId: $(targetChip).find("#HtSyaryoId").val(),
-            CameraCode: $(targetChip).find("#GCameraCode").val()
+            CameraCode: $(targetChip).find("#GCameraCode").val(),
+            KokyakuId: $(targetChip).find("#KokyakuId").val()
         };
 
         L2Common.executePost(
