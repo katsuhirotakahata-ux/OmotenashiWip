@@ -318,7 +318,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             StringFormatKey2Value(ref subject, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
 
                             string mjKatudo = string.Empty;
-                            if (info.PlanInfoList != null)
+                            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
                             {
                                 info.PlanInfoList.Sort();
                                 mjKatudo = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, info.PlanInfoList[0].CdNyusyukko);
@@ -338,7 +338,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             StringFormatKey2Value(ref body, "CD_NOGYOTAI", notifyEntity.CdNogyotai);
                             StringFormatKey2Value(ref body, "NO_NOSEIRI", notifyEntity.NoNoseiri);
 
-                            SendGMail(recipientMail, CdMailSettingBM.Rows[0]["MJ_FROM"].ToString(), CdMailSetting, subject, body, new Attachment[] { });
+                            SendGMail(recipientMail, CdMailSettingBM.Rows[0]["MJ_FROM"].ToString(), CdMailSettingBM.Rows[0]["MJ_REPLYTO"].ToString(), CdMailSetting, subject, body, new Attachment[] { });
                         }
                     }
                 }
@@ -525,7 +525,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     {
                         notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + '/' + PlanInfo.KjMokuteki;
                     }
-                    if (notifyEntity.MjRtmokuteki.Length > 50)
+                    if (notifyEntity.MjRtmokuteki != null && notifyEntity.MjRtmokuteki.Length > 50)
                     {
                         notifyEntity.MjRtmokuteki.Remove(50);
                     }
@@ -699,7 +699,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return dest;
         }
 
-        static void SendGMail(string toAddresses, string fromAddress, DataTable CdMailSetting, string subject, string body, Attachment[] attachment)
+        static void SendGMail(string toAddresses, string fromAddress, string replyTo, DataTable CdMailSetting, string subject, string body, Attachment[] attachment)
         {
             string accessToken = GetAccessToken(CdMailSetting.Rows[0]["MJ_SETTING3"].ToString()
                                                , CdMailSetting.Rows[0]["MJ_SETTING4"].ToString()
@@ -723,6 +723,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             string message =
                 "To: " + toAddresses + "\r\n"
                 + "From: " + fromAddress + "\r\n"
+                + "Reply-To: " + replyTo + "\r\n"
                 + "Subject: " + encodedSubject + "\r\n"
                 + "MIME-Version: 1.0\r\n"
                 + contentType
