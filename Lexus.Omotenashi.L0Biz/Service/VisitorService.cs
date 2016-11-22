@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        public int DilVisitor(string kaisyaCd, string tenpoCd, int rttCd, int[] cstmrCd)
+        public int DelVisitor(string kaisyaCd, string tenpoCd, int rttCd, int[] cstmrCd)
         {
             var ret = (int)ErrCode.OK;
             Log.Info(string.Format("DilVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
@@ -126,7 +126,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //TODO 顔写真登録を呼び出す
-            var set = SetPicture(kaisyaCd, tenpoCd, rttCd);
+            var set = SetMainChipCustomer(kaisyaCd, tenpoCd, rttCd);
             if(set == 0)
                 //TODO 顔写真登録をを呼び出して戻り値が失敗の場合記述
 
@@ -155,7 +155,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public int SetPicture(string kaisyaCd, string tenpoCd, int rttCd)
+        public int SetMainChipCustomer(string kaisyaCd, string tenpoCd, int rttCd)
         {
             Log.Info(string.Format("SetPicture Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
                                   , kaisyaCd, tenpoCd, rttCd));
