@@ -17,7 +17,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    
+
     public class VisitorService : BaseService<L0ServiceContext, L0DbAccessContext>, IVisitorService
     {
 
@@ -39,8 +39,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             OK = 0                            /* Errなし                    */
         }
-       
-                   
+
+
         #endregion
 
         #region メソッド
@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
-            
+
             DateTime now = DateTime.Now; // 現在時刻
 
             //// 来店者情報を作成
@@ -91,9 +91,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //    InsertSyaryoIdoRirekiStatus(ck, arg, now, txn);
             //}
 
-            Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Info(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
-         
+
         }
 
         /// <summary>
@@ -118,14 +118,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
             //顧客IDの数だけループ開始
-            for (int i = 0; i < cstmrCd.Length; i++ )
+            for (int i = 0; i < cstmrCd.Length; i++)
             {
-                DelUpdeatVisitor(kaisyaCd, tenpoCd, rttCd, cstmrCd[i]);
+                DelUpdateVisitor(kaisyaCd, tenpoCd, rttCd, cstmrCd[i]);
             }
 
             // 顔写真登録を呼び出す
             ret = SetMainChipCustomer(kaisyaCd, tenpoCd, rttCd);
-            
+
             Log.Info(string.Format("DelVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
@@ -137,17 +137,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
-        private void DelUpdeatVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
+        private void DelUpdateVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
-            SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
+            SqlTraceLog(LogDiv.SQL_START, "DelUpdateVisitor");
             var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
             if (ret == 0)
-                throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
+                throw new ApplicationException("DB Update Err (AC9L30312 DelUpdateVisitor " +
                                                          "パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                          " tenpoCd:" + tenpoCd +
                                                          " RttCd:" + rttCd.ToString() +
                                                          " cstmrCd:" + cstmrCd.ToString());
-            SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
+            SqlTraceLog(LogDiv.SQL_END, "DelUpdateVisitor");
         }
 
         /// <summary>
@@ -159,7 +159,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int SetMainChipCustomer(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
-            Log.Info(string.Format("SetPicture Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
+            Log.Info(string.Format("SetMainChipCustomer Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
                                   , kaisyaCd, tenpoCd, rttCd));
             var watch = Stopwatch.StartNew();
             var ret = (int)ErrCode.OK;
@@ -170,20 +170,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
-            List<VisitorCustomerInfoDTO> list = new List<VisitorCustomerInfoDTO>();
+            //来店客情報取得 
+            List<VisitorCustomerInfoDTO> list = GetAllCustomer(rttCd);
 
-            //来店客情報取得
-            list = GetCustomerAll(rttCd);
-
-            if(list.Count >= 1){
+            if (list.Count >= 0)
+            {
                 //来店者情報_最少の続柄で顧客IDを更新
-                SetCustomerMin(kaisyaCd, tenpoCd, rttCd, list[0].cstmrCd);
-            }else if(list.Count == 0){
+                SetNearCustomer(kaisyaCd, tenpoCd, rttCd, list[0].cstmrCd);
+            }
+            else
+            {
                 //来店者情報_メインチップ更新
-                SetCustomerMeinChip(kaisyaCd, tenpoCd, rttCd);
+                SetMainCustomer(kaisyaCd, tenpoCd, rttCd);
             }
 
-            Log.Info(string.Format("SetPicture End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Info(string.Format("SetMainChipCustomer End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
 
@@ -192,17 +193,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        private List<VisitorCustomerInfoDTO> GetCustomerAll(decimal rttCd)
+        private List<VisitorCustomerInfoDTO> GetAllCustomer(decimal rttCd)
         {
-            List<VisitorCustomerInfoDTO> getDate = new List<VisitorCustomerInfoDTO>();
-            SqlTraceLog(LogDiv.SQL_START, "GetCustomerAll");
-
-            getDate = this.DbContext.VisitorRepository.GetCstmrDate(rttCd);
-            
-            if (getDate.Count == 0)
-                throw new ApplicationException("DB Select Err (AC9L30312 GetCustomerAll " + 
-                                                               " RttCd:" + rttCd.ToString());
-            SqlTraceLog(LogDiv.SQL_END, "GetCustomerAll");
+            SqlTraceLog(LogDiv.SQL_START, "GetAllCustomer");
+            List<VisitorCustomerInfoDTO> getDate = this.DbContext.VisitorRepository.GetCustomerData(rttCd);
+            SqlTraceLog(LogDiv.SQL_END, "GetAllCustomer");
             return getDate;
         }
 
@@ -213,17 +208,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
-        private void SetCustomerMin(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
+        private void SetNearCustomer(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
-            SqlTraceLog(LogDiv.SQL_START, "SetCustomerMin");
-            var ret = this.DbContext.VisitorRepository.UpdateCustomerMin(kaisyaCd, tenpoCd, rttCd, cstmrCd);
+            SqlTraceLog(LogDiv.SQL_START, "SetNearCustomer");
+            var ret = this.DbContext.VisitorRepository.UpdateNearCustomer(kaisyaCd, tenpoCd, rttCd, cstmrCd);
             if (ret == 0)
-                throw new ApplicationException("DB Update Err (AC9L30312 SetCustomerMin " +
-                                                         " パラメータ:" + "kaisyaCd:" + kaisyaCd + 
-                                                         " tenpoCd:" + tenpoCd + 
-                                                         " rttCd:" + rttCd.ToString() + 
+                throw new ApplicationException("DB Update Err (AC9L30312 SetNearCustomer " +
+                                                         " パラメータ:" + "kaisyaCd:" + kaisyaCd +
+                                                         " tenpoCd:" + tenpoCd +
+                                                         " rttCd:" + rttCd.ToString() +
                                                          " cstmrCd:" + cstmrCd.ToString());
-            SqlTraceLog(LogDiv.SQL_END, "SetCustomerMin");
+            SqlTraceLog(LogDiv.SQL_END, "SetNearCustomer");
         }
 
         /// <summary>
@@ -232,109 +227,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
-        private void SetCustomerMeinChip(string kaisyaCd, string tenpoCd, decimal rttCd)
+        private void SetMainCustomer(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
-            SqlTraceLog(LogDiv.SQL_START, "SetCustomerMeinChip");
-            var ret = this.DbContext.VisitorRepository.UpdateCustomerMeinChip(kaisyaCd, tenpoCd, rttCd);
+            SqlTraceLog(LogDiv.SQL_START, "SetMainCustomer");
+            var ret = this.DbContext.VisitorRepository.UpdateMainChipCustomer(kaisyaCd, tenpoCd, rttCd);
             if (ret == 0)
-                throw new ApplicationException("DB Update Err (AC9L30312 SetCustomerMeinChip " +
+                throw new ApplicationException("DB Update Err (AC9L30312 SetMainCustomer " +
                                                          "パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                          " tenpoCd:" + tenpoCd +
                                                          " RttCd:" + rttCd.ToString());
-            SqlTraceLog(LogDiv.SQL_END, "SetCustomerMeinChip");
+            SqlTraceLog(LogDiv.SQL_END, "SetMainCustomer");
         }
-
-        //TODO 下記は使用不可
-
-        /// <summary>
-        /// 来店者ステータスに新規レコード作成
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="arg">受付情報データクラス</param>
-        /// <param name="now">現在時刻</param>
-        /// <param name="txn">トランザクション</param>
-        //private void InsertVisitorStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
-        //{
-        //    var insertData = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
-        //    //insertData.CdKaisya = ck.KaisyaCd;
-        //    //insertData.CdTenpo = ck.TenpoCd;
-        //    insertData.CdRtt = arg.RttCd;
-        //    //insertData.CdTarea = L3Constant.DB.KB_TAREA.ACCEPT_COMP;
-        //    //insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
-
-        //    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
-        //    DbContext.Insert<VisitorTenpoInfoT_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
-        //    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
-        //}
-
-        /// <summary>
-        /// 呈茶ステータスに新規レコード作成
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="arg">受付情報データクラス</param>
-        /// <param name="seq">連番</param>
-        /// <param name="now">現在時刻</param>
-        /// <param name="txn">トランザクション</param>
-        //private void InsertTeicyaStatus(CommonKey ck, ReceptionInfo arg, int seq, DateTime now, DbTransaction txn)
-        //{
-        //    var insertData = new VisitorStatusT_DTO(FUNC_ID, UserId);
-        //    insertData.CdKaisya = ck.KaisyaCd;
-        //    insertData.CdTenpo = ck.TenpoCd;
-        //    insertData.CdRtt = arg.RttCd;
-        //    //insertData.NuSeq = seq;
-        //    //insertData.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
-
-        //    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
-        //    DbContext.Insert<VisitorStatusT_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
-        //    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
-        //}
-
-        /// <summary>
-        /// 車両ステータステーブルに新規レコード作成
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="arg">受付情報データクラス</param>
-        /// <param name="now">現在時刻</param>
-        /// <param name="txn">トランザクション</param>
-        //private void InsertSyaryoStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
-        //{
-        //    //var insertData = new TVWL306T_DTO(FUNC_ID, UserId);
-        //    ////insertData.CdKaisya = ck.KaisyaCd;
-        //    ////insertData.CdTenpo = ck.TenpoCd;
-        //    //insertData.CdRtt = arg.RttCd;
-        //    //insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
-        //    //insertData.CdSttsWork = L3Constant.DB.CD_STTSWORK.WAIT;
-        //    ////insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
-        //    //insertData.KbSttsKaiso = L3Constant.DB.KB_KAISOST.NONE;
-
-        //    //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
-        //    //DbContext.Insert<TVWL306T_DTO>(insertData, false, txn);
-        //    //Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
-        //}
-
-        /// <summary>
-        /// 車両移動履歴テーブルに新規レコード作成
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="arg">受付情報データクラス</param>
-        /// <param name="now">現在時刻</param>
-        /// <param name="txn">トランザクション</param>
-        //private void InsertSyaryoIdoRirekiStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
-        //{
-        //    //var insertData = new TVWL307T_DTO(FUNC_ID, UserId);
-        //    ////insertData.CdKaisya = ck.KaisyaCd;
-        //    ////insertData.CdTenpo = ck.TenpoCd;
-        //    //insertData.CdRtt = arg.RttCd;
-        //    //insertData.NoIdouSeq = FIRST_SEQ_NO;
-        //    //insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
-        //    //insertData.DtNyujyo = arg.VisitVehicleInfo.AdmissionDateTime;
-
-        //    //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoIdoRirekiStatus"));
-        //    //DbContext.Insert<TVWL307T_DTO>(insertData, false, txn);
-        //    //Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoIdoRirekiStatus"));
-        //}
-                
-       
 
         #region "ログ出力"
         /// <summary>
@@ -346,7 +249,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // 共通メッセージ
             string msg = "機能ID:" + (this.ProgramId == null ? "<null>" : this.ProgramId) + ", ユーザID:" + UserId;
-            switch (logdiv) {
+            switch (logdiv)
+            {
                 case LogDiv.SQL_START:
                     Log.Trace(msg + ",Sql Start [" + sqlName + "]");
                     break;

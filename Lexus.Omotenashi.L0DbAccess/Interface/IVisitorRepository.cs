@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        List<VisitorCustomerInfoDTO> GetCstmrDate(decimal rttCd);
+        List<VisitorCustomerInfoDTO> GetCustomerData(decimal rttCd);
 
         /// <summary>
         /// 来店者情報_最少の続柄で顧客IDを更新
@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        int UpdateCustomerMin(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd);
+        int UpdateNearCustomer(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd);
 
         /// <summary>
         /// 来店者情報_メインチップ更新
@@ -44,6 +44,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        int UpdateCustomerMeinChip(string kaisyaCd, string tenpoCd, decimal rttCd);
+        int UpdateMainChipCustomer(string kaisyaCd, string tenpoCd, decimal rttCd);
     }
 }

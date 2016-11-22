@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L0DbAccess
        
 
         //顧客情報取得
-        public List<VisitorCustomerInfoDTO> GetCstmrDate(decimal rttCd)
+        public List<VisitorCustomerInfoDTO> GetCustomerData(decimal rttCd)
         {
 
             StringBuilder sb = new StringBuilder();
@@ -76,16 +76,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_RTT", rttCd);
 
-            List<VisitorCustomerInfoDTO> date = new List<VisitorCustomerInfoDTO>();
+            List<VisitorCustomerInfoDTO> data = new List<VisitorCustomerInfoDTO>();
             DataTable dt = new DataTable();
             this.Fill(dt, cmd);
 
-            CommonUtil.SetDTOListValueFromDataTable(date, dt);
-            return date;
+            CommonUtil.SetDTOListValueFromDataTable(data, dt);
+            return data;
         }
 
         //来店者情報更新 最少の続柄の顧客IDで更新
-        public int UpdateCustomerMin(string kaisyaCd, string tenpoCd, decimal rttCd ,decimal cstmrCd)
+        public int UpdateNearCustomer(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" --来店者情報_最少顧客ID更新(AC9L30312)");
@@ -109,7 +109,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         //来店者情報 メインチップ更新
-        public int UpdateCustomerMeinChip(string kaisyaCd, string tenpoCd, decimal rttCd)
+        public int UpdateMainChipCustomer(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("  --来店者情報_メインチップ更新(AC9L30312) ");
