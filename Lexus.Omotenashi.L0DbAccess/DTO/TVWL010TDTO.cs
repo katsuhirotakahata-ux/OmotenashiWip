@@ -106,7 +106,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 顔登録ID
         /// </summary>
         [Column("CD_KAOTOROKU")]
-        public decimal CdKaotoroku { get; set; }
+        public decimal? CdKaotoroku { get; set; }
 
         /// <summary>
         /// 顔画像(S)パス

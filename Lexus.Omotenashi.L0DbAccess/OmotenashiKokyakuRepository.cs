@@ -186,9 +186,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // SQL構築
                     StringBuilder sql = new StringBuilder();
                     sql.AppendLine(" UPDATE TVWL010T T1 ");
-                    sql.AppendLine("    SET CD_DCSTMR = :CD_DCSTMR ");
-                    sql.AppendLine("      , CD_KAISYA = :CD_KAISYA ");
-                    sql.AppendLine("      , KN_OKYAKUSE = :KN_OKYAKUSE ");
+                    sql.AppendLine("    SET KN_OKYAKUSE = :KN_OKYAKUSE ");
                     sql.AppendLine("      , KN_OKYAKUME = :KN_OKYAKUME ");
                     sql.AppendLine("      , KJ_OKYAKUM = :KJ_OKYAKUM ");
                     sql.AppendLine("      , CD_STAFFTEN = :CD_STAFFTEN ");
@@ -200,10 +198,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , KJ_KYAYOBI1 = :KJ_KYAYOBI1 ");
                     sql.AppendLine("      , KJ_KYYOBIT2 = :KJ_KYYOBIT2 ");
                     sql.AppendLine("      , KJ_KYAYOBI2 = :KJ_KYAYOBI2 ");
-                    sql.AppendLine("      , CD_KAOTOROKU = :CD_KAOTOROKU ");
-                    sql.AppendLine("      , MJ_SKAOIMG = :MJ_SKAOIMG ");
-                    sql.AppendLine("      , MJ_LKAOIMG = :MJ_LKAOIMG ");
-                    sql.AppendLine("      , MJ_RTMEMO = :MJ_RTMEMO ");
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -212,8 +206,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
-                    command.Add(":CD_DCSTMR", dto.CdDcstmr);
-                    command.Add(":CD_KAISYA", dto.CdKaisya);
                     command.Add(":KN_OKYAKUSE", dto.KnOkyakuse);
                     command.Add(":KN_OKYAKUME", dto.KnOkyakume);
                     command.Add(":KJ_OKYAKUM", dto.KjOkyakum);
@@ -226,10 +218,50 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":KJ_KYAYOBI1", dto.KjKyayobi1);
                     command.Add(":KJ_KYYOBIT2", dto.KjKyyobit2);
                     command.Add(":KJ_KYAYOBI2", dto.KjKyayobi2);
-                    command.Add(":CD_KAOTOROKU", dto.CdKaotoroku);
-                    command.Add(":MJ_SKAOIMG", dto.MjSkaoimg);
-                    command.Add(":MJ_LKAOIMG", dto.MjLkaoimg);
-                    command.Add(":MJ_RTMEMO", dto.MjRtmemo);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_CSTMR", dto.CdCstmr);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL010T Update Error", ex);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 名義人の顔情報をクリアします。
+        /// </summary>
+        /// <param name="dto">おもてなし_顧客基本DTO</param>
+        /// <returns>処理結果</returns>
+        public int ClearFaceInfoOfNominee(TVWL010TDTO dto)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL010T T1 ");
+                    sql.AppendLine("    SET CD_KAOTOROKU = :CD_KAOTOROKU ");
+                    sql.AppendLine("      , MJ_SKAOIMG = :MJ_SKAOIMG ");
+                    sql.AppendLine("      , MJ_LKAOIMG = :MJ_LKAOIMG ");
+                    sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE T1.CD_CSTMR = :CD_CSTMR ");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_KAOTOROKU", DBNull.Value);
+                    command.Add(":MJ_SKAOIMG", DBNull.Value);
+                    command.Add(":MJ_LKAOIMG", DBNull.Value);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":CD_CSTMR", dto.CdCstmr);
@@ -329,14 +361,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("   FROM TVWL013T T1 ");
                     sql.AppendLine("  WHERE T1.CD_VCL = :CD_VCL ");
                     sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
-                    sql.AppendLine("    AND T1.KB_ZOKUGARA = :KB_ZOKUGARA "); 
 
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
                     command.Add(":CD_VCL", cdVcl);
                     command.Add(":CD_CSTMR", cdCstmr);
-                    command.Add(":KB_ZOKUGARA", L0Constant.TVWL013TConst.KB_ZOKUGARA.Principal);
 
                     ret = this.ExecuteNonQuery(command);
                 }

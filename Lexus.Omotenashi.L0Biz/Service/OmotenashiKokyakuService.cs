@@ -43,28 +43,61 @@ namespace Lexus.Omotenashi.L0Biz.Service
         #endregion
 
         #region 公開関数
-        
+
         /// <summary>
-        /// おもてなし_顧客基本の作成及び更新.
+        /// 顧客関連性の作成及び更新
         /// </summary>
         /// <param name="CdVcl">車両ID</param>
         /// <param name="CdCstmr">顧客ID</param>
-        /// <param name="Kokyaku">おもてなし_顧客基本Model(名義人用)</param>
-        /// <param name="Siyosha">おもてなし_顧客基本Model(使用者用)</param>
+        /// <param name="CdSiyosha">使用者顧客ID</param>
         /// <returns>処理結果コード</returns>
-        /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
-        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
-        public string CreateUpdate(decimal CdVcl, decimal CdCstmr, OmotenashiKokyakuModel Kokyaku, OmotenashiKokyakuModel Siyosha) 
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string CreateUpdateRelation(decimal CdVcl, decimal CdCstmr, decimal? CdSiyosha)
         {
             // 引数チェック
+            // 車両ID
+            if (CdVcl == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [CdVcl]");
+            }
             // 顧客ID
             if (CdCstmr == 0)
             {
                 throw new ArgumentException("Invalid value of argument [CdCstmr]");
             }
 
+            // 顧客関連性を削除
+            this.DbContext.OmotenashiKokyaku.DeleteTVWL013T(CdVcl, CdCstmr);
+
+            // 顧客関連性を作成
+            if (CdSiyosha == null)
+            {
+                // 使用者の顧客ID指定無の場合
+                this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl, CdCstmr, CdCstmr);
+            }
+            else
+            {
+                // 使用者の顧客ID指定有の場合
+                this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl, CdCstmr, (decimal)CdSiyosha);
+            }
+
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// おもてなし_顧客基本の作成及び更新.
+        /// </summary>
+        /// <param name="Kokyaku">おもてなし_顧客基本Model(名義人用)</param>
+        /// <param name="Siyosha">おもてなし_顧客基本Model(使用者用)</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
+        public string CreateUpdate(OmotenashiKokyakuModel Kokyaku, OmotenashiKokyakuModel Siyosha) 
+        {
+            // 引数チェック
             // 名義人用・使用者用共に未設定の場合
-            if (Kokyaku == null && Siyosha == null)
+            if (Kokyaku == null)
             {
                 throw new ArgumentException("Arguments [Kokyaku] and [Siyosha] are both unset");
             }
@@ -78,7 +111,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 使用者情報の更新処理
             if (Siyosha != null)
             {
-                CreateUpdateSiyosyaData(CdVcl, CdCstmr, Siyosha);
+                CreateUpdateSiyosyaData(Kokyaku, Siyosha);
             }
 
             return ResultCode.Success;
@@ -112,24 +145,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 使用者情報を作成又は更新
         /// </summary>
-        /// <param name="CdVcl">車両ID</param>
-        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="Kokyaku">おもてなし_顧客基本Model(名義人用)</param>
         /// <param name="Siyosha">おもてなし_顧客基本Model(使用者用)</param>
-        private void CreateUpdateSiyosyaData(decimal CdVcl, decimal CdCstmr, OmotenashiKokyakuModel Siyosha)
+        private void CreateUpdateSiyosyaData(OmotenashiKokyakuModel Kokyaku, OmotenashiKokyakuModel Siyosha)
         {
             if (Siyosha.CdCstmr == 0)
             {
                 // 顧客IDを新規採番
                 Siyosha.CdCstmr = this.DbContext.OmotenashiKokyaku.GetCdCstmr();
+                
+                // 名義人の顔情報を引き継ぐ
+                TVWL010TDTO dto = ConvertDTO(Kokyaku);
+                dto.CdKaotoroku = Kokyaku.CdKaotoroku;
+                dto.MjSkaoimg = Kokyaku.MjSkaoimg;
+                dto.MjLkaoimg = Kokyaku.MjLkaoimg;
 
                 // おもてなし顧客基本を新規作成
-                this.DbContext.OmotenashiKokyaku.InsertTVWL010T(ConvertDTO(Siyosha));
+                this.DbContext.OmotenashiKokyaku.InsertTVWL010T(dto);
 
-                // 顧客関連性を削除
-                this.DbContext.OmotenashiKokyaku.DeleteTVWL013T(CdVcl, CdCstmr);
-
-                // 顧客関連性を作成
-                this.DbContext.OmotenashiKokyaku.InsertTVWL013T(CdVcl, CdCstmr, Siyosha.CdCstmr);
+                // 引数.Kokyakuの顔情報を初期化
+                this.DbContext.OmotenashiKokyaku.ClearFaceInfoOfNominee(dto);
             }
             else
             {
@@ -167,7 +202,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 MjRtmemo = target.MjRtmemo 
             };
         }
-
 
         #endregion
     }
