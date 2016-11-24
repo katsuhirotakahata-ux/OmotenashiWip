@@ -13,8 +13,12 @@ $(function(){
         var KnOkyakume = $("#KnOkyakume").val();
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
-        $.post("../SC9L00402/Search",
-            {
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "../SC9L00402/Search",
+            data: {
                 rikusimKj: rikusimKj,
                 noSyasyuKb: noSyasyuKb,
                 noGyotaiCd: noGyotaiCd,
@@ -24,14 +28,15 @@ $(function(){
                 KjOkyakum: KjOkyakum,
                 NoTel: NoTel
             },
-            function (data) {
+            success: function (data) {
                 // ローディングアイコン非表示
                 CloseLoading();
 
                 $('.searchResultDetail').html(data);
                 $('.resultTblDetail').show();
                 BindRowCliceEvent();
-            });
+            }
+        });
     });
 
     //searchCstVcl
@@ -66,8 +71,12 @@ $(function(){
         var flgToho = $("#flgToho").val();
         var visitPurposeSel = $("#visitPurposeSel").val();
         var mode = $("#displayMode").val();
-        $.post("../SC9L00402/CreateNew",
-            {
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "../SC9L00402/CreateNew",
+            data: {
                 rikusimKj: rikusimKj,
                 noSyasyuKb: noSyasyuKb,
                 noGyotaiCd: noGyotaiCd,
@@ -80,7 +89,7 @@ $(function(){
                 visitPurposeSel: visitPurposeSel,
                 mode: mode
             },
-            function (data) {
+            success: function (data) {
                 // ローディングアイコン非表示
                 CloseLoading();
 
@@ -92,7 +101,8 @@ $(function(){
 
                 // popUpクローズ処理
                 ClosePopUp(data);
-            });
+            }
+        });
     });
 
     $('.closebtn').on('click', function (e) {
@@ -121,8 +131,11 @@ function BindRowCliceEvent() {
         var visitPurposeSel = $("#visitPurposeSel").val();
         var mode = $("#displayMode").val();
 
-        $.post("../SC9L00402/SelctCstVdlListRow",
-            {
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: "../SC9L00402/SelctCstVdlListRow",
+            data: {
                 rikusimKj: rikusimKj,
                 noSyasyuKb: noSyasyuKb,
                 noGyotaiCd: noGyotaiCd,
@@ -136,8 +149,7 @@ function BindRowCliceEvent() {
                 visitPurposeSel: visitPurposeSel,
                 mode: mode
             },
-            function (data) {
-
+            success: function (data) {
                 // ローディングアイコン非表示
                 CloseLoading();
 
@@ -149,7 +161,8 @@ function BindRowCliceEvent() {
 
                 // popUpクローズ処理
                 ClosePopUp(data);
-            });
+            }
+        });
     });
 
 }
@@ -157,19 +170,18 @@ function BindRowCliceEvent() {
 // popUpクローズ処理
 function ClosePopUp(data)
 {
-    if ((typeof window.parent.SC9L20123ClosePopUp) !== "function") {
+    if ((typeof window.parent.SC9L00402ClosePopUp) !== "function") {
         return;
     }
     if ($("#displayMode").val() != "") {
         //画面表示モードに指定あり（通知追加用）の場合
-        window.parent.SC9L20123ClosePopUp();
+        window.parent.SC9L00402ClosePopUp();
     } else {
         //画面表示モードに指定なし（共通用）の場合
         //登録した「車両ID」「顧客ID」を呼び出し元画面へ返却して終了する
-        window.parent.SC9L20123ClosePopUp(data.CdVcl, data.CdCstmr);
+        window.parent.SC9L00402ClosePopUp(data.CdVcl, data.CdCstmr);
     }
 }
-
 
 // ローディングアイコン表示
 function ShowLoading()
@@ -177,7 +189,7 @@ function ShowLoading()
     $("#SC9L00402_Loading").show();
 
     setTimeout(function () {
-        $("#SC9L20124_Loading").css("z-index", "5000")
+        $("#SC9L00402_Loading").css("z-index", "5000");
     }, 100);
 }
 
@@ -186,6 +198,6 @@ function CloseLoading() {
     $("#SC9L00402_Loading").hide();
 
     setTimeout(function () {
-        $("#SC9L20124_Loading").css("z-index", "0")
+        $("#SC9L00402_Loading").css("z-index", "0");
     }, 100);
 }

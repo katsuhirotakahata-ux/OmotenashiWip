@@ -90,9 +90,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 Model.Detail = this.Context.SC9L00402Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel);
-                return PartialView("_Detail", Model);
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                
+                return PartialView("_Detail", Model);
             }
             catch (Exception e)
             {

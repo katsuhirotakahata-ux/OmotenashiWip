@@ -116,7 +116,7 @@ $(function () {
         // 顧客車両検索画面
         if ($('#POPUP_SC9L00402').is(':visible')) {
             // 表示中の場合は閉じる
-            SC9L20123ClosePopUp();
+            SC9L00402ClosePopUp();
         }
     });
 
@@ -953,7 +953,7 @@ function SC9L20116ClosePopUp() {
 }
 
 // SC9L20123 顧客車両検索画面クローズ
-function SC9L20123ClosePopUp() {
+function SC9L00402ClosePopUp() {
     $("#POPUP_SC9L00402").hide();
     $('#overlay').hide();
 
@@ -963,7 +963,7 @@ function SC9L20123ClosePopUp() {
 }
 
 // SC9L20123 顧客車両検索画面(共通用)クローズ
-function SC9L20123ClosePopUp(CdVcl, CdCstmr) {
+function SC9L00402ClosePopUp(CdVcl, CdCstmr) {
     $("#POPUP_SC9L00402").hide();
     $('#overlay').hide();
 
