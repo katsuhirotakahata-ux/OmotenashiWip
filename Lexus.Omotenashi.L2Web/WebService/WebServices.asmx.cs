@@ -588,7 +588,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                             // 「来店通知」APIを用いて情報登録と各種通知
                             Log.Info("情報登録及び各種通知 開始");
-                            resultCode = l2ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+                            resultCode = l2ServiceContext.NotifyVisitService.Notify(new Lexus.Omotenashi.L2Biz.Models.NotifyVisitInfo()
                             {
                                 Notification = notifyEntity,
                                 PlanInfo = reservationEntity,

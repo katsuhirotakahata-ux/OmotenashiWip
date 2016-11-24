@@ -1,0 +1,65 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L0Biz.Service.Interface
+{
+    /// <summary>
+    /// 来店通知APIのInterfaceクラス
+    /// </summary>
+    public interface INotifyVisitService
+    {
+        /// <summary>
+        /// 来店通知関連処理用のインターフェース
+        /// </summary>
+        /// <param name="info">来店通知情報データクラス</param>
+        /// <returns>終了コード</returns>
+        string Notify(NotifyVisitInfo info);
+
+        // TODO
+        // これ以降の処理はL2のナンバー受信と共通化したほうがいい
+
+        /// <summary>
+        /// 車両ID採番
+        /// </summary>
+        /// <returns>車両ID</returns>
+        decimal GetVclCd();
+
+        /// <summary>
+        /// 顧客ID採番
+        /// </summary>
+        /// <returns>顧客ID</returns>
+        decimal GetCstmrCd();
+
+        /// <summary>
+        /// ai21、またはi-CROP-Jの顧客予備区分のタイトルと値名称の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="ai21Kbn">true:ai21 false:i-CROP-J</param>
+        /// <param name="CdDcstmr">顧客ID</param>
+        /// <param name="customerEntity">顧客Entity</param>
+        /// <returns></returns>
+        void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity);
+
+        /// <summary>
+        /// おもてなしDB更新処理
+        /// </summary>
+        /// <param name="customerEntity">おもてなし_顧客基本</param>
+        /// <param name="carEntity">おもてなし_車両基本</param>
+        /// <returns></returns>
+        int RegistNotifyVisitinfo(TVWL010TDTO customerEntity, TVWL011TDTO carEntity, TVWL013TDTO renkeiEntity);
+        
+        /// <summary>
+        /// 陸支名称DB存在チェック
+        /// </summary>
+        /// <param name="rikush">陸支名称</param>
+        /// <returns>陸支名称DB存在有無</returns>
+        /// <remarks></remarks>
+        int CheckRikush(string rikush);
+    }
+}
