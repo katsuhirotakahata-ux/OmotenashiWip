@@ -182,7 +182,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             // 店内エリアコードのSQL生成
             String cdTareaText = "";
-            if (tAreaCd != null)
+            if (tAreaCd != null && tAreaCd.Length > 0)
             {
                 cdTareaText = "(";
                 for (int i = 0; i < tAreaCd.Length; i++)
@@ -193,8 +193,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
                 cdTareaText += ")";
             }
-            String l302mTarea = tAreaCd != null ? "     AND L302M.CD_TAREA    IN" + cdTareaText : "";
-            String l310tTarea = tAreaCd != null ? "     AND L310T.CD_TAREA    IN" + cdTareaText : "";
+            String l302mTarea = tAreaCd != null && tAreaCd.Length > 0 ? "     AND L302M.CD_TAREA    IN" + cdTareaText : "";
+            String l310tTarea = tAreaCd != null && tAreaCd.Length > 0 ? "     AND L310T.CD_TAREA    IN" + cdTareaText : "";
 
 
             StringBuilder sb = new StringBuilder();
