@@ -36,13 +36,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      AND L310T.CD_KAISYA = L225T.CD_KAISYA(+) ");
             sb.AppendLine("      AND L310T.CD_TENPO  = L225T.CD_TENPO(+) ");
             sb.AppendLine("      AND L310T.CD_CSTMR  = :CD_CSTMR ");
-            sb.AppendLine("      AND L310T.CD_KAISYA =  :CD_KAISYA");
+            sb.AppendLine("      AND L310T.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("      AND L310T.CD_TENPO  = :CD_TENPO ");
             sb.AppendLine("      AND L310T.KB_DELETE = :KB_DELETE ");
             sb.AppendLine("      AND L310T.KB_RCHIP  = :KB_RCHIP ");
             sb.AppendLine("      AND L310T.CD_RTT    = :CD_RTT) ");
             sb.AppendLine("   SET L3CSTMR = L2CSTMR ");
-          
+
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
@@ -51,11 +51,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_CSTMR", cstmrCd);
             cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.CHILD);
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
-            
+
             int count = this.ExecuteNonQuery(cmd);
             return count;
         }
-       
 
         //顧客情報取得
         public List<VisitorCustomerInfoDTO> GetCustomerData(decimal rttCd)
@@ -95,7 +94,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND CD_TENPO  = :CD_TENPO ");
             sb.AppendLine("    AND CD_RTT    = :CD_RTT ");
             sb.AppendLine("    AND KB_RCHIP  = :KB_RCHIP ");
-           
+
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
@@ -133,7 +132,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
-            
+
             int count = this.ExecuteNonQuery(cmd);
             return count;
         }

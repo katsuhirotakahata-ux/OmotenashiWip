@@ -141,12 +141,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             SqlTraceLog(LogDiv.SQL_START, "DelUpdateVisitor");
             var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
-            if (ret == 0)
-                throw new ApplicationException("DB Update Err (AC9L30312 DelUpdateVisitor " +
-                                                         "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-                                                         " tenpoCd:" + tenpoCd +
-                                                         " RttCd:" + rttCd.ToString() +
-                                                         " cstmrCd:" + cstmrCd.ToString());
             SqlTraceLog(LogDiv.SQL_END, "DelUpdateVisitor");
         }
 
@@ -173,7 +167,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //来店客情報取得 
             List<VisitorCustomerInfoDTO> list = GetAllCustomer(rttCd);
 
-            if (list.Count >= 0)
+            if (list.Count > 0)
             {
                 //来店者情報_最少の続柄で顧客IDを更新
                 SetNearCustomer(kaisyaCd, tenpoCd, rttCd, list[0].cstmrCd);
