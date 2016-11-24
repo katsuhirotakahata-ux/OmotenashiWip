@@ -320,6 +320,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             addId(PushNotify.ID.VISITOR_INCOMING);
             // 来店受付通知
             addId(PushNotify.ID.VISITOR_RECEPTION);
+            // 非通知設定
+            addId(PushNotify.ID.VISITOR_NOT_NOTIFY);
             // 担当者通知
             addId(PushNotify.ID.VISITOR_SET_SC_VISITOR);
             // 呈茶
@@ -357,6 +359,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             addId(PushNotify.ID.VISITOR_MODIFY_PERSON);
             // 顔写真紐づけ通知
             addId(PushNotify.ID.FACE_PHOTO_BIND);
+            // 顧客詳細変更通知
+            addId(PushNotify.ID.VISTOR_INFO_CHANGE_VISITOR_DETAL);
 
             var addProp = new Action<string>((name) =>
             {

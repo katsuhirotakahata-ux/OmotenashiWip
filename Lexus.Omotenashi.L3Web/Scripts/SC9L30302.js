@@ -1054,23 +1054,25 @@ $(function () {
     gPushQueue.SetPopCallBack(function (pushData) {
         pushData.forEach(function (elm) {
             switch (elm.id) {
-                case L30302.NOTIFY_ID.ids.VISITOR_SET_SC_VISITOR:       // 担当者通知
-                case L30302.NOTIFY_ID.ids.VISITOR_TODO:                 // TODO通知
-                case L30302.NOTIFY_ID.ids.BEFORE_COMPLETE_TASK:         // 作業完了直前通知
-                case L30302.NOTIFY_ID.ids.VISITOR_MODIFY_USER:          // 使用者変更通知
-                case L30302.NOTIFY_ID.ids.VISITOR_MODIFY_PERSON:        // 本人変更通知
-                //case L30302.NOTIFY_ID.ids.SAGYO_UPDATE_CUSTOMER:      // 作業状況通知
-                case L30302.NOTIFY_ID.ids.FACE_PHOTO_BIND:              // 顔写真紐づけ通知
-                case L30302.NOTIFY_ID.ids.DELIVERY_TIME_CHANGE:         // 引渡時間変更通知
-                case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:             // 来店通知
-                case L30302.NOTIFY_ID.ids.VISITOR_RECEPTION:            // 来店受付通知
-                case L30302.NOTIFY_ID.ids.VISITOR_CHIP_COPY_VISITOR:    // チップコピー通知
-                case L30302.NOTIFY_ID.ids.TEICYA_VISITOR:               // 呈茶通知
-                case L30302.NOTIFY_ID.ids.TENPO_AREA_FULL_VISITOR:      // 満席通知
-                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:     // 退店通知
-                case L30302.NOTIFY_ID.ids.NOSYA_REGISTER_CUSTOMER:       // 納車通知
-                case L30302.NOTIFY_ID.ids.NOSYA_CANCEL_CUSTOMER:         // 納車キャンセル通知
-                case L30302.NOTIFY_ID.ids.SC_SCHEDULE_SET_VISITOR:       // SC在店設定変更通知
+                case L30302.NOTIFY_ID.ids.VISITOR_SET_SC_VISITOR:           // 担当者通知
+                case L30302.NOTIFY_ID.ids.VISITOR_TODO:                     // TODO通知
+                case L30302.NOTIFY_ID.ids.BEFORE_COMPLETE_TASK:             // 作業完了直前通知
+                case L30302.NOTIFY_ID.ids.VISITOR_MODIFY_USER:              // 使用者変更通知
+                case L30302.NOTIFY_ID.ids.VISITOR_MODIFY_PERSON:            // 本人変更通知
+                //case L30302.NOTIFY_ID.ids.SAGYO_UPDATE_CUSTOMER:          // 作業状況通知
+                case L30302.NOTIFY_ID.ids.FACE_PHOTO_BIND:                  // 顔写真紐づけ通知
+                case L30302.NOTIFY_ID.ids.DELIVERY_TIME_CHANGE:             // 引渡時間変更通知
+                case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:                 // 来店通知
+                case L30302.NOTIFY_ID.ids.VISITOR_RECEPTION:                // 来店受付通知
+                case L30302.NOTIFY_ID.ids.VISITOR_CHIP_COPY_VISITOR:        // チップコピー通知
+                case L30302.NOTIFY_ID.ids.TEICYA_VISITOR:                   // 呈茶通知
+                case L30302.NOTIFY_ID.ids.TENPO_AREA_FULL_VISITOR:          // 満席通知
+                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:        // 退店通知
+                case L30302.NOTIFY_ID.ids.NOSYA_REGISTER_CUSTOMER:          // 納車通知
+                case L30302.NOTIFY_ID.ids.NOSYA_CANCEL_CUSTOMER:            // 納車キャンセル通知
+                case L30302.NOTIFY_ID.ids.SC_SCHEDULE_SET_VISITOR:          // SC在店設定変更通知
+                case L30302.NOTIFY_ID.ids.VISITOR_NOT_NOTIFY:               // 非通知設定
+                case L30302.NOTIFY_ID.ids.VISTOR_INFO_CHANGE_VISITOR_DETAL: // 顧客詳細変更通知
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
