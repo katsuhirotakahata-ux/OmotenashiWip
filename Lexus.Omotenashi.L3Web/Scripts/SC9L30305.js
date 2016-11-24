@@ -81,6 +81,8 @@ var app = {
              */
             OUTSIDE: 3042
         },
+
+        POPUP: 'popupFrame',
     }
 
     /////////
@@ -105,6 +107,7 @@ var app = {
                 RegistInside: "",
                 PushVisitor: "",
                 NofityNo: "",
+                Detail: "",
             },
             /**
              * 他画面
@@ -351,6 +354,28 @@ var app = {
         //------------------------------
         onclick: function (e) {
             window.location.href = L30305Model.Setting.Screen.Main;
+        },
+
+        /**
+         * お客様詳細ポップアップ
+         * @param {string} cdKaisya - 会社コード
+         * @param {string} cdTenpo - 店舗コード
+         * @param {string} cdRtt - 来店通知ID
+         * @param {string} chipNo - チップNo
+         */
+        popupVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
+            var url = L30305Model.Setting.Screen.Detail +
+                '?cdKaisya=' + encodeURIComponent(cdKaisya) +
+                '&cdTenpo=' + encodeURIComponent(cdTenpo) +
+                '&cdRtt=' + encodeURIComponent(cdRtt) +
+                '&chipNo=' + encodeURIComponent(chipNo);
+            L3Common.openPopup({
+                id: L30305.POPUP,
+                size: [1080, 1920],
+                posi: ['0', '0'],
+                src: url,
+                zidx: 999
+            });
         }
 
     }
@@ -458,5 +483,13 @@ $(function () {
         
     })
 
-
+    /**
+     * お客様詳細ポップアップ
+     * @event {PopupVisitorDetail}
+     * @type {object}
+     * @property {number} rttId - 来店通知ID
+     */
+    app.ev.on('PopupVisitorDetail', function (data) {
+        L30305Biz.popupVisitorDetail(L30305Model.Setting.CdKaisya, L30305Model.Setting.CdTenpo, data.rttId, data.chipNo);
+    });
 });
