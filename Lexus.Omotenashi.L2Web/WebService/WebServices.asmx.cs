@@ -2,11 +2,11 @@
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz;
 using Lexus.Omotenashi.L2Biz.Service;
 using Lexus.Omotenashi.L2Biz.Util;
-using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -151,10 +151,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// 来店予定リスト
         /// </summary>
         private List<TVWL101TDTO> reservationEntityList;
-        /// <summary>
-        /// 来店通知_eケアEntity
-        /// </summary>
-        private List<TVWL205TDTO> ecareEntity;
         #endregion
 
         #region メソッド
@@ -368,7 +364,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             if (dtAi21j != null || dtIcj != null)
                             {
                                 // 顧客情報を保持
-                                var CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
+                                var CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
 
                                 customerEntity = new TVWL010TDTO();
                                 carEntity = new TVWL011TDTO();
@@ -377,14 +373,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     // ai21Jのデータからおもてなしデータを作成する
                                     CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
                                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
-                                    l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
+                                    l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
                                 }
                                 else if (dtIcj != null)
                                 {
                                     // i-CROP-Jのデータからおもてなしデータを作成する
                                     CommonUtil.SetDTOValueFromDataTable(carEntity, dtIcj);
                                     CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
-                                    l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
+                                    l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
                                 }
 
                                 //※車両はなくても顧客情報は別の車両来店時に作成されている可能性があるので検索して判断
@@ -402,7 +398,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     }
                                     else
                                     {
-                                        customerEntity.CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
+                                        customerEntity.CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
                                     }
                                     if (car.CdVcl != null)
                                     {
@@ -410,13 +406,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     }
                                     else
                                     {
-                                        carEntity.CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
+                                        carEntity.CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
                                     }
                                 }
                                 else
                                 {
-                                    customerEntity.CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
-                                    carEntity.CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
+                                    customerEntity.CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
+                                    carEntity.CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
                                 }
 
                                 customerEntity.CdKaisya = CdKaisya;
@@ -428,7 +424,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 customerEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
                                 customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
 
-                                var CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
+                                var CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
                                 // 店舗コード
                                 carEntity.CdKaisya = CdKaisya;
                                 carEntity.CdCstmr = customerEntity.CdCstmr;
@@ -447,7 +443,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             {
                                 //新規顧客/車両でおもてなしデータを作成する
                                 // 顧客情報を保持
-                                var CdCstmr = l2ServiceContext.IC9L20101Service.GetCstmrCd();
+                                var CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
                                 customerEntity = new TVWL010TDTO();
                                 customerEntity.CdKaisya = CdKaisya;
                                 //customerEntity.CdTenpo = CdTenpo;
@@ -460,7 +456,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
 
                                 //車両情報を保持
-                                var CdVcl = l2ServiceContext.IC9L20101Service.GetVclCd();
+                                var CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
                                 carEntity = new TVWL011TDTO();
                                 carEntity.CdKaisya = CdKaisya;
                                 //carEntity.CdTenpo = CdTenpo;
@@ -494,7 +490,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             renkeiEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
                             renkeiEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
                             renkeiEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
-                            l2ServiceContext.IC9L20101Service.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+                            l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
 
                             //来店通知API処理へ
                             RunNotifyVisitService(ref resultCode, ref message);
@@ -556,14 +552,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             // ai21Jのデータからおもてなしデータを作成する
                                             CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
                                             CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
-                                            l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
+                                            l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
                                         }
                                         else if (dtIcj != null)
                                         {
                                             // i-CROP-Jのデータからおもてなしデータを作成する
                                             CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtIcj);
                                             CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtIcj);
-                                            l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
+                                            l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
                                         }
 
                                         //customerEntity.KnSimei = Trim(customerEntityAi21j.KnSimei);
@@ -588,7 +584,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
 
                                         //おもてなしＤＢ更新・新規
-                                        l2ServiceContext.IC9L20101Service.RegistNotifyVisitinfo(customerEntity, carEntity, null);
+                                        l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
                                     }
                                     //来店通知API処理へ
                                     RunNotifyVisitService(ref resultCode, ref message, cnt);
@@ -607,14 +603,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         // ai21Jのデータからおもてなしデータを作成する
                                         CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
                                         CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
-                                        l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
+                                        l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
                                     }
                                     else if (dtIcj != null)
                                     {
                                         // i-CROP-Jのデータからおもてなしデータを作成する
                                         CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtIcj);
                                         CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtIcj);
-                                        l2ServiceContext.IC9L20101Service.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
+                                        l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
                                     }
 
                                     //customerEntity.KnSimei = Trim(customerEntityAi21j.KnSimei);
@@ -639,7 +635,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
 
                                     //おもてなしＤＢ更新・新規
-                                    l2ServiceContext.IC9L20101Service.RegistNotifyVisitinfo(customerEntity, carEntity, null);
+                                    l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
                                 }
                                 //来店通知API処理へ
                                 RunNotifyVisitService(ref resultCode, ref message, cnt);
@@ -695,7 +691,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         {
             // 「来店通知」APIを用いて情報登録と各種通知
             Log.Info("情報登録及び各種通知 開始");
-            resultCode = l2ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+            resultCode = l0ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
             {
                 Notification = notifyEntity,
                 VehicleInfo = carEntity,
@@ -703,7 +699,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 PlanInfoList = reservationEntityList,
                 FgToho = CONST_FGTOHO_NO,
                 FgSraiten = kbn > 0 ? "1" : "0",
-                DtZraiten = kbn > 0 ? notifyEntity.DtKenti : null
+                DtZraiten = kbn > 0 ? (DateTime?)notifyEntity.DtKenti : null
             });
 
             if (resultCode != WebServiceUtil.Succeed)
@@ -950,7 +946,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 xmlData = new IC9L20134RequestXmlData(reqXml);
 
                 //来店通知情報を取得する
-                TVWL225TDTO dto = l2ServiceContext.IC9L20134Service.GetNotifyVisitInfo(xmlData.NotifyVisitId);
+                L2DbAccess.DTO.TVWL225TDTO dto = l2ServiceContext.IC9L20134Service.GetNotifyVisitInfo(xmlData.NotifyVisitId);
                 if (dto == null)
                 {
                     resultCode = DATA_PRESENCE_ERROR;

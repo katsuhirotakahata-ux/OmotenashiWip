@@ -95,18 +95,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         decimal GetRttCd(DbTransaction trans = null);
 
         /// <summary>
-        /// 顧客ID採番
-        /// </summary>
-        /// <returns>顧客ID</returns>
-        decimal GetCstmrCd(DbTransaction trans = null);
-
-        /// <summary>
-        /// 車両ID採番
-        /// </summary>
-        /// <returns>車両ID</returns>
-        decimal GetVclCd(DbTransaction trans = null);
-
-        /// <summary>
         /// 陸支名称DB存在チェック
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -122,26 +110,5 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="CdCstmr"></param>
         /// <returns></returns>
         DataTable GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr);
-
-        /// <summary>
-        /// 顧客関連性を登録
-        /// </summary>
-        /// <param name="dto">顧客関連性DTO</param>
-        /// <returns></returns>
-        int SetRenkeiCustomerInfo(TVWL013TDTO dto, DbTransaction tx);
-
-        
-        /// <summary>
-        /// 顧客予備区分のタイトルと値名称の取得
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="CdCstmr"></param>
-        /// <param name="MjBlockid"></param>
-        /// <param name="MjKubunid"></param>
-        /// <returns></returns>
-        DataTable GetCustomersYobiKbn(string kaisyaCd, string CdCstmr, bool ai21kbn,
-            string MjBlockid1, string MjKubunid1, string column1
-            , string MjBlockid2, string MjKubunid2, string column2);
-
     }
 }

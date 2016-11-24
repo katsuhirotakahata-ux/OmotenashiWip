@@ -241,6 +241,7 @@
     <Content Include="Scripts\OC9L00212.js" />
     <Content Include="Scripts\OC9L00213.js" />
     <Content Include="Scripts\SC9L00401.js" />
+    <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />

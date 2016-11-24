@@ -12,14 +12,12 @@ namespace Lexus.Omotenashi.L2DbAccess
     public class L2DbAccessContext : BaseDbAccessContext
     {
         #region 変数定義
-        private INotifyVisitRepository _NotifyVisitRepository;
         private ISC9L20124Repository _SC9L20124Repository;
         private IIC9L20101Repository _IC9L20101Repository;
         private ISC9L20125Repository _SC9L20125Repository;
         private ISC9L20115Repository _SC9L20115Repository;
         private ISC9L20116Repository _SC9L20116Repository;
         private ISC9L20121Repository _SC9L20121Repository;
-        private ISC9L20123Repository _SC9L20123Repository;
         private IIC9L20130Repository _IC9L20130Repository;
         private IIC9L20132Repository _IC9L20132Repository;
         private IIC9L20134Repository _IC9L20134Repository;
@@ -36,10 +34,6 @@ namespace Lexus.Omotenashi.L2DbAccess
         #endregion
 
         #region リポジトリ
-        public INotifyVisitRepository NotifyVisitRepository
-        {
-            get { return _NotifyVisitRepository ?? (_NotifyVisitRepository = new NotifyVisitRepository(this)); }
-        }
         public ISC9L20124Repository SC9L20124Repository
         {
             get { return _SC9L20124Repository ?? (_SC9L20124Repository = new SC9L20124Repository(this)); }
@@ -63,10 +57,6 @@ namespace Lexus.Omotenashi.L2DbAccess
         public ISC9L20121Repository SC9L20121Repository
         {
             get { return _SC9L20121Repository ?? (_SC9L20121Repository = new SC9L20121Repository(this)); }
-        }
-        public ISC9L20123Repository SC9L20123Repository
-        {
-            get { return _SC9L20123Repository ?? (_SC9L20123Repository = new SC9L20123Repository(this)); }
         }
         public IIC9L20130Repository IC9L20130Repository
         {

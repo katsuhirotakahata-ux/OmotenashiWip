@@ -89,18 +89,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
             string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo);
 
         /// <summary>
-        /// 車両ID採番
-        /// </summary>
-        /// <returns>車両ID</returns>
-        decimal GetVclCd();
-
-        /// <summary>
-        /// 顧客ID採番
-        /// </summary>
-        /// <returns>顧客ID</returns>
-        decimal GetCstmrCd();
-
-        /// <summary>
         /// 未登録顧客テーブルの顧客情報を取得する
         /// </summary>
         /// <param name="costomerID">顧客ID</param>
@@ -116,14 +104,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="CdCstmr"></param>
         /// <returns></returns>
         int GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr);
-
-        /// <summary>
-        /// おもてなしDB更新処理
-        /// </summary>
-        /// <param name="customerEntity">おもてなし_顧客基本</param>
-        /// <param name="carEntity">おもてなし_車両基本</param>
-        /// <returns></returns>
-        int RegistNotifyVisitinfo(TVWL010TDTO customerEntity, TVWL011TDTO carEntity, TVWL013TDTO renkeiEntity);
 
         /// <summary>
         /// 来店通知情報の登録
@@ -180,17 +160,6 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="CdDcstmr">顧客ＩＤ</param>
         /// <returns></returns>
         DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string CdDcstmr);
-
-        /// <summary>
-        /// ai21、またはi-CROP-Jの顧客予備区分のタイトルと値名称の取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="ai21Kbn">true:ai21 false:i-CROP-J</param>
-        /// <param name="CdDcstmr">顧客ID</param>
-        /// <param name="customerEntity">顧客Entity</param>
-        /// <returns></returns>
-        void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity);
         
         /// <summary>
         /// オプション項目の値の取得

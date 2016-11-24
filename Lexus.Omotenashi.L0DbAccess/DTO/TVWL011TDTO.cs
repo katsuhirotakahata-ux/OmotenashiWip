@@ -16,13 +16,13 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 車両ID
         /// </summary>
         [Column("CD_VCL")]
-        public decimal CdVcl { get; set; }
+        public decimal? CdVcl { get; set; }
 
         /// <summary>
         /// 顧客ID
         /// </summary>
         [Column("CD_CSTMR")]
-        public decimal CdCstmr { get; set; }
+        public decimal? CdCstmr { get; set; }
 
         /// <summary>
         /// 会社コード

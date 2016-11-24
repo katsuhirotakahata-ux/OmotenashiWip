@@ -2,6 +2,8 @@
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2Biz.Util;
@@ -371,24 +373,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
-        /// 車両ID採番
-        /// </summary>
-        /// <returns>車両ID</returns>
-        public decimal GetVclCd()
-        {
-            return this.DbContext.IC9L20101Repository.GetVclCd();
-        }
-
-        /// <summary>
-        /// 顧客ID採番
-        /// </summary>
-        /// <returns>顧客ID</returns>
-        public decimal GetCstmrCd()
-        {
-            return this.DbContext.IC9L20101Repository.GetCstmrCd();
-        }
-
-        /// <summary>
         /// 来店通知情報の登録
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -445,77 +429,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
-        /// おもてなしDB更新処理
-        /// </summary>
-        /// <param name="customerEntity">おもてなし_顧客基本</param>
-        /// <param name="carEntity">おもてなし_車両基本</param>
-        /// <returns></returns>
-        public int RegistNotifyVisitinfo(TVWL010TDTO customerEntity, TVWL011TDTO carEntity, TVWL013TDTO renkeiEntity)
-        {
-            if (DbContext.Connection.State != System.Data.ConnectionState.Open)
-            {
-                DbContext.Connection.Open();
-            }
-            using (var transaction = DbContext.Connection.BeginTransaction())
-            {
-                if (carEntity != null)
-                {
-                    try
-                    {
-                        var tvwl216mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL011T(carEntity, transaction);
-
-                        if (tvwl216mCnt == 0)
-                        {
-                            transaction.Rollback();
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                    }
-                }
-
-                //来店通知_顧客
-                //TODO 存在有無確認方法は要確認
-                if (customerEntity != null)
-                {
-                    try
-                    {
-                        var tvwl215mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL010T(customerEntity, transaction);
-
-                        if (tvwl215mCnt == 0)
-                        {
-                            transaction.Rollback();
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                    }
-                }
-
-                if (renkeiEntity != null)
-                {
-                    try
-                    {
-                        var tvwl215mCnt = this.DbContext.IC9L20101Repository.SetRenkeiCustomerInfo(renkeiEntity, transaction);
-
-                        if (tvwl215mCnt == 0)
-                        {
-                            transaction.Rollback();
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                    }
-                }
-                transaction.Commit();
-            }
-            return 0;
-        }
-
-        /// <summary>
         /// ai21、またはi-CROP-Jの検索結果.お客様コードからおもてなし顧客基本を検索
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -523,7 +436,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns></returns>
         public DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string CdDcstmr)
         {
-            DataTable dtOmtns = this.DbContext.SC9L20123Repository.GetCarAndCostomerInfoListForOmtns(
+            L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+
+            DataTable dtOmtns = l0DbCon.SC9L00402.GetCarAndCostomerInfoListForOmtns(
                         kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr);
 
             if (dtOmtns == null && dtOmtns.Rows.Count == 0)
@@ -531,34 +446,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 return null;
             }
             return dtOmtns;
-        }
-
-        /// <summary>
-        /// ai21、またはi-CROP-Jの顧客予備区分のタイトルと値名称の取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="ai21Kbn">true:ai21 false:i-CROP-J</param>
-        /// <param name="CdDcstmr">顧客ID</param>
-        /// <param name="customerEntity">顧客Entity</param>
-        /// <returns></returns>
-        public void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity)
-        {
-            L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
-            var column1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0001");
-            var kbnId1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0002");
-            var column2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0003");
-            var kbnId2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0004");
-            if (column1 == null || kbnId1 == null || column2 == null || kbnId2 == null)
-            {
-                return;
-            }
-            //顧客予備区分のタイトルと値名称の取得  i-CROP-J
-            var yobiKbnInfo = this.DbContext.IC9L20101Repository.GetCustomersYobiKbn(
-               kaisyaCd, CdDcstmr, ai21Kbn,
-                "02", kbnId1.SettingValue, column1.SettingValue,
-                "02", kbnId2.SettingValue, column2.SettingValue);
-            Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(customerEntity, yobiKbnInfo);
         }
 
         #region TODO

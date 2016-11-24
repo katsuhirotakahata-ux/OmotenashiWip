@@ -313,7 +313,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 // 店舗コード
                 carEntity.CdKaisya = kaisyaCd;
-                carEntity.CdCstmr = customerEntity.CdCstmr;
+                carEntity.CdCstmr = (decimal)customerEntity.CdCstmr;
                 carEntity.KjRikusim = rikusimKj;
                 carEntity.CdNogyotaid = noGyotaiCd;
                 carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);

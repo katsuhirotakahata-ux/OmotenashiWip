@@ -71,13 +71,10 @@
     <Compile Include="Models\SC9L20116Model.cs" />
     <Compile Include="Models\SC9L20121Model.cs" />
     <Compile Include="Models\SC9L20125ChipData.cs" />
-    <Compile Include="Models\NotifyVisitInfo.cs" />
     <Compile Include="Models\SC9L20124Model.cs" />
     <Compile Include="Models\SC9L20125Model.cs" />
     <Compile Include="Models\IC9L20137ResponseXmlData.cs" />
     <Compile Include="Models\IC9L20137RequestXmlData.cs" />
-    <Compile Include="Models\SC9L20123Model.cs" />
-    <Compile Include="Models\SC9L20123Detail.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\IC9L20101Service.cs" />
     <Compile Include="Service\IC9L20130Service.cs" />
@@ -89,24 +86,20 @@
     <Compile Include="Service\Interface\IIC9L20132Service.cs" />
     <Compile Include="Service\Interface\IIC9L20134Service.cs" />
     <Compile Include="Service\Interface\IIC9L20136Service.cs" />
-    <Compile Include="Service\Interface\INotifyVisitService.cs" />
     <Compile Include="Service\Interface\IReceptionService.cs" />
     <Compile Include="Service\Interface\ISC9L20115Service.cs" />
     <Compile Include="Service\Interface\ISC9L20124Service.cs" />
     <Compile Include="Service\Interface\ISC9L20125Service.cs" />
     <Compile Include="Service\Interface\ISC9L20121Service.cs" />
     <Compile Include="Service\Interface\IIC9L20137Service.cs" />
-    <Compile Include="Service\Interface\ISC9L20123Service.cs" />
     <Compile Include="Service\Interface\ISC9L20116Service.cs" />
     <Compile Include="Service\L2ServiceContext.cs" />
-    <Compile Include="Service\NotifyVisitService.cs" />
     <Compile Include="Service\ReceptionService.cs" />
     <Compile Include="Service\SC9L20115Service.cs" />
     <Compile Include="Service\SC9L20124Service.cs" />
     <Compile Include="Service\SC9L20125Service.cs" />
     <Compile Include="Service\SC9L20121Service.cs" />
     <Compile Include="Service\IC9L20137Service.cs" />
-    <Compile Include="Service\SC9L20123Service.cs" />
     <Compile Include="Service\SC9L20116Service.cs" />
     <Compile Include="Util\WebServiceUtil.cs" />
   </ItemGroup>
@@ -118,6 +111,10 @@
     <ProjectReference Include="..\Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj">
       <Project>{3d0e5475-e01c-4f9d-82ee-2ae26665c19d}</Project>
       <Name>Lexus.Omotenashi.L0Biz</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0DbAccess\Lexus.Omotenashi.L0DbAccess.csproj">
+      <Project>{1b32c423-e9a6-4e82-a81c-2282db4afede}</Project>
+      <Name>Lexus.Omotenashi.L0DbAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\Lexus.Omotenashi.L2DbAccess\Lexus.Omotenashi.L2DbAccess.csproj">
       <Project>{fb83ca23-7676-45a0-bc17-909c1c08c91b}</Project>

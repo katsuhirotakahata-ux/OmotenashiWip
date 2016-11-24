@@ -150,7 +150,6 @@
     <Compile Include="Controllers\SC9L20115Controller.cs" />
     <Compile Include="Controllers\SC9L20116Controller.cs" />
     <Compile Include="Controllers\SC9L20121Controller.cs" />
-    <Compile Include="Controllers\SC9L20123Controller.cs" />
     <Compile Include="Controllers\SC9L20124Controller.cs" />
     <Compile Include="Controllers\SC9L20125Controller.cs" />
     <Compile Include="Global.asax.cs">
@@ -259,7 +258,6 @@
     <Content Include="Content\SC9L20116.css" />
     <Content Include="Content\SC9L20121.css" />
     <Content Include="Content\Management.css" />
-    <Content Include="Content\SC9L20123.css" />
     <Content Include="Content\SC9L20124.css" />
     <Content Include="Content\SC9L20125.css" />
     <Content Include="Content\themes\base\accordion.css" />
@@ -435,7 +433,6 @@
     <Content Include="Scripts\SC9L20115.js" />
     <Content Include="Scripts\SC9L20116.js" />
     <Content Include="Scripts\SC9L20121.js" />
-    <Content Include="Scripts\SC9L20123.js" />
     <Content Include="Scripts\SC9L20124.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="WebService\WebServices.asmx" />
@@ -479,8 +476,6 @@
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Views\SC9L20116\Index.cshtml" />
     <Content Include="Views\SC9L20115\_GateCameraSetting.cshtml" />
-    <Content Include="Views\SC9L20123\Index.cshtml" />
-    <Content Include="Views\SC9L20123\_Detail.cshtml" />
     <Content Include="Views\OC9L00206\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
@@ -497,6 +492,10 @@
     <ProjectReference Include="..\Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj">
       <Project>{3d0e5475-e01c-4f9d-82ee-2ae26665c19d}</Project>
       <Name>Lexus.Omotenashi.L0Biz</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0DbAccess\Lexus.Omotenashi.L0DbAccess.csproj">
+      <Project>{1b32c423-e9a6-4e82-a81c-2282db4afede}</Project>
+      <Name>Lexus.Omotenashi.L0DbAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\Lexus.Omotenashi.L2Biz\Lexus.Omotenashi.L2Biz.csproj">
       <Project>{1d4c6ebe-3513-472f-9da3-1a324035d564}</Project>

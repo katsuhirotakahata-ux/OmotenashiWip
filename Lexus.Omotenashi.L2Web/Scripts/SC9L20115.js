@@ -27,7 +27,8 @@ SC9L20115 = {
 
         // ローディングアイコン種別：顔画像エリア
         LOAD_TYPE_FACE: "3"
-    }
+    },
+    SC9L00402ControllerPath : "/SC9L00402"
 }
 
 $(function () {
@@ -113,7 +114,7 @@ $(function () {
         }
 
         // 顧客車両検索画面
-        if ($('#POPUP_SC9L20123').is(':visible')) {
+        if ($('#POPUP_SC9L00402').is(':visible')) {
             // 表示中の場合は閉じる
             SC9L20123ClosePopUp();
         }
@@ -125,7 +126,7 @@ $(function () {
     // 来店チップ作成ボタン押下
     $(document).on("click", "#MngBtnAdd", function () {
 
-        var frame = $('<iframe id="POPUP_SC9L20123" class="popup" src="../SC9L20123/Index?displayMode=1" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+        var frame = $('<iframe id="POPUP_SC9L00402" class="popup" src="' + SC9L20115.SC9L00402ControllerPath + '/Index?displayMode=1" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
         $("#mainArea").append(frame);
         $('#divLoadingIcon').show();
@@ -953,20 +954,20 @@ function SC9L20116ClosePopUp() {
 
 // SC9L20123 顧客車両検索画面クローズ
 function SC9L20123ClosePopUp() {
-    $("#POPUP_SC9L20123").hide();
+    $("#POPUP_SC9L00402").hide();
     $('#overlay').hide();
 
     setTimeout(function () {
-        $("#POPUP_SC9L20123").remove();
+        $("#POPUP_SC9L00402").remove();
     }, 1000);
 }
 
 // SC9L20123 顧客車両検索画面(共通用)クローズ
 function SC9L20123ClosePopUp(CdVcl, CdCstmr) {
-    $("#POPUP_SC9L20123").hide();
+    $("#POPUP_SC9L00402").hide();
     $('#overlay').hide();
 
     setTimeout(function () {
-        $("#POPUP_SC9L20123").remove();
+        $("#POPUP_SC9L00402").remove();
     }, 1000);
 }

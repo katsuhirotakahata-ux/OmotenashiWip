@@ -14,7 +14,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
     public class L2ServiceContext : BaseServiceContext
     {
         #region 変数定義
-        private INotifyVisitService _NotifyVisitService;
         private ISC9L20124Service _SC9L20124Service;
         private IIC9L20101Service _IC9L20101Service;
         private ISC9L20125Service _SC9L20125Service;
@@ -23,7 +22,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private IIC9L20130Service _IC9L20130Service;
         private IIC9L20132Service _IC9L20132Service;
         private ISC9L20121Service _SC9L20121Service;
-        private ISC9L20123Service _SC9L20123Service;
         private IIC9L20134Service _IC9L20134Service;
         private IIC9L20136Service _IC9L20136Service;
         private IIC9L20137Service _IC9L20137Service;
@@ -41,10 +39,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         #region サービスコンテキスト取得
-        public INotifyVisitService NotifyVisitService
-        {
-            get { return _NotifyVisitService ?? (_NotifyVisitService = new NotifyVisitService((L2ServiceContext)this)); }
-        }
         public ISC9L20124Service SC9L20124Service
         {
             get { return _SC9L20124Service ?? (_SC9L20124Service = new SC9L20124Service((L2ServiceContext)this)); }
@@ -76,10 +70,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public ISC9L20121Service SC9L20121Service
         {
             get { return _SC9L20121Service ?? (_SC9L20121Service = new SC9L20121Service((L2ServiceContext)this)); }
-        }
-        public ISC9L20123Service SC9L20123Service
-        {
-            get { return _SC9L20123Service ?? (_SC9L20123Service = new SC9L20123Service((L2ServiceContext)this)); }
         }
         public IIC9L20134Service IC9L20134Service
         {
