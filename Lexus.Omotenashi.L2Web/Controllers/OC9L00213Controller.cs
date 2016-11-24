@@ -102,35 +102,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     }
                 }
 
-                Dictionary<string, string> Parameter = new Dictionary<string, string>();
-                if (modifyFlg || deleteFlg)
-                {
-                    Parameter["KAIYACD"] = model.visitorList[0].kaiyaCd;
-                    Parameter["TENPOCD"] = model.visitorList[0].tenpoCd.PadRight(3, ' ');
-                    Parameter["TUTI"] = model.visitorList[0].rttCd.ToString();
-                }
-
-                if (modifyFlg)
-                {
-                    l0ServiceContent.VisitorService.SetMainChipCustomer(model.visitorList[0].kaiyaCd
-                                                                     , model.visitorList[0].tenpoCd.PadRight(3, ' ')
-                                                                     , model.visitorList[0].rttCd);
-                    l0ServiceContent.GeneralPurposeNotification.Notify(model.visitorList[0].kaiyaCd
-                                                                     , model.visitorList[0].tenpoCd.PadRight(3, ' ')
-                                                                     , "4240"
-                                                                     , Parameter);
-                }
-
+                //「12．来店者情報を更新」の「1-3)（削除の場合）来店者情報を削除する」を実施した場合
                 if (deleteFlg)
                 {
-                    l0ServiceContent.VisitorService.DelVisitor(model.visitorList[0].kaiyaCd
-                                                                     , model.visitorList[0].tenpoCd.PadRight(3, ' ')
-                                                                     , model.visitorList[0].rttCd
-                                                                     , deleteList.ToArray());
-                    l0ServiceContent.GeneralPurposeNotification.Notify(model.visitorList[0].kaiyaCd
-                                                                     , model.visitorList[0].tenpoCd.PadRight(3, ' ')
-                                                                     , "4250"
-                                                                     , Parameter);
+                    //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
+                    l0ServiceContent.VisitorService.DelVisitor(model.visitorList[0].kaiyaCd, model.visitorList[0].tenpoCd.PadRight(3, ' '), model.visitorList[0].rttCd, deleteList.ToArray());
                 }
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
