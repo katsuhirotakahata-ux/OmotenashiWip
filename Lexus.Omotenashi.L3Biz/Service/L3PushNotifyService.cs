@@ -484,7 +484,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public PushResult SendNotifyTodo(string funcId, CommonKey ck, int rttId)
+        public PushResult SendNotifyTodo(string funcId, CommonKey ck, decimal rttId)
         {
             var pushId = PushNotify.ID.VISITOR_TODO;
             var param = new Dictionary<string, string>();
