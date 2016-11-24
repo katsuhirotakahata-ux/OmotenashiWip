@@ -93,7 +93,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="dto"></param>
         /// <param name="chipNo">チップNo</param>
         /// <returns></returns>
-        public string GetChipKbn(VisitorStatusT_DTO dto, int chipNo)
+        public string GetChipKbn(VisitorStatusT_DTO dto, decimal chipNo)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -131,9 +131,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// チップ退店
         /// </summary>
         /// <param name="dto">アップデートデータ</param>
+        /// <param name="strchipKbn">チップ区分</param>
         /// <param name="chipNo">チップNo</param>
         /// <returns></returns>
-        public int SetTaiten(VisitorStatusT_DTO dto, int chipNo = 0)
+        public int SetTaiten(VisitorStatusT_DTO dto, string strchipKbn, decimal chipNo = 0M)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -150,14 +151,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                   AND CD_TENPO    = :CD_TENPO
                   AND CD_RTT      = :CD_RTT
                 ";
-            if (chipNo != 0)
-            {
-                cmd.CommandText += "   AND NO_RCHIP    = :NO_RCHIP";
-            }
-            else
+            if (strchipKbn.Equals(L3Constant.DB.KB_RCHIP.PARENT))
             {
                 cmd.CommandText += "   AND DD_TAITEN >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')";
                 cmd.CommandText += "   AND DD_TAITEN  < TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')";
+            }
+            else
+            {
+                cmd.CommandText += "   AND NO_RCHIP    = :NO_RCHIP";
             }
             // パラメータ設定
             cmd.Add(":CD_KAISYA", dto.CdKaisya);
@@ -165,8 +166,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             cmd.Add(":CD_RTT", dto.CdRtt);
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
-            
-            if (chipNo != 0)
+
+            if (strchipKbn.Equals(L3Constant.DB.KB_RCHIP.CHILD))
             {
                 cmd.Add(":NO_RCHIP", chipNo);
             }
@@ -181,8 +182,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// 退店登録した来客通知IDに紐付く顧客全ての呈茶指示情報をクリアする
         /// </summary>
         /// <param name="dto"></param>
+        /// <param name="strchipKbn"></param>
+        /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        public int ClearTeicya(VisitorStatusT_DTO dto)
+        public int ClearTeicya(VisitorStatusT_DTO dto, string strchipKbn, decimal cstmrCd)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -199,6 +202,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 WHERE
                       CD_KAISYA   = :CD_KAISYA
                   AND CD_TENPO    = :CD_TENPO
+                ";
+
+            if (strchipKbn.Equals(L3Constant.DB.KB_RCHIP.PARENT))
+            {
+                cmd.CommandText += @"
                   AND CD_CSTMR IN (
                     SELECT 
                       CD_CSTMR 
@@ -207,12 +215,22 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                     WHERE 
                       CD_RTT = :CD_RTT)
                 ";
+                // パラメータ設定
+                cmd.Add(":CD_RTT", dto.CdRtt);
+            }
+            else
+            {
+                cmd.CommandText += "   AND CD_CSTMR    = :CD_CSTMR";
+                // パラメータ設定
+                cmd.Add(":CD_CSTMR", cstmrCd);
+            }
+
+            
 
             // パラメータ設定
             cmd.Add(":KB_THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
-            cmd.Add(":CD_KAISYA",  dto.CdKaisya);
-            cmd.Add(":CD_TENPO",   dto.CdTenpo);
-            cmd.Add(":CD_RTT",     dto.CdRtt);
+            cmd.Add(":CD_KAISYA", dto.CdKaisya);
+            cmd.Add(":CD_TENPO", dto.CdTenpo);
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
 
@@ -279,7 +297,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="dto"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int GetTargetCustomer(VisitorStatusT_DTO dto, int chipNo)
+        public decimal GetTargetCustomer(VisitorStatusT_DTO dto, decimal chipNo)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -309,7 +327,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 return 0;
 
             var row = dt.Rows[0];
-            return int.Parse(row["CD_CSTMR"].ToString());
+            return decimal.Parse(row["CD_CSTMR"].ToString());
         }
 
         /// <summary>
@@ -318,7 +336,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="dto">アップデートデータ</param>
         /// <param name="chipNo">チップNo</param>
         /// <returns></returns>
-        public int SetCancelTaiten(VisitorStatusT_DTO dto, int chipNo)
+        public int SetCancelTaiten(VisitorStatusT_DTO dto, decimal chipNo)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -358,7 +376,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="dto"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int GetTargetCustomerTeicyaRireki(VisitorStatusT_DTO dto, int cstmrCd, ref DateTime dtteicya, ref string cdDrink)
+        public int GetTargetCustomerTeicyaRireki(VisitorStatusT_DTO dto, decimal cstmrCd, ref DateTime dtteicya, ref string cdDrink)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -406,7 +424,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="cdDrink"></param>
         /// <param name="count"></param>
         /// <returns></returns>
-        public int ClearTeicya(VisitorStatusT_DTO dto, int cstmrCd, DateTime dtteicya, string cdDrink, int count)
+        public int ClearTeicya(VisitorStatusT_DTO dto, decimal cstmrCd, DateTime dtteicya, string cdDrink, int count)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -428,17 +446,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
             // パラメータ設定
             cmd.Add(":KB_THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
-            cmd.Add(":CD_KAISYA",   dto.CdKaisya);
-            cmd.Add(":CD_TENPO",    dto.CdTenpo);
-            cmd.Add(":CD_CSTMR",    cstmrCd);
-            cmd.Add(":CD_KSNSYA", UserId);
+            cmd.Add(":CD_KAISYA",  dto.CdKaisya);
+            cmd.Add(":CD_TENPO",   dto.CdTenpo);
+            cmd.Add(":CD_CSTMR",   cstmrCd);
+            cmd.Add(":CD_KSNSYA",  UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
 
             //該当呈茶履歴レコードが存在しない場合
             if (count == 0)
             {
-                cmd.Add(":CD_DRINK", null);
-                cmd.Add(":DT_TJISSEKI", null);
+                cmd.Add(":CD_DRINK", DBNull.Value);
+                cmd.Add(":DT_TJISSEKI", DBNull.Value);
             }
             else
             {

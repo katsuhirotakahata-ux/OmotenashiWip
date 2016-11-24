@@ -69,14 +69,14 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [PrimaryKey]
         [Column(CD_RTT)]
-        public int CdRtt { get; set; }
+        public decimal CdRtt { get; set; }
 
         /// <summary>
         /// 顧客ID
         /// </summary>
         [PrimaryKey]
         [Column(CD_CSTMR)]
-        public int CdCustomer { get; set; }
+        public decimal CdCustomer { get; set; }
 
         /// <summary>
         /// 退店日

@@ -109,9 +109,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ck.KaisyaCd = "L3";
                 ck.TenpoCd = "319";
                 Lexus.Omotenashi.L3Biz.Service.RegistOutside reg = new RegistOutside();
-                reg.RttCd = 1;
-                reg.ExistKbn = "";  //0:取消 1:登録
-                reg.ChipNo = 1;
+                reg.RttCd = 2;
+                reg.ExistKbn = "0";  //0:取消 1:登録
+                reg.ChipNo = 3;
 
                 var ret = a.visitorTenpoOut.Set(ck, reg);
                 if (ret == ReturnCode.SUCCESS)

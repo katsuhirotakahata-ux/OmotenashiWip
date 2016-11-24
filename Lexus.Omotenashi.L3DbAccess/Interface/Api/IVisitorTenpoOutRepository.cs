@@ -28,24 +28,26 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="dto"></param>
         /// <param name="chipNo">チップNo</param>
         /// <returns></returns>
-        string GetChipKbn(VisitorStatusT_DTO dto, int chipNo);
+        string GetChipKbn(VisitorStatusT_DTO dto, decimal chipNo);
 
 
         /// <summary>
         /// チップ退店
         /// </summary>
         /// <param name="dto">アップデートデータ</param>
+        /// <param name="strchipKbn">チップ区分</param>
         /// <param name="chipNo">チップNo</param>
         /// <returns></returns>
-        int SetTaiten(VisitorStatusT_DTO dto, int chipNo = 0);
-
+        int SetTaiten(VisitorStatusT_DTO dto, string strchipKbn, decimal chipNo = 0M);
 
         /// <summary>
         /// 退店登録した来客通知IDに紐付く顧客全ての呈茶指示情報をクリアする
         /// </summary>
         /// <param name="dto"></param>
+        /// <param name="strchipKbn"></param>
+        /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        int ClearTeicya(VisitorStatusT_DTO dto);
+        int ClearTeicya(VisitorStatusT_DTO dto, string strchipKbn, decimal cstmrCd);
 
         #endregion
 
@@ -58,7 +60,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="dto"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        int GetTargetCustomer(VisitorStatusT_DTO dto, int chipNo);
+        decimal GetTargetCustomer(VisitorStatusT_DTO dto, decimal chipNo);
 
         /// <summary>
         /// 来店者/店内情報テーブルの更新
@@ -66,7 +68,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="dto">アップデートデータ</param>
         /// <param name="chipNo">チップNo</param>
         /// <returns></returns>
-        int SetCancelTaiten(VisitorStatusT_DTO dto, int chipNo);
+        int SetCancelTaiten(VisitorStatusT_DTO dto, decimal chipNo);
 
         /// <summary>
         /// 呈茶履歴より対象顧客の呈茶履歴を取得
@@ -74,7 +76,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="dto"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        int GetTargetCustomerTeicyaRireki(VisitorStatusT_DTO dto, int cstmrCd, ref DateTime dtteicya, ref string cdDrink);
+        int GetTargetCustomerTeicyaRireki(VisitorStatusT_DTO dto, decimal cstmrCd, ref DateTime dtteicya, ref string cdDrink);
 
         /// <summary>
         /// 来店者/同伴者ステータステーブルの更新
@@ -85,7 +87,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="cdDrink"></param>
         /// <param name="count"></param>
         /// <returns></returns>
-        int ClearTeicya(VisitorStatusT_DTO dto, int cstmrCd, DateTime dtteicya, string cdDrink, int count);
+        int ClearTeicya(VisitorStatusT_DTO dto, decimal cstmrCd, DateTime dtteicya, string cdDrink, int count);
 
         ///// <summary>
         ///// 退店取消する

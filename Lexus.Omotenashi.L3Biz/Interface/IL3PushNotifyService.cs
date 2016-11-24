@@ -11,7 +11,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorSetSc(string funcId, CommonKey ck, int rttId);
+        PushResult SendNotifyVisitorSetSc(string funcId, CommonKey ck, decimal rttId);
 
         /// <summary>
         /// SC在店設定変更通知
@@ -26,7 +26,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rtt"></param>
         /// <param name="cdTenpoArea"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorChipCopy(string funcId, CommonKey cmnKey, int rtt, string cdTenpoArea);
+        PushResult SendNotifyVisitorChipCopy(string funcId, CommonKey cmnKey, decimal rtt, string cdTenpoArea);
 
         /// <summary>
         /// 満席登録/取消通知
@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rtt"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        PushResult SendNotifyTeicya(string funcId, CommonKey cmnKey, int rtt, int chipNo);
+        PushResult SendNotifyTeicya(string funcId, CommonKey cmnKey, decimal rtt, decimal chipNo);
 
         /// <summary>
         /// 退店登録/取消通知
@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rtt"></param>
         /// <param name="kbTaiten"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, int rtt, string kbTaiten);
+        PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, decimal rtt, string kbTaiten);
 
         /// <summary>
         /// 店内お客様位置通知
@@ -68,6 +68,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cdTareaPrev"></param>
         /// <param name="cdTareaNext"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, int rttId, int chipNo, string cdTareaPrev, string cdTareaNext);
+        PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext);
     }
 }

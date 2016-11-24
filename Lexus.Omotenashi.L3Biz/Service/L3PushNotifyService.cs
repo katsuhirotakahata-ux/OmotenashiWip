@@ -317,7 +317,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public PushResult SendNotifyVisitorSetSc(string funcId, CommonKey ck, int rttId)
+        public PushResult SendNotifyVisitorSetSc(string funcId, CommonKey ck, decimal rttId)
         {
             Dictionary<string, string> param = GetCommonParameter(ck);
             param[PushNotify.RTT_CD] = rttId.ToString();
@@ -336,7 +336,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// チップコピー通知
         /// </summary>
-        public PushResult SendNotifyVisitorChipCopy(string funcId, CommonKey cmnKey, int rtt, string cdTenpoArea)
+        public PushResult SendNotifyVisitorChipCopy(string funcId, CommonKey cmnKey, decimal rtt, string cdTenpoArea)
         {
             // お客様行先管理へ通知送信
             Dictionary<string, string> param = GetCommonParameter(cmnKey);
@@ -348,7 +348,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 呈茶通知
         /// </summary>
-        public PushResult SendNotifyTeicya(string funcId, CommonKey cmnKey, int rtt, int chipNo)
+        public PushResult SendNotifyTeicya(string funcId, CommonKey cmnKey, decimal rtt, decimal chipNo)
         {
             // お客様行先管理へ通知送信
             Dictionary<string, string> param = GetCommonParameter(cmnKey);
@@ -377,7 +377,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 退店登録/取消時のプッシュ通知送信
         /// </summary>
-        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, int rtt, string kbTaiten)
+        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, decimal rtt, string kbTaiten)
         {
             PushNotify.ID pushId;
             PushResult wPush;
@@ -430,7 +430,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="cdTareaPrev">移動元店内エリアコード</param>
         /// <param name="cdTareaNext">移動先店内エリアコード</param>
         /// <returns></returns>
-        public PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, int rttId, int chipNo, string cdTareaPrev, string cdTareaNext)
+        public PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext)
         {
             if (Util.IsNullOrEmpty(cdTareaPrev) || Util.IsNullOrEmpty(cdTareaNext))
                 return new PushResult(PushNotify.PARA_ERR);
@@ -449,7 +449,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 共通通知処理
         /// </summary>
-        private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonKey cmnKey, int? rtt = null)
+        private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonKey cmnKey, decimal? rtt = null)
         {
             // 送信パラメータ追加
             Dictionary<string, string> param= GetCommonParameter(cmnKey);
