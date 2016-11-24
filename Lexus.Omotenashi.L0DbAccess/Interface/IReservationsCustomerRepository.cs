@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        int UpdateVisit(string yoyakuDt, decimal vclCd, decimal cstmrCd, decimal rttCd);
+        void UpdateVisit(string yoyakuDt, decimal vclCd, decimal cstmrCd, decimal rttCd);
 
         /// <summary>
         /// 来店完了時にステータスを来店中に更新する
@@ -24,20 +24,20 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="yoyakuCd">予約ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        int UpdateVisit(decimal yoyakuCd, decimal rttCd);
+        void UpdateVisit(decimal yoyakuCd, decimal rttCd);
 
         /// <summary>
         /// 退店時にステータスを退店済に更新する
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        int UpdateLeave(decimal rttCd);
+        void UpdateLeave(decimal rttCd);
 
         /// <summary>
         /// 退店キャンセル時にステータスを来店中に更新する
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        int UpdateLeaveCancel(decimal rttCd);
+        void UpdateLeaveCancel(decimal rttCd);
     }
 }

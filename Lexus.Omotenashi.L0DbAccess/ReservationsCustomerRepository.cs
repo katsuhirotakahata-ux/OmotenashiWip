@@ -19,7 +19,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
         #endregion
 
-
         #region メソッド
         /// <summary>
         /// 来店完了時にステータスを来店中に更新する
@@ -29,64 +28,31 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public int UpdateVisit(string yoyakuDt, decimal vclCd, decimal cstmrCd, decimal rttCd)
+        public void UpdateVisit(string yoyakuDt, decimal vclCd, decimal cstmrCd, decimal rttCd)
         {
-            int ret = 0;
-            try
-            {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        using (DbCommand command = this.Connection.CreateCommand())
-                        {
-                            command.Transaction = tx;
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" UPDATE TVWL101T ");
+            sql.AppendLine("    SET CD_STATUS = '02' ");
+            sql.AppendLine("      , CD_RTT = :CD_RTT ");
+            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+            sql.AppendLine("  WHERE DT_YOYAKU = :DT_YOYAKU ");
+            sql.AppendLine("    AND CD_VCL = :CD_VCL ");
+            sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR ");
+            sql.AppendLine("    AND (CD_RTT IS NULL ");
+            sql.AppendLine("     OR CD_RTT = :CD_RTT) ");
 
-                            StringBuilder sql = new StringBuilder();
-                            sql.AppendLine(" UPDATE TVWL101T ");
-                            sql.AppendLine("    SET CD_STATUS = '02' ");
-                            sql.AppendLine("      , CD_RTT = :CD_RTT ");
-                            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
-                            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
-                            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                            sql.AppendLine("  WHERE DT_YOYAKU = :DT_YOYAKU ");
-                            sql.AppendLine("    AND CD_VCL = :CD_VCL ");
-                            sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR ");
-                            sql.AppendLine("    AND (CD_RTT IS NULL ");
-                            sql.AppendLine("     OR CD_RTT = :CD_RTT) ");
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_RTT", rttCd);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":DT_YOYAKU", yoyakuDt);
+            command.Add(":CD_VCL", vclCd);
+            command.Add(":CD_CSTMR", cstmrCd);
 
-                            command.CommandText = sql.ToString();
-
-                            // パラメータ構築
-                            command.Parameters.Clear();
-
-                            command.Add(":DT_YOYAKU", yoyakuDt);
-                            command.Add(":CD_VCL", vclCd);
-                            command.Add(":CD_CSTMR", cstmrCd);
-                            command.Add(":CD_RTT", rttCd);
-                            command.Add(":CD_KSNSYA", this.UserId);
-                            command.Add(":CD_KSNKINO", this.ProgramId);
-
-                            ret = this.ExecuteNonQuery(command);
-                        }
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
-            }
-
-            return ret;
+            this.ExecuteNonQuery(command);
         }
 
         /// <summary>
@@ -95,58 +61,25 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="yoyakuCd">予約ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public int UpdateVisit(decimal yoyakuCd, decimal rttCd)
+        public void UpdateVisit(decimal yoyakuCd, decimal rttCd)
         {
-            int ret = 0;
-            try
-            {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        using (DbCommand command = this.Connection.CreateCommand())
-                        {
-                            command.Transaction = tx;
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" UPDATE TVWL101T ");
+            sql.AppendLine("    SET CD_STATUS = '02' ");
+            sql.AppendLine("      , CD_RTT = :CD_RTT ");
+            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+            sql.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");
 
-                            StringBuilder sql = new StringBuilder();
-                            sql.AppendLine(" UPDATE TVWL101T ");
-                            sql.AppendLine("    SET CD_STATUS = '02' ");
-                            sql.AppendLine("      , CD_RTT = :CD_RTT ");
-                            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
-                            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
-                            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                            sql.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_RTT", rttCd);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_YOYAKU", yoyakuCd);
 
-                            command.CommandText = sql.ToString();
-
-                            // パラメータ構築
-                            command.Parameters.Clear();
-
-                            command.Add(":CD_YOYAKU", yoyakuCd);
-                            command.Add(":CD_RTT", rttCd);
-                            command.Add(":CD_KSNSYA", this.UserId);
-                            command.Add(":CD_KSNKINO", this.ProgramId);
-
-                            ret = this.ExecuteNonQuery(command);
-                        }
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
-            }
-
-            return ret;
+            this.ExecuteNonQuery(command);
         }
 
         /// <summary>
@@ -154,56 +87,23 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public int UpdateLeave(decimal rttCd)
+        public void UpdateLeave(decimal rttCd)
         {
-            int ret = 0;
-            try
-            {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        using (DbCommand command = this.Connection.CreateCommand())
-                        {
-                            command.Transaction = tx;
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" UPDATE TVWL101T ");
+            sql.AppendLine("    SET CD_STATUS = '03' ");
+            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+            sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
 
-                            StringBuilder sql = new StringBuilder();
-                            sql.AppendLine(" UPDATE TVWL101T ");
-                            sql.AppendLine("    SET CD_STATUS = '03' ");
-                            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
-                            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
-                            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                            sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_RTT", rttCd);
 
-                            command.CommandText = sql.ToString();
-
-                            // パラメータ構築
-                            command.Parameters.Clear();
-
-                            command.Add(":CD_RTT", rttCd);
-                            command.Add(":CD_KSNSYA", this.UserId);
-                            command.Add(":CD_KSNKINO", this.ProgramId);
-
-                            ret = this.ExecuteNonQuery(command);
-                        }
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
-            }
-
-            return ret;
+            this.ExecuteNonQuery(command);
         }
 
         /// <summary>
@@ -211,59 +111,24 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public int UpdateLeaveCancel(decimal rttCd)
+        public void UpdateLeaveCancel(decimal rttCd)
         {
-            int ret = 0;
-            try
-            {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        using (DbCommand command = this.Connection.CreateCommand())
-                        {
-                            command.Transaction = tx;
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" UPDATE TVWL101T ");
+            sql.AppendLine("    SET CD_STATUS = '02' ");
+            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+            sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
 
-                            StringBuilder sql = new StringBuilder();
-                            sql.AppendLine(" UPDATE TVWL101T ");
-                            sql.AppendLine("    SET CD_STATUS = '02' ");
-                            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
-                            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
-                            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
-                            sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_RTT", rttCd);
 
-                            command.CommandText = sql.ToString();
-
-                            // パラメータ構築
-                            command.Parameters.Clear();
-
-                            command.Add(":CD_RTT", rttCd);
-                            command.Add(":CD_KSNSYA", this.UserId);
-                            command.Add(":CD_KSNKINO", this.ProgramId);
-
-                            ret = this.ExecuteNonQuery(command);
-                        }
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
-            }
-
-            return ret;
+            this.ExecuteNonQuery(command);
         }
-
         #endregion
-
     }
 }
