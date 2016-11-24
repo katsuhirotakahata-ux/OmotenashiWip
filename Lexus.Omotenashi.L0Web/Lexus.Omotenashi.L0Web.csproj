@@ -144,6 +144,7 @@
     <Compile Include="Controllers\OC9L00212Controller.cs" />
     <Compile Include="Controllers\OC9L00213Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
+    <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -165,6 +166,7 @@
     <Content Include="Content\OC9L00212.css" />
     <Content Include="Content\OC9L00213.css" />
     <Content Include="Content\SC9L00401.css" />
+    <Content Include="Content\SC9L00402.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -222,6 +224,7 @@
     <Content Include="Image\close.png" />
     <Content Include="Image\e_care.png" />
     <Content Include="Image\lexus_logo.png" />
+    <Content Include="Image\LoadingIcon.png" />
     <Content Include="Image\no_image.png" />
     <Content Include="Image\setting.png" />
     <Content Include="Image\todo.png" />
@@ -245,6 +248,7 @@
     <Content Include="Scripts\jquery-ui-1.12.1.min.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\SC9L00402.js" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
     <Content Include="Views\ColorPickerTest\index.html" />
@@ -288,6 +292,8 @@
     <Content Include="Views\Shared\_OC9L00206.cshtml" />
     <Content Include="Views\Shared\_OC9L00212.cshtml" />
     <Content Include="Views\Shared\_OC9L00213.cshtml" />
+    <Content Include="Views\SC9L00402\Index.cshtml" />
+    <Content Include="Views\SC9L00402\_Detail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -323,7 +329,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
+          <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>62493</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
