@@ -40,7 +40,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Index(string cdKaisya, string cdTenpo, decimal cdRtt, decimal chipNo)
         {
             Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, cdRtt, chipNo));
-
             try
             {
                 // パラメータ取得
@@ -64,21 +63,24 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="cdRtt"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public ActionResult Notify(string cdKaisya, string cdTenpo, decimal cdRtt, string befTArea, string AftTArea)
+        public string Notify(string cdKaisya, string cdTenpo, decimal rttId, string befTArea, string aftTArea)
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, cdRtt, befTArea, AftTArea));
+            string ret = "OK";
+            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, rttId, befTArea, aftTArea));
             try
             {
-                // パラメータ取得
-                this.Model = this.Context.SC9L30303.GetParameter(cdKaisya, cdTenpo, cdRtt);
-
+                CommonKey cmnKey = new CommonKey();
+                cmnKey.KaisyaCd = cdKaisya;
+                cmnKey.TenpoCd = cdTenpo;
+                this.Context.L3PushNotify.SendNotifyVisitorDetailUpDate(FUNC_ID, cmnKey, rttId, befTArea, aftTArea);
             }
             catch (Exception ex)
             {
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                ret = "通知に失敗しました";
             }
             Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo));
-            return View(this.Model);
+            return ret;
         }
 
 

@@ -31,32 +31,18 @@ var L30303Const;
      */
     L30303Model = {
 
-        /* */
-        CommitAction: "0",
+        controllerPath: '',              /* コントロールパス */
+        commitAction: "0",               /* コミットの更新トリガー */
+        commitAreaInfo: null,            /* 来店者メモから取得したエリア情報 */
 
-        /* 設定 */
-        Setting: {
-            
-            /* 会社コード */
-            cdKaisya: '',
-
-            /* 店舗コード */
-            cdTenpo: '',
-
-            /* 車両ID */
-            idVehicle: -1,
-            
-            /* 顧客ID */
-            idCustomer: -1,
-
-            /* 来店通知ID */
-            idRtt: -1,
-
-            /* ToDoID */
-            idTodo: -1,
-
-            /* チップID */
-            chipNo: -1,
+        Setting: {                       /* 設定 */
+            cdKaisya: '',                /* 会社コード */
+            cdTenpo: '',                 /* 店舗コード */
+            idVehicle: -1,               /* 車両ID */
+            idCustomer: -1,              /* 顧客ID */
+            idRtt: -1,                   /* 来店通知ID */
+            idTodo: -1,                  /* ToDoID */
+            chipNo: -1,                  /* チップID */
         },
     },
 
@@ -123,13 +109,13 @@ var L30303Const;
             OC9L00213.SetCallBackVisitorDelete(OC9L00215.CallBackVisitorDelete);
 
             // 来店者情報コミット時
-            OC9L00213.SetCallBackCommit(L30303.OC9L00215_Commit);
+            OC9L00213.SetCallBackCommit(L30303.Commit_OC9L00215);
 
             // 呈茶実績ボタンをおされた時のコールバック関数
             OC9L00215.SetCallbackTeicya(L30303.OnClickActual);
 
             // コミットが成功した時のコールバック関数
-            OC9L00215.SetCallbackCommit(L30303.Close);
+            //OC9L00215.SetCallBackCommit(L30303.CommtFinish);
         },
         
         /**
@@ -161,15 +147,25 @@ var L30303Const;
         /**
          * 来店者メモ情報を更新
          */
-        OC9L00215_Commit: function (obj) {
+        Commit_OC9L00215: function (obj) {
+            
+            // エリア情報取得
+            L30303Model.commitAreaInfo = OC9L00215.GetAreaInfo();
 
-            var action = false;
-            if (L30303Model.CommitAction == L30303Const.ACTION.TEICYA_JISSEKI) {
-                action = true;
-            }
-
-            OC9L00215.commit(obj, action)             // お客様情報
+            OC9L00215.commit(obj)             // お客様情報
+            .then(L30303.SendPush)        　　// プッシュ通知送信
             .done(function () {
+
+                /* 更新ボタンを押した */
+                switch (L30303Model.commitAction) {
+                    case L30303Const.ACTION.TEICYA_JISSEKI:  // 呈茶実績画面を表示
+                        OC9L00215.openPopupTeicya();
+                        break;
+                    default:                                 // 画面を閉じる
+                        L30303.Close(true);
+                        break;
+                }
+
             })
             .fail(function (msg) {
                 // エラーが発生
@@ -182,7 +178,7 @@ var L30303Const;
         OnClickRegist: function () {
 
             // 更新ボタンからの処理
-            L30303Model.CommitAction = L30303Const.ACTION.UPDATE_BUTTON;
+            L30303Model.commitAction = L30303Const.ACTION.UPDATE_BUTTON;
 
             // 各ビューの更新処理
             L30303.Commit();
@@ -194,19 +190,48 @@ var L30303Const;
         OnClickActual: function () {
 
             // 実績ボタンからの処理
-            L30303Model.CommitAction = L30303Const.ACTION.TEICYA_JISSEKI;
+            L30303Model.commitAction = L30303Const.ACTION.TEICYA_JISSEKI;
 
             // 来店者情報コミット時
             L30303.Commit();
         },
 
-        /**
+        /*
          * 画面を閉じる
          */
         Close: function (bool) {
             /* 遅延しないとjQueryでエラーとなる (objectがnullと。。。) */
-            setTimeout(function () { parent.L30302.closePopup(false) }, 1);
+            setTimeout(function () { parent.L30302.closePopup(bool) }, 1);
+            setTimeout(function () { parent.L30305.closePopup(bool) }, 1);
+        },
+
+        /*
+         * プッシュ通知送信
+         */
+        SendPush: function () {
+
+            var dfd = jQuery.Deferred();
+            $.ajax({
+                type: 'POST',
+                url: L30303Model.controllerPath + '/Notify',
+                data: {
+                    'cdKaisya': L30303Model.Setting.cdKaisya,
+                    'cdTenpo': L30303Model.Setting.cdTenpo,
+                    'rttId': L30303Model.Setting.idRtt,
+                    'befTArea': L30303Model.commitAreaInfo.befTArea,
+                    'aftTArea': L30303Model.commitAreaInfo.aftTArea,
+                },
+                success: function (data) {
+                    dfd.resolve();
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.error(XMLHttpRequest);
+                    dfd.reject('通知失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+                }
+            });
+            return dfd.promise();
         }
+
     },
 
     /**
@@ -237,5 +262,49 @@ $(function () {
     $("#common-details-close-img").on("click", function () {
         L30303.Close(false);
     })
-
 });
+
+/***********************************************************************************************************/
+/* デバッグコード                                                                                          */
+/***********************************************************************************************************/
+$(function () {
+    $('#change').on('click', function () {
+        if ($("#change_cstmr").val() == "" || $("#change_kao").val() == "") {
+            alert("入力エラー"); return;
+        }
+        var obj = { cstmrId: $("#change_cstmr").val(), kaotutiId: $("#change_kao").val() };
+
+        OC9L00215.CallBackVisitorChange(obj);
+        a();
+    })
+    $('#delete').on('click', function () {
+        if ($("#delete_cstmr").val() == "" || $("#delete_kao").val() == "") {
+            alert("入力エラー"); return;
+        }
+        var obj = { cstmrId: $("#delete_cstmr").val(), kaotutiId: $("#delete_kao").val() };
+        OC9L00215.CallBackVisitorDelete(obj);
+        a();
+    })
+
+    $('#get').on('click', function () {
+        a();
+    })
+
+    $('#commit').on('click', function () {
+        OC9L00215._SaveVisitorInfo();
+        a();
+    })
+});
+function a() {
+    var data = OC9L00215.ChangeMemoInfo;
+    var str = "";
+    for (var i = 0 ; i < 7 ; i++) {$("#cmtC" + (i + 1)).val("");$("#cmtK" + (i + 1)).val("");}
+    if (data != null) {
+        for (var i = 0 ; i < data.length ; i++) {
+            str = str + '顧客:' + data[i].cstmrId + ' 顔通知:' + data[i].kaotutiId + ' メモ:' + data[i].memo + '\n';
+            $("#cmtC" + (i + 1)).val(data[i].cstmrId); $("#cmtK" + (i + 1)).val(data[i].kaotutiId);
+        }
+    }
+    $("#getdata").val(str);
+}
+/***********************************************************************************************************/

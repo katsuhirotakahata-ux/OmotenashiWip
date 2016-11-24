@@ -37,7 +37,6 @@ OC9L00215.ChangeMemoInfo = [];           /* 変更されたメモ情報         
  * コールバック関数
  */
 OC9L00215.CallbackTeicya = null;         /* 呈茶実績ボタンを押した時のコールバック関数 */
-OC9L00215.CallbackCommit = null;         /* コミット後のコールバック関数               */
 
 OC9L00215._GetString = function (str) {
     var ret = "";
@@ -90,6 +89,19 @@ OC9L00215.load = function (cdKaisya, cdTenpo, cstmrId, rttId, chipNo) {
 /**
  * チップのエリア情報を取得
  */
+OC9L00215.GetAreaInfo = function () {
+
+    return ret = {
+        befTArea: OC9L00215.InitCdTArea,
+        befTableNo: OC9L00215.InitNoTable,
+        aftTArea: $('#OC9L00215_ddArea option:selected').val(),
+        aftTableNo: $('#OC9L00215_ddTable option:selected').val(),
+    }
+}
+
+/**
+ * チップのエリア情報を取得
+ */
 OC9L00215._GetTableInfo = function (cdKaisya, cdTenpo, rttId, chipNo) {
 
     var dfd = jQuery.Deferred();
@@ -116,14 +128,6 @@ OC9L00215._GetTableInfo = function (cdKaisya, cdTenpo, rttId, chipNo) {
     });
     return dfd.promise();
 }
-
-/**
- * 来店者メモの更新後のコールバック関数
- */
-OC9L00215.SetCallbackCommit = function (func) {
-    OC9L00215.CallbackCommit = func;
-}
-
 /**
  * 呈茶実績ボタンを押した時のコールバック処理
  */
@@ -358,17 +362,7 @@ OC9L00215.CallBackVisitorDelete = function (obj) {
 /**
  * 来店者情報画面コールバック関数  来店者情報登録完了時
  */
-OC9L00215.CallbackVisitorCommit = function (obj) {
-
-    
-    /* DBにコミット */
-    return OC9L00215.Commit();
-}
-
-/**
- * 来店者情報画面コールバック関数  来店者情報登録完了時
- */
-OC9L00215.commit = function (obj, openPopup) {
+OC9L00215.commit = function (obj) {
 
     /* 変更内容を保存 */
     OC9L00215._SaveVisitorInfo();
@@ -387,14 +381,11 @@ OC9L00215.commit = function (obj, openPopup) {
         success: function (msg) {
             if (msg == 'OK') {
 
-                // 呈茶実績登録画面遷移
-                if (openPopup == true) {
-                    OC9L00215._openPopupTeicya();   // 呈茶実績画面を表示
-                } else {
-                    if ($.isFunction(OC9L00215.CallbackCommit)) {
-                        OC9L00215.CallbackCommit();
-                    }
-                }
+                // データの初期化
+                OC9L00215.InitCdTArea = data.wrtData.cdTArea;
+                OC9L00215.InitNoTable = data.wrtData.cdTableNo;
+                OC9L00215.ChangeMemoInfo = [];
+
                 dfd.resolve();
             } else {
                 console.error(msg);
@@ -413,7 +404,7 @@ OC9L00215.commit = function (obj, openPopup) {
 OC9L00215._SetCstmrId = function (cstmrInfo) {
 
     /* 顧客情報を反映 */
-    if (cstmrInfo != null) {
+    if (cstmrInfo == null) {
         return;
     }
 
@@ -472,7 +463,7 @@ OC9L00215._getModel = function () {
     return ret;
 }
 
-OC9L00215._openPopupTeicya = function () {
+OC9L00215.openPopupTeicya = function () {
     
     var html = [];
     html.push('<div id = "OC9L00215_Teicya_popup" ');
@@ -498,6 +489,7 @@ OC9L00215._closePopupTeicya = function () {
     $('#OC9L00215_Teicya_popup').remove("");
 }
 
+
 /**
  * 画面イベント処理.
  */
@@ -514,39 +506,8 @@ $(function () {
         // 呈茶実績ボタンを押した時のコールバック
         if ($.isFunction(OC9L00215.CallbackTeicya)) {
             OC9L00215.CallbackTeicya();
-        } else {
-            OC9L00215._openPopupTeicya();
         }
     })
-
-
-    $('#change').on('click', function () {
-
-        var obj = {
-            cstmrId: $("#change_cstmr").val(),
-            kaotutiId: $("#change_kao").val()
-        };
-
-        OC9L00215.CallBackVisitorChange(obj);
-    })
-    $('#delete').on('click', function () {
-
-        var obj = {
-            cstmrId: $("#delete_cstmr").val(),
-            kaotutiId: $("#delete_kao").val()
-        };
-
-        OC9L00215.CallBackVisitorDelete(obj);
-
-    })
-    $('#commit').on('click', function () {
-
-        var obj = [];
-
-
-        OC9L00215.CallbackVisitorCommit(obj);
-    })
-
 });
 
 /* 呈茶実績画面を閉じる */

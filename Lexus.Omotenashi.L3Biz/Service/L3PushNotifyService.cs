@@ -492,6 +492,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return SendNotify(pushId, funcId, ck, param);
         }
 
+        #region お客様詳細画面(SCL30303)
         /// <summary>
         /// お客様詳細画面の更新ボタン押下時
         /// </summary>
@@ -503,30 +504,32 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             befTArea = (befTArea == null ? "" : befTArea);
             aftTArea = (aftTArea == null ? "" : aftTArea);
 
-            // 人管理画面(人エリア)へ通知送信
+            // 人管理画面へ通知送信
             PushNotify.ID pushId = PushNotify.ID.VISTOR_INFO_CHANGE_VISITOR_DETAL;
             PushResult wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
-            if (wPush.Result == PushNotify.ERR) 
+            if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
-            
-            // 人管理画面(人エリア)へ通知送信
-            if (befTArea != aftTArea){
-                
+
+            // 人管理画面(エリア移動)へ通知送信
+            if (befTArea != aftTArea)
+            {
+
                 pushId = PushNotify.ID.VISTOR_AREA_VISITOR_DETAL;
-                
+
                 // 送信パラメータ追加
-                Dictionary<string, string> para= GetCommonParameter(cmnKey);
-                para[PushNotify.RTT_CD] = rtt.ToString();
+                Dictionary<string, string> para = GetCommonParameter(cmnKey);
+                para[PushNotify.MOVE_PREV_TENPO_AREA] = befTArea;
+                para[PushNotify.MOVE_NEXT_TENPO_AREA] = aftTArea;
 
                 // プッシュ通知送信
-                wPush = SendNotify(pushId,funcId, cmnKey, para);
-                if (wPush.Result == PushNotify.ERR) 
+                wPush = SendNotify(pushId, funcId, cmnKey, para);
+                if (wPush.Result == PushNotify.ERR)
                     ret.SetErrId(pushId);
             }
 
             return ret;
         }
-
+        #endregion
 
         /// <summary>
         /// 共通通知処理

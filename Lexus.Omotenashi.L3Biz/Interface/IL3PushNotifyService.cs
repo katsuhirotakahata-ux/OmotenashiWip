@@ -77,5 +77,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rttId"></param>
         /// <returns></returns>
         PushResult SendNotifyTodo(string funcId, CommonKey ck, decimal rttId);
+        /// <summary>
+        /// お客様詳細画面 - 更新ボタン押下時の通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="cmnKey"></param>
+        /// <param name="rtt"></param>
+        /// <param name="befTArea"></param>
+        /// <param name="aftTArea"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea);
+
     }
 }

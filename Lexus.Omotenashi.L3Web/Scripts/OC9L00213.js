@@ -86,8 +86,23 @@ OC9L00213.load = function(KaisyaCode, TenpoCode, RaitenTutiId) {
  */
 OC9L00213.commit = function () {
 
+    var obj = [];
+    for (var i = 0 ; i < 7; i++) {
 
-    OC9L00213.CallBackCommit();
+        var cst = $("#cmtC" + (i+1)).val();
+        var kkk = $("#cmtK" + (i+1)).val();
+
+        if (cst == "" || kkk == ""){
+            continue;
+        }
+
+        var data = {
+            cstmrId: cst,
+            kaotutiId: kkk
+        }
+        obj.push(data);
+    }
+    OC9L00213.CallBackCommit(obj);
     return;
 
   var dfd = jQuery.Deferred();
