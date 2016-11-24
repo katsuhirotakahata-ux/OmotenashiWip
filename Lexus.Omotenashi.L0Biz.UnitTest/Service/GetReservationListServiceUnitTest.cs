@@ -318,7 +318,11 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.AreEqual("GS300h VER-L", model.MjSyamei);
             Assert.AreEqual(null, model.KjColor);
             Assert.AreEqual("    ", model.CdColor);
-            Assert.AreEqual("車検", model.KjMokuteki);
+            Assert.AreEqual("車検", model.KjMokua);
+            Assert.AreEqual("車検", model.KjMokup);
+            Assert.AreEqual("14", model.CdNyushukko);
+            Assert.AreEqual("0", model.KbExtbirth);
+            Assert.AreEqual("0", model.KbExtecare);
         }
 
         [TestMethod]
@@ -342,7 +346,12 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.AreEqual("HSh", model.MjSyamei);
             Assert.AreEqual("青", model.KjColor);
             Assert.AreEqual("8V3 ", model.CdColor);
-            Assert.AreEqual("車検", model.KjMokuteki);
+            Assert.AreEqual("0", model.KbExtbirth);
+            Assert.AreEqual("車検", model.KjMokua);
+            Assert.AreEqual("車検", model.KjMokup);
+            Assert.AreEqual("14", model.CdNyushukko);
+            Assert.AreEqual("0", model.KbExtbirth);
+            Assert.AreEqual("0", model.KbExtecare);
         }
     }
 }

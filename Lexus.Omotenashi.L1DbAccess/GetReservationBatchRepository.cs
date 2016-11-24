@@ -68,14 +68,14 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S.KB_NOSYASYU");
             sb.AppendLine(",S.CD_NOGYOTAI");
             sb.AppendLine(",S.NO_NOSEIRI");
-            sb.AppendLine(",SR.MJ_SYAMEI");
-            sb.AppendLine(",SR.CD_COLOR");
+            sb.AppendLine(",SR22.MJ_SYAMEI");
+            sb.AppendLine(",SR22.CD_COLOR");
             sb.AppendLine(",SYND.KJ_SYAINMEI");
             sb.AppendLine(",SYND.CD_SYAIN");
-            sb.AppendLine(",SR.KB_SINCYU");
+            sb.AppendLine(",SR22.KB_SINCYU");
             sb.AppendLine(",SYND2.KJ_SYAINMEI STALL_KJ_SYAINMEI");
-            sb.AppendLine(",TO_CHAR(SR.DD_SYODOTOR,'YYYY/MM/DD') DD_SYODOTOR");
-            sb.AppendLine(",TO_CHAR(SR.DD_SYKNMANR,'YYYY/MM/DD') DD_SYKNMANR");
+            sb.AppendLine(",TO_CHAR(SR22.DD_SYODOTOR,'YYYY/MM/DD') DD_SYODOTOR");
+            sb.AppendLine(",TO_CHAR(SR22.DD_SYKNMANR,'YYYY/MM/DD') DD_SYKNMANR");
             sb.AppendLine(",SD.MJ_SNTAGYME");
             sb.AppendLine(",REPLACE(JYM.MJ_ZYUYOMEM,CHR(10),' ') MJ_ZYUYOMEM");
             sb.AppendLine(",NYKR.NU_SOUKOUKM");
@@ -105,12 +105,27 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",KM.KJ_OKYAKUM2");
             sb.AppendLine(",KM.NO_TEL");
             sb.AppendLine(",KF.DD_SEINEN");
+            sb.AppendLine(",FF.DD_SEINEN2 FMLBTHCNT");
             sb.AppendLine(",TO_CHAR(SF.DD_NOUSYA,'YYYY/MM/DD') DD_NOUSYA");
             sb.AppendLine(",TMHN.KJ_TENTANMS");
             sb.AppendLine(",TSA.CD_SVKATEGR");
             sb.AppendLine(",TSA.MJ_KATEGRME");
             sb.AppendLine(",S.DT_KOSIN");
             sb.AppendLine(",SF.MJ_SIYOSYA");
+            sb.AppendLine(",SF.DD_SAISINNK");
+            sb.AppendLine(",SR22.MJ_FRAMEKAT");
+            sb.AppendLine(",SR22.NO_FRAME");
+            sb.AppendLine(",ECARE.DT_WNGHASEI");
+            sb.AppendLine(",CY.KB_KYAYOBI1");
+            sb.AppendLine(",CY.KB_KYAYOBI2");
+            sb.AppendLine(",CY.KB_KYAYOBI3");
+            sb.AppendLine(",CY.KB_KYAYOBI4");
+            sb.AppendLine(",CY.KB_KYAYOBI5");
+            sb.AppendLine(",CY.KB_KYAYOBI6");
+            sb.AppendLine(",CY.KB_KYAYOBI7");
+            sb.AppendLine(",CY.KB_KYAYOBI8");
+            sb.AppendLine(",CY.KB_KYAYOBI9");
+            sb.AppendLine(",CY.KB_KYAYOB10");
             sb.AppendLine(" FROM TBSA001G@ai21j S ");
             sb.AppendLine(" LEFT JOIN TBSA003G@ai21j SD ON SD.CD_KAISYA=S.CD_KAISYA AND SD.CD_TENPO=S.CD_TENPO AND SD.NO_YOYAKUID=S.NO_YOYAKUID AND SD.MJ_SAKUJYO='0'");
             sb.AppendLine(" LEFT JOIN TBSA005G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.NO_YOYAKUID AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
@@ -126,7 +141,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBTPK00G@ai21j D ON D.CD_KAISYA=S.CD_KAISYA AND D.CD_SYUTENPO=S.CD_TENPO AND D.CD_OKYAKU=S.CD_OKYAKU AND TO_CHAR(D.DT_YOYAKSTA,'YYYY/MM/DD') <= TO_CHAR(S.DT_NYUUKOYT,'YYYY/MM/DD') AND TO_CHAR(D.DT_YOYAKEND,'YYYY/MM/DD') >= TO_CHAR(S.DT_NYUUKOYT,'YYYY/MM/DD') ");
             sb.AppendLine(" LEFT JOIN TBTPK01M@ai21j DM ON DM.CD_KAISYA=D.CD_KAISYA AND DM.CD_SYUTENPO=D.CD_SYUTENPO AND DM.NO_DAISYA=D.NO_DAISYA");
             sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKDD ON RKDD.CD_KAISYA=DM.CD_KAISYA AND RKDD.CD_RIKUSI=DM.CD_NORIKUSI");
-            sb.AppendLine(" LEFT JOIN TBAZ017M@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_NORIKUSI=S.CD_NORIKUSI AND SR.KB_NOSYASYU=S.KB_NOSYASYU AND SR.CD_NOGYOTAI=S.CD_NOGYOTAI AND SR.NO_NOSEIRI=S.NO_NOSEIRI");
+            sb.AppendLine(" LEFT JOIN TBAZ017M@ai21j SR22 ON SR22.CD_KAISYA=S.CD_KAISYA AND SR22.CD_NORIKUSI=S.CD_NORIKUSI AND SR22.KB_NOSYASYU=S.KB_NOSYASYU AND SR22.CD_NOGYOTAI=S.CD_NOGYOTAI AND SR22.NO_NOSEIRI=S.NO_NOSEIRI");
             sb.AppendLine(" LEFT JOIN TBV0201M@ai21j TM ON TM.CD_KAISYA=S.CD_KAISYA AND TM.CD_TENPO=S.CD_TENPO");
             sb.AppendLine(" LEFT JOIN TBAZ006M@ai21j KTD ON KTD.CD_KAISYA=S.CD_KAISYA AND KTD.CD_OKYAKU=S.CD_OKYAKU AND (KTD.KB_TANTOBUN='1' OR KTD.KB_TANTOBUN IS NULL)");
             sb.AppendLine(" LEFT JOIN TBV0201M@ai21j TM2 ON TM2.CD_KAISYA=KTD.CD_KAISYA AND TM2.CD_TENPO=KTD.CD_STAFFTEN");
@@ -141,12 +156,15 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBSA011G@ai21j SSW ON SSW.CD_KAISYA=SR.CD_KAISYA and SSW.CD_TENPO=SR.CD_TENPO AND SSW.NO_STALL=SR.NO_STALL AND TO_CHAR(SSW.DT_SAGYO, 'YYYY/MM/DD') = TO_CHAR(SR.DT_SIYOST ,'YYYY/MM/DD')");
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYNS ON SYNS.CD_KAISYA=SSW.CD_KAISYA AND SYNS.CD_SYAIN=SSW.CD_SYAIN");
             sb.AppendLine(" LEFT JOIN TBTEC00G@ai21j JYM ON JYM.CD_KAISYA=S.CD_KAISYA AND JYM.CD_OKYAKU=S.CD_OKYAKU");
-            sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,CD_OKYAKU,SUM(NO_POINT) NO_POINT FROM TBAZ024M@ai21j TCD GROUP BY CD_KAISYA,CD_OKYAKU) TCD_SUM ON TCD_SUM.CD_KAISYA=S.CD_KAISYA AND TCD_SUM.CD_OKYAKU=S.CD_OKYAKU");
             sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKD ON RKD.CD_KAISYA=S.CD_KAISYA AND RKD.CD_RIKUSI=S.CD_NORIKUSI");
             sb.AppendLine(" LEFT JOIN TBAZ000M@ai21j KM ON KM.CD_KAISYA=S.CD_KAISYA AND KM.CD_OKYAKU=S.CD_OKYAKU");
             sb.AppendLine(" LEFT JOIN TBAZ001M@ai21j KF ON KF.CD_KAISYA=S.CD_KAISYA AND KF.CD_OKYAKU=S.CD_OKYAKU");
+            sb.AppendLine(" LEFT JOIN TBAZ015M@ai21j CY ON CY.CD_KAISYA=S.CD_KAISYA AND CY.CD_OKYAKU=S.CD_OKYAKU");
+            sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,CD_OKYAKU,COUNT(DD_SEINEN) DD_SEINEN2 FROM TBAZ016M@ai21j GROUP BY CD_KAISYA,CD_OKYAKU) FF ON FF.CD_KAISYA=S.CD_KAISYA AND FF.CD_OKYAKU=S.CD_OKYAKU");
             sb.AppendLine(" LEFT JOIN TBAZ018M@ai21j SF ON SF.CD_KAISYA=S.CD_KAISYA AND SF.CD_OKYAKU=S.CD_OKYAKU AND SF.CD_NORIKUSI=S.CD_NORIKUSI AND SF.KB_NOSYASYU=S.KB_NOSYASYU AND SF.CD_NOGYOTAI=S.CD_NOGYOTAI AND SF.NO_NOSEIRI=S.NO_NOSEIRI");
             sb.AppendLine(" LEFT JOIN TBV0201M@ai21j TMHN ON TMHN.CD_KAISYA=SF.CD_KAISYA AND TMHN.CD_TENPO=SF.CD_HANTENPO");
+            sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,MJ_FRAMEKAT,NO_FRAME,MAX(DT_WNGHASEI) DT_WNGHASEI FROM TVWL901T GROUP BY CD_KAISYA,MJ_FRAMEKAT,NO_FRAME) ECARE ON ECARE.CD_KAISYA=SF.CD_KAISYA AND ECARE.MJ_FRAMEKAT=SR22.MJ_FRAMEKAT AND ECARE.NO_FRAME = SR22.NO_FRAME");
+
             sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo AND S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine(" AND ((S.DT_NYUUKOYT >= TO_DATE(:DD_NowDate || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine(" OR (S.DT_SYUKOYT >= TO_DATE(:DD_NowDate || '00:00:00','YYYY/MM/DD HH24:MI:SS'))))");
@@ -167,8 +185,54 @@ namespace Lexus.Omotenashi.L1DbAccess
             this.Fill(dt, command);
             var list = new List<GetReservationBatchDTO>();
             CommonUtil.SetDTOListValueFromDataTable<GetReservationBatchDTO>(list, dt);
+
+            //家族情報がある場合、家族の誕生日のリストを追加する
+            foreach (var item in list.Where(a=>a.FMLBTHCNT > 0))
+            {
+                item.FMLBTHS = GetCustomerFamilyBirthday(item.CdKaisya, item.CDOKYAKU);
+            }
+
             return list;
         }
+
+        /// <summary>
+        /// 家族DBから家族の誕生日を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdOkyaku">お客様コード</param>
+        /// <returns>家族の誕生日</returns>
+        public List<string> GetCustomerFamilyBirthday(string cdKaisya, string cdOkyaku)
+        {
+            if (string.IsNullOrEmpty(cdOkyaku))
+            {
+                return null;
+            }
+            string sql =
+                "SELECT t1.DD_SEINEN DD_SEINEN "
+              + "FROM TBAZ016M@ai21j t1 "
+              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "  AND t1.CD_OKYAKU = :CD_OKYAKU ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_OKYAKU", cdOkyaku);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            var lstFamilyBirthday = new List<string>();
+            foreach (DataRow field in dt.Rows)
+            {
+                string birthday = field[0].ToString();
+                if (birthday != "00000000") 
+                {
+                    lstFamilyBirthday.Add(birthday);
+                }
+            }
+            return lstFamilyBirthday;
+            
+        }
+
         #endregion
     }
 }

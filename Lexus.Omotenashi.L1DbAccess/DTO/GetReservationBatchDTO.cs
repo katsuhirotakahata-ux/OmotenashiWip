@@ -470,5 +470,103 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("NO_TEL")]
         public string NOTEL { get; set; }
+
+        /// <summary>
+        /// 家族誕生日データ数
+        /// </summary>
+        [Column("FMLBTHCNT")]
+        public int FMLBTHCNT { get; set; }
+
+        /// <summary>
+        /// 家族誕生日リスト
+        /// </summary>
+        public List<string> FMLBTHS { get; set; }
+
+        /// <summary>
+        /// 最新入庫日
+        /// </summary>
+        [Column("DD_SAISINNK")]
+        public string DDSAISINNK { get; set; }
+
+        /// <summary>
+        /// フレーム型式
+        /// (廃止予定)
+        /// </summary>
+        [Column("MJ_FRAMEKAT")]
+        public string MJFRAMEKAT { get; set; }
+
+        /// <summary>
+        /// フレームＮＯ
+        /// (廃止予定)
+        /// </summary>
+        [Column("NO_FRAME")]
+        public string NOFRAME { get; set; }
+
+        /// <summary>
+        /// WNG発生日時
+        /// </summary>
+        [Column("DT_WNGHASEI")]
+        public string DTWNGHASEI { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分１
+        /// </summary>
+        [Column("KB_KYAYOBI1")]
+        public string KBKYAYOBI1 { get; set; }
+
+
+        /// <summary>
+        /// 顧客予備区分２
+        /// </summary>
+        [Column("KB_KYAYOBI2")]
+        public string KBKYAYOBI2 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分３
+        /// </summary>
+        [Column("KB_KYAYOBI3")]
+        public string KBKYAYOBI3 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分４
+        /// </summary>
+        [Column("KB_KYAYOBI4")]
+        public string KBKYAYOBI4 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分５
+        /// </summary>
+        [Column("KB_KYAYOBI5")]
+        public string KBKYAYOBI5 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分６
+        /// </summary>
+        [Column("KB_KYAYOBI6")]
+        public string KBKYAYOBI6 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分７
+        /// </summary>
+        [Column("KB_KYAYOBI7")]
+        public string KBKYAYOBI7 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分８
+        /// </summary>
+        [Column("KB_KYAYOBI8")]
+        public string KBKYAYOBI8 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分９
+        /// </summary>
+        [Column("KB_KYAYOBI9")]
+        public string KBKYAYOBI9 { get; set; }
+
+        /// <summary>
+        /// 顧客予備区分１０
+        /// </summary>
+        [Column("KB_KYAYOB10")]
+        public string KBKYAYOB10 { get; set; }
     }
 }

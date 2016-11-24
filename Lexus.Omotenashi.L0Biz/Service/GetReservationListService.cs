@@ -93,8 +93,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     CdColor = dto.CdColor,
                     KjSyaryopoint = dto.KjSyaryopoint,
                     CdMokuteki = dto.CdMokuteki,
-                    KjMokuteki = dto.KjMokuteki,
-                    KjTutimoku = dto.KjTutimoku,
+                    KjMokua = dto.MjMokua,
+                    KjMokup = dto.MjMokup,
                     CdNyushukko = dto.CdNyushukko,
                     MjDaisyame = dto.MjDaisyame,
                     KjDrikusim = dto.KjDrikusim,
@@ -117,6 +117,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     NoTel = dto.NoTel,
                     DdHkyotei = dto.DdHkyotei,
                     TmHkyotei = dto.TmHkyotei,
+                    KbExtbirth = dto.KbExtbirth,
+                    KbExtecare = dto.KbExtecare,
+                    KbExtvip = dto.KbExtvip,
                 };
                 list.Add(reservationModel);
             }

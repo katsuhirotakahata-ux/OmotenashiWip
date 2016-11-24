@@ -28,10 +28,16 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string CdSvkategr { get; set; }
 
         /// <summary>
-        /// 通知用来店目的名称
+        /// 通知用来店目的名称(AppleWatch用)
         /// </summary>
-        [Column("MJ_TUTIMOKU")]
-        public string MjTutimoku { get; set; }
+        [Column("MJ_MOKUA")]
+        public string MjMokua { get; set; }
+
+        /// <summary>
+        /// 通知用来店目的名称(PC用)
+        /// </summary>
+        [Column("MJ_MOKUP")]
+        public string MjMokup { get; set; }
 
         /// <summary>
         /// 来店目的名称
