@@ -7,7 +7,6 @@ using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
-using Lexus.Omotenashi.L0DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -23,10 +22,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IOC9L00212Service _OC9L00212Service;
         private IOC9L00213Service _OC9L00213Service;
         private IOC9L00216Service _OC9L00216Service;
-        private IVisitorChipService _visitorChipService;
         private ITeicyaService _teicyaSijiService;
         private ITenpoAreaService _tenpoAreaService;
         private IVisitorService _visitorService;
+        private IVisitorChipService _visitorChipService;
 
         private ICustomerDetailsWorkStatusService _customerDetailsWorkStatusService;
         private ICustomerDetailsVisitorMemoService _customerDetailsVisitorMemoService;

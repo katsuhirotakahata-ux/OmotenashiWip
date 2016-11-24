@@ -33,6 +33,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int UpdateTVWL010T(TVWL010TDTO dto);
 
         /// <summary>
+        /// 名義人の顔情報をクリアします。
+        /// </summary>
+        /// <param name="dto">おもてなし_顧客基本DTO</param>
+        /// <returns>処理結果</returns>
+        int ClearFaceInfoOfNominee(TVWL010TDTO dto);
+
+        /// <summary>
         /// 顧客関連性の作成処理
         /// </summary>
         /// <param name="cdVcl"></param>

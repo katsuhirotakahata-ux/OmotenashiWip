@@ -166,6 +166,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 isSiyosya = true;
             }
 
+            // 新規フラグ
+            if (string.IsNullOrWhiteSpace(Kokyaku.KnOkyakume) && string.IsNullOrWhiteSpace(Kokyaku.KnOkyakuse))
+            {
+                dto.FgNew = "1";
+            }
+            else
+            {
+                dto.FgNew = "0";
+            }
+
+            // 特別関係有無フラグ
+            if (string.IsNullOrWhiteSpace(Kokyaku.KjKyayobi1) && string.IsNullOrWhiteSpace(Kokyaku.KjKyayobi2))
+            {
+                dto.FgTokubetu = "0";
+            }
+            else
+            {
+                dto.FgTokubetu = "1";
+            }
+
             // 来店通知の顧客情報を更新
             this.DbContext.NotifyVisitInfomation.UpdateCustomerInfo(dto, isSiyosya);
 
