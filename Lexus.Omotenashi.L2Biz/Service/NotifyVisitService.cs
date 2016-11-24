@@ -186,7 +186,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var notifyEntity = info.Notification;
 
             // 2)	来店情報の登録
-            retResultCode = RegistNotifyVisitinfo(info);
+            retResultCode = RegistNotifyVisitinfo(ref info);
 
             //登録に失敗した場合、終了コードを返却して終了する		
             if (retResultCode != ResultCodeSuccess)
@@ -212,7 +212,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     // 来店時刻
                     Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
                     // カメラコード
-                    Parameter["CAMERA"] = notifyEntity.CdGcamera;
+                    Parameter["CAMERACODE"] = notifyEntity.CdGcamera;
                     // お客様カナ姓
                     Parameter["OKYAKUSEI"] = customerEntity.KnOkyakuse;
                     // お客様カナ名
@@ -238,15 +238,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr);
                     }
 
+                    //担当SC名
+                    Parameter["TANTO"] = notifyEntity.KjTanscmei;
                     // 応対スタッフ名
+                    Parameter["OTAICODE"] = "";
                     Parameter["OTAI"] = "";
                     // 予定リストのレコード数
                     Parameter["MAXYOTEI"] = planInfoListTarget.Count.ToString();
 
                     int i = 1;
                     planInfoListTarget.Sort();
-                    var pNameCon = new string[] { "MOKUTEKI", "KATUDO", "YOTEI", "HIKYOTEI", "MEM" };
-                    var pName = new string[] { "MOKUTEKI", "KATUDO", "YOTEI", "HIKYOTEI", "MEM" };
+                    var pNameCon = new string[] { "MOKUTEKI", "KATUDO", "YOTEI", "HIKYOTEI", "MEM", "DAISYA" };
+                    var pName = new string[] { "MOKUTEKI", "KATUDO", "YOTEI", "HIKYOTEI", "MEM", "DAISYA" };
                     foreach (var planInfo in planInfoListTarget)
                     {
                         if (i != 1)
@@ -262,6 +265,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         Parameter[pName[2]] = planInfo.TmYotei;
                         Parameter[pName[3]] = planInfo.TmHkyotei;
                         Parameter[pName[4]] = planInfo.MjZyuyomem;
+                        Parameter[pName[5]] = planInfo.MjDaisyame;
 
                         i++;
                     }
@@ -418,7 +422,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="info">来店通知情報データクラス</param>
         /// <returns>終了コード</returns>
-        private string RegistNotifyVisitinfo(NotifyVisitInfo info)
+        private string RegistNotifyVisitinfo(ref NotifyVisitInfo info)
         {
             Log.Info(" 来店通知IF 来店情報の登録処理 開始");
 
