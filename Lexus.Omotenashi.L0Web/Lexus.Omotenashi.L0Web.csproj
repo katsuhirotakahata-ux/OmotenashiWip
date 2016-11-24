@@ -147,6 +147,7 @@
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\OC9L00214Controller.cs" />
     <Compile Include="Controllers\OC9L00215Controller.cs" />
+    <Compile Include="Controllers\OC9L00217Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -220,6 +221,7 @@
     <Content Include="Content\OC9L00208.css" />
     <Content Include="Content\OC9L00214.css" />
     <Content Include="Content\OC9L00215.css" />
+    <Content Include="Content\OC9L00217.css" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="HeaderMenu.html" />
@@ -254,6 +256,7 @@
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\OC9L00214.js" />
     <Content Include="Scripts\OC9L00215.js" />
+    <Content Include="Scripts\OC9L00217.js" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
     <Content Include="Views\ColorPickerTest\index.html" />
@@ -300,6 +303,7 @@
     <Content Include="Views\Shared\_OC9L00215.cshtml" />
     <Content Include="Views\Shared\_OC9L00214.cshtml" />
     <Content Include="Views\Shared\_OC9L00216.cshtml" />
+    <Content Include="Views\Shared\_OC9L00217.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

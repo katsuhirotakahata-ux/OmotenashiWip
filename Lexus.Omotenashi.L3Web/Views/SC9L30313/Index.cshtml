@@ -58,7 +58,7 @@
             string drName = "呈茶不要";
         }
 
-        @if (Model.DrinkData.DrinkList != null)
+        @if ((Model.DrinkData != null) && (Model.DrinkData.DrinkList != null))
         {
             for (int i = 0; i < Model.DrinkData.DrinkList.Length; i++)
             {
@@ -86,7 +86,7 @@
 <div class="L30313_table_div">
 
     <table id="L30313_masterTable" class="L30313_table">
-        @if (Model.DrinkData.DrinkList != null)
+        @if ((Model.DrinkData != null) && (Model.DrinkData.DrinkList != null))
         {
             for (int i = 0; i < Model.DrinkData.DrinkList.Length; i++)
             {
