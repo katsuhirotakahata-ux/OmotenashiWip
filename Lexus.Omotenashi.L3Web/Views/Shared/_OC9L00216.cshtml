@@ -52,7 +52,12 @@
                     {
                     <tr class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even") L00216-Table-Row" id="L00216-Tr-@Model.VisitorData[i].cdCstmr">
                         <td class="L3-tblCell L00216-Table-Column-Left">
-                            <input id="L00216-Table-Image" type="image" src="@Model.VisitorData[i].mjSkaoimg"/>
+                            <input id="L00216-Table-Image" type="image" 
+                                src=
+                                    "@( @Model.VisitorData[i].mjSkaoimg != null ?
+                                        @Model.VisitorData[i].mjSkaoimg : "/Image/no_image.png"
+                                    )"
+                            />
                         </td>
                         <td class="L3-tblCell L00216-Table-Column-Right">
                             @Model.VisitorData[i].kbZokugara

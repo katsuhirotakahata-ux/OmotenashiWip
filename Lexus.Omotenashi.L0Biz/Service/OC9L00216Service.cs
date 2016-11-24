@@ -76,10 +76,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 DbContext.OC9L00216.GetCustomerData(kaisyaCd, tenpoCd, rttCd);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
-            // 現在座席情報の取得
+            // 座席情報の取得
             dbaccess = "GetMyLocation";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            OC9L00216DTO.OC9L00216_SeatDTO seatData =
+            OC9L00216DTO.OC9L00216_MyLocation_DTO seatData =
                 DbContext.OC9L00216.GetMyLocation(kaisyaCd, tenpoCd, rttCd, rchipNo);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
@@ -87,7 +87,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dbaccess = "GetTableNo";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             List<OC9L00216DTO.OC9L00216_TableNo_DTO> tableList = 
-                DbContext.OC9L00216.GetTableNo(kaisyaCd, tenpoCd, rttCd);
+                DbContext.OC9L00216.GetTableNo(kaisyaCd, tenpoCd, rttCd, rchipNo);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             // 結果の格納

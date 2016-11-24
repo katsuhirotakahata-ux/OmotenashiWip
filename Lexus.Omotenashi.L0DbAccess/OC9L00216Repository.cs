@@ -99,14 +99,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 現在座席情報の取得
+        /// 座席情報の取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="rchipNo">チップID</param>
         /// <returns>取得結果</returns>
-        public OC9L00216DTO.OC9L00216_SeatDTO GetMyLocation(string kaisyaCd, string tenpoCd, decimal rttCd, int rchipNo)
+        public OC9L00216DTO.OC9L00216_MyLocation_DTO GetMyLocation(string kaisyaCd, string tenpoCd, decimal rttCd, int rchipNo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("-- 呈茶実績登録画面(OC9L00216)");
@@ -136,9 +136,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             var dt = new DataTable();
             this.Fill(dt, cmd);
-            //var list = new List<OC9L00216DTO.OC9L00216_MyLocationDTO>();
-            var obj = new OC9L00216DTO.OC9L00216_SeatDTO();
-            //CommonUtil.SetDTOListValueFromDataTable<OC9L00216DTO.OC9L00216_MyLocationDTO>(list, dt);
+            var obj = new OC9L00216DTO.OC9L00216_MyLocation_DTO();
             CommonUtil.SetDTOValueFromDataTable(obj, dt);
             return obj;
         }
@@ -150,7 +148,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="tAreaCd">店内エリアコード</param>
         /// <returns>テーブルNoのリスト</returns>
-        public List<OC9L00216DTO.OC9L00216_TableNo_DTO> GetTableNo(string kaisyaCd, string tenpoCd, decimal rttCd)
+        public List<OC9L00216DTO.OC9L00216_TableNo_DTO> GetTableNo(string kaisyaCd, string tenpoCd, decimal rttCd, int rchipNo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("-- 呈茶実績登録画面(OC9L00216)");
@@ -165,12 +163,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND L310T.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND L310T.CD_TENPO  = :CD_TENPO");
             sb.AppendLine("  AND L310T.CD_RTT    = :CD_RTT");
+            sb.AppendLine("  AND L310T.NO_RCHIP  = :NO_RCHIP");
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
 
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
+            cmd.Add(":NO_RCHIP", rchipNo);
 
             var dt = new DataTable();
             this.Fill(dt, cmd);

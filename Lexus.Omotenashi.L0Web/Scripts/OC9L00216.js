@@ -87,10 +87,10 @@ var L00216Const;
         Load: function () {
             var query = L3Common.getUrlVars();
             /* パラメータ登録 */
-            L00216Model.Setting.kaisyaCd = query.CD_KAISYA;
-            L00216Model.Setting.tenpoCd = query.CD_TENPO;
-            L00216Model.Setting.rttCd = query.CD_RTT;
-            L00216Model.Setting.rchipNo = query.NO_RCHIP;
+            L00216Model.Setting.kaisyaCd = query.cdKaisya;
+            L00216Model.Setting.tenpoCd = query.cdTenpo;
+            L00216Model.Setting.rttCd = query.cdRtt;
+            L00216Model.Setting.rchipNo = query.chipNo;
 
         },
 

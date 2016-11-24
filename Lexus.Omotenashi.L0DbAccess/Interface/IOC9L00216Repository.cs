@@ -25,14 +25,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetCustomerData(string kaisyaCd, string tenpoCd, decimal rttCd);
 
         /// <summary>
-        /// 現在座席情報の取得
+        /// 座席情報の取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="rchipNo">チップID</param>
         /// <returns>取得結果</returns>
-        OC9L00216DTO.OC9L00216_SeatDTO GetMyLocation(string kaisyaCd, string tenpoCd, decimal rttCd, int rchipNo);
+        OC9L00216DTO.OC9L00216_MyLocation_DTO GetMyLocation(string kaisyaCd, string tenpoCd, decimal rttCd, int rchipNo);
 
         /// <summary>
         /// 店内エリア内のテーブルNoの取得
@@ -40,7 +40,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="rttCd">来店通知ID</param>
+        /// <param name="rchipNo">チップID</param>
         /// <returns>テーブルNo</returns>
-        List<OC9L00216DTO.OC9L00216_TableNo_DTO> GetTableNo(string kaisyaCd, string tenpoCd, decimal rttCd);
+        List<OC9L00216DTO.OC9L00216_TableNo_DTO> GetTableNo(string kaisyaCd, string tenpoCd, decimal rttCd, int rchipNo);
     }
 }

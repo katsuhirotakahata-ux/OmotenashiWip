@@ -5,9 +5,9 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     public class OC9L00216DTO
     {
         /// <summary>
-        /// 現在位置情報DTO
+        /// 座席情報DTO
         /// </summary>
-        public class OC9L00216_SeatDTO
+        public class OC9L00216_MyLocation_DTO
         {
             /// <summary>
             /// 店内エリアコード

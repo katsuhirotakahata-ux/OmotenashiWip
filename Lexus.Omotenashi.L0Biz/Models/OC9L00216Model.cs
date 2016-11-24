@@ -54,7 +54,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             List<OC9L00216DTO.OC9L00216_Drink_DTO> drinkDTO,
             List<OC9L00216DTO.OC9L00216_Visitor_DTO> visitorDTO,
             List<OC9L00216DTO.OC9L00216_TableNo_DTO> tableNoDTO,
-            OC9L00216DTO.OC9L00216_SeatDTO seat)
+            OC9L00216DTO.OC9L00216_MyLocation_DTO seat)
         {
             // 呈茶リストの格納
             List<DrinkData> dList = new List<DrinkData>(0);
