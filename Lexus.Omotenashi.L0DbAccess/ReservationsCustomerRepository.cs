@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public int UpdateVisit(string yoyakuDt, string vclCd, string cstmrCd, string rttCd)
+        public int UpdateVisit(string yoyakuDt, decimal vclCd, decimal cstmrCd, decimal rttCd)
         {
             int ret = 0;
             try
@@ -95,7 +95,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="yoyakuCd">予約ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public int UpdateVisit(string yoyakuCd, string rttCd)
+        public int UpdateVisit(decimal yoyakuCd, decimal rttCd)
         {
             int ret = 0;
             try
@@ -154,7 +154,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public int UpdateLeave(string rttCd)
+        public int UpdateLeave(decimal rttCd)
         {
             int ret = 0;
             try
@@ -211,7 +211,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public int UpdateLeaveCancel(string rttCd)
+        public int UpdateLeaveCancel(decimal rttCd)
         {
             int ret = 0;
             try

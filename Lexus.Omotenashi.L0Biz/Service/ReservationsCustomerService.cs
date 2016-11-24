@@ -27,14 +27,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public void Visit(string vclCd, string cstmrCd, string rttCd)
+        public void Visit(decimal vclCd, decimal cstmrCd, decimal rttCd)
         {
-            // nullチェック
-            if (string.IsNullOrEmpty(vclCd) || string.IsNullOrEmpty(cstmrCd) || string.IsNullOrEmpty(rttCd))
-            {
-                return;
-            }
-
             // 現在の日付を取得
             string yoyakuDt = DateTime.Now.ToString("yyyyMMdd");
 
@@ -49,14 +43,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="yoyakuCd">予約ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public void Visit(string yoyakuCd, string rttCd)
+        public void Visit(decimal yoyakuCd, decimal rttCd)
         {
-            // nullチェック
-            if (string.IsNullOrEmpty(yoyakuCd) || string.IsNullOrEmpty(rttCd))
-            {
-                return;
-            }
-
             // ステータスを更新
             this.DbContext.ReservationsCustomer.UpdateVisit(yoyakuCd, rttCd);
         }
@@ -66,14 +54,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public void Leave(string rttCd)
+        public void Leave(decimal rttCd)
         {
-            // nullチェック
-            if (string.IsNullOrEmpty(rttCd))
-            {
-                return;
-            }
-
             // ステータスを更新
             this.DbContext.ReservationsCustomer.UpdateLeave(rttCd);
         }
@@ -83,14 +65,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        public void LeaveCancel(string rttCd)
+        public void LeaveCancel(decimal rttCd)
         {
-            // nullチェック
-            if (string.IsNullOrEmpty(rttCd))
-            {
-                return;
-            }
-
             // ステータスを更新
             this.DbContext.ReservationsCustomer.UpdateLeaveCancel(rttCd);
         }
