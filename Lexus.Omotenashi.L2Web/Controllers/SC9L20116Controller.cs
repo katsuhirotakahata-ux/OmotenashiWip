@@ -92,6 +92,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             //AC9L30312_来店者情報登録APIの呼び出し
             l0ServiceContent.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, cstmrCd);
 
+            //AC9L30312_来店者情報登録APIの呼び出し
+            l0ServiceContent.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
+
             Dictionary<string, string> pushParams = new Dictionary<string, string>();
 
             // SC9L20115 来店表示(管理モニター)へのPush通知
@@ -104,6 +107,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
             pushParams.Add("rttCd", notifyVisitId.ToString());
             l0ServiceContent.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2030", pushParams);
+
+            //SC9L30302 お客様行先管理へのPush通知
+            l0ServiceContent.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "4240", pushParams);
 
             // SC9L20128 来店通知(AS、警備用）へのPush通知
             pushParams = new Dictionary<string, string>();
