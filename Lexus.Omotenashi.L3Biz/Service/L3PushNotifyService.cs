@@ -471,8 +471,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
             param[PushNotify.TENPO_CD] = ck.TenpoCd;
             param[PushNotify.RTT_CD] = rttId.ToString();
-            param[PushNotify.MOVE_PREV_PARKING_AREA] = cdTareaPrev;
-            param[PushNotify.MOVE_NEXT_PARKING_AREA] = cdTareaNext;
+            param[PushNotify.MOVE_PREV_TENPO_AREA] = cdTareaPrev;
+            param[PushNotify.MOVE_NEXT_TENPO_AREA] = cdTareaNext;
 
             return SendNotify(pushId, funcId, ck, param);
         }

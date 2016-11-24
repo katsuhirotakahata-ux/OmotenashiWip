@@ -1085,17 +1085,16 @@ $(function () {
                         });
                     }
                     break;
-                /*
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_POSITION:       // 人エリア移動通知
                     // 移動元・移動先の2エリアを更新
-                    var prev = L30302.NOTIFY_ID.props.movePrevParkingArea;
+                    var prev = L30302.NOTIFY_ID.props.movePrevTenpoArea;
                     if (prev in elm.para) {
                         var p = biz.updateArea(elm.para[prev]);
                         p.done(function () {
                             app.ev.trigger(L30302.EVENT.UPDATE_AREA, elm.para[prev]);
                         });
                     }
-                    var next = L30302.NOTIFY_ID.props.moveNextParkingArea;
+                    var next = L30302.NOTIFY_ID.props.moveNextTenpoArea;
                     if (next in elm.para) {
                         var p = biz.updateArea(elm.para[next]);
                         p.done(function () {
@@ -1103,8 +1102,6 @@ $(function () {
                         });
                     }
                     break;
-                */
-                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_POSITION:       // 人エリア移動通知
                 default:
                     // 全体更新
                     var p = biz.updateAll();

@@ -390,8 +390,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             addProp(PushNotify.SC_OPERATION_KBN);
             addProp(PushNotify.TAREA_CD);
             addProp(PushNotify.INSTRUCT_KBN);
-            addProp(PushNotify.MOVE_PREV_PARKING_AREA);
-            addProp(PushNotify.MOVE_NEXT_PARKING_AREA);
+            addProp(PushNotify.MOVE_PREV_TENPO_AREA);
+            addProp(PushNotify.MOVE_NEXT_TENPO_AREA);
             addProp(PushNotify.WORK_STATUS);
             addProp(PushNotify.WORK_DELAY_STATUS);
             addProp(PushNotify.VISITOR_ZAITEN_KB);
