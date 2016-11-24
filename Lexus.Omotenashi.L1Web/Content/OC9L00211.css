@@ -86,6 +86,15 @@
     width: 100%;
   }
 
+  .OC9L00211-dialog.ui-dialog .ui-dialog-titlebar-close {
+    background-color: #000;
+    border: none;
+  }
+
+  .OC9L00211-dialog.ui-dialog .ui-dialog-titlebar-close .ui-icon-closethick {
+    background-image: none;
+  }
+
   .OC9L00211-dialog.ui-dialog .ui-dialog-content {
     color: #fff;
     height: 100%;
@@ -94,8 +103,19 @@
     width: 100%;
   }
 
+.OC9L00211-memo-close {
+  position: absolute;
+  right: 10px;
+  top: -50px;
+}
+
+.OC9L00211-memo-close:hover {
+  cursor: pointer;
+}
+
 .common-details-tab .OC9L00211-memo-content {
   background-color: #888;
   color: #fff;
   padding: 10px;
+  white-space: pre-line;
 }
