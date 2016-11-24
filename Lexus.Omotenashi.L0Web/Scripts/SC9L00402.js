@@ -175,9 +175,17 @@ function ClosePopUp(data)
 function ShowLoading()
 {
     $("#SC9L00402_Loading").show();
+
+    setTimeout(function () {
+        $("#SC9L20124_Loading").css("z-index", "5000")
+    }, 100);
 }
 
 // ローディングアイコン非表示
 function CloseLoading() {
     $("#SC9L00402_Loading").hide();
+
+    setTimeout(function () {
+        $("#SC9L20124_Loading").css("z-index", "0")
+    }, 100);
 }
