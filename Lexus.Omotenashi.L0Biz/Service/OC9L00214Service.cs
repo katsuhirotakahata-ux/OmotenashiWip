@@ -1,13 +1,14 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Service.Interface;
-using Lexus.Omotenashi.L0DbAccess;
-using Lexus.Omotenashi.L0DbAccess.DTO;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -17,6 +18,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             : base(serviceContext)
         {
         }
+
+        #region 定数
+        public const string funcId = "OC9L00215";
+        public enum LogDiv
+        {
+            SQL_START = 0,
+            SQL_END
+        }
+        #endregion
 
         /// <summary>
         /// 作業状況を取得する
@@ -41,11 +51,36 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (kaisyaCd)");
 
             // 作業状況を取得
+            string dbaccess = "GetCustomerDetailsWorkStatus";
+            SqlTraceLog(LogDiv.SQL_START, dbaccess);
             OC9L00214DTO rData = this.DbContext.OC9L00214.GetCustomerDetailsWorkStatus(CdKaisya, CdTenpo, rttId);
+            SqlTraceLog(LogDiv.SQL_END, dbaccess);
+
             ret.SetRepositoryDto(rData);
 
             return ret;
         }
 
+        #region "ログ出力"
+        /// <summary>
+        /// Sqlログ出力
+        /// </summary>
+        /// <param name="logdiv"></param>
+        /// <param name="SqlName"></param>
+        private void SqlTraceLog(LogDiv logdiv, string sqlName)
+        {
+            // 共通メッセージ
+            string msg = "機能ID:" + funcId + ", ユーザID:" + UserId;
+            switch (logdiv)
+            {
+                case LogDiv.SQL_START:
+                    Log.Trace(msg + ",Sql Start [" + sqlName + "]");
+                    break;
+                case LogDiv.SQL_END:
+                    Log.Trace(msg + ",Sql End   [" + sqlName + "]");
+                    break;
+            }
+        }
+        #endregion
     }
 }

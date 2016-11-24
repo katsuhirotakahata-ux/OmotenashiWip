@@ -1,13 +1,14 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Service.Interface;
-using Lexus.Omotenashi.L0DbAccess;
-using Lexus.Omotenashi.L0DbAccess.DTO;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -17,6 +18,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             : base(serviceContext)
         {
         }
+
+        #region 定数
+        public const string funcId = "OC9L00215";
+        public enum LogDiv
+        {
+            SQL_START = 0,
+            SQL_END
+        }
+        #endregion
 
         /// <summary>
         /// 共通パラメータの入力をチェック
@@ -76,7 +86,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             IsCommonParameter(cdKaisya, cdTenpo);
 
             OC9L00215ChipInfo wChipData = new OC9L00215ChipInfo();
+
+            string dbaccess = "GetChipInfo";
+            SqlTraceLog(LogDiv.SQL_START, dbaccess);
             OC9L00215ChipInfoDTO wchipDto = this.DbContext.OC9L00215.GetChipInfo(cdKaisya, cdTenpo, rttId, chipNo);
+            SqlTraceLog(LogDiv.SQL_END, dbaccess);
+
             wChipData.ChipNo = chipNo;
             wChipData.CdTArea = wchipDto.cdTArea;
             wChipData.CdTableNo = wchipDto.cdTableNo;
@@ -94,7 +109,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 必須項目チェック
             IsCommonParameter(cdKaisya, cdTenpo);
 
+            string dbaccess = "GetTableInfo";
+            SqlTraceLog(LogDiv.SQL_START, dbaccess);
             List<OC9L00215TableInfoDTO> wTableDto = this.DbContext.OC9L00215.GetTableInfo(cdKaisya, cdTenpo);
+            SqlTraceLog(LogDiv.SQL_END, dbaccess);
+
             List<OC9L00215TableInfo> Tarea = new List<OC9L00215TableInfo>();
             for (int i = 0; i < wTableDto.Count; i++)
             {
@@ -145,7 +164,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 来店者情報を取得
             OC9L00215VisitorInfo wVstData = new OC9L00215VisitorInfo();
+
+            string dbaccess = "GetVisitorInfo";
+            SqlTraceLog(LogDiv.SQL_START, dbaccess);
             OC9L00215VisitorInfoDTO wVstDto = this.DbContext.OC9L00215.GetVisitorInfo(cdKaisya, cdTenpo, cstmrId);
+            SqlTraceLog(LogDiv.SQL_END, dbaccess);
+
             wVstData.cstmrId = wVstDto.cstmrId;
             if (wVstDto.mjRtMemo != null)
                 wVstData.MjRtMemo = wVstDto.mjRtMemo.Replace("\\n", "\n");
@@ -170,11 +194,43 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 変更されたメモを登録する
             for (int i = 0; i < visitorMemo.Count; i++) 
             {
-                // 来店者メモを送信する
-                ret += this.DbContext.OC9L00215.SetVisitorMemo(visitorMemo[i].cstmrId, visitorMemo[i].MjRtMemo);
+                // 来店者メモを更新する
+                string dbaccess = "SetVisitorMemo";
+                SqlTraceLog(LogDiv.SQL_START, dbaccess);
+                int cnt = this.DbContext.OC9L00215.SetVisitorMemo(visitorMemo[i].cstmrId, visitorMemo[i].MjRtMemo);
+                SqlTraceLog(LogDiv.SQL_END, dbaccess);
+                
+                // メモの更新が異常の時
+                if (cnt <= 0 || 1 < cnt)
+                {
+                    Log.Error("DB Update Error :OC9L00215:SetVisitorMemo,UpdateCnt:" + cnt + ",cstmrid:" + visitorMemo[i].cstmrId + ",memo:" + visitorMemo[i].MjRtMemo);
+                }
+                ret += cnt; // 更新件数
             }
 
             return ret;
-        } 
+        }
+
+        #region "ログ出力"
+        /// <summary>
+        /// Sqlログ出力
+        /// </summary>
+        /// <param name="logdiv"></param>
+        /// <param name="SqlName"></param>
+        private void SqlTraceLog(LogDiv logdiv, string sqlName)
+        {
+            // 共通メッセージ
+            string msg = "機能ID:" + funcId + ", ユーザID:" + UserId;
+            switch (logdiv)
+            {
+                case LogDiv.SQL_START:
+                    Log.Trace(msg + ",Sql Start [" + sqlName + "]");
+                    break;
+                case LogDiv.SQL_END:
+                    Log.Trace(msg + ",Sql End   [" + sqlName + "]");
+                    break;
+            }
+        }
+        #endregion
     }
 }

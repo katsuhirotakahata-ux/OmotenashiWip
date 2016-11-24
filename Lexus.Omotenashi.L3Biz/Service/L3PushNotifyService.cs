@@ -146,8 +146,21 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// <summary>
             /// 通知ID:4070  TODO通知
             /// </summary>
-            VISITOR_TODO = 4070
+            VISITOR_TODO = 4070,
             #endregion
+
+            
+            #region お客様詳細画面
+            /// <summary>
+            /// 通知ID:4250  顧客詳細変更通知
+            /// </summary>
+            VISTOR_INFO_CHANGE_VISITOR_DETAL = 4250,
+            /// <summary>
+            /// 通知ID:4030  人エリア移動通知
+            /// </summary>
+            VISTOR_AREA_VISITOR_DETAL = 4030,
+            #endregion
+
         }
         #endregion
 
@@ -186,6 +199,16 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// 店内エリアCD
         /// </summary>
         public const string TAREA_CD = "tAreaCd";
+
+        /// <summary>
+        /// 移動前店内エリアコード
+        /// </summary>
+        public const string MOVE_PREV_TENPO_AREA = "movePrevTenpoArea";
+
+        /// <summary>
+        /// 移動後店内エリアコード
+        /// </summary>
+        public const string MOVE_NEXT_TENPO_AREA = "moveNextTenpoArea";
 
         /// <summary>
         /// 駐車エリアCD
@@ -470,9 +493,45 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         /// <summary>
+        /// お客様詳細画面の更新ボタン押下時
+        /// </summary>
+        public PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea)
+        {
+            PushResult ret = new PushResult();
+
+            // null変換
+            befTArea = (befTArea == null ? "" : befTArea);
+            aftTArea = (aftTArea == null ? "" : aftTArea);
+
+            // 人管理画面(人エリア)へ通知送信
+            PushNotify.ID pushId = PushNotify.ID.VISTOR_INFO_CHANGE_VISITOR_DETAL;
+            PushResult wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
+            if (wPush.Result == PushNotify.ERR) 
+                ret.SetErrId(pushId);
+            
+            // 人管理画面(人エリア)へ通知送信
+            if (befTArea != aftTArea){
+                
+                pushId = PushNotify.ID.VISTOR_AREA_VISITOR_DETAL;
+                
+                // 送信パラメータ追加
+                Dictionary<string, string> para= GetCommonParameter(cmnKey);
+                para[PushNotify.RTT_CD] = rtt.ToString();
+
+                // プッシュ通知送信
+                wPush = SendNotify(pushId,funcId, cmnKey, para);
+                if (wPush.Result == PushNotify.ERR) 
+                    ret.SetErrId(pushId);
+            }
+
+            return ret;
+        }
+
+
+        /// <summary>
         /// 共通通知処理
         /// </summary>
-        private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonKey cmnKey, int? rtt = null)
+        private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonKey cmnKey, decimal? rtt = null)
         {
             // 送信パラメータ追加
             Dictionary<string, string> param= GetCommonParameter(cmnKey);

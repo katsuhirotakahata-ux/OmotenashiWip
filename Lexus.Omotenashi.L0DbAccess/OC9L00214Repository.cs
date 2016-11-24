@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" SELECT L225T.MJ_MOKUTEKI     -- 来店目的");
             sb.AppendLine("      , L105M.MJ_NYUSYUKKO    -- 入出庫区分");
-            sb.AppendLine("      , L225T.CD_OUTAISC      -- 応対SC社員コード(後で変更)");
+            sb.AppendLine("      , L224V.KJ_SYAINMEI     -- 応対SC - 社員名");
             sb.AppendLine("      , L225T.DD_MODORI       -- 引渡し日");
             sb.AppendLine("      , L225T.TM_MODORI       -- 引渡し時間");
             sb.AppendLine("      , L101T.MJ_DAISYAME     -- 代車車名");
@@ -48,10 +48,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   FROM TVWL225T L225T");
             sb.AppendLine("      , TVWL101T L101T");
             sb.AppendLine("      , TVWL105M L105M");
+            sb.AppendLine("      , TVWL224V L224V");
             sb.AppendLine("  WHERE ");
             sb.AppendLine("        L225T.CD_YOYAKU    = L101T.CD_YOYAKU(+)");
             sb.AppendLine("    AND L225T.CD_KAISYA    = L105M.CD_KAISYA(+)");
             sb.AppendLine("    AND L225T.CD_TENPO     = L105M.CD_TENPO(+)");
+            sb.AppendLine("    AND L225T.CD_KAISYA    = L224V.CD_KAISYA(+)");
+            sb.AppendLine("    AND L225T.CD_TENPO     = L224V.CD_TENPO(+)");
+            sb.AppendLine("    AND L225T.CD_OUTAISC   = L224V.CD_SYAIN(+)");
             sb.AppendLine("    AND L101T.CD_NYUSYUKKO = L105M.CD_NYUSYUKKO(+)");
             sb.AppendLine("    AND L225T.CD_KAISYA    = :CD_KAISYA");
             sb.AppendLine("    AND L225T.CD_TENPO     = :CD_TENPO");

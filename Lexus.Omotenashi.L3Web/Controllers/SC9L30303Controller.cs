@@ -47,14 +47,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Model =  this.Context.SC9L30303.GetParameter(cdKaisya, cdTenpo, cdRtt);
 
             }
-            catch (ArgumentException ex)
-            {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-            }
-            catch (ApplicationException ex)
-            {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-            }
             catch (Exception ex) 
             {
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
@@ -63,5 +55,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo));
             return View(this.Model);
         }
+
+        /// <summary>
+        /// 通知を送信する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="cdRtt"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public ActionResult Notify(string cdKaisya, string cdTenpo, decimal cdRtt, string befTArea, string AftTArea)
+        {
+            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, cdRtt, befTArea, AftTArea));
+            try
+            {
+                // パラメータ取得
+                this.Model = this.Context.SC9L30303.GetParameter(cdKaisya, cdTenpo, cdRtt);
+
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo));
+            return View(this.Model);
+        }
+
+
     }
 }

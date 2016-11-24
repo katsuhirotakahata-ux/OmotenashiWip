@@ -16,7 +16,7 @@ OC9L00215.setControllerPath = function (path) {
  * 来店者メモ情報を管理するコントローラへのパス
  */
 OC9L00215.controllerPath = 'OC9L00215';
-OC9L00215.TeicyacontrollerPath = 'SC9L30304';
+OC9L00215.TeicyacontrollerPath = 'SC9L30304';        /* 呈茶実績画面への遷移 */
 
 /**
  * 内部メモリ
@@ -30,7 +30,7 @@ OC9L00215.TArea = null;                  /* 店内エリア情報               
 OC9L00215.InitCdTArea = null;            /* 初期選択エリアコード             */
 OC9L00215.InitNoTable = null;            /* 初期選択テーブルNoコード         */
 
-OC9L00215.SelectVisitorInfo = null;      /* 選択中の顧客情報                 */
+OC9L00215.SelectVisitorInfo = null;      /* 選択中の来店者情報               */
 OC9L00215.ChangeMemoInfo = [];           /* 変更されたメモ情報               */
 
 /**
@@ -39,7 +39,7 @@ OC9L00215.ChangeMemoInfo = [];           /* 変更されたメモ情報         
 OC9L00215.CallbackTeicya = null;         /* 呈茶実績ボタンを押した時のコールバック関数 */
 OC9L00215.CallbackCommit = null;         /* コミット後のコールバック関数               */
 
-OC9L00215.GetString = function (str) {
+OC9L00215._GetString = function (str) {
     var ret = "";
     if ((str != null) && (str != "undefined")) {
         ret = str;
@@ -76,7 +76,7 @@ OC9L00215.load = function (cdKaisya, cdTenpo, cstmrId, rttId, chipNo) {
             'chipNo': OC9L00215.chipNo,
         },
         success: function (data) {
-            OC9L00215.setModel(data);
+            OC9L00215._setModel(data);
             dfd.resolve();
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -88,29 +88,82 @@ OC9L00215.load = function (cdKaisya, cdTenpo, cstmrId, rttId, chipNo) {
 }
 
 /**
+ * チップのエリア情報を取得
+ */
+OC9L00215._GetTableInfo = function (cdKaisya, cdTenpo, rttId, chipNo) {
+
+    var dfd = jQuery.Deferred();
+    $.ajax({
+        type: 'POST',
+        url: OC9L00215.controllerPath + '/GetChipInfo',
+        data: {
+            'cdKaisya': cdKaisya,
+            'cdTenpo': cdTenpo,
+            'rttId': rttId,
+            'chipNo': chipNo,
+        },
+        success: function (data) {
+
+            // エリア選択
+            OC9L00215._selectArea(data.chipInfo.CdTArea, data.chipInfo.CdTableNo);
+
+            dfd.resolve();
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.error(XMLHttpRequest);
+            dfd.reject('店内エリア情報の読み込みに失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        }
+    });
+    return dfd.promise();
+}
+
+/**
+ * 来店者メモの更新後のコールバック関数
+ */
+OC9L00215.SetCallbackCommit = function (func) {
+    OC9L00215.CallbackCommit = func;
+}
+
+/**
+ * 呈茶実績ボタンを押した時のコールバック処理
+ */
+OC9L00215.SetCallbackTeicya = function (func) {
+    OC9L00215.CallbackTeicya = func;
+}
+
+/**
  * 初期描画
  */
-OC9L00215.setModel = function (data) {
+OC9L00215._setModel = function (data) {
 
     // テーブル情報を保持する
     OC9L00215.TArea = data.tableInfo;
-    OC9L00215.InitCdTArea = OC9L00215.GetString(data.chipInfo.CdTArea);
-    OC9L00215.InitNoTable = OC9L00215.GetString(data.chipInfo.CdTableNo);
 
     // 選択中の来店者情報を保持
-    OC9L00215.SelectVisitorInfo = OC9L00215.GetVisitorInfoObj(data.visitorInfo.cstmrId,
-                                                              data.visitorInfo.KaotutiId,
-                                                              data.visitorInfo.BeforTeicya,
-                                                              data.visitorInfo.MjRtMemo);
+    OC9L00215.SelectVisitorInfo = OC9L00215._GetVisitorInfoObj(data.visitorInfo.cstmrId,
+                                                               data.visitorInfo.KaotutiId,
+                                                               data.visitorInfo.BeforTeicya,
+                                                               data.visitorInfo.MjRtMemo);
 
     // 選択中の来店者情報を表示
-    OC9L00215.SetSelectVisitorInfo();
+    OC9L00215._SetSelectVisitorInfo();
 
     // 店内エリアを設定
-    OC9L00215.SetTArea(data.tableInfo);
+    OC9L00215._SetTArea(data.tableInfo);
+
+    // 店内エリア選択およびテーブルNo切替
+    OC9L00215._selectArea(data.chipInfo.CdTArea, data.chipInfo.CdTableNo);
+
+}
+
+OC9L00215._selectArea = function (tArea, tableNo) {
+
+    // テーブル情報を保持する
+    OC9L00215.InitCdTArea = OC9L00215._GetString(tArea);
+    OC9L00215.InitNoTable = OC9L00215._GetString(tableNo);
 
     // テーブルエリアコードを設定
-    OC9L00215.SetTableNo(OC9L00215.InitCdTArea);
+    OC9L00215._SetTableNo(OC9L00215.InitCdTArea);
 
     // エリアの初期選択
     if (OC9L00215.InitCdTArea == "") {
@@ -120,13 +173,12 @@ OC9L00215.setModel = function (data) {
     }
     $('#OC9L00215_ddTable').val(OC9L00215.InitNoTable);
 
-
 }
 
 /**
  * 選択中の来店者情報を表示
  */
-OC9L00215.SetSelectVisitorInfo = function () {
+OC9L00215._SetSelectVisitorInfo = function () {
 
     $("#OC9L00215_beforeTeicya").text(OC9L00215.SelectVisitorInfo.befTeicya);  /* 前回呈茶実績 */
     $("#OC9L00215_txtMemo").text(OC9L00215.SelectVisitorInfo.memo);            /* 来店者メモ   */
@@ -135,7 +187,7 @@ OC9L00215.SetSelectVisitorInfo = function () {
 /**
  * 店内エリアセット
  */
-OC9L00215.SetTArea = function (TArea) {
+OC9L00215._SetTArea = function (TArea) {
 
     $('select#OC9L00215_ddArea option').remove();
     for (var i = 0 ; i < TArea.length ; i++) {
@@ -146,7 +198,7 @@ OC9L00215.SetTArea = function (TArea) {
 /**
  * テーブルNoセット
  */
-OC9L00215.SetTableNo = function (cdTArea) {
+OC9L00215._SetTableNo = function (cdTArea) {
 
     //  店内エリア情報取得
     var selTarea = null;
@@ -165,24 +217,11 @@ OC9L00215.SetTableNo = function (cdTArea) {
     }
 }
 
-/**
- * 来店者メモの更新後のコールバック関数
- */
-OC9L00215.SetCallbackCommit = function (func) {
-    OC9L00215.CallbackCommit = func;
-}
-
-/**
- * 呈茶実績ボタンを押した時のコールバック処理
- */
-OC9L00215.SetCallbackTeicya = function (func) {
-    OC9L00215.CallbackTeicya = func;
-}
 
 /**
  * ローカル情報のobj生成
  */
-OC9L00215.GetVisitorInfoObj = function (aCstmrId, aKaotutiId, aBefTeicya, aMemo) {
+OC9L00215._GetVisitorInfoObj = function (aCstmrId, aKaotutiId, aBefTeicya, aMemo) {
 
     var obj = {
         cstmrId: aCstmrId,
@@ -195,7 +234,7 @@ OC9L00215.GetVisitorInfoObj = function (aCstmrId, aKaotutiId, aBefTeicya, aMemo)
 /**
  * ローカル情報の店者情報を取得
  */
-OC9L00215.GetVisitorInfo = function (cstmrId, kaotutiId) {
+OC9L00215._GetVisitorInfo = function (cstmrId, kaotutiId) {
 
     var ret = {
         idx: -1,
@@ -214,27 +253,27 @@ OC9L00215.GetVisitorInfo = function (cstmrId, kaotutiId) {
 /**
  * 変更内容をローカルを追加/変更
  */
-OC9L00215.SaveVisitorInfo = function () {
+OC9L00215._SaveVisitorInfo = function () {
 
     var nowMemo = $("#OC9L00215_txtMemo").val();
     if (nowMemo != OC9L00215.SelectVisitorInfo.memo) {
         /* 新規追加 */
-        OC9L00215.SetVisitorInfo(OC9L00215.SelectVisitorInfo.cstmrId,
-                                 OC9L00215.SelectVisitorInfo.kaotutiId,
-                                 OC9L00215.SelectVisitorInfo.befTeicya,
-                                 nowMemo);
+        OC9L00215._SetVisitorInfo(OC9L00215.SelectVisitorInfo.cstmrId,
+                                  OC9L00215.SelectVisitorInfo.kaotutiId,
+                                  OC9L00215.SelectVisitorInfo.befTeicya,
+                                  nowMemo);
     }
 }
 
 /**
  * ローカル情報を追加/変更
  */
-OC9L00215.SetVisitorInfo = function (aCstmrId, aKaotutiId, aBefTeicya, aMemo) {
+OC9L00215._SetVisitorInfo = function (aCstmrId, aKaotutiId, aBefTeicya, aMemo) {
 
-    var localInfo = OC9L00215.GetVisitorInfo(aCstmrId, aKaotutiId);
+    var localInfo = OC9L00215._GetVisitorInfo(aCstmrId, aKaotutiId);
     if (localInfo.idx == -1) {
         // 新規追加
-        localInfo = OC9L00215.GetVisitorInfoObj(aCstmrId, aKaotutiId, aBefTeicya, aMemo);
+        localInfo = OC9L00215._GetVisitorInfoObj(aCstmrId, aKaotutiId, aBefTeicya, aMemo);
 
         OC9L00215.ChangeMemoInfo[OC9L00215.ChangeMemoInfo.length] = localInfo;
     } else {
@@ -247,9 +286,9 @@ OC9L00215.SetVisitorInfo = function (aCstmrId, aKaotutiId, aBefTeicya, aMemo) {
 /**
  * ローカル情報を削除
  */
-OC9L00215.DelVisitorInfo = function (cstmrId, kaotutiId) {
+OC9L00215._DelVisitorInfo = function (cstmrId, kaotutiId) {
 
-    var localInfo = OC9L00215.GetVisitorInfo(cstmrId, kaotutiId);
+    var localInfo = OC9L00215._GetVisitorInfo(cstmrId, kaotutiId);
     if ((localInfo.idx != -1) && (localInfo.idx < OC9L00215.ChangeMemoInfo.length)) {
         OC9L00215.ChangeMemoInfo.splice(localInfo.idx, 1)
     }
@@ -262,7 +301,7 @@ OC9L00215.DelVisitorInfo = function (cstmrId, kaotutiId) {
 OC9L00215.CallBackVisitorChange = function (obj) {
 
     /* 変更内容を保存 */
-    OC9L00215.SaveVisitorInfo();
+    OC9L00215._SaveVisitorInfo();
 
     /* 来店者情報を取得 */
     var dfd = jQuery.Deferred();
@@ -279,10 +318,10 @@ OC9L00215.CallBackVisitorChange = function (obj) {
 
             /* ローカルメモリの確認 */
             var selectObj = null;
-            var localInfo = OC9L00215.GetVisitorInfo(obj.cstmrId, obj.kaotutiId);
+            var localInfo = OC9L00215._GetVisitorInfo(obj.cstmrId, obj.kaotutiId);
             if (localInfo.idx == -1) {
                 /* 新規作成 */
-                selectObj = OC9L00215.GetVisitorInfoObj(obj.cstmrId, obj.kaotutiId, data.BeforTeicya, data.MjRtMemo);
+                selectObj = OC9L00215._GetVisitorInfoObj(obj.cstmrId, obj.kaotutiId, data.BeforTeicya, data.MjRtMemo);
             } else {
                 /* 内容変更 */
                 selectObj = localInfo.val;
@@ -291,14 +330,14 @@ OC9L00215.CallBackVisitorChange = function (obj) {
 
             // データを設定/表示
             OC9L00215.SelectVisitorInfo = selectObj;
-            OC9L00215.SetSelectVisitorInfo();
+            OC9L00215._SetSelectVisitorInfo();
             dfd.resolve();
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
 
             /* 空データで新規作成 */
-            OC9L00215.SelectVisitorInfo = OC9L00215.GetVisitorInfoObj(obj.cstmrId, obj.kaotutiId, "", "");
-            OC9L00215.SetSelectVisitorInfo();
+            OC9L00215.SelectVisitorInfo = OC9L00215._GetVisitorInfoObj(obj.cstmrId, obj.kaotutiId, "", "");
+            OC9L00215._SetSelectVisitorInfo();
 
             console.error(XMLHttpRequest);
             dfd.reject('来店者情報の読み込みに失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
@@ -313,7 +352,7 @@ OC9L00215.CallBackVisitorChange = function (obj) {
 OC9L00215.CallBackVisitorDelete = function (obj) {
 
     // ローカルメモリを削除
-    OC9L00215.DelVisitorInfo(obj.cstmrId, obj.kaotutiId);
+    OC9L00215._DelVisitorInfo(obj.cstmrId, obj.kaotutiId);
 }
 
 /**
@@ -332,24 +371,13 @@ OC9L00215.CallbackVisitorCommit = function (obj) {
 OC9L00215.commit = function (obj, openPopup) {
 
     /* 変更内容を保存 */
-    OC9L00215.SaveVisitorInfo();
+    OC9L00215._SaveVisitorInfo();
 
-    if (obj != null) {
-
-        for (var i = 0 ; i < obj.length; i++) {
-
-            for (var j = 0 ; j < OC9L00215.ChangeMemoInfo.length ; j++) {
-
-                /* 顧客IDを設定し直す */
-                if (OC9L00215.ChangeMemoInfo[j].kaotutiId == obj[i].kaotutiId) {
-                    OC9L00215.ChangeMemoInfo[j].cstmrId = obj[i].cstmrId;
-                }
-            }
-        }
-    }
+    /* 顧客IDを最新化 */
+    OC9L00215._SetCstmrId(obj);
 
     var dfd = new jQuery.Deferred();
-    var data = OC9L00215.getModel();
+    var data = OC9L00215._getModel();
 
     var result = $.ajax({
         type: 'POST',
@@ -361,7 +389,7 @@ OC9L00215.commit = function (obj, openPopup) {
 
                 // 呈茶実績登録画面遷移
                 if (openPopup == true) {
-                    OC9L00215.openPopupTeicya();   // 呈茶実績画面を表示
+                    OC9L00215._openPopupTeicya();   // 呈茶実績画面を表示
                 } else {
                     if ($.isFunction(OC9L00215.CallbackCommit)) {
                         OC9L00215.CallbackCommit();
@@ -382,7 +410,24 @@ OC9L00215.commit = function (obj, openPopup) {
     return dfd.promise();
 }
 
-OC9L00215.getModel = function () {
+OC9L00215._SetCstmrId = function (cstmrInfo) {
+
+    /* 顧客情報を反映 */
+    if (cstmrInfo != null) {
+        return;
+    }
+
+    /* 顧客IDを設定し直す */
+    for (var i = 0 ; i < cstmrInfo.length; i++) {
+        for (var j = 0 ; j < OC9L00215.ChangeMemoInfo.length ; j++) {
+            if (OC9L00215.ChangeMemoInfo[j].kaotutiId == cstmrInfo[i].kaotutiId) {
+                OC9L00215.ChangeMemoInfo[j].cstmrId = cstmrInfo[i].cstmrId;
+            }
+        }
+    }
+}
+
+OC9L00215._getModel = function () {
 
     // パラメータ設定
     var ret = {
@@ -427,7 +472,7 @@ OC9L00215.getModel = function () {
     return ret;
 }
 
-OC9L00215.openPopupTeicya = function () {
+OC9L00215._openPopupTeicya = function () {
     
     var html = [];
     html.push('<div id = "OC9L00215_Teicya_popup" ');
@@ -448,7 +493,7 @@ OC9L00215.openPopupTeicya = function () {
     $('body').append(html.join(''));
 }
 
-OC9L00215.closePopupTeicya = function () {
+OC9L00215._closePopupTeicya = function () {
     $('#OC9L00215_Teicya_panel').remove("");
     $('#OC9L00215_Teicya_popup').remove("");
 }
@@ -460,7 +505,7 @@ $(function () {
 
     /* テーブルエリア変更 */
     $('#OC9L00215_ddArea').on('change', function () {
-        OC9L00215.SetTableNo($('#OC9L00215_ddArea option:selected').val());
+        OC9L00215._SetTableNo($('#OC9L00215_ddArea option:selected').val());
     })
 
     /* 呈茶実績ボタン */
@@ -468,12 +513,10 @@ $(function () {
         
         // 呈茶実績ボタンを押した時のコールバック
         if ($.isFunction(OC9L00215.CallbackTeicya)) {
-            OC9L00215.ActTeicyaFlg = true;
             OC9L00215.CallbackTeicya();
         } else {
-            OC9L00215.openPopupTeicya();
+            OC9L00215._openPopupTeicya();
         }
-
     })
 
 
@@ -508,7 +551,13 @@ $(function () {
 
 /* 呈茶実績画面を閉じる */
 function closePopUpTeicyaJisseki(bool) {
-    OC9L00215.closePopupTeicya();
+
+    /* 呈茶実績画面を閉じる */
+    OC9L00215._closePopupTeicya();
+
+    /* 最新のテーブル情報を取得 */
+    OC9L00215._GetTableInfo();
+
 }
 
 /**

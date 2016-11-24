@@ -131,6 +131,13 @@ var L30303Const;
             // コミットが成功した時のコールバック関数
             OC9L00215.SetCallbackCommit(L30303.Close);
         },
+        
+        /**
+         * 初期表示
+         */
+        _ReLoad: function () {
+            location.reload();
+        },
 
         /**
          * 各ビューを更新(来店者メモ情報以外)
@@ -161,7 +168,6 @@ var L30303Const;
                 action = true;
             }
 
-            //// 順番に保存
             OC9L00215.commit(obj, action)             // お客様情報
             .done(function () {
             })

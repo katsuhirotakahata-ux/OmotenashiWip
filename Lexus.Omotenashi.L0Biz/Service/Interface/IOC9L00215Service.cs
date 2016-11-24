@@ -11,7 +11,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     {
 
         /// <summary>
-        /// チップ/来店者/情報を取得する
+        /// チップ/来店者/情報を取得
         /// </summary>
         /// <param name="CdKaisya"></param>
         /// <param name="CdTenpo"></param>
@@ -29,6 +29,16 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="CstmrId"></param>
         /// <returns></returns>
         OC9L00215VisitorInfo GetVisitorInfo(string CdKaisya, string CdTenpo, decimal CstmrId);
+
+        /// <summary>
+        /// チップ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        OC9L00215ChipInfo GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo);
 
         /// <summary>
         /// 来店者メモ情報を登録

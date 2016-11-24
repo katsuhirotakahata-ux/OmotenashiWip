@@ -57,8 +57,8 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 応対SC名称
         /// </summary>
-        [Column("CD_OUTAISC")]
-        public string mjOutaiSc { get; set; }
+        [Column("KJ_SYAINMEI")]
+        public string kjSyainmei { get; set; }
 
         /// <summary>
         /// 引渡日

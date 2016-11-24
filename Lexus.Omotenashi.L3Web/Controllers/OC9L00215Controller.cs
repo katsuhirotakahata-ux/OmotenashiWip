@@ -59,12 +59,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public object GetVisitorInfo(string cdKaisya, string cdTenpo, decimal cstmrId)
         {
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, cstmrId:{2}", cdKaisya, cdTenpo, cstmrId));
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, cstmrId:{2}", cdKaisya, cdTenpo, cstmrId));
 
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
             var visitor = l0Context.OC9L00215Service.GetVisitorInfo(cdKaisya, cdTenpo, cstmrId);
 
-            Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return Json(visitor);
+        }
+        
+        /// <summary>
+        /// チップ情報を取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttID"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public object GetChipInfo(string cdKaisya, string cdTenpo, decimal rttID, decimal chipNo)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rttID:{2}, chipNo:{3}", cdKaisya, cdTenpo, rttID, chipNo));
+
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+            var visitor = l0Context.OC9L00215Service.GetChipInfo(cdKaisya, cdTenpo, rttID, chipNo);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return Json(visitor);
         }
 
@@ -80,9 +100,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // メモ入力情報をチェック
             string[] errStr = IsMemoShiftJIS(visitorMemo);
             if (errStr.Length > 0)
-            {
                 return Json(string.Format("登録できない文字が入力されました (エラー文字:{0}", String.Join(",", errStr.Select(o => o == null ? "<null>" : o.ToString())) + ")"));
-            }
 
             try
             {
@@ -94,9 +112,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 ////店内エリア登録の更新が必要
                 if (wrtData.IsAreaChange)
-                {
                     l0Context.TenpoAreaService.SetTenpoAreaInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, wrtData.chipNo, wrtData.cdTArea, wrtData.cdTableNo);
-                }
 
                 // 呈茶指示
                 if (wrtData.kbTeicya == L3Constant.DB.KB_TSIJIOPR.REGIST) 
@@ -139,9 +155,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             string[] errStr = { };
             if (data != null)
-            {
                 return errStr;
-            }
 
             for (int i = 0; i < data.Count; i++)
             {

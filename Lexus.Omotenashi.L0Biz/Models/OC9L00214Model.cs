@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             this.mjNyusyukko = para.mjNyusyukko;
             this.DtDelivery = para.ddModori;
             this.TmDelivery = para.tmModori;
-            this.answerSC = para.mjOutaiSc;
+            this.answerSC = para.kjSyainmei;
             this.DaisyaName = para.MjDaisyaName;
             this.DaisyaAddNumber = para.kjDaisyaRikuun + " " + para.kbDaisyaSyasyu + " " + para.cdDaisyaGyotai + " " + para.noDaisyaNo;
         }
