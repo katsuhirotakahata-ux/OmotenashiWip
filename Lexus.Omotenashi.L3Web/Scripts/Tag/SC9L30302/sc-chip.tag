@@ -12,7 +12,7 @@
          height: 48px;
          justify-content: flex-start;
          margin: 10px 0 10px 0;
-         overflow: auto;
+         overflow: hidden;
          width: auto;
      }
      .L30302-sc-color-work {
