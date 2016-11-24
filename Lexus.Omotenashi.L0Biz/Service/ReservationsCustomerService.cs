@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
-        /// <param name="rttCd">通知ID</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public void Visit(string vclCd, string cstmrCd, string rttCd)
         {
@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 来店完了時に実行する
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
-        /// <param name="rttCd">通知ID</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public void Visit(string yoyakuCd, string rttCd)
         {
@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 退店時に実行する
         /// </summary>
-        /// <param name="rttCd">通知ID</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public void Leave(string rttCd)
         {
@@ -81,7 +81,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 退店キャンセル時に実行する
         /// </summary>
-        /// <param name="rttCd">通知ID</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public void LeaveCancel(string rttCd)
         {

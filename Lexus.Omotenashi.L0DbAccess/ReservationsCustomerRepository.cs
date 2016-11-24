@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="yoyakuDt">予約年月日</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
-        /// <param name="rttCd">通知ID</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public int UpdateVisit(string yoyakuDt, string vclCd, string cstmrCd, string rttCd)
         {
@@ -93,7 +93,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// 来店完了時にステータスを来店中に更新する
         /// </summary>
         /// <param name="yoyakuCd">予約ID</param>
-        /// <param name="rttCd">通知ID</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public int UpdateVisit(string yoyakuCd, string rttCd)
         {
@@ -152,7 +152,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 退店時にステータスを退店済に更新する
         /// </summary>
-        /// <param name="rttCd">通知ID</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public int UpdateLeave(string rttCd)
         {
@@ -209,7 +209,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 退店キャンセル時にステータスを来店中に更新する
         /// </summary>
-        /// <param name="rttCd">通知ID</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public int UpdateLeaveCancel(string rttCd)
         {
