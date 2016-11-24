@@ -65,15 +65,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <returns></returns>
         DataTable GetTableNums(string kaisyaCd, string tenpoCd, string areaCd);
         /// <summary>
-        /// テーブルNo設定
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttId">対象来店通知ID</param>
-        /// <param name="tableNo">設定テーブルNo</param>
-        /// <returns></returns>
-        int SetTableNo(string kaisyaCd, string tenpoCd, int rttId, int tableNo);
-        /// <summary>
         /// 同伴者顔写真取得
         /// </summary>
         /// <param name="kaisyaCd"></param>

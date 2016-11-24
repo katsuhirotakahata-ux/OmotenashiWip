@@ -186,9 +186,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string NO_NOSEIRI = "NO_NOSEIRI";      // 整理番号
         public const string MJ_SYASYU = "MJ_SYASYU";        // 車種
         public const string MJ_COLOR = "MJ_COLOR";          // 色
-        public const string CD_MOKUTEKI = "CD_MOKUTEKI";    // 来店目的コード
-        public const string MJ_MOKUTEKI = "MJ_MOKUTEKI";    // 来店目的
-        public const string TM_MODORI = "TM_MODORI";        // 受付時戻り予定時間
+        public const string CD_MOKUTEKI = "CD_UMOKUTEKI";   // 来店目的コード
+        public const string MJ_MOKUTEKI = "MJ_UMOKUTEKI";   // 来店目的
+        public const string TM_MODORI = "TM_UMODORI";       // 受付時戻り予定時間
         public const string FG_RYUUI = "FG_RYUUI";          // 留意事項有無フラグ
         public const string MJ_RYUUI = "MJ_RYUUI";          // 留意事項区分
         public const string FG_TOKUBETU = "FG_TOKUBETU";    // 特記事項有無フラグ
@@ -197,8 +197,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string KB_ONAJI = "KB_ONAJI";          // お客様名同一フラグ
         public const string KN_OKYAKUSE = "KN_OKYAKUSE";    // 名義カナ姓
         public const string KN_OKYAKUME = "KN_OKYAKUME";    // 名義カナ名
-        public const string KN_SIYOSEI = "KN_SIYOSE";       // 使用者カナ姓
-        public const string KN_SIYOMEI = "KN_SIYOME";       // 使用者カナ名
+        public const string KN_SIYOSEI = "KN_SIYOSEI";       // 使用者カナ姓
+        public const string KN_SIYOMEI = "KN_SIYOMEI";       // 使用者カナ名
         public const string MJ_SKAOIMG = "MJ_SKAOIMG";      // 顔写真パス
         public const string KJ_KYYOBIT1 = "KJ_KYYOBIT1"; 
         public const string KJ_KYAYOBI1 = "KJ_KYAYOBI1";
@@ -265,13 +265,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             public string KN_MEIGIMEI { get; set; }
             [Column("MJ_SYASYU")]
             public string MJ_SYASYU { get; set; }
-            [Column("MJ_COLOR")]
+            [Column("MJ_UCOLOR")]
             public string MJ_COLOR { get; set; }
-            [Column("CD_MOKUTEKI")]
+            [Column("CD_UMOKUTEKI")]
             public string CD_MOKUTEKI { get; set; }
-            [Column("MJ_MOKUTEKI")]
+            [Column("MJ_UMOKUTEKI")]
             public string MJ_MOKUTEKI { get; set; }
-            [Column("TM_MODORI")]
+            [Column("TM_UMODORI")]
             public string TM_MODORI { get; set; }
             #endregion
             #region TVWL010T
@@ -314,21 +314,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.KB_ONAJI,     -- お客様名同一フラグ
                         L225T.KN_OKYAKUSE,
                         L225T.KN_OKYAKUME,
-                        L225T.KN_SIYOSE,
-                        L225T.KN_SIYOME,
+                        L225T.KN_SIYOSEI,
+                        L225T.KN_SIYOMEI,
                         L225T.KJ_KYYOBIT1,
                         L225T.KJ_KYAYOBI1,
                         L225T.KJ_KYYOBIT2,
                         L225T.KJ_KYAYOBI2,
                         L225T.MJ_SYASYU,
                         L225T.MJ_COLOR,
-                        L225T.CD_MOKUTEKI,
-                        L225T.MJ_MOKUTEKI,
+                        L225T.CD_UMOKUTEKI,
+                        L225T.MJ_UMOKUTEKI,
                         L225T.CD_TODOID,
                         L225T.FG_RYUUI,
                         L225T.FG_TOKUBETU,
                         L225T.FG_TANJYOBI,
-                        L225T.TM_MODORI,
+                        L225T.TM_UMODORI,
                         L225T.CD_OUTAISC,
                         L225T.CD_TODOID,
                         L225T.FG_RYUUI,
@@ -495,49 +495,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":cdTenpo", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":cdTarea", areaCd));
 
-                int count = 0;
-                count = ExecuteNonQuery(cmd);
-                return count;
-            }
-        }
-
-        /// <summary>
-        /// テーブルNo設定
-        /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttId"></param>
-        /// <param name="tableNo"></param>
-        /// <returns></returns>
-        public int SetTableNo(string kaisyaCd, string tenpoCd, int rttId, int tableNo)
-        {
-            using (var cmd = this.Connection.CreateCommand())
-            {
-                cmd.CommandText =
-                    @"-- お客様行先管理画面
-                      UPDATE
-                        TVWL310M
-                      SET
-                        NO_TABLE   = :tableNo,
-                        DT_KOSIN   = :now,
-                        CD_KSNKINO = :funcId,
-                        CD_KSNSYA  = :userId
-                      WHERE
-                            TVWL310M.CD_KAISYA = :cdKaisya
-                        AND TVWL310M.CD_TENPO  = :cdTenpo
-                        AND TVWL310M.CD_RTT    = :rttId";
-
-                cmd.Parameters.Add(new OracleParameter(":tableNo", tableNo));
-                cmd.Parameters.Add(new OracleParameter(":now", DateTime.Now));
-                cmd.Parameters.Add(new OracleParameter(":userId", UserId));
-                cmd.Parameters.Add(new OracleParameter(":funcId", FUNC_ID));
-
-
-                cmd.Parameters.Add(new OracleParameter(":cdKaisya", kaisyaCd));
-                cmd.Parameters.Add(new OracleParameter(":cdTenpo", tenpoCd));
-                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-
-                DbTransaction txn = null;
                 int count = 0;
                 count = ExecuteNonQuery(cmd);
                 return count;

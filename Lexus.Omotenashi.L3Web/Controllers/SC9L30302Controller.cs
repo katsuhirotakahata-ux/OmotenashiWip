@@ -274,26 +274,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// テーブルNo設定
-        /// </summary>
-        /// <param name="rttId"></param>
-        /// <param name="tableNo"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult SetTableNo(string rttId, string areaCd, string tableNo)
-        {
-            var func = new Func<ActionResult>(() =>
-            {
-                var ck = CreateCommonKey();
-                var ret = Context.SC9L30302.SetTableNo(ck, Int32.Parse(rttId), areaCd, Int32.Parse(tableNo));
-
-                return Json(ret);
-            });
-
-            return Wrapper(func);
-        }
-
-        /// <summary>
         /// TODOステータスの設定を行なう
         /// </summary>
         /// <param name="rttId"></param>

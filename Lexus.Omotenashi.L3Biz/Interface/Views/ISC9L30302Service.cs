@@ -67,14 +67,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <returns></returns>
         int SetMansekiFlag(CommonKey ck, string areaCd, string kbManseki);
         /// <summary>
-        /// テーブルNo設定
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <param name="rttId"></param>
-        /// <param name="tableNo"></param>
-        /// <returns></returns>
-        int SetTableNo(CommonKey ck, int rttId, string areaCd, int tableNo);
-        /// <summary>
         /// チップ削除
         /// </summary>
         /// <param name="ck"></param>

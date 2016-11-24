@@ -257,6 +257,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 作業完了報告確認フラグ
         /// </summary>
         public string isConfirmComplete { get; set; }
+        /// <summary>
+        /// 退店済フラグ
+        /// </summary>
+        public bool isTaiten { get; set; }
 
         /// <summary>
         /// 同伴者画像パスリスト
@@ -412,6 +416,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.newFlag = wrapper(row, SC9L30302Repository.FG_NEW, "0").ToString();                                     // 新規フラグ
                 visitor.isConfirmDelay = wrapper(row, "KB_YOTEI", "0").ToString();
                 visitor.isConfirmComplete = wrapper(row, "KB_KANRYO", "0").ToString();
+                visitor.isTaiten = false;
 
                 // 同伴者画像
                 visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id, chipNo)
@@ -503,39 +508,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     end = endStr
                 };
             }
-        }
-
-        /// <summary>
-        /// テーブルNo設定
-        /// </summary>
-        /// <param name="ck"></param>
-        /// <param name="rttId"></param>
-        /// <param name="tableNo"></param>
-        /// <returns></returns>
-        public int SetTableNo(CommonKey ck, int rttId, string areaCd, int tableNo)
-        {
-            try
-            {
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "Update-TableNo"));
-                DbContext.SC9L30302.SetTableNo(ck.KaisyaCd, ck.TenpoCd, rttId, tableNo);
-                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "Update-TableNo"));
-
-                var context = new L0ServiceContext(FUNC_ID);
-                var param = new Dictionary<string, string>();
-                param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
-                param[PushNotify.TENPO_CD] = ck.TenpoCd;
-                param[PushNotify.RTT_CD] = rttId.ToString();
-                param[PushNotify.TAREA_CD] = areaCd;
-                // TODO: 共通PUSH通知処理実装後書き換え
-                //context.GeneralPurposeNotification.Notify(ck.KaisyaCd, ck.TenpoCd, ((int)PushNotify.ID.TEICYA_JISEKI_REGISTER).ToString(), param);
-            }
-            catch (Exception ex)
-            {
-                Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE, ex));
-                return ReturnCode.ERR_DB_UPDATE;
-            }
-
-            return ReturnCode.SUCCESS;
         }
 
         /// <summary>

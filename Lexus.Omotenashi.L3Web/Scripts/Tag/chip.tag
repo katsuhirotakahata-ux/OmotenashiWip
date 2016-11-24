@@ -280,6 +280,9 @@
       * @param {string} code - ステータス区分
       */
      self.getStatusColor = function(code) {
+         if (!L3Common.isNullOrEmpty(self.visitor.isTaiten) && self.visitor.isTaiten) {
+            return 'L30302-status-complete';
+         }
          self.updateAlertStatus();
 
          if (self.app.areas[self.areaCd].category == '04') {
