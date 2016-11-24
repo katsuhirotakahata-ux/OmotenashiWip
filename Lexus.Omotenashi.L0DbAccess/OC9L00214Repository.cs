@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
-    public class CustomerDetailsWorkStatusRepository : BaseRepository, ICustomerDetailsWorkStatusRepository
+    public class OC9L00214Repository : BaseRepository, IOC9L00214Repository
     {
         /// <summary>
         /// コンストラクタ
@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="programId"></param>
         /// <param name="userId"></param>
         /// <param name="connection"></param>
-        public CustomerDetailsWorkStatusRepository(BaseDbAccessContext context)
+        public OC9L00214Repository(BaseDbAccessContext context)
             : base(context)
         {
         }
@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdTenpo"></param>
         /// <param name="cdRtt"></param>
         /// <returns></returns>
-        public CustomerDetailsWorkStatusDTO GetCustomerDetailsWorkStatus(string cdKaisya, string cdTenpo, decimal cdRtt)
+        public OC9L00214DTO GetCustomerDetailsWorkStatus(string cdKaisya, string cdTenpo, decimal cdRtt)
         {
 
             StringBuilder sb = new StringBuilder();
@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            var data = new CustomerDetailsWorkStatusDTO();
+            var data = new OC9L00214DTO();
             CommonUtil.SetDTOValueFromDataTable(data, dt);
             return data;
         }

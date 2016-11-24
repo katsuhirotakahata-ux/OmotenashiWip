@@ -12,29 +12,29 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// 顧客詳細の来店者メモを扱うクラス
     /// </summary>
-    public class CustomerDetailsVisitorMemoModel
+    public class OC9L00215Model
     {
         /// <summary>
         /// チップ情報クラス
         /// </summary>
-        public CustomerDetailsVisitorMemoChipInfo chipInfo { get; set; }
+        public OC9L00215ChipInfo chipInfo { get; set; }
 
         /// <summary>
         /// 来店者情報クラス
         /// </summary>
-        public CustomerDetailsVisitorMemoVisitorInfo visitorInfo { get; set; }
+        public OC9L00215VisitorInfo visitorInfo { get; set; }
 
         /// <summary>
         /// テーブル情報
         /// </summary>
-        public List<CustomerDetailsVisitorMemoTableInfo> tableInfo { get; set; }
+        public List<OC9L00215TableInfo> tableInfo { get; set; }
 
     }
 
     /// <summary>
     /// 店内エリア情報
     /// </summary>
-    public class CustomerDetailsVisitorMemoTableInfo
+    public class OC9L00215TableInfo
     {
         /// <summary>
         /// 店内エリアコード
@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// チップ情報クラス
     /// </summary>
-    public class CustomerDetailsVisitorMemoChipInfo
+    public class OC9L00215ChipInfo
     {
         /// <summary>
         /// チップNo
@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// 来店者情報クラス
     /// </summary>
-    public class CustomerDetailsVisitorMemoVisitorInfo
+    public class OC9L00215VisitorInfo
     {
         /// <summary>
         /// 顧客ID
@@ -103,7 +103,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// DB登録情報用モデル
     /// </summary>
-    public class CustomerDetailsVisitorMemoSetModel
+    public class OC9L00215SetModel
     {
 
         /// <summary>

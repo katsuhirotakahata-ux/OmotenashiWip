@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
-    public interface ICustomerDetailsWorkStatusRepository
+    public interface IOC9L00214Repository
     {
         /// <summary>
         /// お客様詳細画面 作業状況取得
@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="cdRtt"></param>
         /// <returns></returns>
-        CustomerDetailsWorkStatusDTO GetCustomerDetailsWorkStatus(string cdKaisya, string cdTenpo, decimal cdRtt);
+        OC9L00214DTO GetCustomerDetailsWorkStatus(string cdKaisya, string cdTenpo, decimal cdRtt);
 
     }
 }

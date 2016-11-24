@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// 
     /// </summary>
-    public class CustomerDetailsWorkStatusDTO
+    public class OC9L00214DTO
     {
         /// <summary>
         /// 来店目的

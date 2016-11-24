@@ -11,13 +11,13 @@ using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
-    public class OC9L00215Controller : BaseController<CustomerDetailsVisitorMemoModel>
+    public class OC9L00215Controller : BaseController<OC9L00215Model>
     {
         /// <summary>
         /// コンストラクタ
         /// </summary>
         public OC9L00215Controller()
-            : base(new CustomerDetailsVisitorMemoModel())
+            : base(new OC9L00215Model())
         {
         }
 
@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Info(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rrtId:{2}", cdKaisya, cdTenpo, rttId));
 
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
-            var visitor = l0Context.CustomerDetailsVisitorMemoService.GetVisitorChipInfo(cdKaisya, cdTenpo, cstmrId, rttId, chipNo);
+            var visitor = l0Context.OC9L00215Service.GetVisitorChipInfo(cdKaisya, cdTenpo, cstmrId, rttId, chipNo);
 
             Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return Json(visitor);
@@ -62,7 +62,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Info(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, cstmrId:{2}", cdKaisya, cdTenpo, cstmrId));
 
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
-            var visitor = l0Context.CustomerDetailsVisitorMemoService.GetVisitorInfo(cdKaisya, cdTenpo, cstmrId);
+            var visitor = l0Context.OC9L00215Service.GetVisitorInfo(cdKaisya, cdTenpo, cstmrId);
 
             Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return Json(visitor);
@@ -71,27 +71,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// コミット
         /// </summary>
-        public object Commit(CustomerDetailsVisitorMemoSetModel wrtData, List<CustomerDetailsVisitorMemoVisitorInfo> visitorMemo)
+        public object Commit(OC9L00215SetModel wrtData, List<OC9L00215VisitorInfo> visitorMemo)
         {
             string err = "OK";
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("Begin. memo:{0}", ""));
 
-            // 入力データチェック
-            if (visitorMemo != null) 
-            { 
-                for (int i = 0; i < visitorMemo.Count; i++)
-                {
-                    // nullは飛ばす
-                    if (visitorMemo[i].MjRtMemo == null) 
-                        continue;
-
-                    string[] errStr = { };
-                    if (Validator.IsShiftJIS(visitorMemo[i].MjRtMemo, out errStr) == false)
-                    {
-                        return Json(string.Format("登録できない文字が入力されました (エラー文字:{0}", String.Join(",", errStr.Select(o => o == null ? "<null>" : o.ToString())) + ")"));
-                    }
-                }
+            // メモ入力情報をチェック
+            string[] errStr = IsMemoShiftJIS(visitorMemo);
+            if (errStr.Length > 0)
+            {
+                return Json(string.Format("登録できない文字が入力されました (エラー文字:{0}", String.Join(",", errStr.Select(o => o == null ? "<null>" : o.ToString())) + ")"));
             }
 
             try
@@ -104,7 +94,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 ////店内エリア登録の更新が必要
                 if (wrtData.IsAreaChange)
+                {
                     l0Context.TenpoAreaService.SetTenpoAreaInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, wrtData.chipNo, wrtData.cdTArea, wrtData.cdTableNo);
+                }
 
                 // 呈茶指示
                 if (wrtData.kbTeicya == L3Constant.DB.KB_TSIJIOPR.REGIST) 
@@ -120,7 +112,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if ((visitorMemo != null) && (visitorMemo.Count > 0))
                 {
                     // 来店者メモ情報を登録する
-                    l0Context.CustomerDetailsVisitorMemoService.SetVisitorMemoInfo(wrtData.cdKaisya, wrtData.cdTenpo, visitorMemo);
+                    l0Context.OC9L00215Service.SetVisitorMemoInfo(wrtData.cdKaisya, wrtData.cdTenpo, visitorMemo);
                 }
 
                 // コミット
@@ -137,6 +129,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return Json(err);
+        }
+
+        /// <summary>
+        /// メモに登録できない文字があるか確認する
+        /// </summary>
+        /// <param name="data"></param>
+        private string[] IsMemoShiftJIS(List<OC9L00215VisitorInfo> data)
+        {
+            string[] errStr = { };
+            if (data != null)
+            {
+                return errStr;
+            }
+
+            for (int i = 0; i < data.Count; i++)
+            {
+                // nullは飛ばす
+                if (data[i].MjRtMemo == null)
+                    continue;
+
+                // 入力チェック
+                Validator.IsShiftJIS(data[i].MjRtMemo, out errStr);
+                if (errStr.Length > 0)
+                    break;
+            }
+            return errStr;
         }
 
     }

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
-    public interface ICustomerDetailsVisitorMemoRepository
+    public interface IOC9L00215Repository
     {
 
         /// <summary>
@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        List<CustomerDetailsVisitorMemoTableInfoDTO> GetTableInfo(string cdKaisya, string cdTenpo);
+        List<OC9L00215TableInfoDTO> GetTableInfo(string cdKaisya, string cdTenpo);
 
         /// <summary>
         /// 来店者情報を取得する
@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="cstmrId"></param>
         /// <returns></returns>
-        CustomerDetailsVisitorMemoVisitorInfoDTO GetVisitorInfo(string cdKaisya, string cdTenpo, decimal cstmrId);
+        OC9L00215VisitorInfoDTO GetVisitorInfo(string cdKaisya, string cdTenpo, decimal cstmrId);
 
         /// <summary>
         /// チップ情報を取得する
@@ -35,7 +35,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        CustomerDetailsVisitorMemoChipInfoDTO GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo);
+        OC9L00215ChipInfoDTO GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo);
 
         /// <summary>
         /// 来店者情報を登録

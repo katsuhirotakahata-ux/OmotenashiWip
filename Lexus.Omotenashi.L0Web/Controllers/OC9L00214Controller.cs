@@ -10,13 +10,13 @@ using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
-    public class OC9L00214Controller : BaseController<CustomerDetailsWorkStatusModel>
+    public class OC9L00214Controller : BaseController<OC9L00214Model>
     {
         /// <summary>
         /// コンストラクタ
         /// </summary>
         public OC9L00214Controller()
-            : base(new CustomerDetailsWorkStatusModel())
+            : base(new OC9L00214Model())
         {
         }
 

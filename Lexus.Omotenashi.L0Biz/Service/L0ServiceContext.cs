@@ -21,14 +21,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ICustomerDetailsService _customerDetailsService;
         private IOC9L00212Service _OC9L00212Service;
         private IOC9L00213Service _OC9L00213Service;
+        private IOC9L00214Service _OC9L00214Service;
+        private IOC9L00215Service _OC9L00215Service;
         private IOC9L00216Service _OC9L00216Service;
         private ITeicyaService _teicyaSijiService;
         private ITenpoAreaService _tenpoAreaService;
         private IVisitorService _visitorService;
         private IVisitorChipService _visitorChipService;
 
-        private ICustomerDetailsWorkStatusService _customerDetailsWorkStatusService;
-        private ICustomerDetailsVisitorMemoService _customerDetailsVisitorMemoService;
         private IOmotenashiKokyakuService _OmotenashiKokyakuService;
         private IOmotenashiSyaryoService _OmotenashiSyaryoService;
         private INotifyVisitInfomationService _NotifyVisitInfomationService;
@@ -149,17 +149,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 顧客詳細情報 - 作業状況サービスを取得する
         /// </summary>
-        public ICustomerDetailsWorkStatusService CustomerDetailsWorkStatusService
+        public IOC9L00214Service OC9L00214Service
         {
-            get { return _customerDetailsWorkStatusService ?? (_customerDetailsWorkStatusService = new CustomerDetailsWorkStatusService(this)); }
+            get { return _OC9L00214Service ?? (_OC9L00214Service = new OC9L00214Service(this)); }
         }
 
         /// <summary>
         /// 顧客詳細情報 - 来店者メモサービスを取得する
         /// </summary>
-        public ICustomerDetailsVisitorMemoService CustomerDetailsVisitorMemoService
+        public IOC9L00215Service OC9L00215Service
         {
-            get { return _customerDetailsVisitorMemoService ?? (_customerDetailsVisitorMemoService = new CustomerDetailsVisitorMemoService(this)); }
+            get { return _OC9L00215Service ?? (_OC9L00215Service = new OC9L00215Service(this)); }
         }
 
         /// <summary>

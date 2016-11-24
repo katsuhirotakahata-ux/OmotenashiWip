@@ -11,19 +11,19 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// 顧客詳細のToDo担当者を扱うクラス
     /// </summary>
-    public class CustomerDetailsWorkStatusModel
+    public class OC9L00214Model
     {
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public CustomerDetailsWorkStatusModel()
+        public OC9L00214Model()
         {
         }
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public void SetRepositoryDto(CustomerDetailsWorkStatusDTO para)
+        public void SetRepositoryDto(OC9L00214DTO para)
         {
             this.mjMokuteki = para.mjMokuteki;
             this.mjNyusyukko = para.mjNyusyukko;

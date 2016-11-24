@@ -11,9 +11,9 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    public class CustomerDetailsVisitorMemoService : BaseService<L0ServiceContext, L0DbAccessContext>, ICustomerDetailsVisitorMemoService
+    public class OC9L00215Service : BaseService<L0ServiceContext, L0DbAccessContext>, IOC9L00215Service
     {
-        public CustomerDetailsVisitorMemoService(L0ServiceContext serviceContext)
+        public OC9L00215Service(L0ServiceContext serviceContext)
             : base(serviceContext)
         {
         }
@@ -43,9 +43,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public CustomerDetailsVisitorMemoModel GetVisitorChipInfo(string CdKaisya, string CdTenpo, decimal CstmrId, decimal rttId, decimal chipNo)
+        public OC9L00215Model GetVisitorChipInfo(string CdKaisya, string CdTenpo, decimal CstmrId, decimal rttId, decimal chipNo)
         {
-            CustomerDetailsVisitorMemoModel model = new CustomerDetailsVisitorMemoModel();
+            OC9L00215Model model = new OC9L00215Model();
 
             // 必須項目チェック
             IsCommonParameter(CdKaisya, CdTenpo);
@@ -70,13 +70,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public CustomerDetailsVisitorMemoChipInfo GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo)
+        public OC9L00215ChipInfo GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo)
         {
             // 必須項目チェック
             IsCommonParameter(cdKaisya, cdTenpo);
 
-            CustomerDetailsVisitorMemoChipInfo wChipData = new CustomerDetailsVisitorMemoChipInfo();
-            CustomerDetailsVisitorMemoChipInfoDTO wchipDto = this.DbContext.CustomerDetailsVisitorMemo.GetChipInfo(cdKaisya, cdTenpo, rttId, chipNo);
+            OC9L00215ChipInfo wChipData = new OC9L00215ChipInfo();
+            OC9L00215ChipInfoDTO wchipDto = this.DbContext.OC9L00215.GetChipInfo(cdKaisya, cdTenpo, rttId, chipNo);
             wChipData.ChipNo = chipNo;
             wChipData.CdTArea = wchipDto.cdTArea;
             wChipData.CdTableNo = wchipDto.cdTableNo;
@@ -89,13 +89,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        public List<CustomerDetailsVisitorMemoTableInfo> GetTableInfo(string cdKaisya, string cdTenpo)
+        public List<OC9L00215TableInfo> GetTableInfo(string cdKaisya, string cdTenpo)
         {
             // 必須項目チェック
             IsCommonParameter(cdKaisya, cdTenpo);
 
-            List<CustomerDetailsVisitorMemoTableInfoDTO> wTableDto = this.DbContext.CustomerDetailsVisitorMemo.GetTableInfo(cdKaisya, cdTenpo);
-            List<CustomerDetailsVisitorMemoTableInfo> Tarea = new List<CustomerDetailsVisitorMemoTableInfo>();
+            List<OC9L00215TableInfoDTO> wTableDto = this.DbContext.OC9L00215.GetTableInfo(cdKaisya, cdTenpo);
+            List<OC9L00215TableInfo> Tarea = new List<OC9L00215TableInfo>();
             for (int i = 0; i < wTableDto.Count; i++)
             {
                 bool IsExsit = false;
@@ -109,7 +109,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // エリアがない
                 if (IsExsit == false)
                 {
-                    CustomerDetailsVisitorMemoTableInfo wArea = new CustomerDetailsVisitorMemoTableInfo();
+                    OC9L00215TableInfo wArea = new OC9L00215TableInfo();
                     wArea.cdTArea = wTableDto[i].cdTArea;
                     wArea.mjTAreaName = wTableDto[i].mjTAreaName;
                     wArea.cdTableNo = new List<string> { };
@@ -138,14 +138,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public CustomerDetailsVisitorMemoVisitorInfo GetVisitorInfo(string cdKaisya, string cdTenpo, decimal cstmrId)
+        public OC9L00215VisitorInfo GetVisitorInfo(string cdKaisya, string cdTenpo, decimal cstmrId)
         {
             // 必須項目チェック
             IsCommonParameter(cdKaisya, cdTenpo);
 
             // 来店者情報を取得
-            CustomerDetailsVisitorMemoVisitorInfo wVstData = new CustomerDetailsVisitorMemoVisitorInfo();
-            CustomerDetailsVisitorMemoVisitorInfoDTO wVstDto = this.DbContext.CustomerDetailsVisitorMemo.GetVisitorInfo(cdKaisya, cdTenpo, cstmrId);
+            OC9L00215VisitorInfo wVstData = new OC9L00215VisitorInfo();
+            OC9L00215VisitorInfoDTO wVstDto = this.DbContext.OC9L00215.GetVisitorInfo(cdKaisya, cdTenpo, cstmrId);
             wVstData.cstmrId = wVstDto.cstmrId;
             if (wVstDto.mjRtMemo != null)
                 wVstData.MjRtMemo = wVstDto.mjRtMemo.Replace("\\n", "\n");
@@ -163,7 +163,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdTenpo"></param>
         /// <param name="visitorMemo"></param>
         /// <returns></returns>
-        public int SetVisitorMemoInfo(string cdKaisya, string cdTenpo, List<CustomerDetailsVisitorMemoVisitorInfo> visitorMemo) 
+        public int SetVisitorMemoInfo(string cdKaisya, string cdTenpo, List<OC9L00215VisitorInfo> visitorMemo) 
         {
             int ret = 0;
 
@@ -171,7 +171,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             for (int i = 0; i < visitorMemo.Count; i++) 
             {
                 // 来店者メモを送信する
-                ret += this.DbContext.CustomerDetailsVisitorMemo.SetVisitorMemo(visitorMemo[i].cstmrId, visitorMemo[i].MjRtMemo);
+                ret += this.DbContext.OC9L00215.SetVisitorMemo(visitorMemo[i].cstmrId, visitorMemo[i].MjRtMemo);
             }
 
             return ret;

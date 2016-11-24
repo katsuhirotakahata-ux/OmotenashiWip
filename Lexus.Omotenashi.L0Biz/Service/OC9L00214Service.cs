@@ -11,9 +11,9 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    public class CustomerDetailsWorkStatusService : BaseService<L0ServiceContext, L0DbAccessContext>, ICustomerDetailsWorkStatusService
+    public class OC9L00214Service : BaseService<L0ServiceContext, L0DbAccessContext>, IOC9L00214Service
     {
-        public CustomerDetailsWorkStatusService(L0ServiceContext serviceContext)
+        public OC9L00214Service(L0ServiceContext serviceContext)
             : base(serviceContext)
         {
         }
@@ -25,9 +25,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="CdTenpo"></param>
         /// <param name="rtt"></param>
         /// <returns></returns>
-        public CustomerDetailsWorkStatusModel GetWorkStatus(string CdKaisya, string CdTenpo, decimal rttId)
+        public OC9L00214Model GetWorkStatus(string CdKaisya, string CdTenpo, decimal rttId)
         {
-            CustomerDetailsWorkStatusModel ret = new CustomerDetailsWorkStatusModel();
+            OC9L00214Model ret = new OC9L00214Model();
             ret.CdKaisya = CdKaisya;
             ret.CdTenpo = CdTenpo;
             ret.rttCd = rttId;
@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (kaisyaCd)");
 
             // 作業状況を取得
-            CustomerDetailsWorkStatusDTO rData = this.DbContext.CustomerDetailsWorkStatus.GetCustomerDetailsWorkStatus(CdKaisya, CdTenpo, rttId);
+            OC9L00214DTO rData = this.DbContext.OC9L00214.GetCustomerDetailsWorkStatus(CdKaisya, CdTenpo, rttId);
             ret.SetRepositoryDto(rData);
 
             return ret;

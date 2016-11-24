@@ -7,7 +7,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
-    public interface ICustomerDetailsVisitorMemoService
+    public interface IOC9L00215Service
     {
 
         /// <summary>
@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        CustomerDetailsVisitorMemoModel GetVisitorChipInfo(string CdKaisya, string CdTenpo, decimal CstmrId, decimal rttId, decimal chipNo);
+        OC9L00215Model GetVisitorChipInfo(string CdKaisya, string CdTenpo, decimal CstmrId, decimal rttId, decimal chipNo);
 
         /// <summary>
         /// 来店者情報を取得
@@ -28,7 +28,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="CdTenpo"></param>
         /// <param name="CstmrId"></param>
         /// <returns></returns>
-        CustomerDetailsVisitorMemoVisitorInfo GetVisitorInfo(string CdKaisya, string CdTenpo, decimal CstmrId);
+        OC9L00215VisitorInfo GetVisitorInfo(string CdKaisya, string CdTenpo, decimal CstmrId);
 
         /// <summary>
         /// 来店者メモ情報を登録
@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cdTenpo"></param>
         /// <param name="visitorMemo"></param>
         /// <returns></returns>
-        int SetVisitorMemoInfo(string cdKaisya, string cdTenpo, List<CustomerDetailsVisitorMemoVisitorInfo> visitorMemo);
+        int SetVisitorMemoInfo(string cdKaisya, string cdTenpo, List<OC9L00215VisitorInfo> visitorMemo);
 
     }
 }

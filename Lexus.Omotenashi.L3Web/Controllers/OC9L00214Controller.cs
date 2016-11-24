@@ -10,13 +10,13 @@ using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
-    public class OC9L00214Controller : BaseController<CustomerDetailsWorkStatusModel>
+    public class OC9L00214Controller : BaseController<OC9L00214Model>
     {
         /// <summary>
         /// コンストラクタ
         /// </summary>
         public OC9L00214Controller()
-            : base(new CustomerDetailsWorkStatusModel())
+            : base(new OC9L00214Model())
         {
         }
 
@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rrtId:{2}", kaisyaCd, tenpoCd, rttId));
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00214", this.Context);
-            var car = l0Context.CustomerDetailsWorkStatusService.GetWorkStatus(kaisyaCd, tenpoCd, rttId);
+            var car = l0Context.OC9L00214Service.GetWorkStatus(kaisyaCd, tenpoCd, rttId);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
