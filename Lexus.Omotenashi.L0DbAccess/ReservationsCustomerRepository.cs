@@ -33,24 +33,25 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sql = new StringBuilder();
             sql.AppendLine(" UPDATE TVWL101T ");
             sql.AppendLine("    SET CD_STATUS = '02' ");
-            sql.AppendLine("      , CD_RTT = :CD_RTT ");
-            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+            sql.AppendLine("      , CD_RTT = :CD_RTT1 ");
             sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
             sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
             sql.AppendLine("  WHERE DT_YOYAKU = :DT_YOYAKU ");
             sql.AppendLine("    AND CD_VCL = :CD_VCL ");
             sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR ");
             sql.AppendLine("    AND (CD_RTT IS NULL ");
-            sql.AppendLine("     OR CD_RTT = :CD_RTT) ");
+            sql.AppendLine("     OR CD_RTT = :CD_RTT2) ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
-            command.Add(":CD_RTT", rttCd);
+            command.Add(":CD_RTT1", rttCd);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":DT_YOYAKU", yoyakuDt);
             command.Add(":CD_VCL", vclCd);
             command.Add(":CD_CSTMR", cstmrCd);
+            command.Add(":CD_RTT2", rttCd);
 
             this.ExecuteNonQuery(command);
         }
