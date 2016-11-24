@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// 
     /// </summary>
-    public class CustomerDetailsWorkStatusDTO
+    public class OC9L00214DTO
     {
         /// <summary>
         /// 来店目的
@@ -57,8 +57,8 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 応対SC名称
         /// </summary>
-        [Column("CD_OUTAISC")]
-        public string mjOutaiSc { get; set; }
+        [Column("KJ_SYAINMEI")]
+        public string kjSyainmei { get; set; }
 
         /// <summary>
         /// 引渡日

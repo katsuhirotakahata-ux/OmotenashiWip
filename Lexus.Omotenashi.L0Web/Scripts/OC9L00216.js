@@ -47,7 +47,10 @@ var L00216Const;
                 SetSiji: "",
 
                 // 呈茶実績登録API
-                SetJisseki: ""
+                SetJisseki: "",
+
+                // 呈茶マスタ画面
+                TeicyaMaster: ""
             }
         }
     },
@@ -79,13 +82,16 @@ var L00216Const;
      */
     L00216 = {
 
-        Load: function () {
-            ///* 各パラメータ設定 */
-            //var kaisyaCd = L00216Model.Setting.kaisyaCd;
-            //var tenpoCd = L00216Model.Setting.tenpoCd;
-            //var rttCd = L00216Model.Setting.rttCd;
+        POPUP: 'popupFrame',
 
-            //console.log(kaisyaCd);
+        Load: function () {
+            var query = L3Common.getUrlVars();
+            /* パラメータ登録 */
+            L00216Model.Setting.kaisyaCd = query.cdKaisya;
+            L00216Model.Setting.tenpoCd = query.cdTenpo;
+            L00216Model.Setting.rttCd = query.cdRtt;
+            L00216Model.Setting.rchipNo = query.chipNo;
+
         },
 
         /**
@@ -95,13 +101,13 @@ var L00216Const;
 
             var query = L3Common.getUrlVars();
 
-            var url = '../SC9L30313/Index' +
-                '?cdKaisya=' + query.cdKaisya +
-                '&cdTenpo=' + query.cdTenpo;
+            var url = L00216Model.Setting.Action.TeicyaMaster +
+                '?cdKaisya=' + L00216Model.Setting.kaisyaCd +
+                '&cdTenpo=' + L00216Model.Setting.tenpoCd;
 
             L3Common.openPopup({
                 src: url,
-                id: "L00216_Teicya_Jisseki",
+                id: L00216.POPUP,
                 posi: [10, 3.25],
                 size: [700, 600],
                 zidx: 1000
@@ -112,17 +118,6 @@ var L00216Const;
          * 呈茶実績登録処理
          */
         onbtnRegisterTeicyaJisseki: function (obj) {
-
-
-            var rttCd = 304001;//query.cdRtt;// TODO: 呼び出し元が実装ご変更
-
-
-            var rchipNo = 1;//query.rchipNo;// TODO: 呼び出し元が実装ご変更
-
-            var tAreaCd = L00216Model.Setting.tAreaCd;
-
-            var tableNo = L00216Model.Setting.tableNo;
-            
             var tr = $(".L00216-Table tr");
             var setCnt = 1;
             var customerInfoArray = [];
@@ -143,10 +138,10 @@ var L00216Const;
 
             })
             var para = {
-                RttCd: rttCd,
-                RchipNo: rchipNo,
-                TAreaCd: tAreaCd,
-                TableNo: tableNo,
+                RttCd: L00216Model.Setting.rttCd,
+                RchipNo: L00216Model.Setting.rchipNo,
+                TAreaCd: L00216Model.Setting.tAreaCd,
+                TableNo: L00216Model.Setting.tableNo,
                 CustomerInfoArray: customerInfoArray
             }
 
@@ -160,23 +155,22 @@ var L00216Const;
             var para = [];
             var query = L3Common.getUrlVars();
             var obj = {
-                rttCd: 22,//query.cdRtt, // TODO: 呼び出し元が実装ご変更
-                chipNo: 22,//query.chipNo,// TODO: 呼び出し元が実装ご変更
+                rttCd: L00216Model.Setting.rttCd,
+                chipNo: L00216Model.Setting.rchipNo,
                 instructKbn: L00216Const.KB_TSIJI_CANCEL,
             }
             para.push(obj);
 
             L00216Biz._cancelTeicyaSiji(para);
-            return false;
         },
 
         /**
          * 子ウインドウからクローズに呼び出される処理
          * @param {bool} updated - 更新フラグ
          */
-        closePopup: function (updated) {
-            L3Common.closePopup("L00216_Teicya_Jisseki");
-            return;
+        closePopup: function (bool) {
+            L3Common.closePopup(L00216.POPUP);
+            return bool;
         },
 
         /**
@@ -184,13 +178,8 @@ var L00216Const;
          * @param {bool} updated - 更新フラグ
          */
         onbtnClose: function () {
-            // TODO: 親画面を参照する
-            parent.L30303.closePopup(false);
+            L00216Biz._requestClosePopup(false);
             return false;
-        },
-
-        /* 呈茶実績登録画面を表示 */
-        _setTeicyaJissekiInfo: function (aData) {
         },
 
         /* エラーメッセージを表示 */
@@ -209,52 +198,53 @@ var L00216Const;
     L00216Biz = {
         /* 呈茶実績登録 */
         _registerTeicyaJisseki: function (para) {
-            var query = L3Common.getUrlVars();
+            var ps = L3Common.post(L00216Model.Setting.Action.SetJisseki,
+                {
+                    kaisyaCd: L00216Model.Setting.kaisyaCd,
+                    tenpoCd: L00216Model.Setting.tenpoCd,
+                    aData: JSON.stringify(para),
 
-            L3Common.post(L00216Model.Setting.Action.SetJisseki,
-            {
-                kaisyaCd: "L3", //query.cdKaisya,// TODO: 呼び出し元が実装ご変更
-                tenpoCd: "304", //query.cdTenpo,// TODO: 呼び出し元が実装ご変更
-                aData: JSON.stringify(para),
-
-            },
-            function (aData, aTextStatus, aJqXHR) {
+                });
+            ps.done(function (response) {
                 // 成功時
-                if (aData == L3Const.ERR_CODE.SUCCESS) {
+                if (response == L3Const.ERR_CODE.SUCCESS) {
                     // 画面を閉じる
-                    L30313.onbtnClose(true);
+                    setTimeout(function () { L00216Biz._requestClosePopup(true) }, 1);
                 } else {
                     // エラーアラートを表示する
-                    L00216._TJisekiDbErrorAlert(aData)
+                    L00216._TJisekiDbErrorAlert(response);
                 }
-            },
-            function (aJqXHR, aTextStatus, aErrorThrown) {
             });
         },
 
         /* 呈茶指示取消 */
         _cancelTeicyaSiji: function (para) {
-            var query = L3Common.getUrlVars();
+            var ps = L3Common.post(L00216Model.Setting.Action.SetSiji,
+                {
+                    kaisyaCd: L00216Model.Setting.kaisyaCd,
+                    tenpoCd: L00216Model.Setting.tenpoCd,
+                    aData: JSON.stringify(para),
 
-            L3Common.post(L00216Model.Setting.Action.SetSiji,
-            {
-                kaisyaCd: "01",//query.cdKaisya,// TODO: 呼び出し元が実装ご変更
-                tenpoCd: "001",//query.cdTenpo,// TODO: 呼び出し元が実装ご変更
-                aData: JSON.stringify(para),
-                
-            },
-            function (aData, aTextStatus, aJqXHR) {
+                });
+            ps.done(function (response) {
                 // 成功時
-                if (aData == L3Const.ERR_CODE.SUCCESS) {
+                if (response == L3Const.ERR_CODE.SUCCESS) {
                     // 画面を閉じる
-                    L30313.onbtnClose(true);
+                    console.log("呈茶指示成功　閉じる", response);
+                    setTimeout(function () { L00216Biz._requestClosePopup(true) }, 1);
                 } else {
                     // エラーアラートを表示する
-                    L00216._TSijiDbErrorAlert(aData)
+                    L00216._TSijiDbErrorAlert(response);
                 }
-            },
-            function (aJqXHR, aTextStatus, aErrorThrown) {
             });
+        },
+
+        /* ポップアップのクローズ依頼 */
+        _requestClosePopup: function (bool) {
+
+            /* 本画面を閉じる */
+            parent.closePopUpTeicyaJisseki(bool);
+            return false;
         }
     }
 })();

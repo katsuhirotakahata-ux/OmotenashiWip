@@ -177,7 +177,7 @@ var L30313Const;
         onbtnClose: function (bool) {
 
             // 親画面にクローズの依頼
-            parent.L30303.closePopup_L30303(bool);
+            parent.L00216.closePopup(bool);
 
             return false;
         },

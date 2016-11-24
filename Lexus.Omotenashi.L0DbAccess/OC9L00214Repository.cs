@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
-    public class CustomerDetailsWorkStatusRepository : BaseRepository, ICustomerDetailsWorkStatusRepository
+    public class OC9L00214Repository : BaseRepository, IOC9L00214Repository
     {
         /// <summary>
         /// コンストラクタ
@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="programId"></param>
         /// <param name="userId"></param>
         /// <param name="connection"></param>
-        public CustomerDetailsWorkStatusRepository(BaseDbAccessContext context)
+        public OC9L00214Repository(BaseDbAccessContext context)
             : base(context)
         {
         }
@@ -31,13 +31,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdTenpo"></param>
         /// <param name="cdRtt"></param>
         /// <returns></returns>
-        public CustomerDetailsWorkStatusDTO GetCustomerDetailsWorkStatus(string cdKaisya, string cdTenpo, decimal cdRtt)
+        public OC9L00214DTO GetCustomerDetailsWorkStatus(string cdKaisya, string cdTenpo, decimal cdRtt)
         {
 
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" SELECT L225T.MJ_MOKUTEKI     -- 来店目的");
             sb.AppendLine("      , L105M.MJ_NYUSYUKKO    -- 入出庫区分");
-            sb.AppendLine("      , L225T.CD_OUTAISC      -- 応対SC社員コード(後で変更)");
+            sb.AppendLine("      , L224V.KJ_SYAINMEI     -- 応対SC - 社員名");
             sb.AppendLine("      , L225T.DD_MODORI       -- 引渡し日");
             sb.AppendLine("      , L225T.TM_MODORI       -- 引渡し時間");
             sb.AppendLine("      , L101T.MJ_DAISYAME     -- 代車車名");
@@ -48,10 +48,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   FROM TVWL225T L225T");
             sb.AppendLine("      , TVWL101T L101T");
             sb.AppendLine("      , TVWL105M L105M");
+            sb.AppendLine("      , TVWL224V L224V");
             sb.AppendLine("  WHERE ");
             sb.AppendLine("        L225T.CD_YOYAKU    = L101T.CD_YOYAKU(+)");
             sb.AppendLine("    AND L225T.CD_KAISYA    = L105M.CD_KAISYA(+)");
             sb.AppendLine("    AND L225T.CD_TENPO     = L105M.CD_TENPO(+)");
+            sb.AppendLine("    AND L225T.CD_KAISYA    = L224V.CD_KAISYA(+)");
+            sb.AppendLine("    AND L225T.CD_TENPO     = L224V.CD_TENPO(+)");
+            sb.AppendLine("    AND L225T.CD_OUTAISC   = L224V.CD_SYAIN(+)");
             sb.AppendLine("    AND L101T.CD_NYUSYUKKO = L105M.CD_NYUSYUKKO(+)");
             sb.AppendLine("    AND L225T.CD_KAISYA    = :CD_KAISYA");
             sb.AppendLine("    AND L225T.CD_TENPO     = :CD_TENPO");
@@ -66,7 +70,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            var data = new CustomerDetailsWorkStatusDTO();
+            var data = new OC9L00214DTO();
             CommonUtil.SetDTOValueFromDataTable(data, dt);
             return data;
         }

@@ -102,7 +102,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L301M.MJ_TANAME,
                         L301M.KB_TAREA,
                         L301M.KB_DISPCAPA,
-                        L301M.NU_CAPACITY,
                         L301M.KB_MANSEKI,
                         L304M.CD_CAMERA
                       FROM
@@ -339,6 +338,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
                         L222M.CD_SYAIN,
                         L222M.KJ_SYAINMEI,
+
+                        -- 暫定ステータス取得処理
+                        L307T.CD_KAISYA,
+                        L307T.CD_TENPO,
+                        L307T.CD_RTT,
+                        L307T.KB_YOTEI,
+                        L307T.KB_KANRYO,
                         
                         L010T.CD_CSTMR,
                         L010T.KB_SEX,
@@ -348,27 +354,34 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL010T L010T,
                         TVWL310T L310T,
                         TVWL301T L301T,
+                        TVWL307T L307T,
                         TVWL222M L222M,
                         TVWL225T L225T,
                         TVWL226T L226T,
                         TVWL227T L227T
                       WHERE
-                            L310T.CD_RTT     = :rttId
-                        AND L310T.CD_KAISYA  = :kaisyaCd
-                        AND L310T.CD_TENPO   = :tenpoCd
-                        AND L310T.NO_RCHIP   = :chipNo
-                        AND L310T.KB_DELETE  = :kbDelete
-                        AND L310T.CD_KAISYA  = L301T.CD_KAISYA(+)
-                        AND L310T.CD_TENPO   = L301T.CD_TENPO(+)
-                        AND L310T.CD_CSTMR   = L301T.CD_CSTMR(+)
-                        AND L310T.CD_RTT     = L225T.CD_RTT(+)
-                        AND L310T.CD_CSTMR   = L010T.CD_CSTMR(+)
-                        AND L225T.CD_OUTAISC = L222M.CD_SYAIN(+)";
+                            L310T.CD_RTT                   = :rttId
+                        AND L310T.CD_KAISYA                = :kaisyaCd
+                        AND L310T.CD_TENPO                 = :tenpoCd
+                        AND L310T.NO_RCHIP                 = :chipNo
+                        AND L310T.KB_DELETE                = :kbDelete
+                        AND L310T.CD_KAISYA                = L301T.CD_KAISYA(+)
+                        AND L310T.CD_TENPO                 = L301T.CD_TENPO(+)
+                        AND L310T.CD_CSTMR                 = L301T.CD_CSTMR(+)
+                        AND L310T.CD_RTT                   = L225T.CD_RTT(+)
+                        AND L310T.CD_CSTMR                 = L010T.CD_CSTMR(+)
+                        AND L310T.CD_KAISYA                = L307T.CD_KAISYA(+)
+                        AND L310T.CD_TENPO                 = L307T.CD_TENPO(+)
+                        AND L310T.CD_RTT                   = L307T.CD_RTT(+)
+                        AND L225T.CD_OUTAISC               = L222M.CD_SYAIN(+)
+                        --AND TRUNC(L225T.DT_UKETSIKE, 'DD') = TRUNC(:today, 'DD')";
+
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
                 cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
                 cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
+                //cmd.Parameters.Add(new OracleParameter(":today", DateTime.Now.Date));
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
@@ -425,7 +438,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            WHERE
                                  TVWL311T.CD_KAISYA   = :kaisyaCd
                              AND TVWL311T.CD_TENPO    = :tenpoCd
-                             AND TO_DATE(TVWL311T.DT_SCHEDULE) = TO_DATE(:today)
+                             AND TRUNC(TVWL311T.DT_SCHEDULE, 'DD') = TRUNC(:today, 'DD')
                            GROUP BY
                              TVWL311T.CD_SYAIN) T1
                          WHERE
@@ -433,7 +446,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            AND L224V.CD_TENPO             = :tenpoCd
                            AND L224V.CD_SYAIN             = L311T.CD_SYAIN(+)
                            AND L311T.NO_SEQ               = T1.MAX_SEQ_NO
-                           AND TO_DATE(L311T.DT_SCHEDULE) = TO_DATE(:today)) T2
+                           AND TRUNC(L311T.DT_SCHEDULE, 'DD') = TRUNC(:today, 'DD')) T2
                        WHERE
                          L224V.CD_SYAIN = T2.CD_SYAIN(+)";
 

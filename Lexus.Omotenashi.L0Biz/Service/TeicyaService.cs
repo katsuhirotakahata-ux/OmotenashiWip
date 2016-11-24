@@ -1,18 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Data.Common;
 using System.Diagnostics;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.L0Biz;
-using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
-using Lexus.Omotenashi.L0DbAccess.DTO;
 
 
 namespace Lexus.Omotenashi.L0Biz.Service
@@ -28,12 +21,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        public int rttCd { get; set; }
+        public decimal rttCd { get; set; }
 
         /// <summary>
         /// チップNo(1～99)
         /// </summary>
-        public int chipNo { get; set; }
+        public decimal chipNo { get; set; }
 
         /// <summary>
         /// 呈茶指示区分(0:取り消し 1:登録)
@@ -49,12 +42,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        public int RttCd { get; set; }
+        public decimal RttCd { get; set; }
 
         /// <summary>
         /// チップNo
         /// </summary>
-        public int RchipNo { get; set; }
+        public decimal RchipNo { get; set; }
 
         /// <summary>
         /// お客様情報配列
@@ -80,7 +73,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 顧客ID
         /// </summary>
-        public int CstmrCd { get; set; }
+        public decimal CstmrCd { get; set; }
 
         /// <summary>
         /// 呈茶不要区分（1：不要、0：呈茶）
@@ -270,7 +263,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ApplicationException("DB  Update Err (AC9L30316 UpdateVisitorTenpoInfo "
                                                         + " kaisyaCd:"       + kaisyaCd
                                                         + " tenpoCd:"        + tenpoCd
-                                                        + " rttCd:"          + arg.RttCd
+                                                        + " rttCd:"          + arg.RttCd.ToString()
                                                         + " tableNo:"        + arg.TableNo
                                                         + " teicyaSijiKb:"   + L3Constant.DB.KB_TSIJI.NONE
                                                         + " nextTeicyaTime:" + nextTeicyaTime
@@ -288,8 +281,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     throw new ApplicationException("DB  Update Err (AC9L30316 UpdateVisitorStatus "
                                                         + " kaisyaCd:" + kaisyaCd
                                                         + " tenpoCd:"  + tenpoCd
-                                                        + " rttCd:"    + arg.RttCd
-                                                        + " cstmrCd:"  + arg.CustomerInfoArray[i].CstmrCd
+                                                        + " rttCd:"    + arg.RttCd.ToString()
+                                                        + " cstmrCd:"  + arg.CustomerInfoArray[i].CstmrCd.ToString()
                                                         + " drinkCd:"  + arg.CustomerInfoArray[i].DrinkId
                                                         + " tareaCd:"  + arg.TAreaCd
                                                         + " tableNo:"  + arg.TableNo);

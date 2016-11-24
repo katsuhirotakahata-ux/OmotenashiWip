@@ -93,5 +93,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="chipNo"></param>
         /// <returns></returns>
         IEnumerable<string> GetAreaCode(CommonKey ck, int rttId);
+        /// <summary>
+        /// TODOステータス設定
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="category"></param>
+        /// <returns></returns>
+        int SetTodoStatus(CommonKey ck, int rttId, string category);
     }
 }

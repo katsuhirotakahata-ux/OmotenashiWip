@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// テーブル情報
     /// </summary>
-    public class CustomerDetailsVisitorMemoTableInfoDTO
+    public class OC9L00215TableInfoDTO
     {
         /// <summary>
         /// 店内エリアコード
@@ -34,7 +34,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// 来店者メモ情報
     /// </summary>
-    public class CustomerDetailsVisitorMemoVisitorInfoDTO
+    public class OC9L00215VisitorInfoDTO
     {
 
         /// <summary>
@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 顧客ID
         /// </summary>
         [Column("CD_CSTMR")]
-        public decimal? cstmrId { get; set; }
+        public decimal cstmrId { get; set; }
 
         /// <summary>
         /// 前回呈茶名称
@@ -71,7 +71,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
     /// <summary>
     /// チップ情報
     /// </summary>
-    public class CustomerDetailsVisitorMemoChipInfoDTO
+    public class OC9L00215ChipInfoDTO
     {
         /// <summary>
         /// 顔通知ID

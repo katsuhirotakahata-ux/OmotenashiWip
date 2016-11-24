@@ -17,6 +17,7 @@ using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
+using Lexus.Omotenashi.L3DbAccess.DTO.Transaction;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
 
 namespace Lexus.Omotenashi.L3Biz.Service
@@ -233,11 +234,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public decimal? todo { get; set; }
         /// <summary>
-        /// 特記事項フラグ
+        /// 特記事項有無フラグ
         /// </summary>
         public string reportsFlag {get; set; }
         /// <summary>
-        /// 留意事項フラグ
+        /// 留意事項有無フラグ
         /// </summary>
         public string notesFlag { get; set; }
         /// <summary>
@@ -248,6 +249,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 新規フラグ
         /// </summary>
         public string newFlag { get; set; }
+        /// <summary>
+        /// 予定遅延報告確認フラグ
+        /// </summary>
+        public string isConfirmDelay { get; set; }
+        /// <summary>
+        /// 作業完了報告確認フラグ
+        /// </summary>
+        public string isConfirmComplete { get; set; }
 
         /// <summary>
         /// 同伴者画像パスリスト
@@ -311,21 +320,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 機能ID
         /// </summary>
         public const string FUNC_ID = "SC9L30302";
-        
-        /// <summary>
-        /// 店内エリア区分: 店内エリア
-        /// </summary>
-        public const string KB_TAREA_TENNAI = L3Constant.DB.KB_TAREA.TENPO_AREA;
-        /// <summary>
-        /// 店内エリア区分: 受付済
-        /// </summary>
-        public const string KB_TAREA_RECEPT = L3Constant.DB.KB_TAREA.RAITEN;
-        /// <summary>
-        /// 店内エリア区分: 外出中
-        /// </summary>
-        public const string KB_TAREA_OUTSIDE = L3Constant.DB.KB_TAREA.TENPO_OUT;
 
+        /// <summary>
+        /// 写真無し時に表示する画像
+        /// </summary>
         public readonly string NO_IMAGE = "/image/no_image.png";
+
+        /// <summary>
+        /// 紐付け設定
+        /// </summary>
+        public const string SC_REGIST = "0";
+        /// <summary>
+        /// 紐付け解除
+        /// </summary>
+        public const string SC_CANCEL = "1";
 
         /// <summary>
         /// コンストラクタ
@@ -384,7 +392,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.vehicle = wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString();                         // 車種
                 visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();                            // 色
                 visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();                         // 整理番号
-                visitor.statusCode = string.Empty;  // TODO: ステータスコード                                                   // 
+                visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード     
                 visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();                           // 来店目的コード
                 visitor.purpose = wrapper(row, SC9L30302Repository.MJ_MOKUTEKI, string.Empty).ToString();                       // 来店目的
                 visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();                            // 顔画像パス
@@ -402,6 +410,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.todo = (decimal?)wrapper(row, SC9L30302Repository.CD_TODOID, null);                                     // TODO ID
                 visitor.birthdayFlag = wrapper(row, SC9L30302Repository.FG_TANJYOBI, "0").ToString();                           // 誕生日有無フラグ
                 visitor.newFlag = wrapper(row, SC9L30302Repository.FG_NEW, "0").ToString();                                     // 新規フラグ
+                visitor.isConfirmDelay = wrapper(row, "KB_YOTEI", "0").ToString();
+                visitor.isConfirmComplete = wrapper(row, "KB_KANRYO", "0").ToString();
 
                 // 同伴者画像
                 visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id, chipNo)
@@ -571,13 +581,30 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int SetStaffBindInfo(CommonKey ck, CombineSCInfo cs)
         {
-            var ret = ServiceContext.visitorSetSC.Set(ck, cs);
-            if (ret == ReturnCode.SUCCESS)
+            string ret = string.Empty;
+            var context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            if (cs.operationKbn == SC_REGIST)
+            {
+                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(cs.rttCd, cs.syainCd);
+            }
+            else if (cs.operationKbn == SC_CANCEL)
+            {
+                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(cs.rttCd, null);
+            }
+            else
+            {
+                throw new ArgumentException("Argument Error (" + FUNC_ID + " OperationKbn)");
+            }
+            if (ret == "0")
             {
                 var result = ServiceContext.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, ck, cs.rttCd);
                 return ReturnCode.SUCCESS;
             }
-            return ret;
+            else
+            {
+                throw new ApplicationException("Application Error (" + FUNC_ID + " Argument Error)");
+            }
         }
 
         /// <summary>
@@ -661,6 +688,39 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public IEnumerable<string> GetAreaCode(CommonKey ck, int rttId)
         {
             return DbContext.SC9L30302.GetAreaCode(ck.KaisyaCd, ck.TenpoCd, rttId);
+        }
+
+        /// <summary>
+        /// TODOステータス設定(暫定)
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="category"></param>
+        /// <returns></returns>
+        public int SetTodoStatus(CommonKey ck, int rttId, string category)
+        {
+            var dto = new TodoHistoryT_DTO(FUNC_ID, UserId);
+            if (category == "1")
+            {
+                dto.KbYotei = "1";
+                dto.KbKanryo = "1";
+            }
+            else
+            {
+                dto.KbYotei = "1";
+                dto.KbKanryo = "0";
+            }
+            dto.CdKaisya = ck.KaisyaCd;
+            dto.CdTenpo = ck.TenpoCd;
+            dto.CdRtt = rttId;
+            var count = DbContext.CountRow<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            if (count == 0) {
+                DbContext.Insert<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            }
+            else {
+                DbContext.Update<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            }
+            ServiceContext.L3PushNotify.SendNotifyTodo(FUNC_ID, ck, rttId);
+            return ReturnCode.SUCCESS;
         }
 
         #region 内部処理
@@ -782,7 +842,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                         areaCd = tarea,
                         name = row[TenpoAreaM_DTO.MJ_TANAME].ToString(),
                         category = row[TenpoAreaM_DTO.KB_TAREA].ToString(),
-                        max = Decimal.ToInt32((decimal)row[TenpoAreaM_DTO.NU_CAPACITY]),
                         cameraCd = row[WebCameraM_DTO.CD_CAMERA].ToString(),
                         kbManseki = row[TenpoAreaM_DTO.KB_MANSEKI].ToString(),
                         seatAvailableCategory = row[TenpoAreaM_DTO.KB_DISPCAPA].ToString(),

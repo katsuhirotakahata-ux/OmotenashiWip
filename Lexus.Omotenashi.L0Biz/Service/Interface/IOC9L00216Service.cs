@@ -15,6 +15,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="rchipNo">チップNo</param>
         /// <returns>呈茶実績登録画面モデル</returns>
-        OC9L00216Model GetTeicyaJissekiInfo(string kaisyaCd, string tenpoCd, int rttCd, int rchipNo);
+        OC9L00216Model GetTeicyaJissekiInfo(string kaisyaCd, string tenpoCd, decimal rttCd, int rchipNo);
     }
 }

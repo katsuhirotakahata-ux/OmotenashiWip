@@ -25,6 +25,25 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-       // List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetCstmrDate(int rttCd);
+        List<VisitorCustomerInfoDTO> GetCustomerData(decimal rttCd);
+
+        /// <summary>
+        /// 来店者情報_最少の続柄で顧客IDを更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        int UpdateNearCustomer(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd);
+
+        /// <summary>
+        /// 来店者情報_メインチップ更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        int UpdateMainChipCustomer(string kaisyaCd, string tenpoCd, decimal rttCd);
     }
 }

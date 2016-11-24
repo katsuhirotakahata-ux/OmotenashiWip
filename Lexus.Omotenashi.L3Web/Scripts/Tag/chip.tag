@@ -226,7 +226,7 @@
                     <div class="L30302-row">
                         <span>{visitor.vehicle}</span>
                         <span>{visitor.number}</span>
-                        <span>テーブル：{visitor.tableNo.no}</span>
+                        <span>テーブル：{L3Common.isNullOrEmpty(visitor.tableNo.no) ? '' : visitor.tableNo.no}</span>
                     </div>
                     <div class="L30302-row">
                         <span>IN) {visitor.entryDate}</span>
@@ -280,55 +280,20 @@
       * @param {string} code - ステータス区分
       */
      self.getStatusColor = function(code) {
-         /*
-         switch(code) {
-             case '01': // 待ち
-                 return 'L30302-status-wait';
-             case '02': // 洗車中
-             case '03': // 拭き上げ中
-             case '04': // 整備中
-                 var now = new Date();
-                 var deadline = new Date();
-                 deadline.setHours(parseInt(self.visitor.outsideDate.split(":")[0]));
-                 deadline.setMinutes(parseInt(self.visitor.outsideDate.split(":")[1]));
-                 deadline.setSeconds(0);
+         self.updateAlertStatus();
 
-                 if (now.getTime() >= deadline.getTime()) {
-                     // 遅延
-                     return 'L30302-status-delay';
-                 }
-                 else if (now.getTime() >= deadline.getTime() - 1000 * 60 * 5) {
-                     // 警告
-                     return 'L30302-status-warning';
-                 }
-                 else {
-                     // 正常
-                     return 'L30302-status-normal';
-                 }
-                 break;
-             case '10': // 完了
-                 return 'L30302-status-complete';
-             default:
-                 return 'L30302-status-normal';
+         if (self.app.areas[self.areaCd].category == '04') {
+             return 'L30302-status-normal';
          }
-         */
          switch(code) {
              case '30':
                  return 'L30302-status-normal';
              default:
-                 var now = new Date();
-                 var deadline = new Date();
-                 deadline.setHours(parseInt(self.visitor.outsideDate.split(":")[0]));
-                 deadline.setMinutes(parseInt(self.visitor.outsideDate.split(":")[1]));
-                 deadline.setSeconds(0);
-
-                 if (now.getTime() >= deadline.getTime()) {
-                     self.isAlert = true;
+                 if (self.isIncomplete) {
                      // 遅延
                      return 'L30302-status-delay';
                  }
-                 else if (now.getTime() >= deadline.getTime() - 1000 * 60 * 5) {
-                     self.isAlert = true;
+                 else if (self.isDelayWarning) {
                      // 警告
                      return 'L30302-status-warning';
                  }
@@ -343,6 +308,10 @@
       * 来店目的名称取得
       */
      self.getPurpose = function(code) {
+         if (self.app.areas[self.areaCd].category == '04') {
+             return '商談';
+         }
+
          // 来店目的設定
          if (code != undefined) {
              switch(code) {
@@ -367,7 +336,37 @@
          else {
              return 'その他';
          }
-     }
+     };
+
+     /**
+      * TODO警告状態更新
+      */
+     self.updateAlertStatus = function() {
+         var now = new Date();
+         var deadline = new Date();
+         deadline.setHours(parseInt(self.visitor.outsideDate.split(":")[0]));
+         deadline.setMinutes(parseInt(self.visitor.outsideDate.split(":")[1]));
+         deadline.setSeconds(0);
+
+         if (now.getTime() >= deadline.getTime()) {
+             // 遅延
+             self.isDelayWarning = false;
+             self.isIncomplete = true;
+             self.isAlert = self.isIncomplete && self.visitor.isConfirmComplete == '0';
+         }
+         else if (now.getTime() >= deadline.getTime() - 1000 * 60 * 5) {
+             // 警告
+             self.isDelayWarning = true;
+             self.isIncomplete = false;
+             self.isAlert = self.isDelayWarning && self.visitor.isConfirmDelay == '0';
+         }
+         else {
+             // 正常
+             self.isDelayWarning = false;
+             self.isIncomplete = false;
+             self.isAlert = false;
+         }
+     };
 
      /**
       * 更新
@@ -400,9 +399,6 @@
          }
 
          self.visitor.purpose = self.getPurpose(self.visitor.purposeCode);
-
-         var now = new Date();
-         self.isAlert = self.isAlert || L3Common.formatDate(now, 'hh:mm') > self.visitor.outsideDate;
 
          self.update();
      };
@@ -447,10 +443,20 @@
       */
      self.teaServingTimer = undefined;
      /**
-      * 警告表示フラグ
+      * 明滅フラグ
       * @type {bool}
       */
      self.isAlert = false;
+     /**
+      * 遅延警告フラグ
+      * @type {bool}
+      */
+     self.isDelayWarning = false;
+     /**
+      * 遅延フラグ
+      * @type {bool}
+      */
+     self.isIncomplete = false;
      /**
       * チップ背景色クラス名
       * @type {string}
@@ -553,9 +559,15 @@
       * ステータス表示クリックイベントハンドラ
       */
      self._onStatusClick = function(e) {
-         if(localStorage != null) {
-            localStorage.setItem(self.id.toString(), true);
+         var todo = '0';
+         if (self.isIncomplete) {
+            todo = '1';
          }
+         self.app.ev.trigger('SetTodoStatus',
+         {
+                 rttId: self.id,
+                 category: todo
+         });
          e.preventDefault();
          e.stopPropagation();
          return false;

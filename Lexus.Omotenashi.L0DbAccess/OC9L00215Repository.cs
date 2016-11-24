@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
-    public class CustomerDetailsVisitorMemoRepository : BaseRepository, ICustomerDetailsVisitorMemoRepository
+    public class OC9L00215Repository : BaseRepository, IOC9L00215Repository
     {
         /// <summary>
         /// コンストラクタ
@@ -19,7 +19,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="programId"></param>
         /// <param name="userId"></param>
         /// <param name="connection"></param>
-        public CustomerDetailsVisitorMemoRepository(BaseDbAccessContext context)
+        public OC9L00215Repository(BaseDbAccessContext context)
             : base(context)
         {
         }
@@ -30,7 +30,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        public List<CustomerDetailsVisitorMemoTableInfoDTO> GetTableInfo(string cdKaisya, string cdTenpo)
+        public List<OC9L00215TableInfoDTO> GetTableInfo(string cdKaisya, string cdTenpo)
         {
 
             StringBuilder sb = new StringBuilder();
@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            var data = new List<CustomerDetailsVisitorMemoTableInfoDTO>();
+            var data = new List<OC9L00215TableInfoDTO>();
             CommonUtil.SetDTOListValueFromDataTable(data, dt);
             return data;
         }
@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        public CustomerDetailsVisitorMemoVisitorInfoDTO GetVisitorInfo(string cdKaisya, string cdTenpo, decimal cstmrId)
+        public OC9L00215VisitorInfoDTO GetVisitorInfo(string cdKaisya, string cdTenpo, decimal cstmrId)
         {
 
             StringBuilder sb = new StringBuilder();
@@ -95,7 +95,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            var data = new CustomerDetailsVisitorMemoVisitorInfoDTO();
+            var data = new OC9L00215VisitorInfoDTO();
             CommonUtil.SetDTOValueFromDataTable(data, dt);
 
             // レコード数を設定する
@@ -109,7 +109,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        public CustomerDetailsVisitorMemoChipInfoDTO GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo)
+        public OC9L00215ChipInfoDTO GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo)
         {
 
             StringBuilder sb = new StringBuilder();
@@ -136,11 +136,40 @@ namespace Lexus.Omotenashi.L0DbAccess
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
-            var data = new CustomerDetailsVisitorMemoChipInfoDTO();
+            var data = new OC9L00215ChipInfoDTO();
             CommonUtil.SetDTOValueFromDataTable(data, dt);
             
             return data;
         }
 
+        /// <summary>
+        /// 来店者メモ情報を更新
+        /// </summary>
+        /// <param name="cstmrId"></param>
+        /// <param name="memo"></param>
+        /// <returns></returns>
+        public int SetVisitorMemo(decimal cstmrId, string memo)
+        {
+
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 来店者メモ更新(SC9L00215-4)");
+            sb.AppendLine(" UPDATE TVWL010T               ");
+            sb.AppendLine("    SET MJ_RTMEMO = :MJ_RTMEMO ");
+            sb.AppendLine("  WHERE CD_CSTMR  = :CD_CSTMR  ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_CSTMR", cstmrId);
+            if (memo == null)
+            {
+                command.Add(":MJ_RTMEMO", DBNull.Value);
+            }
+            else 
+            {
+                command.Add(":MJ_RTMEMO", memo);
+            }
+
+            return this.ExecuteNonQuery(command);
+        }
     }
 }

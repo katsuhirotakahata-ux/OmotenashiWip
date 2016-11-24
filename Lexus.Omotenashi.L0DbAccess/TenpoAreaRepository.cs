@@ -33,7 +33,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="TableNo"></param>
         /// <param name="TAreaCd"></param>
         /// <returns></returns>
-        public int UpdateVisitorTable(string kaisyaCd, string tenpoCd, int RttCd, int ChipNo, string TAreaCd, string TableNo) 
+        public int UpdateVisitorTable(string kaisyaCd, string tenpoCd, decimal RttCd, decimal ChipNo, string TAreaCd, string TableNo) 
         {
             StringBuilder sb = new StringBuilder();
 

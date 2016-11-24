@@ -53,7 +53,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public void SetRepository(
             List<OC9L00216DTO.OC9L00216_Drink_DTO> drinkDTO,
             List<OC9L00216DTO.OC9L00216_Visitor_DTO> visitorDTO,
-            List<OC9L00216DTO.OC9L00216_TableNo_DTO> tableNoDTO)
+            List<OC9L00216DTO.OC9L00216_TableNo_DTO> tableNoDTO,
+            OC9L00216DTO.OC9L00216_MyLocation_DTO seat)
         {
             // 呈茶リストの格納
             List<DrinkData> dList = new List<DrinkData>(0);
@@ -69,16 +70,18 @@ namespace Lexus.Omotenashi.L0Biz.Models
             }
             DrinkData = dList.ToArray();
 
+            // 店内エリアコードの格納
+            CdTarea = seat.CdTarea;
+            // 店内エリア名の格納
+            MjTaname = seat.MjTaname;
+            // テーブルNOの格納
+            CdTableNo = seat.CdTableNo;
+                
+
             // 顧客情報の集合の格納
             List<VisitorData> vList = new List<VisitorData>(0);
             if (visitorDTO != null && visitorDTO.Count > 0)
             {
-                // 店内エリアコードの格納
-                CdTarea = visitorDTO[0].CdTarea;
-                // 店内エリア名の格納
-                MjTaname = visitorDTO[0].MjTaname;
-                // テーブルNOの格納
-                CdTableNo = visitorDTO[0].CdTableNo;
                 for (int i = 0; i < visitorDTO.Count; i++)
                 {
                     VisitorData data = new VisitorData();

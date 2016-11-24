@@ -88,11 +88,6 @@
          0% {opacity:0;}
          100% {opacity:1;}
      }
-     /* 法人名 */
-     .L30302-company-name {
-         font-size: 18px;
-         margin: 0 5px 0 5px;
-     }
      /* 氏名 */
      .L30302-name {
          align-self: center;
@@ -108,10 +103,6 @@
      }
      .L30302-name-large {
          font-size: 36px;
-     }
-     .L30302-name-end {
-         align-self: flex-end;
-         margin: 0 10px 0 10px;
      }
      /* 情報表示内行 */
      .L30302-row {
@@ -390,7 +381,7 @@
      self._onclick = function(e) {
          var arg = {
             rttId: self.id,
-            chipNo: self.cihpNo
+            chipNo: self.chipNo
          };
          // 呈茶実績登録ポップアップ
          self.app.ev.trigger('TeicyaPopup', arg);

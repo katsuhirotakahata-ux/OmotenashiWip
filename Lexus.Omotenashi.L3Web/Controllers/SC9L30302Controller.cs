@@ -42,13 +42,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         //
         // GET: /SC9L30302/
-
         public ActionResult Index()
         {
             // 定数引き渡し
-            ViewBag.KbTennaiArea = SC9L30302Service.KB_TAREA_TENNAI;
-            ViewBag.KbTennaiRecept = SC9L30302Service.KB_TAREA_RECEPT;
-            ViewBag.KbTennaiOutside = SC9L30302Service.KB_TAREA_OUTSIDE;
+            ViewBag.KbTennaiArea = L3Constant.DB.KB_TAREA.TENPO_AREA;
+            ViewBag.KbTennaiRecept = L3Constant.DB.KB_TAREA.RAITEN;
+            ViewBag.KbTennaiOutside = L3Constant.DB.KB_TAREA.TENPO_OUT;
 
             // アプリケーションパス
             ViewBag.BaseUrl = "http://" + Request.Url.Authority +
@@ -179,7 +178,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="id"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistOutside(string id, string cstmr)
+        public ActionResult RegistOutside(string id, string chipNo)
         {
             var func = new Func<ActionResult>(() =>
             {
@@ -187,7 +186,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var outsideInfo = new RegistOutside();
                 outsideInfo.RttCd = Int32.Parse(id);
-                //outsideInfo.CstmrCd = new[] { Int32.Parse(cstmr) };
+                outsideInfo.ChipNo = Int32.Parse(chipNo);
                 outsideInfo.ExistKbn = "1";
                 var ret = Context.SC9L30302.RegistOutside(ck, outsideInfo);
 
@@ -295,6 +294,33 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// TODOステータスの設定を行なう
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="category"></param>
+        /// <returns></returns>
+        public ActionResult SetTodoStatus(string rttId, string category)
+        {
+            var func = new Func<ActionResult>(() =>
+            {
+                var ck = CreateCommonKey();
+                int id = 0;
+                if (Int32.TryParse(rttId, out id))
+                {
+                    var ret = Context.SC9L30302.SetTodoStatus(ck, id, category);
+
+                    return Json(ret);
+                }
+                else
+                {
+                    return new EmptyResult();
+                }
+            });
+
+            return Wrapper(func);
+        }
+
+        /// <summary>
         /// PUSH通知情報取得
         /// </summary>
         /// <returns></returns>
@@ -335,7 +361,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             //procID(PushNotify.ID.SMB_CHANGE_CUSTOMER_WIN);
             //procID(PushNotify.ID.SMB_DEL_CUSTOMER_WIN);
             // TODO管理
-            //procID(PushNotify.ID.TODO_DELAY_DETECT);
+            addId(PushNotify.ID.VISITOR_TODO);
             //procID(PushNotify.ID.TODO_CHECK_REGISTER);
             //procID(PushNotify.ID.SAGYO_COMP_DETECT);
             //addId(PushNotify.ID.FULL_SEAT);
@@ -364,8 +390,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             addProp(PushNotify.SC_OPERATION_KBN);
             addProp(PushNotify.TAREA_CD);
             addProp(PushNotify.INSTRUCT_KBN);
-            addProp(PushNotify.MOVE_PREV_PARKING_AREA);
-            addProp(PushNotify.MOVE_NEXT_PARKING_AREA);
+            addProp(PushNotify.MOVE_PREV_TENPO_AREA);
+            addProp(PushNotify.MOVE_NEXT_TENPO_AREA);
             addProp(PushNotify.WORK_STATUS);
             addProp(PushNotify.WORK_DELAY_STATUS);
             addProp(PushNotify.VISITOR_ZAITEN_KB);

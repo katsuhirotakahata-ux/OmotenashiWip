@@ -10,35 +10,31 @@ using Lexus.Omotenashi.Common.Util;
 namespace Lexus.Omotenashi.L0Biz.Models
 {
     /// <summary>
-    /// 顧客詳細のToDo担当者を扱うクラス
+    /// 顧客詳細の来店者メモを扱うクラス
     /// </summary>
-    public class CustomerDetailsVisitorMemoModel
+    public class OC9L00215Model
     {
         /// <summary>
         /// チップ情報クラス
         /// </summary>
-        public CustomerDetailsVisitorMemoChipInfo chipInfo { get; set; }
+        public OC9L00215ChipInfo chipInfo { get; set; }
 
         /// <summary>
         /// 来店者情報クラス
         /// </summary>
-        public CustomerDetailsVisitorMemoVisitorInfo visitorInfo { get; set; }
+        public OC9L00215VisitorInfo visitorInfo { get; set; }
 
         /// <summary>
         /// テーブル情報
         /// </summary>
-        public List<CustomerDetailsVisitorMemoTableInfo> tableInfo { get; set; }
+        public List<OC9L00215TableInfo> tableInfo { get; set; }
 
-        /// <summary>
-        /// データ登録情報
-        /// </summary>
-        public CustomerDetailsVisitorMemoSetData VisitorData { get; set; }
     }
 
     /// <summary>
     /// 店内エリア情報
     /// </summary>
-    public class CustomerDetailsVisitorMemoTableInfo
+    public class OC9L00215TableInfo
     {
         /// <summary>
         /// 店内エリアコード
@@ -59,7 +55,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// チップ情報クラス
     /// </summary>
-    public class CustomerDetailsVisitorMemoChipInfo
+    public class OC9L00215ChipInfo
     {
         /// <summary>
         /// チップNo
@@ -81,17 +77,17 @@ namespace Lexus.Omotenashi.L0Biz.Models
     /// <summary>
     /// 来店者情報クラス
     /// </summary>
-    public class CustomerDetailsVisitorMemoVisitorInfo
+    public class OC9L00215VisitorInfo
     {
         /// <summary>
         /// 顧客ID
         /// </summary>
-        public decimal? cstmrId { get; set; }
+        public decimal cstmrId { get; set; }
 
         /// <summary>
         /// 顔通知ID
         /// </summary>
-        public decimal? KaotutiId { get; set; }
+        public decimal KaotutiId { get; set; }
 
         /// <summary>
         /// 来店者の前回呈茶実績
@@ -105,9 +101,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
     }
 
     /// <summary>
-    /// DB登録情報
+    /// DB登録情報用モデル
     /// </summary>
-    public class CustomerDetailsVisitorMemoSetData
+    public class OC9L00215SetModel
     {
 
         /// <summary>
@@ -123,22 +119,33 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 来店通知ID
         /// </summary>
-        public decimal? rttId { get; set; }
+        public decimal rttId { get; set; }
 
         /// <summary>
-        /// チップ情報
+        /// チップ番号ID
         /// </summary>
-        CustomerDetailsVisitorMemoChipInfo chip { get; set; }
+        public decimal chipNo { get; set; }
 
         /// <summary>
-        /// 呈茶指示フラグ
+        /// 店内エリア更新フラグ
         /// </summary>
-        public string TeicyaSiji { get; set; }
+        public bool IsAreaChange { get; set; }
 
         /// <summary>
-        /// 来店者情報
+        /// 変更後の店内エリアコード
         /// </summary>
-        List<CustomerDetailsVisitorMemoVisitorInfo> visitor { get; set; }
+        public string cdTArea { get; set; }
+
+        /// <summary>
+        /// 変更後のテーブルNo
+        /// </summary>
+        public string cdTableNo { get; set; }
+
+        /// <summary>
+        /// 呈茶指示区分
+        /// </summary>
+        public string kbTeicya { get; set; }
+
     }
 
 }

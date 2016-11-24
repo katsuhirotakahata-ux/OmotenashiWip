@@ -1,15 +1,6 @@
 ﻿@using Lexus.Omotenashi.L0Biz.Models;
 
-<div class="L3-Popup L00216-Popup">
-    <header class="L3-Popup-Head">
-        <div class="L00216-Title-Bar">
-            <span class="L00216-Title">呈茶実績登録</span>
-            <span class="L00216-Delete">
-                <input class="L3-Popup-Head-btnClose" id="L3_btnPopUpClose" type="image" src="/Image/close.png">
-            </span>
-        </div>
-        
-    </header>
+<div class="L00216-Popup">
     <div class="L00216-Body">
         <!-- 呈茶マスタ設定ボタン -->
         <div style="padding-top: 6px">
@@ -24,7 +15,7 @@
         </div>
         <div class="L00216-Tag-TableNo">
             <div class="L00216-Tag-TArea">
-                テーブルNo.／ブースNo.　　　　@Model.MjTaname
+                テーブルNo.／ブースNo.　　　　　　　　　　@Model.MjTaname
             </div>
         </div>
 
@@ -61,7 +52,12 @@
                     {
                     <tr class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even") L00216-Table-Row" id="L00216-Tr-@Model.VisitorData[i].cdCstmr">
                         <td class="L3-tblCell L00216-Table-Column-Left">
-                            <input id="L00216-Table-Image" type="image" src="@Model.VisitorData[i].mjSkaoimg"/>
+                            <input id="L00216-Table-Image" type="image" 
+                                src=
+                                    "@( @Model.VisitorData[i].mjSkaoimg != null ?
+                                        @Model.VisitorData[i].mjSkaoimg : "/Image/no_image.png"
+                                    )"
+                            />
                         </td>
                         <td class="L3-tblCell L00216-Table-Column-Right">
                             @Model.VisitorData[i].kbZokugara

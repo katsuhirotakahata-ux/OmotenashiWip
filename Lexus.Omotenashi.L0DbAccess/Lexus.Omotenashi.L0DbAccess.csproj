@@ -41,8 +41,8 @@
   <ItemGroup>
     <Compile Include="AtscLoginRepository.cs" />
     <Compile Include="CustomerDetailsRepository.cs" />
-    <Compile Include="CustomerDetailsVisitorMemoRepository.cs" />
-    <Compile Include="CustomerDetailsWorkStatusRepository.cs" />
+    <Compile Include="OC9L00215Repository.cs" />
+    <Compile Include="OC9L00214Repository.cs" />
     <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DTO\MessageDTO.cs" />
     <Compile Include="DTO\NotificationDestinationDTO.cs" />
@@ -59,9 +59,9 @@
     <Compile Include="DTO\TVWL225TDTO.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="DTO\VehicleWorkStatusDTO.cs" />
+    <Compile Include="DTO\OC9L00214DTO.cs" />
     <Compile Include="DTO\VisitorCustomerInfoDTO.cs" />
-    <Compile Include="DTO\VisitorMemoInfoDTO.cs" />
+    <Compile Include="DTO\OC9L00215DTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
     <Compile Include="GetMessageRepository.cs" />
@@ -69,8 +69,8 @@
     <Compile Include="GetSettingMasterRepository.cs" />
     <Compile Include="Interface\IAtscLoginRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsRepository.cs" />
-    <Compile Include="Interface\ICustomerDetailsVisitorMemoRepository.cs" />
-    <Compile Include="Interface\ICustomerDetailsWorkStatusRepository.cs" />
+    <Compile Include="Interface\IOC9L00215Repository.cs" />
+    <Compile Include="Interface\IOC9L00214Repository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
     <Compile Include="Interface\IGeneralNotificationRepository.cs" />
     <Compile Include="Interface\IGetMessageRepository.cs" />

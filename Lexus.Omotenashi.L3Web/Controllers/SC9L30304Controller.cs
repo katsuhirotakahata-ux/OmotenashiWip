@@ -27,34 +27,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// サービスコンテキスト
         /// </summary>
-        //private L3ServiceContext _serviceContext = null;
-
         public SC9L30304Controller()
             : base(new OC9L00216Model())
         {
-            //_serviceContext = new L3ServiceContext(FUNC_ID);
-            //_serviceContext.SetUserIdFunc(new Func<string>(() =>
-            //{
-            //    var userId = Request.Cookies["L3Omotenashi.UserId"];
-            //    if (userId != null)
-            //        return userId.Value;
-            //    else
-            //        return "unknown";
-            //}));
         }
-
-        /// <summary>
-        /// Test
-        /// </summary>
-        public ActionResult Test()
-        {
-            L0ServiceContext L0service = new L0ServiceContext("SC9L30304");
-            var ret = L0service.OC9L00216.GetTeicyaJissekiInfo("L3", "304", 304001, 1);
-            //L0service.OC9L00216.
-            return View(ret);
-            //this.Context.
-        }
-        
 
         // GET: /VehicleSearchResultList/
 
@@ -62,14 +38,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 画面表示
         /// </summary>
         /// <returns>View</returns>
-        public ActionResult Index(
-            string kaisyaCd = "L3",
-            string tenpoCd = "304",
-            int rttCd = 304001,
-            int rchipNo = 1)
+        public ActionResult Index(string cdKaisya, string cdTenpo, decimal cdRtt, int chipNo)
         {
-
-            Log.Info(LogUtil.CreateCommonStartMsg(kaisyaCd, tenpoCd));
+            Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
 
             try
             {
@@ -77,8 +48,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 // 表示項目を取得する
-                L0ServiceContext L0Service = new L0ServiceContext("SC9L30304");
-                Model = L0Service.OC9L00216.GetTeicyaJissekiInfo(kaisyaCd, tenpoCd, rttCd, rchipNo);
+                L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
+                Model = L0Service.OC9L00216.GetTeicyaJissekiInfo(cdKaisya, cdTenpo, cdRtt, chipNo);
 
 
                 // コミット
@@ -103,7 +74,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Abort();
             }
 
-            Log.Info(LogUtil.CreateCommonEndMsg(kaisyaCd, tenpoCd));
+            Log.Info(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
             return View(Model);
         }
 
@@ -131,7 +102,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
-                L0ServiceContext L0Service = new L0ServiceContext("SC9L30304");
+                L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
                 ret = L0Service.TeicyaService.SetSiji(kaisyaCd, tenpoCd, dataList);
 
                 // コミット
@@ -139,19 +110,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (ArgumentException ex)
             {
-                Model.Result = ReturnCode.ERR_ARG;
+                ret = ReturnCode.ERR_ARG;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
             catch (ApplicationException ex)
             {
-                Model.Result = ReturnCode.ERR_DB_UPDATE;
+                ret = ReturnCode.ERR_DB_UPDATE;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
             catch (Exception ex)
             {
-                Model.Result = ReturnCode.ERR_SEQUENCE;
+                ret = ReturnCode.ERR_SEQUENCE;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
@@ -184,7 +155,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
-                L0ServiceContext L0Service = new L0ServiceContext("SC9L30304");
+                L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
                 ret = L0Service.TeicyaService.SetJisseki(kaisyaCd, tenpoCd, dataList);
 
                 // コミット
@@ -192,19 +163,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (ArgumentException ex)
             {
-                Model.Result = ReturnCode.ERR_ARG;
+                ret = ReturnCode.ERR_ARG;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
             catch (ApplicationException ex)
             {
-                Model.Result = ReturnCode.ERR_DB_UPDATE;
+                ret = ReturnCode.ERR_DB_UPDATE;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
             catch (Exception ex)
             {
-                Model.Result = ReturnCode.ERR_SEQUENCE;
+                ret = ReturnCode.ERR_SEQUENCE;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 this.Context.Abort();
             }
