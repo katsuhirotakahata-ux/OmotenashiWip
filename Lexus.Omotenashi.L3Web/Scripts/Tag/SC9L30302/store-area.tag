@@ -99,7 +99,15 @@
          self.third = [];
          for (var key in self.app.areas) {
              var area = self.app.areas[key];
-             if (area.category == '01') {
+             if (area.category == '02') {
+                 area.maxHeight = 0;
+                 self.recept = area;
+                 self.recept.columnSpan = 1;
+             } else if (area.category == '03') {
+                 area.maxHeight = 0;
+                 self.outgoing = area;
+                 self.outgoing.columnSpan = 1;
+             } else {
                  area.maxHeight = self.height * area.rowSpan + (area.rowSpan - 2) * 5;
                  var j = area.dispAreaNo[0];
                  if (j < 4) {
@@ -111,15 +119,7 @@
                  else {
                      self.third.push(area);
                  }
-             } else if (area.category == '02') {
-                 area.maxHeight = 0;
-                 self.recept = area;
-                 self.recept.columnSpan = 1;
-             } else if (area.category == '03') {
-                 area.maxHeight = 0;
-                 self.outgoing = area;
-                 self.outgoing.columnSpan = 1;
-             }
+             } else 
          }
          self.storeCategory = opts.category;
      }

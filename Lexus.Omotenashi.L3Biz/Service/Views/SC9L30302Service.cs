@@ -726,12 +726,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="dict"></param>
         private void FormatDisplayLayout(Dictionary<string, Area> dict)
         {
-            foreach (var key in dict.Keys)
+            foreach (var key in dict.Keys.Where(k => dict[k].category == L3Constant.DB.KB_TAREA.TENPO_AREA))
             {
-                // 店内エリアのみ対象とする
-                if (dict[key].category != L3Constant.DB.KB_TAREA.TENPO_AREA)
-                    continue;
-
                 // 以下のレイアウトを前提とする
                 // [ 0,  1,  2,  3]
                 // [ 4,  5,  6,  7]

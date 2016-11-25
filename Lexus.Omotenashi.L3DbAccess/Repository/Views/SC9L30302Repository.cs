@@ -109,22 +109,27 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL301M L301M,
                         TVWL304M L304M
                       WHERE
-                            L312M.CD_KAISYA = :kaisyaCd
-                        AND L312M.CD_TENPO  = :tenpoCd
-                        AND L312M.CD_KAISYA = L301M.CD_KAISYA(+)
-                        AND L312M.CD_TENPO  = L301M.CD_TENPO(+)
-                        AND L312M.CD_TAREA  = L301M.CD_TAREA(+)
-                        AND L312M.CD_TAREA  = L304M.CD_TAREA(+)";
+                            L301M.CD_KAISYA = :kaisyaCd
+                        AND L301M.CD_TENPO  = :tenpoCd
+                        AND L301M.CD_KAISYA = L312M.CD_KAISYA(+)
+                        AND L301M.CD_TENPO  = L312M.CD_TENPO(+)
+                        AND L301M.CD_TAREA  = L312M.CD_TAREA(+)
+                        AND (L312M.NO_DISPAREA IS NOT NULL OR
+                             L301M.KB_TAREA = :raiten OR
+                             L301M.KB_TAREA = :gaishutsu)
+                        AND L301M.CD_TAREA  = L304M.CD_TAREA(+)";
                 if (!string.IsNullOrEmpty(areaCd))
                 {
                     cmd.CommandText +=
-                        " AND L312M.CD_TAREA  = :areaCd ";
+                        " AND L301M.CD_TAREA  = :areaCd ";
                 }
                 cmd.CommandText +=
                     @"ORDER BY
                         L312M.NO_DISPAREA";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":raiten", L3Constant.DB.KB_TAREA.RAITEN));
+                cmd.Parameters.Add(new OracleParameter(":gaishutsu", L3Constant.DB.KB_TAREA.TENPO_OUT));
                 if (!string.IsNullOrEmpty(areaCd))
                 {
                     cmd.Parameters.Add(new OracleParameter(":areaCd", areaCd));
