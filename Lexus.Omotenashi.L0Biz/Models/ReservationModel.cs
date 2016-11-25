@@ -111,12 +111,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 通知用来店目的名称(AppleWatch用)
         /// </summary>
-        public string KjMokua { get; set; }
+        public string MjMokua { get; set; }
 
         /// <summary>
         /// 通知用来店目的名称(PC用)
         /// </summary>
-        public string KjMokup { get; set; }
+        public string MjMokup { get; set; }
 
         /// <summary>
         /// 入出庫区分
