@@ -38,6 +38,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
             sb.AppendLine("  AND KB_DISP   = :KB_DISP");
+            sb.AppendLine("  AND KB_DELETE = :KB_DELETE");
             sb.AppendLine("ORDER BY");
             sb.AppendLine("    NU_DISPORDR");
 
@@ -47,6 +48,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":KB_DISP", L3Constant.DB.KB_DISP.DISP);
+            cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
             var dt = new DataTable();
             this.Fill(dt, cmd);
@@ -69,26 +71,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("SELECT");
             sb.AppendLine("  L227T.CD_CSTMR,");
             sb.AppendLine("  L226T.MJ_SKAOIMG,");
-            sb.AppendLine("  L227T.KB_ZOKUGARA,");
-            sb.AppendLine("  L301T.CD_DRINK");
+            sb.AppendLine("  L227T.KB_ZOKUGARA");
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL226T L226T,");
-            sb.AppendLine("  TVWL227T L227T,");
-            sb.AppendLine("  TVWL301T L301T");
+            sb.AppendLine("  TVWL227T L227T");
             sb.AppendLine("WHERE");
             sb.AppendLine("      L227T.CD_RTT     = :CD_RTT");
             sb.AppendLine("  AND L227T.CD_KAOTUTI = L226T.CD_KAOTUTI(+)");
-            sb.AppendLine("  AND L227T.CD_CSTMR   = L301T.CD_CSTMR(+)");
-            sb.AppendLine("  AND (L301T.CD_KAISYA = :CD_KAISYA OR L301T.CD_KAISYA IS NULL)");
-            sb.AppendLine("  AND (L301T.CD_TENPO  = :CD_TENPO OR L301T.CD_TENPO IS NULL)");
             sb.AppendLine("ORDER BY");
             sb.AppendLine("  L227T.KB_ZOKUGARA");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
 
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
 
             var dt = new DataTable();
@@ -113,7 +108,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("SELECT");
             sb.AppendLine("  L301M.CD_TAREA,");
             sb.AppendLine("  L301M.MJ_TANAME,");
-            sb.AppendLine("  L310T.CD_TABLENO");
+            sb.AppendLine("  L310T.CD_TABLENO,");
+            sb.AppendLine("  L310T.KB_TSIJI");
             sb.AppendLine("FROM ");
             sb.AppendLine("  TVWL310T L310T,");
             sb.AppendLine("  TVWL301M L301M");

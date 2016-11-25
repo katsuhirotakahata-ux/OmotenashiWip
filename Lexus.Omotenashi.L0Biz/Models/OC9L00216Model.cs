@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Models
@@ -31,6 +32,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 現在着席しているテーブルNO
         /// </summary>
         public string CdTableNo { get; set; }
+
+        /// <summary>
+        /// 呈茶指示フラグ
+        /// </summary>
+        public string KbTsiji { get; set; }
 
         /// <summary>
         ///  顧客情報の集合
@@ -70,13 +76,18 @@ namespace Lexus.Omotenashi.L0Biz.Models
             }
             DrinkData = dList.ToArray();
 
-            // 店内エリアコードの格納
-            CdTarea = seat.CdTarea;
-            // 店内エリア名の格納
-            MjTaname = seat.MjTaname;
-            // テーブルNOの格納
-            CdTableNo = seat.CdTableNo;
-                
+            // 座席情報の取得
+            if (seat != null)
+            {
+                // 店内エリアコードの格納
+                CdTarea = seat.CdTarea;
+                // 店内エリア名の格納
+                MjTaname = seat.MjTaname;
+                // テーブルNOの格納
+                CdTableNo = seat.CdTableNo;
+                // 呈茶指示フラグの格納
+                KbTsiji = seat.KbTsiji;
+            }
 
             // 顧客情報の集合の格納
             List<VisitorData> vList = new List<VisitorData>(0);
@@ -86,7 +97,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
                 {
                     VisitorData data = new VisitorData();
                     data.cdCstmr = visitorDTO[i].CdCstmr;
-                    data.cdDrink = visitorDTO[i].CdDrink;
                     data.kbZokugara = ConfigureRelationship(visitorDTO[i].KbZokugara);
                     data.mjSkaoimg = visitorDTO[i].MjSkaoimg;
                     vList.Add(data);
@@ -115,26 +125,29 @@ namespace Lexus.Omotenashi.L0Biz.Models
         private String ConfigureRelationship(string zokugara)
         {
             string relationship = "";
-            switch (zokugara) // TODO:
+            if (zokugara == L0Constant.TVWL013TConst.KB_ZOKUGARA.Principal)
             {
-                case "0":
-                    relationship = "ご本人";
-                    break;
-                case "1":
-                    relationship = "配偶者";
-                    break;
-                case "2":
-                    relationship = "お子様";
-                    break;
-                case "3":
-                    relationship = "ご両親";
-                    break;
-                case "4":
-                    relationship = "ご友人";
-                    break;
-                default:
-                    relationship = "その他";
-                    break;
+                relationship = "ご本人";
+            }
+            else if (zokugara == L0Constant.TVWL013TConst.KB_ZOKUGARA.Spouse)
+            {
+                relationship = "配偶者";
+            }
+            else if (zokugara == L0Constant.TVWL013TConst.KB_ZOKUGARA.Child)
+            {
+                relationship = "お子様";
+            }
+            else if (zokugara == L0Constant.TVWL013TConst.KB_ZOKUGARA.Parents)
+            {
+                relationship = "ご両親";
+            }
+            else if (zokugara == L0Constant.TVWL013TConst.KB_ZOKUGARA.Friend)
+            {
+                relationship = "ご友人";
+            }
+            else
+            {
+                relationship = "その他";
             }
             return relationship;
         }
@@ -160,10 +173,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public string kbZokugara { get; set; }
 
-        /// <summary>
-        /// ドリンクID
-        /// </summary>
-        public string cdDrink { get; set; }
     }
 
     /// <summary>

@@ -42,6 +42,12 @@ var L00216Const;
             /* テーブルNo */
             tableNo: "",
 
+            /* 初期テーブルNo */
+            initTableNo: "",
+
+            /* 呈茶指示フラグ */
+            tsijiKb: "",
+
             Action: {
                 // 呈茶指示登録API
                 SetSiji: "",
@@ -50,7 +56,10 @@ var L00216Const;
                 SetJisseki: "",
 
                 // 呈茶マスタ画面
-                TeicyaMaster: ""
+                TeicyaMaster: "",
+
+                // 呈茶リスト取得
+                GetTeicyaList: ""
             }
         }
     },
@@ -91,15 +100,47 @@ var L00216Const;
             L00216Model.Setting.tenpoCd = query.cdTenpo;
             L00216Model.Setting.rttCd = query.cdRtt;
             L00216Model.Setting.rchipNo = query.chipNo;
+        },
 
+        /**
+         * 呈茶実績登録ボタンの有効無効を切り替える処理
+         */
+        isbtnTeicyaJisseki: function () {
+            // テーブルNo変更時に活性と非活性を制御
+            if (L00216Model.Setting.tableNo !== L00216Model.Setting.initTableNo) {
+                $(".L00216-btnRegist").prop('disabled', false).removeClass('L3-btn-Disable').addClass('L3-btnShadow');
+                return false;
+            } else {
+                $(".L00216-btnRegist").prop('disabled', true).removeClass('L3-btnShadow').addClass('L3-btn-Disable');
+            }
+
+            // 画面読み込み時、飲み物が全て未選択の場合のみ登録ボタンは非活性
+            var tr = $(".L00216-Table-Row");
+            $(tr).each(function () {
+                var id = this.id.replace("L00216-Tr-", "");
+                var drinkId = $("#" + this.id).find('select option:selected').val();
+                if (drinkId != "") {
+                    $(".L00216-btnRegist").prop('disabled', false).removeClass('L3-btn-Disable').addClass('L3-btnShadow');
+                    return false;
+                } else {
+                    $(".L00216-btnRegist").prop('disabled', true).removeClass('L3-btnShadow').addClass('L3-btn-Disable');
+                }
+            });
+        },
+
+        /**
+         * 呈茶指示取消ボタンの有効無効を判定する処理
+         */
+        isbtnTeicyaSiji: function () {
+            if (L00216Model.Setting.tsijiKb === L00216Const.KB_TSIJI_CANCEL) {
+                $(".L00216-btnCancel").prop('disabled', true).removeClass('L3-btnShadow').addClass('L3-btn-Disable');
+            }
         },
 
         /**
          * 呈茶マスタ設定画面を呼び出す処理
          */
         onbtnTeicyaMaster: function () {
-
-            var query = L3Common.getUrlVars();
 
             var url = L00216Model.Setting.Action.TeicyaMaster +
                 '?cdKaisya=' + L00216Model.Setting.kaisyaCd +
@@ -118,14 +159,13 @@ var L00216Const;
          * 呈茶実績登録処理
          */
         onbtnRegisterTeicyaJisseki: function (obj) {
-            var tr = $(".L00216-Table tr");
-            var setCnt = 1;
+            var tr = $(".L00216-Table-Row");
             var customerInfoArray = [];
             $(tr).each(function () {
                 var id = this.id.replace("L00216-Tr-", "");
                 var drinkId = $("#" + this.id).find('select option:selected').val();
 
-                if (id != "" && drinkId != "") {
+                if (id != "" && drinkId != "" && drinkId != undefined) {
                     var huyoKbn = drinkId == "" || drinkId == L00216Const.DRINK_NOT_NEED ? L00216Const.KB_THUYO.NONE : L00216Const.KB_THUYO.DONE;
 
                     var drinkData = {
@@ -170,7 +210,49 @@ var L00216Const;
          */
         closePopup: function (bool) {
             L3Common.closePopup(L00216.POPUP);
-            return bool;
+            // 呈茶リスト更新
+            if (bool === true) {
+                // 現在の飲み物リスト(ドリンクID)を保存
+                var drinkDataList = [];
+                var tr = $(".L00216-Table tr");
+                var i = 0;
+                $(tr).each(function () {
+                    if (i > 0) {
+                        var userId = this.id.replace("L00216-Tr-", "");
+                        var drinkId = $("#" + this.id).find('select option:selected').val();
+                        var drinkData = {
+                            UserId: userId,
+                            DrinkId: drinkId
+                        };
+                        drinkDataList[i] = drinkData;
+                    }
+                    i += 1;
+                })
+
+                // 最新の飲物リスト一覧を取得
+                var gm = L3Common.get(L00216Model.Setting.Action.GetTeicyaList + '?CdKaisya=' + L00216Model.Setting.kaisyaCd + '&CdTenpo=' + L00216Model.Setting.tenpoCd,
+                    function (data) {
+
+                        if (data != "" || data.Result == 0) {
+                            // 古いデータを削除
+                            $('select').children().remove();
+
+                            // 新しい飲物リストに入れ替える
+                            var select = $('select');
+                            var initOption = $('<option>').val("").text("");
+                            select.append(initOption);
+                            data.DrinkData.forEach(function (d) {
+                                var option = $('<option>').val(d.cdDrink).text(d.drinkName);
+                                select.append(option);
+                            });
+                            // selected 付与
+                            drinkDataList.forEach(function (drinkData) {
+                                $('#L00216-Select-' + drinkData.UserId).val(drinkData.DrinkId);
+                            });
+                            L00216.isbtnTeicyaJisseki();
+                        }
+                    });
+            }
         },
 
         /**
@@ -254,6 +336,12 @@ var L00216Const;
  */
 $(function () {
 
+    // 画面読み込み時呈茶実績登録ボタンの有効判定
+    L00216.isbtnTeicyaJisseki();
+
+    // 画面読み込み時呈茶指示取消ボタンの有効判定
+    L00216.isbtnTeicyaSiji();
+
     /* 呈茶マスタ設定のポップアップイベント */
     $("#L00216_btnTeicyMaster").on('click', function (e) {
         return L00216.onbtnTeicyaMaster(this);
@@ -291,8 +379,8 @@ $(function () {
 
         if (minInline != minBase) {
             minInline -= 1;
-            $("#L00216-TableNo-Data-" + ("0" + minInline).slice(-2)).css('display', 'inline-block');
-            $("#L00216-TableNo-Data-" + ("0" + maxInline).slice(-2)).css('display', 'none');
+            $("#L00216-TableNo-Data-" + minInline).css('display', 'inline-block');
+            $("#L00216-TableNo-Data-" + maxInline).css('display', 'none');
         }
     });
 
@@ -313,8 +401,8 @@ $(function () {
 
         if (maxInline != maxBase) {
             maxInline += 1;
-            $("#L00216-TableNo-Data-" + ("0" + minInline).slice(-2)).css('display', 'none');
-            $("#L00216-TableNo-Data-" + ("0" + maxInline).slice(-2)).css('display', 'inline-block');
+            $("#L00216-TableNo-Data-" + minInline).css('display', 'none');
+            $("#L00216-TableNo-Data-" + maxInline).css('display', 'inline-block');
         }
     });
 
@@ -331,7 +419,12 @@ $(function () {
         };
         L00216Model.Setting.tableNo = $(this).attr('id').replace("L00216-TableNo-Data-", "");
         $(this).css(focus);
+        L00216.isbtnTeicyaJisseki();
     });
 
+    // selectタグ変更時、実績登録ボタンの有効無効処理
+    $('select').change(function () {
+        L00216.isbtnTeicyaJisseki();
+    });
 });
 

@@ -26,7 +26,7 @@
                 for (int i = 0; i < Model.CdTableNoData.Length; i++)
                 {
                     <div class="L00216-TableNo-Data" 
-                        id="L00216-TableNo-Data-@Model.CdTableNoData[i]" 
+                        id="L00216-TableNo-Data-@(@Model.CdTableNoData[i].TrimEnd())" 
                         style=
                             "@( @Model.CdTableNoData[i] == @Model.CdTableNo ? 
                                 @"border: double 1px #ff3c00;
@@ -61,14 +61,14 @@
                         </td>
                         <td class="L3-tblCell L00216-Table-Column-Right">
                             @Model.VisitorData[i].kbZokugara
-                            <select name="drink">
+                            <select id="L00216-Select-@Model.VisitorData[i].cdCstmr" name="drink">
                                 <option value=""></option>
                                 @if (Model.DrinkData != null)
                                 {
                                     for (int j = 0; j < Model.DrinkData.Length; j++)
                                     {
                                         DrinkData dData = Model.DrinkData[j];
-                                        <option value="@dData.cdDrink" @(@Model.VisitorData[i].cdDrink == Model.DrinkData[j].cdDrink ? "selected" : "")>@dData.drinkName</option>
+                                        <option value="@dData.cdDrink">@dData.drinkName</option>
                                     }
                                 }
                             </select>
@@ -81,7 +81,7 @@
 
         <div class="L00216-Buttons">
             <input class="L3-btnShadow L00216-btnCancel" type="button" name="btnSijiCancel" value="呈茶指示取消" />
-            <input class="L3-btnShadow L00216-btnRegist" type="button" name="btnSijiRegist" value="登　　　　　　録" />
+            <input class="L3-btn-Disable L00216-btnRegist" type="button" name="btnSijiRegist" value="登　　　　　　録" disabled/>
         </div>
 
     </div>

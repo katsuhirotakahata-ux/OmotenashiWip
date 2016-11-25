@@ -70,8 +70,10 @@ body {
 
     text-align: center;
 }
+.L00216-TableNo-Select2:first-child {
+    content: "|";
+}
 .L00216-TableNo-Select2 div[class^="L00216-TableNo-Arrow-"] {
-    /*background-color: red;*/
     display: inline-block;
     font-size: 1.3em;
     margin-top: 7px;
@@ -88,6 +90,11 @@ body {
     font-size: 1.3em;
     padding: 6px 0 5px 0;
     width: 10%;
+}
+.L00216-TableNo-Select2 .L00216-TableNo-Data:after {
+    /*border: double 1px #ff3c00;
+    background-color:#00ccff;*/
+    content: "|";
 }
 .L00216-TableNo-Select .L00216-TableNo-Select-Triangle-Left,
 .L00216-TableNo-Select .L00216-TableNo-Select-Triangle-Right {

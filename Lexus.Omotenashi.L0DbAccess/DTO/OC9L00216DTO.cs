@@ -27,6 +27,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
             [Column("CD_TABLENO")]
             public string CdTableNo { get; set; }
 
+            /// <summary>
+            /// 呈茶指示フラグ
+            /// </summary>
+            [Column("KB_TSIJI")]
+            public string KbTsiji { get; set; }
+
         }
 
         /// <summary>
@@ -52,11 +58,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
             [Column("KB_ZOKUGARA")]
             public string KbZokugara { get; set; }
 
-            /// <summary>
-            /// ドリンクID
-            /// </summary>
-            [Column("CD_DRINK")]
-            public string CdDrink { get; set; }
+            ///// <summary>
+            ///// ドリンクID
+            ///// </summary>
+            //[Column("CD_DRINK")]
+            //public string CdDrink { get; set; }
 
         }
 

@@ -17,10 +17,13 @@
         L00216Model.Setting.Action.SetSiji = '@Url.Action("SetSiji")';
         L00216Model.Setting.Action.SetJisseki = '@Url.Action("SetJisseki")';
         L00216Model.Setting.Action.TeicyaMaster = '@Url.Action("../SC9L30313")';
+        L00216Model.Setting.Action.GetTeicyaList = '@Url.Action("GetTeicyaList")';
 
         /* 共通パラメータ登録 */
         L00216Model.Setting.tAreaCd = '@Model.CdTarea';
-        L00216Model.Setting.tableNo = '@Model.CdTableNo';
+        L00216Model.Setting.tableNo = '@Model.CdTableNo.TrimEnd()';
+        L00216Model.Setting.initTableNo = '@Model.CdTableNo.TrimEnd()';
+        L00216Model.Setting.tsijiKb = '@Model.KbTsiji';
         L00216.Load();
     </script>
 }

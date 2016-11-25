@@ -372,7 +372,7 @@ var L30313Const;
                 // 成功時
                 if (aData == L3Const.ERR_CODE.SUCCESS) {
                     // 画面を閉じる
-                    L30313.onbtnClose(true);
+                    setTimeout(function () { L30313.onbtnClose(true) }, 1);
                 } else {
                     // エラーアラートを表示する
                     L30313._DbErrorAlert(aData);

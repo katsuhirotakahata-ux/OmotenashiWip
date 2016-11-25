@@ -183,5 +183,39 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Info(LogUtil.CreateCommonEndMsg(kaisyaCd, tenpoCd));
             return Json(ret, JsonRequestBehavior.AllowGet);
         }
+
+        public ActionResult GetTeicyaList(string CdKaisya, string CdTenpo)
+        {
+            Log.Info(LogUtil.CreateCommonStartMsg(CdKaisya, CdTenpo));
+
+            OC9L00216Model ret = new OC9L00216Model();
+            try
+            {
+                // トランザクション開始
+                this.Context.Start();
+
+                L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
+
+                ret = L0Service.OC9L00216.GetTeicyaList(CdKaisya, CdTenpo);
+
+                // コミット
+                this.Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                ret.Result = ReturnCode.ERR_ARG;
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                this.Context.Abort();
+            }
+            catch (Exception ex)
+            {
+                ret.Result = ReturnCode.ERR_SEQUENCE;
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                this.Context.Abort();
+            }
+
+            Log.Info(LogUtil.CreateCommonEndMsg(CdKaisya, CdTenpo));
+            return Json(ret, JsonRequestBehavior.AllowGet); ;
+        }
     }
 }
