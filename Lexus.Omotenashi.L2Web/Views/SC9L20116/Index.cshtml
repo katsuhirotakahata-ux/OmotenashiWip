@@ -53,7 +53,7 @@
                 OC9L00207.load(kaisyaCd, vclCd, cstmrCd),
                 OC9L00208.load(kaisyaCd, vclCd, cstmrCd),
                 OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId),
-                OC9L00210.load(kaisyaCd, todoId),
+                OC9L00210.load(kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd),
                 OC9L00211.load(kaisyaCd, tenpoCd, vclCd, cstmrCd),
                 OC9L00212.load(kaisyaCd, tenpoCd, rttCd, mokutekiCode, mokutekiName, matiGaisyutuKbn, modoriDate, modoriTime),
                 OC9L00213.load(kaisyaCd, tenpoCd, rttCd , null))
@@ -80,7 +80,6 @@
             .then(OC9L00213.commit)
         .done(function () {
             // 全データの保存が完了
-            $('#common-details').fadeOut('fast');
             $.ajax({
                 type: 'POST',
                 url: '../SC9L20116/UpdateNotifyVisitInfo',
@@ -90,6 +89,11 @@
                     'cameraCd': '@Model.notifyEntity.CdGcamera',
                 },
                 success: function(data) {
+                    $('#common-details').fadeOut('fast');
+                    if ((typeof window.parent.SC9L20116ClosePopUp) !== "function") {
+                        return;
+                    }
+                    window.parent.SC9L20116ClosePopUp();
                 },
                 error: function(XMLHttpRequest, textStatus, errorThrown) {
                     console.error(XMLHttpRequest);
@@ -121,7 +125,7 @@
                 @Model.RaitenTutiId, 
                 '@Model.notifyEntity.CdYoyaku',
                 '@Model.RaitenMokutekiCode',
-                '@Model.RaitenMokutekiName',
+                '@Html.Encode(Model.RaitenMokutekiName)',
                 '@Model.MatiGaisyutuKbn',
                 '@Model.ModoriDate',
                 '@Model.ModoriTime');

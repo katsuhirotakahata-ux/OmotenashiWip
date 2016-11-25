@@ -64,7 +64,7 @@ $(function(){
         window.parent.SC9L20116ClosePopUp()
     });
 
-    $('.popupbtn').on('click', function(e){
+    $('#sc9l20116-cancel-button').on('click', function (e) {
         //parent.Common.closePopUp('00',true);
 
         if ((typeof window.parent.SC9L20116ClosePopUp) !== "function") {
