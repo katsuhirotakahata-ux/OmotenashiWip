@@ -124,7 +124,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , :CD_SKSISYA ");
                     sql.AppendLine("      , :CD_KSNSYA ");
                     sql.AppendLine("      , :CD_SKSIKINO ");
-                    sql.AppendLine("      , :CD_KSNKINO ");
+                    sql.AppendLine("      , :CD_KSNKINO )");
 
                     command.CommandText = sql.ToString();
 
