@@ -110,18 +110,18 @@ OC9L00213.commit = function() {
         if (msg.ResultCode == 'OK') {
             dfd.resolve();
             //他部品との連携処理
-            //if (fCallBackCommit && (typeof fCallBackCommit === 'function')) {
-            var obA = [];
-            for (var i = 0; i < msg.FaceChipList.length; i++) {
-                var obit = {
-                    cstmrId: msg.FaceChipList[i].CstmrId,
-                    kaotutiId: msg.FaceChipList[i],
-                };
-                obA.push(obit);
-            }
+            if (fCallBackCommit && (typeof fCallBackCommit === 'function')) {
+                var obA = [];
+                for (var i = 0; i < msg.FaceChipList.length; i++) {
+                    var obit = {
+                        cstmrId: msg.FaceChipList[i].CstmrId,
+                        kaotutiId: msg.FaceChipList[i].KaoTutiId,
+                    };
+                    obA.push(obit);
+                }
                 var ob = JSON.stringify(obA);
                 fCallBackCommit(ob);
-            //}
+            }
 
         } else {
             console.error(msg);
