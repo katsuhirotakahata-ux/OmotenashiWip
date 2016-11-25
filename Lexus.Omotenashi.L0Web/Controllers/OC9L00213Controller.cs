@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         /// <param name="person">来店者情報</param>
         /// <returns>正常終了時は"OK"</returns>
-        public string Commit(OC9L00213Model model)
+        public ActionResult Commit(OC9L00213Model model)
         {
             L0ServiceContext l0Context = new L0ServiceContext("SC9L20116", this.Context);
 
@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 if (model.visitorList == null)
                 {
                     Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-                    return "OK";
+                    return Json(new { ResultCode = "NOUPDATE", FaceChipList = "" });
                 }
 
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
@@ -85,17 +85,24 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
+                List<object> faceChipList = new List<object>();
+                decimal newCstId = 0;
+
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
                     switch (visitor.actionFlg)
                     {
                         case 0://add
-                            l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
+                            newCstId = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
                                                                                            visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
+                            // 返却リストへ設定
+                            faceChipList.Add(new { KaoTutiId = visitor.kaotutiCd, CstmrId = newCstId });  
                             break;
                         case 1://modify
-                            l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
+                            newCstId = l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
                                                                                            visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
+                            // 返却リストへ設定
+                            faceChipList.Add(new { KaoTutiId = visitor.kaotutiCd, CstmrId = newCstId });  
                             break;
                         case 2://del
                             l0Context.FaceAuthenticationService.UnLinkFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd);
@@ -120,7 +127,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-                return "OK";
+                return Json(new { ResultCode = "OK", FaceChipList = faceChipList });
             }
             catch (Exception ex)
             {
@@ -129,7 +136,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
-                return ex.Message;
+                return Json(new { ResultCode = ex.Message, FaceChipList = "" });
             }
         }
 

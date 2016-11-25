@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         /// <param name="person">来店者情報</param>
         /// <returns>正常終了時は"OK"</returns>
-        public string Commit(OC9L00213Model model)
+        public ActionResult Commit(OC9L00213Model model)
         {
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
 
@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (model.visitorList == null)
                 {
                     Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-                    return "NOUPDATE";
+                    return Json(new { ResultCode = "NOUPDATE", FaceChipList = "" });
                 }
 
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
@@ -127,7 +127,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-                return "OK";
+                return Json(new { ResultCode = "OK", FaceChipList = faceChipList });
             }
             catch (Exception ex)
             {
@@ -136,7 +136,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 Log.Error(ex.Message);
                 Log.Error(ex.StackTrace);
-                return ex.Message;
+                return Json(new { ResultCode = ex.Message, FaceChipList = "" });
             }
         }
 

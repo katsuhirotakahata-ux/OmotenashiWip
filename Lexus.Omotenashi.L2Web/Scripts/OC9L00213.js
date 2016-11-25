@@ -107,24 +107,21 @@ OC9L00213.commit = function() {
     contentType: 'application/json',
     data: JSON.stringify(data),
     success: function (msg) {
-        var ddd = JSON.parse(msg);
-        if (msg == 'OK') {
+        if (msg.ResultCode == 'OK') {
             dfd.resolve();
             //他部品との連携処理
-            if (fCallBackCommit && (typeof fCallBackCommit === 'function')) {
-                var obA = [];
-                for (var item in data.visitorList) {
-                    if (data.visitorList[item].actionFlg < 2) {
-                        var obit = {
-                            cstmrId: data.visitorList[item].cstmrCd,
-                            kaotutiId: data.visitorList[item].kaotutiCd,
-                        };
-                        obA.push(obit);
-                    }
-                }
+            //if (fCallBackCommit && (typeof fCallBackCommit === 'function')) {
+            var obA = [];
+            for (var i = 0; i < msg.FaceChipList.length; i++) {
+                var obit = {
+                    cstmrId: msg.FaceChipList[i].CstmrId,
+                    kaotutiId: msg.FaceChipList[i],
+                };
+                obA.push(obit);
+            }
                 var ob = JSON.stringify(obA);
                 fCallBackCommit(ob);
-            }
+            //}
 
         } else {
             console.error(msg);
@@ -133,7 +130,7 @@ OC9L00213.commit = function() {
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      dfd.reject('来店者情報の保存に失敗: ' );
+      dfd.reject('来店者情報の保存に失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
     }
   });
   return dfd.promise();
