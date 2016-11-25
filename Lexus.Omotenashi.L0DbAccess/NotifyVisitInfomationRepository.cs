@@ -138,9 +138,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // パラメータ構築
                     command.Add(":CD_CSTMR", dto.CdCstmr);
                     command.Add(":KB_ONAJI", dto.KbOnaji);
-                    command.Add(":KN_OKYAKUSE", dto.KnOkyakuse);
-                    command.Add(":KN_OKYAKUME", dto.KnOkyakume);
-                    command.Add(":KJ_OKYAKUM", dto.KjOkyakum);
+                    command.Add(":KN_OKYAKUSE", dto.KnOkyakuse ?? string.Empty);
+                    command.Add(":KN_OKYAKUME", dto.KnOkyakume ?? string.Empty);
+                    command.Add(":KJ_OKYAKUM", dto.KjOkyakum ?? string.Empty);
 
                     if (fgSiyosya)
                     {
