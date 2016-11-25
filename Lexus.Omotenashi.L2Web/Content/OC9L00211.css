@@ -2,7 +2,7 @@
   情報共通部品 - 留意事項関連で利用するスタイル
 ---------------------------------------------------*/
 
-.common-details-caution-content {
+.OC9L00211-content {
   background: none;
   border: none;
   width: 92%;
@@ -30,3 +30,72 @@
     background-color: #0f0;
   }
 
+  .OC9L00211-list {
+  height: 100%;
+  padding: 0 0 40px 0;
+  position: relative;
+  width: 100%;
+}
+
+.OC9L00211-list-scroll {
+  height: 100%;
+  overflow-y: auto;
+  width: 100%;
+}
+
+.OC9L00211-buttons {
+  bottom: 5px;
+  font-size: 20px;
+  height: 35px;
+  position: absolute;
+  right: 15px;
+  text-align: right;
+}
+
+.OC9L00211-left-buttons {
+  bottom: 5px;
+  font-size: 20px;
+  height: 35px;
+  position: absolute;
+  left: 15px;
+  text-align: left;
+}
+
+.OC9L00211-dialog.ui-dialog {
+  background-color: #777;
+  border-radius: 25px;
+  -moz-border-radius: 25px;
+  -webkit-border-radius: 25px;
+  border: 5px solid #aaa;
+  font-family: "メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+  padding: 0;
+}
+
+  .OC9L00211-dialog.ui-dialog .ui-dialog-titlebar {
+    background-color: #000;
+    border: none;
+    border-radius: 25px 25px 0 0;
+    -moz-border-radius: 25px 25px 0 0;
+    -webkit-border-radius: 25px 25px 0 0;
+    color: #dee1e3;
+    font-size: 36px;
+    font-weight: normal;
+    height: 60px;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+  }
+
+  .OC9L00211-dialog.ui-dialog .ui-dialog-content {
+    color: #fff;
+    height: 100%;
+    overflow: visible;
+    padding: 15px;
+    width: 100%;
+  }
+
+.common-details-tab .OC9L00211-memo-content {
+  background-color: #888;
+  color: #fff;
+  padding: 10px;
+}

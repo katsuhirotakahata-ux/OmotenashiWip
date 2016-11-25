@@ -66,13 +66,13 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 作成アプリ
         /// </summary>
-        [Column("CD_SKSIAPP")]
-        public string CdSksiapp { get; set; }
+        [Column("CD_SKSIKINO")]
+        public string CdSksikino { get; set; }
 
         /// <summary>
         /// 更新アプリ
         /// </summary>
-        [Column("CD_KSNAPP")]
-        public string CdKsnapp { get; set; }
+        [Column("CD_KSNKINO")]
+        public string CdKsnkino { get; set; }
     }
 }

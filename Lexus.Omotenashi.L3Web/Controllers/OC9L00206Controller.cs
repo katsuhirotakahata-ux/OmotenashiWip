@@ -33,18 +33,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// お客様情報を読み込みます。
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>顧客情報</returns>
         [HttpPost]
-        public object Load(string kaisyaCd, int vclCd, int cstmrCd, int rttCd)
+        public object Load(string kaisyaCd, string tenpoCd, decimal? vclCd, decimal? cstmrCd, decimal? rttCd)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", kaisyaCd, vclCd, cstmrCd, rttCd));
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00206", this.Context);
-            var person = l0Context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, vclCd, cstmrCd, rttCd);
+            var person = l0Context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -61,10 +62,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 var watch = Stopwatch.StartNew();
-                Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.CdCstmr, person.CdRtt));
+                Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.HolderCdCstmr, person.CdRtt));
 
+                this.Context.Start();
                 L0ServiceContext l0Context = new L0ServiceContext("OC9L00206", this.Context);
                 l0Context.CustomerDetailsService.CommitCustomerDetailsPerson(person);
+                this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -72,6 +75,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (Exception ex)
             {
+                this.Context.Abort();
                 Log.Error(ex);
                 return ex.Message;
             }

@@ -58,6 +58,7 @@
     <Compile Include="Models\CustomerDetailsPersonAnniversaryModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonPurchaseHistoryModel.cs" />
+    <Compile Include="Models\CustomerDetailsPersonStaffModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonVisitHistoryModel.cs" />
     <Compile Include="Models\CustomerDetailsReservationModel.cs" />
     <Compile Include="Models\CustomerDetailsTodoListModel.cs" />
@@ -94,6 +95,7 @@
     <Compile Include="Service\Interface\INotifyVisitService.cs" />
     <Compile Include="Service\Interface\IOC9L00212Service.cs" />
     <Compile Include="Service\Interface\IOC9L00213Service.cs" />
+    <Compile Include="Service\Interface\IReservationsCustomerService.cs" />
     <Compile Include="Service\Interface\ISC9L00402Service.cs" />
     <Compile Include="Service\Interface\IVisitorChipService.cs" />
     <Compile Include="Service\Interface\IVisitorService.cs" />
@@ -105,6 +107,7 @@
     <Compile Include="Service\NotifyVisitService.cs" />
     <Compile Include="Service\OC9L00212Service.cs" />
     <Compile Include="Service\OC9L00213Service.cs" />
+    <Compile Include="Service\ReservationsCustomerService.cs" />
     <Compile Include="Service\SC9L00402Service.cs" />
     <Compile Include="Service\VisitorChipService.cs" />
     <Compile Include="Service\VisitorService.cs" />

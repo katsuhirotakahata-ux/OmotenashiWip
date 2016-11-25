@@ -288,11 +288,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.MjSmbmem = dto.MJYOYKMEMO ?? string.Empty;
 
                 // 活動コード
-                update.CdKatudo = string.Empty;
+                update.CdNyushukko = string.Empty;
                 if (!string.IsNullOrEmpty(dto.KBNOUSYA))
                 {
                     // 「入庫：1」＋「納車区分：0～5」を設定（活動名称マスタに準拠）
-                    update.CdKatudo = strNyuko + dto.KBNOUSYA;
+                    update.CdNyushukko = strNyuko + dto.KBNOUSYA;
                 }
                 // 使用者
                 update.MjSiyosya = dto.MJSIYOSYA ?? string.Empty;
@@ -355,7 +355,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                                 update.TmYotei = dto.NTIME;
                                 update.DdHkyotei = dto.NDATE;
                                 update.TmHkyotei = dto.NTIME;
-                                update.CdKatudo = strHikiwatasi + dto.KBNOUSYA;
+                                update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                                 update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                                 this.DbContext.Updreservation.UpdReservation(update);
                                 break;
@@ -366,7 +366,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                                 update.TmYotei = dto.NTIME;
                                 update.DdHkyotei = dto.NDATE;
                                 update.TmHkyotei = dto.NTIME;
-                                update.CdKatudo = strHikiwatasi + dto.KBNOUSYA;
+                                update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                                 update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                                 this.DbContext.Updreservation.UpdReservation(update);
                                 break;
@@ -377,7 +377,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                                 update.TmYotei = dto.TMYOTEI;
                                 update.DdHkyotei = dto.DDYOTEI;
                                 update.TmHkyotei = dto.TMYOTEI;
-                                update.CdKatudo = strHikiwatasi + dto.KBNOUSYA;
+                                update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                                 update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                                 this.DbContext.Updreservation.UpdReservation(update);
                                 break;
@@ -388,7 +388,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                                 update.TmYotei = dto.WTIME;
                                 update.DdHkyotei = dto.WDATE;
                                 update.TmHkyotei = dto.WTIME;
-                                update.CdKatudo = strHikiwatasi + dto.KBNOUSYA;
+                                update.CdNyushukko = strHikiwatasi + dto.KBNOUSYA;
                                 update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                                 this.DbContext.Updreservation.UpdReservation(update);
                                 break;

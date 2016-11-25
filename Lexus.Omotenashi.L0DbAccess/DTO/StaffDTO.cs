@@ -35,5 +35,17 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_SYOZOTEN")]
         public string CdSyozoten { get; set; }
+
+        /// <summary>
+        /// ペア社員コード
+        /// </summary>
+        [Column("CD_PEASYAIN")]
+        public string CdPeaSyain { get; set; }
+
+        /// <summary>
+        /// ペア社員名
+        /// </summary>
+        [Column("KJ_PEASYAINMEI")]
+        public string KjPeaSyainmei { get; set; }
     }
 }

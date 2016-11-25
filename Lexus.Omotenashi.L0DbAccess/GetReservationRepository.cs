@@ -52,7 +52,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",CD_MOKUTEKI");
                 sb.AppendLine(",KJ_MOKUTEKI");
                 sb.AppendLine(",KJ_TUTIMOKU");
-                sb.AppendLine(",CD_KATUDO");
+                sb.AppendLine(",CD_NYUSYUKKO");
                 sb.AppendLine(",MJ_DAISYAME");
                 sb.AppendLine(",KJ_DRIKUSIM");
                 sb.AppendLine(",KB_DNOSYASYU");
@@ -118,7 +118,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",CD_MOKUTEKI");
                 sb.AppendLine(",KJ_MOKUTEKI");
                 sb.AppendLine(",KJ_TUTIMOKU");
-                sb.AppendLine(",CD_KATUDO");
+                sb.AppendLine(",CD_NYUSYUKKO");
                 sb.AppendLine(",MJ_DAISYAME");
                 sb.AppendLine(",KJ_DRIKUSIM");
                 sb.AppendLine(",KB_DNOSYASYU");
