@@ -58,22 +58,32 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// </summary>
         /// <param name="person">来店者情報</param>
         /// <returns>正常終了時は"OK"</returns>
-        public object Commit(OC9L00213Model model)
+        public string Commit(OC9L00213Model model)
         {
+            L0ServiceContext l0Context = new L0ServiceContext("SC9L20116", this.Context);
+
             try
             {
                 Log.Trace(string.Format("Begin."));
                 var watch = Stopwatch.StartNew();
+
+                if (model.visitorList == null)
+                {
+                    Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                    return "OK";
+                }
+
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
                     Log.Trace(string.Format("rttCd:{0}, kaotutiCd:{1}, cstmrCd:{2}, okyakuseKn{3}, okyakumeKn{4}, okyakumKj{5}, zokugaraKb{6}",
                         visitor.rttCd, visitor.kaotutiCd, visitor.cstmrCd, visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb));
                 }
 
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L20116", this.Context);
-                var modifyFlg = false;
                 var deleteFlg = false;
                 List<decimal> deleteList = new List<decimal>();
+
+                // トランザクション開始
+                this.Context.Start();
 
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
@@ -86,10 +96,6 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                         case 1://modify
                             l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
                                                                                            visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
-                            if (!modifyFlg)
-                            {
-                                modifyFlg = true;
-                            }
                             break;
                         case 2://del
                             l0Context.FaceAuthenticationService.UnLinkFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd);
@@ -109,13 +115,20 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     l0ServiceContent.VisitorService.DelVisitor(model.visitorList[0].kaiyaCd, model.visitorList[0].tenpoCd.PadRight(3, ' '), model.visitorList[0].rttCd, deleteList.ToArray());
                 }
 
+                // トランザクション終了[コミット]
+                this.Context.Success();
+
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
                 return "OK";
             }
             catch (Exception ex)
             {
-                Log.Error(ex);
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
                 return ex.Message;
             }
         }
