@@ -149,12 +149,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                         command.Add(":KJ_SIYOM", dto.KjSiyom);
                     }
 
-                    command.Add(":KJ_TANSCMEI", dto.KjTanscmei);
-                    command.Add(":KJ_TANSCPMEI", dto.KjTanscpmei);
-                    command.Add(":KJ_KYYOBIT1", dto.KjKyyobit1);
-                    command.Add(":KJ_KYAYOBI1", dto.KjKyayobi1);
-                    command.Add(":KJ_KYYOBIT2", dto.KjKyyobit2);
-                    command.Add(":KJ_KYAYOBI2", dto.KjKyayobi2);
+                    command.Add(":KJ_TANSCMEI", dto.KjTanscmei ?? string.Empty);
+                    command.Add(":KJ_TANSCPMEI", dto.KjTanscpmei ?? string.Empty);
+                    command.Add(":KJ_KYYOBIT1", dto.KjKyyobit1 ?? string.Empty);
+                    command.Add(":KJ_KYAYOBI1", dto.KjKyayobi1 ?? string.Empty);
+                    command.Add(":KJ_KYYOBIT2", dto.KjKyyobit2 ?? string.Empty);
+                    command.Add(":KJ_KYAYOBI2", dto.KjKyayobi2 ?? string.Empty);
                     command.Add(":FG_NEW", dto.FgNew);
                     command.Add(":FG_TOKUBETU", dto.FgTokubetu);
                     command.Add(":CD_KSNSYA", this.UserId);
