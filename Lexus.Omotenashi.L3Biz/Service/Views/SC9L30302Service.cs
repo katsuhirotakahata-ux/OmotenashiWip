@@ -434,7 +434,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 if (visitor.notesFlag == "1")
                 {
                     var notes = DbContext.SC9L30302.GetNotes(ck.KaisyaCd, ck.TenpoCd, visitor.cstmrId);
-                    visitor.notes = notes.AsEnumerable().Select(r => r[SC9L30302Repository.MJ_RYUUI].ToString()).Aggregate((a, b) => a + b);
+                    if (notes.Rows.Count > 0)
+                    {
+                        visitor.notes = notes.AsEnumerable().Select(r =>
+                        {
+                            var cell = r[SC9L30302Repository.MJ_RYUUI];
+                            if (cell == DBNull.Value)
+                            {
+                                return string.Empty;
+                            }
+                            else
+                            {
+                                return cell.ToString();
+                            }
+                        }).Aggregate((a, b) => a + b);
+                    }
                 }
                 
                 return visitor;
