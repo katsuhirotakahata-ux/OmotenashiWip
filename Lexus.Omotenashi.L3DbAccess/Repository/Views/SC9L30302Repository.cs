@@ -633,10 +633,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 Fill(dt, cmd);
             }
 
+            /*
             foreach (DataRow row in dt.Rows)
             {
                 yield return row[VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString();
             }
+             */
+            return dt.AsEnumerable().Select(r => r[VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString());
         }
     }
 }

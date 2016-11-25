@@ -89,6 +89,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   NO_RCHIP, ");
             sb.AppendLine("   KB_TSIJIOPR, ");
             sb.AppendLine("   DT_TSIJI, ");
+            sb.AppendLine("   DT_SAKUSEI, ");
             sb.AppendLine("   DT_KOSIN, ");
             sb.AppendLine("   CD_SKSISYA, ");
             sb.AppendLine("   CD_KSNSYA, ");
@@ -102,12 +103,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   :NO_RCHIP, ");
             sb.AppendLine("   :KB_TSIJIOPR, ");
             sb.AppendLine("   :DT_TSIJI, ");
+            sb.AppendLine("   :DT_SAKUSEI, ");
             sb.AppendLine("   :DT_KOSIN, ");
             sb.AppendLine("   :CD_SKSISYA, ");
             sb.AppendLine("   :CD_KSNSYA, ");
             sb.AppendLine("   :CD_SKSIKINO, ");
             sb.AppendLine("   :CD_KSNKINO, ");
-            sb.AppendLine("   TVWL302T_SEQ.NEXTVAL)");
+            sb.AppendLine("   TVWL302S.NEXTVAL)");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -117,7 +119,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":NO_RCHIP"   , chipNo);
             cmd.Add(":KB_TSIJIOPR", instructKbn);
             cmd.Add(":DT_TSIJI"   , now);
-            cmd.Add(":DT_KOSIN"   , now);
+            cmd.Add(":DT_SAKUSEI", now);
+            cmd.Add(":DT_KOSIN", now);
             cmd.Add(":CD_SKSISYA" , UserId);
             cmd.Add(":CD_KSNSYA"  , UserId);
             cmd.Add(":CD_SKSIKINO", ProgramId);

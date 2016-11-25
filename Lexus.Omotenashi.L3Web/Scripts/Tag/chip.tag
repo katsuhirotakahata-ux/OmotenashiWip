@@ -226,9 +226,15 @@
                         </div>
                     </div>
                     <div class="L30302-row">
-                        <span>{visitor.vehicle}</span>
-                        <span>{visitor.number}</span>
-                        <span>テーブル：{L3Common.isNullOrEmpty(visitor) && L3Common.isNullOrEmpty(visitor.tableNo.no) ? '' : visitor.tableNo.no}</span>
+                        <span style="overflow: hidden; height: 18px; width: 35%; text-align: left;">
+                            {visitor.vehicle}
+                        </span>
+                        <span style="overflow: hidden; height: 18px; width: 20%; text-align: center;">
+                            {visitor.number}
+                        </span>
+                        <span style="overflow: hidden; height: 18px; width: 45%; text-align: right;">
+                            テーブル：{L3Common.isNullOrEmpty(visitor) && L3Common.isNullOrEmpty(visitor.tableNo.no) ? '' : visitor.tableNo.no}
+                        </span>
                     </div>
                     <div class="L30302-row">
                         <span>IN) {visitor.entryDate}</span>
