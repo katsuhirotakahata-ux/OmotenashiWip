@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 var watch = Stopwatch.StartNew();
                 var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
                 var person = JsonConvert.DeserializeObject<CustomerDetailsPersonModel>(str);
-                Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.HolderCdCstmr, person.CdRtt));
+                Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.Holder.CdCstmr, person.CdRtt));
 
                 this.Context.Start();
                 this.Context.CustomerDetailsService.CommitCustomerDetailsPerson(person);
@@ -71,7 +71,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-                return "OK";
+                return string.Format("OK:{0},{1}", person.Holder.CdCstmr, person.User.CdCstmr);
             }
             catch (Exception ex)
             {
