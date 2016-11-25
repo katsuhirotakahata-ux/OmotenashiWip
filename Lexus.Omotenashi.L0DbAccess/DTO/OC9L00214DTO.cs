@@ -15,7 +15,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 来店目的
         /// </summary>
-        [Column("MJ_MOKUTEKI")]
+        [Column("MJ_UMOKUTEKI")]
         public string mjMokuteki { get; set; }
 
         /// <summary>
@@ -63,13 +63,13 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// <summary>
         /// 引渡日
         /// </summary>
-        [Column("DD_MODORI")]
+        [Column("DD_UMODORI")]
         public string ddModori { get; set; }
 
         /// <summary>
         /// 引渡時間
         /// </summary>
-        [Column("TM_MODORI")]
+        [Column("TM_UMODORI")]
         public string tmModori { get; set; }
     }
 }

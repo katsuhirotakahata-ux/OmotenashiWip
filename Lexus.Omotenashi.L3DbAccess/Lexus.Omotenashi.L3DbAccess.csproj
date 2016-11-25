@@ -60,6 +60,7 @@
     <Compile Include="DTO\Transaction\TodoHistoryT_DTO.cs" />
     <Compile Include="DTO\Transaction\VisitorStatusT_DTO.cs" />
     <Compile Include="DTO\Transaction\VisitorTenpoInfoT_DTO.cs" />
+    <Compile Include="DTO\PushNotify_DTO.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
     <Compile Include="Interface\Api\IVisitorSetSCRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />

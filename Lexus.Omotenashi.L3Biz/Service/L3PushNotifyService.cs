@@ -159,6 +159,10 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 通知ID:4030  人エリア移動通知
             /// </summary>
             VISTOR_AREA_VISITOR_DETAL = 4030,
+            /// <summary>
+            /// 通知ID:2150  来店表示通知
+            /// </summary>
+            RAITEN_VISITOR_DETAL = 2150,
             #endregion
 
         }
@@ -441,9 +445,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 来店表示へ通知送信
             if (Send)
             {
-                var param = new Dictionary<string, string>();
-                param[PushNotify.GATE_CAMERA_CD] = "来店通知テーブルのゲートカメラコードを入力する";
-                wPush = SendNotify(PushNotify.ID.VISITOR_TENPO_OUT_RAITEN, funcId, cmnKey, param);
+                // 来店受付管理画面へ通知送信
+                pushId = PushNotify.ID.RAITEN_VISITOR_DETAL;
+                wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
                 if (wPush.Result == PushNotify.ERR)
                     ret.SetErrId(pushId);
             }
@@ -510,6 +514,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
+            // 来店受付管理画面へ通知送信
+            pushId = PushNotify.ID.RAITEN_VISITOR_DETAL;
+            wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
             // 人管理画面(エリア移動)へ通知送信
             if (befTArea != aftTArea)
             {
@@ -543,6 +553,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // プッシュ通知送信
             return SendNotify(pushId,funcId,  cmnKey, param);
+        }
+
+        /// <summary>
+        /// L2 - 受付通知共通処理
+        /// </summary>
+        private PushResult SendNotifyL2Common(PushNotify.ID pushId, string funcId, CommonKey cmnKey, decimal rtt)
+        {
+            // 送信パラメータ追加
+            Dictionary<string, string> param = new Dictionary<string, string>();
+            param[PushNotify.GATE_CAMERA_CD] = this.DbContext.L3PushNotify.GetGateCameraCode(rtt);
+
+            // プッシュ通知送信
+            return SendNotify(pushId, funcId, cmnKey, param);
         }
 
         /// <summary>

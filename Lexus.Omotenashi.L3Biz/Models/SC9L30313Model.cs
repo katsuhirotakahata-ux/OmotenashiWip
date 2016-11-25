@@ -134,6 +134,5 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [System.Runtime.Serialization.DataMember()]
         public string dispDelete { get; set; }
-
     }
 }
