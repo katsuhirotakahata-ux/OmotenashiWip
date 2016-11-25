@@ -382,9 +382,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":CD_RTT", raitenTutiId);
                 command.Add(":CD_KAOTUTI", kaoTutiId);
                 command.Add(":CD_CSTMR", kokyakuId);
-                command.Add(":KN_OKYAKUSE", kanaSei);
-                command.Add(":KN_OKYAKUME", kanaMei);
-                command.Add(":KJ_OKYAKUM", knjName);
+                command.Add(":KN_OKYAKUSE", kanaSei ?? string.Empty);
+                command.Add(":KN_OKYAKUME", kanaMei ?? string.Empty);
+                command.Add(":KJ_OKYAKUM", knjName ?? string.Empty);
                 command.Add(":KB_ZOKUGARA", zokugaraKb);
                 command.Add(":CD_SKSISYA", this.UserId);
                 command.Add(":CD_KSNSYA", this.UserId);

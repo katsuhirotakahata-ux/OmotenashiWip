@@ -138,9 +138,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // パラメータ構築
                     command.Add(":CD_CSTMR", dto.CdCstmr);
                     command.Add(":KB_ONAJI", dto.KbOnaji);
-                    command.Add(":KN_OKYAKUSE", dto.KnOkyakuse);
-                    command.Add(":KN_OKYAKUME", dto.KnOkyakume);
-                    command.Add(":KJ_OKYAKUM", dto.KjOkyakum);
+                    command.Add(":KN_OKYAKUSE", dto.KnOkyakuse ?? string.Empty);
+                    command.Add(":KN_OKYAKUME", dto.KnOkyakume ?? string.Empty);
+                    command.Add(":KJ_OKYAKUM", dto.KjOkyakum ?? string.Empty);
 
                     if (fgSiyosya)
                     {
@@ -149,12 +149,12 @@ namespace Lexus.Omotenashi.L0DbAccess
                         command.Add(":KJ_SIYOM", dto.KjSiyom);
                     }
 
-                    command.Add(":KJ_TANSCMEI", dto.KjTanscmei);
-                    command.Add(":KJ_TANSCPME", dto.KjTanscpmei);
-                    command.Add(":KJ_KYYOBIT1", dto.KjKyyobit1);
-                    command.Add(":KJ_KYAYOBI1", dto.KjKyayobi1);
-                    command.Add(":KJ_KYYOBIT2", dto.KjKyyobit2);
-                    command.Add(":KJ_KYAYOBI2", dto.KjKyayobi2);
+                    command.Add(":KJ_TANSCMEI", dto.KjTanscmei ?? string.Empty);
+                    command.Add(":KJ_TANSCPMEI", dto.KjTanscpmei ?? string.Empty);
+                    command.Add(":KJ_KYYOBIT1", dto.KjKyyobit1 ?? string.Empty);
+                    command.Add(":KJ_KYAYOBI1", dto.KjKyayobi1 ?? string.Empty);
+                    command.Add(":KJ_KYYOBIT2", dto.KjKyyobit2 ?? string.Empty);
+                    command.Add(":KJ_KYAYOBI2", dto.KjKyayobi2 ?? string.Empty);
                     command.Add(":FG_NEW", dto.FgNew);
                     command.Add(":FG_TOKUBETU", dto.FgTokubetu);
                     command.Add(":CD_KSNSYA", this.UserId);
