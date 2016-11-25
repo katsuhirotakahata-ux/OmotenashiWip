@@ -145,7 +145,7 @@ OC9L00215._setModel = function (data) {
 
     // 選択中の来店者情報を保持
     OC9L00215.SelectVisitorInfo = OC9L00215._GetVisitorInfoObj(data.visitorInfo.cstmrId,
-                                                               data.visitorInfo.KaotutiId,
+                                                               data.chipInfo.KaotutiId,
                                                                data.visitorInfo.BeforTeicya,
                                                                data.visitorInfo.MjRtMemo);
 
@@ -184,8 +184,14 @@ OC9L00215._selectArea = function (tArea, tableNo) {
  */
 OC9L00215._SetSelectVisitorInfo = function () {
 
-    $("#OC9L00215_beforeTeicya").text(OC9L00215.SelectVisitorInfo.befTeicya);  /* 前回呈茶実績 */
-    $("#OC9L00215_txtMemo").text(OC9L00215.SelectVisitorInfo.memo);            /* 来店者メモ   */
+    if (OC9L00215.SelectVisitorInfo == null) {
+        $("#OC9L00215_beforeTeicya").text("");                                     /* 前回呈茶実績 */
+        $("#OC9L00215_txtMemo").text("");                                          /* 来店者メモ   */
+    }
+    else {
+        $("#OC9L00215_beforeTeicya").text(OC9L00215.SelectVisitorInfo.befTeicya);  /* 前回呈茶実績 */
+        $("#OC9L00215_txtMemo").text(OC9L00215.SelectVisitorInfo.memo);            /* 来店者メモ   */
+    }
 }
 
 /**
@@ -220,7 +226,6 @@ OC9L00215._SetTableNo = function (cdTArea) {
         }
     }
 }
-
 
 /**
  * ローカル情報のobj生成
@@ -259,6 +264,11 @@ OC9L00215._GetVisitorInfo = function (cstmrId, kaotutiId) {
  */
 OC9L00215._SaveVisitorInfo = function () {
 
+    // 選択された人がいない
+    if (OC9L00215.SelectVisitorInfo == null) {
+        return;
+    }
+
     var nowMemo = $("#OC9L00215_txtMemo").val();
     if (nowMemo != OC9L00215.SelectVisitorInfo.memo) {
         /* 新規追加 */
@@ -295,6 +305,12 @@ OC9L00215._DelVisitorInfo = function (cstmrId, kaotutiId) {
     var localInfo = OC9L00215._GetVisitorInfo(cstmrId, kaotutiId);
     if ((localInfo.idx != -1) && (localInfo.idx < OC9L00215.ChangeMemoInfo.length)) {
         OC9L00215.ChangeMemoInfo.splice(localInfo.idx, 1)
+    }
+
+    // 選択された人が削除
+    if (OC9L00215.SelectVisitorInfo.kaotutiId == kaotutiId) {
+        OC9L00215.SelectVisitorInfo = null;
+        OC9L00215._SetSelectVisitorInfo();
     }
 }
 
@@ -390,7 +406,6 @@ OC9L00215.commit = function (obj) {
             } else {
                 console.error(msg);
                 dfd.reject('来店者メモ情報登録に失敗: ' + msg);
-                alert(msg);
             }
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {

@@ -58,6 +58,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class OC9L00215ChipInfo
     {
         /// <summary>
+        /// 顔通知ID
+        /// </summary>
+        public decimal KaotutiId { get; set; }
+
+        /// <summary>
         /// チップNo
         /// </summary>
         public decimal? ChipNo { get; set; }

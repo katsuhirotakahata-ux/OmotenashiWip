@@ -86,13 +86,13 @@ var L30303Const;
 
             // 並列に読み込み
             $.when(
-                //OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),             // お客様情報
+                OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),             // お客様情報
                 OC9L00207.load(kaisyaCd, vclCd, cstmrCd),                    // 車両情報
                 OC9L00214.load(kaisyaCd, tenpoCd, rttCd),                    // 作業状況
                 OC9L00213.load(kaisyaCd, tenpoCd, rttCd),                    // 来店者情報
-                OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo)//,   // 来店者メモ情報
-                //OC9L00210.load(kaisyaCd, todoId)//,                            // 留意事項
-                //OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd)               // ToDoリスト 
+                OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo),   // 来店者メモ情報
+                OC9L00210.load(kaisyaCd, todoId),                            // 留意事項
+                OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd)               // ToDoリスト 
             )
             .done(function () {
                 // 全データの読み込みが完了
@@ -162,7 +162,7 @@ var L30303Const;
                         OC9L00215.openPopupTeicya();
                         break;
                     default:                                 // 画面を閉じる
-                        L30303.Close(true);
+                        L30303.Close(true) ;
                         break;
                 }
 
@@ -201,8 +201,13 @@ var L30303Const;
          */
         Close: function (bool) {
             /* 遅延しないとjQueryでエラーとなる (objectがnullと。。。) */
-            setTimeout(function () { parent.L30302.closePopup(bool) }, 1);
-            setTimeout(function () { parent.L30305.closePopup(bool) }, 1);
+            if (parent.L30302 != null) {
+                parent.L30302.closePopup(bool);
+            }
+
+            if (parent.L30305 != null) {
+                setTimeout(function () { parent.L30305.closePopup(bool) }, 10);
+            }
         },
 
         /*

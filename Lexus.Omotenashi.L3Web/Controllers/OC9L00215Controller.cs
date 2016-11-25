@@ -99,7 +99,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             // メモ入力情報をチェック
             string[] errStr = IsMemoShiftJIS(visitorMemo);
-            if (errStr.Length > 0)
+            if (errStr != null && errStr.Length > 0)
                 return Json(string.Format("登録できない文字が入力されました (エラー文字:{0}", String.Join(",", errStr.Select(o => o == null ? "<null>" : o.ToString())) + ")"));
 
             try
@@ -140,7 +140,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // ロールバック
                 this.Context.Abort();
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-                return Json(string.Format("来店者メモ情報の登録に失敗しました"));
+                return Json("更新エラー");
             }
 
             Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -154,7 +154,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private string[] IsMemoShiftJIS(List<OC9L00215VisitorInfo> data)
         {
             string[] errStr = { };
-            if (data != null)
+            if (data == null)
                 return errStr;
 
             for (int i = 0; i < data.Count; i++)
@@ -165,7 +165,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 入力チェック
                 Validator.IsShiftJIS(data[i].MjRtMemo, out errStr);
-                if (errStr.Length > 0)
+                if (errStr != null && errStr.Length > 0)
                     break;
             }
             return errStr;

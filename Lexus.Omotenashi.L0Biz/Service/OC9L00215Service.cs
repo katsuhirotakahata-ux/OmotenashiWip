@@ -95,6 +95,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             wChipData.ChipNo = chipNo;
             wChipData.CdTArea = wchipDto.cdTArea;
             wChipData.CdTableNo = wchipDto.cdTableNo;
+            wChipData.KaotutiId = wchipDto.KaotutiId;
             return wChipData;
         }
 
