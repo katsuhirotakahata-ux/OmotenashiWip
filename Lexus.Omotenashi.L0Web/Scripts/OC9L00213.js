@@ -106,30 +106,27 @@ OC9L00213.commit = function() {
     url: OC9L00213.controllerPath + '/Commit',
     contentType: 'application/json',
     data: JSON.stringify(data),
-    success: function(msg) {
-      if (msg == 'OK') {
-          dfd.resolve();
+    success: function (msg) {
+        if (msg.ResultCode == 'OK') {
+            dfd.resolve();
+            //他部品との連携処理
+            if (fCallBackCommit && (typeof fCallBackCommit === 'function')) {
+                var obA = [];
+                for (var i = 0; i < msg.FaceChipList.length; i++) {
+                    var obit = {
+                        cstmrId: msg.FaceChipList[i].CstmrId,
+                        kaotutiId: msg.FaceChipList[i].KaoTutiId,
+                    };
+                    obA.push(obit);
+                }
+                var ob = JSON.stringify(obA);
+                fCallBackCommit(ob);
+            }
 
-          //他部品との連携処理
-          if (fCallBackCommit && (typeof fCallBackCommit === 'function')) {
-              var obA = [];
-              for (var item in data.visitorList) {
-                  if (data.visitorList[item].actionFlg < 2) {
-                      var obit = {
-                          cstmrId: data.visitorList[item].cstmrCd,
-                          kaotutiId: data.visitorList[item].kaotutiCd,
-                      };
-                      obA.push(obit);
-                  }
-              }
-              var ob = JSON.stringify(obA);
-              fCallBackCommit(ob);
-          }
-
-      } else {
-        console.error(msg);
-        dfd.reject('来店者情報の保存に失敗: ' + msg);
-      }
+        } else {
+            console.error(msg);
+            dfd.reject('来店者情報の保存に失敗: ' + msg);
+        }
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);

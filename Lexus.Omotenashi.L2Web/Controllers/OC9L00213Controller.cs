@@ -58,38 +58,51 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// </summary>
         /// <param name="person">来店者情報</param>
         /// <returns>正常終了時は"OK"</returns>
-        public object Commit(OC9L00213Model model)
+        public ActionResult Commit(OC9L00213Model model)
         {
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+
             try
             {
                 Log.Trace(string.Format("Begin."));
                 var watch = Stopwatch.StartNew();
+
+                if (model.visitorList == null)
+                {
+                    Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                    return Json(new { ResultCode = "NOUPDATE", FaceChipList = "" });
+                }
+
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
                     Log.Trace(string.Format("rttCd:{0}, kaotutiCd:{1}, cstmrCd:{2}, okyakuseKn{3}, okyakumeKn{4}, okyakumKj{5}, zokugaraKb{6}",
                         visitor.rttCd, visitor.kaotutiCd, visitor.cstmrCd, visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb));
                 }
 
-                L0ServiceContext l0Context = new L0ServiceContext("SC9L20116", this.Context);
-                var modifyFlg = false;
                 var deleteFlg = false;
                 List<decimal> deleteList = new List<decimal>();
+
+                // トランザクション開始
+                this.Context.Start();
+
+                List<object> faceChipList = new List<object>();
+                decimal newCstId = 0;
 
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
                     switch (visitor.actionFlg)
                     {
                         case 0://add
-                            l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
+                            newCstId = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
                                                                                            visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
+                            // 返却リストへ設定
+                            faceChipList.Add(new { KaoTutiId = visitor.kaotutiCd, CstmrId = newCstId });  
                             break;
                         case 1://modify
-                            l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
+                            newCstId = l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
                                                                                            visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
-                            if (!modifyFlg)
-                            {
-                                modifyFlg = true;
-                            }
+                            // 返却リストへ設定
+                            faceChipList.Add(new { KaoTutiId = visitor.kaotutiCd, CstmrId = newCstId });  
                             break;
                         case 2://del
                             l0Context.FaceAuthenticationService.UnLinkFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd);
@@ -109,14 +122,21 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     l0ServiceContent.VisitorService.DelVisitor(model.visitorList[0].kaiyaCd, model.visitorList[0].tenpoCd.PadRight(3, ' '), model.visitorList[0].rttCd, deleteList.ToArray());
                 }
 
+                // トランザクション終了[コミット]
+                this.Context.Success();
+
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-                return "OK";
+                return Json(new { ResultCode = "OK", FaceChipList = faceChipList });
             }
             catch (Exception ex)
             {
-                Log.Error(ex);
-                return ex.Message;
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                return Json(new { ResultCode = ex.Message, FaceChipList = "" });
             }
         }
 
