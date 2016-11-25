@@ -42,6 +42,8 @@
   <ItemGroup>
     <Compile Include="AtscLoginRepository.cs" />
     <Compile Include="CustomerDetailsRepository.cs" />
+    <Compile Include="DTO\CautionDTO.cs" />
+    <Compile Include="DTO\FamilyBirthdayDTO.cs" />
     <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DTO\MessageDTO.cs" />
     <Compile Include="DTO\NotificationDestinationDTO.cs" />
@@ -51,6 +53,7 @@
     <Compile Include="DTO\SettingMasterDTO.cs" />
     <Compile Include="DTO\StaffDTO.cs" />
     <Compile Include="DTO\TodoDTO.cs" />
+    <Compile Include="DTO\CustomerDTO.cs" />
     <Compile Include="DTO\TVWL010TDTO.cs" />
     <Compile Include="DTO\TVWL011TDTO.cs" />
     <Compile Include="DTO\TVWL013TDTO.cs" />
@@ -77,6 +80,7 @@
     <Compile Include="Interface\INotifyVisitRepository.cs" />
     <Compile Include="Interface\IOC9L00212Repository.cs" />
     <Compile Include="Interface\IOC9L00213Repository.cs" />
+    <Compile Include="Interface\IReservationsCustomerRepository.cs" />
     <Compile Include="Interface\ISC9L00402Repository.cs" />
     <Compile Include="Interface\IVisitorChipRepository.cs" />
     <Compile Include="Interface\IVisitorRepository.cs" />
@@ -90,6 +94,7 @@
     <Compile Include="OmotenashiKokyakuRepository.cs" />
     <Compile Include="OmotenashiSyaryoRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReservationsCustomerRepository.cs" />
     <Compile Include="SC9L00402Repository.cs" />
     <Compile Include="VisitorChipRepository.cs" />
     <Compile Include="VisitorRepository.cs" />

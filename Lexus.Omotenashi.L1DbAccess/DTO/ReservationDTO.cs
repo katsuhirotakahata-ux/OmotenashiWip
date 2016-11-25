@@ -148,10 +148,10 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KjTutimoku { get; set; }
 
         /// <summary>
-        /// 活動コード
+        /// 入出庫区分
         /// </summary>
-        [Column("CD_KATUDO")]
-        public string CdKatudo { get; set; }
+        [Column("CD_NYUSYUKKO")]
+        public string CdNyushukko { get; set; }
 
         /// <summary>
         /// 代車車名
@@ -336,13 +336,13 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// <summary>
         /// 作成アプリ
         /// </summary>
-        [Column("CD_SKSIAPP")]
-        public string CdSksiapp { get; set; }
+        [Column("CD_SKSIKINO")]
+        public string CdSksikino { get; set; }
 
         /// <summary>
         /// 更新アプリ
         /// </summary>
-        [Column("CD_KSNAPP")]
-        public string CdKsnapp { get; set; }
+        [Column("CD_KSNKINO")]
+        public string CdKsnkino { get; set; }
     }
 }

@@ -119,9 +119,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KjTutimoku { get; set; }
 
         /// <summary>
-        /// 活動コード
+        /// 入出庫区分
         /// </summary>
-        public string CdKatudo { get; set; }
+        public string CdNyushukko { get; set; }
 
         /// <summary>
         /// 代車車名
@@ -251,11 +251,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 作成アプリ
         /// </summary>
-        public string CdSksiapp { get; set; }
+        public string CdSksikino { get; set; }
 
         /// <summary>
         /// 更新アプリ
         /// </summary>
-        public string CdKsnapp { get; set; }
+        public string CdKsnkino { get; set; }
     }
 }

@@ -95,7 +95,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     CdMokuteki = dto.CdMokuteki,
                     KjMokuteki = dto.KjMokuteki,
                     KjTutimoku = dto.KjTutimoku,
-                    CdKatudo = dto.CdKatudo,
+                    CdNyushukko = dto.CdNyushukko,
                     MjDaisyame = dto.MjDaisyame,
                     KjDrikusim = dto.KjDrikusim,
                     KbDnosyasyu = dto.KbDnosyasyu,

@@ -226,11 +226,11 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// <summary>
         /// 作成アプリ
         /// </summary>
-        public string CdSksiapp { get; set; }
+        public string CdSksikino { get; set; }
 
         /// <summary>
         /// 更新アプリ
         /// </summary>
-        public string CDKSNAPP { get; set; }
+        public string CdKsnkino { get; set; }
     }
 }

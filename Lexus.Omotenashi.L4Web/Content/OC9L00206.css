@@ -6,141 +6,192 @@
 /* お客様情報関連 */
 /*----------------*/
 
-.common-details-new-paragraph {
-  clear: left;
-  margin-top: 3px;
+.OC9L00206-hide {
+  display: none;
 }
 
-.common-details-picture {
+.OC9L00206-name-list {
+  background: none;
+  margin: 0;
+  padding: 5px;
+  table-layout: fixed;
+  text-align: left;
+  width: 100%;
+}
+
+  .OC9L00206-name-list tr th {
+    color: #ddf;
+    font-size: 16px;
+    font-weight: normal;
+    width: 80px;
+  }
+
+  .OC9L00206-name-list tr td {
+    color: #fff;
+    font-size: 22px;
+    font-weight: normal;
+  }
+
+.OC9L00206-person-kana {
+  color: #fff;
+}
+
+.OC9L00206-person-sei-kana-input {
+  background-color: #fff;
+  color: #000;
   float: left;
-  height: 200px;
-  margin-left: 5px;
-  width: 150px;
+  width: 200px;
 }
 
-.common-details-icon {
+.OC9L00206-person-mei-kana-input {
+  background-color: #fff;
+  clear: left;
+  color: #000;
+  width: 200px;
+}
+
+.OC9L00206-person-name {
+  color: #fff;
+}
+
+.OC9L00206-person-name-input {
+  background-color: #fff;
+  color: #000;
+  width: 400px;
+}
+
+.OC9L00206-person-suffix {
+  text-align: right;
+  width: 30px;
+}
+
+.OC9L00206-picture {
+  float: left;
+  height: 120px;
+  margin-left: 5px;
+  width: 90px;
+}
+
+.OC9L00206-tenpo-info {
+  background: none;
+  margin: 0;
+  padding: 5px;
+  table-layout: fixed;
+  text-align: left;
+  width: 100%;
+}
+
+  .OC9L00206-tenpo-info tr th {
+    color: #ddf;
+    font-size: 16px;
+    font-weight: normal;
+    width: 80px;
+  }
+
+  .OC9L00206-tenpo-info tr td {
+    color: #fff;
+    font-size: 22px;
+    font-weight: normal;
+  }
+
+#OC9L00206-staff-select {
+  width: 200px;
+}
+
+.OC9L00206-tel {
+  background: none;
+  clear: left;
+  margin: 0;
+  padding: 5px;
+  table-layout: fixed;
+  text-align: left;
+  width: 100%;
+}
+
+  .OC9L00206-tel tr th {
+    color: #ddf;
+    font-size: 16px;
+    font-weight: normal;
+    width: 10%;
+  }
+
+  .OC9L00206-tel tr td {
+    color: #fff;
+    font-size: 22px;
+    font-weight: normal;
+    width: 40%
+  }
+
+.OC9L00206-yobi {
+  background: none;
+  clear: left;
+  margin: 0;
+  padding: 5px;
+  table-layout: fixed;
+  text-align: left;
+  width: 100%;
+}
+
+  .OC9L00206-yobi tr th {
+    color: #ddf;
+    font-size: 16px;
+    font-weight: normal;
+    width: 10%;
+  }
+
+  .OC9L00206-yobi tr td {
+    color: #fff;
+    font-size: 22px;
+    font-weight: normal;
+    width: 22%;
+  }
+
+.OC9L00206-icon {
   height: 35px;
   margin-left: 5px;
   vertical-align: middle;
   width: 35px;
 }
 
-.common-details-person-name {
-  background: none;
-  margin: 0;
-  padding: 5px;
-  table-layout: fixed;
-  text-align: left;
-  width: 100%;
-}
-
-  .common-details-person-name tr th {
-    color: #ddf;
-    font-size: 16px;
-    font-weight: normal;
-    width: 80px;
-  }
-
-  .common-details-person-name tr td {
-    color: #fff;
-    font-size: 24px;
-    font-weight: normal;
-  }
-
-.common-details-person-suffix {
-  text-align: right;
-}
-
-#common-details-meiginin-kana {
-  font-size: 16px;
-}
-
-#common-details-meiginin {
-  font-size: 30px;
-}
-
-#common-details-siyousya-kana {
-  font-size: 16px;
-}
-
-#common-details-siyousya {
-  font-size: 32px;
-}
-
-.common-details-person-info {
-  background: none;
-  margin: 0;
-  padding: 5px;
-  table-layout: fixed;
-  text-align: left;
-  width: 100%;
-}
-
-  .common-details-person-info tr th {
-    color: #ddf;
-    font-size: 16px;
-    font-weight: normal;
-    width: 80px;
-  }
-
-  .common-details-person-info tr td {
-    color: #fff;
-    font-size: 24px;
-    font-weight: normal;
-  }
-
-#common-details-tunagari {
-  width: 60px;
-}
-
-#common-details-juyodo {
-  width: 80px;
-}
-
-.common-details-subhead {
-  color: #ddf;
-  font-size: 16px;
-}
-
 /*------------*/
 /* 記念日関連 */
 /*------------*/
 
-.common-details-family-name-col {
-  width: 30%;
+.OC9L00206-family-name-col {
+  width: 45%;
 }
 
-.common-details-family-name {
+.OC9L00206-family-name {
   background: none;
   border: none;
-  width: 120px;
+  width: 240px;
 }
 
-.common-details-family-relation-col {
+.OC9L00206-family-relation-col {
   width: 70px;
 }
 
-.common-details-family-relation {
+.OC9L00206-family-relation {
   background: none;
   border: none;
   width: 70px;
 }
 
-.common-details-family-event-col {
+.OC9L00206-family-event-col {
   width: 120px;
 }
 
-.common-details-family-event {
+.OC9L00206-family-event {
   background: none;
   border: none;
   width: 120px;
 }
 
-.common-details-family-date-col {
+.OC9L00206-family-date-col {
   width: 120px;
 }
 
-.common-details-family-date {
+.OC9L00206-family-date {
   background: none;
   border: none;
   width: 120px;
