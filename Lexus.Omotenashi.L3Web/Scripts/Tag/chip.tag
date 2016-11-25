@@ -184,10 +184,12 @@
             <div class="L30302-face L30302-face-size">
                 <img src="{visitor.facePix}" style="width: auto; height: 100%;" draggable="false"/>
             </div>
+            <!--
             <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size">
                 <img src="/image/sc9l30302/Drink1.png" if="{visitor.teaServing == 1}"
                      draggable="false" class="L30302-face-size"/>
              </div>
+             -->
              <div if="{visitor.scId != ''}" class="L30302-staff-name">
                  <p style="margin: 5px;">{visitor.scName}</p>
              </div>
@@ -226,7 +228,7 @@
                     <div class="L30302-row">
                         <span>{visitor.vehicle}</span>
                         <span>{visitor.number}</span>
-                        <span>テーブル：{L3Common.isNullOrEmpty(visitor.tableNo.no) ? '' : visitor.tableNo.no}</span>
+                        <span>テーブル：{L3Common.isNullOrEmpty(visitor) && L3Common.isNullOrEmpty(visitor.tableNo.no) ? '' : visitor.tableNo.no}</span>
                     </div>
                     <div class="L30302-row">
                         <span>IN) {visitor.entryDate}</span>

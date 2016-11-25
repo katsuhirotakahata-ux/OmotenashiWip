@@ -232,10 +232,10 @@
         <div class="L30302-block L30302-chip-area" style="width: {visitorWidth}px;">
             <div id="L30302-chip-scroll-{area.areaCd}" class="L30302-block L30302-chip-area-inner" style="width: {visitorWidth + 17}px;">
                 <div class="L30302-block L30302-visitor" each="{visitors}">
-                    <div if="{teaServing == 0 || area.category != '01'}">
+                    <div if="{teaServing == 0 || area.category == '02'|| area.category == '03'}">
                         <chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></chip>
                     </div>
-                    <div if="{teaServing == 1 && area.category == '01'}">
+                    <div if="{teaServing == 1 && area.category != '02' && area.category != '03'}">
                         <large-chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></large-chip>
                     </div>
                 </div>
@@ -561,6 +561,11 @@
              break;
          case '03':
              // 外出中
+             self.backColor = 'L30302-back-gray';
+             self.titleColor = 'L30302-title-color-black';
+             break;
+         default:
+             // その他
              self.backColor = 'L30302-back-gray';
              self.titleColor = 'L30302-title-color-black';
              break;

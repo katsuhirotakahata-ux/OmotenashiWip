@@ -453,7 +453,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            AND L311T.NO_SEQ               = T1.MAX_SEQ_NO
                            AND TRUNC(L311T.DT_SCHEDULE, 'DD') = TRUNC(:today, 'DD')) T2
                        WHERE
-                         L224V.CD_SYAIN = T2.CD_SYAIN(+)";
+                             L224V.CD_KAISYA = :kaisyaCd
+                         AND L224V.CD_TENPO  = :tenpoCd
+                         AND L224V.CD_SYAIN  = T2.CD_SYAIN(+)";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
