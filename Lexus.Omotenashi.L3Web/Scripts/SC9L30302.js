@@ -1055,6 +1055,7 @@ $(function () {
         pushData.forEach(function (elm) {
             switch (elm.id) {
                 case L30302.NOTIFY_ID.ids.SC_SCHEDULE_SET_VISITOR:          // SC在店設定変更通知
+                    var p = biz.getSchedule();
                     break;
                 case L30302.NOTIFY_ID.ids.TENPO_AREA_FULL_VISITOR:          // 満席通知
                     var area = L30302.NOTIFY_ID.props.tAreaCd;
