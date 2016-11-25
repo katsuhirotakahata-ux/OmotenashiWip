@@ -119,7 +119,7 @@
                  else {
                      self.third.push(area);
                  }
-             } else 
+             } 
          }
          self.storeCategory = opts.category;
      }
