@@ -617,7 +617,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  , COUNT(T2.CD_KAISYA)");
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL225T T1");
-            sb.AppendLine("  LEFT JOIN TVWL301T T2");
+            sb.AppendLine("  LEFT JOIN TVWL310T T2");
             sb.AppendLine("    ON T2.CD_RTT = T1.CD_RTT");
             sb.AppendLine("    AND T1.CD_KAISYA = T2.CD_KAISYA");
             sb.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO");
