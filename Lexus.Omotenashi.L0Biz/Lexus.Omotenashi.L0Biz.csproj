@@ -30,6 +30,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.4.5.11\lib\net40\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
@@ -38,6 +39,8 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -45,6 +48,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Models\BaseModel.cs" />
     <Compile Include="Models\ChangeUtility.cs" />
     <Compile Include="Models\CustomerDetailsCarModel.cs" />
     <Compile Include="Models\CustomerDetailsCautionListModel.cs" />
@@ -61,6 +65,7 @@
     <Compile Include="Models\CustomerDetailsTodoModel.cs" />
     <Compile Include="Models\CustomerDetailsTodoStaffModel.cs" />
     <Compile Include="Models\LoginModel.cs" />
+    <Compile Include="Models\NotifyVisitInfo.cs" />
     <Compile Include="Models\NotifyVisitModel.cs" />
     <Compile Include="Models\OC9L00212Model.cs" />
     <Compile Include="Models\OC9L00213Model.cs" />
@@ -68,6 +73,8 @@
     <Compile Include="Models\OmotenashiKokyakuModel.cs" />
     <Compile Include="Models\OmotenashiSyaryoModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
+    <Compile Include="Models\SC9L00402Detail.cs" />
+    <Compile Include="Models\SC9L00402Model.cs" />
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -83,9 +90,11 @@
     <Compile Include="Service\Interface\IGetSettingMasterService.cs" />
     <Compile Include="Service\Interface\ILoginService.cs" />
     <Compile Include="Service\Interface\INotifyVisitInfomationService.cs" />
+    <Compile Include="Service\Interface\INotifyVisitService.cs" />
     <Compile Include="Service\Interface\IOC9L00212Service.cs" />
     <Compile Include="Service\Interface\IOC9L00213Service.cs" />
     <Compile Include="Service\Interface\IReservationsCustomerService.cs" />
+    <Compile Include="Service\Interface\ISC9L00402Service.cs" />
     <Compile Include="Service\Interface\IVisitorChipService.cs" />
     <Compile Include="Service\Interface\IVisitorService.cs" />
     <Compile Include="Service\Interface\IOmotenashiKokyakuService.cs" />
@@ -93,9 +102,11 @@
     <Compile Include="Service\L0ServiceContext.cs" />
     <Compile Include="Service\LoginService.cs" />
     <Compile Include="Service\NotifyVisitInfomationService.cs" />
+    <Compile Include="Service\NotifyVisitService.cs" />
     <Compile Include="Service\OC9L00212Service.cs" />
     <Compile Include="Service\OC9L00213Service.cs" />
     <Compile Include="Service\ReservationsCustomerService.cs" />
+    <Compile Include="Service\SC9L00402Service.cs" />
     <Compile Include="Service\VisitorChipService.cs" />
     <Compile Include="Service\VisitorService.cs" />
     <Compile Include="Service\OmotenashiKokyakuService.cs" />

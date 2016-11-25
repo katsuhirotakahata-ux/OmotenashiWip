@@ -27,6 +27,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IOmotenashiKokyakuService _OmotenashiKokyakuService;
         private IOmotenashiSyaryoService _OmotenashiSyaryoService;
         private INotifyVisitInfomationService _NotifyVisitInfomationService;
+        private ISC9L00402Service _SC9L00402Service;
+        private INotifyVisitService _NotifyVisitService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -146,6 +148,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public INotifyVisitInfomationService NotifyVisitInfomationService
         {
             get { return _NotifyVisitInfomationService ?? (_NotifyVisitInfomationService = new NotifyVisitInfomationService(this)); }
+        }
+        /// <summary>
+        /// 顧客車両情報検索サービスを取得する
+        /// </summary>
+        public ISC9L00402Service SC9L00402Service
+        {
+            get { return _SC9L00402Service ?? (_SC9L00402Service = new SC9L00402Service(this)); }
+        }
+        /// <summary>
+        /// 来店通知共通処理サービスを取得する
+        /// </summary>
+        public INotifyVisitService NotifyVisitService
+        {
+            get { return _NotifyVisitService ?? (_NotifyVisitService = new NotifyVisitService(this)); }
         }
         #endregion
     }
