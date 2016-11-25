@@ -341,8 +341,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.FG_TANJYOBI,
                         L225T.FG_NEW,
 
-                        L222M.CD_SYAIN,
-                        L222M.KJ_SYAINMEI,
+                        L224V.CD_SYAIN,
+                        L224V.KJ_SYAINMEI,
 
                         -- 暫定ステータス取得処理
                         L307T.CD_KAISYA,
@@ -356,29 +356,37 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L010T.MJ_SKAOIMG,
                         L010T.MJ_RTMEMO
                       FROM
-                        TVWL010T L010T,
-                        TVWL310T L310T,
-                        TVWL301T L301T,
-                        TVWL307T L307T,
-                        TVWL222M L222M,
-                        TVWL225T L225T,
-                        TVWL226T L226T,
-                        TVWL227T L227T
+                        TVWL310T L310T
+                      LEFT JOIN
+                        TVWL010T L010T
+                      ON
+                        L310T.CD_CSTMR = L010T.CD_CSTMR
+                      LEFT JOIN
+                        TVWL301T L301T
+                      ON
+                            L310T.CD_KAISYA = L301T.CD_KAISYA
+                        AND L310T.CD_TENPO  = L301T.CD_TENPO
+                        AND L310T.CD_CSTMR  = L301T.CD_CSTMR
+                      LEFT JOIN
+                        TVWL307T L307T
+                      ON
+                            L310T.CD_KAISYA                = L307T.CD_KAISYA
+                        AND L310T.CD_TENPO                 = L307T.CD_TENPO
+                        AND L310T.CD_RTT                   = L307T.CD_RTT
+                      LEFT JOIN
+                        TVWL225T L225T
+                      ON
+                        L310T.CD_RTT                   = L225T.CD_RTT
+                      LEFT JOIN
+                        TVWL224V L224V
+                      ON
+                        L225T.CD_OUTAISC               = L224V.CD_SYAIN
                       WHERE
                             L310T.CD_RTT                   = :rttId
                         AND L310T.CD_KAISYA                = :kaisyaCd
                         AND L310T.CD_TENPO                 = :tenpoCd
                         AND L310T.NO_RCHIP                 = :chipNo
                         AND L310T.KB_DELETE                = :kbDelete
-                        AND L310T.CD_KAISYA                = L301T.CD_KAISYA(+)
-                        AND L310T.CD_TENPO                 = L301T.CD_TENPO(+)
-                        AND L310T.CD_CSTMR                 = L301T.CD_CSTMR(+)
-                        AND L310T.CD_RTT                   = L225T.CD_RTT(+)
-                        AND L310T.CD_CSTMR                 = L010T.CD_CSTMR(+)
-                        AND L310T.CD_KAISYA                = L307T.CD_KAISYA(+)
-                        AND L310T.CD_TENPO                 = L307T.CD_TENPO(+)
-                        AND L310T.CD_RTT                   = L307T.CD_RTT(+)
-                        AND L225T.CD_OUTAISC               = L222M.CD_SYAIN(+)
                         --AND TRUNC(L225T.DT_UKETSIKE, 'DD') = TRUNC(:today, 'DD')";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
