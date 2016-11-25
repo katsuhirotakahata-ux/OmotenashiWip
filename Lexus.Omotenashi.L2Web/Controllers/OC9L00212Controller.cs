@@ -60,6 +60,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns>正常終了時は"OK"</returns>
         public object Commit(OC9L00212Model model)
         {
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00212", this.Context);
+
             try
             {
                  Log.Trace(string.Format("Begin."));
@@ -67,8 +69,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Log.Trace(string.Format("Begin. rttCd:{0}, kaisyaCd:{1}, tenpoCd:{2}, mokutekiCd{3}, mokutekiMj{4}, matiazukariKb{5}, modoriDd{6}, modoriTm{7}, sntagymeMj{7}",
                         model.rttCd, model.kaisyaCd, model.tenpoCd, model.mokutekiCd, model.mokutekiMj, model.matiazukariKb, model.modoriDd, model.modoriTm, model.sntagymeMj));
 
-                L0ServiceContext l0Context = new L0ServiceContext("OC9L00212", this.Context);
+                // トランザクション開始
+                l0Context.Start();
+
                 l0Context.OC9L00212.Commit(model);
+
+                // トランザクション終了[コミット]
+                l0Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -76,7 +83,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
             catch (Exception ex)
             {
-                Log.Error(ex);
+                // トランザクション終了[ロールバック]
+                l0Context.Abort();
+
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
                 return ex.Message;
             }
         }
