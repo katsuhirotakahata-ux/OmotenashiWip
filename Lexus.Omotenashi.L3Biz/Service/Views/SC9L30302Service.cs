@@ -726,7 +726,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="dict"></param>
         private void FormatDisplayLayout(Dictionary<string, Area> dict)
         {
-            foreach (var key in dict.Keys.Where(k => dict[k].category == L3Constant.DB.KB_TAREA.TENPO_AREA))
+            foreach (var key in dict.Keys.Where(k => dict[k].category != L3Constant.DB.KB_TAREA.RAITEN && dict[k].category != L3Constant.DB.KB_TAREA.TENPO_OUT))
             {
                 // 以下のレイアウトを前提とする
                 // [ 0,  1,  2,  3]
