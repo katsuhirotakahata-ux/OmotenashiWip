@@ -90,6 +90,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// </summary>
         private const string ResultCodeCheckError_FgToho = "1004";
 
+        /// <summary>
+        /// 終了コード：データ必須チェック：来店通知テーブル
+        /// </summary>
+        private const string ResultCode_DataRequired = "1101";
+
         #region 機能ID
         /// <summary>
         /// 機能ID：IC9L20101 ナンバー受信IF
@@ -949,7 +954,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 L2DbAccess.DTO.TVWL225TDTO dto = l2ServiceContext.IC9L20134Service.GetNotifyVisitInfo(xmlData.NotifyVisitId);
                 if (dto == null)
                 {
-                    resultCode = DATA_PRESENCE_ERROR;
+                    resultCode = ResultCode_DataRequired;
                 }
                 else
                 {
