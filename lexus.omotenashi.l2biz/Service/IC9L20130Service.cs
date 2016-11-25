@@ -419,7 +419,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     //来店客リストを取得する	
                                     DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(KokyakuId, kaotutiCd);
                                     //※ 該当データが取得できない場合、終了コードへ「正常終了」を設定し次の繰り返しへ
-                                    if (RaitenKyakuList.Rows.Count == 0)
+                                    if (RaitenKyakuList.Rows.Count != 0)
                                     {
                                         result.resultCode = WebServiceUtil.Succeed;
                                         result.resultMessage = string.Empty;
