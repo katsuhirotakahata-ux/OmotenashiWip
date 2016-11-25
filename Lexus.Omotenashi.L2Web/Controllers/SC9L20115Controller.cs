@@ -420,6 +420,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
+                    // AC9L10105_予定客ステータス更新APIの呼び出し
+                    l0SvcCon.ReservationsCustomer.Visit(SyaryoId, KokyakuId, RaitenTutiId);
+
                     // AC9L30312_来店者情報登録APIの呼び出し
                     l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
 
