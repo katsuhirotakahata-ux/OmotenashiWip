@@ -16,6 +16,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         string GetHanbaiTenpoName(decimal cdVcl, decimal cdCstmr);
         List<StaffDTO> GetStaffPairList(string cdKaisya, string cdTenpo);
 
+        List<MokutekiDTO> GetMokutekiList(string cdKaisya, string cdTenpo);
+        Dictionary<string, string> GetNyusyukkoMaster(string cdKaisya, string cdTenpo);
+        ReservationDTO GetReservation(decimal cdYoyaku);
+        List<ReservationDTO> GetReservationList(decimal cdRtt);
+        decimal GetYoyakuId();
+        void CreateReservation(ReservationDTO reserve, decimal cdUserCstmr);
+        void UpdateReservation(ReservationDTO reserve);
+
         List<StaffDTO> GetStaffList(string cdKaisya, string cdTenpo);
         List<ECareDTO> GetECareList(string cdKaisya, decimal cdVcl, decimal cdCstmr, string date);
         List<TodoDTO> GetTodoList(decimal cdTodoId);

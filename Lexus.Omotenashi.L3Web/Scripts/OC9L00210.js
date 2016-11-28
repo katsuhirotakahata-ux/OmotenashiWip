@@ -429,9 +429,9 @@ OC9L00210.adjustTabSize = function() {
 OC9L00210.addTodo = function(todo) {
   OC9L00210.rowCount++;
   todo.id = 'OC9L00210-row' + OC9L00210.rowCount;
-  $('#' + OC9L00210.getProcTabId(todo.proc)).addClass(DATA_EXSITS_TAB_CLASS);
+  $('#' + OC9L00210.getProcTabId(todo.proc)).addClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
   OC9L00210.addTodoList(OC9L00210.getProcListId(todo.proc), todo);
-  $('#OC9L00210-tb5').addClass(DATA_EXSITS_TAB_CLASS);
+  $('#OC9L00210-tb5').addClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
   OC9L00210.addTodoList('OC9L00210-all', todo);
 };
 

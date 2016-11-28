@@ -61,7 +61,9 @@
     <Compile Include="Models\CustomerDetailsPersonPurchaseHistoryModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonStaffModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonVisitHistoryModel.cs" />
+    <Compile Include="Models\CustomerDetailsReservationListModel.cs" />
     <Compile Include="Models\CustomerDetailsReservationModel.cs" />
+    <Compile Include="Models\CustomerDetailsReservationMokutekiModel.cs" />
     <Compile Include="Models\CustomerDetailsTodoListModel.cs" />
     <Compile Include="Models\CustomerDetailsTodoModel.cs" />
     <Compile Include="Models\CustomerDetailsTodoStaffModel.cs" />

@@ -292,6 +292,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KbExtvip { get; set; }
 
         /// <summary>
+        /// L予約フラグ
+        /// </summary>
+        [Column("KB_LYOYAKU")]
+        public string KbLyoyaku { get; set; }
+
+        /// <summary>
         /// 引渡年月日
         /// </summary>
         [Column("DD_HKYOTEI")]

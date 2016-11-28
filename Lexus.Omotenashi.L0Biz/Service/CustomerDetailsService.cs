@@ -317,14 +317,119 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
         }
 
-        public CustomerDetailsReservationModel LoadCustomerDetailsReservation(string cdKaisya, string cdTenpo, int cdYoyaku)
+        /// <summary>
+        /// 予約情報を読み込みます。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public CustomerDetailsReservationListModel LoadCustomerDetailsReservation(string cdKaisya, string cdTenpo, decimal? cdYoyaku, decimal? cdRtt)
         {
-            var data = new CustomerDetailsReservationModel();
+            var data = new CustomerDetailsReservationListModel();
+            data.CdKaisya = cdKaisya;
+            data.CdTenpo = cdTenpo;
+
+            var mokutekiList = DbContext.CustomerDetails.GetMokutekiList(cdKaisya, cdTenpo);
+            foreach (var mokuteki in mokutekiList)
+            {
+                data.MokutekiList.Add(new CustomerDetailsReservationMokutekiModel(mokuteki));
+            }
+            var nyusyukkoMaster = DbContext.CustomerDetails.GetNyusyukkoMaster(cdKaisya, cdTenpo);
+
+            if (cdYoyaku.HasValue && cdYoyaku != 0)
+            {
+                // 指定された予約IDの予約情報読み込み
+                data.CdYoyaku = cdYoyaku.Value;
+                var dto = DbContext.CustomerDetails.GetReservation(cdYoyaku.Value);
+                if (dto != null)
+                {
+                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster));
+                }
+            }
+            else if (cdRtt.HasValue && cdRtt != 0)
+            {
+                // 来店通知IDに紐づく予約情報読み込み
+                data.CdRtt = cdRtt.Value;
+                var list = DbContext.CustomerDetails.GetReservationList(cdRtt.Value);
+                foreach (var dto in list)
+                {
+                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster));
+                }
+            }
+            else
+            {
+                // 新規予約入力
+                var reserve = new CustomerDetailsReservationModel();
+                reserve.KbLYoyaku = "1";
+                reserve.CdKaisya = cdKaisya;
+                reserve.CdTenpo = cdTenpo;
+                reserve.DtYoyaku = DateTime.Now.ToString("yyyyMMdd");
+                reserve.Checked = true;
+                data.ReserveList.Add(reserve);
+            }
+
             return data;
         }
 
-        public void CommitCustomerDetailsReservation(CustomerDetailsReservationModel reservation)
+        /// <summary>
+        /// 予約情報を保存します。
+        /// </summary>
+        /// <param name="reservation"></param>
+        public void CommitCustomerDetailsReservation(CustomerDetailsReservationListModel reservation)
         {
+            foreach (var reserve in reservation.ReserveList)
+            {
+                if (reserve.KbLYoyaku == "1")
+                {
+                    if (reserve.CdYoyaku == 0)
+                    {
+                        CreateReservation(reserve);
+                    }
+                    else
+                    {
+                        UpdateReservation(reserve);
+                    }
+                }
+            }
+
+            if (reservation.CdRtt > 0)
+            {
+                foreach (var reserve in reservation.ReserveList)
+                {
+                    if (reserve.Checked)
+                    {
+                        ServiceContext.ReservationsCustomer.Visit(reserve.CdYoyaku, reservation.CdRtt);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 予約情報を作成します。
+        /// </summary>
+        /// <param name="reserve"></param>
+        public void CreateReservation(CustomerDetailsReservationModel reserve)
+        {
+            if (reserve.CdUserCstmr == reserve.CdCstmr)
+            {
+                reserve.CdUserCstmr = 0;
+            }
+            reserve.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
+            ReservationDTO dto = reserve.GetReservationDTO();
+            DbContext.CustomerDetails.CreateReservation(dto, reserve.CdUserCstmr);
+            
+        }
+
+        /// <summary>
+        /// 予約情報を更新します。
+        /// </summary>
+        /// <param name="reserve"></param>
+        public void UpdateReservation(CustomerDetailsReservationModel reserve)
+        {
+            ReservationDTO dto = reserve.GetReservationDTO();
+            DbContext.CustomerDetails.UpdateReservation(dto);
         }
 
         /// <summary>

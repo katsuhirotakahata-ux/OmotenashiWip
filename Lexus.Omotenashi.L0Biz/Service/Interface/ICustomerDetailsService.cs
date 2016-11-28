@@ -17,9 +17,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 
         void CommitCustomerDetailsECare(CustomerDetailsECareListModel ecar);
 
-        CustomerDetailsReservationModel LoadCustomerDetailsReservation(string cdKaisya, string cdTenpo, int cdYoyaku);
+        CustomerDetailsReservationListModel LoadCustomerDetailsReservation(string cdKaisya, string cdTenpo, decimal? cdYoyaku, decimal? cdRtt);
 
-        void CommitCustomerDetailsReservation(CustomerDetailsReservationModel reservation);
+        void CommitCustomerDetailsReservation(CustomerDetailsReservationListModel reservation);
 
         CustomerDetailsTodoListModel LoadCustomerDetailsTodoList(string cdKaisya, string cdTenpo, decimal? cdTodoId);
 

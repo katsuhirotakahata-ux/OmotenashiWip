@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using Lexus.Omotenashi.L0DbAccess.DTO;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,6 +21,68 @@ namespace Lexus.Omotenashi.L0Biz.Models
         }
 
         /// <summary>
+        /// 予約情報DTOで初期化
+        /// </summary>
+        /// <param name="dto"></param>
+        public CustomerDetailsReservationModel(ReservationDTO dto, Dictionary<string, string> nyusyukkoDict)
+        {
+            CdYoyaku = decimal.Parse(dto.CdYoyaku);
+            CdKaisya = dto.CdKaisya;
+            CdTenpo = dto.CdTenpo;
+            DtYoyaku = dto.DtYoyaku;
+            TmYotei = dto.TmYotei;
+            CdSmbYoyaku = dto.CdSmbyoyaku;
+            CdMokuteki = dto.CdMokuteki;
+            MjMokuP = dto.MjMokup;
+            CdNyusyukko = dto.CdNyushukko;
+            if (!string.IsNullOrEmpty(CdNyusyukko) && nyusyukkoDict.ContainsKey(CdNyusyukko))
+            {
+                MjNyusyukko = nyusyukkoDict[CdNyusyukko];
+            }
+            MjDaisyame = dto.MjDaisyame;
+            MjZyuyoMem = dto.MjZyuyomem;
+            if (!string.IsNullOrEmpty(dto.CdVcl))
+            {
+                CdVcl = decimal.Parse(dto.CdVcl);
+            }
+            if (!string.IsNullOrEmpty(dto.CdCstmr))
+            {
+                CdCstmr = decimal.Parse(dto.CdCstmr);
+            }
+            DdHkYotei = dto.DdHkyotei;
+            TmHkYotei = dto.TmHkyotei;
+            KbLYoyaku = dto.KbLyoyaku;
+            Checked = true;
+        }
+
+        /// <summary>
+        /// 予約情報DTOを取得します。
+        /// </summary>
+        /// <returns></returns>
+        public ReservationDTO GetReservationDTO()
+        {
+            ReservationDTO dto = new ReservationDTO();
+            dto.CdYoyaku = (CdYoyaku == 0) ? string.Empty : CdYoyaku.ToString();
+            dto.CdKaisya = CdKaisya;
+            dto.CdTenpo = CdTenpo;
+            dto.DtYoyaku = DtYoyaku ?? string.Empty;
+            dto.TmYotei = TmYotei ?? string.Empty;
+            dto.CdMokuteki = CdMokuteki ?? string.Empty;
+            dto.MjMokup = MjMokuP ?? string.Empty;
+            dto.CdNyushukko = CdNyusyukko ?? string.Empty;
+            dto.MjZyuyomem = MjZyuyoMem ?? string.Empty;
+            dto.CdVcl = (CdVcl == 0) ? string.Empty : CdVcl.ToString();
+            dto.CdCstmr = (CdCstmr == 0) ? string.Empty : CdCstmr.ToString();
+            return dto;
+        }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        [JsonProperty(PropertyName = "yoyakuId")]
+        public decimal CdYoyaku { get; set; }
+
+        /// <summary>
         /// 会社コード
         /// </summary>
         [JsonProperty(PropertyName = "kaisyaCd")]
@@ -38,12 +101,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string DtYoyaku { get; set; }
 
         /// <summary>
-        /// 予約ID
-        /// </summary>
-        [JsonProperty(PropertyName = "yoyakuId")]
-        public int CdYoyaku { get; set; }
-
-        /// <summary>
         /// 予約時刻
         /// </summary>
         [JsonProperty(PropertyName = "yoyakuTime")]
@@ -56,27 +113,81 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string CdSmbYoyaku { get; set; }
 
         /// <summary>
-        /// 来店目的
+        /// 来店目的コード
         /// </summary>
-        [JsonProperty(PropertyName = "mokuteki")]
-        public string mjMokuteki { get; set; }
+        [JsonProperty(PropertyName = "mokutekiCd")]
+        public string CdMokuteki { get; set; }
 
         /// <summary>
-        /// 活動名称
+        /// 通知用来店目的名称(PCモニタ)
         /// </summary>
-        [JsonProperty(PropertyName = "katudo")]
-        public string mjKatudo { get; set; }
+        [JsonProperty(PropertyName = "mokutekiNamePc")]
+        public string MjMokuP { get; set; }
+
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [JsonProperty(PropertyName = "nyusyukkoCd")]
+        public string CdNyusyukko { get; set; }
+
+        /// <summary>
+        /// 入出庫区分名
+        /// </summary>
+        [JsonProperty(PropertyName = "nyusyukkoName")]
+        public string MjNyusyukko { get; set; }
+
+        /// <summary>
+        /// 代車車名
+        /// </summary>
+        [JsonProperty(PropertyName = "daisyaName")]
+        public string MjDaisyame { get; set; }
+
+        /// <summary>
+        /// 重要メモ
+        /// </summary>
+        [JsonProperty(PropertyName = "memo")]
+        public string MjZyuyoMem { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [JsonProperty(PropertyName = "vclCd")]
+        public decimal CdVcl { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [JsonProperty(PropertyName = "cstmrCd")]
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 利用者顧客ID
+        /// </summary>
+        [JsonProperty(PropertyName = "userCstmrCd")]
+        public decimal CdUserCstmr { get; set; }
 
         /// <summary>
         /// 引渡年月日
         /// </summary>
         [JsonProperty(PropertyName = "deliveryDate")]
-        public string ddHkYotei { get; set; }
+        public string DdHkYotei { get; set; }
 
         /// <summary>
         /// 引渡時間
         /// </summary>
         [JsonProperty(PropertyName = "deliveryTime")]
-        public string tmHkYotei { get; set; }
+        public string TmHkYotei { get; set; }
+
+        /// <summary>
+        /// L予約フラグ
+        /// </summary>
+        [JsonProperty(PropertyName = "lYoyakuFlag")]
+        public string KbLYoyaku { get; set; }
+
+        /// <summary>
+        /// チェック
+        /// </summary>
+        [JsonProperty(PropertyName = "checked")]
+        public bool Checked { get; set; }
     }
 }

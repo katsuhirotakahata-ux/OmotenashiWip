@@ -48,6 +48,7 @@
     <Compile Include="DTO\FamilyBirthdayDTO.cs" />
     <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DTO\MessageDTO.cs" />
+    <Compile Include="DTO\MokutekiDTO.cs" />
     <Compile Include="DTO\NotificationDestinationDTO.cs" />
     <Compile Include="DTO\OC9L00212DTO.cs" />
     <Compile Include="DTO\OC9L00213DTO.cs" />
