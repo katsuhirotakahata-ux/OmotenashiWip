@@ -42,6 +42,7 @@
   <ItemGroup>
     <Compile Include="AtscLoginRepository.cs" />
     <Compile Include="CustomerDetailsRepository.cs" />
+    <Compile Include="DTO\CustomerDetailsCarDTO.cs" />
     <Compile Include="DTO\CautionDTO.cs" />
     <Compile Include="DTO\ECareDTO.cs" />
     <Compile Include="DTO\FamilyBirthdayDTO.cs" />

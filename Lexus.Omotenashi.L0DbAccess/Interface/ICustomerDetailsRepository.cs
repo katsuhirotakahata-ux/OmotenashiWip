@@ -1,9 +1,9 @@
-﻿using Lexus.Omotenashi.L0DbAccess.DTO;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
@@ -25,6 +25,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         void UpdateTodoList(TodoDTO todo);
         void UpdateReservationListTodoId(decimal cdYoyaku, decimal? cdTodoId);
         void UpdateRaitenTsuchiListTodoId(decimal cdRtt, decimal? cdTodoId);
+
+        CustomerDetailsCarDTO GetCustomerDetailsCar(decimal cdVcl, decimal cdCstmr);
+        void UpdateCustomerDetailsCar(CustomerDetailsCarDTO car);
 
         List<CautionDTO> GetCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr);
         string GetZyuyoMemo(string cdKaisya, decimal cdCstmr);

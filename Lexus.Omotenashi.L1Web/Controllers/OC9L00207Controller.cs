@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Newtonsoft.Json;
 
 namespace Lexus.Omotenashi.L1Web.Controllers
 {
@@ -27,33 +28,40 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <returns>車両情報</returns>
-        public object Load(string kaisyaCd, int vclCd, int cstmrCd)
+        [HttpPost]
+        public ActionResult Load(decimal vclCd, decimal cstmrCd)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}", kaisyaCd, vclCd, cstmrCd));
+            Log.Trace(string.Format("Begin. vclCd:{0}, cstmrCd:{1}", vclCd, cstmrCd));
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00207", this.Context);
-            var car = l0Context.CustomerDetailsService.LoadCustomerDetailsCar(kaisyaCd, vclCd, cstmrCd);
+            var car = l0Context.CustomerDetailsService.LoadCustomerDetailsCar(vclCd, cstmrCd);
+            var content = Content(JsonConvert.SerializeObject(car), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-            return car;
+            return content;
         }
 
         /// <summary>
         /// 車両情報を保存します。
         /// </summary>
-        /// <param name="car">車両情報</param>
+        /// <param></param>
         /// <returns>正常終了時は"OK"</returns>
-        public object Commit(CustomerDetailsCarModel car)
+        [HttpPost]
+        public object Commit()
         {
             try
             {
                 var watch = Stopwatch.StartNew();
+                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var car = JsonConvert.DeserializeObject<CustomerDetailsCarModel>(str);
                 Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}", car.CdKaisya, car.CdVcl, car.CdCstmr));
 
+                this.Context.Start();
                 L0ServiceContext l0Context = new L0ServiceContext("OC9L00207", this.Context);
                 l0Context.CustomerDetailsService.CommitCustomerDetailsCar(car);
+                this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 

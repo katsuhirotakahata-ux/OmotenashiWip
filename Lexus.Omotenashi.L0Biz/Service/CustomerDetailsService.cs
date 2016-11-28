@@ -1,13 +1,10 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+﻿using System;
+using System.Linq;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -204,14 +201,77 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 && string.IsNullOrEmpty(user.KjOkyakum));
         }
 
-        public CustomerDetailsCarModel LoadCustomerDetailsCar(string cdKaisya, int cdVcl, int cdCstmr)
+        /// <summary>
+        /// おもてなし_車両基本を読み込む
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>車両情報クラス</returns>
+        public CustomerDetailsCarModel LoadCustomerDetailsCar(decimal cdVcl, decimal cdCstmr)
         {
             var data = new CustomerDetailsCarModel();
+            if (cdVcl == 0)
+            {
+                return null;
+            }
+
+            // おもてなし_車両基本を取得する
+            // ※更新時に全データをAPIに渡す必要があるため、画面部品に関係無いデータも全て取得
+            var car = this.DbContext.CustomerDetails.GetCustomerDetailsCar(cdVcl, cdCstmr);
+            if (car == null) 
+            {
+                return null;
+            }
+            else 
+            {
+                data.CdVcl = car.CdVcl;
+                data.CdCstmr = car.CdCstmr;
+                data.CdKaisya = car.CdKaisya;
+                data.CdNoRikusi = car.CdNoRikusi;
+                data.KjRikusiM = car.KjRikusiM;
+                data.KbNoSyasyu = car.KbNoSyasyu;
+                data.CdNoGyotai = car.CdNoGyotai;
+                data.CdNoGyotaiD = car.CdNoGyotaiD;
+                data.NoNoSeiri = car.NoNoSeiri;
+                data.MjSyamei = car.MjSyamei;
+                data.MjColor = car.MjColor;
+                data.DdSyotoro = car.DdSyotoro;
+                data.CdHankaisy = car.CdHankaisy;
+                data.CdHantenpo = car.CdHantenpo;
+                data.MjFrameKat = car.MjFrameKat;
+                data.NoFrame = car.NoFrame;
+            }
+
             return data;
         }
 
+        /// <summary>
+        /// おもてなし_車両基本を保存する
+        /// </summary>
+        /// <param name="car">車両情報クラス</param>
         public void CommitCustomerDetailsCar(CustomerDetailsCarModel car)
         {
+            var data = new CustomerDetailsCarDTO();
+            data.CdVcl = car.CdVcl;
+            data.CdCstmr = car.CdCstmr;
+            data.CdKaisya = car.CdKaisya;
+            data.CdNoRikusi = car.CdNoRikusi;
+            data.KjRikusiM = car.KjRikusiM;
+            data.KbNoSyasyu = car.KbNoSyasyu;
+            data.CdNoGyotai = car.CdNoGyotai;
+            data.CdNoGyotaiD = car.CdNoGyotaiD;
+            data.NoNoSeiri = car.NoNoSeiri;
+            data.MjSyamei = car.MjSyamei;
+            data.MjColor = car.MjColor;
+            data.DdSyotoro = car.DdSyotoro;
+            data.CdHankaisy = car.CdHankaisy;
+            data.CdHantenpo = car.CdHantenpo;
+            data.MjFrameKat = car.MjFrameKat;
+            data.NoFrame = car.NoFrame;
+
+            // TODO: おもてなし_車両基本の登録APIを呼ぶ
+            // APIの提供待ち
+            //this.DbContext.CustomerDetails.UpdateCustomerDetailsCar(data);
         }
 
         /// <summary>

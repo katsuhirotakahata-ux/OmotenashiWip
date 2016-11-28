@@ -1,9 +1,5 @@
-﻿using Lexus.Omotenashi.L0Biz.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -13,7 +9,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 
         void CommitCustomerDetailsPerson(CustomerDetailsPersonModel person);
 
-        CustomerDetailsCarModel LoadCustomerDetailsCar(string cdKaisya, int cdVcl, int cdCstmr);
+        CustomerDetailsCarModel LoadCustomerDetailsCar(decimal cdVcl, decimal cdCstmr);
 
         void CommitCustomerDetailsCar(CustomerDetailsCarModel car);
 
