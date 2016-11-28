@@ -75,7 +75,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
-                    command.Add(":CD_OUTAISC", dto.CdOutaisc);
+                    command.Add(":CD_OUTAISC", dto.CdOutaisc ?? string.Empty);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":CD_RTT", dto.CdRtt);
@@ -144,9 +144,9 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     if (fgSiyosya)
                     {
-                        command.Add(":KN_SIYOSEI", dto.KnSiyosei);
-                        command.Add(":KN_SIYOMEI", dto.KnSiyomei);
-                        command.Add(":KJ_SIYOM", dto.KjSiyom);
+                        command.Add(":KN_SIYOSEI", dto.KnSiyosei ?? string.Empty);
+                        command.Add(":KN_SIYOMEI", dto.KnSiyomei ?? string.Empty);
+                        command.Add(":KJ_SIYOM", dto.KjSiyom ?? string.Empty);
                     }
 
                     command.Add(":KJ_TANSCMEI", dto.KjTanscmei ?? string.Empty);
@@ -201,10 +201,19 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     // パラメータ構築
                     command.Add(":CD_VCL", dto.CdVcl);
-                    command.Add(":MJ_SYASYU", dto.MjSyasyu);
-                    command.Add(":MJ_COLOR", dto.MjColor);
-                    command.Add(":DT_SHODO", dto.DtShodo);
-                    command.Add(":MJ_KONYUTENPO", dto.MjKonyutenpo);
+                    command.Add(":MJ_SYASYU", dto.MjSyasyu ?? string.Empty);
+                    command.Add(":MJ_COLOR", dto.MjColor ?? string.Empty);
+
+                    if (dto.DtShodo == null)
+                    {
+                        command.Add(":DT_SHODO", DBNull.Value);
+                    }
+                    else
+                    {
+                        command.Add(":DT_SHODO", dto.DtShodo);
+                    }
+
+                    command.Add(":MJ_KONYUTENPO", dto.MjKonyutenpo ?? string.Empty);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":CD_RTT", dto.CdRtt);
