@@ -327,6 +327,9 @@ relationClick = function (e) {
             $('.original').removeClass('original');
             $(this).closest('.visitorInfo').addClass('original');
             $('input', '.original').attr('readonly', true);
+        } else {
+            $(this).closest('.visitorInfo').removeClass('original');
+            $(this).closest('.visitorInfo').find("input").attr('readonly', false);
         }
         $(this).addClass('activebtn');
         $(this).siblings('.inputRowBox1').removeClass('activebtn');
