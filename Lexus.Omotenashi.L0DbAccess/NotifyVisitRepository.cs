@@ -1096,7 +1096,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             // 実行
             DataTable dt = new DataTable();
-            //this.Fill(dt, command);
+            this.Fill(dt, command);
 
             return dt;
         }
