@@ -181,5 +181,26 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return ret;
         }
 
+        /// <summary>
+        /// 同伴者分割
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        [HttpPost]
+        public int CopyFaceChip(decimal rttCd, decimal CstmrCd, decimal ChipNo)
+        {
+            //「AC9L30322 コピーチップ登録」を呼び出し、コピーチップを作成する
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. rttCd:{0}, CstmrCd:{1}, ChipNo:{2}", rttCd, CstmrCd, ChipNo));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+            l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return 0;
+        }
+
     }
 }

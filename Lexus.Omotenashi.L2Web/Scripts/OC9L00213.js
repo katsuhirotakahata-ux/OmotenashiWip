@@ -107,7 +107,7 @@ OC9L00213.commit = function() {
     contentType: 'application/json',
     data: JSON.stringify(data),
     success: function (msg) {
-        if (msg.ResultCode == 'OK') {
+        if (msg.ResultCode == 'OK' || msg.ResultCode == 'NOUPDATE') {
             dfd.resolve();
             //他部品との連携処理
             if (fCallBackCommit && (typeof fCallBackCommit === 'function')) {
@@ -229,6 +229,31 @@ OC9L00213.setModel = function(data) {
         if (!$(this).closest('.visitorInfo').hasClass('modified')) {
             $(this).closest('.visitorInfo').addClass('modified');
         }
+    });
+
+    //同伴者分割
+    $('.faceSplit').on('click', function () {
+        var selectChip = $(".faceChip.FSelected");
+        var visitorInfo = {
+            rttCd: OC9L00213.RaitenTutiId,
+            CstmrCd: $(selectChip).attr('id'),
+            ChipNo: $('img', $(selectChip)).attr('id'),
+        };
+        var dfd = jQuery.Deferred();
+        $.ajax({
+            type: 'POST',
+            url: OC9L00213.controllerPath + '/CopyFaceChip',
+            data: visitorInfo,
+            success: function (data) {
+                alert("コピーチップを作成しました。");
+                dfd.resolve();
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                console.error(XMLHttpRequest);
+                dfd.reject('同伴者分割に失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            }
+        });
+        return dfd.promise();
     });
 }
 
@@ -369,7 +394,7 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
  */
 OC9L00213.getModel = function () {
     var actionFlg = 0;
-    var data = { visitorList: [] };
+    var data = { visitorList: new Array(0) };
     $('.visitorInfo').each(function (index, element) {
         var zokugaraKb = $('.inputRowBoxArea .activebtn', element).index();
         if (zokugaraKb > 4) { zokugaraKb = 9 };
