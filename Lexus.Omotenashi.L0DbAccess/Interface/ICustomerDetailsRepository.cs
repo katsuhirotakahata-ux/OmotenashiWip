@@ -17,6 +17,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         List<StaffDTO> GetStaffPairList(string cdKaisya, string cdTenpo);
 
         List<StaffDTO> GetStaffList(string cdKaisya, string cdTenpo);
+        List<ECareDTO> GetECareList(string cdKaisya, decimal cdVcl, decimal cdCstmr, string date);
         List<TodoDTO> GetTodoList(decimal cdTodoId);
         decimal GetTodoId();
         void DeleteTodoList(decimal cdTodoId);

@@ -278,6 +278,47 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// eケア情報を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="date">6カ月前の日付</param>
+        /// <returns>eケア情報</returns>
+        public List<ECareDTO> GetECareList(string cdKaisya, decimal cdVcl, decimal cdCstmr, string date)
+        {
+            string sql =
+                "SELECT TVWL901T.DT_WNGHASEI "
+              + "     , TVWL901T.MJ_WNGNAIYO "
+              + "     , TVWL901T.MJ_SYSURL "
+              + "     , TVWL901T.MJ_ITRURL "
+              + "  FROM TVWL901T "
+              + "  LEFT JOIN TVWL011T "
+              + "    ON TVWL011T.CD_KAISYA = TVWL901T.CD_KAISYA "
+              + "   AND TVWL011T.MJ_FRAMEKAT = TVWL901T.MJ_FRAMEKAT "
+              + "   AND TVWL011T.NO_FRAME = TVWL901T.NO_FRAME "
+              + " WHERE TVWL011T.CD_KAISYA = :CD_KAISYA "
+              + "   AND TVWL011T.CD_VCL = :CD_VCL "
+              + "   AND TVWL011T.CD_CSTMR = :CD_CSTMR "
+              + "   AND TVWL901T.DT_WNGHASEI >= :DT_WNGHASEI "
+              + " ORDER BY TVWL901T.DT_WNGHASEI ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
+            command.Add(":DT_WNGHASEI", date);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            var list = new List<ECareDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+        }
+
+        /// <summary>
         /// ToDoリストを取得します。
         /// </summary>
         /// <param name="cdTodoId">ToDoリストID</param>

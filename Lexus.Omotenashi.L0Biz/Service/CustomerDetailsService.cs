@@ -214,9 +214,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
         }
 
-        public CustomerDetailsECareListModel LoadCustomerDetailsECare(string cdKaisya, int cdVcl, int cdCstmr)
+        /// <summary>
+        /// eケア情報を読み込みます。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public CustomerDetailsECareListModel LoadCustomerDetailsECare(string cdKaisya, decimal cdVcl, decimal cdCstmr)
         {
             var data = new CustomerDetailsECareListModel();
+
+            // 半月前の日付を取得
+            string date = DateTime.Now.AddMonths(-6).ToString("yyyyMMdd");
+            var eCareList = DbContext.CustomerDetails.GetECareList(cdKaisya, cdVcl, cdCstmr, date);
+            foreach (var eCareDto in eCareList)
+            {
+                data.ECareList.Add(new CustomerDetailsECareModel(eCareDto));
+            }
             return data;
         }
 

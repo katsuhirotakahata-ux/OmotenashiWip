@@ -34,6 +34,16 @@ OC9L00208.vclCd = 0;
 OC9L00208.cstmrCd = 0;
 
 /**
+ * eケア情報
+ */
+OC9L00208.eCareList = new Array();
+
+/**
+ * 一覧URL
+ */
+OC9L00208.listUrl = '';
+
+/**
  * eケア情報を読み込みます。
  * @param {string} kaisyaCd - 会社コード
  * @param {number} vclCd - 車両ID
@@ -84,6 +94,12 @@ var SELECTED_LIST_ROW = 'common-details-selected-list-row';
 var HIDE_BIRTHDAY_MARK = 'common-details-hide-birthday-mark';
 
 /**
+ * 選択されたリストの行であることを示すクラス名
+ * @const {string}
+ */
+OC9L00208.SELECTED_LIST_ROW = 'common-details-selected-list-row';
+
+/**
  * 一週間を示すミリ秒
  * @const {number}
  */
@@ -130,9 +146,13 @@ var PROC_TYPE = {
  * @param {Object} data - eケア情報
  */
 OC9L00208.setECare = function(data) {
-  // TODO: ダミーじゃない処理を作成する
-  var dummy = OC9L00208.getDummyData();
-  OC9L00208.setDummyData(dummy);
+  OC9L00208.eCareList = data.eCareList;
+  $('#common-details-ecare').find('tr:gt(0)').remove();
+  if (data.eCareList != null) {
+    for (var i = 0; i < data.eCareList.length; i++) {
+      addCustomerDetailsEcare(data.eCareList[i]);
+    }
+  }
 }
 
 /**
@@ -141,46 +161,7 @@ OC9L00208.setECare = function(data) {
  */
 OC9L00208.getECare = function() {
   var data = new Object();
-  // TODO: ちゃんとした値を取得する
   return data;
-}
-
-/**
- * ダミーデータを取得
- * @return {Object} ダミーデータ
- */
-OC9L00208.getDummyData = function() {
-  // テスト用データを戻す
-  var reservation = new Object();
-
-  // eケア
-  reservation.ecare = new Array();
-  var ecare1 = new Object();
-  ecare1.content = 'ウォッシャー残量不足';
-  ecare1.date = '2016/07/18';
-  ecare1.status = '';
-  reservation.ecare.push(ecare1);
-
-  var ecare2 = new Object();
-  ecare2.content = '後席の内部センサ故障';
-  ecare2.date = '2016/07/21';
-  ecare2.status = '連絡済';
-  reservation.ecare.push(ecare2);
-
-  return reservation;
-}
-
-/**
- * ダミーデータを画面に設定する
- * @param {Object} reservation - ダミーデータ
- */
-OC9L00208.setDummyData = function(reservation) {
-
-  // eケア
-  $('#common-details-ecare').find('tr:gt(0)').remove();
-  for (var i = 0; i < reservation.ecare.length; i++) {
-    addCustomerDetailsEcare(reservation.ecare[i]);
-  }
 }
 
 /**
@@ -191,8 +172,13 @@ function addCustomerDetailsEcare(ecare) {
   var tr = $('<tr></tr>');
   tr.append(createTextCol(null, ecare.content));
   tr.append(createTextCol(null, ecare.date));
-  tr.append(createTextCol(null, ecare.status));
+  tr.append(createTextCol(null, ''));
+  tr.append('<input type="hidden" class="url" value="' + ecare.sysUrl + '" />');
+  tr.on('click', OC9L00208.clickRow);
   $('#common-details-ecare').append(tr);
+  if (ecare.listUrl) {
+    OC9L00208.listUrl = ecare.listUrl;
+  }
 }
 
 /**
