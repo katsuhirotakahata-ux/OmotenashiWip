@@ -233,7 +233,7 @@
                             {visitor.number}
                         </span>
                         <span style="overflow: hidden; height: 18px; width: 45%; text-align: right;">
-                            テーブル：{L3Common.isNullOrEmpty(visitor) && L3Common.isNullOrEmpty(visitor.tableNo.no) ? '' : visitor.tableNo.no}
+                            テーブル：{visitor.tableNo}
                         </span>
                     </div>
                     <div class="L30302-row">

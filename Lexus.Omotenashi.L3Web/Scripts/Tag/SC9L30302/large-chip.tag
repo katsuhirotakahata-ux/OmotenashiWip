@@ -292,7 +292,6 @@
 
          // テーブルNo情報設定
          self.tables = self.app.areas[self.areaCd].tables;
-         self.visitor.tableNo = self.tables[0];
 
          self.update();
      };
@@ -394,14 +393,6 @@
          if (self.id == arg.rttId && self.no == arg.chipNo)
              self.refresh();
      })
-
-     /**
-      * テーブルNo選択
-      */
-     self._onChangeTableNo = function(e) {
-         self.visitor.tableNo = parseInt(e.target.value);
-         e.stopPropagation();
-     }
 
      self._dummy = function(e) {
          e.stopPropagation();

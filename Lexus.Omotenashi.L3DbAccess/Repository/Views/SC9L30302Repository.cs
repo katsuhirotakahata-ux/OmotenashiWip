@@ -105,19 +105,23 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L301M.KB_MANSEKI,
                         L304M.CD_CAMERA
                       FROM
-                        TVWL312M L312M,
-                        TVWL301M L301M,
+                        TVWL301M L301M
+                      LEFT JOIN
+                        TVWL312M L312M
+                      ON
+                            L301M.CD_KAISYA = L312M.CD_KAISYA
+                        AND L301M.CD_TENPO  = L312M.CD_TENPO
+                        AND L301M.CD_TAREA  = L312M.CD_TAREA
+                      LEFT JOIN
                         TVWL304M L304M
+                      ON
+                        L301M.CD_TAREA = L304M.CD_TAREA
                       WHERE
                             L301M.CD_KAISYA = :kaisyaCd
                         AND L301M.CD_TENPO  = :tenpoCd
-                        AND L301M.CD_KAISYA = L312M.CD_KAISYA(+)
-                        AND L301M.CD_TENPO  = L312M.CD_TENPO(+)
-                        AND L301M.CD_TAREA  = L312M.CD_TAREA(+)
-                        AND (L312M.NO_DISPAREA IS NOT NULL OR
-                             L301M.KB_TAREA = :raiten OR
-                             L301M.KB_TAREA = :gaishutsu)
-                        AND L301M.CD_TAREA  = L304M.CD_TAREA(+)";
+                        AND (   L312M.NO_DISPAREA IS NOT NULL
+                             OR L301M.KB_TAREA = :raiten
+                             OR L301M.KB_TAREA = :gaishutsu)";
                 if (!string.IsNullOrEmpty(areaCd))
                 {
                     cmd.CommandText +=

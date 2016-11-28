@@ -1345,7 +1345,7 @@ $(function () {
                         biz.removeChip(data.rttId, right.chipNo);
                     }
                 },
-                'キャンセル': function () {
+                'いいえ': function () {
                     $(this).dialog("close");
                 }
             }
