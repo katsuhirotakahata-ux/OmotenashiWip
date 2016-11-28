@@ -42,6 +42,10 @@
 
 <script>
     $(function () {
+
+        // 表示タイプ保持
+        var displayType = '@Model.DisplayType';
+
         /**
          * 共通部品の全データ読込
 
@@ -87,6 +91,7 @@
                     'notifyVisitId': @Model.RaitenTutiId,
                     'cstmrCd': @Model.notifyEntity.CdCstmr,
                     'cameraCd': '@Model.notifyEntity.CdGcamera',
+                    'displayType': '@Model.DisplayType'
                 },
                 success: function(data) {
                     $('#common-details').fadeOut('fast');
@@ -132,25 +137,35 @@
         });
 
         // 登録ボタン押下
-        $("#sc9l20116-regist-button").on('click', function (e) {
-            //来店通知チップのステータスチェック
-            $.ajax({
-                type: 'POST',
-                url: '../SC9L20116/CheckNotifyVisitInfo',
-                data: {
-                    'notifyVisitId': '@Model.RaitenTutiId'
-                },
-                success: function(data) {
-                    if (data=="True") {
-                        commitParts();
-                    }else {
-                        alert("MSG20116001");
+        $("#sc9l20116-regist-button").on('click', function (e) 
+        {
+            if(displayType == "1")
+            {
+                // パラメータ．処理タイプが「1：受付修正」の場合
+                commitParts();
+            }
+            else 
+            {
+                // パラメータ．処理タイプが「0：受付登録」の場合
+                // 来店通知チップのステータスチェック
+                $.ajax({
+                    type: 'POST',
+                    url: '../SC9L20116/CheckNotifyVisitInfo',
+                    data: {
+                        'notifyVisitId': '@Model.RaitenTutiId'
+                    },
+                    success: function(data) {
+                        if (data=="True") {
+                            commitParts();
+                        } else {
+                            alert(data);
+                        }
+                    },
+                    error: function(XMLHttpRequest, textStatus, errorThrown) {
+                        console.error(XMLHttpRequest);
                     }
-                },
-                error: function(XMLHttpRequest, textStatus, errorThrown) {
-                    console.error(XMLHttpRequest);
-                }
-            });
+                });
+            }
 
             return false;
         });

@@ -8,7 +8,6 @@ $(function(){
         }
     });
 
-
     //tab
     $('.tabArea').children('.inputRowTab').on('click', function(e){
         if(!$(this).hasClass('activetab')){
@@ -56,8 +55,6 @@ $(function(){
 
     //button
     $('.closebtn').on('click', function(e){
-        //parent.Common.closePopUp('00',true);
-
         if ((typeof window.parent.SC9L20116ClosePopUp) !== "function") {
             return;
         }
@@ -65,8 +62,6 @@ $(function(){
     });
 
     $('#sc9l20116-cancel-button').on('click', function (e) {
-        //parent.Common.closePopUp('00',true);
-
         if ((typeof window.parent.SC9L20116ClosePopUp) !== "function") {
             return;
         }

@@ -50,6 +50,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string ModoriTime { get; set; }
 
         /// <summary>
+        /// 処理タイプ(0：受付登録、1：受付修正)
+        /// </summary>
+        public string DisplayType { get; set; }
+
+        /// <summary>
         /// 来店通知Entity	
         /// </summary>
         public TVWL225TDTO notifyEntity { get; set; }

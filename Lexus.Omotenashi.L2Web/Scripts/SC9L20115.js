@@ -632,6 +632,15 @@ function OpenReceptionDetail(targetChip)
     var MatiGaisyutuKbn = $(targetChip).find(".mokutekiTub.active").data("matiazukbn");
     var ModoriDate = $(targetChip).find(".hkYoteiDate").val();
     var ModoriTime = $(targetChip).find(".hkYoteiTime").val();
+    var DisplayType = "";
+
+    var selecttab = $(".tabHeader.active").data("idx") + "";
+    if (selecttab == "1") {
+        DisplayType = "0";
+    }
+    else {
+        DisplayType = "1";
+    }
 
     var frame =
         $('<iframe id="POPUP_SC9L20116" class="popup" src="../SC9L20116/Index?KaisyaCode=' + KaisyaCode
@@ -642,6 +651,7 @@ function OpenReceptionDetail(targetChip)
             + '&MatiGaisyutuKbn=' + MatiGaisyutuKbn
             + '&ModoriDate=' + ModoriDate
             + '&ModoriTime=' + ModoriTime
+            + '&DisplayType=' + DisplayType
             + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
     $("#mainArea").append(frame);
