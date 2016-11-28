@@ -16,7 +16,7 @@ OC9L00215.setControllerPath = function (path) {
  * 来店者メモ情報を管理するコントローラへのパス
  */
 OC9L00215.controllerPath = 'OC9L00215';
-OC9L00215.TeicyacontrollerPath = 'SC9L30304';        /* 呈茶実績画面への遷移 */
+OC9L00215.TeicyacontrollerPath = '_OC9L00216';        /* 呈茶実績画面への遷移 */
 
 /**
  * 内部メモリ

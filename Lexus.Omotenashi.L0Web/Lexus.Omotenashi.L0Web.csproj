@@ -304,7 +304,7 @@
     <Content Include="Views\Shared\_OC9L00215.cshtml">
       <SubType>Code</SubType>
     </Content>
-    <Content Include="Views\Shared\_OC9L00216.cshtml" />
+    <Content Include="Views\OC9L00216\Index.cshtml" />
     <Content Include="Views\Shared\_OC9L00217.cshtml">
       <SubType>Code</SubType>
     </Content>

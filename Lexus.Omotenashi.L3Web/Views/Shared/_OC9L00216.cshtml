@@ -1,4 +1,31 @@
-﻿@using Lexus.Omotenashi.L0Biz.Models;
+﻿@*呈茶実績登録(SC9L30304)*@
+
+@{
+    Layout = "~/Views/Shared/_PopupLayout.cshtml";
+    ViewBag.Title = "呈茶実績登録";
+    ViewBag.PopupSize = 2;   /* ポップアップ：小 */
+}
+
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/OC9L00216.css")" />
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/OC9L00216.js")"></script>
+    <script type="text/javascript">
+
+        OC9L00216.setControllerPath('@Url.Content("~/OC9L00216")');
+
+        /* 共通パラメータ登録 */
+        L00216.Load('@Model.CdTarea', '@Model.CdTableNo', '@Model.CdTableNo', '@Model.KbTsiji');
+    </script>
+}
+
+
+@Html.Partial("_OC9L00216")
+
+
 
 <div class="L00216-Popup">
     <div class="L00216-Body">

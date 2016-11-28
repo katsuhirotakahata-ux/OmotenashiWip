@@ -10,6 +10,21 @@ var L00216Biz;
 var L00216Model;
 var L00216Const;
 
+OC9L00216 = function () {
+}
+
+/**
+ * 呈茶実績画面のコントロールパスを設定する
+ */
+OC9L00216.setControllerPath = function (path) {
+    OC9L00216.controllerPath = path;
+}
+
+/**
+ * 呈茶実績画面のコントロールパス
+ */
+OC9L00216.controllerPath = '~/OC9L00206';
+
 /**
  * 内部処理.
  */
@@ -93,7 +108,14 @@ var L00216Const;
 
         POPUP: 'popupFrame',
 
-        Load: function () {
+        Load: function (CdTarea, CdTableNo, initTableNo, KbTsiji) {
+
+            L00216Model.Setting.tAreaCd = CdTarea;
+            L00216Model.Setting.tableNo = CdTableNo;
+            L00216Model.Setting.initTableNo = initTableNo;
+            L00216Model.Setting.tsijiKb = KbTsiji;
+
+
             var query = L3Common.getUrlVars();
             /* パラメータ登録 */
             L00216Model.Setting.kaisyaCd = query.cdKaisya;
@@ -140,20 +162,20 @@ var L00216Const;
         /**
          * 呈茶マスタ設定画面を呼び出す処理
          */
-        onbtnTeicyaMaster: function () {
+        //onbtnTeicyaMaster: function () {
 
-            var url = L00216Model.Setting.Action.TeicyaMaster +
-                '?cdKaisya=' + L00216Model.Setting.kaisyaCd +
-                '&cdTenpo=' + L00216Model.Setting.tenpoCd;
+        //    var url = OC9L00216.controllerPath + '/M' +
+        //        '?cdKaisya=' + L00216Model.Setting.kaisyaCd +
+        //        '&cdTenpo=' + L00216Model.Setting.tenpoCd;
 
-            L3Common.openPopup({
-                src: url,
-                id: L00216.POPUP,
-                posi: [10, 3.25],
-                size: [700, 600],
-                zidx: 1000
-            });
-        },
+        //    L3Common.openPopup({
+        //        src: url,
+        //        id: L00216.POPUP,
+        //        posi: [10, 3.25],
+        //        size: [700, 600],
+        //        zidx: 1000
+        //    });
+        //},
 
         /**
          * 呈茶実績登録処理
@@ -230,7 +252,7 @@ var L00216Const;
                 })
 
                 // 最新の飲物リスト一覧を取得
-                var gm = L3Common.get(L00216Model.Setting.Action.GetTeicyaList + '?CdKaisya=' + L00216Model.Setting.kaisyaCd + '&CdTenpo=' + L00216Model.Setting.tenpoCd,
+                var gm = L3Common.get(OC9L00216.controllerPath + '/GetTeicyaList?CdKaisya=' + L00216Model.Setting.kaisyaCd + '&CdTenpo=' + L00216Model.Setting.tenpoCd,
                     function (data) {
 
                         if (data != "" || data.Result == 0) {
@@ -280,7 +302,7 @@ var L00216Const;
     L00216Biz = {
         /* 呈茶実績登録 */
         _registerTeicyaJisseki: function (para) {
-            var ps = L3Common.post(L00216Model.Setting.Action.SetJisseki,
+            var ps = L3Common.post(OC9L00216.controllerPath + '/SetJisseki',
                 {
                     kaisyaCd: L00216Model.Setting.kaisyaCd,
                     tenpoCd: L00216Model.Setting.tenpoCd,
@@ -301,7 +323,7 @@ var L00216Const;
 
         /* 呈茶指示取消 */
         _cancelTeicyaSiji: function (para) {
-            var ps = L3Common.post(L00216Model.Setting.Action.SetSiji,
+            var ps = L3Common.post(OC9L00216.controllerPath + '/SetSiji',
                 {
                     kaisyaCd: L00216Model.Setting.kaisyaCd,
                     tenpoCd: L00216Model.Setting.tenpoCd,
@@ -342,10 +364,10 @@ $(function () {
     // 画面読み込み時呈茶指示取消ボタンの有効判定
     L00216.isbtnTeicyaSiji();
 
-    /* 呈茶マスタ設定のポップアップイベント */
-    $("#L00216_btnTeicyMaster").on('click', function (e) {
-        return L00216.onbtnTeicyaMaster(this);
-    });
+    ///* 呈茶マスタ設定のポップアップイベント */
+    //$("#L00216_btnTeicyMaster").on('click', function (e) {
+    //    return L00216.onbtnTeicyaMaster(this);
+    //});
 
     /* 閉じるボタンイベント */
     $("#L3_btnPopUpClose").on('click', function (e) {

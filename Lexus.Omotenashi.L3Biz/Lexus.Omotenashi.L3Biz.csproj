@@ -53,7 +53,6 @@
     <Compile Include="Interface\IL3PushNotifyService.cs" />
     <Compile Include="Interface\Views\ISC9L30302Service.cs" />
     <Compile Include="Interface\Views\ISC9L30303Service.cs" />
-    <Compile Include="Interface\Views\ISC9L30304Service.cs" />
     <Compile Include="Interface\Views\ISC9L30305Service.cs" />
     <Compile Include="Interface\Views\ISC9L30313Service.cs" />
     <Compile Include="Interface\Views\ISC9L30321Service.cs" />
@@ -72,7 +71,6 @@
     <Compile Include="Service\L3ServiceContext.cs" />
     <Compile Include="Service\Views\SC9L30302Service.cs" />
     <Compile Include="Service\Views\SC9L30303Service.cs" />
-    <Compile Include="Service\Views\SC9L30304Service.cs" />
     <Compile Include="Service\Views\SC9L30305Service.cs" />
     <Compile Include="Service\Views\SC9L30313Service.cs" />
     <Compile Include="Service\Views\SC9L30321Service.cs" />
