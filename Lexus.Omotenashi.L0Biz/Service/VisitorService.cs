@@ -17,7 +17,7 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    
+
     public class VisitorService : BaseService<L0ServiceContext, L0DbAccessContext>, IVisitorService
     {
 
@@ -39,8 +39,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             OK = 0                            /* Errなし                    */
         }
-       
-                   
+
+
         #endregion
 
         #region メソッド
@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
-            
+
             DateTime now = DateTime.Now; // 現在時刻
 
             //// 来店者情報を作成
@@ -91,9 +91,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //    InsertSyaryoIdoRirekiStatus(ck, arg, now, txn);
             //}
 
-            Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Info(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
-         
+
         }
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public int DelVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal[] cstmrCd)
         {
             var ret = (int)ErrCode.OK;
-            Log.Info(string.Format("DilVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+            Log.Info(string.Format("DelVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
             var watch = Stopwatch.StartNew();
             // 必須項目チェック
@@ -118,38 +118,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
             //顧客IDの数だけループ開始
-            for (int i = 0; i < cstmrCd.Length; i++ )
+            for (int i = 0; i < cstmrCd.Length; i++)
             {
-                int cnt = 0;
-                cnt = DelUpdeatVisitor(kaisyaCd, tenpoCd, rttCd, cstmrCd[i]);
-                
+                DelUpdateVisitor(kaisyaCd, tenpoCd, rttCd, cstmrCd[i]);
             }
 
-            //TODO 顔写真登録を呼び出す
-            var set = SetMainChipCustomer(kaisyaCd, tenpoCd, rttCd);
-            if(set == 0)
-                //TODO 顔写真登録をを呼び出して戻り値が失敗の場合記述
+            // 顔写真登録を呼び出す
+            ret = SetMainChipCustomer(kaisyaCd, tenpoCd, rttCd);
 
-            Log.Info(string.Format("DilVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            return ret;
-        }
-
-        private int DelUpdeatVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
-        {
-            SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
-            var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
-            if (ret == 0)
-                throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
-                                                         "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-                                                         " tenpoCd:" + tenpoCd +
-                                                         " RttCd:" + rttCd.ToString() +
-                                                         " cstmrCd:" + cstmrCd.ToString());
-            SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
+            Log.Info(string.Format("DelVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
 
         /// <summary>
-        /// メインチップに表示する顧客の顔写真情報を登録する //TODO 2016/11/21 未実装
+        /// 来店者削除 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        private void DelUpdateVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
+        {
+            SqlTraceLog(LogDiv.SQL_START, "DelUpdateVisitor");
+            var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
+            SqlTraceLog(LogDiv.SQL_END, "DelUpdateVisitor");
+        }
+
+        /// <summary>
+        /// メインチップに表示する顧客の顔写真情報を登録する 
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
@@ -157,7 +153,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int SetMainChipCustomer(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
-            Log.Info(string.Format("SetPicture Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
+            Log.Info(string.Format("SetMainChipCustomer Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
                                   , kaisyaCd, tenpoCd, rttCd));
             var watch = Stopwatch.StartNew();
             var ret = (int)ErrCode.OK;
@@ -168,167 +164,74 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
 
-            
-            //SQL呼び出し
-           // var cnt = GetCstmr(rttCd);
-            //SQL呼び出し
+            //来店客情報取得 
+            List<VisitorCustomerInfoDTO> list = GetAllCustomer(rttCd);
 
-            //SQL呼び出し
-            
-            //SQL呼び出し
+            if (list.Count > 0)
+            {
+                //来店者情報_最少の続柄で顧客IDを更新
+                SetNearCustomer(kaisyaCd, tenpoCd, rttCd, list[0].cstmrCd);
+            }
+            else
+            {
+                //来店者情報_メインチップ更新
+                SetMainCustomer(kaisyaCd, tenpoCd, rttCd);
+            }
 
-
-            Log.Info(string.Format("SetPicture End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Info(string.Format("SetMainChipCustomer End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
 
-
-        //private int GetCstmr(int rttCd)
-        //{
-        //    List<> getDate = new List<OC9L00216DTO.OC9L00216_Visitor_DTO>();
-        //    SqlTraceLog(LogDiv.SQL_START, "GetCstmr");
-
-        //    getDate = this.DbContext.VisitorRepository.GetCstmrDate(rttCd);
-            
-        //    if (getDate.Count == 0)
-        //        throw new ApplicationException("DB Select Err (AC9L30312 DelUpdeatVisitor " + " RttCd:" + rttCd.ToString());
-        //    SqlTraceLog(LogDiv.SQL_END, "GetCstmr");
-        //    return getDate.Count;
-        //}
-
-        ////private int GetPicture(int rttCd)
-        //{
-        //    SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
-        //    var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
-        //    if (ret == 0)
-        //        throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
-        //                                                 "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-        //                                                 " tenpoCd:" + tenpoCd +
-        //                                                 " RttCd:" + rttCd.ToString() +
-        //                                                 " cstmrCd:" + cstmrCd.ToString());
-        //    SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
-        //    return ret;
-        //}
-
-        //private int GetPicture(int rttCd)
-        //{
-        //    SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
-        //    var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
-        //    if (ret == 0)
-        //        throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
-        //                                                 "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-        //                                                 " tenpoCd:" + tenpoCd +
-        //                                                 " RttCd:" + rttCd.ToString() +
-        //                                                 " cstmrCd:" + cstmrCd.ToString());
-        //    SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
-        //    return ret;
-        //}
-
-        //private int GetPicture(int rttCd)
-        //{
-        //    SqlTraceLog(LogDiv.SQL_START, "DelUpdeatVisitor");
-        //    var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
-        //    if (ret == 0)
-        //        throw new ApplicationException("DB Update Err (AC9L30312 DelUpdeatVisitor " +
-        //                                                 "パラメータ:" + "kaisyaCd:" + kaisyaCd +
-        //                                                 " tenpoCd:" + tenpoCd +
-        //                                                 " RttCd:" + rttCd.ToString() +
-        //                                                 " cstmrCd:" + cstmrCd.ToString());
-        //    SqlTraceLog(LogDiv.SQL_END, "DelUpdeatVisitor");
-        //    return ret;
-        //}
-
-        //TODO 下記は使用不可
+        /// <summary>
+        /// 来店客情報取得
+        /// </summary>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        private List<VisitorCustomerInfoDTO> GetAllCustomer(decimal rttCd)
+        {
+            SqlTraceLog(LogDiv.SQL_START, "GetAllCustomer");
+            List<VisitorCustomerInfoDTO> getDate = this.DbContext.VisitorRepository.GetCustomerData(rttCd);
+            SqlTraceLog(LogDiv.SQL_END, "GetAllCustomer");
+            return getDate;
+        }
 
         /// <summary>
-        /// 来店者ステータスに新規レコード作成
+        /// 来店者情報_最少の続柄で顧客IDを更新
         /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="arg">受付情報データクラス</param>
-        /// <param name="now">現在時刻</param>
-        /// <param name="txn">トランザクション</param>
-        //private void InsertVisitorStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
-        //{
-        //    var insertData = new VisitorTenpoInfoT_DTO(FUNC_ID, UserId);
-        //    //insertData.CdKaisya = ck.KaisyaCd;
-        //    //insertData.CdTenpo = ck.TenpoCd;
-        //    insertData.CdRtt = arg.RttCd;
-        //    //insertData.CdTarea = L3Constant.DB.KB_TAREA.ACCEPT_COMP;
-        //    //insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
-
-        //    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
-        //    DbContext.Insert<VisitorTenpoInfoT_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
-        //    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertVisitorStatus"));
-        //}
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        private void SetNearCustomer(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
+        {
+            SqlTraceLog(LogDiv.SQL_START, "SetNearCustomer");
+            var ret = this.DbContext.VisitorRepository.UpdateNearCustomer(kaisyaCd, tenpoCd, rttCd, cstmrCd);
+            if (ret == 0)
+                throw new ApplicationException("DB Update Err (AC9L30312 SetNearCustomer " +
+                                                         " パラメータ:" + "kaisyaCd:" + kaisyaCd +
+                                                         " tenpoCd:" + tenpoCd +
+                                                         " rttCd:" + rttCd.ToString() +
+                                                         " cstmrCd:" + cstmrCd.ToString());
+            SqlTraceLog(LogDiv.SQL_END, "SetNearCustomer");
+        }
 
         /// <summary>
-        /// 呈茶ステータスに新規レコード作成
+        /// 来店者情報_メインチップ更新
         /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="arg">受付情報データクラス</param>
-        /// <param name="seq">連番</param>
-        /// <param name="now">現在時刻</param>
-        /// <param name="txn">トランザクション</param>
-        //private void InsertTeicyaStatus(CommonKey ck, ReceptionInfo arg, int seq, DateTime now, DbTransaction txn)
-        //{
-        //    var insertData = new VisitorStatusT_DTO(FUNC_ID, UserId);
-        //    insertData.CdKaisya = ck.KaisyaCd;
-        //    insertData.CdTenpo = ck.TenpoCd;
-        //    insertData.CdRtt = arg.RttCd;
-        //    //insertData.NuSeq = seq;
-        //    //insertData.KbTsiji = L3Constant.DB.KB_TSIJI.NONE;
-
-        //    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
-        //    DbContext.Insert<VisitorStatusT_DTO>(insertData, false, DbContext.TransactionHolder.Transaction);
-        //    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertTeicyaStatus"));
-        //}
-
-        /// <summary>
-        /// 車両ステータステーブルに新規レコード作成
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="arg">受付情報データクラス</param>
-        /// <param name="now">現在時刻</param>
-        /// <param name="txn">トランザクション</param>
-        //private void InsertSyaryoStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
-        //{
-        //    //var insertData = new TVWL306T_DTO(FUNC_ID, UserId);
-        //    ////insertData.CdKaisya = ck.KaisyaCd;
-        //    ////insertData.CdTenpo = ck.TenpoCd;
-        //    //insertData.CdRtt = arg.RttCd;
-        //    //insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
-        //    //insertData.CdSttsWork = L3Constant.DB.CD_STTSWORK.WAIT;
-        //    ////insertData.KbZaiten = L3Constant.DB.KB_ZAITEN.STAY;
-        //    //insertData.KbSttsKaiso = L3Constant.DB.KB_KAISOST.NONE;
-
-        //    //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
-        //    //DbContext.Insert<TVWL306T_DTO>(insertData, false, txn);
-        //    //Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoStatus"));
-        //}
-
-        /// <summary>
-        /// 車両移動履歴テーブルに新規レコード作成
-        /// </summary>
-        /// <param name="ck">共通キークラス</param>
-        /// <param name="arg">受付情報データクラス</param>
-        /// <param name="now">現在時刻</param>
-        /// <param name="txn">トランザクション</param>
-        //private void InsertSyaryoIdoRirekiStatus(CommonKey ck, ReceptionInfo arg, DateTime now, DbTransaction txn)
-        //{
-        //    //var insertData = new TVWL307T_DTO(FUNC_ID, UserId);
-        //    ////insertData.CdKaisya = ck.KaisyaCd;
-        //    ////insertData.CdTenpo = ck.TenpoCd;
-        //    //insertData.CdRtt = arg.RttCd;
-        //    //insertData.NoIdouSeq = FIRST_SEQ_NO;
-        //    //insertData.CdParkingArea = arg.VisitVehicleInfo.PareaCd;
-        //    //insertData.DtNyujyo = arg.VisitVehicleInfo.AdmissionDateTime;
-
-        //    //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoIdoRirekiStatus"));
-        //    //DbContext.Insert<TVWL307T_DTO>(insertData, false, txn);
-        //    //Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, insertData.TableName + "-InsertSyaryoIdoRirekiStatus"));
-        //}
-                
-       
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        private void SetMainCustomer(string kaisyaCd, string tenpoCd, decimal rttCd)
+        {
+            SqlTraceLog(LogDiv.SQL_START, "SetMainCustomer");
+            var ret = this.DbContext.VisitorRepository.UpdateMainChipCustomer(kaisyaCd, tenpoCd, rttCd);
+            if (ret == 0)
+                throw new ApplicationException("DB Update Err (AC9L30312 SetMainCustomer " +
+                                                         "パラメータ:" + "kaisyaCd:" + kaisyaCd +
+                                                         " tenpoCd:" + tenpoCd +
+                                                         " RttCd:" + rttCd.ToString());
+            SqlTraceLog(LogDiv.SQL_END, "SetMainCustomer");
+        }
 
         #region "ログ出力"
         /// <summary>
@@ -340,7 +243,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // 共通メッセージ
             string msg = "機能ID:" + (this.ProgramId == null ? "<null>" : this.ProgramId) + ", ユーザID:" + UserId;
-            switch (logdiv) {
+            switch (logdiv)
+            {
                 case LogDiv.SQL_START:
                     Log.Trace(msg + ",Sql Start [" + sqlName + "]");
                     break;
