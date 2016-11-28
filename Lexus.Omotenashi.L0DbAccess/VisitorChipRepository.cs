@@ -379,7 +379,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_RT", RttCd);
+            cmd.Add(":CD_RTT", RttCd);
             cmd.Add(":KB_DELETE", deleteKb);
 
             int count = this.ExecuteNonQuery(cmd);
