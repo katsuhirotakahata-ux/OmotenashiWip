@@ -189,13 +189,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 車名
                 update.MjSyamei = dto.MJSYAMEI ?? string.Empty;
 
-                // 代車登録NO
-                update.CdDnorikusi = dto.CDDNORIKUSI ?? string.Empty;
-                update.KjDrikusim = dto.KJDRIKUSIM ?? string.Empty;
-                update.KbDnosyasyu = dto.KBDNOSYASYU ?? string.Empty;
-                update.CdDnogyotai = dto.CDDNOGYOTAI ?? string.Empty;
-                update.NoDnoseiri = dto.NODNOSEIRI ?? string.Empty;
-                
                 // 代車名
                 update.MjDaisyame = dto.MJDAISYAME ?? string.Empty;
 
@@ -257,7 +250,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.StallKjSyainmei = dto.STALLKJSYAINMEI;
                     }
                 }
-                    // ストール単位
+                // ストール単位
                 else if (!string.IsNullOrEmpty(dto.STALLSYAINM))
                 {
                     surnameLength = dto.STALLSYAINM.IndexOf("　");
