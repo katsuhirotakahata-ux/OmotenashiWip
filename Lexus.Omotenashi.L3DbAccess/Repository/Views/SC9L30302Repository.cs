@@ -374,23 +374,23 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       LEFT JOIN
                         TVWL307T L307T
                       ON
-                            L310T.CD_KAISYA                = L307T.CD_KAISYA
-                        AND L310T.CD_TENPO                 = L307T.CD_TENPO
-                        AND L310T.CD_RTT                   = L307T.CD_RTT
+                            L310T.CD_KAISYA = L307T.CD_KAISYA
+                        AND L310T.CD_TENPO  = L307T.CD_TENPO
+                        AND L310T.CD_RTT    = L307T.CD_RTT
                       LEFT JOIN
                         TVWL225T L225T
                       ON
-                        L310T.CD_RTT                   = L225T.CD_RTT
+                        L310T.CD_RTT = L225T.CD_RTT
                       LEFT JOIN
                         TVWL224V L224V
                       ON
-                        L225T.CD_OUTAISC               = L224V.CD_SYAIN
+                        L225T.CD_OUTAISC = L224V.CD_SYAIN
                       WHERE
-                            L310T.CD_RTT                   = :rttId
-                        AND L310T.CD_KAISYA                = :kaisyaCd
-                        AND L310T.CD_TENPO                 = :tenpoCd
-                        AND L310T.NO_RCHIP                 = :chipNo
-                        AND L310T.KB_DELETE                = :kbDelete
+                            L310T.CD_RTT    = :rttId
+                        AND L310T.CD_KAISYA = :kaisyaCd
+                        AND L310T.CD_TENPO  = :tenpoCd
+                        AND L310T.NO_RCHIP  = :chipNo
+                        AND L310T.KB_DELETE = :kbDelete
                         --AND TRUNC(L225T.DT_UKETSIKE, 'DD') = TRUNC(:today, 'DD')";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
@@ -445,8 +445,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                           L311T.MJ_SCHEDULE,
                           T1.MAX_SEQ_NO
                         FROM
-                          TVWL224V L224V,
-                          TVWL311T L311T,
+                          TVWL224V L224V
+                        LEFT JOIN
+                          TVWL311T L311T
+                        ON
+                          L224V.CD_SYAIN  = L311T.CD_SYAIN
+                        LEFT JOIN
                           (select
                              TVWL311T.CD_SYAIN,
                              MAX(TVWL311T.NO_SEQ) as MAX_SEQ_NO
@@ -458,11 +462,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                              AND TRUNC(TVWL311T.DT_SCHEDULE, 'DD') = TRUNC(:today, 'DD')
                            GROUP BY
                              TVWL311T.CD_SYAIN) T1
+                         ON
+                           L224V.CD_SYAIN = T1.CD_SYAIN
                          WHERE
-                               L224V.CD_KAISYA            = :kaisyaCd
-                           AND L224V.CD_TENPO             = :tenpoCd
-                           AND L224V.CD_SYAIN             = L311T.CD_SYAIN(+)
-                           AND L311T.NO_SEQ               = T1.MAX_SEQ_NO
+                               L224V.CD_KAISYA = :kaisyaCd
+                           AND L224V.CD_TENPO  = :tenpoCd
+                           AND L311T.NO_SEQ    = T1.MAX_SEQ_NO
                            AND TRUNC(L311T.DT_SCHEDULE, 'DD') = TRUNC(:today, 'DD')) T2
                        WHERE
                              L224V.CD_KAISYA = :kaisyaCd
@@ -543,17 +548,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L010T.CD_CSTMR,
                         L010T.MJ_SKAOIMG
                       FROM
-                        TVWL227T L227T, -- 来店/客リストテーブル
-                        TVWL010T L010T, -- おもてなし/顧客基本
-                        TVWL310T L310T  -- 来店者/店内情報
+                        TVWL227T L227T -- 来店/客リストテーブル
+                      LEFT JOIN
+                        TVWL010T L010T -- おもてなし/顧客基本
+                      ON
+                        L227T.CD_CSTMR = L010T.CD_CSTMR
+                      LEFT JOIN
+                        TVWL310T L310T -- 来店者/店内情報
+                      ON
+                            L227T.CD_RTT   =  L310T.CD_RTT
+                        AND L227T.CD_CSTMR =  L310T.CD_CSTMR
                       WHERE
                             L227T.CD_RTT     =  :rttId
-                        AND L227T.CD_RTT     =  L310T.CD_RTT(+)
-                        AND L227T.CD_CSTMR   =  L310T.CD_CSTMR(+)
                         AND L310T.DD_TAITEN  IS NULL
                         AND (L310T.NO_RCHIP  <> :chipNo OR
                              L310T.NO_RCHIP  IS NULL)
-                        AND L227T.CD_CSTMR   =  L010T.CD_CSTMR(+)
                         AND (L010T.CD_KAISYA IS NULL OR
                              L010T.CD_KAISYA =  :kaisyaCd)
                       ORDER BY

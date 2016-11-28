@@ -1336,16 +1336,29 @@ $(function () {
             modal: true,
             buttons: {
                 'はい': function () {
-                    var left = biz.findChip(data.rttId, data.leftChipNo);
-                    var right = biz.findChip(data.rttId, data.rightChipNo);
-                    if (left.chipType == '2') {
+                    var left = biz.findChip(data.id, data.nextChipNo);
+                    var right = biz.findChip(data.id, data.chipNo);
+                    if (left.chipType == '2') { // 子チップ側を削除
                         biz.removeChip(data.rttId, left.chipNo);
                     }
                     else {
                         biz.removeChip(data.rttId, right.chipNo);
                     }
+                    $(this).dialog("close");
                 },
                 'いいえ': function () {
+                    // お客様位置登録API実行
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+                    m.done(function (returnCode) {
+                        if (returnCode == 0) {
+                        }
+                        else {
+                            biz.log.error(returnCode, 'エリア移動実行エラー');
+                        }
+                    });
+                    m.fail(function (jqXHR, textStatus, errorThrown) {
+                        biz.log.error(textStatus, 'エリア移動処理呼び出し失敗');
+                    });
                     $(this).dialog("close");
                 }
             }

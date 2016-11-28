@@ -611,25 +611,26 @@
                  // 自分自身と統合しないようにするため、チップNoは不一致のものを検索
                  return elm.id == data.rttId && elm.chipNo != data.chipNo;
              });
+
+             var arg = {
+                 id: data.rttId,
+                 chipNo: data.chipNo,
+                 chipType: data.chipType,
+                 prev: data.areaCd,
+                 next: self.areaCd,
+                 tsiji: (self.app.areas[data.areaCd].category == '02' ||
+                         self.app.areas[data.areaCd].category == '03') && 
+                        (self.app.areas[data.areaCd].category != '02' && 
+                         self.app.areas[data.areaCd].category != '03')
+             };
+
              if (!L3Common.isNullOrEmpty(result)) {
                  // 同一来店のチップが存在する場合は合流する
-                 var combineArg = {
-                     rttId: data.rttId,
-                     leftChipNo: data.chipNo,
-                     rightChipNo: result.chipNo
-                 };
-                 self.app.ev.trigger('CombineVisitor', combineArg);
+                 arg.nextChipNo = result.chipNo,
+                 self.app.ev.trigger('CombineVisitor', arg);
              }
              else {
-                 var arg = {
-                    id: data.rttId,
-                    chipNo: data.chipNo,
-                    prev: data.areaCd,
-                    next: self.areaCd,
-                    tsiji: self.app.areas[data.areaCd].category == '02' &&
-                        self.app.areas[self.areaCd].category == '01'
-                }
-                self.app.ev.trigger('MoveVisitor', arg);
+                 self.app.ev.trigger('MoveVisitor', arg);
              }
          }
      }
