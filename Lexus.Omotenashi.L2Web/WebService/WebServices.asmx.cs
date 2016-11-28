@@ -19,6 +19,8 @@ using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
 using System.IO;
+using System.Reflection;
+using System.Diagnostics;
 
 namespace Lexus.Omotenashi.L2Web.WebService
 {
@@ -168,13 +170,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
         [ValidateInput(false)]
         public IC9L20101ResponseXmlData IC9L20101(string paraXml)
         {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+
             // RequestXML
             IC9L20101RequestXmlData xmlData = null;
 
             // ResponseXML
             IC9L20101ResponseXmlData resXml = new IC9L20101ResponseXmlData();
-
-            Log.Info("ナンバー通知処理 開始");
 
             // 開始時間
             DateTime startDt = DateTime.Now;
@@ -685,7 +688,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     WebServiceUtil.OutputEvidencdLog(FUNC_ID_RECV_NUMBER, startDt, false, writer.ToString());
                 }
             }
-            Log.Info("ナンバー通知処理 終了");
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return resXml;
         }
 
@@ -756,7 +759,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
         [ValidateInput(false)]
         public IC9L20130ResponseXmlData IC9L20130(string paraXml)
         {
-            Log.Info("顔認証受信IF 開始");
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
 
             // RequestXML
             IC9L20130RequestXmlData xmlData = null;
@@ -826,9 +830,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, false, writer.ToString());
                 Log.Info(writer.ToString());
-                Log.Info("顔認証受信IF 終了");
             }
 
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return resData;
         }
 
@@ -841,7 +845,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
         [ValidateInput(false)]
         public IC9L20132ResponseXmlData IC9L20132(string paraXml)
         {
-            Log.Info("カメラ設置場所一覧取得IF 開始");
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
 
             // RequestXML
             IC9L20132RequestXmlData xmlData = null;
@@ -908,9 +913,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     WebServiceUtil.OutputEvidencdLog(FUNC_ID_GET_CAMERA_LIST, rcvTime, false, writer.ToString());
 
                     Log.Info(writer.ToString());
-                    Log.Info("カメラ設置場所一覧取得IF 終了");
                 }
             }
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return resData;
         }
 
@@ -923,7 +928,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
         [ValidateInput(false)]
         public IC9L20134ResponseXmlData IC9L20134(string paraXml)
         {
-            Log.Info("お出迎え回答受信IF 開始");
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
 
             // RequestXML
             IC9L20134RequestXmlData xmlData = null;
@@ -1018,10 +1024,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_WELCOME_ANSWER, rcvTime, false, writer.ToString());
 
                     Log.Info(writer.ToString());
-                    Log.Info("お出迎え回答受信IF 終了");
                 }
             }
 
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return resData;
         }
 
@@ -1034,7 +1040,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
         [ValidateInput(false)]
         public IC9L20136ResponseXmlData IC9L20136(string paraXml)
         {
-            Log.Info("顔認証紐付結果取得IF 開始");
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
 
             // RequestXML
             IC9L20136RequestXmlData xmlData = null;
@@ -1115,10 +1122,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_LINKING_LIST, rcvTime, false, writer.ToString());
 
                     Log.Info(writer.ToString());
-                    Log.Info("顔認証紐付結果取得IF 終了");
                 }
             }
 
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return resData;
         }
 
@@ -1132,7 +1139,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
         [ValidateInput(false)]
         public IC9L20137ResponseXmlData IC9L20137(string paraXml)
         {
-            Log.Info("顔認証登録結果受信IF 開始");
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
 
             // RequestXML
             IC9L20137RequestXmlData xmlData = null;
@@ -1215,10 +1223,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACECHECK_CREATE, rcvTime, false, writer.ToString());
 
                     Log.Info(writer.ToString());
-                    Log.Info("顔認証登録結果受信IF 終了");
                 }
             }
 
+            Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return resData;
         }
         #endregion
