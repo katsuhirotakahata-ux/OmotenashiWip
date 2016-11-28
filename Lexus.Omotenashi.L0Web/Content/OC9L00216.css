@@ -50,32 +50,19 @@ body {
     position: absolute;
     bottom: 0;
 }
-.L00216-TableNo-Select {
-    background-color: gray;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 22px;
-    height: 7%;
-    margin: 3% 0;
-    padding: 10px 0 6px 0;
-    text-align: center;
-}
 .L00216-TableNo-Select2 {
     background-color: gray;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 22px;
+    font-size: 0;
     height: 49px;
     margin: 3% 0;
 
     text-align: center;
 }
-.L00216-TableNo-Select2:first-child {
-    content: "|";
-}
 .L00216-TableNo-Select2 div[class^="L00216-TableNo-Arrow-"] {
     display: inline-block;
-    font-size: 1.3em;
+    font-size: 30px;
     margin-top: 7px;
     width: 7%;
 }
@@ -87,14 +74,14 @@ body {
 }
 .L00216-TableNo-Select2 .L00216-TableNo-Data {
     display: inline-block;
-    font-size: 1.3em;
-    padding: 6px 0 5px 0;
+    font-size: 30px;
+    padding: 6px 7px 3px 0;
     width: 10%;
 }
 .L00216-TableNo-Select2 .L00216-TableNo-Data:after {
-    /*border: double 1px #ff3c00;
-    background-color:#00ccff;*/
     content: "|";
+    font-size: 30px;
+    margin-right: -33px;
 }
 .L00216-TableNo-Select .L00216-TableNo-Select-Triangle-Left,
 .L00216-TableNo-Select .L00216-TableNo-Select-Triangle-Right {

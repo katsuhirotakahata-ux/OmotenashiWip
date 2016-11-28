@@ -410,12 +410,14 @@ $(function () {
     $("[id^=L00216-TableNo-Data-]").on('click', function () {
         var nonFocus = {
             "border": "none",
-            "background": "rgba(127, 127, 127, 1)"
+            "background": "rgba(127, 127, 127, 1)",
+            "font-size": "30px"
         };
         $("[id^=L00216-TableNo-Data-]").css(nonFocus);
         var focus = {
             "border": "double 1px #ff3c00",
-            "background": "rgba(237,125,49,0.4)"
+            "background": "rgba(237,125,49,0.4)",
+            "font-size": "30px"
         };
         L00216Model.Setting.tableNo = $(this).attr('id').replace("L00216-TableNo-Data-", "");
         $(this).css(focus);
