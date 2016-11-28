@@ -19,8 +19,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="welcomeDate">お出迎え応答日時</param>
         /// <param name="welcomeStaffCode">お出迎えスタッフコード</param>
         /// <param name="welcomeStaffName">お出迎えスタッフ名</param>
+        /// <param name="uketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns></returns>
-        int UpdateWelcomeStaffInfo(string notifyVisitId, string welcomeDate, string welcomeStaffCode, string welcomeStaffName);
+        int UpdateWelcomeStaffInfo(string notifyVisitId, string welcomeDate, string welcomeStaffCode, string welcomeStaffName, string uketukeStatus);
        
         /// <summary>
         /// 来店通知情報を取得する

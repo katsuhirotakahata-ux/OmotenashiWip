@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2Biz.Util;
@@ -45,7 +46,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
             try
             {
                 // 非通知種別情報を取得
-                ret = this.DbContext.IC9L20134Repository.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId, xmlData.TransmissionDate, xmlData.WelcomeStaffCode, xmlData.WelcomeStaffName);
+                ret = this.DbContext.IC9L20134Repository.UpdateWelcomeStaffInfo(
+                        xmlData.NotifyVisitId
+                      , xmlData.TransmissionDate
+                      , xmlData.WelcomeStaffCode
+                      , xmlData.WelcomeStaffName
+                      , L2Constant.TVWL225TConst.CD_UKEST.Welcome);
             }
             catch (Exception e)
             {
@@ -74,7 +80,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             try
             {
                 // 非通知種別情報を取得
-                ret = this.DbContext.IC9L20134Repository.UpdateWelcomeStaffInfo(notifyVisitId, null, null, null);
+                ret = this.DbContext.IC9L20134Repository.UpdateWelcomeStaffInfo(notifyVisitId, null, null, null, L2Constant.TVWL225TConst.CD_UKEST.Untreated);
             }
             catch (Exception e)
             {

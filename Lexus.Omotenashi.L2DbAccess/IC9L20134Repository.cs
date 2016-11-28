@@ -36,8 +36,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="welcomeDate">お出迎え応答日時</param>
         /// <param name="welcomeStaffCode">お出迎えスタッフコード</param>
         /// <param name="welcomeStaffName">お出迎えスタッフ名</param>
+        /// <param name="uketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns></returns>
-        public int UpdateWelcomeStaffInfo(string notifyVisitId, string welcomeDate, string welcomeStaffCode, string welcomeStaffName)
+        public int UpdateWelcomeStaffInfo(string notifyVisitId, string welcomeDate, string welcomeStaffCode, string welcomeStaffName, string uketukeStatus)
         {
             int ret;
             try
@@ -55,8 +56,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                             StringBuilder sql = new StringBuilder();
                             sql.AppendLine("UPDATE TVWL225T ");
                             sql.AppendLine("   SET DT_WEL = :DT_WEL "); 
-                            sql.AppendLine("     , CD_WELST = :CD_WELST "); 
-                            sql.AppendLine("     , MJ_WELST = :MJ_WELST "); 
+                            sql.AppendLine("     , CD_WELST = :CD_WELST ");
+                            sql.AppendLine("     , MJ_WELST = :MJ_WELST ");
+                            sql.AppendLine("     , CD_UKEST = :CD_UKEST "); 
                             sql.AppendLine("     , DT_KOSIN = SYSDATE ");
                             sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
                             sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
@@ -89,6 +91,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                             {
                                 command.Add(":MJ_WELST", welcomeStaffName);
                             }
+                            command.Add(":CD_UKEST", uketukeStatus);
                             command.Add(":CD_KSNSYA", this.UserId);
                             command.Add(":CD_KSNKINO", this.ProgramId);
                             command.Add(":CD_RTT", notifyVisitId);
