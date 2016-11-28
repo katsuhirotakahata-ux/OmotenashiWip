@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -32,36 +33,41 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// お客様情報を読み込みます。
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>顧客情報</returns>
         [HttpPost]
-        public object Load(string kaisyaCd, int vclCd, int cstmrCd, int rttCd)
+        public ActionResult Load(string kaisyaCd, string tenpoCd, decimal? vclCd, decimal? cstmrCd, decimal? rttCd)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", kaisyaCd, vclCd, cstmrCd, rttCd));
 
-            var person = this.Context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, vclCd, cstmrCd, rttCd);
+            var person = this.Context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
+            var content = Content(JsonConvert.SerializeObject(person), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-            return person;
+            return content;
         }
 
         /// <summary>
         /// お客様情報を保存します。
         /// </summary>
-        /// <param name="person">お客様情報</param>
         /// <returns>正常終了時は"OK"</returns>
-        public object Commit(CustomerDetailsPersonModel person)
+        public object Commit()
         {
             try
             {
                 var watch = Stopwatch.StartNew();
-                Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.CdCstmr, person.CdRtt));
+                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var person = JsonConvert.DeserializeObject<CustomerDetailsPersonModel>(str);
+                Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.HolderCdCstmr, person.CdRtt));
 
+                this.Context.Start();
                 this.Context.CustomerDetailsService.CommitCustomerDetailsPerson(person);
+                this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
@@ -69,6 +75,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
             catch (Exception ex)
             {
+                this.Context.Abort();
                 Log.Error(ex);
                 return ex.Message;
             }

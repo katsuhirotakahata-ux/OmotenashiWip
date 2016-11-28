@@ -9,6 +9,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface ICustomerDetailsRepository
     {
+        CustomerDTO GetCustomer(decimal cdCstmr);
+        FamilyBirthdayDTO GetCustomerBirthday(string cdKaisya, string cdOkyaku);
+        List<FamilyBirthdayDTO> GetCustomerFamilyBirthday(string cdKaisya, string cdOkyaku, bool includeCustomer);
+        decimal GetUserCstmrCd(decimal cdVcl, decimal cdCstmr);
+        string GetHanbaiTenpoName(decimal cdVcl, decimal cdCstmr);
+        List<StaffDTO> GetStaffPairList(string cdKaisya, string cdTenpo);
+
         List<StaffDTO> GetStaffList(string cdKaisya, string cdTenpo);
         List<TodoDTO> GetTodoList(decimal cdTodoId);
         decimal GetTodoId();
@@ -17,5 +24,11 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         void UpdateTodoList(TodoDTO todo);
         void UpdateReservationListTodoId(decimal cdYoyaku, decimal? cdTodoId);
         void UpdateRaitenTsuchiListTodoId(decimal cdRtt, decimal? cdTodoId);
+
+        List<CautionDTO> GetCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr);
+        string GetZyuyoMemo(string cdKaisya, decimal cdCstmr);
+        string GetSmbMemo(string cdKaisya, decimal cdVcl, decimal cdCstmr, DateTime date);
+        void DeleteCautionList(CautionDTO caution);
+        void UpdateCautionList(CautionDTO caution);
     }
 }

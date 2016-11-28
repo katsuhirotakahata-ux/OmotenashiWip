@@ -147,5 +147,108 @@ namespace Lexus.Omotenashi.L0Biz.Models
 
             return abbreviatedName;
         }
+
+        /// <summary>
+        /// 渡された文字列に法人名がある場合、削除して返します。
+        /// </summary>
+        /// <param name="companyName">法人名が含まれる文字列</param>
+        /// <returns>法人名を削除した文字列</returns>
+        static public string RemoveCompanyName(string companyName)
+        {
+            if (string.IsNullOrEmpty(companyName))
+            {
+                return companyName;
+            }
+            // 万全を期す為に、括弧無しに置換される名称は先に削除する処理を行う。
+            // 法人系
+            companyName = companyName.Replace("特定非営利活動法人", "");
+            companyName = companyName.Replace("NPO法人", "");
+            // 組合系
+            companyName = companyName.Replace("生活協同組合", "");
+            companyName = companyName.Replace("農業協同組合", "");
+            companyName = companyName.Replace("労働組合", "");
+            companyName = companyName.Replace("農業組合", "");
+            companyName = companyName.Replace("森林組合", "");
+            companyName = companyName.Replace("共同組合", "");
+            // 信用金庫
+            companyName = companyName.Replace("信用金庫", "");
+
+            // 法人系(ｶﾀｶﾅ)
+            companyName = companyName.Replace("ﾄｸﾃｲﾋｴｲﾘｶﾂﾄﾞｳﾎｳｼﾞﾝ", "");
+            companyName = companyName.Replace("NPOﾎｳｼﾞﾝ", "");
+            // 組合系(ｶﾀｶﾅ)
+            companyName = companyName.Replace("ｾｲｶﾂｷｮｳﾄﾞｳｸﾐｱｲ", "");
+            companyName = companyName.Replace("ﾉｳｷﾞｮｳｷｮｳﾄﾞｳｸﾐｱｲ", "");
+            companyName = companyName.Replace("ﾛｳﾄﾞｳｸﾐｱｲ", "");
+            companyName = companyName.Replace("ﾉｳｷﾞｮｳｸﾐｱｲ", "");
+            companyName = companyName.Replace("ｼﾝﾘﾝｸﾐｱｲ", "");
+            // 信用金庫(ｶﾀｶﾅ)
+            companyName = companyName.Replace("ｼﾝﾖｳｷﾝｺ", "");
+
+            // 法人名がある場合、略称に置換して返します。
+            companyName = ChangecompanyName(companyName);
+
+            // 会社系
+            companyName = companyName.Replace("(株)", "");
+            companyName = companyName.Replace("(有)", "");
+            companyName = companyName.Replace("(合資)", "");
+            companyName = companyName.Replace("(合同)", "");
+            companyName = companyName.Replace("(合名)", "");
+            // 法人系
+            companyName = companyName.Replace("(社保)", "");
+            companyName = companyName.Replace("(司)", "");
+            companyName = companyName.Replace("(特)", "");
+            companyName = companyName.Replace("(一社団)", "");
+            companyName = companyName.Replace("(一財団)", "");
+            companyName = companyName.Replace("(公財)", "");
+            companyName = companyName.Replace("(医財)", "");
+            companyName = companyName.Replace("(社医)", "");
+            companyName = companyName.Replace("(社福)", "");
+            companyName = companyName.Replace("(国大)", "");
+            companyName = companyName.Replace("(税)", "");
+            companyName = companyName.Replace("(医)", "");
+            companyName = companyName.Replace("(監)", "");
+            companyName = companyName.Replace("(社団)", "");
+            companyName = companyName.Replace("(財団)", "");
+            companyName = companyName.Replace("(学)", "");
+            companyName = companyName.Replace("(宗)", "");
+            companyName = companyName.Replace("(社)", "");
+            companyName = companyName.Replace("(福)", "");
+            // 組合系
+            companyName = companyName.Replace("(企)", "");
+            companyName = companyName.Replace("(協)", "");
+
+            // 会社系(ｶﾀｶﾅ)
+            companyName = companyName.Replace("(ｶﾌﾞ)", "");
+            companyName = companyName.Replace("(ﾕｳ)", "");
+            companyName = companyName.Replace("(ｺﾞｳｼ)", "");
+            companyName = companyName.Replace("(ｺﾞｳﾄﾞｳ)", "");
+            companyName = companyName.Replace("(ｺﾞｳﾒｲ)", "");
+            // 法人系(ｶﾀｶﾅ)
+            companyName = companyName.Replace("(ｼｬﾎ)", "");
+            companyName = companyName.Replace("(ｼ)", "");
+            companyName = companyName.Replace("(ﾄｸ)", "");
+            companyName = companyName.Replace("(ｲﾁｼｬ)", "");
+            companyName = companyName.Replace("(ｲﾁｻﾞｲ)", "");
+            companyName = companyName.Replace("(ｺｳｻﾞｲ)", "");
+            companyName = companyName.Replace("(ｲｻﾞｲ)", "");
+            companyName = companyName.Replace("(ｼｬｲ)", "");
+            companyName = companyName.Replace("(ｼｬﾌｸ)", "");
+            companyName = companyName.Replace("(ｺｸﾀﾞｲ)", "");
+            companyName = companyName.Replace("(ｾﾞｲ)", "");
+            companyName = companyName.Replace("(ｲ)", "");
+            companyName = companyName.Replace("(ｶﾝ)", "");
+            companyName = companyName.Replace("(ｼｬ)", "");
+            companyName = companyName.Replace("(ｻﾞｲ)", "");
+            companyName = companyName.Replace("(ｶﾞｸ)", "");
+            companyName = companyName.Replace("(ｼｭｳ)", "");
+            companyName = companyName.Replace("(ｼｬｶ)", "");
+            companyName = companyName.Replace("(ﾌｸ)", "");
+            // 組合系(ｶﾀｶﾅ)
+            companyName = companyName.Replace("(ｷ)", "");
+            companyName = companyName.Replace("(ｷｮｳ)", "");
+
+            return companyName;
+        }
     }
 }

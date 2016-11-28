@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00209.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00210.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00211.css")" />
-  <script type="text/javascript" charset="SJIS" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00206.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00207.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00208.js")"></script>
@@ -35,7 +35,8 @@
      */
     $('.common-details-open').click(function() {
       $('#common-details').fadeIn('fast');
-      loadCustomerDetailsSample('02', '108', 1, 2, 3, 109, 23);
+      /*loadCustomerDetailsSample('02', '108', 6611002011, 6611002011, 3, 109, 23);*/
+      loadCustomerDetailsSample('02', '108', 22, 22, 3, 109, 23, '2016/09/06');
     });
 
     /**
@@ -56,15 +57,15 @@
   /**
    * 顧客情報詳細部品の全データを読み込むサンプル関数です。
    */
-  function loadCustomerDetailsSample(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, rttCd, yoyakuId) {
+  function loadCustomerDetailsSample(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, rttCd, yoyakuId, yoyakuDate) {
     // 並列に読み込み
     $.when(
-      OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),
+      OC9L00206.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd),
       OC9L00207.load(kaisyaCd, vclCd, cstmrCd),
       OC9L00208.load(kaisyaCd, vclCd, cstmrCd),
       OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId),
       OC9L00210.load(kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd),
-      OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd))
+      OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd, yoyakuDate))
     .done(function() {
       // 全データの読み込みが完了
     })

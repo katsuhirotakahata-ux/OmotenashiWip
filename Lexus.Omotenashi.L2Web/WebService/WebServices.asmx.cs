@@ -466,7 +466,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     CdTenpo = resInfo.CdTenpo,
                                     CdYotei = resInfo.CdYoyaku, //項目名変更 
                                     CdMokuteki = resInfo.CdMokuteki,
-                                    MjMokuteki = resInfo.KjMokuteki,
+                                    MjMokuteki = resInfo.MjMokup,
                                     DtRtyotei = DateTime.ParseExact(resInfo.DtYoyaku + resInfo.TmYotei, "yyyyMMddHHmm", CultureInfo.CurrentCulture),
                                     TmWorkst = "",             //TODO取得できない
                                     TmWorked = "",           //TODO取得できない

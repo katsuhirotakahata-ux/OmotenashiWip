@@ -447,11 +447,11 @@ OC9L00210.addTodoList = function(listId, todo) {
   }
   if (listId == 'OC9L00210-all') {
     tr.attr('id', todo.id + '-all');
-    tr.append(OC9L00210.createTextCol('OC9L00210-content-col', todo.content));
-    tr.append(OC9L00210.createTextCol('OC9L00210-proc-col', OC9L00210.getProcName(todo.proc)));
-    tr.append(OC9L00210.createTextCol('OC9L00210-notice-col', todo.notice));
-    tr.append(OC9L00210.createTextCol('OC9L00210-staff-col', OC9L00210.getStaffName(todo.staffCd)));
-    tr.append(OC9L00210.createInputCheckCol('OC9L00210-check-col', 'OC9L00210-check', todo.checked));
+    tr.append(OC9L00210.createTextCol('OC9L00210-content-col-all', todo.content));
+    tr.append(OC9L00210.createTextCol('OC9L00210-proc-col-all', OC9L00210.getProcName(todo.proc)));
+    tr.append(OC9L00210.createTextCol('OC9L00210-notice-col-all', todo.notice));
+    tr.append(OC9L00210.createTextCol('OC9L00210-staff-col-all', OC9L00210.getStaffName(todo.staffCd)));
+    tr.append(OC9L00210.createInputCheckCol('OC9L00210-check-col-all', 'OC9L00210-check', todo.checked));
   } else {
     tr.attr('id', todo.id);
     tr.append(OC9L00210.createInputTextCol('OC9L00210-content-col', 'OC9L00210-content', todo.content, 50));

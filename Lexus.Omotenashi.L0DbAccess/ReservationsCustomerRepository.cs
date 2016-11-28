@@ -1,0 +1,135 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.Interface;
+
+namespace Lexus.Omotenashi.L0DbAccess
+{
+    public class ReservationsCustomerRepository : BaseRepository, IReservationsCustomerRepository
+    {
+        #region コンストラクタ
+        public ReservationsCustomerRepository(BaseDbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region メソッド
+        /// <summary>
+        /// 来店完了時にステータスを来店中に更新する
+        /// </summary>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        public void UpdateVisit(string yoyakuDt, decimal vclCd, decimal cstmrCd, decimal rttCd)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" UPDATE TVWL101T ");
+            sql.AppendLine("    SET CD_STATUS = '02' ");
+            sql.AppendLine("      , CD_RTT = :CD_RTT1 ");
+            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+            sql.AppendLine("  WHERE DT_YOYAKU = :DT_YOYAKU ");
+            sql.AppendLine("    AND CD_VCL = :CD_VCL ");
+            sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR ");
+            sql.AppendLine("    AND (CD_RTT IS NULL ");
+            sql.AppendLine("     OR CD_RTT = :CD_RTT2) ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_RTT1", rttCd);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":DT_YOYAKU", yoyakuDt);
+            command.Add(":CD_VCL", vclCd);
+            command.Add(":CD_CSTMR", cstmrCd);
+            command.Add(":CD_RTT2", rttCd);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 来店完了時にステータスを来店中に更新する
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        public void UpdateVisit(decimal yoyakuCd, decimal rttCd)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" UPDATE TVWL101T ");
+            sql.AppendLine("    SET CD_STATUS = '02' ");
+            sql.AppendLine("      , CD_RTT = :CD_RTT ");
+            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+            sql.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_RTT", rttCd);
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_YOYAKU", yoyakuCd);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 退店時にステータスを退店済に更新する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        public void UpdateLeave(decimal rttCd)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" UPDATE TVWL101T ");
+            sql.AppendLine("    SET CD_STATUS = '03' ");
+            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+            sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_RTT", rttCd);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 退店キャンセル時にステータスを来店中に更新する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        public void UpdateLeaveCancel(decimal rttCd)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" UPDATE TVWL101T ");
+            sql.AppendLine("    SET CD_STATUS = '02' ");
+            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+            sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_RTT", rttCd);
+
+            this.ExecuteNonQuery(command);
+        }
+        #endregion
+    }
+}

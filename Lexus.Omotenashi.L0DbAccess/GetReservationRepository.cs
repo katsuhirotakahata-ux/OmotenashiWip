@@ -50,9 +50,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",CD_COLOR");
                 sb.AppendLine(",KJ_SYARYOPOINT");
                 sb.AppendLine(",CD_MOKUTEKI");
-                sb.AppendLine(",KJ_MOKUTEKI");
-                sb.AppendLine(",KJ_TUTIMOKU");
-                sb.AppendLine(",CD_KATUDO");
+                sb.AppendLine(",MJ_MOKUA");
+                sb.AppendLine(",MJ_MOKUP");
+                sb.AppendLine(",CD_NYUSYUKKO");
                 sb.AppendLine(",MJ_DAISYAME");
                 sb.AppendLine(",KJ_DRIKUSIM");
                 sb.AppendLine(",KB_DNOSYASYU");
@@ -74,6 +74,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",NO_TEL");
                 sb.AppendLine(",DD_HKYOTEI");
                 sb.AppendLine(",TM_HKYOTEI");
+                sb.AppendLine(",KB_EXTBIRTH");
+                sb.AppendLine(",KB_EXTECARE");
+                sb.AppendLine(",KB_EXTVIP");
                 sb.AppendLine(" FROM TVWL101T");
                 sb.AppendLine(" WHERE");
                 sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
@@ -116,9 +119,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",CD_COLOR");
                 sb.AppendLine(",KJ_SYARYOPOINT");
                 sb.AppendLine(",CD_MOKUTEKI");
-                sb.AppendLine(",KJ_MOKUTEKI");
-                sb.AppendLine(",KJ_TUTIMOKU");
-                sb.AppendLine(",CD_KATUDO");
+                sb.AppendLine(",MJ_MOKUA");
+                sb.AppendLine(",MJ_MOKUP");
+                sb.AppendLine(",CD_NYUSYUKKO");
                 sb.AppendLine(",MJ_DAISYAME");
                 sb.AppendLine(",KJ_DRIKUSIM");
                 sb.AppendLine(",KB_DNOSYASYU");
@@ -140,6 +143,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",NO_TEL");
                 sb.AppendLine(",DD_HKYOTEI");
                 sb.AppendLine(",TM_HKYOTEI");
+                sb.AppendLine(",KB_EXTBIRTH");
+                sb.AppendLine(",KB_EXTECARE");
+                sb.AppendLine(",KB_EXTVIP");
                 sb.AppendLine(" FROM TVWL101T");
                 sb.AppendLine(" WHERE");
                 sb.AppendLine(" CD_KAISYA = :CD_KAISYA");

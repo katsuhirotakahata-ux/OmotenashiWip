@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("UPDATE TVWL102T");
                         sb.AppendLine(" SET DT_LASTUPDATE_FROM = :DT_LASTUPDATE_FROM ");
                         sb.AppendLine(",DT_KOSIN = :DT_KOSIN ");
-                        sb.AppendLine(",CD_KSNAPP = :CD_KSNAPP ");
+                        sb.AppendLine(",CD_KSNKINO = :CD_KSNKINO ");
                         sb.AppendLine(" WHERE");
                         sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
                         sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // パラメータ構築
                         command.Add(":DT_LASTUPDATE_FROM", dto.DtLastUpdatefrom);
                         command.Add(":DT_KOSIN", strNow);
-                        command.Add(":CD_KSNAPP", strProgramId);
+                        command.Add(":CD_KSNKINO", strProgramId);
                         command.Add(":CD_KAISYA", dto.CdKaisya);
                         command.Add(":CD_TENPO", dto.CdTenpo);
                         // SQL発行

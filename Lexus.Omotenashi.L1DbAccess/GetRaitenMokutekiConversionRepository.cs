@@ -22,11 +22,11 @@ namespace Lexus.Omotenashi.L1DbAccess
 
         #region メソッド
         /// <summary>
-        /// AppleWatch表示用の来店目的名称を抽出します。
+        /// 来店目的名称(AppleWatch表示用とPCモニタ表示用)を抽出します。
         /// </summary>
         /// <param name="CD_Kaisya">会社コード</param>
         /// <param name="CD_Tenpo">店舗コード</param>
-        /// <param name="CD_Svkategr">サービスカテゴリコード</param>
+        /// <param name="NO_SYOHIN">SMB商品番号</param>
         /// <returns>通知用来店目的名称</returns>
         public RaitenMokutekiConversionDTO GetRaitenMokutekiConversion(string CD_Kaisya, string CD_Tenpo, string CD_Svkategr)
         {
@@ -34,18 +34,18 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine("SELECT");
             sb.AppendLine(" CD_KAISYA");
             sb.AppendLine(",CD_TENPO");
-            sb.AppendLine(",CD_SVKATEGR");
-            sb.AppendLine(",MJ_TUTIMOKU");
-            sb.AppendLine(",MJ_MOKUTEKI");
+            sb.AppendLine(",NO_SYOHIN");
+            sb.AppendLine(",MJ_MOKUA");
+            sb.AppendLine(",MJ_MOKUP");
             sb.AppendLine(" FROM TVWL103M ");
             sb.AppendLine(" WHERE CD_KAISYA=:CD_Kaisya");
             sb.AppendLine(" AND CD_TENPO=:CD_Tenpo");
-            sb.AppendLine(" AND CD_SVKATEGR=:CD_SVKATEGR");
+            sb.AppendLine(" AND NO_SYOHIN=:NO_SYOHIN");
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", CD_Kaisya);
             command.Add(":CD_TENPO", CD_Tenpo);
-            command.Add(":CD_SVKATEGR", CD_Svkategr);
+            command.Add(":NO_SYOHIN", CD_Svkategr);
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 
