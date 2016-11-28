@@ -117,7 +117,7 @@ OC9L00215._GetTableInfo = function (cdKaisya, cdTenpo, rttId, chipNo) {
         success: function (data) {
 
             // エリア選択
-            OC9L00215._selectArea(data.chipInfo.CdTArea, data.chipInfo.CdTableNo);
+            OC9L00215._selectArea(data.CdTArea, data.CdTableNo);
 
             dfd.resolve();
         },
@@ -360,7 +360,10 @@ OC9L00215.CallBackVisitorChange = function (obj) {
             OC9L00215._SetSelectVisitorInfo();
 
             console.error(XMLHttpRequest);
-            dfd.reject('来店者情報の読み込みに失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            var errmsg = '来店者情報の読み込みに失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
+
+            dfd.reject(errmsg);
+            alert(errmsg);
         }
     });
     return dfd.promise();
@@ -398,9 +401,12 @@ OC9L00215.commit = function (obj) {
             if (msg == 'OK') {
 
                 // データの初期化
-                OC9L00215.InitCdTArea = data.wrtData.cdTArea;
-                OC9L00215.InitNoTable = data.wrtData.cdTableNo;
+                OC9L00215.InitCdTArea = data.wrtData.CdTArea;
+                OC9L00215.InitNoTable = data.wrtData.CdTableNo;
                 OC9L00215.ChangeMemoInfo = [];
+
+                // 呈茶指示のチェックを外す
+                $('#OC9L00215_TeicyaSiji').removeAttr('checked');
 
                 dfd.resolve();
             } else {
@@ -528,12 +534,20 @@ $(function () {
 /* 呈茶実績画面を閉じる */
 function closePopUpTeicyaJisseki(bool) {
 
+    /* 実績入力無し */
+    if (bool == false) {
+        return;
+    }
+
     /* 呈茶実績画面を閉じる */
     OC9L00215._closePopupTeicya();
 
-    /* 最新のテーブル情報を取得 */
-    OC9L00215._GetTableInfo();
-
+    /* 再描画する */
+    OC9L00215.load(OC9L00215.cdKaisya,
+                   OC9L00215.cdTenpo,
+                   OC9L00215.SelectVisitorInfo.cstmrId,
+                   OC9L00215.rttId,
+                   OC9L00215.chipNo);    
 }
 
 /**

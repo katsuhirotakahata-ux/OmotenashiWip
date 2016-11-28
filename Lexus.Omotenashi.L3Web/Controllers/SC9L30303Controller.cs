@@ -43,10 +43,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // パラメータ取得
-                this.Model =  this.Context.SC9L30303.GetParameter(cdKaisya, cdTenpo, cdRtt);
+                this.Model = this.Context.SC9L30303.GetParameter(cdKaisya, cdTenpo, cdRtt);
 
             }
-            catch (Exception ex) 
+            catch (ArgumentException ex) 
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            catch (Exception ex)
             {
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
@@ -73,6 +81,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 cmnKey.KaisyaCd = cdKaisya;
                 cmnKey.TenpoCd = cdTenpo;
                 this.Context.L3PushNotify.SendNotifyVisitorDetailUpDate(FUNC_ID, cmnKey, rttId, befTArea, aftTArea);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
             catch (Exception ex)
             {

@@ -113,9 +113,6 @@ var L30303Const;
 
             // 呈茶実績ボタンをおされた時のコールバック関数
             OC9L00215.SetCallbackTeicya(L30303.OnClickActual);
-
-            // コミットが成功した時のコールバック関数
-            //OC9L00215.SetCallBackCommit(L30303.CommtFinish);
         },
         
         /**
@@ -131,10 +128,10 @@ var L30303Const;
         Commit: function () {
 
           //// 順番に保存
-          OC9L00206.commit()             // お客様情報
+          OC9L00213.commit()             // お客様情報
           .then(OC9L00213.commit)        // 来店者情報
-          //.then(OC9L00210.commit)        // 留意事項
-          //.then(OC9L00211.commit)        // ToDoリスト 
+          .then(OC9L00210.commit)        // 留意事項
+          .then(OC9L00211.commit)        // ToDoリスト 
           .done(function () {
               //
           })
@@ -236,13 +233,6 @@ var L30303Const;
             });
             return dfd.promise();
         }
-
-    },
-
-    /**
-     * ビジネスロジック.
-     */
-    L30303Biz = {
 
     }
 

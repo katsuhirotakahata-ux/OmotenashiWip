@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 来店者情報を読み込みます。
+        /// 作業状況を読み込みます。
         /// </summary>
         /// <param name="KaisyaCode">会社コード</param>
         /// <param name="TenpoCode">店舗コード</param>

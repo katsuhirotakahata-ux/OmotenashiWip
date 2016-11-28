@@ -40,12 +40,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public object Load(string cdKaisya, string cdTenpo, decimal cstmrId, decimal rttId, decimal chipNo)
         {
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rrtId:{2}", cdKaisya, cdTenpo, rttId));
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rrtId:{2}", cdKaisya, cdTenpo, rttId));
 
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
             var visitor = l0Context.OC9L00215Service.GetVisitorChipInfo(cdKaisya, cdTenpo, cstmrId, rttId, chipNo);
 
-            Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return Json(visitor);
         }
 
@@ -76,13 +76,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttID"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public object GetChipInfo(string cdKaisya, string cdTenpo, decimal rttID, decimal chipNo)
+        public object GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rttID:{2}, chipNo:{3}", cdKaisya, cdTenpo, rttID, chipNo));
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rttID:{2}, chipNo:{3}", cdKaisya, cdTenpo, rttId, chipNo));
 
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
-            var visitor = l0Context.OC9L00215Service.GetChipInfo(cdKaisya, cdTenpo, rttID, chipNo);
+            var visitor = l0Context.OC9L00215Service.GetChipInfo(cdKaisya, cdTenpo, rttId, chipNo);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return Json(visitor);
@@ -95,7 +95,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             string err = "OK";
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("Begin. memo:{0}", ""));
+            Log.Trace(string.Format("Begin. cdKaisya:{0} cdTenpo:{1} rttId:{2} memo:{0} memo:{0}",
+                                    wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, wrtData.chipNo, wrtData.cdTArea, wrtData.cdTableNo));
 
             // メモ入力情報をチェック
             string[] errStr = IsMemoShiftJIS(visitorMemo);
@@ -135,15 +136,29 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Success();
 
             }
-            catch (Exception ex)
+            catch (ArgumentException ex)
+            {
+                // ロールバック
+                this.Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                return Json("引数エラー");
+            }
+            catch (ApplicationException ex)
             {
                 // ロールバック
                 this.Context.Abort();
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 return Json("更新エラー");
             }
+            catch (Exception ex)
+            {
+                // ロールバック
+                this.Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                return Json("例外エラー");
+            }
 
-            Log.Info(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return Json(err);
         }
 
