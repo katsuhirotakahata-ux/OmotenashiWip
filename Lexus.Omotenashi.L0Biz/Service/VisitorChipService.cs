@@ -84,7 +84,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="ChipNo"></param>
         /// <param name="oparationKb"></param>
         /// <returns></returns>
-        public void SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal CstmrCd, decimal ChipNo, string operationKb)
+        public void SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal CstmrCd, decimal? ChipNo, string operationKb)
         {
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}, ChipNo:{4}, operationKb:{5}"
@@ -100,14 +100,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(operationKb))
                 throw new ArgumentException("Argment Err (oparationKb)");
 
+            decimal OrgChip = 1;
+            if (ChipNo != null)
+                OrgChip = (decimal)ChipNo;
+
             // 各処理へ
             switch (operationKb) 
             {
                 case OPERATION_COPY:      // 複製
-                    SetChipDataCopy(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
+                    SetChipDataCopy(kaisyaCd, tenpoCd, rttCd, CstmrCd, OrgChip);
                     break;
                 case OPERATION_MARGE:     // 統合
-                    SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
+
+                    SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, CstmrCd, OrgChip);
                     break;
                 default:
                     // 設定エラー

@@ -7,13 +7,10 @@ using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Text;
 using System.Web.Mvc;
+using System.Diagnostics;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.Models;
-using Lexus.Omotenashi.L3Biz.Service;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -32,23 +29,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         private readonly string FUNC_ID = "OC9L00216";
 
-        ///
-        [HttpPost]
-        public object Load(string kaisyaCd, string tenpoCd, int rttCd, int rchipNo)
-        {
-            return View("_OC9L00216");
-        }
-
-
-        // GET: /VehicleSearchResultList/
-
         /// <summary>
         /// 画面表示
         /// </summary>
         /// <returns>View</returns>
-        public ActionResult Index(string cdKaisya, string cdTenpo, decimal cdRtt, int chipNo)
+        public ActionResult Index(string cdKaisya, string cdTenpo, decimal cdRtt, decimal chipNo)
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rttId:{2}, chipNo:{3}", cdKaisya, cdTenpo, cdRtt, chipNo));
 
             try
             {
@@ -58,21 +46,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (ArgumentException ex)
             {
-                Model.Result = ReturnCode.ERR_ARG;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
             catch (ApplicationException ex)
             {
-                Model.Result = ReturnCode.ERR_DB_UPDATE;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
             catch (Exception ex)
             {
-                Model.Result = ReturnCode.ERR_SEQUENCE;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
 
-            Log.Info(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return View(Model);
         }
 
@@ -83,64 +68,48 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="aData">呈茶指示データクラス</param>
         /// <returns>処理結果</returns>
-        [HttpPost]
-        public ActionResult SetSiji(string kaisyaCd, string tenpoCd, string aData)
+        public object SetSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo aData)
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(kaisyaCd, tenpoCd));
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}", kaisyaCd, tenpoCd));
 
-            // aDataの解析
-            DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(ServingInstructInfo[]));
-            byte[] bytes = Encoding.UTF8.GetBytes(aData);
-            MemoryStream ms = new MemoryStream(bytes);
-            ServingInstructInfo[] dataList = (ServingInstructInfo[])serializer.ReadObject(ms);
-
-            int ret = 0;
+            string err = "OK";
             try
             {
                 // トランザクション開始
                 this.Context.Start();
 
                 L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
-                ret = L0Service.TeicyaService.SetSiji(kaisyaCd, tenpoCd, dataList);
+                int ret = L0Service.TeicyaService.SetSiji(kaisyaCd, tenpoCd, new ServingInstructInfo[] { aData });
 
                 // コミット
                 this.Context.Success();
 
                 // PUSH通知
-                if (ret == ReturnCode.SUCCESS)
-                {
-                    var ck = new CommonKey
-                    {
-                        KaisyaCd = kaisyaCd,
-                        TenpoCd = tenpoCd
-                    };
-                    var pushResult = this.Context.L3PushNotify.SendNotifyTeicya(FUNC_ID, ck, dataList[0].rttCd, dataList[0].chipNo);
-                    if (pushResult.Result != PushNotify.OK)
-                    {
-                    }
-                }
+                SendNotifyCommon(kaisyaCd, tenpoCd, aData.rttCd.ToString(), aData.chipNo.ToString());
+
             }
             catch (ArgumentException ex)
             {
-                ret = ReturnCode.ERR_ARG;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                err = "引数エラー:" + ex.Message;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
             catch (ApplicationException ex)
             {
-                ret = ReturnCode.ERR_DB_UPDATE;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                err = "アプリエラー:" + ex.Message;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
             catch (Exception ex)
             {
-                ret = ReturnCode.ERR_SEQUENCE;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                err = "例外エラー:" + ex.Message;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
 
-            Log.Info(LogUtil.CreateCommonEndMsg(kaisyaCd, tenpoCd));
-            return Json(ret, JsonRequestBehavior.AllowGet);
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return Json(err);
         }
 
         /// <summary>
@@ -150,16 +119,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="aData">呈茶実績データクラス</param>
         /// <returns>処理結果</returns>
-        [HttpPost]
-        public ActionResult SetJisseki(string kaisyaCd, string tenpoCd, string aData)
+        public object SetJisseki(string kaisyaCd, string tenpoCd, ServingResultInfo aData)
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(kaisyaCd, tenpoCd));
-
-            // aDataの解析
-            DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(ServingResultInfo));
-            byte[] bytes = Encoding.UTF8.GetBytes(aData);
-            MemoryStream ms = new MemoryStream(bytes);
-            ServingResultInfo dataList = (ServingResultInfo)serializer.ReadObject(ms);
+            string err = "OK";
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}", kaisyaCd, tenpoCd));
 
             int ret = 0;
             try
@@ -168,82 +132,93 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
-                ret = L0Service.TeicyaService.SetJisseki(kaisyaCd, tenpoCd, dataList);
+                ret = L0Service.TeicyaService.SetJisseki(kaisyaCd, tenpoCd, aData);
 
                 // コミット
                 this.Context.Success();
 
                 // PUSH通知
-                if (ret == ReturnCode.SUCCESS)
-                {
-                    var ck = new CommonKey
-                    {
-                        KaisyaCd = kaisyaCd,
-                        TenpoCd = tenpoCd
-                    };
-                    var pushResult = this.Context.L3PushNotify.SendNotifyTeicya(FUNC_ID, ck, dataList.RttCd, dataList.RchipNo);
-                    if (pushResult.Result != PushNotify.OK)
-                    {
-                    }
-                }
+                SendNotifyCommon(kaisyaCd, tenpoCd, aData.RttCd.ToString(), aData.RchipNo.ToString());
+
             }
             catch (ArgumentException ex)
             {
-                ret = ReturnCode.ERR_ARG;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                err = "引数エラー:" + ex.Message;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
             catch (ApplicationException ex)
             {
-                ret = ReturnCode.ERR_DB_UPDATE;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                err = "アプリエラー:" + ex.Message;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
             catch (Exception ex)
             {
-                ret = ReturnCode.ERR_SEQUENCE;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                err = "例外エラー:" + ex.Message;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
 
-            Log.Info(LogUtil.CreateCommonEndMsg(kaisyaCd, tenpoCd));
-            return Json(ret, JsonRequestBehavior.AllowGet);
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return Json(err);
         }
 
-        public ActionResult GetTeicyaList(string CdKaisya, string CdTenpo)
+        
+        /// <summary>
+        /// プッシュ通知送信処理
+        /// </summary>
+        private string SendNotifyCommon(string KaisyaCd, string TenpoCd, string rttCd, string ChipNo) 
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(CdKaisya, CdTenpo));
+            var param = new Dictionary<string, string>();
+            param["kaisyaCd"] = KaisyaCd;
+            param["tenpoCd"] = TenpoCd;
+            param["rttCd"] = rttCd;
+            param["ChipNo"] = ChipNo;
+            string sendErr = SendNotify("4020", KaisyaCd, TenpoCd, param);
+            if (sendErr != "OK")
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, PushId:4020, sendErr:{2}, ", FUNC_ID, UserInfo.CdSyain, sendErr));
 
-            OC9L00216Model ret = new OC9L00216Model();
+            return sendErr;
+        }
+        /// <summary>
+        /// プッシュ通知送信処理
+        /// </summary>
+        private string SendNotify(string pushId,string KaisyaCd, string TenpoCd, Dictionary<string, string> param)
+        {
+            // 通知結果情報
+            string ret = "OK";
             try
             {
-                // トランザクション開始
-                this.Context.Start();
 
-                L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
-
-                ret = L0Service.OC9L00216.GetTeicyaList(CdKaisya, CdTenpo);
-
-                // コミット
-                this.Context.Success();
+                throw new ArgumentException("test");
+                // 通知送信
+                var context = new L0ServiceContext(FUNC_ID);
+                context.GeneralPurposeNotification.Notify(KaisyaCd, TenpoCd, pushId, param);
+                Log.Info(String.Format("Push Notify Send Complete (Id:" + pushId + ")"));
             }
             catch (ArgumentException ex)
             {
-                ret.Result = ReturnCode.ERR_ARG;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                this.Context.Abort();
+                ret = "ARG ERR";
+                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (InvalidOperationException ex)
+            {
+                ret = "VALUE ERR";
+                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                ret = "VALUE ERR";
+                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
             catch (Exception ex)
             {
-                ret.Result = ReturnCode.ERR_SEQUENCE;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                this.Context.Abort();
+                ret = "ABNOMAL ERR";
+                Log.Error(String.Format("Push Notify Send Err pushId:{0}, FuncId:{1}, UserID:{2}, ErrMsg:{3}, StackTrace:{4}", pushId, FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
-
-            Log.Info(LogUtil.CreateCommonEndMsg(CdKaisya, CdTenpo));
-            return Json(ret, JsonRequestBehavior.AllowGet); ;
+            return ret;
         }
-
 
     }
 }

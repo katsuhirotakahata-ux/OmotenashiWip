@@ -32,7 +32,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="rchipNo">チップID</param>
         /// <returns>取得結果</returns>
-        OC9L00216DTO.OC9L00216_MyLocation_DTO GetMyLocation(string kaisyaCd, string tenpoCd, decimal rttCd, int rchipNo);
+        OC9L00216DTO.OC9L00216_MyLocation_DTO GetMyLocation(string kaisyaCd, string tenpoCd, decimal rttCd, decimal rchipNo);
 
         /// <summary>
         /// 店内エリア内のテーブルNoの取得
@@ -42,6 +42,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="rchipNo">チップID</param>
         /// <returns>テーブルNo</returns>
-        List<OC9L00216DTO.OC9L00216_TableNo_DTO> GetTableNo(string kaisyaCd, string tenpoCd, decimal rttCd, int rchipNo);
+        List<OC9L00216DTO.OC9L00216_TableNo_DTO> GetTableNo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal rchipNo);
     }
 }

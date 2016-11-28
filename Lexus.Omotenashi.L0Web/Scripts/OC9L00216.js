@@ -39,43 +39,14 @@ OC9L00216.controllerPath = '~/OC9L00206';
         /* 設定 */
         Setting: {
 
-            /* 会社コード */
-            kaisyaCd: '',
-
-            /* 店舗コード */
-            tenpoCd: '',
-
-            /* 来店通知ID */
-            rttCd: -1,
-
-            /* チップＮｏ */
-            rchipNo: -1,
-
-            /* 店内エリアコード */
-            tAreaCd: "",
-
-            /* テーブルNo */
-            tableNo: "",
-
-            /* 初期テーブルNo */
-            initTableNo: "",
-
-            /* 呈茶指示フラグ */
-            tsijiKb: "",
-
-            Action: {
-                // 呈茶指示登録API
-                SetSiji: "",
-
-                // 呈茶実績登録API
-                SetJisseki: "",
-
-                // 呈茶マスタ画面
-                TeicyaMaster: "",
-
-                // 呈茶リスト取得
-                GetTeicyaList: ""
-            }
+            kaisyaCd: '',           /* 会社コード */
+            tenpoCd: '',            /* 店舗コード */
+            rttCd: -1,              /* 来店通知ID */
+            rchipNo: -1,            /* チップＮｏ */
+            tAreaCd: "",            /* 店内エリアコード */
+            tableNo: "",            /* テーブルNo */
+            initTableNo: "",        /* 初期テーブルNo */
+            tsijiKb: "",            /* 呈茶指示フラグ */
         }
     },
 
@@ -110,18 +81,17 @@ OC9L00216.controllerPath = '~/OC9L00206';
 
         Load: function (CdTarea, CdTableNo, initTableNo, KbTsiji) {
 
-            L00216Model.Setting.tAreaCd = CdTarea;
-            L00216Model.Setting.tableNo = CdTableNo;
-            L00216Model.Setting.initTableNo = initTableNo;
-            L00216Model.Setting.tsijiKb = KbTsiji;
-
-
-            var query = L3Common.getUrlVars();
             /* パラメータ登録 */
+            var query = getUrlVars();
             L00216Model.Setting.kaisyaCd = query.cdKaisya;
             L00216Model.Setting.tenpoCd = query.cdTenpo;
             L00216Model.Setting.rttCd = query.cdRtt;
             L00216Model.Setting.rchipNo = query.chipNo;
+
+            L00216Model.Setting.tAreaCd = CdTarea;
+            L00216Model.Setting.tableNo = CdTableNo;
+            L00216Model.Setting.initTableNo = initTableNo;
+            L00216Model.Setting.tsijiKb = KbTsiji;
         },
 
         /**
@@ -158,25 +128,7 @@ OC9L00216.controllerPath = '~/OC9L00206';
                 $(".L00216-btnCancel").prop('disabled', true).removeClass('L3-btnShadow').addClass('L3-btn-Disable');
             }
         },
-
-        /**
-         * 呈茶マスタ設定画面を呼び出す処理
-         */
-        //onbtnTeicyaMaster: function () {
-
-        //    var url = OC9L00216.controllerPath + '/M' +
-        //        '?cdKaisya=' + L00216Model.Setting.kaisyaCd +
-        //        '&cdTenpo=' + L00216Model.Setting.tenpoCd;
-
-        //    L3Common.openPopup({
-        //        src: url,
-        //        id: L00216.POPUP,
-        //        posi: [10, 3.25],
-        //        size: [700, 600],
-        //        zidx: 1000
-        //    });
-        //},
-
+        
         /**
          * 呈茶実績登録処理
          */
@@ -214,67 +166,13 @@ OC9L00216.controllerPath = '~/OC9L00206';
          * 呈茶指示取消処理
          */
         onbtnCancelTeicyaSiji: function (obj) {
-            var para = [];
-            var query = L3Common.getUrlVars();
             var obj = {
                 rttCd: L00216Model.Setting.rttCd,
                 chipNo: L00216Model.Setting.rchipNo,
                 instructKbn: L00216Const.KB_TSIJI_CANCEL,
             }
-            para.push(obj);
 
-            L00216Biz._cancelTeicyaSiji(para);
-        },
-
-        /**
-         * 子ウインドウからクローズに呼び出される処理
-         * @param {bool} updated - 更新フラグ
-         */
-        closePopup: function (bool) {
-            L3Common.closePopup(L00216.POPUP);
-            // 呈茶リスト更新
-            if (bool === true) {
-                // 現在の飲み物リスト(ドリンクID)を保存
-                var drinkDataList = [];
-                var tr = $(".L00216-Table tr");
-                var i = 0;
-                $(tr).each(function () {
-                    if (i > 0) {
-                        var userId = this.id.replace("L00216-Tr-", "");
-                        var drinkId = $("#" + this.id).find('select option:selected').val();
-                        var drinkData = {
-                            UserId: userId,
-                            DrinkId: drinkId
-                        };
-                        drinkDataList[i] = drinkData;
-                    }
-                    i += 1;
-                })
-
-                // 最新の飲物リスト一覧を取得
-                var gm = L3Common.get(OC9L00216.controllerPath + '/GetTeicyaList?CdKaisya=' + L00216Model.Setting.kaisyaCd + '&CdTenpo=' + L00216Model.Setting.tenpoCd,
-                    function (data) {
-
-                        if (data != "" || data.Result == 0) {
-                            // 古いデータを削除
-                            $('select').children().remove();
-
-                            // 新しい飲物リストに入れ替える
-                            var select = $('select');
-                            var initOption = $('<option>').val("").text("");
-                            select.append(initOption);
-                            data.DrinkData.forEach(function (d) {
-                                var option = $('<option>').val(d.cdDrink).text(d.drinkName);
-                                select.append(option);
-                            });
-                            // selected 付与
-                            drinkDataList.forEach(function (drinkData) {
-                                $('#L00216-Select-' + drinkData.UserId).val(drinkData.DrinkId);
-                            });
-                            L00216.isbtnTeicyaJisseki();
-                        }
-                    });
-            }
+            L00216Biz._cancelTeicyaSiji(obj);
         },
 
         /**
@@ -288,57 +186,71 @@ OC9L00216.controllerPath = '~/OC9L00206';
 
         /* エラーメッセージを表示 */
         _TSijiDbErrorAlert: function (errCode) {
-            var ErrMsg = "呈茶指示取消に失敗しました"; // エラーメッセージがちゃんと定義されたら直す
-            L3Common.doErrAlert(L3Const.MESSAGE.ERR, ErrMsg, errCode);
+            alert("呈茶指示取消に失敗しました");
         },
 
         /* エラーメッセージを表示 */
         _TJisekiDbErrorAlert: function (errCode) {
-            var ErrMsg = "呈茶実績登録に失敗しました"; // エラーメッセージがちゃんと定義されたら直す
-            L3Common.doErrAlert(L3Const.MESSAGE.ERR, ErrMsg, errCode);
+            alert("呈茶実績登録に失敗しました");
         }
     },
 
     L00216Biz = {
         /* 呈茶実績登録 */
         _registerTeicyaJisseki: function (para) {
-            var ps = L3Common.post(OC9L00216.controllerPath + '/SetJisseki',
-                {
-                    kaisyaCd: L00216Model.Setting.kaisyaCd,
-                    tenpoCd: L00216Model.Setting.tenpoCd,
-                    aData: JSON.stringify(para),
 
-                });
-            ps.done(function (response) {
-                // 成功時
-                if (response == L3Const.ERR_CODE.SUCCESS) {
-                    // 画面を閉じる
-                    setTimeout(function () { L00216Biz._requestClosePopup(true) }, 1);
-                } else {
-                    // エラーアラートを表示する
-                    L00216._TJisekiDbErrorAlert(response);
+            var send = {
+                kaisyaCd: L00216Model.Setting.kaisyaCd,
+                tenpoCd: L00216Model.Setting.tenpoCd,
+                aData: para
+            }
+
+            var result = $.ajax({
+                type: 'POST',
+                url: OC9L00216.controllerPath + '/SetJisseki',
+                contentType: 'application/json',
+                data: JSON.stringify(send),
+                success: function (msg) {
+                    if (msg == 'OK') {
+                        // 画面を閉じる
+                        setTimeout(function () { L00216Biz._requestClosePopup(true) }, 1);
+                    } else {
+                        L00216._TSijiDbErrorAlert("呈茶実績登録に失敗しました" + msg);
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    L00216._TSijiDbErrorAlert("呈茶実績登録に失敗しました" + msg);
                 }
             });
+
         },
 
         /* 呈茶指示取消 */
         _cancelTeicyaSiji: function (para) {
-            var ps = L3Common.post(OC9L00216.controllerPath + '/SetSiji',
-                {
-                    kaisyaCd: L00216Model.Setting.kaisyaCd,
-                    tenpoCd: L00216Model.Setting.tenpoCd,
-                    aData: JSON.stringify(para),
 
-                });
-            ps.done(function (response) {
-                // 成功時
-                if (response == L3Const.ERR_CODE.SUCCESS) {
-                    // 画面を閉じる
-                    console.log("呈茶指示成功　閉じる", response);
-                    setTimeout(function () { L00216Biz._requestClosePopup(true) }, 1);
-                } else {
-                    // エラーアラートを表示する
-                    L00216._TSijiDbErrorAlert(response);
+            var send = {
+                kaisyaCd: L00216Model.Setting.kaisyaCd,
+                tenpoCd: L00216Model.Setting.tenpoCd,
+                aData: para
+            }
+
+            var result = $.ajax({
+                type: 'POST',
+                url: OC9L00216.controllerPath + '/SetSiji',
+                contentType: 'application/json',
+                data: JSON.stringify(send),
+                success: function (msg) {
+                    if (msg == 'OK') {
+                        // 画面を閉じる
+                        console.log("呈茶指示成功　閉じる", msg);
+                        setTimeout(function () { L00216Biz._requestClosePopup(true) }, 1);
+                    } else {
+                        L00216._TSijiDbErrorAlert("呈茶指示取消に失敗しました" + msg);
+                    }
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.error(XMLHttpRequest);
+                    L00216._TSijiDbErrorAlert("呈茶指示取消に失敗しました" + XMLHttpRequest);
                 }
             });
         },
@@ -363,11 +275,6 @@ $(function () {
 
     // 画面読み込み時呈茶指示取消ボタンの有効判定
     L00216.isbtnTeicyaSiji();
-
-    ///* 呈茶マスタ設定のポップアップイベント */
-    //$("#L00216_btnTeicyMaster").on('click', function (e) {
-    //    return L00216.onbtnTeicyaMaster(this);
-    //});
 
     /* 閉じるボタンイベント */
     $("#L3_btnPopUpClose").on('click', function (e) {
@@ -451,4 +358,23 @@ $(function () {
         L00216.isbtnTeicyaJisseki();
     });
 });
+
+
+
+/// <summary>
+/// QueryStringを取得する
+/// </summary>
+function getUrlVars() {
+    var vars = [], max = 0, hash = "", array = "";
+    var url = window.location.search;
+
+    hash = url.slice(1).split('&');
+    max = hash.length;
+    for (var i = 0; i < max; i++) {
+        array = hash[i].split('=');   //keyと値に分割。
+        //vars.push(array[0]);        //末尾にクエリ文字列のkeyを挿入。
+        vars[array[0]] = array[1];    //先ほど確保したkeyに、値を代入。
+    }
+    return vars;
+}
 

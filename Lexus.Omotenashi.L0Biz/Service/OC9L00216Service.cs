@@ -44,15 +44,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="rchipNo">チップNo</param>
         /// <returns>呈茶実績登録画面モデル</returns>
-        public OC9L00216Model GetTeicyaJissekiInfo(string kaisyaCd, string tenpoCd, decimal rttCd, int rchipNo)
+        public OC9L00216Model GetTeicyaJissekiInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal rchipNo)
         {
 
             var watch = Stopwatch.StartNew();
 
-            Log.Info(string.Format("GetTeicyaJissekiInfo OC9L00216Service Begin. kaisyaCd:{0}, tenpoCd:{1}"
-                        , kaisyaCd, tenpoCd));
-
-            OC9L00216Model model = new OC9L00216Model();
+            Log.Trace(string.Format("GetTeicyaJissekiInfo OC9L00216Service Begin. kaisyaCd:{0}, tenpoCd:{1}", kaisyaCd, tenpoCd));
 
             // 会社コード
             if (string.IsNullOrEmpty(kaisyaCd))
@@ -65,79 +62,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 呈茶マスタ情報の取得
             string dbaccess = "GetTeicyaMaster";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            List<OC9L00216DTO.OC9L00216_Drink_DTO> teicyaMaster = 
-                DbContext.OC9L00216.GetTeicyaMaster(kaisyaCd, tenpoCd);
+            List<OC9L00216DTO.OC9L00216_Drink_DTO> teicyaMaster = DbContext.OC9L00216.GetTeicyaMaster(kaisyaCd, tenpoCd);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             // 来店者情報の取得
             dbaccess = "GetCustomerData";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            List<OC9L00216DTO.OC9L00216_Visitor_DTO> customerData = 
-                DbContext.OC9L00216.GetCustomerData(kaisyaCd, tenpoCd, rttCd);
+            List<OC9L00216DTO.OC9L00216_Visitor_DTO> customerData = DbContext.OC9L00216.GetCustomerData(kaisyaCd, tenpoCd, rttCd);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             // 座席情報の取得
             dbaccess = "GetMyLocation";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            OC9L00216DTO.OC9L00216_MyLocation_DTO seatData =
-                DbContext.OC9L00216.GetMyLocation(kaisyaCd, tenpoCd, rttCd, rchipNo);
+            OC9L00216DTO.OC9L00216_MyLocation_DTO seatData = DbContext.OC9L00216.GetMyLocation(kaisyaCd, tenpoCd, rttCd, rchipNo);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             // テーブルNoの取得
             dbaccess = "GetTableNo";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            List<OC9L00216DTO.OC9L00216_TableNo_DTO> tableList = 
-                DbContext.OC9L00216.GetTableNo(kaisyaCd, tenpoCd, rttCd, rchipNo);
+            List<OC9L00216DTO.OC9L00216_TableNo_DTO> tableList = DbContext.OC9L00216.GetTableNo(kaisyaCd, tenpoCd, rttCd, rchipNo);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             // 結果の格納
-            model.SetRepository(teicyaMaster, customerData, tableList, seatData);
-            model.Result = (int)ErrCode.OK;
-
-            Log.Info(string.Format("GetTeicyaJissekiInfo OC9L00216Service End. elapsed:{0}"
-                , watch.Elapsed.ToString("s'.'ffff")));
-            return model;
-        }
-
-        /// <summary>
-        /// 呈茶リストの取得
-        /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>呈茶実績登録画面モデル</returns>
-        public OC9L00216Model GetTeicyaList(string kaisyaCd, string tenpoCd)
-        {
-            var watch = Stopwatch.StartNew();
-
-            Log.Info(string.Format("GetTeicyaJissekiInfo OC9L00216Service Begin. kaisyaCd:{0}, tenpoCd:{1}"
-                        , kaisyaCd, tenpoCd));
-
             OC9L00216Model model = new OC9L00216Model();
+            model.SetRepository(teicyaMaster, customerData, tableList, seatData);
 
-            // 会社コード
-            if (string.IsNullOrEmpty(kaisyaCd))
-                throw new ArgumentException("Argment Err (OC9L00216:GetTeicyaJissekiInfo  kaisyaCd)");
-
-            // 店舗コード
-            if (string.IsNullOrEmpty(tenpoCd))
-                throw new ArgumentException("Argment Err (OC9L00216:GetTeicyaJissekiInfo  CdTenpo)");
-
-            // 呈茶マスタ情報の取得
-            string dbaccess = "GetTeicyaMaster";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            List<OC9L00216DTO.OC9L00216_Drink_DTO> teicyaMaster =
-                DbContext.OC9L00216.GetTeicyaMaster(kaisyaCd, tenpoCd);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
-
-            // 結果の格納
-            model.SetRepository(teicyaMaster, null, null, null);
-            model.Result = (int)ErrCode.OK;
-
-            Log.Info(string.Format("GetTeicyaJissekiInfo OC9L00216Service End. elapsed:{0}"
-                , watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("GetTeicyaJissekiInfo OC9L00216Service End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return model;
         }
-
         #endregion
 
         #region "ログ出力"

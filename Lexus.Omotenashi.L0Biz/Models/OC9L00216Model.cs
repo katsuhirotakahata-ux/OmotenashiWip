@@ -14,11 +14,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class OC9L00216Model
     {
         /// <summary>
-        /// 処理結果
-        /// </summary>
-        public int Result { get; set; }
-
-        /// <summary>
         /// 店内エリアコード
         /// </summary>
         public string CdTarea { get; set; }
