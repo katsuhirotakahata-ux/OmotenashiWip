@@ -418,9 +418,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public int GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr)
         {
             DataTable dt = this.DbContext.IC9L20101Repository.GetRaitenStatusInfo(kaisyaCd, tenpoCd, CdVcl, CdCstmr);
-            if (dt.Rows[0][0].ToString() != "0")
+            if (dt != null && dt.Rows.Count != 0)
             {
-                return int.Parse(dt.Rows[0][1].ToString());
+                return int.Parse(dt.Rows[0][0].ToString());
             }
             else
             {
