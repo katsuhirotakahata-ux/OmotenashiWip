@@ -45,6 +45,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="tenpoCd">カメラコード</param>
-        void SendPush(string kaisyaCd, string tenpoCd, string cameraCode);
+        /// <param name="rttCd">来店通知ID</param>
+        void SendPush(string kaisyaCd, string tenpoCd, string cameraCode, decimal rttCd);
     }
 }

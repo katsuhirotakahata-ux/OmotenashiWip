@@ -124,21 +124,25 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="tenpoCd">カメラコード</param>
-        public void SendPush(string kaisyaCd, string tenpoCd, string cameraCode)
+        /// <param name="rttCd">来店通知ID</param>
+        public void SendPush(string kaisyaCd, string tenpoCd, string cameraCode, decimal rttCd)
         {
             L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20124");
 
-            Dictionary<string, string> pushParams = new Dictionary<string, string>();
-            pushParams.Add("CAMERACODE", cameraCode);
-
             // SC9L20115 管理ﾓﾆﾀｰへPush通知
-            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2190", pushParams);
+            Dictionary<string, string> SC9L20115Params = new Dictionary<string, string>();
+            SC9L20115Params.Add("CAMERACODE", cameraCode);
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2190", SC9L20115Params);
 
             // SC9L20125 非通知設定管理へPush通知
             l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2300", null);
 
             // SC9L30302 お客様行先管理へPush通知
-            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "4220", null);
+            Dictionary<string, string> SC9L30302Params = new Dictionary<string, string>();
+            SC9L30302Params.Add("kaisyaCd", kaisyaCd);
+            SC9L30302Params.Add("tenpoCd", tenpoCd);
+            SC9L30302Params.Add("rttCd", rttCd.ToString());
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "4220", SC9L30302Params);
 
             // SC9L30402 駐車エリア管理へPush通知
             l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "4230", null);

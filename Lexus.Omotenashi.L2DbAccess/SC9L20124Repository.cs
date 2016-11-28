@@ -145,35 +145,11 @@ namespace Lexus.Omotenashi.L2DbAccess
         {
             int ret;
 
-            try
-            {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        // 来店通知_非通知車両を作成
-                        ret = InsertTVWL208T(tx, dto);
+            // 来店通知_非通知車両を作成
+            ret = InsertTVWL208T(dto);
 
-                        // 来店通知を更新
-                        ret = UpdateTVWL225T(tx, dto, rttCd);
-
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
-            }
+            // 来店通知を更新
+            ret = UpdateTVWL225T(dto, rttCd);
 
             return ret;
         }
@@ -237,17 +213,14 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 来店通知_非通知車両を作成
         /// </summary>
-        /// <param name="tx">トランザクション</param>
         /// <param name="dto">TVWL208TテーブルDTO</param>
         /// <returns>処理結果</returns>
-        private int InsertTVWL208T(DbTransaction tx, TVWL228TDTO dto)
+        private int InsertTVWL208T(TVWL228TDTO dto)
         {
             int ret = 0;
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
-                command.Transaction = tx;
-
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("INSERT ");
@@ -317,18 +290,15 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <summary>
         /// 来店通知を更新
         /// </summary>
-        /// <param name="tx">トランザクション</param>
         /// <param name="dto">TVWL208TテーブルDTO</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
-        private int UpdateTVWL225T(DbTransaction tx, TVWL228TDTO dto, decimal rttCd)
+        private int UpdateTVWL225T(TVWL228TDTO dto, decimal rttCd)
         {
             int ret = 0;
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
-                command.Transaction = tx;
-
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 

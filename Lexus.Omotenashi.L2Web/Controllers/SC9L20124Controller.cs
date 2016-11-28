@@ -3,9 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Lexus.Omotenashi.L2Biz.Models;
+using System.Reflection;
+using System.Diagnostics;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L2Biz.Models;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -58,26 +61,26 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns></returns>
         public ActionResult Index()
         {
+            var watch = Stopwatch.StartNew();
             try
             {
                 // パラメータ受信
                 decimal notifyVisitId = decimal.Parse(Request["NotifyVisitId"]);
 
                 string param = string.Format("(param:NotifyVisitId=[{0}])", notifyVisitId);
-                Log.Info(" 非通知追加確認画面表示 開始" + param);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // 表示用データ取得
                 this.Model = this.Context.SC9L20124Service.GetViewModel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
-
-                Log.Info(" 非通知追加確認画面表示 終了");
-
-                return View(this.Model);
             }
             catch (Exception e)
             {
                 Log.Error(e);
                 throw;
             }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return View(this.Model);
         }
 
         /// <summary>
@@ -87,50 +90,66 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         public ActionResult Resister(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType, string nonNotifyMemo, decimal rttCd, string cameraCode, decimal CstmrCd)
         {
             string ret = "0";
+            var watch = Stopwatch.StartNew();
             try
             {
                 // Ajax以外の場合、何もしない
                 if (!Request.IsAjaxRequest())
                 {
-                    Log.Info(" 非通知車両情報の削除処理 開始");
+                    Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
                     return new EmptyResult();
                 }
 
-                string logParam = string.Format("param:regNoRikusi=[{0}], regNoSyasyu=[{1}], regNoGyotai=[{2}], regNoSeiri=[{3}], nonNotifyType=[{4}], nonNotifyMemo=[{5}], rttCd=[{6}], cameraCode=[{7}]"
+                string param = string.Format("param:regNoRikusi=[{0}], regNoSyasyu=[{1}], regNoGyotai=[{2}], regNoSeiri=[{3}], nonNotifyType=[{4}], nonNotifyMemo=[{5}], rttCd=[{6}], cameraCode=[{7}]"
                                                , regNoRikusi, regNoSyasyu, regNoGyotai, regNoSeiri, nonNotifyType, nonNotifyMemo, rttCd, cameraCode);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                Log.Info(" 非通知車両情報の登録処理 開始" + logParam);
+
+                L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID, this.Context);
+
+                // トランザクション開始
+                this.Context.Start();
 
                 // 非通知車両情報を登録
                 int result = this.Context.SC9L20124Service.CreateNonNotificationInfo(regNoRikusi, regNoSyasyu, regNoGyotai,  regNoSeiri,  nonNotifyType,  nonNotifyMemo,  rttCd
                                             , UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.KjSyainMei);
+
                 //重複チェックで登録済みだった場合
                 if (result == overlapNonNotificationInfo)
                 {
-                    ret = "非通知登録済みの車両です。";
-                    Log.Error(" 非通知車両情報 重複チェックエラー");
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+                    
+                    // 排他エラー
+                    Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                    
+                    ret = Message[Msg.MSG20124001];
                     return Content(ret);
                 }
 
                 //「AC9L30323_お客様チップ」APIを呼び出す
-                L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20124");
                 l0ServiceContent.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", rttCd, CstmrCd);
 
-                // Push通知
-                this.Context.SC9L20124Service.SendPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraCode.TrimEnd());
+                // トランザクション終了[コミット]
+                this.Context.Success();
 
-                Log.Info(" 非通知車両情報の登録処理 終了");
+                // Push通知
+                this.Context.SC9L20124Service.SendPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraCode.TrimEnd(), rttCd);
             }
             catch (Exception e)
             {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
                 Log.Error(e);
                 Log.Error(e.StackTrace);
 
-                ret = "非通知車両情報登録処理に失敗しました。再度操作して下さい。";
+                ret = Message[Msg.MSG20124002];
             }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return Content(ret);
         }
-
 
         #endregion
     }
