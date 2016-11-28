@@ -44,34 +44,24 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                // トランザクション開始
-                this.Context.Start();
-
                 // 表示項目を取得する
                 L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID);
                 Model = L0Service.OC9L00216.GetTeicyaJissekiInfo(cdKaisya, cdTenpo, cdRtt, chipNo);
-
-
-                // コミット
-                this.Context.Success();
             }
             catch (ArgumentException ex)
             {
                 Model.Result = ReturnCode.ERR_ARG;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                this.Context.Abort();
             }
             catch (ApplicationException ex)
             {
                 Model.Result = ReturnCode.ERR_DB_UPDATE;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                this.Context.Abort();
             }
             catch (Exception ex)
             {
                 Model.Result = ReturnCode.ERR_SEQUENCE;
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                this.Context.Abort();
             }
 
             Log.Info(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
@@ -107,6 +97,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // コミット
                 this.Context.Success();
+
+                // PUSH通知
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    var ck = new CommonKey
+                    {
+                        KaisyaCd = kaisyaCd,
+                        TenpoCd = tenpoCd
+                    };
+                    var pushResult = this.Context.L3PushNotify.SendNotifyTeicya(FUNC_ID, ck, dataList[0].rttCd, dataList[0].chipNo);
+                    if (pushResult.Result != PushNotify.OK)
+                    {
+                    }
+                }
             }
             catch (ArgumentException ex)
             {
@@ -160,6 +164,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // コミット
                 this.Context.Success();
+
+                // PUSH通知
+                if (ret == ReturnCode.SUCCESS)
+                {
+                    var ck = new CommonKey
+                    {
+                        KaisyaCd = kaisyaCd,
+                        TenpoCd = tenpoCd
+                    };
+                    var pushResult = this.Context.L3PushNotify.SendNotifyTeicya(FUNC_ID, ck, dataList.RttCd, dataList.RchipNo);
+                    if (pushResult.Result != PushNotify.OK)
+                    {
+                    }
+                }
             }
             catch (ArgumentException ex)
             {
