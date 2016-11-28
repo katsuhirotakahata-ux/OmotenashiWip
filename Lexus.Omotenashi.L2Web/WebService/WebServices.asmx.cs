@@ -567,7 +567,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
                                         }
 
-                                        //customerEntity.KnSimei = Trim(customerEntityAi21j.KnSimei);
+                                        customerEntity.KbSex = customerEntityAi21j.KbSex;
                                         customerEntity.KnOkyakuse = Trim(customerEntityAi21j.KnOkyakuse);
                                         customerEntity.KnOkyakume = Trim(customerEntityAi21j.KnOkyakume);
                                         customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntityAi21j.KjOkyakum);
@@ -583,6 +583,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         carEntity.MjSyamei = carEntityAi21j.MjSyamei;
                                         carEntity.MjColor = ChangeUtility.ChangeColorName(carEntityAi21j.MjColor);
                                         carEntity.DdSyotoro = carEntityAi21j.DdSyotoro;
+                                        carEntity.CdHankaisy = carEntityAi21j.CdHankaisy;
                                         carEntity.CdHantenpo = carEntityAi21j.CdHantenpo;
                                         carEntity.DtKosin = DateTime.Now;
                                         carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
@@ -618,7 +619,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
                                     }
 
-                                    //customerEntity.KnSimei = Trim(customerEntityAi21j.KnSimei);
+                                    customerEntity.KbSex = customerEntityAi21j.KbSex;
                                     customerEntity.KnOkyakuse = Trim(customerEntityAi21j.KnOkyakuse);
                                     customerEntity.KnOkyakume = Trim(customerEntityAi21j.KnOkyakume);
                                     customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntityAi21j.KjOkyakum);
@@ -634,6 +635,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     carEntity.MjSyamei = carEntityAi21j.MjSyamei;
                                     carEntity.MjColor = ChangeUtility.ChangeColorName(carEntityAi21j.MjColor);
                                     carEntity.DdSyotoro = carEntityAi21j.DdSyotoro;
+                                    carEntity.CdHankaisy = carEntityAi21j.CdHankaisy;
                                     carEntity.CdHantenpo = carEntityAi21j.CdHantenpo;
                                     carEntity.DtKosin = DateTime.Now;
                                     carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
