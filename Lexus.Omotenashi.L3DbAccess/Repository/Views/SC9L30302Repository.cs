@@ -197,6 +197,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string MJ_COLOR = "MJ_COLOR";          // 色
         public const string CD_MOKUTEKI = "CD_UMOKUTEKI";   // 来店目的コード
         public const string MJ_MOKUTEKI = "MJ_UMOKUTEKI";   // 来店目的
+        public const string DD_MODORI = "DD_UMODORI";       // 受付時戻り予定日時
         public const string TM_MODORI = "TM_UMODORI";       // 受付時戻り予定時間
         public const string FG_RYUUI = "FG_RYUUI";          // 留意事項有無フラグ
         public const string MJ_RYUUI = "MJ_RYUUI";          // 留意事項区分
@@ -337,6 +338,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.FG_RYUUI,
                         L225T.FG_TOKUBETU,
                         L225T.FG_TANJYOBI,
+                        L225T.DD_UMODORI,
                         L225T.TM_UMODORI,
                         L225T.CD_OUTAISC,
                         L225T.CD_TODOID,
@@ -413,7 +415,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public DataTable GetStaffData(string kaisyaCd, string tenpoCd)
         {
             DataTable dt = new DataTable();
-            DateTime today = DateTime.Now;
+            DateTime today = DateTime.Now.Date;
 
             using (var cmd = this.Connection.CreateCommand())
             {
@@ -432,10 +434,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       FROM
                         TVWL224V L224V,
                         (SELECT
-                          L224V.CD_KAISYA,
-                          L224V.CD_TENPO,
-                          L224V.CD_SYAIN,
-                          L224V.KJ_SYAINMEI,
+                          TVWL224V.CD_KAISYA,
+                          TVWL224V.CD_TENPO,
+                          TVWL224V.CD_SYAIN,
+                          TVWL224V.KJ_SYAINMEI,
                           L311T.CD_KAISYA,
                           L311T.CD_TENPO,
                           L311T.DT_SCHEDULE,
@@ -445,11 +447,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                           L311T.MJ_SCHEDULE,
                           T1.MAX_SEQ_NO
                         FROM
-                          TVWL224V L224V
+                          TVWL224V
                         LEFT JOIN
                           TVWL311T L311T
                         ON
-                          L224V.CD_SYAIN  = L311T.CD_SYAIN
+                          TVWL224V.CD_SYAIN  = L311T.CD_SYAIN
                         LEFT JOIN
                           (select
                              TVWL311T.CD_SYAIN,
@@ -463,11 +465,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            GROUP BY
                              TVWL311T.CD_SYAIN) T1
                          ON
-                           L224V.CD_SYAIN = T1.CD_SYAIN
+                           TVWL224V.CD_SYAIN = T1.CD_SYAIN
                          WHERE
-                               L224V.CD_KAISYA = :kaisyaCd
-                           AND L224V.CD_TENPO  = :tenpoCd
-                           AND L311T.NO_SEQ    = T1.MAX_SEQ_NO
+                               TVWL224V.CD_KAISYA = :kaisyaCd
+                           AND TVWL224V.CD_TENPO  = :tenpoCd
+                           AND L311T.NO_SEQ       = T1.MAX_SEQ_NO
                            AND TRUNC(L311T.DT_SCHEDULE, 'DD') = TRUNC(:today, 'DD')) T2
                        WHERE
                              L224V.CD_KAISYA = :kaisyaCd

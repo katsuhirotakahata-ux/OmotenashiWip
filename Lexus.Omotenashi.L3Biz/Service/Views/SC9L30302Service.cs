@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -160,11 +161,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// 入場日時
         /// </summary>
-        public string entryDate { get; set; }
+        public DateTime entryDate { get; set; }
         /// <summary>
         /// 退場予定日時
         /// </summary>
-        public string outsideDate { get; set; }
+        public DateTime outsideDate { get; set; }
         /// <summary>
         /// 車両
         /// </summary>
@@ -388,11 +389,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.kanaMei = wrapper(row, SC9L30302Repository.KN_OKYAKUME, string.Empty).ToString();                       // お客様カナ名
                 visitor.userSei = wrapper(row, SC9L30302Repository.KN_SIYOSEI, string.Empty).ToString();                        // 使用者カナ姓
                 visitor.userMei = wrapper(row, SC9L30302Repository.KN_SIYOMEI, string.Empty).ToString();                        // 使用者カナ名
-                visitor.entryDate = ((DateTime)wrapper(row, SC9L30302Repository.DT_UKETSUKE, DateTime.Now)).ToString("HH:mm");  // 受付日時
-                visitor.outsideDate =
-                    wrapper(row, SC9L30302Repository.TM_MODORI, "0000").ToString().Substring(0, 2) +
-                    ":" +
-                    wrapper(row, SC9L30302Repository.TM_MODORI, "0000").ToString().Substring(2, 2);
+                visitor.entryDate = ((DateTime)wrapper(row, SC9L30302Repository.DT_UKETSUKE, DateTime.Now));                    // 受付日時
+                var date = wrapper(row, SC9L30302Repository.DD_MODORI, string.Empty).ToString();
+                var time = wrapper(row, SC9L30302Repository.TM_MODORI, string.Empty).ToString();
+                DateTime dateTime = DateTime.MaxValue;
+                DateTime.TryParseExact(date + time, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.AssumeLocal, out dateTime);
+                visitor.outsideDate = dateTime;
                 visitor.vehicle = wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString();                         // 車種
                 visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();                            // 色
                 visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();                         // 整理番号
@@ -661,6 +663,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             l0context.VisitorChipService.SetCopyChip(ck.KaisyaCd, ck.TenpoCd, rttId, cstmrCd, chipNo, integration);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
+
+            foreach (var areaCd in GetAreaCode(ck, rttId))
+            {
+                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, ck, new Decimal(rttId), areaCd);
+            }
+
             return ReturnCode.SUCCESS;
         }
 

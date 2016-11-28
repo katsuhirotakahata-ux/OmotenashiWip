@@ -237,8 +237,8 @@
                         </span>
                     </div>
                     <div class="L30302-row">
-                        <span>IN) {visitor.entryDate}</span>
-                        <span>OUT) {visitor.outsideDate}</span>
+                        <span>IN) {inTime}</span>
+                        <span>OUT) {outTime}</span>
                     </div>
                 </div>
             </div>
@@ -296,6 +296,7 @@
          if (self.app.areas[self.areaCd].category == '04') {
              return 'L30302-status-normal';
          }
+
          switch(code) {
              case '30':
                  return 'L30302-status-normal';
@@ -353,11 +354,16 @@
       * TODO警告状態更新
       */
      self.updateAlertStatus = function() {
+         if (self.visitor.outsideDate == '--:--') {
+             // 引き渡し予定時間が空の場合は通常表示
+             self.isDelayWarning = false;
+             self.isIncomplete = false;
+             self.isAlert = false;
+             return;
+         }
+
          var now = new Date();
-         var deadline = new Date();
-         deadline.setHours(parseInt(self.visitor.outsideDate.split(":")[0]));
-         deadline.setMinutes(parseInt(self.visitor.outsideDate.split(":")[1]));
-         deadline.setSeconds(0);
+         var deadline = new Date(parseInt(self.visitor.entryDate.replace("/Date(", "").replace(")/",""), 10));
 
          if (now.getTime() >= deadline.getTime()) {
              // 遅延
@@ -384,6 +390,13 @@
       */
      self.refresh = function() {
          self.visitor = self.app.getVisitorInfo(self.id, self.no);
+
+         self.inTime = L3Common.formatDate(
+             new Date(parseInt(self.visitor.entryDate.replace("/Date(", "").replace(")/",""), 10)),
+             'hh:mm');
+         self.outTime = L3Common.formatDate(
+             new Date(parseInt(self.visitor.outsideDate.replace("/Date(", "").replace(")/",""), 10)),
+             'hh:mm');
 
          if (self.visitor.chipType == '1') {
              self.chipColor = 'L3-Chip-Color-Normal';
@@ -473,6 +486,16 @@
       * @type {string}
       */
      self.chipColor = '';
+     /**
+      * 受付時間表示
+      * @type {string}
+      */
+     self.inTime = '';
+     /**
+      * 引き渡し予定時間表示
+      * @type {string}
+      */
+     self.outTime = '';
 
      ///
 
