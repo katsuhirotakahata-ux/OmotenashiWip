@@ -182,6 +182,15 @@ function addCustomerDetailsEcare(ecare) {
 }
 
 /**
+ * eケア情報をクリック（選択）する
+ * @this {tr}
+ */
+OC9L00208.clickRow = function() {
+  $('.' + OC9L00208.SELECTED_LIST_ROW).removeClass(OC9L00208.SELECTED_LIST_ROW);
+  $(this).addClass(OC9L00208.SELECTED_LIST_ROW);
+};
+
+/**
  * テキスト表示の列を生成する
  * @param {string} className - 設定するクラス名
  * @param {string} value - 設定する値
@@ -428,4 +437,18 @@ function getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown) {
   if (XMLHttpRequest.statusText) {
     return XMLHttpRequest.statusText;
   }
-}
+} 
+
+$(function() {
+  /**
+   * 車両ポータル
+   */
+  $('.OC9L00208-car-portal').click(function() {
+    var url = $('.' + OC9L00208.SELECTED_LIST_ROW).find('.url').val();
+    if (url) {
+      window.location.href = url;
+    } else if (OC9L00208.listUrl) {
+      window.location.href = OC9L00208.listUrl;
+    }
+  });
+});
