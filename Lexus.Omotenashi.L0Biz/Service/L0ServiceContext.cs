@@ -171,7 +171,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _FaceAuthenticationService ?? (_FaceAuthenticationService = new FaceAuthenticationService(this)); }
         }
-
         #endregion
     }
 }

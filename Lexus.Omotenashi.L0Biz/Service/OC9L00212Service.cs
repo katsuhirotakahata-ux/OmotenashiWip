@@ -62,8 +62,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var model = new OC9L00212Model();
 
             //来店通知．受付ステータスが「00：未処理」「10：お出迎え中」「20：ウォッチ受付済」の場合	
-            if (dto.cdUkest == L2Constant.TVWL225TConst.CD_UKEST.Untreated 
-             || dto.cdUkest == L2Constant.TVWL225TConst.CD_UKEST.Welcome 
+            if (dto.cdUkest == L2Constant.TVWL225TConst.CD_UKEST.Untreated
+             || dto.cdUkest == L2Constant.TVWL225TConst.CD_UKEST.Welcome
              || dto.cdUkest == L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete)
             {
                 //    来店通知．来店予定有フラグが「１：有」の場合		

@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
             try
             {
-                 Log.Trace(string.Format("Begin."));
+                Log.Trace(string.Format("Begin."));
                 var watch = Stopwatch.StartNew();
                 Log.Trace(string.Format("Begin. rttCd:{0}, kaisyaCd:{1}, tenpoCd:{2}, mokutekiCd{3}, mokutekiMj{4}, matiazukariKb{5}, modoriDd{6}, modoriTm{7}, sntagymeMj{7}",
                         model.rttCd, model.kaisyaCd, model.tenpoCd, model.mokutekiCd, model.mokutekiMj, model.matiazukariKb, model.modoriDd, model.modoriTm, model.sntagymeMj));
