@@ -815,6 +815,8 @@ function ReceiveXML(aXmlDocument){
             });
         }
 
+        cameraCode = cameraCode.replace(/^\s+|\s+$/g, "");
+
         // 通知IDによって処理を振り分ける
         if (tutiId != "") {
             PushReload(tutiId, cameraCode);
