@@ -1,4 +1,4 @@
-$(function(){
+$(function () {
     //searchCstVcl
     $('#searchCstVcl').on('click', function (e) {
 
@@ -40,8 +40,8 @@ $(function(){
     });
 
     //searchCstVcl
-    $('.popupButton').on('click', function(e){
-        if($(this).hasClass('active')){
+    $('.popupButton').on('click', function (e) {
+        if ($(this).hasClass('active')) {
             $(this).removeClass('active');
             $(".regnumTxt").prop('disabled', false);
             $(".carinfoTxt").prop('disabled', false);
@@ -53,7 +53,7 @@ $(function(){
             $("#flgToho").val(1);
         }
     });
-    
+
     // 新規ボタン押下
     $('#createVcl').on('click', function (e) {
 
@@ -168,8 +168,7 @@ function BindRowCliceEvent() {
 }
 
 // popUpクローズ処理
-function ClosePopUp(data)
-{
+function ClosePopUp(data) {
     if ((typeof window.parent.SC9L00402ClosePopUp) !== "function") {
         return;
     }
@@ -184,8 +183,7 @@ function ClosePopUp(data)
 }
 
 // ローディングアイコン表示
-function ShowLoading()
-{
+function ShowLoading() {
     $("#SC9L00402_Loading").show();
 
     setTimeout(function () {
