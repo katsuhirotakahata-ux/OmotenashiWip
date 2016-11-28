@@ -61,7 +61,9 @@
     <Compile Include="DTO\TVWL225TDTO.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="DTO\TVWL226TDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
+    <Compile Include="FaceAuthenticationRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
     <Compile Include="GetMessageRepository.cs" />
     <Compile Include="GetReservationRepository.cs" />
@@ -69,6 +71,7 @@
     <Compile Include="Interface\IAtscLoginRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
+    <Compile Include="Interface\IFaceAuthenticationRepository.cs" />
     <Compile Include="Interface\IGeneralNotificationRepository.cs" />
     <Compile Include="Interface\IGetMessageRepository.cs" />
     <Compile Include="Interface\IGetReservationListRepository.cs" />

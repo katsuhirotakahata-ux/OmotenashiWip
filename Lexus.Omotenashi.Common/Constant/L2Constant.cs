@@ -9,8 +9,420 @@ namespace Lexus.Omotenashi.Common.Constant
     /// <summary>
     /// L2定数クラス
     /// </summary>
-    class L2Constant
+    public class L2Constant
     {
+        #region 顔通知履歴(TVWL226T) 定数値
 
+        /// <summary>
+        /// 来店目的マスタクラス
+        /// </summary>
+        public static class TVWL221MConst
+        {
+            /// <summary>
+            /// リスト使用フラグ
+            /// </summary>
+            public static class MJ_RSIYO
+            {
+                /// <summary>
+                /// 使用しない
+                /// </summary>
+                public static readonly string NotUse = "0";
+
+                /// <summary>
+                /// 使用する
+                /// </summary>
+                public static readonly string Use = "1";
+            }
+
+            /// <summary>
+            /// 使用フラグ
+            /// </summary>
+            public static class MJ_SIYO
+            {
+                /// <summary>
+                /// 使用しない
+                /// </summary>
+                public static readonly string NotUse = "0";
+
+                /// <summary>
+                /// 使用する
+                /// </summary>
+                public static readonly string Use = "1";
+            }
+        }
+
+        #endregion
+
+        #region 来店通知(TVWL225T) 定数値
+
+        /// <summary>
+        /// 来店通知定数クラス
+        /// </summary>
+        public static class TVWL225TConst
+        {
+            /// <summary>
+            /// 車種区分
+            /// </summary>
+            public static class KB_SYASYU
+            {
+                /// <summary>
+                /// 自家用
+                /// </summary>
+                public static readonly string Private = "1";
+
+                /// <summary>
+                /// 事業用
+                /// </summary>
+                public static readonly string Business = "2";
+            }
+
+            /// <summary>
+            /// 入出区分
+            /// </summary>
+            public static class KB_INOUT
+            {
+                /// <summary>
+                /// IN
+                /// </summary>
+                public static readonly string In = "1";
+
+                /// <summary>
+                /// OUT
+                /// </summary>
+                public static readonly string Out = "2";
+
+                /// <summary>
+                /// 不明
+                /// </summary>
+                public static readonly string Nnknown = "3";
+            }
+
+            /// <summary>
+            /// 通知区分
+            /// </summary>
+            public static class KB_RTT
+            {
+                /// <summary>
+                /// 通知対象
+                /// </summary>
+                public static readonly string NotificationTarget = "0";
+
+                /// <summary>
+                /// 非通知対象
+                /// </summary>
+                public static readonly string NotNotificationTarget = "1";
+            }
+
+            /// <summary>
+            /// お客様名同一フラグ
+            /// </summary>
+            public static class KB_ONAJI
+            {
+                /// <summary>
+                /// 違う
+                /// </summary>
+                public static readonly string NotSame = "0";
+
+                /// <summary>
+                /// 同じ
+                /// </summary>
+                public static readonly string Same = "1";
+            }
+
+            /// <summary>
+            /// 新規フラグ
+            /// </summary>
+            public static class FG_NEW
+            {
+                /// <summary>
+                /// 既存
+                /// </summary>
+                public static readonly string Existing = "0";
+
+                /// <summary>
+                /// 新規
+                /// </summary>
+                public static readonly string New = "1";
+            }
+
+            /// <summary>
+            /// 来店予定有フラグ
+            /// </summary>
+            public static class FG_YOTEI
+            {
+                /// <summary>
+                /// 無
+                /// </summary>
+                public static readonly string Off = "0";
+
+                /// <summary>
+                /// 有
+                /// </summary>
+                public static readonly string On = "1";
+            }
+
+            /// <summary>
+            /// 複数予約フラグ
+            /// </summary>
+            public static class FG_YOYAKU
+            {
+                /// <summary>
+                /// 1件のみ
+                /// </summary>
+                public static readonly string OneItem = "0";
+
+                /// <summary>
+                /// 複数あり
+                /// </summary>
+                public static readonly string MultipleItems = "1";
+            }
+
+            /// <summary>
+            /// 徒歩来店フラグ
+            /// </summary>
+            public static class FG_TOHO
+            {
+                /// <summary>
+                /// 車
+                /// </summary>
+                public static readonly string CarIn = "0";
+
+                /// <summary>
+                /// 徒歩
+                /// </summary>
+                public static readonly string WalkIn = "1";
+            }
+
+            /// <summary>
+            /// 留意事項有無フラグ
+            /// </summary>
+            public static class FG_RYUUI
+            {
+                /// <summary>
+                /// 無
+                /// </summary>
+                public static readonly string Off = "0";
+
+                /// <summary>
+                /// 有
+                /// </summary>
+                public static readonly string On = "1";
+            }
+
+            /// <summary>
+            /// 特別関係有無フラグ
+            /// </summary>
+            public static class FG_TOKUBETU
+            {
+                /// <summary>
+                /// 無
+                /// </summary>
+                public static readonly string Off = "0";
+
+                /// <summary>
+                /// 有
+                /// </summary>
+                public static readonly string On = "1";
+            }
+
+            /// <summary>
+            /// 誕生日フラグ
+            /// </summary>
+            public static class FG_TANJYOBI
+            {
+                /// <summary>
+                /// 無
+                /// </summary>
+                public static readonly string Off = "0";
+
+                /// <summary>
+                /// 有
+                /// </summary>
+                public static readonly string On = "1";
+            }
+
+            /// <summary>
+            /// eケア有無フラグ
+            /// </summary>
+            public static class FG_EKEA
+            {
+                /// <summary>
+                /// 無
+                /// </summary>
+                public static readonly string Off = "0";
+
+                /// <summary>
+                /// 有
+                /// </summary>
+                public static readonly string On = "1";
+            }
+
+            /// <summary>
+            /// 受付ステータス
+            /// </summary>
+            public static class CD_UKEST
+            {
+                /// <summary>
+                /// 未処理
+                /// </summary>
+                public static readonly string Untreated = "00";
+
+                /// <summary>
+                /// お出迎え中
+                /// </summary>
+                public static readonly string Welcome = "10";
+
+                /// <summary>
+                /// ウォッチ受付済
+                /// </summary>
+                public static readonly string WatchReceptioComplete = "20";
+
+                /// <summary>
+                /// 受付完了
+                /// </summary>
+                public static readonly string ReceptionComplete = "30";
+
+                /// <summary>
+                /// 削除登録
+                /// </summary>
+                public static readonly string Delete = "40";
+
+                /// <summary>
+                /// 非通知登録
+                /// </summary>
+                public static readonly string NonNotification = "50";
+
+                /// <summary>
+                /// 対象外
+                /// </summary>
+                public static readonly string Excluded = "90";
+            }
+
+            /// <summary>
+            /// 受付時待ち外出区分
+            /// </summary>
+            public static class KB_UMATIGAISYUTU
+            {
+                /// <summary>
+                /// 待ち
+                /// </summary>
+                public static readonly string Wait = "1";
+
+                /// <summary>
+                /// 外出
+                /// </summary>
+                public static readonly string GoOut = "2";
+            }
+
+            /// <summary>
+            /// 再来店フラグ
+            /// </summary>
+            public static class FG_SRAITEN
+            {
+                /// <summary>
+                /// 再来店
+                /// </summary>
+                public static readonly string VisitAgain = "1";
+
+                /// <summary>
+                /// 初回来店
+                /// </summary>
+                public static readonly string FirstVisit = "0";
+            }
+        }
+
+        #endregion
+
+        #region 来店_客リスト(TVWL227T) 定数値
+
+        /// <summary>
+        /// 来店_客リスト定数クラス
+        /// </summary>
+        public static class TVWL227TConst
+        {
+            /// <summary>
+            /// 続柄区分
+            /// </summary>
+            public static class KB_ZOKUGARA
+            {
+                /// <summary>
+                /// ご本人
+                /// </summary>
+                public static readonly string Principal = "0";
+
+                /// <summary>
+                /// 配偶者
+                /// </summary>
+                public static readonly string Spouse = "1";
+
+                /// <summary>
+                /// お子様
+                /// </summary>
+                public static readonly string Child = "2";
+
+                /// <summary>
+                /// ご両親
+                /// </summary>
+                public static readonly string Parents = "3";
+
+                /// <summary>
+                /// ご友人
+                /// </summary>
+                public static readonly string Friend = "4";
+
+                /// <summary>
+                /// その他
+                /// </summary>
+                public static readonly string Other = "9";
+            }
+        }
+
+        #endregion
+
+        #region 顔通知履歴(TVWL226T) 定数値
+
+        /// <summary>
+        /// 顔通知履歴定数クラス
+        /// </summary>
+        public static class TVWL226TConst
+        {
+            /// <summary>
+            /// 状態区分
+            /// </summary>
+            public static class KB_ZYOUTAI
+            {
+                /// <summary>
+                /// 新規
+                /// </summary>
+                public static readonly string New = "0";
+
+                /// <summary>
+                /// 連携前
+                /// </summary>
+                public static readonly string LinkBefore = "1";
+
+                /// <summary>
+                /// 送信済
+                /// </summary>
+                public static readonly string Sent = "2";
+
+                /// <summary>
+                /// 登録完了
+                /// </summary>
+                public static readonly string RegistComplete = "3";
+
+                /// <summary>
+                /// 登録済
+                /// </summary>
+                public static readonly string Registered = "4";
+
+                /// <summary>
+                /// 削除
+                /// </summary>
+                public static readonly string Delete = "9";
+            }
+        }
+
+        #endregion
     }
 }

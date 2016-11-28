@@ -12,6 +12,16 @@ namespace Lexus.Omotenashi.L0Biz.Models
     public class OC9L00213VisitorModel
     {
         /// <summary>
+        /// 会社コード(kaiyaCd)
+        /// </summary>
+        public string kaiyaCd { get; set; }
+
+        /// <summary>
+        /// 店舗コード(tenpoCd)
+        /// </summary>
+        public string tenpoCd { get; set; }
+
+        /// <summary>
         /// 来店通知ID(CD_RTT)
         /// </summary>
         public decimal rttCd { get; set; }
@@ -55,5 +65,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 顔画像(L)パス(MJ_LKAOIMG)
         /// </summary>
         public string lkaoimgMj { get; set; }
+
+        /// <summary>
+        /// 受付ステータス(CD_UKEST)
+        /// </summary>
+        public int ukestCd { get; set; }
+
+        /// <summary>
+        /// ActionFlg(actionFlg)
+        /// </summary>
+        public int actionFlg { get; set; }
     }
 }
