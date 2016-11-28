@@ -260,14 +260,14 @@ var closePopUpTeicyaJisseki;
             this.userMei = '';
             /**
              * 来店時間
-             * @type {string}
+             * @type {Date}
              */
-            this.entryDate = '';
+            this.entryDate = null;
             /**
              * 退店・戻り予定時間
-             * @type {string}
+             * @type {Date}
              */
-            this.outsideDate = '';
+            this.outsideDate = null;
             /**
              * 車両
              * @type {string}
@@ -1339,10 +1339,22 @@ $(function () {
                     var left = biz.findChip(data.id, data.nextChipNo);
                     var right = biz.findChip(data.id, data.chipNo);
                     if (left.chipType == '2') { // 子チップ側を削除
-                        biz.removeChip(data.rttId, left.chipNo);
+                        biz.removeChip(data.id, left.chipNo);
                     }
                     else {
-                        biz.removeChip(data.rttId, right.chipNo);
+                        // お客様位置登録API実行
+                        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+                        m.done(function (returnCode) {
+                            if (returnCode == 0) {
+                            }
+                            else {
+                                biz.log.error(returnCode, 'エリア移動実行エラー');
+                            }
+                        });
+                        m.fail(function (jqXHR, textStatus, errorThrown) {
+                            biz.log.error(textStatus, 'エリア移動処理呼び出し失敗');
+                        });
+                        biz.removeChip(data.id, right.chipNo);
                     }
                     $(this).dialog("close");
                 },

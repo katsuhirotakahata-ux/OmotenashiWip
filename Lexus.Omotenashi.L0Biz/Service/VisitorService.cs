@@ -82,13 +82,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //同伴者ステータステーブルに未登録の顧客IDを取得
-            foreach (VisitorCustomerInfoDTO setCstmr in GetCustomersList(rttCd))
+            foreach (var setCstmr in GetCustomersList(rttCd))
             {
-                if (setCstmr != null)
-                {
-                    //未登録の顧客IDを同伴者テーブルに追加
-                    CreateCustomer(kaisyaCd, tenpoCd, setCstmr.cstmrCd);
-                }
+                //未登録の顧客IDを同伴者テーブルに追加
+                CreateCustomer(kaisyaCd, tenpoCd, setCstmr.cstmrCd);
             }
 
             //初期店内エリアCDが取得できた場合呈茶指示登録APIを呼び出す
@@ -225,8 +222,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             SqlTraceLog(LogDiv.SQL_START, "GetCustomersList");
             var ret = this.DbContext.VisitorRepository.GetCustomersList(rttCd);
-            if (ret.Count == 0)
-                return null;
             SqlTraceLog(LogDiv.SQL_END, "GetCustomersList");
 
             return ret;
