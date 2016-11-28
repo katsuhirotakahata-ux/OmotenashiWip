@@ -84,26 +84,19 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             // 店内エリアコードのSQL生成
             String cdTareaText = "";
-            int d = tAreaCd.Length;
             if (tAreaCd != null && tAreaCd.Length > 0)
             {
-                cdTareaText = "(";
                 for (int i = 0; i < tAreaCd.Length; i++)
                 {
                     if (i != 0) cdTareaText += ", ";
                     cdTareaText += ":CD_TAREA" + i;
                     cmd.Add(":CD_TAREA" + i, tAreaCd[i]);
                 }
-                cdTareaText += ")";
             }
-            String l302mTarea = tAreaCd != null && tAreaCd.Length > 0 
-                ? "     AND L302M.CD_TAREA    IN" + cdTareaText : "";
-            String l301tTarea = tAreaCd != null && tAreaCd.Length > 0 
-                ? "     AND L310T.CD_TAREA    IN" + cdTareaText : "";
 
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine("-- 店内空き情報取得(AC9L30311) --");
+            sb.AppendLine("-- 店内空き情報取得(AC9L30311-1) --");
             sb.AppendLine("SELECT");
             sb.AppendLine("  T1.CD_TAREA,");
             sb.AppendLine("  T1.MJ_TANAME,");
@@ -120,35 +113,39 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      L301M.KB_MANSEKI,");
             sb.AppendLine("      L302M.CD_TABLENO");
             sb.AppendLine("    FROM");
-            sb.AppendLine("      TVWL301M L301M, TVWL302M L302M");
-            sb.AppendLine("    WHERE");
-            sb.AppendLine("          L301M.CD_KAISYA   = L302M.CD_KAISYA");
+            sb.AppendLine("      TVWL301M L301M");
+            sb.AppendLine("    INNER JOIN TVWL302M L302M");
+            sb.AppendLine("      ON  L301M.CD_KAISYA   = L302M.CD_KAISYA");
             sb.AppendLine("      AND L301M.CD_TENPO    = L302M.CD_TENPO");
             sb.AppendLine("      AND L301M.CD_TAREA    = L302M.CD_TAREA");
-            sb.AppendLine("      AND L301M.CD_KAISYA   =  :CD_KAISYA");
-            sb.AppendLine("      AND L301M.CD_TENPO    =  :CD_TENPO");
-            sb.AppendLine(l302mTarea);
-            sb.AppendLine("  ) T1,");
-            sb.AppendLine("  (");
-            sb.AppendLine("    SELECT");
-            sb.AppendLine("      L310T.CD_KAISYA,");
-            sb.AppendLine("      L310T.CD_TENPO,");
-            sb.AppendLine("      L310T.CD_TAREA,");
-            sb.AppendLine("      L310T.CD_TABLENO");
-            sb.AppendLine("    FROM");
-            sb.AppendLine("      TVWL310T L310T");
             sb.AppendLine("    WHERE");
-            sb.AppendLine("          L310T.CD_KAISYA   = :CD_KAISYA");
-            sb.AppendLine("      AND L310T.CD_TENPO    = :CD_TENPO");
-            sb.AppendLine(l301tTarea);
-            sb.AppendLine("      AND L310T.KB_DELETE   = :KB_DELETE");
-            sb.AppendLine("      AND L310T.DD_TAITEN IS NULL");
+            sb.AppendLine("          L301M.CD_KAISYA   = :CD_KAISYA");
+            sb.AppendLine("      AND L301M.CD_TENPO    = :CD_TENPO");
+            if (tAreaCd != null && tAreaCd.Length > 0 )
+                sb.AppendLine( "     AND L302M.CD_TAREA    IN (" + cdTareaText + ")");
+
+            sb.AppendLine("  ) T1");
+            sb.AppendLine("  LEFT JOIN ( SELECT");
+            sb.AppendLine("                L310T.CD_KAISYA,");
+            sb.AppendLine("                L310T.CD_TENPO,");
+            sb.AppendLine("                L310T.CD_TAREA,");
+            sb.AppendLine("                L310T.CD_TABLENO");
+            sb.AppendLine("              FROM");
+            sb.AppendLine("                TVWL310T L310T");
+            sb.AppendLine("              WHERE");
+            sb.AppendLine("                    L310T.CD_KAISYA   = :CD_KAISYA");
+            sb.AppendLine("                AND L310T.CD_TENPO    = :CD_TENPO");
+            if (tAreaCd != null && tAreaCd.Length > 0)
+                sb.AppendLine("            AND L310T.CD_TAREA    IN (" + cdTareaText + ")");
+
+            sb.AppendLine("                AND L310T.KB_DELETE   = :KB_DELETE");
+            sb.AppendLine("                AND L310T.DD_TAITEN IS NULL");
             sb.AppendLine("  ) T2");
-            sb.AppendLine("WHERE");
-            sb.AppendLine("      T1.CD_KAISYA  = T2.CD_KAISYA(+)");
-            sb.AppendLine("  AND T1.CD_TENPO   = T2.CD_TENPO(+)");
-            sb.AppendLine("  AND T1.CD_TAREA   = T2.CD_TAREA(+)");
-            sb.AppendLine("  AND T1.CD_TABLENO = T2.CD_TABLENO(+)");
+            sb.AppendLine("  ON");
+            sb.AppendLine("      T1.CD_KAISYA  = T2.CD_KAISYA");
+            sb.AppendLine("  AND T1.CD_TENPO   = T2.CD_TENPO");
+            sb.AppendLine("  AND T1.CD_TAREA   = T2.CD_TAREA");
+            sb.AppendLine("  AND T1.CD_TABLENO = T2.CD_TABLENO");
             sb.AppendLine("GROUP BY");
             sb.AppendLine("  T1.CD_TAREA, T1.MJ_TANAME, T1.KB_MANSEKI");
             sb.AppendLine("ORDER BY");
@@ -184,21 +181,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             String cdTareaText = "";
             if (tAreaCd != null && tAreaCd.Length > 0)
             {
-                cdTareaText = "(";
                 for (int i = 0; i < tAreaCd.Length; i++)
                 {
                     if (i != 0) cdTareaText += ", ";
                     cdTareaText += ":CD_TAREA" + i;
                     cmd.Add(":CD_TAREA" + i, tAreaCd[i]);
                 }
-                cdTareaText += ")";
             }
-            String l302mTarea = tAreaCd != null && tAreaCd.Length > 0 ? "     AND L302M.CD_TAREA    IN" + cdTareaText : "";
-            String l310tTarea = tAreaCd != null && tAreaCd.Length > 0 ? "     AND L310T.CD_TAREA    IN" + cdTareaText : "";
-
 
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("-- 店内空き情報取得(AC9L30311) --");
+            sb.AppendLine("-- 店内空き情報取得(AC9L30311-2) --");
             sb.AppendLine("SELECT");
             sb.AppendLine("  T1.CD_TAREA,");
             sb.AppendLine("  T1.MJ_TANAME,");
@@ -207,8 +199,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  SUM(CASE WHEN T2.CD_KAISYA IS NULL THEN '1' ELSE '0' END) EMPTY_TABLE,");
             sb.AppendLine("  SUM(CASE WHEN T2.CD_KAISYA IS NOT NULL THEN '1' ELSE '0' END) USING_TABLE");
             sb.AppendLine("FROM");
-            sb.AppendLine("  (");
-            sb.AppendLine("    SELECT");
+            sb.AppendLine("  ( SELECT");
             sb.AppendLine("      L301M.CD_KAISYA,");
             sb.AppendLine("      L301M.CD_TENPO,");
             sb.AppendLine("      L301M.CD_TAREA,");
@@ -217,35 +208,37 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      L301M.KB_MANSEKI,");
             sb.AppendLine("      L302M.NO_PEOPLE");
             sb.AppendLine("    FROM");
-            sb.AppendLine("      TVWL301M L301M, TVWL302M L302M");
-            sb.AppendLine("    WHERE");
-            sb.AppendLine("          L301M.CD_KAISYA   = L302M.CD_KAISYA");
+            sb.AppendLine("      TVWL301M L301M");
+            sb.AppendLine("    INNER JOIN TVWL302M L302M");
+            sb.AppendLine("       ON L301M.CD_KAISYA   = L302M.CD_KAISYA");
             sb.AppendLine("      AND L301M.CD_TENPO    = L302M.CD_TENPO");
             sb.AppendLine("      AND L301M.CD_TAREA    = L302M.CD_TAREA");
-            sb.AppendLine("      AND L301M.CD_KAISYA   = :CD_KAISYA");
+            sb.AppendLine("    WHERE L301M.CD_KAISYA   = :CD_KAISYA");
             sb.AppendLine("      AND L301M.CD_TENPO    = :CD_TENPO");
-            sb.AppendLine(l302mTarea); // 店内エリアコードの集合
-            sb.AppendLine("  ) T1, ");
-            sb.AppendLine("  (");
-            sb.AppendLine("    SELECT");
-            sb.AppendLine("      L310T.CD_KAISYA,");
-            sb.AppendLine("      L310T.CD_TENPO,");
-            sb.AppendLine("      L310T.CD_TAREA,");
-            sb.AppendLine("      L310T.CD_TABLENO");
-            sb.AppendLine("    FROM");
-            sb.AppendLine("      TVWL310T L310T");
-            sb.AppendLine("    WHERE");
-            sb.AppendLine("          L310T.CD_KAISYA   = :CD_KAISYA");
-            sb.AppendLine("      AND L310T.CD_TENPO    = :CD_TENPO");
-            sb.AppendLine("      AND L310T.KB_DELETE   = :KB_DELETE");
-            sb.AppendLine("      AND L310T.DD_TAITEN IS NULL");
-            sb.AppendLine(l310tTarea); // 店内エリアコードの集合
+            if (tAreaCd != null && tAreaCd.Length > 0)
+                sb.AppendLine("  AND L302M.CD_TAREA    IN (" + cdTareaText + ")");
+
+            sb.AppendLine("  ) T1 ");
+            sb.AppendLine("  LEFT JOIN ( SELECT");
+            sb.AppendLine("                L310T.CD_KAISYA,");
+            sb.AppendLine("                L310T.CD_TENPO,");
+            sb.AppendLine("                L310T.CD_TAREA,");
+            sb.AppendLine("                L310T.CD_TABLENO");
+            sb.AppendLine("              FROM");
+            sb.AppendLine("                TVWL310T L310T");
+            sb.AppendLine("              WHERE");
+            sb.AppendLine("                    L310T.CD_KAISYA   = :CD_KAISYA");
+            sb.AppendLine("                AND L310T.CD_TENPO    = :CD_TENPO");
+            sb.AppendLine("                AND L310T.KB_DELETE   = :KB_DELETE");
+            sb.AppendLine("                AND L310T.DD_TAITEN IS NULL");
+            if (tAreaCd != null && tAreaCd.Length > 0)
+                sb.AppendLine("            AND L310T.CD_TAREA    IN (" + cdTareaText + ")");
+
             sb.AppendLine("  ) T2");
-            sb.AppendLine("WHERE");
-            sb.AppendLine("      T1.CD_KAISYA  = T2.CD_KAISYA(+)");
-            sb.AppendLine("  AND T1.CD_TENPO   = T2.CD_TENPO(+)");
-            sb.AppendLine("  AND T1.CD_TAREA   = T2.CD_TAREA(+)");
-            sb.AppendLine("  AND T1.CD_TABLENO = T2.CD_TABLENO(+)");
+            sb.AppendLine("   ON T1.CD_KAISYA  = T2.CD_KAISYA");
+            sb.AppendLine("  AND T1.CD_TENPO   = T2.CD_TENPO");
+            sb.AppendLine("  AND T1.CD_TAREA   = T2.CD_TAREA");
+            sb.AppendLine("  AND T1.CD_TABLENO = T2.CD_TABLENO");
             sb.AppendLine("GROUP BY");
             sb.AppendLine("  T1.CD_TAREA, T1.MJ_TANAME, T1.KB_MANSEKI, T1.NO_PEOPLE");
             sb.AppendLine("ORDER BY");

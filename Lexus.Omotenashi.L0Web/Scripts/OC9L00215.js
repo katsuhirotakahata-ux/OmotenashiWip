@@ -534,13 +534,13 @@ $(function () {
 /* 呈茶実績画面を閉じる */
 function closePopUpTeicyaJisseki(bool) {
 
+    /* 呈茶実績画面を閉じる */
+    OC9L00215._closePopupTeicya();
+
     /* 実績入力無し */
     if (bool == false) {
         return;
     }
-
-    /* 呈茶実績画面を閉じる */
-    OC9L00215._closePopupTeicya();
 
     /* 再描画する */
     OC9L00215.load(OC9L00215.cdKaisya,

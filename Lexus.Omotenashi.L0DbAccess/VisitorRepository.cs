@@ -26,21 +26,21 @@ namespace Lexus.Omotenashi.L0DbAccess
         public int UpdateVisitorDel(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("  --来店者情報_削除(AC9L30312) ");
+            sb.AppendLine("  --来店者情報_削除(AC9L30312)    ");
             sb.AppendLine("  UPDATE ");
             sb.AppendLine("  (SELECT L310T.CD_CSTMR L3CSTMR, ");
-            sb.AppendLine("          L225T.CD_CSTMR L2CSTMR ");
-            sb.AppendLine("     FROM TVWL310T L310T, ");
-            sb.AppendLine("          TVWL225T L225T ");
-            sb.AppendLine("    WHERE L310T.CD_RTT    = L225T.CD_RTT(+) ");
-            sb.AppendLine("      AND L310T.CD_KAISYA = L225T.CD_KAISYA(+) ");
-            sb.AppendLine("      AND L310T.CD_TENPO  = L225T.CD_TENPO(+) ");
-            sb.AppendLine("      AND L310T.CD_CSTMR  = :CD_CSTMR ");
-            sb.AppendLine("      AND L310T.CD_KAISYA = :CD_KAISYA");
-            sb.AppendLine("      AND L310T.CD_TENPO  = :CD_TENPO ");
+            sb.AppendLine("          L225T.CD_CSTMR L2CSTMR  ");
+            sb.AppendLine("     FROM TVWL310T L310T          ");
+            sb.AppendLine("LEFT JOIN TVWL225T L225T          ");
+            sb.AppendLine("       ON L310T.CD_RTT    = L225T.CD_RTT    ");
+            sb.AppendLine("      AND L310T.CD_KAISYA = L225T.CD_KAISYA ");
+            sb.AppendLine("      AND L310T.CD_TENPO  = L225T.CD_TENPO  ");
+            sb.AppendLine("    WHERE L310T.CD_CSTMR  = :CD_CSTMR  ");
+            sb.AppendLine("      AND L310T.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("      AND L310T.CD_TENPO  = :CD_TENPO  ");
             sb.AppendLine("      AND L310T.KB_DELETE = :KB_DELETE ");
-            sb.AppendLine("      AND L310T.KB_RCHIP  = :KB_RCHIP ");
-            sb.AppendLine("      AND L310T.CD_RTT    = :CD_RTT) ");
+            sb.AppendLine("      AND L310T.KB_RCHIP  = :KB_RCHIP  ");
+            sb.AppendLine("      AND L310T.CD_RTT    = :CD_RTT)   ");
             sb.AppendLine("   SET L3CSTMR = L2CSTMR ");
 
             DbCommand cmd = this.Connection.CreateCommand();
@@ -113,17 +113,17 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("  --来店者情報_メインチップ更新(AC9L30312) ");
             sb.AppendLine("  UPDATE ");
-            sb.AppendLine("  (SELECT L310T.CD_CSTMR L3CSTMR, ");
-            sb.AppendLine("          L225T.CD_CSTMR L2CSTMR ");
-            sb.AppendLine("     FROM TVWL310T L310T, ");
-            sb.AppendLine("          TVWL225T L225T ");
-            sb.AppendLine("    WHERE L310T.CD_RTT    = L225T.CD_RTT(+) ");
-            sb.AppendLine("      AND L310T.CD_KAISYA = L225T.CD_KAISYA(+) ");
-            sb.AppendLine("      AND L310T.CD_TENPO  = L225T.CD_TENPO(+) ");
-            sb.AppendLine("      AND L310T.CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("      AND L310T.CD_TENPO  = :CD_TENPO ");
-            sb.AppendLine("      AND L310T.KB_RCHIP  = :KB_RCHIP ");
-            sb.AppendLine("      AND L310T.CD_RTT    = :CD_RTT) ");
+            sb.AppendLine("  ( SELECT L310T.CD_CSTMR L3CSTMR,   ");
+            sb.AppendLine("           L225T.CD_CSTMR L2CSTMR  ");
+            sb.AppendLine("      FROM TVWL310T L310T ");
+            sb.AppendLine(" LEFT JOIN TVWL225T L225T ");
+            sb.AppendLine("        ON L310T.CD_RTT    = L225T.CD_RTT ");
+            sb.AppendLine("       AND L310T.CD_KAISYA = L225T.CD_KAISYA ");
+            sb.AppendLine("       AND L310T.CD_TENPO  = L225T.CD_TENPO ");
+            sb.AppendLine("     WHERE L310T.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("       AND L310T.CD_TENPO  = :CD_TENPO ");
+            sb.AppendLine("       AND L310T.KB_RCHIP  = :KB_RCHIP ");
+            sb.AppendLine("       AND L310T.CD_RTT    = :CD_RTT) ");
             sb.AppendLine("   SET L3CSTMR = L2CSTMR ");
 
             DbCommand cmd = this.Connection.CreateCommand();
