@@ -230,9 +230,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店_客リストを取得する
         /// </summary>
         /// <param name="kaoTutiId">顔通知ID</param>
-        /// <param name="kokyakuId">顧客ID</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns>取得結果</returns>
-        public DataTable GetRaitenKyakuList(decimal kokyakuId, decimal kaoTutiId)
+        public DataTable GetRaitenKyakuList(decimal raitenTutiId, decimal kaoTutiId)
         {
             DataTable dt = new DataTable();
 
@@ -266,7 +266,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_RTT", kokyakuId);
+                command.Add(":CD_RTT", raitenTutiId);
                 command.Add(":CD_KAOTUTI", kaoTutiId);
 
                 // 実行
