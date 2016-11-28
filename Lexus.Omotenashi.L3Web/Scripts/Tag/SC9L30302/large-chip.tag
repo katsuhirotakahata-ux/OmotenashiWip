@@ -34,7 +34,7 @@
      }
      .L30302-avatar {
          display: flex;
-         flex: 0 2 auto;
+         flex: 0 0 auto;
          flex-direction: row;
          height: 100%;
          justify-content: center;
@@ -97,6 +97,7 @@
          margin: 0 5px 0 5px;
          overflow: hidden;
          vertical-align: bottom;
+         width: 100%;
      }
      .L30302-name-normal {
          font-size: 18px;
@@ -158,15 +159,16 @@
      .L30302-main-info {
         display: flex;
         flex-direction: column;
+        flex: 0 0 auto;
         height: 100%;
         justify-content: space-between;
-        width: auto;
      }
      .L30302-name-area {
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
         height: 100%;
+        justify-content: space-between;
+        overflow: hidden;
      }
     </style>
 
@@ -202,7 +204,7 @@
                             {visitor.userSei}
                         </span>
                         <span class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
-                            {visitor.kanaSei} 様
+                            <span style="width: auto; overflow: hidden;">{visitor.kanaSei} 様</span>
                         </span>
                     </div>
                 </div>

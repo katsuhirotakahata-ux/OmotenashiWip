@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.DTO;
@@ -385,10 +386,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 
                 visitor.cstmrId = Decimal.ToInt32((decimal)wrapper(row, SC9L30302Repository.CD_CSTMR, 0m));                     // 顧客ID
                 visitor.same = wrapper(row, SC9L30302Repository.KB_ONAJI, "1").ToString();                                      // お客様名同一フラグ
-                visitor.kanaSei = wrapper(row, SC9L30302Repository.KN_OKYAKUSE, string.Empty).ToString();                       // お客様カナ姓
-                visitor.kanaMei = wrapper(row, SC9L30302Repository.KN_OKYAKUME, string.Empty).ToString();                       // お客様カナ名
-                visitor.userSei = wrapper(row, SC9L30302Repository.KN_SIYOSEI, string.Empty).ToString();                        // 使用者カナ姓
-                visitor.userMei = wrapper(row, SC9L30302Repository.KN_SIYOMEI, string.Empty).ToString();                        // 使用者カナ名
+                visitor.kanaSei =
+                    ChangeUtility.RemoveCompanyName(wrapper(row, SC9L30302Repository.KN_OKYAKUSE, string.Empty).ToString());    // お客様カナ姓
+                visitor.kanaMei =
+                    ChangeUtility.RemoveCompanyName(wrapper(row, SC9L30302Repository.KN_OKYAKUME, string.Empty).ToString());    // お客様カナ名
+                visitor.userSei =
+                    ChangeUtility.RemoveCompanyName(wrapper(row, SC9L30302Repository.KN_SIYOSEI, string.Empty).ToString());     // 使用者カナ姓
+                visitor.userMei =
+                    ChangeUtility.RemoveCompanyName(wrapper(row, SC9L30302Repository.KN_SIYOMEI, string.Empty).ToString());     // 使用者カナ名
                 visitor.entryDate = ((DateTime)wrapper(row, SC9L30302Repository.DT_UKETSUKE, DateTime.Now));                    // 受付日時
                 var date = wrapper(row, SC9L30302Repository.DD_MODORI, string.Empty).ToString();
                 var time = wrapper(row, SC9L30302Repository.TM_MODORI, string.Empty).ToString();

@@ -72,8 +72,10 @@
      }
      /* 情報 */
      .L30302-info {
+         box-sizing: border-box;
          display: flex;
          flex-direction: column;
+         flex: 0 1 auto;
          float: none;
          font-size: 14px;
          height: 100%;
@@ -81,7 +83,6 @@
          margin: 4px 4px 0 4px;
          overflow: hidden;
          position: relative;
-         width: 100%;
      }
      /* 氏名 */
      .L30302-name {
@@ -135,6 +136,7 @@
      }
      /* 情報表示内行 */
      .L30302-row {
+         align-items: center;
          display: flex;
          flex-direction: row;
          justify-content: space-between;
@@ -144,10 +146,12 @@
      .L30302-name-display-normal {
          font-size: 14px;
          padding: 0;
+         height: 33%;
      }
      .L30302-name-display-small {
-         font-size: 10px;
+         font-size: 12px;
          padding: 0;
+         height: 25%;
      }
      .L30302-info-icon-area {
          align-content: center;
@@ -197,7 +201,7 @@
         <!-- 右 -->
         <div class="L30302-right">
             <!-- 上段 -->
-            <div style="display: flex; width: 100%; height: auto;">
+            <div style="display: flex; width: 100%; height: auto; flex-direction: row; justify-content: space-between;">
                 <!-- 同伴者写真 -->
                 <div style="display: flex; flex-direction: column;">
                     <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 2)}" src="{img}"
@@ -205,38 +209,34 @@
                 </div>
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
-                    <div if="{visitor.newFlag == '1'}">
-                        <div class="L30302-row L30302-name-display-normal">
-                            新規お客様
-                        </div>
+                    <div if="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}">
+                        新規お客様
                     </div>
+                    <!-- 使用者名 -->
                     <div if="{visitor.newFlag != '1'}">
-                        <!-- 使用者名 -->
-                        <div class="L30302-row" if="{visitor.same != '1'}">
-                            <div class="L30302-name-display-small">
-                                {visitor.userSei} {visitor.userMei}
-                            </div>
+                        <div class="L30302-row {rowFontSize}" if="{visitor.same != '1'}">
+                            {visitor.userSei} {visitor.userMei}
                         </div>
                         <!-- 氏名 -->
-                        <div class="L30302-row {visitor.same == '1' ? 'L30302-name-display-normal' : 'L30302-name-display-small' }">
+                        <div class="L30302-row {rowFontSize}">
                             <div>
                                 {visitor.kanaSei} {visitor.kanaMei}
                             </div>
                             <div> 様</div>
                         </div>
                     </div>
-                    <div class="L30302-row">
-                        <span style="overflow: hidden; height: 18px; width: 35%; text-align: left;">
+                    <div class="L30302-row {rowFontSize}">
+                        <span style="overflow: hidden; width: 35%; text-align: left;">
                             {visitor.vehicle}
                         </span>
-                        <span style="overflow: hidden; height: 18px; width: 20%; text-align: center;">
+                        <span style="overflow: hidden; width: 20%; text-align: center;">
                             {visitor.number}
                         </span>
-                        <span style="overflow: hidden; height: 18px; width: 45%; text-align: right;">
+                        <span style="overflow: hidden; width: 45%; text-align: right;">
                             テーブル：{visitor.tableNo}
                         </span>
                     </div>
-                    <div class="L30302-row">
+                    <div class="L30302-row {rowFontSize}">
                         <span>IN) {inTime}</span>
                         <span>OUT) {outTime}</span>
                     </div>
@@ -397,6 +397,14 @@
          self.outTime = L3Common.formatDate(
              new Date(parseInt(self.visitor.outsideDate.replace("/Date(", "").replace(")/",""), 10)),
              'hh:mm');
+
+         if (self.visitor.same == '1') {
+            self.rowFontSize = 'L30302-name-display-normal'
+         }
+         else {
+            self.rowFontSize = 'L30302-name-display-small'
+         }
+
 
          if (self.visitor.chipType == '1') {
              self.chipColor = 'L3-Chip-Color-Normal';
