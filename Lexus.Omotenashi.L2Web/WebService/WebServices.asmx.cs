@@ -104,6 +104,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         private const string FUNC_ID_RECV_NUMBER = "IC9L20101";
 
         /// <summary>
+        /// 機能ID：IC9L20130_顔認証受信
+        /// </summary>
+        private const string FUNC_ID_RCV_FACE_AUTHENTICATION = "IC9L20130";
+
+        /// <summary>
         /// 機能ID：IC9L20132 カメラ設置場所一覧取得
         /// </summary>
         private const string FUNC_ID_GET_CAMERA_LIST = "IC9L20132";
@@ -772,9 +777,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
             DateTime rcvTime = DateTime.Now;
 
             // エビデンス出力
-            WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, true, paraXml);
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACE_AUTHENTICATION, rcvTime, true, paraXml);
             // サービスコンテキスト
-            l2ServiceContext = new L2ServiceContext("IC9L20130");
+            l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_FACE_AUTHENTICATION);
             //リクエストデータの項目チェック結果を保持
             List<IC9L20130ResultData> resultList = new List<IC9L20130ResultData>();
             //
@@ -828,7 +833,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130ResponseXmlData));
                 outXml.Serialize(writer, resData);
                 // エビデンス出力
-                WebServiceUtil.OutputEvidencdLog("IC9L20130", rcvTime, false, writer.ToString());
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACE_AUTHENTICATION, rcvTime, false, writer.ToString());
                 Log.Info(writer.ToString());
             }
 
@@ -982,11 +987,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     if (resultCode == WebServiceUtil.Succeed)
                     {
                         //関連機能への通知を行う
-                        L0ServiceContext l0ServiceContent = new L0ServiceContext("IC9L20134");
+                        L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER);
                         Dictionary<string, string> parameters = new Dictionary<string, string>();
 
                         //来店表示（管理モニター）への通知
-                        parameters.Add("CAMERACODE", dto.CdGcamera);
+                        parameters.Add("CAMERACODE", dto.CdGcamera.Trim());
                         parameters.Add("TUTI", dto.CdRtt.ToString());
                         l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.KaisyaCode, xmlData.TenpoCode.PadRight(3, ' '), "2200", parameters);
                     }
