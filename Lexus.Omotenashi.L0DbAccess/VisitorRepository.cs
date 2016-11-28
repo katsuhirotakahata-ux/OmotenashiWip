@@ -132,7 +132,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             this.Fill(dt, cmd);
 
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
-
+            
             return list;
         }
 
