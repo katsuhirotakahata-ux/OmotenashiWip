@@ -7,14 +7,23 @@
 	<!-- Css -->
 	<link rel="stylesheet" type="text/css" href="../Content/L2Common.css">
 	<link rel="stylesheet" type="text/css" href="../Content/L2Common_PC.css">
-	<link rel="stylesheet" type="text/css" href="../Content/Management.css">
-	<link rel="stylesheet" type="text/css" href="../Content/Management_PC.css">
 	<link rel="stylesheet" type="text/css" href="../Content/SC9L20125.css">
 	
 	<!-- Script -->
+    <script>
+        var PUSH_SERVER_IP = '@WebUtil.PushServer';
+    </script>
 	<script type="text/javascript" src="../Scripts/jquery-2.2.4.min.js"></script>
 	<script type="text/javascript" src="../Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript" src="../Scripts/icrop.push.Lexus.js"></script>
     <script type="text/javascript" src="../Scripts/L2Common.js"></script>
+    
+    <script>
+        // プッシュID登録
+        icrop.getUser = function () {
+            return '@Model.PushUserId'
+        };
+    </script>
 }
 
     <!-- 削除処理 -->
@@ -106,25 +115,29 @@
 
         // 戻るボタン押下
         $('#ReturnBtn').on('click', function (e) {
-
             // SC9L20115 来店通知へ戻る
             location.href = '@Url.Content("~/SC9L20115/")';
         });
-
-        // 管理エリア    
-        $('#MngTitleArea').on('click', function (e) {
-            if($("#managementArea").hasClass('open')){
-                $("#managementArea").animate({ 
-                    left: "1870px"
-                }, 500 );
-                $("#managementArea").removeClass('open');
-            } else {
-                $("#managementArea").animate({ 
-                    left: "1670px"
-                }, 500 );
-                $("#managementArea").addClass('open');
-            }
-        });
     });
+
+    /////////////////////////////////////////////////////////////////////////
+    // 通知関連
+    /////////////////////////////////////////////////////////////////////////
+    // Push受信
+    function ReceiveXML(aXmlDocument) {
+
+        var xml = null;
+        try {
+            // jQueryオブジェクトに変換
+            xml = $.parseXML(aXmlDocument);
+
+            // リストをrefresh
+            $('.searchBtn').submit();
+        }
+        catch (e) {
+            // パースできない場合は終了
+            return;
+        }
+    }
 </script>
 }

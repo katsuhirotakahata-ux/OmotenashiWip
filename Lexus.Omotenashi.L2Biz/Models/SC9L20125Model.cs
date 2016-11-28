@@ -9,7 +9,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
     /// <summary>
     /// SC9L20125_非通知設定管理画面のモデルクラス
     /// </summary>
-    public class SC9L20125Model
+    public class SC9L20125Model : BaseModel
     {
         #region 公開プロパティ
         /// <summary>

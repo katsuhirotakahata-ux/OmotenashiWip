@@ -53,6 +53,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             {
                 // モデル作成
                 this.Model = this.Context.SC9L20125Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
+
+                // Push
+                this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
             }
             catch (Exception e)
             {
