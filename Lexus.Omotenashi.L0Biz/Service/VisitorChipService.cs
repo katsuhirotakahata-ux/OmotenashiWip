@@ -100,19 +100,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(operationKb))
                 throw new ArgumentException("Argment Err (oparationKb)");
 
-            decimal OrgChip = 1;
-            if (ChipNo != null)
-                OrgChip = (decimal)ChipNo;
 
             // 各処理へ
             switch (operationKb) 
             {
                 case OPERATION_COPY:      // 複製
+
+                    // メインチップのチップ番号を取得
+                    decimal OrgChip = 1;
+                    if (ChipNo == null)
+                    {
+                        OrgChip = this.DbContext.VisitorChipRepository.GetMainChipNo(kaisyaCd, tenpoCd, rttCd);
+                    }
+                    else 
+                    {
+                        OrgChip = (decimal)ChipNo;
+                    }
+
+                    // コピーチップ作成
                     SetChipDataCopy(kaisyaCd, tenpoCd, rttCd, CstmrCd, OrgChip);
                     break;
                 case OPERATION_MARGE:     // 統合
 
-                    SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, CstmrCd, OrgChip);
+                    // 統合する際に、ChipNoはnull許可しない
+                    if (ChipNo == null)
+                        throw new ArgumentException("Argment Err (ChipNo)");
+
+                    SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, CstmrCd, (decimal)ChipNo);
                     break;
                 default:
                     // 設定エラー

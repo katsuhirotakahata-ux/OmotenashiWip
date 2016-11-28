@@ -11,6 +11,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface IVisitorChipRepository
     {
         /// <summary>
+        /// メインチップのチップ番号を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        decimal GetMainChipNo(string kaisyaCd, string tenpoCd, decimal rttCd);
+
+        /// <summary>
         /// 来店者毎のチップNoの最大値を取得
         /// </summary>
         /// <param name="kaisyaCd"></param>

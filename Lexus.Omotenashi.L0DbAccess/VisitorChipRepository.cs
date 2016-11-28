@@ -25,6 +25,40 @@ namespace Lexus.Omotenashi.L0DbAccess
         #region メソッド
 
         /// <summary>
+        /// メインチップのチップ番号を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        public decimal GetMainChipNo(string kaisyaCd, string tenpoCd, decimal rttCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("SELECT NO_RCHIP ");
+            sb.AppendLine("  FROM TVWL310T ");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("   AND CD_TENPO  = :CD_TENPO ");
+            sb.AppendLine("   AND CD_RTT    = :CD_RTT ");
+            sb.AppendLine("   AND KB_RCHIP  = :KB_RCHIP ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_RTT", rttCd);
+            command.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            decimal MainChipNo = 1;
+            if (dt != null && dt.Rows.Count > 0)
+                decimal.TryParse(dt.Rows[0][0].ToString(), out MainChipNo);
+
+            return MainChipNo;
+        }
+
+        /// <summary>
         /// 来店者毎のチップNoの最大値を取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -178,12 +212,13 @@ namespace Lexus.Omotenashi.L0DbAccess
         public bool GetCountChip_L310T(string kaisyaCd, string tenpoCd, decimal RttCd)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("  SELECT CD_RTT ");
-            sb.AppendLine("    FROM TVWL310T ");
-            sb.AppendLine("   WHERE CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("     AND CD_TENPO  = :CD_TENPO ");
-            sb.AppendLine("     AND CD_RTT    = :CD_RTT ");
-            sb.AppendLine("     AND KB_RCHIP  = :KB_RCHIP ");
+            sb.AppendLine(" -- お客様チップ登録:作成 (AC9L30323-1)");
+            sb.AppendLine(" SELECT CD_RTT   ");
+            sb.AppendLine("   FROM TVWL310T ");
+            sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("    AND CD_TENPO  = :CD_TENPO  ");
+            sb.AppendLine("    AND CD_RTT    = :CD_RTT    ");
+            sb.AppendLine("    AND KB_RCHIP  = :KB_RCHIP  ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -212,11 +247,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         public bool GetCountChip_L301T(string kaisyaCd, string tenpoCd, decimal CstmrCd)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("  SELECT CD_CSTMR ");
-            sb.AppendLine("    FROM TVWL301T ");
-            sb.AppendLine("   WHERE CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("     AND CD_TENPO  = :CD_TENPO ");
-            sb.AppendLine("     AND CD_CSTMR  = :CD_CSTMR ");
+            sb.AppendLine(" -- お客様チップ登録:作成 (AC9L30323-2)");
+            sb.AppendLine(" SELECT CD_CSTMR ");
+            sb.AppendLine("   FROM TVWL301T ");
+            sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("    AND CD_TENPO  = :CD_TENPO  ");
+            sb.AppendLine("    AND CD_CSTMR  = :CD_CSTMR  ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -245,7 +281,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public int SetCreateChip_L310T(string kaisyaCd, string tenpoCd, decimal RttCd, decimal CstmrCd)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("  --お客様チップ作成 (TVWL310T) ");
+            sb.AppendLine("  --お客様チップ作成 (AC9L30323-3) ");
             sb.AppendLine("  INSERT INTO TVWL310T ");
             sb.AppendLine("    ( CD_KAISYA, 　　　");
             sb.AppendLine("      CD_TENPO,  　　　");
@@ -318,7 +354,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public int SetCreateChip_L301T(string kaisyaCd, string tenpoCd, decimal CstmrCd)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("  --お客様チップ作成 (TVWL301T) ");
+            sb.AppendLine("  --お客様チップ作成 (AC9L30323-4) ");
             sb.AppendLine("  INSERT INTO TVWL301T ");
             sb.AppendLine("   (CD_KAISYA,         ");
             sb.AppendLine("    CD_TENPO,          ");
@@ -369,6 +405,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public int SetUpdateChip(string kaisyaCd, string tenpoCd, decimal RttCd, string deleteKb)
         {
             StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" --お客様チップ作成 (AC9L30323-5) ");
             sb.AppendLine(" UPDATE TVWL310T ");
             sb.AppendLine("    SET KB_DELETE = :KB_DELETE ");
             sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
