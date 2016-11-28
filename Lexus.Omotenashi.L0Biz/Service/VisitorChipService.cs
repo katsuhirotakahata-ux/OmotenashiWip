@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             /// </summary>
             public const string RESTORE = "2";
         }
-        
+
         #endregion
 
         #region メソッド
@@ -84,12 +84,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="ChipNo"></param>
         /// <param name="oparationKb"></param>
         /// <returns></returns>
-        public void SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal CstmrCd, decimal ChipNo, string operationKb)
+        public void SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal CstmrCd, decimal? ChipNo, string operationKb)
         {
             var watch = Stopwatch.StartNew();
             Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}, ChipNo:{4}, operationKb:{5}"
                                     , kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo, operationKb));
-            
+
             // 必須項目チェック
             if (String.IsNullOrEmpty(kaisyaCd))
                 throw new ArgumentException("Argment Err (kaisyaCd)");
@@ -100,14 +100,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(operationKb))
                 throw new ArgumentException("Argment Err (oparationKb)");
 
+            decimal OrgChip = 1;
+            if (ChipNo != null)
+                OrgChip = (decimal)ChipNo;
+
             // 各処理へ
-            switch (operationKb) 
+            switch (operationKb)
             {
                 case OPERATION_COPY:      // 複製
-                    SetChipDataCopy(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
+                    SetChipDataCopy(kaisyaCd, tenpoCd, rttCd, CstmrCd, OrgChip);
                     break;
                 case OPERATION_MARGE:     // 統合
-                    SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, CstmrCd, ChipNo);
+
+                    SetChipDataMarge(kaisyaCd, tenpoCd, rttCd, CstmrCd, OrgChip);
                     break;
                 default:
                     // 設定エラー
@@ -135,7 +140,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             SqlTraceLog(LogDiv.SQL_START, "GetVisitorMaxChipNo");
             int ret = this.DbContext.VisitorChipRepository.GetVisitorMaxChipNo(kaisyaCd, tenpoCd, rttCd);
             SqlTraceLog(LogDiv.SQL_END, "GetVisitorMaxChipNo");
-            if (ret != 0) {
+            if (ret != 0)
+            {
                 // チップNoが99か確認
                 ChipMaxNo = ret;
                 if (ChipMaxNo >= MAX_CHIP_NO)
@@ -175,9 +181,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             SqlTraceLog(LogDiv.SQL_END, "DelMargeChip");
             if (cnt <= 0)
                 throw new ApplicationException("DB Update Err (AC9L30322 SetChipDataMarge " +
-                                                               "パラメータ:" + "kaisyaCd:" + kaisyaCd + 
-                                                               " tenpoCd:" + tenpoCd + 
-                                                               " rttCd:" + rttCd.ToString() + 
+                                                               "パラメータ:" + "kaisyaCd:" + kaisyaCd +
+                                                               " tenpoCd:" + tenpoCd +
+                                                               " rttCd:" + rttCd.ToString() +
                                                                " chipNo:" + chipNo.ToString());
         }
 
@@ -206,12 +212,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (String.IsNullOrEmpty(operationKb))
                 throw new ArgumentException("Argment Err (operationKb)");
 
-            switch(operationKb){
+            switch (operationKb)
+            {
                 case OPERATION.CREATE:  //作成
-                    if(!GetCountChip_L310T(kaisyaCd, tenpoCd, RttCd)){ //存在確認
+                    if (!GetCountChip_L310T(kaisyaCd, tenpoCd, RttCd))
+                    { //存在確認
                         SetChipCre_L310T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
                     }
-                    if (!GetCountChip_L301T(kaisyaCd, tenpoCd, CstmrCd)){ //存在確認
+                    if (!GetCountChip_L301T(kaisyaCd, tenpoCd, CstmrCd))
+                    { //存在確認
                         SetChipCre_L301T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
                     }
                     break;
@@ -250,7 +259,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ApplicationException("DB Insert Err (AC9L30323 SetChipCre_L310T " +
                                                                "パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                                " tenpoCd:" + tenpoCd +
-                                                               " RttCd:" + RttCd.ToString() + 
+                                                               " RttCd:" + RttCd.ToString() +
                                                                " CstmrCd:" + CstmrCd.ToString());
         }
 
@@ -271,7 +280,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ApplicationException("DB Insert Err (AC9L30323 SetChipCre_L301T " +
                                                                "パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                                " tenpoCd:" + tenpoCd +
-                                                               " RttCd:" + RttCd.ToString() + 
+                                                               " RttCd:" + RttCd.ToString() +
                                                                " CstmrCd:" + CstmrCd.ToString());
         }
 
@@ -334,7 +343,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // 共通メッセージ
             string msg = "機能ID:" + (this.ProgramId == null ? "<null>" : this.ProgramId) + ", ユーザID:" + UserId;
-            switch (logdiv) {
+            switch (logdiv)
+            {
                 case LogDiv.SQL_START:
                     Log.Trace(msg + ",Sql Start [" + sqlName + "]");
                     break;
