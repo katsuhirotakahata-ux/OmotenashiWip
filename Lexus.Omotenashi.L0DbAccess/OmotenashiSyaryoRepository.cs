@@ -124,7 +124,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , :CD_SKSISYA ");
                     sql.AppendLine("      , :CD_KSNSYA ");
                     sql.AppendLine("      , :CD_SKSIKINO ");
-                    sql.AppendLine("      , :CD_KSNKINO ");
+                    sql.AppendLine("      , :CD_KSNKINO )");
 
                     command.CommandText = sql.ToString();
 
@@ -132,19 +132,28 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_VCL", dto.CdVcl);
                     command.Add(":CD_CSTMR", dto.CdCstmr);
                     command.Add(":CD_KAISYA", dto.CdKaisya);
-                    command.Add(":CD_NORIKUSI", dto.CdNorikusi);
-                    command.Add(":KJ_RIKUSIM", dto.KjRikusim);
-                    command.Add(":KB_NOSYASYU", dto.KbNosyasyu);
-                    command.Add(":CD_NOGYOTAI", dto.CdNogyotai);
-                    command.Add(":CD_NOGYOTAID", dto.CdNogyotaid);
-                    command.Add(":NO_NOSEIRI", dto.NoNoseiri);
-                    command.Add(":MJ_SYAMEI", dto.MjSyamei);
-                    command.Add(":MJ_COLOR", dto.MjColor);
-                    command.Add(":DD_SYOTORO", dto.DdSyotoro);
-                    command.Add(":CD_HANKAISY", dto.CdHankaisy);
-                    command.Add(":CD_HANTENPO", dto.CdHantenpo);
-                    command.Add(":MJ_FRAMEKAT", dto.MjFramekat);
-                    command.Add(":NO_FRAME", dto.NoFrame);
+                    command.Add(":CD_NORIKUSI", dto.CdNorikusi ?? string.Empty);
+                    command.Add(":KJ_RIKUSIM", dto.KjRikusim ?? string.Empty);
+                    command.Add(":KB_NOSYASYU", dto.KbNosyasyu ?? string.Empty);
+                    command.Add(":CD_NOGYOTAI", dto.CdNogyotai ?? string.Empty);
+                    command.Add(":CD_NOGYOTAID", dto.CdNogyotaid ?? string.Empty);
+                    command.Add(":NO_NOSEIRI", dto.NoNoseiri ?? string.Empty);
+                    command.Add(":MJ_SYAMEI", dto.MjSyamei ?? string.Empty);
+                    command.Add(":MJ_COLOR", dto.MjColor ?? string.Empty);
+
+                    if (dto.DdSyotoro == null)
+                    {
+                        command.Add(":DD_SYOTORO", DBNull.Value);
+                    }
+                    else
+                    {
+                        command.Add(":DD_SYOTORO", dto.DdSyotoro);
+                    }
+
+                    command.Add(":CD_HANKAISY", dto.CdHankaisy ?? string.Empty);
+                    command.Add(":CD_HANTENPO", dto.CdHantenpo ?? string.Empty);
+                    command.Add(":MJ_FRAMEKAT", dto.MjFramekat ?? string.Empty);
+                    command.Add(":NO_FRAME", dto.NoFrame ?? string.Empty);
                     command.Add(":CD_SKSISYA", this.UserId);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_SKSIKINO", this.ProgramId);
@@ -200,19 +209,28 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     // パラメータ構築
                     command.Add(":CD_KAISYA", dto.CdKaisya);
-                    command.Add(":CD_NORIKUSI", dto.CdNorikusi);
-                    command.Add(":KJ_RIKUSIM", dto.KjRikusim);
-                    command.Add(":KB_NOSYASYU", dto.KbNosyasyu);
-                    command.Add(":CD_NOGYOTAI", dto.CdNogyotai);
-                    command.Add(":CD_NOGYOTAID", dto.CdNogyotaid);
-                    command.Add(":NO_NOSEIRI", dto.NoNoseiri);
-                    command.Add(":MJ_SYAMEI", dto.MjSyamei);
-                    command.Add(":MJ_COLOR", dto.MjColor);
-                    command.Add(":DD_SYOTORO", dto.DdSyotoro);
-                    command.Add(":CD_HANKAISY", dto.CdHankaisy);
-                    command.Add(":CD_HANTENPO", dto.CdHantenpo);
-                    command.Add(":MJ_FRAMEKAT", dto.MjFramekat);
-                    command.Add(":NO_FRAME", dto.NoFrame);
+                    command.Add(":CD_NORIKUSI", dto.CdNorikusi ?? string.Empty);
+                    command.Add(":KJ_RIKUSIM", dto.KjRikusim ?? string.Empty);
+                    command.Add(":KB_NOSYASYU", dto.KbNosyasyu ?? string.Empty);
+                    command.Add(":CD_NOGYOTAI", dto.CdNogyotai ?? string.Empty);
+                    command.Add(":CD_NOGYOTAID", dto.CdNogyotaid ?? string.Empty);
+                    command.Add(":NO_NOSEIRI", dto.NoNoseiri ?? string.Empty);
+                    command.Add(":MJ_SYAMEI", dto.MjSyamei ?? string.Empty);
+                    command.Add(":MJ_COLOR", dto.MjColor ?? string.Empty);
+
+                    if (dto.DdSyotoro == null)
+                    {
+                        command.Add(":DD_SYOTORO", DBNull.Value);
+                    }
+                    else
+                    {
+                        command.Add(":DD_SYOTORO", dto.DdSyotoro);
+                    }
+
+                    command.Add(":CD_HANKAISY", dto.CdHankaisy ?? string.Empty);
+                    command.Add(":CD_HANTENPO", dto.CdHantenpo ?? string.Empty);
+                    command.Add(":MJ_FRAMEKAT", dto.MjFramekat ?? string.Empty);
+                    command.Add(":NO_FRAME", dto.NoFrame ?? string.Empty);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":CD_VCL", dto.CdVcl);
