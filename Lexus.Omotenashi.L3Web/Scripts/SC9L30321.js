@@ -92,7 +92,7 @@ var L30321Const;
                     scId: L30321Model.ScheduleData.scId,
                     date: L30321Model.ScheduleData.date,
                     category: $('#L30321-work-situation').val(),
-                    detail: $('#L30302-destination').val(),
+                    detail: $('#L30321-destination').val(),
                     startDate: new Date(),
                     endDate: end
                 });

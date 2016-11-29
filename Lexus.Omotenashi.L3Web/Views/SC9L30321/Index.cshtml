@@ -68,13 +68,13 @@
                 <p>戻時間</p>
             </td>
             <td class="disp-style">
-                <select id="L30321-back-time" class="select-drop">
+                <select id="L30321-back-time" class="select-drop" size="1">
                     @{
                         // TODO: 戻り時間の候補表示数確認
                         var now = DateTime.Now;
                         var round = 15;
                         var offset = round - (now.Minute % round);
-                        IEnumerable<DateTime> dateList = Enumerable.Range(0, 24)
+                        IEnumerable<DateTime> dateList = Enumerable.Range(0, 48)
                             .Select(i => i * round)
                             .Select(m => now.AddMinutes(offset + m))
                             .Where(d => now.Day == d.Day);
