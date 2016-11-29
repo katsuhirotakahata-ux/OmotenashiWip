@@ -54,7 +54,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public OmotenashiKokyakuModel GetOmotenashiKokyakuModel()
         {
             var okm = new OmotenashiKokyakuModel();
-            okm.CdCstmr = CdCstmr;
+            okm.CdCstmr = (decimal)CdCstmr;
             okm.CdDcstmr = CdDcstmr;
             okm.CdKaisya = CdKaisya;
             okm.KnOkyakuse = KnOkyakuSe;
@@ -80,7 +80,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 顧客ID
         /// </summary>
         [JsonProperty(PropertyName = "cstmrCd")]
-        public decimal CdCstmr { get; set; }
+        public decimal? CdCstmr { get; set; }
 
         /// <summary>
         /// 基幹顧客ID
