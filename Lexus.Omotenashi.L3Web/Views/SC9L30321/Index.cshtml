@@ -45,7 +45,13 @@
                 <select id="L30321-work-situation" class="select-drop">
                     @foreach (var elm in Model.WorkCategoryList)
                     {
-                        <option value="@elm.Code">@elm.Display</option>
+                        if (Model.Status.Trim() == elm.Code)
+                        {
+                            <option selected value="@elm.Code">@elm.Display</option>
+                        }
+                        else {
+                            <option value="@elm.Code">@elm.Display</option>
+                        }
                     }
                 </select>
             </td>
@@ -76,7 +82,13 @@
                     <option selected value="0">なし</option>
                     @foreach (var date in dateList)
                     {
-                        <option value="@date.ToString("yyyy/MM/dd HH:mm:00")">@date.ToString("HH:mm")</option>
+                        if (date.ToString("HH:mm") == Model.ReturnTime)
+                        {
+                            <option selected value="@date.ToString("yyyy/MM/dd HH:mm:00")">@date.ToString("HH:mm")</option>
+                        }
+                        else {
+                            <option value="@date.ToString("yyyy/MM/dd HH:mm:00")">@date.ToString("HH:mm")</option>
+                        }
                     }
                 </select>
             </td>

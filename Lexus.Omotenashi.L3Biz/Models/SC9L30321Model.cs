@@ -40,6 +40,16 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string Destination { get; set; }
 
         /// <summary>
+        /// 出退勤状況選択
+        /// </summary>
+        public string Status { get; set; }
+
+        /// <summary>
+        /// 戻り時間
+        /// </summary>
+        public string ReturnTime { get; set; }
+
+        /// <summary>
         /// 出退勤状況リスト
         /// </summary>
         public IList<WorkCategory> WorkCategoryList { get; set; }

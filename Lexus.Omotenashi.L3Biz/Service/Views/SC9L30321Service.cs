@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Service.Views;
@@ -39,6 +40,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public SC9L30321Service(L3ServiceContext context)
             : base(context)
         {
+        }
+
+        public SC9L30321Model GetStaffSchedule(CommonKey ck, string cdSyain)
+        {
+            var result = new SC9L30321Model();
+
+            var seqNo = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, cdSyain, DateTime.Now.Date, DbContext.TransactionHolder.Transaction);
+
+            var dto = DbContext.SC9L30321.GetStaffSchedule(ck.KaisyaCd, ck.TenpoCd, cdSyain, seqNo);
+
+            result.Destination = dto.Destination;
+            result.ReturnTime = dto.ReturnTime;
+            result.Status = dto.Status;
+
+            return result;
         }
 
         /// <summary>

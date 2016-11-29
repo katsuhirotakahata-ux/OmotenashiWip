@@ -31,6 +31,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 {
     public class SC9L30321Repository : L3BaseRepository, ISC9L30321Repository
     {
+        public class StaffSchedule {
+            public string Status { get; set; }
+            public string ReturnTime { get; set; }
+            public string Destination { get; set; }
+        }
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -42,6 +48,62 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public int RegistStaffSchedule(string cdKaisya, string cdTenpo, string cdSyain, string dst, string category, DateTime startDate, DateTime endDate)
         {
             return 0;
+        }
+
+        public StaffSchedule GetStaffSchedule(string cdKaisya, string cdTenpo, string cdSyain, int seqNo)
+        {
+            StaffSchedule result = new StaffSchedule();
+
+            DataTable dt = new DataTable();
+            DateTime today = DateTime.Now.Date;
+
+            using (var cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- お客様行先管理画面
+                      SELECT
+                        L224V.CD_KAISYA,
+                        L224V.CD_TENPO,
+                        L224V.CD_SYAIN,
+                        L224V.KJ_SYAINMEI,
+                        L311T.CD_KAISYA,
+                        L311T.CD_TENPO,
+                        L311T.DT_SCHEDULE,
+                        L311T.DT_SCHESTAT,
+                        L311T.DT_SCHEEND,
+                        L311T.KB_SCHEDULE,
+                        L311T.MJ_SCHEDULE
+                      FROM
+                        TVWL224V L224V
+                      LEFT JOIN
+                        TVWL311T L311T
+                      ON
+                            L224V.CD_SYAIN  = L311T.CD_SYAIN
+                        AND L224V.CD_KAISYA = L311T.CD_KAISYA
+                        AND L224V.CD_TENPO  = L311T.CD_TENPO
+                      WHERE
+                            L311T.CD_KAISYA = :kaisyaCd
+                        AND L311T.CD_TENPO  = :tenpoCd
+                        AND L311T.CD_SYAIN  = :syainCd
+                        AND L311T.NO_SEQ    = :seqNo
+                        AND TRUNC(L311T.DT_SCHEDULE, 'DD') = TRUNC(SYSDATE, 'DD')";
+
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", cdKaisya));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", cdTenpo));
+                cmd.Parameters.Add(new OracleParameter(":syainCd", cdSyain));
+                cmd.Parameters.Add(new OracleParameter(":seqNo", seqNo));
+
+                Fill(dt, cmd);
+            }
+
+            if (dt.Rows.Count > 0)
+            {
+                result.ReturnTime = ((DateTime)dt.Rows[0][StaffScheduleT_DTO.DT_SCHEDULE_END]).ToString("HH:mm");
+                result.Destination = dt.Rows[0][StaffScheduleT_DTO.MJ_SCHEDULE].ToString();
+                result.Status = dt.Rows[0][StaffScheduleT_DTO.KB_SCHEDULE].ToString();
+            }
+
+            return result;
         }
     }
 }

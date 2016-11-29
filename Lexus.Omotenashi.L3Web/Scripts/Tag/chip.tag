@@ -393,9 +393,13 @@
          self.inTime = L3Common.formatDate(
              new Date(parseInt(self.visitor.entryDate.replace("/Date(", "").replace(")/",""), 10)),
              'hh:mm');
-         self.outTime = L3Common.formatDate(
-             new Date(parseInt(self.visitor.outsideDate.replace("/Date(", "").replace(")/",""), 10)),
-             'hh:mm');
+         if (!L3Common.isNullOrEmpty(self.outTime)) {
+             self.outTime = L3Common.formatDate(
+                 new Date(parseInt(self.visitor.outsideDate.replace("/Date(", "").replace(")/",""), 10)),
+                 'hh:mm');
+         } else {
+             self.outTime = '--:--';
+         }
 
          if (self.visitor.same == '1') {
             self.rowFontSize = 'L30302-name-display-normal'

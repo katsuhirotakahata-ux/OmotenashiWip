@@ -326,7 +326,7 @@
              return o < s;
          }
          */
-         if (self.area.category == '01') {
+         if (self.area.category != '02' && self.area.category != '03') {
             return rowNum < rows.reduce(function (p, c) {
                 return p + c.height;
             }, 0);
@@ -566,15 +566,11 @@
      }
 
      // エリア内に表示する行数
-     //self.rowNums = self.area.rowSpan * 2 + (self.area.rowSpan - 1);
-     if (self.area.category == '01') {
+     if (self.area.category != '02' &&
+         self.area.category != '03') {
          self.rowNums = self.area.rowSpan * 2 + (self.area.rowSpan - 2);
      }
-     else if (self.area.category == '02') {
-         self.rowNums = 3;
-         self.columnSpan = 1;
-     }
-     else if (self.area.category == '03') {
+     else {
          self.rowNums = 3;
          self.columnSpan = 1;
      }

@@ -134,7 +134,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         L311T.CD_KAISYA   = :CD_KAISYA
                     AND L311T.CD_TENPO    = :CD_TENPO
                     AND L311T.CD_SYAIN    = :CD_SYAIN
-                    AND L311T.DT_SCHEDULE = :DT_SCHEDULE";
+                    AND TRUNC(L311T.DT_SCHEDULE, 'DD') = TRUNC(:DT_SCHEDULE, 'DD')";
 
             cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
             cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));

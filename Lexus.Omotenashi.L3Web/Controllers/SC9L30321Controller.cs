@@ -40,6 +40,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
 
+            var staffId = HttpContext.Request.Params["cdSyain"];
+
+            var ck = CreateCommonKey();
+            Model = Context.SC9L30321.GetStaffSchedule(ck, staffId);
+
             Model.WorkCategoryList = new List<SC9L30321Model.WorkCategory>();
             Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("出勤", L3Constant.DB.KB_SCHEDULE.OFFICE_IN));
             Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("外出", L3Constant.DB.KB_SCHEDULE.GOING_OUT));
@@ -47,9 +52,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("休暇", L3Constant.DB.KB_SCHEDULE.HOLIDAY));
             Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("応対", L3Constant.DB.KB_SCHEDULE.SERVING));
 
-            Model.StaffId = HttpContext.Request.Params["cdSyain"];
+            Model.StaffId = staffId;
             Model.StaffName = HttpContext.Request.Params["staffName"];
-
+            
             Log.Info(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
             return View(Model);
         }

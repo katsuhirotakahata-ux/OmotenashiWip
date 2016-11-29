@@ -166,7 +166,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// 退場予定日時
         /// </summary>
-        public DateTime outsideDate { get; set; }
+        public DateTime? outsideDate { get; set; }
         /// <summary>
         /// 車両
         /// </summary>
@@ -398,8 +398,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 var date = wrapper(row, SC9L30302Repository.DD_MODORI, string.Empty).ToString();
                 var time = wrapper(row, SC9L30302Repository.TM_MODORI, string.Empty).ToString();
                 DateTime dateTime = DateTime.MaxValue;
-                DateTime.TryParseExact(date + time, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out dateTime);
-                visitor.outsideDate = dateTime;
+                if (DateTime.TryParseExact(date + time, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out dateTime))
+                    visitor.outsideDate = dateTime;
+                else
+                    visitor.outsideDate = null;
                 visitor.vehicle = wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString();                         // 車種
                 visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();                            // 色
                 visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();                         // 整理番号
