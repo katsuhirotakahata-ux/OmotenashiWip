@@ -241,6 +241,43 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return ret;
         }
+
+        /// <summary>
+        /// 来店客リストの存在チェック
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        public bool ExistRaitenKyakuList(decimal raitenTutiId, decimal KaoTutiId)
+        {
+            bool ret = false;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL227T ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+                sql.AppendLine("  　AND CD_KAOTUTI = :CD_KAOTUTI ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", raitenTutiId);
+                command.Add(":CD_KAOTUTI", KaoTutiId);
+
+                // 実行
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    ret = true;
+                }
+            }
+
+            return ret;
+        }
         #endregion
 
         #region 非公開関数

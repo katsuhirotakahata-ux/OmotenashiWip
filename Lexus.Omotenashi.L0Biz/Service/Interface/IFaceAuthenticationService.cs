@@ -53,10 +53,24 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         string UnLinkFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId);
 
         /// <summary>
-        /// 顔画像情報の排他チェック
+        /// 顔画像情報紐づけ時の排他チェック
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <returns>排他エラーの場合False</returns>
         bool KaoHimodukeExclusiveCheck(decimal KaoTutiId);
+
+        /// <summary>
+        /// 顔画像情報紐づけ情報更新時の排他チェック
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>排他エラーの場合False</returns>
+        bool KaoHimodukeUpdateExclusiveCheck(decimal raitenTutiId, decimal kaoTutiId);
+
+        /// <summary>
+        /// 顔画像情報紐づけ解除時の排他チェック
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>排他エラーの場合False</returns>
+        bool KaoHimodukeCancelExclusiveCheck(decimal raitenTutiId, decimal kaoTutiId);
     }
 }
