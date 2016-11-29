@@ -97,7 +97,7 @@
          justify-content: center;
          margin: 0 5px 0 5px;
          padding: 4px;
-         width: 30%;
+         width: 60%;
      }
      /* ステータス表示ラベル */
      .L30302-status-label {
@@ -157,7 +157,7 @@
          align-content: center;
          display: flex;
          height: 100%;
-         width: 34%;
+         width: 32%;
      }
      .L30302-info-icon {
          align-items: center;
@@ -225,13 +225,13 @@
                         <div> 様</div>
                     </div>
                     <div class="L30302-row {rowFontSize}">
-                        <span style="overflow: hidden; width: 35%; text-align: left;">
+                        <span style="overflow: hidden; width: 40%; text-align: left;">
                             {visitor.vehicle}
                         </span>
                         <span style="overflow: hidden; width: 20%; text-align: center;">
                             {visitor.number}
                         </span>
-                        <span style="overflow: hidden; width: 45%; text-align: right;">
+                        <span style="overflow: hidden; width: 40%; text-align: right;">
                             テーブル：{visitor.tableNo}
                         </span>
                     </div>
@@ -362,7 +362,7 @@
          }
 
          var now = new Date();
-         var deadline = new Date(parseInt(self.visitor.entryDate.replace("/Date(", "").replace(")/",""), 10));
+         var deadline = new Date(parseInt(self.visitor.outsideDate.replace("/Date(", "").replace(")/",""), 10));
 
          if (now.getTime() >= deadline.getTime()) {
              // 遅延

@@ -398,7 +398,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 var date = wrapper(row, SC9L30302Repository.DD_MODORI, string.Empty).ToString();
                 var time = wrapper(row, SC9L30302Repository.TM_MODORI, string.Empty).ToString();
                 DateTime dateTime = DateTime.MaxValue;
-                DateTime.TryParseExact(date + time, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.AssumeLocal, out dateTime);
+                DateTime.TryParseExact(date + time, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out dateTime);
                 visitor.outsideDate = dateTime;
                 visitor.vehicle = wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString();                         // 車種
                 visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();                            // 色
@@ -669,11 +669,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             l0context.VisitorChipService.SetCopyChip(ck.KaisyaCd, ck.TenpoCd, rttId, cstmrCd, chipNo, integration);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
 
-            foreach (var areaCd in GetAreaCode(ck, rttId))
-            {
-                ServiceContext.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, ck, new Decimal(rttId), areaCd);
-            }
-
             return ReturnCode.SUCCESS;
         }
 
@@ -842,11 +837,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                         seatAvailableCategory = row[TenpoAreaM_DTO.KB_DISPCAPA].ToString(),
                         visitors = new List<Visitor>()
                     };
-                    dict[tarea].dispAreaNo.Add(Decimal.ToInt32((decimal)row[VisitorDispAreaM_DTO.NO_DISPAREA]));
+                    if (row[VisitorDispAreaM_DTO.NO_DISPAREA] != DBNull.Value)
+                    {
+                        dict[tarea].dispAreaNo.Add(Decimal.ToInt32((decimal)row[VisitorDispAreaM_DTO.NO_DISPAREA]));
+                    }
                 }
                 else
                 {
-                    dict[tarea].dispAreaNo.Add(Decimal.ToInt32((decimal)row[VisitorDispAreaM_DTO.NO_DISPAREA]));
+                    if (row[VisitorDispAreaM_DTO.NO_DISPAREA] != DBNull.Value)
+                    {
+                        dict[tarea].dispAreaNo.Add(Decimal.ToInt32((decimal)row[VisitorDispAreaM_DTO.NO_DISPAREA]));
+                    }
                 }
                 var dt = DbContext.SC9L30302.GetTableNums(row[TenpoAreaM_DTO.CD_KAISYA].ToString(), row[TenpoAreaM_DTO.CD_TENPO].ToString(), tarea);
                 dict[tarea].tables = dt.AsEnumerable()

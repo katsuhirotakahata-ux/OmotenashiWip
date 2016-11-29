@@ -92,10 +92,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText =
                     @"-- お客様行先管理画面(SC9L30302)
                       SELECT
-                        L312M.CD_KAISYA,
-                        L312M.CD_TENPO,
                         L312M.NO_DISPAREA,
-                        L312M.CD_TAREA,
                         L301M.CD_KAISYA,
                         L301M.CD_TENPO,
                         L301M.CD_TAREA,
@@ -115,7 +112,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       LEFT JOIN
                         TVWL304M L304M
                       ON
-                        L301M.CD_TAREA = L304M.CD_TAREA
+                            L301M.CD_TAREA  = L304M.CD_TAREA
+                        AND L301M.CD_KAISYA = L304M.CD_KAISYA
+                        AND L301M.CD_TENPO  = L304M.CD_TENPO
                       WHERE
                             L301M.CD_KAISYA = :kaisyaCd
                         AND L301M.CD_TENPO  = :tenpoCd

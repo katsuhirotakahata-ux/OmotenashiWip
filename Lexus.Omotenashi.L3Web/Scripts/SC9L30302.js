@@ -94,6 +94,7 @@ var closePopUpTeicyaJisseki;
          */
         closePopup: function (updated) {
             L3Common.closePopup(L30302.POPUP);
+            gPushQueue.StartMonitor();
         }
     };
 
@@ -589,6 +590,7 @@ var closePopUpTeicyaJisseki;
          * @param {string} chipNo - チップNo
          */
         self.popupVisitorDetail = function (cdKaisya, cdTenpo, cdRtt, chipNo) {
+            gPushQueue.StopMonitor();
             var url = L30302Model.Setting.Screen.Detail +
                 '?cdKaisya=' + encodeURIComponent(cdKaisya) +
                 '&cdTenpo=' + encodeURIComponent(cdTenpo) +
@@ -611,6 +613,7 @@ var closePopUpTeicyaJisseki;
          * @param {number} chipNo - チップNo
          */
         self.popupTeicya = function (cdKaisya, cdTenpo, rttId, chipNo) {
+            gPushQueue.StopMonitor();
             var url = L30302Model.Setting.Screen.Teicya +
                 '?cdKaisya=' + encodeURIComponent(cdKaisya) +
                 '&cdTenpo=' + encodeURIComponent(cdTenpo) +
@@ -631,6 +634,7 @@ var closePopUpTeicyaJisseki;
          * @param {string} name
          */
         self.popupStaff = function (scId, name) {
+            gPushQueue.StopMonitor();
             var url = L30302Model.Setting.Screen.Staff
                 + '?cdSyain=' + scId
                 + '&staffName=' + name;
@@ -918,7 +922,7 @@ var closePopUpTeicyaJisseki;
                 });
             }
             */
-            self.post(L30302Model.Setting.Action.DeleteChip,
+            return self.post(L30302Model.Setting.Action.DeleteChip,
                           {
                               rttId: rttId,
                               chipNo: chipNo,
@@ -1081,6 +1085,7 @@ $(function () {
                 case L30302.NOTIFY_ID.ids.DELIVERY_TIME_CHANGE:             // 引渡時間変更通知
                 case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:                 // 来店通知
                 case L30302.NOTIFY_ID.ids.VISITOR_RECEPTION:                // 来店受付通知
+                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_TABLE:              // テーブルNo変更通知
                 case L30302.NOTIFY_ID.ids.VISITOR_CHIP_COPY_VISITOR:        // チップコピー通知
                 case L30302.NOTIFY_ID.ids.TEICYA_VISITOR:                   // 呈茶通知
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:        // 退店通知
@@ -1348,18 +1353,24 @@ $(function () {
                     }
                     else {
                         // お客様位置登録API実行
+                        gPushQueue.StopMonitor();
                         var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
                         m.done(function (returnCode) {
                             if (returnCode == 0) {
+                                var n = biz.removeChip(data.id, right.chipNo);
+                                n.always(function (returnCode) {
+                                    gPushQueue.StartMonitor();
+                                });
                             }
                             else {
                                 biz.log.error(returnCode, 'エリア移動実行エラー');
+                                gPushQueue.StartMonitor();
                             }
                         });
                         m.fail(function (jqXHR, textStatus, errorThrown) {
                             biz.log.error(textStatus, 'エリア移動処理呼び出し失敗');
+                            gPushQueue.StartMonitor();
                         });
-                        biz.removeChip(data.id, right.chipNo);
                     }
                     $(this).dialog("close");
                 },
