@@ -406,10 +406,19 @@
      self.countAlert = function() {
          return self.visitors.reduce(function(p, c, index, array) {
              var now = new Date();
-             if (c.teaServing == 1 || c.outsideDate < now.getHours() + ':' + now.getMinutes())
+             if (c.teaServing == 1)
                  return p + 1;
              else
-                 return p;
+                 if (L3Common.isNullOrEmpty(c.outsideDate)) {
+                     return p;
+                 }
+                 else {
+                     var d = new Date(parseInt(c.outsideDate.replace("/Date(", "").replace(")/",""), 10));
+                     if (d.getTime() < now.getTime())
+                         return p + 1;
+                     else
+                         return p;
+                 }
          }, 0);
      }
 
