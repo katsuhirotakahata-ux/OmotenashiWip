@@ -82,12 +82,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //同伴者ステータステーブルに未登録の顧客IDを取得
-            foreach (var setCstmr in GetCustomersList(rttCd))
-            {
-                //未登録の顧客IDを同伴者テーブルに追加
-                CreateCustomer(kaisyaCd, tenpoCd, setCstmr.cstmrCd);
-            }
+            var setCstmr = GetCustomersList(rttCd);
 
+            if(setCstmr.Count != 0){
+                for(int i = 0 ;i < setCstmr.Count ;i++){
+                    //未登録の顧客IDを同伴者テーブルに追加
+                    CreateCustomer(kaisyaCd, tenpoCd, setCstmr[i].cstmrCd);
+                }
+            }
+           
             //初期店内エリアCDが取得できた場合呈茶指示登録APIを呼び出す
             if (tareaCd != null)
             {
@@ -204,6 +207,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             SqlTraceLog(LogDiv.SQL_START, "UpdateMainChip");
             var ret = this.DbContext.VisitorRepository.UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, tareaCd);
             if (ret == 0)
+                //0件更新はエラー
                 throw new ApplicationException("DB Update Err (AC9L30312 UpdateMainChip " +
                                                          " パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                          " tenpoCd:" + tenpoCd +
@@ -238,6 +242,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             SqlTraceLog(LogDiv.SQL_START, "CreateCustomer");
             var ret = this.DbContext.VisitorRepository.CreateVisitor(kaisyaCd, tenpoCd, cstmrCd);
             if (ret == 0)
+                //0件登録はエラー
                 throw new ApplicationException("DB Insert Err (AC9L30312 CreateCustomer " +
                                                          " パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                          " tenpoCd:" + tenpoCd +
