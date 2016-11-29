@@ -567,6 +567,33 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
+        /// スタッフスケジュール登録
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cdSyain"></param>
+        /// <param name="category"></param>
+        /// <returns></returns>
+        private int RegistStaffSchedule(CommonKey ck, string cdSyain, string category)
+        {
+            var now = DateTime.Now;
+            var dto = new StaffScheduleT_DTO(FUNC_ID, UserId);
+            dto.CdKaisya = ck.KaisyaCd;
+            dto.CdTenpo = ck.TenpoCd;
+            dto.CdSyain = cdSyain.PadRight(6);
+            dto.KbSchedule = category;
+            dto.MjSchedule = string.Empty;
+            dto.DtSchedule = now;
+            dto.NoSeq = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, cdSyain.PadRight(6), now.Date, DbContext.TransactionHolder.Transaction) + 1;
+            dto.DtScheduleStart = now;
+            dto.DtScheduleEnd = now;
+            dto.DtSakusei = now;
+            dto.DtKosin = now;
+
+            DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            return ReturnCode.SUCCESS;
+        }
+
+        /// <summary>
         /// 担当SC紐づけAPI呼び出し
         /// </summary>
         /// <param name="ck"></param>
@@ -580,10 +607,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             if (cs.operationKbn == SC_REGIST)
             {
                 ret = context.NotifyVisitInfomationService.UpdateOutaiSC(cs.rttCd, cs.syainCd);
+                // ステータスを応対中に更新
+                RegistStaffSchedule(ck, cs.syainCd, L3Constant.DB.KB_SCHEDULE.SERVING);
             }
             else if (cs.operationKbn == SC_CANCEL)
             {
                 ret = context.NotifyVisitInfomationService.UpdateOutaiSC(cs.rttCd, null);
+                // ステータスを出勤中に更新
+                RegistStaffSchedule(ck, cs.syainCd, L3Constant.DB.KB_SCHEDULE.OFFICE_IN); 
             }
             else
             {
@@ -592,6 +623,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             if (ret == "0")
             {
                 var result = ServiceContext.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, ck, cs.rttCd);
+                // SC在店設定変更通知
+                ServiceContext.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
                 return ReturnCode.SUCCESS;
             }
             else

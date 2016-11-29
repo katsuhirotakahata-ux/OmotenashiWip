@@ -109,7 +109,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     foreach (var ti in seat.TableData)
                     {
-                        ret.tableSeatInfo[ti.Steat.ToString()] = ti.UsingTable;
+                        ret.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
                     }
                 }
             }
@@ -120,14 +120,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 店内空き情報取得
         /// </summary>
         /// <returns></returns>
-        [HttpGet]
-        public ActionResult GetAvailablesSeats()
-        {
-            var ck = CreateCommonKey();
-            //var ret = Context.tenpoAreaInfo.Get(ck);
-            //return Json(ret, JsonRequestBehavior.AllowGet);
-            return Json(0, JsonRequestBehavior.AllowGet);
-        }
+        //[HttpGet]
+        //public ActionResult GetAvailablesSeats()
+        //{
+        //    var ck = CreateCommonKey();
+        //    var l0context = new L0ServiceContext(FUNC_ID, Context);
+        //    var ret = l0context.TenpoAreaService.GetAreaCapacity.tenpoAreaInfo.Get(ck);
+        //    return Json(ret, JsonRequestBehavior.AllowGet);
+        //}
 
         /// <summary>
         /// 来店情報取得
@@ -474,7 +474,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     {
                         foreach (var ti in seat.TableData)
                         {
-                            r.tableSeatInfo[ti.Steat.ToString()] = ti.UsingTable;
+                            r.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
                         }
                     }
                 }

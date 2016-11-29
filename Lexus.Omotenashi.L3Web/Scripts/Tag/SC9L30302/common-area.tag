@@ -22,8 +22,9 @@
          background: -ms-linear-gradient(top, #000, #303030, #000);
          border-radius: 5px;
          color: white;
+         flex-shrink: 0;
          float: none;
-         height: 48px;
+         height: 42px;
          margin: 0 auto;
          padding: 5px;
          position: relative;
@@ -213,10 +214,11 @@
                     {seatStatus}
                 </span>
                 <!-- テーブル種別毎の空き席数の表示 -->
-                <div if="{area.seatAvailableCategory == '2'}" style="padding: 0; margin: 0; height: 28px;">
-                    <span each="{line in seatStatus.split('\n')}"
-                          style="margin: 0; padding: 0; font-size: 9px; line-height: 0.5; vertical-align: top;">
-                        {line}<br>
+                <div if="{area.seatAvailableCategory == '2'}"
+                     style="display: flex; flex-direction: column; padding: 0; margin: 0; width: auto;">
+                    <span each="{line in seatStatus.split('\n').slice(0, -1)}"
+                          style="margin: 0.5px; padding: 0; font-size: 10px; height: auto; vertical-align: top;">
+                        {line}
                     </span>
                 </div>
             </div>
@@ -347,20 +349,12 @@
              case '0':
                  return '';
              case '1':
-                 return self.area.max - self.area.visitors.length;
+                 return self.area.count;
              case '2':
-                 var hash = {};
-                 self.area.tables.forEach(function(elm) {
-                     if (elm.people in hash) {
-                         hash[elm.people]++;
-                     }
-                     else {
-                         hash[elm.people] = 1;
-                     }
-                 });
                  var result = '';
-                 for (var key in hash) {
-                     result += key + ' x ' + hash[key] + '\n';
+                 for (var key in self.area.tableSeatInfo) {
+                     var ti = self.area.tableSeatInfo[key];
+                     result += key + ' x ' + ti + '\n';
                  }
                  return result;
          }
