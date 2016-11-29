@@ -156,8 +156,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             //3042
             //ret = this.PushData(context, ck, ((int)PushNotify.ID.TENPO_OUT_CANCEL_CUSTOMER).ToString(), param);
+
+            //To:お客様行先管理[SC9L30302] 4120
+            ret = this.PushData(context, ck, ((int)PushNotify.ID.VISITOR_TENPO_OUT_VISITOR).ToString(), param);
             if (ret != ReturnCode.SUCCESS) return ret;
 
+            //To:退店リスト[SC9L30305] 4190
+            ret = this.PushData(context, ck, ((int)PushNotify.ID.VISITOR_TENPO_OUT_TAITEN).ToString(), param);
+            if (ret != ReturnCode.SUCCESS) return ret;
+
+            //To:来店表示(管理モニター)[SC9L20115] 2250
+            ret = this.PushData(context, ck, ((int)PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_RAITEN).ToString(), param);
 
             return ret;
         }

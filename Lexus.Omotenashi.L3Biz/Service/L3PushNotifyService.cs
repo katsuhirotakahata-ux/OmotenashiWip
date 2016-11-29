@@ -106,9 +106,13 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VISITOR_TENPO_OUT_TAITEN = 4190,
             /// <summary>
-            /// 通知ID:2240  退店登録/取消:お客様行先管理 ⇒ 来店リスト
+            /// 通知ID:2240  退店登録:お客様行先管理 ⇒ 来店リスト
             /// </summary>
             VISITOR_TENPO_OUT_RAITEN = 2240,
+            /// <summary>
+            /// 通知ID:2250  退店取消:お客様行先管理 ⇒ 来店リスト
+            /// </summary>
+            VISITOR_TENPO_OUT_CANCEL_RAITEN = 2250,
             #endregion
 
             #region お客様位置行先管理
