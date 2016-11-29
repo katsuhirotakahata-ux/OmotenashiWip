@@ -50,7 +50,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             var dto = DbContext.SC9L30321.GetStaffSchedule(ck.KaisyaCd, ck.TenpoCd, cdSyain, seqNo);
 
-            result.Destination = dto.Destination;
+            result.Destination = dto.Destination.Trim();
             result.ReturnTime = dto.ReturnTime;
             result.Status = dto.Status;
 

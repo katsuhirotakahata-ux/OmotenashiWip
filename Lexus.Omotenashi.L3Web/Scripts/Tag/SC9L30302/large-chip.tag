@@ -382,7 +382,7 @@
      self._onclick = function(e) {
          var arg = {
             rttId: self.id,
-            chipNo: self.chipNo
+            chipNo: self.no
          };
          // 呈茶実績登録ポップアップ
          self.app.ev.trigger('TeicyaPopup', arg);

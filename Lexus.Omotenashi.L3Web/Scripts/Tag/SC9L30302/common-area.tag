@@ -624,6 +624,7 @@
      self._onDragEnter = function(e) {
          if (e.dataTransfer.effectAllowed == 'move') {
              e.dataTransfer.dropEffect = 'move';
+             e.preventDefault();
              return false;
          }
          else if (e.dataTransfer.effectAllowed == 'link') {

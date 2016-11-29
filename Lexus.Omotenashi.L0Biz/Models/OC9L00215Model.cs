@@ -151,6 +151,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public string kbTeicya { get; set; }
 
+        /// <summary>
+        /// コピーチップ統合フラグ
+        /// </summary>
+        public bool chipMerge { get; set; }
     }
 
 }

@@ -134,14 +134,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (wrtData.IsAreaChange)
                     l0Context.TenpoAreaService.SetTenpoAreaInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, wrtData.chipNo, wrtData.cdTArea, wrtData.cdTableNo);
 
+                if (wrtData.chipMerge)
+                {
+                    // TODO: コピーチップ統合処理
+                }
+
                 // 呈茶指示
-                if (wrtData.kbTeicya == L3Constant.DB.KB_TSIJIOPR.REGIST) 
-                { 
+                if (wrtData.kbTeicya == L3Constant.DB.KB_TSIJIOPR.REGIST)
+                {
                     ServingInstructInfo Siji = new ServingInstructInfo();
                     Siji.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
                     Siji.rttCd = wrtData.rttId;
                     Siji.chipNo = wrtData.chipNo;
-                    l0Context.TeicyaService.SetSiji(wrtData.cdKaisya, wrtData.cdTenpo, new ServingInstructInfo[]{Siji});
+                    l0Context.TeicyaService.SetSiji(wrtData.cdKaisya, wrtData.cdTenpo, new ServingInstructInfo[] { Siji });
                 }
 
                 // 来店者メモ情報を保存

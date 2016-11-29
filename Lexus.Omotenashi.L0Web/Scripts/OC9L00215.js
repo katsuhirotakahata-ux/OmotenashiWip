@@ -449,7 +449,7 @@ OC9L00215.CallBackVisitorDelete = function (obj) {
 /**
  * 来店者情報画面コールバック関数  来店者情報登録完了時
  */
-OC9L00215.commit = function (obj, chipMarge) {
+OC9L00215.commit = function (obj, chipMerge) {
 
     /* 変更内容を保存 */
     OC9L00215._SaveVisitorInfo();
@@ -459,6 +459,7 @@ OC9L00215.commit = function (obj, chipMarge) {
 
     var dfd = new jQuery.Deferred();
     var data = OC9L00215._getModel();
+    data.wrtData.chipMerge = chipMerge;
 
     var result = $.ajax({
         type: 'POST',
