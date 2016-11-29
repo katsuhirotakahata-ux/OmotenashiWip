@@ -74,7 +74,7 @@
                         var now = DateTime.Now;
                         var round = 15;
                         var offset = round - (now.Minute % round);
-                        IEnumerable<DateTime> dateList = Enumerable.Range(0, 32)
+                        IEnumerable<DateTime> dateList = Enumerable.Range(0, 24)
                             .Select(i => i * round)
                             .Select(m => now.AddMinutes(offset + m))
                             .Where(d => now.Day == d.Day);

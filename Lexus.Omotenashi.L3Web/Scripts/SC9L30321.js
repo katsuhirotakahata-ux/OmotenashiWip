@@ -155,6 +155,7 @@ $(function () {
 
     });
 
+    L30321Model.ScheduleData.category = $('#L30321-work-situation').val();
     setControlActivate();
 });
 

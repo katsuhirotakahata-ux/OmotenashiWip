@@ -315,25 +315,9 @@
       * @return {bool} - スクロールボタン有効フラグ
       */
      self.getScroll = function(rows, rowNum) {
-         /*
-         var element = $('#L30302-chip-scroll-' + self.area.areaCd);
-         if (element.length == 0) {
-             return false;
-         }
-         else {
-             var s = element.attr('scrollHeight');
-             var o = element.attr('offsetHeight');
-             return o < s;
-         }
-         */
-         if (self.area.category != '02' && self.area.category != '03') {
-            return rowNum < rows.reduce(function (p, c) {
-                return p + c.height;
-            }, 0);
-         }
-         else {
-            return rowNum < rows.length;
-         }
+         return rowNum < rows.reduce(function (p, c) {
+             return p + c.height;
+         }, 0);
      }
 
      /**
@@ -568,7 +552,7 @@
      // エリア内に表示する行数
      if (self.area.category != '02' &&
          self.area.category != '03') {
-         self.rowNums = self.area.rowSpan * 2 + (self.area.rowSpan - 2);
+         self.rowNums = self.area.rowSpan * 2 + Math.max(0, (self.area.rowSpan - 2));
      }
      else {
          self.rowNums = 3;
