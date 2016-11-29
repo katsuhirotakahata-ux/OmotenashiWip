@@ -1,12 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Views;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -57,8 +56,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private CommonKey CreateCommonKey()
         {
             var ck = new CommonKey();
-            ck.KaisyaCd = "01"; // TODO: 会社コード取得
-            ck.TenpoCd = "001"; // TODO: 店舗コード取得
+            ck.KaisyaCd = "L3"; // TODO: 会社コード取得
+            ck.TenpoCd = "303"; // TODO: 店舗コード取得
 //            ck.TanmatuID = "1"; // TODO: 端末ID取得
             return ck;
         }
@@ -93,10 +92,29 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult GetClosedCustomerData()
         {
             var ck = CreateCommonKey();
-            //ck.KaisyaCd = "01";
-            //ck.TenpoCd = "001";
-            var ret = _serviceContext.SC9L30305.GetViewInfo(ck.KaisyaCd, ck.TenpoCd);
 
+            var ret = new SC9L30305Model();
+
+            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            try
+            {
+                ret = _serviceContext.SC9L30305.GetViewInfo(ck.KaisyaCd, ck.TenpoCd);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+            }
+
+            Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Json(ret, JsonRequestBehavior.AllowGet);
         }
 
@@ -107,16 +125,48 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="id"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistInside(string id)
+        public ActionResult RegistInside(string id, string chipNo)
         {
             var ck = CreateCommonKey();
 
             var outsideInfo = new RegistOutside();
             outsideInfo.RttCd = Int32.Parse(id);
-            //outsideInfo.ExistKbn = SC9L30305Service.TAITEN;
-            var ret = _serviceContext.visitorTenpoOut.Set(ck, outsideInfo);
+            outsideInfo.ExistKbn = VisitorTenpoOutService.KB_TAITEN.CANCEL;
+            outsideInfo.ChipNo = Decimal.Parse(chipNo);
 
-            return Json(ret, JsonRequestBehavior.AllowGet);
+            var ret = ReturnCode.SUCCESS;
+            try
+            {
+                // トランザクション処理の開始
+                this.Context.Start();
+
+                // 退店取消
+                ret = _serviceContext.visitorTenpoOut.Set(ck, outsideInfo);
+
+                // コミット
+                this.Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                ret = ReturnCode.ERR_ARG;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            catch (ApplicationException ex)
+            {
+                ret = ReturnCode.ERR_DB_UPDATE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            catch (Exception ex)
+            {
+                ret = ReturnCode.ERR_SEQUENCE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            
+
+            return Json(ret);
         }
 
         

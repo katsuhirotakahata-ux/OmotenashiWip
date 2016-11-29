@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using Lexus.Omotenashi.L3Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
@@ -16,7 +12,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
-        List<SC9L30305Model> GetViewInfo(string cdKaisya, string cdTenpo);
+        SC9L30305Model GetViewInfo(string cdKaisya, string cdTenpo);
 
 
         /// <summary>

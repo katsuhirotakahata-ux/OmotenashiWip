@@ -1,9 +1,5 @@
-﻿using System;
-using System.Data;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
 {
@@ -15,7 +11,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        DataTable GetAllClosedCustomer(string kaisyaCd, string tenpoCd);
+        List<SC9L30305_Visitor_DTO> GetAllClosedCustomer(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 退店客リストの顔写真の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>取得結果</returns>
+        List<SC9L30305_VisitorImg_DTO> GetAllCustomerImgList(string kaisyaCd, string tenpoCd);
 
     }
 }

@@ -14,12 +14,35 @@
 
 // 画面処理
 var L30305;
+// 画面内定数
+var L30305Const;
 // ビジネスロジック
 var L30305Biz;
 // 画面データモデル
 var L30305Model;
 
 var app = {
+
+    /**
+     * 来店者情報取得
+     * @param {number} rttId - 来店通知ID
+     * @param {number} chipNo - チップNo
+     * @return {Visitor}
+     */
+    getVisitorInfo: function (rttId, chipNo) {
+        var result = null;
+        for (var areaCd in this.areas) {
+            var area = this.areas[areaCd];
+            result = area.visitors.find(function (item) {
+                return rttId == item.id && chipNo == item.chipNo;
+            });
+            if (!L3Common.isNullOrEmpty(result)) {
+                return result;
+            }
+        }
+        return result;
+    },
+
     areas: {
         'TAITEN': {
             visitors: [],
@@ -49,11 +72,22 @@ var app = {
 
 (function () {
 
+    L30305 = {
+        /**
+         * 子ウインドウからクローズに呼び出される処理
+         * @param {bool} updated - 更新フラグ
+         */
+        closePopup: function (updated) {
+            L3Common.closePopup(L30302.POPUP);
+            gPushQueue.StartMonitor();
+        }
+    },
+
     /////////
     // 定数
     /////////
 
-    L30305 = {
+    L30305Const = {
         /**
          * 機能ID
          */
@@ -83,6 +117,9 @@ var app = {
         },
 
         POPUP: 'popupFrame',
+
+        // 画像イメージなし
+        NO_PICTURE: '/image/no_image.png',
     }
 
     /////////
@@ -149,15 +186,45 @@ var app = {
               */
              this.id = null;
              /**
-              * 来店者氏名
-              * @type {string}
-              */
-             this.name = '';
+             * チップNo
+             * @type {number}
+             */
+             this.chipNo = 0;
              /**
-              * カナ氏名
+              * チップ区分(1:親/2:子)
+              * @type {number}
+              */
+             this.chipType = 0;
+             /**
+              * 顧客ID
+              * @type {number}
+              */
+             this.cstmrId = 0;
+             /*
+              * お客様名同一フラグ(0:別/1:同一)
               * @type {string}
               */
-             this.kanaName = '';
+             this.same = '1';
+             /**
+             * お客様カナ姓
+             * @type {string}
+             */
+             this.kanaSei = '';
+             /**
+              * お客様カナ名
+              * @type {string}
+              */
+             this.kanaMei = '';
+             /**
+              * 使用者カナ姓
+              * @type {string}
+              */
+             this.userSei = '';
+             /**
+              * 使用者カナ名
+              * @type {string}
+              */
+             this.userMei = '';
              /**
               * 来店時間
               * @type {string}
@@ -224,12 +291,7 @@ var app = {
               */
              this.facePix = '';
              /**
-              * 留意事項区分
-              * @type {string}
-              */
-             this.notice = '';
-             /**
-              * 呈茶指示
+              * 呈茶指示(0:指示なし/1:指示あり)
               * @type {number}
               */
              this.teaServing = 0;
@@ -243,11 +305,60 @@ var app = {
               * @type {string}
               */
              this.lastTeicyaDate = '';
-
-            /** 納車時駐車エリアコード [直前の駐車エリアコード]
-            * @type {string}
-            */
-            this.panousya = '';
+             /** 納車時駐車エリアコード [直前の駐車エリアコード]
+             * @type {string}
+             */
+             this.panousya = '';
+             /**
+             * 特記事項有無フラグ
+             * @type {string}
+             */
+             this.reportsFlag = '';
+             /**
+              * 特記事項
+              * @type {string}
+              */
+             this.reports = '';
+             /**
+             * 留意事項有無フラグ
+             * @type {string}
+             */
+             this.notesFlag = '';
+             /**
+              * 留意事項
+              * @type {string}
+              */
+             this.notes = '';
+             /**
+              * TODO ID (NULL:TODOなし/その他:TODO ID)
+              * @type {number}
+              */
+             this.todo = null;
+             /**
+              * メモ
+              * @type {string}
+              */
+             this.memo = '';
+             /**
+              * 誕生日フラグ
+              * @type {string}
+              */
+             this.birthdayFlag = '';
+             /**
+              * 新規フラグ
+              * @type {string}
+              */
+             this.newFlag = '';
+             /**
+              * 退店フラグ
+              * @type {bool}
+              */
+             this.isTaiten = false;
+             /**
+             * 同伴者画像リスト;
+             * @type{Array.<string>}
+             */
+             this.companionImages = [];
         },
 
         /** PUSH通知No情報
@@ -272,32 +383,59 @@ var app = {
         GetData: function (flgMount) {
             //初期データ取得
             L3Common.get(L30305Model.Setting.Action.GetClosedCustomerData + '?' + (new Date().getTime()),
-                function (data) {
-                    app.areas[L30305.AREA_NAME].visitors = []
+                function (response) {
+                    app.areas[L30305Const.AREA_NAME].visitors = []
                     L30305Model.Data = {}
-                    data.forEach(function (a) {
-                        var visitor = new L30305Model.Visitor()
-                        visitor.id = a.CdRtt;
-                        visitor.name = a.KnMeigime
-                        visitor.kanaName = a.KjMeigime
-                        visitor.entryDate = a.DtRtyotei
-                        visitor.outsideDate = a.TmOut
-                        visitor.number = a.NoNoseiri
-                        //visitor.companion = '男' + a.NuDhdansei + '女' + a.NuDhjosei + '子' + a.NuDhkodomo  //2016-10-25 仕様変更により削除
-                        visitor.vehicle = a.MJSyasyu
-                        visitor.purpose = a.MjMokuteki
-                        visitor.purposeCode = a.CdMokuteki
-                        visitor.statusCode = '10'
-                        visitor.scName = ''
-                        visitor.color = a.MjColor
-                        visitor.vehicle = a.MJSyasyu
-                        visitor.facePix = a.MjShasin  
-                        //visitor.notice = a.KbRyuui    //2016-10-25 仕様変更により削除
-                        visitor.panousya = a.CdPanousya
-                        L30305Model.Data[a.CdRtt] = a.CdPanousya    //hashへ保持
-                        app.areas[L30305.AREA_NAME].visitors.push(visitor)
-                    })
-                    app.ev.trigger(L30305.EVENT.GET_CLOSEDDATA, null)
+                    if (response.TaitenCustomer != null) {
+                        console.log(response.TaitenCustomer);
+                        response.TaitenCustomer.forEach(function (customer) {
+                            var visitor = new L30305Model.Visitor();
+                            visitor.id = customer.CdRtt;
+                            visitor.chipNo = customer.NoRchip;
+                            visitor.chipType = customer.KbRchip;
+                            visitor.cstmrId = customer.CdCstmr;
+                            visitor.same = customer.KbOnaji;
+                            visitor.kanaSei = customer.KnMeigise;
+                            visitor.kanaMei = customer.KnMeigime;
+                            visitor.userSei = customer.KnSiyosei;
+                            visitor.userMei = customer.KnSiyomei;
+                            visitor.newFlag = customer.FgNew;
+                            visitor.entryDate = customer.DtUketsike;
+                            visitor.outsideDate = customer.TmUmodori;
+                            visitor.vehicle = customer.MJSyasyu;
+                            visitor.number = customer.NoNoseiri;
+                            visitor.purposeCode = customer.CdUmokuteki
+                            visitor.purpose = customer.MjMokuteki;
+                            visitor.tableNo = customer.CdTableNo;
+                            visitor.scName = customer.KjTanscmei;
+                            visitor.isTaiten = true;
+
+                            if (customer.MjSkaoimg != null) {
+                                visitor.facePix = customer.MjSkaoimg;
+                            } else {
+                                visitor.facePix = L30305Const.NO_PICTURE;
+                            }
+
+                            visitor.reportsFlag = customer.FgTakubetu;
+                            visitor.notesFlag = customer.KbRyuui;
+                            visitor.todo = customer.CdTodoId;
+                            visitor.birthdayFlag = customer.FgTanjyobi;
+
+                            for (var i = 0; i < customer.MjSkaoimgs.length; i++) {
+                                if (customer.MjSkaoimgs[i] != null) {
+                                    visitor.companionImages[i] = customer.MjSkaoimgs[i];
+                                } else {
+                                    visitor.companionImages[i] = L30305Const.NO_PICTURE;
+                                }
+                            }
+                            console.log(visitor);
+                            app.areas[L30305Const.AREA_NAME].visitors.push(visitor);
+                        })
+
+                    } else {
+                        console.log("DEBUG: (ERROR) ", response);
+                    }
+                    app.ev.trigger(L30305Const.EVENT.GET_CLOSEDDATA, null)
 
                     if (flgMount) {
                         riot.mount('*')
@@ -316,7 +454,8 @@ var app = {
             //退店キャンセル処理のAPI実行
             var p = L3Common.post(L30305Model.Setting.Action.RegistInside,
                     {
-                        id: data.rttId
+                        id: data.rttId,
+                        chipNo: data.chipNo
                     });
 
             //API実行成功の場合
@@ -364,13 +503,13 @@ var app = {
          * @param {string} chipNo - チップNo
          */
         popupVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
-            var url = L30305Model.Setting.Screen.Detail +
+            var url = L30305Model.Setting.Action.Detail +
                 '?cdKaisya=' + encodeURIComponent(cdKaisya) +
                 '&cdTenpo=' + encodeURIComponent(cdTenpo) +
                 '&cdRtt=' + encodeURIComponent(cdRtt) +
                 '&chipNo=' + encodeURIComponent(chipNo);
             L3Common.openPopup({
-                id: L30305.POPUP,
+                id: L30305Const.POPUP,
                 size: [1080, 1920],
                 posi: ['0', '0'],
                 src: url,
@@ -386,19 +525,19 @@ var app = {
 
 
 // ログ出力初期化
-var log = new L3Log(L30305.FUNC_ID, L30305Model.Setting.PushUser);
+var log = new L3Log(L30305Const.FUNC_ID, L30305Model.Setting.PushUser);
 
 
 $(function () {
     app.ev = riot.observable();
-    riot.mixin(L30305.MIXIN, app);
+    riot.mixin(L30305Const.MIXIN, app);
 
     // PUSH通知処理初期化
     if (!L3Common.isNullOrEmpty(icrop)) {
         icrop.push.C_COMMAND_RAWXML = "icrop:lgin:";
         // PUSH通知ログインユーザー名を設定
         icrop.getUser = function () {
-            return L30305.FUNC_ID + '@' + L30305Model.Setting.CdKaisya + L30305Model.Setting.CdTenpo;
+            return L30305Const.FUNC_ID + '@' + L30305Model.Setting.CdKaisya + L30305Model.Setting.CdTenpo;
         };
     }
     gPushQueue.pushIntervalTimer = 100;
@@ -424,7 +563,7 @@ $(function () {
             // 監視対象IDを設定
             var pushIds = [];   // IDリスト
 
-            //pushIds.push(L30305.RECEIVE_NOTIFY.OUTSIDE);
+            //pushIds.push(L30305Const.RECEIVE_NOTIFY.OUTSIDE);
             for (var id in L30305Model.NofityNo) {
                 pushIds.push(Number(id));
             }

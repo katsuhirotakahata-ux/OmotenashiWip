@@ -1,15 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data;
-using System.Data.Common;
 using System.Data.OracleClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L3Biz.DTO;
-using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
@@ -55,7 +48,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public DataTable GetAllClosedCustomer(string kaisyaCd, string tenpoCd)
+        public List<SC9L30305_Visitor_DTO> GetAllClosedCustomer(string kaisyaCd, string tenpoCd)
         {
             var cmd = this.Connection.CreateCommand();
 
@@ -63,113 +56,99 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 @"-- 退店客リスト画面(SC9L30305)
                   SELECT
                     L310T.CD_RTT,
-                    L310T.CD_KAISYA, 
-                    L310T.CD_TENPO,
-                    L225T.MJ_SYASYU,
-                    L225T.NO_NOSEIRI,
+                    L310T.NO_RCHIP,
+                    L310T.KB_RCHIP,
+                    L310T.CD_CSTMR,
+                    L225T.KB_ONAJI,
+                    L225T.KN_OKYAKUSE,
+                    L225T.KN_OKYAKUME,
+                    L225T.KN_SIYOSEI,
+                    L225T.KN_SIYOMEI,
+                    L225T.FG_NEW,
                     L225T.DT_UKETSIKE,
-                    TO_CHAR(L223T.DT_RTYOTEI, 'HH24:MI') DT_RTYOTEI,
-                    TO_CHAR(L223T.TM_OUT,     'HH24:MI') TM_OUT,
-                    L215M.KN_SIMEI KN_MEIGIME,
-                    L215M.KJ_SIMEI KJ_MEIGIME,
-                    L215M.MJ_SKAOIMG MJ_SHASIN,
-                    L223T.CD_MOKUTEKI,
-                    L223T.MJ_MOKUTEKI,
-                    L310T.CD_TAREA,
-                    L225T.MJ_COLOR,
-                    L306T.CD_PANOUSYA 
-                  FROM 
-                    TVWL310T L310T, 
-                    TVWL225T L225T, 
-                    TVWL215M L215M, 
-                    TVWL223T L223T,
-                    TVWL306T L306T 
-                  WHERE  
-                    L310T.CD_RTT = L225T.CD_RTT(+)
-                    AND L225T.CD_CSTMR = L215M.CD_CSTMR(+)
-                    AND L225T.CD_RAITENID = L223T.CD_RAIHOID(+)
-                    AND L310T.CD_KAISYA = L306T.CD_KAISYA (+)
-                    AND L310T.CD_TENPO = L306T.CD_TENPO (+)
-                    AND L310T.CD_RTT = L306T.CD_RTT(+)
-                    AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,    'YYYY-MM-DD'), 'YYYY-MM-DD')
-                    AND L310T.DT_SAKUSEI  < TO_DATE(TO_CHAR(SYSDATE +1, 'YYYY-MM-DD'), 'YYYY-MM-DD')
-                    AND L310T.KB_ZAITEN   = :ZAITEN
-                    AND L310T.CD_KAISYA   = :kaisyaCd
-                    AND L310T.CD_TENPO    = :tenpoCd
-                  ORDER BY TO_CHAR(L223T.TM_OUT,     'HH24:MI')
-            ";
+                    L225T.DD_UMODORI,
+                    L225T.TM_UMODORI,
+                    L225T.MJ_SYASYU,
+                    L011T.NO_NOSEIRI,
+                    L225T.CD_UMOKUTEKI,
+                    L225T.MJ_UMOKUTEKI,
+                    L310T.CD_TABLENO,
+                    L225T.KJ_TANSCMEI,
+                    L225T.FG_TOKUBETU,
+                    L225T.FG_RYUUI,
+                    L225T.CD_TODOID,
+                    L225T.FG_TANJYOBI 
+                  FROM
+                    TVWL310T L310T
+                  LEFT JOIN TVWL225T L225T
+                         ON L310T.CD_KAISYA = L225T.CD_KAISYA
+                        AND L310T.CD_TENPO  = L225T.CD_TENPO
+                        AND L310T.CD_RTT    = L225T.CD_RTT
+                  LEFT JOIN TVWL011T L011T
+                         ON L225T.CD_VCL    = L011T.CD_VCL
+                  WHERE
+                        L310T.CD_KAISYA = :CD_KAISYA
+                    AND L310T.CD_TENPO = :CD_TENPO
+                    AND L310T.KB_DELETE = :KB_DELETE
+                    AND L310T.DD_TAITEN >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                    AND L310T.DD_TAITEN <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')";
 
-            #region 変更前スクリプト
-                  //SELECT
-                  //  L201T.CD_RTT,
-                  //  L204T.CD_KAISYA,
-                  //  L204T.CD_TENPO, 
-                  //  TRIM(L202T.MJ_SYASYU) MJ_SYASYU,
-                  //  L201T.NO_NOSEIRI,
-                  //  L203T.NU_DHDANSEI,
-                  //  L203T.NU_DHJOSEI,
-                  //  L203T.NU_DHKODOMO,
-                  //  L201T.DT_UKETSIKE, 
-                  //  TO_CHAR(L204T.DT_RTYOTEI, 'HH24:MI') DT_RTYOTEI,
-                  //  TO_CHAR(L204T.TM_OUT,     'HH24:MI') TM_OUT,
-                  //  L203T.KN_MEIGIME,
-                  //  L203T.KJ_MEIGIME,
-                  //  L203T.MJ_SHASIN,
-                  //  L204T.CD_MOKUTEKI,
-                  //  L206M.MJ_MOKUTEKI,
-                  //  L310T.CD_TAREA,
-                  //  L202T.MJ_COLOR,
-                  //  L306T.CD_PANOUSYA,
-                  //  L206T.KB_RYUUI
-                  //FROM
-                  //  TVWL310T L310T,
-                  //  TVWL201T L201T,
-                  //  TVWL202T L202T,
-                  //  TVWL203T L203T,
-                  //  TVWL204T L204T,
-                  //  TVWL206M L206M,
-                  //  TVWL306T L306T, 
-                  //  TVWL206T L206T
-                  //WHERE
-                  //      L310T.CD_RTT      = L201T.CD_RTT(+)
-                  //  AND L310T.CD_KAISYA   = L201T.CD_KAISYA(+)
-                  //  AND L310T.CD_TENPO    = L201T.CD_TENPO(+)
-                  //  AND L310T.CD_RTT      = L202T.CD_RTT(+)
-                  //  AND L310T.CD_KAISYA   = L202T.CD_KAISYA(+)
-                  //  AND L310T.CD_TENPO    = L202T.CD_TENPO(+)
-                  //  AND L310T.CD_RTT      = L203T.CD_RTT(+)
-                  //  AND L310T.CD_KAISYA   = L203T.CD_KAISYA(+)
-                  //  AND L310T.CD_TENPO    = L203T.CD_TENPO(+)
-                  //  AND L310T.CD_RTT      = L204T.CD_RTT(+)
-                  //  AND L310T.CD_KAISYA   = L204T.CD_KAISYA(+)
-                  //  AND L310T.CD_TENPO    = L204T.CD_TENPO(+)
-                  //  AND L310T.CD_KAISYA   = L206M.CD_KAISYA(+)
-                  //  AND L310T.CD_TENPO    = L206M.CD_TENPO(+)
-                  //  AND L204T.CD_MOKUTEKI = L206M.CD_MOKUTEKI(+)
-                  //  AND L310T.CD_KAISYA   = L306T.CD_KAISYA(+)
-                  //  AND L310T.CD_TENPO    = L306T.CD_TENPO(+)
-                  //  AND L310T.CD_RTT      = L306T.CD_RTT(+)
-                  //  AND L310T.CD_KAISYA   = L206T.CD_KAISYA(+)
-                  //  AND L310T.CD_TENPO    = L206T.CD_TENPO(+)
-                  //  AND L310T.CD_RTT      = L206T.CD_RTT(+)
-                  //  AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,    'YYYY-MM-DD'), 'YYYY-MM-DD')
-                  //  AND L310T.DT_SAKUSEI  < TO_DATE(TO_CHAR(SYSDATE +1, 'YYYY-MM-DD'), 'YYYY-MM-DD')
-                  //  AND L310T.KB_ZAITEN   = :ZAITEN
-                  //  AND L204T.CD_KAISYA   = :kaisyaCd
-                  //  AND L204T.CD_TENPO    = :tenpoCd
-
-            #endregion
-
-
-            //cmd.Parameters.Add(new OracleParameter(":ZAITEN", L3Constant.DB.KB_ZAITEN.OUT));
-            cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
-            cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+            cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
+            cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));
+            cmd.Parameters.Add(new OracleParameter(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE));
 
             DataTable dt = new DataTable();
             this.Fill(dt, cmd);
-            return dt;
+
+            List<SC9L30305_Visitor_DTO> list = new List<SC9L30305_Visitor_DTO>();
+            CommonUtil.SetDTOListValueFromDataTable<SC9L30305_Visitor_DTO>(list, dt);
+            
+            return list;
         }
 
+        /// <summary>
+        /// 退店客リストの顔写真の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>取得結果</returns>
+        public List<SC9L30305_VisitorImg_DTO> GetAllCustomerImgList(string kaisyaCd, string tenpoCd)
+        {
+            var cmd = this.Connection.CreateCommand();
+
+            cmd.CommandText =
+                @"-- 退店客リスト画面(SC9L30305)
+                  SELECT 
+                    L310T.CD_RTT,
+                    L227T.CD_KAOTUTI,
+                    L227T.CD_CSTMR,
+                    L227T.KB_ZOKUGARA,
+                    L226T.MJ_SKAOIMG
+                  FROM  
+                    TVWL310T L310T
+                  LEFT JOIN TVWL227T L227T
+                         ON L310T.CD_RTT     = L227T.CD_RTT 
+                  LEFT JOIN TVWL226T L226T
+                         ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
+                  WHERE 
+                        L310T.CD_KAISYA      = :CD_KAISYA
+                    AND L310T.CD_TENPO       = :CD_TENPO
+                    AND L310T.KB_DELETE      = :KB_DELETE
+                    AND L310T.DD_TAITEN      >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                    AND L310T.DD_TAITEN      <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')";
+
+            cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
+            cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));
+            cmd.Parameters.Add(new OracleParameter(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE));
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, cmd);
+
+            List<SC9L30305_VisitorImg_DTO> list = new List<SC9L30305_VisitorImg_DTO>();
+            CommonUtil.SetDTOListValueFromDataTable<SC9L30305_VisitorImg_DTO>(list, dt);
+
+            return list;
+        }
         #endregion
     }
 }

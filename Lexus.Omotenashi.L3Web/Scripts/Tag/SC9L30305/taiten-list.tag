@@ -86,7 +86,7 @@
 
     <div class="L30305-visitor" each="{chips}">
       <div class="L30305-parentvisitor">
-        <chip rttId="{id}" areaCd="TAITEN"></chip>
+        <chip rttId="{id}" chipno="{chipNo}" areaCd="TAITEN"></chip>
       </div>
     </div>
     <!--下スクロール-->

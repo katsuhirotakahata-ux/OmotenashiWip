@@ -1,11 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Lexus.Omotenashi.Common.DbUtil.Attribute;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3DbAccess.Common;
+using System.Globalization;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
@@ -18,124 +14,218 @@ namespace Lexus.Omotenashi.L3Biz.Models
         #region 変数
 
         /// <summary>
-        /// 来店通知ID
+        /// 処理結果
         /// </summary>
-        [Column("CD_RTT")]
-        public int CdRtt { get; set; }
-        
+        public int Result { get; set; }
+
         /// <summary>
         /// 会社コード
         /// </summary>
-        [Column("CD_KAISYA")]
         public string CdKaisya { get; set; }
 
         /// <summary>
         /// 店舗コード
         /// </summary>
-        [Column("CD_TENPO")]
         public string CdTenpo { get; set; }
-        
-        /// <summary>
-        /// 車種
-        /// </summary>
-        [Column("MJ_SYASYU")]
-        public string MJSyasyu { get; set; }
 
         /// <summary>
-        /// 登録ＮＯ整理番号
+        /// 退店チップ情報
         /// </summary>
-        [Column("NO_NOSEIRI")]
-        public string NoNoseiri { get; set; }
+        public TaitenCustomer[] TaitenCustomer { get; set; }
+
+        
+        #endregion
+
+        #region メソッド
+        /// <summary>
+        /// パラメータを設定
+        /// </summary>
+        public void setParameter(string kaisyaCd, string tenpoCd, List<SC9L30305_Visitor_DTO> visitorDTO, List<SC9L30305_VisitorImg_DTO> visitorImgDTO)
+        {
+            CdKaisya = kaisyaCd;
+            CdTenpo = tenpoCd;
+
+            List<TaitenCustomer> tList = new List<TaitenCustomer>();
+            if (visitorDTO != null && visitorDTO.Count > 0)
+            {
+                foreach (var visitor in visitorDTO)
+                {
+                    TaitenCustomer data = new TaitenCustomer();
+                    data.CdRtt = visitor.CdRtt;
+                    data.NoRchip = visitor.NoRchip;
+                    data.KbRchip = visitor.KbRchip;
+                    data.CdCstmr = visitor.CdCstmr;
+                    data.KbOnaji = visitor.KbOnaji;
+                    data.KnMeigise = visitor.KnOkyakuse;
+                    data.KnMeigime = visitor.KnOkyakume;
+                    data.KnSiyosei = visitor.KnSiyosei;
+                    data.KnSiyomei = visitor.KnSiyomei;
+                    data.FgNew = visitor.FgNew;
+                    data.DtUketsike = visitor.DtUketsike;
+                    var date = visitor.DdUmodori;
+                    var time = visitor.TmUmodori;
+                    DateTime dateTime = DateTime.MaxValue;
+                    DateTime.TryParseExact(date + time, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.AssumeLocal, out dateTime);
+                    data.TmUmodori = dateTime;
+                    data.MJSyasyu = visitor.MjSyasyu;
+                    data.NoNoseiri = visitor.NoNoseiri;
+                    data.CdUmokuteki = visitor.CdUmokuteki;
+                    data.MjMokuteki = visitor.MjRtmokuteki;
+                    data.CdTableNo = visitor.CdTableNo;
+                    data.KjTanscmei = visitor.KjTanscmei;
+                    data.FgTakubetu = visitor.FgTokubetu;
+                    data.KbRyuui = visitor.FgRyuui;
+                    data.CdTodoId = visitor.CdTodoId;
+                    data.FgTanjyobi = visitor.FgTanjyobi;
+
+                    List<string> imgList = new List<string>();
+                    foreach (var vDTO in visitorImgDTO)
+                    {
+                        if (visitor.CdRtt == vDTO.CdRtt)
+                        {
+                            if (visitor.CdCstmr == vDTO.CdCstmr)
+                            {
+                                data.MjSkaoimg = vDTO.MjSkaoimg;
+                            }
+                            else
+                            {
+                                imgList.Add(vDTO.MjSkaoimg);
+                            }
+
+                        }
+
+                    }
+                    data.MjSkaoimgs = imgList.ToArray();
+                    tList.Add(data);
+                }
+                TaitenCustomer = tList.ToArray();
+            }
+        }
+        #endregion
+    }
+    /// <summary>
+    /// 退店チップ情報
+    /// </summary>
+    public class TaitenCustomer
+    {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        public decimal CdRtt { get; set; }
 
         /// <summary>
-        /// 同伴者数_男性
+        /// チップNo
         /// </summary>
-        [Column("NU_DHDANSEI")]
-        public int NuDhdansei { get; set; }
-        
-        /// <summary>
-        /// 同伴者数_女性
-        /// </summary>
-        [Column("NU_DHJOSEI")]
-        public int NuDhjosei { get; set; }
-        
-        /// <summary>
-        /// 同伴者数_子供
-        /// </summary>
-        [Column("NU_DHKODOMO")]
-        public int NuDhkodomo { get; set; }
-        
-        /// <summary>
-        /// 受付日時
-        /// </summary>
-        [Column("DT_UKETSIKE")]
-        public string DtUketsike { get; set; }
-        
-        /// <summary>
-        /// 来店予定日時
-        /// </summary>
-        [Column("DT_RTYOTEI")]
-        public string DtRtyotei { get; set; }
-        
-        /// <summary>
-        /// 引渡予定日時
-        /// </summary>
-        [Column("TM_OUT")]
-        public string TmOut { get; set; }
+        public decimal NoRchip { get; set; }
 
         /// <summary>
-        /// お客様名カナ
+        /// チップ区分
         /// </summary>
-        [Column("KN_MEIGIME")]
+        public string KbRchip { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// お客様名同一フラグ
+        /// </summary>
+        public string KbOnaji { get; set; }
+
+        /// <summary>
+        /// お客様カナ姓
+        /// </summary>
+        public string KnMeigise { get; set; }
+
+        /// <summary>
+        /// お客様カナ名
+        /// </summary>
         public string KnMeigime { get; set; }
 
         /// <summary>
-        /// お客様名漢字
+        /// 使用者カナ姓
         /// </summary>
-        [Column("KJ_MEIGIME")]
-        public string KjMeigime { get; set; }
-        
+        public string KnSiyosei { get; set; }
+
         /// <summary>
-        /// 顔写真
+        /// 使用者カナ名
         /// </summary>
-        [Column("MJ_SHASIN")]
-        public string MjShasin { get; set; }
-        
+        public string KnSiyomei { get; set; }
+
+        /// <summary>
+        /// 新規フラグ
+        /// </summary>
+        public string FgNew { get; set; }
+
+        /// <summary>
+        /// 来店時間
+        /// </summary>
+        public DateTime DtUketsike { get; set; }
+
+        /// <summary>
+        /// 引渡予定時間
+        /// </summary>
+        public DateTime TmUmodori { get; set; }
+
+        /// <summary>
+        /// 車種
+        /// </summary>
+        public string MJSyasyu { get; set; }
+
+        /// <summary>
+        /// 整理ナンバー
+        /// </summary>
+        public string NoNoseiri { get; set; }
+
         /// <summary>
         /// 来店目的コード
         /// </summary>
-        [Column("CD_MOKUTEKI")]
-        public string CdMokuteki { get; set; }
-        
+        public string CdUmokuteki { get; set; }
+
         /// <summary>
-        /// 来店目的名称
+        /// 来店目的
         /// </summary>
-        [Column("MJ_MOKUTEKI")]
         public string MjMokuteki { get; set; }
 
         /// <summary>
-        /// 店内エリアコード
+        /// テーブルNo
         /// </summary>
-        [Column("CD_TAREA")]
-        public string CdTarea { get; set; }
+        public string CdTableNo { get; set; }
 
         /// <summary>
-        /// カラー名称
+        /// 応対SC社員名
         /// </summary>
-        [Column("MJ_COLOR")]
-        public string MjColor { get; set; }
+        public string KjTanscmei { get; set; }
 
         /// <summary>
-        /// 納車時駐車エリアコード (移動前駐車エリア)
+        /// 特別関係有無フラグ
         /// </summary>
-        [Column("CD_PANOUSYA")]
-        public string CdPanousya { get; set; }
+        public string FgTakubetu { get; set; }
 
         /// <summary>
         /// 留意事項区分
         /// </summary>
-        [Column("KB_RYUUI")]
         public string KbRyuui { get; set; }
-        #endregion
+
+        /// <summary>
+        /// TodoリストID
+        /// </summary>
+        public string CdTodoId { get; set; }
+
+        /// <summary>
+        /// 誕生日フラグ
+        /// </summary>
+        public string FgTanjyobi { get; set; }
+
+        /// <summary>
+        /// 来店者顔写真
+        /// </summary>
+        public string MjSkaoimg { get; set; }
+
+        /// <summary>
+        /// 同伴者顔写真リスト
+        /// </summary>
+        public string[] MjSkaoimgs { get; set; }
     }
 }

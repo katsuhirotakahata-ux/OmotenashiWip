@@ -1,22 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
-using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 
 
@@ -89,45 +81,39 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         #region メソッド
 
         /// <summary>
-        /// 
+        /// 退店情報取得
         /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns></returns>
-        public List<SC9L30305Model> GetViewInfo(string cdKaisya, string cdTenpo)
+        public SC9L30305Model GetViewInfo(string cdKaisya, string cdTenpo)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            // 入力チェック
-            if (Util.IsNullOrEmpty(cdKaisya, true) ||
-                Util.IsNullOrEmpty(cdTenpo, true))
+            // 会社コード
+            if (string.IsNullOrEmpty(cdKaisya))
             {
-                Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, UserId, ReturnCode.ERR_ARG));
-                return new List<SC9L30305Model>();
+                throw new ArgumentException("Argment Err (SC9L30305:GetViewInfo  cdKaisya)");
+            }
+            // 店舗コード
+            if (string.IsNullOrEmpty(cdTenpo))
+            {
+                throw new ArgumentException("Argment Err (SC9L30305:GetViewInfo  cdTenpo)");
             }
 
-            //var ResultData = new SC9L30305Model();
-            List<SC9L30305Model> ResultData = new List<SC9L30305Model>();
-            try
-            {
-                // 顧客・車両Noを検索
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
-                DataTable dt = this.DbContext.ISC9L30305.GetAllClosedCustomer(cdKaisya, cdTenpo);
-                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
+            // 顧客・車両Noを検索
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
+            List<SC9L30305_Visitor_DTO> customerList = this.DbContext.ISC9L30305.GetAllClosedCustomer(cdKaisya, cdTenpo);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
 
-                // DataTableから詰め替える
-                if (dt.Rows.Count >= 1)
-                {
-                    //Util.SetDTOValueFromDataTable(ResultData, dt);
-                    CommonUtil.SetDTOListValueFromDataTable(ResultData, dt);
-                }
+            // 顔写真リストを取得
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetImgList"));
+            List<SC9L30305_VisitorImg_DTO> customerImgList = this.DbContext.ISC9L30305.GetAllCustomerImgList(cdKaisya, cdTenpo);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetImgList"));
 
-            }
-            catch (Exception ex)
-            {
-                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, UserId, ReturnCode.ERR_SEQUENCE, ex));
-                return new List<SC9L30305Model>();
-            }
+            SC9L30305Model ResultData = new SC9L30305Model();
+            ResultData.setParameter(cdKaisya, cdTenpo, customerList, customerImgList);
+            ResultData.Result = ReturnCode.SUCCESS;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ResultData;

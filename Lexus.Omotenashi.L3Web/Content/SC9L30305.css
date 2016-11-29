@@ -2,6 +2,9 @@
  * @fileOverview 退店客リスト(SC9L30305).
  */
 
+#L30305-main-area {
+    font-size: 14px;
+}
 
 .L30305-chip {
     float: left;
