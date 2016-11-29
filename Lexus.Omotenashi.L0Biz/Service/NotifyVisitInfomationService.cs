@@ -79,12 +79,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
             }
 
-            // 応対SC社員コード
-            if (string.IsNullOrWhiteSpace(OutaiSc))
-            {
-                throw new ArgumentException("Invalid value of argument [OutaiSc]");
-            }
-
             // キー情報の来店通知IDに紐づく来店通知情報を取得
             NotifyVisitModel model = GetRaitenTuti(NotifyVisitID);
 
