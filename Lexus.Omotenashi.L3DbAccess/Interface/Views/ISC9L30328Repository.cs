@@ -9,6 +9,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
 {
     public interface ISC9L30328Repository
     {
-        int RegistStaffSchedule(string cdKaisya, string cdTenpo, string cdSyain, string dst, string category, DateTime startDate, DateTime endDate);
+        
     }
 }

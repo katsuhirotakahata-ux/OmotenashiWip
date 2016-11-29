@@ -7,6 +7,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
     /// </summary>
     public interface ISC9L30328Service
     {
-        int RegistStaffSchedule(CommonKey ck, string cdSyain, string dst, string category, string startDate, string endDate);
+       
     }
 }

@@ -39,9 +39,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         {
         }
 
-        public int RegistStaffSchedule(string cdKaisya, string cdTenpo, string cdSyain, string dst, string category, DateTime startDate, DateTime endDate)
-        {
-            return 0;
-        }
+        //満席フラグを立てて更新
+        
     }
 }

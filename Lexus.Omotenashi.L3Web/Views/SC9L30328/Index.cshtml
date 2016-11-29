@@ -2,8 +2,8 @@
 
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30328Model
 @{
-    @*ViewBag.Title = "店 内 利 用 状 況 詳 細";
-    ViewBag.PopupSize = 2;*@
+    ViewBag.Title = "店 内 利 用 状 況 詳 細";
+    ViewBag.PopupSize = 2;
     Layout = "~/Views/Shared/_PopupLayout.cshtml";
 }
 
@@ -18,70 +18,42 @@
     <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30328.js")"></script>
     <script>
-        L30321Model.RegistStaff = '@Url.Action("RegistStaffSchedule")';
+        L30328Model.AreaInfo = '@Url.Action("GetAreaData")';
     </script>
 }
 <div style="width: 100%; height: 60%;">
-    <table id="set-option">
-        <tr id="txt-area">
-            <td colspan="1" class="txt-style">
-                <p>日付</p>
-            </td>
-            <td class="disp-style">
-                <div id="now_date">@DateTime.Now.ToString("yyyy/MM/dd (ddd)")</div>
-            </td>
-            <td colspan="1" class="txt-style">
-                <p>スタッフ</p>
-            </td>
-            <td>
-                <div id="scName" class="disp-style">@Model.StaffName</div>
-            </td>
-        </tr>
-        <tr id="L30321-drop-area">
-            <td colspan="1" class="txt-style">
-                <p>出退勤状況</p>
-            </td>
-            <td class="disp-style">
-                <select id="L30321-work-situation" class="select-drop">
-                    @foreach (var elm in Model.WorkCategoryList)
+    <div id="set-Area">
+        <table id="set-option">
+            <tr id="txt-area">
+                <td id="yohak"></td>
+                <td id="tableName"></td>
+                <td id="manseki">
+                    <input id="manseki_Check" class="L3-chk-btn L30313-btn" type="checkbox" checked="checked" />
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="L30313-scrollbar">
+        <div id="disp-table-area">
+            <table id="disp_table">
+                <tr id="table_heder">
+                    <td>席数</td>
+                    <td>利用中テーブル数</td>
+                    <td>残テーブル数</td>
+                </tr>
+                @{//表示部分
+                    for (int i = 0; i < 10; i++)
                     {
-                        <option value="@elm.Code">@elm.Display</option>
-                    }
-                </select>
-            </td>
-            <td colspan="1" class="txt-style">
-                <p>行先</p>
-            </td>
-            <td class="disp-style">
-               @*-- <input disabled type="text" class="select-drop" id="L30321-destination" value="@Model.Destination"/>--*@
-            </td>
-        </tr>
-        <tr id="back-area">
-            <td colspan="2"></td>
-            <td colspan="1" class="txt-style">
-                <p>戻時間</p>
-            </td>
-            <td class="disp-style">
-                <select id="L30321-back-time" class="select-drop">
-                 @*   @{
-                        // TODO: 戻り時間の候補表示数確認
-                        var now = DateTime.Now;
-                        var round = 15;
-                        var offset = round - (now.Minute % round);
-                        IEnumerable<DateTime> dateList = Enumerable.Range(0, 32)
-                            .Select(i => i * round)
-                            .Select(m => now.AddMinutes(offset + m))
-                            .Where(d => now.Day == d.Day);
-                    }
-                    <option selected value="0">なし</option>
-                    @foreach (var date in dateList)
-                    {
-                        <option value="@date.ToString("yyyy/MM/dd HH:mm:00")">@date.ToString("HH:mm")</option>
-                    }*@
-                </select>
-            </td>
-        </tr>
-    </table>
+                    <tr id="table_area + @{i.ToString();}">
+                        <td id="sekiSu + @{i.ToString();}"></td>
+                        <td id="tableSu + @{i.ToString();}"></td>
+                        <td id="zanTableSu + @{i.ToString();}"></td>
+                    </tr>
+                     }
+                }
+            </table>
+        </div>
+    </div>
 </div>
 <div id="foot">
     <input id="btnCancel" class="L3-btn" type="button" value="キャンセル" />

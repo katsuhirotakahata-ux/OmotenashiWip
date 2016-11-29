@@ -8,40 +8,21 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 namespace Lexus.Omotenashi.L3Biz.Models
 {
     /// <summary>
-    /// スタッフ在店設定 モデル
+    /// 店内利用状況詳細 モデル
     /// </summary>
     public class SC9L30328Model
     {
-        public class WorkCategory
+        public class AreaCategory
         {
             public string Display { get; set; }
             public string Code { get; set; }
 
-            public WorkCategory(string display, string code)
+            public AreaCategory(string display, string code)
             {
                 Display = display;
                 Code = code;
             }
         }
 
-        /// <summary>
-        /// 社員コード
-        /// </summary>
-        public string StaffId { get; set; }
-
-        /// <summary>
-        /// スタッフ名
-        /// </summary>
-        public string StaffName { get; set; }
-
-        /// <summary>
-        /// 行き先
-        /// </summary>
-        public string Destination { get; set; }
-
-        /// <summary>
-        /// 出退勤状況リスト
-        /// </summary>
-        public IList<WorkCategory> WorkCategoryList { get; set; }
     }
 }

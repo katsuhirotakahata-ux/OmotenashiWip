@@ -34,20 +34,7 @@ var L30328Const;
          * スタッフスケジュール登録アクションURL
          * @type {string}
          */
-        RegistStaff: '',
-
-        /**
-         * 内部スケジュールデータ
-         */
-        ScheduleData: {
-            scId: '',
-            name: '',
-            date: {},
-            detail: '',
-            category: '1',
-            startDate: {},
-            endDate: {}
-        }
+        AreaInfo: ''
     },
 
     /**
@@ -57,8 +44,6 @@ var L30328Const;
 
         // 画面内で使用する定数の定義
         // 全文字大文字とする
-        TIME:15
-
     },
 
     /**
@@ -150,11 +135,7 @@ $(function () {
         setControlActivate();
     });
 
-    /* 戻り時間選択 */
-    $('#L30328-back-time').on('change', function (e) {
-
-    });
-
+  
     setControlActivate();
 });
 
