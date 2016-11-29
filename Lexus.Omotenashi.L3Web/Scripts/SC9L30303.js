@@ -128,7 +128,7 @@ var L30303Const;
         Commit: function () {
 
           //// 順番に保存
-          OC9L00213.commit()             // お客様情報
+          OC9L00206.commit()             // お客様情報
           .then(OC9L00213.commit)        // 来店者情報
           .then(OC9L00210.commit)        // 留意事項
           .then(OC9L00211.commit)        // ToDoリスト 
