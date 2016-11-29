@@ -374,6 +374,11 @@ var closePopUpTeicyaJisseki;
              */
             this.newFlag = '';
             /**
+             * 退店フラグ
+             * @type {bool}
+             */
+            this.isTaiten = false;
+            /**
              * 同伴者画像リスト;
              * @type{Array.<string>}
              */

@@ -80,9 +80,9 @@
          font-size: 14px;
          height: 100%;
          justify-content: space-around;
-         margin: 4px 4px 0 4px;
          overflow: hidden;
          position: relative;
+         width: 100%;
      }
      /* 氏名 */
      .L30302-name {
@@ -213,17 +213,16 @@
                         新規お客様
                     </div>
                     <!-- 使用者名 -->
-                    <div if="{visitor.newFlag != '1'}">
-                        <div class="L30302-row {rowFontSize}" if="{visitor.same != '1'}">
-                            {visitor.userSei} {visitor.userMei}
+                    <div class="L30302-row {rowFontSize}"
+                         if="{visitor.newFlag != '1' && visitor.same != '1'}">
+                        {visitor.userSei} {visitor.userMei}
+                    </div>
+                    <!-- 氏名 -->
+                    <div class="L30302-row {rowFontSize}">
+                        <div>
+                            {visitor.kanaSei} {visitor.kanaMei}
                         </div>
-                        <!-- 氏名 -->
-                        <div class="L30302-row {rowFontSize}">
-                            <div>
-                                {visitor.kanaSei} {visitor.kanaMei}
-                            </div>
-                            <div> 様</div>
-                        </div>
+                        <div> 様</div>
                     </div>
                     <div class="L30302-row {rowFontSize}">
                         <span style="overflow: hidden; width: 35%; text-align: left;">
