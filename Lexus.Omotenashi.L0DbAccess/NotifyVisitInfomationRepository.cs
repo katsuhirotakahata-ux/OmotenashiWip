@@ -75,7 +75,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
-                    command.Add(":CD_OUTAISC", dto.CdOutaisc ?? string.Empty);
+                    if (string.IsNullOrEmpty(dto.CdOutaisc))
+                    {
+                        command.Add(":CD_OUTAISC", DBNull.Value);
+                    }
+                    else
+                    {
+                        command.Add(":CD_OUTAISC", dto.CdOutaisc);
+                    }
+
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":CD_RTT", dto.CdRtt);
