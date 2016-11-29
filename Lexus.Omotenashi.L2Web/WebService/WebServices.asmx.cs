@@ -959,6 +959,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // サービスコンテキスト
                 l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER);
 
+                // トランザクション開始
+                l2ServiceContext.Start();
+
                 // XML項目の取得とともに値の検査を行う
                 XDocument reqXml = XDocument.Parse(paraXml);
                 xmlData = new IC9L20134RequestXmlData(reqXml);
@@ -983,6 +986,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
                     }
 
+                    // トランザクション終了[コミット]
+                    l2ServiceContext.Success();
+
                     //更新結果が０件場合、終了コードを設定し処理を終了する			
                     if (resultCode == WebServiceUtil.Succeed)
                     {
@@ -999,17 +1005,23 @@ namespace Lexus.Omotenashi.L2Web.WebService
             }
             catch (L2WebServiceException wex)
             {
+                // トランザクション終了[ロールバック]
+                l2ServiceContext.Abort();
                 resultCode = wex.ResultCode;
                 message = wex.Message;
             }
             catch (XmlException xmlEx)
             {
+                // トランザクション終了[ロールバック]
+                l2ServiceContext.Abort();
                 resultCode = WebServiceUtil.XmlError;
                 message = xmlEx.Message;
                 Log.Error(message);
             }
             catch (Exception ex)
             {
+                // トランザクション終了[ロールバック]
+                l2ServiceContext.Abort();
                 resultCode = WebServiceUtil.SystemError;
                 message = ex.Message;
                 Log.Error(message);
@@ -1075,6 +1087,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // サービスコンテキスト
                 l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_LINKING_LIST);
 
+                // トランザクション開始
+                l2ServiceContext.Start();
+
                 try
                 {
                     //xml解析
@@ -1094,20 +1109,29 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                 //顔認証紐付結果取得更新
                 l2ServiceContext.IC9L20136Service.GetAndUpdateFaceLinkingInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, ref ResultList);
+
+                // トランザクション終了[コミット]
+                l2ServiceContext.Success();
             }
             catch (L2WebServiceException wex)
             {
+                // トランザクション終了[ロールバック]
+                l2ServiceContext.Abort();
                 Common.ResultCode = wex.ResultCode;
                 Common.Message = wex.Message;
             }
             catch (XmlException xmlEx)
             {
+                // トランザクション終了[ロールバック]
+                l2ServiceContext.Abort();
                 Common.ResultCode = WebServiceUtil.XmlError;
                 Common.Message = xmlEx.Message;
                 Log.Error(xmlEx.Message);
             }
             catch (Exception ex)
             {
+                // トランザクション終了[ロールバック]
+                l2ServiceContext.Abort();
                 Common.ResultCode = WebServiceUtil.SystemError;
                 Common.Message = ex.Message;
                 Log.Error(ex.Message);

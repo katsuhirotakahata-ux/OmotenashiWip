@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             {
                 data.ForEach(x => gateCameraList.GateCameraInformation.Add(new IC9L20132ResponseXmlData.GateCameraInformation()
                 {
-                    GateCameraCode = x.CdGcamera,
+                    GateCameraCode = x.CdGcamera.Trim(),
                     GateCameraName = x.MjGcameranm,
                     DisplayOrder = x.NoDispodr.ToString(),
                     ParkingAreaCode = x.CdParea

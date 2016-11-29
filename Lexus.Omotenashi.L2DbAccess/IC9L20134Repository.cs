@@ -41,78 +41,53 @@ namespace Lexus.Omotenashi.L2DbAccess
         public int UpdateWelcomeStaffInfo(string notifyVisitId, string welcomeDate, string welcomeStaffCode, string welcomeStaffName, string uketukeStatus)
         {
             int ret;
-            try
+            using (DbCommand command = this.Connection.CreateCommand())
             {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("UPDATE TVWL225T ");
+                sql.AppendLine("   SET DT_WEL = :DT_WEL ");
+                sql.AppendLine("     , CD_WELST = :CD_WELST ");
+                sql.AppendLine("     , MJ_WELST = :MJ_WELST ");
+                sql.AppendLine("     , CD_UKEST = :CD_UKEST ");
+                sql.AppendLine("     , DT_KOSIN = SYSDATE ");
+                sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine(" WHERE CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                if (string.IsNullOrEmpty(welcomeDate))
                 {
-                    try
-                    {
-                        using (DbCommand command = this.Connection.CreateCommand())
-                        {
-                            command.Transaction = tx;
-
-                            // SQL構築
-                            StringBuilder sql = new StringBuilder();
-                            sql.AppendLine("UPDATE TVWL225T ");
-                            sql.AppendLine("   SET DT_WEL = :DT_WEL "); 
-                            sql.AppendLine("     , CD_WELST = :CD_WELST ");
-                            sql.AppendLine("     , MJ_WELST = :MJ_WELST ");
-                            sql.AppendLine("     , CD_UKEST = :CD_UKEST "); 
-                            sql.AppendLine("     , DT_KOSIN = SYSDATE ");
-                            sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
-                            sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
-                            sql.AppendLine(" WHERE CD_RTT = :CD_RTT ");
-
-                            command.CommandText = sql.ToString();
-
-                            // パラメータ構築
-                            if (string.IsNullOrEmpty(welcomeDate))
-                            {
-                                command.Add(":DT_WEL", DBNull.Value);
-                            }
-                            else
-                            {
-                                command.Add(":DT_WEL", DateTime.Parse(welcomeDate));
-                            }
-                            if (string.IsNullOrEmpty(welcomeStaffCode))
-                            {
-                                command.Add(":CD_WELST", DBNull.Value);
-                            }
-                            else
-                            {
-                                command.Add(":CD_WELST", welcomeStaffCode);
-                            }
-                            if (string.IsNullOrEmpty(welcomeStaffName))
-                            {
-                                command.Add(":MJ_WELST", DBNull.Value);
-                            }
-                            else
-                            {
-                                command.Add(":MJ_WELST", welcomeStaffName);
-                            }
-                            command.Add(":CD_UKEST", uketukeStatus);
-                            command.Add(":CD_KSNSYA", this.UserId);
-                            command.Add(":CD_KSNKINO", this.ProgramId);
-                            command.Add(":CD_RTT", notifyVisitId);
-
-                            ret = this.ExecuteNonQuery(command);
-                        }
-
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception e)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
+                    command.Add(":DT_WEL", DBNull.Value);
                 }
-            }
-            finally
-            {
-                this.Connection.Close();
+                else
+                {
+                    command.Add(":DT_WEL", DateTime.Parse(welcomeDate));
+                }
+                if (string.IsNullOrEmpty(welcomeStaffCode))
+                {
+                    command.Add(":CD_WELST", DBNull.Value);
+                }
+                else
+                {
+                    command.Add(":CD_WELST", welcomeStaffCode);
+                }
+                if (string.IsNullOrEmpty(welcomeStaffName))
+                {
+                    command.Add(":MJ_WELST", DBNull.Value);
+                }
+                else
+                {
+                    command.Add(":MJ_WELST", welcomeStaffName);
+                }
+                command.Add(":CD_UKEST", uketukeStatus);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", notifyVisitId);
+
+                ret = this.ExecuteNonQuery(command);
             }
 
             return ret;
