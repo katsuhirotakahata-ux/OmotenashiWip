@@ -72,11 +72,11 @@ namespace Lexus.Omotenashi.L2DbAccess
                 {
                     if (i == 0)
                     {
-                        sql.Append("'" + statusList[0] + "'");
+                        sql.Append("'" + statusList[i] + "'");
                     }
                     else
                     {
-                        sql.Append(", '" + statusList[0] + "'");
+                        sql.Append(", '" + statusList[i] + "'");
                     }
                 }
                 sql.AppendLine(") ");
