@@ -34,6 +34,11 @@ OC9L00207.vclCd = 0;
 OC9L00207.cstmrCd = 0;
 
 /**
+ * 対象データの利用者ID
+ */
+OC9L00207.riyousyaCd = 0;
+
+/**
  * 対象データの画面表示しない項目
  */
 OC9L00207.rikusiCd = "";        // 初度登録日
@@ -94,7 +99,8 @@ OC9L00207.commit = function () {
       contentType: 'application/json',
       data: JSON.stringify(data),
       success: function (msg) {
-        if (msg == 'OK') {
+        if (msg.substr(0, 3) == 'OK:') {
+          OC9L00207.vclCd = msg.substr(3);
           dfd.resolve();
         } else {
           console.error(msg);
@@ -137,6 +143,7 @@ OC9L00207.setCar = function (data) {
     OC9L00207.hanbaitenpoCd = data.hanbaitenpoCd;
     OC9L00207.frameKatasiki = data.frameKatasiki;
     OC9L00207.frameNo = data.frameNo;
+    OC9L00207.riyousyaCd = data.riyousyaCd;
 
     if (data.frameKatasiki != null && data.frameNo != null) {
       readOnly = true;
@@ -210,6 +217,7 @@ OC9L00207.getCar = function () {
   var data = new Object();
   data.vclCd = OC9L00207.vclCd;
   data.cstmrCd = OC9L00207.cstmrCd;
+  data.riyousyaCd = OC9L00207.riyousyaCd;
   data.kaisyaCd = OC9L00207.kaisyaCd;
   data.rikusiCd = OC9L00207.rikusiCd;
   data.rikusiMei = $('#common-details-rikusi').val();
@@ -268,6 +276,22 @@ OC9L00207.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrow
   if (XMLHttpRequest.statusText) {
     return XMLHttpRequest.statusText;
   }
+};
+
+/**
+  * OC9L00207から顧客ID、利用者IDを取得する。
+  * @param {number} XMLHttpRequest - Httpリクエスト
+  * @param {number} textStatus - エラーステータス
+  * @return {string} エラーメッセージ
+  */
+OC9L00207.setCstmrCd = function (cstmrCds, riyousyaCds) {
+
+  // 対象データの顧客ID
+  OC9L00207.cstmrCd = cstmrCds;
+
+  // 対象データの利用者ID
+  OC9L00207.riyousyaCd = riyousyaCds;
+
 };
 
 $(function () {

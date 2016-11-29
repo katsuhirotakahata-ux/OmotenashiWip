@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-                return "OK";
+                return "OK:" + car.CdVcl;
             }
             catch (Exception ex)
             {

@@ -209,6 +209,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>車両情報クラス</returns>
         public CustomerDetailsCarModel LoadCustomerDetailsCar(decimal cdVcl, decimal cdCstmr)
         {
+
             var data = new CustomerDetailsCarModel();
             if (cdVcl == 0)
             {
@@ -242,36 +243,53 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 data.NoFrame = car.NoFrame;
             }
 
+            // 利用者情報取得
+            var kekka = this.DbContext.CustomerDetails.GetUserCstmrCd(cdVcl, cdCstmr);
+            if (kekka != 0)
+            {
+                data.CdRiyousya = kekka;
+            }
+            else
+            {
+                //取得できなかった場合は、「利用者 = 名義人」とする。
+                data.CdRiyousya = data.CdCstmr;
+            }
+
             return data;
+
         }
 
         /// <summary>
-        /// おもてなし_車両基本を保存する
+        /// おもてなし_車両基本と顧客関連性を保存する
         /// </summary>
         /// <param name="car">車両情報クラス</param>
         public void CommitCustomerDetailsCar(CustomerDetailsCarModel car)
         {
-            var data = new CustomerDetailsCarDTO();
-            data.CdVcl = car.CdVcl;
-            data.CdCstmr = car.CdCstmr;
-            data.CdKaisya = car.CdKaisya;
-            data.CdNoRikusi = car.CdNoRikusi;
-            data.KjRikusiM = car.KjRikusiM;
-            data.KbNoSyasyu = car.KbNoSyasyu;
-            data.CdNoGyotai = car.CdNoGyotai;
-            data.CdNoGyotaiD = car.CdNoGyotaiD;
-            data.NoNoSeiri = car.NoNoSeiri;
-            data.MjSyamei = car.MjSyamei;
-            data.MjColor = car.MjColor;
-            data.DdSyotoro = car.DdSyotoro;
-            data.CdHankaisy = car.CdHankaisy;
-            data.CdHantenpo = car.CdHantenpo;
-            data.MjFrameKat = car.MjFrameKat;
-            data.NoFrame = car.NoFrame;
 
-            // TODO: おもてなし_車両基本の登録APIを呼ぶ
-            // APIの提供待ち
-            //this.DbContext.CustomerDetails.UpdateCustomerDetailsCar(data);
+            OmotenashiSyaryoModel Syaryo = new OmotenashiSyaryoModel();
+            Syaryo.CdVcl = car.CdVcl;
+            Syaryo.CdCstmr = car.CdCstmr;
+            Syaryo.CdKaisya = car.CdKaisya ?? string.Empty;
+            Syaryo.CdNorikusi = car.CdNoRikusi ?? string.Empty;
+            Syaryo.KjRikusim = car.KjRikusiM ?? string.Empty;
+            Syaryo.KbNosyasyu = car.KbNoSyasyu ?? string.Empty;
+            Syaryo.CdNogyotai = car.CdNoGyotai ?? string.Empty;
+            Syaryo.CdNogyotaid = car.CdNoGyotaiD ?? string.Empty;
+            Syaryo.NoNoseiri = car.NoNoSeiri ?? string.Empty;
+            Syaryo.MjSyamei = car.MjSyamei ?? string.Empty;
+            Syaryo.MjColor = car.MjColor ?? string.Empty;
+            Syaryo.DdSyotoro = DateTime.Parse(car.DdSyotoro);
+            Syaryo.CdHankaisy = car.CdHankaisy ?? string.Empty;
+            Syaryo.CdHantenpo = car.CdHantenpo ?? string.Empty;
+            Syaryo.MjFramekat = car.MjFrameKat ?? string.Empty;
+            Syaryo.NoFrame = car.NoFrame ?? string.Empty;
+
+            // おもてなし_車両基本
+            this.ServiceContext.OmotenashiSyaryoService.CreateUpdate(Syaryo);
+
+            // 顧客関連性
+            this.ServiceContext.OmotenashiKokyakuService.CreateUpdateRelation(Syaryo.CdVcl, Syaryo.CdCstmr, car.CdRiyousya);
+
         }
 
         /// <summary>

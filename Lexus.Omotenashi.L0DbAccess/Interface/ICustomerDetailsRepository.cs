@@ -27,7 +27,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         void UpdateRaitenTsuchiListTodoId(decimal cdRtt, decimal? cdTodoId);
 
         CustomerDetailsCarDTO GetCustomerDetailsCar(decimal cdVcl, decimal cdCstmr);
-        void UpdateCustomerDetailsCar(CustomerDetailsCarDTO car);
 
         List<CautionDTO> GetCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr);
         string GetZyuyoMemo(string cdKaisya, decimal cdCstmr);

@@ -27,6 +27,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdCstmr { get; set; }
 
         /// <summary>
+        /// 利用者ID
+        /// </summary>
+        [JsonProperty(PropertyName = "riyousyaCd")]
+        public decimal CdRiyousya { get; set; }
+
+        /// <summary>
         /// 会社コード
         /// </summary>
         [JsonProperty(PropertyName = "kaisyaCd")]
