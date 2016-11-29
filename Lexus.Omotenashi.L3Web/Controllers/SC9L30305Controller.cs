@@ -141,7 +141,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 // 退店取消
-                ret = _serviceContext.visitorTenpoOut.Set(ck, outsideInfo);
+                ret = _serviceContext.SC9L30305.RegistOutside(ck, outsideInfo);
 
                 // コミット
                 this.Context.Success();

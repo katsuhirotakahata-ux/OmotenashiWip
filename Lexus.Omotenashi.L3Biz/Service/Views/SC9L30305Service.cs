@@ -119,7 +119,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return ResultData;
         }
 
-
+        /// <summary>
+        /// 退店登録API呼び出し
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="ro">退店登録クラス</param>
+        /// <returns>処理結果</returns>
+        public int RegistOutside(CommonKey ck, RegistOutside ro)
+        {
+            var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
+            if (ret == ReturnCode.SUCCESS)
+            {
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ExistKbn);
+                return ReturnCode.SUCCESS;
+            }
+            return ret;
+        }
 
         /// <summary>
         /// 
@@ -138,10 +153,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             param[PushNotify.RTT_CD] = cdRtt;
             param[PushNotify.VISITOR_ZAITEN_KB] = 
             param[PushNotify.DELIVERY_PARKING_AREA] = panousya;
-
-
-            //3042
-            //ret = this.PushData(context, ck, ((int)PushNotify.ID.TENPO_OUT_CANCEL_CUSTOMER).ToString(), param);
 
             //To:お客様行先管理[SC9L30302] 4120
             ret = this.PushData(context, ck, ((int)PushNotify.ID.VISITOR_TENPO_OUT_VISITOR).ToString(), param);
@@ -204,14 +215,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             Dictionary<string, string> ret = new Dictionary<string, string>();
 
-            //ret.Add(((int)PushNotify.ID.NOSYA_REGISTER_PARKING).ToString(), "NOSYA_REGISTER_PARKING");  //3035
-            //ret.Add(((int)PushNotify.ID.NOSYA_REGISTER_CUSTOMER).ToString(), "NOSYA_REGISTER_CUSTOMER");    //3036
-            //ret.Add(((int)PushNotify.ID.NOSYA_CANCEL_PARKING).ToString(), "NOSYA_CANCEL_PARKING");    //3037
-            //ret.Add(((int)PushNotify.ID.NOSYA_CANCEL_CUSTOMER).ToString(), "NOSYA_CANCEL_CUSTOMER");    //3038
-            //ret.Add(((int)PushNotify.ID.TENPO_OUT_REGISTER_PARKING).ToString(), "TENPO_OUT_REGISTER_PARKING");    //3039
-            //ret.Add(((int)PushNotify.ID.TENPO_OUT_REGISTER_CUSTOMER).ToString(), "TENPO_OUT_REGISTER_CUSTOMER");    //3040
-            //ret.Add(((int)PushNotify.ID.TENPO_OUT_CANCEL_PARKING).ToString(), "TENPO_OUT_CANCEL_PARKING");    //3041
-            //ret.Add(((int)PushNotify.ID.TENPO_OUT_CANCEL_CUSTOMER).ToString(), "TENPO_OUT_CANCEL_CUSTOMER");    //3042
+            ret.Add(((int)PushNotify.ID.VISITOR_TENPO_OUT_VISITOR).ToString(), "VISITOR_TENPO_OUT_VISITOR");                //To:お客様行先管理[SC9L30302] 4120
+            ret.Add(((int)PushNotify.ID.VISITOR_TENPO_OUT_TAITEN).ToString(), "VISITOR_TENPO_OUT_TAITEN");                  //To:退店リスト[SC9L30305] 4190
+            ret.Add(((int)PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_RAITEN).ToString(), "VISITOR_TENPO_OUT_CANCEL_RAITEN");    //To:来店表示(管理モニター)[SC9L20115] 2250
+
             return ret;
         }
 

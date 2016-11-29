@@ -78,7 +78,7 @@ var app = {
          * @param {bool} updated - 更新フラグ
          */
         closePopup: function (updated) {
-            L3Common.closePopup(L30302.POPUP);
+            L3Common.closePopup(L30305Const.POPUP);
             gPushQueue.StartMonitor();
         }
     },
@@ -385,9 +385,8 @@ var app = {
             L3Common.get(L30305Model.Setting.Action.GetClosedCustomerData + '?' + (new Date().getTime()),
                 function (response) {
                     app.areas[L30305Const.AREA_NAME].visitors = []
-                    L30305Model.Data = {}
-                    if (response.TaitenCustomer != null) {
-                        console.log(response.TaitenCustomer);
+                    L30305Model.Data = {};
+                    if (!L3Common.isNullOrEmpty(response.TaitenCustomer)) {
                         response.TaitenCustomer.forEach(function (customer) {
                             var visitor = new L30305Model.Visitor();
                             visitor.id = customer.CdRtt;
@@ -410,10 +409,10 @@ var app = {
                             visitor.scName = customer.KjTanscmei;
                             visitor.isTaiten = true;
 
-                            if (customer.MjSkaoimg != null) {
-                                visitor.facePix = customer.MjSkaoimg;
-                            } else {
+                            if (L3Common.isNullOrEmpty(customer.MjSkaoimg)) {
                                 visitor.facePix = L30305Const.NO_PICTURE;
+                            } else {
+                                visitor.facePix = customer.MjSkaoimg;
                             }
 
                             visitor.reportsFlag = customer.FgTakubetu;
@@ -422,13 +421,12 @@ var app = {
                             visitor.birthdayFlag = customer.FgTanjyobi;
 
                             for (var i = 0; i < customer.MjSkaoimgs.length; i++) {
-                                if (customer.MjSkaoimgs[i] != null) {
-                                    visitor.companionImages[i] = customer.MjSkaoimgs[i];
-                                } else {
+                                if (L3Common.isNullOrEmpty(customer.MjSkaoimgs[i])) {
                                     visitor.companionImages[i] = L30305Const.NO_PICTURE;
+                                } else {
+                                    visitor.companionImages[i] = customer.MjSkaoimgs[i];
                                 }
                             }
-                            console.log(visitor);
                             app.areas[L30305Const.AREA_NAME].visitors.push(visitor);
                         })
 
@@ -477,6 +475,7 @@ var app = {
                     ps.fail(function (res) {
                         log.error(res, '退店リスト通知失敗');
                     });
+                    L30305Biz.GetData(false);
                 }
                 else {
                     log.error(res, '退店キャンセル処理API失敗');
@@ -503,6 +502,7 @@ var app = {
          * @param {string} chipNo - チップNo
          */
         popupVisitorDetail: function (cdKaisya, cdTenpo, cdRtt, chipNo) {
+            gPushQueue.StopMonitor();
             var url = L30305Model.Setting.Action.Detail +
                 '?cdKaisya=' + encodeURIComponent(cdKaisya) +
                 '&cdTenpo=' + encodeURIComponent(cdTenpo) +
