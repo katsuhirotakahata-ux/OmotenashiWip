@@ -72,6 +72,7 @@
     <Compile Include="Interface\Views\ISC9L30305Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30313Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30321Repository.cs" />
+    <Compile Include="Interface\Views\ISC9L30328Repository.cs" />
     <Compile Include="L3BaseRepository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -84,6 +85,7 @@
     <Compile Include="Repository\Views\SC9L30305Repository..cs" />
     <Compile Include="Repository\Views\SC9L30313Repository.cs" />
     <Compile Include="Repository\Views\SC9L30321Repository.cs" />
+    <Compile Include="Repository\Views\SC9L30328Repository.cs" />
     <Compile Include="Repository\VisitorRepository.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -92,7 +94,6 @@
       <Name>Lexus.Omotenashi.Common</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
