@@ -33,7 +33,8 @@ var L30303Const;
 
         controllerPath: '',              /* コントロールパス */
         commitAction: "0",               /* コミットの更新トリガー */
-        commitAreaInfo: null,            /* 来店者メモから取得したエリア情報 */
+        commitAreaInfo: null,            /* 来店者メモから取得したエリア情報   */
+        commitIsMarge: false,            /* コピーチップをマージするかのフラグ */
 
         Setting: {                       /* 設定 */
             cdKaisya: '',                /* 会社コード */
@@ -113,6 +114,9 @@ var L30303Const;
 
             // 呈茶実績ボタンをおされた時のコールバック関数
             OC9L00215.SetCallbackTeicya(L30303.OnClickActual);
+
+            // コピーチップダイアログを表示するかのコールバック関数
+            OC9L00215.SetCallbackIsMargeChip(L30303.ConfirmCopyChip);
         },
         
         /**
@@ -149,16 +153,16 @@ var L30303Const;
             // エリア情報取得
             L30303Model.commitAreaInfo = OC9L00215.GetAreaInfo();
 
-            OC9L00215.commit(obj)             // お客様情報
-            .then(L30303.SendPush)        　　// プッシュ通知送信
+            OC9L00215.commit(obj, L30303Model.commitIsMarge)  // 来店者メモ情報
+            .then(L30303.SendPush)        　　                // プッシュ通知送信
             .done(function () {
 
                 /* 更新ボタンを押した */
                 switch (L30303Model.commitAction) {
-                    case L30303Const.ACTION.TEICYA_JISSEKI:  // 呈茶実績画面を表示
+                    case L30303Const.ACTION.TEICYA_JISSEKI:   // 呈茶実績画面を表示
                         OC9L00215.openPopupTeicya();
                         break;
-                    default:                                 // 画面を閉じる
+                    default:                                  // 画面を閉じる
                         L30303.Close(true) ;
                         break;
                 }
@@ -177,8 +181,11 @@ var L30303Const;
             // 更新ボタンからの処理
             L30303Model.commitAction = L30303Const.ACTION.UPDATE_BUTTON;
 
+            // コピーチップを作成するかチェック
+            OC9L00215.GetSameTenpoAreaChipCnt();
+
             // 各ビューの更新処理
-            L30303.Commit();
+            //L30303.Commit();
         },
         
         /**
@@ -189,8 +196,24 @@ var L30303Const;
             // 実績ボタンからの処理
             L30303Model.commitAction = L30303Const.ACTION.TEICYA_JISSEKI;
 
+            // コピーチップを作成するかチェック
+            OC9L00215.GetSameTenpoAreaChipCnt();
+
+            // 来店者情報コミット時
+            //L30303.Commit();
+        },
+        
+        /**
+         *　コピーチップの統合ダイアログを表示
+         */
+        ConfirmCopyChip: function (bool) {
+
+            // マージするかのフラグを一時保存
+            L30303Model.commitIsMarge = bool;
+
             // 来店者情報コミット時
             L30303.Commit();
+
         },
 
         /*

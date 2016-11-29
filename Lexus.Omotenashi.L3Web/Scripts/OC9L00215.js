@@ -11,7 +11,6 @@ OC9L00215 = function () {
 OC9L00215.setControllerPath = function (path) {
     OC9L00215.controllerPath = path;
 }
-
 /**
  * 来店者メモ情報を管理するコントローラへのパス
  */
@@ -36,7 +35,8 @@ OC9L00215.ChangeMemoInfo = [];           /* 変更されたメモ情報         
 /**
  * コールバック関数
  */
-OC9L00215.CallbackTeicya = null;         /* 呈茶実績ボタンを押した時のコールバック関数 */
+OC9L00215.CallbackTeicya = null;         /* 呈茶実績ボタンを押した時のコールバック関数   */
+OC9L00215.CallbackIsMargeChip = null;    /* チップをマージするか確認後のコールバック関数 */
 
 OC9L00215._GetString = function (str) {
     var ret = "";
@@ -128,11 +128,79 @@ OC9L00215._GetTableInfo = function (cdKaisya, cdTenpo, rttId, chipNo) {
     });
     return dfd.promise();
 }
+
+/**
+ *  指定店内エリア内に同じ来店通知IDのチップの数
+ */
+OC9L00215.GetSameTenpoAreaChipCnt = function () {
+
+    // 店内エリアの選択状態を取得
+    var selectTarea = $('#OC9L00215_ddArea option:selected').val();
+
+    // 店内エリアの変更がある確認
+    if (OC9L00215.InitCdTArea == selectTarea) {
+        if ($.isFunction(OC9L00215.CallbackIsMargeChip)) {
+            OC9L00215.CallbackIsMargeChip(false);
+        }
+        return;
+    }
+
+    $.ajax({
+        type: 'POST',
+        url: OC9L00215.controllerPath + '/GetSameTenpoAreaChipCnt',
+        data: {
+            'cdKaisya': OC9L00215.cdKaisya,
+            'cdTenpo': OC9L00215.cdTenpo,
+            'rttId': OC9L00215.rttId,
+            'chipNo': OC9L00215.chipNo,
+            'cdTare': selectTarea,
+        },
+        success: function (data) {
+
+            if (data > 0) {
+                var dlg = $('#OC9L00215-confirm-dialog').dialog({
+                    resizable: false,
+                    height: "auto",
+                    width: 400,
+                    modal: true,
+                    buttons: {
+                        'はい': function () {
+                            if ($.isFunction(OC9L00215.CallbackIsMargeChip)) {
+                                OC9L00215.CallbackIsMargeChip(true);
+                            }
+                        },
+                        'いいえ': function () {
+                            if ($.isFunction(OC9L00215.CallbackIsMargeChip)) {
+                                OC9L00215.CallbackIsMargeChip(false);
+                            }
+                        }
+                    }
+                });
+            }
+            else {
+                if ($.isFunction(OC9L00215.CallbackIsMargeChip)) {
+                    OC9L00215.CallbackIsMargeChip(false);
+                }
+            }
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.error(XMLHttpRequest);
+        }
+    });
+}
+
 /**
  * 呈茶実績ボタンを押した時のコールバック処理
  */
 OC9L00215.SetCallbackTeicya = function (func) {
     OC9L00215.CallbackTeicya = func;
+}
+
+/**
+ * 呈茶実績ボタンを押した時のコールバック処理
+ */
+OC9L00215.SetCallbackIsMargeChip = function (func) {
+    OC9L00215.CallbackIsMargeChip = func;
 }
 
 /**
@@ -381,7 +449,7 @@ OC9L00215.CallBackVisitorDelete = function (obj) {
 /**
  * 来店者情報画面コールバック関数  来店者情報登録完了時
  */
-OC9L00215.commit = function (obj) {
+OC9L00215.commit = function (obj, chipMarge) {
 
     /* 変更内容を保存 */
     OC9L00215._SaveVisitorInfo();

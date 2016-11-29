@@ -89,6 +89,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 指定店内エリア内に同じ来店通知IDのチップの数
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdTare"></param>
+        /// <returns></returns>
+        public object GetSameTenpoAreaChipCnt(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo, string cdTare)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rttID:{2}, chipNo:{3}", cdKaisya, cdTenpo, rttId, cdTare));
+
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+            var cnt = l0Context.OC9L00215Service.GetSameTenpoAreaChipCnt(cdKaisya, cdTenpo, rttId, chipNo, cdTare);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return Json(cnt);
+        }
+        /// <summary>
         /// コミット
         /// </summary>
         public object Commit(OC9L00215SetModel wrtData, List<OC9L00215VisitorInfo> visitorMemo)

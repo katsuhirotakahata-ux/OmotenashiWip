@@ -212,6 +212,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ret;
         }
 
+        /// <summary>
+        /// 指定店内エリア内に同じ来店通知IDのチップの数
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdTare"></param>
+        /// <returns></returns>
+        public int GetSameTenpoAreaChipCnt(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo, string cdTare)
+        {
+            int cnt = 0;
+
+            // 必須項目チェック
+            IsCommonParameter(cdKaisya, cdTenpo);
+
+            // 店内エリアコード
+            if (String.IsNullOrEmpty(cdTare))
+                throw new ArgumentException("Argment Err (cdTare)");
+
+            string dbaccess = "GetSameTenpoChipCnt";
+            SqlTraceLog(LogDiv.SQL_START, dbaccess);
+            cnt = this.DbContext.OC9L00215.GetSameTenpoAreaChipCnt(cdKaisya, cdTenpo, rttId, chipNo, cdTare);
+            SqlTraceLog(LogDiv.SQL_END, dbaccess);
+
+            return cnt;
+        }
+
         #region "ログ出力"
         /// <summary>
         /// Sqlログ出力

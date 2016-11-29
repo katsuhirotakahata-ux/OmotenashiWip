@@ -1,13 +1,13 @@
-﻿using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.L0DbAccess.DTO;
-using Lexus.Omotenashi.L0DbAccess.Interface;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
@@ -171,5 +171,46 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return this.ExecuteNonQuery(command);
         }
+
+        /// <summary>
+        /// 指定店内エリア内に同じ来店通知IDのチップの数
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdTare"></param>
+        /// <returns></returns>
+        public int GetSameTenpoAreaChipCnt(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo, string cdTare)
+        {
+
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 来店者メモ - コピーチップ(SC9L00215-5)");
+            sb.AppendLine(" SELECT COUNT(1) AS CNT ");
+            sb.AppendLine("   FROM TVWL310T L310T ");
+            sb.AppendLine("  WHERE CD_KAISYA =  :CD_KAISYA ");
+            sb.AppendLine("    AND CD_TENPO  =  :CD_TENPO  ");
+            sb.AppendLine("    AND CD_RTT    =  :CD_RTT    ");
+            sb.AppendLine("    AND CD_TAREA  =  :CD_TAREA  ");
+            sb.AppendLine("    AND NO_RCHIP  <> :NO_RCHIP  ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", cdKaisya);
+            command.Add(":CD_TENPO", cdTenpo);
+            command.Add(":CD_RTT", rttId);
+            command.Add(":CD_TAREA", cdTare);
+            command.Add(":NO_RCHIP", chipNo);
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            int cnt = 0;
+            if ((dt != null) && (dt.Rows.Count > 0)) {
+                int.TryParse(dt.Rows[0][0].ToString(), out cnt);
+            }
+
+            return cnt;
+        }
+
     }
 }

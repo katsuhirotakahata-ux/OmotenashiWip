@@ -45,5 +45,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns></returns>
         int SetVisitorMemo(decimal cstmrId, string memo);
 
+        /// <summary>
+        /// 指定店内エリア内に同じ来店通知IDのチップの数
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cdTare"></param>
+        /// <returns></returns>
+        int GetSameTenpoAreaChipCnt(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo, string cdTare);
     }
 }
