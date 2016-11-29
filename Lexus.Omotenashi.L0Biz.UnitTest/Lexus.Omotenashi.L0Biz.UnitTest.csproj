@@ -63,6 +63,7 @@
     <Compile Include="Service\Interface\ILoginServiceUnitTest.cs" />
     <Compile Include="Service\L0ServiceContextUnitTest.cs" />
     <Compile Include="Service\LoginServiceUnitTest.cs" />
+    <Compile Include="Service\ReservationsCustomerServiceUnitTest.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
