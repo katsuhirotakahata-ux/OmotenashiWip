@@ -33,7 +33,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="cdCstmr">顧客ID</param>
         /// <returns></returns>
-        public CustomerDTO GetCustomer(decimal cdCstmr)
+        public TVWL010TDTO GetCustomer(decimal cdCstmr)
         {
             string sql =
                 "SELECT CD_CSTMR, CD_DCSTMR, CD_KAISYA, "
@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 return null;
             }
 
-            var dto = new CustomerDTO();
+            var dto = new TVWL010TDTO();
             CommonUtil.SetDTOValueFromDataTable(dto, dt);
             return dto;
         }

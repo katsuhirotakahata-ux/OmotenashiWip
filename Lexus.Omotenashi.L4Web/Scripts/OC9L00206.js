@@ -128,7 +128,16 @@ OC9L00206.commit = function() {
       contentType: 'application/json',
       data: JSON.stringify(data),
       success: function(msg) {
-        if (msg == 'OK') {
+        if (msg.substr(0, 3) == 'OK:') {
+          // 採番された顧客IDを受け取り、車両情報部品へ伝える
+          var cstmrCds = msg.slice(3).split(',');
+          // TODO: 車両情報部品に設定関数が用意できたらそれを呼ぶ
+          //       関数名等は要調整
+          if (typeof OC9L00207 == 'function') {
+            if (typeof OC9L00207.setCstmrCd == 'function') {
+              OC9L00207.setCstmrCd(cstmrCds[0], cstmrCds[1]);
+            }
+          }
           dfd.resolve();
         } else {
           console.error(msg);
@@ -167,13 +176,12 @@ OC9L00206.setReadOnly = function(readOnly) {
 
     $('#OC9L00206-staff').show();
     $('#OC9L00206-staff-select').hide();
-  } else {
-    $('#OC9L00206-holder-kana').hide();
-    $('#OC9L00206-holder-sei-kana-input').show();
-    $('#OC9L00206-holder-mei-kana-input').show();
-    $('#OC9L00206-holder-name').hide();
-    $('#OC9L00206-holder-name-input').show();
 
+    $('#OC9L00206-tel-no').show();
+    $('#OC9L00206-tel-no-input').hide();
+    $('#OC9L00206-keitai-no').show();
+    $('#OC9L00206-keitai-no-input').hide();
+  } else {
     $('#OC9L00206-user-kana').hide();
     $('#OC9L00206-user-sei-kana-input').show();
     $('#OC9L00206-user-mei-kana-input').show();
@@ -183,6 +191,20 @@ OC9L00206.setReadOnly = function(readOnly) {
 
     $('#OC9L00206-staff').hide();
     $('#OC9L00206-staff-select').show();
+
+    if (OC9L00206.person && !OC9L00206.person.holder.dcstmrCd) {
+      // 基幹顧客でない場合にのみ名義人・電話番号を編集可能
+      $('#OC9L00206-holder-kana').hide();
+      $('#OC9L00206-holder-sei-kana-input').show();
+      $('#OC9L00206-holder-mei-kana-input').show();
+      $('#OC9L00206-holder-name').hide();
+      $('#OC9L00206-holder-name-input').show();
+
+      $('#OC9L00206-tel-no').hide();
+      $('#OC9L00206-tel-no-input').show();
+      $('#OC9L00206-keitai-no').hide();
+      $('#OC9L00206-keitai-no-input').show();
+    }
   }
 };
 
@@ -200,25 +222,26 @@ OC9L00206.setYoyakuDate = function(yoyaku) {
  * @param {Object} data - お客様情報
  */
 OC9L00206.setPerson = function(data) {
+  OC9L00206.person = data;
   OC9L00206.staffList = data.staffList;
 
   // お客様情報を設定
   $('#OC9L00206-tb1').addClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
   $('#OC9L00206-holder-kana').text(
-    OC9L00206.getText(data.holderSeiKana) + ' ' +
-    OC9L00206.getText(data.holderMeiKana));
-  $('#OC9L00206-holder-sei-kana-input').val(OC9L00206.getText(data.holderSeiKana));
-  $('#OC9L00206-holder-mei-kana-input').val(OC9L00206.getText(data.holderMeiKana));
-  $('#OC9L00206-holder-name').text(OC9L00206.getText(data.holderName));
-  $('#OC9L00206-holder-name-input').val(OC9L00206.getText(data.holderName));
+    OC9L00206.getText(data.holder.seiKana) + ' ' +
+    OC9L00206.getText(data.holder.meiKana));
+  $('#OC9L00206-holder-sei-kana-input').val(OC9L00206.getText(data.holder.seiKana));
+  $('#OC9L00206-holder-mei-kana-input').val(OC9L00206.getText(data.holder.meiKana));
+  $('#OC9L00206-holder-name').text(OC9L00206.getText(data.holder.name));
+  $('#OC9L00206-holder-name-input').val(OC9L00206.getText(data.holder.name));
 
   $('#OC9L00206-user-kana').text(
-    OC9L00206.getText(data.userSeiKana) + ' ' +
-    OC9L00206.getText(data.userMeiKana));
-  $('#OC9L00206-user-sei-kana-input').val(OC9L00206.getText(data.userSeiKana));
-  $('#OC9L00206-user-mei-kana-input').val(OC9L00206.getText(data.userMeiKana));
-  $('#OC9L00206-user-name').text(OC9L00206.getText(data.userName));
-  $('#OC9L00206-user-name-input').val(OC9L00206.getText(data.userName));
+    OC9L00206.getText(data.user.seiKana) + ' ' +
+    OC9L00206.getText(data.user.meiKana));
+  $('#OC9L00206-user-sei-kana-input').val(OC9L00206.getText(data.user.seiKana));
+  $('#OC9L00206-user-mei-kana-input').val(OC9L00206.getText(data.user.meiKana));
+  $('#OC9L00206-user-name').text(OC9L00206.getText(data.user.name));
+  $('#OC9L00206-user-name-input').val(OC9L00206.getText(data.user.name));
 
   if (data.kaoImgPath) {
     $('#OC9L00206-kao-img').attr('src', data.kaoImgPath);
@@ -232,7 +255,7 @@ OC9L00206.setPerson = function(data) {
   staffSelect.append($('<option value=""></option>'));
   for (var i = 0; i < data.staffList.length; i++) {
     var option = '<option value="' + data.staffList[i].staffCd + '"';
-    if (data.staffList[i].staffCd == data.staffCd) {
+    if (data.staffList[i].staffCd == data.holder.staffCd) {
       option = option + ' selected';
       $('#OC9L00206-staff').text(data.staffList[i].staffName);
     }
@@ -241,25 +264,25 @@ OC9L00206.setPerson = function(data) {
   }
   OC9L00206.updatePairStaff();
 
-  if (data.holderCstmrCd != 0 && (data.holderDcstmrCd)) {
+  $('#OC9L00206-tel-no').text(OC9L00206.getText(data.holder.telNo));
+  $('#OC9L00206-tel-no-input').val(OC9L00206.getText(data.holder.telNo));
+  $('#OC9L00206-keitai-no').text(OC9L00206.getText(data.holder.keitaiNo));
+  $('#OC9L00206-keitai-no-input').val(OC9L00206.getText(data.holder.keitaiNo));
+
+  if (data.holder.cstmrCd != 0 && (data.holder.dcstmrCd)) {
     // 基幹顧客情報を表示
     $('#OC9L00206-kounyu-tenpo-head').text('購入店舗');
     $('#OC9L00206-kounyu-tenpo').text(OC9L00206.getText(data.storeName));
 
-    $('.OC9L00206-tel').show();
-    $('#OC9L00206-tel-no').text(OC9L00206.getText(data.telNo));
-    $('#OC9L00206-keitai-no').text(OC9L00206.getText(data.keitaiNo));
-
     $('.OC9L00206-yobi').show();
-    $('#OC9L00206-yobi-title1').text(OC9L00206.getText(data.yobiTitle1));
-    $('#OC9L00206-yobi-value1').text(OC9L00206.getText(data.yobiValue1));
-    $('#OC9L00206-yobi-title2').text(OC9L00206.getText(data.yobiTitle2));
-    $('#OC9L00206-yobi-value2').text(OC9L00206.getText(data.yobiValue2));
+    $('#OC9L00206-yobi-title1').text(OC9L00206.getText(data.holder.yobiTitle1));
+    $('#OC9L00206-yobi-value1').text(OC9L00206.getText(data.holder.yobiValue1));
+    $('#OC9L00206-yobi-title2').text(OC9L00206.getText(data.holder.yobiTitle2));
+    $('#OC9L00206-yobi-value2').text(OC9L00206.getText(data.holder.yobiValue2));
   } else {
     // 基幹顧客情報は非表示
     $('#OC9L00206-kounyu-tenpo-head').text('');
     $('#OC9L00206-kounyu-tenpo').text('');
-    $('.OC9L00206-tel').hide();
     $('.OC9L00206-yobi').hide();
   }
 
@@ -274,7 +297,7 @@ OC9L00206.setPerson = function(data) {
   }
   OC9L00206.updateBirthdayMark();
 
-  if (data.holderCstmrCd != 0) {
+  if (data.holder.cstmrCd != 0) {
     // 既存データの表示
     OC9L00206.setReadOnly(true);
     OC9L00206.changed = false;
@@ -299,17 +322,19 @@ OC9L00206.getPerson = function() {
   data.kaisyaCd = OC9L00206.kaisyaCd;
   data.vclCd = OC9L00206.vclCd;
   data.rttCd = OC9L00206.rttCd;
-  data.holderCstmrCd = OC9L00206.cstmrCd;
+  data.holder.cstmrCd = OC9L00206.cstmrCd;
 
-  data.holderSeiKana = $('#OC9L00206-holder-sei-kana-input').val();
-  data.holderMeiKana = $('#OC9L00206-holder-mei-kana-input').val();
-  data.holderName = $('#OC9L00206-holder-name-input').val();
+  data.holder.seiKana = $('#OC9L00206-holder-sei-kana-input').val();
+  data.holder.meiKana = $('#OC9L00206-holder-mei-kana-input').val();
+  data.holder.name = $('#OC9L00206-holder-name-input').val();
 
-  data.userSeiKana = $('#OC9L00206-user-sei-kana-input').val();
-  data.userMeiKana = $('#OC9L00206-user-mei-kana-input').val();
-  data.userName = $('#OC9L00206-user-name-input').val();
+  data.user.seiKana = $('#OC9L00206-user-sei-kana-input').val();
+  data.user.meiKana = $('#OC9L00206-user-mei-kana-input').val();
+  data.user.name = $('#OC9L00206-user-name-input').val();
 
-  data.staffCd = $('#OC9L00206-staff-select').val();
+  data.holder.staffCd = $('#OC9L00206-staff-select').val();
+  data.holder.telNo = $('#OC9L00206-tel-no-input').val();
+  data.holder.keitaiNo = $('#OC9L00206-keitai-no-input').val();
 
   return data;
 };
@@ -657,6 +682,87 @@ OC9L00206.convertHankakuKana = function(text, maxLength) {
   }
 };
 
+/**
+ * 電話番号変換の制御フラグ
+ */
+OC9L00206.telephoneNumberMode = true;
+
+/**
+ * 入力を電話番号のみに制御します。
+ * @param {string} id - 制御対象のID
+ * @param {number} maxLength - 最大文字数
+ */
+OC9L00206.onlyTelephoneNumber = function(id, maxLength) {
+  var text = $('#' + id);
+
+  // 日本語入力中は制御しない
+  text.on('compositionstart', function() {
+    OC9L00206.telephoneNumberMode = false;
+  });
+
+  // 日本語入力確定で電話番号変換を行う
+  text.on('compositionend', function() {
+    OC9L00206.telephoneNumberMode = true;
+    OC9L00206.convertTelephoneNumber(this, maxLength);
+  });
+
+  // 日本語入力中でない文字入力で電話番号変換を行う
+  text.on('keyup', function() {
+    if (OC9L00206.telephoneNumberMode) {
+      OC9L00206.convertTelephoneNumber(this, maxLength);
+    }
+  });
+
+  // フォーカス喪失時は必ず電話番号変換を行う
+  text.on('blur', function() {
+    OC9L00206.convertTelephoneNumber(this, maxLength);
+  });
+};
+
+/**
+ * 電話番号変換でハイフンに変換する対象文字
+ */
+OC9L00206.haihun = 'ー―－‐ｰ';
+
+/**
+ * 入力された文字列を電話番号変換します。
+ * @param {Object} text - 対象のテキストボックス
+ * @param {number} maxLength - 最大文字数
+ */
+OC9L00206.convertTelephoneNumber = function(text, maxLength) {
+  var s = $(text).val();
+
+  // 全角数字を半角数字に変換
+  s = s.replace(/[０-９]/g, function(s) {
+    return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+  });
+
+  // ハイフンへの変換
+  var tel = '';
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charAt(i);
+    var pos = OC9L00206.haihun.indexOf(c, 0);
+    if (pos == -1) {
+      tel += c;
+    } else {
+      tel += '-';
+    }
+  }
+
+  // 数字ハイフン以外を削除
+  tel = tel.replace(/[^0-9\-]/g, '');
+
+  if (tel.length > maxLength) {
+    tel = tel.substr(0, maxLength);
+  }
+
+  if ($(text).val() != tel) {
+    var cp = text.selectionStart;
+    $(text).val(tel);
+    text.setSelectionRange(cp, cp);
+  }
+};
+
 $(function() {
   // タブの生成
   $('#OC9L00206-tab').tabs();
@@ -735,6 +841,10 @@ $(function() {
   OC9L00206.onlyHankakuKana('OC9L00206-holder-mei-kana-input', 30);
   OC9L00206.onlyHankakuKana('OC9L00206-user-sei-kana-input', 30);
   OC9L00206.onlyHankakuKana('OC9L00206-user-mei-kana-input', 30);
+
+  // 電話番号の入力制御
+  OC9L00206.onlyTelephoneNumber('OC9L00206-tel-no-input', 20);
+  OC9L00206.onlyTelephoneNumber('OC9L00206-keitai-no-input', 13);
 });
 
 /**

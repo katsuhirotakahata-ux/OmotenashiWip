@@ -31,6 +31,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             var data = new CustomerDetailsPersonModel();
             data.CdKaisya = cdKaisya;
+            data.Holder.CdKaisya = cdKaisya;
+            data.User.CdKaisya = cdKaisya;
+            data.Holder.CdStaffTen = cdTenpo;
+            data.User.CdStaffTen = cdTenpo;
             data.CdVcl = cdVcl.HasValue ? cdVcl.Value : 0;
             data.CdRtt = rttCd.HasValue ? rttCd.Value : 0;
 
@@ -41,38 +45,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 var holder = this.DbContext.CustomerDetails.GetCustomer(cdCstmr.Value);
                 if (holder != null)
                 {
-                    data.HolderCdCstmr = holder.CdCstmr;
-                    data.HolderCdDcstmr = holder.CdDcstmr;
-                    data.HolderKnOkyakuSe = holder.KnOkyakuse;
-                    data.HolderKnOkyakuMe = holder.KnOkyakume;
-                    data.HolderKjOkyakuM = holder.KjOkyakum;
+                    data.Holder = new CustomerDetailsPersonInfoModel(holder);
+                    data.User = new CustomerDetailsPersonInfoModel(holder);
 
-                    data.UserCdCstmr = holder.CdCstmr;
-                    data.UserKnOkyakuSe = holder.KnOkyakuse;
-                    data.UserKnOkyakuMe = holder.KnOkyakume;
-                    data.UserKjOkyakuM = holder.KjOkyakum;
-
-                    data.CdStaffTen = holder.CdStafften;
-                    data.CdStaff = holder.CdStaff;
-                    data.NoTel = holder.NoTel;
-                    data.NoKeitai = holder.NoKeitai;
-                    data.KbSex = holder.KbSex;
-
-                    data.KjKyYobiT1 = holder.KjKyyobit1;
-                    data.KjKyaYobi1 = holder.KjKyayobi1;
-                    data.KjKyYobiT2 = holder.KjKyyobit2;
-                    data.KjKyaYobi2 = holder.KjKyayobi2;
-
-                    data.CdKaotoroku = holder.CdKaotoroku;
-                    data.MjSKaoImg = holder.MjSkaoimg;
-                    data.MjLkaoImg = holder.MjLkaoimg;
                     if (!string.IsNullOrWhiteSpace(holder.MjSkaoimg))
                     {
                         // TODO: Web.config のパス情報を取得して、顔画像パスを合成する
                         // Web.config の設定情報提供待ち
                         data.KaoImgPath = "" + holder.MjSkaoimg.Replace('\\', '/');
                     }
-                    data.MjRtmemo = holder.MjRtmemo;
 
                     // 家族情報取得
                     if (!string.IsNullOrWhiteSpace(holder.CdDcstmr))
@@ -82,7 +63,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         if (birthday != null)
                         {
                             var anniversary = new CustomerDetailsPersonAnniversaryModel();
-                            anniversary.Name = data.HolderKjOkyakuM;
+                            anniversary.Name = data.Holder.KjOkyakuM;
                             anniversary.Relation = "本人";
                             anniversary.Event = "誕生日";
                             anniversary.Date = birthday;
@@ -109,16 +90,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 if (cdVcl.HasValue && cdVcl != 0)
                 {
                     // 使用者情報取得
+                    // ※ 更新時に全データをAPIに渡す必要があるため、画面部品に関係無いデータも全て取得
                     var userId = this.DbContext.CustomerDetails.GetUserCstmrCd(cdVcl.Value, cdCstmr.Value);
                     if (userId != 0)
                     {
                         var user = this.DbContext.CustomerDetails.GetCustomer(userId);
                         if (user != null)
                         {
-                            data.UserCdCstmr = user.CdCstmr;
-                            data.UserKnOkyakuSe = user.KnOkyakuse;
-                            data.UserKnOkyakuMe = user.KnOkyakume;
-                            data.UserKjOkyakuM = user.KjOkyakum;
+                            data.User = new CustomerDetailsPersonInfoModel(user);
                         }
                     }
 
@@ -161,44 +140,68 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="person"></param>
         public void CommitCustomerDetailsPerson(CustomerDetailsPersonModel person)
         {
-            var holder = new CustomerDTO();
-            holder.CdCstmr = person.HolderCdCstmr;
-            holder.CdDcstmr = person.HolderCdDcstmr;
-            holder.CdKaisya = person.CdKaisya;
-            holder.KnOkyakuse = person.HolderKnOkyakuSe;
-            holder.KnOkyakume = person.HolderKnOkyakuMe;
-            holder.KjOkyakum = person.HolderKjOkyakuM;
-            holder.CdStafften = person.CdStaffTen;
-            holder.CdStaff = person.CdStaff;
-            holder.NoTel = person.NoTel;
-            holder.NoKeitai = person.NoKeitai;
-            holder.KbSex = person.KbSex;
-            holder.KjKyyobit1 = person.KjKyYobiT1;
-            holder.KjKyayobi1 = person.KjKyaYobi1;
-            holder.KjKyyobit2 = person.KjKyYobiT2;
-            holder.KjKyayobi2 = person.KjKyaYobi2;
-            holder.CdKaotoroku = person.CdKaotoroku;
-            holder.MjSkaoimg = person.MjSKaoImg;
-            holder.MjLkaoimg = person.MjLkaoImg;
-            holder.MjRtmemo = person.MjRtmemo;
+            var holder = person.Holder.GetOmotenashiKokyakuModel();
+            var user = person.User.GetOmotenashiKokyakuModel();
 
-            var user = new CustomerDTO();
-            user.CdCstmr = person.UserCdCstmr;
-            user.KnOkyakuse = person.UserKnOkyakuSe;
-            user.KnOkyakume = person.UserKnOkyakuMe;
-            user.KjOkyakum = person.UserKjOkyakuM;
-
-            if (holder.CdCstmr == user.CdCstmr
-                && (holder.KnOkyakuse != user.KnOkyakuse
-                 || holder.KnOkyakume != user.KnOkyakume
-                 || holder.KjOkyakum != user.KjOkyakum))
+            if (holder.CdCstmr == 0)
             {
-                // 利用者の名前が名義人から変更された
-                user.CdCstmr = 0;
+                // 新規登録
+                if (IsSameName(holder, user) || IsEmptyName(user))
+                {
+                    user = null;
+                }
+            }
+            else
+            {
+                // 更新
+                if (holder.CdCstmr == user.CdCstmr)
+                {
+                    if (IsSameName(holder, user))
+                    {
+                        user = null;
+                    }
+                    else
+                    {
+                        // 利用者の名前が名義人から変更されたので、顧客IDを採番して新規登録
+                        user.CdCstmr = 0;
+                    }
+                }
             }
 
-            // TODO: おもてなし_顧客基本の登録APIを呼ぶ
-            // APIの提供待ち
+            ServiceContext.OmotenashiKokyakuService.CreateUpdate(holder, user);
+
+            // 採番された顧客IDを呼び出し元に戻す
+            person.Holder.CdCstmr = holder.CdCstmr;
+            person.User.CdCstmr = holder.CdCstmr;
+            if (user != null)
+            {
+                person.User.CdCstmr = user.CdCstmr;
+            }
+        }
+
+        /// <summary>
+        /// 名義人と利用者が同じ名前か判定します。
+        /// </summary>
+        /// <param name="holder">名義人</param>
+        /// <param name="user">利用者</param>
+        /// <returns>同じ名前の場合は true</returns>
+        public bool IsSameName(OmotenashiKokyakuModel holder, OmotenashiKokyakuModel user)
+        {
+            return (holder.KnOkyakuse == user.KnOkyakuse
+                && holder.KnOkyakume == user.KnOkyakume
+                && holder.KjOkyakum == user.KjOkyakum);
+        }
+
+        /// <summary>
+        /// 名前が未入力か判定します。
+        /// </summary>
+        /// <param name="user">利用者</param>
+        /// <returns>未入力の場合は true</returns>
+        public bool IsEmptyName(OmotenashiKokyakuModel user)
+        {
+            return (string.IsNullOrEmpty(user.KnOkyakuse)
+                && string.IsNullOrEmpty(user.KnOkyakume)
+                && string.IsNullOrEmpty(user.KjOkyakum));
         }
 
         public CustomerDetailsCarModel LoadCustomerDetailsCar(string cdKaisya, int cdVcl, int cdCstmr)

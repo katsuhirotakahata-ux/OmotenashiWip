@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.Common.Util;
+using System.Globalization;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
@@ -72,6 +73,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 strCurrentDate = DateTime.Now.ToString("yyyyMMdd");
             }
+#if DEBUG
+                strCurrentDate = "20160901";
+                strLastestDatefrom = "2016/08/01 16:05:00";
+#endif
             // SMB、ai21、i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
             var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
 
@@ -300,15 +305,35 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // ステータス (来店予定「01」を設定　insert時は格納するが、update時は格納しない）
                 update.CdStatus = strStatusRaitenyotei;
 
+                //本人と家族の生年月日から誕生日フラグを設定する
+                if (IsBirthdayRecent(dto))
+                {
+                    update.KbExtbirth = "1";
+                }
+                else
+                {
+                    update.KbExtbirth = "0";
+                }
+
+                //eケアフラグ
+                if (IsApplyEcare(dto, strCurrentDate))
+                {
+                    update.KbExtecare = "1";
+                }
+                else
+                {
+                    update.KbExtecare = "0";
+                }
+
+                update.KbExtvip = "0";
+
                 Boolean blUpd = true;
                 // 来店目的 サービスカテゴリ名称を来店目的に格納
                 update.CdMokuteki = strRaitenOther;
-                update.KjMokuteki = string.Empty;
                 if (!string.IsNullOrEmpty(dto.CDSVKATEGR))
                 {
                     if (!string.IsNullOrEmpty(dto.MJKATEGRME))
                     {
-                        update.KjMokuteki = dto.MJKATEGRME;
                         if (dto.MJKATEGRME.IndexOf(strCarwash) >= 0)
                         {
                             update.CdMokuteki = strRaitenCarwash;
@@ -320,11 +345,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     // 通知用来店目的名称の編集
                     string strSvkategrCd = dto.CDSVKATEGR.PadRight(svkategrLength);
-                    update.KjTutimoku = string.Empty;
+                    update.MjMokua = string.Empty;
+                    update.MjMokup = string.Empty;
                     var GetRaitenmokuteki = this.DbContext.GetRaitenMokutekiConversion.GetRaitenMokutekiConversion(dto.CdKaisya, dto.CDTENPO, strSvkategrCd);
                     if (GetRaitenmokuteki != null)
                     {
-                        update.KjTutimoku = GetRaitenmokuteki.MjTutimoku;
+                        update.MjMokua = GetRaitenmokuteki.MjMokua;
+                        update.MjMokup = GetRaitenmokuteki.MjMokup;
                     }
                 }
                 else
@@ -400,6 +427,141 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             // 最新更新日マスタを更新
             this.DbContext.UpdLastestUpdate.UpdLastestUpdate(GetLastest);
+        }
+
+        /// <summary>
+        /// 使用者または家族の誕生日が来店予定日の直近であるかどうか
+        /// </summary>
+        /// <param name="dto">GetReservationBatchDTO</param>
+        /// <returns></returns>
+        private bool IsBirthdayRecent(GetReservationBatchDTO dto)
+        {
+            //本人の誕生日を判定
+            if (dto.DDSEINEN != null && InRegion(dto.DDSEINEN, dto.DDYOTEI))
+            {
+                return true;
+            }
+
+            //家族の誕生日を判定
+            if (dto.FMLBTHS == null)
+            {
+                return false;
+            }
+            foreach (var bday in dto.FMLBTHS)
+            {
+                if (InRegion(bday, dto.DDYOTEI))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 直近の前後7日間かどうか判定する
+        /// </summary>
+        /// <param name="dts">日付を表す8桁文字列</param>
+        /// <param name="yoteibi">来店予定年月日</param>
+        /// <returns></returns>
+        private bool InRegion(string dts, string yoteibi)
+        {
+            int beforeDays = -7;
+            int afterDays = 7;
+
+            //現在日時を日付型に変換
+            string formattedToday = string.Format("{0}/{1}/{2}", yoteibi.Substring(0, 4), yoteibi.Substring(4, 2), yoteibi.Substring(6, 2));
+            DateTime dtToday;
+            if (!DateTime.TryParse(formattedToday, out dtToday))
+            {
+                return false;
+            }
+
+            //対象の生年月日を現在年で生成
+            string formatted = string.Format("{0}/{1}/{2}", dtToday.Year.ToString(), dts.Substring(4, 2), dts.Substring(6, 2));
+            DateTime dtBirthday;
+            if (!DateTime.TryParse(formatted, out dtBirthday))
+            {
+                return false;
+            }
+
+            DateTime begind = dtToday.AddDays(beforeDays);
+            DateTime endd = dtToday.AddDays(afterDays);
+
+            if (dtBirthday >= begind && dtBirthday <= endd)
+            {
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// eケアに該当するかどうか
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        private bool IsApplyEcare(GetReservationBatchDTO dto, string strToday)
+        {
+            DateTime today = DateTime.Parse(string.Format("{0}/{1}/{2}", strToday.Substring(0, 4), strToday.Substring(4, 2), strToday.Substring(6, 2)));
+
+            //ワーニング日時が設定されていなかったらfalse
+            DateTime warningbi;
+            if (string.IsNullOrWhiteSpace(dto.DTWNGHASEI))
+            {
+                return false;
+            }
+            else
+            {
+                DateTime tempDt;
+                if (DateTime.TryParseExact(dto.DTWNGHASEI, "yyyy/M/d H:m:s", 
+                    DateTimeFormatInfo.InvariantInfo, System.Globalization.DateTimeStyles.None, out tempDt))
+                {
+                    warningbi = tempDt;
+                }
+                else
+                {
+                    //ワーニング日時を日付変換できなかったらfalse
+                    return false;
+                }
+            }
+
+            //最新入庫日と6ヶ月前の日時で新しい方を取得
+            DateTime saisinbi;
+            if (string.IsNullOrWhiteSpace(dto.DDSAISINNK))
+            {
+                //最新入庫日が無かったら6ヶ月前
+                saisinbi = DateTime.Today.AddMonths(-6);
+            }
+            else
+            {
+                DateTime tempDt;
+                if (DateTime.TryParse(dto.DDSAISINNK, out tempDt))
+                {
+                    if (tempDt >= today.AddMonths(-6))
+                    {
+                        //最新入庫日が6ヶ月前より新しかったら、最新日は入庫日
+                        saisinbi = tempDt;
+                    }
+                    else 
+                    {
+                        saisinbi = today.AddMonths(-6);
+                    }
+                }
+                else
+                {
+                    saisinbi = today.AddMonths(-6);
+                }
+            }
+
+            //最新日よりワーニング日付が新しかったらtrue
+            if (saisinbi < warningbi)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }

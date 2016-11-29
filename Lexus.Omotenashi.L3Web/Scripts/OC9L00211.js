@@ -98,6 +98,7 @@ OC9L00211.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, yoyakuDate) {
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
 OC9L00211.commit = function() {
+  OC9L00211.closeDialog();
   var dfd = new jQuery.Deferred();
   var data = OC9L00211.getCautionList();
   var result = $.ajax({
@@ -150,6 +151,45 @@ OC9L00211.getYoyakuDateString = function() {
   text += ('0' + (OC9L00211.yoyakuDate.getMonth() + 1)).slice(-2) + '/';
   text += ('0' + OC9L00211.yoyakuDate.getDate()).slice(-2);
   return text;
+};
+
+/**
+ * 重要メモダイアログを開きます。
+ */
+OC9L00211.openDialog = function() {
+  $('#OC9L00211-Important-notes-dialog').dialog('open');
+  OC9L00211.adjustMemoTabSize();
+  if ($('#OC9L00211-memo-tb1').hasClass(OC9L00211.DATA_EXSITS_TAB_CLASS)) {
+    $('#OC9L00211-memo-tab').tabs({ active: 0 });
+  } else if ($('#OC9L00211-memo-tb2').hasClass(OC9L00211.DATA_EXSITS_TAB_CLASS)) {
+    $('#OC9L00211-memo-tab').tabs({ active: 1 });
+  }
+  OC9L00211.timerId = setInterval(OC9L00211.checkDialogVisible, 1000);
+};
+
+/**
+ * 重要メモダイアログを閉じます。
+ */
+OC9L00211.closeDialog = function() {
+  $('#OC9L00211-Important-notes-dialog').dialog('close');
+  if (OC9L00211.timerId != null) {
+    clearInterval(OC9L00211.timerId);
+    OC9L00211.timerId = null;
+  }
+};
+
+/**
+ * 重要メモダイアログ非表示監視のタイマーID
+ */
+OC9L00211.timerId = null;
+
+/**
+ * 重要メモダイアログ非表示監視処理
+ */
+OC9L00211.checkDialogVisible = function() {
+  if ($('#OC9L00211-tab').is(':hidden')) {
+    OC9L00211.closeDialog();
+  }
 };
 
 /**
@@ -809,8 +849,14 @@ $(function() {
    * 重要メモダイアログを開く
    */
   $('.OC9L00211-Important-notes').click(function() {
-    $('#OC9L00211-Important-notes-dialog').dialog('open');
-    OC9L00211.adjustMemoTabSize();
+    OC9L00211.openDialog();
+  });
+
+  /**
+   * 重要メモダイアログを閉じる
+   */
+  $('.OC9L00211-memo-close').click(function() {
+    OC9L00211.closeDialog();
   });
 });
 
