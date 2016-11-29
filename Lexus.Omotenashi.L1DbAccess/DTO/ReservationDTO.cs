@@ -136,16 +136,16 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string CdMokuteki { get; set; }
 
         /// <summary>
-        /// 来店目的
+        /// 通知用来店目的名称(AppleWatch用)
         /// </summary>
-        [Column("KJ_MOKUTEKI")]
-        public string KjMokuteki { get; set; }
+        [Column("MJ_MOKUA")]
+        public string MjMokua { get; set; }
 
         /// <summary>
-        /// 通知用来店目的名称
+        /// 通知用来店目的名称(PC用)
         /// </summary>
-        [Column("KJ_TUTIMOKU")]
-        public string KjTutimoku { get; set; }
+        [Column("MJ_MOKUP")]
+        public string MjMokup { get; set; }
 
         /// <summary>
         /// 入出庫区分
@@ -302,6 +302,24 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("TM_HKYOTEI")]
         public string TmHkyotei { get; set; }
+
+        /// <summary>
+        /// 誕生日フラグ
+        /// </summary>
+        [Column("KB_EXTBIRTH")]
+        public string KbExtbirth { get; set; }
+
+        /// <summary>
+        /// eケアフラグ
+        /// </summary>
+        [Column("KB_EXTECARE")]
+        public string KbExtecare { get; set; }
+
+        /// <summary>
+        /// VIPフラグ
+        /// </summary>
+        [Column("KB_EXTVIP")]
+        public string KbExtvip { get; set; }
 
         /// <summary>
         /// ステータス

@@ -53,7 +53,6 @@
     <Compile Include="DTO\SettingMasterDTO.cs" />
     <Compile Include="DTO\StaffDTO.cs" />
     <Compile Include="DTO\TodoDTO.cs" />
-    <Compile Include="DTO\CustomerDTO.cs" />
     <Compile Include="DTO\TVWL010TDTO.cs" />
     <Compile Include="DTO\TVWL011TDTO.cs" />
     <Compile Include="DTO\TVWL013TDTO.cs" />

@@ -62,7 +62,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             try
             {
                 var watch = Stopwatch.StartNew();
-                Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.HolderCdCstmr, person.CdRtt));
+                Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.Holder.CdCstmr, person.CdRtt));
 
                 this.Context.Start();
                 L0ServiceContext l0Context = new L0ServiceContext("OC9L00206", this.Context);
@@ -71,7 +71,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-                return "OK";
+                return string.Format("OK:{0},{1}", person.Holder.CdCstmr, person.User.CdCstmr);
             }
             catch (Exception ex)
             {

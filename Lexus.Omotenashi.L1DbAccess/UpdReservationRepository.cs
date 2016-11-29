@@ -64,9 +64,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :MJ_SYAMEI AS MJ_SYAMEI,");
                         sb.AppendLine(" :KJ_COLOR AS KJ_COLOR,");
                         sb.AppendLine(" :CD_COLOR AS CD_COLOR,");
-                        sb.AppendLine(" :KJ_MOKUTEKI AS KJ_MOKUTEKI,");
                         sb.AppendLine(" :CD_MOKUTEKI AS CD_MOKUTEKI,");
-                        sb.AppendLine(" :KJ_TUTIMOKU AS KJ_TUTIMOKU,");
+                        sb.AppendLine(" :MJ_MOKUA AS MJ_MOKUA,");
+                        sb.AppendLine(" :MJ_MOKUP AS MJ_MOKUP,");
                         sb.AppendLine(" :CD_NYUSYUKKO AS CD_NYUSYUKKO,");
                         sb.AppendLine(" :MJ_DAISYAME AS MJ_DAISYAME,");
                         sb.AppendLine(" :CD_DNORIKUSI AS CD_DNORIKUSI,");
@@ -91,6 +91,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :NO_TEL AS NO_TEL,");
                         sb.AppendLine(" :DD_HKYOTEI AS DD_HKYOTEI,");
                         sb.AppendLine(" :TM_HKYOTEI AS TM_HKYOTEI,");
+                        sb.AppendLine(" :KB_EXTBIRTH AS KB_EXTBIRTH,");
+                        sb.AppendLine(" :KB_EXTECARE AS KB_EXTECARE,");
+                        sb.AppendLine(" :KB_EXTVIP AS KB_EXTVIP,");
                         sb.AppendLine(" :DT_SAKUSEI AS DT_SAKUSEI,");
                         sb.AppendLine(" :DT_KOSIN AS DT_KOSIN,");
                         sb.AppendLine(" :CD_SKSIKINO AS CD_SKSIKINO,");
@@ -116,9 +119,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.MJ_SYAMEI = SMB.MJ_SYAMEI,");
                         sb.AppendLine("  TVWL101T.KJ_COLOR = SMB.KJ_COLOR,");
                         sb.AppendLine("  TVWL101T.CD_COLOR = SMB.CD_COLOR,");
-                        sb.AppendLine("  TVWL101T.KJ_MOKUTEKI = SMB.KJ_MOKUTEKI,");
                         sb.AppendLine("  TVWL101T.CD_MOKUTEKI = SMB.CD_MOKUTEKI,");
-                        sb.AppendLine("  TVWL101T.KJ_TUTIMOKU = SMB.KJ_TUTIMOKU,");
+                        sb.AppendLine("  TVWL101T.MJ_MOKUA = SMB.MJ_MOKUA,");
+                        sb.AppendLine("  TVWL101T.MJ_MOKUP = SMB.MJ_MOKUP,");
                         sb.AppendLine("  TVWL101T.CD_NYUSYUKKO = SMB.CD_NYUSYUKKO,");
                         sb.AppendLine("  TVWL101T.MJ_DAISYAME = SMB.MJ_DAISYAME,");
                         sb.AppendLine("  TVWL101T.CD_DNORIKUSI = SMB.CD_DNORIKUSI,");
@@ -142,6 +145,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.NO_TEL = SMB.NO_TEL,");
                         sb.AppendLine("  TVWL101T.DD_HKYOTEI = SMB.DD_HKYOTEI,");
                         sb.AppendLine("  TVWL101T.TM_HKYOTEI = SMB.TM_HKYOTEI,");
+                        sb.AppendLine("  TVWL101T.KB_EXTBIRTH = SMB.KB_EXTBIRTH,");
+                        sb.AppendLine("  TVWL101T.KB_EXTECARE = SMB.KB_EXTECARE,");
+                        sb.AppendLine("  TVWL101T.KB_EXTVIP = SMB.KB_EXTVIP,");
                         sb.AppendLine("  TVWL101T.DT_KOSIN = SMB.DT_KOSIN,");
                         sb.AppendLine("  TVWL101T.CD_KSNKINO = SMB.CD_KSNKINO");
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
@@ -165,9 +171,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" MJ_SYAMEI,");
                         sb.AppendLine(" KJ_COLOR,");
                         sb.AppendLine(" CD_COLOR,");
-                        sb.AppendLine(" KJ_MOKUTEKI,");
                         sb.AppendLine(" CD_MOKUTEKI,");
-                        sb.AppendLine(" KJ_TUTIMOKU,");
+                        sb.AppendLine(" MJ_MOKUA,");
+                        sb.AppendLine(" MJ_MOKUP,");
                         sb.AppendLine(" CD_NYUSYUKKO,");
                         sb.AppendLine(" MJ_DAISYAME,");
                         sb.AppendLine(" CD_DNORIKUSI,");
@@ -192,6 +198,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" NO_TEL,");
                         sb.AppendLine(" DD_HKYOTEI,");
                         sb.AppendLine(" TM_HKYOTEI,");
+                        sb.AppendLine(" KB_EXTBIRTH,");
+                        sb.AppendLine(" KB_EXTECARE,");
+                        sb.AppendLine(" KB_EXTVIP,");
                         sb.AppendLine(" DT_SAKUSEI,");
                         sb.AppendLine(" DT_KOSIN,");
                         sb.AppendLine(" CD_SKSIKINO,");
@@ -201,7 +210,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.CD_TENPO,");
                         sb.AppendLine(" SMB.CD_OKYAKU,");
                         sb.AppendLine(" SMB.DT_YOYAKU,");
-                        sb.AppendLine(" SEQ_CD_YOYAKU.nextval,");   //主キー値はsequenceから取得
+                        sb.AppendLine(" TVWL101S.nextval,");   //主キー値はsequenceから取得
                         sb.AppendLine(" SMB.CD_SMBYOYAKU,");
                         sb.AppendLine(" SMB.TM_YOTEI,");
                         sb.AppendLine(" SMB.KN_OKYAKUSE,");
@@ -216,9 +225,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.MJ_SYAMEI,");
                         sb.AppendLine(" SMB.KJ_COLOR,");
                         sb.AppendLine(" SMB.CD_COLOR,");
-                        sb.AppendLine(" SMB.KJ_MOKUTEKI,");
                         sb.AppendLine(" SMB.CD_MOKUTEKI,");
-                        sb.AppendLine(" SMB.KJ_TUTIMOKU,");
+                        sb.AppendLine(" SMB.MJ_MOKUA,");
+                        sb.AppendLine(" SMB.MJ_MOKUP,");
                         sb.AppendLine(" SMB.CD_NYUSYUKKO,");
                         sb.AppendLine(" SMB.MJ_DAISYAME,");
                         sb.AppendLine(" SMB.CD_DNORIKUSI,");
@@ -243,6 +252,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.NO_TEL,");
                         sb.AppendLine(" SMB.DD_HKYOTEI,");
                         sb.AppendLine(" SMB.TM_HKYOTEI,");
+                        sb.AppendLine(" SMB.KB_EXTBIRTH,");
+                        sb.AppendLine(" SMB.KB_EXTECARE,");
+                        sb.AppendLine(" SMB.KB_EXTVIP,");
                         sb.AppendLine(" SMB.DT_SAKUSEI,");
                         sb.AppendLine(" SMB.DT_KOSIN,");
                         sb.AppendLine(" SMB.CD_SKSIKINO,");
@@ -268,9 +280,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":MJ_SYAMEI", dto.MjSyamei);
                         command.Add(":KJ_COLOR", dto.KjColor);
                         command.Add(":CD_COLOR", dto.CdColor);
-                        command.Add(":KJ_MOKUTEKI", dto.KjMokuteki);
                         command.Add(":CD_MOKUTEKI", dto.CdMokuteki);
-                        command.Add(":KJ_TUTIMOKU", dto.KjTutimoku);
+                        command.Add(":MJ_MOKUA", dto.MjMokua);
+                        command.Add(":MJ_MOKUP", dto.MjMokup);
                         command.Add(":CD_NYUSYUKKO", dto.CdNyushukko);
                         command.Add(":MJ_DAISYAME", dto.MjDaisyame);
                         command.Add(":CD_DNORIKUSI", dto.CdDnorikusi);
@@ -295,6 +307,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":NO_TEL", dto.NoTel);
                         command.Add(":DD_HKYOTEI", dto.DdHkyotei);
                         command.Add(":TM_HKYOTEI", dto.TmHkyotei);
+                        command.Add(":KB_EXTBIRTH", dto.KbExtbirth);
+                        command.Add(":KB_EXTECARE", dto.KbExtecare);
+                        command.Add(":KB_EXTVIP", dto.KbExtvip);
                         command.Add(":DT_SAKUSEI", strNow);
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_SKSIKINO", this.ProgramId);

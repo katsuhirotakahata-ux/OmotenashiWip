@@ -56,6 +56,7 @@
     <Compile Include="Models\CustomerDetailsECareListModel.cs" />
     <Compile Include="Models\CustomerDetailsECareModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonAnniversaryModel.cs" />
+    <Compile Include="Models\CustomerDetailsPersonInfoModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonPurchaseHistoryModel.cs" />
     <Compile Include="Models\CustomerDetailsPersonStaffModel.cs" />
