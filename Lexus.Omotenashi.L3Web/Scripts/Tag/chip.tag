@@ -209,9 +209,6 @@
                 </div>
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
-                    <div if="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}">
-                        新規お客様
-                    </div>
                     <!-- 使用者名 -->
                     <div class="L30302-row {rowFontSize}"
                          if="{visitor.newFlag != '1' && visitor.same != '1'}">
@@ -219,10 +216,13 @@
                     </div>
                     <!-- 氏名 -->
                     <div class="L30302-row {rowFontSize}">
-                        <div>
+                        <div if="{visitor.newFlag != '1'}">
                             {visitor.kanaSei} {visitor.kanaMei}
                         </div>
-                        <div> 様</div>
+                        <div if="{visitor.newFlag != '1'}"> 様</div>
+                        <div if="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}">
+                            新規お客様
+                        </div>
                     </div>
                     <div class="L30302-row {rowFontSize}">
                         <span style="overflow: hidden; width: 40%; text-align: left;">
@@ -401,7 +401,7 @@
              self.outTime = '--:--';
          }
 
-         if (self.visitor.same == '1') {
+         if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
             self.rowFontSize = 'L30302-name-display-normal'
          }
          else {
