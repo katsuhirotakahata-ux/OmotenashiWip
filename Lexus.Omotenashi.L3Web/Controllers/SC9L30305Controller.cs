@@ -56,8 +56,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private CommonKey CreateCommonKey()
         {
             var ck = new CommonKey();
-            ck.KaisyaCd = "L3"; // TODO: 会社コード取得
-            ck.TenpoCd = "303"; // TODO: 店舗コード取得
+            ck.KaisyaCd = UserInfo.CdKaisya; // TODO: 会社コード取得
+            ck.TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' '); // TODO: 店舗コード取得
 //            ck.TanmatuID = "1"; // TODO: 端末ID取得
             return ck;
         }
@@ -165,7 +165,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Abort();
             }
             
-
             return Json(ret);
         }
 
