@@ -128,7 +128,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 更新用DTO作成(名義人情報で初期化)
             TVWL225TDTO dto = new TVWL225TDTO() 
-            { 
+            {
+                CdRtt = model.CdRtt,
                 CdCstmr = Kokyaku.CdCstmr,
                 KnOkyakuse = Kokyaku.KnOkyakuse,
                 KnOkyakume = Kokyaku.KnOkyakume,
@@ -223,6 +224,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 更新用DTO作成(名義人情報で初期化)
             TVWL225TDTO dto = new TVWL225TDTO()
             {
+                CdRtt = model.CdRtt,
                 CdVcl = Syaryo.CdVcl,
                 MjSyasyu = Syaryo.MjSyamei,
                 MjColor = Syaryo.MjColor,

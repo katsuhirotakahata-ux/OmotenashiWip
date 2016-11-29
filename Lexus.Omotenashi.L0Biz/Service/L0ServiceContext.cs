@@ -24,6 +24,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IReservationsCustomerService _ReservationsCustomerService;
         private IVisitorService _visitorService;
         private IVisitorChipService _visitorChipService;
+        private IFaceAuthenticationService _FaceAuthenticationService;
         private IOmotenashiKokyakuService _OmotenashiKokyakuService;
         private IOmotenashiSyaryoService _OmotenashiSyaryoService;
         private INotifyVisitInfomationService _NotifyVisitInfomationService;
@@ -162,6 +163,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public INotifyVisitService NotifyVisitService
         {
             get { return _NotifyVisitService ?? (_NotifyVisitService = new NotifyVisitService(this)); }
+        }
+
+        /// <summary>
+        /// 顔認証関連共通処理サービスを取得する
+        /// </summary>
+        public IFaceAuthenticationService FaceAuthenticationService
+        {
+            get { return _FaceAuthenticationService ?? (_FaceAuthenticationService = new FaceAuthenticationService(this)); }
         }
         #endregion
     }

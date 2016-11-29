@@ -21,6 +21,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ICustomerDetailsRepository _CustomerDetails;
         private IOC9L00212Repository _OC9L00212;
         private IOC9L00213Repository _OC9L00213;
+        private IFaceAuthenticationRepository _FaceAuthenticationRepository;
         private IReservationsCustomerRepository _ReservationsCustomer;
         private IVisitorRepository _VisitorRepository;
         private IVisitorChipRepository _VisitorChipRepository;
@@ -79,6 +80,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IOC9L00213Repository OC9L00213
         {
             get { return _OC9L00213 ?? (_OC9L00213 = new OC9L00213Repository(this)); }
+        }
+        public IFaceAuthenticationRepository FaceAuthenticationRepository
+        {
+            get { return _FaceAuthenticationRepository ?? (_FaceAuthenticationRepository = new FaceAuthenticationRepository(this)); }
         }
         public IReservationsCustomerRepository ReservationsCustomer
         {

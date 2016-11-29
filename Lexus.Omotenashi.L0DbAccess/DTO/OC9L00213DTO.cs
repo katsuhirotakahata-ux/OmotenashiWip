@@ -62,5 +62,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_LKAOIMG")]
         public string lkaoimgMj { get; set; }
+
+        /// <summary>
+        /// 受付ステータス(CD_UKEST)
+        /// </summary>
+        [Column("CD_UKEST")]
+        public int ukestCd { get; set; }
     }
 }

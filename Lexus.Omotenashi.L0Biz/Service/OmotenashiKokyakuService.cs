@@ -155,7 +155,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Siyosha.CdCstmr = this.DbContext.OmotenashiKokyaku.GetCdCstmr();
                 
                 // 名義人の顔情報を引き継ぐ
-                TVWL010TDTO dto = ConvertDTO(Kokyaku);
+                TVWL010TDTO dto = ConvertDTO(Siyosha);
                 dto.CdKaotoroku = Kokyaku.CdKaotoroku;
                 dto.MjSkaoimg = Kokyaku.MjSkaoimg;
                 dto.MjLkaoimg = Kokyaku.MjLkaoimg;
@@ -164,6 +164,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 this.DbContext.OmotenashiKokyaku.InsertTVWL010T(dto);
 
                 // 引数.Kokyakuの顔情報を初期化
+                dto = ConvertDTO(Kokyaku);
+                dto.CdKaotoroku = null;
+                dto.MjSkaoimg = null;
+                dto.MjLkaoimg = null;
                 this.DbContext.OmotenashiKokyaku.ClearFaceInfoOfNominee(dto);
             }
             else
