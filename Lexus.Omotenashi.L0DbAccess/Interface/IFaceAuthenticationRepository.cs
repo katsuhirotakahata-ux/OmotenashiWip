@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// 上記以外の場合 False
         /// </returns>
         bool KaoInfoAssignCheck(decimal KaoTutiId);
-        
+
         /// <summary>
         /// 来店客リストの存在チェック
         /// <param name="raitenTutiId">来店通知ID</param>
