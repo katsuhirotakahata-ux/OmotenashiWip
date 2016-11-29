@@ -28,12 +28,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 来店目的コード10：サービス
         /// </summary>
-        private const int CONST_MOKUTEKICD_10 = 10;
+        private const string CONST_MOKUTEKICD_10 = "10";
 
         /// <summary>
         /// 来店目的コード20：洗車
         /// </summary>
-        private const int CONST_MOKUTEKICD_20 = 20;
+        private const string CONST_MOKUTEKICD_20 = "20";
 
         /// <summary>
         /// 待ち
