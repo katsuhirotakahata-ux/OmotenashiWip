@@ -22,8 +22,8 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("CD_RTT")]
         public decimal rttCd { get; set; }
         // 来店予定リスト．来店目的コード(CD_UMOKUTEKI)
-        [Column("CD_UMOKUTEKI")]
-        public decimal mokutekiCd { get; set; }
+        [Column("CD_MOKUTEKI")]
+        public string mokutekiCd { get; set; }
         // 来店予定リスト．来店目的名称(MJ_UMOKUTEKI)
         [Column("MJ_UMOKUTEKI")]
         public string mokutekiMj { get; set; }
