@@ -121,6 +121,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 引数チェック
             CommonParamCheak(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
 
+            // 顔画像の排他チェック
+            if (!KaoHimodukeUpdateExclusiveCheck(raitenTutiId, kaoTutiId))
+            {
+                Log.Info(" 来店チップに紐づく顔画像情報の更新処理 終了 [排他エラー]");
+
+                // 排他エラー
+                throw new ApplicationException(ResultCode.ExclusiveError);
+            }
+
             // 顔情報更新処理
             decimal ret = this.DbContext.FaceAuthenticationRepository.UpdateFacePicFromVisitChip(kaisyaCd, tenpoCd, raitenTutiId
                 , kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
@@ -151,7 +160,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             CommonParamCheak(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
 
             // 顔画像の排他チェック
-            if (!KaoHimodukeExclusiveCheck(kaoTutiId))
+            if (!KaoHimodukeCancelExclusiveCheck(raitenTutiId, kaoTutiId))
             {
                 Log.Info(" 来店チップに紐づく顔画像の紐づけ解除処理 終了 [排他エラー]");
 
@@ -167,7 +176,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 顔画像情報の排他チェック
+        /// 顔画像情報紐づけ時の排他チェック
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <returns></returns>
@@ -188,6 +197,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// 顔画像情報紐づけ情報更新時の排他チェック
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>排他エラーの場合False</returns>
+        public bool KaoHimodukeUpdateExclusiveCheck(decimal raitenTutiId, decimal kaoTutiId)
+        {
+            // 来店客リストの存在チェック
+            if (this.DbContext.FaceAuthenticationRepository.ExistRaitenKyakuList(raitenTutiId, kaoTutiId))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 顔画像情報紐づけ解除時の排他チェック
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>排他エラーの場合False</returns>
+        public bool KaoHimodukeCancelExclusiveCheck(decimal raitenTutiId, decimal kaoTutiId)
+        {
+            // 来店客リストの存在チェック
+            if (this.DbContext.FaceAuthenticationRepository.ExistRaitenKyakuList(raitenTutiId, kaoTutiId))
+            {
+                return true;
+            }
+
+            return false;
         }
 
         #endregion
