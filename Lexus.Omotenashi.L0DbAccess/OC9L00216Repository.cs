@@ -162,7 +162,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  AND L310T.CD_RTT    = :CD_RTT");
             sb.AppendLine("  AND L310T.NO_RCHIP  = :NO_RCHIP");
             sb.AppendLine("ORDER BY");
-            sb.AppendLine("  TO_NUMBER(CD_TABLENO)");
+            sb.AppendLine("  CD_TABLENO");
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
 

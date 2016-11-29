@@ -344,7 +344,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string dbaccess = "UpdateVisitorTenpoInfo";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             int ret = this.DbContext.TeicyaRepository.UpdateVisitorTenpoInfo(kaisyaCd, tenpoCd,
-                sr.RttCd, sr.TableNo, L3Constant.DB.KB_TSIJI.NONE, nextTeicyaTime, isTeicyaTime);
+                sr.RttCd,sr.RchipNo, sr.TableNo, L3Constant.DB.KB_TSIJI.NONE, nextTeicyaTime, isTeicyaTime);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             return ret;

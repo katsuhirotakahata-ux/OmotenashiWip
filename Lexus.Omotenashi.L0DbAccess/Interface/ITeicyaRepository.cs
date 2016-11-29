@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="nextTeicyaTime"></param>
         /// <param name="isTeicyaTime"></param>
         /// <returns></returns>
-        int UpdateVisitorTenpoInfo(string kaisyaCd, string tenpoCd, decimal rttCd, string tableNo, string teicyaSijiKb, string nextTeicyaTime, string isTeicyaTime);
+        int UpdateVisitorTenpoInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal noChip, string tableNo, string teicyaSijiKb, string nextTeicyaTime, string isTeicyaTime);
 
         /// <summary>
         /// 来店者/同伴者ステータスを更新する

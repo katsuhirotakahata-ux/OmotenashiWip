@@ -7,8 +7,6 @@
  */
 var L00216;
 var L00216Biz;
-var L00216Model;
-var L00216Const;
 
 OC9L00216 = function () {
 }
@@ -23,7 +21,27 @@ OC9L00216.setControllerPath = function (path) {
 /**
  * 呈茶実績画面のコントロールパス
  */
-OC9L00216.controllerPath = '~/OC9L00206';
+OC9L00216.controllerPath = '~/OC9L00216';
+
+/**
+ * 内部パラメータ
+ */ 
+OC9L00216.kaisyaCd = '';　　        　　/* 会社コード           */
+OC9L00216.tenpoCd = '';   　　　        /* 店舗コード           */
+OC9L00216.rttCd = -1;　　　         　  /* 来店通知ID           */
+OC9L00216.rchipNo = '';　　　         　/* チップNo             */
+OC9L00216.tAreaCd = '';　　　         　/* 店内エリアコード     */
+OC9L00216.tableNo = '';　　　         　/* テーブルNo           */
+OC9L00216.dispTableIdx = 0; 　　        /* テーブル示位置       */
+OC9L00216.tsijiKb = '';　　　         　/* 呈茶指示区分         */
+
+/**
+ * 定数
+ */
+OC9L00216.KB_TSIJI_CANCEL = "0";　　　　/* 呈茶キャンセル       */
+OC9L00216.DRINK_NOT_NEED = "00";　　　　/* 呈茶不要のドリンクID */
+OC9L00216.KB_THUYO_NONE = "1";          /* 呈茶必要             */
+OC9L00216.KB_THUYO_DONE = "0";          /* 呈茶不要             */
 
 /**
  * 内部処理.
@@ -32,66 +50,23 @@ OC9L00216.controllerPath = '~/OC9L00206';
     "use strict";
 
     /**
-     * 画面Model.
-     */
-    L00216Model = {
-
-        /* 設定 */
-        Setting: {
-
-            kaisyaCd: '',           /* 会社コード */
-            tenpoCd: '',            /* 店舗コード */
-            rttCd: -1,              /* 来店通知ID */
-            rchipNo: -1,            /* チップＮｏ */
-            tAreaCd: "",            /* 店内エリアコード */
-            tableNo: "",            /* テーブルNo */
-            initTableNo: "",        /* 初期テーブルNo */
-            tsijiKb: "",            /* 呈茶指示フラグ */
-        }
-    },
-
-    /**
-     * 画面内定数.
-     */
-    L00216Const = {
-
-        // 呈茶指示取消
-        KB_TSIJI_CANCEL: "0",
-
-        // 呈茶不要区分
-        KB_THUYO: {
-            // 呈茶必要
-            NONE: "1",
-
-            // 呈茶不要
-            DONE: "0"
-        },
-
-        // ドリンクID: 呈茶不要
-        DRINK_NOT_NEED: "00"
-
-    },
-
-    /**
      * 画面処理.
      */
     L00216 = {
-
-        POPUP: 'popupFrame',
 
         Load: function (CdTarea, CdTableNo, initTableNo, KbTsiji) {
 
             /* パラメータ登録 */
             var query = getUrlVars();
-            L00216Model.Setting.kaisyaCd = query.cdKaisya;
-            L00216Model.Setting.tenpoCd = query.cdTenpo;
-            L00216Model.Setting.rttCd = query.cdRtt;
-            L00216Model.Setting.rchipNo = query.chipNo;
+            OC9L00216.kaisyaCd = query.cdKaisya;
+            OC9L00216.tenpoCd = query.cdTenpo;
+            OC9L00216.rttCd = query.cdRtt;
+            OC9L00216.rchipNo = query.chipNo;
 
-            L00216Model.Setting.tAreaCd = CdTarea;
-            L00216Model.Setting.tableNo = CdTableNo;
-            L00216Model.Setting.initTableNo = initTableNo;
-            L00216Model.Setting.tsijiKb = KbTsiji;
+            OC9L00216.tAreaCd = CdTarea;
+            OC9L00216.tableNo = CdTableNo;
+            OC9L00216.initTableNo = initTableNo;
+            OC9L00216.tsijiKb = KbTsiji;
         },
 
         /**
@@ -99,23 +74,23 @@ OC9L00216.controllerPath = '~/OC9L00206';
          */
         isbtnTeicyaJisseki: function () {
             // テーブルNo変更時に活性と非活性を制御
-            if (L00216Model.Setting.tableNo !== L00216Model.Setting.initTableNo) {
-                $(".L00216-btnRegist").prop('disabled', false).removeClass('L3-btn-Disable').addClass('L3-btnShadow');
+            if (OC9L00216.tableNo !== OC9L00216.initTableNo) {
+                $(".OC9L00216-btnRegist").prop('disabled', false).removeClass('OC9L00216-btnDisable').addClass('OC9L00216-btnShadow');
                 return false;
             } else {
-                $(".L00216-btnRegist").prop('disabled', true).removeClass('L3-btnShadow').addClass('L3-btn-Disable');
+                $(".OC9L00216-btnRegist").prop('disabled', true).removeClass('OC9L00216-btnShadow').addClass('OC9L00216-btnDisable');
             }
 
             // 画面読み込み時、飲み物が全て未選択の場合のみ登録ボタンは非活性
-            var tr = $(".L00216-Table-Row");
+            var tr = $(".OC9L00216-Table-Row");
             $(tr).each(function () {
-                var id = this.id.replace("L00216-Tr-", "");
+                var id = this.id.replace("OC9L00216-Tr-", "");
                 var drinkId = $("#" + this.id).find('select option:selected').val();
                 if (drinkId != "") {
-                    $(".L00216-btnRegist").prop('disabled', false).removeClass('L3-btn-Disable').addClass('L3-btnShadow');
+                    $(".OC9L00216-btnRegist").prop('disabled', false).removeClass('OC9L00216-btnDisable').addClass('OC9L00216-btnShadow');
                     return false;
                 } else {
-                    $(".L00216-btnRegist").prop('disabled', true).removeClass('L3-btnShadow').addClass('L3-btn-Disable');
+                    $(".OC9L00216-btnRegist").prop('disabled', true).removeClass('OC9L00216-btnShadow').addClass('OC9L00216-btnDisable');
                 }
             });
         },
@@ -124,8 +99,8 @@ OC9L00216.controllerPath = '~/OC9L00206';
          * 呈茶指示取消ボタンの有効無効を判定する処理
          */
         isbtnTeicyaSiji: function () {
-            if (L00216Model.Setting.tsijiKb === L00216Const.KB_TSIJI_CANCEL) {
-                $(".L00216-btnCancel").prop('disabled', true).removeClass('L3-btnShadow').addClass('L3-btn-Disable');
+            if (OC9L00216.tsijiKb === OC9L00216.KB_TSIJI_CANCEL) {
+                $(".OC9L00216-btnCancel").prop('disabled', true).removeClass('OC9L00216-btnShadow').addClass('OC9L00216-btnDisable');
             }
         },
         
@@ -133,14 +108,14 @@ OC9L00216.controllerPath = '~/OC9L00206';
          * 呈茶実績登録処理
          */
         onbtnRegisterTeicyaJisseki: function (obj) {
-            var tr = $(".L00216-Table-Row");
+            var tr = $(".OC9L00216-Table-Row");
             var customerInfoArray = [];
             $(tr).each(function () {
-                var id = this.id.replace("L00216-Tr-", "");
+                var id = this.id.replace("OC9L00216-Tr-", "");
                 var drinkId = $("#" + this.id).find('select option:selected').val();
 
                 if (id != "" && drinkId != "" && drinkId != undefined) {
-                    var huyoKbn = drinkId == "" || drinkId == L00216Const.DRINK_NOT_NEED ? L00216Const.KB_THUYO.NONE : L00216Const.KB_THUYO.DONE;
+                    var huyoKbn = (drinkId == "" || drinkId == OC9L00216.DRINK_NOT_NEED ? OC9L00216.KB_THUYO_NONE : OC9L00216.KB_THUYO_DONE);
 
                     var drinkData = {
                         CstmrCd: id,
@@ -152,10 +127,10 @@ OC9L00216.controllerPath = '~/OC9L00206';
 
             })
             var para = {
-                RttCd: L00216Model.Setting.rttCd,
-                RchipNo: L00216Model.Setting.rchipNo,
-                TAreaCd: L00216Model.Setting.tAreaCd,
-                TableNo: L00216Model.Setting.tableNo,
+                RttCd: OC9L00216.rttCd,
+                RchipNo: OC9L00216.rchipNo,
+                TAreaCd: OC9L00216.tAreaCd,
+                TableNo: OC9L00216.tableNo,
                 CustomerInfoArray: customerInfoArray
             }
 
@@ -167,12 +142,90 @@ OC9L00216.controllerPath = '~/OC9L00206';
          */
         onbtnCancelTeicyaSiji: function (obj) {
             var obj = {
-                rttCd: L00216Model.Setting.rttCd,
-                chipNo: L00216Model.Setting.rchipNo,
-                instructKbn: L00216Const.KB_TSIJI_CANCEL,
+                rttCd: OC9L00216.rttCd,
+                chipNo: OC9L00216.rchipNo,
+                instructKbn: OC9L00216.KB_TSIJI_CANCEL,
             }
 
             L00216Biz._cancelTeicyaSiji(obj);
+        },
+
+        /**
+         * 左へボタン
+         */
+        onBtnArrowBefore: function () {
+            var row = $("[id^=OC9L00216-TableNo-Data-]");
+
+            // 非表示エリアがない時は表示しない
+            if ((row.length < 6) || (OC9L00216.dispTableIdx == 0)) {
+                return;
+            }
+
+            // Indexを移動
+            OC9L00216.dispTableIdx--;
+
+            // テーブルエリア表示
+            L00216._SetTableNo();
+
+            return false;
+        },
+
+        /**
+         * 右へボタン
+         */
+        onBtnArrowAfter: function () {
+            var row = $("[id^=OC9L00216-TableNo-Data-]");
+
+            // 非表示エリアがない時は表示しない
+            if ((row.length < 6) || ((OC9L00216.dispTableIdx + 6) == row.length)) {
+                return;
+            }
+
+            // Indexを移動
+            OC9L00216.dispTableIdx++;
+
+            // テーブルエリア表示
+            L00216._SetTableNo();
+
+            return false;
+        },
+        
+        /**
+         * テーブルNoクリック
+         */
+        onBtnTableNo: function (obj) {
+
+            var nonFocus = {
+                "border": "none",
+                "background": "rgba(127, 127, 127, 1)",
+                "font-size": "22px"
+            };
+            $("[id^=OC9L00216-TableNo-Data-]").css(nonFocus);
+            var focus = {
+                "border": "double 1px #ff3c00",
+                "background": "rgba(237,125,49,0.4)",
+                "font-size": "22px"
+            };
+            OC9L00216.tableNo = $(obj).attr('value');
+
+            $(obj).css(focus);
+            L00216.isbtnTeicyaJisseki();
+            return false;
+        },
+
+        /**
+         * テーブル表示切替
+         */
+        _SetTableNo: function () {
+            $("[id^=OC9L00216-TableNo-Data-]").each(function () {
+                var id = parseInt($(this).attr('id').replace("OC9L00216-TableNo-Data-", ""));
+                if ((OC9L00216.dispTableIdx <= id) && (id < (OC9L00216.dispTableIdx + 6))) {
+                    $(this).css('display', "");
+                }
+                else {
+                    $(this).css('display', "none");
+                }
+            });
         },
 
         /**
@@ -183,16 +236,6 @@ OC9L00216.controllerPath = '~/OC9L00206';
             L00216Biz._requestClosePopup(false);
             return false;
         },
-
-        /* エラーメッセージを表示 */
-        _TSijiDbErrorAlert: function (errCode) {
-            alert("呈茶指示取消に失敗しました");
-        },
-
-        /* エラーメッセージを表示 */
-        _TJisekiDbErrorAlert: function (errCode) {
-            alert("呈茶実績登録に失敗しました");
-        }
     },
 
     L00216Biz = {
@@ -200,8 +243,8 @@ OC9L00216.controllerPath = '~/OC9L00206';
         _registerTeicyaJisseki: function (para) {
 
             var send = {
-                kaisyaCd: L00216Model.Setting.kaisyaCd,
-                tenpoCd: L00216Model.Setting.tenpoCd,
+                kaisyaCd: OC9L00216.kaisyaCd,
+                tenpoCd: OC9L00216.tenpoCd,
                 aData: para
             }
 
@@ -215,11 +258,11 @@ OC9L00216.controllerPath = '~/OC9L00206';
                         // 画面を閉じる
                         setTimeout(function () { L00216Biz._requestClosePopup(true) }, 1);
                     } else {
-                        L00216._TSijiDbErrorAlert("呈茶実績登録に失敗しました" + msg);
+                        alert("呈茶実績登録に失敗しました" + msg);
                     }
                 },
                 error: function (XMLHttpRequest, textStatus, errorThrown) {
-                    L00216._TSijiDbErrorAlert("呈茶実績登録に失敗しました" + msg);
+                    alert("呈茶実績登録に失敗しました" + msg);
                 }
             });
 
@@ -229,8 +272,8 @@ OC9L00216.controllerPath = '~/OC9L00206';
         _cancelTeicyaSiji: function (para) {
 
             var send = {
-                kaisyaCd: L00216Model.Setting.kaisyaCd,
-                tenpoCd: L00216Model.Setting.tenpoCd,
+                kaisyaCd: OC9L00216.kaisyaCd,
+                tenpoCd: OC9L00216.tenpoCd,
                 aData: para
             }
 
@@ -245,12 +288,12 @@ OC9L00216.controllerPath = '~/OC9L00206';
                         console.log("呈茶指示成功　閉じる", msg);
                         setTimeout(function () { L00216Biz._requestClosePopup(true) }, 1);
                     } else {
-                        L00216._TSijiDbErrorAlert("呈茶指示取消に失敗しました" + msg);
+                        alert("呈茶指示取消に失敗しました" + msg);
                     }
                 },
                 error: function (XMLHttpRequest, textStatus, errorThrown) {
                     console.error(XMLHttpRequest);
-                    L00216._TSijiDbErrorAlert("呈茶指示取消に失敗しました" + XMLHttpRequest);
+                    alert("呈茶指示取消に失敗しました" + XMLHttpRequest);
                 }
             });
         },
@@ -277,80 +320,33 @@ $(function () {
     L00216.isbtnTeicyaSiji();
 
     /* 閉じるボタンイベント */
-    $("#L3_btnPopUpClose").on('click', function (e) {
+    $("#OC9L00216-btnClose").on('click', function (e) {
         return L00216.onbtnClose(this);
     });
 
     /* 呈茶指示取消ボタンイベント */
-    $(".L00216-btnCancel").on('click', function (e) {
+    $(".OC9L00216-btnCancel").on('click', function (e) {
         return L00216.onbtnCancelTeicyaSiji(this);
     });
 
     /* 呈茶実績登録ボタンイベント */
-    $(".L00216-btnRegist").on('click', function (e) {
+    $(".OC9L00216-btnRegist").on('click', function (e) {
         return L00216.onbtnRegisterTeicyaJisseki(this);
     });
 
     /* 横スクロールの左方向 */
-    $(".L00216-TableNo-Arrow-Before").on('click', function (e) {
-        var data = [];
-        var base = [];
-        $("[id^=L00216-TableNo-Data-]").each(function () {
-            var id = this.id.replace("L00216-TableNo-Data-", "");
-            base.push(Number(id));
-            if ($(this).css("display") == "inline-block") {
-                data.push(Number(id));
-            }
-        });
-        var minBase = Math.min.apply(null, base);
-        var maxInline = Math.max.apply(null, data);
-        var minInline = Math.min.apply(null, data);
-
-        if (minInline != minBase) {
-            minInline -= 1;
-            $("#L00216-TableNo-Data-" + minInline).css('display', 'inline-block');
-            $("#L00216-TableNo-Data-" + maxInline).css('display', 'none');
-        }
+    $(".OC9L00216-TableNo-Arrow-Before").on('click', function (e) {
+        return L00216.onBtnArrowBefore();
     });
 
     /* 横スクロールの右方向 */
-    $(".L00216-TableNo-Arrow-Next").on('click', function (e) {
-        var data = [];
-        var base = [];
-        $("[id^=L00216-TableNo-Data-]").each(function () {
-            var id = this.id.replace("L00216-TableNo-Data-", "");
-            base.push(Number(id));
-            if ($(this).css("display") == "inline-block") {
-                data.push(Number(id));
-            }
-        });
-        var maxBase = Math.max.apply(null, base);
-        var maxInline = Math.max.apply(null, data);
-        var minInline = Math.min.apply(null, data);
-
-        if (maxInline != maxBase) {
-            maxInline += 1;
-            $("#L00216-TableNo-Data-" + minInline).css('display', 'none');
-            $("#L00216-TableNo-Data-" + maxInline).css('display', 'inline-block');
-        }
+    $(".OC9L00216-TableNo-Arrow-Next").on('click', function (e) {
+        return L00216.onBtnArrowAfter();
     });
 
     // テーブルNoの選択
-    $("[id^=L00216-TableNo-Data-]").on('click', function () {
-        var nonFocus = {
-            "border": "none",
-            "background": "rgba(127, 127, 127, 1)",
-            "font-size": "30px"
-        };
-        $("[id^=L00216-TableNo-Data-]").css(nonFocus);
-        var focus = {
-            "border": "double 1px #ff3c00",
-            "background": "rgba(237,125,49,0.4)",
-            "font-size": "30px"
-        };
-        L00216Model.Setting.tableNo = $(this).attr('id').replace("L00216-TableNo-Data-", "");
-        $(this).css(focus);
-        L00216.isbtnTeicyaJisseki();
+    $("[id*=OC9L00216-TableNo-Data-]").on('click', function () {
+        return L00216.onBtnTableNo(this);
     });
 
     // selectタグ変更時、実績登録ボタンの有効無効処理

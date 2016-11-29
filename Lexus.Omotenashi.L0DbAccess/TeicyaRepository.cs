@@ -146,7 +146,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="isTeicyaTime"></param>
         /// <returns></returns>
         public int UpdateVisitorTenpoInfo(
-            string kaisyaCd, string tenpoCd, decimal rttCd, string tableNo, 
+            string kaisyaCd, string tenpoCd, decimal rttCd, decimal noChip, string tableNo, 
             string teicyaSijiKb, string nextTeicyaTime, string isTeicyaTime)
         {
             StringBuilder sb = new StringBuilder();
@@ -169,6 +169,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
             sb.AppendLine("  AND CD_RTT    = :CD_RTT");
+            sb.AppendLine("  AND NO_RCHIP  = :NO_RCHIP");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -179,6 +180,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":NO_TABLE", tableNo);
             cmd.Add(":KB_TSIJI", teicyaSijiKb);
+            cmd.Add(":NO_RCHIP", noChip);
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
 
