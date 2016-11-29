@@ -281,6 +281,7 @@ delbtnClick = function (e) {
             rttCd: OC9L00213.RaitenTutiId,
             kaotutiCd: $('img', $(this).parent()).attr('id'),
             actionFlg: 2,    //del
+            cstmrCd: $(this).parent().attr('id'),
         };
         OC9L00213.DelFace.push(visitorInfo);
     }
