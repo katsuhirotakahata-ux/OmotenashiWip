@@ -323,7 +323,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             //件名
                             var subject = subjectFormat != null ? subjectFormat : string.Empty;
                             StringFormatKey2Value(ref subject, "KJ_SIYOM", notifyEntity.KjSiyom);
-                            StringFormatKey2Value(ref subject, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+                            StringFormatKey2Value(ref subject, "MJ_UMOKUTEKI", notifyEntity.MjRtmokuteki);
 
                             string mjKatudo = string.Empty;
                             if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
