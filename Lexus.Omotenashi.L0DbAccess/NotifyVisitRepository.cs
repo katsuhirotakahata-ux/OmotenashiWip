@@ -747,7 +747,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             if (dt.Rows.Count == 0)
             {
-                return "";
+                return "0";
             }
             else
             {
