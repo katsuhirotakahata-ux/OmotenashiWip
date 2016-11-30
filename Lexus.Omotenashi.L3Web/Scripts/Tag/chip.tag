@@ -353,7 +353,7 @@
       * TODO警告状態更新
       */
      self.updateAlertStatus = function() {
-         if (self.visitor.outsideDate == '--:--') {
+         if (L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
              // 引き渡し予定時間が空の場合は通常表示
              self.isDelayWarning = false;
              self.isIncomplete = false;
@@ -393,7 +393,7 @@
          self.inTime = L3Common.formatDate(
              new Date(parseInt(self.visitor.entryDate.replace("/Date(", "").replace(")/",""), 10)),
              'hh:mm');
-         if (!L3Common.isNullOrEmpty(self.outTime)) {
+         if (!L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
              self.outTime = L3Common.formatDate(
                  new Date(parseInt(self.visitor.outsideDate.replace("/Date(", "").replace(")/",""), 10)),
                  'hh:mm');
