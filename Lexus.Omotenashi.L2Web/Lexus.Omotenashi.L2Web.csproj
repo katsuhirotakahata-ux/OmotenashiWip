@@ -249,6 +249,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00402PopUp.js">
+      <Link>Scripts\SC9L00402PopUp.js</Link>
+    </Content>
     <Content Include="Content\Common.css" />
     <Content Include="Content\L2Common.css" />
     <Content Include="Content\L2Common_PC.css" />

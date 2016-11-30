@@ -115,8 +115,9 @@ $(function () {
 
         // 顧客車両検索画面
         if ($('#POPUP_SC9L00402').is(':visible')) {
+            $('#overlay').hide();
             // 表示中の場合は閉じる
-            SC9L00402ClosePopUp();
+            SC9L00402.Hide();
         }
     });
 
@@ -126,16 +127,23 @@ $(function () {
     // 来店チップ作成ボタン押下
     $(document).on("click", "#MngBtnAdd", function () {
 
-        var frame = $('<iframe id="POPUP_SC9L00402" class="popup" src="' + SC9L20115.SC9L00402ControllerPath + '/Index?displayMode=1" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
-
-        $("#mainArea").append(frame);
         $('#divLoadingIcon').show();
 
-        frame.load(function () {
-            $('#divLoadingIcon').hide();
-            $('#overlay').show();
-            $(this).show();
-        })
+        SC9L00402.Show("1",
+            function () {
+                $('#divLoadingIcon').hide();
+                $('#overlay').show();
+            },
+            function (cstId, vclId) {
+                $('#overlay').hide();
+                // 来店エリア更新
+                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+            },
+            function () {
+                $('#overlay').hide();
+                // 来店エリア更新
+                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+            });
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -961,25 +969,5 @@ function SC9L20116ClosePopUp() {
 
     setTimeout(function () {
         $("#POPUP_SC9L20116").remove();
-    }, 1000);
-}
-
-// SC9L20123 顧客車両検索画面クローズ
-function SC9L00402ClosePopUp() {
-    $("#POPUP_SC9L00402").hide();
-    $('#overlay').hide();
-
-    setTimeout(function () {
-        $("#POPUP_SC9L00402").remove();
-    }, 1000);
-}
-
-// SC9L20123 顧客車両検索画面(共通用)クローズ
-function SC9L00402ClosePopUp(CdVcl, CdCstmr) {
-    $("#POPUP_SC9L00402").hide();
-    $('#overlay').hide();
-
-    setTimeout(function () {
-        $("#POPUP_SC9L00402").remove();
     }, 1000);
 }
