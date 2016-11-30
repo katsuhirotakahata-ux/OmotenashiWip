@@ -1406,7 +1406,8 @@ $(function () {
      * 呈茶実績クローズ
      */
     closePopUpTeicyaJisseki = function(bool) {
-            L3Common.closePopup(L30302.POPUP);
+        L3Common.closePopup(L30302.POPUP);
+        gPushQueue.StartMonitor();
     };
 
 
