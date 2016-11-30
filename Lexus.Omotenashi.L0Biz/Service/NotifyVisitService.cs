@@ -705,6 +705,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //eケア有無フラグ
                 notifyEntity.FgEkea = this.DbContext.NotifyVisitRepository.GetFgEkea(notifyEntity.CdKaisya, carVclCd, carCstmr);
 
+                notifyEntity.KjKyayobi1 = customerEntity.KjKyayobi1;
+                notifyEntity.KjKyyobit1 = customerEntity.KjKyyobit1;
+                notifyEntity.KjKyayobi2 = customerEntity.KjKyayobi2;
+                notifyEntity.KjKyyobit2 = customerEntity.KjKyyobit2;
                 notifyEntity.CdUkest = "00";
                 notifyEntity.FgSraiten = info.FgSraiten;
                 notifyEntity.DtZraiten = info.DtZraiten;
