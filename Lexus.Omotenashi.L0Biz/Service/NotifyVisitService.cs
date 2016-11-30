@@ -1,5 +1,6 @@
 ﻿using System;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
@@ -62,11 +63,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         private const string ResultCodeCheckError_FgToho = "1004";
         /// <summary>
-        /// 終了コード：データチェックエラー(徒歩フラグ)
+        /// 終了コード：データチェックエラー(再来店フラグ)
         /// </summary>
         private const string ResultCodeCheckError_FgSraiten = "1005";
         /// <summary>
-        /// 終了コード：データチェックエラー(徒歩フラグ)
+        /// 終了コード：データチェックエラー(前回来店日時)
         /// </summary>
         private const string ResultCodeCheckError_DtZraiten = "1006";
 
@@ -323,7 +324,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             //件名
                             var subject = subjectFormat != null ? subjectFormat : string.Empty;
                             StringFormatKey2Value(ref subject, "KJ_SIYOM", notifyEntity.KjSiyom);
-                            StringFormatKey2Value(ref subject, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+                            StringFormatKey2Value(ref subject, "MJ_UMOKUTEKI", notifyEntity.MjRtmokuteki);
 
                             string mjKatudo = string.Empty;
                             if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
@@ -523,7 +524,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 return ResultCodeCheckError_Notify;
             }
-            else if (info.VehicleInfo == null && info.FgToho != "1")
+            else if (info.VehicleInfo == null && info.FgToho != L2Constant.TVWL225TConst.FG_TOHO.WalkIn)
             {
                 return ResultCodeCheckError_Vehicle;
             }
@@ -539,7 +540,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 return ResultCodeCheckError_FgSraiten;
             }
-            else if (info.DtZraiten == null && info.FgSraiten == "1")
+            else if (info.DtZraiten == null && info.FgSraiten == L2Constant.TVWL225TConst.FG_SRAITEN.VisitAgain)
             {
                 return ResultCodeCheckError_DtZraiten;
             }
@@ -591,11 +592,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 var kanrencstmr = this.DbContext.NotifyVisitRepository.GetCdkanrencstmr(carVclCd, carCstmr);
                 if (kanrencstmr == carEntity.CdCstmr)
                 {
-                    notifyEntity.KbOnaji = "1";
+                    notifyEntity.KbOnaji = L2Constant.TVWL225TConst.KB_ONAJI.Same;
                 }
                 else
                 {
-                    notifyEntity.KbOnaji = "0";
+                    notifyEntity.KbOnaji = L2Constant.TVWL225TConst.KB_ONAJI.NotSame;
                 }
                 notifyEntity.KnOkyakuse = customerEntity.KnOkyakuse;
                 notifyEntity.KnOkyakume = customerEntity.KnOkyakume;
@@ -626,21 +627,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     && string.IsNullOrWhiteSpace(customerEntity.KnOkyakume)
                     && string.IsNullOrWhiteSpace(customerEntity.KjOkyakum))
                 {
-                    notifyEntity.FgNew = "1";
+                    notifyEntity.FgNew = L2Constant.TVWL225TConst.FG_NEW.New;
                 }
                 else
                 {
-                    notifyEntity.FgNew = "0";
+                    notifyEntity.FgNew = L2Constant.TVWL225TConst.FG_NEW.Existing;
                 }
 
                 //来店予定有フラグレコード1件以上ありなら1、以外は0
                 if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
                 {
-                    notifyEntity.FgYotei = "1";
+                    notifyEntity.FgYotei = L2Constant.TVWL225TConst.FG_YOTEI.On;
                 }
                 else
                 {
-                    notifyEntity.FgYotei = "0";
+                    notifyEntity.FgYotei = L2Constant.TVWL225TConst.FG_YOTEI.Off;
                 }
 
                 notifyEntity.FgToho = info.FgToho;
@@ -653,11 +654,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //複数予約フラグ
                 if (info.PlanInfoList != null && info.PlanInfoList.Count > 1)
                 {
-                    notifyEntity.FgYoyaku = "1";
+                    notifyEntity.FgYoyaku = L2Constant.TVWL225TConst.FG_YOYAKU.MultipleItems;
                 }
                 else
                 {
-                    notifyEntity.FgYoyaku = "0";
+                    notifyEntity.FgYoyaku = L2Constant.TVWL225TConst.FG_YOYAKU.OneItem;
                 }
 
                 //来店通知来店目的名称
@@ -683,20 +684,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(notifyEntity.CdKaisya,notifyEntity.CdTenpo, carVclCd, carCstmr);
                 if (string.IsNullOrEmpty(notifyEntity.FgRyuui))
                 {
-                    notifyEntity.FgRyuui = "0";
+                    notifyEntity.FgRyuui = L2Constant.TVWL225TConst.FG_RYUUI.Off;
                 }
                 else {
-                    notifyEntity.FgRyuui = "1";
+                    notifyEntity.FgRyuui = L2Constant.TVWL225TConst.FG_RYUUI.On;
                 }
 
                 //特別関係有無フラグ
                 if (string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi1) && string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi2))
                 {
-                    notifyEntity.FgTokubetu = "0";
+                    notifyEntity.FgTokubetu = L2Constant.TVWL225TConst.FG_TOKUBETU.Off;
                 }
                 else
                 {
-                    notifyEntity.FgTokubetu = "1";
+                    notifyEntity.FgTokubetu = L2Constant.TVWL225TConst.FG_TOKUBETU.On;
                 }
 
                 //誕生日フラグ
@@ -705,7 +706,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //eケア有無フラグ
                 notifyEntity.FgEkea = this.DbContext.NotifyVisitRepository.GetFgEkea(notifyEntity.CdKaisya, carVclCd, carCstmr);
 
-                notifyEntity.CdUkest = "00";
+                notifyEntity.KjKyayobi1 = customerEntity.KjKyayobi1;
+                notifyEntity.KjKyyobit1 = customerEntity.KjKyyobit1;
+                notifyEntity.KjKyayobi2 = customerEntity.KjKyayobi2;
+                notifyEntity.KjKyyobit2 = customerEntity.KjKyyobit2;
+                notifyEntity.CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Untreated;
                 notifyEntity.FgSraiten = info.FgSraiten;
                 notifyEntity.DtZraiten = info.DtZraiten;
                 notifyEntity.DtSakusei = DateTime.Now;
