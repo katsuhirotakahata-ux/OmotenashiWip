@@ -222,6 +222,8 @@
     <Content Include="Image\cake.png" />
     <Content Include="Image\caution.png" />
     <Content Include="Image\close.png" />
+    <Content Include="Image\Common\bunkatu.png" />
+    <Content Include="Image\Common\ChipIcon01.png" />
     <Content Include="Image\e_care.png" />
     <Content Include="Image\lexus_logo.png" />
     <Content Include="Image\LoadingIcon.png" />
