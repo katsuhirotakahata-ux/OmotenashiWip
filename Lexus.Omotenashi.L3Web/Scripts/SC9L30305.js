@@ -526,7 +526,7 @@ $(function () {
             return L30305Const.FUNC_ID + '@' + L30305Model.Setting.CdKaisya + L30305Model.Setting.CdTenpo;
         };
     }
-    gPushQueue.pushIntervalTimer = 100;
+    gPushQueue.pushIntervalTimer = 2000;
 
 
     // メッセージキューコールバックを設定
