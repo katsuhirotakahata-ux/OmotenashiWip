@@ -32,9 +32,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
     public class SC9L30321Repository : L3BaseRepository, ISC9L30321Repository
     {
         public class StaffSchedule {
-            public string Status { get; set; }
-            public string ReturnTime { get; set; }
             public string Destination { get; set; }
+            public string ReturnTime { get; set; }
+            public string Status { get; set; }
+
+            public StaffSchedule()
+            {
+                Destination = string.Empty;
+                ReturnTime = string.Empty;
+                Status = string.Empty;
+            }
         }
 
         /// <summary>
@@ -98,9 +105,28 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
             if (dt.Rows.Count > 0)
             {
-                result.ReturnTime = ((DateTime)dt.Rows[0][StaffScheduleT_DTO.DT_SCHEDULE_END]).ToString("HH:mm");
-                result.Destination = dt.Rows[0][StaffScheduleT_DTO.MJ_SCHEDULE].ToString();
-                result.Status = dt.Rows[0][StaffScheduleT_DTO.KB_SCHEDULE].ToString();
+                var wrapper = new Func<DataRow, string, object, object>((row, colName, def) =>
+                {
+                    if (row[colName] == DBNull.Value)
+                    {
+                        return def;
+                    }
+                    else
+                    {
+                        return row[colName];
+                    }
+                });
+                DateTime? returnTime = (DateTime?)wrapper(dt.Rows[0], StaffScheduleT_DTO.DT_SCHEDULE_END, null);
+                if (returnTime.HasValue)
+                {
+                    result.ReturnTime = returnTime.Value.ToString("HH:mm");
+                }
+                else
+                {
+                    result.ReturnTime = string.Empty;
+                }
+                result.Destination = wrapper(dt.Rows[0], StaffScheduleT_DTO.MJ_SCHEDULE, string.Empty).ToString();
+                result.Status = wrapper(dt.Rows[0], StaffScheduleT_DTO.KB_SCHEDULE, string.Empty).ToString();
             }
 
             return result;

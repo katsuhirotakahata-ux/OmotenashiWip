@@ -79,6 +79,9 @@
          margin: 1px 1px 1px 1px;
          width: auto;
      }
+     .L30302-company-name {
+         margin: 0px 4px 0px 4px;
+     }
      .L30302-blinking {
          animation: blink 1.0s ease-in-out infinite alternate;
          -moz-animation: blink 1.0s ease-in-out infinite alternate;

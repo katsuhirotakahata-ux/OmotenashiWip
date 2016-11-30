@@ -346,6 +346,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.FG_TANJYOBI,
                         L225T.FG_NEW,
 
+                        L227T.CD_RTT,
+                        L227T.CD_CSTMR,
+                        L227T.CD_KAOTUTI,
+
+                        L226T.CD_KAOTUTI,
+                        L226T.MJ_SKAOIMG,
+
                         L224V.CD_SYAIN,
                         L224V.KJ_SYAINMEI,
 
@@ -358,7 +365,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         
                         L010T.CD_CSTMR,
                         L010T.KB_SEX,
-                        L010T.MJ_SKAOIMG,
+                        --L010T.MJ_SKAOIMG,
                         L010T.MJ_RTMEMO
                       FROM
                         TVWL310T L310T
@@ -386,6 +393,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL224V L224V
                       ON
                         L225T.CD_OUTAISC = L224V.CD_SYAIN
+                      LEFT JOIN
+                        TVWL227T L227T
+                      ON
+                        L310T.CD_RTT = L227T.CD_RTT
+                      LEFT JOIN
+                        TVWL226T L226T
+                      ON
+                        L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
                       WHERE
                             L310T.CD_RTT    = :rttId
                         AND L310T.CD_KAISYA = :kaisyaCd
@@ -544,10 +559,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       SELECT
                         L227T.CD_RTT,
                         L227T.CD_CSTMR,
+                        L227T.CD_KAOTUTI,
                         L227T.KB_ZOKUGARA,
                         L010T.CD_KAISYA,
                         L010T.CD_CSTMR,
-                        L010T.MJ_SKAOIMG
+                        --L010T.MJ_SKAOIMG,
+                        L226T.MJ_SKAOIMG
                       FROM
                         TVWL227T L227T -- 来店/客リストテーブル
                       LEFT JOIN
@@ -559,6 +576,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       ON
                             L227T.CD_RTT   =  L310T.CD_RTT
                         AND L227T.CD_CSTMR =  L310T.CD_CSTMR
+                      LEFT JOIN
+                        TVWL226T L226T
+                      ON
+                        L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
                       WHERE
                             L227T.CD_RTT     =  :rttId
                         AND L310T.DD_TAITEN  IS NULL

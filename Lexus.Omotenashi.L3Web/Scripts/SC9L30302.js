@@ -531,7 +531,9 @@ var closePopUpTeicyaJisseki;
          * @param {string} url
          * @param {number} height
          * @param {number} width
-        this._popup = function(url, height, width) {
+        */
+        /*
+        this._popup = function (url, height, width) {
             $('#popup').dialog({
                 autoOpen: true,
                 dialogClass: 'no-titlebar L30302-shadow',
