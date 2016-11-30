@@ -24,6 +24,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         private IIC9L20136Repository _IC9L20136Repository;
         private IIC9L20137Repository _IC9L20137Repository;
         private IReceptionRepository _ReceptionRepository;
+        private IIC9L20141Repository _IC9L20141Repository;
         #endregion
 
         #region コンストラクタ
@@ -81,6 +82,10 @@ namespace Lexus.Omotenashi.L2DbAccess
         public IReceptionRepository ReceptionRepository
         {
             get { return _ReceptionRepository ?? (_ReceptionRepository = new ReceptionRepository(this)); }
+        }
+        public IIC9L20141Repository IC9L20141Repository
+        {
+            get { return _IC9L20141Repository ?? (_IC9L20141Repository = new IC9L20141Repository(this)); }
         }
         #endregion
     }
