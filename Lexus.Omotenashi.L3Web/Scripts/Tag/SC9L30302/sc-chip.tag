@@ -84,9 +84,13 @@
              break;
          case '2':
              self.backColor = 'L30302-sc-color-outside';
-             if (!L3Common.isNullOrEmpty(self.app.staffs[self.id].end)) {
+             if (!L3Common.isNullOrEmpty(self.app.staffs[self.id].end) &&
+                 self.app.staffs[self.id].end != '') {
                 self.isDisplayEnd = true;
                 self.end = self.app.staffs[self.id].end;
+             }
+             else {
+                self.isDisplayEnd = false;
              }
              if (self.detail != '') {
                  self.status = self.detail;
