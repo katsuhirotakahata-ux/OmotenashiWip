@@ -118,50 +118,53 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // 新規の場合のみ入力値のチェック処理を実施する
-                // 車番エンジン認識陸支名称
-                //陸支コードDB存在チェック
-                if (!string.IsNullOrEmpty(rikusimKj))
+                if (flgToho == "0")
                 {
-                    int rikushCount = this.Context.NotifyVisitService.CheckRikush(rikusimKj);
-
-                    if (rikushCount < 1)
+                    // 車番エンジン認識陸支名称
+                    //陸支コードDB存在チェック
+                    if (!string.IsNullOrEmpty(rikusimKj))
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"陸支名がマスタに存在しません。\"" + "})";
-                    }
-                }
+                        int rikushCount = this.Context.NotifyVisitService.CheckRikush(rikusimKj);
 
-                // 車番エンジン認識車種区分
-                if (!string.IsNullOrEmpty(noSyasyuKb))
-                {
-                    Regex regex = new Regex(@"^[0-9]+$");
-                    if (!regex.IsMatch(noSyasyuKb))
-                    {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"車両区分は数字で入力してください。\"" + "})";
+                        if (rikushCount < 1)
+                        {
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"陸支名がマスタに存在しません。\"" + "})";
+                        }
                     }
-                }
 
-                // 車番エンジン認識業態コード
-                if (!string.IsNullOrEmpty(noGyotaiCd))
-                {
-                    Regex regex = new Regex(@"^[a-zA-Zあ-を]+$");
-                    if (!regex.IsMatch(noGyotaiCd))
+                    // 車番エンジン認識車種区分
+                    if (!string.IsNullOrEmpty(noSyasyuKb))
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"業態コードはひらがな・英字で入力してください。\"" + "})";
+                        Regex regex = new Regex(@"^[0-9]+$");
+                        if (!regex.IsMatch(noSyasyuKb))
+                        {
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"車両区分は数字で入力してください。\"" + "})";
+                        }
                     }
-                }
 
-                // 車番エンジン認識整理番号
-                if (!string.IsNullOrEmpty(noSeiriNo))
-                {
-                    Regex regex = new Regex(@"^[0-9]+$");
-                    if (!regex.IsMatch(noSeiriNo))
+                    // 車番エンジン認識業態コード
+                    if (!string.IsNullOrEmpty(noGyotaiCd))
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"整理番号は数字で入力してください。\"" + "})";
+                        Regex regex = new Regex(@"^[a-zA-Zあ-を]+$");
+                        if (!regex.IsMatch(noGyotaiCd))
+                        {
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"業態コードはひらがな・英字で入力してください。\"" + "})";
+                        }
                     }
-                }
-                else
-                {
-                    return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"整理番号は必須です。\"" + "})";
+
+                    // 車番エンジン認識整理番号
+                    if (!string.IsNullOrEmpty(noSeiriNo))
+                    {
+                        Regex regex = new Regex(@"^[0-9]+$");
+                        if (!regex.IsMatch(noSeiriNo))
+                        {
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"整理番号は数字で入力してください。\"" + "})";
+                        }
+                    }
+                    else
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"整理番号は必須です。\"" + "})";
+                    }
                 }
 
                 //カナ氏名（性）

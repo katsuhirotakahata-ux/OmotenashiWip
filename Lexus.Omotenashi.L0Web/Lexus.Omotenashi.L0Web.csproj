@@ -255,6 +255,7 @@
     <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
     <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
     <Content Include="Scripts\SC9L00402.js" />
+    <Content Include="Scripts\SC9L00402PopUp.js" />
     <Content Include="Views\CalendarTest\index.html" />
     <Content Include="Views\Clock\index.html" />
     <Content Include="Views\ColorPickerTest\index.html" />

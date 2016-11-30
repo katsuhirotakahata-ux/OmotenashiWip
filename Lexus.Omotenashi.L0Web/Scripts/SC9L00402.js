@@ -69,7 +69,8 @@ $(function () {
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
         var flgToho = $("#flgToho").val();
-        var visitPurposeSel = $("#visitPurposeSel").val();
+        //var visitPurposeSel = $("#visitPurposeSel").val();
+        var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 
         $.ajax({
@@ -128,7 +129,8 @@ function BindRowCliceEvent() {
         var NoTel = $("#item_NoTel", this).val().trim();
         var CdDcstmr = $("#item_CdDcstmr", this).val();
         var flgToho = $("#flgToho").val();
-        var visitPurposeSel = $("#visitPurposeSel").val();
+        //var visitPurposeSel = $("#visitPurposeSel").val();
+        var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 
         $.ajax({
@@ -169,16 +171,17 @@ function BindRowCliceEvent() {
 
 // popUpクローズ処理
 function ClosePopUp(data) {
-    if ((typeof window.parent.SC9L00402ClosePopUp) !== "function") {
-        return;
+    if (data == null) {
+        if (window.parent.SC9L00402 != undefined && (typeof window.parent.SC9L00402.Cancel) !== "function") {
+            return;
+        }
+        window.parent.SC9L00402.Cancel();
     }
-    if ($("#displayMode").val() != "") {
-        //画面表示モードに指定あり（通知追加用）の場合
-        window.parent.SC9L00402ClosePopUp();
-    } else {
-        //画面表示モードに指定なし（共通用）の場合
-        //登録した「車両ID」「顧客ID」を呼び出し元画面へ返却して終了する
-        window.parent.SC9L00402ClosePopUp(data.CdVcl, data.CdCstmr);
+    else {
+        if (window.parent.SC9L00402 != undefined && (typeof window.parent.SC9L00402.SelectCustomer) !== "function") {
+            return;
+        }
+        window.parent.SC9L00402.SelectCustomer(data.CdVcl, data.CdCstmr);
     }
 }
 
