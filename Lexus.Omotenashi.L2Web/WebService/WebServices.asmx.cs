@@ -1258,6 +1258,103 @@ namespace Lexus.Omotenashi.L2Web.WebService
             Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return resData;
         }
+
+
+        /// <summary>
+        /// 来店目的登録IF
+        /// </summary>
+        /// <param name="paraXml">パラメータXml</param>
+        /// <returns>実行結果</returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L20141ResponseXmlData IC9L20141(string paraXml)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+
+            // RequestXML
+            IC9L20141RequestXmlData xmlData = null;
+
+            // ResponseXML
+            IC9L20141ResponseXmlData resData = null;
+
+            // 受信時間
+            DateTime rcvTime = DateTime.Now;
+
+            // 終了コード
+            string resultCode = WebServiceUtil.Succeed;
+
+            // Message
+            string message = string.Empty;
+
+            // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACE_AUTHENTICATION, rcvTime, true, paraXml);
+            // サービスコンテキスト
+            l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_FACE_AUTHENTICATION);
+
+            using (StringReader reader = new StringReader(paraXml))
+            {
+                try
+                {
+                    try
+                    {
+                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
+                        xmlData = (IC9L20141RequestXmlData)inXml.Deserialize(reader);
+                    }
+                    catch (Exception e)
+                    {
+                        throw new XmlException();
+                    }
+
+                    // リクエストデータの項目チェックを実施
+                    l2ServiceContext.IC9L20141Service.CheckAndSaveData(xmlData);
+                }
+                catch (L2WebServiceException wex)
+                {
+                    // トランザクション終了[ロールバック]
+                    l2ServiceContext.Abort();
+                    resultCode = wex.ResultCode;
+                    message = wex.Message;
+                }
+                catch (XmlException xmlEx)
+                {
+                    // トランザクション終了[ロールバック]
+                    l2ServiceContext.Abort();
+                    resultCode = WebServiceUtil.XmlError;
+                    message = xmlEx.Message;
+                    Log.Error(message);
+                }
+                catch (Exception ex)
+                {
+                    // トランザクション終了[ロールバック]
+                    l2ServiceContext.Abort();
+                    resultCode = WebServiceUtil.SystemError;
+                    message = ex.Message;
+                    Log.Error(message);
+                    Log.Error(ex.StackTrace);
+                }
+                finally
+                {
+                    // ResponseXML生成
+                    resData = l2ServiceContext.IC9L20141Service.CreateResponseXml(resultCode, message, rcvTime);
+
+                    using (StringWriter writer = new StringWriter())
+                    {
+                        XmlSerializer outXml = new XmlSerializer(typeof(IC9L20134ResponseXmlData));
+                        outXml.Serialize(writer, resData);
+
+                        // エビデンス出力
+                        WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_WELCOME_ANSWER, rcvTime, false, writer.ToString());
+
+                        Log.Info(writer.ToString());
+                    }
+                }
+
+                Log.Info(string.Format("{0} WebService End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                return resData;
+            }
+        }
+
         #endregion
 
         #region 非公開関数
