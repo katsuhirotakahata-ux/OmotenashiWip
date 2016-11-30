@@ -420,7 +420,7 @@ OC9L00213.getModel = function () {
                 okyakuseKn: $('#kanasei', element).val(),
                 okyakumeKn: $('#kanamei', element).val(),
                 okyakumKj: $('#kanzime', element).val(),
-                zokugaraKb: $('.inputRowBoxArea .activebtn', element).index(),
+                zokugaraKb: zokugaraKb,
                 actionFlg: 0, //added
             };
             data['visitorList'].push(visitorInfo);
@@ -436,7 +436,7 @@ OC9L00213.getModel = function () {
                 okyakuseKn: $('#kanasei', element).val(),
                 okyakumeKn: $('#kanamei', element).val(),
                 okyakumKj: $('#kanzime', element).val(),
-                zokugaraKb: $('.inputRowBoxArea .activebtn', element).index(),
+                zokugaraKb: zokugaraKb,
                 actionFlg: 1,  //modified
             };
             data['visitorList'].push(visitorInfo);
