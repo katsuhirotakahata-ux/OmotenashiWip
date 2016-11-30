@@ -55,26 +55,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         //public static readonly string TAITEN = L3Constant.DB.KB_ZAITEN.STAY;
 
-
-        /// <summary>
-        /// 通知ID定義
-        /// </summary>
-        public static class PushNotificationID
-        {
-            /// <summary>
-            /// 駐車エリア管理へ通知
-            /// </summary>
-            public const string PARKING = "4110";
-            /// <summary>
-            /// お客様行先管理へ通知
-            /// </summary>
-            public const string CUSTOMER = "4120";
-            /// <summary>
-            /// 退店リストへ通知
-            /// </summary>
-            public const string OUTSIDE = "4130";
-        }
-
         #endregion
 
 
@@ -130,44 +110,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
             if (ret == ReturnCode.SUCCESS)
             {
-                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ExistKbn);
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOutCancel(FUNC_ID, ck, ro.RttCd, ro.ExistKbn);
                 return ReturnCode.SUCCESS;
             }
             return ret;
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="ck">共通Commonkey</param>
-        /// <param name="cdRtt">通知ID</param>
-        /// <param name="panousya">納車時駐車エリアコード [直前の駐車エリアコード]</param>
-        /// <returns></returns>
-        public int PushVisitor(CommonKey ck, string cdRtt, string panousya)
-        {
-            int ret = 0;
-            var context = new L0ServiceContext("SC9L30305");
-            var param = new Dictionary<string, string>();
-            param[PushNotify.KAISYA_CD] = ck.KaisyaCd;
-            param[PushNotify.TENPO_CD] = ck.TenpoCd;
-            param[PushNotify.RTT_CD] = cdRtt;
-            param[PushNotify.VISITOR_ZAITEN_KB] = 
-            param[PushNotify.DELIVERY_PARKING_AREA] = panousya;
-
-            //To:お客様行先管理[SC9L30302] 4120
-            ret = this.PushData(context, ck, ((int)PushNotify.ID.VISITOR_TENPO_OUT_VISITOR).ToString(), param);
-            if (ret != ReturnCode.SUCCESS) return ret;
-
-            //To:退店リスト[SC9L30305] 4190
-            ret = this.PushData(context, ck, ((int)PushNotify.ID.VISITOR_TENPO_OUT_TAITEN).ToString(), param);
-            if (ret != ReturnCode.SUCCESS) return ret;
-
-            //To:来店表示(管理モニター)[SC9L20115] 2250
-            ret = this.PushData(context, ck, ((int)PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_RAITEN).ToString(), param);
-
-            return ret;
-        }
-
 
         /// <summary>
         /// 
@@ -215,9 +162,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             Dictionary<string, string> ret = new Dictionary<string, string>();
 
-            ret.Add(((int)PushNotify.ID.VISITOR_TENPO_OUT_VISITOR).ToString(), "VISITOR_TENPO_OUT_VISITOR");                //To:お客様行先管理[SC9L30302] 4120
-            ret.Add(((int)PushNotify.ID.VISITOR_TENPO_OUT_TAITEN).ToString(), "VISITOR_TENPO_OUT_TAITEN");                  //To:退店リスト[SC9L30305] 4190
-            ret.Add(((int)PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_RAITEN).ToString(), "VISITOR_TENPO_OUT_CANCEL_RAITEN");    //To:来店表示(管理モニター)[SC9L20115] 2250
+            ret.Add(((int)PushNotify.ID.VISITOR_TENPO_OUT_TAITEN).ToString(), "VISITOR_TENPO_OUT_TAITEN"); //To:退店リスト[SC9L30305] 4190
 
             return ret;
         }

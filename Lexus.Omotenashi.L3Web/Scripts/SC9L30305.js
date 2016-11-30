@@ -414,7 +414,8 @@ var app = {
 
                             if (L3Common.isNullOrEmpty(customer.MjSkaoimg)) {
                                 visitor.facePix = L30305Const.NO_PICTURE;
-                            } else {
+                            }
+                            else {
                                 visitor.facePix = customer.MjSkaoimg;
                             }
 
@@ -426,7 +427,8 @@ var app = {
                             for (var i = 0; i < customer.MjSkaoimgs.length; i++) {
                                 if (L3Common.isNullOrEmpty(customer.MjSkaoimgs[i])) {
                                     visitor.companionImages[i] = L30305Const.NO_PICTURE;
-                                } else {
+                                }
+                                else {
                                     visitor.companionImages[i] = customer.MjSkaoimgs[i];
                                 }
                             }
@@ -459,23 +461,7 @@ var app = {
 
             //API実行成功の場合
             p.done(function (response) {
-                if (response == 0) {
-
-                    //PUSH通知　　
-                    var ps = L3Common.post(L30305Model.Setting.Action.PushVisitor,
-                        {
-                            cdRtt:data.rttId,
-                            panousya:L30305Model.Data[data.rttId]
-                        });
-                    ps.done(function (res) {
-                        if (res != 0) {
-                            log.error(res, '退店リスト通知失敗');
-                        }
-                    });
-
-                    ps.fail(function (res) {
-                        log.error(res, '退店リスト通知失敗');
-                    });
+                if (response == L3Const.ERR_CODE.SUCCESS) {
                 }
                 else {
                     log.error(res, '退店キャンセル処理API失敗');
@@ -563,8 +549,6 @@ $(function () {
 
             // 監視対象IDを設定
             var pushIds = [];   // IDリスト
-
-            //pushIds.push(L30305Const.RECEIVE_NOTIFY.OUTSIDE);
             for (var id in L30305Model.NofityNo) {
                 pushIds.push(Number(id));
             }

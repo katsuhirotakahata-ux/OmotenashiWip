@@ -23,16 +23,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         int RegistOutside(CommonKey ck, RegistOutside ro);
 
         /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="ck">Commonkey</param>
-        /// <param name="cdRtt">通知ID</param>
-        /// <param name="panousya">納車時駐車エリアコード</param>
-        /// <returns></returns>
-        int PushVisitor(CommonKey ck, string cdRtt, string panousya);
-
-
-        /// <summary>
         /// PUSH通知番号の取得
         /// </summary>
         /// <returns></returns>

@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          ON L225T.CD_VCL    = L011T.CD_VCL
                   WHERE
                         L310T.CD_KAISYA = :CD_KAISYA
-                    AND L310T.CD_TENPO = :CD_TENPO
+                    AND L310T.CD_TENPO  = :CD_TENPO
                     AND L310T.KB_DELETE = :KB_DELETE
                     AND L310T.DD_TAITEN >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
                     AND L310T.DD_TAITEN <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')";

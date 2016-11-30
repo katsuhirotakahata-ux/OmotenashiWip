@@ -126,9 +126,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult RegistInside(string id, string chipNo)
         {
             var ck = CreateCommonKey();
+            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
             var outsideInfo = new RegistOutside();
-            outsideInfo.RttCd = Int32.Parse(id);
+            outsideInfo.RttCd = Decimal.Parse(id);
             outsideInfo.ExistKbn = VisitorTenpoOutService.KB_TAITEN.CANCEL;
             outsideInfo.ChipNo = Decimal.Parse(chipNo);
 
@@ -162,30 +163,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
-            
+
+            Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Json(ret);
         }
-
-        
-        
-        /// <summary>
-        /// 退店登録取り消し通知
-        /// </summary>
-        /// <param name="cdRtt"></param>
-        /// <param name="panousya"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult PushVisitor(string cdRtt, string panousya)
-        {
-            var ck = CreateCommonKey();
-
-            // 店内お客様位置登録API呼び出し
-            var ret = _serviceContext.SC9L30305.PushVisitor(ck, cdRtt, panousya);
-
-            return Json(ret, JsonRequestBehavior.AllowGet);
-        }
-
-
 
         /// <summary>
         /// PUSH通知番号の取得
