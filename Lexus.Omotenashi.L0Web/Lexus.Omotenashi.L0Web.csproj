@@ -222,6 +222,7 @@
     <Content Include="Image\cake.png" />
     <Content Include="Image\caution.png" />
     <Content Include="Image\close.png" />
+    <Content Include="Image\Common\btn_bg.png" />
     <Content Include="Image\Common\bunkatu.png" />
     <Content Include="Image\Common\ChipIcon01.png" />
     <Content Include="Image\e_care.png" />
