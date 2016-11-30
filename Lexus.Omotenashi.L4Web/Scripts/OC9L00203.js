@@ -1627,7 +1627,10 @@ var selectId = '';
             if (!date) {
                 return '';
             }
-
+          // 和暦変換
+            if (format == '和暦') {
+              return OC9L00203.getWarekiDateString(date);
+            }
             var iFormat,
                 dayNamesShort =
                 (settings ? settings.dayNamesShort : null) || this._defaults.dayNamesShort,
@@ -5288,6 +5291,28 @@ $(function() {
         showOn: 'input-button',
     });
 
+  /**
+  * 年月と週の選択機能の無いカレンダーを表示する。
+  * 表示する形式を和暦に変更したもの
+  *
+  * @param {boolean} showWeek 週を表示するかを判断する真偽値です。
+  * @param {boolean} showMonth 月選択機能を使用するかを判断する真偽値です。
+  * @param {boolean} showTodayButton
+  * 「今日」ボタンを表示するかを判断する真偽値です。
+  * @param {boolean} showCancelButton
+  * 「キャンセル」ボタンを表示するかを判断する真偽値です。
+  * @param {string} dateFormat 日付の表示方法を指定します。
+  */
+    $('.day-picker-wareki').datepicker({
+      showWeek: false,
+      showMonth: false,
+      showTodayButton: true,
+      showCancelButton: true,
+      showOn: 'input-button',
+      changeMonth: true,
+      changeYear: true,
+      altFormat: '和暦',
+    });
 
     /**
     * 週の部分にマウスオーバーすると、同じ行の日付を選択状態にする。
@@ -5557,3 +5582,22 @@ function getCurrentDay(id) {
         return null;
     }
 }
+
+OC9L00203 = function () {
+};
+/**
+ * 日付を 元号○年○月○日 のフォーマットで取得する
+ * @param {Date} date - 対象日付
+ * @return {string} 元号○年○月○日 にフォーマットされた文字列
+ */
+OC9L00203.getWarekiDateString = function (date) {
+  var wareki = "";
+  if (date) {
+    wareki = date.toLocaleDateString("ja-JP-u-ca-japanese",
+    { era: "long", year: "numeric", month: "long", day: "numeric" });
+    // IE11では取得した和暦が'月‎月'の3文字(中央に不明な空白文字)となる場合がある
+    // ※文字コード '月'8206 '‎'24180 '月'8206
+    wareki = wareki.replace("月‎月", "月");
+  }
+  return wareki;
+};
