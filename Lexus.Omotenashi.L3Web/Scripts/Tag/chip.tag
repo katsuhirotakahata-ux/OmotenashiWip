@@ -228,10 +228,10 @@
                         <span style="overflow: hidden; width: 40%; text-align: left;">
                             {visitor.vehicle}
                         </span>
-                        <span style="overflow: hidden; width: 20%; text-align: center;">
+                        <span style="overflow: hidden; width: 18%; text-align: center;">
                             {visitor.number}
                         </span>
-                        <span style="overflow: hidden; width: 40%; text-align: right;">
+                        <span style="overflow: hidden; width: 42%; text-align: right;">
                             テーブル：{visitor.tableNo}
                         </span>
                     </div>
@@ -317,6 +317,7 @@
 
      /**
       * 来店目的名称取得
+      * @param {string} code - 来店目的コード
       */
      self.getPurpose = function(code) {
          if (self.app.areas[self.areaCd].category == '04') {
