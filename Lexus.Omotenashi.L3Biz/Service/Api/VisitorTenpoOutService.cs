@@ -267,14 +267,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 SqlTraceLog(LogDiv.SQL_START, "ClearTeicya");
                 count = this.DbContext.visitorTenpoOut.ClearTeicya(visitor,strchipKbn, customerID);
                 SqlTraceLog(LogDiv.SQL_END, "ClearTeicya");
-                if (count == 0)
-                {
-                    //更新0件の場合はError
-                    throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.ClearTeicya "
-                                                        + " visitor.CdKaisya:" + visitor.CdKaisya
-                                                        + " visitor.CdTenpo:"  + visitor.CdTenpo
-                                                        + " visitor.CdRtt:"    + visitor.CdRtt.ToString());
-                }
+                //if (count == 0)
+                //{
+                //    //更新0件の場合はError
+                //    throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.ClearTeicya "
+                //                                        + " visitor.CdKaisya:" + visitor.CdKaisya
+                //                                        + " visitor.CdTenpo:"  + visitor.CdTenpo
+                //                                        + " visitor.CdRtt:"    + visitor.CdRtt.ToString());
+                //}
             }
             
 

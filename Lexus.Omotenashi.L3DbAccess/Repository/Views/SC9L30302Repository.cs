@@ -51,9 +51,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <returns></returns>
         public DataTable GetTableNums(string kaisyaCd, string tenpoCd, string areaCd)
         {
-            using (var cmd = this.Connection.CreateCommand())
+            using (var cmd = Connection.CreateCommand())
             {
-
                 cmd.CommandText =
                     @"-- お客様行先管理画面(SC9L30302)
                       SELECT
@@ -87,7 +86,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <returns></returns>
         public DataTable GetAreaData(string kaisyaCd, string tenpoCd, string areaCd = null)
         {
-            using (var cmd = this.Connection.CreateCommand())
+            using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面(SC9L30302)
@@ -163,7 +162,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <returns></returns>
         public DataTable GetAllVisitors(string kaisyaCd, string tenpoCd)
         {
-            using (var cmd = this.Connection.CreateCommand())
+            using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面(SC9L30302)
@@ -206,8 +205,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string KB_ONAJI = "KB_ONAJI";          // お客様名同一フラグ
         public const string KN_OKYAKUSE = "KN_OKYAKUSE";    // 名義カナ姓
         public const string KN_OKYAKUME = "KN_OKYAKUME";    // 名義カナ名
-        public const string KN_SIYOSEI = "KN_SIYOSEI";       // 使用者カナ姓
-        public const string KN_SIYOMEI = "KN_SIYOMEI";       // 使用者カナ名
+        public const string KN_SIYOSEI = "KN_SIYOSEI";      // 使用者カナ姓
+        public const string KN_SIYOMEI = "KN_SIYOMEI";      // 使用者カナ名
         public const string MJ_SKAOIMG = "MJ_SKAOIMG";      // 顔写真パス
         public const string KJ_KYYOBIT1 = "KJ_KYYOBIT1"; 
         public const string KJ_KYAYOBI1 = "KJ_KYAYOBI1";
@@ -299,7 +298,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <returns></returns>
         public DataTable GetVisitorInfo(string kaisyaCd, string tenpoCd, int rttId, int chipNo)
         {
-            using (var cmd = this.Connection.CreateCommand())
+            using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面(SC9L30302)
@@ -396,7 +395,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       LEFT JOIN
                         TVWL227T L227T
                       ON
-                        L310T.CD_RTT = L227T.CD_RTT
+                            L310T.CD_RTT   = L227T.CD_RTT
+                        AND L310T.CD_CSTMR = L227T.CD_CSTMR
                       LEFT JOIN
                         TVWL226T L226T
                       ON
@@ -428,10 +428,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <returns></returns>
         public DataTable GetStaffData(string kaisyaCd, string tenpoCd)
         {
-            DataTable dt = new DataTable();
+            var dt = new DataTable();
             DateTime today = DateTime.Now.Date;
 
-            using (var cmd = this.Connection.CreateCommand())
+            using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面
@@ -505,11 +505,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
+        /// <param name="areaCd"></param>
         /// <param name="kbManseki"></param>
         /// <returns></returns>
         public int SetMansekiFlag(string kaisyaCd, string tenpoCd, string areaCd, string kbManseki)
         {
-            using (var cmd = this.Connection.CreateCommand())
+            using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面
@@ -535,8 +536,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":cdTenpo", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":cdTarea", areaCd));
 
-                int count = 0;
-                count = ExecuteNonQuery(cmd);
+                int count = ExecuteNonQuery(cmd);
                 return count;
             }
         }
@@ -547,12 +547,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
         /// <returns></returns>
         public DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo)
         {
-            DataTable dt = new DataTable();
+            var dt = new DataTable();
 
-            using (var cmd = this.Connection.CreateCommand())
+            using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面
@@ -603,13 +604,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <summary>
         /// 留意事項取得
         /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
         public DataTable GetNotes(string kaisyaCd, string tenpoCd, int cstmrCd)
         {
-            DataTable dt = new DataTable();
+            var dt = new DataTable();
 
-            using (var cmd = this.Connection.CreateCommand())
+            using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面
@@ -642,13 +645,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
-        /// <param name="chipNo"></param>
         /// <returns></returns>
         public IEnumerable<string> GetAreaCode(string kaisyaCd, string tenpoCd, int rttId)
         {
-            DataTable dt = new DataTable();
+            var dt = new DataTable();
 
-            using (var cmd = this.Connection.CreateCommand())
+            using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面

@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        DataTable GetAreaData(string kaisyaCd, string tenpoCd, string areaCd);
+        DataTable GetAreaData(string kaisyaCd, string tenpoCd, string areaCd = null);
         /// <summary>
         /// 来店者情報取得
         /// </summary>
