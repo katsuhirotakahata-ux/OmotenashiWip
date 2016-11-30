@@ -1291,6 +1291,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
             WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACE_AUTHENTICATION, rcvTime, true, paraXml);
             // サービスコンテキスト
             l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_FACE_AUTHENTICATION);
+            // トランザクション開始
+            l2ServiceContext.Start();
 
             using (StringReader reader = new StringReader(paraXml))
             {
@@ -1298,7 +1300,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 {
                     try
                     {
-                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L20130RequestXmlData));
+                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L20141RequestXmlData));
                         xmlData = (IC9L20141RequestXmlData)inXml.Deserialize(reader);
                     }
                     catch (Exception e)
@@ -1340,7 +1342,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     using (StringWriter writer = new StringWriter())
                     {
-                        XmlSerializer outXml = new XmlSerializer(typeof(IC9L20134ResponseXmlData));
+                        XmlSerializer outXml = new XmlSerializer(typeof(IC9L20141ResponseXmlData));
                         outXml.Serialize(writer, resData);
 
                         // エビデンス出力

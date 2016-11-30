@@ -164,84 +164,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
             public static readonly int Message = 1;
         }
 
-        ///// <summary>
-        ///// DB更新内容
-        ///// </summary>
-        //public static class ItemUpdate
-        //{
-        //    /// <summary>
-        //    /// 状態区分：新規(比較用)
-        //    /// </summary>
-        //    public static readonly int numSinkiZyotaiKb = 0;
-
-        //    /// <summary>
-        //    /// 状態区分：登録済み(比較用)
-        //    /// </summary>
-        //    public static readonly int numTourokuZyotaiKb = 4;
-
-        //    /// <summary>
-        //    /// 状態区分：新規(更新用)
-        //    /// </summary>
-        //    public static readonly string mjSinkiZyotaiKb = "0";
-
-        //    /// <summary>
-        //    /// 状態区分：登録済み(更新用)
-        //    /// </summary>
-        //    public static readonly string mjTourokuZyotaiKb = "4";
-        //}
-
-        ///// <summary>
-        ///// DBの検索結果の取得箇所指定
-        ///// </summary>
-        //public static class ItemSelect
-        //{
-        //    /// <summary>
-        //    /// 検索結果の最初の行を指定
-        //    /// </summary>
-        //    public static readonly int numLineIndex = 0;
-        //}
-
-        ///// <summary>
-        ///// Push通知の内容
-        ///// </summary>
-        //public static class ItemPush
-        //{
-        //    //新規/既存紐付無
-        //    public static readonly string sinkiOrNolinkTutiId = "2220";
-
-        //    //既存紐付有
-        //    public static readonly string linkingTutiId = "2230";
-        //}
-
         /// <summary>
         /// エラー発生時の処理終了コード
         /// </summary>
         public static class ItemError
         {
             /// <summary>
-            /// おもてなし_顧客基本のデータ存在エラー
+            /// データ存在エラー
             /// </summary>
-            public static readonly string kokyakukihonError = "1101";
+            public static readonly string MandatoryError = "1101";
 
             /// <summary>
-            /// 顧客関連性のデータ存在エラー
+            /// データ登録エラー
             /// </summary>
-            public static readonly string kokyakukanrenError = "1102";
-
-            /// <summary>
-            /// 顔通知履歴のデータ登録エラー
-            /// </summary>
-            public static readonly string saveKaotutiError = "9001";
-
-            /// <summary>
-            /// おもてなし_顧客基本のデータ更新エラー
-            /// </summary>
-            public static readonly string updateKokyakukihonError = "9002";
-
-            /// <summary>
-            /// 来店_客リストのデータ登録エラー
-            /// </summary>
-            public static readonly string saveRaitenKyakulistError = "9003";
+            public static readonly string SaveError = "9001";
         }
 
         /// <summary>
@@ -250,29 +186,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public static class ItemErrorMessage
         {
             /// <summary>
-            /// おもてなし_顧客基本のデータ存在エラー
+            /// データ存在エラー
             /// </summary>
-            public static readonly string msgKokyakukihonError = "おもてなし_顧客基本_" + WebServiceUtil.ErrorTypeMessage.Existence;
+            public static readonly string MandatoryError = "来店通知_" + WebServiceUtil.ErrorTypeMessage.Existence;
 
             /// <summary>
-            /// 顧客関連性のデータ存在エラー
+            /// データ登録エラー
             /// </summary>
-            public static readonly string msgKokyakukanrenError = "顧客関連性_" + WebServiceUtil.ErrorTypeMessage.Existence;
+            public static readonly string SaveError = "来店通知_登録エラー";
 
-            /// <summary>
-            /// 顔通知履歴のデータ登録エラー
-            /// </summary>
-            public static readonly string msgSaveKaotutiError = "顔通知履歴_登録エラー";
-
-            /// <summary>
-            /// おもてなし_顧客基本のデータ更新エラー
-            /// </summary>
-            public static readonly string msgUpdateKokyakukihonError = "おもてなし_顧客基本_" + WebServiceUtil.ErrorTypeMessage.Update;
-
-            /// <summary>
-            /// 来店_客リストのデータ登録エラー
-            /// </summary>
-            public static readonly string msgSaveRaitenKyakulistError = "来店_客リスト_登録エラー";
         }
 
         #endregion
@@ -341,23 +263,36 @@ namespace Lexus.Omotenashi.L2Biz.Service
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
 
             // 来店通知ID
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.CdNotifyVisit, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdNotifyVisit, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.CdNotifyVisit, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdNotifyVisit, WebServiceUtil.ValueType.OTHER);
 
             // 来店目的コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.CdRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdRaitenMokuteki, ItemID.CdRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
 
             // 来店目的名称
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.MjRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.MjRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.MjRaitenMokuteki, ItemID.MjRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.MjRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
 
             // 待ち/預かり区分
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.KbMatiazukari, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbMatiazukari, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.KbMatiazukari, ItemID.KbMatiazukari, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbMatiazukari, WebServiceUtil.ValueType.OTHER);
 
             // 戻り日付
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.DdModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.DdModori, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.DdModori, ItemID.DdModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.DdModori, WebServiceUtil.ValueType.OTHER);
 
             // 戻り時間
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TmModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
-        
+            WebServiceUtil.CheckItemValue(xmlData.Detail.TmModori, ItemID.TmModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
+
+            try
+            {
+                var ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(xmlData.Detail.CdRaitenMokuteki), xmlData.Detail.MjRaitenMokuteki, xmlData.Detail.KbMatiazukari, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+
+                if (ret == 0)
+                {
+                    throw new L2WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
+                }
+            }
+            catch (Exception)
+            {
+                throw new L2WebServiceException(ItemError.SaveError, ItemErrorMessage.SaveError);
+            }
         }
 
         #endregion
