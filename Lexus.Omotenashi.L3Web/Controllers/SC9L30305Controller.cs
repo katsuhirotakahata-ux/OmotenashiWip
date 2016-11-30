@@ -75,10 +75,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Request.ApplicationPath.TrimEnd('/');
 
             // TODO: 会社コード、店舗コード取得
-            //ViewBag.CdKaisya = UserInfo.CdKaisya;
-            //ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
-            ViewBag.CdKaisya = "01";
-            ViewBag.CdTenpo = "001";
+            ViewBag.CdKaisya = UserInfo.CdKaisya;
+            ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
 
             return View();
         }

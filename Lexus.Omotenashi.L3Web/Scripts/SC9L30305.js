@@ -120,6 +120,9 @@ var app = {
 
         // 画像イメージなし
         NO_PICTURE: '/image/no_image.png',
+
+        //To:退店リスト[SC9L30305] 4190
+        VISITOR_TENPO_OUT_TAITEN: '4190',
     }
 
     /////////
@@ -430,8 +433,6 @@ var app = {
                             app.areas[L30305Const.AREA_NAME].visitors.push(visitor);
                         })
 
-                    } else {
-                        console.log("DEBUG: (ERROR) ", response);
                     }
                     app.ev.trigger(L30305Const.EVENT.GET_CLOSEDDATA, null)
 
@@ -475,7 +476,6 @@ var app = {
                     ps.fail(function (res) {
                         log.error(res, '退店リスト通知失敗');
                     });
-                    L30305Biz.GetData(false);
                 }
                 else {
                     log.error(res, '退店キャンセル処理API失敗');
@@ -548,8 +548,9 @@ $(function () {
         pushData.forEach(function (elm) {
             if (!L3Common.isNullOrEmpty(L30305Model.NofityNo[elm.id])) {
                 //該当する処理IDで且つ画面操作中でなければデータ再取得および再描画を実施
-                if (!this._isDragging)
+                if (!this._isDragging && elm.id == L30305Const.VISITOR_TENPO_OUT_TAITEN) {
                     L30305Biz.GetData(false);
+                }
             }
         });
     });
