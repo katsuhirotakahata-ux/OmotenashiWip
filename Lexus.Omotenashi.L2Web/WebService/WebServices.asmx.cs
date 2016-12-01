@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -263,9 +264,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             KbSyasyu,
                             KbInOut,
                             VclPicNm,
-                            "1",       //1:非通知対象
-                            "0",       //0:徒歩でない
-                            "91");     //91:対象外(非通知)
+                            L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,       // 1:非通知対象
+                            L2Constant.TVWL225TConst.FG_TOHO.CarIn,                      // 0:徒歩でない
+                            L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfNonNotify);      // 91:対象外(非通知)
                     }
                     catch (Exception)
                     {
@@ -300,9 +301,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 KbSyasyu,
                                 KbInOut,
                                 VclPicNm,
-                                "1",       //1:非通知対象
-                                "0",       //0:徒歩でない
-                                "91");     //91:対象外(非通知)
+                                L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //1:非通知対象
+                                L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //0:徒歩でない
+                                L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfVisit);     //90：対象外(来店中)
                         }
                         catch (Exception)
                         {
@@ -331,197 +332,107 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         // 来店予定情報を取得
                         Log.Info("来店予定情報取得 開始");
 
-                        //List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
-                        //        CdKaisya,
-                        //        CdTenpo,
-                        //        DateTime.Now.Date.ToString("yyyyMMdd"),
-                        //        NoRikush,
-                        //        NoSyasyu,
-                        //        keyNoGyotaiCd,
-                        //        keyNoSeiriNo);
+                        List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
+                                CdKaisya,
+                                CdTenpo,
+                                DateTime.Now.Date.ToString("yyyyMMdd"),
+                                NoRikush,
+                                NoSyasyu,
+                                keyNoGyotaiCd,
+                                keyNoSeiriNo);
                         reservationEntityList = new List<TVWL101TDTO>();
 
                         Log.Info("来店予定情報取得 終了　Count：" + reservationEntityList.Count);
 
-                        Log.Info("車両情報顧客情報取得 開始");
-
-                        //AI21車両情報顧客情報取得
-                        DataTable dtAi21j = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForAi21j(
-                                 CdKaisya,
-                                 CdTenpo,
-                                 NoRikush,
-                                 NoSyasyu,
-                                 NoGyotai,
-                                 NoSeiri);
-
-                        //i-CROP-J車両情報顧客情報取得
-                        DataTable dtIcj = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForICJ(
-                                 CdKaisya,
-                                 CdTenpo,
-                                 NoRikush,
-                                 NoSyasyu,
-                                 NoGyotai,
-                                 NoSeiri);
-
-                        //おもてなし車両情報顧客情報取得
-                        DataTable dtOmtns = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForOmotenashi(
-                                CdKaisya,
-                                CdTenpo,
-                                NoRikush,
-                                NoSyasyu,
-                                NoGyotai,
-                                NoSeiri);
-
-                        if (dtOmtns == null)
+                        if (resInfoList.Count > 0)
                         {
-                            if (dtAi21j != null || dtIcj != null)
+                            // 予定情報よりおもてなし顧客Entity生成
+                            ReservationModel resRow = resInfoList[0];
+                            customerEntity = new TVWL010TDTO()
                             {
-                                // 顧客情報を保持
-                                var CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
+                                CdCstmr = string.IsNullOrWhiteSpace(resRow.CdCstmr) ? 0 : decimal.Parse(resRow.CdCstmr),
+                                CdDcstmr = resRow.CdOkyaku,
+                                KnOkyakuse = resRow.KnOkyakuse,
+                                KnOkyakume = resRow.KnOkyakume,
+                                KjOkyakum = Trim(resRow.KjOkyakum1) + Trim(resRow.KjOkyakum2),
+                                CdStaff = resRow.CdTntsc
+                            };
 
-                                customerEntity = new TVWL010TDTO();
-                                carEntity = new TVWL011TDTO();
-                                if (dtAi21j != null)
-                                {
-                                    // ai21Jのデータからおもてなしデータを作成する
-                                    CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
-                                    CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
-                                    l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
-                                }
-                                else if (dtIcj != null)
-                                {
-                                    // i-CROP-Jのデータからおもてなしデータを作成する
-                                    CommonUtil.SetDTOValueFromDataTable(carEntity, dtIcj);
-                                    CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
-                                    l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
-                                }
-
-                                //※車両はなくても顧客情報は別の車両来店時に作成されている可能性があるので検索して判断
-                                DataTable dt = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoListForOmtns(CdKaisya, customerEntity.CdDcstmr);
-
-                                if (dt != null)
-                                {
-                                    var customer = new TVWL010TDTO();
-                                    var car = new TVWL011TDTO();
-                                    CommonUtil.SetDTOValueFromDataTable(customer, dt);
-                                    CommonUtil.SetDTOValueFromDataTable(car, dt);
-                                    if (customer.CdCstmr != null)
-                                    {
-                                        customerEntity.CdCstmr = customer.CdCstmr;
-                                    }
-                                    else
-                                    {
-                                        customerEntity.CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
-                                    }
-                                    if (car.CdVcl != null)
-                                    {
-                                        carEntity.CdVcl = car.CdVcl;
-                                    }
-                                    else
-                                    {
-                                        carEntity.CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
-                                    }
-                                }
-                                else
-                                {
-                                    customerEntity.CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
-                                    carEntity.CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
-                                }
-
-                                customerEntity.CdKaisya = CdKaisya;
-                                customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum);
-                                customerEntity.DtSakusei = DateTime.Now;
-                                customerEntity.DtKosin = DateTime.Now;
-                                customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
-                                customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
-                                customerEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
-                                customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
-
-                                var CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
-                                // 店舗コード
-                                carEntity.CdKaisya = CdKaisya;
-                                carEntity.CdCstmr = customerEntity.CdCstmr;
-                                carEntity.KjRikusim = NoRikush;
-                                carEntity.CdNogyotaid = NoGyotai;
-                                carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);
-                                //車両情報を保持
-                                carEntity.DtSakusei = DateTime.Now;
-                                carEntity.DtKosin = DateTime.Now;
-                                carEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
-                                carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
-                                carEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
-                                carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
-                            }
-                            else
+                            // 基幹のお客様コードが存在する場合
+                            if (!string.IsNullOrWhiteSpace(customerEntity.CdDcstmr))
                             {
-                                //新規顧客/車両でおもてなしデータを作成する
-                                // 顧客情報を保持
-                                var CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
-                                customerEntity = new TVWL010TDTO();
-                                customerEntity.CdKaisya = CdKaisya;
-                                //customerEntity.CdTenpo = CdTenpo;
-                                customerEntity.CdCstmr = CdCstmr;
-                                customerEntity.DtSakusei = DateTime.Now;
-                                customerEntity.DtKosin = DateTime.Now;
-                                customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
-                                customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
-                                customerEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
-                                customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
-
-                                //車両情報を保持
-                                var CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
-                                carEntity = new TVWL011TDTO();
-                                carEntity.CdKaisya = CdKaisya;
-                                //carEntity.CdTenpo = CdTenpo;
-                                carEntity.CdVcl = CdVcl;
-                                carEntity.CdCstmr = CdCstmr;
-                                carEntity.KjRikusim = NoRikush;
-                                carEntity.CdNogyotai = NoGyotai;
-                                carEntity.CdNorikusi = keyNoSeiriNo;
-                                carEntity.KbNosyasyu = NoSyasyu;
-                                carEntity.CdNogyotaid = NoGyotai;
-                                carEntity.CdNogyotai = keyNoGyotaiCd;
-                                carEntity.NoNoseiri = keyNoSeiriNo;
-
-                                carEntity.DtSakusei = DateTime.Now;
-                                carEntity.DtKosin = DateTime.Now;
-                                carEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
-                                carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
-                                carEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
-                                carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+                                TVWL010TDTO aaa = new TVWL010TDTO();
+                                // 顧客予備区分を取得する
+                                l2ServiceContext.IC9L20101Service.SetKokyakuYobi((decimal)customerEntity.CdCstmr, ref aaa);
                             }
 
-                            //おもてなしＤＢ更新・新規
-                            var renkeiEntity = new TVWL013TDTO();
-                            renkeiEntity.CdVcl = (decimal)carEntity.CdVcl;
-                            renkeiEntity.CdCstmr = (decimal)carEntity.CdCstmr;
-                            renkeiEntity.CdKanrencstmr = (decimal)carEntity.CdCstmr;
-                            renkeiEntity.KbZokugara = "0";
-                            renkeiEntity.DtSakusei = DateTime.Now;
-                            renkeiEntity.DtKosin = DateTime.Now;
-                            renkeiEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
-                            renkeiEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
-                            renkeiEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
-                            renkeiEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
-                            l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+                            // 予定情報よりおもてなし車両Entityを生成
+                            carEntity = new TVWL011TDTO()
+                            {
+                                CdVcl = string.IsNullOrWhiteSpace(resRow.CdVcl) ? 0 : decimal.Parse(resRow.CdVcl),
+                                CdCstmr = string.IsNullOrWhiteSpace(resRow.CdCstmr) ? 0 : decimal.Parse(resRow.CdCstmr),
+                                MjSyamei = resRow.MjSyamei,
+                                MjColor = resRow.KjColor,
+                                DdSyotoro = resRow.DdSyodotor
+                            };
 
-                            //来店通知API処理へ
-                            RunNotifyVisitService(ref resultCode, ref message);
-                        }
-                        else
-                        {
-                            // おもてなし顧客情報を保持
-                            customerEntity = new TVWL010TDTO();
-                            CommonUtil.SetDTOValueFromDataTable(customerEntity, dtOmtns);
-
-                            // おもてなし車両情報を保持
-                            carEntity = new TVWL011TDTO();
-                            CommonUtil.SetDTOValueFromDataTable(carEntity, dtOmtns);
+                            // 予定が存在する場合
+                            foreach (ReservationModel item in resInfoList)
+                            {
+                                // 予定リストテーブルEntityを生成
+                                reservationEntityList.Add(new TVWL101TDTO()
+                                {
+                                    CdYoyaku = string.IsNullOrWhiteSpace(item.CdYoyaku) ? 0 : decimal.Parse(item.CdYoyaku),
+                                    CdKaisya = item.CdKaisya,
+                                    CdTenpo = item.CdTenpo,
+                                    CdOkyaku = item.CdOkyaku,
+                                    DtYoyaku = item.DtYoyaku,
+                                    TmYotei = item.TmYotei,
+                                    KnOkyakuse = item.KnOkyakuse,
+                                    KnOkyakume = item.KnOkyakume,
+                                    KjOkyakum1 = item.KjOkyakum1,
+                                    KjOkyakum2 = item.KjOkyakum2,
+                                    CdNorikusi = item.CdNorikusi,
+                                    KjRikusim = item.KjRikusim,
+                                    KbNosyasyu = item.KbNosyasyu,
+                                    CdNogyotai = item.CdNogyotai,
+                                    NoNoseiri = item.NoNoseiri,
+                                    MjSyamei = item.MjSyamei,
+                                    KjColor = item.KjColor,
+                                    CdColor = item.CdColor,
+                                    KjSyaryopoint = item.KjSyaryopoint,
+                                    CdMokuteki = item.CdMokuteki,
+                                    KjMokuteki = item.MjMokup,
+                                    KjTutimoku = item.MjMokua,
+                                    CdNyusyukko = item.CdNyushukko,
+                                    MjDaisyame = item.MjDaisyame,
+                                    KjDrikusim = item.KjDrikusim,
+                                    KbDnosyasyu = item.KbDnosyasyu,
+                                    CdDnogyotai = item.CdDnogyotai,
+                                    NoDnoseiri = item.NoDnoseiri,
+                                    KjHantenpo = item.KjHantenpo,
+                                    KjTanto = item.KjTanto,
+                                    KjMeka = item.KjMeka,
+                                    DdSyknmanr = item.DdSyknmanr,
+                                    DdSyodotor = item.DdSyodotor,
+                                    MjZyuyomem = item.MjZyuyomem,
+                                    MjSiyosya = item.MjSiyosya,
+                                    CdStatus = item.CdStatus,
+                                    CdVcl = string.IsNullOrWhiteSpace(item.CdVcl) ? 0 : decimal.Parse(item.CdVcl),
+                                    CdCstmr = string.IsNullOrWhiteSpace(item.CdCstmr) ? 0 : decimal.Parse(item.CdCstmr),
+                                    CdTodoid = string.IsNullOrWhiteSpace(item.CdTodoid) ? 0 : decimal.Parse(item.CdTodoid),
+                                    CdTntsc = item.CdTntsc,
+                                    NoTel = item.NoTel,
+                                    DdHkyotei = item.DdHkyotei,
+                                    TmHkyotei = item.TmHkyotei
+                                });
+                            }
 
                             //8)	来店状況の取得	
                             //おもてなしDBの車両・顧客情報の検索で該当があった場合に実施	
                             int cnt = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, (decimal)carEntity.CdVcl, (decimal)customerEntity.CdCstmr);
-                            if (cnt != -1)
+
+                            if (cnt != -1) 
                             {
                                 if (cnt > 0)
                                 {
@@ -542,19 +453,289 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             KbSyasyu,
                                             KbInOut,
                                             VclPicNm,
-                                            "1",       //1:非通知対象
-                                            "0",       //0:徒歩でない
-                                            "90");     //90:対象外(来店中)
+                                            L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //1:非通知対象
+                                            L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //0:徒歩でない
+                                            L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfVisit);     //90：対象外(来店中)
                                     }
                                     catch (Exception)
                                     {
                                         throw new L2WebServiceException("9001", "");
                                     }
                                 }
+                            }
+                            else
+                            {
+                                //来店通知API処理へ
+                                RunNotifyVisitService(ref resultCode, ref message, cnt);
+                            }
+                        }
+                        else
+                        {
+                            // 予定が存在しない場合
+                            Log.Info("車両情報顧客情報取得 開始");
+
+                            //AI21車両情報顧客情報取得
+                            DataTable dtAi21j = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForAi21j(
+                                     CdKaisya,
+                                     CdTenpo,
+                                     NoRikush,
+                                     NoSyasyu,
+                                     NoGyotai,
+                                     NoSeiri);
+
+                            //i-CROP-J車両情報顧客情報取得
+                            DataTable dtIcj = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForICJ(
+                                     CdKaisya,
+                                     CdTenpo,
+                                     NoRikush,
+                                     NoSyasyu,
+                                     NoGyotai,
+                                     NoSeiri);
+
+                            //おもてなし車両情報顧客情報取得
+                            DataTable dtOmtns = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForOmotenashi(
+                                    CdKaisya,
+                                    CdTenpo,
+                                    NoRikush,
+                                    NoSyasyu,
+                                    NoGyotai,
+                                    NoSeiri);
+
+                            if (dtOmtns == null)
+                            {
+                                if (dtAi21j != null || dtIcj != null)
+                                {
+                                    // 顧客情報を保持
+                                    var CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
+
+                                    customerEntity = new TVWL010TDTO();
+                                    carEntity = new TVWL011TDTO();
+                                    if (dtAi21j != null)
+                                    {
+                                        // ai21Jのデータからおもてなしデータを作成する
+                                        CommonUtil.SetDTOValueFromDataTable(carEntity, dtAi21j);
+                                        CommonUtil.SetDTOValueFromDataTable(customerEntity, dtAi21j);
+                                        l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
+                                    }
+                                    else if (dtIcj != null)
+                                    {
+                                        // i-CROP-Jのデータからおもてなしデータを作成する
+                                        CommonUtil.SetDTOValueFromDataTable(carEntity, dtIcj);
+                                        CommonUtil.SetDTOValueFromDataTable(customerEntity, dtIcj);
+                                        l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
+                                    }
+
+                                    //※車両はなくても顧客情報は別の車両来店時に作成されている可能性があるので検索して判断
+                                    DataTable dt = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoListForOmtns(CdKaisya, customerEntity.CdDcstmr);
+
+                                    if (dt != null)
+                                    {
+                                        var customer = new TVWL010TDTO();
+                                        var car = new TVWL011TDTO();
+                                        CommonUtil.SetDTOValueFromDataTable(customer, dt);
+                                        CommonUtil.SetDTOValueFromDataTable(car, dt);
+                                        if (customer.CdCstmr != null)
+                                        {
+                                            customerEntity.CdCstmr = customer.CdCstmr;
+                                        }
+                                        else
+                                        {
+                                            customerEntity.CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
+                                        }
+                                        if (car.CdVcl != null)
+                                        {
+                                            carEntity.CdVcl = car.CdVcl;
+                                        }
+                                        else
+                                        {
+                                            carEntity.CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
+                                        }
+                                    }
+                                    else
+                                    {
+                                        customerEntity.CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
+                                        carEntity.CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
+                                    }
+
+                                    customerEntity.CdKaisya = CdKaisya;
+                                    customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum);
+                                    customerEntity.DtSakusei = DateTime.Now;
+                                    customerEntity.DtKosin = DateTime.Now;
+                                    customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
+                                    customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                    customerEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
+                                    customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+
+                                    var CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
+                                    // 店舗コード
+                                    carEntity.CdKaisya = CdKaisya;
+                                    carEntity.CdCstmr = customerEntity.CdCstmr;
+                                    carEntity.KjRikusim = NoRikush;
+                                    carEntity.CdNogyotaid = NoGyotai;
+                                    carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);
+                                    //車両情報を保持
+                                    carEntity.DtSakusei = DateTime.Now;
+                                    carEntity.DtKosin = DateTime.Now;
+                                    carEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
+                                    carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                    carEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
+                                    carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+                                }
                                 else
                                 {
-                                    //来店中人数　＝　0　の場合は「再来店」　※本日の来店実績がある
-                                    //「再来店」と判断した場合、以下のおもてなしDB更新処理を実施後、来店通知API処理を実施
+                                    //新規顧客/車両でおもてなしデータを作成する
+                                    // 顧客情報を保持
+                                    var CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
+                                    customerEntity = new TVWL010TDTO();
+                                    customerEntity.CdKaisya = CdKaisya;
+                                    //customerEntity.CdTenpo = CdTenpo;
+                                    customerEntity.CdCstmr = CdCstmr;
+                                    customerEntity.DtSakusei = DateTime.Now;
+                                    customerEntity.DtKosin = DateTime.Now;
+                                    customerEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
+                                    customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                    customerEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
+                                    customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+
+                                    //車両情報を保持
+                                    var CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
+                                    carEntity = new TVWL011TDTO();
+                                    carEntity.CdKaisya = CdKaisya;
+                                    //carEntity.CdTenpo = CdTenpo;
+                                    carEntity.CdVcl = CdVcl;
+                                    carEntity.CdCstmr = CdCstmr;
+                                    carEntity.KjRikusim = NoRikush;
+                                    carEntity.CdNogyotai = NoGyotai;
+                                    carEntity.CdNorikusi = keyNoSeiriNo;
+                                    carEntity.KbNosyasyu = NoSyasyu;
+                                    carEntity.CdNogyotaid = NoGyotai;
+                                    carEntity.CdNogyotai = keyNoGyotaiCd;
+                                    carEntity.NoNoseiri = keyNoSeiriNo;
+
+                                    carEntity.DtSakusei = DateTime.Now;
+                                    carEntity.DtKosin = DateTime.Now;
+                                    carEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
+                                    carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                    carEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
+                                    carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+                                }
+
+                                //おもてなしＤＢ更新・新規
+                                var renkeiEntity = new TVWL013TDTO();
+                                renkeiEntity.CdVcl = (decimal)carEntity.CdVcl;
+                                renkeiEntity.CdCstmr = (decimal)carEntity.CdCstmr;
+                                renkeiEntity.CdKanrencstmr = (decimal)carEntity.CdCstmr;
+                                renkeiEntity.KbZokugara = "0";
+                                renkeiEntity.DtSakusei = DateTime.Now;
+                                renkeiEntity.DtKosin = DateTime.Now;
+                                renkeiEntity.CdSksisya = FUNC_ID_RECV_NUMBER;
+                                renkeiEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                renkeiEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
+                                renkeiEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+                                l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+
+                                //来店通知API処理へ
+                                RunNotifyVisitService(ref resultCode, ref message);
+                            }
+                            else
+                            {
+                                // おもてなし顧客情報を保持
+                                customerEntity = new TVWL010TDTO();
+                                CommonUtil.SetDTOValueFromDataTable(customerEntity, dtOmtns);
+
+                                // おもてなし車両情報を保持
+                                carEntity = new TVWL011TDTO();
+                                CommonUtil.SetDTOValueFromDataTable(carEntity, dtOmtns);
+
+                                //8)	来店状況の取得	
+                                //おもてなしDBの車両・顧客情報の検索で該当があった場合に実施	
+                                int cnt = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, (decimal)carEntity.CdVcl, (decimal)customerEntity.CdCstmr);
+                                if (cnt != -1)
+                                {
+                                    if (cnt > 0)
+                                    {
+                                        //来店中人数　＞　0　の場合は「来店中」
+                                        //「来店中」と判断した場合、来店通知テーブルに追加して終了処理へ		
+                                        try
+                                        {
+                                            // 来店通知テーブルに登録する
+                                            int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
+                                                CdKaisya,
+                                                CdTenpo,
+                                                DdKenchi,
+                                                NoRikush,
+                                                NoSyasyu,
+                                                NoGyotai,
+                                                NoSeiri,
+                                                CdKamera,
+                                                KbSyasyu,
+                                                KbInOut,
+                                                VclPicNm,
+                                                L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //1:非通知対象
+                                                L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //0:徒歩でない
+                                                L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfVisit);     //90：対象外(来店中)
+                                        }
+                                        catch (Exception)
+                                        {
+                                            throw new L2WebServiceException("9001", "");
+                                        }
+                                    }
+                                    else
+                                    {
+                                        //来店中人数　＝　0　の場合は「再来店」　※本日の来店実績がある
+                                        //「再来店」と判断した場合、以下のおもてなしDB更新処理を実施後、来店通知API処理を実施
+                                        if (dtAi21j != null || dtIcj != null)
+                                        {
+                                            //AI21J顧客情報
+                                            var customerEntityAi21j = new TVWL010TDTO();
+                                            var carEntityAi21j = new TVWL011TDTO();
+                                            if (dtAi21j != null)
+                                            {
+                                                // ai21Jのデータからおもてなしデータを作成する
+                                                CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
+                                                CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
+                                                l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
+                                            }
+                                            else if (dtIcj != null)
+                                            {
+                                                // i-CROP-Jのデータからおもてなしデータを作成する
+                                                CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtIcj);
+                                                CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtIcj);
+                                                l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
+                                            }
+
+                                            customerEntity.KbSex = customerEntityAi21j.KbSex;
+                                            customerEntity.KnOkyakuse = Trim(customerEntityAi21j.KnOkyakuse);
+                                            customerEntity.KnOkyakume = Trim(customerEntityAi21j.KnOkyakume);
+                                            customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntityAi21j.KjOkyakum);
+                                            customerEntity.CdStaff = customerEntityAi21j.CdStaff;
+                                            customerEntity.CdStafften = customerEntityAi21j.CdStafften;
+                                            customerEntity.NoKeitai = customerEntityAi21j.NoKeitai;
+                                            customerEntity.NoTel = customerEntityAi21j.NoTel;
+                                            customerEntity.DtKosin = DateTime.Now;
+                                            customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                            customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+
+                                            //AI21J車両情報
+                                            carEntity.MjSyamei = carEntityAi21j.MjSyamei;
+                                            carEntity.MjColor = ChangeUtility.ChangeColorName(carEntityAi21j.MjColor);
+                                            carEntity.DdSyotoro = carEntityAi21j.DdSyotoro;
+                                            carEntity.CdHankaisy = carEntityAi21j.CdHankaisy;
+                                            carEntity.CdHantenpo = carEntityAi21j.CdHantenpo;
+                                            carEntity.DtKosin = DateTime.Now;
+                                            carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
+                                            carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+
+                                            //おもてなしＤＢ更新・新規
+                                            l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
+                                        }
+                                        //来店通知API処理へ
+                                        RunNotifyVisitService(ref resultCode, ref message, cnt);
+                                    }
+                                }
+                                else
+                                {
+                                    //※本日の初回来店
                                     if (dtAi21j != null || dtIcj != null)
                                     {
                                         //AI21J顧客情報
@@ -604,61 +785,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     RunNotifyVisitService(ref resultCode, ref message, cnt);
                                 }
                             }
-                            else
-                            {
-                                //※本日の初回来店
-                                if (dtAi21j != null || dtIcj != null)
-                                {
-                                    //AI21J顧客情報
-                                    var customerEntityAi21j = new TVWL010TDTO();
-                                    var carEntityAi21j = new TVWL011TDTO();
-                                    if (dtAi21j != null)
-                                    {
-                                        // ai21Jのデータからおもてなしデータを作成する
-                                        CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtAi21j);
-                                        CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtAi21j);
-                                        l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, true, customerEntity.CdDcstmr, ref customerEntity);
-                                    }
-                                    else if (dtIcj != null)
-                                    {
-                                        // i-CROP-Jのデータからおもてなしデータを作成する
-                                        CommonUtil.SetDTOValueFromDataTable(carEntityAi21j, dtIcj);
-                                        CommonUtil.SetDTOValueFromDataTable(customerEntityAi21j, dtIcj);
-                                        l0ServiceContext.NotifyVisitService.GetCustomersYobiKbn(CdKaisya, CdTenpo, false, customerEntity.CdDcstmr, ref customerEntity);
-                                    }
 
-                                    customerEntity.KbSex = customerEntityAi21j.KbSex;
-                                    customerEntity.KnOkyakuse = Trim(customerEntityAi21j.KnOkyakuse);
-                                    customerEntity.KnOkyakume = Trim(customerEntityAi21j.KnOkyakume);
-                                    customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntityAi21j.KjOkyakum);
-                                    customerEntity.CdStaff = customerEntityAi21j.CdStaff;
-                                    customerEntity.CdStafften = customerEntityAi21j.CdStafften;
-                                    customerEntity.NoKeitai = customerEntityAi21j.NoKeitai;
-                                    customerEntity.NoTel = customerEntityAi21j.NoTel;
-                                    customerEntity.DtKosin = DateTime.Now;
-                                    customerEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
-                                    customerEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
+                            Log.Info("車両情報顧客情報取得 終了");
 
-                                    //AI21J車両情報
-                                    carEntity.MjSyamei = carEntityAi21j.MjSyamei;
-                                    carEntity.MjColor = ChangeUtility.ChangeColorName(carEntityAi21j.MjColor);
-                                    carEntity.DdSyotoro = carEntityAi21j.DdSyotoro;
-                                    carEntity.CdHankaisy = carEntityAi21j.CdHankaisy;
-                                    carEntity.CdHantenpo = carEntityAi21j.CdHantenpo;
-                                    carEntity.DtKosin = DateTime.Now;
-                                    carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
-                                    carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
 
-                                    //おもてなしＤＢ更新・新規
-                                    l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
-                                }
-                                //来店通知API処理へ
-                                RunNotifyVisitService(ref resultCode, ref message, cnt);
-                            }
                         }
-
-                        Log.Info("車両情報顧客情報取得 終了");
-
                     }
                 }
             }

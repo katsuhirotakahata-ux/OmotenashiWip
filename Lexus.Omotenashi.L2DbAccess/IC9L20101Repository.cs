@@ -653,6 +653,36 @@ namespace Lexus.Omotenashi.L2DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 顧客予備区分を設定する
+        /// </summary>
+        /// <param name="kokyakuId">顧客ID</param>
+        public DataTable GetKokyakuYobi(decimal kokyakuId)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT KJ_KYYOBIT1");
+            sql.AppendLine("     , KJ_KYAYOBI1");
+            sql.AppendLine("     , KJ_KYYOBIT2");
+            sql.AppendLine("     , KJ_KYAYOBI2");
+            sql.AppendLine("  FROM TVWL010T");
+            sql.AppendLine(" WHERE CD_CSTMR = :CD_CSTMR");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_CSTMR", kokyakuId);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
         #endregion
     }
 }

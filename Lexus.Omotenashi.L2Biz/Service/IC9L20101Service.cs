@@ -562,6 +562,27 @@ namespace Lexus.Omotenashi.L2Biz.Service
             //生成したResponseオブジェクトを返却
             return createResponse;
         }
+
+        /// <summary>
+        /// 顧客予備区分を設定する
+        /// </summary>
+        /// <param name="kokyakuId">顧客ID</param>
+        /// <param name="customerEntity">顧客Entity</param>
+        public void SetKokyakuYobi(decimal kokyakuId, ref L0DbAccess.DTO.TVWL010TDTO customerEntity) 
+        {
+            DataTable dt = this.DbContext.IC9L20101Repository.GetKokyakuYobi(kokyakuId);
+
+            if (dt.Rows.Count == 0)
+            {
+                return;
+            }
+
+            customerEntity.KjKyayobi1 = dt.Rows[0]["KJ_KYYOBIT1"].ToString();
+            customerEntity.KjKyyobit1 = dt.Rows[0]["KJ_KYAYOBI1"].ToString();
+            customerEntity.KjKyayobi2 = dt.Rows[0]["KJ_KYYOBIT2"].ToString();
+            customerEntity.KjKyyobit2 = dt.Rows[0]["KJ_KYAYOBI2"].ToString();
+        }
+        
         #endregion
 
         #region 非公開関数
