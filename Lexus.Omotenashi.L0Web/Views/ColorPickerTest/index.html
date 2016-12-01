@@ -28,6 +28,12 @@
         function test6(e) {
             document.getElementById("testText6").textContent = e;
         }
+        // jQueryのチェンジイベントが動作しているかの確認用
+        $(function () {
+            $('#jQueryTest').change(function () {
+                console.log(this.value);
+            });
+        });
     </script>
 </head>
 <body>
@@ -53,7 +59,7 @@
     </div>
     <p id="testText6">カスタム・色表示あり</p>
     <div>
-        <input class="custom-color-picker-plus" value="#000000" readonly="readonly" onchange="test6(this.value)"/>
+        <input id="jQueryTest" class="custom-color-picker-plus" value="#000000" readonly="readonly" onchange="test6(this.value)"/>
     </div>
 </body>
 </html>
