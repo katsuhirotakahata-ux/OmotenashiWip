@@ -1,0 +1,172 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L0DbAccess.Interface
+{
+    /// <summary>
+    /// 来店通知APIデータアクセスクラスのInterface
+    /// </summary>
+    public interface INotifyVisitRepository
+    {
+        /// <summary>
+        /// 来店通知テーブル作成処理
+        /// </summary>
+        /// <param name="dto">来店通知テーブルDTO</param>
+        /// <param name="tx">トランザクション</param>
+        /// <returns>処理結果</returns>
+        int InsertTVWL225T(TVWL225TDTO dto, DbTransaction tx = null);
+
+        /// <summary>
+        /// 顧客基本テーブル作成処理
+        /// </summary>
+        /// <param name="dto">顧客基本テーブルDTO</param>
+        /// <param name="tx">トランザクション</param>
+        /// <returns>処理結果</returns>
+        int MergeTVWL010T(TVWL010TDTO dto, DbTransaction tx);
+
+        /// <summary>
+        /// 車両基本テーブル作成処理
+        /// </summary>
+        /// <param name="dto">車両基本テーブルDTO</param>
+        /// <param name="tx">トランザクション</param>
+        /// <returns>処理結果</returns>
+        int MergeTVWL011T(TVWL011TDTO dto, DbTransaction tx);
+
+        /// <summary>
+        /// お客様名同一フラグ判定
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        decimal GetCdkanrencstmr(decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 使用者名取得
+        /// </summary>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        DataTable GetSiyosyaMe(decimal CdCstmr);
+
+        /// <summary>
+        /// スタッフ名取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="CdStaff">担当スタッフコード</param>
+        /// <returns></returns>
+        string GetStaffMe(string kaisyaCd, string tenpoCd, string CdStaff);
+
+        /// <summary>
+        /// スタッフ名取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="CdStaff">担当スタッフコード</param>
+        /// <returns></returns>
+        string GetPStaffMe(string kaisyaCd, string tenpoCd, string CdStaff);
+
+        /// <summary>
+        /// 留意事項有無フラグ
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        string GetFgRyuui(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 購入店舗名
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        string GetMjKonyutenpo(decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 誕生日フラグ
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="CdDcstmr">基幹顧客ID</param>
+        /// <returns></returns>
+        string GetFgTanjyobi(string kaisyaCd, string CdDcstmr);
+
+        /// <summary>
+        /// eケア有無フラグ
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        string GetFgEkea(string kaisyaCd, decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 入出庫区分名称
+        /// </summary>
+        /// <param name="CdNyusyukko">入出庫区分</param>
+        /// <returns></returns>
+        string GetCdNyusyukko(string kaisyaCd, string tenpoCd, string CdNyusyukko);
+
+        /// <summary>
+        /// メールマスタ取得
+        /// </summary>
+        /// <returns></returns>
+        DataTable GetMailSettingMaster(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// メール文面マスタ取得
+        /// </summary>
+        /// <returns></returns>
+        DataTable GetMailSettingBMMaster(string kaisyaCd, string tenpoCd,string blockCd,string mailCd);
+
+        /// <summary>
+        /// メールaddress取得
+        /// </summary>
+        /// <returns></returns>
+        string GetMailAddress(string kaisyaCd, string tenpoCd, string CdStaff);
+
+        // TODO
+        // L2と統合する必要有
+
+        /// <summary>
+        /// 顧客ID採番
+        /// </summary>
+        /// <returns>顧客ID</returns>
+        decimal GetCstmrCd(DbTransaction trans = null);
+
+        /// <summary>
+        /// 車両ID採番
+        /// </summary>
+        /// <returns>車両ID</returns>
+        decimal GetVclCd(DbTransaction trans = null);
+
+        /// <summary>
+        /// 顧客予備区分のタイトルと値名称の取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="CdCstmr"></param>
+        /// <param name="MjBlockid"></param>
+        /// <param name="MjKubunid"></param>
+        /// <returns></returns>
+        DataTable GetCustomersYobiKbn(string kaisyaCd, string CdCstmr, bool ai21kbn,
+            string MjBlockid1, string MjKubunid1, string column1
+            , string MjBlockid2, string MjKubunid2, string column2);
+
+        /// <summary>
+        /// 顧客関連性を登録
+        /// </summary>
+        /// <param name="dto">顧客関連性DTO</param>
+        /// <returns></returns>
+        int SetRenkeiCustomerInfo(TVWL013TDTO dto, DbTransaction tx);
+
+        /// <summary>
+        /// 陸支名称DB存在チェック
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <returns></returns>
+        int GetRikush(string rikush);
+    }
+}

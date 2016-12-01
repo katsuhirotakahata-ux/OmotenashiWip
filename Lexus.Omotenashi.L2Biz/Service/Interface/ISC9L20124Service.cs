@@ -34,17 +34,18 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="syainCd">社員コード</param>
         /// <param name="syainNm">社員名</param>
-        /// <param name="appId">機能ID</param>
         /// <returns>処理結果</returns>
         int CreateNonNotificationInfo(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType
-                                    , string nonNotifyMemo, decimal rttCd, string kaisyaCd, string tenpoCd, string syainCd, string syainNm
-                                    , string appId);
+                                    , string nonNotifyMemo, decimal rttCd, string kaisyaCd, string tenpoCd, string syainNm);
 
         /// <summary>
         /// Push通知処理
         /// </summary>
-        void SendPush();
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tenpoCd">カメラコード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        void SendPush(string kaisyaCd, string tenpoCd, string cameraCode, decimal rttCd);
     }
 }

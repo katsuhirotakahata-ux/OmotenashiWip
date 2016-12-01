@@ -30,6 +30,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -60,11 +61,15 @@
     <Compile Include="DTO\CustomerDTO.cs" />
     <Compile Include="DTO\TVWL010TDTO.cs" />
     <Compile Include="DTO\TVWL011TDTO.cs" />
+    <Compile Include="DTO\TVWL013TDTO.cs" />
+    <Compile Include="DTO\TVWL101TDTO.cs" />
     <Compile Include="DTO\TVWL225TDTO.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="DTO\TVWL226TDTO.cs" />
     <Compile Include="DTO\VisitorCustomerInfoDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
+    <Compile Include="FaceAuthenticationRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
     <Compile Include="GetMessageRepository.cs" />
     <Compile Include="GetReservationRepository.cs" />
@@ -72,11 +77,13 @@
     <Compile Include="Interface\IAtscLoginRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsRepository.cs" />
     <Compile Include="Interface\IDummyLoginRepository.cs" />
+    <Compile Include="Interface\IFaceAuthenticationRepository.cs" />
     <Compile Include="Interface\IGeneralNotificationRepository.cs" />
     <Compile Include="Interface\IGetMessageRepository.cs" />
     <Compile Include="Interface\IGetReservationListRepository.cs" />
     <Compile Include="Interface\IGetSettingMasterRepository.cs" />
     <Compile Include="Interface\INotifyVisitInfomationRepository.cs" />
+    <Compile Include="Interface\INotifyVisitRepository.cs" />
     <Compile Include="Interface\IOC9L00212Repository.cs" />
     <Compile Include="Interface\IOC9L00213Repository.cs" />
     <Compile Include="Interface\IOC9L00214Repository.cs" />
@@ -84,6 +91,7 @@
     <Compile Include="Interface\IOC9L00216Repository.cs" />
     <Compile Include="Interface\IOC9L00217Repository.cs" />
     <Compile Include="Interface\IReservationsCustomerRepository.cs" />
+    <Compile Include="Interface\ISC9L00402Repository.cs" />
     <Compile Include="Interface\ITeicyaRepository.cs" />
     <Compile Include="Interface\ITenpoAreaRepository.cs" />
     <Compile Include="Interface\IVisitorChipRepository.cs" />
@@ -92,6 +100,7 @@
     <Compile Include="Interface\IOmotenashiSyaryoRepository.cs" />
     <Compile Include="L0DbAccessContext.cs" />
     <Compile Include="NotifyVisitInfomationRepository.cs" />
+    <Compile Include="NotifyVisitRepository.cs" />
     <Compile Include="OC9L00212Repository.cs" />
     <Compile Include="OC9L00213Repository.cs" />
     <Compile Include="OC9L00214Repository.cs" />
@@ -102,6 +111,7 @@
     <Compile Include="OmotenashiSyaryoRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ReservationsCustomerRepository.cs" />
+    <Compile Include="SC9L00402Repository.cs" />
     <Compile Include="TeicyaRepository.cs" />
     <Compile Include="TenpoAreaRepository.cs" />
     <Compile Include="VisitorChipRepository.cs" />

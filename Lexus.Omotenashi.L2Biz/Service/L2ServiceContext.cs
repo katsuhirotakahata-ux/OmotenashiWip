@@ -14,12 +14,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
     public class L2ServiceContext : BaseServiceContext
     {
         #region 変数定義
-        private INotifyVisitService _NotifyVisitService;
         private ISC9L20124Service _SC9L20124Service;
         private IIC9L20101Service _IC9L20101Service;
         private ISC9L20125Service _SC9L20125Service;
         private ISC9L20115Service _SC9L20115Service;
+        private ISC9L20116Service _SC9L20116Service;
+        private IIC9L20130Service _IC9L20130Service;
+        private IIC9L20132Service _IC9L20132Service;
         private ISC9L20121Service _SC9L20121Service;
+        private IIC9L20134Service _IC9L20134Service;
+        private IIC9L20136Service _IC9L20136Service;
+        private IIC9L20137Service _IC9L20137Service;
+        private IReceptionService _ReceptionService;
+        private IIC9L20141Service _IC9L20141Service;
         #endregion
 
         public L2ServiceContext(string programId)
@@ -33,10 +40,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         #region サービスコンテキスト取得
-        public INotifyVisitService NotifyVisitService
-        {
-            get { return _NotifyVisitService ?? (_NotifyVisitService = new NotifyVisitService((L2ServiceContext)this)); }
-        }
         public ISC9L20124Service SC9L20124Service
         {
             get { return _SC9L20124Service ?? (_SC9L20124Service = new SC9L20124Service((L2ServiceContext)this)); }
@@ -49,13 +52,45 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             get { return _SC9L20125Service ?? (_SC9L20125Service = new SC9L20125Service((L2ServiceContext)this)); }
         }
+        public IIC9L20130Service IC9L20130Service
+        {
+            get { return _IC9L20130Service ?? (_IC9L20130Service = new IC9L20130Service((L2ServiceContext)this)); }
+        }
+        public IIC9L20132Service IC9L20132Service
+        {
+            get { return _IC9L20132Service ?? (_IC9L20132Service = new IC9L20132Service((L2ServiceContext)this)); }
+        }
         public ISC9L20115Service SC9L20115Service
         {
             get { return _SC9L20115Service ?? (_SC9L20115Service = new SC9L20115Service((L2ServiceContext)this)); }
         }
+        public ISC9L20116Service SC9L20116Service
+        {
+            get { return _SC9L20116Service ?? (_SC9L20116Service = new SC9L20116Service((L2ServiceContext)this)); }
+        }
         public ISC9L20121Service SC9L20121Service
         {
             get { return _SC9L20121Service ?? (_SC9L20121Service = new SC9L20121Service((L2ServiceContext)this)); }
+        }
+        public IIC9L20134Service IC9L20134Service
+        {
+            get { return _IC9L20134Service ?? (_IC9L20134Service = new IC9L20134Service((L2ServiceContext)this)); }
+        }
+        public IIC9L20136Service IC9L20136Service
+        {
+            get { return _IC9L20136Service ?? (_IC9L20136Service = new IC9L20136Service((L2ServiceContext)this)); }
+        }
+        public IIC9L20137Service IC9L20137Service
+        {
+            get { return _IC9L20137Service ?? (_IC9L20137Service = new IC9L20137Service((L2ServiceContext)this)); }
+        }
+        public IReceptionService ReceptionService
+        {
+            get { return _ReceptionService ?? (_ReceptionService = new ReceptionService((L2ServiceContext)this)); }
+        }
+        public IIC9L20141Service IC9L20141Service
+        {
+            get { return _IC9L20141Service ?? (_IC9L20141Service = new IC9L20141Service((L2ServiceContext)this)); }
         }
         #endregion
     }

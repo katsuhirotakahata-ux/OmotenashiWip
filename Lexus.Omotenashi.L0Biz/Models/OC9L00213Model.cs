@@ -21,6 +21,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 未紐づけ顔情報エリア情報
         /// </summary>
         public List<OC9L00213VisitorModel> nopeggingList { get; set; }
+
+        /// <summary>
+        /// チップNo
+        /// </summary>
+        public string ChipNo { get; set; }
     }
 
 

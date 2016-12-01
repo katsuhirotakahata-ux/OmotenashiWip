@@ -1,0 +1,79 @@
+﻿@charset "utf-8";
+/*=======================================================
+popupMain */
+
+.popupMain{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-width: 300px;
+    min-height: 180px;
+    background-color: #4c4c4c;
+    border-radius: 20px;
+    box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    border-style: solid;
+    border-width: 5px;
+    border-color: #a6a6a6;
+    display: -webkit-box; /* Safari */
+    display: -ms-flexbox;
+    -webkit-box-orient: vertical; /* Safari */
+    flex-direction:     column;
+}
+
+/*=======================================================
+popupHeader */
+.popupHeader{
+    height: 50px; 
+    line-height: 50px; 
+    max-height: 50px;
+    text-align: center; 
+    overflow: hidden;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    text-shadow: 2px 2px 0px #696969;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #1f1f1f), color-stop(0.52, #454545), color-stop(0.00, #1f1f1f));
+    background: -webkit-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background: -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+}
+
+/*=======================================================
+popupContentsArea */
+.popupContentsArea{
+    width: 100%;
+    height: 420px;
+    text-align: center;
+    -webkit-box-flex: 2;
+    -ms-flex: 2;
+    
+    display: -webkit-box; /* Safari */
+    display: -ms-flexbox;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+#FeatureInputPop{
+    position: absolute;
+    width: 1070px;
+    height: 640px;
+    top: 50%;
+    left: 50%;
+    margin: -320px 0 0 -535px;
+    z-index: 600;
+    border-radius: 20px;
+}
+
+#CompanionPop {
+    position: absolute;
+    width: 1090px;
+    height: 400px;
+    top: 50%;
+    left: 50%;
+    margin: -200px 0 0 -545px;
+    z-index: 600;
+    border-radius: 20px;
+}

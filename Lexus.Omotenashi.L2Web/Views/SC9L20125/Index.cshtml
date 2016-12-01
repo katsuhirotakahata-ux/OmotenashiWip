@@ -1,18 +1,143 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20125Model
 @{
-    Layout = null;
+    ViewBag.Title = "ReceptionBoard";
 }
 
-<!DOCTYPE html>
+@section header{
+	<!-- Css -->
+	<link rel="stylesheet" type="text/css" href="../Content/L2Common.css">
+	<link rel="stylesheet" type="text/css" href="../Content/L2Common_PC.css">
+	<link rel="stylesheet" type="text/css" href="../Content/SC9L20125.css">
+	
+	<!-- Script -->
+    <script>
+        var PUSH_SERVER_IP = '@WebUtil.PushServer';
+    </script>
+	<script type="text/javascript" src="../Scripts/jquery-2.2.4.min.js"></script>
+	<script type="text/javascript" src="../Scripts/jquery.unobtrusive-ajax.min.js"></script>
+    <script type="text/javascript" src="../Scripts/icrop.push.Lexus.js"></script>
+    <script type="text/javascript" src="../Scripts/L2Common.js"></script>
+    
+    <script>
+        // プッシュID登録
+        icrop.getUser = function () {
+            return '@Model.PushUserId'
+        };
+    </script>
+}
 
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Index</title>
-</head>
-<body>
-    <div>
+    <!-- 削除処理 -->
+    @using (Ajax.BeginForm("Delete", "SC9L20125", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "NonNotifyListArea", LoadingElementId = "divLoadingIcon" }))
+    {
+        @Html.Hidden("htsyaryoCd", "", new { id = "ParamHtsyaryoCd" })
+        @Html.Hidden("nonNotifyType", "", new { id = "ParamNonNotifyType" })
+        @Html.Hidden("memo", "", new { id = "ParamMemo" })
+        @Html.Hidden("regNumber", "", new { id = "ParamRegNumber" })
+        <input id="DeleteBtnDummy" type="submit" style="display:none;"/>
+    }
+
+	<!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="../Image/animeicn-1.png">
+    </div>
+	<!-- End Loading -->
+
+    <!-- Overlay -->
+	<div id="overlay"></div>
+	<!-- End Overlay -->
+   
+	<!-- Header -->
+@*    <div id="headerArea" class="header">
+        <div class="headerLogo">
+            <img src="../Image/log.png" alt="">
+        </div>
+        <div class="headerTitle">ReceptionBoard</div>
+    </div>*@
+	<!-- End Header -->
+	
+	<!-- MainArea -->
+    <div id="mainArea" class="main">
+        <!-- ContentsArea -->
+        <div id="contentsArea">
+            <div class="section nonNotifyVclList">
+                <div class="sectionHeader">非通知設定</div>
+                @using (Ajax.BeginForm("Search", "SC9L20125", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "NonNotifyListArea", LoadingElementId = "divLoadingIcon" }))
+                {
+                    <div class="searchArea">
+                        <label for="syubetuSelection" class="searchType">種別</label>
+                        <select id="NonNofTypeSel" name="nonNotifyType" class="nonNofType">
+                            <option value="">未選択</option>
+                            @if (Model.NonNotifyTypeList != null && Model.NonNotifyTypeList.Any())
+                            {
+                                foreach (var item in Model.NonNotifyTypeList)
+                                {
+                                <option value="@item.CdHtsyubetu">@item.MjHtnm</option>
+                                }
+                             }
+                        </select>
+                        <input type="text" id="syubetusel-txt" class="syubetusel-txt" value="" disabled="disabled"></input>
+                        <input type="button" id="syubetusel-btn" class="syubetusel-btn" value="▼"></input>
+                        <label for="memoInput" class="searchType">メモ</label>
+                        <input id="memoTxt" name="memo" value=""></input>
+                        <label for="numberInput" class="searchType">ナンバー</label>
+                        <input id="regNoTxt" name="regNumber" type="text" maxlength="4" value="" onKeyup="this.value=this.value.replace(/[^0-9]+/,'')"></input>
+                        <input class="searchBtn" type="submit" value="検索"/>
+                        <input id="SearchClearBtn" class="searchBtn" type="button" value="条件クリア"/>
+                    </div>
+                }
+                <div id="NonNotifyListArea">
+                    @Html.Partial("_NonNotifyList", Model)
+                </div>
+                <div class="footerArea">
+                    <input type="button" id="ReturnBtn" class="searchBtn" value="戻る"></input>
+                </div>
+            </div>
+        </div>
+        <!-- End ContentsArea -->
         
     </div>
-</body>
-</html>
+    <!-- End MainArea -->
+
+@section scripts{
+<script type="text/javascript">
+    $(function () {
+
+        // クリアボタン押下
+        $('#SearchClearBtn').on('click', function (e) {
+            // 検索条件を初期化
+            $("#NonNofTypeSel").val("");
+            $('#memoTxt').val("");
+            $('#regNoTxt').val("");
+
+            // リストをrefresh
+            $('.searchBtn').submit();
+        });
+
+        // 戻るボタン押下
+        $('#ReturnBtn').on('click', function (e) {
+            // SC9L20115 来店通知へ戻る
+            location.href = '@Url.Content("~/SC9L20115/")';
+        });
+    });
+
+    /////////////////////////////////////////////////////////////////////////
+    // 通知関連
+    /////////////////////////////////////////////////////////////////////////
+    // Push受信
+    function ReceiveXML(aXmlDocument) {
+
+        var xml = null;
+        try {
+            // jQueryオブジェクトに変換
+            xml = $.parseXML(aXmlDocument);
+
+            // リストをrefresh
+            $('.searchBtn').submit();
+        }
+        catch (e) {
+            // パースできない場合は終了
+            return;
+        }
+    }
+</script>
+}

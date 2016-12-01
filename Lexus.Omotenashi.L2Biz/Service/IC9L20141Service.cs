@@ -1,0 +1,314 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L2Biz.Models;
+using Lexus.Omotenashi.L2Biz.Service.Interface;
+using Lexus.Omotenashi.L2Biz.Util;
+using Lexus.Omotenashi.L2DbAccess;
+using Lexus.Omotenashi.L2DbAccess.DTO;
+using System.Xml;
+using System.Xml.Linq;
+using System.Xml.Serialization;
+using Lexus.Omotenashi.Common.Util;
+using System.Data;
+using System.Data.Common;
+
+namespace Lexus.Omotenashi.L2Biz.Service
+{
+    /// <summary>
+    /// IC9L20141_来店目的登録IF
+    /// </summary>
+    class IC9L20141Service : BaseService<L2ServiceContext, L2DbAccessContext>, IIC9L20141Service
+    {
+        #region コンストラクタ
+
+        public IC9L20141Service(L2ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+            l0ServiceContent = new L0ServiceContext("IC9L20141");
+        }
+
+        #endregion
+
+        #region プロパティ
+
+        /// <summary>
+        /// L0サービスコンテキスト
+        /// </summary>
+        private L0ServiceContext l0ServiceContent = null;
+
+        #endregion
+
+        #region 公開定数
+
+        /// <summary>
+        /// 入力XML共通の属性項目ごとのエラーコード
+        /// </summary>
+        public static class ItemID
+        {
+            /// <summary>
+            /// 送信日時
+            /// </summary>
+            public static readonly string TransmissionDate = "001";
+
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            public static readonly string KaisyaCode = "002";
+
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            public static readonly string TenpoCode = "003";
+
+            /// <summary>
+            /// 来店通知ID
+            /// </summary>
+            public static readonly string CdNotifyVisit = "004";
+
+            /// <summary>
+            /// 来店目的コード
+            /// </summary>
+            public static readonly string CdRaitenMokuteki = "005";
+
+            /// <summary>
+            /// 来店目的名称
+            /// </summary>
+            public static readonly string MjRaitenMokuteki = "006";
+
+            /// <summary>
+            /// 待ち/預かり区分
+            /// </summary>
+            public static readonly string KbMatiazukari = "007";
+
+            /// <summary>
+            /// 戻り日付
+            /// </summary>
+            public static readonly string DdModori = "008";
+
+            /// <summary>
+            /// 戻り時間
+            /// </summary>
+            public static readonly string TmModori = "009";
+        }
+
+        /// <summary>
+        /// 入力XML共通の属性項目ごとのサイズ
+        /// </summary>
+        public static class ItemSize
+        {
+            /// <summary>
+            /// 送信日時
+            /// </summary>
+            public static readonly int TransmissionDate = 19;
+
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            public static readonly int KaisyaCode = 2;
+
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            public static readonly int TenpoCode = 3;
+
+            /// <summary>
+            ///  来店通知ID
+            /// </summary>
+            public static readonly int CdNotifyVisit = 10;
+
+            /// <summary>
+            /// 来店目的コード
+            /// </summary>
+            public static readonly int CdRaitenMokuteki = 2;
+
+            /// <summary>
+            /// 来店目的名称
+            /// </summary>
+            public static readonly int MjRaitenMokuteki = 10;
+
+            /// <summary>
+            ///  待ち/預かり区分
+            /// </summary>
+            public static readonly int KbMatiazukari = 1;
+
+            /// <summary>
+            /// 戻り日付
+            /// </summary>
+            public static readonly int DdModori = 8;
+
+            /// <summary>
+            /// 戻り時間
+            /// </summary>
+            public static readonly int TmModori = 4;
+        }
+
+        /// <summary>
+        /// 処理結果の項目を識別するID
+        /// </summary>
+        public static class ResultId
+        {
+            /// <summary>
+            /// 終了コード
+            /// </summary>
+            public static readonly int ResultCode = 0;
+
+            /// <summary>
+            /// メッセージ
+            /// </summary>
+            public static readonly int Message = 1;
+        }
+
+        /// <summary>
+        /// エラー発生時の処理終了コード
+        /// </summary>
+        public static class ItemError
+        {
+            /// <summary>
+            /// データ存在エラー
+            /// </summary>
+            public static readonly string MandatoryError = "1101";
+
+            /// <summary>
+            /// データ登録エラー
+            /// </summary>
+            public static readonly string SaveError = "9001";
+        }
+
+        /// <summary>
+        /// エラー発生時の処理終了メッセージ
+        /// </summary>
+        public static class ItemErrorMessage
+        {
+            /// <summary>
+            /// データ存在エラー
+            /// </summary>
+            public static readonly string MandatoryError = "来店通知_" + WebServiceUtil.ErrorTypeMessage.Existence;
+
+            /// <summary>
+            /// データ登録エラー
+            /// </summary>
+            public static readonly string SaveError = "来店通知_登録エラー";
+
+        }
+
+        #endregion
+
+        #region 公開関数
+
+        /// <summary>
+        /// ResponseXMLの生成
+        /// </summary>
+        /// <param name="retCode">終了コード</param>
+        /// <param name="msg">メッセージ</param>
+        /// <param name="rcvDate">受信日時</param>
+        /// <returns>ResponseXMLオブジェクト</returns>
+        public IC9L20141ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate)
+        {
+            // Responseクラス生成
+            IC9L20141ResponseXmlData createResponse = new IC9L20141ResponseXmlData();
+
+            // Headerクラスに値をセット
+            IC9L20141ResponseXmlData.RootHead createRespHead = new IC9L20141ResponseXmlData.RootHead()
+            {
+                ReceivedDate = rcvDate.ToString(WebServiceUtil.DTFormatYMD_HMS),
+                TransmissionDate = DateTime.Now.ToString(WebServiceUtil.DTFormatYMD_HMS)
+            };
+
+            // Detailクラス生成
+            IC9L20141ResponseXmlData.RootDetail createRespDetail = new IC9L20141ResponseXmlData.RootDetail()
+            {
+                ResultCode = retCode,
+                Message = msg
+            };
+
+            //Header,Detailにセットした値をResponseに反映
+            createResponse.Head = createRespHead;
+            createResponse.Detail = createRespDetail;
+
+            //生成したResponseオブジェクトを返却
+            return createResponse;
+        }
+ 
+        /// <summary>
+        /// プロパティに読み込んだ要求XML設定値をチェックし、
+        /// データをDBに登録する
+        /// </summary>
+        /// <param name="xmlData">Xmlデータ</param>
+        /// <returns>実行結果</returns>
+        /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
+        public void CheckAndSaveData(IC9L20141RequestXmlData xmlData)
+        {
+            if (xmlData.Head == null)
+            {
+                throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
+            }
+
+            // 送信日付
+            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+
+            if (xmlData.Detail == null)
+            {
+                throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
+            }
+            // 会社コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+
+            // 店舗コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+
+            // 来店通知ID
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.CdNotifyVisit, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdNotifyVisit, WebServiceUtil.ValueType.OTHER);
+
+            // 来店目的コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdRaitenMokuteki, ItemID.CdRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
+
+            // 来店目的名称
+            WebServiceUtil.CheckItemValue(xmlData.Detail.MjRaitenMokuteki, ItemID.MjRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.MjRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
+
+            // 待ち/預かり区分
+            WebServiceUtil.CheckItemValue(xmlData.Detail.KbMatiazukari, ItemID.KbMatiazukari, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbMatiazukari, WebServiceUtil.ValueType.OTHER);
+
+            // 戻り日付
+            WebServiceUtil.CheckItemValue(xmlData.Detail.DdModori, ItemID.DdModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.DdModori, WebServiceUtil.ValueType.OTHER);
+
+            // 戻り時間
+            WebServiceUtil.CheckItemValue(xmlData.Detail.TmModori, ItemID.TmModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
+
+            try
+            {
+                var ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(xmlData.Detail.CdRaitenMokuteki), xmlData.Detail.MjRaitenMokuteki, xmlData.Detail.KbMatiazukari, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+
+                if (ret == 0)
+                {
+                    throw new L2WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
+                }
+            }
+            catch (Exception)
+            {
+                throw new L2WebServiceException(ItemError.SaveError, ItemErrorMessage.SaveError);
+            }
+        }
+
+        #endregion
+
+        #region 非公開関数
+        /// <summary>
+        /// プッシュ送信
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiCd">通知コード</param>
+        /// <param name="parameters">パラメータ</param>
+        private void SendPush(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters = null)
+        {
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd.PadRight(3, ' '), tutiCd, parameters);
+        }
+        #endregion
+    }
+}

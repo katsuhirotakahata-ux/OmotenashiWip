@@ -21,6 +21,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ICustomerDetailsRepository _CustomerDetails;
         private IOC9L00212Repository _OC9L00212;
         private IOC9L00213Repository _OC9L00213;
+        private IFaceAuthenticationRepository _FaceAuthenticationRepository;
         private IReservationsCustomerRepository _ReservationsCustomer;
         private IOC9L00214Repository _OC9L00214;
         private IOC9L00215Repository _OC9L00215;
@@ -33,6 +34,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IOmotenashiKokyakuRepository _OmotenashiKokyakuRepository;
         private IOmotenashiSyaryoRepository _OmotenashiSyaryoRepository;
         private INotifyVisitInfomationRepository _NotifyVisitInfomationRepository;
+        private ISC9L00402Repository _SC9L00402Repository;
+        private INotifyVisitRepository _NotifyVisitRepository;
         #endregion
 
         #region コンストラクタ
@@ -92,6 +95,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _OC9L00213 ?? (_OC9L00213 = new OC9L00213Repository(this)); }
         }
+        public IFaceAuthenticationRepository FaceAuthenticationRepository
+        {
+            get { return _FaceAuthenticationRepository ?? (_FaceAuthenticationRepository = new FaceAuthenticationRepository(this)); }
+        }
         public IReservationsCustomerRepository ReservationsCustomer
         {
             get { return _ReservationsCustomer ?? (_ReservationsCustomer = new ReservationsCustomerRepository(this)); }
@@ -131,6 +138,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         public INotifyVisitInfomationRepository NotifyVisitInfomation
         {
             get { return _NotifyVisitInfomationRepository ?? (_NotifyVisitInfomationRepository = new NotifyVisitInfomationRepository(this)); }
+        }
+        public ISC9L00402Repository SC9L00402
+        {
+            get { return _SC9L00402Repository ?? (_SC9L00402Repository = new SC9L00402Repository(this)); }
+        }
+        public INotifyVisitRepository NotifyVisitRepository
+        {
+            get { return _NotifyVisitRepository ?? (_NotifyVisitRepository = new NotifyVisitRepository(this)); }
         }
         #endregion
     }

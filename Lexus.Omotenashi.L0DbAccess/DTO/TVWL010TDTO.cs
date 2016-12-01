@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 顧客ID
         /// </summary>
         [Column("CD_CSTMR")]
-        public decimal CdCstmr { get; set; }
+        public decimal? CdCstmr { get; set; }
 
         /// <summary>
         /// 基幹顧客ID

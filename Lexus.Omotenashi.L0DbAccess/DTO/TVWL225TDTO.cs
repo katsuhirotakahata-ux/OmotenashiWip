@@ -358,7 +358,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 前回来店日時
         /// </summary>
         [Column("DT_ZRAITEN")]
-        public DateTime DtZraiten { get; set; }
+        public DateTime? DtZraiten { get; set; }
 
         /// <summary>
         /// データ作成日時

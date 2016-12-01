@@ -1,0 +1,65 @@
+﻿.inputRow {
+    font-size: 20px;
+    display: -ms-flexbox;
+    padding-left: 10px;
+}
+
+.inputRowBox1 {
+    width: 100px;
+    height: 42px;
+    text-align: center;
+    line-height: 42px;
+    margin: 5px 5px 10px 0px;
+    border-radius: 10px;
+    color: #228B22;
+    background-color: #87CEEB;
+}
+
+.activebtn {
+    background-color: #ffd966;
+}
+
+.inputRowCol1 {
+    width: 100px;
+    color: #AAAAAA;
+}
+
+.inputRowBox2 {
+    width: 100px;
+    height: 45px;
+    text-align: center;
+    line-height: 45px;
+    border: solid 1px #000000;
+    color: #000000;
+    background-color: #ffffff;
+    margin-top: 2px;
+    font-size: 20px;
+}
+
+.justcont {
+    justify-content: center;
+}
+
+.inputRowBox3 {
+    display: -ms-flexbox;
+    width: 120px;
+    height: 60px;
+    text-align: center;
+    border-radius: 10px;
+    background-color: #2a538d;
+    margin: 0px 5px 0px 0px;
+    align-items: center;
+    justify-content: center;
+}
+
+.inputRowText {
+    width: 585px;
+    height: 100px;
+    font-size: 20px;
+    margin-top: 10px;
+    overflow: auto;
+}
+
+.common-details-sub-content {
+  padding: 0 0 0 0;
+}

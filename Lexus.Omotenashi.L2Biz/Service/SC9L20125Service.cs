@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
@@ -79,13 +80,61 @@ namespace Lexus.Omotenashi.L2Biz.Service
         }
 
         /// <summary>
-        /// Push通知処理
+        /// 非通知車両情報から来店通知情報を取得
         /// </summary>
-        public void SendPush()
+        /// <param name="htsyaryoCd">非通知車両ID</param>
+        /// <returns>処理結果</returns>
+        public SC9L20125VisitInfoModel GetRaitenTuti(decimal htsyaryoCd)
         {
-            // TODO:Push処理を実装
+            // 来店通知情報取得
+            DataTable dt = this.DbContext.SC9L20125Repository.GetRaitenTuti(htsyaryoCd);
 
+            if (dt.Rows.Count < 1)
+            {
+                return null;
+            }
+
+
+            SC9L20125VisitInfoModel model = new SC9L20125VisitInfoModel();
+            CommonUtil.SetDTOValueFromDataTable(model, dt);
+
+            return model;
         }
+
+        /// <summary>
+        /// 来店通知情報を更新する
+        /// </summary>
+        /// <param name="raintenTutiId">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        public int UpdateRaitenTuti(decimal raintenTutiId)
+        {
+            return this.DbContext.SC9L20125Repository.UpdateRaitenTuti(raintenTutiId);
+        }
+
+        /// <summary>
+        /// Push通知処理を実施します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenInfo">来店通知情報</param>
+        public void ExecutPush(string kaisyaCd, string tenpoCd, SC9L20125VisitInfoModel raitenInfo)
+        {
+            L0ServiceContext l0SvcCnt = new L0ServiceContext(this.ProgramId);
+
+            // 来店通知情報が存在する場合
+            if (raitenInfo != null)
+            {
+                // SC9L20115 来店表示(管理モニター)へのPush通知
+                SendPushToSC9L20115(l0SvcCnt, kaisyaCd, tenpoCd, "2260", raitenInfo.CdGcamera);
+
+                // SC9L30302 お客様行先管理へのPush通知
+                SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, "4220", raitenInfo.CdRtt);
+            }
+
+            // SC9L20125 非通知管理設定へのPush通知
+            l0SvcCnt.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2310", null);
+        }
+
         #endregion
 
         #region 非公開関数
@@ -130,7 +179,66 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return list;
         }
-        
+
+        /// <summary>
+        /// 共通通知処理
+        /// </summary>
+        /// <param name="svcCon">L0ServiceContext</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiId">通知ID</param>
+        private void SendPushCommon(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, Dictionary<string, string> param)
+        {
+            // Push通知
+            svcCon.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, tutiId, param);
+        }
+
+        /// <summary>
+        /// SC9L20115 来店表示(管理モニター)への通知処理
+        /// </summary>
+        /// <param name="svcCon">L0ServiceContext</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiId">通知ID</param>
+        /// <param name="cameraCode">ゲートカメラコード</param>
+        private void SendPushToSC9L20115(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, string cameraCode)
+        {
+            // パラメータ作成
+            Dictionary<string, string> param = new Dictionary<string, string>();
+
+            // ゲートカメラコード
+            param.Add("CAMERACODE", cameraCode);
+
+            // Push通知
+            SendPushCommon(svcCon, kaisyaCd, tenpoCd, tutiId, param);
+        }
+
+        /// <summary>
+        /// SC9L30302 お客様行先管理への通知処理
+        /// </summary>
+        /// <param name="svcCon">L0ServiceContext</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiId">通知ID</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        private void SendPushToSC9L30302(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, decimal raitenTutiId)
+        {
+            // パラメータ作成
+            Dictionary<string, string> param = new Dictionary<string, string>();
+
+            // 会社コード
+            param.Add("kaisyaCd", kaisyaCd);
+
+            // 店舗コード
+            param.Add("tenpoCd", tenpoCd);
+
+            // 来店通知ID
+            param.Add("rttCd", raitenTutiId.ToString());
+
+            // Push通知
+            SendPushCommon(svcCon, kaisyaCd, tenpoCd, tutiId, param);
+        }
+
         #endregion
     }
 }

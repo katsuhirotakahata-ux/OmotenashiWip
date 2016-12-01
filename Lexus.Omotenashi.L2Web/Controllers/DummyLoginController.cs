@@ -68,13 +68,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
 
             // 内部で保持しているパスワードと一致しない場合はログインさせない
-            if (!DummyPassWord.Equals(password))
-            {
-                Model.Id = loginId;
-                Model.Message = "入力されたパスワードが違います。";
-                Model.ReturnUrl = TopPageUrl;
-                return View(Model);
-            }
+            //if (!DummyPassWord.Equals(password))
+            //{
+            //    Model.Id = loginId;
+            //    Model.Message = "入力されたパスワードが違います。";
+            //    Model.ReturnUrl = TopPageUrl;
+            //    //Model.ReturnUrl = returnUrl;
+            //    return View(Model);
+            //}
 
             L0ServiceContext l0Context = new L0ServiceContext("DummyLogin", this.Context);
             UserInfo userInfo = l0Context.Login.Authenticate(loginId, password);
@@ -83,6 +84,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 Model.Id = loginId;
                 Model.Message = "入力されたIDは存在しません。";
                 Model.ReturnUrl = TopPageUrl;
+                //Model.ReturnUrl = returnUrl;
                 return View(Model);
             }
             else

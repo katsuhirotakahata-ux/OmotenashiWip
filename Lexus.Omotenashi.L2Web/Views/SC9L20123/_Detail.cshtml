@@ -1,0 +1,32 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20123Model
+@using Lexus.Omotenashi.L0Biz.Models
+
+<table class="resultTblDetail">
+    @if (Model != null && Model.Detail != null)
+    {
+        foreach (var item in Model.Detail)
+        {
+        <tr>
+            <td>@item.KjRikusim @item.KbNosyasyu @item.CdNogyotaid @item.NoNoseiri</td>
+            <td>@item.MjSyamei ( @ChangeUtility.ChangeColorName(item.MjColor) )</td>
+            <td>@item.KjOkyakum</td>
+            <td>@item.NoTel</td>
+            <td>@item.KjTenpomei</td>
+            <td>@item.KjTntsc</td>
+            <td>@item.FgYotei</td>
+            @Html.HiddenFor(model => item.KjRikusim)
+            @Html.HiddenFor(model => item.KbNosyasyu)
+            @Html.HiddenFor(model => item.CdNogyotai)
+            @Html.HiddenFor(model => item.CdNogyotaid)
+            @Html.HiddenFor(model => item.NoNoseiri)
+            @Html.HiddenFor(model => item.MjSyamei)
+            @Html.HiddenFor(model => item.MjColor)
+            @Html.HiddenFor(model => item.KnOkyakuse)
+            @Html.HiddenFor(model => item.KnOkyakume)
+            @Html.HiddenFor(model => item.KjOkyakum)
+            @Html.HiddenFor(model => item.NoTel)
+            @Html.HiddenFor(model => item.CdDcstmr)
+        </tr>
+        }
+    }
+</table>

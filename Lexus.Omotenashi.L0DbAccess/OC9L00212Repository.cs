@@ -11,6 +11,9 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
+    /// <summary>
+    /// OC9L00212_受付情報部品 データアクセス
+    /// </summary>
     public class OC9L00212Repository : BaseRepository, IOC9L00212Repository
     {
         #region コンストラクタ
@@ -20,15 +23,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
         #endregion
 
-
         #region メソッド
 
         /// <summary>
         /// ご用命入力補助マスタ データ取得
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <returns></returns>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>ご用命入力補助マスタ</returns>
         public List<SettingMasterDTO> GetInputAssistanceList(string kaisyaCd, string tenpoCd)
         {
 
@@ -63,12 +65,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 
+        /// 来店目的情報の取得
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <returns></returns>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>来店目的情報</returns>
         public OC9L00212DTO GetOC9L00212(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
            
@@ -115,91 +117,62 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 
+        /// 来店目的情報を更新
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="mokutekiCd"></param>
-        /// <param name="matiazukariKb"></param>
-        /// <param name="modoriDd"></param>
-        /// <param name="modoriTm"></param>
-        /// <param name="sntagymeMj"></param>
-        /// <returns></returns>
-        public int UpdateOC9L00212(string kaisyaCd, string tenpoCd, decimal rttCd, decimal mokutekiCd, string matiazukariKb, string modoriDd, string modoriTm,  string sntagymeMj)
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="mokutekiCd">来店目的コード</param>
+        /// <param name="mokutekiMj">来店目的名称</param>
+        /// <param name="matiazukariKb">待ち/外出区分</param>
+        /// <param name="modoriDd">戻り予定日</param>
+        /// <param name="modoriTm">戻り予定日時</param>
+        /// <param name="sntagymeMj">その他ご用命</param>
+        /// <returns>処理結果</returns>
+        public int UpdateOC9L00212(string kaisyaCd, string tenpoCd, decimal rttCd, decimal mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm, string sntagymeMj)
         {
            int ret = 0;
-           try
-            {
-                this.Connection.Open();
-                using (DbTransaction tx = this.Connection.BeginTransaction())
-                {
-                    try
-                    {
-                        using (DbCommand command = this.Connection.CreateCommand())
-                        {
-                            command.Transaction = tx;
 
-                            // SQL構築
-                            StringBuilder sql = new StringBuilder();
+           using (DbCommand command = this.Connection.CreateCommand())
+           {
+               // SQL構築
+               StringBuilder sql = new StringBuilder();
 
-                            sql.AppendLine("UPDATE TVWL225T");
-                            sql.AppendLine("SET");
-                            sql.AppendLine("  CD_UMOKUTEKI = :CD_UMOKUTEKI");
-                            sql.AppendLine("  , MJ_UMOKUTEKI = ");
-                            sql.AppendLine("      (SELECT");
-                            sql.AppendLine("        MJ_UMOKUTEKI");
-                            sql.AppendLine("      FROM");
-                            sql.AppendLine("        TVWL221M");
-                            sql.AppendLine("      WHERE");
-                            sql.AppendLine("        CD_KAISYA = :CD_KAISYA");
-                            sql.AppendLine("        AND CD_TENPO = :CD_TENPO");
-                            sql.AppendLine("        AND CD_MOKUTEKI = :CD_UMOKUTEKI)");
-                            sql.AppendLine("  , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
-                            sql.AppendLine("  , DD_UMODORI = :DD_UMODORI");
-                            sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
-                            sql.AppendLine("  , MJ_SNTAGYME = :MJ_SNTAGYME");
-                            sql.AppendLine("  , DT_KOSIN = SYSDATE");
-                            sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
-                            sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
-                            sql.AppendLine("WHERE");
-                            sql.AppendLine("  CD_KAISYA = :CD_KAISYA");
-                            sql.AppendLine("  AND CD_TENPO = :CD_TENPO");
-                            sql.AppendLine("  AND CD_RTT = :CD_RTT");
+               sql.AppendLine("UPDATE TVWL225T");
+               sql.AppendLine("SET");
+               sql.AppendLine("  CD_UMOKUTEKI = :CD_UMOKUTEKI");
+               sql.AppendLine("  , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
+               sql.AppendLine("  , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
+               sql.AppendLine("  , DD_UMODORI = :DD_UMODORI");
+               sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
+               sql.AppendLine("  , MJ_SNTAGYME = :MJ_SNTAGYME");
+               sql.AppendLine("  , DT_KOSIN = SYSDATE");
+               sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+               sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+               sql.AppendLine("WHERE");
+               sql.AppendLine("  CD_KAISYA = :CD_KAISYA");
+               sql.AppendLine("  AND CD_TENPO = :CD_TENPO");
+               sql.AppendLine("  AND CD_RTT = :CD_RTT");
 
-                            command.CommandText = sql.ToString();
+               command.CommandText = sql.ToString();
 
-                            // パラメータ構築
-                            command.Add(":CD_KAISYA", kaisyaCd);
-                            command.Add(":CD_TENPO", tenpoCd);
-                            command.Add(":CD_RTT", rttCd);
-                            command.Add(":CD_UMOKUTEKI", mokutekiCd);
-                            command.Add(":KB_UMATIGAISYUTU", matiazukariKb);
-                            command.Add(":DD_UMODORI", modoriDd);
-                            command.Add(":TM_UMODORI", modoriTm??"");
-                            command.Add(":MJ_SNTAGYME", sntagymeMj??"");
-                            command.Add(":CD_KSNSYA", this.UserId);
-                            command.Add(":CD_KSNKINO", this.ProgramId);
+               // パラメータ構築
+               command.Add(":CD_KAISYA", kaisyaCd);
+               command.Add(":CD_TENPO", tenpoCd);
+               command.Add(":CD_RTT", rttCd);
+               command.Add(":CD_UMOKUTEKI", mokutekiCd);
+               command.Add(":MJ_UMOKUTEKI", matiazukariMj??"");
+               command.Add(":KB_UMATIGAISYUTU", matiazukariKb);
+               command.Add(":DD_UMODORI", modoriDd);
+               command.Add(":TM_UMODORI", modoriTm ?? "");
+               command.Add(":MJ_SNTAGYME", sntagymeMj ?? "");
+               command.Add(":CD_KSNSYA", this.UserId);
+               command.Add(":CD_KSNKINO", this.ProgramId);
 
-                             ret = this.ExecuteNonQuery(command);
-                        }
-                        // コミット
-                        tx.Commit();
-                    }
-                    catch (Exception)
-                    {
-                        // 例外発生時はRollback
-                        tx.Rollback();
-                        throw;
-                    }
-                }
-            }
-            finally
-            {
-                this.Connection.Close();
-            }
+               ret = this.ExecuteNonQuery(command);
+           }
 
-            return ret;
+           return ret;
         }
 
         #endregion

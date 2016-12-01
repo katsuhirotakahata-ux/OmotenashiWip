@@ -1,7 +1,7 @@
 /**
  * @fileOverview Push通知中継機能(ブラウザ).
  *
- * @author SKFC浅井
+ * @author NSK 浅野
  * @version 1.00/GL
  */
 
@@ -19,7 +19,7 @@ icrop.push = {};
  * WebSocketの接続先URL
  * @return {String}
  */
-icrop.push.C_WEB_SOCKET_URL = "ws://192.168.52.4:50001/Push/PushService.svc";
+icrop.push.C_WEB_SOCKET_URL = "ws://" + PUSH_SERVER_IP + "/Push/PushService.svc";
 
 /**
  * 接続タイプの定数

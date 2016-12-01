@@ -77,5 +77,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("KJ_HTTRMEI")]
         public string KjHttrmei { get; set; }
+
+        /// <summary>
+        /// 非通知種別名称
+        /// </summary>
+        [Column("MJ_HTNM")]
+        public string MjHtnm { get; set; }
     }
 }

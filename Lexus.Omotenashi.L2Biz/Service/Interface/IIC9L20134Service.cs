@@ -1,0 +1,46 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.L2Biz.Models;
+using Lexus.Omotenashi.L2DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L2Biz.Service.Interface
+{
+    /// <summary>
+    /// IC9L20134_お出迎え回答受信IFのインターフェイス
+    /// </summary>
+    public interface IIC9L20134Service
+    {
+        /// <summary>
+        /// お出迎え対応スタッフ情報を更新する
+        /// </summary>
+        /// <param name="xmlData">入力XMLデータ</param>
+        /// <returns></returns>
+        string UpdateWelcomeStaffInfo(IC9L20134RequestXmlData xmlData);
+
+        /// <summary>
+        /// お出迎え対応スタッフ情報を更新する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <returns></returns>
+        string UpdateWelcomeStaffInfo(string notifyVisitId);
+
+        /// <summary>
+        /// 来店通知情報を取得する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        TVWL225TDTO GetNotifyVisitInfo(string notifyVisitId);
+
+        /// <summary>
+        /// ResponseXMLの生成
+        /// </summary>
+        /// <param name="retCode">終了コード</param>
+        /// <param name="msg">メッセージ</param>
+        /// <param name="rcvDate">受信日時</param>
+        /// <returns>ResponseXMLオブジェクト</returns>
+        IC9L20134ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate);
+    }
+}

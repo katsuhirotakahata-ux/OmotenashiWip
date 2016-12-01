@@ -1,0 +1,80 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
+
+namespace Lexus.Omotenashi.L0DbAccess.Interface
+{
+    public interface IFaceAuthenticationRepository
+    {
+        /// <summary>
+        /// 顔画像の来店チップへの紐づけ処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kaoTutiId">顔通知ID</param>
+        /// <param name="okyakuSeiKana">お客様カナ姓</param>
+        /// <param name="okyakuMeiKana">お客様カナ名</param>
+        /// <param name="okyakuMeiKanji">お客さま名漢字</param>
+        /// <param name="zokugaraKbn">続柄区分</param>
+        /// <returns>来店チップへ紐づけた顧客ID</returns>
+        decimal LinkFacePicToVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
+            , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
+
+        /// <summary>
+        /// 来店チップに紐づく顔画像情報の更新処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kaoTutiId">顔通知ID</param>
+        /// <param name="okyakuSeiKana">お客様カナ姓</param>
+        /// <param name="okyakuMeiKana">お客様カナ名</param>
+        /// <param name="okyakuMeiKanji">お客さま名漢字</param>
+        /// <param name="zokugaraKbn">続柄区分</param>
+        /// <returns>更新した顧客ID</returns>
+        decimal UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
+
+
+        /// <summary>
+        /// 来店チップに紐づく顔画像の紐づけ解除処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kaoTutiId">顔通知ID</param>
+        /// <returns>処理結果</returns>
+        int UnLinkFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId);
+
+        /// <summary>
+        /// 顔通知履歴のステータスチェック処理
+        /// <param name="kaoTutiId">顔通知ID</param>
+        /// <param name="status">チェック対象のステータス</param>
+        /// <returns>
+        /// 引数[kaoTutiId]に該当する顔通知履歴のステータスが
+        /// 引数[status]と一致する場合Ture
+        /// 上記以外の場合 False
+        /// </returns>
+        bool KaoTutiRirekiStatusCheck(decimal kaoTutiId, string status);
+
+        /// <summary>
+        /// 顔通知情報の紐づけチェック
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>
+        /// 引数[KaoTutiId]に該当する顔通知履歴が
+        /// 既に来店通知情報と紐づいている場合Ture
+        /// 上記以外の場合 False
+        /// </returns>
+        bool KaoInfoAssignCheck(decimal KaoTutiId);
+
+        /// <summary>
+        /// 来店客リストの存在チェック
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        bool ExistRaitenKyakuList(decimal raitenTutiId, decimal KaoTutiId);
+    }
+}

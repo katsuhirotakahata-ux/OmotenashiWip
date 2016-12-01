@@ -150,7 +150,7 @@
 }
 
 .faceSplit {
-    background-image: url("../Image/Common/ChipIcon01.png"), linear-gradient(#2476ff, #001ca8);
+    background-image: url("../Image/Common/bunkatu.png"), linear-gradient(#2476ff, #001ca8);
     background-size: cover;
     background-position: center;
     border-radius: 10px;
@@ -263,4 +263,10 @@
 .faceImg {
     width: 100%;
     height: 100%;
+}
+
+.visitChip input[readonly="readonly"] {
+    background-color: #4c4c4c;
+    border:none;
+    color:#ffffff;
 }

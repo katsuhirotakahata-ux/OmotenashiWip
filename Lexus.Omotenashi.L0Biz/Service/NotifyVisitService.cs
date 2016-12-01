@@ -1,0 +1,958 @@
+﻿using System;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.Common.Util;
+using System.Collections.Generic;
+using System.Configuration;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Globalization;
+using System.Text;
+using System.Net;
+using System.IO;
+using System.Runtime.Serialization.Json;
+using System.Data;
+
+namespace Lexus.Omotenashi.L0Biz.Service
+{
+    /// <summary>
+    /// 来店通知サービス
+    /// </summary>
+    public class NotifyVisitService : BaseService<L0ServiceContext, L0DbAccessContext>, INotifyVisitService
+    {
+        #region コンストラクタ
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="serviceContext"></param>
+        public NotifyVisitService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+            //l0ServiceContent = new L0ServiceContext("AC9L20102");
+        }
+
+        #endregion
+
+        #region 非公開定数
+
+        /// <summary>
+        /// 終了コード：正常
+        /// </summary>
+        private const string ResultCodeSuccess = "0";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(来店通知)
+        /// </summary>
+        private const string ResultCodeCheckError_Notify = "1001";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(車両)
+        /// </summary>
+        private const string ResultCodeCheckError_Vehicle = "1002";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(顧客)
+        /// </summary>
+        private const string ResultCodeCheckError_Customer = "1003";
+
+        /// <summary>
+        /// 終了コード：データチェックエラー(徒歩フラグ)
+        /// </summary>
+        private const string ResultCodeCheckError_FgToho = "1004";
+        /// <summary>
+        /// 終了コード：データチェックエラー(再来店フラグ)
+        /// </summary>
+        private const string ResultCodeCheckError_FgSraiten = "1005";
+        /// <summary>
+        /// 終了コード：データチェックエラー(前回来店日時)
+        /// </summary>
+        private const string ResultCodeCheckError_DtZraiten = "1006";
+
+        /// <summary>
+        /// 終了コード：データ更新エラー(来店通知)
+        /// </summary>
+        private const string ResultCodeNotificationDbUpdate = "9001";
+
+        /// <summary>
+        /// 終了コード：データ更新エラー(来店通知_車両)
+        /// </summary>
+        private const string ResultCodeVehicleInfoDbUpdate = "9002";
+
+        /// <summary>
+        /// 終了コード：データ更新エラー(来店通知_顧客)
+        /// </summary>
+        private const string ResultCodeCustomerInfoDbUpdate = "9003";
+
+        /// <summary>
+        /// 終了コード：データ更新エラー(来店通知_予定)
+        /// </summary>
+        private const string ResultCodePlanInfoDbUpdate = "9004";
+
+        /// <summary>
+        /// 終了コード：データ更新エラー(来店通知_eケア)
+        /// </summary>
+        private const string ResultCodeEcareInfosDbUpdate = "9005";
+
+        /// <summary>
+        /// 機能ID(管理モニター（受付PC）)
+        /// </summary>
+        private const string FunctionCodeUkePc = "SC9A20115";
+
+        /// <summary>
+        /// 機能ID(受付iPad)
+        /// </summary>
+        private const string FunctionCodeUkeiPad = "SC9A20104";
+
+        /// <summary>
+        /// 機能ID(iPhone（AppleWatch用))
+        /// </summary>
+        private const string FunctionCodeUkeAppleWatch = "SC9A20127";
+
+        /// <summary>
+        /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20115:来店表示(管理モニター))
+        /// </summary>
+        private const string TUTI_ID_RAITEN_SC9L20115 = "2100";
+
+        /// <summary>
+        /// 通知ID(来店通知 人管理モニター（受付PC）)
+        /// </summary>
+        private const string TUTI_ID_RAITEN_4200 = "4200";
+
+        /// <summary>
+        /// 通知ID(3-3.	駐車エリア管理へ来店通知する)
+        /// </summary>
+        private const string TUTI_ID_RAITEN_4210 = "4210";
+
+        /// <summary>
+        /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20104:来店表示(受付タブレット))
+        /// </summary>
+        private const string TUTI_ID_RAITEN_SC9L20104 = "2020";
+
+        /// <summary>
+        /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20128:来店表示(来店通知(AS、警備用）:AS))
+        /// </summary>
+        private const string TUTI_ID_RAITEN_SC9L20128_AS = "2090";
+
+        /// <summary>
+        /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20128:来店表示(来店通知(AS、警備用）:警備用))
+        /// </summary>
+        private const string TUTI_ID_RAITEN_SC9L20128_KEIBI = "2091";
+
+        /// <summary>
+        /// 来店通知メール送信　タイトル
+        /// </summary>
+        private const string NOTIFY_MAIL_SUBJECT = "NotifyMailSubject";
+        /// <summary>
+        /// 来店通知メール送信　内容
+        /// </summary>
+        private const string NOTIFY_MAIL_BODY = "NotifyMailBody";
+
+
+        #endregion
+
+        #region プロパティ
+        /// <summary>
+        /// L0サービスコンテキスト
+        /// </summary>
+        //private L0ServiceContext l0ServiceContent = null;
+        #endregion
+
+        #region 公開関数
+
+        /// <summary>
+        /// 来店通知関連処理用のインターフェース
+        /// 来店通知情報を作成し、各種端末へ来店通知を実施する
+        /// </summary>
+        /// <param name="info">来店通知情報データクラス</param>
+        /// <returns>終了コード</returns>
+        public string Notify(NotifyVisitInfo info)
+        {
+            Log.Info(" 来店通知関連処理用のインターフェース 開始");
+
+            // 1)	入力チェック	
+            var InputCheckError = InputCheck(info);
+            if (!string.IsNullOrEmpty(InputCheckError))
+            {
+                return InputCheckError;
+            }
+
+            //終了コード
+            string retResultCode = string.Empty;
+
+            //来店通知情報
+            var notifyEntity = info.Notification;
+
+            // 2)	来店情報の登録
+            retResultCode = RegistNotifyVisitinfo(ref info);
+
+            //登録に失敗した場合、終了コードを返却して終了する		
+            if (retResultCode != ResultCodeSuccess)
+            {
+                return retResultCode;
+            }
+
+            var customerEntity = info.CustomerInfo;
+            var vehicleEntity = info.VehicleInfo;
+
+            //3)	各種端末に通知
+            //予定リストテーブルEntity.活動コードが「１１、１３」のみである場合は処理をしない
+            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+            {
+                var planInfoListTarget = info.PlanInfoList.FindAll(t => t.CdNyusyukko != "11" && t.CdNyusyukko != "13");
+
+                if (planInfoListTarget.Count != 0)
+                {
+                    // パラメータ配列
+                    Dictionary<string, string> Parameter = new Dictionary<string, string>();
+                    // 来店通知ID
+                    Parameter["TUTI"] = notifyEntity.CdRtt.ToString();
+                    // 来店時刻
+                    Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
+                    // カメラコード
+                    Parameter["CAMERACODE"] = notifyEntity.CdGcamera;
+                    // お客様カナ姓
+                    Parameter["OKYAKUSEI"] = customerEntity.KnOkyakuse;
+                    // お客様カナ名
+                    Parameter["OKYAKUMEI"] = customerEntity.KnOkyakume;
+                    // 使用者カナ姓
+                    Parameter["SHIYOUSYASEI"] = customerEntity.KnOkyakuse;
+                    // 使用者カナ名
+                    Parameter["SHIYOUSYAMEI"] = customerEntity.KnOkyakume;
+                    // 登録番号
+                    Parameter["SYABAN"] = notifyEntity.NoNoseiri;
+                    // 0埋め
+                    Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+
+                    if (vehicleEntity != null)
+                    {
+                        // 車種
+                        Parameter["SYASYU"] = vehicleEntity.MjSyamei;
+                        // 車色
+                        Parameter["IRO"] = vehicleEntity.MjColor;
+                        // 留意事項
+                        Parameter["RYUI"] = this.DbContext.NotifyVisitRepository.GetFgRyuui(
+                            notifyEntity.CdKaisya, notifyEntity.CdTenpo,
+                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr);
+                    }
+
+                    //担当SC名
+                    Parameter["TANTO"] = notifyEntity.KjTanscmei;
+                    // 応対スタッフ名
+                    Parameter["OTAICODE"] = "";
+                    // 予定リストのレコード数
+                    Parameter["MAXYOTEI"] = planInfoListTarget.Count.ToString();
+
+                    int i = 1;
+                    planInfoListTarget.Sort();
+                    var pNameCon = new string[] { "MOKUTEKI", "KATUDO", "YOTEI", "HIKYOTEI", "MEM", "DAISYA" };
+                    var pName = new string[] { "MOKUTEKI", "KATUDO", "YOTEI", "HIKYOTEI", "MEM", "DAISYA" };
+                    foreach (var planInfo in planInfoListTarget)
+                    {
+                        if (i != 1)
+                        {
+                            for (var n = 0; n < pName.Length; n++)
+                            {
+                                pName[n] = pNameCon[n] + i.ToString();
+                            }
+                        }
+
+                        Parameter[pName[0]] = planInfo.KjMokuteki;
+                        Parameter[pName[1]] = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, planInfo.CdNyusyukko);
+                        Parameter[pName[2]] = planInfo.TmYotei;
+                        Parameter[pName[3]] = planInfo.TmHkyotei;
+                        Parameter[pName[4]] = planInfo.MjZyuyomem;
+                        Parameter[pName[5]] = planInfo.MjDaisyame;
+
+                        i++;
+                    }
+
+                    //3-1.	iPhone（AS用)へ来店通知する
+                    Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
+                    SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
+                    //3-2.	iPhone（警備員用)へ来店通知する
+                    SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_KEIBI, Parameter);
+                    Log.Info(" iPhone（AppleWatch用)へ来店通知 終了");
+
+                }
+            }
+
+            //3-1.	管理モニター（受付PC）へ来店通知する
+            Log.Trace(" 管理モニター（受付PC）へ来店通知 開始");
+            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20115);
+            Log.Trace(" 管理モニター（受付PC）へ来店通知 終了");
+
+
+            //3-2.	人管理モニター（受付PC）へ来店通知する	
+            Log.Trace(" 人管理モニター（受付PC）へ来店通知 開始");
+            this.ServiceContext.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
+            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200);
+            Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
+
+            //3-3.	駐車エリア管理へ来店通知する
+            Log.Trace(" 駐車エリア管理へ来店通知 開始");
+            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4210);
+            Log.Trace(" 駐車エリア管理へ来店通知 終了");
+
+            //3-3.	来店通知eMailを送信する
+            var CdMail = this.ServiceContext.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0001");
+
+            if (CdMail != null && !string.IsNullOrWhiteSpace(CdMail.SettingValue))
+            {
+                var CdMailSetting = this.DbContext.NotifyVisitRepository.GetMailSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo);
+                if (CdMailSetting.Rows.Count > 0)
+                {
+                    var CdMailSettingBM = this.DbContext.NotifyVisitRepository.GetMailSettingBMMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", CdMail.SettingValue);
+
+                    Log.Trace(" 来店通知eMailを送信 開始");
+                    if (CdMailSettingBM.Rows.Count > 0)
+                    {
+                        // おもてなし_顧客基本.担当SCのメールアドレスを取得する
+                        var recipientMail = this.DbContext.NotifyVisitRepository.GetMailAddress(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
+
+                        if (!string.IsNullOrEmpty(recipientMail))
+                        {
+                            //設定値マスタ取得APIからメール送信設定を取得する
+
+                            //Subjectフォーマット
+                            var subjectFormat = CdMailSettingBM.Rows[0]["MJ_SUBJECT"].ToString();
+                            //Bodyフォーマット
+                            var bodyFormat = CdMailSettingBM.Rows[0]["MJ_BODY"].ToString();
+
+                            //件名
+                            var subject = subjectFormat != null ? subjectFormat : string.Empty;
+                            StringFormatKey2Value(ref subject, "KJ_SIYOM", notifyEntity.KjSiyom);
+                            StringFormatKey2Value(ref subject, "MJ_UMOKUTEKI", notifyEntity.MjRtmokuteki);
+
+                            string mjKatudo = string.Empty;
+                            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                            {
+                                info.PlanInfoList.Sort();
+                                mjKatudo = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, info.PlanInfoList[0].CdNyusyukko);
+                            }
+
+                            //内容
+                            var body = bodyFormat != null ? bodyFormat : string.Empty;
+                            StringFormatKey2Value(ref body, "DT_KENTI：YYYY年MM月DD日 hh24:mm", ((DateTime)notifyEntity.DtKenti).ToString("YYYY年MM月DD日 hh24:mm"));
+                            StringFormatKey2Value(ref body, "KJ_OKYAKUM", notifyEntity.KjOkyakum);
+                            StringFormatKey2Value(ref body, "KJ_SIYOM", notifyEntity.KjSiyom == notifyEntity.KjOkyakum ? string.Empty : notifyEntity.KjSiyom);
+                            StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+                            StringFormatKey2Value(ref body, "MJ_KATUDO", mjKatudo);
+                            StringFormatKey2Value(ref body, "MJ_SYASYU", notifyEntity.MjSyasyu);
+                            StringFormatKey2Value(ref body, "MJ_COLOR", notifyEntity.MjColor);
+                            StringFormatKey2Value(ref body, "KJ_RIKUSIM", notifyEntity.KjRikusim);
+                            StringFormatKey2Value(ref body, "KB_NOSYASYU", notifyEntity.KbNosyasyu);
+                            StringFormatKey2Value(ref body, "CD_NOGYOTAI", notifyEntity.CdNogyotai);
+                            StringFormatKey2Value(ref body, "NO_NOSEIRI", notifyEntity.NoNoseiri);
+
+                            SendGMail(recipientMail, CdMailSettingBM.Rows[0]["MJ_FROM"].ToString(), CdMailSettingBM.Rows[0]["MJ_REPLYTO"].ToString(), CdMailSetting, subject, body, new Attachment[] { });
+                        }
+                    }
+                }
+            }
+
+            Log.Trace(" 来店通知eMailを送信 正常終了");
+
+            return retResultCode;
+        }
+
+
+        // TODO
+        // これ以降の処理はL2のナンバー受信と共通化したほうがいい
+
+        /// <summary>
+        /// 車両ID採番
+        /// </summary>
+        /// <returns>車両ID</returns>
+        public decimal GetVclCd()
+        {
+            return this.DbContext.NotifyVisitRepository.GetVclCd();
+        }
+
+        /// <summary>
+        /// 顧客ID採番
+        /// </summary>
+        /// <returns>顧客ID</returns>
+        public decimal GetCstmrCd()
+        {
+            return this.DbContext.NotifyVisitRepository.GetCstmrCd();
+        }
+
+        /// <summary>
+        /// ai21、またはi-CROP-Jの顧客予備区分のタイトルと値名称の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="ai21Kbn">true:ai21 false:i-CROP-J</param>
+        /// <param name="CdDcstmr">顧客ID</param>
+        /// <param name="customerEntity">顧客Entity</param>
+        /// <returns></returns>
+        public void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity)
+        {
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+            var column1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0001");
+            var kbnId1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0002");
+            var column2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0003");
+            var kbnId2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0004");
+            if (column1 == null || kbnId1 == null || column2 == null || kbnId2 == null)
+            {
+                return;
+            }
+            //顧客予備区分のタイトルと値名称の取得  i-CROP-J
+            var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCustomersYobiKbn(
+               kaisyaCd, CdDcstmr, ai21Kbn,
+                "02", kbnId1.SettingValue, column1.SettingValue,
+                "02", kbnId2.SettingValue, column2.SettingValue);
+            Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(customerEntity, yobiKbnInfo);
+        }
+
+        /// <summary>
+        /// おもてなしDB更新処理
+        /// </summary>
+        /// <param name="customerEntity">おもてなし_顧客基本</param>
+        /// <param name="carEntity">おもてなし_車両基本</param>
+        /// <returns></returns>
+        public int RegistNotifyVisitinfo(TVWL010TDTO customerEntity, TVWL011TDTO carEntity, TVWL013TDTO renkeiEntity)
+        {
+            if (DbContext.Connection.State != System.Data.ConnectionState.Open)
+            {
+                DbContext.Connection.Open();
+            }
+            using (var transaction = DbContext.Connection.BeginTransaction())
+            {
+                if (carEntity != null)
+                {
+                    try
+                    {
+                        var tvwl216mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL011T(carEntity, transaction);
+
+                        if (tvwl216mCnt == 0)
+                        {
+                            transaction.Rollback();
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                    }
+                }
+
+                //来店通知_顧客
+                //TODO 存在有無確認方法は要確認
+                if (customerEntity != null)
+                {
+                    try
+                    {
+                        var tvwl215mCnt = this.DbContext.NotifyVisitRepository.MergeTVWL010T(customerEntity, transaction);
+
+                        if (tvwl215mCnt == 0)
+                        {
+                            transaction.Rollback();
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                    }
+                }
+
+                if (renkeiEntity != null)
+                {
+                    try
+                    {
+                        var tvwl215mCnt = this.DbContext.NotifyVisitRepository.SetRenkeiCustomerInfo(renkeiEntity, transaction);
+
+                        if (tvwl215mCnt == 0)
+                        {
+                            transaction.Rollback();
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                    }
+                }
+                transaction.Commit();
+            }
+            return 0;
+        }
+
+        /// <summary>
+        /// 陸支名称DB存在チェック
+        /// </summary>
+        /// <param name="rikush">陸支名称</param>
+        /// <returns>陸支名称DB存在有無</returns>
+        /// <remarks>true:該当有, false:該当無</remarks>
+        public int CheckRikush(string rikush)
+        {
+
+            // 陸支名称DB情報を取得
+            int ct = this.DbContext.NotifyVisitRepository.GetRikush(rikush);
+            return ct;
+        }
+
+        #endregion
+
+        #region 非公開関数
+
+        /// <summary>
+        /// NULL文字列を空文字列に変換して返す
+        /// </summary>
+        /// <param name="value">変換前文字列</param>
+        /// <returns>変換後文字列</returns>
+        private string ChangeNulltoEmpty(string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return string.Empty;
+            }
+            return value;
+        }
+
+        /// <summary>
+        /// 入力項目のチェック処理
+        /// </summary>
+        /// <param name="info">来店通知情報データクラス</param>
+        /// <returns>チェック結果 True:正常 False:入力エラー</returns>
+        private string InputCheck(NotifyVisitInfo info)
+        {
+            Log.Info(" 来店通知IF 入力項目のチェック処理 開始");
+            // 来店通知テーブル
+            if (info == null || info.Notification == null)
+            {
+                return ResultCodeCheckError_Notify;
+            }
+            else if (info.VehicleInfo == null && info.FgToho != L2Constant.TVWL225TConst.FG_TOHO.WalkIn)
+            {
+                return ResultCodeCheckError_Vehicle;
+            }
+            else if (info.CustomerInfo == null)
+            {
+                return ResultCodeCheckError_Customer;
+            }
+            else if (string.IsNullOrEmpty(info.FgToho))
+            {
+                return ResultCodeCheckError_FgToho;
+            }
+            else if (string.IsNullOrEmpty(info.FgSraiten))
+            {
+                return ResultCodeCheckError_FgSraiten;
+            }
+            else if (info.DtZraiten == null && info.FgSraiten == L2Constant.TVWL225TConst.FG_SRAITEN.VisitAgain)
+            {
+                return ResultCodeCheckError_DtZraiten;
+            }
+
+            // 上記以外は任意項目の為、チェックしない。
+            Log.Info(" 来店通知IF 入力項目のチェック処理 終了");
+            return string.Empty;
+        }
+
+        /// <summary>
+        /// 来店情報の登録処理
+        /// </summary>
+        /// <param name="info">来店通知情報データクラス</param>
+        /// <returns>終了コード</returns>
+        private string RegistNotifyVisitinfo(ref NotifyVisitInfo info)
+        {
+            Log.Info(" 来店通知IF 来店情報の登録処理 開始");
+
+            var notifyEntity = info.Notification;
+            var carEntity = info.VehicleInfo;
+            var customerEntity = info.CustomerInfo;
+
+            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+            {
+                info.PlanInfoList.Sort();
+            }
+
+            decimal carVclCd = 0;
+            decimal carCstmr = 0;
+
+            if (carEntity != null)
+            {
+                if (carEntity.CdVcl != null)
+                {
+                    carVclCd = (decimal)carEntity.CdVcl;
+                }
+
+                if (carEntity.CdCstmr != null)
+                {
+                    carCstmr = (decimal)carEntity.CdCstmr;
+                }
+            }
+
+            try
+            {
+                //来店通知
+                notifyEntity.KbRtt = "0";
+                notifyEntity.CdCstmr = (decimal)customerEntity.CdCstmr;
+                var kanrencstmr = this.DbContext.NotifyVisitRepository.GetCdkanrencstmr(carVclCd, carCstmr);
+                if (kanrencstmr == carEntity.CdCstmr)
+                {
+                    notifyEntity.KbOnaji = L2Constant.TVWL225TConst.KB_ONAJI.Same;
+                }
+                else
+                {
+                    notifyEntity.KbOnaji = L2Constant.TVWL225TConst.KB_ONAJI.NotSame;
+                }
+                notifyEntity.KnOkyakuse = customerEntity.KnOkyakuse;
+                notifyEntity.KnOkyakume = customerEntity.KnOkyakume;
+                notifyEntity.KjOkyakum = customerEntity.KjOkyakum;
+                var siyosyaMe = this.DbContext.NotifyVisitRepository.GetSiyosyaMe(kanrencstmr);
+                if (siyosyaMe != null && siyosyaMe.Rows.Count > 0)
+                {
+                    notifyEntity.KnSiyosei = siyosyaMe.Rows[0]["KN_OKYAKUSE"].ToString();
+                    notifyEntity.KnSiyomei = siyosyaMe.Rows[0]["KN_OKYAKUME"].ToString();
+                    notifyEntity.KjSiyom = siyosyaMe.Rows[0]["KJ_OKYAKUM"].ToString();
+                }
+                notifyEntity.KjTanscmei = this.DbContext.NotifyVisitRepository.GetStaffMe(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
+                notifyEntity.KjTanscpmei = this.DbContext.NotifyVisitRepository.GetPStaffMe(notifyEntity.CdKaisya, notifyEntity.CdTenpo, customerEntity.CdStaff);
+
+                //顧客予備区分notifyEntityから取得
+
+                notifyEntity.CdVcl = (decimal)carEntity.CdVcl;
+                notifyEntity.MjSyasyu = carEntity.MjSyamei;
+                notifyEntity.MjColor = carEntity.MjColor;
+                notifyEntity.DtShodo = carEntity.DdSyotoro;
+
+                //購入店舗名
+                notifyEntity.MjKonyutenpo = this.DbContext.NotifyVisitRepository.GetMjKonyutenpo(carVclCd, carCstmr);
+
+
+                //基幹顧客ID IS NULL　なら1、以外は0
+                if (string.IsNullOrWhiteSpace(customerEntity.KnOkyakuse)
+                    && string.IsNullOrWhiteSpace(customerEntity.KnOkyakume)
+                    && string.IsNullOrWhiteSpace(customerEntity.KjOkyakum))
+                {
+                    notifyEntity.FgNew = L2Constant.TVWL225TConst.FG_NEW.New;
+                }
+                else
+                {
+                    notifyEntity.FgNew = L2Constant.TVWL225TConst.FG_NEW.Existing;
+                }
+
+                //来店予定有フラグレコード1件以上ありなら1、以外は0
+                if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                {
+                    notifyEntity.FgYotei = L2Constant.TVWL225TConst.FG_YOTEI.On;
+                }
+                else
+                {
+                    notifyEntity.FgYotei = L2Constant.TVWL225TConst.FG_YOTEI.Off;
+                }
+
+                notifyEntity.FgToho = info.FgToho;
+
+                if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                {
+                    notifyEntity.CdYoyaku = info.PlanInfoList[0].CdYoyaku;
+                }
+
+                //複数予約フラグ
+                if (info.PlanInfoList != null && info.PlanInfoList.Count > 1)
+                {
+                    notifyEntity.FgYoyaku = L2Constant.TVWL225TConst.FG_YOYAKU.MultipleItems;
+                }
+                else
+                {
+                    notifyEntity.FgYoyaku = L2Constant.TVWL225TConst.FG_YOYAKU.OneItem;
+                }
+
+                //来店通知来店目的名称
+                if (info.PlanInfoList != null)
+                {
+                    foreach (var PlanInfo in info.PlanInfoList)
+                    {
+                        notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + '/' + PlanInfo.KjMokuteki;
+                    }
+                    if (notifyEntity.MjRtmokuteki != null && notifyEntity.MjRtmokuteki.Length > 50)
+                    {
+                        notifyEntity.MjRtmokuteki.Remove(50);
+                    }
+                }
+
+                //ToDoリストID
+                if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                {
+                    notifyEntity.CdTodoid = info.PlanInfoList[0].CdTodoid;
+                }
+
+                //留意事項有無フラグ
+                notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(notifyEntity.CdKaisya,notifyEntity.CdTenpo, carVclCd, carCstmr);
+                if (string.IsNullOrEmpty(notifyEntity.FgRyuui))
+                {
+                    notifyEntity.FgRyuui = L2Constant.TVWL225TConst.FG_RYUUI.Off;
+                }
+                else {
+                    notifyEntity.FgRyuui = L2Constant.TVWL225TConst.FG_RYUUI.On;
+                }
+
+                //特別関係有無フラグ
+                if (string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi1) && string.IsNullOrWhiteSpace(notifyEntity.KjKyayobi2))
+                {
+                    notifyEntity.FgTokubetu = L2Constant.TVWL225TConst.FG_TOKUBETU.Off;
+                }
+                else
+                {
+                    notifyEntity.FgTokubetu = L2Constant.TVWL225TConst.FG_TOKUBETU.On;
+                }
+
+                //誕生日フラグ
+                notifyEntity.FgTanjyobi = this.DbContext.NotifyVisitRepository.GetFgTanjyobi(notifyEntity.CdKaisya, customerEntity.CdDcstmr);
+
+                //eケア有無フラグ
+                notifyEntity.FgEkea = this.DbContext.NotifyVisitRepository.GetFgEkea(notifyEntity.CdKaisya, carVclCd, carCstmr);
+
+                notifyEntity.KjKyayobi1 = customerEntity.KjKyayobi1;
+                notifyEntity.KjKyyobit1 = customerEntity.KjKyyobit1;
+                notifyEntity.KjKyayobi2 = customerEntity.KjKyayobi2;
+                notifyEntity.KjKyyobit2 = customerEntity.KjKyyobit2;
+                notifyEntity.CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+                notifyEntity.FgSraiten = info.FgSraiten;
+                notifyEntity.DtZraiten = info.DtZraiten;
+                notifyEntity.DtSakusei = DateTime.Now;
+                notifyEntity.DtKosin = DateTime.Now;
+                notifyEntity.CdSksisya = ProgramId;
+                notifyEntity.CdKsnsya = ProgramId;
+                notifyEntity.CdSksikino = ProgramId;
+                notifyEntity.CdKsnkino = ProgramId;
+
+                var tvwl225tCnt = this.DbContext.NotifyVisitRepository.InsertTVWL225T(notifyEntity);
+
+                if (tvwl225tCnt == 0)
+                {
+                    return ResultCodeNotificationDbUpdate;
+                }
+            }
+            catch (Exception)
+            {
+                return ResultCodeNotificationDbUpdate;
+            }
+                
+            Log.Info(" 来店通知IF 来店情報の登録処理 終了");
+            return ResultCodeSuccess;
+        }
+
+        /// <summary>
+        /// プッシュ送信
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiCd">通知コード</param>
+        /// <param name="parameters">パラメータ</param>
+        private void SendPush(string kaisyaCd, string tenpoCd, string tutiCd, Dictionary<string, string> parameters = null)
+        {
+            this.ServiceContext.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd.PadRight(3, ' '), tutiCd, parameters);
+        }
+
+        /// <summary>
+        /// 文字列を指定された書式文字列で整形する
+        /// </summary>
+        /// <param name="input"></param>
+        /// <param name="key"></param>
+        /// <param name="val"></param>
+        private void StringFormatKey2Value(ref string input, string key, string val)
+        {
+            input = input.Replace("{" + key + "}", val);
+        }
+
+        #region Ｇメール送信メソッド
+
+        private static string PostForm(string url, Dictionary<string, string> paramDic)
+        {
+            string postData = "";
+            foreach (string key in paramDic.Keys)
+            {
+                string value = paramDic[key];
+                if (postData != "")
+                {
+                    postData += "&";
+                }
+                postData += key + "=" + System.Web.HttpUtility.UrlEncode(value, Encoding.UTF8);
+            }
+            byte[] postDataBytes = System.Text.Encoding.ASCII.GetBytes(postData);
+
+            WebRequest req = System.Net.WebRequest.Create(url);
+            req.Method = "POST";
+            req.ContentType = "application/x-www-form-urlencoded";
+            req.ContentLength = postDataBytes.Length;
+
+            System.IO.Stream reqStream = req.GetRequestStream();
+            reqStream.Write(postDataBytes, 0, postDataBytes.Length);
+            reqStream.Close();
+
+            System.Net.WebResponse res = req.GetResponse();
+            System.IO.Stream resStream = res.GetResponseStream();
+            System.IO.StreamReader sr = new System.IO.StreamReader(resStream, Encoding.UTF8);
+            string ret = sr.ReadToEnd();
+            sr.Close();
+
+            return ret;
+        }
+
+
+        private static string GetAccessToken(string ClientId, string ClientSecret, string RefreshToken, string RefreshUrl)
+        {
+            var paramDic = new Dictionary<string, string>();
+
+            paramDic.Add("client_id", ClientId);
+            paramDic.Add("client_secret", ClientSecret);
+            paramDic.Add("refresh_token", RefreshToken);
+            paramDic.Add("grant_type", "refresh_token");
+
+            string json = PostForm(RefreshUrl, paramDic);
+
+            Console.WriteLine(json);
+
+            var serializer = new DataContractJsonSerializer(typeof(AccessTokenJson));
+            byte[] jsonBytes = Encoding.Unicode.GetBytes(json);
+            MemoryStream sr = new MemoryStream(jsonBytes);
+            var atj = (AccessTokenJson)serializer.ReadObject(sr);
+
+            return atj.access_token;
+        }
+
+        private static string CreateRandomStr(int len)
+        {
+            Random rnd = new Random();
+            byte[] rndBytes = new byte[len];
+            rnd.NextBytes(rndBytes);
+
+            string str = "";
+            foreach (byte r in rndBytes)
+            {
+                str += r.ToString("x2");
+            }
+            return str;
+        }
+
+        private static string BreakLine(string src, int len)
+        {
+            string dest = "";
+            int used = 0;
+
+            while (src.Length - used > len)
+            {
+                dest += src.Substring(used, len);
+                dest += "\r\n";
+                used += len;
+            }
+            dest += src.Substring(used);
+            dest += "\r\n";
+
+            return dest;
+        }
+
+        static void SendGMail(string toAddresses, string fromAddress, string replyTo, DataTable CdMailSetting, string subject, string body, Attachment[] attachment)
+        {
+            string accessToken = GetAccessToken(CdMailSetting.Rows[0]["MJ_SETTING3"].ToString()
+                                               , CdMailSetting.Rows[0]["MJ_SETTING4"].ToString()
+                                               , CdMailSetting.Rows[0]["MJ_SETTING5"].ToString()
+                                               , CdMailSetting.Rows[0]["MJ_SETTING1"].ToString());
+            string boundary = null;
+            string contentType;
+            if (attachment.Length == 0)
+            {
+                contentType = "Content-Type: text/plain;charset=UTF-8\r\n"
+                    + "Content-Transfer-Encoding: 8bit\r\n";
+            }
+            else
+            {
+                boundary = CreateRandomStr(20);
+                contentType = "Content-Type: multipart/mixed; boundary=\"" + boundary + "\"\r\n";
+            }
+            string encodedSubject = "=?utf-8?B?" + Convert.ToBase64String(Encoding.UTF8.GetBytes(subject)) + "?=";
+
+            // ヘッダを生成
+            string message =
+                "To: " + toAddresses + "\r\n"
+                + "From: " + fromAddress + "\r\n"
+                + "Reply-To: " + replyTo + "\r\n"
+                + "Subject: " + encodedSubject + "\r\n"
+                + "MIME-Version: 1.0\r\n"
+                + contentType
+                + "\r\n";
+            if (attachment.Length == 0)
+            {
+                message += body;
+            }
+            else
+            {
+                message += "--" + boundary + "\r\n"
+                    + "Content-Type: text/plain;charset=UTF-8\r\n"
+                    + "\r\n"
+                    + body;
+                foreach (Attachment att in attachment)
+                {
+                    string encodedFileName
+                        = "\"=?utf-8?B?" + Convert.ToBase64String(Encoding.UTF8.GetBytes(att.FileName)) + "?=\"";
+                    message += "--" + boundary + "\r\n"
+                      + "Content-Type: " + att.ContentType + "; name=" + encodedFileName + "\r\n"
+                        //+ "Content-Description: " + encodedFileName + "\r\n"
+                      + "Content-Disposition: attachment; fliename=" + encodedFileName + "\r\n"
+                      + "Content-Transfer-Encoding: base64\r\n"
+                      + "\r\n";
+                    string breaked = BreakLine(Convert.ToBase64String(att.Body), 60);
+                    message += breaked;
+                }
+                message += "\r\n" + "--" + boundary + "--" + "\r\n";
+            }
+            Console.WriteLine("message header..\r\n" + message);
+
+            string encoded = Convert.ToBase64String(Encoding.UTF8.GetBytes(message));
+            string urlSafe = encoded.Replace("+", "-").Replace("/", "_").Replace("=", "");
+            string json = "{\"raw\":\"" + urlSafe + "\"}";
+            byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
+
+            WebRequest req = System.Net.WebRequest.Create(CdMailSetting.Rows[0]["MJ_SETTING2"].ToString());
+            req.Method = "POST";
+            req.ContentType = "application/json; charset=UTF-8";
+            req.Headers.Set("Authorization", "Bearer " + accessToken);
+            req.ContentLength = jsonBytes.Length;
+
+            System.IO.Stream reqStream = req.GetRequestStream();
+            reqStream.Write(jsonBytes, 0, jsonBytes.Length);
+            reqStream.Close();
+
+            System.Net.WebResponse res = req.GetResponse();
+            System.IO.Stream resStream = res.GetResponseStream();
+            System.IO.StreamReader sr = new System.IO.StreamReader(resStream, Encoding.UTF8);
+            string ret = sr.ReadToEnd();
+            sr.Close();
+        }
+        #endregion
+
+        #endregion
+    }
+
+
+    // Type created for JSON at <<root>>
+    [System.Runtime.Serialization.DataContractAttribute()]
+    public partial class AccessTokenJson
+    {
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string access_token;
+
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string token_type;
+
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int expires_in;
+    }
+
+    class Attachment
+    {
+        public Attachment(string fileName, byte[] body, string contentType)
+        {
+            this.FileName = fileName;
+            this.Body = body;
+            this.ContentType = contentType;
+        }
+        public string FileName { get; private set; }
+        public byte[] Body { get; private set; }
+        public string ContentType { get; private set; }
+    }
+}
