@@ -443,18 +443,18 @@
          visitors.forEach(function (elm, index, array) {
              // 挿入するチップの高さ
              var h = getHeight(elm);
+             // 現在の行の許容量を計算
+             var maxChip = 0;
+             if (row[0] != null) {
+                 maxChip = getHeight(row[0]) * self.area.columnSpan;
+             }
+             else {
+                 maxChip = h * self.area.columnSpan;
+             }
              // 現在の使用セル数を取得
              var cells = row.reduce(function (p, t) {
                  return p + getHeight(t);
              }, 0);
-             // 現在の行の許容量を計算
-             var maxChip = self.columnSpan;
-             if (row[0] != null) {
-                 maxChip = getHeight(row[0]) * self.columnSpan;
-             }
-             else {
-                 maxChip = h * self.columnSpan;
-             }
              // 現在の行に取り出したチップを入れれるか判定
              if (cells + h > maxChip) {
                  result.push(toScrollRow(row));
