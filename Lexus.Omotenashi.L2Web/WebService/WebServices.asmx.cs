@@ -1313,7 +1313,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     // トランザクション終了[コミット]
                     l2ServiceContext.Success();
-
                 }
                 catch (L2WebServiceException wex)
                 {
