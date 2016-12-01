@@ -12,6 +12,12 @@
         function testOnChange(value, id) {
             document.getElementById(id).textContent = value;
         }
+        // jQueryのチェンジイベントが動作しているかの確認用
+        $(function () {
+            $('#jQueryTest').change(function () {
+                console.log(this.value);
+            });
+        });
     </script>
     <style>
         .styleTest {
@@ -36,7 +42,7 @@
     <p id="testWeekSelect">週選択有り</p>
     <div>
         <button onclick="back('calendar02')">◀</button>
-        <input type="hidden" class="week-picker" name="calendar02" onchange="testOnChange(this.value, 'testWeekSelect');" />
+        <input type="hidden" id="jQueryTest" class="week-picker" name="calendar02" onchange="testOnChange(this.value, 'testWeekSelect');" />
         <button onclick="next('calendar02')">▶</button>
     </div>
     <p id="testJapanDisp">○○月○○日表示</p>

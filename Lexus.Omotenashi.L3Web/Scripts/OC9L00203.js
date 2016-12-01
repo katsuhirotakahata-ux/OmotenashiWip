@@ -455,7 +455,7 @@ var selectId = '';
                 date = new Date($('#' + inst.id).val());
               } else {
                 date = new Date();
-                $('#' + inst.id).val(date.getFullYear() + '/' + date.getMonth() + '/' + date.getDate());
+                $('#' + inst.id).val(date.getFullYear() + '/' + ('0' + date.getMonth()).slice(-2) + '/' + ('0' + date.getDate()).slice(-2));
               }
               dateStr = this.formatDate(altFormat, date, this._getFormatConfig(inst));
               inst.trigger = $('<input type="button" />').addClass(inst.id).val(dateStr);
@@ -5382,9 +5382,7 @@ $(function() {
                 ('0' + $last.text()).slice(-2)
                );
                $('.' + selectId).val($('#' + selectId).val());
-               if (document.getElementById(selectId).onchange != null) {
-                   document.getElementById(selectId).onchange();
-               }
+               $('#' + selectId).change();
                $.datepicker._hideDatepicker();
            }
        });
@@ -5402,9 +5400,7 @@ $(function() {
                        ('0' +
                        $('#month-picker').text().match(/\d{1,2}/)).slice(-2));
                    $('.' + selectId).val($('#' + selectId).val());
-                   if (document.getElementById(selectId).onchange != null) {
-                       document.getElementById(selectId).onchange();
-                   }
+                   $('#' + selectId).change();
                    $.datepicker._hideDatepicker();
                }
            });
@@ -5435,9 +5431,7 @@ $(function() {
             } else {
                 $('.' + selectId).val(dateFormat);
             }
-            if (document.getElementById(selectId).onchange != null) {
-                document.getElementById(selectId).onchange();
-            }
+            $('#' + selectId).change();
             $.datepicker._hideDatepicker();
         });
 });
@@ -5496,9 +5490,7 @@ function back(name) {
             ('0' + (Number(date.getMonth()) + 1)).slice(-2));
         $('.' + id).val($('#' + id).val());
     }
-    if (document.getElementById(id).onchange != null) {
-        document.getElementById(id).onchange();
-    }
+    $('#' + id).change();
 }
 
 /**
@@ -5554,9 +5546,7 @@ function next(name) {
             ('0' + (Number(date.getMonth()) + 1)).slice(-2));
         $('.' + id).val($('#' + id).val());
     }
-    if (document.getElementById(id).onchange != null) {
-        document.getElementById(id).onchange();
-    }
+    $('#' + id).change();
 }
 
 /**
