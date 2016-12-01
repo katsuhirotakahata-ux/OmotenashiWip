@@ -184,18 +184,6 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string KjMeka { get; set; }
 
         /// <summary>
-        /// ロイヤリティ（繋がり度？）
-        /// </summary>
-        [Column("KB_ROYAL")]
-        public string KbRoyal { get; set; }
-
-        /// <summary>
-        /// フリーチェック
-        /// </summary>
-        [Column("KB_FREECHK")]
-        public string KbFreechk { get; set; }
-
-        /// <summary>
         /// 車検満了日
         /// </summary>
         [Column("DD_SYKNMANR")]
