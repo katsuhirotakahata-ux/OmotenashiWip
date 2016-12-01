@@ -234,7 +234,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             //生成したResponseオブジェクトを返却
             return createResponse;
         }
- 
+
         /// <summary>
         /// プロパティに読み込んだ要求XML設定値をチェックし、
         /// データをDBに登録する
@@ -270,20 +270,34 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             // 来店目的名称
             WebServiceUtil.CheckItemValue(xmlData.Detail.MjRaitenMokuteki, ItemID.MjRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.MjRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
+            Encoding sjisEnc = Encoding.GetEncoding("Shift_JIS");
+            if (sjisEnc.GetByteCount(xmlData.Detail.MjRaitenMokuteki) > ItemSize.MjRaitenMokuteki)
+            {
+                throw new L2WebServiceException(Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorType.Length + ItemID.MjRaitenMokuteki, Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorTypeMessage.Length);
+            }
 
             // 待ち/預かり区分
             WebServiceUtil.CheckItemValue(xmlData.Detail.KbMatiazukari, ItemID.KbMatiazukari, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbMatiazukari, WebServiceUtil.ValueType.OTHER);
 
             // 戻り日付
             WebServiceUtil.CheckItemValue(xmlData.Detail.DdModori, ItemID.DdModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.DdModori, WebServiceUtil.ValueType.OTHER);
+            DateTime dataTime = new DateTime();
+            if (!DateTime.TryParseExact(xmlData.Detail.DdModori, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
+            {
+                throw new L2WebServiceException(Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorType.Type + ItemID.DdModori, Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorTypeMessage.Type);
+            }
 
             // 戻り時間
             WebServiceUtil.CheckItemValue(xmlData.Detail.TmModori, ItemID.TmModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
+            if (!DateTime.TryParseExact(xmlData.Detail.TmModori, "HHmm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
+            {
+                throw new L2WebServiceException(Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorType.Type + ItemID.TmModori, Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorTypeMessage.Type);
+            }
 
             var ret = 0;
             try
             {
-                 ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit),xmlData.Detail.CdRaitenMokuteki, xmlData.Detail.MjRaitenMokuteki, xmlData.Detail.KbMatiazukari, xmlData.Detail.DdModori, xmlData.Detail.TmModori);           
+                ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), xmlData.Detail.CdRaitenMokuteki, xmlData.Detail.MjRaitenMokuteki, xmlData.Detail.KbMatiazukari, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
             }
             catch (Exception)
             {

@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 初度登録日
         /// </summary>
         [Column("DT_SHODO")]
-        public DateTime DtShodo { get; set; }
+        public DateTime? DtShodo { get; set; }
 
         /// <summary>
         /// 購入店舗名
