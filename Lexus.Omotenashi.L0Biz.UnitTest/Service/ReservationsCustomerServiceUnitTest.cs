@@ -7,7 +7,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 {
     /// <summary>
-    /// ReservationsCustomerServiceUnitTest の概要の説明
+    /// 予定客のステータスを更新するAPIの単体テスト
     /// </summary>
     [TestClass]
     public class ReservationsCustomerServiceUnitTest
@@ -18,10 +18,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 
         private TestContext testContextInstance;
 
-        /// <summary>
-        ///現在のテストの実行についての情報および機能を
-        ///提供するテスト コンテキストを取得または設定します。
-        ///</summary>
         public TestContext TestContext
         {
             get
@@ -34,54 +30,51 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             }
         }
 
-        #region 追加のテスト属性
-        //
-        // テストを作成する際には、次の追加属性を使用できます:
-        //
-        // クラス内で最初のテストを実行する前に、ClassInitialize を使用してコードを実行してください
-        // [ClassInitialize()]
-        // public static void MyClassInitialize(TestContext testContext) { }
-        //
-        // クラス内のテストをすべて実行したら、ClassCleanup を使用してコードを実行してください
-        // [ClassCleanup()]
-        // public static void MyClassCleanup() { }
-        //
-        // 各テストを実行する前に、TestInitialize を使用してコードを実行してください
-        // [TestInitialize()]
-        // public void MyTestInitialize() { }
-        //
-        // 各テストを実行した後に、TestCleanup を使用してコードを実行してください
-        // [TestCleanup()]
-        // public void MyTestCleanup() { }
-        //
-        #endregion
-
+        /// <summary>
+        /// 車両IDと顧客IDが一致するデータのステータスを来店予定から来店中に更新するテスト
+        /// </summary>
         [TestMethod]
         public void VisitUnitTest001()
         {
+            decimal vclCd = 1010501;
+            decimal cstmrCd = 1010501;
+            decimal rttCd = 1010501;
             var context = new L0ServiceContext("AC9L10105");
-            context.ReservationsCustomer.Visit(1010501, 1010501, 1010501);
+            context.ReservationsCustomer.Visit(vclCd, cstmrCd, rttCd);
         }
 
+        /// <summary>
+        /// 予約IDが一致するデータのステータスを来店予定から来店中に更新するテスト
+        /// </summary>
         [TestMethod]
         public void VisitUnitTest002()
         {
+            decimal yoyakuCd = 1010502;
+            decimal rttCd = 1010502;
             var context = new L0ServiceContext("AC9L10105");
-            context.ReservationsCustomer.Visit(1010502, 1010502);
+            context.ReservationsCustomer.Visit(yoyakuCd, rttCd);
         }
 
+        /// <summary>
+        /// 来店通知IDが一致するデータのステータスを来店中から退店済に更新するテスト
+        /// </summary>
         [TestMethod]
         public void LeaveUnitTest()
         {
+            decimal rttCd = 1010501;
             var context = new L0ServiceContext("AC9L10105");
-            context.ReservationsCustomer.Leave(1010501);
+            context.ReservationsCustomer.Leave(rttCd);
         }
 
+        /// <summary>
+        /// 来店通知IDが一致するデータのステータスを退店済から来店中に更新するテスト
+        /// </summary>
         [TestMethod]
         public void LeaveCancelUnitTest()
         {
+            decimal rttCd = 1010501;
             var context = new L0ServiceContext("AC9L10105");
-            context.ReservationsCustomer.LeaveCancel(1010501);
+            context.ReservationsCustomer.LeaveCancel(rttCd);
         }
     }
 }
