@@ -5581,13 +5581,18 @@ OC9L00203 = function () {
  * @return {string} 元号○年○月○日 にフォーマットされた文字列
  */
 OC9L00203.getWarekiDateString = function (date) {
-  var wareki = "";
+  var wareki = '';
+  var userAgent = window.navigator.userAgent.toLowerCase();
+  var Locale = 'ja-JP-u-ca-japanese';
   if (date) {
-    wareki = date.toLocaleDateString("ja-JP-u-ca-japanese",
-    { era: "long", year: "numeric", month: "long", day: "numeric" });
+    if (date.getFullYear() < 1868 && userAgent.indexOf('chrome') == -1) {
+      Locale = 'ja-JP';
+    }
+    wareki = date.toLocaleDateString(Locale,
+    { era: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     // IE11では取得した和暦が'月‎月'の3文字(中央に不明な空白文字)となる場合がある
     // ※文字コード '月'8206 '‎'24180 '月'8206
-    wareki = wareki.replace("月‎月", "月");
+    wareki = wareki.replace('月‎月', '月');
   }
   return wareki;
 };
