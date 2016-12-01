@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -49,11 +48,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 機能ID
         /// </summary>
         private readonly string FUNC_ID = "SC9L30305";
-
-        /// <summary>
-        /// 
-        /// </summary>
-        //public static readonly string TAITEN = L3Constant.DB.KB_ZAITEN.STAY;
 
         #endregion
 
@@ -107,52 +101,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns>処理結果</returns>
         public int RegistOutside(CommonKey ck, RegistOutside ro)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
             var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
             if (ret == ReturnCode.SUCCESS)
             {
                 ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOutCancel(FUNC_ID, ck, ro.RttCd, ro.ExistKbn);
                 return ReturnCode.SUCCESS;
             }
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="ck">Commonkey</param>
-        /// <param name="tutiCd">通知ID</param>
-        /// <param name="param">ハッシュパラメータ</param>
-        /// <returns></returns>
-        private int PushData(L0ServiceContext context, CommonKey ck, string tutiCd, Dictionary<string, string> param)
-        {
-            try
-            {
-                context.GeneralPurposeNotification.Notify(ck.KaisyaCd, ck.TenpoCd, tutiCd, param);
-                return ReturnCode.SUCCESS;
-            }
-            catch (ArgumentException)
-            {
-                Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                return ReturnCode.ERR_SEQUENCE;
-            }
-            catch (InvalidOperationException)
-            {
-                Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                return ReturnCode.ERR_SEQUENCE;
-            }
-            catch (ApplicationException)
-            {
-                Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                return ReturnCode.ERR_SEQUENCE;
-            }
-            catch (Exception)
-            {
-                Log.Error(LogUtil.CraetePushFailErrMsg(FUNC_ID, UserId));
-                return ReturnCode.ERR_SEQUENCE;
-            }
-        }
-
-
 
         /// <summary>
         /// PUSH通知番号の取得
@@ -160,10 +118,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public Dictionary<string, string> GetPushNofityNo()
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
             Dictionary<string, string> ret = new Dictionary<string, string>();
 
             ret.Add(((int)PushNotify.ID.VISITOR_TENPO_OUT_TAITEN).ToString(), "VISITOR_TENPO_OUT_TAITEN"); //To:退店リスト[SC9L30305] 4190
 
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
 

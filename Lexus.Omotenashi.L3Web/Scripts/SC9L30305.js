@@ -49,8 +49,6 @@ var app = {
         }
     },
 
-    //panousyas: [],
-
     isDragging: false,
 
     /**
@@ -111,9 +109,9 @@ var app = {
          */
         RECEIVE_NOTIFY: {
             /**
-             * 退店通知
+             * 退店リスト[SC9L30305] 4190
              */
-            OUTSIDE: 3042
+            VISITOR_TENPO_OUT_TAITEN: '4190'
         },
 
         POPUP: 'popupFrame',
@@ -121,8 +119,6 @@ var app = {
         // 画像イメージなし
         NO_PICTURE: '/image/no_image.png',
 
-        //To:退店リスト[SC9L30305] 4190
-        VISITOR_TENPO_OUT_TAITEN: '4190',
     }
 
     /////////
@@ -534,7 +530,7 @@ $(function () {
         pushData.forEach(function (elm) {
             if (!L3Common.isNullOrEmpty(L30305Model.NofityNo[elm.id])) {
                 //該当する処理IDで且つ画面操作中でなければデータ再取得および再描画を実施
-                if (!this._isDragging && elm.id == L30305Const.VISITOR_TENPO_OUT_TAITEN) {
+                if (!this._isDragging && elm.id == L30305Const.RECEIVE_NOTIFY.VISITOR_TENPO_OUT_TAITEN) {
                     L30305Biz.GetData(false);
                 }
             }

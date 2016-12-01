@@ -83,6 +83,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     {
                         if (visitor.CdRtt == vDTO.CdRtt)
                         {
+                            // 退店客情報DTOと退店客顔写真情報DTOで重複する顧客IDの画像を来店客顔写真、それ以外を同伴者顔写真リストに格納する
                             if (visitor.CdCstmr == vDTO.CdCstmr)
                             {
                                 data.MjSkaoimg = vDTO.MjSkaoimg;
