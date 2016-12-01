@@ -67,16 +67,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <returns></returns>
         int SetMansekiFlag(CommonKey ck, string areaCd, string kbManseki);
         /// <summary>
-        /// チップ削除
+        /// チップ統合
         /// </summary>
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
         /// <returns></returns>
         /// <remarks>
-        /// コピーチップ統合時などにチップを削除するた
         /// </remarks>
-        int DeleteChip(CommonKey ck, int rttId, int cstmrId, int chipNo);
+        int MergeChip(CommonKey ck, int rttId, decimal chipNo, string areaCd);
         /// <summary>
         /// 指定チップの店内エリアコードを取得する
         /// </summary>

@@ -690,18 +690,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
-        /// チップ削除
+        /// チップ統合
         /// </summary>
+        /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
         /// <returns></returns>
-        public int DeleteChip(CommonKey ck, int rttId, int cstmrCd, int chipNo)
+        public int MergeChip(CommonKey ck, int rttId, decimal chipNo, string areaCd)
         {
             var integration = "1";
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            l0context.VisitorChipService.SetCopyChip(ck.KaisyaCd, ck.TenpoCd, rttId, cstmrCd, chipNo, integration);
+            l0context.VisitorChipService.SetCopyChip(ck.KaisyaCd, ck.TenpoCd, rttId, -1, chipNo, integration, areaCd);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
 
             return ReturnCode.SUCCESS;

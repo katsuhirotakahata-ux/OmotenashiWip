@@ -45,13 +45,19 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
+        /// <param name="areaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        int SetChipDataMerge(string kaisyaCd, string tenpoCd, string areaCd, decimal rttCd);
+
+        /// <summary>
+        /// 指定チップ削除
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
-        /// <returns></returns>
-        int SetChipDataMerge(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo);
-
-
-
+        int DeleteChildChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo);
 
         /// <summary>
         /// 新規登録か確認

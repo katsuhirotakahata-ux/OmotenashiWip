@@ -428,7 +428,12 @@
       */
      self.initScrollIndex = function(visitors) {
          var getHeight = function(visitor) {
-             return visitor.teaServing == 1 ? 2 : 1;
+             if (self.area.category == '02' || self.area.category == '03') {
+                 return 1;
+             }
+             else {
+                 return visitor.teaServing == 1 ? 2 : 1;
+             }
          };
 
          var toScrollRow = function(array) {
@@ -609,7 +614,6 @@
 
              if (!L3Common.isNullOrEmpty(result)) {
                  // 同一来店のチップが存在する場合は合流する
-                 arg.nextChipNo = result.chipNo,
                  self.app.ev.trigger('CombineVisitor', arg);
              }
              else {

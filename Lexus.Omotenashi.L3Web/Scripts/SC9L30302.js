@@ -810,6 +810,22 @@ var closePopUpTeicyaJisseki;
         };
 
         /**
+         * コピーチップ統合
+         * @param {number} rttId - 来店通知ID
+         * @param {number} chipNo - チップNo
+         * @param {string} areaCd - 店内エリアコード
+         */
+        self.mergeChip = function (rttId, chipNo, areaCd) {
+            var p = self.post(L30302Model.Setting.Action.MergeChip,
+                {
+                    rttId: rttId,
+                    chipNo: chipNo,
+                    areaCd: areaCd
+                });
+            return p;
+        };
+
+        /**
          * 退店リスト遷移
          */
         self.moveOutsideVisitorList = function () {
@@ -906,30 +922,6 @@ var closePopUpTeicyaJisseki;
                 }));
             }
             return result;
-        };
-
-        /**
-         * 指定来店通知IDのチップを統合(削除)する
-         * @param {number} rttId - 来店通知ID
-         * @param {number} chipNo - チップNo
-         */
-        self.removeChip = function (rttId, chipNo) {
-            /*
-            var newVisitors = [];
-            var matchAreaCd = self.findChipArea(rttId, chipNo);
-            if (matchAreaCd != null) {
-                var area = self.findArea(matchAreaCd);
-                area.visitors = area.visitors.filter(function (item) {
-                    return item.id != rttId && item.chipNo != chipNo;
-                });
-            }
-            */
-            return self.post(L30302Model.Setting.Action.DeleteChip,
-                          {
-                              rttId: rttId,
-                              chipNo: chipNo,
-                              cstmrCd: self.findChip(rttId, chipNo).cstmrId
-                          });
         };
 
         /**
@@ -1171,7 +1163,6 @@ $(function () {
         var p = biz.updateVisitorChip(rttId, chipNo);
         p.done(function (response) {
             var area = biz.findChipArea(rttId, chipNo);
-            //biz.removeChip(rttId, chipNo);
             var index = app.areas[area].visitors.findIndex(function (elm, index, array) {
                 return elm.id == rttId && elm.chipNo == chipNo;
             });
@@ -1348,32 +1339,39 @@ $(function () {
             modal: true,
             buttons: {
                 'はい': function () {
-                    var left = biz.findChip(data.id, data.nextChipNo);
-                    var right = biz.findChip(data.id, data.chipNo);
-                    if (left.chipType == '2') { // 子チップ側を削除
-                        biz.removeChip(data.id, left.chipNo);
-                    }
-                    else {
-                        // お客様位置登録API実行
-                        gPushQueue.StopMonitor();
-                        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
-                        m.done(function (returnCode) {
-                            if (returnCode == 0) {
-                                var n = biz.removeChip(data.id, right.chipNo);
-                                n.always(function (returnCode) {
-                                    gPushQueue.StartMonitor();
-                                });
-                            }
-                            else {
-                                biz.log.error(returnCode, 'エリア移動実行エラー');
+                    gPushQueue.StopMonitor();
+
+                    var mp = biz.mergeChip(data.id, data.chipNo, data.next);
+                    mp.done(function (response) {
+                        var left = biz.findChip(data.id, data.chipNo);
+                        if (response == 0 && left.chipType == '1') {
+                            // お客様位置登録API実行
+                            var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+                            m.done(function (returnCode) {
+                                if (returnCode == 0) {
+
+                                }
+                                else {
+                                    biz.log.error(returnCode, 'エリア移動実行エラー');
+                                }
+                            });
+                            m.fail(function (jqXHR, textStatus, errorThrown) {
+                                biz.log.error(textStatus, 'エリア移動処理呼び出し失敗');
+                            });
+                            m.always(function () {
                                 gPushQueue.StartMonitor();
-                            }
-                        });
-                        m.fail(function (jqXHR, textStatus, errorThrown) {
-                            biz.log.error(textStatus, 'エリア移動処理呼び出し失敗');
+                            });
+                        }
+                        else {
                             gPushQueue.StartMonitor();
-                        });
-                    }
+                            biz.updateArea(data.prev).done(function () {
+                                app.ev.trigger(L30302.EVENT.UPDATE_AREA, data.prev);
+                                biz.updateArea(data.next).done(function () {
+                                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, data.next);
+                                });
+                            });
+                        }
+                    });
                     $(this).dialog("close");
                 },
                 'いいえ': function () {

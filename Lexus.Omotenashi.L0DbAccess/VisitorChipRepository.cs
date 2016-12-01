@@ -171,35 +171,80 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
+        /// <param name="areaCd"></param>
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public int SetChipDataMerge(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo)
+        public int SetChipDataMerge(string kaisyaCd, string tenpoCd, string areaCd, decimal rttCd)
         {
-            StringBuilder sb = new StringBuilder();
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- コピーチップ登録:統合 (AC9L30322)");
+            sb.AppendLine("UPDATE TVWL310T");
+            sb.AppendLine("   SET KB_DELETE  = :KB_DELETE");
+            sb.AppendLine("     , DT_KOSIN   = SYSTIMESTAMP");
+            sb.AppendLine("     , CD_KSNSYA  = :CD_KSNSYA");
+            sb.AppendLine("     , CD_KSNKINO = :CD_KSNKINO");
+            sb.AppendLine(" WHERE CD_KAISYA  = :CD_KAISYA");
+            sb.AppendLine("   AND CD_TENPO   = :CD_TENPO");
+            sb.AppendLine("   AND CD_TAREA   = :CD_TAREA");
+            sb.AppendLine("   AND CD_RTT     = :CD_RTT");
+            sb.AppendLine("   AND KB_RCHIP   = :KB_RCHIP");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.DELETE);
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_TAREA", areaCd);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.CHILD);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
+
+                int count = ExecuteNonQuery(cmd);
+                return count;
+            }
+        }
+
+        /// <summary>
+        /// 指定チップが子チップなら削除
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public int DeleteChildChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo)
+        {
+            var sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:統合 (AC9L30322)");
             sb.AppendLine("UPDATE TVWL310T ");
-            sb.AppendLine("   SET KB_DELETE  = :KB_DELETE   ");
-            sb.AppendLine("     , DT_KOSIN   = SYSTIMESTAMP ");
-            sb.AppendLine("     , CD_KSNSYA  = :CD_KSNSYA   ");
-            sb.AppendLine("     , CD_KSNKINO = :CD_KSNKINO  ");
-            sb.AppendLine(" WHERE CD_KAISYA  = :CD_KAISYA   ");
-            sb.AppendLine("   AND CD_TENPO   = :CD_TENPO    ");
-            sb.AppendLine("   AND CD_RTT     = :CD_RTT      ");
-            sb.AppendLine("   AND NO_RCHIP   = :NO_RCHIP    ");
+            sb.AppendLine("   SET KB_DELETE  = :KB_DELETE");
+            sb.AppendLine("     , DT_KOSIN   = SYSTIMESTAMP");
+            sb.AppendLine("     , CD_KSNSYA  = :CD_KSNSYA");
+            sb.AppendLine("     , CD_KSNKINO = :CD_KSNKINO");
+            sb.AppendLine(" WHERE CD_KAISYA  = :CD_KAISYA");
+            sb.AppendLine("   AND CD_TENPO   = :CD_TENPO");
+            sb.AppendLine("   AND CD_RTT     = :CD_RTT");
+            sb.AppendLine("   AND NO_RCHIP   = :NO_RCHIP");
+            sb.AppendLine("   AND KB_RCHIP   = :KB_RCHIP");
 
-            DbCommand cmd = this.Connection.CreateCommand();
-            cmd.CommandText = sb.ToString();
-            cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.DELETE);
-            cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
-            cmd.Add(":CD_RTT", rttCd);
-            cmd.Add(":NO_RCHIP", chipNo);
-            cmd.Add(":CD_KSNSYA", UserId);
-            cmd.Add(":CD_KSNKINO", ProgramId);
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.DELETE);
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":NO_RCHIP", chipNo);
+                cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.CHILD);
+                cmd.Add(":CD_KSNSYA", UserId);
+                cmd.Add(":CD_KSNKINO", ProgramId);
 
-            int count = this.ExecuteNonQuery(cmd);
-            return count;
+                int count = ExecuteNonQuery(cmd);
+                return count;
+            }
         }
 
         /// <summary>
