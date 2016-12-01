@@ -193,7 +193,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// <summary>
             /// データ登録エラー
             /// </summary>
-            public static readonly string SaveError = "来店通知_登録エラー";
+            public static readonly string SaveError = "来店通知_更新エラー";
 
         }
 
@@ -280,18 +280,18 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 戻り時間
             WebServiceUtil.CheckItemValue(xmlData.Detail.TmModori, ItemID.TmModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
 
+            var ret = 0;
             try
             {
-                var ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit),xmlData.Detail.CdRaitenMokuteki, xmlData.Detail.MjRaitenMokuteki, xmlData.Detail.KbMatiazukari, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
-
-                if (ret == 0)
-                {
-                    throw new L2WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
-                }
+                 ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit),xmlData.Detail.CdRaitenMokuteki, xmlData.Detail.MjRaitenMokuteki, xmlData.Detail.KbMatiazukari, xmlData.Detail.DdModori, xmlData.Detail.TmModori);           
             }
             catch (Exception)
             {
                 throw new L2WebServiceException(ItemError.SaveError, ItemErrorMessage.SaveError);
+            }
+            if (ret == 0)
+            {
+                throw new L2WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
             }
         }
 
