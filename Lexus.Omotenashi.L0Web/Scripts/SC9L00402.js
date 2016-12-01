@@ -172,16 +172,16 @@ function BindRowCliceEvent() {
 // popUpクローズ処理
 function ClosePopUp(data) {
     if (data == null) {
-        if (window.parent.SC9L00402 != undefined && (typeof window.parent.SC9L00402.Cancel) !== "function") {
+        if (window.parent.SC9L00402 == undefined || (typeof window.parent.SC9L00402.Cancel) !== "function") {
             return;
         }
         window.parent.SC9L00402.Cancel();
     }
     else {
-        if (window.parent.SC9L00402 != undefined && (typeof window.parent.SC9L00402.SelectCustomer) !== "function") {
+        if (window.parent.SC9L00402 == undefined || (typeof window.parent.SC9L00402.SelectCustomer) !== "function") {
             return;
         }
-        window.parent.SC9L00402.SelectCustomer(data.CdVcl, data.CdCstmr);
+        window.parent.SC9L00402.SelectCustomer(data.CdCstmr, data.CdVcl);
     }
 }
 
