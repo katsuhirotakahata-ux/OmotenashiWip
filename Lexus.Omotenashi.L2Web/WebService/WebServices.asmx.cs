@@ -1310,6 +1310,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     // リクエストデータの項目チェックを実施
                     l2ServiceContext.IC9L20141Service.CheckAndSaveData(xmlData);
+
+                    // トランザクション終了[コミット]
+                    l2ServiceContext.Success();
+
                 }
                 catch (L2WebServiceException wex)
                 {

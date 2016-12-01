@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="modoriDd">戻り予定日</param>
         /// <param name="modoriTm">戻り予定日時</param>
         /// <returns>処理結果</returns>
-        public int UpdateIC9L20141(decimal rttCd, decimal mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm)
+        public int UpdateIC9L20141(decimal rttCd, string mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm)
         {
            int ret = 0;
 
