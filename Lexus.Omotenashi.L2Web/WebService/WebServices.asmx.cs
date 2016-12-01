@@ -127,6 +127,12 @@ namespace Lexus.Omotenashi.L2Web.WebService
         /// 機能ID：IC9L20137_顔認証登録結果受信
         /// </summary>
         private const string FUNC_ID_RCV_FACECHECK_CREATE = "IC9L20137";
+
+        /// <summary>
+        /// 機能ID：IC9L20141_来店目的登録I/F
+        /// </summary>
+        private const string FUNC_ID_COM_PURPOSE_CREATE = "IC9L20141";
+
         #endregion
 
         #endregion
@@ -1288,9 +1294,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
             string message = string.Empty;
 
             // エビデンス出力
-            WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACE_AUTHENTICATION, rcvTime, true, paraXml);
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_CREATE, rcvTime, true, paraXml);
             // サービスコンテキスト
-            l2ServiceContext = new L2ServiceContext(FUNC_ID_RCV_FACE_AUTHENTICATION);
+            l2ServiceContext = new L2ServiceContext(FUNC_ID_COM_PURPOSE_CREATE);
             // トランザクション開始
             l2ServiceContext.Start();
 
@@ -1349,7 +1355,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         outXml.Serialize(writer, resData);
 
                         // エビデンス出力
-                        WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_WELCOME_ANSWER, rcvTime, false, writer.ToString());
+                        WebServiceUtil.OutputEvidencdLog(FUNC_ID_COM_PURPOSE_CREATE, rcvTime, false, writer.ToString());
 
                         Log.Info(writer.ToString());
                     }
