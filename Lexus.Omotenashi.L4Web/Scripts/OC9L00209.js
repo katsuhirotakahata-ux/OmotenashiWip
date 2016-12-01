@@ -248,7 +248,7 @@ OC9L00209.setReservationItem = function(index) {
     $('#OC9L00209-prev').prop('disabled', (index < 1));
     $('#OC9L00209-next').prop('disabled', (index >= OC9L00209.reservation.reserveList.length - 1));
   } else {
-    clearReservation();
+    OC9L00209.clearReservation();
   }
 };
 
@@ -257,7 +257,7 @@ OC9L00209.setReservationItem = function(index) {
  */
 OC9L00209.clearReservation = function() {
   $('#OC9L00209-yoyaku-date').hide();
-  $('#OC9L00209-yoyaku-date-input').hide();
+  $('.OC9L00209-yoyaku-date-input').hide();
   $('#OC9L00209-yoyaku-time').hide();
   $('#OC9L00209-yoyaku-time-input').hide();
 
@@ -279,7 +279,7 @@ OC9L00209.clearReservation = function() {
 OC9L00209.setReservationSMB = function(reserve) {
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('#OC9L00209-yoyaku-date').show();
-  $('#OC9L00209-yoyaku-date-input').hide();
+  $('.OC9L00209-yoyaku-date-input').hide();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
   $('#OC9L00209-yoyaku-time').show();
   $('#OC9L00209-yoyaku-time-input').hide();
@@ -313,7 +313,7 @@ OC9L00209.setReservationSMB = function(reserve) {
 OC9L00209.setReservationBusiness = function(reserve) {
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('#OC9L00209-yoyaku-date').show();
-  $('#OC9L00209-yoyaku-date-input').hide();
+  $('.OC9L00209-yoyaku-date-input').hide();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
   $('#OC9L00209-yoyaku-time').show();
   $('#OC9L00209-yoyaku-time-input').hide();
@@ -339,7 +339,7 @@ OC9L00209.setReservationBusiness = function(reserve) {
 OC9L00209.setReservationOther = function(reserve) {
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('#OC9L00209-yoyaku-date').show();
-  $('#OC9L00209-yoyaku-date-input').hide();
+  $('.OC9L00209-yoyaku-date-input').hide();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
   $('#OC9L00209-yoyaku-time').show();
   $('#OC9L00209-yoyaku-time-input').hide();
@@ -378,7 +378,7 @@ OC9L00209.setReservationLCarWash = function(reserve) {
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('#OC9L00209-yoyaku-date').hide();
   $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
-  $('#OC9L00209-yoyaku-date-input').show();
+  $('.OC9L00209-yoyaku-date-input').show();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
   $('#OC9L00209-yoyaku-time').hide();
   $('#OC9L00209-yoyaku-time-input').val(OC9L00209.toHHcMM(reserve.yoyakuTime));
@@ -405,7 +405,7 @@ OC9L00209.setReservationLBusiness = function(reserve) {
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('#OC9L00209-yoyaku-date').hide();
   $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
-  $('#OC9L00209-yoyaku-date-input').show();
+  $('.OC9L00209-yoyaku-date-input').show();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
   $('#OC9L00209-yoyaku-time').hide();
   $('#OC9L00209-yoyaku-time-input').val(OC9L00209.toHHcMM(reserve.yoyakuTime));
@@ -435,7 +435,7 @@ OC9L00209.setReservationLOther = function(reserve) {
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('#OC9L00209-yoyaku-date').hide();
   $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
-  $('#OC9L00209-yoyaku-date-input').show();
+  $('.OC9L00209-yoyaku-date-input').show();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
   $('#OC9L00209-yoyaku-time').hide();
   $('#OC9L00209-yoyaku-time-input').val(OC9L00209.toHHcMM(reserve.yoyakuTime));
@@ -745,6 +745,13 @@ $(function() {
   $('#OC9L00209-yoyaku-date-input').change(function() {
     OC9L00209.changeValue();
   });
+
+  /**
+   * 予約日の初期化
+   */
+  $('#OC9L00209-yoyaku-date-input').datepicker(
+    'option', 'altFormat', 'mm/dd');
+  $('.OC9L00209-yoyaku-date-input').hide();
 
   /**
    * 予約時刻を変更
