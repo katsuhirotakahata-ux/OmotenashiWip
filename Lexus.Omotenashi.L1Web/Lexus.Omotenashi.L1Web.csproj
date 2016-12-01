@@ -202,6 +202,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00203.js">
       <Link>Scripts\OC9L00203.js</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00204.js">
+      <Link>Scripts\OC9L00204.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00206.js">
       <Link>Scripts\OC9L00206.js</Link>
     </Content>
