@@ -90,9 +90,10 @@
      }
      /* ステータス表示 */
      .L30302-status {
-         align-content: center;
+         align-items: center;
          border-radius: 2px;
          display: flex;
+         flex-direction: row;
          float:left;
          justify-content: center;
          margin: 0 5px 0 5px;
@@ -103,6 +104,8 @@
      .L30302-status-label {
          display: flex;
          margin: 0;
+         text-align: center;
+         vertical-align: middle;
      }
      /* ステータス正常 */
      .L30302-status-normal {
@@ -242,7 +245,7 @@
                 </div>
             </div>
             <!-- 下段 -->
-            <div style="display: flex; flex-direction: row; align-content: center; width: 100%; height: auto;">
+            <div style="display: flex; flex-direction: row; align-content: center; width: 100%; height: 24px;">
                 <!-- ステータス -->
                 <div class="L3-Drop-Shadow L30302-status {statusColor}"
                       onclick="{_onStatusClick}">
@@ -292,61 +295,28 @@
          }
          self.updateAlertStatus();
 
-         if (self.app.areas[self.areaCd].category == '04') {
-             return 'L30302-status-normal';
-         }
-
-         switch(code) {
-             case '30':
+         if (code == '30') {
+             // 来店目的が商談の場合
+             if (self.app.areas[self.areaCd].category == '04') {
                  return 'L30302-status-normal';
-             default:
-                 if (self.isIncomplete) {
-                     // 遅延
-                     return 'L30302-status-delay';
-                 }
-                 else if (self.isDelayWarning) {
-                     // 警告
-                     return 'L30302-status-warning';
-                 }
-                 else {
-                     // 正常
-                     return 'L30302-status-wait';
-                 }
-         }
-     };
-
-     /**
-      * 来店目的名称取得
-      * @param {string} code - 来店目的コード
-      */
-     self.getPurpose = function(code) {
-         if (self.app.areas[self.areaCd].category == '04') {
-             return '商談';
-         }
-
-         // 来店目的設定
-         if (code != undefined) {
-             switch(code) {
-                 case '10':
-                    return 'サービス';
-                 case '20':
-                    return '洗車';
-                 case '30':
-                    return '商談';
-                 case '41':
-                    return '納車';
-                 case '42':
-                    return 'P利用';
-                 case '43':
-                    return 'ラウンジ利用';
-                 case '99':
-                    return 'その他';
-                 default:
-                    return 'その他';
+             }
+             else {
+                 return 'L30302-status-wait';
              }
          }
          else {
-             return 'その他';
+             if (self.isIncomplete) {
+                 // 遅延
+                 return 'L30302-status-delay';
+             }
+             else if (self.isDelayWarning) {
+                 // 警告
+                 return 'L30302-status-warning';
+             }
+             else {
+                 // 正常
+                 return 'L30302-status-wait';
+             }
          }
      };
 
@@ -409,7 +379,6 @@
             self.rowFontSize = 'L30302-name-display-small'
          }
 
-
          if (self.visitor.chipType == '1') {
              self.chipColor = 'L3-Chip-Color-Normal';
          }
@@ -434,7 +403,9 @@
              self.statusColor = 'L30302-status-complete';
          }
 
-         self.visitor.purpose = self.getPurpose(self.visitor.purposeCode);
+         if (L3Common.isNullOrEmpty(self.visitor.purpose)) {
+            self.visitor.purpose = ' ';
+         }
 
          self.update();
      };
