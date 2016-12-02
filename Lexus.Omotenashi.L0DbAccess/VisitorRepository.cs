@@ -197,21 +197,16 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" --来店目的名称変換マスタから初期店内エリアコードを取得(AC9L30312) ");
-            sb.AppendLine("    SELECT L103M.CD_TAREA                    ");
-            sb.AppendLine("      FROM TVWL225T L225T                    ");
-            sb.AppendLine(" LEFT JOIN TVWL101T L101T                    ");
-            sb.AppendLine("        ON L225T.CD_YOYAKU = L101T.CD_YOYAKU ");
-            sb.AppendLine("       AND L225T.CD_KAISYA = L101T.CD_KAISYA ");
-            sb.AppendLine("       AND L225T.CD_TENPO  = L101T.CD_TENPO  ");
-            sb.AppendLine(" LEFT JOIN TVWL103M L103M                    ");
-            sb.AppendLine("        ON L101T.CD_KAISYA = L103M.CD_KAISYA ");
-            sb.AppendLine("       AND L101T.CD_TENPO  = L103M.CD_TENPO  ");
-            sb.AppendLine("       AND L101T.MJ_MOKUP  = L103M.MJ_MOKUP  ");
-            sb.AppendLine("       AND L101T.MJ_MOKUA  = L103M.MJ_MOKUA  ");
-            sb.AppendLine("  WHERE                                      ");
-            sb.AppendLine("        L225T.CD_RTT    = :CD_RTT            ");
-            sb.AppendLine("    AND L225T.CD_KAISYA = :CD_KAISYA         ");
-            sb.AppendLine("    AND L225T.CD_TENPO  = :CD_TENPO          ");
+            sb.AppendLine("    SELECT L103M.CD_TAREA                        ");
+            sb.AppendLine("      FROM TVWL225T L225T                        ");
+            sb.AppendLine(" LEFT JOIN TVWL103M L103M                        ");
+            sb.AppendLine("        ON L225T.CD_KAISYA     = L103M.CD_KAISYA ");
+            sb.AppendLine("       AND L225T.CD_TENPO      = L103M.CD_TENPO  ");
+            sb.AppendLine("       AND L225T.MJ_UMOKUTEKI  = L103M.MJ_MOKUP  ");
+            sb.AppendLine("  WHERE                                          ");
+            sb.AppendLine("        L225T.CD_RTT    = :CD_RTT                ");
+            sb.AppendLine("    AND L225T.CD_KAISYA = :CD_KAISYA             ");
+            sb.AppendLine("    AND L225T.CD_TENPO  = :CD_TENPO              ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
