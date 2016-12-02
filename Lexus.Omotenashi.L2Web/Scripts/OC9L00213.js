@@ -251,6 +251,7 @@ OC9L00213.setModel = function (data) {
             rttCd: OC9L00213.RaitenTutiId,
             CstmrCd: OC9L00213.CustomerId,
             ChipNo: OC9L00213.ChipNo,
+            TAreaCd: OC9L00213.TAreaCd,
         };
         var dfd = jQuery.Deferred();
         $.ajax({
