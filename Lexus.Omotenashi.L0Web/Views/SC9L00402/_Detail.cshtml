@@ -1,6 +1,8 @@
 ﻿@model Lexus.Omotenashi.L0Biz.Models.SC9L00402Model
 @using Lexus.Omotenashi.L0Biz.Models
 
+@if (Model != null && Model.Detail != null && Model.Detail.Count != 0)
+    {
 <table class="resultTblDetail">
     @if (Model != null && Model.Detail != null)
     {
@@ -39,3 +41,8 @@
         }
     }
 </table>
+    }
+else
+{
+    <span class="">該当する情報が存在しません</span>
+}
