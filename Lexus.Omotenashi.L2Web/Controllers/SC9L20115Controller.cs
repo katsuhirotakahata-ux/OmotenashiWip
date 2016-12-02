@@ -79,6 +79,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             };
 
             /// <summary>
+            /// 顔画像紐づけ処理
+            /// </summary>
+            public static readonly Dictionary<string, string> FacePictureAssignToTaiten = new Dictionary<string, string>()
+            {
+                {"SC9L20115","2150"}
+            };
+
+            /// <summary>
             /// 顔画像削除処理
             /// </summary>
             public static readonly Dictionary<string, string> FacePictureDelete = new Dictionary<string, string>()
@@ -160,7 +168,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
 
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+            string param = string.Format("(param:areaCode=[{0}], cameraList=[{1}], searchType=[{2}], searchValue=[{3}])"
+                , areaCode, cameraList == null ? "" : string.Join(",", cameraList), searchType, searchValue);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
             ActionResult ret;
             try
@@ -244,9 +254,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="KaoTutiId">顔通知ID</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <param name="KokyakuId">顧客ID(使用者)</param>
-        /// <param name="KokyakuId">顧客ID</param>
+        /// <param name="CameraCode">顧客ID</param>
+        /// <param name="DropChipArea">ドロップした来店チップのエリア</param>
         /// <returns></returns>
-        public ActionResult UpdateFaceDrag(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId, string CameraCode)
+        public ActionResult UpdateFaceDrag(decimal KaoTutiId, decimal RaitenTutiId, decimal UseKokyakuId, decimal KokyakuId, string CameraCode, string DropChipArea)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -257,13 +268,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             string resultCode = "0";
             string message = string.Empty;
 
-
             var watch = Stopwatch.StartNew();
             try
             {
                 string param =
-                    string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], UseKokyakuId=[{2}], KokyakuId=[{3}], CameraCode=[{4}])",
-                    KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId, CameraCode);
+                    string.Format("(param:KaoTutiId=[{0}], RaitenTutiId=[{1}], UseKokyakuId=[{2}], KokyakuId=[{3}], CameraCode=[{4}], DropChipArea=[{5}])",
+                    KaoTutiId, RaitenTutiId, UseKokyakuId, KokyakuId, CameraCode, DropChipArea);
 
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
@@ -283,8 +293,16 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション終了[コミット]
                 this.Context.Success();
 
-                // Push通知
-                this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssign);
+                if (string.Equals(DropChipArea, "3"))
+                {
+                    // Push通知
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssignToTaiten);
+                }
+                else
+                {
+                    // Push通知
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssign);
+                }
             }
             catch (ApplicationException appEx)
             {
@@ -332,7 +350,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var watch = Stopwatch.StartNew();
             try
             {
-                string param = string.Format("(param:KaoTutiId=[{0}]", KaoTutiId);
+                string param = string.Format("(param:KaoTutiId=[{0}])", KaoTutiId);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // トランザクション開始
@@ -399,7 +417,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var watch = Stopwatch.StartNew();
             try
             {
-                string param = string.Format("(param:RaitenTutiId=[{0}],KokyakuId=[{1}],SyaryoId=[{2}],CameraCode=[{3}],RaitenMokutekiCd=[{4}],RaitenMokutekiCd=[{5}],MatiAzukariKbn=[{6}],ModoriDate=[{7}],ModoriTime=[{8}]"
+                string param = string.Format("(param:RaitenTutiId=[{0}],KokyakuId=[{1}],SyaryoId=[{2}],CameraCode=[{3}],RaitenMokutekiCd=[{4}],RaitenMokutekiCd=[{5}],MatiAzukariKbn=[{6}],ModoriDate=[{7}],ModoriTime=[{8}])"
                     , RaitenTutiId, KokyakuId, SyaryoId, CameraCode, RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ModoriDate, ModoriTime);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
@@ -474,7 +492,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             string message = string.Empty;
             try
             {
-                string param = string.Format("(param:RaitenTutiId=[{0}]", RaitenTutiId);
+                string param = string.Format("(param:areaCode=[{0}], RaitenTutiId=[{1}])", areaCode, RaitenTutiId);
                 Log.Info(" 受付詳細を開く際の排他制御処理 開始" + param);
 
                 if (areaCode == "1")
@@ -531,7 +549,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var watch = Stopwatch.StartNew();
             try
             {
-                string param = string.Format("(param:RaitenTutiId=[{0}],CameraCode=[{1}]", RaitenTutiId, CameraCode);
+                string param = string.Format("(param:RaitenTutiId=[{0}], CameraCode=[{1}], KokyakuId=[{2}])", RaitenTutiId, CameraCode, KokyakuId);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // 受付ステータスが更新可能なステータスかどうかチェック
@@ -604,7 +622,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var watch = Stopwatch.StartNew();
             try
             {
-                string param = string.Format("(param:RaitenTutiId=[{0}],CameraCode=[{1}]", RaitenTutiId, CameraCode);
+                string param = string.Format("(param:RaitenTutiId=[{0}], CameraCode=[{1}], KokyakuId=[{2}])", RaitenTutiId, CameraCode, KokyakuId);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
@@ -655,6 +673,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 来店通知チップ非通知解除処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="HtSyaryoId">非通知車両ID</param>
         /// <param name="CameraCode">カメラコード</param>
         /// <param name="KokyakuId">顧客ID</param>
         /// <returns></returns>
@@ -671,7 +690,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var watch = Stopwatch.StartNew();
             try
             {
-                string param = string.Format("(param:RaitenTutiId=[{0}],HtSyaryoId=[{1}],CameraCode=[{2}]", RaitenTutiId, HtSyaryoId, CameraCode);
+                string param = string.Format("(param:RaitenTutiId=[{0}], HtSyaryoId=[{1}], CameraCode=[{2}], KokyakuId=[{3}])", RaitenTutiId, HtSyaryoId, CameraCode, KokyakuId);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
@@ -733,7 +752,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             }
 
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+            string param = string.Format("(param:cameraList=[{0}])", cameraList == null ? "": string.Join(",", cameraList));
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+            
             try
             {
                 this.Model.GateCameraList = this.Context.SC9L20115Service.GetGateCameraList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
@@ -767,7 +788,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             string ret = string.Empty;
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+            string param = string.Format("(param:cameraList=[{0}], searchType=[{1}], searchValue=[{2}])"
+                , cameraList == null ? "" : string.Join(",", cameraList), searchType, searchValue);
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
             try
             {
                 ret = this.Context.SC9L20115Service.SearchRaitenChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, searchType, searchValue, cameraList);

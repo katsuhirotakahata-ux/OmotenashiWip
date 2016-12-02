@@ -166,7 +166,6 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T1.MJ_RTMOKUTEKI ");
                 sql.AppendLine("      , T5.MJ_NYUSYUKKO AS MJ_KATUDO ");
                 sql.AppendLine("      , T4.MJ_DAISYAME ");
-                sql.AppendLine("      , T4.NO_DNOSEIRI ");
                 sql.AppendLine("      , T1.MJ_KONYUTENPO ");
                 sql.AppendLine("      , T1.KJ_TANSCMEI ");
                 sql.AppendLine("      , T1.KJ_TANSCPMEI ");
