@@ -170,7 +170,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 //カナ氏名（性）
                 if (!string.IsNullOrEmpty(KnOkyakuse))
                 {
-                    Regex regex = new Regex(@"^[ア-ヲ]+$");
+                    Regex regex = new Regex(@"^[ア-ヲｱ-ｦ]+$");
                     if (!regex.IsMatch(KnOkyakuse))
                     {
                         return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(性)はカタカナで入力してください。\"" + "})";
@@ -184,7 +184,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 //カナ氏名（名）
                 if (!string.IsNullOrEmpty(KnOkyakume))
                 {
-                    Regex regex = new Regex(@"^[ア-ヲ]+$");
+                    Regex regex = new Regex(@"^[ア-ヲｱ-ｦ]+$");
                     if (!regex.IsMatch(KnOkyakume))
                     {
                         return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(名)はカタカナで入力してください。\"" + "})";

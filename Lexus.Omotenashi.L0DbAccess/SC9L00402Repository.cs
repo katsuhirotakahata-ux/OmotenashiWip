@@ -243,7 +243,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             sql.AppendLine("  ) T2");
             sql.AppendLine("    ON T1.CD_KAISYA = T2.CD_KAISYA");
-            sql.AppendLine("    AND T1.CD_DCSTMR = T2.CD_DCSTMR");
+            sql.AppendLine("    AND T1.CD_NORIKUSI = T2.CD_NORIKUSI");
+            sql.AppendLine("    AND T1.KB_NOSYASYU = T2.KB_NOSYASYU");
+            sql.AppendLine("    AND T1.CD_NOGYOTAI = T2.CD_NOGYOTAI");
+            sql.AppendLine("    AND T1.NO_NOSEIRI = T2.NO_NOSEIRI");
             sql.AppendLine("  UNION");
             sql.AppendLine("    SELECT");
             sql.AppendLine("      T10.CD_KAISYA");
