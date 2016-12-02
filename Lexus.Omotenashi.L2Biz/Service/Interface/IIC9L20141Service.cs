@@ -30,5 +30,12 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <returns>実行結果</returns>
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
         void CheckAndSaveData(IC9L20141RequestXmlData xmlData);
+
+        /// <summary>
+        /// 来店通知情報を取得する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        TVWL225TDTO GetNotifyVisitInfo(string notifyVisitId);
     }
 }
