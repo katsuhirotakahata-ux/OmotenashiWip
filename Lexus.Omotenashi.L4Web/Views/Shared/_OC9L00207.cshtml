@@ -4,19 +4,31 @@
 <div class="common-details-sub-content">
   <div class="common-details-sub-content-scroll">
     <table class="common-details-car">
-      <tr><th>登録No.</th><td colspan="2">
-        <span id="common-details-rikusi">陸支</span>
-        <span id="common-details-syasyu">車種</span>
-        <span id="common-details-gyotai">業態</span>
-        <span id="common-details-seiri">整理</span>
-        <span id="common-details-park">（2F駐車場）</span>
-      </td></tr>
+      <tr style="vertical-align:middle;"><th>登録No.</th>
+        <td><input type="text" id="common-details-rikusi" class="details-disabled" disabled="disabled" /></td>
+        <td><input type="text" id="common-details-syasyu" class="details-disabled" disabled="disabled" /></td>
+        <td><input type="text" id="common-details-gyotai" class="details-disabled" disabled="disabled" /></td>
+        <td><input type="text" id="common-details-seiri" class="details-disabled" disabled="disabled" /></td>
+        @*
+        <td colspan="2">
+          <span id="common-details-rikusi"></span>
+          <span id="common-details-syasyu"></span>
+          <span id="common-details-gyotai"></span>
+          <span id="common-details-seiri"></span>
+          <span id="common-details-park"></span>
+        </td>
+        *@
+      </tr>
       <tr><th>車名・色</th>
-        <td id="common-details-syamei">車名</td>
-        <td id="common-details-color">色</td>
+        @*
+        <td id="common-details-syamei"></td>
+        <td id="common-details-color"></td>
+        *@
+        <td colspan="2"><input type="text" id="common-details-syamei" class="details-disabled" disabled="disabled"></td>
+        <td colspan="2"><input type="text" id="common-details-color" class="custom-color-picker-plus details-disabled" disabled="disabled" value="" readonly="readonly"></td>
       </tr>
       <tr><th>初度登録日</th>
-        <td id="common-details-frt" colspan="2">平成00年00月00日</td>
+        <td colspan="4"><input type="text" id="common-details-frt" class="details-disabled" disabled="disabled"></td>
       </tr>
     </table>
   </div>

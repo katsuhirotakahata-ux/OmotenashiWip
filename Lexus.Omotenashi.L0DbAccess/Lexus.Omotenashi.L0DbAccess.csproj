@@ -42,10 +42,13 @@
   <ItemGroup>
     <Compile Include="AtscLoginRepository.cs" />
     <Compile Include="CustomerDetailsRepository.cs" />
+    <Compile Include="DTO\CustomerDetailsCarDTO.cs" />
     <Compile Include="DTO\CautionDTO.cs" />
+    <Compile Include="DTO\ECareDTO.cs" />
     <Compile Include="DTO\FamilyBirthdayDTO.cs" />
     <Compile Include="DTO\LoginDTO.cs" />
     <Compile Include="DTO\MessageDTO.cs" />
+    <Compile Include="DTO\MokutekiDTO.cs" />
     <Compile Include="DTO\NotificationDestinationDTO.cs" />
     <Compile Include="DTO\OC9L00212DTO.cs" />
     <Compile Include="DTO\OC9L00213DTO.cs" />

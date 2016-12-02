@@ -39,6 +39,11 @@ OC9L00206.vclCd = 0;
 OC9L00206.cstmrCd = 0;
 
 /**
+ * 対象データの利用者顧客ID
+ */
+OC9L00206.userCstmrCd = 0;
+
+/**
  * 対象データの来店通知ID
  */
 OC9L00206.rttCd = 0;
@@ -131,8 +136,10 @@ OC9L00206.commit = function() {
         if (msg.substr(0, 3) == 'OK:') {
           // 採番された顧客IDを受け取り、車両情報部品へ伝える
           var cstmrCds = msg.slice(3).split(',');
-          // TODO: 車両情報部品に設定関数が用意できたらそれを呼ぶ
-          //       関数名等は要調整
+          OC9L00206.cstmrCd = cstmrCds[0];
+          OC9L00206.userCstmrCd = cstmrCds[1];
+          OC9L00206.person.holder.cstmrCd = cstmrCds[0];
+          OC9L00206.person.user.cstmrCd = cstmrCds[1];
           if (typeof OC9L00207 == 'function') {
             if (typeof OC9L00207.setCstmrCd == 'function') {
               OC9L00207.setCstmrCd(cstmrCds[0], cstmrCds[1]);
@@ -224,6 +231,7 @@ OC9L00206.setYoyakuDate = function(yoyaku) {
 OC9L00206.setPerson = function(data) {
   OC9L00206.person = data;
   OC9L00206.staffList = data.staffList;
+  OC9L00206.userCstmrCd = data.user.cstmrCd;
 
   // お客様情報を設定
   $('#OC9L00206-tb1').addClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
@@ -290,7 +298,7 @@ OC9L00206.setPerson = function(data) {
   $('#OC9L00206-tb2').removeClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
   $('#OC9L00206-family-list').find('tr:gt(0)').remove();
   if (data.anniversaries.length > 0) {
-    $('#OC9L00206-tb2').addClass(DATA_EXSITS_TAB_CLASS);
+    $('#OC9L00206-tb2').addClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
   }
   for (var i = 0; i < data.anniversaries.length; i++) {
     OC9L00206.addFamily(data.anniversaries[i]);

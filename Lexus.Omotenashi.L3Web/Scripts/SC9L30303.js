@@ -104,7 +104,7 @@ var L30303Const;
             });
 
             // 来店者変更時のコールバック関数設定
-            OC9L00213.SetCallBackVisitorChage(OC9L00215.CallBackVisitorChange);
+            OC9L00213.SetCallBackVisitorChange(OC9L00215.CallBackVisitorChange);
 
             // 来店者削除時のコールバック関数設定
             OC9L00213.SetCallBackVisitorDelete(OC9L00215.CallBackVisitorDelete);
