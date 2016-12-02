@@ -133,6 +133,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdCstmr = CdCstmr,
                 CdKaisya = kaisyaCd,
                 KjRikusim = rikusimKj,
+                KbNosyasyu = noSyasyuKb,
                 CdNogyotai = keyNoGyotaiCd,
                 CdNogyotaid = noGyotaiCd,
                 NoNoseiri = keyNoSeiriNo,
