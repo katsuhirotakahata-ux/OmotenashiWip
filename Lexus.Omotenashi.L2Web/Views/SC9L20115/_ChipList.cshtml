@@ -85,11 +85,11 @@
                             }
                             else if (L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(item.CdUkest))
                             {
-                                <div id="answering">@item.MjWelst</div>
+                                <div id="answering" class="Ellipsis">@item.MjWelst</div>
                             }
                             else
                             {
-                                <div id="complete">@item.MjWelst</div>
+                                <div id="complete" class="Ellipsis">@item.MjWelst</div>
                             }
                         }
                     </li>
@@ -98,8 +98,8 @@
                     @{
                         if (L2Constant.TVWL225TConst.CD_UKEST.NonNotification.Equals(item.CdUkest))
                         {
-                            <li><div class="cstKana"></div></li>
-                            <li><div class="cstName">@item.MjHtnm</div></li>
+                            <li><div class="cstKana Ellipsis"></div></li>
+                            <li><div class="cstName Ellipsis">@item.MjHtnm</div></li>
                         }
                         else
                         {

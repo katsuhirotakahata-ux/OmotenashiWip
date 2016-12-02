@@ -146,7 +146,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             string rep = tanscmei.Replace('　', ' ');
             string[] name = rep.Split(' ');
 
-            if (name.Length == 1)
+            if (name.Length == 0)
             {
                 return string.Empty;
             }

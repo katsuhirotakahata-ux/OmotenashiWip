@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
                 return GetDisplayValueOfTime(item.DtKenti);
             }
 
-            return GetDisplayValueOfTime(item.DtKenti) + " " + item.MjGCameranm + " ";
+            return GetDisplayValueOfTime(item.DtKenti) + " (" + item.MjGCameranm + ")";
         }
 
         /// <summary>
