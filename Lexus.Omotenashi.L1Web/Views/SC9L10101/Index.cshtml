@@ -6,7 +6,7 @@
 @section header{
   <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00203.css")" />
   <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css")" />
-  <script type="text/javascript" charset="SJIS" src="@Url.Content("~/Scripts/OC9L00203.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00203.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js")"></script>
   <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10103.js")"></script>
 }
@@ -61,8 +61,13 @@
                 <option value="すべて">すべて</option>
                 @foreach (var item in Model.statusFilter)
                 {
+                    if (item.CdStatus == "01") {
+                <option value="@item.CdStatus" selected="selected">@item.MjStatus</option>
+                    }else{
                 <option value="@item.CdStatus">@item.MjStatus</option>
+                    }
                 }
+                <option value="">未来店</option>
             </select>
             <select id="mokuteki" class="sabFilter" style="display:none">
                 <option value="すべて">すべて</option>
@@ -94,6 +99,7 @@
             </select>
         </div>
         <div class="button-box">
+            <img src="~/Image/smb.png" class="button" onclick=""/>
             <img src="~/Image/new.png" class="button" onclick="openShinkiYoyaku()"/>
             <img src="~/Image/testDrive.png" class="button" onclick="openShijouYoyaku()" style="display:none"/>
             <img src="~/Image/data.png" class="button" onclick="csv()"/>
@@ -112,7 +118,7 @@
             {
                 chip = "already-chip";
             }
-        <div class="reservation-chip @chip @item.CdStatus @item.CdMokuteki @item.MjNyusyukko @item.CdTntsc @item.KjMeka" ondblclick="openDetailsDialog('@Model.CdKaisya', '@Model.CdTenpo', '@item.CdYoyaku')">
+        <div class="reservation-chip @chip @item.CdStatus @item.CdMokuteki @item.MjNyusyukko @item.CdTntsc @item.KjMeka" onclick="openDetailsDialog('@Model.CdKaisya', '@Model.CdTenpo', '@item.CdYoyaku')">
             
             <div class="chip-date">
                 <div class="chip-time">@item.TmYotei.Insert(2, ":")</div>
@@ -120,32 +126,25 @@
             <div class="chip-okyakusama">
                 <div class="chip-okyakusama-name">
                     @if (!string.IsNullOrEmpty(item.MeigiKnOkyakuse) || !string.IsNullOrEmpty(item.MeigiKnOkyakume)) {
-                    <div class="mojitest">@item.MeigiKnOkyakuse @item.MeigiKnOkyakume</div>
+                    <div class="mojitest" style="float:left;margin-top:15px;">@item.MeigiKnOkyakuse @item.MeigiKnOkyakume</div>
                     if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum)
                     {
                         <div style="font-size:20px">(使用者：@item.SiyosyaKnOkyakuse @item.SiyosyaKnOkyakume)</div>
                     }
-                <div style="float:right;margin-right:10px;margin-top:15px;">様</div>
-                </div>
-                <div class="chip-okyakusama-numberPlate"><div style="float:left;width:11vw;margin-top:15px;">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai </div><samp class="car-number">@item.NoNoseiri</samp></div>
-            </div>
-            <div class="chip-car">
-                <div class="chip-car-syamei">@item.MjSyamei</div>
-            </div>
-            <div class="chip-car">
-                <div class="chip-car-color">@item.KjColor</div>
-            </div>
-            <div class="chip-content">
-                <div class="chip-work"><div style="width:50%;">@item.KjMokuteki</div><div>@item.MjNyusyukko</div></div>
-                <div class="chip-loaner">
-                    @if (!string.IsNullOrEmpty(item.MjDaisyame)){
-                    <div class="chip-title">代車</div><div>　　@item.MjDaisyame　<samp class="car-number">@item.NoDnoseiri</samp></div>
+                <div style="float:right;margin-right:50px;margin-top:15px;">様</div>
                     }
                 </div>
+                <div class="chip-car-syamei">@item.MjSyamei</div>
+                <div class="chip-car-color">@item.KjColor</div>
+                <div class="chip-okyakusama-numberPlate"><div style="float:left;width:11vw;margin-top:15px;">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai </div><samp class="car-number">@item.NoNoseiri</samp></div>
             </div>
-            <div class="chip-responsible-title">
-                <div class="chip-tenpo">購入店舗</div>
-                <div class="chip-responsible-party">担当</div>
+            <div class="chip-content">
+                <div class="chip-work"><div style="width:50%;">@item.MjMokup</div><div>@item.MjNyusyukko</div></div>
+                <div class="chip-loaner">
+                    @if (!string.IsNullOrEmpty(item.MjDaisyame)){
+                    <div class="chip-title">代車</div><div>　　@item.MjDaisyame</div>
+                    }
+                </div>
             </div>
             <div class="chip-responsible">
                 <div class="chip-tenpo-name">@item.KjHantenpo</div>
@@ -153,7 +152,6 @@
                 <div class="chip-service">ｻｰﾋﾞｽ：</div>
             </div>
             <div class="chip-responsible-name">
-                <input type="hidden" value="@item.CdTntsc" />
                 <div class="chip-sc-name">@item.KjTanto@if (!string.IsNullOrEmpty(item.KjSyainmei)) {@item.KjSyainmei}</div>
                 <div class="chip-service-name">@item.KjMeka</div>
             </div>

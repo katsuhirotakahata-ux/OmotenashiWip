@@ -49,7 +49,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
         public ISC9L10101Repository SC9L10101Repository
         {
-            get { return _SC9L10101Repository ?? (_SC9L10101Repository = new SC9L10101Repository(_programId, UserId, _connection)); }
+            get { return _SC9L10101Repository ?? (_SC9L10101Repository = new SC9L10101Repository(this)); }
         }
         #endregion
     }

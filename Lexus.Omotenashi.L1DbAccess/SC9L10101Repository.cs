@@ -19,8 +19,8 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// </summary>
         /// <param name="programId">プログラムID</param>
         /// <param name="connection">DbConnection</param>
-        public SC9L10101Repository(string programId, string userId, DbConnection connection)
-            : base(programId, userId, connection)
+        public SC9L10101Repository(BaseDbAccessContext context)
+            : base(context)
         {
         }
         #endregion
@@ -43,12 +43,12 @@ namespace Lexus.Omotenashi.L1DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("SELECT TVWL101T.CD_YOYAKU");
                 sql.AppendLine("     , TVWL101T.TM_YOTEI");
-                sql.AppendLine("     , MEIGI.KN_OKYAKUSE");
-                sql.AppendLine("     , MEIGI.KN_OKYAKUME");
-                sql.AppendLine("     , MEIGI.KJ_OKYAKUM");
-                sql.AppendLine("     , SIYOSYA.KN_OKYAKUSE");
-                sql.AppendLine("     , SIYOSYA.KN_OKYAKUME");
-                sql.AppendLine("     , SIYOSYA.KJ_OKYAKUM");
+                sql.AppendLine("     , TVWL101T.KN_OKYAKUSE AS KN_OKYAKUSE_M");
+                sql.AppendLine("     , TVWL101T.KN_OKYAKUME AS KN_OKYAKUME_M");
+                sql.AppendLine("     , MEIGI.KJ_OKYAKUM AS KJ_OKYAKUM_M");
+                sql.AppendLine("     , SIYOSYA.KN_OKYAKUSE AS KN_OKYAKUSE_S");
+                sql.AppendLine("     , SIYOSYA.KN_OKYAKUME AS KN_OKYAKUME_S");
+                sql.AppendLine("     , SIYOSYA.KJ_OKYAKUM AS KJ_OKYAKUM_S");
                 sql.AppendLine("     , TVWL101T.MJ_SIYOSYA");
                 sql.AppendLine("     , TVWL101T.KJ_RIKUSIM");
                 sql.AppendLine("     , TVWL101T.KB_NOSYASYU");
@@ -57,19 +57,20 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.MJ_SYAMEI");
                 sql.AppendLine("     , TVWL101T.KJ_COLOR");
                 sql.AppendLine("     , TVWL101T.CD_MOKUTEKI");
-                sql.AppendLine("     , TVWL101T.KJ_MOKUTEKI");
+                sql.AppendLine("     , TVWL101T.MJ_MOKUP");
                 sql.AppendLine("     , TVWL101T.CD_NYUSYUKKO");
                 sql.AppendLine("     , TVWL105M.MJ_NYUSYUKKO");
                 sql.AppendLine("     , TVWL101T.MJ_DAISYAME");
-                sql.AppendLine("     , TVWL101T.KJ_DRIKUSIM");
-                sql.AppendLine("     , TVWL101T.KB_DNOSYASYU");
-                sql.AppendLine("     , TVWL101T.CD_DNOGYOTAI");
-                sql.AppendLine("     , TVWL101T.NO_DNOSEIRI");
                 sql.AppendLine("     , TVWL101T.KJ_HANTENPO");
                 sql.AppendLine("     , TVWL101T.CD_TNTSC");
                 sql.AppendLine("     , TVWL101T.KJ_TANTO");
                 sql.AppendLine("     , TVWL222M.KJ_SYAINMEI");
                 sql.AppendLine("     , TVWL101T.KJ_MEKA");
+                sql.AppendLine("     , TVWL012T.CD_RYUI");
+                sql.AppendLine("     , TVWL101T.KB_EXTVIP");
+                sql.AppendLine("     , TVWL101T.KB_EXTECARE");
+                sql.AppendLine("     , TVWL014T.CD_TODOID");
+                sql.AppendLine("     , TVWL101T.KB_EXTBIRTH");
                 sql.AppendLine("     , TVWL101T.CD_STATUS");
                 sql.AppendLine("     , TVWL101T.DD_SYKNMANR");
                 sql.AppendLine("     , TVWL101T.DD_SYODOTOR");
@@ -97,6 +98,13 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    ON TVWL223M.CD_KAISYA = TVWL222M.CD_KAISYA");
                 sql.AppendLine("   AND TVWL223M.CD_TENPO = TVWL222M.CD_TENPO");
                 sql.AppendLine("   AND TVWL223M.CD_PEASYAIN = TVWL222M.CD_SYAIN");
+                sql.AppendLine("  LEFT JOIN TVWL012T");
+                sql.AppendLine("    ON TVWL012T.CD_KAISYA = TVWL101T.CD_KAISYA");
+                sql.AppendLine("   AND TVWL012T.CD_TENPO = TVWL101T.CD_TENPO");
+                sql.AppendLine("   AND TVWL012T.CD_VCL = TVWL101T.CD_VCL");
+                sql.AppendLine("   AND TVWL012T.CD_CSTMR = TVWL101T.CD_CSTMR");
+                sql.AppendLine("  LEFT JOIN TVWL014T");
+                sql.AppendLine("    ON TVWL014T.CD_TODOID = TVWL101T.CD_TODOID");
                 sql.AppendLine(" WHERE TVWL101T.CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND TVWL101T.CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU");
@@ -173,11 +181,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT MJ_MOKUTEKI");
-                sql.AppendLine("  FROM TVWL103M");
+                sql.AppendLine("SELECT CD_MOKUTEKI");
+                sql.AppendLine("     , MJ_MOKUTEKI");
+                sql.AppendLine("  FROM TVWL221M");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
-                sql.AppendLine(" ORDER BY CD_SVKATEGR");
+                sql.AppendLine(" ORDER BY CD_MOKUTEKI");
 
                 command.CommandText = sql.ToString();
 
@@ -193,10 +202,10 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         /// <summary>
-        /// 活動フィルター情報取得
+        /// 入出庫区分フィルター情報取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>活動フィルター情報</returns>
+        /// <returns>入出庫区分フィルター情報</returns>
         public DataTable GetKatudoFilter(string kaisyaCd, string tenpoCd)
         {
             DataTable dt = new DataTable();
@@ -213,8 +222,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("   AND (CD_NYUSYUKKO = '10'");
                 sql.AppendLine("    OR CD_NYUSYUKKO = '12'");
                 sql.AppendLine("    OR CD_NYUSYUKKO = '14'");
-                sql.AppendLine("    OR CD_NYUSYUKKO = '23'");
-                sql.AppendLine("    OR CD_NYUSYUKKO = '24')");
+                sql.AppendLine("    OR CD_NYUSYUKKO = '23')");
                 sql.AppendLine(" ORDER BY CD_NYUSYUKKO");
 
                 command.CommandText = sql.ToString();

@@ -52,6 +52,7 @@ $(function () {
             $('#katudo').hide();
             $('#tanto').hide();
             $('#service').hide();
+            $('.sabFilter').val('01');
         } else if (optionText == '2') {
             $('#okyaku').hide();
             $('#kensaku').hide();
@@ -60,6 +61,7 @@ $(function () {
             $('#katudo').hide();
             $('#tanto').hide();
             $('#service').hide();
+            $('.sabFilter').val('すべて');
         } else if (optionText == '3') {
             $('#okyaku').hide();
             $('#kensaku').hide();
@@ -68,6 +70,7 @@ $(function () {
             $('#katudo').show();
             $('#tanto').hide();
             $('#service').hide();
+            $('.sabFilter').val('すべて');
         } else if (optionText == '4') {
             $('#okyaku').hide();
             $('#kensaku').hide();
@@ -76,6 +79,7 @@ $(function () {
             $('#katudo').hide();
             $('#tanto').show();
             $('#service').hide();
+            $('.sabFilter').val('すべて');
         } else if (optionText == '5') {
             $('#okyaku').hide();
             $('#kensaku').hide();
@@ -84,8 +88,8 @@ $(function () {
             $('#katudo').hide();
             $('#tanto').hide();
             $('#service').show();
+            $('.sabFilter').val('すべて');
         }
-        $('.sabFilter').val('すべて');
         $('.reservation-chip').show();
     });
     // 表示切り替え機能
@@ -100,21 +104,16 @@ $(function () {
     });
     // 名前検索機能
     $('#kensaku').click(function () {
-        var name = $('#okyaku').val();
-        var kanaName = changeKatakana(name);
-        var hanName = changeHankaku(kanaName);
-        alert(name);
-        alert(kanaName);
-        alert(hanName);
+        var name = $('#okyaku').val().replace(/\s+/g, "");
+        name = changeKatakana(name);
+        name = changeHankaku(name);
         $('.reservation-chip').hide();
         $('.reservation-chip').each(function () {
-            var okyakuName = $(this).find('.mojitest').text();
+            var okyakuName = $(this).find('.mojitest').text().replace(/\s+/g, "");
+            okyakuName = changeKatakana(okyakuName);
+            okyakuName = changeHankaku(okyakuName);
             // 名前に検索文字が含まれていたら表示
             if (okyakuName.indexOf(name) != -1) {
-                $(this).show();
-            } else if (okyakuName.indexOf(kanaName) != -1) {
-                $(this).show();
-            } else if (okyakuName.indexOf(hanName) != -1) {
                 $(this).show();
             }
         });
@@ -159,7 +158,7 @@ function changeHankaku(str){
         'ャ': 'ｬ', 'ヤ': 'ﾔ', 'ュ': 'ｭ', 'ユ': 'ﾕ', 'ョ': 'ｮ', 'ヨ': 'ﾖ',
         'ラ': 'ﾗ', 'リ': 'ﾘ', 'ル': 'ﾙ', 'レ': 'ﾚ', 'ロ': 'ﾛ',
         'ヮ': 'ヮ', 'ワ': 'ﾜ', 'ヰ': 'ヰ', 'ヱ': 'ｴ', 'ヲ': 'ｦ', 'ン': 'ﾝ',
-        'ヴ': 'ｳﾞ', '　' : ' ', '（' : '(', '）' : ')', 'ー' : 'ｰ',
+        'ヴ': 'ｳﾞ', '（' : '(', '）' : ')', 'ー' : 'ｰ',
     };
     var changeStr = '';
     for (var i = 0; i < str.length; i++) {

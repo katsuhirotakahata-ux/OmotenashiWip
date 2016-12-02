@@ -34,13 +34,13 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string MjMokuteki { get; set; }
 
         /// <summary>
-        /// 活動コード
+        /// 入出庫区分コード
         /// </summary>
         [Column("CD_NYUSYUKKO")]
         public string CdNyusyukko { get; set; }
 
         /// <summary>
-        /// 活動名称
+        /// 入出庫区分名称
         /// </summary>
         [Column("MJ_NYUSYUKKO")]
         public string MjNyusyukko { get; set; }

@@ -24,7 +24,7 @@
                     <table style="width:100%;height:100%;border-collapse:collapse;">
                         @if (Model.graph != null){
                         for (int i = 20; i > 0; i--) {
-            <tr><td style="width:5px"></td><td style="background-color:#808080;width:4px"></td>
+            <tr><td style="width:4px"></td><td style="background-color:#808080;width:0.4vw"></td>
             @for (int j = 0; j < Model.graph.Length; j++)
             {
                 var color = "";
@@ -103,16 +103,16 @@
             </div>
             <div style="float:right;width:20%;height:80%;font-size:25px;padding-top:45vh">
                 <div>
-                    <div style="margin:8px;width:18px;height:18px;background-color:green;float:left;margin-left:4vw"></div>
-                    <div style="float:none;color:white">商談</div>
-                </div>
-                <div>
                     <div style="margin:8px;width:18px;height:18px;background-color:orange;float:left;margin-left:4vw"></div>
                     <div style="float:none;color:white">サービス</div>
                 </div>
                 <div>
                     <div style="margin:8px;width:18px;height:18px;background-color:blue;float:left;margin-left:4vw"></div>
                     <div style="float:none;color:white">洗車</div>
+                </div>
+                <div>
+                    <div style="margin:8px;width:18px;height:18px;background-color:green;float:left;margin-left:4vw"></div>
+                    <div style="float:none;color:white">商談</div>
                 </div>
                 <div>
                     <div style="margin:8px;width:18px;height:18px;background-color:lightgreen;float:left;margin-left:4vw"></div>

@@ -324,6 +324,7 @@
     <Content Include="Image\new.png" />
     <Content Include="Image\no_image.png" />
     <Content Include="Image\setting.png" />
+    <Content Include="Image\smb.png" />
     <Content Include="Image\testDrive.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
@@ -342,8 +343,12 @@
     <Content Include="Scripts\knockout-2.2.0.debug.js" />
     <Content Include="Scripts\knockout-2.2.0.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\SC9L10101.js" />
+    <Content Include="Scripts\SC9L10103.js" />
     <Content Include="Scripts\_references.js" />
-    <Content Include="Web.config" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
@@ -358,6 +363,8 @@
     <Content Include="Views\DummyLoginTest\Index.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
+    <Content Include="Views\SC9L10101\Graph.cshtml" />
+    <Content Include="Views\SC9L10101\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

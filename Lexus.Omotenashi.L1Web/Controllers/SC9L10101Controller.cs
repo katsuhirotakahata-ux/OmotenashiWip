@@ -39,8 +39,8 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             {
                 Log.Info(" 初期表示処理 開始");
                 // 表示用データ取得
-                
-                this.Model = this.Context.SC9L10101Service.GetReservationData("01", "77 ", date);
+                this.Model = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date);
+
                 Log.Info(" 初期表示処理 終了");
                 return View(this.Model);
             }

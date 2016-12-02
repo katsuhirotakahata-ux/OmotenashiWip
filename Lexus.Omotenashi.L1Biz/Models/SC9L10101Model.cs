@@ -93,7 +93,7 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public List<FilterDTO> mokutekiFilter { get; set; }
 
         /// <summary>
-        /// 活動フィルター
+        /// 入出庫区分フィルター
         /// </summary>
         public List<FilterDTO> katudoFilter { get; set; }
 
