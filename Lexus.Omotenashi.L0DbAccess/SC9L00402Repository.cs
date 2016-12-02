@@ -141,11 +141,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("          AND TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%'");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%' )");
             }
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("          AND TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%'");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
@@ -227,11 +227,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("          AND TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%'");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
             }
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("          AND TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%'");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
@@ -315,13 +315,27 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("          AND TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%'");
-                command.Add(":KN_OKYAKUSE", KnOkyakuse);
+                sql.AppendLine("          AND (TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
+                string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
+                            Microsoft.VisualBasic.VbStrConv.Wide,
+                            0x411);
+                command.Add(":KN_OKYAKUSE", KnOkyakuse_zen);
+                string KnOkyakuse_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
+                            Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                command.Add(":KN_OKYAKUSE_HAN", KnOkyakuse_han);
             }
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("          AND TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%'");
-                command.Add(":KN_OKYAKUME", KnOkyakume);
+                sql.AppendLine("          AND (TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                             Microsoft.VisualBasic.VbStrConv.Wide,
+                             0x411);
+                command.Add(":KN_OKYAKUME", KnOkyakume_zen);
+                string KnOkyakume_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                            Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                command.Add(":KN_OKYAKUME_HAN", KnOkyakume_han);
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
