@@ -45,6 +45,21 @@ namespace Lexus.Omotenashi.L2Biz.Models
         #region 公開メソッド
 
         /// <summary>
+        /// 検知時間を取得
+        /// </summary>
+        /// <param name="item"></param>
+        /// <returns></returns>
+        public string GetKentiTime(SC9L20115VisitChipData item) 
+        {
+            if (string.IsNullOrWhiteSpace(item.MjGCameranm))
+            {
+                return GetDisplayValueOfTime(item.DtKenti);
+            }
+
+            return GetDisplayValueOfTime(item.DtKenti) + " " + item.MjGCameranm + " ";
+        }
+
+        /// <summary>
         /// 顧客名①を取得
         /// </summary>
         /// <param name="item">来店通知チップ情報クラス</param>

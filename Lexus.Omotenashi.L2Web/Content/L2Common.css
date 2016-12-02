@@ -38,6 +38,7 @@ html, body {
 	scrollbar-shadow-color:#767676;
 	scrollbar-3dlight-color:#767676;
 	scrollbar-darkshadow-color:#1c1c1c;
+    background-color: #000;
 }
 
 article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section { 

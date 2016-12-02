@@ -577,7 +577,8 @@ function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cam
         RaitenTutiId: raitenTutiId,
         KokyakuId: kokyakuId,
         UseKokyakuId: useKokyakuId,
-        CameraCode: cameraCode
+        CameraCode: cameraCode,
+        DropChipArea: $(".tabHeader.active").data("idx") + ""
     };
 
     L2Common.executePost(
@@ -866,6 +867,7 @@ function PushReload(tutiId, cameraCode) {
     // 「来店」タブ更新
     if (setList[2] == "1" && selectTub == "1") {
         ReloadChipArea("1", cameraCode, true);
+        audio.play()
     }
     else if (setList[2] == "1" && selectTub != "1") {
         
@@ -960,6 +962,9 @@ function SC9L20124ClosePopUp() {
     setTimeout(function () {
         $("#POPUP_SC9L20124").remove();
     }, 1000);
+
+    // 来店エリア更新
+    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
 }
 
 // SC9L20115 受付詳細画面クローズ
@@ -970,4 +975,7 @@ function SC9L20116ClosePopUp() {
     setTimeout(function () {
         $("#POPUP_SC9L20116").remove();
     }, 1000);
+
+    // 来店エリア更新
+    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
 }
