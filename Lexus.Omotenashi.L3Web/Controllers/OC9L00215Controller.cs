@@ -136,7 +136,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 if (wrtData.chipMerge)
                 {
-                    // TODO: コピーチップ統合処理
+                    // コピーチップ統合処理
+                    l0Context.VisitorChipService.SetCopyChip(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, -1, wrtData.chipNo, "1", wrtData.cdTArea);
                 }
 
                 // 呈茶指示
