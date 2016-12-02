@@ -867,7 +867,9 @@ function PushReload(tutiId, cameraCode) {
     // 「来店」タブ更新
     if (setList[2] == "1" && selectTub == "1") {
         ReloadChipArea("1", cameraCode, true);
-        audio.play()
+        if (tutiId == "2100") {
+            audio.play();
+        }
     }
     else if (setList[2] == "1" && selectTub != "1") {
         
