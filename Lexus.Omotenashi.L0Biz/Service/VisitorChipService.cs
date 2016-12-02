@@ -189,9 +189,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // チップデータに削除フラグを立てる
             SqlTraceLog(LogDiv.SQL_START, "DelMargeChip");
-            bool exclude = !DbContext.VisitorChipRepository.ContainsMainChip(kaisyaCd, tenpoCd, rttCd, areaCd);
-            // ドラッグ先にメインチップが無かったらドラッグしたチップは除外して削除する
-            int cnt = DbContext.VisitorChipRepository.SetChipDataMerge(kaisyaCd, tenpoCd, areaCd, rttCd, chipNo, exclude);
+            if (DbContext.VisitorChipRepository.ContainsMainChip(kaisyaCd, tenpoCd, rttCd, areaCd))
+            {
+                // ドラッグ先にメインチップが存在する場合、ドラッグ先の子チップはすべて削除する
+                int cnt = DbContext.VisitorChipRepository.SetChipDataMerge(kaisyaCd, tenpoCd, areaCd, rttCd, null);
+            }
+            else
+            {
+                // ドラッグ先にメインチップが無かったらドラッグしたチップは除外して削除する
+                int cnt = DbContext.VisitorChipRepository.SetChipDataMerge(kaisyaCd, tenpoCd, areaCd, rttCd, chipNo);
+            }
             SqlTraceLog(LogDiv.SQL_END, "DelMargeChip");
         }
 

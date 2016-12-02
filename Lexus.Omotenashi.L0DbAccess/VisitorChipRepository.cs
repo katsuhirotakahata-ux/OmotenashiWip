@@ -206,10 +206,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="tenpoCd"></param>
         /// <param name="areaCd"></param>
         /// <param name="rttCd"></param>
-        /// <param name="chipNo"></param>
-        /// <param name="exclude">指定チップ番号を除外するかのフラグ</param>
+        /// <param name="chipNo">nullの場合はすべての子チップを削除</param>
         /// <returns></returns>
-        public int SetChipDataMerge(string kaisyaCd, string tenpoCd, string areaCd, decimal rttCd, decimal chipNo, bool exclude)
+        public int SetChipDataMerge(string kaisyaCd, string tenpoCd, string areaCd, decimal rttCd, decimal? chipNo)
         {
             var sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:統合 (AC9L30322)");
@@ -223,7 +222,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND CD_TAREA   = :CD_TAREA");
             sb.AppendLine("   AND CD_RTT     = :CD_RTT");
             sb.AppendLine("   AND KB_RCHIP   = :KB_RCHIP");
-            if (exclude)
+            if (chipNo.HasValue)
                 sb.AppendLine("   AND NO_RCHIP   <> :NO_RCHIP");
             
             using (DbCommand cmd = Connection.CreateCommand())
@@ -234,7 +233,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_TAREA", areaCd);
                 cmd.Add(":CD_RTT", rttCd);
-                if (exclude)
+                if (chipNo.HasValue)
                     cmd.Add(":NO_RCHIP", chipNo);
                 cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.CHILD);
                 cmd.Add(":CD_KSNSYA", UserId);
