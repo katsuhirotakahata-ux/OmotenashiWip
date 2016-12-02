@@ -26,7 +26,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             CommonKey cmnkey = new CommonKey()
             {
                 KaisyaCd = UserInfo.CdKaisya,
-                TenpoCd = UserInfo.CdSyozoTen
+                TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
             };
             return cmnkey;
         }
@@ -34,29 +34,55 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 画面表示
         /// </summary>
-        /// <param name="seiriNo">登録No整理番号</param>
         /// <returns>View</returns>
-        public ActionResult Index(string cdKaisya, string cdTenpo)
+        public ActionResult Index()
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
+            // アプリケーションパス
+            ViewBag.BaseUrl = "http://" + Request.Url.Authority +
+                Request.ApplicationPath.TrimEnd('/');
 
-            var tareaCd = HttpContext.Request.Params["tareaCd"];
+            CommonKey ck = CreateCommonKey();
 
-            var ck = CreateCommonKey();
-            //Model = Context.SC9L30302.GetAreaData(ck, tareaCd);
+            // TODO: 会社コード、店舗コード取得
+            ViewBag.CdKaisya = ck.KaisyaCd;
+            ViewBag.CdTenpo = ck.TenpoCd;
 
-            //Model.WorkCategoryList = new List<SC9L30321Model.WorkCategory>();
-            //Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("出勤", L3Constant.DB.KB_SCHEDULE.OFFICE_IN));
-            //Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("外出", L3Constant.DB.KB_SCHEDULE.GOING_OUT));
-            //Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("退勤", L3Constant.DB.KB_SCHEDULE.OFFICE_OUT));
-            //Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("休暇", L3Constant.DB.KB_SCHEDULE.HOLIDAY));
-            //Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("応対", L3Constant.DB.KB_SCHEDULE.SERVING));
+            return View();
 
-            //Model.StaffId = staffId;
-            //Model.StaffName = HttpContext.Request.Params["staffName"];
+            //Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
+
+            //var tareaCd = HttpContext.Request.Params["tareaCd"];
+
+            //var ck = CreateCommonKey();
+            ////Model = Context.SC9L30302.GetAreaData(ck, tareaCd);
+
+            ////Model.WorkCategoryList = new List<SC9L30321Model.WorkCategory>();
+            ////Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("出勤", L3Constant.DB.KB_SCHEDULE.OFFICE_IN));
+            ////Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("外出", L3Constant.DB.KB_SCHEDULE.GOING_OUT));
+            ////Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("退勤", L3Constant.DB.KB_SCHEDULE.OFFICE_OUT));
+            ////Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("休暇", L3Constant.DB.KB_SCHEDULE.HOLIDAY));
+            ////Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("応対", L3Constant.DB.KB_SCHEDULE.SERVING));
+
+            ////Model.StaffId = staffId;
+            ////Model.StaffName = HttpContext.Request.Params["staffName"];
             
-            Log.Info(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
-            return View(Model);
+            //Log.Info(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
+            //return View(Model);
+        }
+
+        /// <summary>
+        /// 店内利用状況詳細データ取得
+        /// </summary>
+        /// <param name="tAreaCd">店内エリアコード</param>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult GetUsedAreaData(string tAreaCd)
+        {
+            var ck = CreateCommonKey();
+
+            
+
+            return null;
         }
 
         /// <summary>

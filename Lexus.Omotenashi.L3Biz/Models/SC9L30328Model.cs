@@ -12,17 +12,20 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// </summary>
     public class SC9L30328Model
     {
-        public class AreaCategory
-        {
-            public string Display { get; set; }
-            public string Code { get; set; }
+        #region 変数
 
-            public AreaCategory(string display, string code)
-            {
-                Display = display;
-                Code = code;
-            }
-        }
+        /// <summary>
+        /// 処理結果
+        /// </summary>
+        public int Result { get; set; }
 
+        public UsedTableAreaData[] TableData { get; set; }
+
+        #endregion
+    }
+
+    public class UsedTableAreaData
+    {
+        public int Seat { get; set; }
     }
 }
