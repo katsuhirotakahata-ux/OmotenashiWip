@@ -173,11 +173,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     Regex regex = new Regex(@"^[ｦ-ﾟｰア-ヲ]+$");
                     if (!regex.IsMatch(KnOkyakuse))
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(性)はカタカナで入力してください。\"" + "})";
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(姓)はカタカナで入力してください。\"" + "})";
                     }
                     if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KnOkyakuse) > 30)
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(性)は30バイト以内で入力してください。\"" + "})";
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(姓)は30バイト以内で入力してください。\"" + "})";
                     }
                 }
 
@@ -191,7 +191,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     }
                     if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KnOkyakume) > 30)
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"ナ氏名(名)は30バイト以内で入力してください。\"" + "})";
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(名)は30バイト以内で入力してください。\"" + "})";
                     }
                 }
 
