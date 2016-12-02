@@ -1341,37 +1341,23 @@ $(function () {
                 'はい': function () {
                     gPushQueue.StopMonitor();
 
-                    var mp = biz.mergeChip(data.id, data.chipNo, data.next);
-                    mp.done(function (response) {
-                        var left = biz.findChip(data.id, data.chipNo);
-                        if (response == 0 && left.chipType == '1') {
-                            // お客様位置登録API実行
-                            var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
-                            m.done(function (returnCode) {
-                                if (returnCode == 0) {
-
-                                }
-                                else {
-                                    biz.log.error(returnCode, 'エリア移動実行エラー');
-                                }
-                            });
-                            m.fail(function (jqXHR, textStatus, errorThrown) {
-                                biz.log.error(textStatus, 'エリア移動処理呼び出し失敗');
-                            });
-                            m.always(function () {
+                    // お客様位置登録API実行
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+                    m.done(function (returnCode) {
+                        if (returnCode == 0) {
+                            var mp = biz.mergeChip(data.id, data.chipNo, data.next);
+                            mp.always(function () {
                                 gPushQueue.StartMonitor();
                             });
                         }
                         else {
-                            gPushQueue.StartMonitor();
-                            biz.updateArea(data.prev).done(function () {
-                                app.ev.trigger(L30302.EVENT.UPDATE_AREA, data.prev);
-                                biz.updateArea(data.next).done(function () {
-                                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, data.next);
-                                });
-                            });
+                            biz.log.error(returnCode, 'エリア移動実行エラー');
                         }
                     });
+                    m.fail(function (jqXHR, textStatus, errorThrown) {
+                        biz.log.error(textStatus, 'エリア移動処理呼び出し失敗');
+                    });
+
                     $(this).dialog("close");
                 },
                 'いいえ': function () {

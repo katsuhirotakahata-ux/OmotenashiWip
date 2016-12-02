@@ -59,6 +59,39 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 指定エリアに対象来店通知IDのメインチップが存在するか
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="tareaCd"></param>
+        /// <returns></returns>
+        public bool ContainsMainChip(string kaisyaCd, string tenpoCd, decimal rttCd, string tareaCd)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("SELECT NO_RCHIP ");
+            sb.AppendLine("  FROM TVWL310T ");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("   AND CD_TENPO  = :CD_TENPO");
+            sb.AppendLine("   AND CD_RTT    = :CD_RTT");
+            sb.AppendLine("   AND KB_RCHIP  = :KB_RCHIP");
+            sb.AppendLine("   AND CD_TAREA  = :CD_TAREA");
+
+            DbCommand command = Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_RTT", rttCd);
+            command.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+            command.Add(":CD_TAREA", tareaCd);
+
+            DataTable dt = new DataTable();
+            Fill(dt, command);
+
+            return dt.Rows.Count > 0;
+        }
+
+        /// <summary>
         /// 来店者毎のチップNoの最大値を取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -174,8 +207,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="areaCd"></param>
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
+        /// <param name="exclude">指定チップ番号を除外するかのフラグ</param>
         /// <returns></returns>
-        public int SetChipDataMerge(string kaisyaCd, string tenpoCd, string areaCd, decimal rttCd)
+        public int SetChipDataMerge(string kaisyaCd, string tenpoCd, string areaCd, decimal rttCd, decimal chipNo, bool exclude)
         {
             var sb = new StringBuilder();
             sb.AppendLine(" -- コピーチップ登録:統合 (AC9L30322)");
@@ -189,7 +223,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND CD_TAREA   = :CD_TAREA");
             sb.AppendLine("   AND CD_RTT     = :CD_RTT");
             sb.AppendLine("   AND KB_RCHIP   = :KB_RCHIP");
-
+            if (exclude)
+                sb.AppendLine("   AND NO_RCHIP   <> :NO_RCHIP");
+            
             using (DbCommand cmd = Connection.CreateCommand())
             {
                 cmd.CommandText = sb.ToString();
@@ -198,6 +234,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_TENPO", tenpoCd);
                 cmd.Add(":CD_TAREA", areaCd);
                 cmd.Add(":CD_RTT", rttCd);
+                if (exclude)
+                    cmd.Add(":NO_RCHIP", chipNo);
                 cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.CHILD);
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_KSNKINO", ProgramId);

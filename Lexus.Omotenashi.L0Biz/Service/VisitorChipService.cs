@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
@@ -188,8 +189,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             // チップデータに削除フラグを立てる
             SqlTraceLog(LogDiv.SQL_START, "DelMargeChip");
-            int cnt = DbContext.VisitorChipRepository.SetChipDataMerge(kaisyaCd, tenpoCd, areaCd, rttCd);
-            DbContext.VisitorChipRepository.DeleteChildChip(kaisyaCd, tenpoCd, rttCd, chipNo);
+            bool exclude = !DbContext.VisitorChipRepository.ContainsMainChip(kaisyaCd, tenpoCd, rttCd, areaCd);
+            // ドラッグ先にメインチップが無かったらドラッグしたチップは除外して削除する
+            int cnt = DbContext.VisitorChipRepository.SetChipDataMerge(kaisyaCd, tenpoCd, areaCd, rttCd, chipNo, exclude);
             SqlTraceLog(LogDiv.SQL_END, "DelMargeChip");
         }
 

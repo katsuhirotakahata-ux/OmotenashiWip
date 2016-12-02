@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
@@ -53,7 +51,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.BaseUrl = "http://" + Request.Url.Authority +
                 Request.ApplicationPath.TrimEnd('/');
 
-            this.Model = new SC9L30302Model();
+            Model = new SC9L30302Model();
             /*
             var areas = GetAllDataRaw();
             this.Model.Areas = new Dictionary<string, Area>();
@@ -66,7 +64,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.CdKaisya = UserInfo.CdKaisya;
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
             
-            return View(this.Model);
+            return View(Model);
         }
 
         /// <summary>
@@ -95,7 +93,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd, new [] { areaCd });
             if (available.Result == ReturnCode.SUCCESS)
             {
-                var seat = Array.Find(available.FreeAreaData, (s) => s.Cd == ret.areaCd.Trim());
+                var seat = Array.Find(available.FreeAreaData, s => s.Cd == ret.areaCd.Trim());
                 if (seat != null)
                 {
                     ret.count = seat.EmptyTable;
@@ -133,12 +131,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 来店情報取得
         /// </summary>
         /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
         /// <returns></returns>
         [HttpPost]
         public ActionResult GetVisitorInfo(string rttCd, string chipNo)
         {
             var ck = CreateCommonKey();
-            var cd = 0;
+            int cd;
             var no = Int32.Parse(chipNo);
             Int32.TryParse(rttCd, out cd);
             var ret = Context.SC9L30302.GetVisitorInfo(ck, cd, no);
@@ -150,7 +149,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// お客様エリア移動
         /// </summary>
         /// <param name="id"></param>
-        /// <param name="area"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="prev"></param>
+        /// <param name="next"></param>
+        /// <param name="tsiji"></param>
         /// <returns></returns>
         [HttpPost]
         public ActionResult MoveVisitor(string id, string chipNo, string prev, string next, string tsiji)
@@ -176,6 +178,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 退店登録
         /// </summary>
         /// <param name="id"></param>
+        /// <param name="chipNo"></param>
         /// <returns></returns>
         [HttpPost]
         public ActionResult RegistOutside(string id, string chipNo)
@@ -284,7 +287,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var func = new Func<ActionResult>(() =>
             {
                 var ck = CreateCommonKey();
-                int id = 0;
+                int id;
                 if (Int32.TryParse(rttId, out id))
                 {
                     var ret = Context.SC9L30302.SetTodoStatus(ck, id, category);
@@ -310,7 +313,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var idDict = new Dictionary<string, int>();
             var propDict = new Dictionary<string, string>();
 
-            var addId = new Action<PushNotify.ID>((aId) =>
+            var addId = new Action<PushNotify.ID>(aId =>
             {
                 idDict[aId.ToString()] = (int)aId;
             });
@@ -362,7 +365,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // 顧客詳細変更通知
             addId(PushNotify.ID.VISTOR_INFO_CHANGE_VISITOR_DETAL);
 
-            var addProp = new Action<string>((name) =>
+            var addProp = new Action<string>(name =>
             {
                 propDict[name] = name;
             });
@@ -389,15 +392,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
         /// <returns></returns>
         [HttpPost]
         public ActionResult MergeChip(string rttId, string chipNo, string areaCd)
         {
             var func = new Func<ActionResult>(() =>
             {
-                int id = 0;
-                int cstmr = 0;
-                int no = 1;
+                int id;
+                int no;
                 if (Int32.TryParse(rttId, out id) && Int32.TryParse(chipNo, out no))
                 {
                     var ck = CreateCommonKey();
@@ -412,18 +415,27 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return Wrapper(func);
         }
 
+        [HttpPost]
+        public ActionResult SendChipCopyNotify(string rttId, string tareaCd)
+        {
+            var ck = CreateCommonKey();
+            decimal rtt;
+            Decimal.TryParse(rttId, out rtt);
+            var ret = Context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, ck, rtt, tareaCd);
+            return Json(ret);
+        }
+
         /// <summary>
-        /// 店内エリアコード取得
+        /// 所属店内エリアコード取得
         /// </summary>
         /// <param name="rttId"></param>
-        /// <param name="chipNo"></param>
         /// <returns></returns>
         [HttpPost]
         public ActionResult GetAreaCode(string rttId)
         {
             var func = new Func<ActionResult>(() =>
             {
-                int id = 0;
+                int id;
                 if (Int32.TryParse(rttId, out id))
                 {
                     var ck = CreateCommonKey();
@@ -453,7 +465,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 foreach (var r in ret)
                 {
-                    var seat = Array.Find(available.FreeAreaData, (s) => s.Cd == r.areaCd.Trim());
+                    var seat = Array.Find(available.FreeAreaData, s => s.Cd == r.areaCd.Trim());
                     if (seat != null)
                     {
                         r.count = seat.UsingTable;
