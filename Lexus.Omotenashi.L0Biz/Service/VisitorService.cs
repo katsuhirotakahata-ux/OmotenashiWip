@@ -67,13 +67,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //初期店内エリアCDを取得
             string tareaCd = GetTAreaCode(kaisyaCd, tenpoCd, rttCd);
 
-            L0ServiceContext L0 = new L0ServiceContext("AC9L30312");
-
             if (!GetMainChipStatus(kaisyaCd, tenpoCd, rttCd))
             {
                 //お客様チップ登録APIを呼び出す
                 var operationKb = L0Biz.Service.VisitorChipService.OPERATION.CREATE;
-                ret = L0.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd);
+                ret = ServiceContext.VisitorChipService.SetVisitorChip(kaisyaCd, tenpoCd, operationKb, rttCd, cstmrCd);
             }
             else
             {
@@ -99,7 +97,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 sevInfo.chipNo = 1;
                 sevInfo.instructKbn = L3Constant.DB.KB_TSIJI.DOING;
 
-                ret = L0.TeicyaService.SetSiji(kaisyaCd, tenpoCd, new ServingInstructInfo[] { sevInfo });
+                ret = ServiceContext.TeicyaService.SetSiji(kaisyaCd, tenpoCd, new ServingInstructInfo[] { sevInfo });
             }
             Log.Info(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;

@@ -74,7 +74,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" --来店者_店内情報テーブルの更新(AC9L30312) ");
             sb.AppendLine(" UPDATE TVWL310T                            ");
             sb.AppendLine("    SET CD_CSTMR = :CD_CSTMR,               ");
-            sb.AppendLine("        CD_TAREA = :CD_TAREA,               ");
+            if (!string.IsNullOrEmpty(tareaCd))
+                sb.AppendLine("        CD_TAREA = :CD_TAREA,           ");
             sb.AppendLine("        KB_RCHIP = :KB_RCHIP,               ");
             sb.AppendLine("        DT_NTEICYA = NULL,                  ");
             sb.AppendLine("        DD_TAITEN  = NULL                   ");
@@ -90,11 +91,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":CD_CSTMR", cstmrCd);
-            if (tareaCd == null)
-            {
-                cmd.Add(":CD_TAREA", DBNull.Value);
-            }
-            else
+            if (!string.IsNullOrEmpty(tareaCd))
             {
                 cmd.Add(":CD_TAREA", tareaCd);
             }
