@@ -65,6 +65,7 @@ OC9L00209.load = function(kaisyaCd, tenpoCd, yoyakuId, rttCd) {
   OC9L00209.kaisyaCd = kaisyaCd;
   OC9L00209.tenpoCd = tenpoCd;
   OC9L00209.yoyakuId = yoyakuId;
+  OC9L00209.rttCd = rttCd;
   var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
@@ -138,6 +139,15 @@ OC9L00209.setReservation = function(data) {
   OC9L00209.createSelectOptions(data.mokutekiList);
   OC9L00209.setReservationItem(0);
   OC9L00209.changed = false;
+
+  if (OC9L00209.rttCd && OC9L00209.rttCd != 0) {
+    for (var i = 0; i < data.reserveList.length; i++) {
+      if (data.reserveList[i].status == '01') {
+        OC9L00209.changed = true;
+        break;
+      }
+    }
+  }
 };
 
 /**
