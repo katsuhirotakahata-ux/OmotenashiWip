@@ -223,7 +223,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND CD_RTT     = :CD_RTT");
             sb.AppendLine("   AND KB_RCHIP   = :KB_RCHIP");
             if (chipNo.HasValue)
-                sb.AppendLine("   AND NO_RCHIP   <> :NO_RCHIP");
+                sb.AppendLine("   AND NO_RCHIP   = :NO_RCHIP");
             
             using (DbCommand cmd = Connection.CreateCommand())
             {

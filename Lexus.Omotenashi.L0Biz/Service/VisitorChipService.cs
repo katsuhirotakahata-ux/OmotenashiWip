@@ -196,7 +196,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             else
             {
-                // ドラッグ先にメインチップが無かったらドラッグしたチップは除外して削除する
+                // ドラッグ先にメインチップが無かったらドラッグしたチップのみ削除する
                 int cnt = DbContext.VisitorChipRepository.SetChipDataMerge(kaisyaCd, tenpoCd, areaCd, rttCd, chipNo);
             }
             SqlTraceLog(LogDiv.SQL_END, "DelMargeChip");
