@@ -82,9 +82,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
             public static readonly string MjRaitenMokuteki = "006";
 
             /// <summary>
-            /// 待ち/預かり区分
+            /// 待ち/外出区分
             /// </summary>
-            public static readonly string KbMatiazukari = "007";
+            public static readonly string KbGaisyutu = "007";
 
             /// <summary>
             /// 戻り日付
@@ -133,9 +133,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
             public static readonly int MjRaitenMokuteki = 10;
 
             /// <summary>
-            ///  待ち/預かり区分
+            ///  待ち/外出区分
             /// </summary>
-            public static readonly int KbMatiazukari = 1;
+            public static readonly int KbGaisyutu = 1;
 
             /// <summary>
             /// 戻り日付
@@ -276,20 +276,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 throw new L2WebServiceException(Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorType.Length + ItemID.MjRaitenMokuteki, Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorTypeMessage.Length);
             }
 
-            // 待ち/預かり区分
-            WebServiceUtil.CheckItemValue(xmlData.Detail.KbMatiazukari, ItemID.KbMatiazukari, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbMatiazukari, WebServiceUtil.ValueType.OTHER);
+            // 待ち/外出区分
+            WebServiceUtil.CheckItemValue(xmlData.Detail.KbGaisyutu, ItemID.KbGaisyutu, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbGaisyutu, WebServiceUtil.ValueType.OTHER);
 
             // 戻り日付
-            WebServiceUtil.CheckItemValue(xmlData.Detail.DdModori, ItemID.DdModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.DdModori, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.DdModori, ItemID.DdModori, WebServiceUtil.ItemType.OPTIONAL, ItemSize.DdModori, WebServiceUtil.ValueType.OTHER);
             DateTime dataTime = new DateTime();
-            if (!DateTime.TryParseExact(xmlData.Detail.DdModori, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
+            if (!string.IsNullOrEmpty(xmlData.Detail.DdModori) && 
+                !DateTime.TryParseExact(xmlData.Detail.DdModori, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
             {
                 throw new L2WebServiceException(Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorType.Type + ItemID.DdModori, Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorTypeMessage.Type);
             }
 
             // 戻り時間
-            WebServiceUtil.CheckItemValue(xmlData.Detail.TmModori, ItemID.TmModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
-            if (!DateTime.TryParseExact(xmlData.Detail.TmModori, "HHmm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
+            WebServiceUtil.CheckItemValue(xmlData.Detail.TmModori, ItemID.TmModori, WebServiceUtil.ItemType.OPTIONAL, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
+            if (!string.IsNullOrEmpty(xmlData.Detail.TmModori) &&
+                !DateTime.TryParseExact(xmlData.Detail.TmModori, "HHmm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
             {
                 throw new L2WebServiceException(Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorType.Type + ItemID.TmModori, Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorTypeMessage.Type);
             }
@@ -297,7 +299,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var ret = 0;
             try
             {
-                ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), xmlData.Detail.CdRaitenMokuteki, xmlData.Detail.MjRaitenMokuteki, xmlData.Detail.KbMatiazukari, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+                ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), xmlData.Detail.CdRaitenMokuteki, xmlData.Detail.MjRaitenMokuteki, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
             }
             catch (Exception)
             {
