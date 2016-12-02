@@ -1,50 +1,167 @@
-﻿#L30321-body{
+﻿/**
+ * @fileOverview 呈茶マスタ設定(SC9L30328).
+ */
+.L30328_Popup {
+    height: 100%;
+    font-size:20px;
+    text-align:center;
 }
-#L30321-img-close{
-  height:40px; 
-  width:40px; 
-  opacity:0.8; 
-  top:5px; 
-  right:10px; 
-  position:absolute;
+body {
+    width:938px;
+    height:500px;
 }
-#set-option{
-  width:80%; 
-  position:relative; 
-  left:10%;
-  font-family:'Meiryo UI';
+.L30328_Popup_Head {
+    font-size: 18pt;
+    height: 40px;
+    position: relative;
 }
-.txt-style{
-  width:10%;
+.L30328_Title {
+    padding-top: 5px;
 }
-.disp-style{
-  width:auto;
-  font-size:20px;
+/* 新規入力部分、呈茶なし、飲物リスト共通 */
+.L30328_table_div tr {
+    border-width: 1px;
+    height: 30px;
 }
-#back-area{
-   width:25%;
+/* 新規入力部分、呈茶なし */
+#headerTable {
+    margin-left: 15px;
+    padding: 5px;
 }
-#foot{
-  width:80%; 
-  margin-bottom:2%; 
-  margin-top:3%; 
-  left:10%;  
-  position:relative;
+#headerTable .L30328_tr_list {
+    font-size: 17px;
+    text-align: center;
 }
-#btnCancel{
-  width:30%; 
-  height:40px; 
-  margin-left:10%;
+#L30328-separate-txt td {
+    /* テキスト部分のフィールドの高さ */
+    height: 80px;
 }
-#btnRegist{
-  width:30%; 
-  height:40px; 
-  margin-left:18%;
+/* 飲物リスト */
+.L30328-scrollbar {
+    /*スクロールバー*/
+    overflow-y: scroll;
+    height: 127px; 
+    width:797.5px;
+    background-color:#FFF;
+    scrollbar-base-color:#414141;
+    scrollbar-track-color:#414141;
+    scrollbar-face-color:#414141;
+    scrollbar-shadow-color:#414141;
+    scrollbar-darkshadow-color:#414141;
+    scrollbar-highlight-color:#414141;
+    scrollbar-3dlight-color:#414141;
+    scrollbar-arrow-color:#414141;
+    filter:chroma(color=#414141);
 }
-.select-drop{
-  font-size: 20pt;
-  width:80%;
+.L30328_table{
+    height: 100%;
 }
-#L30321-back-time {
+/* グラデーションボタン */
+.L30328-btn,
+.L30328-btn {
+    /* 追加、削除ボタン */
+    font-size: 1.2em;
+    padding:5px 12.7px;
+}
+.L30328_Regist {
+    /* 登録、キャンセルボタン */
+    text-align: center;
+    margin: 25px;
+}
+.L30328_Regist .L30328-btn {
+    font-size: 1em;
+    margin: 0 20px;
+    padding: 10px 35px;
+}
+.L3-chk-btn {
+    width:32px;
+    height:32px;
+}
+#L3_btnPopUpClose {
+   position:relative;
+   left:32%;
+}
+td {
+   vertical-align: middle;
+}
+#table_area_foot {
+    height:40px;
+}
+.L30328-tbl-Head {
+    background-color: black;
+    border: white solid 1px;
+}
 
+/* 行(奇数) */
+.L30328-tblRow-Odd {
+    background-color: #CBCBCB;
+    border: white solid 2px;
+    color: black;
+    font-weight: bold;
+}
+
+/* 行(偶数) */
+.L30328-tblRow-Even {
+    background-color: #E7E7E7;
+    border: white solid 2px;
+    color: black;
+    font-weight: bold;
+}
+#set_Area{
+    width:100%;
+    padding:2% 8% 3% 8%;
+}
+#set_option {
+    width:100%;
+}
+#txt_area {
+    font-size:35px;
+}
+#txtName{
+    width:60%;
+}
+#txtSpan {
+    width:20%;
+}
+#txtmanseki {
+    font-size:20px;
+    width:20%;
+}
+.L30328_table {
+    padding:0% 8% 0% 8%;
+}
+.L30328_tr {
+    width:100%;
+}
+.L30328_td1 {
+    width:20%;
+    height:40px;
+}
+.L30328_td2 {
+    width:50%;
+    height:40px;
+}
+.L30328_td3 {
+    width:30%;
+    height:40px;
+}
+#sekiSu_foot {
+    width:70%;
+}
+#zanTableSu_foot {
+    width:30%;
+}
+#table_heder {
+    border: white solid 1px;
+}
+#table_heder .L30328_td1 {
+    width: 19.5%;
+}
+#table_heder .L30328_td2 {
+    width: 50%; 
+    border-left:1px solid #fff; 
+    border-right:1px solid #fff;
+}
+#table_heder .L30328_td3 {
+     width: 29.5%;
 }

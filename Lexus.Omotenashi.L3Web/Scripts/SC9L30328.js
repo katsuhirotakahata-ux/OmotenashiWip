@@ -74,7 +74,7 @@ var L30328Const;
             }
             var d = L3Common.post(L30328Model.RegistStaff,
                 {
-                    scId: L30328Model.ScheduleData.scId,
+                    //scId: L30328Model.ScheduleData.scId,
                     date: L30328Model.ScheduleData.date,
                     category: $('#L30328-work-situation').val(),
                     detail: $('#L30302-destination').val(),
@@ -103,20 +103,20 @@ var L30328Const;
  * 画面イベント処理.
  */
 $(function () {
-    var setControlActivate = function () {
-        if (L30328Model.ScheduleData.category == '2') {
-            $('#L30328-destination').removeAttr('disabled');
-            $('#L30328-back-time').removeAttr('disabled');
-        }
-        else {
-            $('#L30328-destination').attr('disabled', true);
-            $('#L30328-back-time').attr('disabled', true);
-        }
-    };
+    //var setControlActivate = function () {
+    //    if (L30328Model.ScheduleData.category == '2') {
+    //        $('#L30328-destination').removeAttr('disabled');
+    //        $('#L30328-back-time').removeAttr('disabled');
+    //    }
+    //    else {
+    //        $('#L30328-destination').attr('disabled', true);
+    //        $('#L30328-back-time').attr('disabled', true);
+    //    }
+    //};
 
-    var params = L3Common.getUrlVars();
-    L30328Model.ScheduleData.scId = params.cdSyain;
-    L30328Model.ScheduleData.name = params.staffName;
+    //var params = L3Common.getUrlVars();
+    //L30328Model.ScheduleData.scId = params.cdSyain;
+    //L30328Model.ScheduleData.name = params.staffName;
 
     /* ボタンイベント */
 
@@ -136,7 +136,7 @@ $(function () {
     });
 
   
-    setControlActivate();
+    //setControlActivate();
 });
 
 

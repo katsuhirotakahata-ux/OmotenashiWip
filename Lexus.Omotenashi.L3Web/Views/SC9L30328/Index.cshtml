@@ -21,41 +21,72 @@
         L30328Model.AreaInfo = '@Url.Action("GetAreaData")';
     </script>
 }
-<div style="width: 100%; height: 60%;">
-    <div id="set-Area">
-        <table id="set-option">
-            <tr id="txt-area">
-                <td id="yohak"></td>
-                <td id="tableName"></td>
-                <td id="manseki">
-                    <input id="manseki_Check" class="L3-chk-btn L30313-btn" type="checkbox" checked="checked" />
+<div class="L30328_Popup">
+    <div id="set_Area">
+        <table id="set_option">
+            <tr id="txt_area">
+                <td id="txtSpan"></td>
+                <td id="txtName">2Fラウンジ</td>
+                <td id="txtmanseki">満席
+                    <span>
+                        <input id="manseki_Check" class="L3-chk-btn L30328-btn" type="checkbox" checked="checked" />
+                    </span>
                 </td>
             </tr>
         </table>
     </div>
-    <div class="L30313-scrollbar">
-        <div id="disp-table-area">
-            <table id="disp_table">
+
+    <div class="L30328_table">
+        <div>
+            <table class="L3-tbl-Head L30328_tr">
                 <tr id="table_heder">
-                    <td>席数</td>
-                    <td>利用中テーブル数</td>
-                    <td>残テーブル数</td>
+                    <td class="L30328_td1" >席数</td>
+                    <td class="L30328_td2" >利用中テーブル数</td>
+                    <td class="L30328_td3" >残テーブル数</td>
                 </tr>
-                @{//表示部分
-                    for (int i = 0; i < 10; i++)
-                    {
-                    <tr id="table_area + @{i.ToString();}">
-                        <td id="sekiSu + @{i.ToString();}"></td>
-                        <td id="tableSu + @{i.ToString();}"></td>
-                        <td id="zanTableSu + @{i.ToString();}"></td>
+            </table>
+        </div>
+        <div class="L30328-scrollbar">
+            <div>
+                <table id="table_disp" class="L30328_tr">
+                    <tr class="L30328-tblRow-Odd">
+                        <td class="L30328_td1">6人</td>
+                        <td class="L30328_td2">0</td>
+                        <td class="L30328_td3">1</td>
                     </tr>
-                     }
-                }
+
+                    <tr class="L30328-tblRow-Even">
+                        <td class="L30328_td1">4人</td>
+                        <td class="L30328_td2">1</td>
+                        <td class="L30328_td3">1</td>
+                    </tr>
+
+                    <tr class="L30328-tblRow-Odd">
+                        <td class="L30328_td1">2人</td>
+                        <td class="L30328_td2">0</td>
+                        <td class="L30328_td3">5</td>
+                    </tr>
+
+                    <tr class="L30328-tblRow-Even">
+                        <td class="L30328_td1">4人</td>
+                        <td class="L30328_td2">1</td>
+                        <td class="L30328_td3">1</td>
+                    </tr>
+
+                </table>
+            </div>
+        </div>
+        <div>
+            <table class="L30328_tr" style="background-color:#FFF;">
+                <tr id="table_area_foot" class="L30328-tblRow-Even">
+                    <td id="sekiSu_foot">計</td>
+                    <td id="zanTableSu_foot">7</td>
+                </tr>
             </table>
         </div>
     </div>
 </div>
-<div id="foot">
-    <input id="btnCancel" class="L3-btn" type="button" value="キャンセル" />
-    <input id="btnRegist" class="L3-btn" type="button" value="登 録" />
+<div id="foot" class="L30328_Regist">
+    <input id="btnCancel" class="L30328-btn L3-btn" type="button" value=" キャンセル " />
+    <input id="btnRegist" class="L30328-btn L3-btn" type="button" value=" 登      録 " />
 </div>

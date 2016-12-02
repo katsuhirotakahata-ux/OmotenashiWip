@@ -5,7 +5,6 @@ using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -41,48 +40,65 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
 
-            CommonKey ck = new CommonKey();
-            ck.KaisyaCd = cdKaisya;
-            ck.TenpoCd = cdTenpo;
+            var tareaCd = HttpContext.Request.Params["tareaCd"];
 
+            var ck = CreateCommonKey();
+            //Model = Context.SC9L30302.GetAreaData(ck, tareaCd);
+
+            //Model.WorkCategoryList = new List<SC9L30321Model.WorkCategory>();
+            //Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("出勤", L3Constant.DB.KB_SCHEDULE.OFFICE_IN));
+            //Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("外出", L3Constant.DB.KB_SCHEDULE.GOING_OUT));
+            //Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("退勤", L3Constant.DB.KB_SCHEDULE.OFFICE_OUT));
+            //Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("休暇", L3Constant.DB.KB_SCHEDULE.HOLIDAY));
+            //Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("応対", L3Constant.DB.KB_SCHEDULE.SERVING));
+
+            //Model.StaffId = staffId;
+            //Model.StaffName = HttpContext.Request.Params["staffName"];
+            
             Log.Info(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
             return View(Model);
         }
 
         /// <summary>
-        /// エリア単位データ取得
+        /// マスタテーブル登録処理
         /// </summary>
-        /// <param name="areaCd"></param>
-        /// <returns></returns>
-        [HttpPost]
-        public ActionResult GetAreaData(string areaCd)
-        {
-            var ck = CreateCommonKey();
-            var ret = Context.SC9L30302.GetAreaData(ck, areaCd);
-            var l0context = new L0ServiceContext(FUNC_ID, Context);
-            var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd, new[] { areaCd });
-            if (available.Result == ReturnCode.SUCCESS)
-            {
-                var seat = Array.Find(available.FreeAreaData, (s) => s.Cd == ret.areaCd.Trim());
-                if (seat != null)
-                {
-                    ret.count = seat.EmptyTable;
-                }
-            }
-            var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd, new[] { areaCd });
-            if (tableInfo.Result == ReturnCode.SUCCESS)
-            {
-                var seat = Array.Find(tableInfo.AreaData, a => a.Cd == ret.areaCd.Trim());
-                if (seat != null)
-                {
-                    foreach (var ti in seat.TableData)
-                    {
-                        ret.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
-                    }
-                }
-            }
-            return Json(ret);
-        }
+        /// <param name="aData">登録データ</param>
+        /// <returns>View</returns>
+    //    public ActionResult RegistStaffSchedule(string scId, string date, string detail, string category, string startDate, string endDate)
+    //    {
+    //        int ret = ReturnCode.SUCCESS;
+    //        try
+    //        {
+    //            Context.Start();
+    //            var ck = CreateCommonKey();
+
+    //            Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
+
+    //            // SCスケジュール登録
+    //            ret = Context.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
+    //            // SC在店設定変更通知
+    //            Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
+
+    //            Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
+    //            Context.Success();
+    //        }
+    //        catch (ArgumentException ex)
+    //        {
+    //            Context.Abort();
+    //            ret = ReturnCode.ERR_ARG;
+    //        }
+    //        catch (ApplicationException ex)
+    //        {
+    //            Context.Abort();
+    //            ret = ReturnCode.ERR_SEQUENCE;
+    //        }
+    //        catch (Exception ex)
+    //        {
+    //            Context.Abort();
+    //            ret = ReturnCode.ERR_SEQUENCE;
+    //        }
+    //        return Json(ret);
+    //    }
     }
 
 }
