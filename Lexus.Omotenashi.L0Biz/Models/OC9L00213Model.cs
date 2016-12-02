@@ -26,6 +26,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// チップNo
         /// </summary>
         public string ChipNo { get; set; }
+
+        /// <summary>
+        /// 移動先店内エリアコード
+        /// </summary>
+        public string TAreaCd { get; set; }
     }
 
 

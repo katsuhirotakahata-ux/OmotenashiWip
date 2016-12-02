@@ -39,6 +39,10 @@ OC9L00213.CustomerId = 0;
  * 対象データのチップNo
  */
 OC9L00213.ChipNo = 0;
+/**
+ * 移動先店内エリアコード
+ */
+OC9L00213.TAreaCd = "";
 
 /**
  * コールバック関数
@@ -72,12 +76,13 @@ OC9L00213.DelFace = [];
  * @param {number} RaitenTutiId - 来店通知ID
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00213.load = function (KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo) {
+OC9L00213.load = function (KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo, TAreaCd) {
     OC9L00213.KaisyaCode = KaisyaCode;
     OC9L00213.TenpoCode = TenpoCode;
     OC9L00213.RaitenTutiId = RaitenTutiId;
     OC9L00213.CustomerId = CustomerId;
     OC9L00213.ChipNo = ChipNo;
+    OC9L00213.TAreaCd = TAreaCd;
     var dfd = jQuery.Deferred();
     $.ajax({
         type: 'POST',
@@ -87,7 +92,8 @@ OC9L00213.load = function (KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, Chip
             'TenpoCode': TenpoCode,
             'RaitenTutiId': RaitenTutiId,
             'CustomerId': CustomerId,
-            'ChipNo': ChipNo
+            'ChipNo': ChipNo,
+            'TAreaCd': TAreaCd
         },
         success: function (data) {
             OC9L00213.setModel(data);
@@ -245,6 +251,7 @@ OC9L00213.setModel = function (data) {
             rttCd: OC9L00213.RaitenTutiId,
             CstmrCd: OC9L00213.CustomerId,
             ChipNo: OC9L00213.ChipNo,
+            TAreaCd: OC9L00213.TAreaCd,
         };
         var dfd = jQuery.Deferred();
         $.ajax({
