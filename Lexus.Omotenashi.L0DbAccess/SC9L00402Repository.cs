@@ -211,7 +211,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      AND T05.KB_SYAMASSY <> '1'");
             if (!string.IsNullOrEmpty(rikusimKj))
             {
-                sql.AppendLine("          AND P044.KJ_RIKUSIM = :KJ_RIKUSIM ");
+                sql.AppendLine("          AND RTRIM(P044.KJ_RIKUSIM,'　 ') = :KJ_RIKUSIM ");
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
             {
@@ -286,7 +286,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      AND T10.CD_DCSTMR IS NULL");
             if (!string.IsNullOrEmpty(rikusimKj))
             {
-                sql.AppendLine("          AND RTRIM(T11.KJ_RIKUSIM,'　') = :KJ_RIKUSIM ");
+                sql.AppendLine("          AND RTRIM(T11.KJ_RIKUSIM,'　 ') = :KJ_RIKUSIM ");
                 command.Add(":KJ_RIKUSIM", rikusimKj);
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
