@@ -1448,8 +1448,20 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     // リクエストデータの項目チェックを実施
                     l2ServiceContext.IC9L20141Service.CheckAndSaveData(xmlData);
 
+                    L2DbAccess.DTO.TVWL225TDTO dto = l2ServiceContext.IC9L20141Service.GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
+
                     // トランザクション終了[コミット]
                     l2ServiceContext.Success();
+
+                    //関連機能への通知を行う
+                    L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID_RCV_WELCOME_ANSWER);
+                    Dictionary<string, string> parameters = new Dictionary<string, string>();
+
+                    //来店表示（管理モニター）への通知
+                    parameters.Add("CAMERACODE", dto.CdGcamera.Trim());
+                    parameters.Add("TUTI", dto.CdRtt.ToString());
+                    l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2210", parameters);
+                    l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2040", parameters);
                 }
                 catch (L2WebServiceException wex)
                 {
