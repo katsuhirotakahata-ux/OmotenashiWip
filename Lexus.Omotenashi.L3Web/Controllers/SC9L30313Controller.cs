@@ -52,7 +52,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         public ActionResult Index(string CdKaisya, string CdTenpo)
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId));
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId));
 
             // アプリケーションパス
             ViewBag.BaseUrl = "http://" + Request.Url.Authority + Request.ApplicationPath.TrimEnd('/');
@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
 
-            Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId));
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId));
             return View(Model);
         }
 
@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns>View</returns>
         public JsonResult RegistMasterTable(string cdKaisya, string cdTenpo, string aData)
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, aData));
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, aData));
             int result = ReturnCode.SUCCESS;
 
             CommonKey cmnKey = new CommonKey
@@ -115,7 +115,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Abort();
             }
 
-            Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo, aData));
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo, aData));
             return Json(result);
         }
 

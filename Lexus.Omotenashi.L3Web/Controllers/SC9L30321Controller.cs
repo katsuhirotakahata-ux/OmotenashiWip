@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns>View</returns>
         public ActionResult Index(string cdKaisya, string cdTenpo)
         {
-            Log.Info(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
+            Log.Trace(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
 
             var staffId = HttpContext.Request.Params["cdSyain"];
 
@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Model.StaffId = staffId;
             Model.StaffName = HttpContext.Request.Params["staffName"];
             
-            Log.Info(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
+            Log.Trace(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
             return View(Model);
         }
 
@@ -72,29 +72,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Start();
                 var ck = CreateCommonKey();
 
-                Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
+                Log.Trace(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
 
                 // SCスケジュール登録
                 ret = Context.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
                 // SC在店設定変更通知
                 Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
 
-                Log.Info(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
+                Log.Trace(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
                 Context.Success();
             }
             catch (ArgumentException ex)
             {
                 Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 ret = ReturnCode.ERR_ARG;
             }
             catch (ApplicationException ex)
             {
                 Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 ret = ReturnCode.ERR_SEQUENCE;
             }
             catch (Exception ex)
             {
                 Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 ret = ReturnCode.ERR_SEQUENCE;
             }
             return Json(ret);

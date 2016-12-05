@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
@@ -64,6 +65,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.CdKaisya = UserInfo.CdKaisya;
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
             ViewBag.DelayAlertTime = Context.SC9L30302.GetDelayAlertTime(CreateCommonKey());
+            ViewBag.AutoRefreshInterval = Context.SC9L30302.GetAutoRefreshInterval(CreateCommonKey());
             
             return View(Model);
         }
@@ -513,16 +515,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (ArgumentException ex)
             {
                 Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 return Json(ReturnCode.ERR_ARG);
             }
             catch (ApplicationException ex)
             {
                 Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 return Json(ReturnCode.ERR_SEQUENCE);
             }
             catch (Exception ex)
             {
                 Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 return Json(ReturnCode.ERR_SEQUENCE);
             }
         }
