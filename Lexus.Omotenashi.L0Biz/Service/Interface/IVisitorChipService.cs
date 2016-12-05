@@ -14,14 +14,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <summary>
         /// お客様チップを複製、統合する
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="gmblockCd"></param>
-        /// <param name="oparationKb"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="CstmrCd"></param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="operationKb">操作区分(0:コピー/1:統合)</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="chipNo">チップNo</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="areaCd">店内エリアコード</param>
         /// <returns></returns>
-        void SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal CstmrCd, decimal? ChipNo, string oparationKb);
+        void SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? chipNo, string operationKb, string areaCd = null);
 
         /// <summary>
         /// お客様チップを作成、削除する
@@ -29,9 +30,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="operationKb"></param>
-        /// <param name="RttCd"></param>
-        /// <param name="CstmrCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, decimal RttCd, decimal CstmrCd);
+        int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, decimal rttCd, decimal cstmrCd);
     }
 }

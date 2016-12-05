@@ -3,11 +3,35 @@
 }
 
 <!DOCTYPE html>
-
 <html>
 <head>
     <meta name="viewport" content="width=device-width" />
     <title>DummyLoginテストページ</title>
+    
+    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+    <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
+    <script>
+
+        $(function () {
+            // お客様チップ：送信ボタン
+            $("#AC9L3023_Send").on("click", function () {
+                L3Common.post('@Url.Action("SetVisitorChipCreate")',
+                           {
+                               cdKaisya: $("#KaisyaCode").val(), cdTenpo: $("#TenpoCd").val(), cdRtt: $("#AC9L3023_rtt").val(), NoChip: $("#AC9L3023_ChipNo").val(),
+                               cdCstmr: $("#AC9L3023_cstmr").val(), cdOpa: $("#AC9L3023_oparation").val(), stringType: $("#AC9L3023_stringType").val()
+                           });
+            });
+            // コピーチップ：送信ボタン
+            $("#AC9L3022_Send").on("click", function () {
+                L3Common.post('@Url.Action("SetVisitorChipCopy")',
+                           {   cdKaisya: $("#KaisyaCode").val(), cdTenpo: $("#TenpoCd").val(), cdRtt: $("#AC9L3022_rtt").val(), NoChip: $("#AC9L3022_ChipNo").val(),
+                           cdCstmr: $("#AC9L3022_cstmr").val(), cdOpa: $("#AC9L3022_oparation").val(), stringType: $("#AC9L3022_stringType").val()
+                           });
+            });
+        });
+
+</script>
+
 </head>
 <body>
 <h1>ようこそ @Model.KjSyainMei さん</h1>
@@ -17,5 +41,37 @@
     <li>店舗コード…@Model.CdSyozoTen</li>
     <li>ディーラーコード…@Model.CdDealer</li>
   </ul>
+
+    
+  <!-- 共通 -->
+  <div>【共通】</div>
+  <div>
+      <span>会社コード：</span><input id="KaisyaCode" type="text" value="@Model.CdKaisya"/>
+      <span>店舗コード：</span><input id="TenpoCd" type="text" value="@Model.CdSyozoTen"/>
+  </div>
+
+  <!-- お客様チップ作成 -->
+  <div id="AC9L3023" style="margin-top:10px">【お客様チップ作成API】</div>
+  <div>
+      <select id="AC9L3023_stringType"><option value="0">Value</option><option value="1">null</option><option value="2">Empty</option></select>
+      <span>来店通知ID：</span><input id="AC9L3023_rtt" type="text" value="130303"/>
+      <span>チップNo　：</span><input id="AC9L3023_ChipNo" type="text" value="1"/>
+      <span>顧客ID　  ：</span><input id="AC9L3023_cstmr" type="text" value="130303"/>
+      <span>操作区分　：</span><select id="AC9L3023_oparation"><option value="">null</option><option value="0">作成</option><option value="1">削除</option><option value="2">復元</option></select>
+      <input id="AC9L3023_Send" type="button" value="送信"/>
+  </div>
+      
+  <!-- コピーチップ作成API -->
+  <div id="AC9L3022" style="margin-top:10px">【コピーチップ作成API】</div>
+  <div>
+      <select id="AC9L3022_stringType"><option value="0">Value</option><option value="1">null</option><option value="2">Empty</option></select>
+      <span>来店通知ID：</span><input id="AC9L3022_rtt" type="text" value="130303"/>
+      <span>チップNo　：</span><input id="AC9L3022_ChipNo" type="text" value="1"/>
+      <span>顧客ID　  ：</span><input id="AC9L3022_cstmr" type="text" value="130303"/>
+      <span>操作区分　：</span><select id="AC9L3022_oparation"><option value="">null</option><option value="0">複製</option><option value="1">統合</option><option value="2">範囲外</option></select>
+      <input id="AC9L3022_Send" type="button" value="送信"/>
+  </div>
+      
+
 </body>
 </html>

@@ -1,0 +1,406 @@
+﻿<large-chip>
+    <!-- 呈茶指示お客様チップ -->
+    <style scoped>
+     :scope {
+         box-sizing: border-box;
+         display: block;
+         overflow: hidden;
+     }
+     .L30302-large-chip {
+         animation-name: fadein;
+         animation-duration: 1s;
+         border-radius: 5px;
+         box-sizing: border-box;
+         color: white;
+         display: flex;
+         flex-direction: column;
+         height: 242px;
+         justify-content: flex-start;
+         margin: 5px;
+         overflow: hidden;
+         padding: 5px;
+         position: relative;
+     }
+     @keyframes fadein {
+         from { opacity: 0; }
+         to { opacity: 1; }
+     }
+     .L30302-top {
+         display: flex;
+         flex-direction: row;
+         height: 50%;
+         justify-content: flex-start;
+         width: 100%;
+     }
+     .L30302-avatar {
+         display: flex;
+         flex: 0 0 auto;
+         flex-direction: row;
+         height: 100%;
+         justify-content: center;
+         margin: 0;
+         position: relative;
+         width: auto;
+     }
+     /* 顔写真 */
+     .L30302-face {
+         margin: 0;
+         position: relative;
+     }
+     .L30302-face-size {
+         flex: 0 1 auto;
+         height: 100%;
+         width: auto;
+     }
+     /* 呈茶指示アイコン */
+     .L30302-tea-serving {
+         left: 0px;
+         margin: 0;
+         position: absolute;
+         top: 0px;
+         z-index: 500;
+     }
+     /* 紐づけスタッフ名 */
+     .L30302-staff-name {
+         background: rgba(0, 64, 128, 0.5);
+         bottom: 0;
+         color: white;
+         height: auto;
+         position: absolute;
+         right: 0;
+         text-align: center;
+         width: 100%;
+         z-index: 250;
+     }
+     /* 同伴者画像 */
+     .L30302-companion-face {
+         display: flex;
+         height: 44px;
+         margin: 1px 1px 1px 1px;
+         width: auto;
+     }
+     .L30302-company-name {
+         margin: 0px 4px 0px 4px;
+     }
+     .L30302-blinking {
+         animation: blink 1.0s ease-in-out infinite alternate;
+         -moz-animation: blink 1.0s ease-in-out infinite alternate;
+         -webkit-animation: blink 1.0s ease-in-out infinite alternate;
+     }
+     @keyframes blink{
+         0% {opacity:0;}
+         100% {opacity:1;}
+     }
+     /* 氏名 */
+     .L30302-name {
+         align-self: center;
+         display: flex;
+         flex-wrap: nowrap;
+         height: 100%;
+         margin: 0 5px 0 5px;
+         overflow: hidden;
+         vertical-align: bottom;
+         width: 100%;
+     }
+     .L30302-name-normal {
+         font-size: 18px;
+     }
+     .L30302-name-large {
+         font-size: 36px;
+     }
+     /* 情報表示内行 */
+     .L30302-row {
+         align-items: center;
+         display: flex;
+         flex-direction: row;
+         height: auto;
+         margin: 2px;
+         padding: 0;
+         width: 100%;
+     }
+     .L30302-icon {
+         display: inline-block;
+         height: 24px;
+         margin: 2px;
+         padding: 0;
+         text-align: center;
+         vertical-align: top;
+         width: 24px;
+     }
+     .L30302-memo {
+         display: inline;
+         vertical-align: top;
+     }
+     .L30302-vip {
+     }
+     .L30302-warning {
+     }
+     .L30302-memo-icon {
+     }
+     .L30302-memo-body {
+         display: inline-block;
+     }
+     .L30302-check {
+         background: transparent;
+         border-color: white;
+         border-radius: 5px;
+         border-style: solid;
+         border-width: 4px;
+         display: flex;
+         float: right;
+         height: 24px;
+         width: 24px;
+     }
+     .L30302-bottom {
+         display: flex;
+         flex-direction: row;
+         font-size: 18px;
+         justify-content: space-between;
+         margin: 0;
+         width: 100%;
+     }
+     .L30302-main-info {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 auto;
+        height: 100%;
+        justify-content: space-between;
+     }
+     .L30302-name-area {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: space-between;
+        overflow: hidden;
+     }
+    </style>
+
+    <div class="L3-Drop-Shadow L3-Chip-Size-Large L30302-large-chip {chipColor}"
+         draggable="true"
+         ondragstart="{_onDragStart}" ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
+         ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}">
+        <!-- 上段 -->
+        <div class="L30302-top">
+            <div class="L30302-avatar">
+                <!-- 写真 -->
+                <div class="L30302-face L30302-face-size">
+                    <img class="L30302-face-size" src="{visitor.facePix}" draggable="false"/>
+                </div>
+                <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size"
+                     if="{visitor.teaServing == 1}">
+                    <img class="L30302-face-size" src="{app.pathPrefix}/image/sc9l30302/Drink1.png" draggable="false"/>
+                </div>
+                <div if="{visitor.scId != null && visitor.scId != ''}" class="L30302-staff-name">
+                    <p style="margin: 5px;">{visitor.scName}</p>
+                </div>
+            </div>
+            <div class="L30302-main-info">
+                <div class="L30302-name-area">
+                    <!-- 名前 -->
+                    <div if="{visitor.newFlag == '1'}">
+                        <span class="L30302-name L30302-name-large">
+                            新規お客様
+                        </span>
+                    </div>
+                    <div if="{visitor.newFlag != '1'}">
+                        <span if="{visitor.same != '1'}" class="L30302-company-name">
+                            {visitor.userSei}
+                        </span>
+                        <span class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
+                            <span style="width: auto; overflow: hidden;">{visitor.kanaSei} 様</span>
+                        </span>
+                    </div>
+                </div>
+                <!-- 同伴者写真 -->
+                <div class="L30302-row" style="justify-content: flex-start;  width: 100%; margin: 0;">
+                    <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 5)}" src="{img}"
+                         draggable="false"/>
+                </div>
+            </div>
+        </div>
+        <!-- 特記事項 -->
+        <div class="L30302-row" if="{visitor.reportsFlag == '1'}">
+            <img src="{app.pathPrefix}/image/toku.png" draggable="false"
+                 class="L30302-icon L30302-warning" />
+            <span class="L30302-memo">{visitor.reports}</span>
+        </div>
+        <!-- 注意事項 -->
+        <div class="L30302-row" if="{visitor.notesFlag == '1'}">
+            <img src="{app.pathPrefix}/image/sc9l30302/Warning1.png" draggable="false"
+                 class="L30302-icon L30302-vip" />
+            <span class="L30302-memo">{visitor.notes}</span>
+        </div>
+        <!-- メモ -->
+        <div class="L30302-row" if="{visitor.memo != ''}">
+            <img src="{app.pathPrefix}/image/Memo1.png" draggable="false" class="L30302-icon" />
+            <div class="L30302-memo-body">
+                <span class="L30302-memo" each="{str in visitor.memo.split('\n')}">{str}<br>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+     var self = this;
+     self.app = riot.mixin('App');
+
+     /// プロパティ
+
+     /**
+      * 来店通知ID
+      * @type {number}
+      */
+     self.id = 0;
+
+     /**
+      * 来店者情報
+      * @type {Visitor}
+      */
+     self.visitor = {};
+
+     /**
+      * 店内エリアコード
+      * @type {string}
+      */
+     self.areaCd = '';
+
+     /**
+      * テーブルNoリスト
+      * @type {Array.number}
+      */
+     self.tables = [];
+
+     /**
+      * 背景色クラス名
+      */
+     self.chipColor = '';
+
+     ///
+
+     /// 内部処理
+
+     /**
+      * 再描画
+      */
+     self.refresh = function() {
+         self.visitor = self.app.getVisitorInfo(self.id, self.no);
+
+         if (self.visitor.chipType == '1') {
+             self.chipColor = 'L3-Chip-Color-Normal';
+         }
+         else if (self.visitor.chipType == '2') {
+             self.chipColor = 'L3-Chip-Color-Child';
+         }
+         else {
+             self.chipColor = 'L3-Chip-Color-Normal';
+         }
+
+         // テーブルNo情報設定
+         self.tables = self.app.areas[self.areaCd].tables;
+
+         self.update();
+     };
+
+     ///
+
+     // プロパティ設定
+     self.id = opts.rttid;       // 来店通知ID
+     self.no = opts.chipno;      // チップNo
+     self.areaCd = opts.areacd;  // エリアコード
+     self.refresh();
+
+     /**
+      * ドラッグ開始イベントハンドラ
+      */
+     self._onDragStart = function(e) {
+         self.app.setDragging(true);
+         // 有効とする操作を指定
+         e.dataTransfer.effectAllowed = 'move'
+         var data = {
+             type: 'visitor',
+             areaCd: self.areaCd,
+             rttId: self.id,
+             chipNo: self.visitor.chipNo,
+             chipType: self.visitor.chipType
+         }
+         // IEだと"text/plain"を指定すると例外が発生する
+         //e.dataTransfer.setData("text/plain", JSON.stringify(data));
+         e.dataTransfer.setData('text', JSON.stringify(data));
+         e.stopPropagation();
+         //e.preventDefault();
+
+         return true;
+     }
+
+     /**
+      * ドラッグ終了イベントハンドラ
+      */
+     self._onDragEnd = function(e) {
+         self.app.setDragging(false);
+         self.app.ev.trigger('UpdateAll');
+     }
+
+     /**
+      * ドラッグエンターイベントハンドラ
+      */
+     self._onDragEnter = function(e) {
+         if (e.dataTransfer.effectAllowed == 'link') {
+             e.stopPropagation();
+             e.preventDefault();
+         }
+         else if (e.dataTransfer.effectAllowed == 'move') {
+             return false;
+         }
+         else {
+             return true;
+         }
+     }
+
+     /**
+      * ドロップイベントハンドラ
+      */
+     self._onDrop = function(e) {
+         // データ取得
+         var text = e.dataTransfer.getData('text');
+         // テキスト形式のデータをパース
+         var data = JSON.parse(text);
+
+         // SCチップからのドロップを判定
+         if ('scId' in data) {
+             var arg = {
+                 rttId: self.id,
+                 scId: data.scId,
+                 scName: data.scName
+             };
+             self.app.ev.trigger('BindStaff', arg);
+         }
+
+         // イベント処理を終了し親の要素に処理を渡さない
+         return false;
+     };
+
+     /**
+      * クリックイベントハンドラ
+      */
+     self._onclick = function(e) {
+         var arg = {
+            rttId: self.id,
+            chipNo: self.no
+         };
+         // 呈茶実績登録ポップアップ
+         self.app.ev.trigger('TeicyaPopup', arg);
+     }
+
+     /**
+      * チップ更新
+      */
+     self.app.ev.on('UpdateChip', function(arg) {
+         if (self.id == arg.rttId && self.no == arg.chipNo)
+             self.refresh();
+     })
+
+     self._dummy = function(e) {
+         e.stopPropagation();
+     }
+    </script>
+</large-chip>

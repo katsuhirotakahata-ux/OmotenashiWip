@@ -17,6 +17,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public CustomerDetailsPersonModel()
         {
+            Holder = new CustomerDetailsPersonInfoModel();
+            User = new CustomerDetailsPersonInfoModel();
+            StaffList = new List<CustomerDetailsPersonStaffModel>();
             Anniversaries = new List<CustomerDetailsPersonAnniversaryModel>();
             PurchaseHistories = new List<CustomerDetailsPersonPurchaseHistoryModel>();
             VisitHistories = new List<CustomerDetailsPersonVisitHistoryModel>();
@@ -32,79 +35,43 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 車両ID
         /// </summary>
         [JsonProperty(PropertyName = "vclCd")]
-        public int CdVcl { get; set; }
-
-        /// <summary>
-        /// 顧客ID
-        /// </summary>
-        [JsonProperty(PropertyName = "cstmrCd")]
-        public int CdCstmr { get; set; }
+        public decimal CdVcl { get; set; }
 
         /// <summary>
         /// 来店通知ID
         /// </summary>
         [JsonProperty(PropertyName = "rttCd")]
-        public int CdRtt { get; set; }
+        public decimal CdRtt { get; set; }
 
         /// <summary>
-        /// 名義人名漢字１
+        /// 名義人
         /// </summary>
-        [JsonProperty(PropertyName = "meigiMei1")]
-        public string KjMeigiMe1 { get; set; }
+        [JsonProperty(PropertyName = "holder")]
+        public CustomerDetailsPersonInfoModel Holder { get; set; }
 
         /// <summary>
-        /// 名義人名漢字２
+        /// 利用者
         /// </summary>
-        [JsonProperty(PropertyName = "meigiMei2")]
-        public string KjMeigiMe2 { get; set; }
+        [JsonProperty(PropertyName = "user")]
+        public CustomerDetailsPersonInfoModel User { get; set; }
 
         /// <summary>
-        /// お客様カナ姓
+        /// 販売店舗名
         /// </summary>
-        [JsonProperty(PropertyName = "okyakuSeiKana")]
-        public string KnOkyakuSe { get; set; }
+        [JsonProperty(PropertyName = "storeName")]
+        public string KjHanTenpoMei { get; set; }
 
         /// <summary>
-        /// お客様カナ名
-        /// </summary>
-        [JsonProperty(PropertyName = "okyakuMeiKana")]
-        public string KnOkyakuMe { get; set; }
-
-        /// <summary>
-        /// お各様漢字姓
-        /// </summary>
-        [JsonProperty(PropertyName = "okyakuSeiKanji")]
-        public string KjOkyakuSe { get; set; }
-
-        /// <summary>
-        /// お客様漢字名
-        /// </summary>
-        [JsonProperty(PropertyName = "okyakuMeiKanji")]
-        public string KjOkyakuMe { get; set; }
-
-        /// <summary>
-        /// 購入店舗
-        /// </summary>
-        [JsonProperty(PropertyName = "konyuTenpo")]
-        public string MjKonyuTenpo { get; set; }
-
-        /// <summary>
-        /// 担当SCコード
-        /// </summary>
-        [JsonProperty(PropertyName = "tantoScCd")]
-        public string CdTntSc { get; set; }
-
-        /// <summary>
-        /// 電話番号
-        /// </summary>
-        [JsonProperty(PropertyName = "telNo")]
-        public string NoTel { get; set; }
-
-        /// <summary>
-        /// 顔画像(S)パス
+        /// Webから参照可能な顔画像パス
         /// </summary>
         [JsonProperty(PropertyName = "kaoImgPath")]
-        public string MjSKaoImg { get; set; }
+        public string KaoImgPath { get; set; }
+
+        /// <summary>
+        /// 担当者リスト
+        /// </summary>
+        [JsonProperty(PropertyName = "staffList")]
+        public List<CustomerDetailsPersonStaffModel> StaffList;
 
         /// <summary>
         /// 記念日

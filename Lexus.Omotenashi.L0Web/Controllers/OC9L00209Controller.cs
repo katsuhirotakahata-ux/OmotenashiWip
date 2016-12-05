@@ -1,5 +1,6 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -25,39 +26,52 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyakuId">予約ID</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns>予約情報</returns>
-        public object Load(string kaisyaCd, string tenpoCd, int yoyakuId)
+        public ActionResult Load(string kaisyaCd, string tenpoCd, decimal? yoyakuId, decimal? rttCd)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, yoyakuId:{2}", kaisyaCd, tenpoCd, yoyakuId));
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, yoyakuId:{2}, rttCd:{3}", kaisyaCd, tenpoCd, yoyakuId, rttCd));
 
-            var reservation = this.Context.CustomerDetailsService.LoadCustomerDetailsReservation(kaisyaCd, tenpoCd, yoyakuId);
+            var reservation = this.Context.CustomerDetailsService.LoadCustomerDetailsReservation(kaisyaCd, tenpoCd, yoyakuId, rttCd);
+            var content = Content(JsonConvert.SerializeObject(reservation), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-            return reservation;
+            return content;
         }
 
         /// <summary>
         /// 予約情報を保存します。
         /// </summary>
-        /// <param name="ecare">予約情報</param>
         /// <returns>正常終了時は"OK"</returns>
-        public object Commit(CustomerDetailsReservationModel reservation)
+        public object Commit()
         {
             try
             {
                 var watch = Stopwatch.StartNew();
+                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var reservation = JsonConvert.DeserializeObject<CustomerDetailsReservationListModel>(str);
                 Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, yoyakuId:{2}", reservation.CdKaisya, reservation.CdTenpo, reservation.CdYoyaku));
 
+                this.Context.Start();
                 this.Context.CustomerDetailsService.CommitCustomerDetailsReservation(reservation);
+                this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-                return "OK";
+                if (reservation.ReserveList.Count == 1)
+                {
+                    return string.Format("OK:{0}", reservation.ReserveList[0].CdYoyaku);
+                }
+                else
+                {
+                    return "OK";
+                }
             }
             catch (Exception ex)
             {
+                this.Context.Abort();
                 Log.Error(ex);
                 return ex.Message;
             }

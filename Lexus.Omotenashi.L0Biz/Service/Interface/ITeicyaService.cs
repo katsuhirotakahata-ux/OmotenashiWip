@@ -1,0 +1,32 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lexus.Omotenashi.L0Biz.Service.Interface
+{
+    public interface ITeicyaService
+    {
+        //int Set(CommonKey cmnKey, ServingInstructInfo[] sevInfo, DbTransaction txn);
+        
+        /// <summary>
+        /// 呈茶指示
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="sevInfo"></param>
+        /// <returns></returns>
+        int SetSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo);
+
+        /// <summary>
+        /// 呈茶実績登録
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="arg"></param>
+        /// <returns></returns>
+        int SetJisseki(string kaisyaCd, string tenpoCd, ServingResultInfo arg);
+    }
+}

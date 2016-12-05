@@ -2,6 +2,8 @@
 using System.Text;
 using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
 {
@@ -13,9 +15,6 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
     {
         public GetReservationListServiceUnitTest()
         {
-            //
-            // TODO: コンストラクター ロジックをここに追加します
-            //
         }
 
         private TestContext testContextInstance;
@@ -59,11 +58,300 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         #endregion
 
         [TestMethod]
-        public void TestMethod1()
+        [ExpectedException(typeof(ArgumentException))]
+        public void GetReservationListUnitTest001()
         {
-            //
-            // TODO: テスト ロジックをここに追加します
-            //
+            var context = new L0ServiceContext("AC9L10102");
+            context.Reservation.GetReservationList("", "108", "20161204", "名古屋", "339", "ﾛ", "0324");
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void GetReservationListUnitTest002()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            context.Reservation.GetReservationList(null, "108", "20161204", "名古屋", "339", "ﾛ", "0324");
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest003()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("ああ", "108", "20161204", "名古屋", "339", "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest004()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("AA", "108", "20161204", "名古屋", "339", "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void GetReservationListUnitTest005()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            context.Reservation.GetReservationList("02", "", "20161204", "名古屋", "339", "ﾛ", "0324");
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void GetReservationListUnitTest006()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            context.Reservation.GetReservationList("02", null, "20161204", "名古屋", "339", "ﾛ", "0324");
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest007()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "あああ", "20161204", "名古屋", "339", "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest008()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "AAA", "20161204", "名古屋", "339", "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void GetReservationListUnitTest009()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            context.Reservation.GetReservationList("02", "108", "", "名古屋", "339", "ﾛ", "0324");
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(ArgumentException))]
+        public void GetReservationListUnitTest010()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            context.Reservation.GetReservationList("02", "108", null, "名古屋", "339", "ﾛ", "0324");
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest011()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "ああああああああ", "名古屋", "339", "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest012()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "AAAAAAAA", "名古屋", "339", "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest013()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "2016/12/04", "名古屋", "339", "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest014()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "", "339", "ﾛ", "0324");
+            Assert.AreEqual(9, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest015()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", null, "339", "ﾛ", "0324");
+            Assert.AreEqual(9, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest016()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "愛知県名古屋市", "339", "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest017()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "", "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest018()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", null, "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest019()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "あああ", "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest020()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "AAA", "ﾛ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest021()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "", "0324");
+            Assert.AreEqual(9, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest022()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", null, "0324");
+            Assert.AreEqual(9, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest023()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "ﾝ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest024()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "ﾍ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest025()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "ｼ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest026()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "ｵ", "0324");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest027()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "ﾛ", "");
+            Assert.AreEqual(9, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest028()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "ﾛ", null);
+            Assert.AreEqual(9, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest029()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "ﾛ", "ああああ");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest030()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋  ", "339", "ﾛ", "AAAA");
+            Assert.AreEqual(0, models.Count);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest031()
+        {
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "ﾛ", "0324");
+            Assert.AreEqual(1, models.Count);
+            ReservationModel model = models[0];
+            Assert.AreEqual("02", model.CdKaisya);
+            Assert.AreEqual("108", model.CdTenpo);
+            Assert.AreEqual("20161204", model.DtYoyaku);
+            Assert.AreEqual("0000", model.TmYotei);
+            Assert.AreEqual("XXX", model.KnOkyakuse);
+            Assert.AreEqual("XXX", model.KnOkyakume);
+            Assert.AreEqual("ＸＸＸＸ", model.KjOkyakum1);
+            Assert.AreEqual("名古屋", model.KjRikusim);
+            Assert.AreEqual("339", model.KbNosyasyu);
+            Assert.AreEqual("ﾛ", model.CdNogyotai);
+            Assert.AreEqual("0324", model.NoNoseiri);
+            Assert.AreEqual("ISHV", model.MjSyamei);
+            Assert.AreEqual("銀", model.KjColor);
+            Assert.AreEqual("1J7 ", model.CdColor);
+            Assert.AreEqual("一般", model.MjMokua);
+            Assert.AreEqual("一般", model.MjMokup);
+            Assert.AreEqual("10", model.CdNyushukko);
+            Assert.AreEqual("0", model.KbExtbirth);
+            Assert.AreEqual("0", model.KbExtecare);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest032()
+        {
+            var context = new L0ServiceContext("AC9L10102"); 
+            List<ReservationModel> models = context.Reservation.GetReservationList("01", "77", "20161205", "名古屋", "352", "ﾋ", "0810");
+            Assert.AreEqual(1, models.Count);
+            ReservationModel model = models[0];
+            Assert.AreEqual("01", model.CdKaisya);
+            Assert.AreEqual("77 ", model.CdTenpo);
+            Assert.AreEqual("20161205", model.DtYoyaku);
+            Assert.AreEqual("0000", model.TmYotei);
+            Assert.AreEqual("XXXX", model.KnOkyakuse);
+            Assert.AreEqual("XXXX", model.KnOkyakume);
+            Assert.AreEqual("ＸＸＸＸＸ", model.KjOkyakum1);
+            Assert.AreEqual("名古屋", model.KjRikusim);
+            Assert.AreEqual("352", model.KbNosyasyu);
+            Assert.AreEqual("ﾋ", model.CdNogyotai);
+            Assert.AreEqual("0810", model.NoNoseiri);
+            Assert.AreEqual("NXHV", model.MjSyamei);
+            Assert.AreEqual("銀", model.KjColor);
+            Assert.AreEqual("1J7 ", model.CdColor);
+            Assert.AreEqual("0", model.KbExtbirth);
+            Assert.AreEqual("１２点", model.MjMokua);
+            Assert.AreEqual("１２点", model.MjMokup);
+            Assert.AreEqual("10", model.CdNyushukko);
+            Assert.AreEqual("0", model.KbExtbirth);
+            Assert.AreEqual("0", model.KbExtecare);
         }
     }
 }

@@ -1,6 +1,12 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
+using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
@@ -191,114 +197,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         #endregion
 
         #region 公開関数
-        /// <summary>
-        /// 入力チェック
-        /// </summary>
-        /// <param name="xml">受信データ</param>
-        /// <returns>終了コード</returns>
-        public int CheckInputData(XmlDocument xml)
-        {
-            int result = NO_ERROR_CODE;
-
-            // 送信日時
-            result = CheckData(xml, Item.TransmissionDate, DataMandatory.MANDATORY, 
-                DataSizeType.CHAR, 19, ValueType.DATE);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // 検知日時
-            result = CheckData(xml, Item.DdKenchi, DataMandatory.MANDATORY,
-                DataSizeType.CHAR, 19, ValueType.DATE);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // 会社コード
-            result = CheckData(xml, Item.CdKaisya, DataMandatory.MANDATORY,
-                DataSizeType.CHAR, 2, ValueType.OTHER);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // 店舗コード
-            result = CheckData(xml, Item.CdTenpo, DataMandatory.MANDATORY,
-                DataSizeType.CHAR, 3, ValueType.OTHER);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // 販売店コード
-            result = CheckData(xml, Item.CdHanbaitn, DataMandatory.MANDATORY,
-                DataSizeType.CHAR, 5, ValueType.OTHER);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // カメラコード
-            result = CheckData(xml, Item.CdKamera, DataMandatory.MANDATORY,
-                DataSizeType.VARCHAR2, 128, ValueType.OTHER);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // 車番エンジン認識陸支名称
-            result = CheckData(xml, Item.NoRikush, DataMandatory.MANDATORY,
-                DataSizeType.VARCHAR2, 5, ValueType.FULLWIDTH);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // 車番エンジン認識車種区分
-            result = CheckData(xml, Item.NoSyasyu, DataMandatory.MANDATORY,
-                DataSizeType.VARCHAR2, 3, ValueType.HALFWIDTHALPHANUMERIC);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // 車番エンジン認識業態コード
-            result = CheckData(xml, Item.NoGyotai, DataMandatory.MANDATORY,
-                DataSizeType.VARCHAR2, 3, ValueType.FULLWIDTH);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // 車番エンジン認識整理番号
-            result = CheckData(xml, Item.NoSeiri, DataMandatory.MANDATORY,
-                DataSizeType.VARCHAR2, 4, ValueType.HALFWIDTHNUMBERS);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // 車種区分
-            result = CheckData(xml, Item.KbSyasyu, DataMandatory.OPTIONAL,
-                DataSizeType.CHAR, 1, ValueType.KBSYASYU);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // 入出区分
-            result = CheckData(xml, Item.KbInOut, DataMandatory.OPTIONAL,
-                DataSizeType.CHAR, 1, ValueType.KBINOUT);
-            if (result != NO_ERROR_CODE)
-            {
-                return result;
-            }
-
-            // 正常終了
-            return result;
-        }
 
         /// <summary>
         /// 受信ナンバーを来店通知_非通知車両と照合する
@@ -314,17 +212,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public bool CheckNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string rikusimKj, 
             string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
-            // データモデル作成
-            TVWL208TDTO dto = new TVWL208TDTO();
-            dto.CdKaisya = kaisyaCd;
-            dto.CdTenpo = tenpoCd;
-            dto.KjRikusim = rikusimKj;
-            dto.KbNosyasyu = noSyasyuKb;
-            dto.CdNogyotai = noGyotaiCd;
-            dto.NoNoseiri = noSeiriNo;
 
             // 来店通知_非通知車両情報を取得
-            int dt = this.DbContext.IC9L20101Repository.GetNonNotificationVehicle(dto);
+            int dt = this.DbContext.IC9L20101Repository.GetNonNotificationVehicle( kaisyaCd,  tenpoCd,  rikusimKj, 
+                                                                                   noSyasyuKb,  noGyotaiCd,  noSeiriNo);
 
             if (dt < 1)
             {
@@ -346,20 +237,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <remarks>true:該当有, false:該当無</remarks>
         public bool CheckVisitVehicleInfo(string kaisyaCd, string tenpoCd, string rttCd)
         {
-            // 車両位置情報取得APIを実行
-            ////TODO L3に車両位置情報取得APIが実装されたら呼び出す
-            //// 現在はrttCdに車両No_整理番号が入っている
-            //int dt = int.Parse(rttCd) % 9;
-
-            //if (dt < 1)
-            //{
-            //    // 該当無
-            //    return false;
-            //}
-
-            //// 該当有
-            //return true;
-            // 該当無
+            //車両位置情報取得APIを実行
+            //退店が管理できていなので、再来店が検知できなくなるため
+            //STEP3以降での実装となる
+            ////TODO
+            
             return false;
         }
 
@@ -395,7 +277,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         //}
 
         /// <summary>
-        /// 受信ナンバーからAi21の車両情報（※未登録の場合は未登録車両DB）と顧客情報を取得する
+        /// 受信ナンバーからAi21の車両情報と顧客情報を取得する
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -404,10 +286,60 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報顧客情報</returns>
-        public DataTable GetCarAndCostomerInfo(string kaisyaCd, string tenpoCd,
+        public DataTable GetCarAndCostomerInfoForAi21j(string kaisyaCd, string tenpoCd,
             string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
         {
-            DataTable dataTable = this.DbContext.IC9L20101Repository.GetCarAndCostomerInfo(
+            DataTable dataTable = this.DbContext.IC9L20101Repository.GetCarAndCostomerInfoForAi21j(
+                kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
+
+            // 該当無の場合
+            if (dataTable.Rows.Count <= 0)
+            {
+                return null;
+            }
+
+            return dataTable;
+        }
+
+        /// <summary>
+        /// 受信ナンバーからi-CROP-Jの車両情報と顧客情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種区分</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報</returns>
+        public DataTable GetCarAndCostomerInfoForICJ(string kaisyaCd, string tenpoCd, string rikusimKj,
+            string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            DataTable dataTable = this.DbContext.IC9L20101Repository.GetCarAndCostomerInfoForICJ(
+                kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
+
+            // 該当無の場合
+            if (dataTable.Rows.Count <= 0)
+            {
+                return null;
+            }
+
+            return dataTable;
+        }
+ 
+        /// <summary>
+        /// 受信ナンバーからおもてなし_顧客基本とおもてなし_車両基本を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rikusimKj">登録NO陸支名称</param>
+        /// <param name="noSyasyuKb">登録NO車種番号</param>
+        /// <param name="noGyotaiCd">登録NO業態コード</param>
+        /// <param name="noSeiriNo">登録NO整理番号</param>
+        /// <returns>車両情報顧客情報</returns>
+        public DataTable GetCarAndCostomerInfoForOmotenashi(string kaisyaCd, string tenpoCd,
+            string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo)
+        {
+            DataTable dataTable = this.DbContext.IC9L20101Repository.GetCarAndCostomerInfoForOmotenashi(
                 kaisyaCd, tenpoCd, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo);
 
             // 該当無の場合
@@ -445,60 +377,77 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="tohoFg">徒歩来店フラグ</param>
         /// <param name="kentiDt">検知日時</param>
-        /// <param name="uketsikeDt">受付日時</param>
         /// <param name="rikusimKj">登録ＮＯ陸支名称</param>
         /// <param name="noSyasyuKb">登録ＮＯ車種区分</param>
         /// <param name="noGyotaiCd">登録ＮＯ業態コード</param>
         /// <param name="noSeiriNo">登録ＮＯ整理番号</param>
         /// <param name="gKameraCd">ゲートカメラコード</param>
         /// <param name="syasyuKb">車種区分</param>
+        /// <param name="kbInOut">入出区分</param>
         /// <param name="vclpicnmMj">車両画像ファイル名</param>
         /// <param name="rttKb">通知区分</param>
+        /// <param name="tohoFg">徒歩来店フラグ</param>
         /// <param name="ukestCd">受付ステータス</param>
-        /// <param name="ukesyaCd">受付ユーザーID</param>
-        /// <param name="sksisyaCd">データ作成ユーザーID</param>
-        /// <param name="ksnsyaCd">データ更新ユーザーID</param>
-        /// <param name="sksikinoCd">データ作成アプリID</param>
-        /// <param name="ksnkinoCd">データ更新アプリID</param>
         /// <returns>処理結果</returns>
-        public int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string tohoFg, 
-            DateTime kentiDt, DateTime uketsikeDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd,
-            string noSeiriNo, string gKameraCd, string syasyuKb, string vclpicnmMj, string rttKb, string ukestCd, string ukesyaCd, 
-            string sksisyaCd, string ksnsyaCd, string sksikinoCd, string ksnkinoCd)
+        public int CreateNonNotificationVehicleInfo(string kaisyaCd, string tenpoCd, string kentiDt, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string gKameraCd, string syasyuKb, string kbInOut, string vclpicnmMj, string rttKb, string tohoFg, string ukestCd)
         {
-            // データモデル作成
-            TVWL201TDTO dto = new TVWL201TDTO();
-            dto.CdKaisya = kaisyaCd;
-            dto.CdTenpo = tenpoCd;
-            dto.FgToho = tohoFg;
-            dto.DtKenti = kentiDt;
-            dto.DtUketsike = uketsikeDt;
-            dto.KjRikusim = rikusimKj;
-            dto.KbNosyasyu = noSyasyuKb;
-            dto.CdNogyotai = noGyotaiCd;
-            dto.NoNoseiri = noSeiriNo;
-            dto.CdGkamera = gKameraCd;
-            dto.KbSyasyu = syasyuKb;
-            dto.MjVclpicnm = vclpicnmMj;
-            dto.KbRtt = rttKb;
-            dto.CdUkest = ukestCd;
-            dto.CdUkesya = ukesyaCd;
-            dto.CdSksisya = sksisyaCd;
-            dto.CdKsnsya = ksnsyaCd;
-            dto.CdKsnkino = sksikinoCd;
-            dto.CdKsnkino = ksnkinoCd;
 
             // 非通知車両IDを取得
-            dto.CdRtt = this.DbContext.IC9L20101Repository.GetRttCd();
+            decimal CdRtt = this.DbContext.IC9L20101Repository.GetRttCd();
 
             // 非通知車両情報の登録
-            int result = this.DbContext.IC9L20101Repository.SetNonNotificationVehicle(dto);
-            
+            int result = this.DbContext.IC9L20101Repository.SetNonNotificationVehicle(CdRtt, kaisyaCd, tenpoCd, kentiDt, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, gKameraCd, syasyuKb, kbInOut, vclpicnmMj, rttKb, tohoFg, ukestCd);
+
+            if (result < 1)
+            {
+                throw new L2WebServiceException(WebServiceUtil.ErrorType.Update + "01", WebServiceUtil.ErrorTypeMessage.Update);
+            }
+
             return result;
         }
-   
+
+        /// <summary>
+        /// 来店状況として「来店中」または「再来店」の判断をするための情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="CdVcl"></param>
+        /// <param name="CdCstmr"></param>
+        /// <returns></returns>
+        public int GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr)
+        {
+            DataTable dt = this.DbContext.IC9L20101Repository.GetRaitenStatusInfo(kaisyaCd, tenpoCd, CdVcl, CdCstmr);
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                return int.Parse(dt.Rows[0][0].ToString());
+            }
+            else
+            {
+                return -1;
+            }
+        }
+
+        /// <summary>
+        /// ai21、またはi-CROP-Jの検索結果.お客様コードからおもてなし顧客基本を検索
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="CdDcstmr"></param>
+        /// <returns></returns>
+        public DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string CdDcstmr)
+        {
+            L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
+
+            DataTable dtOmtns = l0DbCon.SC9L00402.GetCarAndCostomerInfoListForOmtns(
+                        kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr);
+
+            if (dtOmtns == null && dtOmtns.Rows.Count == 0)
+            {
+                return null;
+            }
+            return dtOmtns;
+        }
+
         #region TODO
         /// <summary>
         /// 来店通知_顧客の作成 
@@ -562,52 +511,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         #endregion
 
         /// <summary>
-        /// エビデンスログ出力
-        /// </summary>
-        /// <param name="folderPath">フォルダパス名</param>
-        /// <param name="startDt">処理開始時間</param>
-        /// <param name="fileType">ファイル種類</param>
-        /// <remarks>true:受信データ出力, false:結果出力</remarks>
-        /// <param name="content">出力内容</param>
-        public void OutputEvidenceFile(string folderPath, DateTime startDt, bool fileType, string content)
-        {
-            StreamWriter evidence = null;
-
-            // ファイル名
-            string fileName = folderPath + "\\" + startDt.ToString("yyyyMMddHHmmss");
-            if (fileType)
-            {
-                // 受信データ出力
-                fileName = fileName + "_IN.txt";
-
-                if (!File.Exists(fileName))
-                {
-                    // フォルダがない場合は作成する
-                    Directory.CreateDirectory(@folderPath);
-                }
-            }
-            else
-            {
-                // 結果出力
-                fileName = fileName + "_OUT.txt";
-            }
-
-            try
-            {
-                // エビデンスファイル出力
-                evidence = new StreamWriter(fileName);
-                evidence.Write(content);
-            }
-            finally
-            {
-                if (evidence != null)
-                {
-                    evidence.Close();
-                }
-            }
-        }
-
-        /// <summary>
         /// オプション項目の値の取得
         /// </summary>
         /// <param name="xml">受信データ</param>
@@ -624,6 +527,40 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             // 項目タグがある場合
             return xml.GetElementsByTagName(item.ToString())[0].InnerText;
+        }
+
+        /// <summary>
+        /// ResponseXMLの生成
+        /// </summary>
+        /// <param name="retCode">終了コード</param>
+        /// <param name="msg">メッセージ</param>
+        /// <param name="rcvDate">受信日時</param>
+        /// <returns>ResponseXMLオブジェクト</returns>
+        public IC9L20101ResponseXmlData CreateResponseXml(string retCode, string msg, DateTime rcvDate)
+        {
+            // Responseクラス生成
+            IC9L20101ResponseXmlData createResponse = new IC9L20101ResponseXmlData();
+
+            // Headerクラスに値をセット
+            IC9L20101ResponseXmlData.RootHead createRespHead = new IC9L20101ResponseXmlData.RootHead()
+            {
+                ReceivedDate = rcvDate.ToString("yyyy/MM/dd HH:mm:ss"),
+                TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")
+            };
+
+            // Detailクラス生成
+            IC9L20101ResponseXmlData.RootDetail createRespDetail = new IC9L20101ResponseXmlData.RootDetail()
+            {
+                ResultCode = retCode,
+                Message = msg
+            };
+
+            //Header,Detailにセットした値をResponseに反映
+            createResponse.Head = createRespHead;
+            createResponse.Detail = createRespDetail;
+
+            //生成したResponseオブジェクトを返却
+            return createResponse;
         }
         #endregion
 
@@ -826,6 +763,20 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     // その他の場合
                     return false;
             }
+        }
+
+        /// <summary>
+        /// 陸支名称DB存在チェック
+        /// </summary>
+        /// <param name="rikush">陸支名称</param>
+        /// <returns>陸支名称DB存在有無</returns>
+        /// <remarks>true:該当有, false:該当無</remarks>
+        public int CheckRikush(string rikush)
+        {
+
+            // 陸支名称DB情報を取得
+            int ct = this.DbContext.IC9L20101Repository.GetRikush(rikush);
+            return ct;
         }
         #endregion
     }

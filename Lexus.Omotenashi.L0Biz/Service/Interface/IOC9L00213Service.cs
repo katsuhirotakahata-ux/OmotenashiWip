@@ -11,8 +11,6 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     {
         OC9L00213Model Load(string kaisyaCd, string tenpoCd, decimal rttCd);
 
-        void Commit(OC9L00213Model model);
-
         /// <summary>
         /// 来店客リスト作成
         /// </summary>

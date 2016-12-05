@@ -109,19 +109,19 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string CdMokuteki { get; set; }
 
         /// <summary>
-        /// 来店目的名称
+        /// 通知用来店目的名称(AppleWatch用)
         /// </summary>
-        public string KjMokuteki { get; set; }
+        public string MjMokua { get; set; }
 
         /// <summary>
-        /// 通知用来店目的名称
+        /// 通知用来店目的名称(PC用)
         /// </summary>
-        public string KjTutimoku { get; set; }
+        public string MjMokup { get; set; }
 
         /// <summary>
-        /// 活動コード
+        /// 入出庫区分
         /// </summary>
-        public string CdKatudo { get; set; }
+        public string CdNyushukko { get; set; }
 
         /// <summary>
         /// 代車車名
@@ -229,6 +229,21 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string TmHkyotei { get; set; }
 
         /// <summary>
+        /// 誕生日フラグ
+        /// </summary>
+        public string KbExtbirth { get; set; }
+
+        /// <summary>
+        /// eケアフラグ
+        /// </summary>
+        public string KbExtecare { get; set; }
+
+        /// <summary>
+        /// VIPフラグ
+        /// </summary>
+        public string KbExtvip { get; set; }
+
+        /// <summary>
         /// 作成日
         /// </summary>
         public string Dtsakusei { get; set; }
@@ -251,11 +266,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 作成アプリ
         /// </summary>
-        public string CdSksiapp { get; set; }
+        public string CdSksikino { get; set; }
 
         /// <summary>
         /// 更新アプリ
         /// </summary>
-        public string CdKsnapp { get; set; }
+        public string CdKsnkino { get; set; }
     }
 }

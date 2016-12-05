@@ -30,9 +30,11 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -42,28 +44,68 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Models\BaseModel.cs" />
+    <Compile Include="L2WebServiceException.cs" />
+    <Compile Include="Models\IC9L20101RequestXmlData.cs" />
+    <Compile Include="Models\IC9L20101ResponseXmlData.cs" />
     <Compile Include="Models\IC9L20101ViewModel.cs" />
+    <Compile Include="Models\IC9L20130RequestXmlData.cs" />
+    <Compile Include="Models\IC9L20130ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L20130ResultData.cs" />
+    <Compile Include="Models\IC9L20132GateCameraData.cs" />
+    <Compile Include="Models\IC9L20132RequestXmlData.cs" />
+    <Compile Include="Models\IC9L20132ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L20134RequestXmlData.cs" />
+    <Compile Include="Models\IC9L20134ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L20136RequestXmlData.cs" />
+    <Compile Include="Models\IC9L20136ResponseXmlData.cs" />
     <Compile Include="Models\NonNotifyTypeData.cs" />
+    <Compile Include="Models\SC9L20125VisitInfoModel.cs" />
+    <Compile Include="Models\SC9L20115AndonAreaData.cs" />
+    <Compile Include="Models\SC9L20115AreaData.cs" />
+    <Compile Include="Models\SC9L20115FaceAreaData.cs" />
+    <Compile Include="Models\SC9L20115FaceChipData.cs" />
+    <Compile Include="Models\SC9L20115GateCameraData.cs" />
     <Compile Include="Models\SC9L20115Model.cs" />
+    <Compile Include="Models\SC9L20115VisitChipData.cs" />
+    <Compile Include="Models\SC9L20115VisitChipFaceData.cs" />
+    <Compile Include="Models\SC9L20116Model.cs" />
     <Compile Include="Models\SC9L20121Model.cs" />
     <Compile Include="Models\SC9L20125ChipData.cs" />
-    <Compile Include="Models\NotifyVisitInfo.cs" />
     <Compile Include="Models\SC9L20124Model.cs" />
     <Compile Include="Models\SC9L20125Model.cs" />
+    <Compile Include="Models\IC9L20137ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L20137RequestXmlData.cs" />
+    <Compile Include="Models\IC9L20141RequestXmlData.cs" />
+    <Compile Include="Models\IC9L20141ResponseXmlData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\IC9L20101Service.cs" />
+    <Compile Include="Service\IC9L20130Service.cs" />
+    <Compile Include="Service\IC9L20132Service.cs" />
+    <Compile Include="Service\IC9L20134Service.cs" />
+    <Compile Include="Service\IC9L20136Service.cs" />
     <Compile Include="Service\Interface\IIC9L20101Service.cs" />
-    <Compile Include="Service\Interface\INotifyVisitService.cs" />
+    <Compile Include="Service\Interface\IIC9L20130Service.cs" />
+    <Compile Include="Service\Interface\IIC9L20132Service.cs" />
+    <Compile Include="Service\Interface\IIC9L20134Service.cs" />
+    <Compile Include="Service\Interface\IIC9L20136Service.cs" />
+    <Compile Include="Service\Interface\IReceptionService.cs" />
     <Compile Include="Service\Interface\ISC9L20115Service.cs" />
     <Compile Include="Service\Interface\ISC9L20124Service.cs" />
     <Compile Include="Service\Interface\ISC9L20125Service.cs" />
     <Compile Include="Service\Interface\ISC9L20121Service.cs" />
+    <Compile Include="Service\Interface\IIC9L20137Service.cs" />
+    <Compile Include="Service\Interface\ISC9L20116Service.cs" />
+    <Compile Include="Service\Interface\IIC9L20141Service.cs" />
     <Compile Include="Service\L2ServiceContext.cs" />
-    <Compile Include="Service\NotifyVisitService.cs" />
+    <Compile Include="Service\ReceptionService.cs" />
     <Compile Include="Service\SC9L20115Service.cs" />
     <Compile Include="Service\SC9L20124Service.cs" />
     <Compile Include="Service\SC9L20125Service.cs" />
     <Compile Include="Service\SC9L20121Service.cs" />
+    <Compile Include="Service\IC9L20137Service.cs" />
+    <Compile Include="Service\SC9L20116Service.cs" />
+    <Compile Include="Service\IC9L20141Service.cs" />
+    <Compile Include="Util\WebServiceUtil.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
@@ -73,6 +115,10 @@
     <ProjectReference Include="..\Lexus.Omotenashi.L0Biz\Lexus.Omotenashi.L0Biz.csproj">
       <Project>{3d0e5475-e01c-4f9d-82ee-2ae26665c19d}</Project>
       <Name>Lexus.Omotenashi.L0Biz</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L0DbAccess\Lexus.Omotenashi.L0DbAccess.csproj">
+      <Project>{1b32c423-e9a6-4e82-a81c-2282db4afede}</Project>
+      <Name>Lexus.Omotenashi.L0DbAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\Lexus.Omotenashi.L2DbAccess\Lexus.Omotenashi.L2DbAccess.csproj">
       <Project>{fb83ca23-7676-45a0-bc17-909c1c08c91b}</Project>

@@ -1,0 +1,308 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.Interface;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L0DbAccess
+{
+    /// <summary>
+    /// 来店通知情報操作API データアクセス
+    /// </summary>
+    class NotifyVisitInfomationRepository : BaseRepository, INotifyVisitInfomationRepository
+    {
+        #region コンストラクタ
+        public NotifyVisitInfomationRepository(BaseDbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region 公開関数
+
+        /// <summary>
+        /// 来店通知テーブルを取得
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        public DataTable GetNotifyVisitInfo(decimal NotifyVisitID)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL225T ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT "); 
+
+                command.CommandText = sql.ToString();
+                command.Add(":CD_RTT", NotifyVisitID);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの応対SC社員コードを更新
+        /// </summary>
+        /// <param name="dto">来店通知DTO</param>
+        /// <returns>処理結果</returns>
+        public int UpdateOutaiSC(TVWL225TDTO dto)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL225T ");
+                    sql.AppendLine("    SET CD_OUTAISC = :CD_OUTAISC ");
+                    sql.AppendLine("      , DT_KOSIN     = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA    = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO   = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE CD_RTT = :CD_RTT "); 
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    if (string.IsNullOrEmpty(dto.CdOutaisc))
+                    {
+                        command.Add(":CD_OUTAISC", DBNull.Value);
+                    }
+                    else
+                    {
+                        command.Add(":CD_OUTAISC", dto.CdOutaisc);
+                    }
+
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_RTT", dto.CdRtt);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの顧客情報に関連する部分を更新
+        /// </summary>
+        /// <param name="dto">来店通知DTO</param>
+        /// <param name="fgSiyosya">使用者情報有無</param>
+        /// <returns>処理結果</returns>
+        public int UpdateCustomerInfo(TVWL225TDTO dto, bool fgSiyosya)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL225T ");
+                    sql.AppendLine("    SET CD_CSTMR     = :CD_CSTMR ");
+                    sql.AppendLine("      , KB_ONAJI     = :KB_ONAJI ");
+                    sql.AppendLine("      , KN_OKYAKUSE  = :KN_OKYAKUSE ");
+                    sql.AppendLine("      , KN_OKYAKUME  = :KN_OKYAKUME ");
+                    sql.AppendLine("      , KJ_OKYAKUM   = :KJ_OKYAKUM ");
+
+                    if (fgSiyosya)
+                    {
+                        sql.AppendLine("      , KN_SIYOSEI   = :KN_SIYOSEI ");
+                        sql.AppendLine("      , KN_SIYOMEI   = :KN_SIYOMEI ");
+                        sql.AppendLine("      , KJ_SIYOM     = :KJ_SIYOM ");
+                    }
+                    
+                    sql.AppendLine("      , KJ_TANSCMEI  = :KJ_TANSCMEI ");
+                    sql.AppendLine("      , KJ_TANSCPMEI = :KJ_TANSCPMEI ");
+                    sql.AppendLine("      , KJ_KYYOBIT1  = :KJ_KYYOBIT1 ");
+                    sql.AppendLine("      , KJ_KYAYOBI1  = :KJ_KYAYOBI1 ");
+                    sql.AppendLine("      , KJ_KYYOBIT2  = :KJ_KYYOBIT2 ");
+                    sql.AppendLine("      , KJ_KYAYOBI2  = :KJ_KYAYOBI2 ");
+                    sql.AppendLine("      , FG_NEW       = :FG_NEW ");
+                    sql.AppendLine("      , FG_TOKUBETU  = :FG_TOKUBETU ");
+                    sql.AppendLine("      , DT_KOSIN     = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA    = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO   = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE CD_RTT = :CD_RTT "); 
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_CSTMR", dto.CdCstmr);
+                    command.Add(":KB_ONAJI", dto.KbOnaji);
+                    command.Add(":KN_OKYAKUSE", dto.KnOkyakuse ?? string.Empty);
+                    command.Add(":KN_OKYAKUME", dto.KnOkyakume ?? string.Empty);
+                    command.Add(":KJ_OKYAKUM", dto.KjOkyakum ?? string.Empty);
+
+                    if (fgSiyosya)
+                    {
+                        command.Add(":KN_SIYOSEI", dto.KnSiyosei ?? string.Empty);
+                        command.Add(":KN_SIYOMEI", dto.KnSiyomei ?? string.Empty);
+                        command.Add(":KJ_SIYOM", dto.KjSiyom ?? string.Empty);
+                    }
+
+                    command.Add(":KJ_TANSCMEI", dto.KjTanscmei ?? string.Empty);
+                    command.Add(":KJ_TANSCPMEI", dto.KjTanscpmei ?? string.Empty);
+                    command.Add(":KJ_KYYOBIT1", dto.KjKyyobit1 ?? string.Empty);
+                    command.Add(":KJ_KYAYOBI1", dto.KjKyayobi1 ?? string.Empty);
+                    command.Add(":KJ_KYYOBIT2", dto.KjKyyobit2 ?? string.Empty);
+                    command.Add(":KJ_KYAYOBI2", dto.KjKyayobi2 ?? string.Empty);
+                    command.Add(":FG_NEW", dto.FgNew);
+                    command.Add(":FG_TOKUBETU", dto.FgTokubetu);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_RTT", dto.CdRtt);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの車両情報に関連する部分
+        /// </summary>
+        /// <param name="dto">来店通知DTO</param>
+        /// <returns>処理結果</returns>
+        public int UpdateVclInfo(TVWL225TDTO dto)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL225T ");
+                    sql.AppendLine("    SET CD_VCL        = :CD_VCL ");
+                    sql.AppendLine("      , MJ_SYASYU     = :MJ_SYASYU ");
+                    sql.AppendLine("      , MJ_COLOR      = :MJ_COLOR ");
+                    sql.AppendLine("      , DT_SHODO      = :DT_SHODO ");
+                    sql.AppendLine("      , MJ_KONYUTENPO = :MJ_KONYUTENPO ");
+                    sql.AppendLine("      , DT_KOSIN      = SYSDATE ");
+                    sql.AppendLine("      , CD_KSNSYA     = :CD_KSNSYA ");
+                    sql.AppendLine("      , CD_KSNKINO    = :CD_KSNKINO ");
+                    sql.AppendLine("  WHERE CD_RTT = :CD_RTT "); 
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_VCL", dto.CdVcl);
+                    command.Add(":MJ_SYASYU", dto.MjSyasyu ?? string.Empty);
+                    command.Add(":MJ_COLOR", dto.MjColor ?? string.Empty);
+
+                    if (dto.DtShodo == null)
+                    {
+                        command.Add(":DT_SHODO", DBNull.Value);
+                    }
+                    else
+                    {
+                        command.Add(":DT_SHODO", dto.DtShodo);
+                    }
+
+                    command.Add(":MJ_KONYUTENPO", dto.MjKonyutenpo ?? string.Empty);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":CD_RTT", dto.CdRtt);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// スタッフマスタView取得
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdStuff">スタッフコード</param>
+        /// <returns>来店通知情報</returns>
+        public DataTable GetStaffMaster(string CdKaisya, string CdTenpo, string CdStuff)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT T1.KJ_SYAINMEI AS KJ_TANSCMEI ");
+                sql.AppendLine("      , T2.KJ_SYAINMEI AS KJ_TANSCPMEI ");
+                sql.AppendLine("   FROM TVWL224V T1 ");
+                sql.AppendLine("   LEFT JOIN TVWL224V T2 ");
+                sql.AppendLine("     ON T1.CD_KAISYA = T2.CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO ");
+                sql.AppendLine("    AND T1.CD_PEASYAIN = T2.CD_SYAIN ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
+                sql.AppendLine("    AND T1.CD_SYAIN = :CD_SYAIN "); 
+
+                command.CommandText = sql.ToString();
+                command.Add(":CD_KAISYA", CdKaisya);
+                command.Add(":CD_TENPO", CdTenpo);
+                command.Add(":CD_SYAIN", CdStuff);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 共通店舗DB取得
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <returns>来店通知情報</returns>
+        public DataTable GetTenpoInfo(string CdKaisya, string CdTenpo)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine(" SELECT T1.KJ_TENTANMS  ");
+                sql.AppendLine("   FROM TBV0201M@AI21J T1 ");
+                sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO "); 
+
+                command.CommandText = sql.ToString();
+                command.Add(":CD_KAISYA", CdKaisya);
+                command.Add(":CD_TENPO", CdTenpo);
+
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        #endregion
+    }
+}

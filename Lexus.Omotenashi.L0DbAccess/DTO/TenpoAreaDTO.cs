@@ -1,0 +1,47 @@
+﻿using Lexus.Omotenashi.Common.DbUtil.Attribute;
+
+namespace Lexus.Omotenashi.L0DbAccess.DTO
+{
+    /// <summary>
+    /// 店内空き情報DTO
+    /// </summary>
+    public class TenpoAreaDTO
+    {
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTarea { get; set; }
+
+        /// <summary>
+        /// 店内エリア名
+        /// </summary>
+        [Column("MJ_TANAME")]
+        public string MjTaname { get; set; }
+
+        /// <summary>
+        /// 満席フラグ
+        /// </summary>
+        [Column("KB_MANSEKI")]
+        public int KbManseki { get; set; }
+
+        /// <summary>
+        /// 人掛数
+        /// </summary>
+        [Column("NO_PEOPLE")]
+        public int NoPeople { get; set; }
+
+        /// <summary>
+        /// 使用中テーブル数
+        /// </summary>
+        [Column("USING_TABLE")]
+        public int UsingTable { get; set; }
+
+        /// <summary>
+        /// 空きテーブル数
+        /// </summary>
+        [Column("EMPTY_TABLE")]
+        public int EmptyTable { get; set; }
+
+    }
+}

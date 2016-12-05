@@ -1,0 +1,272 @@
+﻿.popupMain{
+    position:absolute;
+    background-color:#a6a6a6;
+}
+
+.popupChipHeader{
+    height: 45px;
+    line-height: 50px; 
+    max-height: 50px;
+    text-align: center; 
+    -ms-flex: 1;
+    text-shadow: 2px 2px 0px #696969;
+    background: -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+}
+
+.popupContentsArea {
+    background-color: #4c4c4c;
+    display: -ms-flexbox;
+    -ms-flex-direction: column;
+    text-align: left;
+    justify-content: flex-start;
+    height: 405px;
+}
+
+.inputRow{
+    font-size: 20px;
+    display: -ms-flexbox;
+    padding-left: 10px;
+}
+
+.inputRowlabel{
+    color: #AAAAAA;
+    margin-right:15px;
+}
+
+ .inputRowCol4{
+    text-align: center;
+    width: 60px;
+    text-align: right;
+} 
+
+.inputRowCol5{
+    width: 180px;
+} 
+
+.inputRowBox1 {
+    width: 100px;
+    height: 42px;
+    text-align: center;
+    line-height: 42px;
+    margin: 5px 5px 10px 0px;
+    border-radius: 10px;
+    color: #228B22;
+    background-color: #87CEEB;
+}
+
+ .visitorImg{
+    position: relative;
+    float: left;
+    left: 400px;
+    top: -238px;
+    width: 180px;
+    height: 240px;
+    border: 5px solid #AAAAAA;
+    border-radius: 10px;
+}
+
+.activebtn {
+    background-color: #ffd966;
+}
+
+.inputRowText1 {
+    width: 150px;
+    height: 35px;
+    font-size: 22px;
+}
+
+.inputRowText2 {
+    width: 300px;
+    height: 35px;
+    font-size: 22px;
+}
+
+.inputRowBoxArea {
+    flex-wrap: wrap;
+    width: 350px;
+    margin-left: 20px;
+}
+
+.faceAuthentication {
+    width: 528px;
+    height: 150px;
+    background: -ms-linear-gradient(#bcbcbc, #bcbcbc);
+    background: linear-gradient(#bcbcbc, #bcbcbc);
+    border-radius: 10px;
+    display: -ms-flexbox;
+    margin-top: 5px;
+}
+
+.faceListLeftArrow {
+    width: 45px;
+    height: 150px;
+    background: url("../Image/Common/arrow_left.png") repeat-x #333333;
+    background-size: 45px 150px;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+}
+
+.faceList {
+    height: 150px;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    display: -ms-flexbox;
+    -ms-flex: 1;
+    -ms-align-items: center;
+    align-items: center;
+    background: -ms-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    background: linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+}
+
+.faceListRightArrow {
+    width: 45px;
+    height: 150px;
+    background: url("../Image/Common/arrow_right.png") repeat-x #333333;
+    background-size: 45px 150px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+}
+
+.faceChip {
+    width: 100px;
+    height: 120px;
+    margin-left: 5px;
+    margin-right: 3px;
+    border: 5px solid #AAAAAA;
+}
+
+.faceAdd {
+    background-image: url("../Image/Common/ChipIcon01.png"), linear-gradient(#2476ff, #001ca8);
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    height: 50px;
+    width: 50px;
+    margin-left: 8px;
+    margin-top: 20px;
+}
+
+.faceSplit {
+    background-image: url("../Image/Common/bunkatu.png"), linear-gradient(#2476ff, #001ca8);
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    height: 50px;
+    width: 50px;
+    margin-left: 8px;
+    margin-top: 20px;
+}
+
+.FSelected {
+    border: 5px solid #09c302;
+    transform: rotate(0deg) scale(1.05) skew(0deg) translate(0px);
+}
+
+.popupAddCompanion {
+    position: absolute;
+    float: left;
+    width: 1058px;
+    height: 425px;
+    left: 500px;
+    top: 120px;
+    z-index: 600;
+    display: none;
+}
+
+    .popupAddCompanion .popupContentsArea {
+        border-radius: inherit;
+        height: 415px;
+    }
+
+    .popupAddCompanion .popupACHeader {
+        width: 980px;
+        background-color: #3c3c3c;
+        margin-top: 25px;
+        margin-left: 20px;
+        padding-left: 30px;
+        color: rgb(191, 191, 191);
+        line-height: 35px;
+    }
+
+    .popupAddCompanion .faceAuthentication {
+        width: 980px;
+    }
+
+
+
+    .popupAddCompanion .closeButton {
+        width: 100px;
+        text-align: center;
+        color: #ffffff;
+        border-radius: 10px;
+        background: linear-gradient(#2476ff, #001ca8);
+        float: right;
+        margin-top: 20px;
+    }
+
+    .popupAddCompanion .FaceAuthenticationArea {
+        margin-left: 25px;
+        margin-right: 25px;
+    }
+
+    .popupAddCompanion .btn-kankei {
+        width: 120px;
+        height: 110px;
+        background: url("../Image/Common/btn_bg.png") no-repeat;
+        background-size: 100% 100%;
+        vertical-align: middle;
+        border-radius: 10px;
+        float: left;
+        text-align: center;
+        font-size: 28px;
+        line-height: 70px;
+        color: rgb(191, 191, 191);
+        margin: 10px 0px 10px 25px;
+    }
+
+.hidden {
+    display: none;
+}
+
+.dropTargetVisitChip {
+    transform: rotate(0deg) scale(1.010) skew(0deg) translate(0px);
+    border: 5px solid #8df715;
+}
+
+.visitorInfo1 {
+    height: 100px;
+}
+
+.delFacebtn {
+    position: absolute;
+    float: left;
+    font-size: 18px;
+    color: #ffffff;
+    width: 25px;
+    height: 25px;
+    border-radius: 25px;
+    border: 2px solid #ffffff;
+    text-align: center;
+    background-color: black;
+    margin-top: -12px;
+    margin-left: 75px;
+    padding: 0px;
+}
+
+.facebtn {
+    background-color: #4c4c4c;
+}
+
+.faceImg {
+    width: 100%;
+    height: 100%;
+}
+
+.visitChip input[readonly="readonly"] {
+    background-color: #4c4c4c;
+    border:none;
+    color:#ffffff;
+}

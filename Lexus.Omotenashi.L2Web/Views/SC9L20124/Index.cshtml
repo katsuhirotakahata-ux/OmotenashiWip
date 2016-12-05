@@ -10,17 +10,25 @@
 <head>
     <meta name="viewport" content="width=device-width" />
     <title>SC9L20124</title>
+
 	<!-- css -->
-	<link rel="stylesheet" type="text/css" href="../Content/Common.css">
-	<link rel="stylesheet" type="text/css" href="../Content/SC9L20124.css">
+	<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Common.css")">
+	<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L20124.css")">
 
 	<!-- script -->
 	<script type="text/javascript" src="../Scripts/jquery-2.2.4.min.js"></script>
 	<script type="text/javascript" src="../Scripts/SC9L20124.js"></script>
 </head>
 <body>
+        <!-- Loading -->
+        <div id="SC9L20124_Loading" class="divLoadingIcon">
+            <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+        </div>
+        <!-- End Loading -->
+
     <div class="popup">
         <input type="hidden" id="RttCd" value="@Model.RttCd" />
+        <div class="closebtn">ⓧ</div>
         <div class="popupHeader">非通知ナンバー 追加</div>
         <div class="popupContentsArea">
             <div class="popupInputArea">
@@ -36,6 +44,7 @@
                        <input type="hidden" id="KB_NOSYASYU" value="@Model.KbNosyasyu" />
                        <input type="hidden" id="CD_NOGYOTAI" value="@Model.CdNogyotai" />
                        <input type="hidden" id="NO_NOSEIRI" value="@Model.NoNoseiri" />
+                       <input type="hidden" id="CD_GCAMERA" value="@Model.CdGkamera" />
                    </li>
                </ul>
                <ul class="inputRow">
@@ -46,11 +55,16 @@
                <ul class="inputRow Reason">
                    <li>
                         <select id="NonNotifyType" size="1">
-                            @foreach (var item in Model.NonNotificationTypeList)
+                            @if (Model.NonNotificationTypeList != null && Model.NonNotificationTypeList.Any())
                             {
-                                <option value="@item.Key">@item.Value</option>
+                                foreach (var item in Model.NonNotificationTypeList)
+                                {
+                                    <option value="@item.CdHtsyubetu">@item.MjHtnm</option>
+                                }
                             }
                         </select>
+                        <input type="text" id="NonNotifyType-txt" class="NonNotifyType-txt" disabled="disabled"/>
+                        <input type="button" id="NonNotifyType-btn" class="NonNotifyType-btn" value="▼" />
                    </li>
                </ul>
                <ul class="inputRow">
@@ -60,7 +74,7 @@
                </ul>
                <ul class="inputRow">
                    <li>
-                       <input id="NonNotifyMemo" class="inputTxt" type="text" maxlength="60" value="">
+                       <input id="NonNotifyMemo" class="inputTxt" type="text" value="">
                    </li>
                </ul>
             </div>
@@ -81,14 +95,22 @@
         $('#popupCancel').on('click', function (e) {
             SC9L20124_ClosePopUp();
         });
+        $('.closebtn').on('click', function (e) {
+            SC9L20124_ClosePopUp();
+        });
 
         // 登録ボタン押下
         $('#popupOk').on('click', function (e) {
 
+            $("#SC9L20124_Loading").show();
+            setTimeout(function () {
+                $("#SC9L20124_Loading").css("z-index", "5000")
+            }, 100);
+
             $.ajax({
                 type: "POST",
                 cache: false,
-                url: "SC9L20124/Resister",
+                url: "@Url.Action("Resister","SC9L20124")",
                 data: {
                     regNoRikusi: $('#KJ_RIKUSIM').val(),
                     regNoSyasyu: $('#KB_NOSYASYU').val(),
@@ -96,19 +118,60 @@
                     regNoSeiri: $('#NO_NOSEIRI').val(),
                     nonNotifyType: $('#NonNotifyType').val(),
                     nonNotifyMemo: $('#NonNotifyMemo').val(),
-                    rttCd: $('#RttCd').val()
+                    rttCd: $('#RttCd').val(),
+                    cameraCode: $('#CD_GCAMERA').val(),
+                    CstmrCd: @Model.CdCstmr
                 },
                 success: function (data) {
-                    SC9L20124_ClosePopUp();
+                    if (data == "0") {
+                        // 正常終了時
+                        SC9L20124_ClosePopUp();
+                    }
+                    else {
+                        // 異常終了時
+                        alert(data);
+                        $("#SC9L20124_Loading").hide();
+                        SC9L20124_ClosePopUp();
+                    }
                 }
             });
         });
 
         function SC9L20124_ClosePopUp() {
 
-            // TODO:親画面のPopUpを閉じるJavaScriptを実行
-            alert("Call SC9L20124_ClosePopUp");
+            $("#SC9L20124_Loading").hide();
+
+            if ((typeof window.parent.SC9L20124ClosePopUp) !== "function") {
+                return;
+            }
+            window.parent.SC9L20124ClosePopUp();
         }
+
+        //入力文字バイト数チェック
+        $('#NonNotifyMemo').bind('input', function () {
+            //入力文字列を取得
+            var memo = $(this).val();
+            //入力文字列のバイト数保持
+            var w = 0;
+            //文字数分繰り替えす
+            for (var i = 0; i < memo.length; i++) {
+                var c = memo.charCodeAt(i);
+                //半角文字の場合は1バイト加算
+                if ((c >= 0x0001 && c <= 0x007e) || (0xff60 <= c && c <= 0xff9f)) {
+                    w++;
+                }
+                //全角文字の場合は2バイト加算
+                else {
+                    w += 2;
+                }
+                //バイト数が60バイトより大きい場合は末尾の入力文字を除去してテキストボックスに設定
+                if (w > 60) {
+                    memo = memo.substr(0, i);
+                    $(this).val(memo);
+                    break;
+                }
+            }
+        });
 
     });
 </script>

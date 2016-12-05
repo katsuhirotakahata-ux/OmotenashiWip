@@ -1,0 +1,66 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
+
+@if (Model.FaceAreaData != null && Model.FaceAreaData.FaceChipList != null)
+{
+    foreach (var item in Model.FaceAreaData.FaceChipList)
+    {
+        <div class="faceChip">
+            <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
+            <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
+            <input type="hidden" id="KaoKokyakuId" value="@item.CdCstmr" />
+            <div class="faceChipDelImg"></div>
+            <div class="faceChipOverlay"></div>
+            <div class="faceChipImg">
+                <img src="@item.MjSkaoimg"/>
+            </div>
+            
+            @if (!string.IsNullOrEmpty(item.KbZyoutai) && item.KbZyoutai.Equals("4"))
+            {
+                <div class="faceChipInfo">
+                    <ul>
+                        @if (string.IsNullOrWhiteSpace(item.KnSisei) && string.IsNullOrWhiteSpace(item.KnSimei))
+                        {
+                            <li><div class="faceChipSimei Ellipsis">@Model.GetKokyakuMei(item.KnSSisei, item.KnSSimei)</div></li>
+                            <li>様</li>
+                            <li><div class="faceChipSimei Ellipsis">(@Model.FaceAreaData.GetZokugaraName(item.KbZokugara))</div></li>
+                        }
+                        else
+                        {
+                            <li><div class="faceChipZokugara Ellipsis">@Model.GetKokyakuMei(item.KnSisei, item.KnSimei)</div></li>
+                            <li>様</li>
+                            <li></li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    }
+}
+
+<script type="text/javascript">
+    $(function () {
+        //// 顔情報チップのイベント
+        //initFaceChip();
+
+        //function initFaceChip() {
+        //    // 独自イベント設定
+        //    $('div.faceChip').setChipEvent({ holdTimeInterval: 0 });
+        //}
+
+        //顧客チップdraggableイベント
+        $(".faceChip").draggable({
+            helper: "clone",
+            containment: "document",
+            start: function (event, ui) {
+                isOperation = true;
+                // ﾄﾞﾗｯｸﾞ対象を半透明へ
+                $(this).css({ opacity: 0.3 });
+            },
+            stop: function (event, ui) {
+                isOperation = false;
+                // ﾄﾞﾗｯｸﾞ対象を半透明から解除
+                $(this).css({ opacity: 1 });
+            }
+        });
+    });
+</script>

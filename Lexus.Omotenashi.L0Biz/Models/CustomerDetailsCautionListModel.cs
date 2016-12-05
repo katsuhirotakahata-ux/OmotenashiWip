@@ -39,6 +39,18 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public int CdCstmr { get; set; }
 
         /// <summary>
+        /// 重要メモ
+        /// </summary>
+        [JsonProperty(PropertyName = "zyuyoMemo")]
+        public string MjZyuyoMem { get; set; }
+
+        /// <summary>
+        /// SMBメモ
+        /// </summary>
+        [JsonProperty(PropertyName = "smbMemo")]
+        public string MjSmbMem { get; set; }
+
+        /// <summary>
         /// 留意事項リスト
         /// </summary>
         [JsonProperty(PropertyName = "cautionList")]

@@ -429,9 +429,9 @@ OC9L00210.adjustTabSize = function() {
 OC9L00210.addTodo = function(todo) {
   OC9L00210.rowCount++;
   todo.id = 'OC9L00210-row' + OC9L00210.rowCount;
-  $('#' + OC9L00210.getProcTabId(todo.proc)).addClass(DATA_EXSITS_TAB_CLASS);
+  $('#' + OC9L00210.getProcTabId(todo.proc)).addClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
   OC9L00210.addTodoList(OC9L00210.getProcListId(todo.proc), todo);
-  $('#OC9L00210-tb5').addClass(DATA_EXSITS_TAB_CLASS);
+  $('#OC9L00210-tb5').addClass(OC9L00206.DATA_EXSITS_TAB_CLASS);
   OC9L00210.addTodoList('OC9L00210-all', todo);
 };
 
@@ -447,11 +447,11 @@ OC9L00210.addTodoList = function(listId, todo) {
   }
   if (listId == 'OC9L00210-all') {
     tr.attr('id', todo.id + '-all');
-    tr.append(OC9L00210.createTextCol('OC9L00210-content-col', todo.content));
-    tr.append(OC9L00210.createTextCol('OC9L00210-proc-col', OC9L00210.getProcName(todo.proc)));
-    tr.append(OC9L00210.createTextCol('OC9L00210-notice-col', todo.notice));
-    tr.append(OC9L00210.createTextCol('OC9L00210-staff-col', OC9L00210.getStaffName(todo.staffCd)));
-    tr.append(OC9L00210.createInputCheckCol('OC9L00210-check-col', 'OC9L00210-check', todo.checked));
+    tr.append(OC9L00210.createTextCol('OC9L00210-content-col-all', todo.content));
+    tr.append(OC9L00210.createTextCol('OC9L00210-proc-col-all', OC9L00210.getProcName(todo.proc)));
+    tr.append(OC9L00210.createTextCol('OC9L00210-notice-col-all', todo.notice));
+    tr.append(OC9L00210.createTextCol('OC9L00210-staff-col-all', OC9L00210.getStaffName(todo.staffCd)));
+    tr.append(OC9L00210.createInputCheckCol('OC9L00210-check-col-all', 'OC9L00210-check', todo.checked));
   } else {
     tr.attr('id', todo.id);
     tr.append(OC9L00210.createInputTextCol('OC9L00210-content-col', 'OC9L00210-content', todo.content, 50));

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
@@ -31,6 +32,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
         #endregion
 
+        #region プロパティ
+
+        /// <summary>
+        /// 重複チェックエラー
+        /// </summary>
+        private int overlapNonNotificationInfo = -2;
+
+        #endregion
+
+
         #region 公開関数
 
         /// <summary>
@@ -43,13 +54,15 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public SC9L20124Model GetViewModel(string kaisyaCd, string tenpoCd, decimal notifyVisitId) 
         {
             SC9L20124Model model = new SC9L20124Model();
+            DataTable dt = this.DbContext.SC9L20124Repository.GetNotifyVisitInfo(notifyVisitId);
+
+            if (dt.Rows.Count < 1)
+            {
+                return null;
+            }
 
             // 来店通知情報を取得
-            TVWL201TDTO dto = GetNotifyVisitInfo(notifyVisitId);
-            model.KjRikusim = dto.KjRikusim;
-            model.KbNosyasyu = dto.KbNosyasyu;
-            model.CdNogyotai = dto.CdNogyotai;
-            model.NoNoseiri = dto.NoNoseiri;
+            CommonUtil.SetDTOValueFromDataTable(model, dt);
 
             // 非通知種別を取得
             model.NonNotificationTypeList = GetNonNotificationTypeInfo(kaisyaCd, tenpoCd);
@@ -60,17 +73,24 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// 非通知情報の登録
         /// </summary>
-        /// <param name="entity">TVWL208TテーブルEntity</param>
+        /// <param name="regNoRikusi">登録No陸支名称</param>
+        /// <param name="regNoSyasyu">登録No車種コード</param>
+        /// <param name="regNoGyotai">登録No業態コード</param>
+        /// <param name="regNoSeiri">登録No整理番号</param>
+        /// <param name="nonNotifyType">非通知種別</param>
+        /// <param name="nonNotifyMemo">非通知メモ</param>
         /// <param name="rttCd">来店通知ID</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="syainNm">社員名</param>
         /// <returns>処理結果</returns>
         public int CreateNonNotificationInfo(string regNoRikusi, string regNoSyasyu, string regNoGyotai, string regNoSeiri, string nonNotifyType
-                                    , string nonNotifyMemo, decimal rttCd, string kaisyaCd, string tenpoCd, string syainCd, string syainNm
-                                    , string appId)
+                                    , string nonNotifyMemo, decimal rttCd, string kaisyaCd, string tenpoCd, string syainNm)
         {
             
             DateTime nowDate = DateTime.Now;
 
-            TVWL208TDTO dto = new TVWL208TDTO() {
+            TVWL228TDTO dto = new TVWL228TDTO() {
                 CdKaisya = kaisyaCd,
                 CdTenpo = tenpoCd,
                 KjRikusim = regNoRikusi,
@@ -80,14 +100,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 CdHtsyubetu = nonNotifyType,
                 MjHtmemo = nonNotifyMemo,
                 DtHttr = nowDate,
-                KjHttrmei = syainNm,
-                DtSakusei = nowDate,
-                DtKosin = nowDate,
-                CdSksisya = syainCd,
-                CdKsnsya = syainCd,
-                CdSksikino = appId,
-                CdKsnkino = appId
+                KjHttrmei = syainNm
             };
+
+            //非通知車両情報の重複チェック
+            bool result = this.DbContext.SC9L20124Repository.GetNonNotificationInfo(kaisyaCd, tenpoCd, regNoRikusi, regNoSyasyu, regNoGyotai, regNoSeiri);
+            //重複する非通知車両情報が存在した場合
+            if(!result)
+            {
+                return overlapNonNotificationInfo;
+            }
 
             // 非通知車両IDを取得
             dto.CdHtsyaryo = this.DbContext.SC9L20124Repository.GetHtsyaryoCd();
@@ -99,40 +121,41 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <summary>
         /// Push通知処理
         /// </summary>
-        public void SendPush() 
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tenpoCd">カメラコード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        public void SendPush(string kaisyaCd, string tenpoCd, string cameraCode, decimal rttCd)
         {
-            // TODO:Push処理を実装
+            L0ServiceContext l0ServiceContent = new L0ServiceContext("SC9L20124");
 
+            // SC9L20115 管理ﾓﾆﾀｰへPush通知
+            Dictionary<string, string> SC9L20115Params = new Dictionary<string, string>();
+            SC9L20115Params.Add("CAMERACODE", cameraCode);
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2190", SC9L20115Params);
+
+            // SC9L20125 非通知設定管理へPush通知
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2300", null);
+
+            // SC9L30302 お客様行先管理へPush通知
+            Dictionary<string, string> SC9L30302Params = new Dictionary<string, string>();
+            SC9L30302Params.Add("kaisyaCd", kaisyaCd);
+            SC9L30302Params.Add("tenpoCd", tenpoCd);
+            SC9L30302Params.Add("rttCd", rttCd.ToString());
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "4220", SC9L30302Params);
+
+            // SC9L30402 駐車エリア管理へPush通知
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "4230", null);
         }
         #endregion
 
         #region 非公開関数
         /// <summary>
-        /// 来店通知情報を取得
-        /// </summary>
-        /// <returns>来店通知DTO</returns>
-        private TVWL201TDTO GetNotifyVisitInfo(decimal notifyVisitId)
-        {
-            // 来店通知情報を取得
-            DataTable dt = this.DbContext.SC9L20124Repository.GetNotifyVisitInfo(notifyVisitId);
-
-            if (dt.Rows.Count < 1)
-            {
-                return null;
-            }
-
-            TVWL201TDTO dto = new TVWL201TDTO();
-            CommonUtil.SetDTOValueFromDataTable(dto, dt);
-
-            return dto;
-        }
-
-        /// <summary>
         /// 非通知種別情報を取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>非通知種別情報</returns>
-        private Dictionary<string, string> GetNonNotificationTypeInfo(string kaisyaCd, string tenpoCd)
+        private List<NonNotifyTypeData> GetNonNotificationTypeInfo(string kaisyaCd, string tenpoCd)
         {
             // 非通知種別情報を取得
             DataTable dt = this.DbContext.SC9L20124Repository.GetNonNotificationTypeInfo(kaisyaCd, tenpoCd);
@@ -142,16 +165,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 return null;
             }
 
-            List<TVWL202MDTO> list = new List<TVWL202MDTO>();
+            List<NonNotifyTypeData> list = new List<NonNotifyTypeData>();
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
 
-            Dictionary<string, string> retList = new Dictionary<string, string>();
-            foreach (var item in list)
-            {
-                retList.Add(item.CdHtsyubetu, item.MjHtnm);
-            }
-
-            return retList;
+            return list;
         }
 
         #endregion

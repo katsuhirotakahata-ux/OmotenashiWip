@@ -1,0 +1,181 @@
+﻿/**
+ * @fileOverview 呈茶実績登録(SC9L30304).
+ */
+body {
+    background-color: transparent;
+    height: 790px;
+    width: 610px;
+}
+.L30304-Popup {
+    height: 100%;
+    width: 100%;
+}
+.L30304-Body {
+    height: 90%;
+    margin: auto 5%;
+}
+.L30304-Title-Bar {
+    display: inline-block;
+}
+.L30304-Title-Bar .L30304-Delete {
+    padding: 2px 2px 0 0;
+    position: absolute;
+    right: 0;
+}
+.L30304-Settings-Title {
+    color: #7f6000;
+    font-size: 12px;
+    margin-top: 5%;
+    margin-left: 10%;
+}
+.L30304-Settings-Body{
+    background-color: #d8d8d8;
+    background: -ms-linear-gradient(bottom, #d8d8d8, #fff 50%, #d8d8d8);
+    border: solid 1px #000;
+    border-radius: 6px;
+    box-shadow: 2px 2px 6px 1px #0f0f0f;
+    cursor:pointer;
+    margin-left: 94%;
+    width: 55px;
+}
+.L30304-Settings-Gear input {
+    margin-left: 25%;
+    width: 28px;
+}
+.L30304-Tag-TableNo {
+    font-size: 17px;
+    position: relative;
+}
+.L30304-Tag-TArea {
+    position: absolute;
+    bottom: 0;
+}
+.L30304-TableNo-Select {
+    background-color: gray;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 22px;
+    height: 7%;
+    margin: 3% 0;
+    padding: 10px 0 6px 0;
+    text-align: center;
+}
+.L30304-TableNo-Select2 {
+    background-color: gray;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 22px;
+    height: 7%;
+    margin: 3% 0;
+    padding: 0 0 6px 0;
+    text-align: center;
+}
+.L30304-TableNo-Select2 div[class^="L30304-TableNo-Arrow-"] {
+    /*background-color: red;*/
+    display: inline-block;
+    font-size: 1.3em;
+    margin-top: 7px;
+    width: 7%;
+}
+.L30304-TableNo-Select2 .L30304-TableNo-Arrow-Before {
+    transform: rotate( -90deg );
+ }
+.L30304-TableNo-Select2 .L30304-TableNo-Arrow-Next {
+    transform: rotate( 90deg );
+}
+.L30304-TableNo-Select2 .L30304-TableNo-Data {
+    display: inline-block;
+    font-size: 1.3em;
+    padding: 6px 0 5px 0;
+    width: 10%;
+}
+/*↓ テスト用のデータ ↓*/
+/*.L30304-TableNo-Select2 #L30304-TableNo-Data-11,
+.L30304-TableNo-Select2 #L30304-TableNo-Data-18,
+.L30304-TableNo-Select2 #L30304-TableNo-Data-19,
+.L30304-TableNo-Select2 #L30304-TableNo-Data-20 {
+    display: none;
+}*/
+.L30304-TableNo-Select2 #L30304-TableNo-Data-12 {
+    /*border: double 1px #ff3c00;
+    background: rgba(237,125,49,0.4);*/
+}
+/*↑ テスト用のデータ ↑*/
+.L30304-TableNo-Select .L30304-TableNo-Select-Triangle-Left,
+.L30304-TableNo-Select .L30304-TableNo-Select-Triangle-Right {
+    padding-bottom: 3px;
+}
+.L30304-TableNo-Select .L30304-TableNo-Select-Triangle-Left {
+    transform: rotate( -90deg );
+}
+.L30304-TableNo-Select .L30304-TableNo-Select-Triangle-Right {
+    transform: rotate( 90deg );
+}
+.L30304-TableNo-Select .L30304-TableNo-Select-Modding-bg {
+    background: rgba(237,125,49,0.4);
+    border: double 1px #ff3c00;
+    padding: 9px 0 11px 0;
+}
+.L30304-Scrollbar {
+    height: 71%;
+    margin-right: -15px;
+    overflow-y: scroll;
+    scrollbar-base-color:#414141;
+    scrollbar-track-color:#414141;
+    scrollbar-face-color:#414141;
+    scrollbar-shadow-color:#414141;
+    scrollbar-darkshadow-color:#414141;
+    scrollbar-highlight-color:#414141;
+    scrollbar-3dlight-color:#414141;
+    scrollbar-arrow-color:#414141;
+    filter:chroma(color=#414141);
+}
+.L30304-Table {
+    background-color: #fff;
+    width: 100%;
+}
+.L30304-Table tr td {
+    vertical-align: middle;
+}
+.L30304-Table .L30304-Table-Head {
+    font-size: 25px;
+    height: 40px;
+    text-align: center;
+}
+.L30304-Table .L30304-Table-Row {
+    height: 110px;
+    width: 100%;
+}
+.L30304-Table .L30304-Table-Column-Left{
+    height: 100%;
+    width: 30%;
+}
+.L30304-Table .L30304-Table-Column-Left input {
+    cursor: default;
+    height: 100px;
+    display: block;
+    margin: 5px auto;
+}
+.L30304-Table .L30304-Table-Column-Right {
+    padding-left: 10px;
+    font-size: 25px;
+}
+.L30304-Table .L30304-Table-Column-Right select {
+    height: 40px;
+    font-size: 30px;
+    width: 96%;
+}
+.L30304-Buttons {
+    height: 10%;
+    margin: 2% 0;
+    width: 100%;
+}
+.L30304-Buttons .L30304-btnCancel,
+.L30304-Buttons .L30304-btnRegist {
+    font-size: 1.0em;
+    padding: 16px 30px;
+    width: 44%;
+}
+.L30304-Buttons .L30304-btnCancel {
+    margin-right: 10%;
+}

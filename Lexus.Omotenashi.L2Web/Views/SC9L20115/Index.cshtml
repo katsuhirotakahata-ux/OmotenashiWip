@@ -1,33 +1,43 @@
 ﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20115Model
 @{
-    Layout = null;
+    ViewBag.Title = "ReceptionBoard";
 }
 
-<!DOCTYPE html>
-<html lang="">
-<head>
-    <meta charset="UTF-8">
-    <title>ReceptonBoard</title>
-    <meta name="Author" content="" />
+@section header{
     <!-- CSS -->
-    <link rel="stylesheet" type="text/css" href="~/Content/Common.css">
-    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css?20161019161200">
+    <link rel="stylesheet" type="text/css" href="~/Content/themes/base/jquery-ui.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/L2Common.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/L2Common_PC.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/Management.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/Management_PC.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/SC9L20115.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/OC9L00203.css">
     <!-- script -->
+    <script>
+        var PUSH_SERVER_IP = '@WebUtil.PushServer';
+    </script>
     <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/jquery-ui-1.12.1.min.js"></script>
     <script type="text/javascript" src="~/Scripts/icrop.push.Lexus.js"></script>
+    <script type="text/javascript" src="~/Scripts/jquery.cookie.js"></script>
     <script type="text/javascript" src="~/Scripts/common.js?1"></script>
-    <script type="text/javascript" src="~/Scripts/ReceptionBoardJson.js"></script>
-    <script type="text/javascript" src="~/Scripts/SC9L20115.js?20161006212000"></script>
+    <script type="text/javascript" src="~/Scripts/L2Common.js?20161025000002"></script>
+    <script type="text/javascript" charset="SJIS" src="~/Scripts/OC9L00203.js?20161025000002"></script>
+    <script type="text/javascript" src="~/Scripts/SC9L20115.js?20161025000003"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00402PopUp.js?20161130000008")"></script>
+    
     <script>
         // プッシュID登録
         icrop.getUser = function () {
-            return '@Model.PushUserId'
+                return '@Model.PushUserId'
         };
+
         // 通知履歴ボタン押下
         $(function () {
-            $('#btnNofHis').on('click', function (e) {
+            // SC9L20125_非通知設定管理へ遷移
+            $("#MngBtnNofSet").on("click", function () {
                 $("#divLoadingIcon").show();
-                location.href = '@Url.Content("~/SC9L20121/")';
+                location.href = '@Url.Content("~/SC9L20125/")';
             });
         });
 
@@ -36,18 +46,14 @@
             e.src = '@Url.Content("~/Image/SC9L20115/Car000.png")';
             setTimeout(function () { e.src = p; }, 1000);
         }
+
+        SC9L00402.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00402")');
     </script>
-</head>
-<body">
-@*    <!-- audio -->
-    <audio id="sound-file" preload="auto">
-        <source src="../Sound/003.mp3" type="audio/mp3">
-    </audio>
-    <!-- end audio -->
-*@
+}
+
     <!-- Loading -->
     <div id="divLoadingIcon">
-        <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
     </div>
     <!-- End Loading -->
 
@@ -56,53 +62,134 @@
     <!-- End Overlay -->
 
     <!-- Header -->
+@*
     <div id="headerArea" class="header">
-        <div class="log">
-            <img id="Logo" src="@Url.Content("~/Image/log.png")" alt="">
+        <div class="headerLogo">
+            <img id="Logo" src="@Url.Content("~/Image/Common/Logo.png")" alt="">
         </div>
-        <div class="title">ReceptionBoard</div>
-        <input type="hidden" id="tanmatuCd" value="@Model.cdTanmatu" />
-        <input type="hidden" id="zyogaiCd" value="@Model.cdZyogai" />
+        <div class="headerTitle">ReceptionBoard</div>
+        <div class="dateTime"></div>
     </div>
+*@
     <!-- End Header -->
 
     <!-- MainArea -->
-    <div id="mainArea">
-        <div id="contentsArea">
-            <div id="contentsLeft">
-                <div class="section-col visitArea">
-                    <div class="visitHeader">来店通知リスト</div>
-                    <div class="visitScroll">
-                        @Html.Partial("_RaitenList", Model);
-                    </div>
+    <div id="mainArea" class="main">
+        <div id="ContentsArea">
+            <!-- AndonArea -->
+            <div id="VisitNotifyAndonArea">
+                @Html.Partial("_AndonArea", Model)
+            </div>
+            <!-- End AndonArea -->
+            
+            <!-- ContorlerArea -->
+            <div id="VisitContorlerArea">
+                <select id="SeachTypeSel"  class="seachSelect">
+                    <option value="1">ナンバー</option>
+                    <option value="2">顧客氏名</option>
+                </select>
+                <input id="SeachText" type="text" class="seachTxt" value="" />
+                <input id="SeachBtn" type="button" class="seachBtn" value="検索" />
+                <input id="SeachClearBtn" type="button" class="clearBtn" value="クリア" />
+                
+                <div id="MngBtnAdd" class="MngChip">
+                    <div class="MngChipTitle">追加</div>
+                    <div class="MngChipIcon MngAdd"></div>
+                </div>
+
+@* 
+                <div id="MngBtnCarWash" class="MngChip">
+                    <div class="MngChipTitle">洗車待ち時間</div>
+                    <div id="CarWashWaitTime" class="MngChipTitle CarWashTxt">90</div>
+                    <div class="MngChipTitle CarWashTxt2">min</div>
+                </div>
+*@
+
+                <div id="MngBtnNofSet" class="MngChip">
+                    <div class="MngChipTitle">非通知設定</div>
+                    <div class="MngChipIcon MngNofSet"></div>
                 </div>
             </div>
-            <div id="contentsRight">
-                <div class="section-col MngArea">
-                    <div class="visitHeader visitHeaderRotate">
-                        <div class="FontRotate" style="right: 400px">管</div>
-                        <div class="FontRotate" style="left: 400px">理</div>
+            <!-- End ContorlerArea -->
+
+            <!-- FaceAuthenticationArea -->
+            <div id="FaceAuthenticationArea">
+                <div class="faceAuthentication">          
+                    <div class="faceListLeftArrow">
+                        <select id="raitenKbn" class="raitenSel">
+                            @if (Model.FaceAreaInitDispType == "01")
+                            {
+                                <option value="01" selected="selected">午前中</option>
+                                <option value="02">午後</option>
+                            }
+                            else
+                            {
+                                <option value="01">午前中</option>
+                                <option value="02" selected="selected">午後</option>
+                            }
+                        </select>
                     </div>
-                    <div class="MngScroll">
-                        <div id="btnNofHis" class="MngChip">
-                            <div class="MngChipTitle">通知履歴</div>
-                            <div class="MngChipIcon MngNofHis"></div>
+                    <div id="faceListLoading" class="SC9L20115_Loading">
+                        <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
+                    </div>
+                    <div id="FaceListArea" class="faceList">
+                        @Html.Partial("_FaceList", Model)
+                    </div>
+@*                    <div class="faceListRightArrow">
+                        <div class="faceChipDeleteBtn"></div>
+                    </div>*@
+                </div>
+            </div>
+            <!-- End FaceAuthenticationArea -->
+            
+            <!-- VisitNotifyListArea -->
+            <div id="VisitNotifyListArea">
+                <div class="section visitNotifyList">
+                    <div>
+                        <div id="VisitListAreaTab" class="tabHeader active" data-idx="1">来　店</div>
+                        <div id="StoreListAreaTab" class="tabHeader" data-idx="2">店　内</div>
+                        <div id="ClosedListAreaTab" class="tabHeader" data-idx="3">退　店</div>
+                        <div id="DeleteListAreaTab" class="tabHeader" data-idx="4">削　除／非通知</div>
+                        <div class="sectionHeaderbg">
+                            @*<div id="PrinterSettingBtn" class="printerSetting"></div>*@
+                            <div id="CameraSettingBtn" class="notificationSetting"></div>
                         </div>
                     </div>
+                    
+                    <div id="visitListLoading" class="SC9L20115_Loading">
+                        <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+                    </div>
+
+                    <!--来店通知リスト-->
+                    <div id="VisitListArea" class="visitScroll" data-detail="1">
+                        @Html.Partial("_NotifyVisitList", Model)
+                    </div>
+
+                    <!--来店中リスト-->
+                    <div id="StoreListArea" class="visitScroll" data-detail="2" hidden>
+                        @Html.Partial("_ComingStoreList", Model)
+                    </div>
+
+                    <!--退店リスト-->
+                    <div id="ClosedListArea" class="visitScroll" data-detail="3" hidden>
+                        @Html.Partial("_ClosedList", Model)
+                    </div>
+
+                    <!--削除リスト-->
+                    <div id="DeleteListArea" class="visitScroll" data-detail="4" hidden>
+                        @Html.Partial("_DeleteList", Model)
+                    </div>
                 </div>
             </div>
+            <!-- End VisitNotifyListArea -->
+            
         </div>
+        
+        <!-- Setting Pop -->
+        <div id="GateCameraSetting" class="settingpopup" style="display: none;">
+            @Html.Partial("_GateCameraSetting", Model)
+        </div>
+        <!-- End Setting Pop -->
+
     </div>
     <!-- End MainArea -->
-
-    <!-- Footer -->
-    <!--
-    <div id="footerArea" class="footer">
-        <div id="exePush"></div>
-    </div>
-    -->
-    <!-- End Footer -->
-    <div id="exePush"></div>
-</body>
-</html>
-

@@ -1,0 +1,56 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20125Model
+<div class="NonNotifyVclListScroll">
+    @foreach (var item in Model.NonNotifyVclList)
+    {
+        <div class="NonNotifyVclChip">
+            <input class="NonNotifyVclId" type="hidden" value="@item.CdHtsyaryo"/>
+            <div class="NonNotifyVclChipInner">
+                <div class="NonNotifyVclChipLeft">
+                    <ul class="NonNotifyVclInfo">
+                        <li class="NonNotifyVclInfoRow">
+                            <div class="NonNotifyVclInfoTxt">@item.KjRikusim</div>
+                            <div class="NonNotifyVclInfoTxt">@item.KbNosyasyu</div>
+                        </li>
+                        <li class="NonNotifyVclInfoRow">
+                            <div class="NonNotifyVclInfoTxt">@item.CdNogyotai</div>
+                            <div class="NonNotifyVclInfoTxt">@item.NoNoseiri</div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="NonNotifyVclChipMiddle">
+                    <ul class="NonNotifyVclChipMiddleRow">
+                        <li>
+                            <div class="NonNofReasonTitle" >種別</div>
+                            <input class="NonNofReasonTxt" type="text" readonly value="@item.MjHtnm">
+                            <div class="NonNofReasonTitle" >登録日時</div>
+                            <input class="NonNofReasonTxt" type="text" readonly value="@if(item.DtHttr.Equals(new DateTime(0))){<text>-</text>}else{@item.DtHttr}">
+                        </li>
+                        <li>
+                            <div class="NonNofReasonTitle" >メモ</div>
+                            <input class="NonNofReasonTxt" type="text" readonly value="@item.MjHtmemo">
+                            <div class="NonNofReasonTitle" >登録者</div>
+                            <input class="NonNofReasonTxt" type="text" readonly value="@item.KjHttrmei">
+                        </li>
+                    </ul>
+                </div>
+                <div class="NonNotifyVclChipRight">
+                    <input class="deleteBtn" type="button" value="解除"/>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        // 削除ボタン押下
+        $('.NonNotifyVclListScroll').on('click', '.deleteBtn', function (e) {
+            target = $(this).parents(".NonNotifyVclChip").get(0);
+            $('#ParamHtsyaryoCd').val($(target).children('.NonNotifyVclId').val());
+            $('#ParamNonNotifyType').val($('#NonNofTypeSel').val());
+            $('#ParamMemo').val($('#memoTxt').val());
+            $('#ParamRegNumber').val($('#regNoTxt').val());
+            $('#DeleteBtnDummy').click();
+        });
+    });
+</script>

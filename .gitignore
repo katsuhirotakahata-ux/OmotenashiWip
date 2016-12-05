@@ -154,7 +154,7 @@ PublishScripts/
 # NuGet Packages 
 *.nupkg 
 # The packages folder can be ignored because of Package Restore 
-# **/packages/* 
+**/packages/* 
 # except build/, which is used as an MSBuild target. 
 !**/packages/build/ 
 # Uncomment if necessary however generally it will be regenerated when needed 
@@ -288,3 +288,5 @@ paket-files/
 /Lexus.Omotenashi.L3Web/bin
 /Lexus.Omotenashi.L4Web/bin
 /Lexus.Omotenashi.L1Batch/obj/Debug
+/Lexus.Omotenashi.L1Batch/bin/Debug
+*.user

@@ -1,0 +1,268 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Data;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0DbAccess;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L0Biz.Service
+{
+    /// <summary>
+    /// 来店通知情報操作API
+    /// </summary>
+    class NotifyVisitInfomationService : BaseService<L0ServiceContext, L0DbAccessContext>, INotifyVisitInfomationService
+    {
+        #region コンストラクタ
+
+        public NotifyVisitInfomationService(L0ServiceContext serviceContext)
+            : base(serviceContext)
+        {
+        }
+
+        #endregion
+
+        #region 公開定数
+
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public static class ResultCode
+        {
+            ///<summary>
+            /// 正常終了
+            ///</summary>
+            public static readonly string Success = "0";
+        }
+
+        #endregion
+
+        #region 公開関数
+
+        /// <summary>
+        /// 来店通知IDから来店通知テーブルの情報を取得する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        public NotifyVisitModel Select(decimal NotifyVisitID)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+
+            return GetRaitenTuti(NotifyVisitID);
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの応対SC社員コードを更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="OutaiSc">応対SC社員コード</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateOutaiSC(decimal NotifyVisitID, string OutaiSc)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+
+            // キー情報の来店通知IDに紐づく来店通知情報を取得
+            NotifyVisitModel model = GetRaitenTuti(NotifyVisitID);
+
+            // 来店通知の応答SCコードを更新
+            this.DbContext.NotifyVisitInfomation.UpdateOutaiSC(new TVWL225TDTO() {
+                CdRtt = NotifyVisitID,
+                CdOutaisc = OutaiSc
+            });
+
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの顧客情報に関連する部分を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="Kokyaku">おもてなし_顧客基本Model(名義人用)</param>
+        /// <param name="Siyosha">おもてなし_顧客基本Model(使用者用)</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateCstmr(decimal NotifyVisitID, OmotenashiKokyakuModel Kokyaku, OmotenashiKokyakuModel Siyosha)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+
+            // おもてなし_顧客基本Model(名義人用)
+            if (Kokyaku == null)
+            {
+                throw new ArgumentException("Invalid value of argument [Kokyaku]");
+            }
+
+            // キー情報の来店通知IDに紐づく来店通知情報を取得
+            NotifyVisitModel model = GetRaitenTuti(NotifyVisitID);
+
+            // スタッフマスタ情報を取得
+            DataTable dtStaff = this.DbContext.NotifyVisitInfomation.GetStaffMaster(model.CdKaisya, model.CdTenpo, Kokyaku.CdStaff);
+
+            // 更新用DTO作成(名義人情報で初期化)
+            TVWL225TDTO dto = new TVWL225TDTO() 
+            {
+                CdRtt = model.CdRtt,
+                CdCstmr = Kokyaku.CdCstmr,
+                KnOkyakuse = Kokyaku.KnOkyakuse,
+                KnOkyakume = Kokyaku.KnOkyakume,
+                KjOkyakum = Kokyaku.KjOkyakum,
+                KjKyyobit1 = Kokyaku.KjKyyobit1,
+                KjKyayobi1 = Kokyaku.KjKyayobi1,
+                KjKyyobit2 = Kokyaku.KjKyyobit2,
+                KjKyayobi2 = Kokyaku.KjKyayobi2
+            };
+
+            // スタッフ情報が取得できた場合
+            if (dtStaff.Rows.Count > 0)
+            {
+                dto.KjTanscmei = dtStaff.Rows[0]["KJ_TANSCMEI"].ToString();
+                dto.KjTanscpmei = dtStaff.Rows[0]["KJ_TANSCPMEI"].ToString();
+            }
+
+            // お客様名同一フラグ
+            if (Siyosha == null || Kokyaku.CdCstmr != Siyosha.CdCstmr)
+            {
+                dto.KbOnaji = "1";
+            }
+            else
+            {
+                dto.KbOnaji = "0";
+            }
+
+            // 使用者情報を保持
+            bool isSiyosya = false;
+            if (Siyosha != null)
+            {
+                dto.KnSiyosei = Siyosha.KnOkyakuse;
+                dto.KnSiyomei = Siyosha.KnOkyakume;
+                dto.KjSiyom = Siyosha.KjOkyakum;
+                isSiyosya = true;
+            }
+
+            // 新規フラグ
+            if (string.IsNullOrWhiteSpace(Kokyaku.KnOkyakume) && string.IsNullOrWhiteSpace(Kokyaku.KnOkyakuse))
+            {
+                dto.FgNew = "1";
+            }
+            else
+            {
+                dto.FgNew = "0";
+            }
+
+            // 特別関係有無フラグ
+            if (string.IsNullOrWhiteSpace(Kokyaku.KjKyayobi1) && string.IsNullOrWhiteSpace(Kokyaku.KjKyayobi2))
+            {
+                dto.FgTokubetu = "0";
+            }
+            else
+            {
+                dto.FgTokubetu = "1";
+            }
+
+            // 来店通知の顧客情報を更新
+            this.DbContext.NotifyVisitInfomation.UpdateCustomerInfo(dto, isSiyosya);
+
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの車両情報に関連する部分を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="Syaryo">おもてなし_車両基本Model</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateVcl(decimal NotifyVisitID, OmotenashiSyaryoModel Syaryo)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+
+            // おもてなし_車両基本Model(名義人用)
+            if (Syaryo == null)
+            {
+                throw new ArgumentException("Invalid value of argument [Syaryo]");
+            }
+
+            // キー情報の来店通知IDに紐づく来店通知情報を取得
+            NotifyVisitModel model = GetRaitenTuti(NotifyVisitID);
+
+            // 購入店舗名称を取得
+            DataTable dtTenpo = this.DbContext.NotifyVisitInfomation.GetTenpoInfo(Syaryo.CdHankaisy, Syaryo.CdHantenpo);
+
+            // 更新用DTO作成(名義人情報で初期化)
+            TVWL225TDTO dto = new TVWL225TDTO()
+            {
+                CdRtt = model.CdRtt,
+                CdVcl = Syaryo.CdVcl,
+                MjSyasyu = Syaryo.MjSyamei,
+                MjColor = Syaryo.MjColor,
+                DtShodo = Syaryo.DdSyotoro
+            };
+
+            // 店舗情報が取得できた場合
+            if (dtTenpo.Rows.Count > 0)
+            {
+                dto.MjKonyutenpo = dtTenpo.Rows[0]["KJ_TENTANMS"].ToString();
+            }
+
+            // 来店通知の車両情報を更新
+            this.DbContext.NotifyVisitInfomation.UpdateVclInfo(dto);
+
+            return ResultCode.Success;
+        }
+
+        #endregion
+
+        #region 非公開メソッド
+
+        /// <summary>
+        /// 来店通知情報を取得する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        private NotifyVisitModel GetRaitenTuti(decimal NotifyVisitID)
+        {   
+            DataTable dt = this.DbContext.NotifyVisitInfomation.GetNotifyVisitInfo(NotifyVisitID);
+        
+            // 該当データがない場合は例外創出
+            if(dt.Rows.Count == 0)
+            {
+                throw new ApplicationException("TVWL225T does not exist");
+            }
+
+            NotifyVisitModel model = new NotifyVisitModel();
+            CommonUtil.SetDTOValueFromDataTable(model, dt);
+
+            return model;
+        }
+
+        #endregion
+
+    }
+}

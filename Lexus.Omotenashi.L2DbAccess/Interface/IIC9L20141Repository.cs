@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Lexus.Omotenashi.L2DbAccess.Interface
+{
+    /// <summary>
+    /// IC9L20141_来店目的登録IFのデータアクセスクラスInterface
+    /// </summary>
+    public interface IIC9L20141Repository
+    {
+        /// <summary>
+        /// 来店目的情報を更新
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="mokutekiCd">来店目的コード</param>
+        /// <param name="mokutekiMj">来店目的名称</param>
+        /// <param name="matiazukariKb">待ち/外出区分</param>
+        /// <param name="modoriDd">戻り予定日</param>
+        /// <param name="modoriTm">戻り予定日時</param>
+        /// <returns>処理結果</returns>
+        int UpdateIC9L20141(decimal rttCd, decimal mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm);
+    }
+}

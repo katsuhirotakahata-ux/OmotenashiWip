@@ -1,0 +1,101 @@
+﻿@*スタッフ在店設定(SC9L30321)*@
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30321Model
+@{
+    ViewBag.Title = "ス タ ッ フ 在 店 設 定";
+    ViewBag.PopupSize = 2;
+    Layout = "~/Views/Shared/_PopupLayout.cshtml";
+}
+
+@using Lexus.Omotenashi.L3Biz.Models;
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30321.css")" />
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
+    <script src="@Url.Content("~/Scripts/SC9L30321.js")"></script>
+    <script>
+        L30321Model.RegistStaff = '@Url.Action("RegistStaffSchedule")';
+    </script>
+}
+<div style="width: 100%; height: 60%;">
+    <table id="set-option">
+        <tr id="txt-area">
+            <td colspan="1" class="txt-style">
+                <p>日付</p>
+            </td>
+            <td class="disp-style">
+                <div id="now_date">@DateTime.Now.ToString("yyyy/MM/dd (ddd)")</div>
+            </td>
+            <td colspan="1" class="txt-style">
+                <p>スタッフ</p>
+            </td>
+            <td>
+                <div id="scName" class="disp-style">@Model.StaffName</div>
+            </td>
+        </tr>
+        <tr id="L30321-drop-area">
+            <td colspan="1" class="txt-style">
+                <p>出退勤状況</p>
+            </td>
+            <td class="disp-style">
+                <select id="L30321-work-situation" class="select-drop">
+                    @foreach (var elm in Model.WorkCategoryList)
+                    {
+                        if (Model.Status.Trim() == elm.Code)
+                        {
+                            <option selected value="@elm.Code">@elm.Display</option>
+                        }
+                        else {
+                            <option value="@elm.Code">@elm.Display</option>
+                        }
+                    }
+                </select>
+            </td>
+            <td colspan="1" class="txt-style">
+                <p>行先</p>
+            </td>
+            <td class="disp-style">
+                <input disabled type="text" class="select-drop" id="L30321-destination" value="@Model.Destination"/>
+            </td>
+        </tr>
+        <tr id="back-area">
+            <td colspan="2"></td>
+            <td colspan="1" class="txt-style">
+                <p>戻時間</p>
+            </td>
+            <td class="disp-style">
+                <select id="L30321-back-time" class="select-drop" size="1">
+                    @{
+                        // TODO: 戻り時間の候補表示数確認
+                        var now = DateTime.Now;
+                        var round = 15;
+                        var offset = round - (now.Minute % round);
+                        IEnumerable<DateTime> dateList = Enumerable.Range(0, 48)
+                            .Select(i => i * round)
+                            .Select(m => now.AddMinutes(offset + m))
+                            .Where(d => now.Day == d.Day);
+                    }
+                    <option selected value="0">なし</option>
+                    @foreach (var date in dateList)
+                    {
+                        if (date.ToString("HH:mm") == Model.ReturnTime)
+                        {
+                            <option selected value="@date.ToString("yyyy/MM/dd HH:mm:00")">@date.ToString("HH:mm")</option>
+                        }
+                        else {
+                            <option value="@date.ToString("yyyy/MM/dd HH:mm:00")">@date.ToString("HH:mm")</option>
+                        }
+                    }
+                </select>
+            </td>
+        </tr>
+    </table>
+</div>
+<div id="foot">
+    <input id="btnCancel" class="L3-btn" type="button" value="キャンセル" />
+    <input id="btnRegist" class="L3-btn" type="button" value="登 録" />
+</div>

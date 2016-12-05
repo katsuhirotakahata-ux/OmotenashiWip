@@ -22,23 +22,23 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 姓名
         /// </summary>
-        [JsonProperty(PropertyName = "seiMei")]
-        public string KjSeiMei { get; set; }
-
-        /// <summary>
-        /// 続柄コード
-        /// </summary>
-        [JsonProperty(PropertyName = "zokugaraCd")]
-        public string CdZokugara { get; set; }
-
-        /// <summary>
-        /// 記念日名
-        /// </summary>
         [JsonProperty(PropertyName = "name")]
         public string Name { get; set; }
 
         /// <summary>
-        /// 記念日（8桁の文字: yyyyMMdd）
+        /// 続柄名称
+        /// </summary>
+        [JsonProperty(PropertyName = "relation")]
+        public string Relation { get; set; }
+
+        /// <summary>
+        /// 記念日名
+        /// </summary>
+        [JsonProperty(PropertyName = "event")]
+        public string Event { get; set; }
+
+        /// <summary>
+        /// 記念日（10桁の文字: yyyy/MM/dd）
         /// </summary>
         [JsonProperty(PropertyName = "date")]
         public string Date { get; set; }

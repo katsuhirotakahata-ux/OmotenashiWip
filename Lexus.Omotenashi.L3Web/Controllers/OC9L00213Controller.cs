@@ -1,0 +1,207 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L3Web.Controllers;
+
+namespace Lexus.Omotenashi.L0Web.Controllers
+{
+    public class OC9L00213Controller : BaseController<OC9L00213Model>
+    {
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public OC9L00213Controller()
+            : base(new OC9L00213Model())
+        {
+        }
+
+        //
+        // GET: /OC9L00213/
+
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        private L0ServiceContext l0ServiceContent = null;
+
+        /// <summary>
+        /// 来店者情報を読み込みます。
+        /// </summary>
+        /// <param name="KaisyaCode">会社コード</param>
+        /// <param name="TenpoCode">店舗コード</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>来店者情報</returns>
+        [HttpPost]
+        public object Load(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, string CustomerId, string ChipNo)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. KaisyaCode:{0}, TenpoCode:{1}, RaitenTutiId:{2}", KaisyaCode, TenpoCode, RaitenTutiId));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+            var person = l0Context.OC9L00213.Load(KaisyaCode, TenpoCode, RaitenTutiId);
+
+            @ViewData["person"] = person;
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return PartialView("_OC9L00213");
+        }
+
+        /// <summary>
+        /// 来店者情報を保存します。
+        /// </summary>
+        /// <param name="person">来店者情報</param>
+        /// <returns>正常終了時は"OK"</returns>
+        public ActionResult Commit(OC9L00213Model model)
+        {
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+
+            try
+            {
+                Log.Trace(string.Format("Begin."));
+                var watch = Stopwatch.StartNew();
+
+                if (model.visitorList == null)
+                {
+                    Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+                    return Json(new { ResultCode = "NOUPDATE", FaceChipList = "" });
+                }
+
+                foreach (OC9L00213VisitorModel visitor in model.visitorList)
+                {
+                    Log.Trace(string.Format("rttCd:{0}, kaotutiCd:{1}, cstmrCd:{2}, okyakuseKn{3}, okyakumeKn{4}, okyakumKj{5}, zokugaraKb{6}",
+                        visitor.rttCd, visitor.kaotutiCd, visitor.cstmrCd, visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb));
+                }
+
+                var deleteFlg = false;
+                List<decimal> deleteList = new List<decimal>();
+
+                // トランザクション開始
+                this.Context.Start();
+
+                List<object> faceChipList = new List<object>();
+                decimal newCstId = 0;
+
+                foreach (OC9L00213VisitorModel visitor in model.visitorList)
+                {
+                    switch (visitor.actionFlg)
+                    {
+                        case 0://add
+                            newCstId = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
+                                                                                           visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
+                            // 返却リストへ設定
+                            faceChipList.Add(new { KaoTutiId = visitor.kaotutiCd, CstmrId = newCstId });
+                            break;
+                        case 1://modify
+                            newCstId = l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
+                                                                                           visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
+                            // 返却リストへ設定
+                            faceChipList.Add(new { KaoTutiId = visitor.kaotutiCd, CstmrId = newCstId });
+                            break;
+                        case 2://del
+                            l0Context.FaceAuthenticationService.UnLinkFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd);
+                            if (!deleteFlg)
+                            {
+                                deleteFlg = true;
+                            }
+                            deleteList.Add(visitor.cstmrCd);
+                            break;
+                    }
+                }
+
+                //「12．来店者情報を更新」の「1-3)（削除の場合）来店者情報を削除する」を実施した場合
+                if (deleteFlg)
+                {
+                    //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
+                    l0ServiceContent.VisitorService.DelVisitor(model.visitorList[0].kaiyaCd, model.visitorList[0].tenpoCd.PadRight(3, ' '), model.visitorList[0].rttCd, deleteList.ToArray());
+                }
+
+                // トランザクション終了[コミット]
+                this.Context.Success();
+
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+                return Json(new { ResultCode = "OK", FaceChipList = faceChipList });
+            }
+            catch (Exception ex)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(ex.Message);
+                Log.Error(ex.StackTrace);
+                return Json(new { ResultCode = ex.Message, FaceChipList = "" });
+            }
+        }
+
+        /// <summary>
+        /// 来店客リスト作成
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RelationVal">続柄コード</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        [HttpPost]
+        public int InsertFaceDragRelationChip(string FaceNotifyId, string RelationVal, decimal RaitenTutiId)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. FaceNotifyId:{0}, RelationVal:{1}, RaitenTutiId:{2}", FaceNotifyId, RelationVal, RaitenTutiId));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+            int ret = l0Context.OC9L00213.InsertFaceDragRelationChip(FaceNotifyId, RelationVal, RaitenTutiId);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店客リスト削除
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        [HttpPost]
+        public int DelFaceChip(string FaceNotifyId, decimal RaitenTutiId)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. FaceNotifyId:{0}, RaitenTutiId:{1}", FaceNotifyId, RaitenTutiId));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+            int ret = l0Context.OC9L00213.DelFaceChip(FaceNotifyId, RaitenTutiId);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 同伴者分割
+        /// </summary>
+        /// <param name="FaceNotifyId">顔通知ID</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        [HttpPost]
+        public int CopyFaceChip(decimal rttCd, decimal CstmrCd, decimal ChipNo)
+        {
+            //「AC9L30322 コピーチップ登録」を呼び出し、コピーチップを作成する
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. rttCd:{0}, CstmrCd:{1}, ChipNo:{2}", rttCd, CstmrCd, ChipNo));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+            l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return 0;
+        }
+
+    }
+}

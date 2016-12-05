@@ -21,8 +21,21 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ICustomerDetailsRepository _CustomerDetails;
         private IOC9L00212Repository _OC9L00212;
         private IOC9L00213Repository _OC9L00213;
+        private IFaceAuthenticationRepository _FaceAuthenticationRepository;
+        private IReservationsCustomerRepository _ReservationsCustomer;
+        private IOC9L00214Repository _OC9L00214;
+        private IOC9L00215Repository _OC9L00215;
+        private IOC9L00216Repository _OC9L00216;
+        private IOC9L00217Repository _OC9L00217;
+        private ITenpoAreaRepository _VisitorTable;
+        private ITeicyaRepository _TeicyaRepository;
         private IVisitorRepository _VisitorRepository;
         private IVisitorChipRepository _VisitorChipRepository;
+        private IOmotenashiKokyakuRepository _OmotenashiKokyakuRepository;
+        private IOmotenashiSyaryoRepository _OmotenashiSyaryoRepository;
+        private INotifyVisitInfomationRepository _NotifyVisitInfomationRepository;
+        private ISC9L00402Repository _SC9L00402Repository;
+        private INotifyVisitRepository _NotifyVisitRepository;
         #endregion
 
         #region コンストラクタ
@@ -66,6 +79,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _CustomerDetails ?? (_CustomerDetails = new CustomerDetailsRepository(this)); }
         }
+        public IOC9L00214Repository OC9L00214
+        {
+            get { return _OC9L00214 ?? (_OC9L00214 = new OC9L00214Repository(this)); }
+        }
+        public IOC9L00215Repository OC9L00215
+        {
+            get { return _OC9L00215 ?? (_OC9L00215 = new OC9L00215Repository(this)); }
+        }
         public IOC9L00212Repository OC9L00212
         {
             get { return _OC9L00212 ?? (_OC9L00212 = new OC9L00212Repository(this)); }
@@ -74,6 +95,26 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             get { return _OC9L00213 ?? (_OC9L00213 = new OC9L00213Repository(this)); }
         }
+        public IFaceAuthenticationRepository FaceAuthenticationRepository
+        {
+            get { return _FaceAuthenticationRepository ?? (_FaceAuthenticationRepository = new FaceAuthenticationRepository(this)); }
+        }
+        public IReservationsCustomerRepository ReservationsCustomer
+        {
+            get { return _ReservationsCustomer ?? (_ReservationsCustomer = new ReservationsCustomerRepository(this)); }
+        }
+        public IOC9L00216Repository OC9L00216
+        {
+            get { return _OC9L00216 ?? (_OC9L00216 = new OC9L00216Repository(this)); }
+        }
+        public IOC9L00217Repository OC9L00217
+        {
+            get { return _OC9L00217 ?? (_OC9L00217 = new OC9L00217Repository(this)); }
+        }
+        public ITenpoAreaRepository VisitorTable
+        {
+            get { return _VisitorTable ?? (_VisitorTable = new TenpoAreaRepository(this)); }
+        }
         public IVisitorRepository VisitorRepository
         {
             get { return _VisitorRepository ?? (_VisitorRepository = new VisitorRepository(this)); }
@@ -81,6 +122,30 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IVisitorChipRepository VisitorChipRepository
         {
             get { return _VisitorChipRepository ?? (_VisitorChipRepository = new VisitorChipRepository(this)); }
+        }
+        public ITeicyaRepository TeicyaRepository
+        {
+            get { return _TeicyaRepository ?? (_TeicyaRepository = new TeicyaRepository(this)); }
+        }
+        public IOmotenashiKokyakuRepository OmotenashiKokyaku
+        {
+            get { return _OmotenashiKokyakuRepository ?? (_OmotenashiKokyakuRepository = new OmotenashiKokyakuRepository(this)); }
+        }
+        public IOmotenashiSyaryoRepository OmotenashiSyaryo
+        {
+            get { return _OmotenashiSyaryoRepository ?? (_OmotenashiSyaryoRepository = new OmotenashiSyaryoRepository(this)); }
+        }
+        public INotifyVisitInfomationRepository NotifyVisitInfomation
+        {
+            get { return _NotifyVisitInfomationRepository ?? (_NotifyVisitInfomationRepository = new NotifyVisitInfomationRepository(this)); }
+        }
+        public ISC9L00402Repository SC9L00402
+        {
+            get { return _SC9L00402Repository ?? (_SC9L00402Repository = new SC9L00402Repository(this)); }
+        }
+        public INotifyVisitRepository NotifyVisitRepository
+        {
+            get { return _NotifyVisitRepository ?? (_NotifyVisitRepository = new NotifyVisitRepository(this)); }
         }
         #endregion
     }

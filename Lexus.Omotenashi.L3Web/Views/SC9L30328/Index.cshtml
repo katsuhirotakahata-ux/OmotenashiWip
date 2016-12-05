@@ -1,0 +1,92 @@
+﻿@*店内利用状況詳細(SC9L30328)*@
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30328Model
+@{
+    ViewBag.Title = "店 内 利 用 状 況 詳 細";
+    ViewBag.PopupSize = 2;
+    Layout = "~/Views/Shared/_PopupLayout.cshtml";
+}
+
+@using Lexus.Omotenashi.L3Biz.Models;
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30328.css")" />
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
+    <script src="@Url.Content("~/Scripts/SC9L30328.js")"></script>
+    <script>
+        L30328Model.AreaInfo = '@Url.Action("GetAreaData")';
+    </script>
+}
+<div class="L30328_Popup">
+    <div id="set_Area">
+        <table id="set_option">
+            <tr id="txt_area">
+                <td id="txtSpan"></td>
+                <td id="txtName">2Fラウンジ</td>
+                <td id="txtmanseki">満席
+                    <span>
+                        <input id="manseki_Check" class="L3-chk-btn L30328-btn" type="checkbox" checked="checked" />
+                    </span>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="L30328_table">
+        <div>
+            <table class="L3-tbl-Head L30328_tr">
+                <tr id="table_heder">
+                    <td class="L30328_td1" >席数</td>
+                    <td class="L30328_td2" >利用中テーブル数</td>
+                    <td class="L30328_td3" >残テーブル数</td>
+                </tr>
+            </table>
+        </div>
+        <div class="L30328-scrollbar">
+            <div>
+                <table id="table_disp" class="L30328_tr">
+                    <tr class="L30328-tblRow-Odd">
+                        <td class="L30328_td1">6人</td>
+                        <td class="L30328_td2">0</td>
+                        <td class="L30328_td3">1</td>
+                    </tr>
+
+                    <tr class="L30328-tblRow-Even">
+                        <td class="L30328_td1">4人</td>
+                        <td class="L30328_td2">1</td>
+                        <td class="L30328_td3">1</td>
+                    </tr>
+
+                    <tr class="L30328-tblRow-Odd">
+                        <td class="L30328_td1">2人</td>
+                        <td class="L30328_td2">0</td>
+                        <td class="L30328_td3">5</td>
+                    </tr>
+
+                    <tr class="L30328-tblRow-Even">
+                        <td class="L30328_td1">4人</td>
+                        <td class="L30328_td2">1</td>
+                        <td class="L30328_td3">1</td>
+                    </tr>
+
+                </table>
+            </div>
+        </div>
+        <div>
+            <table class="L30328_tr" style="background-color:#FFF;">
+                <tr id="table_area_foot" class="L30328-tblRow-Even">
+                    <td id="sekiSu_foot">計</td>
+                    <td id="zanTableSu_foot">7</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+<div id="foot" class="L30328_Regist">
+    <input id="btnCancel" class="L30328-btn L3-btn" type="button" value=" キャンセル " />
+    <input id="btnRegist" class="L30328-btn L3-btn" type="button" value=" 登      録 " />
+</div>

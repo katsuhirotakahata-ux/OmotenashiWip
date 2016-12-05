@@ -1,4 +1,4 @@
-/*! jQuery UI - v1.12.0 - 2016-08-29
+ï»¿/*! jQuery UI - v1.12.0 - 2016-08-29
 * http://jqueryui.com
 * Includes:
 * keycode.js,
@@ -20,6 +20,11 @@
 * effects/effect-slide.js,
 * effects/effect-transfer.js
 * Copyright jQuery Foundation and other contributors; Licensed MIT */
+
+/**
+* @type {string} ä¹±æ•°ã§æŒ¯ã‚‰ã‚Œã‚‹idã‚’ä¿ç®¡ã—ã¦ãŠãç‚ºã®å¤‰æ•°ã§ã™ã€‚
+*/
+var selectId = '';
 
 (function(factory) {
     if (typeof define === 'function' && define.amd) {
@@ -173,11 +178,11 @@
             // Display text for current month link
             currentText: 'Today',
             // Names of months for drop-down and formatting
-            monthNames: ['1Œ', '2Œ', '3Œ', '4Œ', '5Œ', '6Œ',
-                '7Œ', '8Œ', '9Œ', '10Œ', '11Œ', '12Œ'],
+            monthNames: ['1æœˆ', '2æœˆ', '3æœˆ', '4æœˆ', '5æœˆ', '6æœˆ',
+                '7æœˆ', '8æœˆ', '9æœˆ', '10æœˆ', '11æœˆ', '12æœˆ'],
             // For formatting
-            monthNamesShort: ['1Œ', '2Œ', '3Œ', '4Œ', '5Œ', '6Œ',
-                '7Œ', '8Œ', '9Œ', '10Œ', '11Œ', '12Œ'],
+            monthNamesShort: ['1æœˆ', '2æœˆ', '3æœˆ', '4æœˆ', '5æœˆ', '6æœˆ',
+                '7æœˆ', '8æœˆ', '9æœˆ', '10æœˆ', '11æœˆ', '12æœˆ'],
             // For formatting
             dayNames: ['Sunday',
                     'Monday',
@@ -189,9 +194,9 @@
             // For formatting
             dayNamesShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
             // Column headings for days starting at Sunday
-            dayNamesMin: ['“ú', 'Œ', '‰Î', '…', '–Ø', '‹à', '“y'],
+            dayNamesMin: ['æ—¥', 'æœˆ', 'ç«', 'æ°´', 'æœ¨', 'é‡‘', 'åœŸ'],
             // Column header for week of the year
-            weekHeader: 'T',
+            weekHeader: 'é€±',
             // See format options on parseDate
             dateFormat: 'yy/mm/dd',
             // The first day of the week, Sun = 0, Mon = 1, ...
@@ -442,6 +447,34 @@
                     return false;
                 });
             }
+            if (showOn === 'input-button') {
+              buttonText = this._get(inst, 'buttonText');
+              buttonImage = this._get(inst, 'buttonImage');
+              altFormat = this._get(inst, 'altFormat') || this._get(inst, 'dateFormat');
+              if ($('#' + inst.id).val()) {
+                date = new Date($('#' + inst.id).val());
+              } else {
+                date = new Date();
+                $('#' + inst.id).val(date.getFullYear() + '/' + ('0' + date.getMonth()).slice(-2) + '/' + ('0' + date.getDate()).slice(-2));
+              }
+              dateStr = this.formatDate(altFormat, date, this._getFormatConfig(inst));
+              inst.trigger = $('<input type="button" />').addClass(inst.id).val(dateStr);
+              input[isRTL ? 'before' : 'after'](inst.trigger);
+              inst.trigger.on('click', function () {
+                selectId = $(this).attr('class');
+                if ($.datepicker._datepickerShowing &&
+                    $.datepicker._lastInput === input[0]) {
+                  $.datepicker._hideDatepicker();
+                } else if ($.datepicker._datepickerShowing &&
+                    $.datepicker._lastInput !== input[0]) {
+                  $.datepicker._hideDatepicker();
+                  $.datepicker._showDatepicker(input[0]);
+                } else {
+                  $.datepicker._showDatepicker(input[0]);
+                }
+                return false;
+              });
+            }
         },
 
         /* Apply the maximum length for the date format. */
@@ -516,7 +549,7 @@
             if (!inst) {
                 this.uuid += 1;
                 id = 'dp' + this.uuid;
-                this._dialogInput = $('<input type="text" id="' + id +
+                this._dialogInput = $('<input type="hidden" id="' + id +
                     '" style="position: absolute; top: -100px; width: 0px;"/>');
                 this._dialogInput.on('keydown', this._doKeyDown);
                 $('body').append(this._dialogInput);
@@ -1304,8 +1337,12 @@
         _updateAlternate: function(inst) {
             var altFormat, date, dateStr,
                 altField = this._get(inst, 'altField');
-
-            if (altField) { // update alternate field too
+            if (this._get(inst, 'showOn') === 'input-button') {
+              altFormat = this._get(inst, 'altFormat') || this._get(inst, 'dateFormat');
+              date = this._getDate(inst);
+              dateStr = this.formatDate(altFormat, date, this._getFormatConfig(inst));
+              $('.' + inst.id).val(dateStr);
+            }else if (altField) { // update alternate field too
                 altFormat = this._get(inst, 'altFormat') || this._get(inst, 'dateFormat');
                 date = this._getDate(inst);
                 dateStr = this.formatDate(altFormat, date, this._getFormatConfig(inst));
@@ -1590,7 +1627,10 @@
             if (!date) {
                 return '';
             }
-
+          // å’Œæš¦å¤‰æ›
+            if (format == 'å’Œæš¦') {
+              return OC9L00203.getWarekiDateString(date);
+            }
             var iFormat,
                 dayNamesShort =
                 (settings ? settings.dayNamesShort : null) || this._defaults.dayNamesShort,
@@ -2014,17 +2054,17 @@
 
             todayButtonPanel = (showTodayButton && showCancelButton) ?
                 '<div><input type="button" class="ui-button-left" ' +
-                'value="ƒLƒƒƒ“ƒZƒ‹" onclick="$.datepicker._hideDatepicker()"/>' +
+                'value="ã‚­ãƒ£ãƒ³ã‚»ãƒ«" onclick="$.datepicker._hideDatepicker()"/>' +
                 '<input type="button" class="ui-button-right" ' +
-                'value="¡“ú" id="ui-datepicker-now" />' +
+                'value="ä»Šæ—¥" id="ui-datepicker-now" />' +
                 '</div>' :
                 (showTodayButton) ?
                 '<div><input type="button" class="ui-button-cancel" ' +
-                'value="¡“ú" id="ui-datepicker-now" />' +
+                'value="ä»Šæ—¥" id="ui-datepicker-now" />' +
                 '</div>' :
                 (showCancelButton) ?
                 '<div><input type="button" class="ui-button-cancel" ' +
-                'value="ƒLƒƒƒ“ƒZƒ‹" onclick="$.datepicker._hideDatepicker()"/>' +
+                'value="ã‚­ãƒ£ãƒ³ã‚»ãƒ«" onclick="$.datepicker._hideDatepicker()"/>' +
                 '</div>' : '';
 
             firstDay = parseInt(this._get(inst, 'firstDay'), 10);
@@ -2097,7 +2137,7 @@
                     for (dRow = 0; dRow < numRows; dRow++) { // create date picker rows
                         calender += '<tr>';
                         tbody = (!showWeek ? '' : '<td class="ui-datepicker-week-col">' +
-                            (dRow + 1) + 'T' + '</td>');
+                            (dRow + 1) + 'é€±' + '</td>');
                         for (dow = 0; dow < 7; dow++) { // create date picker days
                             daySettings = (beforeShowDay ?
                                 beforeShowDay.apply((inst.input ?
@@ -2207,7 +2247,7 @@
                 inst.yearshtml = '';
                 if (secondary || !changeYear) {
                     html += '<span ' + (showMonth ? 'id="year-picker" ' : '') +
-                            'class="ui-datepicker-year">' + drawYear + '”N</span>';
+                            'class="ui-datepicker-year">' + drawYear + 'å¹´</span>';
                 } else {
 
                     // determine range of years to display
@@ -2228,7 +2268,7 @@
                     for (; year <= endYear; year++) {
                         inst.yearshtml += '<option value="' + year + '"' +
                             (year === drawYear ? ' selected="selected"' : '') +
-                            '>' + year + '”N</option>';
+                            '>' + year + 'å¹´</option>';
                     }
                     inst.yearshtml += '</select>';
 
@@ -5124,122 +5164,123 @@
 }));
 
 /**
- * jquery-ui‚ğƒJƒXƒ^ƒ}ƒCƒY‚µA‹@”\‚ğ’Ç‰Á‚ğs‚¢‚Ü‚·B
+ * jquery-uiã‚’ã‚«ã‚¹ã‚¿ãƒã‚¤ã‚ºã—ã€æ©Ÿèƒ½ã‚’è¿½åŠ ã‚’è¡Œã„ã¾ã™ã€‚
  */
 $(function() {
     /**
-    * @type {string} —”‚ÅU‚ç‚ê‚éid‚ğ•ÛŠÇ‚µ‚Ä‚¨‚­ˆ×‚Ì•Ï”‚Å‚·B
-    */
-    var selectId = '';
-
-    /**
-    * ”NŒ‚ÆT‚Ì‘I‘ğ‹@”\‚Ì–³‚¢ƒJƒŒƒ“ƒ_[‚ğ•\¦‚·‚éB
+    * å¹´æœˆã¨é€±ã®é¸æŠæ©Ÿèƒ½ã®ç„¡ã„ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
     *
-    * @param {boolean} showWeek T‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
-    * @param {boolean} showMonth Œ‘I‘ğ‹@”\‚ğg—p‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * @param {boolean} showWeek é€±ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {boolean} showMonth æœˆé¸æŠæ©Ÿèƒ½ã‚’ä½¿ç”¨ã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     * @param {boolean} showTodayButton
-    * u¡“úvƒ{ƒ^ƒ“‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * ã€Œä»Šæ—¥ã€ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     * @param {boolean} showCancelButton
-    * uƒLƒƒƒ“ƒZƒ‹vƒ{ƒ^ƒ“‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * ã€Œã‚­ãƒ£ãƒ³ã‚»ãƒ«ã€ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     */
     $('.day-picker').datepicker({
         showWeek: false,
         showMonth: false,
         showTodayButton: true,
         showCancelButton: true,
+        showOn: 'input-button',
     });
 
     /**
-    * ”NŒ‚ÆT‚Ì‘I‘ğ‹@”\‚Ì–³‚¢ƒJƒŒƒ“ƒ_[‚ğ•\¦‚·‚éB
-    * ƒLƒƒƒ“ƒZƒ‹ƒ{ƒ^ƒ“‚Ì‚İ
+    * å¹´æœˆã¨é€±ã®é¸æŠæ©Ÿèƒ½ã®ç„¡ã„ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
+    * ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒœã‚¿ãƒ³ã®ã¿
     *
-    * @param {boolean} showWeek T‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
-    * @param {boolean} showMonth Œ‘I‘ğ‹@”\‚ğg—p‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * @param {boolean} showWeek é€±ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {boolean} showMonth æœˆé¸æŠæ©Ÿèƒ½ã‚’ä½¿ç”¨ã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     * @param {boolean} showCancelButton
-    * uƒLƒƒƒ“ƒZƒ‹vƒ{ƒ^ƒ“‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * ã€Œã‚­ãƒ£ãƒ³ã‚»ãƒ«ã€ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     */
     $('.cancelButton-picker').datepicker({
         showWeek: false,
         showMonth: false,
         showCancelButton: true,
+        showOn: 'input-button',
     });
 
     /**
-    * ”NŒ‚ÆT‚Ì‘I‘ğ‹@”\‚Ì–³‚¢ƒJƒŒƒ“ƒ_[‚ğ•\¦‚·‚éB
-    * u¡“úvƒ{ƒ^ƒ“‚Ì‚İ
+    * å¹´æœˆã¨é€±ã®é¸æŠæ©Ÿèƒ½ã®ç„¡ã„ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
+    * ã€Œä»Šæ—¥ã€ãƒœã‚¿ãƒ³ã®ã¿
     *
-    * @param {boolean} showWeek T‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
-    * @param {boolean} showMonth Œ‘I‘ğ‹@”\‚ğg—p‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * @param {boolean} showWeek é€±ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {boolean} showMonth æœˆé¸æŠæ©Ÿèƒ½ã‚’ä½¿ç”¨ã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     * @param {boolean} showTodayButton
-    * u¡“úvƒ{ƒ^ƒ“‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * ã€Œä»Šæ—¥ã€ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     */
     $('.todayButton-picker').datepicker({
         showWeek: false,
         showMonth: false,
         showTodayButton: true,
+        showOn: 'input-button',
     });
 
     /**
-    * ”NŒ‚ÆT‚Ì‘I‘ğ‹@”\‚Ì–³‚¢ƒJƒŒƒ“ƒ_[‚ğ•\¦‚·‚éB
-    * ‰º•”‚Éƒ{ƒ^ƒ“‚ª‚È‚¢
+    * å¹´æœˆã¨é€±ã®é¸æŠæ©Ÿèƒ½ã®ç„¡ã„ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
+    * ä¸‹éƒ¨ã«ãƒœã‚¿ãƒ³ãŒãªã„
     *
-    * @param {boolean} showWeek T‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
-    * @param {boolean} showMonth Œ‘I‘ğ‹@”\‚ğg—p‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * @param {boolean} showWeek é€±ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {boolean} showMonth æœˆé¸æŠæ©Ÿèƒ½ã‚’ä½¿ç”¨ã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     */
     $('.noButton-picker').datepicker({
         showWeek: false,
         showMonth: false,
+        showOn: 'input-button',
     });
 
     /**
-    * ”NŒ‚ÆT‚Ì‘I‘ğ‹@”\‚Ì‚ ‚éƒJƒŒƒ“ƒ_[‚ğ•\¦‚·‚éB
+    * å¹´æœˆã¨é€±ã®é¸æŠæ©Ÿèƒ½ã®ã‚ã‚‹ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
     *
-    * @param {boolean} showWeek T‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
-    * @param {boolean} showMonth Œ‘I‘ğ‹@”\‚ğg—p‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * @param {boolean} showWeek é€±ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {boolean} showMonth æœˆé¸æŠæ©Ÿèƒ½ã‚’ä½¿ç”¨ã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     * @param {boolean} showTodayButton
-    * u¡“úvƒ{ƒ^ƒ“‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * ã€Œä»Šæ—¥ã€ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     * @param {boolean} showCancelButton
-    * uƒLƒƒƒ“ƒZƒ‹vƒ{ƒ^ƒ“‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * ã€Œã‚­ãƒ£ãƒ³ã‚»ãƒ«ã€ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     */
     $('.week-picker').datepicker({
         showWeek: true,
         showMonth: true,
         showTodayButton: true,
         showCancelButton: true,
+        showOn: 'input-button',
     });
 
     /**
-    * ”NŒ‚ÆT‚Ì‘I‘ğ‹@”\‚Ì–³‚¢ƒJƒŒƒ“ƒ_[‚ğ•\¦‚·‚éB
-    * •\¦‚·‚éŒ`®‚ğ››Œ››“ú‚É•ÏX‚µ‚½‚à‚Ì
+    * å¹´æœˆã¨é€±ã®é¸æŠæ©Ÿèƒ½ã®ç„¡ã„ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
+    * è¡¨ç¤ºã™ã‚‹å½¢å¼ã‚’â—‹â—‹æœˆâ—‹â—‹æ—¥ã«å¤‰æ›´ã—ãŸã‚‚ã®
     *
-    * @param {boolean} showWeek T‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
-    * @param {boolean} showMonth Œ‘I‘ğ‹@”\‚ğg—p‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * @param {boolean} showWeek é€±ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {boolean} showMonth æœˆé¸æŠæ©Ÿèƒ½ã‚’ä½¿ç”¨ã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     * @param {boolean} showTodayButton
-    * u¡“úvƒ{ƒ^ƒ“‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * ã€Œä»Šæ—¥ã€ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     * @param {boolean} showCancelButton
-    * uƒLƒƒƒ“ƒZƒ‹vƒ{ƒ^ƒ“‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
-    * @param {string} dateFormat “ú•t‚Ì•\¦•û–@‚ğw’è‚µ‚Ü‚·B
+    * ã€Œã‚­ãƒ£ãƒ³ã‚»ãƒ«ã€ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {string} dateFormat æ—¥ä»˜ã®è¡¨ç¤ºæ–¹æ³•ã‚’æŒ‡å®šã—ã¾ã™ã€‚
     */
-    $('.day-picker-j').datepicker({
+    $('.day-picker-noyear').datepicker({
         showWeek: false,
         showMonth: false,
         showTodayButton: true,
         showCancelButton: true,
-        dateFormat: 'mmŒdd“ú',
+        showOn: 'input-button',
+        altFormat: 'mmæœˆddæ—¥',
     });
 
     /**
-    * ”NŒ‚ÆT‚Ì‘I‘ğ‹@”\‚Ì–³‚¢ƒJƒŒƒ“ƒ_[‚ğ•\¦‚·‚éB
-    * ”NŒ‘I‘ğ‚É‘Î‰”ÅAƒLƒƒƒ“ƒZƒ‹ƒ{ƒ^ƒ“‚Ì‚İ
+    * å¹´æœˆã¨é€±ã®é¸æŠæ©Ÿèƒ½ã®ç„¡ã„ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
+    * å¹´æœˆé¸æŠã«å¯¾å¿œç‰ˆã€ã‚­ãƒ£ãƒ³ã‚»ãƒ«ãƒœã‚¿ãƒ³ã®ã¿
     *
-    * @param {boolean} showWeek T‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
-    * @param {boolean} showMonth Œ‘I‘ğ‹@”\‚ğg—p‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * @param {boolean} showWeek é€±ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+    * @param {boolean} showMonth æœˆé¸æŠæ©Ÿèƒ½ã‚’ä½¿ç”¨ã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     * @param {boolean} changeMonth
-    * Œ‚ÌƒZƒŒƒNƒgƒ{ƒbƒNƒX‚ğg—p‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * æœˆã®ã‚»ãƒ¬ã‚¯ãƒˆãƒœãƒƒã‚¯ã‚¹ã‚’ä½¿ç”¨ã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     * @param {boolean} changeYear
-    * ”N‚ÌƒZƒŒƒNƒgƒ{ƒbƒNƒX‚ğg—p‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * å¹´ã®ã‚»ãƒ¬ã‚¯ãƒˆãƒœãƒƒã‚¯ã‚¹ã‚’ä½¿ç”¨ã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     * @param {boolean} showCancelButton
-    * uƒLƒƒƒ“ƒZƒ‹vƒ{ƒ^ƒ“‚ğ•\¦‚·‚é‚©‚ğ”»’f‚·‚é^‹U’l‚Å‚·B
+    * ã€Œã‚­ãƒ£ãƒ³ã‚»ãƒ«ã€ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
     */
     $('.periodSelect-picker').datepicker({
         showWeek: false,
@@ -5247,19 +5288,34 @@ $(function() {
         changeMonth: true,
         changeYear: true,
         showCancelButton: true,
+        showOn: 'input-button',
+    });
+
+  /**
+  * å¹´æœˆã¨é€±ã®é¸æŠæ©Ÿèƒ½ã®ç„¡ã„ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’è¡¨ç¤ºã™ã‚‹ã€‚
+  * è¡¨ç¤ºã™ã‚‹å½¢å¼ã‚’å’Œæš¦ã«å¤‰æ›´ã—ãŸã‚‚ã®
+  *
+  * @param {boolean} showWeek é€±ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+  * @param {boolean} showMonth æœˆé¸æŠæ©Ÿèƒ½ã‚’ä½¿ç”¨ã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+  * @param {boolean} showTodayButton
+  * ã€Œä»Šæ—¥ã€ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+  * @param {boolean} showCancelButton
+  * ã€Œã‚­ãƒ£ãƒ³ã‚»ãƒ«ã€ãƒœã‚¿ãƒ³ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã‚’åˆ¤æ–­ã™ã‚‹çœŸå½å€¤ã§ã™ã€‚
+  * @param {string} dateFormat æ—¥ä»˜ã®è¡¨ç¤ºæ–¹æ³•ã‚’æŒ‡å®šã—ã¾ã™ã€‚
+  */
+    $('.day-picker-wareki').datepicker({
+      showWeek: false,
+      showMonth: false,
+      showTodayButton: true,
+      showCancelButton: true,
+      showOn: 'input-button',
+      changeMonth: true,
+      changeYear: true,
+      altFormat: 'å’Œæš¦',
     });
 
     /**
-    * ƒJƒŒƒ“ƒ_[‚ğ•\¦‚·‚é‚ÉA‹N“®‚µ‚½êŠ‚ğ”»’fˆ×‚Ìid‚ğæ“¾‚·‚éB
-    * Œ‚ÆT‚Ì‘I‘ğ‹@”\Au¡“úvƒ{ƒ^ƒ“‚ğg‚¤ê‡‚Ì‚İ•K—v
-    */
-    $(document).on('click', '.day-picker, .week-picker, .day-picker-j, .todayButton-picker',
-        function() {
-            selectId = $(this).attr('id');
-        });
-
-    /**
-    * T‚Ì•”•ª‚Éƒ}ƒEƒXƒI[ƒo[‚·‚é‚ÆA“¯‚¶s‚Ì“ú•t‚ğ‘I‘ğó‘Ô‚É‚·‚éB
+    * é€±ã®éƒ¨åˆ†ã«ãƒã‚¦ã‚¹ã‚ªãƒ¼ãƒãƒ¼ã™ã‚‹ã¨ã€åŒã˜è¡Œã®æ—¥ä»˜ã‚’é¸æŠçŠ¶æ…‹ã«ã™ã‚‹ã€‚
     */
     $(document).on('mouseenter', '.ui-datepicker-week-col',
                    function() {
@@ -5270,7 +5326,7 @@ $(function() {
                    });
 
     /**
-    * T‚Ì•”•ª‚©‚çƒ}ƒEƒXƒAƒEƒg‚·‚é‚ÆA‘I‘ğó‘Ô‚Ì“ú•t‚ğ”ñ‘I‘ğó‘Ô‚É‚·‚éB
+    * é€±ã®éƒ¨åˆ†ã‹ã‚‰ãƒã‚¦ã‚¹ã‚¢ã‚¦ãƒˆã™ã‚‹ã¨ã€é¸æŠçŠ¶æ…‹ã®æ—¥ä»˜ã‚’éé¸æŠçŠ¶æ…‹ã«ã™ã‚‹ã€‚
     */
     $(document).on('mouseleave', '.ui-datepicker-week-col',
                    function() {
@@ -5281,7 +5337,7 @@ $(function() {
                    });
 
     /**
-    * ”NŒ‚Ì•”•ª‚Éƒ}ƒEƒXƒI[ƒo[‚·‚é‚ÆA‘S‚Ä‚Ì“ú•t‚ğ‘I‘ğó‘Ô‚É‚·‚éB
+    * å¹´æœˆã®éƒ¨åˆ†ã«ãƒã‚¦ã‚¹ã‚ªãƒ¼ãƒãƒ¼ã™ã‚‹ã¨ã€å…¨ã¦ã®æ—¥ä»˜ã‚’é¸æŠçŠ¶æ…‹ã«ã™ã‚‹ã€‚
     */
     $(document).on('mouseenter', '.ui-datepicker-title',
                    function() {
@@ -5292,7 +5348,7 @@ $(function() {
                    });
 
     /**
-    * ”NŒ‚Ì•”•ª‚©‚çƒ}ƒEƒXƒAƒEƒg‚·‚é‚ÆA‘I‘ğó‘Ô‚Ì“ú•t‚ğ”ñ‘I‘ğó‘Ô‚É‚·‚éB
+    * å¹´æœˆã®éƒ¨åˆ†ã‹ã‚‰ãƒã‚¦ã‚¹ã‚¢ã‚¦ãƒˆã™ã‚‹ã¨ã€é¸æŠçŠ¶æ…‹ã®æ—¥ä»˜ã‚’éé¸æŠçŠ¶æ…‹ã«ã™ã‚‹ã€‚
     */
     $(document).on('mouseleave', '.ui-datepicker-title',
                    function() {
@@ -5303,9 +5359,9 @@ $(function() {
                    });
 
     /**
-    * T‚Ì•”•ª‚ğƒNƒŠƒbƒN‚µ‚½A
-    * textƒtƒH[ƒ€‚ÉYYYY FMM/dd ` MM/ddŒ`®‚Å“ú•t‚ğƒZƒbƒg‚µA
-    * textƒtƒH[ƒ€‚ÌonchangeƒCƒxƒ“ƒg‚ğ‹N“®‚³‚¹AƒJƒŒƒ“ƒ_[‚ğ•Â‚¶‚éB
+    * é€±ã®éƒ¨åˆ†ã‚’ã‚¯ãƒªãƒƒã‚¯ã—ãŸæ™‚ã€
+    * textãƒ•ã‚©ãƒ¼ãƒ ã«YYYY ï¼šMM/dd ï½ MM/ddå½¢å¼ã§æ—¥ä»˜ã‚’ã‚»ãƒƒãƒˆã—ã€
+    * textãƒ•ã‚©ãƒ¼ãƒ ã®onchangeã‚¤ãƒ™ãƒ³ãƒˆã‚’èµ·å‹•ã•ã›ã€ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’é–‰ã˜ã‚‹ã€‚
     */
     $(document).on('click', '.ui-datepicker-week-col',
        function() {
@@ -5316,25 +5372,24 @@ $(function() {
            if ($first.text().length != 0) {
                $('#' + selectId).val(
                $parentFirst.data('year') +
-                ' F' +
+                ' ï¼š' +
                 ('0' + (Number($parentFirst.data('month')) + 1)).slice(-2) +
                 '/' +
                 ('0' + $first.text()).slice(-2) +
-                ' ` ' +
+                ' ï½ ' +
                 ('0' + (Number($parentLast.data('month')) + 1)).slice(-2) +
                 '/' +
                 ('0' + $last.text()).slice(-2)
                );
-               if (document.getElementById(selectId).onchange != null) {
-                   document.getElementById(selectId).onchange();
-               }
+               $('.' + selectId).val($('#' + selectId).val());
+               $('#' + selectId).change();
                $.datepicker._hideDatepicker();
            }
        });
 
     /**
-    * ”NŒ‚Ì•”•ª‚ğƒNƒŠƒbƒN‚µ‚½AtextƒtƒH[ƒ€‚ÉYYYY/MMŒ`®‚Å“ú•t‚ğƒZƒbƒg‚µA
-    * textƒtƒH[ƒ€‚ÌonchangeƒCƒxƒ“ƒg‚ğ‹N“®‚³‚¹AƒJƒŒƒ“ƒ_[‚ğ•Â‚¶‚éB
+    * å¹´æœˆã®éƒ¨åˆ†ã‚’ã‚¯ãƒªãƒƒã‚¯ã—ãŸæ™‚ã€textãƒ•ã‚©ãƒ¼ãƒ ã«YYYY/MMå½¢å¼ã§æ—¥ä»˜ã‚’ã‚»ãƒƒãƒˆã—ã€
+    * textãƒ•ã‚©ãƒ¼ãƒ ã®onchangeã‚¤ãƒ™ãƒ³ãƒˆã‚’èµ·å‹•ã•ã›ã€ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’é–‰ã˜ã‚‹ã€‚
     */
     $(document).on('click', '.ui-datepicker-title',
            function() {
@@ -5344,9 +5399,8 @@ $(function() {
                        '/' +
                        ('0' +
                        $('#month-picker').text().match(/\d{1,2}/)).slice(-2));
-                   if (document.getElementById(selectId).onchange != null) {
-                       document.getElementById(selectId).onchange();
-                   }
+                   $('.' + selectId).val($('#' + selectId).val());
+                   $('#' + selectId).change();
                    $.datepicker._hideDatepicker();
                }
            });
@@ -5354,52 +5408,55 @@ $(function() {
 
 
     /**
-    * ¡“úƒ{ƒ^ƒ“‚ğƒNƒŠƒbƒN‚µ‚½AtextƒtƒH[ƒ€‚ÉYYYY/MM/ddŒ`®‚Å“ú•t‚ğƒZƒbƒg‚µA
-    * textƒtƒH[ƒ€‚ÌonchangeƒCƒxƒ“ƒg‚ğ‹N“®‚³‚¹AƒJƒŒƒ“ƒ_[‚ğ•Â‚¶‚éB
+    * ä»Šæ—¥ãƒœã‚¿ãƒ³ã‚’ã‚¯ãƒªãƒƒã‚¯ã—ãŸæ™‚ã€textãƒ•ã‚©ãƒ¼ãƒ ã«YYYY/MM/ddå½¢å¼ã§æ—¥ä»˜ã‚’ã‚»ãƒƒãƒˆã—ã€
+    * textãƒ•ã‚©ãƒ¼ãƒ ã®onchangeã‚¤ãƒ™ãƒ³ãƒˆã‚’èµ·å‹•ã•ã›ã€ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’é–‰ã˜ã‚‹ã€‚
     */
     $(document).on('click', '#ui-datepicker-now',
         function() {
             var date = new Date();
-            var dateFormat = '';
-            if ($('#' + selectId).val().match(/\dŒ\d{2}“ú/)) {
-                dateFormat = ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
-                    'Œ' +
-                    ('0' + date.getDate()).slice(-2) +
-                    '“ú';
-            } else {
-                dateFormat = date.getFullYear() + '/' +
+            var dateFormat = date.getFullYear() + '/' +
                     ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
                     '/' +
                     ('0' + date.getDate()).slice(-2);
-            }
             $('#' + selectId).val(dateFormat);
-            if (document.getElementById(selectId).onchange != null) {
-                document.getElementById(selectId).onchange();
+            if ($('.' + selectId).val().match(/^(\D)/)) {
+              dateFormat = OC9L00203.getWarekiDateString(date);
+              $('.' + selectId).val(dateFormat);
+            } else if ($('.' + selectId).val().match(/\dæœˆ\d{2}æ—¥/)) {
+                dateFormat = ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
+                    'æœˆ' +
+                    ('0' + date.getDate()).slice(-2) +
+                    'æ—¥';
+                $('.' + selectId).val(dateFormat);
+            } else {
+                $('.' + selectId).val(dateFormat);
             }
+            $('#' + selectId).change();
             $.datepicker._hideDatepicker();
         });
 });
 
 /**
-* textƒtƒH[ƒ€‚Ì’l‚ğA‘O“ú‚Ü‚½‚Í‘OT‚Ü‚½‚Í‘OŒ‚Ì“ú•t‚É•ÏX‚µA
-* textƒtƒH[ƒ€‚ÌonchangeƒCƒxƒ“ƒg‚ğ‹N“®‚³‚¹‚éB
+* textãƒ•ã‚©ãƒ¼ãƒ ã®å€¤ã‚’ã€å‰æ—¥ã¾ãŸã¯å‰é€±ã¾ãŸã¯å‰æœˆã®æ—¥ä»˜ã«å¤‰æ›´ã—ã€
+* textãƒ•ã‚©ãƒ¼ãƒ ã®onchangeã‚¤ãƒ™ãƒ³ãƒˆã‚’èµ·å‹•ã•ã›ã‚‹ã€‚
 *
-* @param {string} name textƒtƒH[ƒ€‚Ìname‘®«‚Ì’l
+* @param {string} name textãƒ•ã‚©ãƒ¼ãƒ ã®nameå±æ€§ã®å€¤
 * @return {void}
 */
 function back(name) {
-    var id = $('input[type="text"][name="' + name + '"]').attr('id');
+    var id = $('input[type="hidden"][name="' + name + '"]').attr('id');
     var dateText = $('#' + id).val();
     if (dateText.match(/\d{4}\/\d{2}\/\d{2}/)) {
-        //“úŸ•\¦‚Ìê‡‚Ìˆ—
+        //æ—¥æ¬¡è¡¨ç¤ºã®å ´åˆã®å‡¦ç†
         var date = new Date(dateText);
         date.setDate(date.getDate() - 1);
         $('#' + id).val(
             date.getFullYear() + '/' +
              ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '/' +
              ('0' + date.getDate()).slice(-2));
-    } else if (dateText.match(/\d{2}\/\d{2} ` \d{2}\/\d{2}/)) {
-        //TŸ•\¦‚Ìê‡‚Ìˆ—
+        $('.' + id).val($('#' + id).val());
+    } else if (dateText.match(/\d{2}\/\d{2} ï½ \d{2}\/\d{2}/)) {
+        //é€±æ¬¡è¡¨ç¤ºã®å ´åˆã®å‡¦ç†
         var date = new Date(dateText.substr(0, 4) +
             '/' +
             dateText.substr(6, 5));
@@ -5421,41 +5478,42 @@ function back(name) {
                           ('0' + date.getDate()).slice(-2);
         }
         $('#' + id).val(date.getFullYear() +
-            ' F' +
-            firstDay + ' ` ' + lastDay);
+            ' ï¼š' +
+            firstDay + ' ï½ ' + lastDay);
+        $('.' + id).val($('#' + id).val());
     } else if (dateText.length != 0) {
-        //ŒŸ•\¦‚Ìê‡‚Ìˆ—
+        //æœˆæ¬¡è¡¨ç¤ºã®å ´åˆã®å‡¦ç†
         var date = new Date(dateText + '/01');
         date.setMonth(date.getMonth() - 1);
         $('#' + id).val(date.getFullYear() +
             '/' +
             ('0' + (Number(date.getMonth()) + 1)).slice(-2));
+        $('.' + id).val($('#' + id).val());
     }
-    if (document.getElementById(id).onchange != null) {
-        document.getElementById(id).onchange();
-    }
+    $('#' + id).change();
 }
 
 /**
-* textƒtƒH[ƒ€‚Ì’l‚ğA—‚“ú‚Ü‚½‚Í—‚T‚Ü‚½‚Í—‚Œ‚Ì“ú•t‚É•ÏX‚µA
-* textƒtƒH[ƒ€‚ÌonchangeƒCƒxƒ“ƒg‚ğ‹N“®‚³‚¹‚éB
+* textãƒ•ã‚©ãƒ¼ãƒ ã®å€¤ã‚’ã€ç¿Œæ—¥ã¾ãŸã¯ç¿Œé€±ã¾ãŸã¯ç¿Œæœˆã®æ—¥ä»˜ã«å¤‰æ›´ã—ã€
+* textãƒ•ã‚©ãƒ¼ãƒ ã®onchangeã‚¤ãƒ™ãƒ³ãƒˆã‚’èµ·å‹•ã•ã›ã‚‹ã€‚
 *
-* @param {string} name textƒtƒH[ƒ€‚Ìname‘®«‚Ì’l
+* @param {string} name textãƒ•ã‚©ãƒ¼ãƒ ã®nameå±æ€§ã®å€¤
 * @return {void}
 */
 function next(name) {
-    var id = $('input[type="text"][name="' + name + '"]').attr('id');
+    var id = $('input[type="hidden"][name="' + name + '"]').attr('id');
     var dateText = $('#' + id).val();
     if (dateText.match(/\d{4}\/\d{2}\/\d{2}/)) {
-        //“úŸ•\¦‚Ìê‡‚Ìˆ—
+        //æ—¥æ¬¡è¡¨ç¤ºã®å ´åˆã®å‡¦ç†
         var date = new Date(dateText);
         date.setDate(date.getDate() + 1);
         $('#' + id).val(
             date.getFullYear() + '/' +
              ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '/' +
              ('0' + date.getDate()).slice(-2));
-    } else if (dateText.match(/\d{2}\/\d{2} ` \d{2}\/\d{2}/)) {
-        //TŸ•\¦‚Ìê‡‚Ìˆ—
+        $('.' + id).val($('#' + id).val());
+    } else if (dateText.match(/\d{2}\/\d{2} ï½ \d{2}\/\d{2}/)) {
+        //é€±æ¬¡è¡¨ç¤ºã®å ´åˆã®å‡¦ç†
         var date = new Date(dateText.substr(0, 4) + '/' + dateText.substr(-5));
         date.setDate(date.getDate() + 1);
         var firstDay = ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
@@ -5476,38 +5534,38 @@ function next(name) {
                           '/' +
                           ('0' + date.getDate()).slice(-2);
         }
-        $('#' + id).val(date.getFullYear() + ' F' +
-            firstDay + ' ` ' + lastDay);
+        $('#' + id).val(date.getFullYear() + ' ï¼š' +
+            firstDay + ' ï½ ' + lastDay);
+        $('.' + id).val($('#' + id).val());
     } else if (dateText.length != 0) {
-        //ŒŸ•\¦‚Ìê‡‚Ìˆ—
+        //æœˆæ¬¡è¡¨ç¤ºã®å ´åˆã®å‡¦ç†
         var date = new Date(dateText + '/01');
         date.setMonth(date.getMonth() + 1);
         $('#' + id).val(date.getFullYear() +
             '/' +
             ('0' + (Number(date.getMonth()) + 1)).slice(-2));
+        $('.' + id).val($('#' + id).val());
     }
-    if (document.getElementById(id).onchange != null) {
-        document.getElementById(id).onchange();
-    }
+    $('#' + id).change();
 }
 
 /**
-* textƒtƒH[ƒ€‚Ì’l‚ğæ“¾‚µAYYYY/MM/ddŒ`®‚Å•Ô‚·B
+* textãƒ•ã‚©ãƒ¼ãƒ ã®å€¤ã‚’å–å¾—ã—ã€YYYY/MM/ddå½¢å¼ã§è¿”ã™ã€‚
 *
-* @param {string} id ‚Ç‚ÌtextƒtƒH[ƒ€‚©”»’f‚·‚éˆ×‚Ìidî•ñ
-* @return {string} YYYY/MM/ddŒ`®‚É‰ÁH‚µ‚½textƒtƒH[ƒ€‚Ì’l
+* @param {string} id ã©ã®textãƒ•ã‚©ãƒ¼ãƒ ã‹åˆ¤æ–­ã™ã‚‹ç‚ºã®idæƒ…å ±
+* @return {string} YYYY/MM/ddå½¢å¼ã«åŠ å·¥ã—ãŸtextãƒ•ã‚©ãƒ¼ãƒ ã®å€¤
 */
 function getCurrentDay(id) {
     var dateText = $('#' + id).val();
     if (dateText != null) {
         if (dateText.match(/\d{4}\/\d{2}\/\d{2}/)) {
-            //“úŸ•\¦‚Ìê‡‚Ìˆ—
+            //æ—¥æ¬¡è¡¨ç¤ºã®å ´åˆã®å‡¦ç†
             return dateText;
-        } else if (dateText.match(/\d{2}\/\d{2} ` \d{2}\/\d{2}/)) {
-            //TŸ•\¦‚Ìê‡‚Ìˆ—
+        } else if (dateText.match(/\d{2}\/\d{2} ï½ \d{2}\/\d{2}/)) {
+            //é€±æ¬¡è¡¨ç¤ºã®å ´åˆã®å‡¦ç†
             return dateText.substr(0, 4) + '/' + dateText.substr(6, 5);
         } else if (dateText.length != 0) {
-            //ŒŸ•\¦‚Ìê‡‚Ìˆ—
+            //æœˆæ¬¡è¡¨ç¤ºã®å ´åˆã®å‡¦ç†
             return dateText + '/01';
         }
     } else {
@@ -5515,32 +5573,21 @@ function getCurrentDay(id) {
     }
 }
 
+OC9L00203 = function () {
+};
 /**
-* ƒy[ƒW‚Ì“Ç‚İ‚İ‚ÉA
-* ƒJƒŒƒ“ƒ_[•\¦ƒRƒ“ƒgƒ[ƒ‹‚ğg—p‚µ‚Ä‚¢‚étextƒtƒH[ƒ€‚Ì’l‚É–{“ú‚Ì“ú•t‚ğƒZƒbƒg‚·‚éB
-*/
-$(document).on('ready',
-    function() {
-        var date = new Date();
-        var dateFormat = date.getFullYear() + '/' +
-                        ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '/' +
-                        ('0' + date.getDate()).slice(-2);
-        var calendarList = {
-            '.day-picker' : 0,
-            '.week-picker' : 1,
-            '.cancelButton-picker' : 2,
-            '.todayButton-picker' : 3,
-            '.noButton-picker' : 4,
-            '.periodSelect-picker': 5,
-        };
-        for (var calendar in calendarList) {
-            if (!$(calendar).val()) {
-                $(calendar).val(dateFormat);
-            }
-        }
-        dateFormat = ('0' + (Number(date.getMonth()) + 1)).slice(-2) + 'Œ' +
-                        ('0' + date.getDate()).slice(-2) + '“ú';
-        if (!$('.day-picker-j').val()) {
-            $('.day-picker-j').val(dateFormat);
-        }
-    });
+ * æ—¥ä»˜ã‚’ å…ƒå·â—‹å¹´â—‹æœˆâ—‹æ—¥ ã®ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã§å–å¾—ã™ã‚‹
+ * @param {Date} date - å¯¾è±¡æ—¥ä»˜
+ * @return {string} å…ƒå·â—‹å¹´â—‹æœˆâ—‹æ—¥ ã«ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã•ã‚ŒãŸæ–‡å­—åˆ—
+ */
+OC9L00203.getWarekiDateString = function (date) {
+  var wareki = "";
+  if (date) {
+    wareki = date.toLocaleDateString("ja-JP-u-ca-japanese",
+    { era: "long", year: "numeric", month: "long", day: "numeric" });
+    // IE11ã§ã¯å–å¾—ã—ãŸå’Œæš¦ãŒ'æœˆâ€æœˆ'ã®3æ–‡å­—(ä¸­å¤®ã«ä¸æ˜ãªç©ºç™½æ–‡å­—)ã¨ãªã‚‹å ´åˆãŒã‚ã‚‹
+    // â€»æ–‡å­—ã‚³ãƒ¼ãƒ‰ 'æœˆ'8206 'â€'24180 'æœˆ'8206
+    wareki = wareki.replace("æœˆâ€æœˆ", "æœˆ");
+  }
+  return wareki;
+};

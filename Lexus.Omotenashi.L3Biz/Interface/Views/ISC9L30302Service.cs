@@ -1,0 +1,108 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.L3Biz.Service.Views;
+using Lexus.Omotenashi.L3DbAccess.Repository.Views;
+
+namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
+{
+    public interface ISC9L30302Service
+    {
+        /// <summary>
+        /// 来店者情報取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        Visitor GetVisitorInfo(CommonKey ck, int rttId, int chipNo);
+
+        /// <summary>
+        /// 全エリア情報取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        IEnumerable<Area> GetAllAreas(CommonKey ck);
+        /// <summary>
+        /// エリア単位情報取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        Area GetAreaData(CommonKey ck, string areaCd);
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        int GetDelayAlertTime(CommonKey ck);
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        int GetAutoRefreshInterval(CommonKey ck);
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="ro"></param>
+        /// <returns></returns>
+        int RegistOutside(CommonKey ck, RegistOutside ro);
+        /// <summary>
+        /// 店内お客様位置登録
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="va"></param>
+        /// <returns></returns>
+        int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd);
+        /// <summary>
+        /// 担当SC紐づけ情報登録
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cs"></param>
+        /// <returns></returns>
+        int SetStaffBindInfo(CommonKey ck, CombineSCInfo cs);
+        /// <summary>
+        /// スタッフスケジュール取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        IEnumerable<Staff> GetStaffData(CommonKey ck);
+        /// <summary>
+        /// 満席フラグ設定
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cdArea"></param>
+        /// <param name="kbManseki"></param>
+        /// <returns></returns>
+        int SetMansekiFlag(CommonKey ck, string areaCd, string kbManseki);
+        /// <summary>
+        /// チップ統合
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        /// <remarks>
+        /// </remarks>
+        int MergeChip(CommonKey ck, int rttId, decimal chipNo, string areaCd);
+        /// <summary>
+        /// 指定チップの店内エリアコードを取得する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        IEnumerable<string> GetAreaCode(CommonKey ck, int rttId);
+        /// <summary>
+        /// TODOステータス設定
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <param name="category"></param>
+        /// <returns></returns>
+        int SetTodoStatus(CommonKey ck, int rttId, string category);
+    }
+}

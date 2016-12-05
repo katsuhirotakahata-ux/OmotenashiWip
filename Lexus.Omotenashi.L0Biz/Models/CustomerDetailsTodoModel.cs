@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// ToDoリストID
         /// </summary>
         [JsonProperty(PropertyName = "todoId")]
-        public decimal CdTodoId { get; set; }
+        public decimal? CdTodoId { get; set; }
 
         /// <summary>
         /// 工程コード

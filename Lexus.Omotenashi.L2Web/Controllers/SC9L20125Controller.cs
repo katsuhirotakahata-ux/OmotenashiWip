@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Reflection;
+using System.Diagnostics;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.Common.Util;
 
@@ -43,22 +47,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <returns>ActionResult</returns>
         public ActionResult Index()
         {
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
             try
             {
-                Log.Info(" 初期表示処理 開始");
-
                 // モデル作成
                 this.Model = this.Context.SC9L20125Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen);
 
-                Log.Info(" 初期表示処理 終了");
-
-                return View(this.Model);
+                // Push
+                this.Model.PushUserId = FUNC_ID + "@" + UserInfo.CdKaisya + UserInfo.CdSyozoTen.PadRight(3, ' ');
             }
             catch (Exception e)
             {
                 Log.Error(e);
                 throw;
             }
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return View(this.Model);
         }
 
         /// <summary>
@@ -68,55 +73,104 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="memo">メモ</param>
         /// <param name="regNumber">登録番号</param>
         /// <returns>ActionResult</returns>
+        [HttpPost]
         public ActionResult Search(string nonNotifyType, string memo, string regNumber)
         {
+            // Ajax以外の場合、何もしない
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
             try
             {
-                string logParam = string.Format("param:rttCdhtsyaryoCd=[{0}], rttCdhtsyaryoCd=[{1}], rttCdhtsyaryoCd=[{2}]", nonNotifyType, memo, regNumber);
-                Log.Info(" 検索処理 開始" + logParam);
+
+                string logParam = string.Format("param:nonNotifyType=[{0}], memo=[{1}], regNumber=[{2}]", nonNotifyType, memo, regNumber);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, logParam));
 
                 // モデル作成
                 this.Model = this.Context.SC9L20125Service.GetSearchData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, nonNotifyType, memo, regNumber);
 
-                Log.Info(" 検索処理 終了");
-
-                return View(this.Model);
             }
             catch (Exception e)
             {
-                Log.Error(e);
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
                 throw;
             }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return PartialView("_NonNotifyList", this.Model);
         }
 
         /// <summary>
         /// 非通知車両情報の削除処理
         /// </summary>
         /// <param name="htsyaryoCd">非通知車両ID</param>
+        /// <param name="nonNotifyType">非通知種別</param>
+        /// <param name="memo">メモ</param>
+        /// <param name="regNumber">登録番号</param>
         /// <returns>ActionResult</returns>
-        public ActionResult Delete(decimal htsyaryoCd)
+        public ActionResult Delete(decimal htsyaryoCd, string nonNotifyType, string memo, string regNumber)
         {
+            // Ajax以外の場合、何もしない
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
             try
             {
-                string logParam = string.Format("param:rttCdhtsyaryoCd=[{0}]", htsyaryoCd);
+                string logParam = string.Format("param:htsyaryoCd=[{0}], nonNotifyType=[{1}], memo=[{2}], regNumber=[{3}]"
+                    , htsyaryoCd, nonNotifyType, memo, regNumber);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, logParam));
 
-                Log.Info(" 非通知車両情報の削除処理 開始" + logParam);
+                L0ServiceContext l0Context = new L0ServiceContext(FUNC_ID, this.Context);
 
-                // 非通知車両情報を登録
+                // トランザクション開始
+                this.Context.Start();
+
+                // 来店通知情報の取得
+                SC9L20125VisitInfoModel visData = this.Context.SC9L20125Service.GetRaitenTuti(htsyaryoCd);
+
+                if (visData != null)
+                {
+                    // 来店通知情報を更新
+                    this.Context.SC9L20125Service.UpdateRaitenTuti(visData.CdRtt);
+
+                    // AC9L30323_お客様チップAPIの呼び出し
+                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", visData.CdRtt, visData.CdCstmr);
+                }
+
+                // 非通知車両情報を削除
                 this.Context.SC9L20125Service.DeleteNonNotifyVcl(htsyaryoCd);
 
-                // Push通知
-                this.Context.SC9L20125Service.SendPush();
+                // 再検索
+                this.Model = this.Context.SC9L20125Service.GetSearchData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, nonNotifyType, memo, regNumber);
 
-                Log.Info(" 非通知車両情報の削除処理 終了");
+                // トランザクション終了[コミット]
+                this.Context.Success();
 
-                return new EmptyResult();
+                // Push処理
+                this.Context.SC9L20125Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, visData);
+
             }
             catch (Exception e)
             {
-                Log.Error(e);
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
                 throw;
             }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return PartialView("_NonNotifyList", this.Model);
         }
 
         #endregion

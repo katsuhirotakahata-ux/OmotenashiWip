@@ -10,7 +10,7 @@ using Lexus.Omotenashi.L3DbAccess;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
-    public class L3ServiceContext : BaseServiceContext
+    public partial class L3ServiceContext : BaseServiceContext
     {
         #region 変数定義
         #endregion

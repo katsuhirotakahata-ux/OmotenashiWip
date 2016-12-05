@@ -8,8 +8,8 @@ OC9L00212 = function () {
 /**
  * 受付情報を管理するコントローラへのパスを設定します。
  */
-OC9L00212.setControllerPath = function(path) {
-  OC9L00212.controllerPath = path;
+OC9L00212.setControllerPath = function (path) {
+    OC9L00212.controllerPath = path;
 }
 
 /**
@@ -38,6 +38,26 @@ OC9L00212.RaitenTutiId = 0;
 OC9L00212.RaitenMokutekiCode = 0;
 
 /**
+ * 対象データの来店目的名称
+ */
+OC9L00212.RaitenMokutekiName = "";
+
+/**
+ * 対象データの待ち/外出区分
+ */
+OC9L00212.MatiGaisyutuKbn = 0;
+
+/**
+ * 対象データの戻り予定日(dd/mm形式の文字列)
+ */
+OC9L00212.ModoriDate = "";
+
+/**
+ * 対象データの戻り予定時間(ｈｈ/mi形式の文字列)
+ */
+OC9L00212.ModoriTime = "";
+
+/**
  * 受付情報を読み込みます。
  * @param {string} KaisyaCode - 会社コード
  * @param {string} TenpoCode - 会社コード
@@ -45,11 +65,15 @@ OC9L00212.RaitenMokutekiCode = 0;
  * @param {number} RaitenMokutekiCode - 来店目的コード
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00212.load = function(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode) {
+OC9L00212.load = function(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode, RaitenMokutekiName, MatiGaisyutuKbn, ModoriDate, ModoriTime) {
   OC9L00212.KaisyaCode = KaisyaCode;
   OC9L00212.TenpoCode = TenpoCode;
   OC9L00212.RaitenTutiId = RaitenTutiId;
   OC9L00212.RaitenMokutekiCode = RaitenMokutekiCode;
+  OC9L00212.RaitenMokutekiName = RaitenMokutekiName;
+  OC9L00212.MatiGaisyutuKbn = MatiGaisyutuKbn;
+  OC9L00212.ModoriDate = ModoriDate;
+  OC9L00212.ModoriTime = ModoriTime;
   var dfd = jQuery.Deferred();
   $.ajax({
     type: 'POST',
@@ -59,6 +83,10 @@ OC9L00212.load = function(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCod
       'TenpoCode': TenpoCode,
       'RaitenTutiId': RaitenTutiId,
       'RaitenMokutekiCode': RaitenMokutekiCode,
+      'RaitenMokutekiName': RaitenMokutekiName,
+      'MatiGaisyutuKbn': MatiGaisyutuKbn,
+      'ModoriDate': ModoriDate,
+      'ModoriTime': ModoriTime,
     },
     success: function(data) {
       OC9L00212.setModel(data);
@@ -76,35 +104,35 @@ OC9L00212.load = function(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCod
  * 受付情報を保存します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00212.commit = function() {
-  var dfd = jQuery.Deferred();
-  var data = OC9L00212.getModel();
-  var result = $.ajax({
-    type: 'POST',
-    url: OC9L00212.controllerPath + '/Commit',
-    contentType: 'application/json',
-    data: JSON.stringify(data),
-    success: function(msg) {
-      if (msg == 'OK') {
-        dfd.resolve();
-      } else {
-        console.error(msg);
-        dfd.reject('受付情報の保存に失敗: ' + msg);
-      }
-    },
-    error: function(XMLHttpRequest, textStatus, errorThrown) {
-      console.error(XMLHttpRequest);
-      dfd.reject('受付情報の保存に失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-    }
-  });
-  return dfd.promise();
+OC9L00212.commit = function () {
+    var dfd = jQuery.Deferred();
+    var data = OC9L00212.getModel();
+    var result = $.ajax({
+        type: 'POST',
+        url: OC9L00212.controllerPath + '/Commit',
+        contentType: 'application/json',
+        data: JSON.stringify(data),
+        success: function (msg) {
+            if (msg == 'OK') {
+                dfd.resolve();
+            } else {
+                console.error(msg);
+                dfd.reject('受付情報の保存に失敗: ' + msg);
+            }
+        },
+        error: function (XMLHttpRequest, textStatus, errorThrown) {
+            console.error(XMLHttpRequest);
+            dfd.reject('受付情報の保存に失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+        }
+    });
+    return dfd.promise();
 }
 
 /**
  * 受付情報の入力を制御します。
  * @param {boolean} readOnly - true の場合は読み込み専用。false なら編集可能
  */
-OC9L00212.setReadOnly = function(readOnly) {
+OC9L00212.setReadOnly = function (readOnly) {
 }
 
 /**
@@ -148,6 +176,7 @@ OC9L00212.getModel = function () {
         tenpoCd: OC9L00212.TenpoCode,
         rttCd: OC9L00212.RaitenTutiId,
         mokutekiCd: OC9L00212.RaitenMokutekiCode,
+        mokutekiMj: OC9L00212.RaitenMokutekiName,
         matiazukariKb: $(".matiazukariKb.activebtn").data("kbn"),
         modoriDd: modoriYear + $("#modoriDate").val().replace("/", ""),
         modoriTm: $("#modoriTime").val().replace(":", ""),
@@ -190,7 +219,7 @@ var ONE_WEEK_MILLISECONDS = 1000 * 60 * 60 * 24 * 7;
  * 現在時刻を設定する
  */
 function setHeaderDateTime() {
-  $('#header-time').text(formatDateTime(new Date()));
+    $('#header-time').text(formatDateTime(new Date()));
 }
 
 /**
@@ -198,7 +227,7 @@ function setHeaderDateTime() {
  * @return {string} yyyy/MM/dd にフォーマットされた文字列
  */
 function getCurrentDateString() {
-  return getDateString(new Date());
+    return getDateString(new Date());
 }
 
 /**
@@ -207,13 +236,13 @@ function getCurrentDateString() {
  * @return {string} yyyy/MM/dd にフォーマットされた文字列
  */
 function getDateString(date) {
-  var text = '';
-  if (date) {
-    text += date.getFullYear() + '/';
-    text += ('0' + (date.getMonth() + 1)).slice(-2) + '/';
-    text += ('0' + date.getDate()).slice(-2);
-  }
-  return text;
+    var text = '';
+    if (date) {
+        text += date.getFullYear() + '/';
+        text += ('0' + (date.getMonth() + 1)).slice(-2) + '/';
+        text += ('0' + date.getDate()).slice(-2);
+    }
+    return text;
 }
 
 /**
@@ -222,12 +251,12 @@ function getDateString(date) {
  * @return {string} MM/dd にフォーマットされた文字列
  */
 function getMonthDayString(date) {
-  var text = '';
-  if (date) {
-    text += ('0' + (date.getMonth() + 1)).slice(-2) + '/';
-    text += ('0' + date.getDate()).slice(-2);
-  }
-  return text;
+    var text = '';
+    if (date) {
+        text += ('0' + (date.getMonth() + 1)).slice(-2) + '/';
+        text += ('0' + date.getDate()).slice(-2);
+    }
+    return text;
 }
 
 /**
@@ -236,12 +265,12 @@ function getMonthDayString(date) {
  * @return {string} hh:mm にフォーマットされた文字列
  */
 function getTimeString(time) {
-  var text = '';
-  if (time) {
-    text += ('0' + time.getHours()).slice(-2) + ':';
-    text += ('0' + time.getMinutes()).slice(-2);
-  }
-  return text;
+    var text = '';
+    if (time) {
+        text += ('0' + time.getHours()).slice(-2) + ':';
+        text += ('0' + time.getMinutes()).slice(-2);
+    }
+    return text;
 }
 
 /**
@@ -250,15 +279,15 @@ function getTimeString(time) {
  * @return {string} 元号○年○月○日 にフォーマットされた文字列
  */
 function getWarekiDateString(date) {
-  var wareki = '';
-  if (date) {
-    wareki = date.toLocaleDateString('ja-JP-u-ca-japanese',
-      { era: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-    // IE11では取得した和暦が'月‎月'の3文字(中央に不明な空白文字)となる場合がある
-    // ※文字コード '月'8206 '‎'24180 '月'8206
-    wareki = wareki.replace('月‎月', '月');
-  }
-  return wareki;
+    var wareki = '';
+    if (date) {
+        wareki = date.toLocaleDateString('ja-JP-u-ca-japanese',
+          { era: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        // IE11では取得した和暦が'月‎月'の3文字(中央に不明な空白文字)となる場合がある
+        // ※文字コード '月'8206 '‎'24180 '月'8206
+        wareki = wareki.replace('月‎月', '月');
+    }
+    return wareki;
 }
 
 /**
@@ -267,10 +296,10 @@ function getWarekiDateString(date) {
  * @return {string} MM/dd形式の日付文字列
  */
 function convertYYMMDDtoMMsDD(yyyymmdd) {
-  if (yyyymmdd) {
-    return yyyymmdd.substr(4, 2) + '/' + yyyymmdd.substr(6, 2);
-  }
-  return '';
+    if (yyyymmdd) {
+        return yyyymmdd.substr(4, 2) + '/' + yyyymmdd.substr(6, 2);
+    }
+    return '';
 }
 
 /**
@@ -279,10 +308,10 @@ function convertYYMMDDtoMMsDD(yyyymmdd) {
  * @return {string} hh:mm形式の時刻文字列
  */
 function convertHHMMtoHHcMM(hhmm) {
-  if (hhmm) {
-    return hhmm.substr(0, 2) + ':' + hhmm.substr(2, 2);
-  }
-  return '';
+    if (hhmm) {
+        return hhmm.substr(0, 2) + ':' + hhmm.substr(2, 2);
+    }
+    return '';
 }
 
 /**
@@ -290,10 +319,10 @@ function convertHHMMtoHHcMM(hhmm) {
  * @param {Object} XMLHttpRequest - 
  */
 function getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown) {
-  if (errorThrown && errorThrown.message) {
-    return errorThrown.message;
-  }
-  if (XMLHttpRequest.statusText) {
-    return XMLHttpRequest.statusText;
-  }
+    if (errorThrown && errorThrown.message) {
+        return errorThrown.message;
+    }
+    if (XMLHttpRequest.statusText) {
+        return XMLHttpRequest.statusText;
+    }
 }

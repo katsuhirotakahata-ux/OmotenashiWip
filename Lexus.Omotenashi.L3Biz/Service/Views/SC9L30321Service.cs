@@ -1,0 +1,101 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
+using Lexus.Omotenashi.L3Biz.Service.Views;
+using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L3Biz.Service
+{
+    public partial class L3ServiceContext : BaseServiceContext
+    {
+        private ISC9L30321Service _SC9L30321 = null;
+
+        public ISC9L30321Service SC9L30321
+        {
+            get { return _SC9L30321 ?? (_SC9L30321 = new SC9L30321Service(this)); }
+        }
+    }
+}
+
+namespace Lexus.Omotenashi.L3Biz.Service.Views
+{
+    public class SC9L30321Service : BaseService<L3ServiceContext, L3DbAccessContext>, ISC9L30321Service
+    {
+        private const string FUNC_ID = "SC9L30321";
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
+        public SC9L30321Service(L3ServiceContext context)
+            : base(context)
+        {
+        }
+
+        public SC9L30321Model GetStaffSchedule(CommonKey ck, string cdSyain)
+        {
+            var result = new SC9L30321Model();
+
+            var seqNo = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, cdSyain, DateTime.Now.Date, DbContext.TransactionHolder.Transaction);
+
+            var dto = DbContext.SC9L30321.GetStaffSchedule(ck.KaisyaCd, ck.TenpoCd, cdSyain, seqNo);
+
+            result.Destination = dto.Destination.Trim();
+            result.ReturnTime = dto.ReturnTime;
+            result.Status = dto.Status;
+
+            return result;
+        }
+
+        /// <summary>
+        /// スタッフスケジュール登録
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cdSyain"></param>
+        /// <param name="dst"></param>
+        /// <param name="category"></param>
+        /// <param name="startDate"></param>
+        /// <param name="endDate"></param>
+        /// <returns></returns>
+        public int RegistStaffSchedule(CommonKey ck, string cdSyain, string dst, string category, string startDate, string endDate)
+        {
+            var now = DateTime.Now;
+            var sd = DateTime.Parse(startDate);
+            var dto = new StaffScheduleT_DTO(FUNC_ID, UserId);
+            dto.CdKaisya = ck.KaisyaCd;
+            dto.CdTenpo = ck.TenpoCd;
+            dto.CdSyain = cdSyain.PadRight(6);
+            dto.KbSchedule = category;
+            if (category == L3Constant.DB.KB_SCHEDULE.GOING_OUT)
+            {
+                dto.MjSchedule = dst;
+            }
+            dto.DtSchedule = sd.Date;
+            dto.NoSeq = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, cdSyain.PadRight(6), sd.Date, DbContext.TransactionHolder.Transaction) + 1;
+            dto.DtScheduleStart = DateTime.Parse(startDate);
+            if (String.IsNullOrEmpty(endDate))
+            {
+                dto.DtScheduleEnd = DateTime.MinValue;
+            }
+            else
+            {
+                dto.DtScheduleEnd = DateTime.Parse(endDate);
+            }
+            dto.DtSakusei = now;
+            dto.DtKosin = now;
+
+            DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            return ReturnCode.SUCCESS;
+        }
+    }
+}
