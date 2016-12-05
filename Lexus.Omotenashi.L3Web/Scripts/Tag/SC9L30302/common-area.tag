@@ -692,7 +692,7 @@
              areaCd: self.areaCd,
              kbManseki : self.area.kbManseki == '0' ? '1' : '0'
          };
-         self.app.ev.trigger('ToggleManseki', data);
+         self.app.ev.trigger('AreaDetailPopup', data);
          self.update();
      };
 

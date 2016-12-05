@@ -341,7 +341,7 @@
              self.isIncomplete = true;
              self.isAlert = self.isIncomplete && self.visitor.isConfirmComplete == '0';
          }
-         else if (now.getTime() >= deadline.getTime() - 1000 * 60 * 5) {
+         else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
              // 警告
              self.isDelayWarning = true;
              self.isIncomplete = false;

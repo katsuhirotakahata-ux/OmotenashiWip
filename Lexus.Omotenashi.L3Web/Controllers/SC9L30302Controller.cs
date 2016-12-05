@@ -63,6 +63,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             ViewBag.CdKaisya = UserInfo.CdKaisya;
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
+            ViewBag.DelayAlertTime = Context.SC9L30302.GetDelayAlertTime(CreateCommonKey());
             
             return View(Model);
         }
