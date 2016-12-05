@@ -1,0 +1,128 @@
+﻿/**
+ * @fileOverview 退店客リスト(SC9L30305).
+ */
+
+#L30305-main-area {
+    font-size: 14px;
+}
+
+.L30305-chip {
+    float: left;
+    height: 100%;
+    width: 83.5%;
+}
+
+.L30305-menu {
+    background-color: #676767;
+    border-radius: 5px;
+    float: right;       
+    height: 72.5%;
+    margin: 5px;
+    width: 15%;
+}
+
+.L30305-menuheader {
+    background-color: black;
+    border-radius: 5px;
+    color: white;
+    font-size: 24px;
+    line-height: 55px;
+    text-align: center;
+    vertical-align: middle;
+    width: 100%;
+}
+
+.L30305-btnback {
+    /*background: -ms-linear-gradient(top, #cac8b9, #deddd2);*/ 
+    /*background: -ms-linear-gradient(top, #dcdcdc 0%, #f5f5f5 51%, #dcdcdc 100%);*/ 
+    background: -ms-linear-gradient(top, #a9a9a9 0%, #f0ffff 51%, #a9a9a9 100%);
+    border: 0;
+    border-radius: 5px;
+    box-sizing: border-box;
+    color: white;
+    display: block;
+    font-size: 24px;
+    height: 200px;
+    margin: auto;
+    margin-top: 20px;
+    position: relative;
+    text-align: center;
+    width: 80%;
+}
+
+
+.L30305-btnback-label {
+    display: block;
+    float: none;
+    margin: 5px;
+    margin-top: 5%;
+    margin-left:5%;
+    position: absolute;
+    text-align: left;
+}
+
+.L30305-btnback-icon {
+    float: none;
+    height: 60%;
+    margin: 0%;
+    margin-top: 15%;
+    width: auto;
+}
+
+/* 影 */
+.L30305-shadow {
+    box-shadow: 0px 2px 6px 1px #0f0f0f;
+    -moz-box-shadow: 0px 2px 6px 1px #0f0f0f;
+    -webkit-box-shadow: 0px 2px 6px 1px #0f0f0f;
+}
+
+.L30305-comestore {
+    float: left;
+    margin-left: 20px;
+    height: 250px;
+    width: 295px;
+}
+
+.L30305-inside {
+    display: block;
+    margin: 5px;
+    height: 250px;
+    width: auto;
+}
+
+.L30305-inside-btn {
+    background: #9fc6e2;
+    border: 0;
+    border-radius: 5px;
+    box-sizing: border-box;
+    color: white;
+    display: block;
+    font-size: 24px;
+    margin: auto;
+    position: relative;
+    text-align: center;
+}
+
+.L30305-btn-label {
+    display: block;
+    float: none;
+    margin: 5px;
+    margin-top: 70%;
+    position: absolute;
+    text-align: left;
+}
+
+.L30305-btn-icon {
+    float: none;
+    height: 80%;
+    margin: 0%;
+    margin-top: 30px;
+    width: auto;
+}
+
+
+body {
+    margin: 0;
+    overflow: hidden;
+    width: 1920px;
+}

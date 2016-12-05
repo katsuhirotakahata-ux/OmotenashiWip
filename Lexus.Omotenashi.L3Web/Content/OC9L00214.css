@@ -1,0 +1,68 @@
+﻿/*--------------------------------------------------
+  詳細情報共通部品 - 作業状況関連で利用するスタイル
+---------------------------------------------------*/
+.OC9L00214 {
+    overflow:auto;
+    overflow-x:hidden;
+}
+
+.OC9L00214-Area {
+    color:#ddf;
+    margin-top:2.5%;
+    margin-left: 3%;
+    vertical-align:middle;
+    font-size:16px;
+
+}
+.OC9L00214-Row {}
+.OC9L00214-Row > div{
+    display:inline-block;
+}
+
+#OC9L00214_Request{
+    color:#fff;
+    margin-left:5%;
+    font-size:14pt;
+    width:20%;
+}
+
+#OC9L00214_Delivery , 
+#OC9L00214_Stat {
+    color:#fff;
+    margin-left:5%;
+    font-size:14pt;
+    width:80%;
+}
+
+#OC9L00214_AnswerSC {
+    color:#fff;
+    margin-left:7%;
+    font-size:14pt;
+    width:70%;
+}
+.L30303-Kaiso {
+    font-size: 12pt; 
+    height: 32px;
+    width:10%;
+    text-align:center;
+    vertical-align:central;
+}
+
+#OC9L00214_Grade {
+    color:#fff;
+    margin-left:10.5%;
+    font-size:14pt;
+    width:20%;
+}
+
+#OC9L00214_AddNo, #OC9L00214_Request_Stat {
+    color:#fff;
+    font-size:14pt;
+    width:32%;
+}
+
+#OC9L00214_Place {
+    color:#fff;
+    font-size:14pt;
+    width:25%;
+}

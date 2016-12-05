@@ -143,6 +143,10 @@
     <Compile Include="Controllers\OC9L00211Controller.cs" />
     <Compile Include="Controllers\OC9L00212Controller.cs" />
     <Compile Include="Controllers\OC9L00213Controller.cs" />
+    <Compile Include="Controllers\OC9L00214Controller.cs" />
+    <Compile Include="Controllers\OC9L00215Controller.cs" />
+    <Compile Include="Controllers\OC9L00216Controller.cs" />
+    <Compile Include="Controllers\OC9L00217Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Global.asax.cs">
@@ -245,6 +249,10 @@
     <Content Include="Scripts\OC9L00211.js" />
     <Content Include="Scripts\OC9L00212.js" />
     <Content Include="Scripts\OC9L00213.js" />
+    <Content Include="Scripts\OC9L00214.js" />
+    <Content Include="Scripts\OC9L00215.js" />
+    <Content Include="Scripts\OC9L00216.js" />
+    <Content Include="Scripts\OC9L00217.js" />
     <Content Include="Scripts\SC9L00401.js" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
@@ -299,6 +307,14 @@
     <Content Include="Views\Shared\_OC9L00206.cshtml" />
     <Content Include="Views\Shared\_OC9L00212.cshtml" />
     <Content Include="Views\Shared\_OC9L00213.cshtml" />
+    <Content Include="Views\Shared\_OC9L00214.cshtml" />
+    <Content Include="Views\Shared\_OC9L00215.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\OC9L00216\Index.cshtml" />
+    <Content Include="Views\Shared\_OC9L00217.cshtml">
+      <SubType>Code</SubType>
+    </Content>
     <Content Include="Views\SC9L00402\Index.cshtml" />
     <Content Include="Views\SC9L00402\_Detail.cshtml" />
   </ItemGroup>

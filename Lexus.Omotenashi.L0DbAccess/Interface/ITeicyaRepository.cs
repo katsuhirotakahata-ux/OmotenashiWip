@@ -1,0 +1,86 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+
+
+namespace Lexus.Omotenashi.L0DbAccess.Interface
+{
+    public interface ITeicyaRepository
+    {
+
+        #region 呈茶指示登録
+        /// <summary>
+        /// 呈茶指示登録 (来店者_店内情報テーブル:作成)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="tsiji"></param>
+        /// <param name="now"></param>
+        /// <returns></returns>
+        int UpdateTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo, string tsiji, DateTime now);
+
+
+        /// <summary>
+        /// 呈茶指示登録 (呈茶指示履歴テーブル:登録)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="instructKbn"></param>
+        /// <param name="now"></param>
+        /// <returns></returns>
+        int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo, string instructKbn, DateTime now);
+
+        #endregion
+
+
+        #region 呈茶実績登録
+
+        /// <summary>
+        /// 来店者_店内情報の更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="tableNo"></param>
+        /// <param name="teicyaSijiKb"></param>
+        /// <param name="nextTeicyaTime"></param>
+        /// <param name="isTeicyaTime"></param>
+        /// <returns></returns>
+        int UpdateVisitorTenpoInfo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal noChip, string tableNo, string teicyaSijiKb, string nextTeicyaTime, string isTeicyaTime);
+
+        /// <summary>
+        /// 来店者/同伴者ステータスを更新する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <param name="thuyoKb"></param>
+        /// <param name="drinkCd"></param>
+        /// <returns></returns>
+        int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string thuyoKb, string drinkCd);
+
+        /// <summary>
+        /// 呈茶実績履歴を追加する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <param name="drinkCd"></param>
+        /// <param name="tareaCd"></param>
+        /// <param name="tableNo"></param>
+        /// <returns></returns>
+        int InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string drinkCd, string tareaCd, string tableNo);
+
+        #endregion
+
+    }
+}

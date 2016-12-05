@@ -1,13 +1,13 @@
-﻿using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Service;
-using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Newtonsoft.Json;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -34,8 +34,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, yoyakuId:{2}, rttCd:{3}", kaisyaCd, tenpoCd, yoyakuId, rttCd));
 
-            L0ServiceContext l0Context = new L0ServiceContext("OC9L00209", this.Context);
-            var reservation = l0Context.CustomerDetailsService.LoadCustomerDetailsReservation(kaisyaCd, tenpoCd, yoyakuId, rttCd);
+            var l0context = new L0ServiceContext("OC9L00209", Context);
+            var reservation = l0context.CustomerDetailsService.LoadCustomerDetailsReservation(kaisyaCd, tenpoCd, yoyakuId, rttCd);
             var content = Content(JsonConvert.SerializeObject(reservation), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -57,8 +57,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, yoyakuId:{2}", reservation.CdKaisya, reservation.CdTenpo, reservation.CdYoyaku));
 
                 this.Context.Start();
-                L0ServiceContext l0Context = new L0ServiceContext("OC9L00209", this.Context);
-                l0Context.CustomerDetailsService.CommitCustomerDetailsReservation(reservation);
+                var l0context = new L0ServiceContext("OC9L00209", Context);
+                l0context.CustomerDetailsService.CommitCustomerDetailsReservation(reservation);
                 this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

@@ -133,7 +133,7 @@
                     this._palette = null;
                     var v = e.val();
                     if (color !== null) {
-                        if (color != v) e.val(ChangeColor(color));
+                        if (color != v) e.val(ChangeColor(color)).change();
                     } else {
                         if (v !== '') {
                             color = this.options.color = v;
@@ -554,7 +554,7 @@
             if (this.options.history && this._paletteIdx > 0) {
                 this._add2History(c);
             }
-            this.element.trigger('change.color', c).change();
+            this.element.trigger('change.color', c);
         },
 
         _setColorInd: function(c, idx) {
