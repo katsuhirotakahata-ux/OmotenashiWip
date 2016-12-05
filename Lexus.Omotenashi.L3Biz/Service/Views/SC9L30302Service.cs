@@ -425,7 +425,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード
                 visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();                           // 来店目的コード
                 visitor.purpose = wrapper(row, SC9L30302Repository.MJ_MOKUTEKI, string.Empty).ToString();                       // 来店目的
-                visitor.facePix = WebUtil.PathPrefix.Replace("~", "") + wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();       // 顔画像パス
+                // 顔画像パス
+                if (row[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
+                {
+                    visitor.facePix = WebUtil.PathPrefix.Replace("~", "") + NO_IMAGE;
+                }
+                else
+                {
+                    visitor.facePix = "../../L2/facecamera/" + row[SC9L30302Repository.MJ_SKAOIMG].ToString()
+                        .Replace("\\", "/");
+                }
                 visitor.reportsFlag = wrapper(row, SC9L30302Repository.FG_TOKUBETU, "0").ToString();                            // 特別事項有無フラグ  
                 visitor.reports =
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT1, "繋がり度").ToString() +
@@ -452,7 +461,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                             if (r[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
                                 return WebUtil.PathPrefix.Replace("~", "") + NO_IMAGE;
                             else
-                                return WebUtil.PathPrefix.Replace("~", "") + r[SC9L30302Repository.MJ_SKAOIMG].ToString();
+                                return "../../L2/facecamera/" + r[SC9L30302Repository.MJ_SKAOIMG].ToString().Replace("\\", "/");
                         })
                     .ToList();
                 
