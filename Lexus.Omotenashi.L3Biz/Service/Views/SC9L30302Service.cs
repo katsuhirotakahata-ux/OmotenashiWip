@@ -328,6 +328,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public const string FUNC_ID = "SC9L30302";
 
         /// <summary>
+        /// 設定値マスタ：設定ブロック
+        /// </summary>
+        public const string SETTING_BLOCK = "L03";
+        /// <summary>
+        /// 設定値マスタ：作業直前通知基準
+        /// </summary>
+        public const string SETTING_DELAY_ALERT_TIME = "0003";
+        /// <summary>
+        /// 設定値マスタ：カメラ使用区分
+        /// </summary>
+        public const string SETTING_ENABLE_CAMERA = "0004";
+
+        /// <summary>
         /// 写真無し時に表示する画像
         /// </summary>
         public readonly string NO_IMAGE = "/image/no_image.png";
@@ -408,7 +421,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード
                 visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();                           // 来店目的コード
                 visitor.purpose = wrapper(row, SC9L30302Repository.MJ_MOKUTEKI, string.Empty).ToString();                       // 来店目的
-                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();                            // 顔画像パス
+                visitor.facePix = WebUtil.PathPrefix + wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();       // 顔画像パス
                 visitor.reportsFlag = wrapper(row, SC9L30302Repository.FG_TOKUBETU, "0").ToString();                            // 特別事項有無フラグ  
                 visitor.reports =
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT1, "繋がり度").ToString() +
@@ -433,9 +446,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     .Select(r =>
                         {
                             if (r[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
-                                return NO_IMAGE;
+                                return WebUtil.PathPrefix + NO_IMAGE;
                             else
-                                return r[SC9L30302Repository.MJ_SKAOIMG].ToString();
+                                return WebUtil.PathPrefix + r[SC9L30302Repository.MJ_SKAOIMG].ToString();
                         })
                     .ToList();
                 
@@ -477,6 +490,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             var areaData = this.DbContext.SC9L30302.GetAreaData(ck.KaisyaCd, ck.TenpoCd, areaCd);
             var dict = CreateDict(areaData);
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_ENABLE_CAMERA);
+            // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
+            if (smm == null || smm.SettingValue.Trim() != "1")
+                dict[areaCd].cameraCd = string.Empty;
 
             return JoinVisitorInfo(ck, dict).First();
         }
@@ -492,6 +510,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // エリア情報取得
             var allAreas = this.DbContext.SC9L30302.GetAllAreas(ck.KaisyaCd, ck.TenpoCd);
             var dict = CreateDict(allAreas);
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_ENABLE_CAMERA);
+            // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
+            if (smm == null || smm.SettingValue.Trim() != "1")
+            {
+                foreach (var v in dict.Values)
+                {
+                    v.cameraCd = string.Empty;
+                }
+            }
 
             return JoinVisitorInfo(ck, dict);
         }
@@ -530,6 +558,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     detail = wrapper(s, StaffScheduleT_DTO.MJ_SCHEDULE, "").ToString(),
                     end = endStr
                 };
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public int GetDelayAlertTime(CommonKey ck)
+        {
+            var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_DELAY_ALERT_TIME);
+            if (model != null)
+            {
+                return Int32.Parse(model.SettingValue.Trim());
+            }
+            else
+            {
+                return 5;
             }
         }
 
@@ -869,11 +916,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                         areaCd = tarea,
                         name = row[TenpoAreaM_DTO.MJ_TANAME].ToString(),
                         category = row[TenpoAreaM_DTO.KB_TAREA].ToString(),
-                        cameraCd = row[WebCameraM_DTO.CD_CAMERA].ToString(),
                         kbManseki = row[TenpoAreaM_DTO.KB_MANSEKI].ToString(),
                         seatAvailableCategory = row[TenpoAreaM_DTO.KB_DISPCAPA].ToString(),
                         visitors = new List<Visitor>()
                     };
+                    dict[tarea].cameraCd = row[WebCameraM_DTO.CD_CAMERA].ToString();
                     if (row[VisitorDispAreaM_DTO.NO_DISPAREA] != DBNull.Value)
                     {
                         dict[tarea].dispAreaNo.Add(Decimal.ToInt32((decimal)row[VisitorDispAreaM_DTO.NO_DISPAREA]));

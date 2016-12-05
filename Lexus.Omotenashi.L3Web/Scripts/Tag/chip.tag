@@ -193,7 +193,7 @@
             </div>
             <!--
             <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size">
-                <img src="/image/sc9l30302/Drink1.png" if="{visitor.teaServing == 1}"
+                <img src="{app.pathPrefix}/image/sc9l30302/Drink1.png" if="{visitor.teaServing == 1}"
                      draggable="false" class="L30302-face-size"/>
              </div>
              -->
@@ -256,22 +256,22 @@
                       style="display: flex; width: 70%;">
                     <!-- 特記事項 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.reportsFlag == '1'}" src="/image/toku.png"
+                        <img if="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.notesFlag == '1'}" src="/image/sc9l30302/Warning1.png"
+                        <img if="{visitor.notesFlag == '1'}" src="{app.pathPrefix}/image/sc9l30302/Warning1.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.todo != null}" src="/image/todo.png"
+                        <img if="{visitor.todo != null}" src="{app.pathPrefix}/image/todo.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.birthdayFlag == '1'}" src="/image/cake.png"
+                        <img if="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                 </div>
@@ -341,7 +341,7 @@
              self.isIncomplete = true;
              self.isAlert = self.isIncomplete && self.visitor.isConfirmComplete == '0';
          }
-         else if (now.getTime() >= deadline.getTime() - 1000 * 60 * 5) {
+         else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
              // 警告
              self.isDelayWarning = true;
              self.isIncomplete = false;

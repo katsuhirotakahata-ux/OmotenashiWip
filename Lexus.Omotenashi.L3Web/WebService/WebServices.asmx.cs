@@ -82,7 +82,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
         /// <returns></returns>
         [WebMethod]
         [ValidateInput(false)]
-        public string IS0L30327(string aXml)
+        public string IC9L30327(string aXml)
         {
             const string FUNC_ID = "IC9L30327";
             string result = string.Empty;
@@ -137,7 +137,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
         /// <returns></returns>
         [WebMethod]
         [ValidateInput(false)]
-        public string IS0L30328(string aXml)
+        public string IC9L30328(string aXml)
         {
             const string FUNC_ID = "IC9L30328";
             string result = string.Empty;

@@ -76,7 +76,7 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KjOkyakum2 { get; set; }
 
         /// <summary>
-        /// 登録NO陸支名称
+        /// 登録NO陸支コード
         /// </summary>
         [Column("CD_NORIKUSI")]
         public string CdNorikusi { get; set; }
@@ -182,18 +182,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("STALL_KJ_SYAINMEI")]
         public string StallKjSyainmei { get; set; }
-
-        /// <summary>
-        /// ロイヤリティ（繋がり度？）
-        /// </summary>
-        [Column("KB_ROYAL")]
-        public string KbRoyal { get; set; }
-
-        /// <summary>
-        /// フリーチェック
-        /// </summary>
-        [Column("KB_FREECHK")]
-        public string KbFreechk { get; set; }
 
         /// <summary>
         /// 車検満了日
