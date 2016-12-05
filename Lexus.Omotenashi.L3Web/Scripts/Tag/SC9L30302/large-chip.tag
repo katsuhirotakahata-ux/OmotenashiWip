@@ -188,7 +188,7 @@
                 </div>
                 <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size"
                      if="{visitor.teaServing == 1}">
-                    <img class="L30302-face-size" src="/image/sc9l30302/Drink1.png" draggable="false"/>
+                    <img class="L30302-face-size" src="{app.pathPrefix}/image/sc9l30302/Drink1.png" draggable="false"/>
                 </div>
                 <div if="{visitor.scId != null && visitor.scId != ''}" class="L30302-staff-name">
                     <p style="margin: 5px;">{visitor.scName}</p>
@@ -220,19 +220,19 @@
         </div>
         <!-- 特記事項 -->
         <div class="L30302-row" if="{visitor.reportsFlag == '1'}">
-            <img src="/image/toku.png" draggable="false"
+            <img src="{app.pathPrefix}/image/toku.png" draggable="false"
                  class="L30302-icon L30302-warning" />
             <span class="L30302-memo">{visitor.reports}</span>
         </div>
         <!-- 注意事項 -->
         <div class="L30302-row" if="{visitor.notesFlag == '1'}">
-            <img src="/image/sc9l30302/Warning1.png" draggable="false"
+            <img src="{app.pathPrefix}/image/sc9l30302/Warning1.png" draggable="false"
                  class="L30302-icon L30302-vip" />
             <span class="L30302-memo">{visitor.notes}</span>
         </div>
         <!-- メモ -->
         <div class="L30302-row" if="{visitor.memo != ''}">
-            <img src="/image/Memo1.png" draggable="false" class="L30302-icon" />
+            <img src="{app.pathPrefix}/image/Memo1.png" draggable="false" class="L30302-icon" />
             <div class="L30302-memo-body">
                 <span class="L30302-memo" each="{str in visitor.memo.split('\n')}">{str}<br>
                 </span>
