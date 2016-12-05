@@ -339,6 +339,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 設定値マスタ：カメラ使用区分
         /// </summary>
         public const string SETTING_ENABLE_CAMERA = "0004";
+        /// <summary>
+        /// 設定値マスタ：画面自動リフレッシュ間隔
+        /// </summary>
+        public const string SETTING_AUTO_REFRESH_INTERVAL = "0005";
 
         /// <summary>
         /// 写真無し時に表示する画像
@@ -421,7 +425,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード
                 visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();                           // 来店目的コード
                 visitor.purpose = wrapper(row, SC9L30302Repository.MJ_MOKUTEKI, string.Empty).ToString();                       // 来店目的
-                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();                            // 顔画像パス
+                visitor.facePix = WebUtil.PathPrefix.Replace("~", "") + wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();       // 顔画像パス
                 visitor.reportsFlag = wrapper(row, SC9L30302Repository.FG_TOKUBETU, "0").ToString();                            // 特別事項有無フラグ  
                 visitor.reports =
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT1, "繋がり度").ToString() +
@@ -446,9 +450,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     .Select(r =>
                         {
                             if (r[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
-                                return NO_IMAGE;
+                                return WebUtil.PathPrefix.Replace("~", "") + NO_IMAGE;
                             else
-                                return r[SC9L30302Repository.MJ_SKAOIMG].ToString();
+                                return WebUtil.PathPrefix.Replace("~", "") + r[SC9L30302Repository.MJ_SKAOIMG].ToString();
                         })
                     .ToList();
                 
@@ -570,7 +574,28 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
             SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_DELAY_ALERT_TIME);
-            return Int32.Parse(model.SettingValue.Trim());
+            if (model != null)
+            {
+                return Int32.Parse(model.SettingValue.Trim());
+            }
+            else
+            {
+                return 5;
+            }
+        }
+
+        public int GetAutoRefreshInterval(CommonKey ck)
+        {
+            var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_AUTO_REFRESH_INTERVAL);
+            if (model != null)
+            {
+                return Int32.Parse(model.SettingValue.Trim());
+            }
+            else
+            {
+                return 10;
+            }
         }
 
         /// <summary>

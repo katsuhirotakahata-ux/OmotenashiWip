@@ -43,7 +43,7 @@
          ondragover="{_onDragEnter}">
         <div class="L3-Size-Max L3-Drop-Shadow L30302-outside-btn" onclick="{_onClick}">
             <div class="L30302-btn-label">退店</div>
-            <img class="L30302-btn-icon" src="/image/CustomerIcon1.png"></img>
+            <img class="L30302-btn-icon" src="{app.pathPrefix}/image/CustomerIcon1.png"></img>
         </div>
     </div>
 
