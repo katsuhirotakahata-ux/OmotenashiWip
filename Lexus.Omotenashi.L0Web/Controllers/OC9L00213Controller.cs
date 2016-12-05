@@ -197,7 +197,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             Log.Trace(string.Format("Begin. rttCd:{0}, CstmrCd:{1}, ChipNo:{2}, TAreaCd:{3}", rttCd, CstmrCd, ChipNo, TAreaCd));
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
-            l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY);
+            l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY, TAreaCd);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
