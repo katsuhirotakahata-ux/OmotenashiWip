@@ -1464,8 +1464,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                     //来店表示（管理モニター）への通知
                     parameters.Add("CAMERACODE", dto.CdGcamera.Trim());
-                    parameters.Add("TUTI", dto.CdRtt.ToString());
                     l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2210", parameters);
+                    //来店通知（AS,警備用）への通知
+                    parameters = new Dictionary<string, string>();
+                    parameters.Add("TUTI", dto.CdRtt.ToString());                    
                     l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2040", parameters);
                 }
                 catch (L2WebServiceException wex)
