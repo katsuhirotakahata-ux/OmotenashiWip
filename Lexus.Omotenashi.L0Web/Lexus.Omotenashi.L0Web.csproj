@@ -135,6 +135,7 @@
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
+    <Compile Include="Controllers\OC9L00102Controller.cs" />
     <Compile Include="Controllers\OC9L00206Controller.cs" />
     <Compile Include="Controllers\OC9L00207Controller.cs" />
     <Compile Include="Controllers\OC9L00208Controller.cs" />
@@ -317,6 +318,7 @@
     </Content>
     <Content Include="Views\SC9L00402\Index.cshtml" />
     <Content Include="Views\SC9L00402\_Detail.cshtml" />
+    <Content Include="Views\OC9L00102\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
