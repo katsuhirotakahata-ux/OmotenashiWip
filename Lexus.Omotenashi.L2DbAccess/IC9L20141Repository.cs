@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         #endregion
 
         #region 公開関数
- /// <summary>
+        /// <summary>
         /// 来店目的情報を更新
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
@@ -39,7 +39,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="modoriDd">戻り予定日</param>
         /// <param name="modoriTm">戻り予定日時</param>
         /// <returns>処理結果</returns>
-        public int UpdateIC9L20141(decimal rttCd, decimal mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm)
+        public int UpdateIC9L20141(decimal rttCd, string mokutekiCd, string matiazukariMj, string matiazukariKb, string modoriDd, string modoriTm)
         {
            int ret = 0;
 
@@ -80,6 +80,35 @@ namespace Lexus.Omotenashi.L2DbAccess
            }
 
             return ret;
+        }
+
+        /// <summary>
+        /// 来店通知情報を取得する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        public DataTable GetNotifyVisitInfo(string notifyVisitId)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine("  *");
+            sql.AppendLine("FROM");
+            sql.AppendLine("  TVWL225T");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("  CD_RTT = :CD_RTT");
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_RTT", notifyVisitId);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
         }
         #endregion
     }

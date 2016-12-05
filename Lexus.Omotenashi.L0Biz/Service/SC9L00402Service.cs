@@ -133,6 +133,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdCstmr = CdCstmr,
                 CdKaisya = kaisyaCd,
                 KjRikusim = rikusimKj,
+                KbNosyasyu = noSyasyuKb,
                 CdNogyotai = keyNoGyotaiCd,
                 CdNogyotaid = noGyotaiCd,
                 NoNoseiri = keyNoSeiriNo,
@@ -187,15 +188,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KbRtt = "0"
             };
 
-            var resultCode = this.ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+            var resultCode = "0";
+            try
             {
-                Notification = notifyEntity,
-                VehicleInfo = carEntity,
-                CustomerInfo = customerEntity,
-                FgToho = flgToho ?? "0",
-                FgSraiten = "0",
-                DtZraiten = null
-            });
+                resultCode = this.ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+                {
+                    Notification = notifyEntity,
+                    VehicleInfo = carEntity,
+                    CustomerInfo = customerEntity,
+                    FgToho = flgToho ?? "0",
+                    FgSraiten = "0",
+                    DtZraiten = null
+                });
+            }
+            catch (Exception)
+            {
+                resultCode = "9999";
+            }
 
             return resultCode;
         }
@@ -417,15 +426,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KbRtt = "0"
             };
 
-            var resultCode = this.ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+            var resultCode = "0";
+            try
             {
-                Notification = notifyEntity,
-                VehicleInfo = carEntity,
-                CustomerInfo = customerEntity,
-                FgToho = flgToho ?? "0",
-                FgSraiten = "0",
-                DtZraiten = null
-            });
+                resultCode = this.ServiceContext.NotifyVisitService.Notify(new NotifyVisitInfo()
+                {
+                    Notification = notifyEntity,
+                    VehicleInfo = carEntity,
+                    CustomerInfo = customerEntity,
+                    FgToho = flgToho ?? "0",
+                    FgSraiten = "0",
+                    DtZraiten = null
+                });
+            }
+            catch (Exception)
+            {
+                resultCode = "9999";
+            }
 
             return resultCode;
         }

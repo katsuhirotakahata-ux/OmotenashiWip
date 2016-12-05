@@ -293,9 +293,14 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string NonNotification = "50";
 
                 /// <summary>
-                /// 対象外
+                /// 対象外(来店中)
                 /// </summary>
-                public static readonly string Excluded = "90";
+                public static readonly string ExcludedOfVisit = "90";
+
+                /// <summary>
+                /// 対象外(非通知)
+                /// </summary>
+                public static readonly string ExcludedOfNonNotify = "91";
             }
 
             /// <summary>

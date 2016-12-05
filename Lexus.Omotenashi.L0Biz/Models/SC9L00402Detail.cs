@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         {
             get
             {
-                return Microsoft.VisualBasic.Strings.StrConv(this.CdNogyotai,
+                return Microsoft.VisualBasic.Strings.StrConv(this.CdNogyotai != null ? CdNogyotai.Trim() : string.Empty,
                     Microsoft.VisualBasic.VbStrConv.Hiragana |
                     Microsoft.VisualBasic.VbStrConv.Wide,
                     0x411);
@@ -121,19 +121,23 @@ namespace Lexus.Omotenashi.L0Biz.Models
             {
                 string str = string.Empty;
                 L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L20123");
-                //List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
-                //        CdKaisya,
-                //        CdTenpo,
-                //        DateTime.Now.Date.ToString("yyyyMMdd"),
-                //        KjRikusim,
-                //        KbNosyasyu,
-                //        CdNogyotai,
-                //        NoNoseiri);
+                List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
+                        CdKaisya,
+                        CdTenpo,
+                        DateTime.Now.Date.ToString("yyyyMMdd"),
+                        KjRikusim,
+                        KbNosyasyu,
+                        CdNogyotai,
+                        NoNoseiri);
 
-                //if (resInfoList.Count!=0)
-                if (true)
+                if (resInfoList.Count != 0)
+                //if (true)
                 {
                     str = "有";
+                }
+                else
+                {
+                    str = "-";
                 }
                 return str;
             }

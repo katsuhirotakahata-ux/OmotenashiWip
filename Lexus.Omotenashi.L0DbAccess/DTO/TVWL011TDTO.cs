@@ -82,7 +82,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// 初度登録年月日
         /// </summary>
         [Column("DD_SYOTORO")]
-        public DateTime DdSyotoro { get; set; }
+        public DateTime? DdSyotoro { get; set; }
 
         /// <summary>
         /// 販売会社
