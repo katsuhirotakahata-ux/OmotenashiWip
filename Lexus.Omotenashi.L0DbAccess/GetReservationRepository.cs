@@ -69,6 +69,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",CD_STATUS");
                 sb.AppendLine(",CD_VCL");
                 sb.AppendLine(",CD_CSTMR");
+                sb.AppendLine(",CD_RTT");
                 sb.AppendLine(",CD_TODOID");
                 sb.AppendLine(",CD_TNTSC");
                 sb.AppendLine(",NO_TEL");
@@ -139,6 +140,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",CD_VCL");
                 sb.AppendLine(",CD_CSTMR");
                 sb.AppendLine(",CD_TODOID");
+                sb.AppendLine(",CD_RTT");
                 sb.AppendLine(",CD_TNTSC");
                 sb.AppendLine(",NO_TEL");
                 sb.AppendLine(",DD_HKYOTEI");

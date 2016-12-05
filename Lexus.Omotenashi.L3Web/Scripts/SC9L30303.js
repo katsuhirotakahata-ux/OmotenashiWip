@@ -1,0 +1,328 @@
+﻿//
+// Lexus おもてなし管理
+//
+// SRC_VERSION=00.01.00
+// 作成者：NTPS 岡田
+// 作成日：2016/10/07
+// 更新履歴      更新日           担当者           内容
+// 00.01.00      2016/11/16       NTPS 岡田        新規作成
+//
+
+/**
+ * @fileOverview お客様詳細(L30303).
+ */
+
+/**
+ * グローバル変数.
+ */
+var L30303;
+var L30303Biz;
+var L30303Model;
+var L30303Const;
+
+/**
+ * 内部処理.
+ */
+(function () {
+    "use strict";
+
+    /**
+     * 画面内Model.
+     */
+    L30303Model = {
+
+        controllerPath: '',              /* コントロールパス */
+        commitAction: "0",               /* コミットの更新トリガー */
+        commitAreaInfo: null,            /* 来店者メモから取得したエリア情報   */
+        commitIsMarge: false,            /* コピーチップをマージするかのフラグ */
+
+        Setting: {                       /* 設定 */
+            cdKaisya: '',                /* 会社コード */
+            cdTenpo: '',                 /* 店舗コード */
+            idVehicle: -1,               /* 車両ID */
+            idCustomer: -1,              /* 顧客ID */
+            idRtt: -1,                   /* 来店通知ID */
+            idTodo: -1,                  /* ToDoID */
+            chipNo: -1,                  /* チップID */
+        },
+    },
+
+    /**
+     * 画面内定数.
+     */
+    L30303Const = {
+
+        /* 更新トリガー */
+        ACTION: {
+            NONE: "0",
+            TEICYA_JISSEKI: "1",
+            UPDATE_BUTTON: "2"
+        }
+
+    },
+
+    /**
+     * 画面処理.
+     */
+    L30303 = {
+
+        /**
+         * 初期表示
+         */
+        Load: function () {
+            /* 各部品の描画 */
+
+            /* 各パラメータ設定 */
+            var kaisyaCd = L30303Model.Setting.cdKaisya;
+            var tenpoCd = L30303Model.Setting.cdTenpo;
+            var vclCd = L30303Model.Setting.idVehicle;
+            var cstmrCd = L30303Model.Setting.idCustomer;
+            var todoId = L30303Model.Setting.idTodo;
+            var rttCd = L30303Model.Setting.idRtt;
+
+            /* クエリストリングを取得 */
+            var query = L3Common.getUrlVars();
+            L30303Model.Setting.chipNo = query.chipNo;
+            var chipNo = L30303Model.Setting.chipNo;
+
+            // 並列に読み込み
+            $.when(
+                OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),             // お客様情報
+                OC9L00207.load(kaisyaCd, vclCd, cstmrCd),                    // 車両情報
+                OC9L00214.load(kaisyaCd, tenpoCd, rttCd),                    // 作業状況
+                OC9L00213.load(kaisyaCd, tenpoCd, rttCd),                    // 来店者情報
+                OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo),   // 来店者メモ情報
+                OC9L00210.load(kaisyaCd, todoId),                            // 留意事項
+                OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd)               // ToDoリスト 
+            )
+            .done(function () {
+                // 全データの読み込みが完了
+            })
+            .fail(function (msg) {
+                // エラーが発生
+                alert(msg);
+            });
+
+            // 来店者変更時のコールバック関数設定
+            OC9L00213.SetCallBackVisitorChange(OC9L00215.CallBackVisitorChange);
+
+            // 来店者削除時のコールバック関数設定
+            OC9L00213.SetCallBackVisitorDelete(OC9L00215.CallBackVisitorDelete);
+
+            // 来店者情報コミット時
+            OC9L00213.SetCallBackCommit(L30303.Commit_OC9L00215);
+
+            // 呈茶実績ボタンをおされた時のコールバック関数
+            OC9L00215.SetCallbackTeicya(L30303.OnClickActual);
+
+            // コピーチップダイアログを表示するかのコールバック関数
+            OC9L00215.SetCallbackIsMargeChip(L30303.ConfirmCopyChip);
+        },
+        
+        /**
+         * 初期表示
+         */
+        _ReLoad: function () {
+            location.reload();
+        },
+
+        /**
+         * 各ビューを更新(来店者メモ情報以外)
+         */
+        Commit: function () {
+
+          //// 順番に保存
+          OC9L00206.commit()             // お客様情報
+          .then(OC9L00213.commit)        // 来店者情報
+          .then(OC9L00210.commit)        // 留意事項
+          .then(OC9L00211.commit)        // ToDoリスト 
+          .done(function () {
+              //
+          })
+          .fail(function (msg) {
+              // エラーが発生
+              alert(msg);
+          });
+        },
+        
+        /**
+         * 来店者メモ情報を更新
+         */
+        Commit_OC9L00215: function (obj) {
+            
+            // エリア情報取得
+            L30303Model.commitAreaInfo = OC9L00215.GetAreaInfo();
+
+            OC9L00215.commit(obj, L30303Model.commitIsMarge)  // 来店者メモ情報
+            .then(L30303.SendPush)        　　                // プッシュ通知送信
+            .done(function () {
+
+                /* 更新ボタンを押した */
+                switch (L30303Model.commitAction) {
+                    case L30303Const.ACTION.TEICYA_JISSEKI:   // 呈茶実績画面を表示
+                        OC9L00215.openPopupTeicya();
+                        break;
+                    default:                                  // 画面を閉じる
+                        L30303.Close(true) ;
+                        break;
+                }
+
+            })
+            .fail(function (msg) {
+                // エラーが発生
+                alert(msg);
+            });
+        },
+        /**
+         * 更新ボタンをクリック
+         */
+        OnClickRegist: function () {
+
+            // 更新ボタンからの処理
+            L30303Model.commitAction = L30303Const.ACTION.UPDATE_BUTTON;
+
+            // コピーチップを作成するかチェック
+            OC9L00215.GetSameTenpoAreaChipCnt();
+
+            // 各ビューの更新処理
+            //L30303.Commit();
+        },
+        
+        /**
+         * 呈茶実績ボタンをクリック
+         */
+        OnClickActual: function () {
+
+            // 実績ボタンからの処理
+            L30303Model.commitAction = L30303Const.ACTION.TEICYA_JISSEKI;
+
+            // コピーチップを作成するかチェック
+            OC9L00215.GetSameTenpoAreaChipCnt();
+
+            // 来店者情報コミット時
+            //L30303.Commit();
+        },
+        
+        /**
+         *　コピーチップの統合ダイアログを表示
+         */
+        ConfirmCopyChip: function (bool) {
+
+            // マージするかのフラグを一時保存
+            L30303Model.commitIsMarge = bool;
+
+            // 来店者情報コミット時
+            L30303.Commit();
+
+        },
+
+        /*
+         * 画面を閉じる
+         */
+        Close: function (bool) {
+            /* 遅延しないとjQueryでエラーとなる (objectがnullと。。。) */
+            if (parent.L30302 != null) {
+                parent.L30302.closePopup(bool);
+            }
+
+            if (parent.L30305 != null) {
+                setTimeout(function () { parent.L30305.closePopup(bool) }, 10);
+            }
+        },
+
+        /*
+         * プッシュ通知送信
+         */
+        SendPush: function () {
+
+            var dfd = jQuery.Deferred();
+            $.ajax({
+                type: 'POST',
+                url: L30303Model.controllerPath + '/Notify',
+                data: {
+                    'cdKaisya': L30303Model.Setting.cdKaisya,
+                    'cdTenpo': L30303Model.Setting.cdTenpo,
+                    'rttId': L30303Model.Setting.idRtt,
+                    'befTArea': L30303Model.commitAreaInfo.befTArea,
+                    'aftTArea': L30303Model.commitAreaInfo.aftTArea,
+                },
+                success: function (data) {
+                    dfd.resolve();
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.error(XMLHttpRequest);
+                    dfd.reject('通知失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+                }
+            });
+            return dfd.promise();
+        }
+
+    }
+
+})();
+
+/**
+ * 画面イベント処理.
+ */
+$(function () {
+
+    /* 更新ボタン */
+    $("#L30303_regist").on("click", function () {
+        L30303.OnClickRegist();
+    }),
+
+    /* 閉じるボタン */
+    $("#L30303_close").on("click", function () {
+        L30303.Close(false);
+    }),
+
+    /* ×ボタン */
+    $("#common-details-close-img").on("click", function () {
+        L30303.Close(false);
+    })
+});
+
+/***********************************************************************************************************/
+/* デバッグコード                                                                                          */
+/***********************************************************************************************************/
+$(function () {
+    $('#change').on('click', function () {
+        if ($("#change_cstmr").val() == "" || $("#change_kao").val() == "") {
+            alert("入力エラー"); return;
+        }
+        var obj = { cstmrId: $("#change_cstmr").val(), kaotutiId: $("#change_kao").val() };
+
+        OC9L00215.CallBackVisitorChange(obj);
+        a();
+    })
+    $('#delete').on('click', function () {
+        if ($("#delete_cstmr").val() == "" || $("#delete_kao").val() == "") {
+            alert("入力エラー"); return;
+        }
+        var obj = { cstmrId: $("#delete_cstmr").val(), kaotutiId: $("#delete_kao").val() };
+        OC9L00215.CallBackVisitorDelete(obj);
+        a();
+    })
+
+    $('#get').on('click', function () {
+        a();
+    })
+
+    $('#commit').on('click', function () {
+        OC9L00215._SaveVisitorInfo();
+        a();
+    })
+});
+function a() {
+    var data = OC9L00215.ChangeMemoInfo;
+    var str = "";
+    for (var i = 0 ; i < 7 ; i++) {$("#cmtC" + (i + 1)).val("");$("#cmtK" + (i + 1)).val("");}
+    if (data != null) {
+        for (var i = 0 ; i < data.length ; i++) {
+            str = str + '顧客:' + data[i].cstmrId + ' 顔通知:' + data[i].kaotutiId + ' メモ:' + data[i].memo + '\n';
+            $("#cmtC" + (i + 1)).val(data[i].cstmrId); $("#cmtK" + (i + 1)).val(data[i].kaotutiId);
+        }
+    }
+    $("#getdata").val(str);
+}
+/***********************************************************************************************************/

@@ -1,0 +1,106 @@
+﻿using Lexus.Omotenashi.Common.DbUtil.Attribute;
+
+namespace Lexus.Omotenashi.L0DbAccess.DTO
+{
+    /// <summary>
+    /// おもてなし_車両基本DTO
+    /// </summary>
+    public class CustomerDetailsCarDTO
+    {
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal CdVcl { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [Column("CD_KAISYA")]
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ陸支コード
+        /// </summary>
+        [Column("CD_NORIKUSI")]
+        public string CdNoRikusi { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ陸支名称
+        /// </summary>
+        [Column("KJ_RIKUSIM")]
+        public string KjRikusiM { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ車種区分
+        /// </summary>
+        [Column("KB_NOSYASYU")]
+        public string KbNoSyasyu { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ業態コード
+        /// </summary>
+        [Column("CD_NOGYOTAI")]
+        public string CdNoGyotai { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ業態コード(表示)
+        /// </summary>
+        [Column("CD_NOGYOTAID")]
+        public string CdNoGyotaiD { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ整理番号
+        /// </summary>
+        [Column("NO_NOSEIRI")]
+        public string NoNoSeiri { get; set; }
+
+        /// <summary>
+        /// 車名
+        /// </summary>
+        [Column("MJ_SYAMEI")]
+        public string MjSyamei { get; set; }
+
+        /// <summary>
+        /// カラー名称
+        /// </summary>
+        [Column("MJ_COLOR")]
+        public string MjColor { get; set; }
+
+        /// <summary>
+        /// 初度登録年月日
+        /// </summary>
+        [Column("DD_SYOTORO")]
+        public string DdSyotoro { get; set; }
+
+        /// <summary>
+        /// 販売会社
+        /// </summary>
+        [Column("CD_HANKAISY")]
+        public string CdHankaisy { get; set; }
+
+        /// <summary>
+        /// 販売店舗コード
+        /// </summary>
+        [Column("CD_HANTENPO")]
+        public string CdHantenpo { get; set; }
+
+        /// <summary>
+        /// フレーム型式
+        /// </summary>
+        [Column("MJ_FRAMEKAT")]
+        public string MjFrameKat { get; set; }
+
+        /// <summary>
+        /// フレームＮＯ
+        /// </summary>
+        [Column("NO_FRAME")]
+        public string NoFrame { get; set; }
+    }
+}

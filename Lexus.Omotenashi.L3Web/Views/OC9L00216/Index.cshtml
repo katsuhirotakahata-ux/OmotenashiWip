@@ -1,0 +1,125 @@
+﻿@*呈茶実績登録(SC9L30304)*@
+@using Lexus.Omotenashi.L0Biz.Models;
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+
+    <!-- スタイルシート -->
+    @Styles.Render("~/Content/css")
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Common.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/OC9L00216.css")" />
+
+    <!-- javascript -->
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryui")
+    <script src="@Url.Content("~/Scripts/OC9L00216.js")"></script>
+    <script type="text/javascript">
+
+        OC9L00216.setControllerPath('@Url.Content("~/OC9L00216")');
+
+        /* 共通パラメータ登録 */
+        OC9L00216.Load('@Model.CdTarea', '@Model.CdTableNo', '@Model.CdTableNo', '@Model.KbTsiji');
+
+    </script>
+
+</head>
+<body style="margin: 0; padding: 0; overflow: hidden;">
+
+    <div class="OC9L00216">
+        <!-- ヘッダー -->
+        <header class="OC9L00216-Head">
+            <div style="position: relative;">
+                    <div style="position: absolute; margin-left: 26%; display: inline-block; width: 50%;">呈茶実績登録</div>
+                <div style="display: inline-block; width: 68%;"></div>
+                <div style="display: inline-block; width: 30%; text-align: right;">
+                    <div style="display: inline-block;">
+                        <input id="OC9L00216-btnClose" type="image" class="OC9L00216-btnClose" src="~/Image/close.png" />
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 本体 -->
+        <div class="OC9L00216-Popup">
+            <div class="OC9L00216-Body">
+                <div style="padding-top: 6px; height:45px">
+                </div>
+                <div class="OC9L00216-Tag-TableNo">
+                    <div class="OC9L00216-Tag-TArea">
+                        テーブルNo.／ブースNo.　　　　　　　　　　@Model.MjTaname
+                    </div>
+                </div>
+
+                <div class="OC9L00216-TableNo-Select2">
+                    <div class="OC9L00216-TableNo-Arrow-Before">▲</div>
+                    @if (Model.CdTableNoData != null)
+                    {
+                        for (int i = 0; i < Model.CdTableNoData.Length; i++)
+                        {
+                        <div class="OC9L00216-TableNo-Data" 
+                        id="OC9L00216-TableNo-Data-@i" value ="@Model.CdTableNoData[i]"
+                        style=
+                             "@( @Model.CdTableNoData[i] == @Model.CdTableNo ? @"border: double 1px #ff3c00; background: rgba(237,125,49,0.4);" : "")
+                              @( i >= 6 ? "display: none;" : "")">@Model.CdTableNoData[i]
+                        </div>
+                        }
+                    }
+                    <div class="OC9L00216-TableNo-Arrow-Next">▲</div>
+                </div>
+
+                <div class="OC9L00216-Scrollbar">
+                    <table class="OC9L00216-Table">
+                        <tr class="OC9L00216-tbl-Head OC9L00216-Table-Head">
+                            <td class="OC9L00216-tblCell">来店者</td>
+                            <td class="OC9L00216-tblCell">飲物</td>
+                        </tr>
+                        @if (Model.VisitorData != null)
+                        {
+                            for (int i = 0; i < Model.VisitorData.Length; i++)
+                            {
+                            <tr class="OC9L00216-tblRow-@(i % 2 != 0 ? "Odd" : "Even") OC9L00216-Table-Row" id="OC9L00216-Tr-@Model.VisitorData[i].cdCstmr">
+                                <td class="OC9L00216-tblCell OC9L00216-Table-Column-Left">
+                                    <input id="OC9L00216-Table-Image" type="image" 
+                                src=
+                                    "@( @Model.VisitorData[i].mjSkaoimg != null ?
+                                        @Model.VisitorData[i].mjSkaoimg : "/Image/no_image.png"
+                                    )"
+                            />
+                                </td>
+                                <td class="OC9L00216-tblCell OC9L00216-Table-Column-Right">
+                                    @Model.VisitorData[i].kbZokugara
+                                    <select id="OC9L00216-Select-@Model.VisitorData[i].cdCstmr" name="drink">
+                                        <option value=""></option>
+                                        @if (Model.DrinkData != null)
+                                        {
+                                            for (int j = 0; j < Model.DrinkData.Length; j++)
+                                            {
+                                                DrinkData dData = Model.DrinkData[j];
+                                                <option value="@dData.cdDrink">@dData.drinkName</option>
+                                            }
+                                        }
+                                    </select>
+                                </td>
+                            </tr>
+                            }
+                    }
+                    </table>
+                </div>
+
+                <div class="OC9L00216-Buttons">
+                    <input class="OC9L00216-btnShadow OC9L00216-btnCancel" type="button" name="btnSijiCancel" value="呈茶指示取消" />
+                    <input class="OC9L00216-btnDisable OC9L00216-btnRegist" type="button" name="btnSijiRegist" value="登　　　　　　録" disabled />
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

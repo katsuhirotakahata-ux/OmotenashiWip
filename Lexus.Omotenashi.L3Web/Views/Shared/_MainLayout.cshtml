@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/Content/SC9L00401")
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
+    @RenderSection("css", required: false)
+
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/SC9L00401")
+    <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
+
+    @RenderSection("scripts", required: false)
+
+</head>
+<body>
+    
+    @Html.Partial("SC9L00401")
+
+    @RenderBody()
+</body>
+</html>

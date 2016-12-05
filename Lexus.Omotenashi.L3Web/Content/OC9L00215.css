@@ -1,0 +1,69 @@
+﻿/********************************
+   店内メモ情報
+********************************/
+.OC9L00215-Store-Area1-head {
+    margin-top:2%;
+    font-size:12pt;
+}
+.OC9L00215-Store-Area1-head > div{
+    display:inline-block;
+}
+.OC9L00215-Store-Area1-body {
+    font-size:12pt;
+}
+.OC9L00215-Store-Area1-body > div{
+    display:inline-block;
+    vertical-align:middle;
+}
+#OC9L00215_ddArea {
+    margin-left:6%;
+    width:90%;
+    height:40px;
+    font-size:16pt;
+}
+#OC9L00215_ddTable {
+    width:90%;
+    height:40px;
+    font-size:16pt;
+}
+.OC9L00215-Store-Area2-head {
+    margin-top:3%;
+    margin-bottom:-1%;
+    font-size:12pt;
+}
+.OC9L00215-Store-Area2 {
+    font-size:12pt;
+}
+.OC9L00215-Store-Area2 > div{
+    display:inline-block;
+    vertical-align:middle;
+}
+.OC9L00215-Store-Area3 {
+    margin-top:3%;
+    font-size:12pt;
+}
+.OC9L00215-Store-Area4 {
+    margin-top:1%;
+    margin-left:3%;
+}
+#OC9L00215_ddVisitorChipAdd {
+    margin-left:4%;
+    width:90%;
+    height:40px;
+    font-size:16pt;
+}
+#OC9L00215_txtMemo {
+    font-size:19pt;
+}
+#OC9L00215_TeicyaSiji{
+	height:40px;
+	width:40px;
+}
+
+#OC9L00215_TeicyaActual {
+    font-size: 12pt; 
+    height: 32px;
+    width:100px;
+    text-align:center;
+    vertical-align:central;
+}

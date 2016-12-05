@@ -1,9 +1,4 @@
 ﻿using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
@@ -20,23 +15,28 @@ namespace Lexus.Omotenashi.L0Biz.Models
         }
 
         /// <summary>
-        /// 会社コード
-        /// </summary>
-        [JsonProperty(PropertyName = "kaisyaCd")]
-        public string CdKaisya { get; set; }
-
-        /// <summary>
         /// 車両ID
         /// </summary>
         [JsonProperty(PropertyName = "vclCd")]
-        public int CdVcl { get; set; }
+        public decimal CdVcl { get; set; }
 
         /// <summary>
         /// 顧客ID
         /// </summary>
         [JsonProperty(PropertyName = "cstmrCd")]
-        public int CdCstmr { get; set; }
+        public decimal CdCstmr { get; set; }
 
+        /// <summary>
+        /// 利用者ID
+        /// </summary>
+        [JsonProperty(PropertyName = "riyousyaCd")]
+        public decimal CdRiyousya { get; set; }
+
+        /// <summary>
+        /// 会社コード
+        /// </summary>
+        [JsonProperty(PropertyName = "kaisyaCd")]
+        public string CdKaisya { get; set; }
 
         /// <summary>
         /// 登録ＮＯ陸支コード
@@ -59,7 +59,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 登録ＮＯ業態コード
         /// </summary>
-        [JsonProperty(PropertyName = "syasyuKubun")]
+        [JsonProperty(PropertyName = "gyoutaiCd")]
         public string CdNoGyotai { get; set; }
 
         /// <summary>
@@ -67,6 +67,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [JsonProperty(PropertyName = "syasyuKubunDisplay")]
         public string CdNoGyotaiD { get; set; }
+
+        /// <summary>
+        /// 登録ＮＯ整理番号
+        /// </summary>
+        [JsonProperty(PropertyName = "seiriNo")]
+        public string NoNoSeiri { get; set; }
 
         /// <summary>
         /// 車名
@@ -79,5 +85,35 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [JsonProperty(PropertyName = "color")]
         public string MjColor { get; set; }
+
+        /// <summary>
+        /// 初度登録年月日
+        /// </summary>
+        [JsonProperty(PropertyName = "tourokuYMD")]
+        public string DdSyotoro { get; set; }
+
+        /// <summary>
+        /// 販売会社
+        /// </summary>
+        [JsonProperty(PropertyName = "hanbaikaisyaCd")]
+        public string CdHankaisy { get; set; }
+
+        /// <summary>
+        /// 販売店舗コード
+        /// </summary>
+        [JsonProperty(PropertyName = "hanbaitenpoCd")]
+        public string CdHantenpo { get; set; }
+
+        /// <summary>
+        /// フレーム型式
+        /// </summary>
+        [JsonProperty(PropertyName = "frameKatasiki")]
+        public string MjFrameKat { get; set; }
+
+        /// <summary>
+        /// フレームＮＯ
+        /// </summary>
+        [JsonProperty(PropertyName = "frameNo")]
+        public string NoFrame { get; set; }
     }
 }

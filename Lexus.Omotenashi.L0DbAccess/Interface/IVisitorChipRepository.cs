@@ -11,6 +11,25 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface IVisitorChipRepository
     {
         /// <summary>
+        /// メインチップのチップ番号を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        decimal GetMainChipNo(string kaisyaCd, string tenpoCd, decimal rttCd);
+
+        /// <summary>
+        /// 対象エリアに指定来店通知IDのメインチップが存在するか
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="tareaCd"></param>
+        /// <returns></returns>
+        bool ContainsMainChip(string kaisyaCd, string tenpoCd, decimal rttCd, string tareaCd);
+
+        /// <summary>
         /// 来店者毎のチップNoの最大値を取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -36,13 +55,20 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
+        /// <param name="areaCd"></param>
         /// <param name="rttCd"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        int SetChipDataMerge(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo);
+        int SetChipDataMerge(string kaisyaCd, string tenpoCd, string areaCd, decimal rttCd, decimal? chipNo);
 
-
-
+        /// <summary>
+        /// 指定チップ削除
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        int DeleteChildChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo);
 
         /// <summary>
         /// 新規登録か確認

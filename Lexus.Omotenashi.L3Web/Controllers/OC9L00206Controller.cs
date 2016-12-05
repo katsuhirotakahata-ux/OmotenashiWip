@@ -1,14 +1,16 @@
-﻿using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Service;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L3Web.Controllers;
+using Newtonsoft.Json;
 
-namespace Lexus.Omotenashi.L3Web.Controllers
+namespace Lexus.Omotenashi.L0Web.Controllers
 {
     public class OC9L00206Controller : BaseController<CustomerDetailsPersonModel>
     {
@@ -39,34 +41,36 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttCd">来店通知ID</param>
         /// <returns>顧客情報</returns>
         [HttpPost]
-        public object Load(string kaisyaCd, string tenpoCd, decimal? vclCd, decimal? cstmrCd, decimal? rttCd)
+        public ActionResult Load(string kaisyaCd, string tenpoCd, decimal? vclCd, decimal? cstmrCd, decimal? rttCd)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", kaisyaCd, vclCd, cstmrCd, rttCd));
 
-            L0ServiceContext l0Context = new L0ServiceContext("OC9L00206", this.Context);
-            var person = l0Context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
+            var l0context = new L0ServiceContext("OC9L00206", this.Context);
+            var person = l0context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
+            var content = Content(JsonConvert.SerializeObject(person), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-            return person;
+            return content;
         }
 
         /// <summary>
         /// お客様情報を保存します。
         /// </summary>
-        /// <param name="person">お客様情報</param>
         /// <returns>正常終了時は"OK"</returns>
-        public object Commit(CustomerDetailsPersonModel person)
+        public object Commit()
         {
             try
             {
                 var watch = Stopwatch.StartNew();
+                var str = new System.IO.StreamReader(Request.InputStream).ReadToEnd();
+                var person = JsonConvert.DeserializeObject<CustomerDetailsPersonModel>(str);
                 Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.Holder.CdCstmr, person.CdRtt));
 
                 this.Context.Start();
-                L0ServiceContext l0Context = new L0ServiceContext("OC9L00206", this.Context);
-                l0Context.CustomerDetailsService.CommitCustomerDetailsPerson(person);
+                var l0context = new L0ServiceContext("OC9L00206", Context);
+                l0context.CustomerDetailsService.CommitCustomerDetailsPerson(person);
                 this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

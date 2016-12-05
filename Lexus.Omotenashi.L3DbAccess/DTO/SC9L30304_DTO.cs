@@ -1,0 +1,73 @@
+﻿using Lexus.Omotenashi.Common.DbUtil.Attribute;
+
+namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30304
+{
+    /// <summary>
+    /// 顧客情報DTO
+    /// </summary>
+    public class SC9L30304_Visitor_DTO
+    {
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public int CdCstmr { get; set; }
+
+        /// <summary>
+        /// 顔画像(S)パス
+        /// </summary>
+        [Column("MJ_SKAOIMG")]
+        public string MjSkaoimg { get; set; }
+
+        /// <summary>
+        /// 続柄
+        /// </summary>
+        [Column("KB_ZOKUGARA")]
+        public string KbZokugara { get; set; }
+
+        /// <summary>
+        /// ドリンクID
+        /// </summary>
+        [Column("CD_DRINK")]
+        public string CdDrink { get; set; }
+
+        /// <summary>
+        /// 店内エリア名
+        /// </summary>
+        [Column("MJ_TANAME")]
+        public string MjTaname { get; set; }
+
+        /// <summary>
+        /// テーブルNO
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string CdTableNo { get; set; }
+    }
+
+    /// <summary>
+    /// 呈茶マスタリストDTO
+    /// </summary>
+    public class SC9L30304_Drink_DTO
+    {
+        /// <summary>
+        /// ドリンクID
+        /// </summary>
+        [Column("CD_DRINK")]
+        public string cdDrink { get; set; }
+
+        /// <summary>
+        /// ドリンク名称
+        /// </summary>
+        [Column("MJ_DNAME")]
+        public string drinkName { get; set; }
+    }
+
+    public class SC9L30304_TableNo_DTO
+    {
+        /// <summary>
+        /// テーブルNO
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string noTable { get; set; }
+    }
+}

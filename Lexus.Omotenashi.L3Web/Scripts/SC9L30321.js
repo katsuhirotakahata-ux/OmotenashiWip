@@ -1,0 +1,171 @@
+﻿//
+// Lexus おもてなし管理
+//
+// SRC_VERSION=00.01.00
+// 作成者：NTPS 大竹
+// 作成日：2016/10/27
+// 更新履歴      更新日           担当者           内容
+// 00.01.00      2016/10/27       NTPS 大竹        新規作成
+//
+
+/**
+ * @fileOverview スタッフ在店設定(L30321).
+ */
+
+/**
+ * グローバル変数.
+ */
+var L30321;
+var L30321Biz;
+var L30321Model;
+var L30321Const;
+
+/**
+ * 内部処理.
+ */
+(function () {
+    "use strict";
+
+    /**
+     * 画面内定数.
+     */
+    L30321Model = {
+        /**
+         * スタッフスケジュール登録アクションURL
+         * @type {string}
+         */
+        RegistStaff: '',
+
+        /**
+         * 内部スケジュールデータ
+         */
+        ScheduleData: {
+            scId: '',
+            name: '',
+            date: {},
+            detail: '',
+            category: '1',
+            startDate: {},
+            endDate: {}
+        }
+    },
+
+    /**
+     * 画面内定数.
+     */
+    L30321Const = {
+
+        // 画面内で使用する定数の定義
+        // 全文字大文字とする
+        TIME:15
+
+    },
+
+    /**
+     * 画面処理.
+     */
+    L30321 = {
+        /**
+         * 閉じるボタンクリックイベント
+         */
+        onbtnClose: function (e) {
+
+            // 親画面にクローズの依頼
+            parent.L30302.closePopup(false);
+            return false;
+        },
+
+        /**
+         * 登録ボタンクリックイベント
+         */
+        onBtnRegist: function (e) {
+            var end;
+            if (L3Common.isNullOrEmpty($('#L30321-back-time').val()) ||
+                $('#L30321-back-time').val() == 0) {
+                end = null;
+            }
+            else {
+                end = $('#L30321-back-time').val();
+            }
+            var d = L3Common.post(L30321Model.RegistStaff,
+                {
+                    scId: L30321Model.ScheduleData.scId,
+                    date: L30321Model.ScheduleData.date,
+                    category: $('#L30321-work-situation').val(),
+                    detail: $('#L30321-destination').val(),
+                    startDate: new Date(),
+                    endDate: end
+                });
+            d.done(function (response) {
+                if (response == 0) {
+                    setTimeout(function () { parent.L30302.closePopup(false) }, 1);
+                }
+            });
+        }
+    },
+
+    /**
+     * ビジネスロジック.
+     */
+    L30321Biz = {
+
+        // 画面処理のデータ操作を行う時に定義をする
+
+    }
+})();
+
+/**
+ * 画面イベント処理.
+ */
+$(function () {
+    var setControlActivate = function () {
+        if (L30321Model.ScheduleData.category == '2') {
+            $('#L30321-destination').removeAttr('disabled');
+            $('#L30321-back-time').removeAttr('disabled');
+        }
+        else {
+            $('#L30321-destination').attr('disabled', true);
+            $('#L30321-back-time').attr('disabled', true);
+        }
+    };
+
+    var params = L3Common.getUrlVars();
+    L30321Model.ScheduleData.scId = params.cdSyain;
+    L30321Model.ScheduleData.name = params.staffName;
+
+    /* ボタンイベント */
+
+    /* 登録ボタン */
+    $("#btnRegist").on('click', L30321.onBtnRegist);
+
+    /* キャンセルボタン */
+    $("#btnCancel").on('click', L30321.onbtnClose);
+
+    /* 閉じるボタン */
+    $("#L3_btnPopUpClose").on('click', L30321.onbtnClose);
+
+    /* 出退勤状況 */
+    $('#L30321-work-situation').on('change', function (e) {
+        L30321Model.ScheduleData.category = $('#L30321-work-situation').val();
+        setControlActivate();
+    });
+
+    /* 戻り時間選択 */
+    $('#L30321-back-time').on('change', function (e) {
+
+    });
+
+    L30321Model.ScheduleData.category = $('#L30321-work-situation').val();
+    setControlActivate();
+});
+
+
+/***************************************************************/
+/* 画面のルール                                                */
+/***************************************************************/
+
+// 1.idは先頭は機能IDを付加する　例：L303XX_
+// 2.cssは先頭は機能IDを付加する　例：L303XX_
+// 3.タグに直接処理を埋め込まない
+// 4.画面にjavascriptは記述しない
+// 5.L303XXModelに設定するjavascriptはhtml側に記述してもよい

@@ -21,6 +21,11 @@
 * effects/effect-transfer.js
 * Copyright jQuery Foundation and other contributors; Licensed MIT */
 
+/**
+* @type {string} 乱数で振られるidを保管しておく為の変数です。
+*/
+var selectId = '';
+
 (function(factory) {
     if (typeof define === 'function' && define.amd) {
 
@@ -442,6 +447,34 @@
                     return false;
                 });
             }
+            if (showOn === 'input-button') {
+              buttonText = this._get(inst, 'buttonText');
+              buttonImage = this._get(inst, 'buttonImage');
+              altFormat = this._get(inst, 'altFormat') || this._get(inst, 'dateFormat');
+              if ($('#' + inst.id).val()) {
+                date = new Date($('#' + inst.id).val());
+              } else {
+                date = new Date();
+                $('#' + inst.id).val(date.getFullYear() + '/' + ('0' + date.getMonth()).slice(-2) + '/' + ('0' + date.getDate()).slice(-2));
+              }
+              dateStr = this.formatDate(altFormat, date, this._getFormatConfig(inst));
+              inst.trigger = $('<input type="button" />').addClass(inst.id).val(dateStr);
+              input[isRTL ? 'before' : 'after'](inst.trigger);
+              inst.trigger.on('click', function () {
+                selectId = $(this).attr('class');
+                if ($.datepicker._datepickerShowing &&
+                    $.datepicker._lastInput === input[0]) {
+                  $.datepicker._hideDatepicker();
+                } else if ($.datepicker._datepickerShowing &&
+                    $.datepicker._lastInput !== input[0]) {
+                  $.datepicker._hideDatepicker();
+                  $.datepicker._showDatepicker(input[0]);
+                } else {
+                  $.datepicker._showDatepicker(input[0]);
+                }
+                return false;
+              });
+            }
         },
 
         /* Apply the maximum length for the date format. */
@@ -516,7 +549,7 @@
             if (!inst) {
                 this.uuid += 1;
                 id = 'dp' + this.uuid;
-                this._dialogInput = $('<input type="text" id="' + id +
+                this._dialogInput = $('<input type="hidden" id="' + id +
                     '" style="position: absolute; top: -100px; width: 0px;"/>');
                 this._dialogInput.on('keydown', this._doKeyDown);
                 $('body').append(this._dialogInput);
@@ -1255,9 +1288,16 @@
             }
 
             inst = this._getInst(target[0]);
-            inst.selectedDay = inst.currentDay = $('a', td).html();
-            inst.selectedMonth = inst.currentMonth = month;
-            inst.selectedYear = inst.currentYear = year;
+            if (!$('a', td).html()) {
+                var date = new Date();
+                inst.selectedDay = inst.currentDay = date.getDate();
+                inst.selectedMonth = inst.currentMonth = date.getMonth();
+                inst.selectedYear = inst.currentYear = date.getFullYear();
+            } else {
+                inst.selectedDay = inst.currentDay = $('a', td).html();
+                inst.selectedMonth = inst.currentMonth = month;
+                inst.selectedYear = inst.currentYear = year;
+            }
             this._selectDate(id, this._formatDate(inst,
                 inst.currentDay, inst.currentMonth, inst.currentYear));
         },
@@ -1304,8 +1344,12 @@
         _updateAlternate: function(inst) {
             var altFormat, date, dateStr,
                 altField = this._get(inst, 'altField');
-
-            if (altField) { // update alternate field too
+            if (this._get(inst, 'showOn') === 'input-button') {
+              altFormat = this._get(inst, 'altFormat') || this._get(inst, 'dateFormat');
+              date = this._getDate(inst);
+              dateStr = this.formatDate(altFormat, date, this._getFormatConfig(inst));
+              $('.' + inst.id).val(dateStr);
+            }else if (altField) { // update alternate field too
                 altFormat = this._get(inst, 'altFormat') || this._get(inst, 'dateFormat');
                 date = this._getDate(inst);
                 dateStr = this.formatDate(altFormat, date, this._getFormatConfig(inst));
@@ -1590,7 +1634,10 @@
             if (!date) {
                 return '';
             }
-
+          // 和暦変換
+            if (format == '和暦') {
+              return OC9L00203.getWarekiDateString(date);
+            }
             var iFormat,
                 dayNamesShort =
                 (settings ? settings.dayNamesShort : null) || this._defaults.dayNamesShort,
@@ -2016,15 +2063,15 @@
                 '<div><input type="button" class="ui-button-left" ' +
                 'value="キャンセル" onclick="$.datepicker._hideDatepicker()"/>' +
                 '<input type="button" class="ui-button-right" ' +
-                'value="今日" id="ui-datepicker-now" />' +
+                'value="今日" data-handler="selectDay" data-event="click" />' +
                 '</div>' :
                 (showTodayButton) ?
                 '<div><input type="button" class="ui-button-cancel" ' +
-                'value="今日" id="ui-datepicker-now" />' +
+                'value="今日" data-handler="selectDay" data-event="click" />' +
                 '</div>' :
                 (showCancelButton) ?
                 '<div><input type="button" class="ui-button-cancel" ' +
-                'value="キャンセル" onclick="$.datepicker._hideDatepicker()"/>' +
+                'value="キャンセル" data-event="click"　/>' +
                 '</div>' : '';
 
             firstDay = parseInt(this._get(inst, 'firstDay'), 10);
@@ -5128,11 +5175,6 @@
  */
 $(function() {
     /**
-    * @type {string} 乱数で振られるidを保管しておく為の変数です。
-    */
-    var selectId = '';
-
-    /**
     * 年月と週の選択機能の無いカレンダーを表示する。
     *
     * @param {boolean} showWeek 週を表示するかを判断する真偽値です。
@@ -5147,6 +5189,7 @@ $(function() {
         showMonth: false,
         showTodayButton: true,
         showCancelButton: true,
+        showOn: 'input-button',
     });
 
     /**
@@ -5162,6 +5205,7 @@ $(function() {
         showWeek: false,
         showMonth: false,
         showCancelButton: true,
+        showOn: 'input-button',
     });
 
     /**
@@ -5177,6 +5221,7 @@ $(function() {
         showWeek: false,
         showMonth: false,
         showTodayButton: true,
+        showOn: 'input-button',
     });
 
     /**
@@ -5189,6 +5234,7 @@ $(function() {
     $('.noButton-picker').datepicker({
         showWeek: false,
         showMonth: false,
+        showOn: 'input-button',
     });
 
     /**
@@ -5206,6 +5252,7 @@ $(function() {
         showMonth: true,
         showTodayButton: true,
         showCancelButton: true,
+        showOn: 'input-button',
     });
 
     /**
@@ -5220,12 +5267,13 @@ $(function() {
     * 「キャンセル」ボタンを表示するかを判断する真偽値です。
     * @param {string} dateFormat 日付の表示方法を指定します。
     */
-    $('.day-picker-j').datepicker({
+    $('.day-picker-noyear').datepicker({
         showWeek: false,
         showMonth: false,
         showTodayButton: true,
         showCancelButton: true,
-        dateFormat: 'mm月dd日',
+        showOn: 'input-button',
+        altFormat: 'mm月dd日',
     });
 
     /**
@@ -5247,16 +5295,31 @@ $(function() {
         changeMonth: true,
         changeYear: true,
         showCancelButton: true,
+        showOn: 'input-button',
     });
 
-    /**
-    * カレンダーを表示する時に、起動した場所を判断為のidを取得する。
-    * 月と週の選択機能、「今日」ボタンを使う場合のみ必要
-    */
-    $(document).on('click', '.day-picker, .week-picker, .day-picker-j, .todayButton-picker',
-        function() {
-            selectId = $(this).attr('id');
-        });
+  /**
+  * 年月と週の選択機能の無いカレンダーを表示する。
+  * 表示する形式を和暦に変更したもの
+  *
+  * @param {boolean} showWeek 週を表示するかを判断する真偽値です。
+  * @param {boolean} showMonth 月選択機能を使用するかを判断する真偽値です。
+  * @param {boolean} showTodayButton
+  * 「今日」ボタンを表示するかを判断する真偽値です。
+  * @param {boolean} showCancelButton
+  * 「キャンセル」ボタンを表示するかを判断する真偽値です。
+  * @param {string} dateFormat 日付の表示方法を指定します。
+  */
+    $('.day-picker-wareki').datepicker({
+      showWeek: false,
+      showMonth: false,
+      showTodayButton: true,
+      showCancelButton: true,
+      showOn: 'input-button',
+      changeMonth: true,
+      changeYear: true,
+      altFormat: '和暦',
+    });
 
     /**
     * 週の部分にマウスオーバーすると、同じ行の日付を選択状態にする。
@@ -5325,9 +5388,8 @@ $(function() {
                 '/' +
                 ('0' + $last.text()).slice(-2)
                );
-               if (document.getElementById(selectId).onchange != null) {
-                   document.getElementById(selectId).onchange();
-               }
+               $('.' + selectId).val($('#' + selectId).val());
+               $('#' + selectId).change();
                $.datepicker._hideDatepicker();
            }
        });
@@ -5344,40 +5406,11 @@ $(function() {
                        '/' +
                        ('0' +
                        $('#month-picker').text().match(/\d{1,2}/)).slice(-2));
-                   if (document.getElementById(selectId).onchange != null) {
-                       document.getElementById(selectId).onchange();
-                   }
+                   $('.' + selectId).val($('#' + selectId).val());
+                   $('#' + selectId).change();
                    $.datepicker._hideDatepicker();
                }
            });
-
-
-
-    /**
-    * 今日ボタンをクリックした時、textフォームにYYYY/MM/dd形式で日付をセットし、
-    * textフォームのonchangeイベントを起動させ、カレンダーを閉じる。
-    */
-    $(document).on('click', '#ui-datepicker-now',
-        function() {
-            var date = new Date();
-            var dateFormat = '';
-            if ($('#' + selectId).val().match(/\d月\d{2}日/)) {
-                dateFormat = ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
-                    '月' +
-                    ('0' + date.getDate()).slice(-2) +
-                    '日';
-            } else {
-                dateFormat = date.getFullYear() + '/' +
-                    ('0' + (Number(date.getMonth()) + 1)).slice(-2) +
-                    '/' +
-                    ('0' + date.getDate()).slice(-2);
-            }
-            $('#' + selectId).val(dateFormat);
-            if (document.getElementById(selectId).onchange != null) {
-                document.getElementById(selectId).onchange();
-            }
-            $.datepicker._hideDatepicker();
-        });
 });
 
 /**
@@ -5388,7 +5421,7 @@ $(function() {
 * @return {void}
 */
 function back(name) {
-    var id = $('input[type="text"][name="' + name + '"]').attr('id');
+    var id = $('input[type="hidden"][name="' + name + '"]').attr('id');
     var dateText = $('#' + id).val();
     if (dateText.match(/\d{4}\/\d{2}\/\d{2}/)) {
         //日次表示の場合の処理
@@ -5398,6 +5431,7 @@ function back(name) {
             date.getFullYear() + '/' +
              ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '/' +
              ('0' + date.getDate()).slice(-2));
+        $('.' + id).val($('#' + id).val());
     } else if (dateText.match(/\d{2}\/\d{2} ～ \d{2}\/\d{2}/)) {
         //週次表示の場合の処理
         var date = new Date(dateText.substr(0, 4) +
@@ -5423,6 +5457,7 @@ function back(name) {
         $('#' + id).val(date.getFullYear() +
             ' ：' +
             firstDay + ' ～ ' + lastDay);
+        $('.' + id).val($('#' + id).val());
     } else if (dateText.length != 0) {
         //月次表示の場合の処理
         var date = new Date(dateText + '/01');
@@ -5430,10 +5465,9 @@ function back(name) {
         $('#' + id).val(date.getFullYear() +
             '/' +
             ('0' + (Number(date.getMonth()) + 1)).slice(-2));
+        $('.' + id).val($('#' + id).val());
     }
-    if (document.getElementById(id).onchange != null) {
-        document.getElementById(id).onchange();
-    }
+    $('#' + id).change();
 }
 
 /**
@@ -5444,7 +5478,7 @@ function back(name) {
 * @return {void}
 */
 function next(name) {
-    var id = $('input[type="text"][name="' + name + '"]').attr('id');
+    var id = $('input[type="hidden"][name="' + name + '"]').attr('id');
     var dateText = $('#' + id).val();
     if (dateText.match(/\d{4}\/\d{2}\/\d{2}/)) {
         //日次表示の場合の処理
@@ -5454,6 +5488,7 @@ function next(name) {
             date.getFullYear() + '/' +
              ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '/' +
              ('0' + date.getDate()).slice(-2));
+        $('.' + id).val($('#' + id).val());
     } else if (dateText.match(/\d{2}\/\d{2} ～ \d{2}\/\d{2}/)) {
         //週次表示の場合の処理
         var date = new Date(dateText.substr(0, 4) + '/' + dateText.substr(-5));
@@ -5478,6 +5513,7 @@ function next(name) {
         }
         $('#' + id).val(date.getFullYear() + ' ：' +
             firstDay + ' ～ ' + lastDay);
+        $('.' + id).val($('#' + id).val());
     } else if (dateText.length != 0) {
         //月次表示の場合の処理
         var date = new Date(dateText + '/01');
@@ -5485,10 +5521,9 @@ function next(name) {
         $('#' + id).val(date.getFullYear() +
             '/' +
             ('0' + (Number(date.getMonth()) + 1)).slice(-2));
+        $('.' + id).val($('#' + id).val());
     }
-    if (document.getElementById(id).onchange != null) {
-        document.getElementById(id).onchange();
-    }
+    $('#' + id).change();
 }
 
 /**
@@ -5515,32 +5550,26 @@ function getCurrentDay(id) {
     }
 }
 
+OC9L00203 = function () {
+};
 /**
-* ページの読み込み時に、
-* カレンダー表示コントロールを使用しているtextフォームの値に本日の日付をセットする。
-*/
-$(document).on('ready',
-    function() {
-        var date = new Date();
-        var dateFormat = date.getFullYear() + '/' +
-                        ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '/' +
-                        ('0' + date.getDate()).slice(-2);
-        var calendarList = {
-            '.day-picker' : 0,
-            '.week-picker' : 1,
-            '.cancelButton-picker' : 2,
-            '.todayButton-picker' : 3,
-            '.noButton-picker' : 4,
-            '.periodSelect-picker': 5,
-        };
-        for (var calendar in calendarList) {
-            if (!$(calendar).val()) {
-                $(calendar).val(dateFormat);
-            }
-        }
-        dateFormat = ('0' + (Number(date.getMonth()) + 1)).slice(-2) + '月' +
-                        ('0' + date.getDate()).slice(-2) + '日';
-        if (!$('.day-picker-j').val()) {
-            $('.day-picker-j').val(dateFormat);
-        }
-    });
+ * 日付を 元号○年○月○日 のフォーマットで取得する
+ * @param {Date} date - 対象日付
+ * @return {string} 元号○年○月○日 にフォーマットされた文字列
+ */
+OC9L00203.getWarekiDateString = function (date) {
+  var wareki = '';
+  var userAgent = window.navigator.userAgent.toLowerCase();
+  var Locale = 'ja-JP-u-ca-japanese';
+  if (date) {
+    if (date.getFullYear() < 1868 && userAgent.indexOf('chrome') == -1) {
+      Locale = 'ja-JP';
+    }
+    wareki = date.toLocaleDateString(Locale,
+    { era: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    // IE11では取得した和暦が'月‎月'の3文字(中央に不明な空白文字)となる場合がある
+    // ※文字コード '月'8206 '‎'24180 '月'8206
+    wareki = wareki.replace('月‎月', '月');
+  }
+  return wareki;
+};

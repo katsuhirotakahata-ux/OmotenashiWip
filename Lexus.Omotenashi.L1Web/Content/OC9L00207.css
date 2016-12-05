@@ -9,7 +9,7 @@
   margin: 0;
   padding: 5px;
   table-layout: fixed;
-  width: 100%;
+  /*width: 100%;*/
 }
 
   .common-details-car tr th {
@@ -17,24 +17,83 @@
     font-size: 16px;
     font-weight: normal;
     text-align: left;
-    width: 80px;
+    width: 90px;
   }
-
+/*
   .common-details-car tr td {
     font-size: 24px;
     font-weight: normal;
-    text-align: center;
+    /*text-align: center;
     width: 90%;
+    width: auto;
   }
+*/
+
+.details-disabled
+{
+    color: #fff;
+    font-weight: normal;
+    text-align: left;
+    background-color: #888;
+    border: none;
+}
+
+#common-details-rikusi
+{
+  vertical-align: middle;
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+  width: 125px;
+}
+
+#common-details-syasyu
+{
+  vertical-align: middle;
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+  width: 93px;
+}
+
+#common-details-gyotai
+{
+  vertical-align: middle;
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+  width: 50px;
+}
 
 #common-details-seiri {
-  font-size: 32px;
+  /*font-size: 32px;*/
+  vertical-align: middle;
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+  width: 100px;
 }
 
 #common-details-syamei {
-  padding-left: 64px;
+  vertical-align: middle;
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+  width: 220px;
 }
 
 #common-details-color {
-  padding-right: 64px;
+  vertical-align: middle;
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+  width: 50px;
+}
+
+#common-details-frt {
+  vertical-align: middle;
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+  width: 250px;
 }

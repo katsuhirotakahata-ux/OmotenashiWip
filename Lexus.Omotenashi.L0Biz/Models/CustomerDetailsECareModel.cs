@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using Lexus.Omotenashi.L0DbAccess.DTO;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,10 +21,22 @@ namespace Lexus.Omotenashi.L0Biz.Models
         }
 
         /// <summary>
+        /// eケア情報DTO で初期化
+        /// </summary>
+        /// <param name="tdo">ToDoリストDTO</param>
+        public CustomerDetailsECareModel(ECareDTO tdo)
+        {
+            DtWngHasei = tdo.DtWngHasei.ToString("yyyy/MM/dd");
+            MjWngNaiyo = tdo.MjWngNaiyo;
+            MjSysUrl = tdo.MjSysUrl;
+            MjItrUrl = tdo.MjItrUrl;
+        }
+
+        /// <summary>
         /// WNG発生日時
         /// </summary>
         [JsonProperty(PropertyName = "date")]
-        public DateTime DtWngHasei { get; set; }
+        public string DtWngHasei { get; set; }
 
         /// <summary>
         /// WNG内容

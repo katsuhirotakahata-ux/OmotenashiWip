@@ -1,13 +1,10 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+﻿using System;
+using System.Linq;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -204,19 +201,115 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 && string.IsNullOrEmpty(user.KjOkyakum));
         }
 
-        public CustomerDetailsCarModel LoadCustomerDetailsCar(string cdKaisya, int cdVcl, int cdCstmr)
+        /// <summary>
+        /// おもてなし_車両基本を読み込む
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>車両情報クラス</returns>
+        public CustomerDetailsCarModel LoadCustomerDetailsCar(decimal cdVcl, decimal cdCstmr)
         {
+
             var data = new CustomerDetailsCarModel();
+            if (cdVcl == 0)
+            {
+                return null;
+            }
+
+            // おもてなし_車両基本を取得する
+            // ※更新時に全データをAPIに渡す必要があるため、画面部品に関係無いデータも全て取得
+            var car = this.DbContext.CustomerDetails.GetCustomerDetailsCar(cdVcl, cdCstmr);
+            if (car == null) 
+            {
+                return null;
+            }
+            else 
+            {
+                data.CdVcl = car.CdVcl;
+                data.CdCstmr = car.CdCstmr;
+                data.CdKaisya = car.CdKaisya;
+                data.CdNoRikusi = car.CdNoRikusi;
+                data.KjRikusiM = car.KjRikusiM;
+                data.KbNoSyasyu = car.KbNoSyasyu;
+                data.CdNoGyotai = car.CdNoGyotai;
+                data.CdNoGyotaiD = car.CdNoGyotaiD;
+                data.NoNoSeiri = car.NoNoSeiri;
+                data.MjSyamei = car.MjSyamei;
+                data.MjColor = car.MjColor;
+                data.DdSyotoro = car.DdSyotoro;
+                data.CdHankaisy = car.CdHankaisy;
+                data.CdHantenpo = car.CdHantenpo;
+                data.MjFrameKat = car.MjFrameKat;
+                data.NoFrame = car.NoFrame;
+            }
+
+            // 利用者情報取得
+            var kekka = this.DbContext.CustomerDetails.GetUserCstmrCd(cdVcl, cdCstmr);
+            if (kekka != 0)
+            {
+                data.CdRiyousya = kekka;
+            }
+            else
+            {
+                //取得できなかった場合は、「利用者 = 名義人」とする。
+                data.CdRiyousya = data.CdCstmr;
+            }
+
             return data;
+
         }
 
+        /// <summary>
+        /// おもてなし_車両基本と顧客関連性を保存する
+        /// </summary>
+        /// <param name="car">車両情報クラス</param>
         public void CommitCustomerDetailsCar(CustomerDetailsCarModel car)
         {
+
+            OmotenashiSyaryoModel Syaryo = new OmotenashiSyaryoModel();
+            Syaryo.CdVcl = car.CdVcl;
+            Syaryo.CdCstmr = car.CdCstmr;
+            Syaryo.CdKaisya = car.CdKaisya ?? string.Empty;
+            Syaryo.CdNorikusi = car.CdNoRikusi ?? string.Empty;
+            Syaryo.KjRikusim = car.KjRikusiM ?? string.Empty;
+            Syaryo.KbNosyasyu = car.KbNoSyasyu ?? string.Empty;
+            Syaryo.CdNogyotai = car.CdNoGyotai ?? string.Empty;
+            Syaryo.CdNogyotaid = car.CdNoGyotaiD ?? string.Empty;
+            Syaryo.NoNoseiri = car.NoNoSeiri ?? string.Empty;
+            Syaryo.MjSyamei = car.MjSyamei ?? string.Empty;
+            Syaryo.MjColor = car.MjColor ?? string.Empty;
+            Syaryo.DdSyotoro = DateTime.Parse(car.DdSyotoro);
+            Syaryo.CdHankaisy = car.CdHankaisy ?? string.Empty;
+            Syaryo.CdHantenpo = car.CdHantenpo ?? string.Empty;
+            Syaryo.MjFramekat = car.MjFrameKat ?? string.Empty;
+            Syaryo.NoFrame = car.NoFrame ?? string.Empty;
+
+            // おもてなし_車両基本
+            this.ServiceContext.OmotenashiSyaryoService.CreateUpdate(Syaryo);
+
+            // 顧客関連性
+            this.ServiceContext.OmotenashiKokyakuService.CreateUpdateRelation(Syaryo.CdVcl, Syaryo.CdCstmr, car.CdRiyousya);
+
         }
 
-        public CustomerDetailsECareListModel LoadCustomerDetailsECare(string cdKaisya, int cdVcl, int cdCstmr)
+        /// <summary>
+        /// eケア情報を読み込みます。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns></returns>
+        public CustomerDetailsECareListModel LoadCustomerDetailsECare(string cdKaisya, decimal cdVcl, decimal cdCstmr)
         {
             var data = new CustomerDetailsECareListModel();
+
+            // 半月前の日付を取得
+            string date = DateTime.Now.AddMonths(-6).ToString("yyyyMMdd");
+            var eCareList = DbContext.CustomerDetails.GetECareList(cdKaisya, cdVcl, cdCstmr, date);
+            foreach (var eCareDto in eCareList)
+            {
+                data.ECareList.Add(new CustomerDetailsECareModel(eCareDto));
+            }
             return data;
         }
 
@@ -224,14 +317,119 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
         }
 
-        public CustomerDetailsReservationModel LoadCustomerDetailsReservation(string cdKaisya, string cdTenpo, int cdYoyaku)
+        /// <summary>
+        /// 予約情報を読み込みます。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdYoyaku">予約ID</param>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns></returns>
+        public CustomerDetailsReservationListModel LoadCustomerDetailsReservation(string cdKaisya, string cdTenpo, decimal? cdYoyaku, decimal? cdRtt)
         {
-            var data = new CustomerDetailsReservationModel();
+            var data = new CustomerDetailsReservationListModel();
+            data.CdKaisya = cdKaisya;
+            data.CdTenpo = cdTenpo;
+
+            var mokutekiList = DbContext.CustomerDetails.GetMokutekiList(cdKaisya, cdTenpo);
+            foreach (var mokuteki in mokutekiList)
+            {
+                data.MokutekiList.Add(new CustomerDetailsReservationMokutekiModel(mokuteki));
+            }
+            var nyusyukkoMaster = DbContext.CustomerDetails.GetNyusyukkoMaster(cdKaisya, cdTenpo);
+
+            if (cdYoyaku.HasValue && cdYoyaku != 0)
+            {
+                // 指定された予約IDの予約情報読み込み
+                data.CdYoyaku = cdYoyaku.Value;
+                var dto = DbContext.CustomerDetails.GetReservation(cdYoyaku.Value);
+                if (dto != null)
+                {
+                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster));
+                }
+            }
+            else if (cdRtt.HasValue && cdRtt != 0)
+            {
+                // 来店通知IDに紐づく予約情報読み込み
+                data.CdRtt = cdRtt.Value;
+                var list = DbContext.CustomerDetails.GetReservationList(cdRtt.Value);
+                foreach (var dto in list)
+                {
+                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster));
+                }
+            }
+            else
+            {
+                // 新規予約入力
+                var reserve = new CustomerDetailsReservationModel();
+                reserve.KbLYoyaku = "1";
+                reserve.CdKaisya = cdKaisya;
+                reserve.CdTenpo = cdTenpo;
+                reserve.DtYoyaku = DateTime.Now.ToString("yyyyMMdd");
+                reserve.Checked = true;
+                data.ReserveList.Add(reserve);
+            }
+
             return data;
         }
 
-        public void CommitCustomerDetailsReservation(CustomerDetailsReservationModel reservation)
+        /// <summary>
+        /// 予約情報を保存します。
+        /// </summary>
+        /// <param name="reservation"></param>
+        public void CommitCustomerDetailsReservation(CustomerDetailsReservationListModel reservation)
         {
+            foreach (var reserve in reservation.ReserveList)
+            {
+                if (reserve.KbLYoyaku == "1")
+                {
+                    if (reserve.CdYoyaku == 0)
+                    {
+                        CreateReservation(reserve);
+                    }
+                    else
+                    {
+                        UpdateReservation(reserve);
+                    }
+                }
+            }
+
+            if (reservation.CdRtt > 0)
+            {
+                foreach (var reserve in reservation.ReserveList)
+                {
+                    if (reserve.Checked)
+                    {
+                        ServiceContext.ReservationsCustomer.Visit(reserve.CdYoyaku, reservation.CdRtt);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 予約情報を作成します。
+        /// </summary>
+        /// <param name="reserve"></param>
+        public void CreateReservation(CustomerDetailsReservationModel reserve)
+        {
+            if (reserve.CdUserCstmr == reserve.CdCstmr)
+            {
+                reserve.CdUserCstmr = 0;
+            }
+            reserve.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
+            ReservationDTO dto = reserve.GetReservationDTO();
+            DbContext.CustomerDetails.CreateReservation(dto, reserve.CdUserCstmr);
+            
+        }
+
+        /// <summary>
+        /// 予約情報を更新します。
+        /// </summary>
+        /// <param name="reserve"></param>
+        public void UpdateReservation(CustomerDetailsReservationModel reserve)
+        {
+            ReservationDTO dto = reserve.GetReservationDTO();
+            DbContext.CustomerDetails.UpdateReservation(dto);
         }
 
         /// <summary>

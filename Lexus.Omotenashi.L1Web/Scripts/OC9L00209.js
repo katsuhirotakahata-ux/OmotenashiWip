@@ -3,7 +3,7 @@
  */
 
 OC9L00209 = function() {
-}
+};
 
 /**
  * 予約情報を管理するコントローラへのパスを設定します。
@@ -11,7 +11,7 @@ OC9L00209 = function() {
  */
 OC9L00209.setControllerPath = function(path) {
   OC9L00209.controllerPath = path;
-}
+};
 
 /**
  * 予約情報を管理するコントローラへのパス
@@ -34,16 +34,38 @@ OC9L00209.tenpoCd = '';
 OC9L00209.yoyakuId = 0;
 
 /**
+ * 対象データの来店通知ID
+ */
+OC9L00209.rttCd = 0;
+
+/**
+ * データが更新されたか管理するフラグ
+ */
+OC9L00209.changed = false;
+
+/**
+ * 予約情報
+ */
+OC9L00209.reservation = null;
+
+/**
+ * 画面表示中の予約情報インデックス
+ */
+OC9L00209.selectedIndex = 0;
+
+/**
  * 予約情報を読み込みます。
  * @param {string} kaisyaCd - 会社コード
  * @param {string} tenpoCd - 店舗コード
  * @param {number} yoyakuId - 予約ID
+ * @param {number} rttCd - 来店通知ID
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00209.load = function(kaisyaCd, tenpoCd, yoyakuId) {
+OC9L00209.load = function(kaisyaCd, tenpoCd, yoyakuId, rttCd) {
   OC9L00209.kaisyaCd = kaisyaCd;
   OC9L00209.tenpoCd = tenpoCd;
   OC9L00209.yoyakuId = yoyakuId;
+  OC9L00209.rttCd = rttCd;
   var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
@@ -51,7 +73,8 @@ OC9L00209.load = function(kaisyaCd, tenpoCd, yoyakuId) {
     data: {
       'kaisyaCd': kaisyaCd,
       'tenpoCd': tenpoCd,
-      'yoyakuId': yoyakuId
+      'yoyakuId': yoyakuId,
+      'rttCd': rttCd
     },
     success: function(data) {
       OC9L00209.setReservation(data);
@@ -59,11 +82,11 @@ OC9L00209.load = function(kaisyaCd, tenpoCd, yoyakuId) {
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      dfd.reject('予約情報の読み込みに失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      dfd.reject('予約情報の読み込みに失敗: ' + OC9L00209.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
     }
   });
   return dfd.promise();
-}
+};
 
 /**
  * 予約情報を保存します。
@@ -71,94 +94,40 @@ OC9L00209.load = function(kaisyaCd, tenpoCd, yoyakuId) {
  */
 OC9L00209.commit = function() {
   var dfd = new jQuery.Deferred();
-  var data = OC9L00209.getReservation();
-  var result = $.ajax({
-    type: 'POST',
-    url: OC9L00209.controllerPath + '/Commit',
-    contentType: 'application/json',
-    data: JSON.stringify(data),
-    success: function(msg) {
-      if (msg == 'OK') {
-        dfd.resolve();
-      } else {
-        console.error(msg);
-        dfd.reject('予約情報の保存に失敗: ' + msg);
+  if (OC9L00209.changed || OC9L00209.rttCd > 0) {
+    var data = OC9L00209.getReservation();
+    var result = $.ajax({
+      type: 'POST',
+      url: OC9L00209.controllerPath + '/Commit',
+      contentType: 'application/json',
+      data: JSON.stringify(data),
+      success: function(msg) {
+        if (msg == 'OK') {
+          dfd.resolve();
+        } else if (msg.substr(0, 3) == 'OK:') {
+          OC9L00209.reservation.reserveList[0].yoyakuId = msg.slice(3);
+          dfd.resolve();
+        } else {
+          console.error(msg);
+          dfd.reject('予約情報の保存に失敗: ' + msg);
+        }
+      },
+      error: function(XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        dfd.reject('予約情報の保存に失敗: ' + OC9L00209.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
       }
-    },
-    error: function(XMLHttpRequest, textStatus, errorThrown) {
-      console.error(XMLHttpRequest);
-      dfd.reject('予約情報の保存に失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-    }
-  });
+    });
+  } else {
+    dfd.resolve();
+  }
   return dfd.promise();
-}
+};
 
 /**
  * 予約情報の入力を制御します。
  * @param {boolean} readOnly - true の場合は読み込み専用。false なら編集可能
  */
 OC9L00209.setReadOnly = function(readOnly) {
-}
-
-
-/**
- * データが存在することを示すクラス名
- * @const {string}
- */
-var DATA_EXSITS_TAB_CLASS = 'data-exists-tab';
-
-/**
- * 選択されたリストの行であることを示すクラス名
- * @const {string}
- */
-var SELECTED_LIST_ROW = 'common-details-selected-list-row';
-
-/**
- * 誕生日マークを非表示にするクラス名
- * @const {string}
- */
-var HIDE_BIRTHDAY_MARK = 'common-details-hide-birthday-mark';
-
-/**
- * 一週間を示すミリ秒
- * @const {number}
- */
-var ONE_WEEK_MILLISECONDS = 1000 * 60 * 60 * 24 * 7;
-
-/**
- * 応対する工程の列挙型
- * @enum {string}
- */
-var PROC_TYPE = {
-  /**
-   * 出迎え
-   */
-  WELCOME: '出迎え',
-
-  /**
-   * 店内
-   */
-  IN_STORE: '店内',
-
-  /**
-   * 回送
-   */
-  FORWARDING: '回送',
-
-  /**
-   * 引渡し
-   */
-  DELIVERY: '引渡し',
-
-  /**
-   * 共通
-   */
-  COMMON: '共通',
-
-  /**
-   * 全て
-   */
-  ALL: '全て'
 };
 
 /**
@@ -166,194 +135,706 @@ var PROC_TYPE = {
  * @param {Object} data - 予約情報
  */
 OC9L00209.setReservation = function(data) {
-  // TODO: ダミーじゃない処理を作成する
-  var dummy = OC9L00209.getDummyData();
-  OC9L00209.setDummyData(dummy);
-}
+  OC9L00209.reservation = data;
+  OC9L00209.createSelectOptions(data.mokutekiList);
+  OC9L00209.setReservationItem(0);
+  OC9L00209.changed = false;
+
+  if (OC9L00209.rttCd && OC9L00209.rttCd != 0) {
+    for (var i = 0; i < data.reserveList.length; i++) {
+      if (data.reserveList[i].status == '01') {
+        OC9L00209.changed = true;
+        break;
+      }
+    }
+  }
+};
+
+/**
+ * サービスの来店目的コード
+ * @const {string}
+ */
+OC9L00209.MOKUTEKI_CD_SERVICE = '10';
+
+/**
+ * 洗車の来店目的コード
+ * @const {string}
+ */
+OC9L00209.MOKUTEKI_CD_CARWASH = '20';
+
+/**
+ * 商談の来店目的コード
+ * @const {string}
+ */
+OC9L00209.MOKUTEKI_CD_BUSINESS = '30';
+
+/**
+ * 納車の来店目的コード
+ * @const {string}
+ */
+OC9L00209.MOKUTEKI_CD_DELIVERY = '41';
+
+/**
+ * P利用の来店目的コード
+ * @const {string}
+ */
+OC9L00209.MOKUTEKI_CD_PARKING = '42';
+
+/**
+ * ラウンジ利用の来店目的コード
+ * @const {string}
+ */
+OC9L00209.MOKUTEKI_CD_LOUNGE = '43';
+
+/**
+ * その他の来店目的コード
+ * @const {string}
+ */
+OC9L00209.MOKUTEKI_CD_OTHER = '99';
+
+/**
+ * 選択項目を生成します。
+ * @param {Object} mokutekiList - 目的マスタリスト
+ */
+OC9L00209.createSelectOptions = function(mokutekiList) {
+  var mokutekiSelect = $('#OC9L00209-mokuteki-select');
+  mokutekiSelect.find('option').remove();
+  for (var i = 0; i < mokutekiList.length; i++) {
+    var option = '<option value="' + mokutekiList[i].mokutekiCd + '">' +
+      mokutekiList[i].mokutekiName + '</option>';
+    mokutekiSelect.append($(option));
+  }
+
+  var nyusyukkoSelect = $('#OC9L00209-nyusyukko-select');
+  nyusyukkoSelect.find('option').remove();
+  nyusyukkoSelect.append($('<option value="10">待ち</option>'));
+  nyusyukkoSelect.append($('<option value="14">預り</option>'));
+  nyusyukkoSelect.append($('<option value="24">外出</option>'));
+};
+
+/**
+ * 予約情報1件を画面に設定します。
+ * @param {number} index - 設定する予約情報のインデックス
+ */
+OC9L00209.setReservationItem = function(index) {
+  OC9L00209.selectedIndex = index;
+  if (index >= 0 && index < OC9L00209.reservation.reserveList.length) {
+    var reserve = OC9L00209.reservation.reserveList[index];
+    if (reserve.yoyakuId == 0 || reserve.lYoyakuFlag == '1') {
+      switch (reserve.mokutekiCd) {
+        case OC9L00209.MOKUTEKI_CD_CARWASH:
+          OC9L00209.setReservationLCarWash(reserve);
+          break;
+        case OC9L00209.MOKUTEKI_CD_BUSINESS:
+          OC9L00209.setReservationLBusiness(reserve);
+          break;
+        default:
+          OC9L00209.setReservationLOther(reserve);
+          break;
+      }
+    } else {
+      switch (reserve.mokutekiCd) {
+        case OC9L00209.MOKUTEKI_CD_SERVICE:
+          OC9L00209.setReservationSMB(reserve);
+          break;
+        case OC9L00209.MOKUTEKI_CD_CARWASH:
+          OC9L00209.setReservationSMB(reserve);
+          break;
+        case OC9L00209.MOKUTEKI_CD_BUSINESS:
+          OC9L00209.setReservationBusiness(reserve);
+          break;
+        default:
+          OC9L00209.setReservationOther(reserve);
+          break;
+      }
+    }
+
+    if (OC9L00209.reservation.reserveList.length > 1) {
+      $('.OC9L00209-buttons').show();
+    } else {
+      $('.OC9L00209-buttons').hide();
+    }
+    $('#OC9L00209-check').prop('checked', reserve.checked);
+    $('#OC9L00209-prev').prop('disabled', (index < 1));
+    $('#OC9L00209-next').prop('disabled', (index >= OC9L00209.reservation.reserveList.length - 1));
+  } else {
+    OC9L00209.clearReservation();
+  }
+};
+
+/**
+ * 予約情報を非表示にします。
+ */
+OC9L00209.clearReservation = function() {
+  $('#OC9L00209-yoyaku-date').hide();
+  $('.OC9L00209-yoyaku-date-input').hide();
+  $('#OC9L00209-yoyaku-time').hide();
+  $('#OC9L00209-yoyaku-time-input').hide();
+
+  $('#OC9L00209-mokuteki').hide();
+  $('#OC9L00209-mokuteki-select').hide();
+  $('#OC9L00209-nyusyukko').hide();
+  $('#OC9L00209-nyusyukko-select').hide();
+  $('#OC9L00209-nyusyukko-input').hide();
+
+  $('#OC9L00209-delivery-row').hide();
+  $('#OC9L00209-daisya-row').hide();
+  $('#OC9L00209-memo-row').hide();
+};
+
+/**
+ * SMBで登録された予約を表示する
+ * @param {Object} reserve - 予約情報
+ */
+OC9L00209.setReservationSMB = function(reserve) {
+  $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
+  $('#OC9L00209-yoyaku-date').show();
+  $('.OC9L00209-yoyaku-date-input').hide();
+  $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
+  $('#OC9L00209-yoyaku-time').show();
+  $('#OC9L00209-yoyaku-time-input').hide();
+
+  $('#OC9L00209-mokuteki').text(reserve.mokutekiNamePc || '');
+  $('#OC9L00209-mokuteki').show();
+  $('#OC9L00209-mokuteki-select').hide();
+  $('#OC9L00209-nyusyukko').text(reserve.nyusyukkoName || '');
+  $('#OC9L00209-nyusyukko').show();
+  $('#OC9L00209-nyusyukko-select').hide();
+  $('#OC9L00209-nyusyukko-input').hide();
+
+  $('#OC9L00209-delivery-row').show();
+  $('#OC9L00209-delivery-date').text(OC9L00209.toMMsDD(reserve.deliveryDate));
+  $('#OC9L00209-delivery-time').text(OC9L00209.toHHcMM(reserve.deliveryTime));
+
+  if (reserve.daisyaName) {
+    $('#OC9L00209-daisya-row').show();
+    $('#OC9L00209-daisya').text(reserve.daisyaName);
+  } else {
+    $('#OC9L00209-daisya-row').hide();
+  }
+
+  $('#OC9L00209-memo-row').hide();
+};
+
+/**
+ * 商談予約(ai21/NOA)を表示する
+ * @param {Object} reserve - 予約情報
+ */
+OC9L00209.setReservationBusiness = function(reserve) {
+  $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
+  $('#OC9L00209-yoyaku-date').show();
+  $('.OC9L00209-yoyaku-date-input').hide();
+  $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
+  $('#OC9L00209-yoyaku-time').show();
+  $('#OC9L00209-yoyaku-time-input').hide();
+
+  $('#OC9L00209-mokuteki').text(reserve.mokutekiNamePc || '');
+  $('#OC9L00209-mokuteki').show();
+  $('#OC9L00209-mokuteki-select').hide();
+  $('#OC9L00209-nyusyukko').hide();
+  $('#OC9L00209-nyusyukko-select').hide();
+  $('#OC9L00209-nyusyukko-input').hide();
+
+  $('#OC9L00209-delivery-row').hide();
+  $('#OC9L00209-daisya-row').hide();
+  $('#OC9L00209-memo-row').hide();
+
+  // TODO: 将来バージョンで試乗車表示
+};
+
+/**
+ * その他の予約(他システムで登録)を表示する
+ * @param {Object} reserve - 予約情報
+ */
+OC9L00209.setReservationOther = function(reserve) {
+  $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
+  $('#OC9L00209-yoyaku-date').show();
+  $('.OC9L00209-yoyaku-date-input').hide();
+  $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
+  $('#OC9L00209-yoyaku-time').show();
+  $('#OC9L00209-yoyaku-time-input').hide();
+
+  $('#OC9L00209-mokuteki').text(reserve.mokutekiNamePc || '');
+  $('#OC9L00209-mokuteki').show();
+  $('#OC9L00209-mokuteki-select').hide();
+  $('#OC9L00209-nyusyukko').text(reserve.nyusyukkoName || '');
+  $('#OC9L00209-nyusyukko').show();
+  $('#OC9L00209-nyusyukko-select').hide();
+  $('#OC9L00209-nyusyukko-input').hide();
+
+  if (reserve.deliveryDate || reserve.deliveryTime) {
+    $('#OC9L00209-delivery-row').show();
+    $('#OC9L00209-delivery-date').text(OC9L00209.toMMsDD(reserve.deliveryDate));
+    $('#OC9L00209-delivery-time').text(OC9L00209.toHHcMM(reserve.deliveryTime));
+  } else {
+    $('#OC9L00209-delivery-row').hide();
+  }
+
+  if (reserve.daisyaName) {
+    $('#OC9L00209-daisya-row').show();
+    $('#OC9L00209-daisya').text(reserve.daisyaName);
+  } else {
+    $('#OC9L00209-daisya-row').hide();
+  }
+
+  $('#OC9L00209-memo-row').hide();
+};
+
+/**
+ * 洗車予約(当システム)を表示する
+ * @param {Object} reserve - 予約情報
+ */
+OC9L00209.setReservationLCarWash = function(reserve) {
+  $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
+  $('#OC9L00209-yoyaku-date').hide();
+  $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
+  $('.OC9L00209-yoyaku-date-input').show();
+  $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
+  $('#OC9L00209-yoyaku-time').hide();
+  $('#OC9L00209-yoyaku-time-input').val(OC9L00209.toHHcMM(reserve.yoyakuTime));
+  $('#OC9L00209-yoyaku-time-input').show();
+
+  $('#OC9L00209-mokuteki').hide();
+  $('#OC9L00209-mokuteki-select').show();
+  $('#OC9L00209-mokuteki-select').val(reserve.mokutekiCd);
+  $('#OC9L00209-nyusyukko').hide();
+  $('#OC9L00209-nyusyukko-input').hide();
+  $('#OC9L00209-nyusyukko-select').show();
+  $('#OC9L00209-nyusyukko-select').val(reserve.nyusyukkoCd);
+
+  $('#OC9L00209-delivery-row').hide();
+  $('#OC9L00209-daisya-row').hide();
+  $('#OC9L00209-memo-row').hide();
+};
+
+/**
+ * 商談予約(当システム)を表示する
+ * @param {Object} reserve - 予約情報
+ */
+OC9L00209.setReservationLBusiness = function(reserve) {
+  $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
+  $('#OC9L00209-yoyaku-date').hide();
+  $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
+  $('.OC9L00209-yoyaku-date-input').show();
+  $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
+  $('#OC9L00209-yoyaku-time').hide();
+  $('#OC9L00209-yoyaku-time-input').val(OC9L00209.toHHcMM(reserve.yoyakuTime));
+  $('#OC9L00209-yoyaku-time-input').show();
+
+  $('#OC9L00209-mokuteki').hide();
+  $('#OC9L00209-mokuteki-select').show();
+  $('#OC9L00209-mokuteki-select').val(reserve.mokutekiCd);
+  $('#OC9L00209-nyusyukko').hide();
+  $('#OC9L00209-nyusyukko-input').hide();
+  $('#OC9L00209-nyusyukko-select').hide();
+
+  $('#OC9L00209-delivery-row').hide();
+  $('#OC9L00209-daisya-row').hide();
+
+  $('#OC9L00209-memo-row').show();
+  $('#OC9L00209-memo').val(reserve.memo || '');
+
+  // TODO: 将来バージョンで試乗車表示
+};
+
+/**
+ * その他の予約(当システム)を表示する
+ * @param {Object} reserve - 予約情報
+ */
+OC9L00209.setReservationLOther = function(reserve) {
+  $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
+  $('#OC9L00209-yoyaku-date').hide();
+  $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
+  $('.OC9L00209-yoyaku-date-input').show();
+  $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
+  $('#OC9L00209-yoyaku-time').hide();
+  $('#OC9L00209-yoyaku-time-input').val(OC9L00209.toHHcMM(reserve.yoyakuTime));
+  $('#OC9L00209-yoyaku-time-input').show();
+
+  $('#OC9L00209-mokuteki').hide();
+  $('#OC9L00209-mokuteki-select').show();
+  $('#OC9L00209-mokuteki-select').val(reserve.mokutekiCd);
+  $('#OC9L00209-nyusyukko').hide();
+  $('#OC9L00209-nyusyukko-select').hide();
+  if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
+    $('#OC9L00209-nyusyukko-input').val(reserve.mokutekiNamePc || '');
+    $('#OC9L00209-nyusyukko-input').show();
+  } else {
+    $('#OC9L00209-nyusyukko-input').hide();
+  }
+
+  $('#OC9L00209-delivery-row').hide();
+  $('#OC9L00209-daisya-row').hide();
+
+  $('#OC9L00209-memo-row').show();
+  $('#OC9L00209-memo').val(reserve.memo || '');
+};
+
+/**
+ * 目的の変更に応じて画面表示を更新します。
+ */
+OC9L00209.changedMokuteki = function() {
+  var mokuteki = $('#OC9L00209-mokuteki-select').val();
+  switch (mokuteki) {
+    case OC9L00209.MOKUTEKI_CD_CARWASH:
+      $('#OC9L00209-nyusyukko-select').show();
+      $('#OC9L00209-nyusyukko-input').hide();
+      $('#OC9L00209-memo-row').hide();
+      break;
+    case OC9L00209.MOKUTEKI_CD_BUSINESS:
+      $('#OC9L00209-nyusyukko-select').hide();
+      $('#OC9L00209-nyusyukko-input').hide();
+      $('#OC9L00209-memo-row').show();
+      break;
+    case OC9L00209.MOKUTEKI_CD_OTHER:
+      $('#OC9L00209-nyusyukko-select').hide();
+      $('#OC9L00209-nyusyukko-input').show();
+      $('#OC9L00209-memo-row').show();
+      break;
+    default:
+      $('#OC9L00209-nyusyukko-select').hide();
+      $('#OC9L00209-nyusyukko-input').hide();
+      $('#OC9L00209-memo-row').show();
+      break;
+  }
+};
+
+/**
+ * 予約情報の値を変更する
+ */
+OC9L00209.changeValue = function() {
+  OC9L00209.changed = true;
+};
 
 /**
  * 予約情報を画面から取得します。
  * @return {Object} 予約情報
  */
 OC9L00209.getReservation = function() {
-  var data = new Object();
-  // TODO: ちゃんとした値を取得する
-  return data;
-}
+  OC9L00209.updateReservationItem();
+
+  if (typeof OC9L00206 == 'function') {
+    if (OC9L00206.cstmrCd && OC9L00206.cstmrCd != 0) {
+      for (var i = 0; i < OC9L00209.reservation.reserveList.length; i++) {
+        OC9L00209.reservation.reserveList[i].cstmrCd = OC9L00206.cstmrCd;
+        OC9L00209.reservation.reserveList[i].userCstmrCd = OC9L00206.userCstmrCd;
+      }
+    }
+  }
+
+  if (typeof OC9L00207 == 'function') {
+    if (OC9L00207.vclCd && OC9L00207.vclCd != 0) {
+      for (var i = 0; i < OC9L00209.reservation.reserveList.length; i++) {
+        OC9L00209.reservation.reserveList[i].vclCd = OC9L00207.vclCd;
+      }
+    }
+  }
+
+  return OC9L00209.reservation;
+};
 
 /**
- * ダミーデータを取得
- * @return {Object} ダミーデータ
+ * 予約情報1件を画面から取得します。
  */
-OC9L00209.getDummyData = function() {
-  // テスト用データを戻す
-  var reservation = new Object();
+OC9L00209.updateReservationItem = function() {
+  var index = OC9L00209.selectedIndex;
+  if (index >= 0 && index < OC9L00209.reservation.reserveList.length) {
+    var reserve = OC9L00209.reservation.reserveList[index];
+    reserve.checked = $('#OC9L00209-check').prop('checked');
 
-  // 予約情報
-  reservation.dtYoyaku = '20161014';
-  reservation.tmYotei = '1000';
-  reservation.mokuteki = '12ケア';
-  reservation.status = '入庫 待ち';
-  reservation.nosya = new Date(2016, 9, 14, 11, 30);
-
-  return reservation;
-}
+    if (reserve.lYoyakuFlag == '1') {
+      reserve.yoyakuDate = OC9L00209.toYYYYMMDD($('#OC9L00209-yoyaku-date-input').val());
+      reserve.yoyakuTime = OC9L00209.toHHMM($('#OC9L00209-yoyaku-time-input').val());
+      reserve.mokutekiCd = $('#OC9L00209-mokuteki-select').val();
+      if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
+        reserve.mokutekiNamePc = $('#OC9L00209-nyusyukko-input').val();
+      } else {
+        reserve.mokutekiNamePc = OC9L00209.getMokutekiName(reserve.mokutekiCd);
+      }
+      if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_CARWASH) {
+        reserve.nyusyukkoCd = $('#OC9L00209-nyusyukko-select').val();
+      } else {
+        reserve.nyusyukkoCd = '';
+      }
+      reserve.memo = $('#OC9L00209-memo').val();
+    }
+  }
+};
 
 /**
- * ダミーデータを画面に設定する
- * @param {Object} reservation - ダミーデータ
+ * 目的コードに対応した目的名を取得します。
+ * @param {string} mokutekiCd - 目的コード
+ * @return {string} 目的名
  */
-OC9L00209.setDummyData = function(reservation) {
-  // 予約情報
-  $('#common-details-reservation-date').text(convertYYMMDDtoMMsDD(reservation.dtYoyaku));
-  $('#common-details-reservation-time').text(convertHHMMtoHHcMM(reservation.tmYotei));
-  $('#common-details-reservation-mokuteki').text(reservation.mokuteki);
-  $('#common-details-reservation-status').text(reservation.status);
-  $('#common-details-reservation-delivery-date').text(getMonthDayString(reservation.nosya));
-  $('#common-details-reservation-delivery-time').text(getTimeString(reservation.nosya));
-}
+OC9L00209.getMokutekiName = function(mokutekiCd) {
+  for (var i = 0; i < OC9L00209.reservation.mokutekiList.length; i++) {
+    if (OC9L00209.reservation.mokutekiList[i].mokutekiCd == mokutekiCd) {
+      return OC9L00209.reservation.mokutekiList[i].mokutekiName;
+    }
+  }
+  return '';
+};
 
 /**
- * HTMLの要素をエスケープする
- * @param {string} str - 対象文字列
- * @return {string} エスケープされた文字列
+ * 入力変換の制御フラグ
  */
-function escapeHtml(str) {
-  var character = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;'
-  };
+OC9L00209.inputConvertMode = true;
 
-  return str.replace(/[&<>"]/g, function(chr) {
-    return character[chr];
+/**
+ * 入力を時刻(HH:MM)のみに制御します。
+ * @param {string} id - 制御対象のID
+ */
+OC9L00209.onlyTime = function(id) {
+  var text = $('#' + id);
+
+  // 日本語入力中は制御しない
+  text.on('compositionstart', function() {
+    OC9L00209.inputConvertMode = false;
   });
-}
+
+  // 日本語入力確定で入力変換を行う
+  text.on('compositionend', function() {
+    OC9L00209.inputConvertMode = true;
+    OC9L00209.convertTime(this);
+  });
+
+  // 日本語入力中でない文字入力で入力変換を行う
+  text.on('keyup', function() {
+    if (OC9L00209.inputConvertMode) {
+      OC9L00209.convertTime(this);
+    }
+  });
+
+  // フォーカス喪失時は必ず入力変換を行う
+  text.on('blur', function() {
+    OC9L00209.convertTime(this);
+    OC9L00209.commitTime(this);
+  });
+};
 
 /**
- * HTMLの要素をアンエスケープする
- * @param {string} str - 対象文字列
- * @return {string} アンエスケープされた文字列
+ * 入力された文字列を時刻(HH:MM)に変換します。
+ * @param {Object} text - 対象のテキストボックス
  */
-function unescapeHtml(str) {
-  var div = document.createElement('div');
-  div.innerHTML = str.replace(/</g, '&lt;')
-                     .replace(/>/g, '&gt;')
-                     .replace(/ /g, '&nbsp;')
-                     .replace(/\r/g, '&#13;')
-                     .replace(/\n/g, '&#10;');
-  return div.textContent || div.innerText;
-}
+OC9L00209.convertTime = function(text) {
+  var s = $(text).val();
 
-/**
- * 現在時刻を設定する
- */
-function setHeaderDateTime() {
-  $('#header-time').text(formatDateTime(new Date()));
-}
+  // 全角数字、コロンを半角数字に変換
+  s = s.replace(/[０-９：]/g, function(s) {
+    return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+  });
 
-/**
- * 現在の日付を取得する
- * @return {string} yyyy/MM/dd にフォーマットされた文字列
- */
-function getCurrentDateString() {
-  return getDateString(new Date());
-}
+  // 数字、コロン以外を削除
+  s = s.replace(/[^0-9\:]/g, '');
 
-/**
- * 日付を yyyy/MM/dd のフォーマットで取得する
- * @param {Date} date - 対象日付
- * @return {string} yyyy/MM/dd にフォーマットされた文字列
- */
-function getDateString(date) {
-  var text = '';
-  if (date) {
-    text += date.getFullYear() + '/';
-    text += ('0' + (date.getMonth() + 1)).slice(-2) + '/';
-    text += ('0' + date.getDate()).slice(-2);
+  if ($(text).val() != s) {
+    var cp = text.selectionStart;
+    $(text).val(s);
+    text.setSelectionRange(cp, cp);
   }
-  return text;
-}
+};
 
 /**
- * 日付を MM/dd のフォーマットで取得する
- * @param {Date} date - 対象日付
- * @return {string} MM/dd にフォーマットされた文字列
+ * 入力された文字列を時刻(HH:MM)に変換します。
+ * @param {Object} text - 対象のテキストボックス
  */
-function getMonthDayString(date) {
-  var text = '';
-  if (date) {
-    text += ('0' + (date.getMonth() + 1)).slice(-2) + '/';
-    text += ('0' + date.getDate()).slice(-2);
+OC9L00209.commitTime = function(text) {
+  var s = $(text).val();
+  if (s) {
+    var items = s.split(':');
+    if (items.length > 1) {
+      s = ('00' + Math.min(items[0], 23)).slice(-2) + ':' +
+        ('00' + Math.min(items[1], 59)).slice(-2);
+    } else {
+      if (s.length == 4) {
+        s = ('00' + Math.min(s.substr(0, 2), 23)).slice(-2) + ':' +
+          ('00' + Math.min(s.substr(2, 2), 59)).slice(-2);
+      } else {
+        s = ('00' + Math.min(items[0], 23)).slice(-2) + ':00';
+      }
+    }
+  } else {
+    s = '00:00';
   }
-  return text;
-}
 
-/**
- * 時刻を hh:mm のフォーマットで取得する
- * @param {Date} time - 対象時刻
- * @return {string} hh:mm にフォーマットされた文字列
- */
-function getTimeString(time) {
-  var text = '';
-  if (time) {
-    text += ('0' + time.getHours()).slice(-2) + ':';
-    text += ('0' + time.getMinutes()).slice(-2);
+  if ($(text).val() != s) {
+    var cp = text.selectionStart;
+    $(text).val(s);
+    text.setSelectionRange(cp, cp);
   }
-  return text;
-}
+};
 
 /**
- * 日付を 元号○年○月○日 のフォーマットで取得する
- * @param {Date} date - 対象日付
- * @return {string} 元号○年○月○日 にフォーマットされた文字列
+ * MM/DD形式の文字列に変換します。
+ * @param {string} yyyymmdd - YYYYMMDD形式の文字列
+ * @return {string} MM/DD形式の文字列
  */
-function getWarekiDateString(date) {
-  var wareki = '';
-  if (date) {
-    wareki = date.toLocaleDateString('ja-JP-u-ca-japanese',
-      { era: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-    // IE11では取得した和暦が'月‎月'の3文字(中央に不明な空白文字)となる場合がある
-    // ※文字コード '月'8206 '‎'24180 '月'8206
-    wareki = wareki.replace('月‎月', '月');
-  }
-  return wareki;
-}
-
-/**
- * yyyyMMdd形式の日付文字列をMM/dd形式の日付文字列に変換する
- * @param {string} yyyymmdd - yyyyMMdd形式の日付文字列
- * @return {string} MM/dd形式の日付文字列
- */
-function convertYYMMDDtoMMsDD(yyyymmdd) {
-  if (yyyymmdd) {
+OC9L00209.toMMsDD = function(yyyymmdd) {
+  if (yyyymmdd && yyyymmdd.length >= 8) {
     return yyyymmdd.substr(4, 2) + '/' + yyyymmdd.substr(6, 2);
   }
   return '';
-}
+};
 
 /**
- * hhmm形式の時刻文字列をhh:mm形式の時刻文字列に変換する
- * @param {string} hhmm - hhmm形式の時刻文字列
- * @return {string} hh:mm形式の時刻文字列
+ * YYYY/MM/DD形式の文字列に変換します。
+ * @param {string} yyyymmdd - YYYYMMDD形式の文字列
+ * @return {string} YYYY/MM/DD形式の文字列
  */
-function convertHHMMtoHHcMM(hhmm) {
-  if (hhmm) {
+OC9L00209.toYYYYsMMsDD = function(yyyymmdd) {
+  if (yyyymmdd && yyyymmdd.length >= 8) {
+    return yyyymmdd.substr(0, 4) + '/' + yyyymmdd.substr(4, 2) + '/' + yyyymmdd.substr(6, 2);
+  }
+  return '';
+};
+
+/**
+ * YYYYMMDD形式の文字列に変換します。
+ * @param {string} yyyysmmsdd - YYYY/MM/DD形式の文字列
+ * @return {string} YYYYMMDD形式の文字列
+ */
+OC9L00209.toYYYYMMDD = function(yyyysmmsdd) {
+  if (yyyysmmsdd) {
+    var items = yyyysmmsdd.split('/');
+    if (items.length == 3) {
+      return ('0000' + items[0]).slice(-4) +
+        ('00' + items[1]).slice(-2) +
+        ('00' + items[2]).slice(-2);
+    }
+    if (items.length == 2) {
+      return (new Date()).getFullYear() +
+        ('00' + items[0]).slice(-2) +
+        ('00' + items[1]).slice(-2);
+    }
+  }
+  return '';
+};
+
+/**
+ * HH:MM形式の文字列に変換します。
+ * @param {string} hhmm - HHMM形式の文字列
+ * @return {string} HH:MM形式の文字列
+ */
+OC9L00209.toHHcMM = function(hhmm) {
+  if (hhmm && hhmm.length >= 4) {
     return hhmm.substr(0, 2) + ':' + hhmm.substr(2, 2);
   }
   return '';
-}
+};
 
 /**
- * Ajax の通信で発生したエラーメッセージを取得します。
- * @param {Object} XMLHttpRequest - 
+ * HHMM形式の文字列に変換します。
+ * @param {string} hhcmm - HH:MM形式の文字列
+ * @return {string} HHMM形式の文字列
  */
-function getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown) {
+OC9L00209.toHHMM = function(hhcmm) {
+  if (hhcmm) {
+    var items = hhcmm.split(':');
+    if (items.length == 2) {
+      return ('00' + items[0]).slice(-2) +
+        ('00' + items[1]).slice(-2);
+    }
+    if (items.length == 1) {
+      return ('00' + items[0]).slice(-2) + '00';
+    }
+  }
+};
+
+$(function() {
+  /**
+   * 目的の変更に応じて画面を更新
+   */
+  $('#OC9L00209-mokuteki-select').change(function() {
+    OC9L00209.changedMokuteki();
+    OC9L00209.changeValue();
+  });
+
+  /**
+   * 予約日を変更
+   */
+  $('#OC9L00209-yoyaku-date-input').change(function() {
+    OC9L00209.changeValue();
+  });
+
+  /**
+   * 予約日の初期化
+   */
+  $('#OC9L00209-yoyaku-date-input').datepicker(
+    'option', 'altFormat', 'mm/dd');
+  $('.OC9L00209-yoyaku-date-input').hide();
+
+  /**
+   * 予約時刻を変更
+   */
+  $('#OC9L00209-yoyaku-time-input').change(function() {
+    OC9L00209.changeValue();
+  });
+
+  /**
+   * 入出庫を変更
+   */
+  $('#OC9L00209-nyusyukko-select').change(function() {
+    OC9L00209.changeValue();
+  });
+
+  /**
+   * その他の活動目的を変更
+   */
+  $('#OC9L00209-nyusyukko-input').change(function() {
+    OC9L00209.changeValue();
+  });
+
+  /**
+   * メモを変更
+   */
+  $('#OC9L00209-memo').change(function() {
+    OC9L00209.changeValue();
+  });
+
+  /**
+   * 前の予約情報を表示
+   */
+  $('#OC9L00209-prev').click(function() {
+    OC9L00209.updateReservationItem();
+    OC9L00209.setReservationItem(OC9L00209.selectedIndex - 1);
+  });
+
+  /**
+   * 次の予約情報を表示
+   */
+  $('#OC9L00209-next').click(function() {
+    OC9L00209.updateReservationItem();
+    OC9L00209.setReservationItem(OC9L00209.selectedIndex + 1);
+  });
+
+  /**
+   * 時刻入力の制御
+   */
+  OC9L00209.onlyTime('OC9L00209-yoyaku-time-input');
+});
+
+/**
+  * Ajax の通信で発生したエラーメッセージを取得します。
+  * @param {Object} XMLHttpRequest - Httpリクエスト
+  * @param {string} textStatus - エラーステータス
+  * @param {Object} errorThrown - 例外情報
+  * @return {string} エラーメッセージ
+  */
+OC9L00209.getAjaxErrorMessage = function(XMLHttpRequest, textStatus, errorThrown) {
   if (errorThrown && errorThrown.message) {
     return errorThrown.message;
   }
   if (XMLHttpRequest.statusText) {
     return XMLHttpRequest.statusText;
   }
-}
+};
+
+/**
+ * SMBのメイン画面を開きます。
+ * @param {string} smbUrl - SMBのメイン画面URL
+ */
+OC9L00209.openSmbWindow = function(smbUrl) {
+  if (smbUrl) {
+    window.open(smbUrl, 'popupSmb', 'width=400, height=300, menubar=no, toolbar=no, scrollbars=yes');
+  }
+};

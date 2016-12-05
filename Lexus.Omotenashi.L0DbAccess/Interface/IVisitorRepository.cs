@@ -11,6 +11,51 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface IVisitorRepository
     {
         /// <summary>
+        /// 来店者_店内情報テーブルを確認
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        bool GetMainChip(string kaisyaCd, string tenpoCd, decimal rttCd);
+
+        /// <summary>
+        /// 来店者情報を更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <param name="tareaCd"></param>
+        /// <returns></returns>
+        int UpdateMainChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string tareaCd);
+
+        /// <summary>
+        /// 顧客IDを取得
+        /// </summary>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        List<VisitorCustomerInfoDTO> GetCustomersList(decimal rttCd);
+
+        /// <summary>
+        /// 来店者情報作成
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        int CreateVisitor(string kaisyaCd, string tenpoCd, decimal cstmrCd);
+
+        /// <summary>
+        /// 来店目的名称変換マスタから店内エリアコードを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        string GetTAreaCode(string kaisyaCd, string tenpoCd, decimal rttCd);
+
+        /// <summary>
         /// 来店者削除
         /// </summary>
         /// <param name="kaisyaCd"></param>
@@ -25,6 +70,25 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-       // List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetCstmrDate(int rttCd);
+        List<VisitorCustomerInfoDTO> GetCustomerData(decimal rttCd);
+
+        /// <summary>
+        /// 来店者情報_最少の続柄で顧客IDを更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        int UpdateNearCustomer(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd);
+
+        /// <summary>
+        /// 来店者情報_メインチップ更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        int UpdateMainChipCustomer(string kaisyaCd, string tenpoCd, decimal rttCd);
     }
 }
