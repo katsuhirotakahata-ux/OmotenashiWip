@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         {
             get
             {
-                return Microsoft.VisualBasic.Strings.StrConv(this.CdNogyotai,
+                return Microsoft.VisualBasic.Strings.StrConv(this.CdNogyotai != null ? CdNogyotai.Trim() : string.Empty,
                     Microsoft.VisualBasic.VbStrConv.Hiragana |
                     Microsoft.VisualBasic.VbStrConv.Wide,
                     0x411);
@@ -134,6 +134,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
                 //if (true)
                 {
                     str = "有";
+                }
+                else
+                {
+                    str = "-";
                 }
                 return str;
             }

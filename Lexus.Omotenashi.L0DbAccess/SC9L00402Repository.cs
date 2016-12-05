@@ -506,9 +506,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  , T05.KB_NOSYASYU");
             sql.AppendLine("  , T05.CD_NOGYOTAI");
             sql.AppendLine("  , T05.NO_NOSEIRI");
-            sql.AppendLine("  , CASE WHEN TRIM(T05.DD_SYOTORO) IS NULL THEN ''");
-            sql.AppendLine("         ELSE TO_CHAR(TO_DATE(T05.DD_SYOTORO,'YYYYMMDD'))");
-            sql.AppendLine("    END AS DD_SYOTORO");
+            sql.AppendLine("  , TO_DATE(T05.DD_SYOTORO,'YYYYMMDD') AS DD_SYOTORO");
             sql.AppendLine("  , T05.MJ_SYAMEI");
             sql.AppendLine("  , T05.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("  , T08.CD_JTSTAFF AS CD_STAFF");
@@ -645,7 +643,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(noGyotaiCd))
             {
-                sql.AppendLine("          AND TRIM(T2.CD_NOGYOTAID) = :CD_NOGYOTAI ");
+                sql.AppendLine("          AND TRIM(T2.CD_NOGYOTAI) = :CD_NOGYOTAI ");
                 // 登録NO業態コード(半角カナ変換)
                 string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
                             Microsoft.VisualBasic.VbStrConv.Katakana |
