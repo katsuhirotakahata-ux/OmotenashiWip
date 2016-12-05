@@ -563,6 +563,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var carEntity = info.VehicleInfo;
             var customerEntity = info.CustomerInfo;
 
+            notifyEntity.CdRtt = this.DbContext.NotifyVisitRepository.GetRttCd();
+
             if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
             {
                 info.PlanInfoList.Sort();

@@ -105,7 +105,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNKINO");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
-            sb.AppendLine("  TVWL225S.NEXTVAL");
+            sb.AppendLine("  :CD_RTT");
             sb.AppendLine("  , :CD_KAISYA");
             sb.AppendLine("  , :CD_TENPO");
             sb.AppendLine("  , :DT_KENTI");
@@ -162,6 +162,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.CommandText = sb.ToString();
 
             // パラメータ構築
+            command.Add(":CD_RTT", ChangeNulltoDBNull(dto.CdRtt));// 来店通知ID
             command.Add(":CD_KAISYA", ChangeNulltoDBNull(dto.CdKaisya));// 会社コード
             command.Add(":CD_TENPO", ChangeNulltoDBNull(dto.CdTenpo));// 店舗コード
             command.Add(":DT_KENTI", ChangeNulltoDBNull(dto.DtKenti));// 検知日時
@@ -1185,6 +1186,47 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dt.Rows.Count;
         }
+
+        /// <summary>
+        /// 来店通知IDを取得
+        /// </summary>
+        /// <returns>来店通知ID</returns>
+        public decimal GetRttCd(DbTransaction trans = null)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+            if (trans != null)
+            {
+                command.Transaction = trans;
+            }
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT TVWL225S.NEXTVAL AS CD_RTT ");
+            sql.AppendLine("  FROM DUAL ");
+
+            command.CommandText = sql.ToString();
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            decimal rttCd = 0;
+
+            if (dt.Rows.Count > 0)
+            {
+                try
+                {
+                    rttCd = dt.Rows[0].Field<decimal>("CD_RTT");
+                }
+                catch (Exception)
+                {
+                    rttCd = 0;
+                }
+            }
+
+            return rttCd;
+        }
+
         #endregion
     }
 }
