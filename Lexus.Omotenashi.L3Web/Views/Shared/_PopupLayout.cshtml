@@ -7,7 +7,7 @@
 
     <!-- スタイルシート -->
     @Styles.Render("~/Content/css")
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Common.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
     @RenderSection("css", required: false)
 
