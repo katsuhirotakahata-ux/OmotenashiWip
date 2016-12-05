@@ -178,7 +178,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
-            cmd.Add(":NO_TABLE", tableNo);
+            if (tableNo == null)
+            {
+                cmd.Add(":NO_TABLE", DBNull.Value);
+            }
+            else 
+            {
+                cmd.Add(":NO_TABLE", tableNo);
+            }
             cmd.Add(":KB_TSIJI", teicyaSijiKb);
             cmd.Add(":NO_RCHIP", noChip);
             cmd.Add(":CD_KSNSYA", UserId);
@@ -309,7 +316,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_CSTMR", cstmrCd);
             cmd.Add(":CD_DRINK", drinkCd);
             cmd.Add(":CD_TAREA", tareaCd);
-            cmd.Add(":CD_TABLENO", tableNo);
+            if (tableNo == null)
+            {
+                cmd.Add(":CD_TABLENO", DBNull.Value);
+            }
+            else 
+            {
+                cmd.Add(":CD_TABLENO", tableNo);
+            }
             cmd.Add(":CD_SKSISYA", UserId);
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_SKSIKINO", ProgramId);
