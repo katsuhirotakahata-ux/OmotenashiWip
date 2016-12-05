@@ -24,7 +24,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IOC9L00214Service _OC9L00214Service;
         private IOC9L00215Service _OC9L00215Service;
         private IOC9L00216Service _OC9L00216Service;
-        private IOC9L00217Service _OC9L00217Service;
         private ITeicyaService _teicyaSijiService;
         private ITenpoAreaService _tenpoAreaService;
         private IReservationsCustomerService _ReservationsCustomerService;
@@ -126,11 +125,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IOC9L00216Service OC9L00216
         {
             get { return _OC9L00216Service ?? (_OC9L00216Service = new OC9L00216Service(this)); }
-        }
-
-        public IOC9L00217Service OC9L00217
-        {
-            get { return _OC9L00217Service ?? (_OC9L00217Service = new OC9L00217Service(this)); }
         }
 
         /// <summary>

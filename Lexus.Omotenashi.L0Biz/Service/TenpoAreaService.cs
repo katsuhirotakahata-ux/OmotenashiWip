@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string dbaccess = "";
 
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("SetTenpoAreaInfo Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5}"
+            Log.Trace(string.Format("SetTenpoAreaInfo Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5}"
                                     , kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
 
             // 必須項目エラー
@@ -84,7 +84,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo));
             }
 
-            Log.Info(string.Format("SetTenpoAreaInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("SetTenpoAreaInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
         #region 店内空き情報取得（エリア単位）
@@ -98,7 +98,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public TenpoAreaModel.AreaCapacity GetAreaCapacity(string kaisyaCd, string tenpoCd, string[] tAreaCd = null)
         {
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("GetAreaCapacity TenpoAreaService Begin. kaisyaCd:{0}, tenpoCd:{1}, tAreaCd:{2}"
+            Log.Trace(string.Format("GetAreaCapacity TenpoAreaService Begin. kaisyaCd:{0}, tenpoCd:{1}, tAreaCd:{2}"
                         , kaisyaCd, tenpoCd, tAreaCd));
 
             // 入力チェック
@@ -135,7 +135,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             areaCapacity.FreeAreaData = freeAreaDataList.ToArray();
             areaCapacity.Result = (int)ErrCode.OK;
 
-            Log.Info(string.Format("GetAreaCapacity End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("GetAreaCapacity End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return areaCapacity;
         }
         #endregion
@@ -151,7 +151,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public TenpoAreaModel.TableCapacity GetTableCapacity(string kaisyaCd, string tenpoCd, string[] tAreaCd = null)
         {
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("GetTableCapacity TenpoAreaService Begin. kaisyaCd:{0}, tenpoCd:{1}, tAreaCd:{2}"
+            Log.Trace(string.Format("GetTableCapacity TenpoAreaService Begin. kaisyaCd:{0}, tenpoCd:{1}, tAreaCd:{2}"
                         , kaisyaCd, tenpoCd, tAreaCd));
 
 
@@ -246,7 +246,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             tableCapacity.AreaData = areaDataList.ToArray();
             tableCapacity.Result = (int)ErrCode.OK;
 
-            Log.Info(string.Format("GetTableCapacity End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("GetTableCapacity End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return tableCapacity;
         }
         #endregion

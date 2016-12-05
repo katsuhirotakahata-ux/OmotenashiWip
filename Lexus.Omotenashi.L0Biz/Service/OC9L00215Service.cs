@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Diagnostics;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
@@ -55,6 +56,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public OC9L00215Model GetVisitorChipInfo(string CdKaisya, string CdTenpo, decimal CstmrId, decimal rttId, decimal chipNo)
         {
+
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}, rttId:{2}, CstmrId:{3} ", CdKaisya, CdTenpo, rttId, CstmrId));
+
             OC9L00215Model model = new OC9L00215Model();
 
             // 必須項目チェック
@@ -69,6 +74,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店者情報を取得
             model.visitorInfo = GetVisitorInfo(CdKaisya, CdTenpo, CstmrId);
 
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return model;
         }
 
@@ -82,6 +88,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public OC9L00215ChipInfo GetChipInfo(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo)
         {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}, rttId:{2}, chipNo:{3} ", cdKaisya, cdTenpo, rttId, chipNo));
+
             // 必須項目チェック
             IsCommonParameter(cdKaisya, cdTenpo);
 
@@ -96,6 +105,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             wChipData.CdTArea = wchipDto.cdTArea;
             wChipData.CdTableNo = wchipDto.cdTableNo;
             wChipData.KaotutiId = wchipDto.KaotutiId;
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
             return wChipData;
         }
 
@@ -160,6 +172,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public OC9L00215VisitorInfo GetVisitorInfo(string cdKaisya, string cdTenpo, decimal cstmrId)
         {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}, cstmrId:{2} ", cdKaisya, cdTenpo, cstmrId));
+
             // 必須項目チェック
             IsCommonParameter(cdKaisya, cdTenpo);
 
@@ -178,6 +193,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 wVstData.BeforTeicya = wVstDto.dtTJisseki.Value.ToString("HH:mm");
             wVstData.BeforTeicya = wVstData.BeforTeicya + " " + wVstDto.mjDrink;
 
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
             return wVstData;
         }
 
@@ -191,6 +208,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public int SetVisitorMemoInfo(string cdKaisya, string cdTenpo, List<OC9L00215VisitorInfo> visitorMemo) 
         {
             int ret = 0;
+
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}", cdKaisya, cdTenpo));
 
             // 変更されたメモを登録する
             for (int i = 0; i < visitorMemo.Count; i++) 
@@ -208,6 +228,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 ret += cnt; // 更新件数
             }
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return ret;
         }
@@ -224,6 +245,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             int cnt = 0;
 
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}, rttId:{2}, chipNo:{3}, cdTare:{4}", cdKaisya, cdTenpo, rttId, chipNo, cdTare));
+
             // 必須項目チェック
             IsCommonParameter(cdKaisya, cdTenpo);
 
@@ -236,6 +260,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             cnt = this.DbContext.OC9L00215.GetSameTenpoAreaChipCnt(cdKaisya, cdTenpo, rttId, chipNo, cdTare);
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return cnt;
         }
 

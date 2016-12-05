@@ -144,7 +144,6 @@
     <Compile Include="Controllers\OC9L00214Controller.cs" />
     <Compile Include="Controllers\OC9L00215Controller.cs" />
     <Compile Include="Controllers\OC9L00216Controller.cs" />
-    <Compile Include="Controllers\OC9L00217Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L30302Controller.cs" />
     <Compile Include="Controllers\SC9L30303Controller.cs" />
@@ -160,6 +159,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="WebService\WebServices.asmx.cs">
       <DependentUpon>WebServices.asmx</DependentUpon>
+      <SubType>Component</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -198,9 +198,6 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00216.css">
       <Link>Content\OC9L00216.css</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00217.css">
-      <Link>Content\OC9L00217.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
@@ -267,9 +264,6 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00216.js">
       <Link>Scripts\OC9L00216.js</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00217.js">
-      <Link>Scripts\OC9L00217.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
@@ -373,9 +367,6 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00215.cshtml">
       <Link>Views\Shared\_OC9L00215.cshtml</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00217.cshtml">
-      <Link>Views\Shared\_OC9L00217.cshtml</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\OC9L00216\Index.cshtml">
       <Link>Views\OC9L00216\Index.cshtml</Link>

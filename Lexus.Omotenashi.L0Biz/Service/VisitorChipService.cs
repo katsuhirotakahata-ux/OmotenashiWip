@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public void SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? chipNo, string operationKb, string areaCd = null)
         {
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}, ChipNo:{4}, operationKb:{5}"
+            Log.Trace(string.Format("SetCopyChip Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}, ChipNo:{4}, operationKb:{5}"
                                     , kaisyaCd, tenpoCd, rttCd, cstmrCd, chipNo, operationKb));
             
             // 必須項目チェック
@@ -133,7 +133,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     throw new ArgumentException("Argment Err (oparationKb:" + operationKb + ")");
             }
 
-            Log.Info(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("SetCopyChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
         }
 
         /// <summary>
@@ -213,7 +213,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public int SetVisitorChip(string kaisyaCd, string tenpoCd, string operationKb, decimal RttCd, decimal CstmrCd)
         {
             var watch = Stopwatch.StartNew();
-            Log.Info(string.Format("SetVisitorChip Begin. kaisyaCd:{0}, tenpoCd:{1}, operationKb:{2}, RttCd:{3}, CstmrCd:{4}"
+            Log.Trace(string.Format("SetVisitorChip Begin. kaisyaCd:{0}, tenpoCd:{1}, operationKb:{2}, RttCd:{3}, CstmrCd:{4}"
                                     , kaisyaCd, tenpoCd, operationKb, RttCd, CstmrCd));
 
             var ret = (int)ErrCode.OK;
@@ -249,7 +249,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     throw new ArgumentException("Argment Err (oparationKb:" + operationKb + ")");
             }
 
-            Log.Info(string.Format("SetVisitorChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("SetVisitorChip End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return ret;
         }

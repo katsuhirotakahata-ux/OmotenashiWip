@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>終了コード</returns>
         public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
-            Log.Info(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+            Log.Trace(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
             var watch = Stopwatch.StartNew();
             var ret = (int)ErrCode.OK;
@@ -99,7 +99,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 ret = ServiceContext.TeicyaService.SetSiji(kaisyaCd, tenpoCd, new ServingInstructInfo[] { sevInfo });
             }
-            Log.Info(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
 
         }
@@ -115,7 +115,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public int DelVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal[] cstmrCd)
         {
             var ret = (int)ErrCode.OK;
-            Log.Info(string.Format("DelVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
+            Log.Trace(string.Format("DelVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
             var watch = Stopwatch.StartNew();
             // 必須項目チェック
@@ -134,7 +134,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顔写真登録を呼び出す
             ret = SetMainChipCustomer(kaisyaCd, tenpoCd, rttCd);
 
-            Log.Info(string.Format("DelVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("DelVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
 
@@ -147,10 +147,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public bool GetMainChipStatus(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
-            Log.Info(string.Format("GetMainChipStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
+            Log.Trace(string.Format("GetMainChipStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
                                   , kaisyaCd, tenpoCd, rttCd));
             bool ret = this.DbContext.VisitorRepository.GetMainChip(kaisyaCd, tenpoCd, rttCd);
-            Log.Info(string.Format("GetMainChipStatus End"));
+            Log.Trace(string.Format("GetMainChipStatus End"));
             return ret;
         }
 
@@ -163,7 +163,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public int SetMainChipCustomer(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
-            Log.Info(string.Format("SetMainChipCustomer Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
+            Log.Trace(string.Format("SetMainChipCustomer Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
                                   , kaisyaCd, tenpoCd, rttCd));
             var watch = Stopwatch.StartNew();
             var ret = (int)ErrCode.OK;
@@ -188,7 +188,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 SetMainCustomer(kaisyaCd, tenpoCd, rttCd);
             }
 
-            Log.Info(string.Format("SetMainChipCustomer End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("SetMainChipCustomer End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
 

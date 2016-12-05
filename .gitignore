@@ -289,3 +289,4 @@ paket-files/
 /Lexus.Omotenashi.L4Web/bin
 /Lexus.Omotenashi.L1Batch/obj/Debug
 /Lexus.Omotenashi.L1Batch/bin/Debug
+*.user

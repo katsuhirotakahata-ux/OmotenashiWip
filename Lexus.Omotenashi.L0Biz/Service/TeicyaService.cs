@@ -131,7 +131,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int err = (int)ErrCode.OK;
             var watch = Stopwatch.StartNew();
 
-            Log.Info(string.Format("Set TeicyaSijiService Begin. kaisyaCd:{0}, tenpoCd:{1}"
+            Log.Trace(string.Format("Set TeicyaSijiService Begin. kaisyaCd:{0}, tenpoCd:{1}"
                         , kaisyaCd, tenpoCd));
 
             // 必須項目チェック
@@ -167,7 +167,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                         + " sevinfo.instructKbn:" + sevInfo[i].instructKbn);
             }
 
-            Log.Info(string.Format("Set TeicyaSijiService End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("Set TeicyaSijiService End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return err;
         }
 
@@ -227,7 +227,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int err = (int)ErrCode.OK;
             var watch = Stopwatch.StartNew();
 
-            Log.Info(string.Format("Set TeicyaJisekiService Begin. kaisyaCd:{0}, tenpoCd:{1}"
+            Log.Trace(string.Format("Set TeicyaJisekiService Begin. kaisyaCd:{0}, tenpoCd:{1}"
                         , kaisyaCd, tenpoCd));
 
             // 入力チェック
@@ -291,7 +291,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 InsertTeicyaActualHistory(kaisyaCd, tenpoCd, arg, arg.CustomerInfoArray[i]);
             }
 
-            Log.Info(string.Format("Set TeicyaJisekiService End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            Log.Trace(string.Format("Set TeicyaJisekiService End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return err;
         }
 

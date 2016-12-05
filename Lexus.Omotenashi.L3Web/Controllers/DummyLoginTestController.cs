@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
@@ -171,6 +172,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (Exception ex) 
             {
                 this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
             return View(this.Model);
         }
@@ -214,6 +216,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (Exception ex)
             {
                 this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
             return View(this.Model);
         }
@@ -245,6 +248,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (Exception ex)
             {
                 this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 return Json(ex.Message, JsonRequestBehavior.AllowGet);
             }
         }
