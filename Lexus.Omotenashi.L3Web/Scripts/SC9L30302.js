@@ -203,7 +203,12 @@ var closePopUpTeicyaJisseki;
             /**
              * 店舗コード
              */
-            CdTenpo: ''
+            CdTenpo: '',
+            /**
+             * 作業完了直前通知基準(分)
+             * @type {number}
+             */
+            DelayAlertTime: 5
         },
 
         /**
@@ -649,6 +654,23 @@ var closePopUpTeicyaJisseki;
             });
         };
 
+        /**
+         * エリア利用状況詳細ダイアログ表示
+         * @param {string} areaCd - 店内エリアコード
+         */
+        self.popupAreaDetail = function (areaCd) {
+            gPushQueue.StopMonitor();
+            var url = L30302Model.Setting.Screen.AreaDetail
+                + '?tareaCd=' + areaCd;
+            L3Common.openPopup({
+                id: L30302.POPUP,
+                size: [458, 938],
+                posi: [27.5, 25],
+                src: url,
+                zidx: 999
+            });
+        };
+
         /** お客様エリア移動
          * @param {number} id - 来店通知ID
          * @param {string} area - 移動先店内エリアCD
@@ -1034,12 +1056,18 @@ var app = {
             }
         }
         return result;
-    }
+    },
+    
+    /**
+     * 作業完了直前通知時間(分)
+     */
+    delayAlertTime: 5
 };
 
 // ページ初期化時処理
 $(function () {
     app.ev = riot.observable();
+    app.delayAlertTime = L30302Model.Setting.DelayAlertTime;    // 設定値マスタから作業直前基準値を取得
     // ビジネス処理クラス生成
     biz = new L30302Biz(app);
 
@@ -1393,6 +1421,13 @@ $(function () {
         L3Common.closePopup(L30302.POPUP);
         gPushQueue.StartMonitor();
     };
+
+    /**
+     * 店内利用状況詳細画面表示
+     */
+    app.ev.on('AreaDetailPopup', function(data) {
+        biz.popupAreaDetail(data.areaCd);
+    });
 
 
     window.onerror = function (msg, url, line) {

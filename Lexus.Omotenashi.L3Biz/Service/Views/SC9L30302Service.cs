@@ -534,6 +534,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public int GetDelayAlertTime(CommonKey ck)
+        {
+            var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, "L03")
+                .Single(row => row.SettingCode == "0003");
+            return Int32.Parse(model.SettingValue.Trim());
+        }
+
+        /// <summary>
         /// 退店登録API呼び出し
         /// </summary>
         /// <param name="ck"></param>
