@@ -76,7 +76,6 @@
     <Compile Include="Models\OC9L00214Model.cs" />
     <Compile Include="Models\OC9L00215Model.cs" />
     <Compile Include="Models\OC9L00216Model.cs" />
-    <Compile Include="Models\OC9L00217Model.cs" />
     <Compile Include="Models\OmotenashiKokyakuModel.cs" />
     <Compile Include="Models\OmotenashiSyaryoModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
@@ -124,7 +123,6 @@
     <Compile Include="Service\OC9L00214Service.cs" />
     <Compile Include="Service\OC9L00215Service.cs" />
     <Compile Include="Service\OC9L00216Service.cs" />
-    <Compile Include="Service\OC9L00217Service.cs" />
     <Compile Include="Service\ReservationsCustomerService.cs" />
     <Compile Include="Service\SC9L00402Service.cs" />
     <Compile Include="Service\TeicyaService.cs" />

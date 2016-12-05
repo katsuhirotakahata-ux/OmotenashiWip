@@ -92,7 +92,6 @@
     <Compile Include="Interface\IOC9L00214Repository.cs" />
     <Compile Include="Interface\IOC9L00215Repository.cs" />
     <Compile Include="Interface\IOC9L00216Repository.cs" />
-    <Compile Include="Interface\IOC9L00217Repository.cs" />
     <Compile Include="Interface\IReservationsCustomerRepository.cs" />
     <Compile Include="Interface\ISC9L00402Repository.cs" />
     <Compile Include="Interface\ITeicyaRepository.cs" />
@@ -109,7 +108,6 @@
     <Compile Include="OC9L00214Repository.cs" />
     <Compile Include="OC9L00215Repository.cs" />
     <Compile Include="OC9L00216Repository.cs" />
-    <Compile Include="OC9L00217Repository.cs" />
     <Compile Include="OmotenashiKokyakuRepository.cs" />
     <Compile Include="OmotenashiSyaryoRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
