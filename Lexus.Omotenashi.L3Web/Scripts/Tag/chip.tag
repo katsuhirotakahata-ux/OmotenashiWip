@@ -8,12 +8,12 @@
      }
      .L30302-avatar {
          display: flex;
-         flex: 0 0 auto;
+         flex: 0 1 auto;
          height: 100%;
          margin:0;
          padding: 0;
          position: relative;
-         width: auto;
+         width: 126px;
      }
      .L30302-right {
          display: flex;
@@ -48,7 +48,7 @@
      .L30302-face-size {
          flex: 0 1 auto;
          height: 100%;
-         width: auto;
+         width: 126px;
      }
      .L30302-staff-name {
          background: rgba(0, 64, 128, 0.5);
