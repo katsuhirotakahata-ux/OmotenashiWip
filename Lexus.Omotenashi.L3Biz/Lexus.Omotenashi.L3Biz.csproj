@@ -51,6 +51,7 @@
     <Compile Include="Interface\Api\IVisitorSetSCService.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutService.cs" />
     <Compile Include="Interface\IL3PushNotifyService.cs" />
+    <Compile Include="Interface\WebService\IHoge.cs" />
     <Compile Include="Interface\Views\ISC9L30302Service.cs" />
     <Compile Include="Interface\Views\ISC9L30303Service.cs" />
     <Compile Include="Interface\Views\ISC9L30305Service.cs" />
@@ -58,6 +59,9 @@
     <Compile Include="Interface\Views\ISC9L30321Service.cs" />
     <Compile Include="Interface\Views\ISC9L30328Service.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
+    <Compile Include="Models\IC9L30326AreaInfoData.cs" />
+    <Compile Include="Models\IC9L30326RequestXmlData.cs" />
+    <Compile Include="Models\IC9L30326ResponseXmlData.cs" />
     <Compile Include="Models\SC9L30302Model.cs" />
     <Compile Include="Models\SC9L30303Model.cs" />
     <Compile Include="Models\SC9L30304Model.cs" />
@@ -69,6 +73,7 @@
     <Compile Include="Service\Api\VisitorAreaSetPosiService.cs" />
     <Compile Include="Service\Api\VisitorSetSCService.cs" />
     <Compile Include="Service\Api\VisitorTenpoOutService.cs" />
+    <Compile Include="Service\WebService\Hoge.cs" />
     <Compile Include="Service\L3PushNotifyService.cs" />
     <Compile Include="Service\L3ServiceContext.cs" />
     <Compile Include="Service\Views\SC9L30302Service.cs" />
