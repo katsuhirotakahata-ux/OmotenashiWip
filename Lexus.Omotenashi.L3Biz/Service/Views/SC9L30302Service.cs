@@ -421,7 +421,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード
                 visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();                           // 来店目的コード
                 visitor.purpose = wrapper(row, SC9L30302Repository.MJ_MOKUTEKI, string.Empty).ToString();                       // 来店目的
-                visitor.facePix = wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();                            // 顔画像パス
+                visitor.facePix = WebUtil.PathPrefix + wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();       // 顔画像パス
                 visitor.reportsFlag = wrapper(row, SC9L30302Repository.FG_TOKUBETU, "0").ToString();                            // 特別事項有無フラグ  
                 visitor.reports =
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT1, "繋がり度").ToString() +
@@ -446,9 +446,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     .Select(r =>
                         {
                             if (r[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
-                                return NO_IMAGE;
+                                return WebUtil.PathPrefix + NO_IMAGE;
                             else
-                                return r[SC9L30302Repository.MJ_SKAOIMG].ToString();
+                                return WebUtil.PathPrefix + r[SC9L30302Repository.MJ_SKAOIMG].ToString();
                         })
                     .ToList();
                 
