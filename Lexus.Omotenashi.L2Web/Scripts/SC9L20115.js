@@ -28,6 +28,32 @@ SC9L20115 = {
         // ローディングアイコン種別：顔画像エリア
         LOAD_TYPE_FACE: "3"
     },
+    ACTIONS : {
+        // 受付詳細を開く際の排他制御
+        CAN_OPEN_DETAILS: "",
+        // 来店通知チップ削除取消
+        DELETE_CANCEL_VISITCHIP: "",
+        // 来店通知チップ削除
+        DELETE_VISITCHIP: "",
+        // 顔写真削除
+        FACECHIP_DELETE: "",
+        // ゲートカメラ情報取得
+        GET_GATECAMERAINFO: "",
+        // 来店通知チップ非通知解除
+        HITUTICANCEL_VISITCHIP: "",
+        // 受付完了
+        RECEPTION_COMPLETION: "",
+        // アンドンエリアのリロード
+        RELOAD_ANDON_AREA: "",
+        // 顔認識エリアのリロード
+        RELOAD_FACE_AREA: "",
+        // 来店通知情報エリアのリロード
+        RELOAD_NOTIFYVISIT_AREA: "",
+        // 来店通知チップの検索
+        SEARCH_RAITENCHIP: "",
+        // 顔画像ドラッグ＆ドロップ
+        UPDATE_FACEDRAG: ""
+    },
     SC9L00402ControllerPath : "/SC9L00402"
 }
 
@@ -176,7 +202,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "SearchRaitenChip",
+            SC9L20115.ACTIONS.SEARCH_RAITENCHIP,
             postParam
         ).done(function (data) {
 
@@ -235,7 +261,7 @@ $(function () {
             };
 
             L2Common.executePost(
-                "GetGateCameraInfo",
+                SC9L20115.ACTIONS.GET_GATECAMERAINFO,
                 postParam
             ).done(function (data) {
                 $("#GateCameraSetting").html(data);
@@ -347,7 +373,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "ReceptionCompletion",
+            SC9L20115.ACTIONS.RECEPTION_COMPLETION,
             postParam
         ).done(function (data) {
             if (data.ResultCode != "0") {
@@ -384,7 +410,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "CanOpenDetails",
+            SC9L20115.ACTIONS.CAN_OPEN_DETAILS,
             postParam
         ).done(function (data) {
             if (data.ResultCode != "0") {
@@ -417,7 +443,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "DeleteVisitChip",
+            SC9L20115.ACTIONS.DELETE_VISITCHIP,
             postParam
         ).done(function (data) {
             if (data.ResultCode != "0") {
@@ -473,7 +499,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "DeleteCancelVisitChip",
+            SC9L20115.ACTIONS.DELETE_CANCEL_VISITCHIP,
             postParam
         ).done(function (data) {
             if (data.ResultCode != "0") {
@@ -510,7 +536,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "HitutiCancelVisitChip",
+            SC9L20115.ACTIONS.HITUTICANCEL_VISITCHIP,
             postParam
         ).done(function (data) {
             if (data.ResultCode != "0") {
@@ -582,7 +608,7 @@ function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cam
     };
 
     L2Common.executePost(
-        "UpdateFaceDrag",
+        SC9L20115.ACTIONS.UPDATE_FACEDRAG,
         postParam
     ).done(function (data) {
         if (data.ResultCode != "0") {
@@ -614,7 +640,7 @@ function FaceDragDeleteBtn(kaoTutiId) {
     };
 
     L2Common.executePost(
-        "FaceChipDelete",
+        SC9L20115.ACTIONS.FACECHIP_DELETE,
         postParam
     ).done(function (data) {
         if (data.ResultCode != "0") {
@@ -718,7 +744,7 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
 
     // 来店通知リスト取得
     L2Common.executePost(
-        "ReloadNotifyVisitArea",
+        SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA,
         param
     ).done(function (data) {
         updateTag.html(data);
@@ -734,7 +760,7 @@ function ReloadAndonArea() {
 
     // アンドン情報取得      
     L2Common.executePost(
-        "ReloadAndonArea",
+        SC9L20115.ACTIONS.RELOAD_ANDON_AREA,
         null
     ).done(function (data) {
         $("#VisitNotifyAndonArea").html(data);
@@ -755,7 +781,7 @@ function ReloadFaceArea(isDispLoading) {
     };
 
     L2Common.executePost(
-        "ReloadFaceArea",
+        SC9L20115.ACTIONS.RELOAD_FACE_AREA,
         postParam
     ).done(function (data) {
         $("#FaceListArea").html(data);
