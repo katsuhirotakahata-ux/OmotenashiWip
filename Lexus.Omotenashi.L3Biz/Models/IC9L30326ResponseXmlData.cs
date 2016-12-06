@@ -58,19 +58,29 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public class RootHead
         {
             /// <summary>
+            /// ReceivedDateタグの定義
+            /// </summary>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ReceivedDate", IsNullable = false)]
+            private string outReceivedDate;
+
+            /// <summary>
             /// TransmissionDateタグの定義
             /// </summary>
-            /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
             private string outTransmissionDate;
 
             /// <summary>
-            /// TransmissionDateタグ用のプロパティ
+            /// ReceivedDateタグ用プロパティ
             /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TransmissionDate", IsNullable = false)]
+            public string ReceivedDate
+            {
+                get { return outReceivedDate; }
+                set { outReceivedDate = value; }
+            }
+
+            /// <summary>
+            /// Transmissionタグ用プロパティ
+            /// </summary>
             public string TransmissionDate
             {
                 get { return outTransmissionDate; }
@@ -84,75 +94,168 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <remarks></remarks>
         public class RootDetail
         {
-            /// <summary>
-            /// CdKaisyaタグの定義
-            /// </summary>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdKaisya", IsNullable = false)]
-            private string outCdKaisya;
 
             /// <summary>
-            /// CdTenpoタグの定義
+            /// Commonタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdTenpo", IsNullable = true)]
-            private string outCdTenpo;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Common", IsNullable = false)]
+            private DetailCommon outCommon;
+
+            /// <summary>
+            /// Commonタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Common", IsNullable = false)]
+            public DetailCommon Common
+            {
+                get { return outCommon; }
+                set { outCommon = value; }
+            }
+
+            /// <summary>
+            /// AreaListタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaList", IsNullable = false)]
+            private List<AreaList> outAreaList;
+
+            /// <summary>
+            /// AreaListタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaList", IsNullable = false)]
+            public List<AreaList> AreaList
+            {
+                get { return outAreaList; }
+                set { outAreaList = value; }
+            }
+        }
+
+        /// <summary>
+        /// Commonタグ用クラス
+        /// </summary>
+        /// <remarks></remarks>
+        public class DetailCommon
+        {
+            /// <summary>
+            /// ResultCodeタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultCode", IsNullable = false)]
+            private string outResultCode;
+
+            /// <summary>
+            /// Messageタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = true)]
+            private string outMessage;
+
+            /// <summary>
+            /// ResultCodeタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ResultCode", IsNullable = false)]
+            public string ResultCode
+            {
+                get { return outResultCode; }
+                set { outResultCode = value; }
+            }
+
+            /// <summary>
+            /// Messageタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Message", IsNullable = true)]
+            public string Message
+            {
+                get { return outMessage; }
+                set { outMessage = value; }
+            }
+
+        }
+
+        /// <summary>
+        /// AreaListタグ用クラス
+        /// </summary>
+        /// <remarks></remarks>
+        public class AreaList
+        {
 
             /// <summary>
             /// AreaCodeタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaCode", IsNullable = true)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaCode", IsNullable = false)]
             private string outAreaCode;
 
             /// <summary>
-            /// Indexタグの定義
+            /// AreaKbnタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Index", IsNullable = true)]
-            private string outIndex;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaKbn", IsNullable = false)]
+            private string outAreaKbn;
 
             /// <summary>
-            /// Sizeタグの定義
+            /// AreaNameタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Size", IsNullable = true)]
-            private string outSize;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaName", IsNullable = true)]
+            private string outAreaName;
+
+
+            /// <summary>
+            /// DisplayOrderタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DisplayOrder", IsNullable = true)]
+            private string outDisplayOrder;
+
+            /// <summary>
+            /// CapacityClassタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CapacityClass", IsNullable = true)]
+            private string outCapacityClass;
+
+            /// <summary>
+            /// Capacityタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Capacity", IsNullable = true)]
+            private string outCapacity;
+
+            /// <summary>
+            /// Spaceタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Space", IsNullable = true)]
+            private string outSpace;
+
+            /// <summary>
+            /// Mansekiタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Manseki", IsNullable = true)]
+            private string outManseki;
 
             
-            /// <summary>
-            /// CdKaisyaタグ用のプロパティ
-            /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdKaisya", IsNullable = false)]
-            public string CdKaisya
-            {
-                get { return outCdKaisya; }
-                set { outCdKaisya = value; }
-            }
-
-            /// <summary>
-            /// CdTenpoタグ用のプロパティ
-            /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdTenpo", IsNullable = true)]
-            public string CdTenpo
-            {
-                get { return outCdTenpo; }
-                set { outCdTenpo = value; }
-            }
-
             /// <summary>
             /// AreaCodeタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaCode", IsNullable = true)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaCode", IsNullable = false)]
             public string AreaCode
             {
                 get { return outAreaCode; }
@@ -160,32 +263,95 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
-            /// Indexタグ用のプロパティ
+            /// AreaKbnタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Index", IsNullable = true)]
-            public string Index
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaKbn", IsNullable = false)]
+            public string AreaKbn
             {
-                get { return outIndex; }
-                set { outIndex = value; }
+                get { return outAreaKbn; }
+                set { outAreaKbn = value; }
+            }
+            /// <summary>
+            /// AreaNameタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaName", IsNullable = true)]
+            public string AreaName
+            {
+                get { return outAreaName; }
+                set { outAreaName = value; }
             }
 
             /// <summary>
-            /// Sizeタグ用のプロパティ
+            /// DisplayOrderタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Size", IsNullable = true)]
-            public string Size
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DisplayOrder", IsNullable = true)]
+            public string DisplayOrder
             {
-                get { return outSize; }
-                set { outSize = value; }
+                get { return outDisplayOrder; }
+                set { outDisplayOrder = value; }
             }
 
-        }
+            /// <summary>
+            /// CapacityClassタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CapacityClass", IsNullable = true)]
+            public string CapacityClass
+            {
+                get { return outCapacityClass; }
+                set { outCapacityClass = value; }
+            }
 
+            /// <summary>
+            /// Capacityタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Capacity", IsNullable = true)]
+            public string Capacity
+            {
+                get { return outCapacity; }
+                set { outCapacity = value; }
+            }
+
+            /// <summary>
+            /// Spaceタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Space", IsNullable = true)]
+            public string Space
+            {
+                get { return outSpace; }
+                set { outSpace = value; }
+            }
+
+            /// <summary>
+            /// Mansekiタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Manseki", IsNullable = true)]
+            public string Manseki
+            {
+                get { return outManseki; }
+                set { outManseki = value; }
+            }
+        }
+    
     }
 }

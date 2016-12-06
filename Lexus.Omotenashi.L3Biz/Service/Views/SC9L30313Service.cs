@@ -170,7 +170,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             int i, j = 0;
             for (i = 0; i < infoc.Length; i++)
             {
-                var listData = infoc[i].drinkName;
+                var listData = infoc[i].drinkName.Trim();
                 for (j = 0; j < List.Count; j++)
                 {
                     // ドリンク名が一致した場合

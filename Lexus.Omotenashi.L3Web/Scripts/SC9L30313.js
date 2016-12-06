@@ -141,7 +141,7 @@ var L30313Const;
 
             // 呈茶不要を追加
             var TopObj = L30313Model._createRegistPara("00",
-                                                     $("#L30313_DR00_DrName")[0].innerText,
+                                                     "呈茶不要",
                                                      0,
                                                      $("#L30313_DR00_Disp:checked").val());
 
@@ -149,11 +149,11 @@ var L30313Const;
             para.push(TopObj)
 
             // その他ドリンクを追加
-            var tr = $("#L30313_masterTable tr");
+            var tr = $("[id*=L30313_tr_]");
             var setCnt = 1;
             $(tr).each(function () {
 
-                var id = this.id.replace("L30313_", "");
+                var id = this.id.replace("L30313_tr_", "");
                 var Obj = "";
                 if ($("#L30313_chkRowDel_" + id).prop("checked")) {
                 } else {
@@ -177,7 +177,7 @@ var L30313Const;
         onbtnClose: function (bool) {
 
             // 親画面にクローズの依頼
-            parent.L00216.closePopup(bool);
+            //parent.L00216.closePopup(bool);
 
             return false;
         },
@@ -271,34 +271,44 @@ var L30313Const;
             var addhtml = [];
 
             // id設定
-            var trID = "L30313_" + DRid;
+            var trID = "L30313_tr_" + DRid;
             var dispID = "L30313_trdispNo_" + DRid;
             var Name = "L30313_trDrName_" + DRid;
             var chkID = "L30313_chkID_" + DRid;
             var upID = "L30313_btnSortUp_" + DRid;
             var downID = "L30313_btnSortDown_" + DRid;
             var delID = "L30313_chkRowDel_" + DRid;
+                        
+            addhtml.push(' <div id="' + trID + '" class="L30313-Add-Drink-tr2">');
+            addhtml.push('     <div class="L30313-Add-Drink-td1">');
+            addhtml.push('         <div class="L30313-Add-Drink-td1-btn" id="' + dispID + '">');
+            addhtml.push('             ' + DispOrder + '');
+            addhtml.push('         </div>');
+            addhtml.push('     </div>');
+            addhtml.push('     <div class="L30313-Add-Drink-td2">');
+            addhtml.push('         <div>');
+            addhtml.push('             <input class="L30313-Add-Drink-td2-bar" type="image" src="../Image/verticalline1.png" />');
+            addhtml.push('         </div>');
+            addhtml.push('     </div>');
+            addhtml.push('     <div class="L30313-Add-Drink-td3">');
+            addhtml.push('         <div id="' + Name + '" style="font-size: 25pt; color: white;">');
+            addhtml.push('             ' + DrinkName + '');
+            addhtml.push('         </div>');
+            addhtml.push('     </div>');
+            addhtml.push('     <div class="L30313-Add-Drink-td4">');
+            addhtml.push('         <input id="' + chkID + '" class="L3-chk L3-chk-light" type="checkbox" checked="checked">');
+            addhtml.push('         <label class="L3-chk-btn" for="' + chkID + '"></label>');
+            addhtml.push('     </div>');
+            addhtml.push('     <div class="L30313-Add-Drink-td5">');
+            addhtml.push('         <input id="' + upID + '" class="L3-btn L30313-btn" type="button" value="↑" />');
+            addhtml.push('         <input id="' + downID + '" class="L3-btn L30313-btn" type="button" value="↓" />');
+            addhtml.push('     </div>');
+            addhtml.push('     <div class="L30313-Add-Drink-td6">');
+            addhtml.push('         <input id="' + delID + '" class="L3-chk-btn L30313-btn" type="checkbox" />');
+            addhtml.push('     </div>');
+            addhtml.push(' </div>');
 
-            // html作成
-            addhtml.push('<tr id="' + trID + '" class="L30313_tr">');
-            addhtml.push('    <td id="' + dispID + '" class="L30313_tr1 L30313_tr L3-txt-Disable" value="">' + DispOrder + '</td>');
-            addhtml.push('    <td class="L30313_tr2 L30313_tr">' + DRid + '</td>');
-            addhtml.push('    <td id="' + Name + '"  class="L30313_tr3 L30313_tr L3-txt-Disable">' + DrinkName + '</td>');
-            addhtml.push('    <td class="L30313_tr4 L30313_tr">');
-            addhtml.push('        <input id="' + chkID + '" type="checkbox" class="L3-chk L3-chk-light" name="example" checked="checked">');
-            addhtml.push('        <label class="L3-chk-btn" for="' + chkID + '"></label>');
-            addhtml.push('    </td>');
-            addhtml.push('    <td class="L30313_tr5">');
-            addhtml.push('        <input id="' + upID + '"class="L3-btn L30313-btn"  type="button" value="↑" />');
-            addhtml.push('    </td>');
-            addhtml.push('    <td class="L30313_tr6">');
-            addhtml.push('        <input id="' + downID + '"class="L3-btn L30313-btn"  type="button" value="↓" />');
-            addhtml.push('    </td>');
-            addhtml.push('    <td class="L30313_tr7">');
-            addhtml.push('        <input id="' + delID + '"class="L3-chk-btn  L30313-btn L3-checked"  type="checkbox" checked=""/>');
-            addhtml.push('    </td>');
-            addhtml.push('</tr>');
-            
+
             // テーブルに追加する
             $("#L30313_masterTable").append(addhtml.join(''));
 
@@ -359,6 +369,9 @@ var L30313Const;
 
             var lPara = "";
 
+            /* 処理中パネル表示 */
+            $("#divLoadingIcon").show();
+
             // クエリストリングから取得
             var Query = L3Common.getUrlVars();
 
@@ -377,10 +390,17 @@ var L30313Const;
                     // エラーアラートを表示する
                     L30313._DbErrorAlert(aData);
                 }
+
+                /* 処理中パネル非表示 */
+                $("#divLoadingIcon").hide();
+
             },
             function (aJqXHR, aTextStatus, aErrorThrown) {
                 // 通信エラー等時の処理
                 L30313._DbErrorAlert(L3Const.ERR_CODE.SEQUENCE);
+
+                /* 処理中パネル非表示 */
+                $("#divLoadingIcon").hide();
             });
         },
     }

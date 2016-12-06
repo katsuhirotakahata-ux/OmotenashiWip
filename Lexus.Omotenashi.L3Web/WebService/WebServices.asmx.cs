@@ -5,12 +5,17 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Services;
+using System.IO;    //StringWriter
+using System.Xml;   //XmlException
 using System.Xml.Linq;
+using System.Xml.Serialization; //XmlSerializer
+
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service;
 
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Web.WebService
 {
@@ -23,6 +28,18 @@ namespace Lexus.Omotenashi.L3Web.WebService
     [System.Web.Script.Services.ScriptService]
     public class WebServices : System.Web.Services.WebService
     {
+
+        #region プロパティ
+
+        /// <summary>
+        /// L3サービスコンテキスト
+        /// </summary>
+        private L3ServiceContext l3ServiceContext;
+
+        #endregion
+
+
+        #region メソッド
         /// <summary>
         /// エリア情報一覧取得サービス
         /// </summary>
@@ -30,99 +47,100 @@ namespace Lexus.Omotenashi.L3Web.WebService
         /// <returns></returns>
         [WebMethod]
         [ValidateInput(false)]
-        //public IC9L30326ResponseXmlData IC9L30326(string paraXml)
-        public IC9L30326ResponseXmlData IC9L30326()
+        public IC9L30326ResponseXmlData IC9L30326(string paraXml)
         {
             Log.Trace("エリア情報一覧取得 開始");
-
+             
             const string FUNC_ID = "IC9L30326";
-            string result = string.Empty;
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30326RequestXmlData xmlData = null;         // RequestXML
+            IC9L30326ResponseXmlData resData = null;        // ResponseXML
+            List<IC9L30326AreaInfoData> tAreaList = null;   // エリア情報
+            //string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string resultCode = "0";                        // 終了コード
+            string message = string.Empty;                  // Message
 
-            var reslut = new IC9L30326ResponseXmlData();
+#if true
+            paraXml =  "<?xml version=\"1.0\" encoding=\"utf-16\"?>";
+            paraXml += "            <Request xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">";
+            paraXml += "                <Head>";
+            paraXml += "                    <TransmissionDate>2016/12/06 13:33:20</TransmissionDate>";
+            paraXml += "                </Head>";
+            paraXml += "                <Detail>";
+            paraXml += "                    <CdKaisya>L3</CdKaisya>";
+            paraXml += "                    <CdTenpo>301</CdTenpo>";
+            paraXml += "                </Detail>";
+            paraXml += "            </Request>";
+#endif
 
-            var startDate = DateTime.Now;
-
-            // RequestXML
-            IC9L30326RequestXmlData xmlData = null;
-
-            // ResponseXML
-            IC9L30326ResponseXmlData resData = null;
-
-            // ゲートカメラ情報
-            List<IC9L30326AreaInfoData> tAreaList = null;            
+            using (StringReader reader = new StringReader(paraXml))
+            {
+                try
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30326RequestXmlData));
+                    xmlData = (IC9L30326RequestXmlData)inXml.Deserialize(reader);
+                }
+                catch (XmlException xmlEx)
+                {
+                    Log.Error(xmlEx.Message);
+                }
+                catch (Exception e)
+                {
+                    throw new XmlException();
+                }
+            }
 
             try
             {
                 // サービスコンテキスト
-                var l3ServiceContext = new L3ServiceContext(FUNC_ID);
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
                                 
-                // XML項目の取得とともに値の検査を行う
-                //XDocument reqXml = XDocument.Parse(paraXml);
-                //xmlData = new IC9L30326RequestXmlData(reqXml);
-
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30326Service.CheckXmlData(xmlData);
+                                
                 // エリア一覧情報の取得
-                l3ServiceContext.Hoge.Set();
-
-                // ゲートカメラ情報の取得
-                //tAreaList = l3ServiceContext.IC9L20132Service.GetGateCameraInfo(xmlData.KaisyaCode, xmlData.TenpoCode);
+                tAreaList = l3ServiceContext.IC9L30326Service.GetTAreaInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
             }
-            catch (Exception ex)
+#if false
+            catch (L2WebServiceException wex)
             {
+                result.resultCode = wex.ResultCode;
+                result.resultMessage = wex.Message;
+                resultList.Add(result);
+                Log.Error(wex.Message);
             }
-
-/*
-            // エビデンス出力
-            WebServiceUtil.OutputEvidencdLog(FUNC_ID_GET_CAMERA_LIST, rcvTime, true, paraXml);
-
-            // サービスコンテキスト
-            l2ServiceContext = new L2ServiceContext(FUNC_ID_GET_CAMERA_LIST);
-
-            // XML項目の取得とともに値の検査を行う
-            XDocument reqXml = XDocument.Parse(paraXml);
-            xmlData = new IC9L20132RequestXmlData(reqXml);
-
-            // ゲートカメラ情報の取得
-            gcList = l2ServiceContext.IC9L20132Service.GetGateCameraInfo(xmlData.KaisyaCode, xmlData.TenpoCode);
-
-*/
-/*
-            try
+            catch (XmlException xmlEx)
             {
-                // サービスコンテキスト
-                var l0ServiceContext = new L0ServiceContext(FUNC_ID);
-
-                // パラメータ取得
-                var xdoc = XDocument.Parse(paraXml);
-                var kaisyaCd = xdoc.Element("CdKaisya");
-                var tenpoCd = xdoc.Element("CdTenpo");
-
-                // レスポンス生成
-                var resultXml = new XDocument(new XElement("Response",
-                    new XElement("Head",
-                        new XElement("ReceivedDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")),
-                        new XElement("TransmissionDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"))),
-                    new XElement("Detail",
-                        new XElement("Common",
-                            new XElement("ResultCode", "0000"),
-                            new XElement("Message", string.Empty)),
-                        new XElement("AreaList",
-                            new XElement("AreaInfo",
-                                new XElement("AreaCode", "01"),
-                                new XElement("AreaName", "来店"),
-                                new XElement("DisplayOrder", "1"),
-                                new XElement("CapacityClass", string.Empty),
-                                new XElement("Capacity", "5"),
-                                new XElement("Space", "4"),
-                                new XElement("Manseki", "false"))))));
-                result = resultXml.ToString();
+                result.resultCode = WebServiceUtil.XmlError;
+                result.resultMessage = xmlEx.Message;
+                resultList.Add(result);
+                Log.Error(xmlEx.Message);
             }
-            catch (Exception ex)
+            catch (Exception e)
             {
+                result.resultCode = WebServiceUtil.SystemError;
+                result.resultMessage = e.Message;
+                resultList.Add(result);
+                Log.Error(e.Message);
             }
-*/
+#endif
+            finally
+            {
+                // ResponseXML生成
+                resData = l3ServiceContext.IC9L30326Service.CreateResponseXml(resultCode, message, tAreaList, rcvTime);
+
+                using (StringWriter writer = new StringWriter())
+                {
+                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L30326ResponseXmlData));
+                    outXml.Serialize(writer, resData);
+
+                    Log.Info(writer.ToString());
+                }
+            }
+
             Log.Trace("エリア情報一覧取得 終了");
 
-            return reslut;
+            return resData;
         }
 
         /// <summary>
@@ -241,5 +259,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
             return result;
         }
+
+        #endregion
     }
 }
