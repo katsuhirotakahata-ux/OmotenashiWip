@@ -13,7 +13,6 @@ using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Configuration;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L2Biz.Util;
 
 namespace Lexus.Omotenashi.L2Biz.Service
 {
