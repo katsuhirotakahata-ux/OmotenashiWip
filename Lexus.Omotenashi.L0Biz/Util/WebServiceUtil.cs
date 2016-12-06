@@ -9,9 +9,9 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Configuration;
 using System.IO;
-using Lexus.Omotenashi.L2Biz;
+using Lexus.Omotenashi.L0Biz;
 
-namespace Lexus.Omotenashi.L2Biz.Util
+namespace Lexus.Omotenashi.L0Biz.Util
 {
     /// <summary>
     /// 入力/応答XMLを構築・解析する場合に使用するユーティリティクラス
@@ -157,7 +157,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
             /// </summary>
             DATETIME,
             /// <summary>
-            /// 日時
+            /// 時間
             /// </summary>
             TIME,
             /// <summary>
@@ -305,7 +305,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
                 // 必須チェックを実施
                 NecessaryCheck(target, itemCode);
             }
-            catch (L2WebServiceException webEx)
+            catch (WebServiceException webEx)
             {
                 // 任意項目の場合
                 if (ItemType.OPTIONAL.Equals(itemType))
@@ -338,7 +338,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
         {
             if (string.IsNullOrEmpty(target))
             {
-                throw new L2WebServiceException(ErrorType.Necessary + itemCode, ErrorTypeMessage.Necessary);
+                throw new WebServiceException(ErrorType.Necessary + itemCode, ErrorTypeMessage.Necessary);
             }
         }
 
@@ -353,7 +353,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
         {
             if (target.Length > size)
             {
-                throw new L2WebServiceException(ErrorType.Length + itemCode, ErrorTypeMessage.Length);
+                throw new WebServiceException(ErrorType.Length + itemCode, ErrorTypeMessage.Length);
             }
         }
 
@@ -372,7 +372,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
                 DateTime result = new DateTime();
                 if (!DateTime.TryParse(target, out result))
                 {
-                    throw new L2WebServiceException(ErrorType.Type + itemCode, ErrorTypeMessage.Type);
+                    throw new WebServiceException(ErrorType.Type + itemCode, ErrorTypeMessage.Type);
                 }
             }
             // 数値型の場合
@@ -381,7 +381,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
                 decimal result;
                 if (!decimal.TryParse(target, out result))
                 {
-                    throw new L2WebServiceException(ErrorType.Type + itemCode, ErrorTypeMessage.Type);
+                    throw new WebServiceException(ErrorType.Type + itemCode, ErrorTypeMessage.Type);
                 }
             }
         }
@@ -435,7 +435,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
             // 値エラーの場合、例外送出する
             if (!result)
             {
-                throw new L2WebServiceException(ErrorType.Check + itemCode, ErrorTypeMessage.Check);
+                throw new WebServiceException(ErrorType.Check + itemCode, ErrorTypeMessage.Check);
             }
         }
 
@@ -451,7 +451,7 @@ namespace Lexus.Omotenashi.L2Biz.Util
         {
             if (!expects.Contains(target))
             {
-                throw new L2WebServiceException(ErrorType.Check + itemCode, ErrorTypeMessage.Check);
+                throw new WebServiceException(ErrorType.Check + itemCode, ErrorTypeMessage.Check);
             }
         }
 

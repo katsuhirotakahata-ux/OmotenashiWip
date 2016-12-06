@@ -90,7 +90,7 @@ var L30303Const;
                 OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),             // お客様情報
                 OC9L00207.load(kaisyaCd, vclCd, cstmrCd),                    // 車両情報
                 OC9L00214.load(kaisyaCd, tenpoCd, rttCd),                    // 作業状況
-                OC9L00213.load(kaisyaCd, tenpoCd, rttCd),                    // 来店者情報
+                OC9L00213.load(kaisyaCd, tenpoCd, rttCd, cstmrCd, chipNo),                    // 来店者情報
                 OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo),   // 来店者メモ情報
                 OC9L00210.load(kaisyaCd, todoId),                            // 留意事項
                 OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd)               // ToDoリスト 
@@ -285,44 +285,44 @@ $(function () {
 /***********************************************************************************************************/
 /* デバッグコード                                                                                          */
 /***********************************************************************************************************/
-$(function () {
-    $('#change').on('click', function () {
-        if ($("#change_cstmr").val() == "" || $("#change_kao").val() == "") {
-            alert("入力エラー"); return;
-        }
-        var obj = { cstmrId: $("#change_cstmr").val(), kaotutiId: $("#change_kao").val() };
+//$(function () {
+//    $('#change').on('click', function () {
+//        if ($("#change_cstmr").val() == "" || $("#change_kao").val() == "") {
+//            alert("入力エラー"); return;
+//        }
+//        var obj = { cstmrId: $("#change_cstmr").val(), kaotutiId: $("#change_kao").val() };
 
-        OC9L00215.CallBackVisitorChange(obj);
-        a();
-    })
-    $('#delete').on('click', function () {
-        if ($("#delete_cstmr").val() == "" || $("#delete_kao").val() == "") {
-            alert("入力エラー"); return;
-        }
-        var obj = { cstmrId: $("#delete_cstmr").val(), kaotutiId: $("#delete_kao").val() };
-        OC9L00215.CallBackVisitorDelete(obj);
-        a();
-    })
+//        OC9L00215.CallBackVisitorChange(obj);
+//        a();
+//    })
+//    $('#delete').on('click', function () {
+//        if ($("#delete_cstmr").val() == "" || $("#delete_kao").val() == "") {
+//            alert("入力エラー"); return;
+//        }
+//        var obj = { cstmrId: $("#delete_cstmr").val(), kaotutiId: $("#delete_kao").val() };
+//        OC9L00215.CallBackVisitorDelete(obj);
+//        a();
+//    })
 
-    $('#get').on('click', function () {
-        a();
-    })
+//    $('#get').on('click', function () {
+//        a();
+//    })
 
-    $('#commit').on('click', function () {
-        OC9L00215._SaveVisitorInfo();
-        a();
-    })
-});
-function a() {
-    var data = OC9L00215.ChangeMemoInfo;
-    var str = "";
-    for (var i = 0 ; i < 7 ; i++) {$("#cmtC" + (i + 1)).val("");$("#cmtK" + (i + 1)).val("");}
-    if (data != null) {
-        for (var i = 0 ; i < data.length ; i++) {
-            str = str + '顧客:' + data[i].cstmrId + ' 顔通知:' + data[i].kaotutiId + ' メモ:' + data[i].memo + '\n';
-            $("#cmtC" + (i + 1)).val(data[i].cstmrId); $("#cmtK" + (i + 1)).val(data[i].kaotutiId);
-        }
-    }
-    $("#getdata").val(str);
-}
+//    $('#commit').on('click', function () {
+//        OC9L00215._SaveVisitorInfo();
+//        a();
+//    })
+//});
+//function a() {
+//    var data = OC9L00215.ChangeMemoInfo;
+//    var str = "";
+//    for (var i = 0 ; i < 7 ; i++) {$("#cmtC" + (i + 1)).val("");$("#cmtK" + (i + 1)).val("");}
+//    if (data != null) {
+//        for (var i = 0 ; i < data.length ; i++) {
+//            str = str + '顧客:' + data[i].cstmrId + ' 顔通知:' + data[i].kaotutiId + ' メモ:' + data[i].memo + '\n';
+//            $("#cmtC" + (i + 1)).val(data[i].cstmrId); $("#cmtK" + (i + 1)).val(data[i].kaotutiId);
+//        }
+//    }
+//    $("#getdata").val(str);
+//}
 /***********************************************************************************************************/

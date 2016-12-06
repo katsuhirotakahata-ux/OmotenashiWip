@@ -13,16 +13,16 @@
 
     <!-- スタイルシート -->
     @Styles.Render("~/Content/css")
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Common.css")" />
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/OC9L00216.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00216.css")" />
 
     <!-- javascript -->
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/jqueryui")
-    <script src="@Url.Content("~/Scripts/OC9L00216.js")"></script>
+    <script src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00216.js")"></script>
     <script type="text/javascript">
 
-        OC9L00216.setControllerPath('@Url.Content("~/OC9L00216")');
+        OC9L00216.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00216")');
 
         /* 共通パラメータ登録 */
         OC9L00216.Load('@Model.CdTarea', '@Model.CdTableNo', '@Model.CdTableNo', '@Model.KbTsiji');
@@ -89,7 +89,7 @@
                                     <input id="OC9L00216-Table-Image" type="image" 
                                 src=
                                     "@( @Model.VisitorData[i].mjSkaoimg != null ?
-                                        @Model.VisitorData[i].mjSkaoimg : "/Image/no_image.png"
+                                        @ViewBag.FaceCameraImagePathBase + @Model.VisitorData[i].mjSkaoimg : "/Image/no_image.png"
                                     )"
                             />
                                 </td>

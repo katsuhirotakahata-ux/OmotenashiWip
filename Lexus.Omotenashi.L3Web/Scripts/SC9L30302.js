@@ -1069,6 +1069,11 @@ $(function () {
     app.ev = riot.observable();
     app.delayAlertTime = L30302Model.Setting.DelayAlertTime;    // 設定値マスタから作業直前基準値を取得
     app.pathPrefix = L30302Model.Setting.PathPrefix;            // 共通パスPrefix
+    app.faceCameraImagePrefix = L30302Model.Setting.FaceCameraImagePathBase // 顔画像パス基準位置
+    // 画面自動更新
+    setTimeout(function () {
+        location.reload();
+    }, L30302Model.Setting.AutoRefreshInterval * 1000 * 60);
     // ビジネス処理クラス生成
     biz = new L30302Biz(app);
 

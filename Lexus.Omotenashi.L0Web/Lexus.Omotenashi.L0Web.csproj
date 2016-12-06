@@ -135,6 +135,7 @@
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DummyLoginTestController.cs" />
+    <Compile Include="Controllers\OC9L00102Controller.cs" />
     <Compile Include="Controllers\OC9L00206Controller.cs" />
     <Compile Include="Controllers\OC9L00207Controller.cs" />
     <Compile Include="Controllers\OC9L00208Controller.cs" />
@@ -146,7 +147,6 @@
     <Compile Include="Controllers\OC9L00214Controller.cs" />
     <Compile Include="Controllers\OC9L00215Controller.cs" />
     <Compile Include="Controllers\OC9L00216Controller.cs" />
-    <Compile Include="Controllers\OC9L00217Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Global.asax.cs">
@@ -169,6 +169,9 @@
     <Content Include="Content\OC9L00211.css" />
     <Content Include="Content\OC9L00212.css" />
     <Content Include="Content\OC9L00213.css" />
+    <Content Include="Content\OC9L00214.css" />
+    <Content Include="Content\OC9L00215.css" />
+    <Content Include="Content\OC9L00216.css" />
     <Content Include="Content\SC9L00401.css" />
     <Content Include="Content\SC9L00402.css" />
     <Content Include="Content\themes\base\accordion.css" />
@@ -317,6 +320,7 @@
     </Content>
     <Content Include="Views\SC9L00402\Index.cshtml" />
     <Content Include="Views\SC9L00402\_Detail.cshtml" />
+    <Content Include="Views\OC9L00102\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

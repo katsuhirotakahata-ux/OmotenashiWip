@@ -478,7 +478,7 @@ OC9L00206.getFamilyFromTr = function(tr) {
  * @this {tr}
  */
 OC9L00206.clickFamilyRow = function() {
-  $(this).addClass(SELECTED_LIST_ROW);
+  $(this).addClass(OC9L00206.SELECTED_LIST_ROW);
   var family = OC9L00206.getFamilyFromTr($(this));
   if (OC9L00206.selectedFamily != null && OC9L00206.selectedFamily.id != family.id) {
     $('#' + OC9L00206.selectedFamily.id).removeClass(OC9L00206.SELECTED_LIST_ROW);

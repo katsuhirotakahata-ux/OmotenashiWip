@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Configuration;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Common;
@@ -77,6 +78,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.CdKaisya = UserInfo.CdKaisya;
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
 
+            try
+            {
+                ViewBag.FaceCameraImagePathBase =
+                    ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE];
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                ViewBag.FaceCameraImagePathBase = "~/";
+            }
+
             return View();
         }
 
@@ -92,7 +104,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             var ret = new SC9L30305Model();
 
-            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
             try
             {
@@ -111,7 +123,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
 
-            Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Json(ret, JsonRequestBehavior.AllowGet);
         }
 
@@ -125,7 +137,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult RegistInside(string id, string chipNo)
         {
             var ck = CreateCommonKey();
-            Log.Info(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
             var outsideInfo = new RegistOutside();
             outsideInfo.RttCd = Decimal.Parse(id);
@@ -163,7 +175,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Abort();
             }
 
-            Log.Info(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Json(ret);
         }
 
