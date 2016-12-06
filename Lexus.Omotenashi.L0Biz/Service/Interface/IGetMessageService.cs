@@ -26,6 +26,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         MSG20124001, //非通知車両情報の登録時の排他エラーメッセージ
         MSG20124002, //非通知車両情報の登録処理失敗時のエラーメッセージ
 
+
+        // L3関連メッセージ
+        MSG30313001, //飲み物マスタ登録失敗時のエラーメッセージ
+        MSG30313002, //新規飲み物の登録限界時のエラーメッセージ
+        MSG30313003, //重複した飲み物を登録しようとした時のエラーメッセージ
+
+
     }
 
     public interface IGetMessageService

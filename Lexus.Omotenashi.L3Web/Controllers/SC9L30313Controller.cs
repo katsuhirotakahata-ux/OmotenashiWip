@@ -2,13 +2,15 @@
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Web.Mvc;
+using System.Web.Script.Serialization;
+using Newtonsoft.Json;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -57,9 +59,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // アプリケーションパス
             ViewBag.BaseUrl = "http://" + Request.Url.Authority + Request.ApplicationPath.TrimEnd('/');
 
-            //CommonKey cmnKey = CreateCommonKey();
-            //ViewBag.CdKaisya = cmnKey.KaisyaCd;
-            //ViewBag.CdTenpo = cmnKey.TenpoCd;
             CommonKey cmnKey = new CommonKey
             {
                 KaisyaCd = CdKaisya,
@@ -70,6 +69,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 // 表示項目を取得する
                 Model.DrinkData = this.Context.SC9L30313.GetTeicyaMasterDisp(cmnKey);
+
+                // エラーメッセージを表示
+                SetErrMsg();
             }
             catch (Exception ex) 
             {
@@ -120,5 +122,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         #endregion
+
+        #region 共通メッセージ取得
+
+        /// <summary>
+        /// 指定のメッセージを複数取得
+        /// </summary>
+        private void SetErrMsg()
+        {
+            ViewBag.errMsg1 = Message[Msg.MSG30313001];    // 登録エラー
+            ViewBag.errMsg2 = Message[Msg.MSG30313002];    // 入力エラー：登録限界
+            ViewBag.errMsg3 = Message[Msg.MSG30313003];    // 入力エラー：ドリンク名重複
+        }
+        #endregion
+
     }
 }

@@ -46,18 +46,6 @@ var L30313Const;
                 RegistMasterTable: "",
 
             },
-            /**
-             * 他画面
-             */
-            Screen: {
-                /**
-                 * お客様行先画面
-                 * クエリストリング
-                 * cdKaisy: 会社コード
-                 * cdTenpo: 店舗コード
-                 */
-                Main: ''
-            },
 
             /**
              * 会社コード
@@ -70,6 +58,9 @@ var L30313Const;
 
         },
 
+        /* エラーメッセージ */
+        ErrMessage: [],
+
         /* マスタ登録時のパラメータobjの作成 */
         _createRegistPara: function (aDrinkCode, aDrinkName, aDispNo, aDispChecked) {
             var obj = {
@@ -80,12 +71,6 @@ var L30313Const;
             }
             return obj;
         },
-
-        /** PUSH通知No情報
-         * @type {string, string}
-         */
-        NofityNo: {},
-
     },
 
     /**
@@ -113,7 +98,7 @@ var L30313Const;
         
         /* 追加ボタン */
         onbtnRowAdd: function (obj) {
-
+            var a = L30313Model.ErrMessage;
             // ドリンクIDを割り振る
             var drId = L30313Biz._createDRId();
             var drName = $("#L30313_txtNewDrinkName").val();
@@ -140,10 +125,7 @@ var L30313Const;
             var para = [];
 
             // 呈茶不要を追加
-            var TopObj = L30313Model._createRegistPara("00",
-                                                     "呈茶不要",
-                                                     0,
-                                                     $("#L30313_DR00_Disp:checked").val());
+            var TopObj = L30313Model._createRegistPara("00","呈茶不要",0,$("#L30313_DR00_Disp:checked").val());
 
             // パラメータとして追加する
             para.push(TopObj)
@@ -174,12 +156,13 @@ var L30313Const;
         },
 
         /* 閉じるボタン */
-        onbtnClose: function (bool) {
+        onbtnClose: function () {
+
+            /* 処理中パネル表示 */
+            $("#divLoadingIcon").show();
 
             // 親画面にクローズの依頼
-            //parent.L00216.closePopup(bool);
-
-            return false;
+            $(location).attr("href", document.URL);
         },
         
         /* 上へボタン */
@@ -258,7 +241,7 @@ var L30313Const;
             // 名前重複チェックエラー
             var obj = $("[id*=L30313_trDrName_]");
             $(obj).each(function () {
-                if (this.innerText == drName) {
+                if (jQuery.trim(this.innerText) == jQuery.trim(drName)) {
                     err = L30313Const.INPUT_ERR.DUPLICATE_NAME;
                 }
             })
@@ -320,24 +303,27 @@ var L30313Const;
         
         /* エラーメッセージを表示 */
         _errorAlert: function (errCode) {
-            var ErrMsg = "ロジックエラーが発生しました";
+            var ErrMsg = "";
             switch (errCode) {
                 case L30313Const.INPUT_ERR.INPUT:
-                    ErrMsg = "ドリンク名が入力されていません";
                     break;
                 case L30313Const.INPUT_ERR.ADD_MAX:
-                    ErrMsg = "これ以上登録することはできません";
+                    ErrMsg = L30313Model.ErrMessage[1];
                     break;
                 case L30313Const.INPUT_ERR.DUPLICATE_NAME:
-                    ErrMsg = "ドリンク名が重複しています";
+                    ErrMsg = L30313Model.ErrMessage[2];
                     break;
             }
-            L3Common.doErrAlert(L3Const.MESSAGE.ERR, ErrMsg, errCode);
+
+            /* エラーメッセージ表示 */
+            if (ErrMsg != "") {
+                L3Common.doErrAlert(L3Const.MESSAGE.ERR, ErrMsg, errCode);
+            }
         },
 
         /* エラーメッセージを表示 */
         _DbErrorAlert: function (errCode) {
-            var ErrMsg = "呈茶マスタの登録に失敗しました"; // エラーメッセージがちゃんと定義されたら直す
+            var ErrMsg = L30313Model.ErrMessage[0];
             L3Common.doErrAlert(L3Const.MESSAGE.ERR, ErrMsg, errCode);
         },
     },
@@ -383,12 +369,11 @@ var L30313Const;
             },
             function (aData, aTextStatus, aJqXHR) {
                 // 成功時
-                if (aData == L3Const.ERR_CODE.SUCCESS) {
-                    // 画面を閉じる
-                    setTimeout(function () { L30313.onbtnClose(true) }, 1);
-                } else {
+                if (aData != L3Const.ERR_CODE.SUCCESS) {
                     // エラーアラートを表示する
                     L30313._DbErrorAlert(aData);
+                } else {
+                    L30313.onbtnClose();
                 }
 
                 /* 処理中パネル非表示 */
@@ -424,12 +409,12 @@ $(function () {
 
     /* 閉じるボタン */
     $("#L30313_btnClose").on('click', function (e) {
-        return L30313.onbtnClose(false);
+        return L30313.onbtnClose();
     });
 
     /* ヘッダー部の×ボタン */
     $("#L3_btnPopUpClose").on('click', function (e) {
-        return L30313.onbtnClose(false);
+        return L30313.onbtnClose();
     });
     /* 上へボタン */
     $("[id*=L30313_btnSortUp_]").on('click', L30313_eventSortUp);
