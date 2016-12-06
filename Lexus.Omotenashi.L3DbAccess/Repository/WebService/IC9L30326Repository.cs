@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("  T1.KB_TAREA, ");
                 sql.AppendLine("  T1.MJ_TANAME, ");
                 sql.AppendLine("  ROW_NUMBER() OVER (ORDER BY T1.CD_TAREA ASC) NO_DISPODR, ");
-                sql.AppendLine("  '人' CAPACITY_TANNI, ");   // 「人」は暫定
+                sql.AppendLine("  '' CAPACITY_TANNI, ");   
                 sql.AppendLine("  COUNT(T1.CD_TAREA) CAPACITY_TABLE, ");
                 sql.AppendLine("  SUM(CASE WHEN T2.CD_KAISYA IS NULL THEN '1' ELSE '0' END) EMPTY_TABLE, ");
                 sql.AppendLine("  SUM(CASE WHEN T2.CD_KAISYA IS NOT NULL THEN '1' ELSE '0' END) USING_TABLE, ");

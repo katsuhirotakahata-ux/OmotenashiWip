@@ -12,32 +12,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// </summary>
     public class IC9L30326AreaInfoData
     {
-/*
-        /// <summary>
-        /// ゲートカメラコード
-        /// </summary>
-        [Column("CD_GCAMERA")]
-        public string CdGcamera { get; set; }
-
-        /// <summary>
-        /// ゲートカメラ名称
-        /// </summary>
-        [Column("MJ_GCAMERANM")]
-        public string MjGcameranm { get; set; }
-
-        /// <summary>
-        /// 表示順
-        /// </summary>
-        [Column("NO_DISPODR")]
-        public decimal NoDispodr { get; set; }
-
-        /// <summary>
-        /// 駐車場エリアコード
-        /// </summary>
-        [Column("CD_PAREA")]
-        public string CdParea { get; set; }
-*/
-
         /// <summary>
         /// エリアコード
         /// </summary>

@@ -27,29 +27,5 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             : base(new UserInfo())
         {
         }
-
-        //
-        // GET: /WebServiceTest/
-
-        public ActionResult Index()
-        {
-            this.Model = this.UserInfo;
-            return View(this.Model);
-        }
-
-        private string IsString(string para, bool flag = true) {
-            string ret = null;
-            if (flag) {
-                ret = string.Empty;
-            }
-            if (!string.IsNullOrEmpty(para)) {
-                ret = para;
-            }
-            return ret;
-        }
-
     }
-
-
-
 }
