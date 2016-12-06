@@ -23,6 +23,9 @@
     font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
     font-size:inherit;
     text-align:center;
+    border:solid 1px #000;
+    background-color:white;
+
 }
 
 .schedule-number-box {

@@ -178,7 +178,7 @@ SC9L10101.setFilter = function (data) {
 //
 function dateSubmit() {
     $("#divLoadingIcon").show();
-    $("#filterForm").submit();
+    SC9L10101.load($('#SC9L10101-datepicker').val());
 }
 //
 function csv() {
