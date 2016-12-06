@@ -4,20 +4,27 @@
 
 
 @section header{
-  <link rel="stylesheet" href="@Url.Content("~/Content/OC9L00203.css")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css")" />
-  <script type="text/javascript" src="@Url.Content("~/Scripts/OC9L00203.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10103.js")"></script>
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00206.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00207.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00208.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00209.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00210.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00211.css")" />
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L10101.css")" />
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00206.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00207.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00208.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00209.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00210.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00211.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L10101.js")"></script>
 }
 <!-- Loading -->
     <div id="divLoadingIcon">
         <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
     </div>
-<div>
-    <input id="csvName" type="hidden" value="@Model.csvName" />
-    <input id="csvData" type="hidden" value="@Model.csvData" />
-</div>
 <div>
     <form id="filterForm" name="filterForm" action="SC9L10101" method="get">
         <input type="hidden" id="date" name="date"/>
@@ -38,11 +45,11 @@
             </div>
             <div class="schedule-number-bottom">
                 <div style="float:right">
-                    <div id="yotei-num" class="schedule-number-total">@Model.totalReservation</div>
-                    <div id="sensya-num" class="schedule-number-num">@Model.totalSensya</div>
-                    <div id="sabis-num" class="schedule-number-num">@Model.totalService</div>
-                    <div id="syodan-num" class="schedule-number-num">@Model.totalSyoudan</div>
-                    <div id="sonota-num" class="schedule-number-num">@Model.totalSonota</div>
+                    <div id="yotei-num" class="schedule-number-total"></div>
+                    <div id="sensya-num" class="schedule-number-num"></div>
+                    <div id="sabis-num" class="schedule-number-num"></div>
+                    <div id="syodan-num" class="schedule-number-num"></div>
+                    <div id="sonota-num" class="schedule-number-num"></div>
                 </div>
             </div>
         </div>
@@ -59,43 +66,18 @@
             <input type="button" id="kensaku" value="検索" style="display:none"/>
             <select id="status" class="sabFilter">
                 <option value="すべて">すべて</option>
-                @foreach (var item in Model.statusFilter)
-                {
-                    if (item.CdStatus == "01") {
-                <option value="@item.CdStatus" selected="selected">@item.MjStatus</option>
-                    }else{
-                <option value="@item.CdStatus">@item.MjStatus</option>
-                    }
-                }
-                <option value="">未来店</option>
             </select>
             <select id="mokuteki" class="sabFilter" style="display:none">
                 <option value="すべて">すべて</option>
-                @foreach (var item in Model.mokutekiFilter)
-                {
-                <option value="@item.CdMokuteki">@item.MjMokuteki</option>
-                }
             </select>
             <select id="katudo" class="sabFilter" style="display:none">
                 <option value="すべて">すべて</option>
-                @foreach (var item in Model.katudoFilter)
-                {
-                <option value="@item.MjNyusyukko">@item.MjNyusyukko</option>
-                }
             </select>
             <select id="tanto" class="sabFilter" style="display:none">
                 <option value="すべて">すべて</option>
-                @foreach (var item in Model.tantoFilter)
-                {
-                <option value="@item.CdTntsc">@item.KjTanto</option>
-                }
             </select>
             <select id="service" class="sabFilter" style="display:none">
                 <option value="すべて">すべて</option>
-                @foreach (var item in Model.serviceFilter)
-                {
-                <option value="@item.KjMeka">@item.KjMeka</option>
-                }
             </select>
         </div>
         <div class="button-box">
@@ -107,91 +89,6 @@
         </div>
     </div>
     <div id="chip-list">
-        @if (Model.reservationList != null){
-        foreach (var item in Model.reservationList)
-        {
-            string chip = "";
-            if (item.CdStatus == "01") {
-                chip = "schedule-chip";
-            }
-            else
-            {
-                chip = "already-chip";
-            }
-        <div class="reservation-chip @chip @item.CdStatus @item.CdMokuteki @item.MjNyusyukko @item.CdTntsc @item.KjMeka" onclick="openDetailsDialog('@Model.CdKaisya', '@Model.CdTenpo', '@item.CdYoyaku')">
-            
-            <div class="chip-date">
-                <div class="chip-time">@item.TmYotei.Insert(2, ":")</div>
-            </div>
-            <div class="chip-okyakusama">
-                <div class="chip-okyakusama-name">
-                    @if (!string.IsNullOrEmpty(item.MeigiKnOkyakuse) || !string.IsNullOrEmpty(item.MeigiKnOkyakume)) {
-                    <div class="mojitest" style="float:left;margin-top:15px;">@item.MeigiKnOkyakuse @item.MeigiKnOkyakume</div>
-                    if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum)
-                    {
-                        <div style="font-size:20px">(使用者：@item.SiyosyaKnOkyakuse @item.SiyosyaKnOkyakume)</div>
-                    }
-                <div style="float:right;margin-right:50px;margin-top:15px;">様</div>
-                    }
-                </div>
-                <div class="chip-car-syamei">@item.MjSyamei</div>
-                <div class="chip-car-color">@item.KjColor</div>
-                <div class="chip-okyakusama-numberPlate"><div style="float:left;width:11vw;margin-top:15px;">@item.KjRikusim @item.KbNosyasyu @item.CdNogyotai </div><samp class="car-number">@item.NoNoseiri</samp></div>
-            </div>
-            <div class="chip-content">
-                <div class="chip-work"><div style="width:50%;">@item.MjMokup</div><div>@item.MjNyusyukko</div></div>
-                <div class="chip-loaner">
-                    @if (!string.IsNullOrEmpty(item.MjDaisyame)){
-                    <div class="chip-title">代車</div><div>　　@item.MjDaisyame</div>
-                    }
-                </div>
-            </div>
-            <div class="chip-responsible">
-                <div class="chip-tenpo-name">@item.KjHantenpo</div>
-                <div class="chip-sc">SC：</div>
-                <div class="chip-service">ｻｰﾋﾞｽ：</div>
-            </div>
-            <div class="chip-responsible-name">
-                <div class="chip-sc-name">@item.KjTanto@if (!string.IsNullOrEmpty(item.KjSyainmei)) {@item.KjSyainmei}</div>
-                <div class="chip-service-name">@item.KjMeka</div>
-            </div>
-            <div class="chip-notice">
-                <div class="chip-consideration">
-                    @if (!string.IsNullOrEmpty(item.CdRyui))
-                    {
-                    <img src="~/Image/caution.png" style="height:80%"/>
-                    }
-                </div>
-                <div class="chip-vip">
-                    @if (item.KbExvip == "1")
-                    {
-                    <img src="~/Image/toku.png" style="height:80%"/>
-                    }
-                </div>
-                <div class="chip-eCare">
-                    @if (item.KbExtecare == "1")
-                    {
-                    <img src="~/Image/e_care.png" style="height:80%"/>
-                    }
-                </div> 
-            </div>
-            <div class="chip-other">
-                <div class="chip-todo">
-                    @if (!string.IsNullOrEmpty(item.CdTodoid))
-                    {
-                    <img src="~/Image/todo.png" style="height:80%"/>
-                    }
-                </div>
-                <div class="chip-anniversary">
-                    @if (item.KbExtbirth == "1")
-                    {
-                    <img src="~/Image/cake.png" style="height:80%"/>
-                    }
-                </div>
-            </div>
-        </div>
-        }
-        }
     </div>
 </div>
 @Html.Partial("Graph")

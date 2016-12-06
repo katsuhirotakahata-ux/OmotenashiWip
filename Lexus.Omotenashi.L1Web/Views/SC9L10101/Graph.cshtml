@@ -1,7 +1,7 @@
 ﻿<div id="graph" class="details-dialog-out" style="display:none">
   <div class="details-dialog-in">
     <div class="details-dialog-title">
-        <div class="graph-day">2016年 @Model.DtYoyaku</div>
+        <div class="graph-day"></div>
       <div class="graph-title">来店グラフ</div>
       <div class="graph-button"><img id="graph-button" src="~/Image/close.png" alt="✖"/> </div>
     </div>
@@ -21,32 +21,12 @@
             </div>
             <div style="float:left;width:75%;height:100%;">
                 <div style="width:100%;height:85%;">
-                    <table style="width:100%;height:100%;border-collapse:collapse;">
-                        @if (Model.graph != null){
-                        for (int i = 20; i > 0; i--) {
+                    <table id="graph-data" style="width:100%;height:100%;border-collapse:collapse;">
             <tr><td style="width:4px"></td><td style="background-color:#808080;width:0.4vw"></td>
-            @for (int j = 0; j < Model.graph.Length; j++)
-            {
-                var color = "";
-                if (i <= Model.graph[j][3]) {
-                    color = "lightgreen";
-                } else if (i <= Model.graph[j][3] + Model.graph[j][2]) {
-                    color = "blue";
-                } else if (i <= Model.graph[j][3] + Model.graph[j][2] + Model.graph[j][1]) {
-                    color = "orange";
-                } else if (i <= Model.graph[j][3] + Model.graph[j][2] + Model.graph[j][1] + Model.graph[j][0]) {
-                    color = "green";
-                } else {
-                    color = "#303030";
-                }
-                <td style="background-color:@color;border-left:0.5vw solid #303030;border-right:0.5vw solid #303030"></td>
-            }
+                <td style="background-color:#303030;border-left:0.5vw solid #303030;border-right:0.5vw solid #303030"></td>
+            
             </tr>
-            if (i % 2 == 1) {
-                <tr style="height:2px;"><td style="background-color:#808080" colspan="47"></td></tr>
-            }
-        }
-                        }
+                <tr style="height:2px;"><td style="background-color:#808080" colspan="49"></td></tr>
                     </table>
                 </div>
                 <div style="width:100%;height:15%;padding-left:10px;">
@@ -97,6 +77,8 @@
                             <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">19:30</div></td>
                             <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
                             <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">20:00</div></td>
+                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
+                            <td style="color:white;vertical-align:top;"><div style="transform:translateY(-2em)">時間外</div></td>
                         </tr>
                     </table>
                 </div>

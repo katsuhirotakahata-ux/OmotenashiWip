@@ -6,6 +6,8 @@ using System.Web;
 using System.Web.Mvc;
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics;
+using Newtonsoft.Json;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.L1DbAccess;
@@ -29,26 +31,28 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
         #endregion
 
-        public ActionResult Index(string date)
+        public ActionResult Index()
         {
-            if (string.IsNullOrEmpty(date)) {
-                DateTime today = DateTime.Now;
-                date = today.ToString("yyyyMMdd");
-            }
-            try
-            {
-                Log.Info(" 初期表示処理 開始");
-                // 表示用データ取得
-                this.Model = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date);
+            return View();
+        }
 
-                Log.Info(" 初期表示処理 終了");
-                return View(this.Model);
-            }
-            catch (Exception e)
+        [HttpPost]
+        public ActionResult Load(string date)
+        {
+            if (string.IsNullOrEmpty(date))
             {
-                Log.Error(e);
-                throw;
+                DateTime today = DateTime.Now;
+                date = today.ToString("yyyy/MM/dd");
             }
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. date:{0}", date));
+
+            var todoList = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date);
+            var content = Content(JsonConvert.SerializeObject(todoList), "application/json");
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
         }
     }
 }

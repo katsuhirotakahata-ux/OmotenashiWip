@@ -1,28 +1,203 @@
-﻿//
+﻿
+//
+SC9L10101 = function () {
+};
+SC9L10101.kaisyaCd = null;
+SC9L10101.tenpoCd = null;
+SC9L10101.yoyakuDt = null;
+SC9L10101.reservationList = null;
+SC9L10101.statusFilter = null;
+SC9L10101.mokutekiFilter = null;
+SC9L10101.katudoFilter = null;
+SC9L10101.tantoFilter = null;
+SC9L10101.serviceFilter = null;
+SC9L10101.csvName = null;
+SC9L10101.csvData = null;
+SC9L10101.graphList = null;
+
+SC9L10101.load = function (date) {
+  var dfd = new jQuery.Deferred();
+  $.ajax({
+    type: 'POST',
+    url: '/SC9L10101/Load',
+    data: {
+      'date': date,
+    },
+    success: function (data) {
+      console.log(data);
+      SC9L10101.kaisyaCd = data.CdKaisya;
+      SC9L10101.tenpoCd = data.CdTenpo;
+      SC9L10101.yoyakuDt = data.DtYoyaku;
+      $('#SC9L10101-datepicker').val(data.DtYoyaku);
+      SC9L10101.reservationList = data.reservationList;
+      SC9L10101.statusFilter = data.statusFilter;
+      SC9L10101.mokutekiFilter = data.mokutekiFilter;
+      SC9L10101.katudoFilter = data.katudoFilter;
+      SC9L10101.tantoFilter = data.tantoFilter;
+      SC9L10101.serviceFilter = data.serviceFilter;
+      SC9L10101.csvName = data.csvName;
+      SC9L10101.csvData = data.csvData;
+      SC9L10101.setReservationList(data);
+      SC9L10101.setFilter(data);
+      SC9L10101.graphList = data.graphList;
+      dfd.resolve();
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      $("#divLoadingIcon").hide();
+      dfd.reject('ToDoリストの読み込みに失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
+  return dfd.promise();
+};
+
+SC9L10101.setReservationList = function (data) {
+  if (data.reservationList == null) {
+    $("#divLoadingIcon").hide();
+    return;
+  }
+  $('#chip-list').find('div').remove();
+  $('#yotei-num').text(data.totalReservation);
+  $('#sensya-num').text(data.totalSensya);
+  $('#sabis-num').text(data.totalService);
+  $('#syodan-num').text(data.totalSyoudan);
+  $('#sonota-num').text(data.totalSonota);
+  for (var i = 0; i < data.reservationList.length; i++) {
+    var item = data.reservationList[i];
+    console.log(item.CdStatus);
+    var chip = $('<div id="' + item.CdYoyaku + '" class="reservation-chip"></div>');
+    if (item.CdStatus == '01') {
+      chip.addClass('schedule-chip');
+    } else {
+      chip.addClass('already-chip');
+    }
+    chip.append('<div class="chip-date"><div class="chip-time">' + item.TmYotei.substr(0, 2) + ':' + item.TmYotei.substr(-2) + '</div></div>');
+
+    var meigiName = '';
+    if (item.MeigiKnOkyakuse) {
+      meigiName = item.MeigiKnOkyakuse;
+    }
+    if (item.MeigiKnOkyakume) {
+      meigiName = item.MeigiKnOkyakume;
+    }
+    if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum) {
+      var siyosyaName = '';
+      if (item.SiyosyaKnOkyakuse) {
+        siyosyaName = item.SiyosyaKnOkyakuse;
+      }
+      if (item.SiyosyaKnOkyakume) {
+        siyosyaName = item.SiyosyaKnOkyakume;
+      }
+      meigiName = '</div><div style="font-size:20px">(使用者：' + siyosyaName + ')';
+    }
+    chip.append('<div class="chip-okyakusama"><div class="chip-okyakusama-name"><div class="mojitest" style="float:left;margin-top:15px;">' + meigiName + '</div><div style="float:right;margin-right:50px;margin-top:15px;">様</div></div><div class="chip-car-syamei">' + (item.MjSyamei ? item.MjSyamei : '') + '</div><div class="chip-car-color">' + (item.KjColor ? item.KjColor : '') + '</div><div class="chip-okyakusama-numberPlate"><div style="float:left;width:11vw;margin-top:15px;">' +(item.KjRikusim ? item.KjRikusim :'') +(item.KbNosyasyu ? item.KbNosyasyu :'') + (item.CdNogyotai ? item.CdNogyotai :'') + '</div><samp class="car-number">' + (item.NoNoseiri ? item.NoNoseiri : '') + '</samp></div></div>');
+    var daisyaName = '';
+    if (item.MjDaisyame) {
+      daisyaName = '<div class="chip-title">代車</div><div>　　' + item.MjDaisyame + '</div>';
+    }
+    chip.append('<div class="chip-content"><div class="chip-work"><div style="width:50%;">' + item.MjMokup + '</div><div>' + item.MjNyusyukko + '</div></div><div class="chip-loaner">' + daisyaName + '</div></div>');
+    var scName = '';
+    if (item.KjTanto) {
+      scName += '<div class="chip-sc-title">SC：</div><div class="chip-sc-name">' + item.KjTanto;
+      if (item.KjSyainmei) {
+        scName += '(' + item.KjSyainmei + ')';
+      }
+      scName += '</div>';
+    }
+    var serviceName = '';
+    if (item.KjMeka) {
+      serviceName = '<div class="chip-service-title">ｻｰﾋﾞｽ：</div><div class="chip-service-name">' + item.KjMeka + '</div>';
+    }
+    chip.append('<div class="chip-responsible"><div class="chip-tenpo-name">' + (item.KjHantenpo ? item.KjHantenpo : '') + '</div><div class="chip-sc">' + scName + '</div><div class="chip-service">' + serviceName + '</div></div>');
+    var caution = '';
+    if (item.CdRyui) {
+      caution = '<img src="/Image/caution.png" style="height:80%"/>';
+    }
+    var toku = '';
+    if (item.KbExvip) {
+      toku = '<img src="/Image/toku.png" style="height:80%"/></div>';
+    }
+    var eCare = '';
+    if (item.KbExtecare) {
+      eCare = '<img src="/Image/e_care.png" style="height:80%"/></div>';
+    }
+    chip.append('<div class="chip-notice"><div class="chip-consideration">' + caution + '</div><div class="chip-vip">' + toku + '<div class="chip-eCare">' + eCare + '</div>');
+    var todo = '';
+    if (item.CdTodoid) {
+      todo = '<img src="/Image/todo.png" style="height:80%"/></div>';
+    }
+    var cake = '';
+    if (item.KbExtbirth) {
+      cake = '<img src="/Image/cake.png" style="height:80%"/></div>';
+    }
+    chip.append('<div class="chip-other"><div class="chip-todo">' + todo + '<div class="chip-anniversary">' + cake + '</div>');
+
+    $('#chip-list').append(chip);
+  }
+  $("#divLoadingIcon").hide();
+}
+
+SC9L10101.setFilter = function (data) {
+  $('[id=status] option').remove();
+  $('#status').append($('<option>').val('すべて').text('すべて'));
+  if (data.statusFilter != null) {
+    for (var i = 0; i < data.statusFilter.length; i++) {
+      $('#status').append($('<option>').val(data.statusFilter[i].CdStatus).text(data.statusFilter[i].MjStatus));
+    }
+    $('#status').val('01');
+  }
+  $('[id=mokuteki] option').remove();
+  $('#mokuteki').append($('<option>').val('すべて').text('すべて'));
+  if (data.mokutekiFilter != null) {
+    for (var i = 0; i < data.mokutekiFilter.length; i++) {
+      $('#mokuteki').append($('<option>').val(data.mokutekiFilter[i].CdMokuteki).text(data.mokutekiFilter[i].MjMokuteki));
+    }
+  }
+  $('[id=katudo] option').remove();
+  $('#katudo').append($('<option>').val('すべて').text('すべて'));
+  if (data.katudoFilter != null) {
+    for (var i = 0; i < data.katudoFilter.length; i++) {
+      $('#katudo').append($('<option>').val(data.katudoFilter[i].MjNyusyukko).text(data.katudoFilter[i].MjNyusyukko));
+    }
+  }
+  $('[id=tanto] option').remove();
+  $('#tanto').append($('<option>').val('すべて').text('すべて'));
+  if (data.tantoFilter != null) {
+    for (var i = 0; i < data.tantoFilter.length; i++) {
+      $('#tanto').append($('<option>').val(data.tantoFilter[i].CdTntsc).text(data.tantoFilter[i].KjTanto));
+    }
+  }
+  $('[id=service] option').remove();
+  $('#service').append($('<option>').val('すべて').text('すべて'));
+  if (data.serviceFilter != null) {
+    for (var i = 0; i < data.serviceFilter.length; i++) {
+      $('#service').append($('<option>').val(data.serviceFilter[i].KjMeka).text(data.serviceFilter[i].KjMeka));
+    }
+  }
+}
+//
 function dateSubmit() {
     $("#divLoadingIcon").show();
     $("#filterForm").submit();
 }
 //
 function csv() {
-    var name = document.getElementById('csvName').value;
-    var text = document.getElementById('csvData').value;
     var bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
 
     //ファイル作成
-    var blob = new Blob([bom, text], {
+    var blob = new Blob([bom, SC9L10101.csvData], {
         type: 'text/csv'
     });
 
     //ダウンロード実行
     if (window.navigator.msSaveOrOpenBlob) {
         //IEの場合
-        navigator.msSaveBlob(blob, name);
+        navigator.msSaveBlob(blob, SC9L10101.csvName);
     } else {
         //IE以外(Chrome, Firefox)
         var downloadLink = $('<a></a>');
         downloadLink.attr('href', window.URL.createObjectURL(blob));
-        downloadLink.attr('download', name);
+        downloadLink.attr('download', SC9L10101.csvName);
         downloadLink.attr('target', '_blank');
 
         $('body').append(downloadLink);
@@ -97,9 +272,47 @@ $(function () {
         var optionText = $('#' + this.id + ' option:selected').val();
         if (optionText == 'すべて') {
             $('.reservation-chip').show();
-        } else if (optionText != null) {
-            $('.reservation-chip').hide();
+        } else if ($('#main').val() == '1') {
+          $('.reservation-chip').hide();
+          for (var i = 0; i < SC9L10101.reservationList.length; i++) {
+            var item = SC9L10101.reservationList[i];
+            if (item.CdStatus == optionText) {
+              $('#' + item.CdYoyaku).show();
+            }
+          }
             $('.' + optionText).show();
+        } else if ($('#main').val() == '2') {
+          $('.reservation-chip').hide();
+          for (var i = 0; i < SC9L10101.reservationList.length; i++) {
+            var item = SC9L10101.reservationList[i];
+            if (item.CdMokuteki == optionText) {
+              $('#' + item.CdYoyaku).show();
+            }
+          }
+        } else if ($('#main').val() == '3') {
+          $('.reservation-chip').hide();
+          for (var i = 0; i < SC9L10101.reservationList.length; i++) {
+            var item = SC9L10101.reservationList[i];
+            if (item.MjNyusyukko == optionText) {
+              $('#' + item.CdYoyaku).show();
+            }
+          }
+        } else if ($('#main').val() == '4') {
+          $('.reservation-chip').hide();
+          for (var i = 0; i < SC9L10101.reservationList.length; i++) {
+            var item = SC9L10101.reservationList[i];
+            if (item.CdTntsc == optionText) {
+              $('#' + item.CdYoyaku).show();
+            }
+          }
+        } else if ($('#main').val() == '5') {
+          $('.reservation-chip').hide();
+          for (var i = 0; i < SC9L10101.reservationList.length; i++) {
+            var item = SC9L10101.reservationList[i];
+            if (item.KjMeka == optionText) {
+              $('#' + item.CdYoyaku).show();
+            }
+          }
         }
     });
     // 名前検索機能
@@ -120,11 +333,54 @@ $(function () {
     });
     // グラフ表示
     $("#graph-open").click(function () {
-                $('#graph').fadeIn('fast');
+      console.log(SC9L10101.yoyakuDt);
+      var date = new Date(SC9L10101.yoyakuDt);
+      console.log(date);
+      $('.graph-day').text(date.getFullYear() + '年' + ('0' + (date.getMonth() + 1)).substr(-2) + '月' + ('0' + date.getDate()).substr(-2) + '日');
+      var graphData = '';
+      for (var i = 20; i > 0; i--) {
+        graphData += '<tr><td style="width:4px"></td><td style="background-color:#808080;width:0.4vw"></td>';
+        console.log(SC9L10101.graphList.length);
+        for (var j = 0; j < 45; j++)
+        {
+          if (j < SC9L10101.graphList.length) {
+            var data = SC9L10101.graphList[j];
+            var color = "";
+            if (i <= graphData.sonotaCount) {
+              color = "lightgreen";
+            } else if (i <= data.sonotaCount + data.syodanCount) {
+              color = "green";
+            } else if (i <= data.sonotaCount + data.syodanCount + data.sensyaCount) {
+              color = "blue";
+            } else if (i <= data.sonotaCount + data.syodanCount + data.sensyaCount + data.serviceCount) {
+              color = "orange";
+            } else {
+              color = "#303030";
+            }
+            graphData += '<td style="background-color:';
+            graphData += color;
+            graphData += ';border-left:0.5vw solid #303030;border-right:0.5vw solid #303030"></td>';
+          } else {
+            graphData += '<td style="background-color:#303030;border-left:0.5vw solid #303030;border-right:0.5vw solid #303030"></td>';
+          }
+        }
+        graphData += '</tr>';
+        if (i % 2 == 1) {
+          graphData += '<tr style="height:2px;"><td style="background-color:#808080" colspan="49"></td></tr>';
+        }
+      }
+      $('#graph-data').html('<table id="graph-data" style="width:100%;height:100%;border-collapse:collapse;">' + graphData + '</table>');
+      $('#graph').fadeIn('fast');
+      console.log(SC9L10101.graphList);
+      console.log(graphData);
     });
     $('#graph-button').click(function () {
             $('#graph').fadeOut('fast');
-        });
+    });
+    $(document).ready(function () {
+      $("#divLoadingIcon").show();
+      SC9L10101.load();
+    });
 });
 
 // 新規予約画面呼び出し
@@ -172,3 +428,19 @@ function changeHankaku(str){
     }
     return changeStr;
 }
+
+/**
+  * Ajax の通信で発生したエラーメッセージを取得します。
+  * @param {Object} XMLHttpRequest - Httpリクエスト
+  * @param {string} textStatus - エラーステータス
+  * @param {Object} errorThrown - 例外情報
+  * @return {string} エラーメッセージ
+  */
+SC9L10101.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrown) {
+  if (errorThrown && errorThrown.message) {
+    return errorThrown.message;
+  }
+  if (XMLHttpRequest.statusText) {
+    return XMLHttpRequest.statusText;
+  }
+};

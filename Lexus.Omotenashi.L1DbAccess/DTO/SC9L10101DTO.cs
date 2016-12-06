@@ -172,6 +172,24 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KbExtecare { get; set; }
 
         /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public string CdVcl { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public string CdCstmr { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public string CdRtt { get; set; }
+
+        /// <summary>
         /// ToDoID
         /// </summary>
         [Column("CD_TODOID")]

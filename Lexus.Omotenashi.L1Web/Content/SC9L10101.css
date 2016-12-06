@@ -214,7 +214,7 @@
 }
 .chip-responsible {
     float:left;
-    width:8vw;
+    width:20vw;
 }
 .chip-tenpo-name {
     margin-top:5px;
@@ -224,22 +224,27 @@
 }
 .chip-sc {
     height:45px;
+}
+.chip-sc-title {
     text-align:right;
+    float:left;
+    width:6vw;
+}
+.chip-sc-name {
+    text-align:left;
+    float:left;
 }
 .chip-service {
     height:35px;
+}
+.chip-service-title {
     text-align:right;
-}
-.chip-responsible-name {
     float:left;
-    width:12vw;
-}
-.chip-sc-name {
-    margin-top:45px;
-    height:45px;
+    width:6vw;
 }
 .chip-service-name {
-    height:35px;
+    text-align:left;
+    float:left;
 }
 .chip-notice {
     float:left;

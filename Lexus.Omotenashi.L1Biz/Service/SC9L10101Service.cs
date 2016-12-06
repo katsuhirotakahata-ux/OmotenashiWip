@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var model = new SC9L10101Model();
             model.CdKaisya = kaisyaCd;
             model.CdTenpo = tenpoCd;
-            model.DtYoyaku = yoyskuDt.Substring(4, 2) + "月" + yoyskuDt.Substring(6, 2) + "日";
+            model.DtYoyaku = yoyskuDt;
             StringBuilder sb = new StringBuilder();
             List<GraphModel> graphList = new List<GraphModel>();
             GraphModel graphData = new GraphModel();
@@ -178,26 +178,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.katudoFilter = katudoList;
             model.tantoFilter = tantoList;
             model.serviceFilter = serviceList;
-            model.csvName = yoyskuDt + "_来店実績.csv";
+            model.csvName = yoyskuDt.Replace("/", "") + "_来店実績.csv";
             model.csvData = sb.ToString();
-            int[][] graph = new int[45][];
-            for (int i = 0; i < 45; i++)
-            {
-                if (graphList.Count > i)
-                {
-                    int[] baf = {graphList[i].syodanCount,
-                               graphList[i].serviceCount,
-                               graphList[i].sensyaCount,
-                               graphList[i].sonotaCount};
-                    graph[i] = baf;
-                }
-                else
-                {
-                    int[] baf = {0, 0, 0, 0};
-                    graph[i] = baf;
-                }
-            }
-            model.graph = graph;
+            model.graphList = graphList;
             return model;
         }
 

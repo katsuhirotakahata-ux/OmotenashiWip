@@ -120,6 +120,6 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// <summary>
         /// 来店グラフ
         /// </summary>
-        public int[][] graph { get; set; }
+        public List<GraphModel> graphList { get; set; }
     }
 }

@@ -69,6 +69,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL012T.CD_RYUI");
                 sql.AppendLine("     , TVWL101T.KB_EXTVIP");
                 sql.AppendLine("     , TVWL101T.KB_EXTECARE");
+                sql.AppendLine("     , TVWL101T.CD_VCL");
+                sql.AppendLine("     , TVWL101T.CD_CSTMR");
+                sql.AppendLine("     , TVWL101T.CD_RTT");
                 sql.AppendLine("     , TVWL014T.CD_TODOID");
                 sql.AppendLine("     , TVWL101T.KB_EXTBIRTH");
                 sql.AppendLine("     , TVWL101T.CD_STATUS");
@@ -126,7 +129,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
-                command.Add(":DT_YOYAKU", yoyskuDt);
+                command.Add(":DT_YOYAKU", yoyskuDt.Replace("/", ""));
 
                 // 実行
                 this.Fill(dt, command);
