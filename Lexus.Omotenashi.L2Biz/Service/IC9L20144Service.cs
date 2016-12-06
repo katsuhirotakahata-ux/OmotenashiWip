@@ -6,9 +6,10 @@ using System.Xml.Serialization;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
-using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Xml;
@@ -121,12 +122,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
                 if (xmlData.Head == null)
                 {
-                    throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
                 }
 
                 if (xmlData.Detail == null)
                 {
-                    throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
                 }
 
                 // 送信日付

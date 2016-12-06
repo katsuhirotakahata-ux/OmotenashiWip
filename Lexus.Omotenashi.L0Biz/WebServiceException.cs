@@ -4,12 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Lexus.Omotenashi.L2Biz
+namespace Lexus.Omotenashi.L0Biz
 {
     /// <summary>
-    /// L2WebServiceException
+    /// WebServiceException
     /// </summary>
-    public class L2WebServiceException : Exception
+    public class WebServiceException : Exception
     {
         #region プロパティ
 
@@ -25,17 +25,17 @@ namespace Lexus.Omotenashi.L2Biz
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public L2WebServiceException() { }
+        public WebServiceException() { }
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public L2WebServiceException(string resultCode, string message) : base(message) { ResultCode = resultCode; }
+        public WebServiceException(string resultCode, string message) : base(message) { ResultCode = resultCode; }
 
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public L2WebServiceException(string resultCode, string message, Exception inner) : base(message) { ResultCode = resultCode; }
+        public WebServiceException(string resultCode, string message, Exception inner) : base(message) { ResultCode = resultCode; }
 
         #endregion
     }

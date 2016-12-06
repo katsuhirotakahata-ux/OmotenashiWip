@@ -1,13 +1,14 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz;
 using Lexus.Omotenashi.L2Biz.Service;
-using Lexus.Omotenashi.L2Biz.Util;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -223,7 +224,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                 if (rikushCount < 1)
                 {
-                    throw new L2WebServiceException("1101", "");
+                    throw new WebServiceException("1101", "");
                 }
 
                 Log.Info("非通知設定チェック 開始");
@@ -281,7 +282,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     }
                     catch (Exception)
                     {
-                        throw new L2WebServiceException("9001", "");
+                        throw new WebServiceException("9001", "");
                     }
                 }
                 else
@@ -318,7 +319,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         catch (Exception)
                         {
-                            throw new L2WebServiceException("9001", "");
+                            throw new WebServiceException("9001", "");
                         }
                     }
                     else
@@ -470,7 +471,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     }
                                     catch (Exception)
                                     {
-                                        throw new L2WebServiceException("9001", "");
+                                        throw new WebServiceException("9001", "");
                                     }
                                 }
                             }
@@ -688,7 +689,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         }
                                         catch (Exception)
                                         {
-                                            throw new L2WebServiceException("9001", "");
+                                            throw new WebServiceException("9001", "");
                                         }
                                     }
                                     else
@@ -804,7 +805,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     }
                 }
             }
-            catch (L2WebServiceException wex)
+            catch (WebServiceException wex)
             {
                 resultCode = wex.ResultCode;
                 message = wex.Message;
@@ -944,7 +945,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     // リクエストデータの項目チェックを実施
                     resultList = l2ServiceContext.IC9L20130Service.CheckAndSaveData(xmlData);
                 }
-                catch (L2WebServiceException wex)
+                catch (WebServiceException wex)
                 {
                     result.resultCode = wex.ResultCode;
                     result.resultMessage = wex.Message;
@@ -1028,7 +1029,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // ゲートカメラ情報の取得
                 gcList = l2ServiceContext.IC9L20132Service.GetGateCameraInfo(xmlData.KaisyaCode, xmlData.TenpoCode);
             }
-            catch (L2WebServiceException wex)
+            catch (WebServiceException wex)
             {
                 resultCode = wex.ResultCode;
                 message = wex.Message;
@@ -1145,7 +1146,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     }
                 }
             }
-            catch (L2WebServiceException wex)
+            catch (WebServiceException wex)
             {
                 // トランザクション終了[ロールバック]
                 l2ServiceContext.Abort();
@@ -1255,7 +1256,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // トランザクション終了[コミット]
                 l2ServiceContext.Success();
             }
-            catch (L2WebServiceException wex)
+            catch (WebServiceException wex)
             {
                 // トランザクション終了[ロールバック]
                 l2ServiceContext.Abort();
@@ -1353,7 +1354,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 //顔認証登録結果の登録
                 l2ServiceContext.IC9L20137Service.UpdateFaceCheckInfo(xmlData, ref ResultList);
             }
-            catch (L2WebServiceException wex)
+            catch (WebServiceException wex)
             {
                 ResultList.Add(new IC9L20137ResponseXmlData.ResultInformation()
                    {
@@ -1470,7 +1471,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     parameters.Add("TUTI", dto.CdRtt.ToString());                    
                     l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo.PadRight(3, ' '), "2040", parameters);
                 }
-                catch (L2WebServiceException wex)
+                catch (WebServiceException wex)
                 {
                     // トランザクション終了[ロールバック]
                     l2ServiceContext.Abort();
@@ -1581,7 +1582,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 // トランザクション終了[コミット]
                 l2ServiceContext.Success();
             }
-            catch (L2WebServiceException wex)
+            catch (WebServiceException wex)
             {
                 // トランザクション終了[ロールバック]
                 l2ServiceContext.Abort();

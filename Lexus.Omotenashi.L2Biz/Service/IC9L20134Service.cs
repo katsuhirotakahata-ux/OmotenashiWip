@@ -6,9 +6,10 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
-using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Data;
@@ -55,13 +56,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
             catch (Exception e)
             {
-                throw new L2WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
+                throw new WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
             }
 
             // 更新結果0件の場合、データ存在エラーとする。
             if (ret == 0)
             {
-                throw new L2WebServiceException("1101", WebServiceUtil.ErrorTypeMessage.Existence);
+                throw new WebServiceException("1101", WebServiceUtil.ErrorTypeMessage.Existence);
             }
             
             return retCode;
@@ -84,13 +85,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
             catch (Exception e)
             {
-                throw new L2WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
+                throw new WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
             }
 
             // 更新結果0件の場合、データ存在エラーとする。
             if (ret == 0)
             {
-                throw new L2WebServiceException("1101", WebServiceUtil.ErrorTypeMessage.Existence);
+                throw new WebServiceException("1101", WebServiceUtil.ErrorTypeMessage.Existence);
             }
 
             return retCode;
