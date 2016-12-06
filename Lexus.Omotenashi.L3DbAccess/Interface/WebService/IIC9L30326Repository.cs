@@ -9,15 +9,15 @@ using System.Data.Common;
 namespace Lexus.Omotenashi.L3DbAccess.Interface
 {
     /// <summary>
-    /// IC9L30326_カメラ設置場所一覧取得IFのデータアクセスInterface
+    /// IC9L30326_エリア情報一覧取得IFのデータアクセスInterface
     /// </summary>
     public interface IIC9L30326Repository
     {
         /// <summary>
-        /// ゲートカメラ情報を取得
+        /// エリア情報を取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>ゲートカメラ情報</returns>
-        DataTable GetGateCameraInfo(string kaisyaCd, string tenpoCd);
+        /// <returns>エリア情報</returns>
+        DataTable GetTAreaInfo(string kaisyaCd, string tenpoCd);
     }
 }

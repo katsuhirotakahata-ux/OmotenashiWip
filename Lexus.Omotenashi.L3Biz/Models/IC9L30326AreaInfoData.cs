@@ -45,16 +45,45 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string CdTarea { get; set; }
 
         /// <summary>
+        /// 店内エリア区分
+        /// </summary>
+        [Column("KB_TAREA")]
+        public string KbnTarea { get; set; }
+
+        /// <summary>
         /// 店内エリア名称
         /// </summary>
         [Column("MJ_TANAME")]
         public string MjTAName { get; set; }
 
         /// <summary>
-        /// 表示順
+        /// 表示順序
         /// </summary>
         [Column("NO_DISPODR")]
         public decimal NoDispodr { get; set; }
-    
+
+        /// <summary>
+        /// 容量単位
+        /// </summary>
+        [Column("CAPACITY_TANNI")]
+        public string CapacityTanni { get; set; }
+
+        /// <summary>
+        /// 容量
+        /// </summary>
+        [Column("CAPACITY_TABLE")]
+        public decimal CapacityTable { get; set; }
+
+        /// <summary>
+        /// 空き数
+        /// </summary>
+        [Column("EMPTY_TABLE")]
+        public decimal EmptyTable { get; set; }
+
+        /// <summary>
+        /// 満席フラグ
+        /// </summary>
+        [Column("KB_MANSEKI")]
+        public string KbnManseki { get; set; }
     }
 }

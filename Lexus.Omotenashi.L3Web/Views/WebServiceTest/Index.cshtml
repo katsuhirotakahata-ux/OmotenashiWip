@@ -18,12 +18,21 @@
 
         $(function () {
 
-            
-
-
             // お客様チップ：送信ボタン
             $("#AC9L3023_Send").on("click", function () {
-                WebServiceTest.post(url, { aXml: "<respons></respons>" });
+                WebServiceTest.post(url, {
+                    paraXml:
+                        "<?xml version=\"1.0\" encoding=\"utf-16\"?>\
+                        <Request xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\
+                            <Head>\
+                                <TransmissionDate>2016/12/06 13:33:20</TransmissionDate>\
+                            </Head>\
+                            <Detail>\
+                                <CdKaisya>L3</CdKaisya>\
+                                <CdTenpo>301</CdTenpo>\
+                            </Detail>\
+                        </Request>"
+                });
             });
 
             // コピーチップ：送信ボタン
