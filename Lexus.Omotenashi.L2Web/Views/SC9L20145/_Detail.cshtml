@@ -11,7 +11,10 @@
             <input type="hidden" id="KaoTouHttId" value="@item.CdKaohtt" />
             <div class="faceChipCancelImg"></div>
             <div class="faceChipImg">
-                <img src="@ConfigurationManager.AppSettings["FacePicturePath"]@item.MjSkaoimg" />
+                @{
+            var img = @ConfigurationManager.AppSettings["FacePicturePath"] + @item.MjSkaoimg;
+                }
+                <img src="@Url.Content(img)" />
             </div>
         </div>
         }
