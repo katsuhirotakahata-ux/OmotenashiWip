@@ -5,6 +5,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -47,9 +48,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     if (!string.IsNullOrWhiteSpace(holder.MjSkaoimg))
                     {
-                        // TODO: Web.config のパス情報を取得して、顔画像パスを合成する
-                        // Web.config の設定情報提供待ち
-                        data.KaoImgPath = "" + holder.MjSkaoimg.Replace('\\', '/');
+                        string facePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+                        data.KaoImgPath = facePicPath + holder.MjSkaoimg.Replace('\\', '/');
                     }
 
                     // 家族情報取得
