@@ -103,7 +103,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sb.AppendLine("  TVWL226T.CD_KAISYA = :CD_KAISYA");
                     sb.AppendLine("  AND TVWL226T.CD_TENPO = :CD_TENPO");
                     sb.AppendLine("  AND TVWL226T.DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
-                    sb.AppendLine("  AND TVWL226T.KB_ZYOUTAI = '9'");
+                    sb.AppendLine("  AND TVWL226T.KB_ZYOUTAI = '8'");
                     sb.AppendLine("ORDER BY");
                     sb.AppendLine("  TVWL229T.CD_KAOHTT DESC");
                     sb.AppendLine("  , TVWL229T.CD_KAOTUTI DESC");
