@@ -70,7 +70,9 @@ var L30303Const;
          * 初期表示
          */
         Load: function () {
-            /* 各部品の描画 */
+
+            /* 処理中パネル表示 */
+            $("#divLoadingIcon").show();
 
             /* 各パラメータ設定 */
             var kaisyaCd = L30303Model.Setting.cdKaisya;
@@ -97,10 +99,14 @@ var L30303Const;
             )
             .done(function () {
                 // 全データの読み込みが完了
+                $("#divLoadingIcon").hide();
             })
             .fail(function (msg) {
                 // エラーが発生
                 alert(msg);
+                $("#divLoadingIcon").hide();
+                $("#L30303_regist").css("background", "gray");
+                $("#L30303_regist").attr("disabled", "true");
             });
 
             // 来店者変更時のコールバック関数設定

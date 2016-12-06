@@ -3,6 +3,7 @@
 }
 
 @section header{
+  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00206.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00207.css")" />
@@ -47,7 +48,7 @@
         L30303Model.Setting.idCustomer = @Model.idCustomer
         L30303Model.Setting.idRtt = @Model.idRtt
         L30303Model.Setting.idTodo = @Model.idTodo
-        
+            
         /* 画面描画開始 */
         L30303.Load();
 
@@ -59,12 +60,18 @@
 }
 
 <div id="common-details">
+  
   <div class="common-details-border">
     <div class="common-details-title">
       <span>詳 細 情 報</span>
       <div class="common-details-close">
         <img id="common-details-close-img" src="@Url.Content("~/Image/close.png")" alt="✖" />
       </div>
+    </div>
+      
+    <!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
     </div>
     <div class="common-details-body-out">
       <div class="common-details-body-in">
@@ -118,6 +125,7 @@
       <button class="btn common-details-regist" id="L30303_regist">登 　 録</button>
       </div>
     </div>
+    <!-- End Loading -->
   </div>
 </div>
 　　<!-- デバッグコード削除 -->
