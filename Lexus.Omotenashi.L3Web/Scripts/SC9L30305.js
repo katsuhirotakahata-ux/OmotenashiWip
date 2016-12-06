@@ -408,25 +408,15 @@ var app = {
                             visitor.scName = customer.KjTanscmei;
                             visitor.isTaiten = true;
 
-                            if (L3Common.isNullOrEmpty(customer.MjSkaoimg)) {
-                                visitor.facePix = L30305Const.NO_PICTURE;
-                            }
-                            else {
-                                visitor.facePix = customer.MjSkaoimg;
-                            }
-
+                            visitor.facePix = customer.MjSkaoimg;
+                            
                             visitor.reportsFlag = customer.FgTakubetu;
                             visitor.notesFlag = customer.KbRyuui;
                             visitor.todo = customer.CdTodoId;
                             visitor.birthdayFlag = customer.FgTanjyobi;
 
                             for (var i = 0; i < customer.MjSkaoimgs.length; i++) {
-                                if (L3Common.isNullOrEmpty(customer.MjSkaoimgs[i])) {
-                                    visitor.companionImages[i] = L30305Const.NO_PICTURE;
-                                }
-                                else {
-                                    visitor.companionImages[i] = customer.MjSkaoimgs[i];
-                                }
+                                visitor.companionImages[i] = customer.MjSkaoimgs[i];
                             }
                             app.areas[L30305Const.AREA_NAME].visitors.push(visitor);
                         })
@@ -512,6 +502,8 @@ var log = new L3Log(L30305Const.FUNC_ID, L30305Model.Setting.PushUser);
 
 $(function () {
     app.ev = riot.observable();
+    app.pathPrefix = L30305Model.Setting.PathPrefix;
+    app.faceCameraImagePrefix = L30305Model.Setting.FaceCameraImagePathBase // 顔画像パス基準位置
     riot.mixin(L30305Const.MIXIN, app);
 
     // PUSH通知処理初期化
