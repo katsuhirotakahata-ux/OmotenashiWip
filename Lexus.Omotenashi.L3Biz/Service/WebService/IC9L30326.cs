@@ -51,6 +51,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
+
+
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
 
             return ReturnCode.SUCCESS;

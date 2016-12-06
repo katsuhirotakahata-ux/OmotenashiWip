@@ -60,10 +60,11 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 //XDocument reqXml = XDocument.Parse(paraXml);
                 //xmlData = new IC9L30326RequestXmlData(reqXml);
 
+                // エリア一覧情報の取得
                 l3ServiceContext.Hoge.Set();
 
                 // ゲートカメラ情報の取得
-                //tAreaList = l0ServiceContext.IC9L20132Service.GetGateCameraInfo(xmlData.KaisyaCode, xmlData.TenpoCode);
+                //tAreaList = l3ServiceContext.IC9L20132Service.GetGateCameraInfo(xmlData.KaisyaCode, xmlData.TenpoCode);
             }
             catch (Exception ex)
             {
