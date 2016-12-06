@@ -1,0 +1,19 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20145Model
+@using System.Configuration
+<div id="FaceListArea" class="faceList">
+    @if (Model.Detail!=null)
+    {
+        foreach (var item in Model.Detail)
+        {
+        <div class="faceChip">
+            <input type="hidden" id="KaoTutiId" value="@item.CdKaotuti" />
+            <input type="hidden" id="KaoTourokuId" value="@item.CdKaotoroku" />
+            <input type="hidden" id="KaoTouHttId" value="@item.CdKaohtt" />
+            <div class="faceChipCancelImg"></div>
+            <div class="faceChipImg">
+                <img src="@ConfigurationManager.AppSettings["FacePicturePath"]@item.MjSkaoimg" />
+            </div>
+        </div>
+        }
+    }
+</div>
