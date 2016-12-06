@@ -5,9 +5,10 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
-using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 
@@ -159,7 +160,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             if (xmlData.Head == null)
             {
-                throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
 
             // 送信日付
@@ -168,7 +169,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (xmlData.Detail == null
                 || xmlData.Detail.KaoTourokuResultInformationList == null)
             {
-                throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
 
             foreach (var item in xmlData.Detail.KaoTourokuResultInformationList.KaoTourokuResultInformation)
@@ -199,7 +200,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     // 終了コード
                     WebServiceUtil.CheckItemValue(item.ResultCode, ItemID.ResultCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.ResultCode, WebServiceUtil.ValueType.OTHER);
                 }
-                catch (L2WebServiceException wex)
+                catch (WebServiceException wex)
                 {
                     result.ResultCode = wex.ResultCode;
                     result.Message = wex.Message;

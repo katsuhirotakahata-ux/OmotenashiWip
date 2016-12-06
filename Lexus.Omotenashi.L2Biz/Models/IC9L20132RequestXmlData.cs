@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Linq;
-using Lexus.Omotenashi.L2Biz.Util;
+using Lexus.Omotenashi.L0Biz.Util;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {
