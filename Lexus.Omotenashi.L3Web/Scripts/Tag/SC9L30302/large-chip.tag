@@ -48,7 +48,7 @@
          position: relative;
      }
      .L30302-face-size {
-         flex: 0 1 auto;
+         flex: 0 0 auto;
          height: 100%;
          width: auto;
      }
@@ -184,7 +184,8 @@
             <div class="L30302-avatar">
                 <!-- 写真 -->
                 <div class="L30302-face L30302-face-size">
-                    <img class="L30302-face-size" src="{visitor.facePix}" draggable="false"/>
+                    <img class="L30302-face-size" draggable="false"
+                         src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"/>
                 </div>
                 <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size"
                      if="{visitor.teaServing == 1}">
@@ -213,7 +214,8 @@
                 </div>
                 <!-- 同伴者写真 -->
                 <div class="L30302-row" style="justify-content: flex-start;  width: 100%; margin: 0;">
-                    <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 5)}" src="{img}"
+                    <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 5)}"
+                         src="{L3Common.isNullOrEmpty(img) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + img}"
                          draggable="false"/>
                 </div>
             </div>

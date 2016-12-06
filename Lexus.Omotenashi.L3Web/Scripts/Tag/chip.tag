@@ -29,7 +29,6 @@
          height: 100%;
          margin: 0;
          position: relative;
-         width: auto;
      }
      /* 同伴者顔写真 */
      .L30302-companion-face {
@@ -189,7 +188,8 @@
         <div class="L30302-avatar">
             <!-- 写真 -->
             <div class="L30302-face L30302-face-size">
-                <img src="{visitor.facePix}" style="width: auto; height: 100%;" draggable="false"/>
+                    <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
+                         style="width: auto; height: 100%;" draggable="false"/>
             </div>
             <!--
             <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size">
@@ -207,7 +207,8 @@
             <div style="display: flex; width: 100%; height: auto; flex-direction: row; justify-content: space-between;">
                 <!-- 同伴者写真 -->
                 <div style="display: flex; flex-direction: column;">
-                    <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 2)}" src="{img}"
+                        <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 2)}"
+                             src="{L3Common.isNullOrEmpty(img) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + img}"
                     draggable="false"/>
                 </div>
                 <!-- 顧客情報 -->

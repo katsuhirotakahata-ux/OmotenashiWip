@@ -1,14 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Web.Mvc;
-using System.Diagnostics;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L3Biz.Common;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -41,6 +43,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // 表示項目を取得する
                 L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.Context);
                 Model = L0Service.OC9L00216.GetTeicyaJissekiInfo(cdKaisya, cdTenpo, cdRtt, chipNo);
+                // 顔画像パス基準位置設定取得
+                ViewBag.FaceCameraImagePathBase = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE];
             }
             catch (Exception ex)
             {
