@@ -576,95 +576,6 @@ OC9L00209.getMokutekiName = function(mokutekiCd) {
 };
 
 /**
- * 入力変換の制御フラグ
- */
-OC9L00209.inputConvertMode = true;
-
-/**
- * 入力を時刻(HH:MM)のみに制御します。
- * @param {string} id - 制御対象のID
- */
-OC9L00209.onlyTime = function(id) {
-  var text = $('#' + id);
-
-  // 日本語入力中は制御しない
-  text.on('compositionstart', function() {
-    OC9L00209.inputConvertMode = false;
-  });
-
-  // 日本語入力確定で入力変換を行う
-  text.on('compositionend', function() {
-    OC9L00209.inputConvertMode = true;
-    OC9L00209.convertTime(this);
-  });
-
-  // 日本語入力中でない文字入力で入力変換を行う
-  text.on('keyup', function() {
-    if (OC9L00209.inputConvertMode) {
-      OC9L00209.convertTime(this);
-    }
-  });
-
-  // フォーカス喪失時は必ず入力変換を行う
-  text.on('blur', function() {
-    OC9L00209.convertTime(this);
-    OC9L00209.commitTime(this);
-  });
-};
-
-/**
- * 入力された文字列を時刻(HH:MM)に変換します。
- * @param {Object} text - 対象のテキストボックス
- */
-OC9L00209.convertTime = function(text) {
-  var s = $(text).val();
-
-  // 全角数字、コロンを半角数字に変換
-  s = s.replace(/[０-９：]/g, function(s) {
-    return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
-  });
-
-  // 数字、コロン以外を削除
-  s = s.replace(/[^0-9\:]/g, '');
-
-  if ($(text).val() != s) {
-    var cp = text.selectionStart;
-    $(text).val(s);
-    text.setSelectionRange(cp, cp);
-  }
-};
-
-/**
- * 入力された文字列を時刻(HH:MM)に変換します。
- * @param {Object} text - 対象のテキストボックス
- */
-OC9L00209.commitTime = function(text) {
-  var s = $(text).val();
-  if (s) {
-    var items = s.split(':');
-    if (items.length > 1) {
-      s = ('00' + Math.min(items[0], 23)).slice(-2) + ':' +
-        ('00' + Math.min(items[1], 59)).slice(-2);
-    } else {
-      if (s.length == 4) {
-        s = ('00' + Math.min(s.substr(0, 2), 23)).slice(-2) + ':' +
-          ('00' + Math.min(s.substr(2, 2), 59)).slice(-2);
-      } else {
-        s = ('00' + Math.min(items[0], 23)).slice(-2) + ':00';
-      }
-    }
-  } else {
-    s = '00:00';
-  }
-
-  if ($(text).val() != s) {
-    var cp = text.selectionStart;
-    $(text).val(s);
-    text.setSelectionRange(cp, cp);
-  }
-};
-
-/**
  * MM/DD形式の文字列に変換します。
  * @param {string} yyyymmdd - YYYYMMDD形式の文字列
  * @return {string} MM/DD形式の文字列
@@ -810,7 +721,7 @@ $(function() {
   /**
    * 時刻入力の制御
    */
-  OC9L00209.onlyTime('OC9L00209-yoyaku-time-input');
+  Common.setTimebox($('#OC9L00209-yoyaku-time-input'));
 });
 
 /**
