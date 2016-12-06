@@ -9,6 +9,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 
@@ -138,6 +139,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {
                     this.Model.FaceAreaInitDispType = "02";
                 }
+
+                // カメラ設定画面表示フラグを取得する
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                SettingMasterModel set = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L02", "0002");
+                this.Model.isDispGKSetting = set.SettingValue.Trim();
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 

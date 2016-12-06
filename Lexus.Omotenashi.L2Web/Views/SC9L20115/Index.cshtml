@@ -169,7 +169,11 @@
                         <div id="DeleteListAreaTab" class="tabHeader" data-idx="4">削　除／非通知</div>
                         <div class="sectionHeaderbg">
                             @*<div id="PrinterSettingBtn" class="printerSetting"></div>*@
-                            <div id="CameraSettingBtn" class="notificationSetting"></div>
+
+                            @if(Model.isDispGKSetting == "1")
+                            {
+                                <div id="CameraSettingBtn" class="notificationSetting"></div>
+                            }
                         </div>
                     </div>
                     
