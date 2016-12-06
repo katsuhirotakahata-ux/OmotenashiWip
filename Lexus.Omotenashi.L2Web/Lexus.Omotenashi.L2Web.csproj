@@ -152,6 +152,7 @@
     <Compile Include="Controllers\SC9L20121Controller.cs" />
     <Compile Include="Controllers\SC9L20124Controller.cs" />
     <Compile Include="Controllers\SC9L20125Controller.cs" />
+    <Compile Include="Controllers\SC9L20145Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -269,6 +270,7 @@
     <Content Include="Content\Management.css" />
     <Content Include="Content\SC9L20124.css" />
     <Content Include="Content\SC9L20125.css" />
+    <Content Include="Content\SC9L20145.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -314,6 +316,7 @@
     <Content Include="Content\Site.css" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\animeicn-1.png" />
+    <Content Include="Image\Common\FaceCancel.png" />
     <Content Include="Image\Common\Answering.png" />
     <Content Include="Image\Common\arrow_left.png" />
     <Content Include="Image\Common\arrow_right.png" />
@@ -443,6 +446,7 @@
     <Content Include="Scripts\SC9L20116.js" />
     <Content Include="Scripts\SC9L20121.js" />
     <Content Include="Scripts\SC9L20124.js" />
+    <Content Include="Scripts\SC9L20145.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
@@ -486,6 +490,12 @@
     <Content Include="Views\SC9L20116\Index.cshtml" />
     <Content Include="Views\SC9L20115\_GateCameraSetting.cshtml" />
     <Content Include="Views\OC9L00206\Index.cshtml" />
+    <Content Include="Views\SC9L20145\Index.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\SC9L20145\_Detail.cshtml">
+      <SubType>Code</SubType>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

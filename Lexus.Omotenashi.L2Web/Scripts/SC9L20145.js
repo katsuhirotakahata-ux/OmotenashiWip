@@ -1,0 +1,69 @@
+$(function(){
+    $('.inputRowBox1').on('click', function (e) {
+        if ($(this).hasClass('activebtn')) {
+            return false;
+        } else {
+            $("#SC9L20145_Loading").show();
+            $('.inputRowBox1').removeClass('activebtn');
+            $(this).addClass('activebtn');
+            $.post("../SC9L20145/Search",
+                {
+                    searchType: $(".inputRowBox1.activebtn").data("kbn")
+                },
+                function (data) {
+                    $('.searchResultDetail').html(data);
+                    BindResetBtnCliceEvent();
+                    $("#SC9L20145_Loading").hide();
+                });
+        }
+    });
+    
+    $('.closebtn').on('click', function (e) {
+        if ((typeof window.parent.SC9L20145ClosePopUp) !== "function") {
+            return;
+        }
+        window.parent.SC9L20145ClosePopUp();
+    });
+
+    BindResetBtnCliceEvent();
+});
+
+function BindResetBtnCliceEvent() {
+    //行click
+    $('.faceChipCancelImg').on('click', function (e) {
+        $("#SC9L20145_Loading").show();
+        var chip = $(this).closest('.faceChip');
+        $.ajax({
+            url: "../SC9L20145/Reset",
+            data:
+                {
+                    searchType: $(".inputRowBox1.activebtn").data("kbn"),
+                    KaoTutiId: $("#KaoTutiId", chip).val(),
+                    KaoTourokuId: $("#KaoTourokuId", chip).val(),
+                    KaoTouHttId: $("#KaoTouHttId", chip).val(),
+                },
+            success:
+                function (data) {
+                    $('.searchResultDetail').html(data);
+                    BindResetBtnCliceEvent();
+                    $("#SC9L20145_Loading").hide();
+                },
+            error:
+                function (e) {
+                    $("#SC9L20145_Loading").hide();
+                    alert("既に別端末にて、更新済みの為画面を最新化します。");
+                    $("#SC9L20145_Loading").show();
+                    $.post("../SC9L20145/Search",
+                        {
+                            searchType: $(".inputRowBox1.activebtn").data("kbn")
+                        },
+                        function (data) {
+                            $('.searchResultDetail').html(data);
+                            BindResetBtnCliceEvent();
+                            $("#SC9L20145_Loading").hide();
+                        });
+                }
+        });
+    });
+
+}
