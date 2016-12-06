@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Configuration;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Common;
@@ -76,6 +77,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // TODO: 会社コード、店舗コード取得
             ViewBag.CdKaisya = UserInfo.CdKaisya;
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
+
+            try
+            {
+                ViewBag.FaceCameraImagePathBase =
+                    ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE];
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                ViewBag.FaceCameraImagePathBase = "~/";
+            }
 
             return View();
         }

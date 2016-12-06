@@ -345,11 +345,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public const string SETTING_AUTO_REFRESH_INTERVAL = "0005";
 
         /// <summary>
-        /// 写真無し時に表示する画像
-        /// </summary>
-        public readonly string NO_IMAGE = "/image/no_image.png";
-
-        /// <summary>
         /// 紐付け設定
         /// </summary>
         public const string SC_REGIST = "0";
@@ -428,12 +423,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 // 顔画像パス
                 if (row[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
                 {
-                    visitor.facePix = WebUtil.PathPrefix.Replace("~", "") + NO_IMAGE;
+                    visitor.facePix = null;
                 }
                 else
                 {
-                    visitor.facePix = "../../L2/facecamera/" + row[SC9L30302Repository.MJ_SKAOIMG].ToString()
-                        .Replace("\\", "/");
+                    visitor.facePix = row[SC9L30302Repository.MJ_SKAOIMG].ToString().Replace("\\", "/");
                 }
                 visitor.reportsFlag = wrapper(row, SC9L30302Repository.FG_TOKUBETU, "0").ToString();                            // 特別事項有無フラグ  
                 visitor.reports =
@@ -459,9 +453,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     .Select(r =>
                         {
                             if (r[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
-                                return WebUtil.PathPrefix.Replace("~", "") + NO_IMAGE;
+                                return null;
                             else
-                                return "../../L2/facecamera/" + r[SC9L30302Repository.MJ_SKAOIMG].ToString().Replace("\\", "/");
+                                return r[SC9L30302Repository.MJ_SKAOIMG].ToString().Replace("\\", "/");
                         })
                     .ToList();
                 
