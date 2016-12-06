@@ -212,11 +212,17 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\close.png">
       <Link>Image\close.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\ChipIcon01.png">
+      <Link>Image\ChipIcon01.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\e_care.png">
       <Link>Image\e_care.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\lexus_logo.png">
       <Link>Image\lexus_logo.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\LoadingIcon.png">
+      <Link>Image\LoadingIcon.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\no_image.png">
       <Link>Image\no_image.png</Link>
