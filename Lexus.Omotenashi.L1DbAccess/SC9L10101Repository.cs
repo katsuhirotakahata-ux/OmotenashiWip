@@ -153,6 +153,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("  FROM TVWL104M");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("   AND KB_STATUS = '01'");
                 sql.AppendLine(" ORDER BY CD_STATUS");
 
                 command.CommandText = sql.ToString();
