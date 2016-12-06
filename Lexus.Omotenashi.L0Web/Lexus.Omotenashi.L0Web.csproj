@@ -242,6 +242,7 @@
     <Content Include="Image\setting.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
+    <Content Include="Scripts\Common.js" />
     <Content Include="Scripts\OC9L00203.js" />
     <Content Include="Scripts\OC9L00204.js" />
     <Content Include="Scripts\OC9L00205.js" />
