@@ -1,12 +1,13 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
-using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
@@ -401,7 +402,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             if (result < 1)
             {
-                throw new L2WebServiceException(WebServiceUtil.ErrorType.Update + "01", WebServiceUtil.ErrorTypeMessage.Update);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Update + "01", WebServiceUtil.ErrorTypeMessage.Update);
             }
 
             return result;
