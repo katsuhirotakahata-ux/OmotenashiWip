@@ -54,7 +54,8 @@ SC9L20115 = {
         // 顔画像ドラッグ＆ドロップ
         UPDATE_FACEDRAG: ""
     },
-    SC9L00402ControllerPath : "/SC9L00402"
+    SC9L20116ControllerPath: "/SC9L20116",
+    SC9L20124ControllerPath: "/SC9L20124"
 }
 
 $(function () {
@@ -470,7 +471,7 @@ $(function () {
         var targetChip = $(this).parents(".visitChip");
         var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
 
-        var frame = $('<iframe id="POPUP_SC9L20124" class="popup" src="../SC9L20124/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+        var frame = $('<iframe id="POPUP_SC9L20124" class="popup" src="' + SC9L20115.SC9L20124ControllerPath + '/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
         $("#mainArea").append(frame);
         $('#divLoadingIcon').show();
@@ -678,7 +679,7 @@ function OpenReceptionDetail(targetChip)
     }
 
     var frame =
-        $('<iframe id="POPUP_SC9L20116" class="popup" src="../SC9L20116/Index?KaisyaCode=' + KaisyaCode
+        $('<iframe id="POPUP_SC9L20116" class="popup" src="' + SC9L20115.SC9L20116ControllerPath + '/Index?KaisyaCode=' + KaisyaCode
             + '&TenpoCode=' + TenpoCode
             + '&RaitenTutiId=' + RaitenTutiId
             + '&RaitenMokutekiCode=' + RaitenMokutekiCode
