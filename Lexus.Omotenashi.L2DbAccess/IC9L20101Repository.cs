@@ -614,7 +614,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             sb.AppendLine("SELECT");
             sb.AppendLine("  SUM(");
-            sb.AppendLine("  CASE WHEN T2.KB_RCHIP = '1' AND T2.DD_TAITEN IS NOT NULL ");
+            sb.AppendLine("  CASE WHEN T2.KB_RCHIP = '1' AND T2.DD_TAITEN IS NULL ");
             sb.AppendLine("  THEN 1");
             sb.AppendLine("  ELSE 0 END");
             sb.AppendLine("  ) AS FG_RAITEN");
