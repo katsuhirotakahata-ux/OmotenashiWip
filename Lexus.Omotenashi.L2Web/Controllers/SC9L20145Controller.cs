@@ -85,7 +85,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 検索
         /// </summary>
         /// <returns></returns>
-        public ActionResult Search(string searchType)
+        public ActionResult SearchFaceInfo(string searchType)
         {
             Model.Detail = this.Context.SC9L20145Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), searchType);
             return PartialView("_Detail", Model);
@@ -95,7 +95,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 取消
         /// </summary>
         /// <returns></returns>
-        public ActionResult Reset(string searchType, string KaoTutiId, string KaoTourokuId, string KaoTouHttId)
+        public ActionResult ResetFaceInfo(string searchType, string KaoTutiId, string KaoTourokuId, string KaoTouHttId)
         {
             this.Context.Start();
             try

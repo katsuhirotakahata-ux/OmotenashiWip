@@ -213,6 +213,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("UPDATE TVWL226T");
                 sb.AppendLine("SET");
                 sb.AppendLine("  KB_ZYOUTAI = :KB_ZYOUTAI");
+                sb.AppendLine("  , DT_KOSIN = SYSDATE");
+                sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  CD_KAOTUTI = :CD_KAOTUTI");
 
@@ -221,6 +224,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAOTUTI", CdKaotuti);
                 command.Add(":KB_ZYOUTAI", "0");
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
 
                 ret = this.ExecuteNonQuery(command);
             }
@@ -250,6 +255,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sb.AppendLine("UPDATE TVWL226T");
                 sb.AppendLine("SET");
                 sb.AppendLine("  KB_ZYOUTAI = :KB_ZYOUTAI");
+                sb.AppendLine("  , DT_KOSIN = SYSDATE");
+                sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
                 sb.AppendLine("WHERE");
                 sb.AppendLine("  CD_KAOTUTI = :CD_KAOTUTI");
                 sb.AppendLine("  AND KB_ZYOUTAI = '8'");
@@ -262,6 +270,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":KB_ZYOUTAI", "4");
                 command.Add(":DT_KAOTUTI1", DateTime.Today);
                 command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
 
                 ret = this.ExecuteNonQuery(command);
             }

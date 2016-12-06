@@ -6,7 +6,7 @@ $(function(){
             $("#SC9L20145_Loading").show();
             $('.inputRowBox1').removeClass('activebtn');
             $(this).addClass('activebtn');
-            $.post("../SC9L20145/Search",
+            $.post("../SC9L20145/SearchFaceInfo",
                 {
                     searchType: $(".inputRowBox1.activebtn").data("kbn")
                 },
@@ -30,11 +30,13 @@ $(function(){
 
 function BindResetBtnCliceEvent() {
     //行click
+    $('.faceChipCancelImg').off('click');
     $('.faceChipCancelImg').on('click', function (e) {
         $("#SC9L20145_Loading").show();
         var chip = $(this).closest('.faceChip');
         $.ajax({
-            url: "../SC9L20145/Reset",
+            url: "../SC9L20145/ResetFaceInfo",
+            type: 'POST',
             data:
                 {
                     searchType: $(".inputRowBox1.activebtn").data("kbn"),
@@ -53,7 +55,7 @@ function BindResetBtnCliceEvent() {
                     $("#SC9L20145_Loading").hide();
                     alert("既に別端末にて、更新済みの為画面を最新化します。");
                     $("#SC9L20145_Loading").show();
-                    $.post("../SC9L20145/Search",
+                    $.post("../SC9L20145/SearchFaceInfo",
                         {
                             searchType: $(".inputRowBox1.activebtn").data("kbn")
                         },

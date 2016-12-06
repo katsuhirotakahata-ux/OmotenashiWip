@@ -112,7 +112,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     }
                     else
                     {
-                        ret = this.DbContext.SC9L20145Repository.ResetNonNotifFaceInfo(KaoTourokuId);
+                        ret = this.DbContext.SC9L20145Repository.ResetNonNotifFaceInfo(KaoTutiId);
                         ret = this.DbContext.SC9L20145Repository.DeleteNonNotifFaceInfo(KaoTouHttId);
                     }
                 }
