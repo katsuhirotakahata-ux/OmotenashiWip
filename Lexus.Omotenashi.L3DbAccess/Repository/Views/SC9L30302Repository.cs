@@ -365,7 +365,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L010T.CD_CSTMR,
                         L010T.KB_SEX,
                         --L010T.MJ_SKAOIMG,
-                        L010T.MJ_RTMEMO
+                        L010T.MJ_RTMEMO,
+
+                        T1.DD_HKYOTEI,   -- 引渡年月日
+                        T1.TM_HKYOTEI    -- 引渡時間
                       FROM
                         TVWL310T L310T
                       LEFT JOIN
@@ -401,6 +404,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL226T L226T
                       ON
                         L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
+                      LEFT JOIN
+                        (SELECT
+                           L101T.CD_CSTMR,
+                           L101T.DD_HKYOTEI,
+                           L101T.TM_HKYOTEI
+                         FROM
+                           TVWL101T L101T
+                         WHERE
+                               L101T.DT_YOYAKU = :yoyakuDt) T1
+                      ON
+                        L310T.CD_CSTMR = T1.CD_CSTMR
                       WHERE
                             L310T.CD_RTT    = :rttId
                         AND L310T.CD_KAISYA = :kaisyaCd
@@ -414,7 +428,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
                 cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
                 cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
-                //cmd.Parameters.Add(new OracleParameter(":today", DateTime.Now.Date));
+                cmd.Parameters.Add(new OracleParameter(":yoyakuDt", DateTime.Now.ToString("yyyyMMdd")));
 
                 var dt = new DataTable();
                 Fill(dt, cmd);

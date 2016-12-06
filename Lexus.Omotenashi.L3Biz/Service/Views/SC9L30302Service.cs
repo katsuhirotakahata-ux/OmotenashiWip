@@ -168,6 +168,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public DateTime? outsideDate { get; set; }
         /// <summary>
+        /// 引渡予定日時
+        /// </summary>
+        public DateTime? hkDate { get; set; }
+        /// <summary>
         /// 車両
         /// </summary>
         public string vehicle { get; set; }
@@ -446,6 +450,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.isConfirmDelay = wrapper(row, "KB_YOTEI", "0").ToString();
                 visitor.isConfirmComplete = wrapper(row, "KB_KANRYO", "0").ToString();
                 visitor.isTaiten = false;
+                
+                // 引渡予定日時
+                if (row["DD_HKYOTEI"] != DBNull.Value && row["TM_HKYOTEI"] != DBNull.Value)
+                {
+                    var str = row["DD_HKYOTEI"].ToString() + row["TM_HKYOTEI"].ToString();
+                    visitor.hkDate = DateTime.ParseExact(str, "yyyyMMddHHmm", new CultureInfo("ja-JP"));
+                }
+                else
+                {
+                    visitor.hkDate = null;
+                }
 
                 // 同伴者画像
                 visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id, chipNo)

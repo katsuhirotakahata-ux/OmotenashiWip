@@ -208,7 +208,12 @@ var closePopUpTeicyaJisseki;
              * 作業完了直前通知基準(分)
              * @type {number}
              */
-            DelayAlertTime: 5
+            DelayAlertTime: 5,
+            /**
+             * 高岳かのフラグ
+             * @type {bool}
+             */
+            IsTakaoka: false
         },
 
         /**
@@ -1070,6 +1075,7 @@ $(function () {
     app.delayAlertTime = L30302Model.Setting.DelayAlertTime;    // 設定値マスタから作業直前基準値を取得
     app.pathPrefix = L30302Model.Setting.PathPrefix;            // 共通パスPrefix
     app.faceCameraImagePrefix = L30302Model.Setting.FaceCameraImagePathBase // 顔画像パス基準位置
+    app.isTakaoka = L30302Model.Setting.IsTakaoka;
     // 画面自動更新
     setTimeout(function () {
         location.reload();

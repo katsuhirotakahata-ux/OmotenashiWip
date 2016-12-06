@@ -77,6 +77,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 ViewBag.FaceCameraImagePathBase = "~/";
             }
+            ViewBag.IsTakaoka = UserInfo.CdKaisya == L3Constant.TENPO_CONST.TAKAOKA_CD_KAISYA &&
+                                UserInfo.CdSyozoTen == L3Constant.TENPO_CONST.TAKAOKA_CD_TENPO;
             
             return View(Model);
         }
