@@ -174,6 +174,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 person.User.CdCstmr = user.CdCstmr;
             }
+
+            if (person.CdVcl != 0)
+            {
+                ServiceContext.OmotenashiKokyakuService.CreateUpdateRelation(person.CdVcl, person.Holder.CdCstmr.Value, person.User.CdCstmr);
+            }
         }
 
         /// <summary>
