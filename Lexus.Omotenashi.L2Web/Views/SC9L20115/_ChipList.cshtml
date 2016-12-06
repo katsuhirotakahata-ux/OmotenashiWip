@@ -19,7 +19,7 @@
 
                 <ul class="visVclInfoArea">
                     <li>
-                        <div class="visitTime">@Model.GetDisplayValueOfTime(item.DtKenti) (@item.MjGCameranm)</div>
+                        <div class="visitTime">@Model.GetKentiTime(item)</div>
                     </li>
                     <li>
                         <div class="picArea">
@@ -85,11 +85,11 @@
                             }
                             else if (L2Constant.TVWL225TConst.CD_UKEST.Welcome.Equals(item.CdUkest))
                             {
-                                <div id="answering">@item.MjWelst</div>
+                                <div id="answering" class="Ellipsis">@item.MjWelst</div>
                             }
                             else
                             {
-                                <div id="complete">@item.MjWelst</div>
+                                <div id="complete" class="Ellipsis">@item.MjWelst</div>
                             }
                         }
                     </li>
@@ -98,8 +98,8 @@
                     @{
                         if (L2Constant.TVWL225TConst.CD_UKEST.NonNotification.Equals(item.CdUkest))
                         {
-                            <li><div class="cstKana"></div></li>
-                            <li><div class="cstName">@item.MjHtnm</div></li>
+                            <li><div class="cstKana Ellipsis"></div></li>
+                            <li><div class="cstName Ellipsis">@item.MjHtnm</div></li>
                         }
                         else
                         {
@@ -162,19 +162,19 @@
 
                     if (L2Constant.TVWL225TConst.CD_UKEST.NonNotification.Equals(item.CdUkest))
                     {
-                            <!-- 非通知の場合 -->
+                        <!-- 非通知の場合 -->
                         resvContents = "メモ";
                         loanerTitle = item.MjHtmemo;
                     }
                     else if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(item.FgYotei))
                     {
-                            <!-- 予約なしの場合 -->
+                        <!-- 予約なしの場合 -->
                         resvContents = "予約なし";
                     }
                     else
                     {
-                            <!-- 予約ありの場合 -->
-                        resvContents = item.MjMokuteki;
+                        <!-- 予約ありの場合 -->
+                        resvContents = item.MjRtmokuteki;
                         resvState = item.MjKatudo;
                         loanerTitle = "代車";
                         loanerName = Model.GetDisplayValue(item.MjDaisha);
@@ -434,5 +434,9 @@
         showWeek: false,
         showMonth: false,
         dateFormat: 'mm/dd'
+    });
+
+    $('.hkYoteiTime').on('keydown', function (e) {
+        this.value = this.value.replace(/[^0-9\:]+/, '')
     });
 </script>

@@ -259,7 +259,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             }
                         }
 
-                        Parameter[pName[0]] = planInfo.KjMokuteki;
+                        Parameter[pName[0]] = planInfo.KjTutimoku;
                         Parameter[pName[1]] = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, planInfo.CdNyusyukko);
                         Parameter[pName[2]] = planInfo.TmYotei;
                         Parameter[pName[3]] = planInfo.TmHkyotei;
@@ -563,6 +563,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var carEntity = info.VehicleInfo;
             var customerEntity = info.CustomerInfo;
 
+            notifyEntity.CdRtt = this.DbContext.NotifyVisitRepository.GetRttCd();
+
             if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
             {
                 info.PlanInfoList.Sort();
@@ -664,9 +666,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //来店通知来店目的名称
                 if (info.PlanInfoList != null)
                 {
-                    foreach (var PlanInfo in info.PlanInfoList)
+                    for (int i = 0; i < info.PlanInfoList.Count; i++)
                     {
-                        notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + '/' + PlanInfo.KjMokuteki;
+                        if (i == 0)
+                        {
+                            notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + info.PlanInfoList[i].KjMokuteki;
+                        }
+                        else
+                        {
+                            notifyEntity.MjRtmokuteki = notifyEntity.MjRtmokuteki + '/' + info.PlanInfoList[i].KjMokuteki;
+                        }
                     }
                     if (notifyEntity.MjRtmokuteki != null && notifyEntity.MjRtmokuteki.Length > 50)
                     {

@@ -124,31 +124,6 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public string MjDaisyame { get; set; }
 
         /// <summary>
-        /// 代車登録NO陸支コード
-        /// </summary>
-        public string CDDAINORIKUSI { get; set; }
-
-        /// <summary>
-        /// 代車登録NO陸支名称
-        /// </summary>
-        public string KJDAINORIKUSIME { get; set; }
-
-        /// <summary>
-        /// 代車登録NO車種区分
-        /// </summary>
-        public string KBDAINOSYASYU { get; set; }
-
-        /// <summary>
-        /// 代車登録NO業態コード
-        /// </summary>
-        public string CDDAINOGYOTAI { get; set; }
-
-        /// <summary>
-        /// 代車登録NO整理番号
-        /// </summary>
-        public string NODAINOSEIRI { get; set; }
-
-        /// <summary>
         /// 顧客分類
         /// </summary>
         public string KjBunrui { get; set; }
@@ -167,16 +142,6 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// 当日メカ
         /// </summary>
         public string KjMeka { get; set; }
-
-        /// <summary>
-        /// ロイヤリティ（繋がり度？）
-        /// </summary>
-        public string KbRoyal { get; set; }
-
-        /// <summary>
-        /// フリーチェック
-        /// </summary>
-        public string KbFreechk { get; set; }
 
         /// <summary>
         /// 車検満了日

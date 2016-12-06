@@ -26,7 +26,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         private IOC9L00214Repository _OC9L00214;
         private IOC9L00215Repository _OC9L00215;
         private IOC9L00216Repository _OC9L00216;
-        private IOC9L00217Repository _OC9L00217;
         private ITenpoAreaRepository _VisitorTable;
         private ITeicyaRepository _TeicyaRepository;
         private IVisitorRepository _VisitorRepository;
@@ -106,10 +105,6 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IOC9L00216Repository OC9L00216
         {
             get { return _OC9L00216 ?? (_OC9L00216 = new OC9L00216Repository(this)); }
-        }
-        public IOC9L00217Repository OC9L00217
-        {
-            get { return _OC9L00217 ?? (_OC9L00217 = new OC9L00217Repository(this)); }
         }
         public ITenpoAreaRepository VisitorTable
         {
