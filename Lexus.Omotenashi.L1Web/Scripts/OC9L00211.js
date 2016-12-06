@@ -599,10 +599,10 @@ OC9L00211.getCautionFromLi = function(li) {
  * @this {tr}
  */
 OC9L00211.clickRow = function() {
-  $(this).addClass(SELECTED_LIST_ROW);
+  $(this).addClass(OC9L00211.SELECTED_LIST_ROW);
   var caution = OC9L00211.getCautionFromLi($(this));
   if (OC9L00211.selectedRow != null && OC9L00211.selectedRow.id != caution.id) {
-    $('#' + OC9L00211.selectedRow.id).removeClass(SELECTED_LIST_ROW);
+    $('#' + OC9L00211.selectedRow.id).removeClass(OC9L00211.SELECTED_LIST_ROW);
   }
   OC9L00211.selectedRow = caution;
 };

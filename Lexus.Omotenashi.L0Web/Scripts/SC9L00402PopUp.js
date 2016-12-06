@@ -44,7 +44,7 @@ SC9L00402.Show = function (displayMode, callBackLoadComplete, callBackSelectCust
     SC9L00402.CallBackCancel = callBackCancel;
 
     // iFrame生成
-    frame = $('<iframe id="POPUP_SC9L00402" class="popup" src="' + SC9L00402.controllerPath + '/Index?displayMode=' + displayMode + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    frame = $('<iframe id="POPUP_SC9L00402" class="popup" src="' + 'http://localhost:52432/SC9L00402/Index?displayMode=' + displayMode + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
     // Css設定
     SetCss();

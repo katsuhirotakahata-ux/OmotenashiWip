@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Web.Mvc;
-using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
@@ -66,6 +67,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
             ViewBag.DelayAlertTime = Context.SC9L30302.GetDelayAlertTime(CreateCommonKey());
             ViewBag.AutoRefreshInterval = Context.SC9L30302.GetAutoRefreshInterval(CreateCommonKey());
+            try
+            {
+                ViewBag.FaceCameraImagePathBase =
+                    ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE];
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                ViewBag.FaceCameraImagePathBase = "~/";
+            }
             
             return View(Model);
         }

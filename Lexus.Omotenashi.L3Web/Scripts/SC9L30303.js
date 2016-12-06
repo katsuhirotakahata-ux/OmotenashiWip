@@ -90,7 +90,7 @@ var L30303Const;
                 OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),             // お客様情報
                 OC9L00207.load(kaisyaCd, vclCd, cstmrCd),                    // 車両情報
                 OC9L00214.load(kaisyaCd, tenpoCd, rttCd),                    // 作業状況
-                OC9L00213.load(kaisyaCd, tenpoCd, rttCd),                    // 来店者情報
+                OC9L00213.load(kaisyaCd, tenpoCd, rttCd, cstmrCd, chipNo),                    // 来店者情報
                 OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo),   // 来店者メモ情報
                 OC9L00210.load(kaisyaCd, todoId),                            // 留意事項
                 OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd)               // ToDoリスト 

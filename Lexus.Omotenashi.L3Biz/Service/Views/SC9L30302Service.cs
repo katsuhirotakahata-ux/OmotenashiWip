@@ -345,11 +345,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public const string SETTING_AUTO_REFRESH_INTERVAL = "0005";
 
         /// <summary>
-        /// 写真無し時に表示する画像
-        /// </summary>
-        public readonly string NO_IMAGE = "/image/no_image.png";
-
-        /// <summary>
         /// 紐付け設定
         /// </summary>
         public const string SC_REGIST = "0";
@@ -425,7 +420,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード
                 visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();                           // 来店目的コード
                 visitor.purpose = wrapper(row, SC9L30302Repository.MJ_MOKUTEKI, string.Empty).ToString();                       // 来店目的
-                visitor.facePix = WebUtil.PathPrefix.Replace("~", "") + wrapper(row, SC9L30302Repository.MJ_SKAOIMG, NO_IMAGE).ToString();       // 顔画像パス
+                // 顔画像パス
+                if (row[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
+                {
+                    visitor.facePix = null;
+                }
+                else
+                {
+                    visitor.facePix = row[SC9L30302Repository.MJ_SKAOIMG].ToString().Replace("\\", "/");
+                }
                 visitor.reportsFlag = wrapper(row, SC9L30302Repository.FG_TOKUBETU, "0").ToString();                            // 特別事項有無フラグ  
                 visitor.reports =
                     wrapper(row, SC9L30302Repository.KJ_KYYOBIT1, "繋がり度").ToString() +
@@ -450,9 +453,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     .Select(r =>
                         {
                             if (r[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
-                                return WebUtil.PathPrefix.Replace("~", "") + NO_IMAGE;
+                                return null;
                             else
-                                return WebUtil.PathPrefix.Replace("~", "") + r[SC9L30302Repository.MJ_SKAOIMG].ToString();
+                                return r[SC9L30302Repository.MJ_SKAOIMG].ToString().Replace("\\", "/");
                         })
                     .ToList();
                 

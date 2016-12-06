@@ -5,10 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
-using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Xml;
@@ -246,7 +247,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             if (xmlData.Head == null)
             {
-                throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
 
             // 送信日付
@@ -254,7 +255,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             if (xmlData.Detail == null)
             {
-                throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
             // 会社コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
@@ -273,7 +274,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             Encoding sjisEnc = Encoding.GetEncoding("Shift_JIS");
             if (sjisEnc.GetByteCount(xmlData.Detail.MjRaitenMokuteki) > ItemSize.MjRaitenMokuteki)
             {
-                throw new L2WebServiceException(Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorType.Length + ItemID.MjRaitenMokuteki, Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorTypeMessage.Length);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Length + ItemID.MjRaitenMokuteki, WebServiceUtil.ErrorTypeMessage.Length);
             }
 
             // 待ち/外出区分
@@ -285,7 +286,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (!string.IsNullOrEmpty(xmlData.Detail.DdModori) && 
                 !DateTime.TryParseExact(xmlData.Detail.DdModori, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
             {
-                throw new L2WebServiceException(Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorType.Type + ItemID.DdModori, Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorTypeMessage.Type);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Type + ItemID.DdModori, WebServiceUtil.ErrorTypeMessage.Type);
             }
 
             // 戻り時間
@@ -293,7 +294,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (!string.IsNullOrEmpty(xmlData.Detail.TmModori) &&
                 !DateTime.TryParseExact(xmlData.Detail.TmModori, "HHmm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
             {
-                throw new L2WebServiceException(Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorType.Type + ItemID.TmModori, Lexus.Omotenashi.L2Biz.Util.WebServiceUtil.ErrorTypeMessage.Type);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Type + ItemID.TmModori, WebServiceUtil.ErrorTypeMessage.Type);
             }
 
             var ret = 0;
@@ -303,11 +304,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
             catch (Exception)
             {
-                throw new L2WebServiceException(ItemError.SaveError, ItemErrorMessage.SaveError);
+                throw new WebServiceException(ItemError.SaveError, ItemErrorMessage.SaveError);
             }
             if (ret == 0)
             {
-                throw new L2WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
+                throw new WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
             }
         }
 
