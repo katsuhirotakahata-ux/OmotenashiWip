@@ -325,7 +325,13 @@
       * TODO警告状態更新
       */
      self.updateAlertStatus = function() {
-         if (L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
+         var targetDate = self.visitor.hkDate;
+         if (app.isTakaoka && self.visitor.statusCode == '20' && self.area.category == '03') {
+             // 高岳での洗車・外出の場合は戻り時間を納期として利用する
+             targetDate = self.visitor.outsideDate;
+         }
+         
+         if (L3Common.isNullOrEmpty(targetDate)) {
              // 引き渡し予定時間が空の場合は通常表示
              self.isDelayWarning = false;
              self.isIncomplete = false;
@@ -334,7 +340,7 @@
          }
 
          var now = new Date();
-         var deadline = new Date(parseInt(self.visitor.outsideDate.replace("/Date(", "").replace(")/",""), 10));
+         var deadline = new Date(parseInt(targetDate.replace("/Date(", "").replace(")/",""), 10));
 
          if (now.getTime() >= deadline.getTime()) {
              // 遅延
