@@ -103,12 +103,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// マスタ登録時のパラメータ
     /// </summary>
     [System.Runtime.Serialization.DataContract]
-    class L30313_REGIST_DRINK
+    public class L30313_REGIST_DRINK
     {
         /// <summary>
         /// ドリンクコード
         /// </summary>
-       // [System.Runtime.Serialization.DataMember()]
+        [System.Runtime.Serialization.DataMember()]
         public string drinkCode { get; set; }
 
         /// <summary>

@@ -384,6 +384,8 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\OC9L00216\Index.cshtml">
       <Link>Views\OC9L00216\Index.cshtml</Link>
     </Content>
+    <Content Include="Image\cancel1.png" />
+    <Content Include="Image\update1.png" />
     <Content Include="Scripts\WebServiceTest.js" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />

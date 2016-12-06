@@ -1,19 +1,127 @@
 ﻿/**
  * @fileOverview 呈茶マスタ設定(SC9L30313).
  */
-.L30313-Popup {
-    height: 100%;
+.L30313 {
+    height: 1020px;
+    width: 100%;
     font-size:20px;
+}
+
+.L30313-Area1 {
+    background-color:#BBBBBB;
+    height:100%;
+    width:100%;
+    border-radius:8px;
+}
+.L30313-Area2 {
+    background-color:#BBBBBB;
+    height:100%;
+    width:100%;
+    border-radius:8px;
+}
+
+.L30313-Head {
+    background-color:black;
+    height:80px;
+    border-radius:8px;
+    font-size:21pt;
+    text-align:center;
     
 }
-.L30313-Popup-Head {
-    font-size: 18pt;
-    height: 40px;
-    position: relative;
+.L30313-Body {
+    height:80%;
 }
-.L30313-Title {
-    padding-top: 5px;
+
+.L30313-menu-btn {
+    background:-ms-linear-gradient(top, #a9a9a9 0%, #f0ffff 51%, #a9a9a9 100%);
+    box-shadow:0px 2px 6px 1px #0f0f0f;
+    height:180px;
+    width:180px;
+    margin-top:15%;
+    margin-left:18%;
+    border-radius:8px;
+    cursor:pointer;
+    position:relative;
 }
+
+.L30313-menu-btn > div {
+    margin-left:10px;
+    margin-top:10px;
+    font-size:25pt;
+    color:#7f6000;
+}
+.L30313-menu-btn > input {
+    height:120px;
+    width:120px;
+    margin-left:30px;
+}
+
+.L30313-Add-Drink-tr {
+    background:linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    border-radius:8px;
+    width:96.5%;
+    height:90px;
+    margin-top:10px;
+    margin-left:10px;
+}
+
+.L30313-Add-Drink-tr2 {
+    background:linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+    border-radius:8px;
+    width:99%;
+    height:90px;
+    margin-left:0px;
+    margin-top:5px;
+}
+.L30313-Add-Drink-tr2 > div {
+    display:inline-block;
+}
+
+.L30313-Add-Drink-td1 {
+    padding-top: 2%; 
+    width: 8%;
+}
+.L30313-Add-Drink-td1-btn {
+    height: 100%; 
+    position: relative; 
+    vertical-align: middle; 
+    text-align: center; 
+    font-size: 25pt; 
+    color: white;
+}
+.L30313-Add-Drink-td2 {
+    padding-top: 2%; 
+    width: 2%;
+}
+.L30313-Add-Drink-td2-bar {
+    height: 42px; 
+    width: 1px; 
+    vertical-align: text-bottom;
+}
+.L30313-Add-Drink-td3 {
+    padding-top: 2%; 
+    width: 49%;
+}
+.L30313-Add-Drink-td4 {
+    margin-left:32px;
+    vertical-align:middle;
+    width: 12%; 
+}
+.L30313-Add-Drink-td5 {
+    width: 13%; 
+    vertical-align:middle;
+}
+.L30313-Add-Drink-td6 {
+    margin-left:10px;
+    vertical-align:middle;
+    width: 8%; 
+}
+
+
+.L30313-td {
+    background:linear-gradient(to bottom, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
+}
+
 /* 新規入力部分、呈茶なし、飲物リスト共通 */
 .L30313_tr1 {
     border-style: none;
@@ -45,7 +153,7 @@
 .L30313_table tbody .L30313_tr3 {
     /* 飲物リストの文字サイズ 追加されるドリンクは背景白の為追記*/
     background-color:#FFFFFF;
-    font-size: 23px;
+    font-size: 38px;
 }
 /*呈茶不要色が違うため別途記載*/
 .L30313_DR00 .L30313_tr3{
@@ -85,8 +193,8 @@
 }
 #L30313_txtNewDrinkName {
     /* テキスト部分の高さ */
-    height: 40px;
-    width: 100%;
+    height: 55px;
+    width: 85%;
 }
 #L30313_DR00_DrName {
     width: 43%;
@@ -94,20 +202,21 @@
 /* 飲物リスト */
 .L30313-scrollbar {
     /*スクロールバー*/
-    margin-left: 15px;
+    height: 662px;
+    margin-left: 10px;
     overflow-y: scroll;
-    scrollbar-base-color:#414141;
-    scrollbar-track-color:#414141;
-    scrollbar-face-color:#414141;
-    scrollbar-shadow-color:#414141;
-    scrollbar-darkshadow-color:#414141;
-    scrollbar-highlight-color:#414141;
-    scrollbar-3dlight-color:#414141;
-    scrollbar-arrow-color:#414141;
-    filter:chroma(color=#414141);
+    scrollbar-base-color:#BBBBBB;
+    scrollbar-track-color:#BBBBBB;
+    scrollbar-face-color:#BBBBBB;
+    scrollbar-shadow-color:#BBBBBB;
+    scrollbar-darkshadow-color:#BBBBBB;
+    scrollbar-highlight-color:#BBBBBB;
+    scrollbar-3dlight-color:#BBBBBB;
+    scrollbar-arrow-color:#BBBBBB;
+    filter:chroma(color=#BBBBBB);
 }
 .L30313_table {
-    background-color: gray;
+    /* background-color: gray; */
     padding: 5px;
 
     /* 角丸の指定 */
@@ -129,13 +238,21 @@
     width: 44.5%;
 }
 /* グラデーションボタン */
-#L30313_btnRowAdd,
 .L30313_table_div .L30313-btn,
 .L30313-btn {
     /* 追加、削除ボタン */
     font-size: 1.2em;
     padding:5px 12.7px;
+    height:55px;
+    width:55px;
 }
+/* グラデーションボタン */
+#L30313_btnRowAdd {
+    /* 追加、削除ボタン */
+    font-size: 1.9em;
+    padding:5px 12.7px;
+}
+
 .L30313_Regist {
     /* 登録、キャンセルボタン */
     text-align: center;
