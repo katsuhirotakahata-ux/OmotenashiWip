@@ -15,24 +15,26 @@
 }
 
 .popupChips{
-    margin: 5px 10px 5px 10px;
+    margin: 5px 0px 5px 0px;
 }
 
 .popupChip{
-    width: 602px;
-    margin-bottom: 5px;
+    width: 616px;
+    height: 450px;
+    margin-bottom: 1px;
 }
 
 .custChip{
-    height: 425px;
+    height: 450px;
 }
 
 .carChip{
-    height: 186px;
+    height: 200px;
+    margin-bottom: 0px;
 }
 
 .eCareChip{
-    height: 258px;
+    height: 250px;
 }
 
 .todoChip{
@@ -40,15 +42,17 @@
 }
 
 .attenChip{
-    height: 425px;
+    height: 450px;
 }
 
 .bookChip1{
-    /*height: 160px;*/
+    height: 215px;
+    margin-bottom: 0px;
+    overflow:hidden;
 }
 
 .bookChip2{
-    /*height: 160px;*/
+    height: 235px;
 }
 
 .visitChip{
@@ -88,7 +92,8 @@
 
 .fleft{
     float: left;
-    margin-right: 10px;
+    margin-right: 1px;
+    height:905px;
 }
 
 .fright{
