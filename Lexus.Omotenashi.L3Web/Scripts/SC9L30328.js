@@ -62,6 +62,11 @@ var L30328Const;
              * 満席フラグ
              */
             FgManseki: true,
+
+            /**
+             * エラーメッセージ
+             */
+            ErrMsg: "",
         },
     },
 
@@ -138,7 +143,21 @@ var L30328Const;
             var checkboxStatus = $('#L30328-MansekiCheck').prop('checked');
             
             L30328Biz._registerManseki(checkboxStatus);
-        }
+        },
+
+        /**
+         * 処理中パネル表示
+         */
+        _Loading: function () {
+            $("#L30328-divLoadingIcon").css("visibility", "visible");
+        },
+
+        /**
+         * 処理中パネル非表示
+         */
+        _LoadComplete: function () {
+            $("#L30328-divLoadingIcon").css("visibility", "hidden");
+        },
     },
 
     /**
@@ -150,6 +169,9 @@ var L30328Const;
          * 満席フラグの更新
          */
         _registerManseki: function (status) {
+
+            /* 処理中パネル表示 */
+            L30328._Loading();
 
             // 満席フラグの設定
             var KbManseki = status ? L30328Const.KB_MANSEKI.MANSEKI : L30328Const.KB_MANSEKI.EMPTY;
@@ -164,11 +186,17 @@ var L30328Const;
                     setTimeout(function () { parent.L30302.closePopup(false) }, 1);
                 }
                 else {
-                    alert("満席フラグの変更に失敗しました。" + response);
+                    alert(L30328Model.Setting.ErrMsg + response);
                 }
+
+                /* 処理中パネル非表示 */
+                L30328._LoadComplete();
             });
             p.fail(function (response) {
-                alert("満席フラグの変更に失敗しました。" + response);
+                alert(L30328Model.Setting.ErrMsg + response);
+
+                /* 処理中パネル非表示 */
+                L30328._LoadComplete();
             });
         },
     }
@@ -195,7 +223,8 @@ $(function () {
     /* 満席チェックボックス */
     $('#L30328-MansekiCheck').on('change', L30328.checkManseki);
 
-
+    /* 処理中パネル非表示 */
+    L30328._LoadComplete();
 });
 
 

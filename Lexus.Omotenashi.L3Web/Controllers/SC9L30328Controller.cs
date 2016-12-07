@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -60,6 +61,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // 会社コード、店舗コード取得
             ViewBag.CdKaisya = ck.KaisyaCd;
             ViewBag.CdTenpo = ck.TenpoCd;
+
+            // エラーメッセージ
+            ViewBag.ErrMsg = Message[Msg.MSG30328001];
 
             SC9L30328Model model = new SC9L30328Model();
             try
