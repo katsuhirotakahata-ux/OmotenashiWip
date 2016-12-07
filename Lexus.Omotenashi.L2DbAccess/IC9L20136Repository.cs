@@ -66,6 +66,49 @@ namespace Lexus.Omotenashi.L2DbAccess
         }
 
         /// <summary>
+        /// 非通知情報取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>非通知情報</returns>
+        public DataTable GetNonNotifFaceInfo(string kaisyaCd, string tenpoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT");
+                sql.AppendLine("  T1.CD_KAOTUTI ");
+                sql.AppendLine("  , T2.CD_KAOHTT ");
+                sql.AppendLine("  , T1.CD_KAOTOROKU ");
+                sql.AppendLine("  , T1.MJ_SKAOIMG ");
+                sql.AppendLine("FROM");
+                sql.AppendLine("  TVWL226T T1");
+                sql.AppendLine("  INNER JOIN TVWL229T T2");
+                sql.AppendLine("    ON T1.CD_KAOTUTI = T2.CD_KAOTUTI");
+                sql.AppendLine("    AND T1.CD_KAISYA = T2.CD_KAISYA");
+                sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO");
+                sql.AppendLine("WHERE");
+                sql.AppendLine("  TO_CHAR(T1.DT_KAOTUTI, 'YYYYMMDD') = TO_CHAR(SYSDATE, 'YYYYMMDD')");
+                sql.AppendLine("  AND T2.CD_KAOTOROKU = '0'");
+                sql.AppendLine("  AND T1.KB_ZYOUTAI = '8'");
+                sql.AppendLine("  AND T1.CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        }
+
+        /// <summary>
         /// 顔認証紐付情報を更新
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>

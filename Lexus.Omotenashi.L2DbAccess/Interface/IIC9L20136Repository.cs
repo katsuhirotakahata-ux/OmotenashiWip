@@ -24,5 +24,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns></returns>
         int UpdateFaceLinkingInfo(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// 非通知情報取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>非通知情報</returns>
+        DataTable GetNonNotifFaceInfo(string kaisyaCd, string tenpoCd);
     }
 }
