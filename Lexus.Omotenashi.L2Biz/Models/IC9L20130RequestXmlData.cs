@@ -166,18 +166,25 @@ namespace Lexus.Omotenashi.L2Biz.Models
             private string outIdKaoTouroku;
 
             /// <summary>
-            /// MjKaoImageSPathタグの定義
+            /// MjKaoImageBaseNameタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageSPath", IsNullable = false)]
-            private string outMjKaoImageSPath;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageBaseName", IsNullable = false)]
+            private string outMjKaoImageBaseName;
 
             /// <summary>
-            /// MjKaoImageSPathタグの定義
+            /// MjKaoImageExtタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageLPath", IsNullable = false)]
-            private string outMjKaoImageLPath;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageExt", IsNullable = false)]
+            private string outMjKaoImageExt;
+
+            /// <summary>
+            /// CameraCodeタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CameraCode", IsNullable = false)]
+            private string outCameraCode;
 
             /// <summary>
             /// CdKaisyaタグ用のプロパティ
@@ -219,29 +226,42 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             /// <summary>
-            /// MjKaoImageSPathタグ用のプロパティ
+            /// MjKaoImageBaseNameタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageSPath", IsNullable = false)]
-            public string MjKaoImageSPath
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageBaseName", IsNullable = false)]
+            public string MjKaoImageBaseName
             {
-                get { return outMjKaoImageSPath; }
-                set { outMjKaoImageSPath = value; }
+                get { return outMjKaoImageBaseName; }
+                set { outMjKaoImageBaseName = value; }
             }
 
             /// <summary>
-            /// MjKaoImageSPathタグ用のプロパティ
+            /// MjKaoImageExtタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageLPath", IsNullable = false)]
-            public string MjKaoImageLPath
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "MjKaoImageExt", IsNullable = false)]
+            public string MjKaoImageExt
             {
-                get { return outMjKaoImageLPath; }
-                set { outMjKaoImageLPath = value; }
+                get { return outMjKaoImageExt; }
+                set { outMjKaoImageExt = value; }
+            }
+
+            /// <summary>
+            /// CameraCodeタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CameraCode", IsNullable = false)]
+            public string CameraCode
+            {
+                get { return outCameraCode; }
+                set { outCameraCode = value; }
             }
         }
     }
