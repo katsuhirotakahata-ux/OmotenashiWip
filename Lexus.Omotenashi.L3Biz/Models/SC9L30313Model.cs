@@ -25,8 +25,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public SC9L30313Model()
         {
             DrinkData = null;
+            errMsg = new Dictionary<string,string>{};
         }
 
+        /// <summary>
+        /// エラーメッセージ(ローカル用)
+        /// </summary>
+        public Dictionary<string, string> errMsg { get; set; }
     }
 
     /// <summary>

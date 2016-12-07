@@ -10,6 +10,7 @@
 
 @section css {
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Common.css")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30313.css")" />
 }
 
@@ -17,11 +18,13 @@
     <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30313.js")"></script>
     <script type="text/javascript">
+
         L30313Model.Setting.Action.RegistMasterTable = '@Url.Action("RegistMasterTable")'
 
-        L30313Model.Setting.Screen.Main = '@Url.Action("Index", "SC9L30313")'
-        L30313Model.Setting.CdKaisya = '@ViewBag.CdKaisya'
-        L30313Model.Setting.CdTenpo = '@ViewBag.CdTenpo'
+        // エラーメッセージ
+        L30313Model.ErrMessage[0] = '@ViewBag.errMsg1';
+        L30313Model.ErrMessage[1] = '@ViewBag.errMsg2';
+        L30313Model.ErrMessage[2] = '@ViewBag.errMsg3';
     </script>
 }
 

@@ -976,7 +976,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130ResponseXmlData));
                 outXml.Serialize(writer, resData);
                 // エビデンス出力
-                WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACE_AUTHENTICATION, rcvTime, false, writer.ToString());
+                // WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACE_AUTHENTICATION, rcvTime, false, writer.ToString());
                 Log.Info(writer.ToString());
             }
 

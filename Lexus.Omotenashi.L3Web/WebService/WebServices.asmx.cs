@@ -5,15 +5,15 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Services;
-using System.IO;    //StringWriter
-using System.Xml;   //XmlException
+using System.IO;                        //StringWriter
+using System.Xml;                       //XmlException
 using System.Xml.Linq;
-using System.Xml.Serialization; //XmlSerializer
-
+using System.Xml.Serialization;         //XmlSerializer
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz;           //WebServiceException
+using Lexus.Omotenashi.L0Biz.Util;      //WebServiceUtil
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service;
-
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
@@ -30,14 +30,11 @@ namespace Lexus.Omotenashi.L3Web.WebService
     {
 
         #region プロパティ
-
         /// <summary>
         /// L3サービスコンテキスト
         /// </summary>
         private L3ServiceContext l3ServiceContext;
-
         #endregion
-
 
         #region メソッド
         /// <summary>
@@ -56,11 +53,10 @@ namespace Lexus.Omotenashi.L3Web.WebService
             IC9L30326RequestXmlData xmlData = null;         // RequestXML
             IC9L30326ResponseXmlData resData = null;        // ResponseXML
             List<IC9L30326AreaInfoData> tAreaList = null;   // エリア情報
-            //string resultCode = WebServiceUtil.Succeed;     // 終了コード
-            string resultCode = "0";                        // 終了コード
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 
-#if true
+#if false
             paraXml =  "<?xml version=\"1.0\" encoding=\"utf-16\"?>";
             paraXml += "            <Request xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">";
             paraXml += "                <Head>";
@@ -72,70 +68,60 @@ namespace Lexus.Omotenashi.L3Web.WebService
             paraXml += "                </Detail>";
             paraXml += "            </Request>";
 #endif
-
             using (StringReader reader = new StringReader(paraXml))
             {
                 try
                 {
-                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30326RequestXmlData));
-                    xmlData = (IC9L30326RequestXmlData)inXml.Deserialize(reader);
+                    // サービスコンテキスト
+                    l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                    try
+                    {
+                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L30326RequestXmlData));
+                        xmlData = (IC9L30326RequestXmlData)inXml.Deserialize(reader);
+                    }
+                    catch (Exception e)
+                    {
+                        throw new XmlException();
+                    }
+
+                    // リクエストデータの項目チェックを実施
+                    l3ServiceContext.IC9L30326Service.CheckXmlData(xmlData);
+
+                    // エリア一覧情報の取得
+                    tAreaList = l3ServiceContext.IC9L30326Service.GetTAreaInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
                 }
-                catch (XmlException xmlEx)
+                catch (WebServiceException wex)     // 引数エラー
+                {
+                    resultCode = wex.ResultCode;
+                    message = wex.Message;
+                    //tAreaList = new List<IC9L30326AreaInfoData>();
+                    Log.Error(wex.Message);
+                }
+                catch (XmlException xmlEx)          // XMLエラー
                 {
                     Log.Error(xmlEx.Message);
+                    resultCode = WebServiceUtil.XmlError;
+                    message = xmlEx.Message;
                 }
-                catch (Exception e)
+                catch (Exception e)                 // DB例外エラー
                 {
-                    throw new XmlException();
+                    resultCode = WebServiceUtil.SystemError;
+                    message = e.Message;
+                    Log.Error(e.Message);
                 }
             }
 
-            try
-            {
-                // サービスコンテキスト
-                l3ServiceContext = new L3ServiceContext(FUNC_ID);
-                                
-                // リクエストデータの項目チェックを実施
-                l3ServiceContext.IC9L30326Service.CheckXmlData(xmlData);
-                                
-                // エリア一覧情報の取得
-                tAreaList = l3ServiceContext.IC9L30326Service.GetTAreaInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
-            }
-#if false
-            catch (L2WebServiceException wex)
-            {
-                result.resultCode = wex.ResultCode;
-                result.resultMessage = wex.Message;
-                resultList.Add(result);
-                Log.Error(wex.Message);
-            }
-            catch (XmlException xmlEx)
-            {
-                result.resultCode = WebServiceUtil.XmlError;
-                result.resultMessage = xmlEx.Message;
-                resultList.Add(result);
-                Log.Error(xmlEx.Message);
-            }
-            catch (Exception e)
-            {
-                result.resultCode = WebServiceUtil.SystemError;
-                result.resultMessage = e.Message;
-                resultList.Add(result);
-                Log.Error(e.Message);
-            }
-#endif
-            finally
-            {
-                // ResponseXML生成
-                resData = l3ServiceContext.IC9L30326Service.CreateResponseXml(resultCode, message, tAreaList, rcvTime);
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30326Service.CreateResponseXml(resultCode, message, tAreaList, rcvTime);
 
-                using (StringWriter writer = new StringWriter())
-                {
-                    XmlSerializer outXml = new XmlSerializer(typeof(IC9L30326ResponseXmlData));
-                    outXml.Serialize(writer, resData);
-
-                    Log.Info(writer.ToString());
-                }
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30326ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                Log.Info(writer.ToString());
             }
 
             Log.Trace("エリア情報一覧取得 終了");

@@ -1,17 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;                      // DataTable
 using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz;           // WebServiceException
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L0Biz.Util;      // WebServiceUtil
 using Lexus.Omotenashi.L3Biz.Models;    // IC9L30326AreaInfoData
 using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
-using System.Data;  //DataTable
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -42,6 +44,52 @@ namespace Lexus.Omotenashi.L3Biz.Service
         }
         #endregion
 
+
+        #region 公開定数
+        /// <summary>
+        /// 入力XML共通の属性項目ごとのエラーコード
+        /// </summary>
+        public static class ItemID
+        {
+            /// <summary>
+            /// 送信日付
+            /// </summary>
+            public static readonly string TransmissionDate = "001";
+
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            public static readonly string KaisyaCode = "002";
+
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            public static readonly string TenpoCode = "003";
+        }
+
+        /// <summary>
+        /// 入力XML共通の属性項目ごとのサイズ
+        /// </summary>
+        public static class ItemSize
+        {
+            /// <summary>
+            /// 送信日付
+            /// </summary>
+            public static readonly int TransmissionDate = 19;
+
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            public static readonly int KaisyaCode = 2;
+
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            public static readonly int TenpoCode = 3;
+        }
+        #endregion
+
+
         #region メソッド
         /// </summary>
         /// エリア情報一覧を取得する
@@ -52,7 +100,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            DataTable dt = DbContext.IC9L30326.GetTAreaInfo("L3", "301");
+            // 会社コード
+            WebServiceUtil.CheckItemValue(kaisyaCd, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+
+            // 店舗コード
+            WebServiceUtil.CheckItemValue(tenpoCd, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+
+            DataTable dt = DbContext.IC9L30326.GetTAreaInfo(kaisyaCd, tenpoCd);
             if (dt.Rows.Count < 1)
             {
                 return null;
@@ -88,15 +142,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
             };
 
             // Detailクラス生成
-            // Common
-            IC9L30326ResponseXmlData.DetailCommon detailCommon = new IC9L30326ResponseXmlData.DetailCommon()
+            IC9L30326ResponseXmlData.RootDetail createRespDetail = new IC9L30326ResponseXmlData.RootDetail();
+
+            // Common値の設定
+            createRespDetail.Common = new IC9L30326ResponseXmlData.DetailCommon()
             {
                 ResultCode = retCode,
                 Message = msg
             };
 
-            // AreaList
-            IC9L30326ResponseXmlData.RootDetail createRespDetail = new IC9L30326ResponseXmlData.RootDetail();
+            // AreaList値の設定
             createRespDetail.AreaList = new List<IC9L30326ResponseXmlData.AreaList>();
 
             if (tAreaInfoData != null)
@@ -118,11 +173,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 }
             }
 
-            // メモ　コピーの仕方がおかしい　直す
             //Header,Detailにセットした値をResponseに反映
             createResponse.Head = createRespHead;
             createResponse.Detail = createRespDetail;
-            createResponse.Detail.Common = detailCommon;
 
             //生成したResponseオブジェクトを返却
             return createResponse;
@@ -139,41 +192,21 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             if (xmlData.Head == null)
             {
-                //throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
 
             // 送信日付
-//            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
 
             if (xmlData.Detail == null)
             {
-                //throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
             // 会社コード
-            //WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 
             // 店舗コード
-            //WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
-
-#if false
-            // 来店通知ID
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.CdNotifyVisit, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdNotifyVisit, WebServiceUtil.ValueType.OTHER);
-
-            // 来店目的コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdRaitenMokuteki, ItemID.CdRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
-
-            // 来店目的名称
-            WebServiceUtil.CheckItemValue(xmlData.Detail.MjRaitenMokuteki, ItemID.MjRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.MjRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
-
-            // 待ち/預かり区分
-            WebServiceUtil.CheckItemValue(xmlData.Detail.KbMatiazukari, ItemID.KbMatiazukari, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbMatiazukari, WebServiceUtil.ValueType.OTHER);
-
-            // 戻り日付
-            WebServiceUtil.CheckItemValue(xmlData.Detail.DdModori, ItemID.DdModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.DdModori, WebServiceUtil.ValueType.OTHER);
-
-            // 戻り時間
-            WebServiceUtil.CheckItemValue(xmlData.Detail.TmModori, ItemID.TmModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
-#endif
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
         }
 
         #endregion
