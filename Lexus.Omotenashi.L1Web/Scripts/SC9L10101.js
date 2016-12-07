@@ -132,6 +132,19 @@ SC9L10101.setReservationList = function (data) {
     }
     chip.append('<div class="chip-other"><div class="chip-todo">' + todo + '<div class="chip-anniversary">' + cake + '</div>');
 
+    // 詳細画面を開く処理
+    var parameter =
+      'CdVcl=' + (item.CdVcl || 0) +
+      '&CdCstmr=' + (item.CdCstmr || 0) +
+      '&CdTodoId=' + (item.CdTodoId || 0) +
+      '&CdYoyaku=' + (item.CdYoyaku || 0) +
+      '&DtYoyaku=' + (item.DtYoyaku || '');
+    chip.append('<span class="parameter" css="display: none;">' + parameter + '</span>');
+    chip.click(function() {
+      var para = $(this).find('.parameter').text();
+      SC9L10101.openDetailsDialog(para);
+    });
+
     $('#chip-list').append(chip);
   }
   $("#divLoadingIcon").hide();
@@ -443,4 +456,46 @@ SC9L10101.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrow
   if (XMLHttpRequest.statusText) {
     return XMLHttpRequest.statusText;
   }
+};
+
+/**
+ * 予約詳細画面のID
+ */
+SC9L10101.detailsDialogId = 'POPUP_SC9L10103';
+
+/**
+ * 予約詳細画面のパス
+ */
+SC9L10101.detailsDialogPath = '/SC9L10103';
+
+/**
+ * 予約詳細画面を開きます。
+ * @param {string} parameter - 詳細画面のパラメータ
+ */
+SC9L10101.openDetailsDialog = function(parameter) {
+  if ($('#divLoadingIcon').is(':visible')) {
+    return;
+  }
+  $('#divLoadingIcon').show();
+  var frame = $('<iframe ' +
+    'id="' + SC9L10101.detailsDialogId + '" ' +
+    'class="details-dialog-popup" ' +
+    'src="' + SC9L10101.detailsDialogPath + '?' + parameter + '" ' +
+    'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+  $('body').append(frame);
+  frame.load(function() {
+    $('#divLoadingIcon').hide();
+    $(this).show();
+  });
+};
+
+/**
+ * 予約詳細画面を閉じます。
+ */
+SC9L10101.closeDetailsDialog = function() {
+  $('#' + SC9L10101.detailsDialogId).hide();
+
+  setTimeout(function() {
+    $('#' + SC9L10101.detailsDialogId).remove();
+  }, 1000);
 };
