@@ -7,6 +7,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
+using System.Net;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
@@ -16,6 +17,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             : base(new LoginModel())
         {
         }
+
+        private const string DummyPassWord = "omotenashi";
+
+        private const string TopPageUrl = "/L2/SC9L20115/";
 
         /// <summary>
         /// ログイン種別の設定ファイルでのキー名
@@ -39,9 +44,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Info("Login end.(Error loginType)");
                 return View("Error");
             }
-
-            string returnUrl = Request.QueryString["ReturnUrl"];
-            Model.ReturnUrl = returnUrl ?? string.Empty;
+            string[] expects = { "/L0", "/L0/", "/L1", "/L1/", "/L2", "/L2/", "/L3", "/L3/", "/L4", "/L4/", };
+            string returnUrl = WebUtility.UrlDecode(Request.QueryString["ReturnUrl"]);
+            if (string.IsNullOrWhiteSpace(returnUrl) || expects.Contains(returnUrl))
+            {
+                Model.ReturnUrl = TopPageUrl;
+            }
+            else
+            {
+                Model.ReturnUrl = returnUrl;
+            }
             return View(Model);
         }
         
@@ -67,7 +79,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             if (userInfo == null)
             {
                 Log.Info("Login end(Error userInfo)");
-                Model.ReturnUrl = returnUrl;
+                Model.Id = loginId;
+                Model.ReturnUrl = returnUrl ?? TopPageUrl;
                 return View(Model);
             }
             else
