@@ -143,7 +143,16 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // カメラ設定画面表示フラグを取得する
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
                 SettingMasterModel set = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L02", "0002");
-                this.Model.isDispGKSetting = set.SettingValue.Trim();
+
+                if (set == null || string.IsNullOrWhiteSpace(set.SettingValue))
+                {
+                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02,CD_SETTING=0002]", MethodBase.GetCurrentMethod().Name));
+                    this.Model.isDispGKSetting = "0";
+                }
+                else
+                {
+                    this.Model.isDispGKSetting = set.SettingValue.Trim();
+                }
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
