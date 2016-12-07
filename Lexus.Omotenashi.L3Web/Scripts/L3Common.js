@@ -335,7 +335,9 @@ L3Common = {
         html.push('<div id="' + data.id + '_panel" class="L3-WaitPanel" style="z-index:' + (data.zidx - 1) + '"></div>');
         $('body').append(html.join(''));
 
-        $('#' + data.id + '_popup').fadeIn('fast');
+        setTimeout(function(){
+            $('#' + data.id + '_popup').fadeIn('fast');
+        }, 400);
     },
     /**
      * ポップアップ非表示
@@ -343,8 +345,10 @@ L3Common = {
      */
     closePopup: function (id) {
         $('#' + id + '_popup').fadeOut('fast');
-        $('#' + id + '_panel').remove("");
-        $('#' + id + '_popup').remove("");
+        setTimeout(function(){
+            $('#' + id + '_panel').remove("");
+            $('#' + id + '_popup').remove("");
+        }, 200);
     },
 
 };

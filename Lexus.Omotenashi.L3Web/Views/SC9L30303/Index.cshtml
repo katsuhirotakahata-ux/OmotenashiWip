@@ -59,117 +59,73 @@
 </script>
 }
 
-<div id="common-details">
-  
-  <div class="common-details-border">
-    <div class="common-details-title">
-      <span>詳 細 情 報</span>
-      <div class="common-details-close">
-        <img id="common-details-close-img" src="@Url.Content("~/Image/close.png")" alt="✖" />
-      </div>
-    </div>
-      
     <!-- Loading -->
-    <div id="divLoadingIcon">
-        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+    <div id="L30303-divLoadingIcon" style="visibility: hidden;">
+        <img id="L30303-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
     </div>
-    <div class="common-details-body-out">
-      <div class="common-details-body-in">
-        <div class="common-details-col-out">
-          <div class="common-details-col-in">
-            <div class="common-details-row2">
-              <!-- お客様情報 -->
-              @Html.Partial("_OC9L00206")
+
+<div id="common-details">
+
+    <div class="common-details-border">
+        <div class="common-details-title">
+            <span>詳 細 情 報</span>
+            <div class="common-details-close">
+                <img id="common-details-close-img" src="@Url.Content("~/Image/close.png")" alt="✖" />
             </div>
-            <div class="common-details-row4">
-              <!-- 車両情報　 -->
-              @Html.Partial("_OC9L00207")
-            </div>
-            <div class="common-details-row4">
-              <!-- 作業状況 -->
-              @Html.Partial("_OC9L00214")
-            </div>
-          </div>
         </div>
-        <div class="common-details-col-out">
-          <div class="common-details-col-in">
-            <div class="common-details-row2">
-              <!-- 来店者リスト　 -->
-              @Html.Partial("_OC9L00213")
+
+        <div class="common-details-body-out">
+            <div class="common-details-body-in">
+                <div class="common-details-col-out">
+                    <div class="common-details-col-in">
+                        <div class="common-details-row2">
+                            <!-- お客様情報 -->
+                            @Html.Partial("_OC9L00206")
+                        </div>
+                        <div class="common-details-row4">
+                            <!-- 車両情報　 -->
+                            @Html.Partial("_OC9L00207")
+                        </div>
+                        <div class="common-details-row4">
+                            <!-- 作業状況 -->
+                            @Html.Partial("_OC9L00214")
+                        </div>
+                    </div>
+                </div>
+                <div class="common-details-col-out">
+                    <div class="common-details-col-in">
+                        <div class="common-details-row2">
+                            <!-- 来店者リスト　 -->
+                            @Html.Partial("_OC9L00213")
+                        </div>
+                        <div class="common-details-row2">
+                            <!-- 来店者メモ -->
+                            @Html.Partial("_OC9L00215")
+                        </div>
+                    </div>
+                </div>
+                <div class="common-details-col-out">
+                    <div class="common-details-col-in">
+                        <div class="common-details-row2">
+                            <!-- ToDoリスト -->
+                            @Html.Partial("_OC9L00210")
+                        </div>
+                        <div class="common-details-row2">
+                            <!-- 留意事項　 -->
+                            @Html.Partial("_OC9L00211")
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="common-details-row2">
-              <!-- 来店者メモ -->
-              @Html.Partial("_OC9L00215")
-            </div>
-          </div>
         </div>
-        <div class="common-details-col-out">
-          <div class="common-details-col-in">
-            <div class="common-details-row2">
-              <!-- ToDoリスト -->
-              @Html.Partial("_OC9L00210")
+        <div class="common-details-buttons">
+            <div class="L30303_foot">
+                <button class="btn common-details-regist" id="L30303_close">閉 じ る</button>
             </div>
-            <div class="common-details-row2">
-              <!-- 留意事項　 -->
-              @Html.Partial("_OC9L00211")
+            <div class="L30303_foot">
+                <button class="btn common-details-regist" id="L30303_regist">登 　 録</button>
             </div>
-          </div>
         </div>
-      </div>
+        <!-- End Loading -->
     </div>
-    <div class="common-details-buttons">
-      <div class="L30303_foot">
-      <button class="btn common-details-regist" id="L30303_close" >閉 じ る</button>
-      </div>
-      <div class="L30303_foot">
-      <button class="btn common-details-regist" id="L30303_regist">登 　 録</button>
-      </div>
-    </div>
-    <!-- End Loading -->
-  </div>
 </div>
-　　<!-- デバッグコード削除 -->
-    <!--<div style="position:absolute; height:240px; width:1020px; top:73%; left:65%; z-index:9999; background-color:black; border-width:1px; border-radius:5px; border-style:solid;font-size:9pt;" >  Debug
-        <div>
-            <input id="change" type="button" value="変更"/>
-            <div style="display:inline-block;">顧客
-                <input type="text" id="change_cstmr" style="width:80px;margin-left:5%;display:inline-block;"/>
-            </div>
-            <div style="display:inline-block;">顔
-                <input type="text" id="change_kao" style="width:80px;margin-left:5%;display:inline-block;" />
-            </div>
-            <input id="delete" type="button" value="削除"/>
-            <div style="display:inline-block;">顧客
-                <input type="text" id="delete_cstmr" style="width:80px;margin-left:5%;display:inline-block;"/>
-            </div>
-            <div style="display:inline-block;">顔
-                <input type="text" id="delete_kao" style="width:80px;margin-left:5%;display:inline-block;" />
-            </div>
-        </div>
-        <div>
-            <input id="get" type="button" value="取得"/><textarea id="getdata" rows="5" cols="36" ></textarea>
-        </div>
-        <div style="height:5px"></div>
-        <div>
-            <div>
-                <div style="display:inline-block;">顧客1<input type="text" id="cmtC1" style="width:80px;margin-left:5%;display:inline-block;"/></div>
-                <div style="display:inline-block;">顔id1<input type="text" id="cmtK1" style="width:80px;margin-left:1%;display:inline-block;" readonly="true"/></div>
-                <div style="display:inline-block;">顧客2<input type="text" id="cmtC2" style="width:80px;margin-left:5%;display:inline-block;"/></div>
-                <div style="display:inline-block;">顔id2<input type="text" id="cmtK2" style="width:80px;margin-left:1%;display:inline-block;" readonly="true"/></div>
-                <div style="display:inline-block;">顧客3<input type="text" id="cmtC3" style="width:80px;margin-left:5%;display:inline-block;"/></div>
-                <div style="display:inline-block;">顔id3<input type="text" id="cmtK3" style="width:80px;margin-left:1%;display:inline-block;" readonly="true"/></div>
-                <div style="display:inline-block;">顧客4<input type="text" id="cmtC4" style="width:80px;margin-left:5%;display:inline-block;"/></div>
-                <div style="display:inline-block;">顔id4<input type="text" id="cmtK4" style="width:80px;margin-left:1%;display:inline-block;" readonly="true"/></div>
-            </div>
-            <div>
-                <div style="display:inline-block;">顧客5<input type="text" id="cmtC5" style="width:80px;margin-left:5%;display:inline-block;"/></div>
-                <div style="display:inline-block;">顔id5<input type="text" id="cmtK5" style="width:80px;margin-left:1%;display:inline-block;" readonly="true"/></div>
-                <div style="display:inline-block;">顧客6<input type="text" id="cmtC6" style="width:80px;margin-left:5%;display:inline-block;"/></div>
-                <div style="display:inline-block;">顔id6<input type="text" id="cmtK6" style="width:80px;margin-left:1%;display:inline-block;" readonly="true"/></div>
-                <div style="display:inline-block;">顧客7<input type="text" id="cmtC7" style="width:80px;margin-left:5%;display:inline-block;"/></div>
-                <div style="display:inline-block;">顔id7<input type="text" id="cmtK7" style="width:80px;margin-left:1%;display:inline-block;" readonly="true"/></div>
-            <input id="commit" type="button" value="完了"/>
-            </div>
-        </div>
-    </div>
-    -->
