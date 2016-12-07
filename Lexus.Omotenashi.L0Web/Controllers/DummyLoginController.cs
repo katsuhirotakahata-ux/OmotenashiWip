@@ -17,6 +17,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         {
         }
 
+        private const string DummyPassWord = "omotenashi";
+
+        private const string TopPageUrl = "/L2/SC9L20115/";
+
         /// <summary>
         /// ログイン種別の設定ファイルでのキー名
         /// </summary>
@@ -41,7 +45,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
 
             string returnUrl = Request.QueryString["ReturnUrl"];
-            Model.ReturnUrl = returnUrl ?? string.Empty;
+            Model.ReturnUrl = returnUrl ?? TopPageUrl;
+            
             return View(Model);
         }
         
@@ -67,7 +72,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             if (userInfo == null)
             {
                 Log.Info("Login end(Error userInfo)");
-                Model.ReturnUrl = returnUrl;
+                Model.Id = loginId;
+                Model.ReturnUrl = returnUrl ?? TopPageUrl;
                 return View(Model);
             }
             else
