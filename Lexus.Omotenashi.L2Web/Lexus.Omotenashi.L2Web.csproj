@@ -324,6 +324,7 @@
     <Content Include="Image\Common\bunkatu.png" />
     <Content Include="Image\Common\Complete.png" />
     <Content Include="Image\Common\FaceDel.png" />
+    <Content Include="Image\Common\FaceNoImage.jpg" />
     <Content Include="Image\Common\HurryUp.png" />
     <Content Include="Image\Common\InfoIconBirthdayL.png" />
     <Content Include="Image\Common\InfoIconTodoL.png" />
