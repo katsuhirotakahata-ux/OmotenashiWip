@@ -27,6 +27,10 @@
         /* 共通パラメータ登録 */
         OC9L00216.Load('@Model.CdTarea', '@Model.CdTableNo', '@Model.CdTableNo', '@Model.KbTsiji');
 
+        /* エラーメッセージ */
+        OC9L00216.errMsg[0] = '@ViewBag.errMsg0';
+        OC9L00216.errMsg[1] = '@ViewBag.errMsg1';
+
     </script>
 
 </head>

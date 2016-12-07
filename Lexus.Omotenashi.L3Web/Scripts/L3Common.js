@@ -351,6 +351,20 @@ L3Common = {
         }, 200);
     },
 
+    
+    /**
+     * Ajax の通信で発生したエラーメッセージを取得します。
+     * @param {Object} XMLHttpRequest - 
+     */
+    getAjaxErrorMessage: function (XMLHttpRequest, textStatus, errorThrown) {
+        if (errorThrown && errorThrown.message) {
+            return errorThrown.message;
+        }
+        if (XMLHttpRequest.statusText) {
+            return XMLHttpRequest.statusText;
+        }
+    }
+
 };
 
 /**

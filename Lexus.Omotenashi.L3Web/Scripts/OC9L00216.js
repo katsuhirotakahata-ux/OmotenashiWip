@@ -41,6 +41,8 @@ OC9L00216.DRINK_NOT_NEED = "00";　　　　/* 呈茶不要のドリンクID */
 OC9L00216.KB_THUYO_NONE = "1";          /* 呈茶必要             */
 OC9L00216.KB_THUYO_DONE = "0";          /* 呈茶不要             */
 
+OC9L00216.errMsg = [];　 　　         　/* エラーメッセージ     */
+
 /* 
  * 本画面を閉じる               
  */
@@ -243,7 +245,7 @@ OC9L00216.CommitTeicyaCancel = function (bool) {
             if (msg == 'OK') {
                 OC9L00216._ClosePopup(true);
             } else {
-                alert("呈茶指示取消に失敗しました" + msg);
+                alert(OC9L00216.errMsg[0]);
             }
 
             /* 処理中パネル非表示 */
@@ -251,7 +253,7 @@ OC9L00216.CommitTeicyaCancel = function (bool) {
 
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
-            alert("呈茶指示取消に失敗しました" + XMLHttpRequest);
+            alert(OC9L00216.errMsg[0] + ':' + L3Commonget.AjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
 
             /* 処理中パネル非表示 */
             OC9L00216._LoadComplete();
@@ -306,13 +308,13 @@ OC9L00216.CommitTeicyaActual = function () {
             if (msg == 'OK') {
                 OC9L00216._ClosePopup(true);
             } else {
-                alert("呈茶実績登録に失敗しました" + msg);
+                alert(OC9L00216.errMsg[1]);
             }
             /* 処理中パネル非表示 */
             OC9L00216._LoadComplete();
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
-            alert("呈茶実績登録に失敗しました" + msg);
+            alert(OC9L00216.errMsg[1] + ':' + L3Commonget.AjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
             /* 処理中パネル非表示 */
             OC9L00216._LoadComplete();
         }

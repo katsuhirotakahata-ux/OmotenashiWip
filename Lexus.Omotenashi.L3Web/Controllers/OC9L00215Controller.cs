@@ -8,6 +8,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -44,6 +45,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
             var visitor = l0Context.OC9L00215Service.GetVisitorChipInfo(cdKaisya, cdTenpo, cstmrId, rttId, chipNo);
+            visitor.errMsg = new string[] { Message[Msg.MSG00215001]};
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return Json(visitor);
@@ -161,26 +163,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Success();
 
             }
-            catch (ArgumentException ex)
-            {
-                // ロールバック
-                this.Context.Abort();
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-                return Json("引数エラー");
-            }
-            catch (ApplicationException ex)
-            {
-                // ロールバック
-                this.Context.Abort();
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-                return Json("更新エラー");
-            }
             catch (Exception ex)
             {
                 // ロールバック
                 this.Context.Abort();
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-                return Json("例外エラー");
+                err = "err";
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
