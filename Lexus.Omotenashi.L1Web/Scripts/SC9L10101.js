@@ -2,6 +2,11 @@
 //
 SC9L10101 = function () {
 };
+/**
+ * 来店予定リストのパス
+ */
+SC9L10101.controllerPath = '/SC9L10101';
+
 SC9L10101.kaisyaCd = null;
 SC9L10101.tenpoCd = null;
 SC9L10101.yoyakuDt = null;
@@ -19,7 +24,7 @@ SC9L10101.load = function (date) {
   var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
-    url: '/SC9L10101/Load',
+    url: SC9L10101.controllerPath + '/Load',
     data: {
       'date': date,
     },
