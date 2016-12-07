@@ -33,6 +33,7 @@
         L30305Model.Setting.CdTenpo = '@ViewBag.CdTenpo'
         L30305Model.Setting.PathPrefix = '@WebUtil.PathPrefix.Replace("~", "")';
         L30305Model.Setting.FaceCameraImagePathBase = '@ViewBag.FaceCameraImagePathBase';
+        L30305Model.Setting.ErrMsg = '@ViewBag.ErrMsg';
     </script>
 
 }
@@ -55,6 +56,11 @@
     <div style="width: 10%;">
     </div>
 </div>*@
+
+<!-- Loading -->
+<div id="L30305-divLoadingIcon">
+    <img id="L30305-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+</div>
 
 <div id="L30305-main-area" class="L3-Display">
     <div class="L30305-chip">
