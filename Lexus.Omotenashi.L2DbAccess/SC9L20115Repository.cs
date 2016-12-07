@@ -44,12 +44,15 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT TRIM(CD_GCAMERA) AS CD_GCAMERA");
-                sql.AppendLine("     , MJ_GCAMERANM");
-                sql.AppendLine("  FROM TVWL201M");
-                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
-                sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
-                sql.AppendLine(" ORDER BY NO_DISPODR");
+                sql.AppendLine(" SELECT TRIM(CD_GETO) AS CD_GCAMERA ");
+                sql.AppendLine("     , MJ_GCAMERANM ");
+                sql.AppendLine("     , MIN(NO_DISPODR) AS NO_DISPODR ");
+                sql.AppendLine("  FROM TVWL201M ");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine(" GROUP BY CD_GETO ");
+                sql.AppendLine("        , MJ_GCAMERANM ");
+                sql.AppendLine(" ORDER BY NO_DISPODR "); 
 
                 command.CommandText = sql.ToString();
 
