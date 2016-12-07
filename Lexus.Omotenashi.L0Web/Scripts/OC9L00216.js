@@ -253,7 +253,7 @@ OC9L00216.CommitTeicyaCancel = function (bool) {
 
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
-            alert(OC9L00216.errMsg[0] + ':' + L3Commonget.AjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            alert(OC9L00216.errMsg[0] + ':' + L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
 
             /* 処理中パネル非表示 */
             OC9L00216._LoadComplete();
@@ -314,7 +314,7 @@ OC9L00216.CommitTeicyaActual = function () {
             OC9L00216._LoadComplete();
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
-            alert(OC9L00216.errMsg[1] + ':' + L3Commonget.AjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            alert(OC9L00216.errMsg[1] + ':' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
             /* 処理中パネル非表示 */
             OC9L00216._LoadComplete();
         }
@@ -392,3 +392,16 @@ function getUrlVars() {
     return vars;
 }
 
+
+/**
+ * Ajax の通信で発生したエラーメッセージを取得します。
+ * @param {Object} XMLHttpRequest - 
+ */
+function getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown) {
+    if (errorThrown && errorThrown.message) {
+        return errorThrown.message;
+    }
+    if (XMLHttpRequest.statusText) {
+        return XMLHttpRequest.statusText;
+    }
+}
