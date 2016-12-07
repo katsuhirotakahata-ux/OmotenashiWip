@@ -47,15 +47,6 @@ var L30313Const;
 
             },
 
-            /**
-             * 会社コード
-             */
-            CdKaisya: '',
-            /**
-             * 店舗コード
-             */
-            CdTenpo: ''
-
         },
 
         /* エラーメッセージ */
@@ -363,8 +354,6 @@ var L30313Const;
 
             L3Common.post(L30313Model.Setting.Action.RegistMasterTable,
             {
-                cdKaisya: Query.cdKaisya,
-                cdTenpo: Query.cdTenpo,
                 aData: JSON.stringify(para),
             },
             function (aData, aTextStatus, aJqXHR) {

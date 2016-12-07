@@ -52,17 +52,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// Index()
         /// </summary>
         /// <returns></returns>
-        public ActionResult Index(string CdKaisya, string CdTenpo)
+        public ActionResult Index()
         {
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId));
 
-            // アプリケーションパス
-            ViewBag.BaseUrl = "http://" + Request.Url.Authority + Request.ApplicationPath.TrimEnd('/');
-
             CommonKey cmnKey = new CommonKey
             {
-                KaisyaCd = CdKaisya,
-                TenpoCd = CdTenpo
+                KaisyaCd = UserInfo.CdKaisya,
+                TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
             };
 
             try
@@ -88,16 +85,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="aData">登録データ</param>
         /// <returns>View</returns>
-        public JsonResult RegistMasterTable(string cdKaisya, string cdTenpo, string aData)
+        public JsonResult RegistMasterTable(string aData)
         {
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, aData));
-            int result = ReturnCode.SUCCESS;
 
             CommonKey cmnKey = new CommonKey
             {
-                KaisyaCd = cdKaisya,
-                TenpoCd = cdTenpo
+                KaisyaCd = UserInfo.CdKaisya,
+                TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
             };
+
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, cmnKey.KaisyaCd, cmnKey.TenpoCd, aData));
+            int result = ReturnCode.SUCCESS;
 
             try
             {
@@ -117,7 +115,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Abort();
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo, aData));
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, cmnKey.KaisyaCd, cmnKey.TenpoCd, aData));
             return Json(result);
         }
 
