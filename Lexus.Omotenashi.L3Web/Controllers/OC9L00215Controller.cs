@@ -122,13 +122,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // メモ入力情報をチェック
             string[] errStr = IsMemoShiftJIS(visitorMemo);
             if (errStr != null && errStr.Length > 0)
-                return Json(string.Format("登録できない文字が入力されました (エラー文字:{0}", String.Join(",", errStr.Select(o => o == null ? "<null>" : o.ToString())) + ")"));
+                return Json(string.Format(Message[Msg.MSG00215002], String.Join(",", errStr.Select(o => o == null ? "<null>" : o.ToString()))));
 
             try
             {
                 // トランザクション開始
                 this.Context.Start();
-
+                
                 // L0のサービス
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
@@ -168,7 +168,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // ロールバック
                 this.Context.Abort();
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FuncId, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-                err = "err";
+                err = Message[Msg.MSG00215001].ToString();
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

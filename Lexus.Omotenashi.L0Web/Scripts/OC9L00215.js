@@ -484,7 +484,7 @@ OC9L00215.commit = function (obj, chipMerge) {
 
                 dfd.resolve();
             } else {
-                dfd.reject(OC9L00215.errMsg[0]);
+                dfd.reject(msg);
             }
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
