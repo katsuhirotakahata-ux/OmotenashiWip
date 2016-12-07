@@ -203,7 +203,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 
-#if true
+#if false
             paraXml =  "<?xml version=\"1.0\" encoding=\"utf-16\"?>";
             paraXml += "            <Request xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">";
             paraXml += "                <Head>";
