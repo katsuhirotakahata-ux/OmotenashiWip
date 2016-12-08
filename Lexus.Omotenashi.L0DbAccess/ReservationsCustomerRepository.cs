@@ -42,7 +42,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR ");
             sql.AppendLine("    AND (CD_RTT IS NULL ");
             sql.AppendLine("     OR CD_RTT = :CD_RTT2) ");
-            sql.AppendLine("    AND CD_STATUS = '01' ");
+            sql.AppendLine("    AND (CD_STATUS = '01' ");
+            sql.AppendLine("     OR CD_STATUS IS NULL) ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
@@ -73,7 +74,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
             sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
             sql.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");
-            sql.AppendLine("    AND CD_STATUS = '01' ");
+            sql.AppendLine("    AND (CD_STATUS = '01' ");
+            sql.AppendLine("     OR CD_STATUS IS NULL) ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql.ToString();
