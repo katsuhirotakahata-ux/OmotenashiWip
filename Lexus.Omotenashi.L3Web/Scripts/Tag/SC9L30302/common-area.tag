@@ -215,9 +215,9 @@
                 </span>
                 <!-- テーブル種別毎の空き席数の表示 -->
                 <div if="{area.seatAvailableCategory == '2'}"
-                     style="display: flex; flex-direction: column; padding: 0; margin: 0; width: auto;">
+                     style="display: flex; flex-direction: column; padding: 0; margin: 0; width: auto; justify-content: space-around; height: 24px;">
                     <span each="{line in seatStatus.split('\n').slice(0, -1)}"
-                          style="margin: 0.5px; padding: 0; font-size: 10px; height: auto; vertical-align: top;">
+                          style="font-size: {30 / seatStatus.split('\n').length}px; flex: 0 0 auto;">
                         {line}
                     </span>
                 </div>
@@ -405,20 +405,12 @@
       */
      self.countAlert = function() {
          return self.visitors.reduce(function(p, c, index, array) {
-             var now = new Date();
              if (c.teaServing == 1)
                  return p + 1;
+             else if (c.isAlert)
+                 return p + 1;
              else
-                 if (L3Common.isNullOrEmpty(c.outsideDate)) {
-                     return p;
-                 }
-                 else {
-                     var d = new Date(parseInt(c.outsideDate.replace("/Date(", "").replace(")/",""), 10));
-                     if (d.getTime() < now.getTime())
-                         return p + 1;
-                     else
-                         return p;
-                 }
+                 return p;
          }, 0);
      }
 

@@ -544,7 +544,7 @@ var closePopUpTeicyaJisseki;
         self.post = function (url, data) {
             var p = L3Common.post(url, data);
             p.always(function () {
-                self.log.info('0000', 'POST:' + url + ', DATA:' + data.toString());
+                self.log.info('0000', 'POST:' + url + ', DATA:' + data.toString(), data);
             });
             return p;
         };
@@ -1241,11 +1241,11 @@ $(function () {
             if (returnCode == 0) {
             }
             else {
-                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[0]);
+                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[0], data);
             }
         });
         p.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
         });
     });
 
@@ -1260,11 +1260,11 @@ $(function () {
             if (returnCode == 0) {
             }
             else {
-                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1]);
+                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1], data);
             }
         });
         m.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
         });
     });
 
@@ -1284,11 +1284,11 @@ $(function () {
             if (returnCode == 0) {
             }
             else {
-                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[2]);
+                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[2], data);
             }
         });
         promise.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[2] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[2] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
         });
     });
 
@@ -1308,11 +1308,11 @@ $(function () {
             if (response == 0) {
             }
             else {
-                biz.log.error(response, L30302Model.Setting.ErrMsg[3]);
+                biz.log.error(response, L30302Model.Setting.ErrMsg[3], data);
             }
         });
         promise.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[3] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[3] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
         });
     };
     app.ev.on(L30302.API.UNBIND_STAFF, onUnbindStaff);
@@ -1329,11 +1329,11 @@ $(function () {
             if (pr == 0) {
             }
             else {
-                biz.log.error(pr, L30302Model.Setting.ErrMsg[4]);
+                biz.log.error(pr, L30302Model.Setting.ErrMsg[4], data);
             }
         });
         p.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[4] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[4] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
         });
     };
     app.ev.on(L30302.API.TOGGLE_MANSEKI, onToggleManseki);
@@ -1407,11 +1407,11 @@ $(function () {
                             });
                         }
                         else {
-                            biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1]);
+                            biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1], data);
                         }
                     });
                     m.fail(function (jqXHR, textStatus, errorThrown) {
-                        biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
+                        biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
                     });
 
                     $(this).dialog("close");
@@ -1423,11 +1423,11 @@ $(function () {
                         if (returnCode == 0) {
                         }
                         else {
-                            biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1]);
+                            biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1], data);
                         }
                     });
                     m.fail(function (jqXHR, textStatus, errorThrown) {
-                        biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
+                        biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
                     });
                     $(this).dialog("close");
                 }

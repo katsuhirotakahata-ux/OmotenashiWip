@@ -267,6 +267,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 退店済フラグ
         /// </summary>
         public bool isTaiten { get; set; }
+        /// <summary>
+        /// 警告明滅フラグ
+        /// </summary>
+        public bool isAlert { get; set; }
 
         /// <summary>
         /// 同伴者画像パスリスト
@@ -758,29 +762,29 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="cs"></param>
         /// <returns></returns>
-        public int SetStaffBindInfo(CommonKey ck, CombineSCInfo cs)
+        public int SetStaffBindInfo(CommonKey ck, decimal rttCd, string syainCd, string oprKb)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             string ret = string.Empty;
             var context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
-            if (cs.operationKbn == SC_REGIST)
+            if (oprKb == SC_REGIST)
             {
                 Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateOutaiSC"));
-                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(cs.rttCd, cs.syainCd);
+                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(rttCd, syainCd);
                 Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateOutaiSC"));
                 // ステータスを応対中に更新
-                RegistStaffSchedule(ck, cs.syainCd, L3Constant.DB.KB_SCHEDULE.SERVING);
+                RegistStaffSchedule(ck, syainCd, L3Constant.DB.KB_SCHEDULE.SERVING);
             }
-            else if (cs.operationKbn == SC_CANCEL)
+            else if (oprKb == SC_CANCEL)
             {
                 Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateOutaiSC"));
-                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(cs.rttCd, null);
+                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(rttCd, null);
                 Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateOutaiSC"));
 
                 // ステータスを出勤中に更新
-                RegistStaffSchedule(ck, cs.syainCd, L3Constant.DB.KB_SCHEDULE.OFFICE_IN); 
+                RegistStaffSchedule(ck, syainCd, L3Constant.DB.KB_SCHEDULE.OFFICE_IN); 
             }
             else
             {
@@ -788,7 +792,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
             if (ret == "0")
             {
-                var result = ServiceContext.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, ck, cs.rttCd);
+                var result = ServiceContext.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, ck, rttCd);
                 // SC在店設定変更通知
                 ServiceContext.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
 

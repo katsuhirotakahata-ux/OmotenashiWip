@@ -158,7 +158,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     var seat = Array.Find(tableInfo.AreaData, a => a.Cd == ret.areaCd.Trim());
                     if (seat != null)
                     {
-                        foreach (var ti in seat.TableData)
+                        foreach (var ti in seat.TableData.Take(2))
                         {
                             ret.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
                         }
@@ -304,11 +304,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var func = new Func<ActionResult>(() =>
             {
                 var ck = CreateCommonKey();
-                var cs = new CombineSCInfo();
-                cs.rttCd = Int32.Parse(rttId);
-                cs.syainCd = scId;
-                cs.operationKbn = "0";
-                var ret = Context.SC9L30302.SetStaffBindInfo(ck, cs);
+                var rttCd = Decimal.Parse(rttId);
+                var ret = Context.SC9L30302.SetStaffBindInfo(ck, rttCd, scId, "0");
 
                 return Json(ret);
             });
@@ -327,11 +324,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var func = new Func<ActionResult>(() =>
             {
                 var ck = CreateCommonKey();
-                var cs = new CombineSCInfo();
-                cs.rttCd = Int32.Parse(rttId);
-                cs.syainCd = scId;
-                cs.operationKbn = "1";
-                var ret = Context.SC9L30302.SetStaffBindInfo(ck, cs);
+                var rttCd = Decimal.Parse(rttId);
+                var ret = Context.SC9L30302.SetStaffBindInfo(ck, rttCd, scId, "1");
 
                 return Json(ret);
             });
@@ -611,7 +605,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         var seat = Array.Find(tableInfo.AreaData, a => a.Cd == r.areaCd.Trim());
                         if (seat != null)
                         {
-                            foreach (var ti in seat.TableData)
+                            foreach (var ti in seat.TableData.Take(2))
                             {
                                 r.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
                             }

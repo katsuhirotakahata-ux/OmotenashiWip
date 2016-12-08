@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="ck"></param>
         /// <param name="cs"></param>
         /// <returns></returns>
-        int SetStaffBindInfo(CommonKey ck, CombineSCInfo cs);
+        int SetStaffBindInfo(CommonKey ck, decimal rttCd, string syainCd, string oprKb);
         /// <summary>
         /// スタッフスケジュール取得
         /// </summary>
