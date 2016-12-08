@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.Common.Util;
 using System.Globalization;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
@@ -122,8 +123,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.CdSmbyoyaku = dto.CDRAITENID.PadLeft(raitenIdItemLength, '0');
 
             // 顧客ID、車両ID、ToDoID
-            update.CdCstmr = "";
-            update.CdVcl = "";
+            GetCstmr(dto);
+            update.CdCstmr = dto.CDCSTMR.ToString();    //krti:strange converting
+            GetVcl(dto);
+            update.CdVcl = dto.CDVCL.ToString();        //krti:strange converting
             update.CdTodoid = "";
 
             // 来店予定日、予定時間、引渡予定日、引渡時間の編集
@@ -361,8 +364,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var GetRaitenmokuteki = this.DbContext.GetRaitenMokutekiConversion.GetRaitenMokutekiConversion(dto.CdKaisya, dto.CDTENPO, dto.NOSYOHIN);
             if (GetRaitenmokuteki != null)
             {
-                update.MjMokua = GetRaitenmokuteki.MjMokua;
-                update.MjMokup = GetRaitenmokuteki.MjMokup;
+                update.MjMokua = GetRaitenmokuteki.MjMokua ?? string.Empty;
+                update.MjMokup = GetRaitenmokuteki.MjMokup ?? string.Empty;
             }
 
             // おもてなし「来店予定リストＤＢ」更新呼び出し
@@ -563,5 +566,148 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 return false;
             }
         }
+
+        /// <summary>
+        /// おもてなし車両IDを取得しdtoのCDVCLに格納する。なければ新規作成してから格納する。
+        /// </summary>
+        /// <param name="dto"></param>
+        private void GetVcl(GetReservationBatchDTO dto)
+        {
+            var vclResult = GetTVWL011(dto.CDNORIKUSI, dto.KBNOSYASYU, dto.CDNOGYOTAI, dto.NONOSEIRI);
+            if (vclResult.Any())
+            {
+                dto.CDVCL = vclResult.FirstOrDefault()?.CdVcl;
+            }
+            else
+            {
+                if (!string.IsNullOrEmpty(dto.CDOKYAKU))
+                {
+                    CreateSyaryo(dto);
+                }
+            }
+        }
+
+        /// <summary>
+        /// おもてなし顧客IDを取得しdtoのCDCSTMRに格納する。なければ新規作成してから格納する。
+        /// </summary>
+        /// <param name="dto"></param>
+        private void GetCstmr(GetReservationBatchDTO dto)
+        {
+            if (string.IsNullOrEmpty(dto.CDOKYAKU))
+            {
+                return;
+            }
+            decimal? cstmr = GetTVWL010(dto.CDOKYAKU);
+            if (cstmr.HasValue)
+            {
+                dto.CDCSTMR = cstmr.Value;
+            }
+            else
+            {
+                CreateKokyaku(dto);
+            }
+        }
+
+        /// <summary>
+        /// OmotenashiSyaryoServiceでおもてなし_車両基本を作成してもらい、設定された車両IDをdto.CDVCLへ格納する
+        /// </summary>
+        /// <param name="dto"></param>
+        private void CreateSyaryo(GetReservationBatchDTO dto)
+        {
+            L0ServiceContext l0Context = new L0ServiceContext("BC9L10104");
+            OmotenashiSyaryoModel syaryoModel = new OmotenashiSyaryoModel()
+            {
+                CdVcl = 0,    //vclTarget.CDVCL,
+                CdCstmr = dto.CDCSTMR.Value,
+                CdKaisya = dto.CdKaisya ?? string.Empty,
+                CdNorikusi = dto.CDNORIKUSI ?? string.Empty,
+                KjRikusim = dto.KJRIKUSIM ?? string.Empty,
+                KbNosyasyu = dto.KBNOSYASYU ?? string.Empty,
+                CdNogyotai = dto.CDNOGYOTAI ?? string.Empty,
+                CdNogyotaid = string.Empty,
+                NoNoseiri = dto.NONOSEIRI ?? string.Empty,
+                MjSyamei = dto.MJSYAMEI ?? string.Empty,
+                //MjColor = convertColor(vclTarget.CDCOLOR) ?? string.Empty,
+                //DdSyotoro = DateTime.Parse(vclTarget.DdSyotoro),
+                //CdHankaisy = vclTarget.CdHankaisy ?? string.Empty,
+                //CdHantenpo = vclTarget.CdHantenpo ?? string.Empty,
+                MjFramekat = dto.MJFRAMEKAT ?? string.Empty,
+                NoFrame = dto.NOFRAME ?? string.Empty,
+            };
+            l0Context.OmotenashiSyaryoService.CreateUpdate(syaryoModel);
+
+            var vclResult = GetTVWL011(dto.CDNORIKUSI, dto.KBNOSYASYU, dto.CDNOGYOTAI, dto.NONOSEIRI);
+            if (vclResult.Any())
+            {
+                dto.CDVCL = vclResult.FirstOrDefault()?.CdVcl;
+            }
+        }
+
+        /// <summary>
+        /// OmotenashiSyaryoServiceでおもてなし_顧客基本を作成してもらい、設定された顧客IDをdto.CDCSTMRへ格納する
+        /// </summary>
+        /// <param name="dto"></param>
+        private void CreateKokyaku(GetReservationBatchDTO dto)
+        {
+            L0ServiceContext l0Context = new L0ServiceContext("BC9L10104");
+            OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
+            {
+                CdCstmr = 0,
+                CdDcstmr = dto.CDOKYAKU,
+                CdKaisya = dto.CdKaisya,
+                KnOkyakuse = dto.KNOKYAKUSE,
+                KnOkyakume = dto.KNOKYAKUME,
+                KjOkyakum = dto.KJOKYAKUM1 + dto.KJOKYAKUM2,
+                //CdStafften = cstmrTarget.CdStaffTen,
+                //CdStaff = cstmrTarget.CdStaff,
+                NoTel = dto.NOTEL,
+                //NoKeitai = cstmrTarget.NoKeitai,
+                //KbSex = cstmrTarget.KbSex,
+                //KjKyyobit1 = cstmrTarget.KjKyYobiT1,
+                //KjKyayobi1 = cstmrTarget.KjKyaYobi1,
+                //KjKyyobit2 = cstmrTarget.KjKyYobiT2,
+                //KjKyayobi2 = cstmrTarget.KjKyaYobi2,
+                //CdKaotoroku = cstmrTarget.CdKaotoroku.HasValue ? cstmrTarget.CdKaotoroku.Value : 0,
+                //MjSkaoimg = cstmrTarget.MjSKaoImg,
+                //MjLkaoimg = cstmrTarget.MjLkaoImg,
+                //MjRtmemo = cstmrTarget.MjRtmemo,
+            };
+            l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
+
+            decimal? cstmr = GetTVWL010(dto.CDOKYAKU);
+            if (cstmr.HasValue)
+            {
+                dto.CDCSTMR = cstmr.Value;
+            }
+        }
+
+        /// <summary>
+        /// 基幹顧客IDでおもてなし_顧客基本を検索する
+        /// </summary>
+        /// <param name="cdokyaku">基幹顧客ID</param>
+        /// <returns></returns>
+        private decimal? GetTVWL010(string cdokyaku)
+        {
+            if (string.IsNullOrEmpty(cdokyaku))
+            {
+                return null;
+            }
+            L0DbAccess.DTO.TVWL010TDTO dto = this.DbContext.GetReservationBatch.GetCustomer(cdokyaku);
+            return dto?.CdCstmr;
+        }
+
+        /// <summary>
+        /// おもてなし_車両基本を検索する
+        /// </summary>
+        /// <param name="cdnorikusi">登録ＮＯ陸支コード</param>
+        /// <param name="kbnosyasyu">登録ＮＯ車種区分</param>
+        /// <param name="cdnogyotai">登録ＮＯ業態コード</param>
+        /// <param name="nonoseiri">登録ＮＯ整理番号</param>
+        /// <returns></returns>
+        private List<L0DbAccess.DTO.TVWL011TDTO> GetTVWL011(string cdnorikusi, string kbnosyasyu, string cdnogyotai, string nonoseiri)
+        {
+            return this.DbContext.GetReservationBatch.GetVcl(cdnorikusi, kbnosyasyu, cdnogyotai.PadRight(3), nonoseiri);
+        }
+
     }
 }
