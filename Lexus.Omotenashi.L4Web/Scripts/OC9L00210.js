@@ -116,7 +116,8 @@ OC9L00210.commit = function() {
       contentType: 'application/json',
       data: JSON.stringify(data),
       success: function(msg) {
-        if (msg == 'OK') {
+        if (msg.substr(0, 3) == 'OK:') {
+          OC9L00210.todoId = msg.slice(3);
           dfd.resolve();
         } else {
           console.error(msg);
@@ -153,6 +154,15 @@ OC9L00210.setTodoList = function(data) {
  * @return {Object} ToDoリスト
  */
 OC9L00210.getTodoList = function() {
+  if ((OC9L00210.todoId == null || OC9L00210.todoId == 0) &&
+    (OC9L00210.yoyakuId == null || OC9L00210.yoyakuId == 0) &&
+    typeof OC9L00209 == 'function' &&
+    OC9L00209.reservation &&
+    OC9L00209.reservation.reserveList &&
+    OC9L00209.reservation.reserveList.length > 0) {
+    OC9L00210.yoyakuId = OC9L00209.reservation.reserveList[0].yoyakuId;
+  }
+
   var data = new Object();
   data.kaisyaCd = OC9L00210.kaisyaCd;
   data.tenpoCd = OC9L00210.tenpoCd;
