@@ -29,7 +29,6 @@ SC9L10101.load = function (date) {
       'date': date,
     },
     success: function (data) {
-      console.log(data);
       SC9L10101.kaisyaCd = data.CdKaisya;
       SC9L10101.tenpoCd = data.CdTenpo;
       SC9L10101.yoyakuDt = data.DtYoyaku;
@@ -69,7 +68,6 @@ SC9L10101.setReservationList = function (data) {
   $('#sonota-num').text(data.totalSonota);
   for (var i = 0; i < data.reservationList.length; i++) {
     var item = data.reservationList[i];
-    console.log(item.CdStatus);
     var chip = $('<div id="' + item.CdYoyaku + '" class="reservation-chip"></div>');
     if (item.CdStatus == '01') {
       chip.addClass('schedule-chip');
@@ -191,6 +189,12 @@ SC9L10101.setFilter = function (data) {
     for (var i = 0; i < data.serviceFilter.length; i++) {
       $('#service').append($('<option>').val(data.serviceFilter[i].KjMeka).text(data.serviceFilter[i].KjMeka));
     }
+  }
+}
+
+SC9L10101.openSmbWindow = function (smbUrl) {
+  if (smbUrl) {
+    window.open(smbUrl, 'popupSmb', 'width=400, height=300, menubar=no, toolbar=no, scrollbars=yes');
   }
 }
 //
@@ -351,14 +355,11 @@ $(function () {
     });
     // グラフ表示
     $("#graph-open").click(function () {
-      console.log(SC9L10101.yoyakuDt);
       var date = new Date(SC9L10101.yoyakuDt);
-      console.log(date);
       $('.graph-day').text(date.getFullYear() + '年' + ('0' + (date.getMonth() + 1)).substr(-2) + '月' + ('0' + date.getDate()).substr(-2) + '日');
       var graphData = '';
       for (var i = 20; i > 0; i--) {
         graphData += '<tr><td style="width:4px"></td><td style="background-color:#808080;width:0.4vw"></td>';
-        console.log(SC9L10101.graphList.length);
         for (var j = 0; j < 45; j++)
         {
           if (j < SC9L10101.graphList.length) {
@@ -389,8 +390,6 @@ $(function () {
       }
       $('#graph-data').html('<table id="graph-data" style="width:100%;height:100%;border-collapse:collapse;">' + graphData + '</table>');
       $('#graph').fadeIn('fast');
-      console.log(SC9L10101.graphList);
-      console.log(graphData);
     });
     $('#graph-button').click(function () {
             $('#graph').fadeOut('fast');
