@@ -141,21 +141,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, visitor.TableName + String.Format("-Update(退店区分={0})", registOutside.ExistKbn)));
 
-            // 退店取消対象の顧客ID取得
-            SqlTraceLog(LogDiv.SQL_START, "GetTargetCustomer");
-            customerID = this.DbContext.visitorTenpoOut.GetTargetCustomer(visitor, registOutside.ChipNo);
-            SqlTraceLog(LogDiv.SQL_END, "GetTargetCustomer");
-            if (customerID == 0)
-            {
-                //0件の場合はError
-                throw new ApplicationException("DB  Value Err (SC9L30319 visitorTenpoOut.SetTaiten "
-                                                    + " visitor.CdKaisya:" + visitor.CdKaisya
-                                                    + " visitor.CdTenpo:" + visitor.CdTenpo
-                                                    + " visitor.CdRtt:" + visitor.CdRtt.ToString()
-                                                    + " registOutside.ChipNo:" + registOutside.ChipNo.ToString());
-            }
-
-            
             // 退店区分が　0　の場合
             if (registOutside.ExistKbn == KB_TAITEN.CANCEL)
             {
@@ -167,6 +152,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 if (count == 0)
                 {
                     throw new ApplicationException("DB  Update Err (SC9L30319 visitorTenpoOut.SetCancelTaiten "
+                                                        + " visitor.CdKaisya:" + visitor.CdKaisya
+                                                        + " visitor.CdTenpo:" + visitor.CdTenpo
+                                                        + " visitor.CdRtt:" + visitor.CdRtt.ToString()
+                                                        + " registOutside.ChipNo:" + registOutside.ChipNo.ToString());
+                }
+
+                // 退店取消対象の顧客ID取得
+                SqlTraceLog(LogDiv.SQL_START, "GetTargetCustomer");
+                customerID = this.DbContext.visitorTenpoOut.GetTargetCustomer(ck.KaisyaCd, ck.TenpoCd, registOutside.RttCd, registOutside.ChipNo);
+                SqlTraceLog(LogDiv.SQL_END, "GetTargetCustomer");
+                if (customerID == 0)
+                {
+                    //0件の場合はError
+                    throw new ApplicationException("DB  Value Err (SC9L30319 visitorTenpoOut.GetTargetCustomer "
                                                         + " visitor.CdKaisya:" + visitor.CdKaisya
                                                         + " visitor.CdTenpo:" + visitor.CdTenpo
                                                         + " visitor.CdRtt:" + visitor.CdRtt.ToString()

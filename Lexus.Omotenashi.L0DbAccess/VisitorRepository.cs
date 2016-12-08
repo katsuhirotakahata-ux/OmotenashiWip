@@ -208,7 +208,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
-            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
             cmd.Add(":CD_RTT", rttCd);
 
             DataTable dt = new DataTable();

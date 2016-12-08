@@ -459,9 +459,9 @@ var L3Log = function (funcId, userId) {
      * @param {string} code
      * @param {string} msg
      */
-    this.error = function (code, msg) {
+    this.error = function (code, msg, params) {
         var key = this.funcId + '-ERROR';
-        this._output(key, code, msg);
+        this._output(key, code, msg, params);
     };
 
     /**
@@ -469,7 +469,7 @@ var L3Log = function (funcId, userId) {
      * @param {string} code
      * @param {string} msg
      */
-    this.warning = function (code, msg) {
+    this.warning = function (code, msg, params) {
         var key = this.funcId + '-WARNING';
         this._output(key, code, msg);
     };
@@ -479,7 +479,7 @@ var L3Log = function (funcId, userId) {
      * @param {string} code
      * @param {string} msg
      */
-    this.info = function (code, msg) {
+    this.info = function (code, msg, params) {
         var key = this.funcId + '-INFO';
         this._output(key, code, msg);
     };
@@ -490,7 +490,7 @@ var L3Log = function (funcId, userId) {
      * @param {string} code
      * @param {string} msg
      */
-    this._output = function (key, code, msg) {
+    this._output = function (key, code, msg, params) {
         var old = '';
         if (window.sessionStorage.getItem(key)) {
             old = window.sessionStorage.getItem(key);
@@ -503,6 +503,13 @@ var L3Log = function (funcId, userId) {
             old += '\n';
         }
         var str = (new Date()).toISOString() + ' -- ' + code + ':' + msg;
+        if (params != null) {
+            var paramString = ' ';
+            for (var key in params) {
+                    paramString += key + ': ' + params[key] + ', ';
+            }
+            str += paramString;
+        }
         window.sessionStorage.setItem(key, old + str);
     };
 }
