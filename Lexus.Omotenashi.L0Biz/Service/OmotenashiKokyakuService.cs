@@ -130,7 +130,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (Kokyaku.CdCstmr == 0)
             {
                 //引数.Kokyaku.基幹顧客ID <> 0　の場合
-                if (Kokyaku.CdDcstmr != "0")
+                if (!string.IsNullOrEmpty(Kokyaku.CdDcstmr) && Kokyaku.CdDcstmr != "0")
                 {
                     //おもてなし_顧客基本の検索
                     Kokyaku.CdCstmr = this.DbContext.OmotenashiKokyaku.GetCdCstmr(Kokyaku.CdDcstmr);

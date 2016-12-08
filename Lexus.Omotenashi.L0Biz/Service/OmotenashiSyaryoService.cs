@@ -62,7 +62,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (Syaryo.CdVcl == 0)
             {
-                if (Syaryo.CdCstmr != 0)
+                if (Syaryo.CdCstmr != null && Syaryo.CdCstmr != 0)
                 {
                     //引数.Syaryo.顧客ID<>0の場合
                     //おもてなし_車両基本を検索する
