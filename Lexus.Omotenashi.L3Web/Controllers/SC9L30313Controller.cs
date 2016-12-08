@@ -108,10 +108,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // コミット
                 this.Context.Success();
             }
+            catch (ArgumentException ex)
+            {
+                result = ReturnCode.ERR_ARG;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            catch (ApplicationException ex)
+            {
+                result = ReturnCode.ERR_DB_UPDATE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
             catch (Exception ex)
             {
                 result = ReturnCode.ERR_SEQUENCE;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
 

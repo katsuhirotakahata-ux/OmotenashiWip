@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -44,16 +45,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
         public SC9L30321Model GetStaffSchedule(CommonKey ck, string cdSyain)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             var result = new SC9L30321Model();
 
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetMaxSeqNoStaffSchedule"));
             var seqNo = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, cdSyain, DateTime.Now.Date, DbContext.TransactionHolder.Transaction);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetMaxSeqNoStaffSchedule"));
 
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetStaffSchedule"));
             var dto = DbContext.SC9L30321.GetStaffSchedule(ck.KaisyaCd, ck.TenpoCd, cdSyain, seqNo);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetStaffSchedule"));
 
             result.Destination = dto.Destination.Trim();
             result.ReturnTime = dto.ReturnTime;
             result.Status = dto.Status;
 
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return result;
         }
 
@@ -69,6 +77,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int RegistStaffSchedule(CommonKey ck, string cdSyain, string dst, string category, string startDate, string endDate)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId, cdSyain));
+
             var now = DateTime.Now;
             var sd = DateTime.Parse(startDate);
             var dto = new StaffScheduleT_DTO(FUNC_ID, UserId);
@@ -81,7 +91,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 dto.MjSchedule = dst;
             }
             dto.DtSchedule = sd.Date;
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, dto.TableName + "-GetMaxSeqNoStaffSchedule"));
             dto.NoSeq = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, cdSyain.PadRight(6), sd.Date, DbContext.TransactionHolder.Transaction) + 1;
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-GetMaxSeqNoStaffSchedule"));
+
             dto.DtScheduleStart = DateTime.Parse(startDate);
             if (String.IsNullOrEmpty(endDate))
             {
@@ -94,7 +108,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             dto.DtSakusei = now;
             dto.DtKosin = now;
 
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, dto.TableName + "-Insert"));
             DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-Insert"));
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId, cdSyain));
             return ReturnCode.SUCCESS;
         }
     }

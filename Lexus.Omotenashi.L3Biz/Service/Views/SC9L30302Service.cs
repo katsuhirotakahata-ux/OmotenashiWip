@@ -373,6 +373,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public Visitor GetVisitorInfo(CommonKey ck, int rttId, int chipNo)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             var wrapper = new Func<DataRow, string, object, object>((row, colName, def) =>
             {
                 if (row[colName] == DBNull.Value)
@@ -385,7 +387,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 }
             });
 
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetVisitorInfo"));
             var dt = DbContext.SC9L30302.GetVisitorInfo(ck.KaisyaCd, ck.TenpoCd, rttId, chipNo);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetVisitorInfo"));
             if (dt.Rows.Count > 0)
             {
                 var row = dt.Rows[0];
@@ -463,6 +467,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 }
 
                 // 同伴者画像
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCompanionImages"));
                 visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id, chipNo)
                     .AsEnumerable()
                     .Select(r =>
@@ -473,11 +478,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                                 return r[SC9L30302Repository.MJ_SKAOIMG].ToString().Replace("\\", "/");
                         })
                     .ToList();
+                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetCompanionImages"));
                 
                 // 留意事項取得
                 if (visitor.notesFlag == "1")
                 {
+                    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetNotes"));
                     var notes = DbContext.SC9L30302.GetNotes(ck.KaisyaCd, ck.TenpoCd, visitor.cstmrId);
+                    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetNotes"));
                     if (notes.Rows.Count > 0)
                     {
                         visitor.notes = notes.AsEnumerable().Select(r =>
@@ -494,11 +502,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                         }).Aggregate((a, b) => a + b);
                     }
                 }
-                
+
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return visitor;
             }
             else
             {
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return new Visitor();
             }
         }
@@ -510,17 +520,30 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="areaCd"></param>
         public Area GetAreaData(CommonKey ck, string areaCd)
         {
-            if (Util.IsNullOrEmpty(areaCd))
-                return new Area();
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
+            if (Util.IsNullOrEmpty(areaCd))
+            {
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+                return new Area();
+            }
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAreaData"));
             var areaData = this.DbContext.SC9L30302.GetAreaData(ck.KaisyaCd, ck.TenpoCd, areaCd);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetAreaData"));
+
             var dict = CreateDict(areaData);
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
             SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_ENABLE_CAMERA);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
+
             // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
             if (smm == null || smm.SettingValue.Trim() != "1")
                 dict[areaCd].cameraCd = string.Empty;
 
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return JoinVisitorInfo(ck, dict).First();
         }
 
@@ -532,11 +555,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public IEnumerable<Area> GetAllAreas(CommonKey ck)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             // エリア情報取得
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAllAreas"));
             var allAreas = this.DbContext.SC9L30302.GetAllAreas(ck.KaisyaCd, ck.TenpoCd);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetAllAreas"));
+
             var dict = CreateDict(allAreas);
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
             SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_ENABLE_CAMERA);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
+
             // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
             if (smm == null || smm.SettingValue.Trim() != "1")
             {
@@ -546,6 +577,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 }
             }
 
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return JoinVisitorInfo(ck, dict);
         }
 
@@ -556,19 +588,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public IEnumerable<Staff> GetStaffData(CommonKey ck)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             var wrapper = new Func<DataRow, string, object, object>((row, colName, def) =>
             {
                 if (row[colName] == DBNull.Value)
                 {
+                    Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                     return def;
                 }
                 else
                 {
+                    Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                     return row[colName];
                 }
             });
 
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetStaffData"));
             var staffs = this.DbContext.SC9L30302.GetStaffData(ck.KaisyaCd, ck.TenpoCd);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetStaffData"));
 
             foreach (DataRow s in staffs.Rows)
             {
@@ -593,28 +631,44 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int GetDelayAlertTime(CommonKey ck)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
             SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_DELAY_ALERT_TIME);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
+
             if (model != null)
             {
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return Int32.Parse(model.SettingValue.Trim());
             }
             else
             {
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return 5;
             }
         }
 
         public int GetAutoRefreshInterval(CommonKey ck)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
             SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_AUTO_REFRESH_INTERVAL);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
+
             if (model != null)
             {
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return Int32.Parse(model.SettingValue.Trim());
             }
             else
             {
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return 10;
             }
         }
@@ -627,12 +681,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int RegistOutside(CommonKey ck, RegistOutside ro)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-VisitorTenpoOut-Set"));
             var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-VisitorTenpoOut-Set"));
+
             if (ret == ReturnCode.SUCCESS)
             {
                 ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ExistKbn);
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return ReturnCode.SUCCESS;
             }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
 
@@ -644,13 +706,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-VisitorAreaSetPosi-Set"));
             var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-VisitorAreaSetPosi-Set"));
             if (ret == ReturnCode.SUCCESS)
             {
                 // 人エリア移動通知
                 ServiceContext.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, ck, va.RttCd, va.ChipNo, prevTAreaCd, va.TAreaCd);
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return ReturnCode.SUCCESS;
             }
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
 
@@ -677,7 +745,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             dto.DtSakusei = now;
             dto.DtKosin = now;
 
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, dto.TableName + "-Insert"));
             DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-Insert"));
+
             return ReturnCode.SUCCESS;
         }
 
@@ -689,18 +760,25 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int SetStaffBindInfo(CommonKey ck, CombineSCInfo cs)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             string ret = string.Empty;
             var context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
             if (cs.operationKbn == SC_REGIST)
             {
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateOutaiSC"));
                 ret = context.NotifyVisitInfomationService.UpdateOutaiSC(cs.rttCd, cs.syainCd);
+                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateOutaiSC"));
                 // ステータスを応対中に更新
                 RegistStaffSchedule(ck, cs.syainCd, L3Constant.DB.KB_SCHEDULE.SERVING);
             }
             else if (cs.operationKbn == SC_CANCEL)
             {
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-UpdateOutaiSC"));
                 ret = context.NotifyVisitInfomationService.UpdateOutaiSC(cs.rttCd, null);
+                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-UpdateOutaiSC"));
+
                 // ステータスを出勤中に更新
                 RegistStaffSchedule(ck, cs.syainCd, L3Constant.DB.KB_SCHEDULE.OFFICE_IN); 
             }
@@ -713,6 +791,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 var result = ServiceContext.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, ck, cs.rttCd);
                 // SC在店設定変更通知
                 ServiceContext.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
+
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return ReturnCode.SUCCESS;
             }
             else
@@ -730,6 +810,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int SetMansekiFlag(CommonKey ck, string areaCd, string kbManseki)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             // 入力チェック
             if (ck == null)
             {
@@ -767,6 +849,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             if (count == 1) // 1件更新
             {
                 ServiceContext.L3PushNotify.SendNotifyTenpoAreaFull(FUNC_ID, ck, areaCd);
+
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return ReturnCode.SUCCESS;
             }
             else
@@ -785,6 +869,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int MergeChip(CommonKey ck, int rttId, decimal chipNo, string areaCd)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             var integration = "1";
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
@@ -792,6 +878,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             l0context.VisitorChipService.SetCopyChip(ck.KaisyaCd, ck.TenpoCd, rttId, -1, chipNo, integration, areaCd);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, "TVWL310T-Update-KB_DELETE"));
 
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ReturnCode.SUCCESS;
         }
 
@@ -815,6 +902,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int SetTodoStatus(CommonKey ck, int rttId, string category)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             var dto = new TodoHistoryT_DTO(FUNC_ID, UserId);
             if (category == "1")
             {
@@ -829,14 +918,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             dto.CdKaisya = ck.KaisyaCd;
             dto.CdTenpo = ck.TenpoCd;
             dto.CdRtt = rttId;
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, dto.TableName + "-CountRow"));
             var count = DbContext.CountRow<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-CountRow"));
+
             if (count == 0) {
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, dto.TableName + "-Insert"));
                 DbContext.Insert<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-Insert"));
             }
             else {
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, dto.TableName + "-Update"));
                 DbContext.Update<TodoHistoryT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-Update"));
             }
             ServiceContext.L3PushNotify.SendNotifyTodo(FUNC_ID, ck, rttId);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ReturnCode.SUCCESS;
         }
 
@@ -850,7 +949,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         private IEnumerable<Area> JoinVisitorInfo(CommonKey ck, Dictionary<string, Area> dict)
         {
             // 来店者情報取得
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAllVisitors"));
             var allVisitors = this.DbContext.SC9L30302.GetAllVisitors(ck.KaisyaCd, ck.TenpoCd);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetAllVisitors"));
+
             foreach (DataRow row in allVisitors.Rows)
             {
                 var tarea = row[TenpoAreaM_DTO.CD_TAREA].ToString();
@@ -972,7 +1074,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                         dict[tarea].dispAreaNo.Add(Decimal.ToInt32((decimal)row[VisitorDispAreaM_DTO.NO_DISPAREA]));
                     }
                 }
+
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTableNums"));
                 var dt = DbContext.SC9L30302.GetTableNums(row[TenpoAreaM_DTO.CD_KAISYA].ToString(), row[TenpoAreaM_DTO.CD_TENPO].ToString(), tarea);
+                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetTableNums"));
+
                 dict[tarea].tables = dt.AsEnumerable()
                     .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = Decimal.ToInt32((decimal)r[TenpoAreaTableM_DTO.NO_PEOPLE]) })
                     .ToList();
