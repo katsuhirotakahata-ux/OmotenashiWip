@@ -696,6 +696,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_GCAMERA");
             sb.AppendLine("  , MJ_GCAMERANM");
             sb.AppendLine("  , CD_PAREA");
+            sb.AppendLine("  , NO_DISPODR");
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL201M");
             sb.AppendLine("WHERE");
@@ -705,6 +706,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  CD_GCAMERA");
             sb.AppendLine("  , MJ_GCAMERANM");
             sb.AppendLine("  , CD_PAREA");
+            sb.AppendLine("  , NO_DISPODR");
+            sb.AppendLine("ORDER BY NO_DISPODR");
 
             command.CommandText = sb.ToString();
 
