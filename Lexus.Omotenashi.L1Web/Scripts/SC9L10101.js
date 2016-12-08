@@ -53,7 +53,7 @@ SC9L10101.load = function (date) {
     },
     error: function (XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      $("#divLoadingIcon").hide();
+      $('#divLoadingIcon').hide();
       dfd.reject('ToDoリストの読み込みに失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
     }
   });
@@ -62,7 +62,7 @@ SC9L10101.load = function (date) {
 
 SC9L10101.setReservationList = function (data) {
   if (data.reservationList == null) {
-    $("#divLoadingIcon").hide();
+    $('#divLoadingIcon').hide();
     return;
   }
   $('#chip-list').find('div').remove();
@@ -155,7 +155,7 @@ SC9L10101.setReservationList = function (data) {
 
     $('#chip-list').append(chip);
   }
-  $("#divLoadingIcon").hide();
+  $('#divLoadingIcon').hide();
 }
 
 SC9L10101.setFilter = function (data) {
@@ -204,7 +204,7 @@ SC9L10101.openSmbWindow = function (smbUrl) {
 }
 //
 function dateSubmit() {
-    $("#divLoadingIcon").show();
+    $('#divLoadingIcon').show();
     SC9L10101.load($('#SC9L10101-datepicker').val());
 }
 //
@@ -323,12 +323,12 @@ $(function () {
     });
     // 名前検索機能
     $('#kensaku').click(function () {
-        var name = $('#okyaku').val().replace(/\s+/g, "");
+        var name = $('#okyaku').val().replace(/\s+/g, '');
         name = changeKatakana(name);
         name = changeHankaku(name);
         $('.reservation-chip').hide();
         $('.reservation-chip').each(function () {
-            var okyakuName = $(this).find('.mojitest').text().replace(/\s+/g, "");
+            var okyakuName = $(this).find('.mojitest').text().replace(/\s+/g, '');
             okyakuName = changeKatakana(okyakuName);
             okyakuName = changeHankaku(okyakuName);
             // 名前に検索文字が含まれていたら表示
@@ -338,19 +338,19 @@ $(function () {
         });
     });
     // グラフ表示
-    $("#graph-open").click(function() {
+    $('#graph-open').click(function() {
       SC9L10101.openGraphDialog();
     });
     $(document).ready(function () {
-      $("#divLoadingIcon").show();
+      $('#divLoadingIcon').show();
       SC9L10101.load();
     });
     // 顧客車両検索画面を開きます。
-    $(document).on("click", "#newButton", function () {
+    $(document).on('click', '#newButton', function () {
 
       $('#divLoadingIcon').show();
 
-      SC9L00402.Show("1",
+      SC9L00402.Show('',
           function () {
             $('#divLoadingIcon').hide();
             $('#overlay').show();
@@ -371,7 +371,7 @@ $(function () {
           });
     });
     // オーバーレイ押下
-    $("#overlay").on("click", function () {
+    $('#overlay').on('click', function () {
 
       // 顧客車両検索画面
       if ($('#POPUP_SC9L00402').is(':visible')) {
