@@ -170,6 +170,81 @@ namespace Lexus.Omotenashi.L2DbAccess
                 throw ex;
             }
         }
+
+        /// <summary>
+        /// 顔認証登録結果の登録
+        /// </summary>
+        /// <param name="IdKaoTuuti">顔通知ID</param>
+        /// <param name="IdKaoTouroku">顔登録ID</param>
+        /// <returns></returns>
+        public int UpdateKaotorokuCodeForIdKaoTuuti(string IdKaoTuuti, string IdKaoTouroku)
+        {
+            int ret;
+            //顔通知履歴
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("UPDATE TVWL226T");
+                sql.AppendLine("SET");
+                sql.AppendLine("  CD_KAOTOROKU = :CD_KAOTOROKU");
+                sql.AppendLine("     , DT_KOSIN = SYSDATE ");
+                sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("WHERE");
+                sql.AppendLine("  CD_KAOTUTI = :CD_KAOTUTI");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAOTUTI", IdKaoTuuti);
+                command.Add(":CD_KAOTOROKU", IdKaoTouroku);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+
+                ret = this.ExecuteNonQuery(command);
+
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// 顔認証登録結果の登録
+        /// </summary>
+        /// <param name="IdNonNotification">顔認証非通知ID</param>
+        /// <param name="IdKaoTouroku">顔登録ID</param>
+        /// <returns></returns>
+        public int UpdateKaotorokuCodeForIdNonNotification(string IdNonNotification, string IdKaoTouroku)
+        {
+            int ret;
+            //顔認証非通知設定
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("UPDATE TVWL229T");
+                sql.AppendLine("SET");
+                sql.AppendLine("  CD_KAOTOROKU = :CD_KAOTOROKU");
+                sql.AppendLine("     , DT_KOSIN = SYSDATE ");
+                sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("WHERE");
+                sql.AppendLine("  CD_KAOHTT = :CD_KAOHTT");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAOHTT", IdNonNotification);
+                command.Add(":CD_KAOTOROKU", IdKaoTouroku);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+
+                ret = this.ExecuteNonQuery(command);
+
+                return ret;
+            }
+        }
+
         #endregion
     }
 }
