@@ -84,7 +84,7 @@ $(function () {
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
         var flgToho = $("#flgToho").val();
-        //var visitPurposeSel = $("#visitPurposeSel").val();
+        var visitPurposeSel = $("#visitPurposeSel").val();
         var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 
@@ -144,7 +144,7 @@ function BindRowCliceEvent() {
         var NoTel = $("#item_NoTel", this).val().trim();
         var CdDcstmr = $("#item_CdDcstmr", this).val();
         var flgToho = $("#flgToho").val();
-        //var visitPurposeSel = $("#visitPurposeSel").val();
+        var visitPurposeSel = $("#visitPurposeSel").val();
         var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 
