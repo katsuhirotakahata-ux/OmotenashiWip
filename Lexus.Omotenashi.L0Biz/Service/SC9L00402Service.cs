@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
@@ -10,9 +7,6 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using System.Configuration;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -41,14 +35,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="tuutiDt">通知日</param>
+        /// 
         /// <returns></returns>
-        public List<SC9L00402Detail> GetInitData(string kaisyaCd, string tenpoCd, string tuutiDt)
+        public List<SC9L00402SelectItems> GetInitData(string kaisyaCd, string tenpoCd)
         {
-            List<SC9L00402Detail> dto = new List<SC9L00402Detail>();
+            List<SC9L00402SelectItems> dto = new List<SC9L00402SelectItems>();
 
-            //DataTable dt = this.DbContext.SC9L20123Repository.GetCarAndCostomerInfoList(kaisyaCd, tenpoCd, tuutiDt);
-            //CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+            DataTable dt = this.DbContext.SC9L00402.GetGetoCameraMaster(kaisyaCd, tenpoCd);
+            CommonUtil.SetDTOListValueFromDataTable(dto, dt);
 
             return dto;
         }

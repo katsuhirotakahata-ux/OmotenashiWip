@@ -14,6 +14,21 @@ $(function () {
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
 
+        if ($("#flgToho").val() == "0")
+        {
+            if (noSeiriNo == "" && KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == "") {
+                alert('noSeiriNo == "" && KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == ""');
+                CloseLoading();
+                return false;
+            }
+        } else {
+            if (KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == "") {
+                alert('KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == ""');
+                CloseLoading();
+                return false;
+            }
+        }
+
         $.ajax({
             type: "POST",
             cache: false,
