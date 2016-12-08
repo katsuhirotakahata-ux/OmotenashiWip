@@ -299,6 +299,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // おもてなし_車両基本
             this.ServiceContext.OmotenashiSyaryoService.CreateUpdate(Syaryo);
+            car.CdVcl = Syaryo.CdVcl;
 
             // 顧客関連性
             this.ServiceContext.OmotenashiKokyakuService.CreateUpdateRelation(Syaryo.CdVcl, Syaryo.CdCstmr, car.CdRiyousya);
