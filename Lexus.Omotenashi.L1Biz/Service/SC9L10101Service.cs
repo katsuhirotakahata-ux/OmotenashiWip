@@ -67,6 +67,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             int graphTime = 0;
             foreach (SC9L10101DTO dto in list)
             {
+                // ステータスがnullの場合、01をセットする
+                if (dto.CdStatus == null)
+                {
+                    dto.CdStatus = "01";
+                }
                 while (int.Parse(dto.TmYotei) > graphTime){
                     if (graphTime > 0)
                     {
