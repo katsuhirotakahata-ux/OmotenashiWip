@@ -57,6 +57,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.MJ_SYAMEI");
                 sql.AppendLine("     , TVWL101T.KJ_COLOR");
                 sql.AppendLine("     , TVWL101T.CD_MOKUTEKI");
+                sql.AppendLine("     , TVWL221M.KB_MOKUTEKI");
                 sql.AppendLine("     , TVWL101T.MJ_MOKUP");
                 sql.AppendLine("     , TVWL101T.CD_NYUSYUKKO");
                 sql.AppendLine("     , TVWL105M.MJ_NYUSYUKKO");
@@ -89,6 +90,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    ON MEIGI.CD_CSTMR = TVWL013T.CD_CSTMR");
                 sql.AppendLine("  LEFT JOIN TVWL010T SIYOSYA");
                 sql.AppendLine("    ON SIYOSYA.CD_CSTMR = TVWL013T.CD_KANRENCSTMR");
+                sql.AppendLine("  LEFT JOIN TVWL221M");
+                sql.AppendLine("    ON TVWL101T.CD_KAISYA = TVWL221M.CD_KAISYA");
+                sql.AppendLine("   AND TVWL101T.CD_TENPO = TVWL221M.CD_TENPO");
+                sql.AppendLine("   AND TVWL101T.CD_MOKUTEKI = TVWL221M.CD_MOKUTEKI");
                 sql.AppendLine("  LEFT JOIN TVWL105M");
                 sql.AppendLine("    ON TVWL101T.CD_KAISYA = TVWL105M.CD_KAISYA");
                 sql.AppendLine("   AND TVWL101T.CD_TENPO = TVWL105M.CD_TENPO");

@@ -90,8 +90,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                 }
                 // 件数作成
-                model.totalReservation++;
-                if (dto.CdMokuteki == "10")
+
+                if (dto.CdStatus == "01")
+                {
+                    model.totalReservation++;
+                }
+                if (dto.KbMokuteki == "1")
                 {
                     if (dto.CdStatus == "01")
                     {
@@ -99,7 +103,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     graphData.serviceCount++;
                 }
-                else if (dto.CdMokuteki == "20")
+                else if (dto.KbMokuteki == "2")
                 {
                     if (dto.CdStatus == "01")
                     {
@@ -107,7 +111,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     graphData.sensyaCount++;
                 }
-                else if (dto.CdMokuteki == "30")
+                else if (dto.KbMokuteki == "3")
                 {
                     if (dto.CdStatus == "01")
                     {
@@ -115,7 +119,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     }
                     graphData.syodanCount++;
                 }
-                else if (dto.CdMokuteki == "99")
+                else if (dto.KbMokuteki == "4")
                 {
                     if (dto.CdStatus == "01")
                     {
