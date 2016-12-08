@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
@@ -52,6 +53,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // アプリケーションパス
             ViewBag.BaseUrl = "http://" + Request.Url.Authority +
                 Request.ApplicationPath.TrimEnd('/');
+
+            // エラーメッセージ
+            ViewBag.ErrMsg0 = Message[Msg.MSG30302001]; // 退店登録API失敗時のエラーメッセージ
+            ViewBag.ErrMsg1 = Message[Msg.MSG30302002]; // エリア移動失敗時のエラーメッセージ
+            ViewBag.ErrMsg2 = Message[Msg.MSG30302003]; // SC社員紐づけAPI失敗時のエラーメッセージ
+            ViewBag.ErrMsg3 = Message[Msg.MSG30302004]; // SC社員紐づけ解除API失敗時のエラーメッセージ
+            ViewBag.ErrMsg4 = Message[Msg.MSG30302005]; // 満席状態登録API失敗時のエラーメッセージ
 
             Model = new SC9L30302Model();
             /*
