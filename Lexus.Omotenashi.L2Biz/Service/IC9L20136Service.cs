@@ -157,14 +157,23 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             foreach (DataRow item in dtKaoHtt.Rows)
             {
-                list.Add(new IC9L20136ResponseXmlData.ResultLinkingInformation()
+                if (string.IsNullOrEmpty(item["CD_KAOTOROKU"].ToString()) ||
+                    string.IsNullOrEmpty(item["CD_KAOHTT"].ToString()) ||
+                    string.IsNullOrEmpty(item["MJ_SKAOIMG"].ToString()))
                 {
-                    IdKaoTouroku = item["CD_KAOTOROKU"].ToString(),
-                    IdCustomer = "0",
-                    IdKaoTuuti = item["CD_KAOTUTI"].ToString(),
-                    MjKaoImageSPath = item["MJ_SKAOIMG"].ToString(),
-                    IdNonNotification = item["CD_KAOHTT"].ToString()
-                });
+                    Log.Error("顔非通知ID(" + item["CD_KAOHTT"].ToString() + ")に不正データが存在する");
+                }
+                else
+                {
+                    list.Add(new IC9L20136ResponseXmlData.ResultLinkingInformation()
+                    {
+                        IdKaoTouroku = item["CD_KAOTOROKU"].ToString(),
+                        IdCustomer = "0",
+                        IdKaoTuuti = item["CD_KAOTUTI"].ToString(),
+                        MjKaoImageSPath = item["MJ_SKAOIMG"].ToString(),
+                        IdNonNotification = item["CD_KAOHTT"].ToString()
+                    });
+                }
             }
 
             // 顔認証紐付結果取得
