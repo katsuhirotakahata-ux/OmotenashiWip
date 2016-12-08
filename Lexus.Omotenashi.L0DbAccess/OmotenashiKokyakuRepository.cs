@@ -138,7 +138,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // パラメータ構築
                     command.Add(":CD_CSTMR", dto.CdCstmr);
                     command.Add(":CD_DCSTMR", dto.CdDcstmr ?? string.Empty);
-                    command.Add(":CD_KAISYA", dto.CdKaisya);
+                    command.Add(":CD_KAISYA", dto.CdKaisya ?? string.Empty);
                     command.Add(":KN_OKYAKUSE", dto.KnOkyakuse ?? string.Empty);
                     command.Add(":KN_OKYAKUME", dto.KnOkyakume ?? string.Empty);
                     command.Add(":KJ_OKYAKUM", dto.KjOkyakum ?? string.Empty);
@@ -151,7 +151,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":KJ_KYAYOBI1", dto.KjKyayobi1 ?? string.Empty);
                     command.Add(":KJ_KYYOBIT2", dto.KjKyyobit2 ?? string.Empty);
                     command.Add(":KJ_KYAYOBI2", dto.KjKyayobi2 ?? string.Empty);
-                    command.Add(":CD_KAOTOROKU", dto.CdKaotoroku);
+                    command.Add(":CD_KAOTOROKU", ChangeNulltoDBNull(dto.CdKaotoroku));
                     command.Add(":MJ_SKAOIMG", dto.MjSkaoimg ?? string.Empty);
                     command.Add(":MJ_LKAOIMG", dto.MjLkaoimg ?? string.Empty);
                     command.Add(":MJ_RTMEMO", dto.MjRtmemo ?? string.Empty);
@@ -169,6 +169,20 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             return ret;
+        }
+
+        /// <summary>
+        /// nullをDBNullに変換して返す
+        /// </summary>
+        /// <param name="value">object</param>
+        /// <returns>object</returns>
+        private object ChangeNulltoDBNull(object value)
+        {
+            if (value == null)
+            {
+                return DBNull.Value;
+            }
+            return value;
         }
 
         /// <summary>

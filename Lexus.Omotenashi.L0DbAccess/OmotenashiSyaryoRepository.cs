@@ -247,6 +247,80 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
 
         }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        /// <returns>車両ID</returns>
+        public decimal GetCdVcl(TVWL011TDTO dto)
+        {
+            decimal cdVcl = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  CD_VCL");
+                sb.AppendLine("  , CD_CSTMR");
+                sb.AppendLine("  , CD_KAISYA");
+                sb.AppendLine("  , CD_NORIKUSI");
+                sb.AppendLine("  , KJ_RIKUSIM");
+                sb.AppendLine("  , KB_NOSYASYU");
+                sb.AppendLine("  , CD_NOGYOTAI");
+                sb.AppendLine("  , CD_NOGYOTAID");
+                sb.AppendLine("  , NO_NOSEIRI");
+                sb.AppendLine("  , MJ_SYAMEI");
+                sb.AppendLine("  , MJ_COLOR");
+                sb.AppendLine("  , DD_SYOTORO");
+                sb.AppendLine("  , CD_HANKAISY");
+                sb.AppendLine("  , CD_HANTENPO");
+                sb.AppendLine("  , MJ_FRAMEKAT");
+                sb.AppendLine("  , NO_FRAME");
+                sb.AppendLine("  , DT_SAKUSEI");
+                sb.AppendLine("  , DT_KOSIN");
+                sb.AppendLine("  , CD_SKSISYA");
+                sb.AppendLine("  , CD_KSNSYA");
+                sb.AppendLine("  , CD_SKSIKINO");
+                sb.AppendLine("  , CD_KSNKINO");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TVWL011T");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("  CD_CSTMR = :CD_CSTMR");
+                sb.AppendLine("  AND RTRIM(KJ_RIKUSIM,' 　') = :KJ_RIKUSIM");
+                sb.AppendLine("  AND TRIM(KB_NOSYASYU) = :KB_NOSYASYU");
+                sb.AppendLine("  AND TRIM(CD_NOGYOTAID) = :CD_NOGYOTAID");
+                sb.AppendLine("  AND TRIM(NO_NOSEIRI) = :NO_NOSEIRI");
+                sb.AppendLine("ORDER BY");
+                sb.AppendLine("  CD_VCL");
+
+                command.CommandText = sb.ToString();
+                command.Add(":CD_CSTMR", dto.CdCstmr);
+                command.Add(":KJ_RIKUSIM", dto.KjRikusim ?? string.Empty);
+                command.Add(":KB_NOSYASYU", dto.KbNosyasyu ?? string.Empty);
+                command.Add(":CD_NOGYOTAID", dto.CdNogyotaid ?? string.Empty);
+                command.Add(":NO_NOSEIRI", dto.NoNoseiri ?? string.Empty);
+
+                // 実行
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    try
+                    {
+                        cdVcl = (decimal)dt.Rows[0]["CD_VCL"];
+                    }
+                    catch (Exception)
+                    {
+                        cdVcl = 0;
+                    }
+                }
+            }
+
+            return cdVcl;
+
+        }
         #endregion
     }
 }
