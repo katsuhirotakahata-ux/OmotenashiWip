@@ -111,7 +111,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" WHERE TVWL101T.CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND TVWL101T.CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU");
-                sql.AppendLine("   AND (TVWL101T.CD_NYUSYUKKO = '10'");
+                sql.AppendLine("   AND (TVWL101T.CD_NYUSYUKKO IS NULL");
+                sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '10'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '12'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '14'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '23'");
