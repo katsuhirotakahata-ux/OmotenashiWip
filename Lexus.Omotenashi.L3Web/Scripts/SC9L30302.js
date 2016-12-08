@@ -1091,7 +1091,9 @@ $(function () {
     app.isTakaoka = L30302Model.Setting.IsTakaoka;
     // 画面自動更新
     setTimeout(function () {
-        location.reload();
+        biz.updateAll().done(function (d) {
+            biz.getSchedule()
+        });
     }, L30302Model.Setting.AutoRefreshInterval * 1000 * 60);
     // ビジネス処理クラス生成
     biz = new L30302Biz(app);

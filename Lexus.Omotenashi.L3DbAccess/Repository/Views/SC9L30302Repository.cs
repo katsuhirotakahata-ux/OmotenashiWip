@@ -622,7 +622,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        public DataTable GetNotes(string kaisyaCd, string tenpoCd, int cstmrCd)
+        public DataTable GetNotes(string kaisyaCd, string tenpoCd, decimal cstmrCd)
         {
             var dt = new DataTable();
 

@@ -98,9 +98,27 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpGet]
         public ActionResult GetAllData()
         {
-            var ret = GetAllDataRaw();
+            try
+            {
+                var ret = GetAllDataRaw();
 
-            return Json(ret, JsonRequestBehavior.AllowGet);
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
 
         /// <summary>
@@ -111,31 +129,49 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult GetAreaData(string areaCd)
         {
-            var ck = CreateCommonKey();
-            var ret = Context.SC9L30302.GetAreaData(ck, areaCd);
-            var l0context = new L0ServiceContext(FUNC_ID, Context);
-            var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd, new [] { areaCd });
-            if (available.Result == ReturnCode.SUCCESS)
+            try
             {
-                var seat = Array.Find(available.FreeAreaData, s => s.Cd == ret.areaCd.Trim());
-                if (seat != null)
+                var ck = CreateCommonKey();
+                var ret = Context.SC9L30302.GetAreaData(ck, areaCd);
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+                var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd, new[] { areaCd });
+                if (available.Result == ReturnCode.SUCCESS)
                 {
-                    ret.count = seat.EmptyTable;
-                }
-            }
-            var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd, new[] { areaCd });
-            if (tableInfo.Result == ReturnCode.SUCCESS)
-            {
-                var seat = Array.Find(tableInfo.AreaData, a => a.Cd == ret.areaCd.Trim());
-                if (seat != null)
-                {
-                    foreach (var ti in seat.TableData)
+                    var seat = Array.Find(available.FreeAreaData, s => s.Cd == ret.areaCd.Trim());
+                    if (seat != null)
                     {
-                        ret.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
+                        ret.count = seat.EmptyTable;
                     }
                 }
+                var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd, new[] { areaCd });
+                if (tableInfo.Result == ReturnCode.SUCCESS)
+                {
+                    var seat = Array.Find(tableInfo.AreaData, a => a.Cd == ret.areaCd.Trim());
+                    if (seat != null)
+                    {
+                        foreach (var ti in seat.TableData)
+                        {
+                            ret.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
+                        }
+                    }
+                }
+                return Json(ret);
             }
-            return Json(ret);
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
 
         /// <summary>
@@ -160,13 +196,31 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult GetVisitorInfo(string rttCd, string chipNo)
         {
-            var ck = CreateCommonKey();
-            int cd;
-            var no = Int32.Parse(chipNo);
-            Int32.TryParse(rttCd, out cd);
-            var ret = Context.SC9L30302.GetVisitorInfo(ck, cd, no);
+            try
+            {
+                var ck = CreateCommonKey();
+                int cd;
+                var no = Int32.Parse(chipNo);
+                Int32.TryParse(rttCd, out cd);
+                var ret = Context.SC9L30302.GetVisitorInfo(ck, cd, no);
 
-            return Json(ret);
+                return Json(ret);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
 
         /// <summary>
@@ -275,10 +329,28 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpGet]
         public ActionResult GetSchedule()
         {
-            //TBV0214M@ai21j
-            var ck = CreateCommonKey();
-            var ret = Context.SC9L30302.GetStaffData(ck);
-            return Json(ret, JsonRequestBehavior.AllowGet);
+            try
+            {
+                //TBV0214M@ai21j
+                var ck = CreateCommonKey();
+                var ret = Context.SC9L30302.GetStaffData(ck);
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
 
         /// <summary>
