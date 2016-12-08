@@ -37,12 +37,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public decimal NoDispodr { get; set; }
 
         /// <summary>
-        /// 容量単位
-        /// </summary>
-        [Column("CAPACITY_TANNI")]
-        public string CapacityTanni { get; set; }
-
-        /// <summary>
         /// 容量
         /// </summary>
         [Column("CAPACITY_TABLE")]

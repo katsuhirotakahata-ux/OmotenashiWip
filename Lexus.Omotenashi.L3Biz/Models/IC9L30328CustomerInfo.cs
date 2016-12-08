@@ -54,13 +54,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         [Column("KJ_TANSCPMEI")]
         public string TantoSCPMei { get; set; }
 
-#if false
         /// <summary>
-        /// 表示順序
+        /// 受付時来店目的コード
         /// </summary>
-        [Column("EMPTY_TABLE")]
-        public decimal f { get; set; }
-#endif
+        [Column("CD_UMOKUTEKI")]
+        public string Mokuteki { get; set; }
 
         /// <summary>
         /// 顔画像
@@ -85,6 +83,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("MJ_RTMEMO")]
         public string RTMemo { get; set; }
+
+        /// <summary>
+        /// 商談メモ
+        /// </summary>
+        [Column("MJ_ZYUYOMEM")]
+        public string SDMemo { get; set; }
 
         /// <summary>
         /// 呈茶実績

@@ -56,60 +56,40 @@ namespace Lexus.Omotenashi.L3Web.WebService
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 
-#if false
-            paraXml =  "<?xml version=\"1.0\" encoding=\"utf-16\"?>";
-            paraXml += "            <Request xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">";
-            paraXml += "                <Head>";
-            paraXml += "                    <TransmissionDate>2016/12/06 13:33:20</TransmissionDate>";
-            paraXml += "                </Head>";
-            paraXml += "                <Detail>";
-            paraXml += "                    <CdKaisya>L3</CdKaisya>";
-            paraXml += "                    <CdTenpo>301</CdTenpo>";
-            paraXml += "                </Detail>";
-            paraXml += "            </Request>";
-#endif
-            using (StringReader reader = new StringReader(paraXml))
+            try
             {
-                try
-                {
-                    // サービスコンテキスト
-                    l3ServiceContext = new L3ServiceContext(FUNC_ID);
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
-                    try
-                    {
-                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L30326RequestXmlData));
-                        xmlData = (IC9L30326RequestXmlData)inXml.Deserialize(reader);
-                    }
-                    catch (Exception e)
-                    {
-                        throw new XmlException();
-                    }
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30326RequestXmlData));
+                    xmlData = (IC9L30326RequestXmlData)inXml.Deserialize(reader);
+                }
 
-                    // リクエストデータの項目チェックを実施
-                    l3ServiceContext.IC9L30326Service.CheckXmlData(xmlData);
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30326Service.CheckXmlData(xmlData);
 
-                    // エリア一覧情報の取得
-                    tAreaList = l3ServiceContext.IC9L30326Service.GetTAreaInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
-                }
-                catch (WebServiceException wex)     // 引数エラー
-                {
-                    resultCode = wex.ResultCode;
-                    message = wex.Message;
-                    //tAreaList = new List<IC9L30326AreaInfoData>();
-                    Log.Error(wex.Message);
-                }
-                catch (XmlException xmlEx)          // XMLエラー
-                {
-                    Log.Error(xmlEx.Message);
-                    resultCode = WebServiceUtil.XmlError;
-                    message = xmlEx.Message;
-                }
-                catch (Exception e)                 // DB例外エラー
-                {
-                    resultCode = WebServiceUtil.SystemError;
-                    message = e.Message;
-                    Log.Error(e.Message);
-                }
+                // エリア一覧情報の取得
+                tAreaList = l3ServiceContext.IC9L30326Service.GetTAreaInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
             }
 
             // ResponseXML生成
@@ -203,65 +183,43 @@ namespace Lexus.Omotenashi.L3Web.WebService
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 
-#if false
-            paraXml =  "<?xml version=\"1.0\" encoding=\"utf-16\"?>";
-            paraXml += "            <Request xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">";
-            paraXml += "                <Head>";
-            paraXml += "                    <TransmissionDate>2016/12/06 13:33:20</TransmissionDate>";
-            paraXml += "                </Head>";
-            paraXml += "                <Detail>";
-            paraXml += "                    <CdKaisya>L3</CdKaisya>";
-            paraXml += "                    <CdTenpo>301</CdTenpo>";
-            paraXml += "                    <CdNotifyVisit>13030301</CdNotifyVisit>";
-            paraXml += "                    <CustomerId>13030300</CustomerId>";
-            paraXml += "                </Detail>";
-            paraXml += "            </Request>";
-#endif
-
-            using (StringReader reader = new StringReader(paraXml))
+            try
             {
-                try
-                {
-                    // サービスコンテキスト
-                    l3ServiceContext = new L3ServiceContext(FUNC_ID);
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
-                    try
-                    {
-                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L30328RequestXmlData));
-                        xmlData = (IC9L30328RequestXmlData)inXml.Deserialize(reader);
-                    }
-                    catch (Exception e)
-                    {
-                        throw new XmlException();
-                    }
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30328RequestXmlData));
+                    xmlData = (IC9L30328RequestXmlData)inXml.Deserialize(reader);
+                }
 
-                    // リクエストデータの項目チェックを実施
-                    l3ServiceContext.IC9L30328Service.CheckXmlData(xmlData);
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30328Service.CheckXmlData(xmlData);
 
-                    // 顧客情報の取得
-                    custmerInfo = l3ServiceContext.IC9L30328Service.GetCustomerInfo(xmlData.Detail.CdKaisya, 
-                                                                                    xmlData.Detail.CdTenpo, 
-                                                                                    xmlData.Detail.CdNotifyVisit, 
-                                                                                    xmlData.Detail.CustomerId);
-                }
-                catch (WebServiceException wex)     // 引数エラー
-                {
-                    resultCode = wex.ResultCode;
-                    message = wex.Message;
-                    Log.Error(wex.Message);
-                }
-                catch (XmlException xmlEx)          // XMLエラー
-                {
-                    Log.Error(xmlEx.Message);
-                    resultCode = WebServiceUtil.XmlError;
-                    message = xmlEx.Message;
-                }
-                catch (Exception e)                 // DB例外エラー
-                {
-                    resultCode = WebServiceUtil.SystemError;
-                    message = e.Message;
-                    Log.Error(e.Message);
-                }
+                // 顧客情報の取得
+                custmerInfo = l3ServiceContext.IC9L30328Service.GetCustomerInfo(xmlData.Detail.CdKaisya, 
+                                                                                xmlData.Detail.CdTenpo, 
+                                                                                xmlData.Detail.CdNotifyVisit, 
+                                                                                xmlData.Detail.CustomerId);
+            }
+            catch (WebServiceException wex)         // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                     // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
             }
 
             // ResponseXML生成

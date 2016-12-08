@@ -231,11 +231,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     }
                 }
 
-                // BussinessInfo値の設定
-                createRespDetail.CustomerInfo.BusinessInfo = new IC9L30328ResponseXmlData.BusinessInfo()
+                if (customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NEGOTIATION)  // 受付時来店目的が[商談]の場合
                 {
-                    Memo = customerInfo.RTMemo
-                };
+                    // BussinessInfo値の設定
+                    createRespDetail.CustomerInfo.BusinessInfo = new IC9L30328ResponseXmlData.BusinessInfo()
+                    {
+                        Memo = customerInfo.SDMemo
+                    };
+                }
             }
 
             //Header,Detailにセットした値をResponseに反映

@@ -67,10 +67,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("       L225T.KN_SIYOMEI, ");
                 sql.AppendLine("       L225T.KJ_TANSCMEI, ");
                 sql.AppendLine("       L225T.KJ_TANSCPMEI, ");
+                sql.AppendLine("       L225T.CD_UMOKUTEKI, ");
                 sql.AppendLine("       L226T.MJ_SKAOIMG, ");
                 sql.AppendLine("       L012T.MJ_RYUUI, ");
                 sql.AppendLine("       L301T.DT_TJISSEKI, ");
-                sql.AppendLine("       L010T.MJ_RTMEMO ");
+                sql.AppendLine("       L010T.MJ_RTMEMO, ");
+                sql.AppendLine("       L101T.MJ_ZYUYOMEM ");
                 sql.AppendLine("  FROM TVWL225T L225T                     -- 来店通知 ");
                 sql.AppendLine(" INNER JOIN TVWL227T L227T                -- 来店_客リスト ");
                 sql.AppendLine("    ON L225T.CD_RTT = L227T.CD_RTT ");
@@ -93,11 +95,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("   AND L301T.CD_DRINK = L303M.CD_DRINK ");
                 sql.AppendLine(" INNER JOIN TVWL010T L010T                -- 顧客詳細 ");
                 sql.AppendLine("    ON L225T.CD_CSTMR = L010T.CD_CSTMR ");
-                sql.AppendLine("  LEFT JOIN TVWL012T L012T                 -- 留意事項 ");
+                sql.AppendLine("  LEFT JOIN TVWL012T L012T                -- 留意事項 ");
                 sql.AppendLine("    ON L225T.CD_KAISYA = L012T.CD_KAISYA ");
                 sql.AppendLine("   AND L225T.CD_TENPO = L012T.CD_TENPO ");
                 sql.AppendLine("   AND L225T.CD_CSTMR = L012T.CD_CSTMR ");
-                sql.AppendLine("   AND L012T.CD_KOTEI = '2' "); // Const
+                sql.AppendLine("   AND L012T.CD_KOTEI = :TENNAI ");
+                sql.AppendLine("  LEFT JOIN TVWL101T L101T                -- 来店予定リスト");
+                sql.AppendLine("   ON  L225T.CD_YOYAKU = L101T.CD_YOYAKU ");
                 sql.AppendLine(" ");
                 
                 command.CommandText = sql.ToString();
@@ -107,7 +111,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
-                //command.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+                command.Add(":TENNAI", L0Constant.TVWL012TConst.CD_KOTEI.TENNAI);
 
                 // 実行
                 this.Fill(dt, command);
