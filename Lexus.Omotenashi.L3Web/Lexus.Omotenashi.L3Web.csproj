@@ -132,7 +132,7 @@
     <Compile Include="Controllers\AtscLoginController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
-    <Compile Include="Controllers\DummyLoginTestController.cs" />
+    <Compile Include="Controllers\DebugWebServiceController.cs" />
     <Compile Include="Controllers\OC9L00206Controller.cs" />
     <Compile Include="Controllers\OC9L00207Controller.cs" />
     <Compile Include="Controllers\OC9L00208Controller.cs" />
@@ -439,7 +439,7 @@
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\DummyLogin\Login.cshtml" />
-    <Content Include="Views\DummyLoginTest\Index.cshtml" />
+    <Content Include="Views\DebugWebService\Index.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Scripts\Tag\chip.tag" />
