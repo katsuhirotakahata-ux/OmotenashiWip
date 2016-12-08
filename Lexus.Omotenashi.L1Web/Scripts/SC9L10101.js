@@ -146,7 +146,7 @@ SC9L10101.setReservationList = function (data) {
       '&CdCstmr=' + (item.CdCstmr || 0) +
       '&CdTodoId=' + (item.CdTodoid || 0) +
       '&CdYoyaku=' + (item.CdYoyaku || 0) +
-      '&DtYoyaku=' + (item.DtYoyaku || '');
+      '&DtYoyaku=' + (data.DtYoyaku || '');
     chip.append('<span class="parameter" css="display: none;">' + parameter + '</span>');
     chip.click(function() {
       var para = $(this).find('.parameter').text();
@@ -358,6 +358,13 @@ $(function () {
           function (cstId, vclId) {
             $('#overlay').hide();
             // 予約詳細画面を呼び出します
+            var parameter =
+               'CdVcl=' + (vclId || 0) +
+               '&CdCstmr=' + (cstId || 0) +
+               '&CdTodoId=0' +
+               '&CdYoyaku=0' +
+               '&DtYoyaku=' + (SC9L10101.yoyakuDt || '');
+            SC9L10101.openDetailsDialog(parameter);
           },
           function () {
             $('#overlay').hide();
