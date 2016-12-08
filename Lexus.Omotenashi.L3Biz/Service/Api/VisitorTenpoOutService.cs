@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Diagnostics;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -278,7 +279,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
             
 
-            //予約ステータス変更API実行 [ToDo:要実装 サンケン様APIを記述する]
+            // 予約ステータス変更API実行
+            var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+            if (registOutside.ExistKbn == KB_TAITEN.REGISTER)
+            {
+                l0context.ReservationsCustomer.Leave(registOutside.RttCd);
+            }
+            else if (registOutside.ExistKbn == KB_TAITEN.CANCEL)
+            {
+                l0context.ReservationsCustomer.LeaveCancel(registOutside.RttCd);
+            }
 
 
             //Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, visitor.TableName + String.Format("-Update(退店区分={0})", registOutside.ExistKbn)));
