@@ -130,7 +130,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// チップNo
         /// </summary>
-        public int chipNo { get; set; }
+        public decimal chipNo { get; set; }
         /// <summary>
         /// チップ区分(1:親・2:子)
         /// </summary>
@@ -138,7 +138,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// 顧客ID
         /// </summary>
-        public int cstmrId { get; set; }
+        public decimal cstmrId { get; set; }
         /// <summary>
         /// お客様名同一フラグ
         /// </summary>
@@ -392,7 +392,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 var visitor = new Visitor();
 
                 visitor.id = (decimal)wrapper(row, VisitorTenpoInfoT_DTO.CD_RTT, 0m);                                           // 来店通知ID
-                visitor.chipNo = Decimal.ToInt32((decimal)wrapper(row, VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, 1m));              // チップNo
+                visitor.chipNo = (decimal)wrapper(row, VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, 1m);                               // チップNo
                 visitor.chipType = wrapper(row, VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, L3Constant.DB.KB_RCHIP.PARENT).ToString();// チップ区分
                 visitor.tableNo = wrapper(row, VisitorTenpoInfoT_DTO.CD_TABLE_NO, string.Empty).ToString();                     // テーブルNo
                 visitor.teaServing = Int32.Parse(wrapper(row, VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, "0").ToString());           // 呈茶指示
@@ -400,7 +400,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
                 visitor.teaRequire = Int32.Parse(wrapper(row, VisitorStatusT_DTO.KB_THUYO, "0").ToString());                    // 呈茶不要区分
                 
-                visitor.cstmrId = Decimal.ToInt32((decimal)wrapper(row, SC9L30302Repository.CD_CSTMR, 0m));                     // 顧客ID
+                visitor.cstmrId = (decimal)wrapper(row, SC9L30302Repository.CD_CSTMR, 0m);                                      // 顧客ID
                 visitor.same = wrapper(row, SC9L30302Repository.KB_ONAJI, "1").ToString();                                      // お客様名同一フラグ
                 visitor.kanaSei =
                     ChangeUtility.RemoveCompanyName(wrapper(row, SC9L30302Repository.KN_OKYAKUSE, string.Empty).ToString());    // お客様カナ姓
@@ -510,6 +510,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="areaCd"></param>
         public Area GetAreaData(CommonKey ck, string areaCd)
         {
+            if (Util.IsNullOrEmpty(areaCd))
+                return new Area();
+
             var areaData = this.DbContext.SC9L30302.GetAreaData(ck.KaisyaCd, ck.TenpoCd, areaCd);
             var dict = CreateDict(areaData);
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);

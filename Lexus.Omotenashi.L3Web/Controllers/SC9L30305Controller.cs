@@ -2,6 +2,7 @@
 using System.Configuration;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
@@ -74,9 +75,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.BaseUrl = "http://" + Request.Url.Authority +
                 Request.ApplicationPath.TrimEnd('/');
 
-            // TODO: 会社コード、店舗コード取得
+            // 会社コード、店舗コード取得
             ViewBag.CdKaisya = UserInfo.CdKaisya;
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
+
+            // エラーメッセージ
+            ViewBag.ErrMsg = Message[Msg.MSG30305001];
 
             try
             {

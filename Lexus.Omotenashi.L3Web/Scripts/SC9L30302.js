@@ -95,7 +95,15 @@ var closePopUpTeicyaJisseki;
         closePopup: function (updated) {
             L3Common.closePopup(L30302.POPUP);
             gPushQueue.StartMonitor();
-        }
+        },
+
+        /**
+         * 処理中パネル表示
+         */
+        _Loading: function () {
+            $("#L30302-divLoadingIcon").css("visibility", "visible");
+        },
+
     };
 
     /**
@@ -213,7 +221,12 @@ var closePopUpTeicyaJisseki;
              * 高岳かのフラグ
              * @type {bool}
              */
-            IsTakaoka: false
+            IsTakaoka: false,
+
+            /**
+             * エラーメッセージ
+             */
+            ErrMsg: []
         },
 
         /**
@@ -633,7 +646,7 @@ var closePopUpTeicyaJisseki;
                 '&chipNo=' + encodeURIComponent(chipNo);
             L3Common.openPopup({
                 id: L30302.POPUP,
-                size: [900, 650],
+                size: [760, 650],
                 posi: ['16', '32'],
                 src: url,
                 zidx: 999
@@ -1078,7 +1091,9 @@ $(function () {
     app.isTakaoka = L30302Model.Setting.IsTakaoka;
     // 画面自動更新
     setTimeout(function () {
-        location.reload();
+        biz.updateAll().done(function (d) {
+            biz.getSchedule()
+        });
     }, L30302Model.Setting.AutoRefreshInterval * 1000 * 60);
     // ビジネス処理クラス生成
     biz = new L30302Biz(app);
@@ -1226,11 +1241,11 @@ $(function () {
             if (returnCode == 0) {
             }
             else {
-                biz.log.error(returnCode, '退店登録API実行エラー');
+                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[0]);
             }
         });
         p.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, '退店登録処理呼び出し失敗');
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
         });
     });
 
@@ -1245,11 +1260,11 @@ $(function () {
             if (returnCode == 0) {
             }
             else {
-                biz.log.error(returnCode, 'エリア移動実行エラー');
+                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1]);
             }
         });
         m.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, 'エリア移動処理呼び出し失敗');
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
         });
     });
 
@@ -1269,11 +1284,11 @@ $(function () {
             if (returnCode == 0) {
             }
             else {
-                biz.log.error(returnCode, 'SC社員紐づけAPI実行エラー');
+                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[2]);
             }
         });
         promise.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, 'SC社員紐づけ処理呼び出し失敗');
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[2] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
         });
     });
 
@@ -1293,11 +1308,11 @@ $(function () {
             if (response == 0) {
             }
             else {
-                biz.log.error(response, 'SC社員紐づけ解除API実行エラー');
+                biz.log.error(response, L30302Model.Setting.ErrMsg[3]);
             }
         });
         promise.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, 'SC社員紐づけ解除処理呼び出し失敗');
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[3] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
         });
     };
     app.ev.on(L30302.API.UNBIND_STAFF, onUnbindStaff);
@@ -1314,11 +1329,11 @@ $(function () {
             if (pr == 0) {
             }
             else {
-                biz.log.error(pr, '満席状態登録API実行エラー');
+                biz.log.error(pr, L30302Model.Setting.ErrMsg[4]);
             }
         });
         p.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, '満席状態登録処理呼び出し失敗');
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[4] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
         });
     };
     app.ev.on(L30302.API.TOGGLE_MANSEKI, onToggleManseki);
@@ -1337,6 +1352,7 @@ $(function () {
      * 退店客リスト画面遷移
      */
     app.ev.on('SC9L30305', function () {
+        L30302._Loading();
         biz.moveOutsideVisitorList();
     });
 
@@ -1391,11 +1407,11 @@ $(function () {
                             });
                         }
                         else {
-                            biz.log.error(returnCode, 'エリア移動実行エラー');
+                            biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1]);
                         }
                     });
                     m.fail(function (jqXHR, textStatus, errorThrown) {
-                        biz.log.error(textStatus, 'エリア移動処理呼び出し失敗');
+                        biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
                     });
 
                     $(this).dialog("close");
@@ -1407,11 +1423,11 @@ $(function () {
                         if (returnCode == 0) {
                         }
                         else {
-                            biz.log.error(returnCode, 'エリア移動実行エラー');
+                            biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1]);
                         }
                     });
                     m.fail(function (jqXHR, textStatus, errorThrown) {
-                        biz.log.error(textStatus, 'エリア移動処理呼び出し失敗');
+                        biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown));
                     });
                     $(this).dialog("close");
                 }

@@ -98,22 +98,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 来店目的CD 1:サービス
                 /// </summary>
-                public const string SERVICE = "1";
+                public const string SERVICE = "10";
 
                 /// <summary>
                 /// 来店目的CD 2:洗車
                 /// </summary>
-                public const string WASH = "2";
+                public const string WASH = "20";
 
                 /// <summary>
                 /// 来店目的CD 3:商談
                 /// </summary>
-                public const string NEGOTIATION = "3";
+                public const string NEGOTIATION = "30";
 
                 /// <summary>
                 /// 来店目的CD 9:その他
                 /// </summary>
-                public const string OTHER = "9";
+                public const string OTHER = "99";
             }
         }
 

@@ -116,7 +116,7 @@ var L30313Const;
             var para = [];
 
             // 呈茶不要を追加
-            var TopObj = L30313Model._createRegistPara("00","呈茶不要",0,$("#L30313_DR00_Disp:checked").val());
+            var TopObj = L30313Model._createRegistPara("00", "呈茶不要", 0, "on");
 
             // パラメータとして追加する
             para.push(TopObj)

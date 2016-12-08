@@ -14,13 +14,17 @@
 @section scripts {
     <script src="@Url.Content("~/Scripts/SC9L30328.js")"></script>
     <script>
-        L30328Model.Setting.CdKaisya = '@ViewBag.CdKaisya';
-        L30328Model.Setting.CdTenpo = '@ViewBag.CdTenpo';
         L30328Model.Setting.CdTarea = '@Model.CdTarea';
+        L30328Model.Setting.ErrMsg = '@ViewBag.ErrMsg';
 
         L30328Model.Setting.Action.UpdateMansekiFlag = '@Url.Action("UpdateMansekiFlag")';
     </script>
 }
+
+<!-- Loading -->
+<div id="L30328-divLoadingIcon">
+    <img id="L30328-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+</div>
 
 <div class="L30328-Popup">
     <div id="L30328-area">

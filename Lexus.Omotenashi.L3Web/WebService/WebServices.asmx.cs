@@ -56,60 +56,40 @@ namespace Lexus.Omotenashi.L3Web.WebService
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 
-#if false
-            paraXml =  "<?xml version=\"1.0\" encoding=\"utf-16\"?>";
-            paraXml += "            <Request xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">";
-            paraXml += "                <Head>";
-            paraXml += "                    <TransmissionDate>2016/12/06 13:33:20</TransmissionDate>";
-            paraXml += "                </Head>";
-            paraXml += "                <Detail>";
-            paraXml += "                    <CdKaisya>L3</CdKaisya>";
-            paraXml += "                    <CdTenpo>301</CdTenpo>";
-            paraXml += "                </Detail>";
-            paraXml += "            </Request>";
-#endif
-            using (StringReader reader = new StringReader(paraXml))
+            try
             {
-                try
-                {
-                    // サービスコンテキスト
-                    l3ServiceContext = new L3ServiceContext(FUNC_ID);
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
-                    try
-                    {
-                        XmlSerializer inXml = new XmlSerializer(typeof(IC9L30326RequestXmlData));
-                        xmlData = (IC9L30326RequestXmlData)inXml.Deserialize(reader);
-                    }
-                    catch (Exception e)
-                    {
-                        throw new XmlException();
-                    }
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30326RequestXmlData));
+                    xmlData = (IC9L30326RequestXmlData)inXml.Deserialize(reader);
+                }
 
-                    // リクエストデータの項目チェックを実施
-                    l3ServiceContext.IC9L30326Service.CheckXmlData(xmlData);
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30326Service.CheckXmlData(xmlData);
 
-                    // エリア一覧情報の取得
-                    tAreaList = l3ServiceContext.IC9L30326Service.GetTAreaInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
-                }
-                catch (WebServiceException wex)     // 引数エラー
-                {
-                    resultCode = wex.ResultCode;
-                    message = wex.Message;
-                    //tAreaList = new List<IC9L30326AreaInfoData>();
-                    Log.Error(wex.Message);
-                }
-                catch (XmlException xmlEx)          // XMLエラー
-                {
-                    Log.Error(xmlEx.Message);
-                    resultCode = WebServiceUtil.XmlError;
-                    message = xmlEx.Message;
-                }
-                catch (Exception e)                 // DB例外エラー
-                {
-                    resultCode = WebServiceUtil.SystemError;
-                    message = e.Message;
-                    Log.Error(e.Message);
-                }
+                // エリア一覧情報の取得
+                tAreaList = l3ServiceContext.IC9L30326Service.GetTAreaInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
             }
 
             // ResponseXML生成
@@ -255,59 +235,71 @@ namespace Lexus.Omotenashi.L3Web.WebService
         /// <returns></returns>
         [WebMethod]
         [ValidateInput(false)]
-        public string IC9L30328(string paraXml)
+        public IC9L30328ResponseXmlData IC9L30328(string paraXml)
         {
-            const string FUNC_ID = "IC9L30328";
-            string result = string.Empty;
+            Log.Trace("顧客詳細情報取得 開始");
 
-            Log.Info("顧客詳細情報取得 開始");
+            const string FUNC_ID = "IC9L30326";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30328RequestXmlData xmlData = null;         // RequestXML
+            IC9L30328ResponseXmlData resData = null;        // ResponseXML
+            IC9L30328CustomerInfoData custmerInfo = null;   // 顧客情報
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = string.Empty;                  // Message
 
-            try {
+            try
+            {
                 // サービスコンテキスト
-                var l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
-                // パラメータ取得
-                var xdoc = XDocument.Parse(paraXml);
-                var kaisyaCd = xdoc.Element("CdKaisya");
-                var tenpoCd = xdoc.Element("CdTenpo");
-                var cstmrId = xdoc.Element("CustomerId");
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30328RequestXmlData));
+                    xmlData = (IC9L30328RequestXmlData)inXml.Deserialize(reader);
+                }
 
-                // レスポンス生成
-                var resultXml = new XDocument(new XElement("Response",
-                    new XElement("Head",
-                        new XElement("ReceivedDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")),
-                        new XElement("TransmissionDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"))),
-                    new XElement("Detail",
-                        new XElement("Common",
-                            new XElement("ResultCode", "0000"),
-                            new XElement("Message", string.Empty)),
-                        new XElement("CustomerInfo",
-                            new XElement("CustomerId", "1"),
-                            new XElement("Okyakusei", "苗字"),
-                            new XElement("Okyakumei", "名前"),
-                            new XElement("Siyousei", "苗字"),
-                            new XElement("Siyoumei", "名前"),
-                            new XElement("Tanto", "担当SC名"),
-                            new XElement("Pair", "担当SCペア名"),
-                            new XElement("DisplayOrder", "1"),
-                            new XElement("Image", "/image/no_image.png"),
-                            new XElement("Ryuui", "留意事項"),
-                            new XElement("DrinkInfo",
-                                new XElement("Preference", "お好み"),
-                                new XElement("TeichaDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")),
-                                new XElement("Results",
-                                    new XElement("TeichaDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")),
-                                    new XElement("DrinkName", "コーヒー"))),
-                            new XElement("CarInfo"),
-                            new XElement("BusinessInfo")))));
-                result = resultXml.ToString();
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30328Service.CheckXmlData(xmlData);
+
+                // 顧客情報の取得
+                custmerInfo = l3ServiceContext.IC9L30328Service.GetCustomerInfo(xmlData.Detail.CdKaisya, 
+                                                                                xmlData.Detail.CdTenpo, 
+                                                                                xmlData.Detail.CdNotifyVisit, 
+                                                                                xmlData.Detail.CustomerId);
             }
-            catch (Exception ex) {
+            catch (WebServiceException wex)         // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                     // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
             }
 
-            Log.Info("顧客詳細情報取得 終了");
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30328Service.CreateResponseXml(resultCode, message, custmerInfo, rcvTime);
 
-            return result;
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30328ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                Log.Info(writer.ToString());
+            }
+
+            Log.Trace("顧客詳細情報取得 終了");
+            return resData;
         }
 
         #endregion

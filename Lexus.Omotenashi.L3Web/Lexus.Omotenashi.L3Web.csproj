@@ -132,7 +132,7 @@
     <Compile Include="Controllers\AtscLoginController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
-    <Compile Include="Controllers\DummyLoginTestController.cs" />
+    <Compile Include="Controllers\DebugWebServiceController.cs" />
     <Compile Include="Controllers\OC9L00206Controller.cs" />
     <Compile Include="Controllers\OC9L00207Controller.cs" />
     <Compile Include="Controllers\OC9L00208Controller.cs" />
@@ -153,7 +153,6 @@
     <Compile Include="Controllers\SC9L30313Controller.cs" />
     <Compile Include="Controllers\SC9L30321Controller.cs" />
     <Compile Include="Controllers\SC9L30328Controller.cs" />
-    <Compile Include="Controllers\WebServiceTestController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -386,7 +385,6 @@
     </Content>
     <Content Include="Image\cancel1.png" />
     <Content Include="Image\update1.png" />
-    <Content Include="Scripts\WebServiceTest.js" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
@@ -439,7 +437,7 @@
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\DummyLogin\Login.cshtml" />
-    <Content Include="Views\DummyLoginTest\Index.cshtml" />
+    <Content Include="Views\DebugWebService\Index.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Scripts\Tag\chip.tag" />
@@ -458,7 +456,6 @@
     <Content Include="Views\Shared\_PopupLayout.cshtml" />
     <Content Include="Views\SC9L30313\Index.cshtml" />
     <Content Include="Views\SC9L30328\Index.cshtml" />
-    <Content Include="Views\WebServiceTest\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

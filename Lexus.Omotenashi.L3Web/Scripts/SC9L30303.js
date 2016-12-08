@@ -72,7 +72,7 @@ var L30303Const;
         Load: function () {
 
             /* 処理中パネル表示 */
-            $("#divLoadingIcon").show();
+            L30303._Loading();
 
             /* 各パラメータ設定 */
             var kaisyaCd = L30303Model.Setting.cdKaisya;
@@ -99,12 +99,12 @@ var L30303Const;
             )
             .done(function () {
                 // 全データの読み込みが完了
-                $("#divLoadingIcon").hide();
+                L30303._LoadComplete();
             })
             .fail(function (msg) {
                 // エラーが発生
                 alert(msg);
-                $("#divLoadingIcon").hide();
+                L30303._LoadComplete();
                 $("#L30303_regist").css("background", "gray");
                 $("#L30303_regist").attr("disabled", "true");
             });
@@ -125,17 +125,23 @@ var L30303Const;
             OC9L00215.SetCallbackIsMargeChip(L30303.ConfirmCopyChip);
         },
         
-        /**
-         * 初期表示
-         */
-        _ReLoad: function () {
-            location.reload();
+        // 処理中パネル非表示
+        _Loading: function () {
+            $("#L30303-divLoadingIcon").css("visibility", "visible");
+        },
+        
+        // 処理中パネル非表示
+        _LoadComplete: function () {
+            $("#L30303-divLoadingIcon").css("visibility", "hidden");
         },
 
         /**
          * 各ビューを更新(来店者メモ情報以外)
          */
         Commit: function () {
+
+          /* 処理中パネル表示 */
+          L30303._Loading();
 
           //// 順番に保存
           OC9L00206.commit()             // お客様情報
@@ -148,6 +154,7 @@ var L30303Const;
           .fail(function (msg) {
               // エラーが発生
               alert(msg);
+              L30303._LoadComplete();
           });
         },
         
@@ -163,6 +170,9 @@ var L30303Const;
             .then(L30303.SendPush)        　　                // プッシュ通知送信
             .done(function () {
 
+                // 処理中パネル非表示
+                L30303._LoadComplete();
+
                 /* 更新ボタンを押した */
                 switch (L30303Model.commitAction) {
                     case L30303Const.ACTION.TEICYA_JISSEKI:   // 呈茶実績画面を表示
@@ -177,6 +187,9 @@ var L30303Const;
             .fail(function (msg) {
                 // エラーが発生
                 alert(msg);
+                // 処理中パネル非表示
+                L30303._LoadComplete();
+
             });
         },
         /**
@@ -287,48 +300,3 @@ $(function () {
         L30303.Close(false);
     })
 });
-
-/***********************************************************************************************************/
-/* デバッグコード                                                                                          */
-/***********************************************************************************************************/
-//$(function () {
-//    $('#change').on('click', function () {
-//        if ($("#change_cstmr").val() == "" || $("#change_kao").val() == "") {
-//            alert("入力エラー"); return;
-//        }
-//        var obj = { cstmrId: $("#change_cstmr").val(), kaotutiId: $("#change_kao").val() };
-
-//        OC9L00215.CallBackVisitorChange(obj);
-//        a();
-//    })
-//    $('#delete').on('click', function () {
-//        if ($("#delete_cstmr").val() == "" || $("#delete_kao").val() == "") {
-//            alert("入力エラー"); return;
-//        }
-//        var obj = { cstmrId: $("#delete_cstmr").val(), kaotutiId: $("#delete_kao").val() };
-//        OC9L00215.CallBackVisitorDelete(obj);
-//        a();
-//    })
-
-//    $('#get').on('click', function () {
-//        a();
-//    })
-
-//    $('#commit').on('click', function () {
-//        OC9L00215._SaveVisitorInfo();
-//        a();
-//    })
-//});
-//function a() {
-//    var data = OC9L00215.ChangeMemoInfo;
-//    var str = "";
-//    for (var i = 0 ; i < 7 ; i++) {$("#cmtC" + (i + 1)).val("");$("#cmtK" + (i + 1)).val("");}
-//    if (data != null) {
-//        for (var i = 0 ; i < data.length ; i++) {
-//            str = str + '顧客:' + data[i].cstmrId + ' 顔通知:' + data[i].kaotutiId + ' メモ:' + data[i].memo + '\n';
-//            $("#cmtC" + (i + 1)).val(data[i].cstmrId); $("#cmtK" + (i + 1)).val(data[i].kaotutiId);
-//        }
-//    }
-//    $("#getdata").val(str);
-//}
-/***********************************************************************************************************/

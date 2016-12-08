@@ -14,7 +14,7 @@ using Lexus.Omotenashi.L3Biz.Service.Views;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
-    public class DummyLoginTestController : BaseController<UserInfo>
+    public class DebugWebServiceController : BaseController<UserInfo>
     {
         /// <summary>
         /// 機能ID
@@ -24,7 +24,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// コンストラクタ
         /// </summary>
-        public DummyLoginTestController()
+        public DebugWebServiceController()
             : base(new UserInfo())
         {
         }

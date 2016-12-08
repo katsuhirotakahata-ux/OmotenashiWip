@@ -29,6 +29,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public List<OC9L00215TableInfo> tableInfo { get; set; }
 
+        /// <summary>
+        /// エラーメッセージ
+        /// </summary>
+        public string[] errMsg { get; set; }
     }
 
     /// <summary>

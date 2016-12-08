@@ -59,6 +59,7 @@
     <Compile Include="Interface\Views\ISC9L30321Service.cs" />
     <Compile Include="Interface\Views\ISC9L30328Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30327Service.cs" />
+    <Compile Include="Interface\WebService\IIC9L30328Service.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
     <Compile Include="Models\IC9L30326AreaInfoData.cs" />
     <Compile Include="Models\IC9L30326RequestXmlData.cs" />
@@ -66,6 +67,9 @@
     <Compile Include="Models\IC9L30327CustomerInfoData.cs" />
     <Compile Include="Models\IC9L30327RequestXmlData.cs" />
     <Compile Include="Models\IC9L30327ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L30328CustomerInfo.cs" />
+    <Compile Include="Models\IC9L30328RequestXmlData.cs" />
+    <Compile Include="Models\IC9L30328ResponseXmlData.cs" />
     <Compile Include="Models\SC9L30302Model.cs" />
     <Compile Include="Models\SC9L30303Model.cs" />
     <Compile Include="Models\SC9L30304Model.cs" />
@@ -87,6 +91,7 @@
     <Compile Include="Service\Views\SC9L30321Service.cs" />
     <Compile Include="Service\Views\SC9L30328Service.cs" />
     <Compile Include="Service\WebService\IC9L30327Service.cs" />
+    <Compile Include="Service\WebService\IC9L30328Service.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

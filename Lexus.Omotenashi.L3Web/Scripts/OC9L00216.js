@@ -41,10 +41,15 @@ OC9L00216.DRINK_NOT_NEED = "00";　　　　/* 呈茶不要のドリンクID */
 OC9L00216.KB_THUYO_NONE = "1";          /* 呈茶必要             */
 OC9L00216.KB_THUYO_DONE = "0";          /* 呈茶不要             */
 
+OC9L00216.errMsg = [];　 　　         　/* エラーメッセージ     */
+
 /* 
  * 本画面を閉じる               
  */
 OC9L00216.Load = function (CdTarea, CdTableNo, initTableNo, KbTsiji) {
+
+    /* 処理中パネル */
+    OC9L00216._Loading();
 
     /* パラメータ登録 */
     var query = getUrlVars();
@@ -72,6 +77,10 @@ OC9L00216.Load = function (CdTarea, CdTableNo, initTableNo, KbTsiji) {
         }
         OC9L00216.dispTableIdx = i;
         OC9L00216._SetTableNo();
+
+        /* 処理中パネル非表示 */
+        OC9L00216._LoadComplete();
+
     }, 10);
 
     return false;
@@ -86,6 +95,19 @@ OC9L00216._ClosePopup = function (bool) {
     return false;
 };
 
+// 処理中パネル非表示
+OC9L00216._Loading = function () {
+    //$("#OC9L00216-divLoadingIcon").show();
+
+    $("#OC9L00216-divLoadingIcon").css("visibility", "visible");
+},
+        
+// 処理中パネル非表示
+OC9L00216._LoadComplete = function () {
+    //$("#OC9L00216-divLoadingIcon").hide();
+
+    $("#OC9L00216-divLoadingIcon").css("visibility", "hidden");
+},
 
 /* 
  * テーブル右へ
@@ -203,6 +225,9 @@ OC9L00216.onbtnTableNo = function (obj) {
  */
 OC9L00216.CommitTeicyaCancel = function (bool) {
 
+    /* 処理中パネル */
+    OC9L00216._Loading();
+
     var result = $.ajax({
         type: 'POST',
         url: OC9L00216.controllerPath + '/SetSiji',
@@ -220,11 +245,19 @@ OC9L00216.CommitTeicyaCancel = function (bool) {
             if (msg == 'OK') {
                 OC9L00216._ClosePopup(true);
             } else {
-                alert("呈茶指示取消に失敗しました" + msg);
+                alert(OC9L00216.errMsg[0]);
             }
+
+            /* 処理中パネル非表示 */
+            OC9L00216._LoadComplete();
+
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
-            alert("呈茶指示取消に失敗しました" + XMLHttpRequest);
+            alert(OC9L00216.errMsg[0] + ':' + L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+
+            /* 処理中パネル非表示 */
+            OC9L00216._LoadComplete();
+
         }
     });
 };
@@ -233,6 +266,9 @@ OC9L00216.CommitTeicyaCancel = function (bool) {
  * 呈茶実績登録
  */
 OC9L00216.CommitTeicyaActual = function () {
+
+    /* 処理中パネル */
+    OC9L00216._Loading();
 
     var tr = $(".OC9L00216-Table-Row");
     var customerInfoArray = [];
@@ -272,11 +308,15 @@ OC9L00216.CommitTeicyaActual = function () {
             if (msg == 'OK') {
                 OC9L00216._ClosePopup(true);
             } else {
-                alert("呈茶実績登録に失敗しました" + msg);
+                alert(OC9L00216.errMsg[1]);
             }
+            /* 処理中パネル非表示 */
+            OC9L00216._LoadComplete();
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
-            alert("呈茶実績登録に失敗しました" + msg);
+            alert(OC9L00216.errMsg[1] + ':' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            /* 処理中パネル非表示 */
+            OC9L00216._LoadComplete();
         }
     });
 
@@ -352,3 +392,16 @@ function getUrlVars() {
     return vars;
 }
 
+
+/**
+ * Ajax の通信で発生したエラーメッセージを取得します。
+ * @param {Object} XMLHttpRequest - 
+ */
+function getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown) {
+    if (errorThrown && errorThrown.message) {
+        return errorThrown.message;
+    }
+    if (XMLHttpRequest.statusText) {
+        return XMLHttpRequest.statusText;
+    }
+}

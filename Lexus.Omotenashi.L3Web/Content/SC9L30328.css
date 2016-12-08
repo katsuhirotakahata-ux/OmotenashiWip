@@ -106,21 +106,29 @@ body {
     vertical-align: middle;
     width: 32px;
 }
-.L30328_td1 {
-    width:20%;
-    height:40px;
+
+/*-----------------*/
+/* 画面ローディング */
+/*-----------------*/
+#L30328-divLoadingIcon {
+  left: 0px;
+  top: 0px;
+  width: 938px;
+  height: 458px;
+  display: block;
+  position: absolute;
+  z-index: 100;
+  opacity: 0.6;
+  background-color: black;
+  -webkit-tap-highlight-color: #000000;
+  border-radius:5px;
 }
-.L30328_td2 {
-    width:50%;
-    height:40px;
+
+#L30328-imgLoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
 }
-.L30328_td3 {
-    width:30%;
-    height:40px;
-}
-#sekiSu_foot {
-    width:70%;
-}
-#zanTableSu_foot {
-    width:30%;
+
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
 }

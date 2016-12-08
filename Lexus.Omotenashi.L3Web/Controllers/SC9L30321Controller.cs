@@ -4,6 +4,7 @@ using System.Runtime.Serialization;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
@@ -55,6 +56,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Model.StaffId = staffId;
             Model.StaffName = HttpContext.Request.Params["staffName"];
 
+            ViewBag.errMsg0 = Message[Msg.MSG30321001];
+
             Log.Trace(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
             return View(Model);
         }
@@ -66,7 +69,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns>View</returns>
         public ActionResult RegistStaffSchedule(string scId, string date, string detail, string category, string startDate, string endDate)
         {
-            int ret = ReturnCode.SUCCESS;
+            string ret = "OK";
             try
             {
                 Context.Start();
@@ -75,30 +78,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
 
                 // SCスケジュール登録
-                ret = Context.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
+                int res = Context.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
+                if (res != ReturnCode.SUCCESS) 
+                {
+                    ret = "err";
+                }
                 // SC在店設定変更通知
                 Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
 
                 Log.Trace(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
                 Context.Success();
             }
-            catch (ArgumentException ex)
-            {
-                Context.Abort();
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                ret = ReturnCode.ERR_ARG;
-            }
-            catch (ApplicationException ex)
-            {
-                Context.Abort();
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                ret = ReturnCode.ERR_SEQUENCE;
-            }
             catch (Exception ex)
             {
                 Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                ret = ReturnCode.ERR_SEQUENCE;
+                ret = "err";
             }
             return Json(ret);
         }
