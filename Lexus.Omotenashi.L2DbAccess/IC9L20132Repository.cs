@@ -42,21 +42,18 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT CD_KAISYA ");
-                sql.AppendLine("     , CD_TENPO ");
-                sql.AppendLine("     , CD_GCAMERA ");
+                sql.AppendLine(" SELECT TRIM(CD_GETO) AS CD_GCAMERA ");
                 sql.AppendLine("     , MJ_GCAMERANM ");
-                sql.AppendLine("     , NO_DISPODR ");
+                sql.AppendLine("     , MIN(NO_DISPODR) AS NO_DISPODR ");
                 sql.AppendLine("     , CD_PAREA ");
-                sql.AppendLine("     , DT_SAKUSEI ");
-                sql.AppendLine("     , DT_KOSIN ");
-                sql.AppendLine("     , CD_SKSISYA ");
-                sql.AppendLine("     , CD_KSNSYA ");
-                sql.AppendLine("     , CD_SKSIKINO ");
-                sql.AppendLine("     , CD_KSNKINO ");
                 sql.AppendLine("  FROM TVWL201M ");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO ");
+                sql.AppendLine(" GROUP BY CD_GETO ");
+                sql.AppendLine("        , MJ_GCAMERANM ");
+                sql.AppendLine("        , CD_PAREA ");
+                sql.AppendLine(" ORDER BY NO_DISPODR  ");
+
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
