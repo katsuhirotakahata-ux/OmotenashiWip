@@ -345,6 +345,34 @@ $(function () {
       $("#divLoadingIcon").show();
       SC9L10101.load();
     });
+    // 顧客車両検索画面を開きます。
+    $(document).on("click", "#newButton", function () {
+
+      $('#divLoadingIcon').show();
+
+      SC9L00402.Show("1",
+          function () {
+            $('#divLoadingIcon').hide();
+            $('#overlay').show();
+          },
+          function (cstId, vclId) {
+            $('#overlay').hide();
+            // 予約詳細画面を呼び出します
+          },
+          function () {
+            $('#overlay').hide();
+          });
+    });
+    // オーバーレイ押下
+    $("#overlay").on("click", function () {
+
+      // 顧客車両検索画面
+      if ($('#POPUP_SC9L00402').is(':visible')) {
+        $('#overlay').hide();
+        // 表示中の場合は閉じる
+        SC9L00402.Hide();
+      }
+    });
 });
 
 // 新規予約画面呼び出し

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css")" />
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00402PopUp.js")"></script
   <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js")"></script>
 
   <script>
@@ -22,10 +23,17 @@
     });
   </script>
 }
+
 <!-- Loading -->
-    <div id="divLoadingIcon">
-        <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
-    </div>
+<div id="divLoadingIcon">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
+</div>
+<!-- End Loading -->
+
+<!-- Overlay -->
+<div id="overlay"></div>
+<!-- End Overlay -->
+
 <div id="mainArea" class="main">
     <div id="menu">
         <div class="calendar-control">
@@ -80,7 +88,7 @@
         </div>
         <div class="button-box">
             <img src="~/Image/smb.png" class="button" onclick="SC9L10101.openSmbWindow('@System.Configuration.ConfigurationManager.AppSettings["SmbMainUrl"]');"/>
-            <img src="~/Image/new.png" class="button" onclick="openShinkiYoyaku()"/>
+            <img src="~/Image/new.png" id="newButton" class="button"/>
             <img src="~/Image/testDrive.png" class="button" onclick="openShijouYoyaku()" style="display:none"/>
             <img src="~/Image/data.png" class="button" onclick="csv()"/>
             <img src="~/Image/graph.png" class="button" id="graph-open"/>

@@ -1,0 +1,105 @@
+﻿/**
+ * @fileoverview SC9L00402_顧客車両情報検索で利用するJavaScript
+ */
+
+SC9L00402 = function () {
+}
+
+/**
+ * 顧客車両情報検索を管理するコントローラへのパスを設定します。
+ */
+SC9L00402.setControllerPath = function (path) {
+    SC9L00402.controllerPath = path;
+}
+
+/**
+ * 顧客車両情報検索を管理するコントローラへのパス
+ */
+SC9L00402.controllerPath = '/SC9L00402';
+
+/**
+ * 顧客選択時のコールバック関数
+ */
+SC9L00402.CallBackSelectCustomer = null;
+
+/**
+ * 閉じるボタン押下時のコールバック関数
+ */
+SC9L00402.CallBackCancel = null;
+
+// 
+var frame = null;
+
+/**
+ * 顧客車両情報検索の表示処理
+ * @param {string} displayMode - 画面表示モード
+ * @param {object} callBackLoadComplete - 画面表示完了に実行するコールバック関数
+ * @param {object} callBackSelectCustomer - 顧客選択時のコールバック関数
+ * @param {object} callBackCancel - 閉じるボタン押下時のコールバック関数
+ */
+SC9L00402.Show = function (displayMode, callBackLoadComplete, callBackSelectCustomer, callBackCancel) {
+
+    // callback関数を保持
+    SC9L00402.CallBackSelectCustomer = callBackSelectCustomer;
+    SC9L00402.CallBackCancel = callBackCancel;
+
+    // iFrame生成
+    frame = $('<iframe id="POPUP_SC9L00402" class="popup" src="' + SC9L00402.controllerPath + '/Index?displayMode=' + displayMode + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+
+    // Css設定
+    SetCss();
+
+    $("body").append(frame);
+
+    frame.load(function () {
+        $(this).show();
+        if (callBackLoadComplete && (typeof callBackLoadComplete === 'function')) {
+            callBackLoadComplete();
+        }
+    });
+}
+
+/**
+ * 顧客選択時の処理
+ * @param {string} cstId - 顧客ID
+ * @param {string} vclId - 車両ID
+ */
+SC9L00402.SelectCustomer = function (cstId, vclId) {
+    if (SC9L00402.CallBackSelectCustomer && (typeof SC9L00402.CallBackSelectCustomer === 'function')) {
+        SC9L00402.CallBackSelectCustomer(cstId, vclId);
+    }
+    SC9L00402.Hide();
+}
+
+/**
+ * 閉じるボタン押下時の処理
+ */
+SC9L00402.Cancel = function () {
+    if (SC9L00402.CallBackCancel && (typeof SC9L00402.CallBackCancel === 'function')) {
+        SC9L00402.CallBackCancel();
+    }
+    SC9L00402.Hide();
+}
+
+/**
+ * 顧客車両情報検索の閉じる処理
+ */
+SC9L00402.Hide = function () {
+    frame.hide();
+
+    setTimeout(function () {
+        frame.remove();
+    }, 500);
+}
+
+function SetCss() {
+    frame.css("position", "absolute");
+    frame.css("z-index", "501");
+    frame.css("width", "1300px");
+    frame.css("height", "900px");
+    frame.css("top", "50%");
+    frame.css("left", "50%");
+    frame.css("margin", "-450px 0 0 -650px");
+    frame.css("border-radius", "20px");
+    frame.css("display", "none");
+}
