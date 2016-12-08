@@ -32,7 +32,6 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             try
             {
-                //
                 this.Connection.Open();
                 using (var tx = this.Connection.BeginTransaction())
                 {
