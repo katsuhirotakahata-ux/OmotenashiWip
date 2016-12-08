@@ -137,7 +137,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     // パラメータ構築
                     command.Add(":CD_CSTMR", dto.CdCstmr);
-                    command.Add(":CD_DCSTMR", dto.CdDcstmr);
+                    command.Add(":CD_DCSTMR", dto.CdDcstmr ?? string.Empty);
                     command.Add(":CD_KAISYA", dto.CdKaisya);
                     command.Add(":KN_OKYAKUSE", dto.KnOkyakuse ?? string.Empty);
                     command.Add(":KN_OKYAKUME", dto.KnOkyakume ?? string.Empty);
