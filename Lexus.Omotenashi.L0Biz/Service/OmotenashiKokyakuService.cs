@@ -129,11 +129,37 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             if (Kokyaku.CdCstmr == 0)
             {
-                // 顧客IDを新規採番
-                Kokyaku.CdCstmr = this.DbContext.OmotenashiKokyaku.GetCdCstmr();
+                //引数.Kokyaku.基幹顧客ID <> 0　の場合
+                if (Kokyaku.CdDcstmr != "0")
+                {
+                    //おもてなし_顧客基本の検索
+                    Kokyaku.CdCstmr = this.DbContext.OmotenashiKokyaku.GetCdCstmr(Kokyaku.CdDcstmr);
 
-                // おもてなし顧客基本を新規作成
-                this.DbContext.OmotenashiKokyaku.InsertTVWL010T(ConvertDTO(Kokyaku));
+                    if (Kokyaku.CdCstmr != 0)
+                    {
+                        //＜該当有り＞
+                        // おもてなし顧客基本を更新
+                        this.DbContext.OmotenashiKokyaku.UpdateTVWL010T(ConvertDTO(Kokyaku));
+                    }
+                    else
+                    {
+                        //＜該当なし＞
+                        // 顧客IDを新規採番
+                        Kokyaku.CdCstmr = this.DbContext.OmotenashiKokyaku.GetCdCstmr();
+
+                        // おもてなし顧客基本を新規作成
+                        this.DbContext.OmotenashiKokyaku.InsertTVWL010T(ConvertDTO(Kokyaku));
+                    }
+                }
+                else
+                {
+                    //引数.Kokyaku.基幹顧客ID ＝ 0　の場合
+                    // 顧客IDを新規採番
+                    Kokyaku.CdCstmr = this.DbContext.OmotenashiKokyaku.GetCdCstmr();
+
+                    // おもてなし顧客基本を新規作成
+                    this.DbContext.OmotenashiKokyaku.InsertTVWL010T(ConvertDTO(Kokyaku));
+                }
             }
             else
             {

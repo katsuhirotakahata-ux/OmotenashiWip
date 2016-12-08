@@ -379,6 +379,76 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        /// <param name="cdCstmr">基幹顧客ID</param>
+        /// <returns>顧客ID</returns>
+        public decimal GetCdCstmr(string cdDCstmr)
+        {
+            decimal cdCstmr = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  CD_CSTMR");
+                sb.AppendLine("  , CD_DCSTMR");
+                sb.AppendLine("  , CD_KAISYA");
+                sb.AppendLine("  , KN_OKYAKUSE");
+                sb.AppendLine("  , KN_OKYAKUME");
+                sb.AppendLine("  , KJ_OKYAKUM");
+                sb.AppendLine("  , CD_STAFFTEN");
+                sb.AppendLine("  , CD_STAFF");
+                sb.AppendLine("  , NO_TEL");
+                sb.AppendLine("  , NO_KEITAI");
+                sb.AppendLine("  , KB_SEX");
+                sb.AppendLine("  , KJ_KYYOBIT1");
+                sb.AppendLine("  , KJ_KYAYOBI1");
+                sb.AppendLine("  , KJ_KYYOBIT2");
+                sb.AppendLine("  , KJ_KYAYOBI2");
+                sb.AppendLine("  , CD_KAOTOROKU");
+                sb.AppendLine("  , MJ_SKAOIMG");
+                sb.AppendLine("  , MJ_LKAOIMG");
+                sb.AppendLine("  , MJ_RTMEMO");
+                sb.AppendLine("  , DT_SAKUSEI");
+                sb.AppendLine("  , DT_KOSIN");
+                sb.AppendLine("  , CD_SKSISYA");
+                sb.AppendLine("  , CD_KSNSYA");
+                sb.AppendLine("  , CD_SKSIKINO");
+                sb.AppendLine("  , CD_KSNKINO");
+                sb.AppendLine("  , MJ_SSKAOIMG");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TVWL010T");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("  TRIM(CD_DCSTMR) = :CD_DCSTMR");
+                sb.AppendLine("ORDER BY");
+                sb.AppendLine("  CD_CSTMR");
+
+                command.CommandText = sb.ToString();
+                command.Add(":CD_DCSTMR", cdDCstmr);
+
+                // 実行
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    try
+                    {
+                        cdCstmr = (decimal)dt.Rows[0]["CD_CSTMR"];
+                    }
+                    catch (Exception)
+                    {
+                        cdCstmr = 0;
+                    }
+                }
+            }
+
+            return cdCstmr;
+        }
+
         #endregion
     }
 }

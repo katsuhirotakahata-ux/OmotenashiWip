@@ -55,5 +55,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdCstmr">顧客ID</param>
         /// <returns></returns>
         int DeleteTVWL013T(decimal cdVcl, decimal cdCstmr);
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        /// <param name="cdCstmr">基幹顧客ID</param>
+        /// <returns>顧客ID</returns>
+        decimal GetCdCstmr(string cdDCstmr);
     }
 }
