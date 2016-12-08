@@ -91,7 +91,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO");
                 sql.AppendLine("WHERE");
                 sql.AppendLine("  TO_CHAR(T1.DT_KAOTUTI, 'YYYYMMDD') = TO_CHAR(SYSDATE, 'YYYYMMDD')");
-                sql.AppendLine("  AND T2.CD_KAOTOROKU = '0'");
+                sql.AppendLine("  AND T1.CD_KAOTOROKU = '0'");
                 sql.AppendLine("  AND T1.KB_ZYOUTAI = '8'");
                 sql.AppendLine("  AND T1.CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");

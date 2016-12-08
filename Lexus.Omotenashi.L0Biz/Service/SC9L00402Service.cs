@@ -374,10 +374,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 carEntity.CdSksikino = ProgramId;
                 carEntity.CdKsnkino = ProgramId;
             }
-            else
-            {
-                return "0";
-            }
 
             if (dtOmtns == null || dtOmtns.Rows.Count == 0)
             {

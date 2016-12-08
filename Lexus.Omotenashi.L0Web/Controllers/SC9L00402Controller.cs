@@ -64,6 +64,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 //引数：画面表示モード
                 this.Model.displayMode = Request.Params["displayMode"];
                 this.Model.flgToho = "0";
+                this.Model.MSG20123013 = Message[Msg.MSG20123013];
+                this.Model.MSG20123014 = Message[Msg.MSG20123014];
 
                 this.Model.ItemList = this.Context.SC9L00402Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
 

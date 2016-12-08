@@ -17,13 +17,13 @@ $(function () {
         if ($("#flgToho").val() == "0")
         {
             if (noSeiriNo == "" && KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == "") {
-                alert('noSeiriNo == "" && KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == ""');
+                alert($("#MSG20123014").val());
                 CloseLoading();
                 return false;
             }
         } else {
             if (KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == "") {
-                alert('KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == ""');
+                alert($("#MSG20123013").val());
                 CloseLoading();
                 return false;
             }
