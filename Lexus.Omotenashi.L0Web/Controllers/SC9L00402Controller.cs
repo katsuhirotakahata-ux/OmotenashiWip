@@ -65,6 +65,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.displayMode = Request.Params["displayMode"];
                 this.Model.flgToho = "0";
 
+                this.Model.ItemList = this.Context.SC9L00402Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
+
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return View(this.Model);
             }

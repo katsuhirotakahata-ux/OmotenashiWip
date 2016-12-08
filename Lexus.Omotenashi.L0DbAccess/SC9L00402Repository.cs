@@ -679,6 +679,46 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// ゲートカメラマスタ情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public DataTable GetGetoCameraMaster(string kaisyaCd, string tenpoCd)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("   CD_GCAMERA");
+            sb.AppendLine("  , MJ_GCAMERANM");
+            sb.AppendLine("  , CD_PAREA");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL201M");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("  and CD_TENPO = :CD_TENPO");
+            sb.AppendLine("GROUP BY");
+            sb.AppendLine("  CD_GCAMERA");
+            sb.AppendLine("  , MJ_GCAMERANM");
+            sb.AppendLine("  , CD_PAREA");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
         #endregion
     }
 }
