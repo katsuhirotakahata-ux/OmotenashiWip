@@ -131,7 +131,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // パラメータ構築
                     command.Add(":CD_VCL", dto.CdVcl);
                     command.Add(":CD_CSTMR", dto.CdCstmr);
-                    command.Add(":CD_KAISYA", dto.CdKaisya);
+                    command.Add(":CD_KAISYA", dto.CdKaisya ?? string.Empty);
                     command.Add(":CD_NORIKUSI", dto.CdNorikusi ?? string.Empty);
                     command.Add(":KJ_RIKUSIM", dto.KjRikusim ?? string.Empty);
                     command.Add(":KB_NOSYASYU", dto.KbNosyasyu ?? string.Empty);
@@ -208,7 +208,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
-                    command.Add(":CD_KAISYA", dto.CdKaisya);
+                    command.Add(":CD_KAISYA", dto.CdKaisya ?? string.Empty);
                     command.Add(":CD_NORIKUSI", dto.CdNorikusi ?? string.Empty);
                     command.Add(":KJ_RIKUSIM", dto.KjRikusim ?? string.Empty);
                     command.Add(":KB_NOSYASYU", dto.KbNosyasyu ?? string.Empty);
