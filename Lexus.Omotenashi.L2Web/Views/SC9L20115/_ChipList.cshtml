@@ -87,9 +87,16 @@
                             {
                                 <div id="answering" class="Ellipsis">@item.MjWelst</div>
                             }
-                            else
+                            else if (L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(item.CdUkest))
                             {
                                 <div id="complete" class="Ellipsis">@item.MjWelst</div>
+                            }
+                            else
+                            {
+                                if (!string.IsNullOrWhiteSpace(item.MjWelst))
+                                {
+                                    <div id="complete" class="Ellipsis">@item.MjWelst</div>
+                                }
                             }
                         }
                     </li>
