@@ -388,6 +388,7 @@ OC9L00209.setReservationLCarWash = function(reserve) {
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('#OC9L00209-yoyaku-date').hide();
   $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
+  $('.OC9L00209-yoyaku-date-input').val(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('.OC9L00209-yoyaku-date-input').show();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
   $('#OC9L00209-yoyaku-time').hide();
@@ -415,6 +416,7 @@ OC9L00209.setReservationLBusiness = function(reserve) {
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('#OC9L00209-yoyaku-date').hide();
   $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
+  $('.OC9L00209-yoyaku-date-input').val(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('.OC9L00209-yoyaku-date-input').show();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
   $('#OC9L00209-yoyaku-time').hide();
@@ -445,6 +447,7 @@ OC9L00209.setReservationLOther = function(reserve) {
   $('#OC9L00209-yoyaku-date').text(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('#OC9L00209-yoyaku-date').hide();
   $('#OC9L00209-yoyaku-date-input').val(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
+  $('.OC9L00209-yoyaku-date-input').val(OC9L00209.toMMsDD(reserve.yoyakuDate));
   $('.OC9L00209-yoyaku-date-input').show();
   $('#OC9L00209-yoyaku-time').text(OC9L00209.toHHcMM(reserve.yoyakuTime));
   $('#OC9L00209-yoyaku-time').hide();
