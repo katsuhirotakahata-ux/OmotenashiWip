@@ -34,6 +34,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public decimal GetMainChipNo(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
             StringBuilder sb = new StringBuilder();
+            sb.AppendLine("--メインチップのチップ番号を取得(VisitorChip) ");
             sb.AppendLine("SELECT NO_RCHIP ");
             sb.AppendLine("  FROM TVWL310T ");
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
@@ -59,7 +60,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 指定エリアに対象来店通知IDのメインチップが存在するか
+        /// 指定エリアに対象来店通知IDのメインチップが存在チェック
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
@@ -69,6 +70,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public bool ContainsMainChip(string kaisyaCd, string tenpoCd, decimal rttCd, string tareaCd)
         {
             var sb = new StringBuilder();
+            sb.AppendLine("--指定エリアに対象来店通知IDのメインチップが存在チェック(VisitorChip) ");
             sb.AppendLine("SELECT NO_RCHIP ");
             sb.AppendLine("  FROM TVWL310T ");
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
@@ -101,6 +103,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public int GetVisitorMaxChipNo(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
             StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" --来店者毎のチップNoの最大値を取得(VisitorChip)");
             sb.AppendLine(" SELECT MAX(NO_RCHIP) AS MAX_NOCHIP");
             sb.AppendLine("   FROM TVWL310T");
             sb.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA");
