@@ -1,4 +1,4 @@
-@charset "utf-8";
+﻿@charset "utf-8";
 .popupFaceAuthenticationInfoArea{
     background-color:#4c4c4c;
     display: -ms-flexbox;
@@ -224,7 +224,6 @@
     background-color: black;
     -webkit-tap-highlight-color: #000000;
     border-radius: 20px;
-    z-index:999;
 }
 
 #imgLoadingIcon {
