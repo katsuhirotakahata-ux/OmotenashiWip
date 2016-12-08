@@ -116,17 +116,17 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// <summary>
             /// 顔画像ファイルベース名
             /// </summary>
-            public static readonly int MjKaoImageBaseName = 256;
+            public static readonly int MjKaoImageBaseName = 128;
 
             /// <summary>
             /// 顔画像ファイル拡張子
             /// </summary>
-            public static readonly int MjKaoImageExt = 256;
+            public static readonly int MjKaoImageExt = 5;
 
             /// <summary>
             /// カメラコード
             /// </summary>
-            public static readonly int CameraCode = 128;
+            public static readonly int CameraCode = 10;
         }
 
         /// <summary>
