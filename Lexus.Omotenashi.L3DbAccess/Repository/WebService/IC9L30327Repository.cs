@@ -1,0 +1,106 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.Interface;
+using Lexus.Omotenashi.L3DbAccess.Repository.WebService;
+
+namespace Lexus.Omotenashi.L3DbAccess
+{
+
+    public partial class L3DbAccessContext : BaseDbAccessContext
+    {
+        private IC9L30327Repository _IC9L30327 = null;
+        public IC9L30327Repository IC9L30327
+        {
+            get { return _IC9L30327 ?? (_IC9L30327 = new IC9L30327Repository(this)); }
+        }
+    }
+}
+
+namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
+{
+    /// <summary>
+    /// IC9L30326_エリア情報一覧取得IFのデータアクセスクラス
+    /// </summary>
+    public class IC9L30327Repository : BaseRepository, IIC9L30327Repository
+    {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="programId">プログラムID</param>
+        /// <param name="connection">DbConnection</param>
+        public IC9L30327Repository(BaseDbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region メソッド
+
+        /// <summary>
+        /// 指定エリア内の顧客情報一覧の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="areaCd">エリアコード</param>
+        /// <returns></returns>
+        public DataTable GetCustomerInfo(string kaisyaCd, string tenpoCd, string areaCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                DbCommand cmd = this.Connection.CreateCommand();
+                cmd.CommandText =
+                    @"--指定エリア内の顧客情報一覧の取得(IC9L30327)
+                    SELECT 
+                    	L310T.CD_RTT,
+                    	L227T.CD_CSTMR,
+                    	CASE WHEN KB_ONAJI = '1' THEN L225T.KN_OKYAKUSE ELSE L225T.KN_SIYOSEI END SEI,
+                    	CASE WHEN KB_ONAJI = '1' THEN L225T.KN_OKYAKUME ELSE L225T.KN_SIYOMEI END MEI,
+                    	L226T.MJ_SKAOIMG,
+                    	L225T.FG_RYUUI
+                    FROM 
+                     TAKADEV.TVWL310T L310T 
+                    INNER JOIN TAKADEV.TVWL225T L225T ON L310T.CD_RTT = L225T.CD_RTT
+                    LEFT JOIN TAKADEV.TVWL227T L227T ON L227T.CD_RTT = L310T.CD_RTT AND L227T.CD_CSTMR = L310T.CD_CSTMR 
+                    LEFT JOIN TAKADEV.TVWL226T L226T ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
+                    WHERE 
+                    	    L310T.CD_KAISYA = :CD_KAISYA
+                    	AND L310T.CD_TENPO  = :CD_TENPO
+                        AND L310T.KB_RCHIP  = :KB_RCHIP 
+                    	AND L310T.DD_TAITEN IS NULL 
+                    	AND L310T.KB_DELETE = :KB_DELETE
+                    	AND L310T.CD_TAREA = :CD_TAREA
+                    ORDER BY 
+                      L310T.CD_RTT DESC
+                ";
+
+                // パラメータ設定
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":KB_RCHIP", L2Constant.TVWL225TConst.KB_ONAJI.Same);
+                cmd.Add(":CD_TAREAR", areaCd);
+                cmd.Add(":KB_DELETE",L3Constant.DB.KB_DELETE.NO_DELETE);
+
+                // コマンド実行
+                this.Fill(dt, cmd);
+
+                //List<IC9L30327_DTO> list = new List<IC9L30327_DTO>();
+                //CommonUtil.SetDTOListValueFromDataTable<IC9L30327_DTO>(list, dt);
+
+                return dt;
+            }
+        }
+
+        #endregion
+    }
+}

@@ -1,0 +1,261 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;                      // DataTable
+using System.Data.Common;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz;           // WebServiceException
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L0Biz.Util;      // WebServiceUtil
+using Lexus.Omotenashi.L3Biz.Models;    // IC9L30326AreaInfoData
+using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L3Biz.Service
+{
+    #region サービスコンテキスト
+    public partial class L3ServiceContext
+    {
+        private IIC9L30327Service _IC9L30327 = null;
+        public IIC9L30327Service IC9L30327Service
+        {
+            get { return _IC9L30327 ?? (_IC9L30327 = new IC9L30327Service((L3ServiceContext)this)); }
+        }
+    }
+    #endregion
+
+    class IC9L30327Service : BaseService<L3ServiceContext, L3DbAccessContext>, IIC9L30327Service
+    {
+        #region 変数
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private readonly string FUNC_ID = "IC9L30327";
+        #endregion
+
+        #region コンストラクタ
+        public IC9L30327Service(L3ServiceContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+
+        #region 公開定数
+        /// <summary>
+        /// 入力XML共通の属性項目ごとのエラーコード
+        /// </summary>
+        public static class ItemID
+        {
+            /// <summary>
+            /// 送信日付
+            /// </summary>
+            public static readonly string TransmissionDate = "001";
+
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            public static readonly string KaisyaCode = "002";
+
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            public static readonly string TenpoCode = "003";
+
+            /// <summary>
+            /// エリアコード
+            /// </summary>
+            public static readonly string AreaCode = "004";
+
+            /// <summary>
+            /// リストの取得開始位置
+            /// </summary>
+            public static readonly string Index = "005";
+
+            /// <summary>
+            /// リスト要求数
+            /// </summary>
+            public static readonly string Size = "006";
+        }
+
+        /// <summary>
+        /// 入力XML共通の属性項目ごとのサイズ
+        /// </summary>
+        public static class ItemSize
+        {
+            /// <summary>
+            /// 送信日付
+            /// </summary>
+            public static readonly int TransmissionDate = 19;
+
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            public static readonly int KaisyaCode = 2;
+
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            public static readonly int TenpoCode = 3;
+
+            /// <summary>
+            /// エリアコード
+            /// </summary>
+            public static readonly int AreaCode = 2;
+
+            /// <summary>
+            /// リストの取得開始位置
+            /// </summary>
+            public static readonly int Index = 10;
+
+            /// <summary>
+            /// リスト要求数
+            /// </summary>
+            public static readonly int Size = 10;
+        }
+        #endregion
+
+
+        #region メソッド
+        /// </summary>
+        /// エリア情報一覧を取得する
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>エリア情報</returns>
+        public List<IC9L30327CustomerInfoData> GetCustomerInfo(string kaisyaCd, string tenpoCd, string areCd)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            // 会社コード
+            WebServiceUtil.CheckItemValue(kaisyaCd, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+
+            // 店舗コード
+            WebServiceUtil.CheckItemValue(tenpoCd, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+
+            // エリアコード
+            WebServiceUtil.CheckItemValue(areCd, ItemID.AreaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.AreaCode, WebServiceUtil.ValueType.OTHER);
+
+            DataTable dt = DbContext.IC9L30327.GetCustomerInfo(kaisyaCd, tenpoCd, areCd);
+            if (dt.Rows.Count < 1)
+            {
+                return null;
+            }
+
+            List<IC9L30327CustomerInfoData> list = new List<IC9L30327CustomerInfoData>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return list;
+        }
+
+
+        /// <summary>
+        /// ResponseXMLの生成
+        /// </summary>
+        /// <param name="retCode">終了コード</param>
+        /// <param name="msg">メッセージ</param>
+        /// <param name="tAreaInfoData">エリア情報</param>
+        /// <param name="rcvDate">受信日時</param>
+        /// <returns>ResponseXMLオブジェクト</returns>
+        public IC9L30327ResponseXmlData CreateResponseXml(string retCode, string msg, List<IC9L30327CustomerInfoData> tCustomerInfoData, DateTime rcvDate)
+        {
+            // Responseクラス生成
+            IC9L30327ResponseXmlData createResponse = new IC9L30327ResponseXmlData();
+
+            // Headerクラスに値をセット
+            IC9L30327ResponseXmlData.RootHead createRespHead = new IC9L30327ResponseXmlData.RootHead()
+            {
+                ReceivedDate = rcvDate.ToString("yyyy/MM/dd HH:mm:ss"),
+                TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")
+            };
+
+            // Detailクラス生成
+            IC9L30327ResponseXmlData.RootDetail createRespDetail = new IC9L30327ResponseXmlData.RootDetail();
+
+            // Common値の設定
+            createRespDetail.Common = new IC9L30327ResponseXmlData.DetailCommon()
+            {
+                ResultCode = retCode,
+                Message = msg
+            };
+
+            // CustomerList値の設定
+            createRespDetail.CustomerList = new List<IC9L30327ResponseXmlData.CustomerList>();
+            createRespDetail.CustomerList.Add(new IC9L30327ResponseXmlData.CustomerList()
+            {
+                Count = 0,
+                Index = 0
+            });
+
+
+            if (tCustomerInfoData != null)
+            {
+                // リクエストの件数だけ結果をセットする
+                foreach (IC9L30327CustomerInfoData info in tCustomerInfoData)
+                {
+                    createRespDetail.CustomerList[0].CustomerInfo.Add(new IC9L30327ResponseXmlData.CustomerInfo()
+                    {
+                        NotifyVisit = info.CdRtt,
+                        CustomerId = info.CdCstmr,
+                        Okyakusei = info.KnOkyakuse,
+                        Okyakumei = info.KnOkyakume,
+                        ImageUrl = info.ImageUrl,
+                        RyuuiFlag = info.RyuuiFlag
+                    });
+                }
+            }
+
+            //Header,Detailにセットした値をResponseに反映
+            createResponse.Head = createRespHead;
+            createResponse.Detail = createRespDetail;
+
+            //生成したResponseオブジェクトを返却
+            return createResponse;
+        }
+
+
+        /// <summary>
+        /// プロパティに読み込んだ要求XML設定値をチェックする
+        /// </summary>
+        /// <param name="xmlData">Xmlデータ</param>
+        /// <returns>無し</returns>
+        /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
+        public void CheckXmlData(IC9L30327RequestXmlData xmlData)
+        {
+            if (xmlData.Head == null)
+            {
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
+            }
+
+            // 送信日付
+            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate, WebServiceUtil.ItemType.MANDATORY, ItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
+
+            if (xmlData.Detail == null)
+            {
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
+            }
+            // 会社コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+
+            // 店舗コード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+
+            //エリアコード
+            WebServiceUtil.CheckItemValue(xmlData.Detail.AreaCode, ItemID.AreaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.AreaCode, WebServiceUtil.ValueType.OTHER);
+
+            // リスト取得開始位置
+            WebServiceUtil.CheckItemValue(xmlData.Detail.Index, ItemID.Index, WebServiceUtil.ItemType.OPTIONAL, ItemSize.Index, WebServiceUtil.ValueType.NUMERIC);
+
+            //要求数
+            WebServiceUtil.CheckItemValue(xmlData.Detail.Size, ItemID.Size, WebServiceUtil.ItemType.OPTIONAL, ItemSize.Size, WebServiceUtil.ValueType.NUMERIC);
+        }
+
+        #endregion
+
+    }
+}
