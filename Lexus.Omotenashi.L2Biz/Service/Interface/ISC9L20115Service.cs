@@ -98,5 +98,12 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="HtSyaryoId">非通知車両ID</param>
         /// <returns>更新結果</returns>
         int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId);
+
+        /// <summary>
+        /// 顔画像チップの非通知設定処理
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>更新結果</returns>
+        string FaceChipNonNotifySetting(decimal KaoTutiId);
     }
 }

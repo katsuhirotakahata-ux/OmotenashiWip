@@ -62,9 +62,11 @@
         SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA = '@Url.Action("ReloadNotifyVisitArea")';
         SC9L20115.ACTIONS.SEARCH_RAITENCHIP = '@Url.Action("SearchRaitenChip")';
         SC9L20115.ACTIONS.UPDATE_FACEDRAG = '@Url.Action("UpdateFaceDrag")';
+        SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING = '@Url.Action("FaceChipNonNotifySetting")';
 
         SC9L20115.SC9L20116ControllerPath = '@Url.Content("~/SC9L20116")';
         SC9L20115.SC9L20124ControllerPath = '@Url.Content("~/SC9L20124")';
+        SC9L20115.SC9L20145ControllerPath = '@Url.Content("~/SC9L20145")';
     </script>
 }
 
@@ -152,9 +154,10 @@
                     <div id="FaceListArea" class="faceList">
                         @Html.Partial("_FaceList", Model)
                     </div>
-@*                    <div class="faceListRightArrow">
-                        <div class="faceChipDeleteBtn"></div>
-                    </div>*@
+                    <div class="faceListRightArrow">
+                        <input type="button" class="faceChipNonNotifyBtn"/>
+                        <input type="button" class="faceChipNonNotifyListBtn"/>
+                    </div>
                 </div>
             </div>
             <!-- End FaceAuthenticationArea -->
