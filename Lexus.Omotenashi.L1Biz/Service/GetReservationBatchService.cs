@@ -576,7 +576,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var vclResult = GetTVWL011(dto.CDNORIKUSI, dto.KBNOSYASYU, dto.CDNOGYOTAI, dto.NONOSEIRI);
             if (vclResult.Any())
             {
-                dto.CDVCL = vclResult.FirstOrDefault()?.CdVcl;
+                dto.CDVCL = vclResult.FirstOrDefault().CdVcl;
             }
             else
             {
@@ -639,7 +639,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var vclResult = GetTVWL011(dto.CDNORIKUSI, dto.KBNOSYASYU, dto.CDNOGYOTAI, dto.NONOSEIRI);
             if (vclResult.Any())
             {
-                dto.CDVCL = vclResult.FirstOrDefault()?.CdVcl;
+                dto.CDVCL = vclResult.FirstOrDefault().CdVcl;
             }
         }
 
@@ -693,7 +693,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 return null;
             }
             L0DbAccess.DTO.TVWL010TDTO dto = this.DbContext.GetReservationBatch.GetCustomer(cdokyaku);
-            return dto?.CdCstmr;
+            return dto.CdCstmr;
         }
 
         /// <summary>
@@ -706,7 +706,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns></returns>
         private List<L0DbAccess.DTO.TVWL011TDTO> GetTVWL011(string cdnorikusi, string kbnosyasyu, string cdnogyotai, string nonoseiri)
         {
-            return this.DbContext.GetReservationBatch.GetVcl(cdnorikusi, kbnosyasyu, cdnogyotai.PadRight(3), nonoseiri);
+            return this.DbContext.GetReservationBatch.GetVclList(cdnorikusi, kbnosyasyu, cdnogyotai.PadRight(3), nonoseiri);
         }
 
     }
