@@ -117,6 +117,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 this.Fill(dt, command);
             }
 
+#if false
+            if (1 <= customerInfoData.Rows.Count)
+            {
+                // データの領域確保
+                custmerInfo = new IC9L30328CustomerInfoData();
+                CommonUtil.SetDTOValueFromDataTable(custmerInfo, customerInfoData);
+            }
+#endif
+
             return dt;
         }
 

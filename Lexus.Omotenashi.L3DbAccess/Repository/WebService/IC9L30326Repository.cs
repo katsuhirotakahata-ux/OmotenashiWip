@@ -10,6 +10,7 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.Interface;
 using Lexus.Omotenashi.L3DbAccess.Repository.WebService;
+using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30326;
 
 namespace Lexus.Omotenashi.L3DbAccess
 {
@@ -49,7 +50,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>エリア情報</returns>
-        public DataTable GetTAreaInfo(string kaisyaCd, string tenpoCd)
+        public List<IC9L30326AreaInfoDataDTO> GetTAreaInfo(string kaisyaCd, string tenpoCd)
         {
             DataTable dt = new DataTable();
 
@@ -120,7 +121,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 this.Fill(dt, command);
             }
 
-            return dt;
+            List<IC9L30326AreaInfoDataDTO> list = new List<IC9L30326AreaInfoDataDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+            return list;
         }
 
         #endregion
