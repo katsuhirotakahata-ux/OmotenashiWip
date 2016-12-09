@@ -62,11 +62,36 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (Syaryo.CdVcl == 0)
             {
-                // 車両IDを新規採番
-                Syaryo.CdVcl = this.DbContext.OmotenashiSyaryo.GetCdVcl();
+                if (Syaryo.CdCstmr != null && Syaryo.CdCstmr != 0)
+                {
+                    //引数.Syaryo.顧客ID<>0の場合
+                    //おもてなし_車両基本を検索する
+                    Syaryo.CdVcl = this.DbContext.OmotenashiSyaryo.GetCdVcl(ConvertDTO(Syaryo));
+                    if (Syaryo.CdVcl != 0)
+                    {
+                        //＜該当あり＞
+                        // おもてなし車両基本を更新
+                        this.DbContext.OmotenashiSyaryo.UpdateTVWL011T(ConvertDTO(Syaryo));
+                    }
+                    else
+                    {
+                        //＜該当なし＞
+                        // 車両IDを新規採番
+                        Syaryo.CdVcl = this.DbContext.OmotenashiSyaryo.GetCdVcl();
 
-                // おもてなし車両基本を新規作成
-                this.DbContext.OmotenashiSyaryo.InsertTVWL011T(ConvertDTO(Syaryo));
+                        // おもてなし車両基本を新規作成
+                        this.DbContext.OmotenashiSyaryo.InsertTVWL011T(ConvertDTO(Syaryo));
+                    }
+                }
+                else
+                {
+                    //引数.Syaryo.顧客ID＝0の場合
+                    // 車両IDを新規採番
+                    Syaryo.CdVcl = this.DbContext.OmotenashiSyaryo.GetCdVcl();
+
+                    // おもてなし車両基本を新規作成
+                    this.DbContext.OmotenashiSyaryo.InsertTVWL011T(ConvertDTO(Syaryo));
+                }
             }
             else
             {

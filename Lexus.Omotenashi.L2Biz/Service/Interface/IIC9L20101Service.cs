@@ -194,5 +194,13 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="kokyakuId">顧客ID</param>
         /// <param name="customerEntity">顧客Entity</param>
         void SetKokyakuYobi(decimal kokyakuId, ref L0DbAccess.DTO.TVWL010TDTO customerEntity);
+
+        /// <summary>
+        /// ゲートコードを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdGcamera"></param>
+        string GetGetoCd(string kaisyaCd, string tenpoCd, string cdGcamera);
     }
 }

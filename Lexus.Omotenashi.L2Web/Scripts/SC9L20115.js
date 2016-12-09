@@ -52,10 +52,13 @@ SC9L20115 = {
         // 来店通知チップの検索
         SEARCH_RAITENCHIP: "",
         // 顔画像ドラッグ＆ドロップ
-        UPDATE_FACEDRAG: ""
+        UPDATE_FACEDRAG: "",
+        // 顔画像ドラッグ＆ドロップ
+        FACECHIP_NON_NOTIFY_SETTING: ""
     },
     SC9L20116ControllerPath: "/SC9L20116",
-    SC9L20124ControllerPath: "/SC9L20124"
+    SC9L20124ControllerPath: "/SC9L20124",
+    SC9L20145ControllerPath: "/SC9L20145"
 }
 
 $(function () {
@@ -145,6 +148,13 @@ $(function () {
             $('#overlay').hide();
             // 表示中の場合は閉じる
             SC9L00402.Hide();
+        }
+
+        // 非通知設定管理(顔認証)
+        if ($('#POPUP_SC9L20145').is(':visible')) {
+            $('#overlay').hide();
+            // 表示中の場合は閉じる
+            SC9L20145ClosePopUp();
         }
     });
 
@@ -563,15 +573,15 @@ $(function () {
         ReloadFaceArea(false);
     });
 
-    //顔削除ボタンへの顔画像チップdroppableイベント
-    $(".faceChipDeleteBtn").droppable({
+    //顔非通知設定ボタンへの顔画像チップdroppableイベント
+    $(".faceChipNonNotifyBtn").droppable({
         accept: ".faceChip",
         tolerance: "touch",
         classes: {
             "ui-droppable-hover": "draggableIn"
         },
         drop: function (event, ui) {
-            FaceDragDeleteBtn($("#KaoTutiId", ui.draggable).val());
+            FaceDragNonNotifySettingBtn($("#KaoTutiId", ui.draggable).val());
         }
     });
 
@@ -582,6 +592,26 @@ $(function () {
         var targetChip = $(this).parents(".faceChip");
 
         FaceDragDeleteBtn(targetChip.find("#KaoTutiId").val());
+    });
+
+    // 非通知ボタン押下
+    $(document).on("click", ".faceChipNonNotifyListBtn", function () {
+
+        // パラメータ作成
+        var targetChip = $(this).parents(".visitChip");
+        var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
+
+        var frame = $('<iframe id="POPUP_SC9L20145" class="popup" src="' + SC9L20115.SC9L20145ControllerPath + '/Index" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+
+        $("#mainArea").append(frame);
+        $('#divLoadingIcon').show();
+
+        frame.load(function () {
+            $('#divLoadingIcon').hide();
+            $('#overlay').show();
+            $(this).show();
+        });
+
     });
 });
 
@@ -642,6 +672,33 @@ function FaceDragDeleteBtn(kaoTutiId) {
 
     L2Common.executePost(
         SC9L20115.ACTIONS.FACECHIP_DELETE,
+        postParam
+    ).done(function (data) {
+        if (data.ResultCode != "0") {
+            // 異常終了時
+            ShowMessage(data.Message);
+        }
+
+        // 顔エリア更新
+        ReloadFaceArea(false);
+    }).fail(function (data) {
+    }).always(function (data) {
+    });
+}
+
+// 顔写真ドラッグ処理(非通知ボタン)
+function FaceDragNonNotifySettingBtn(kaoTutiId) {
+
+    // ロードアイコン表示
+    OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
+    isOperation = true;
+
+    var postParam = {
+        KaoTutiId: kaoTutiId
+    };
+
+    L2Common.executePost(
+        SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING,
         postParam
     ).done(function (data) {
         if (data.ResultCode != "0") {
@@ -1007,4 +1064,17 @@ function SC9L20116ClosePopUp() {
 
     // 来店エリア更新
     ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+}
+
+// SC9L20145_非通知設定管理(顔認証)画面クローズ
+function SC9L20145ClosePopUp() {
+    $("#POPUP_SC9L20145").hide();
+    $('#overlay').hide();
+
+    setTimeout(function () {
+        $("#POPUP_SC9L20145").remove();
+    }, 1000);
+
+    // 顔画像エリア更新
+    ReloadFaceArea(false);
 }

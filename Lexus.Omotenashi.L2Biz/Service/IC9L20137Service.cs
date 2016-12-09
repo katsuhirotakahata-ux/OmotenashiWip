@@ -62,14 +62,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
             public static readonly string IdCustomer = "005";
 
             /// <summary>
+            /// 非通知ID
+            /// </summary>
+            public static readonly string IdNonNotification = "006";
+
+            /// <summary>
             /// 顔通知ID
             /// </summary>
-            public static readonly string IdKaoTuuti = "006";
+            public static readonly string IdKaoTuuti = "007";
 
             /// <summary>
             /// 終了コード
             /// </summary>
-            public static readonly string ResultCode = "007";
+            public static readonly string ResultCode = "008";
         }
 
         /// <summary>
@@ -101,6 +106,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// 顧客ID
             /// </summary>
             public static readonly int IdCustomer = 10;
+
+            /// <summary>
+            /// 非通知ID
+            /// </summary>
+            public static readonly int IdNonNotification = 10;
 
             /// <summary>
             /// 顔通知ID
@@ -192,13 +202,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     WebServiceUtil.CheckItemValue(item.IdKaoTouroku, ItemID.IdKaoTouroku, WebServiceUtil.ItemType.MANDATORY, ItemSize.IdKaoTouroku, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
 
                     // 顧客ID
-                    WebServiceUtil.CheckItemValue(item.IdCustomer, ItemID.IdCustomer, WebServiceUtil.ItemType.MANDATORY, ItemSize.IdCustomer, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
+                    WebServiceUtil.CheckItemValue(item.IdCustomer, ItemID.IdCustomer, WebServiceUtil.ItemType.OPTIONAL, ItemSize.IdCustomer, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
+
+                    // 非通知ID
+                    WebServiceUtil.CheckItemValue(item.IdNonNotification, ItemID.IdNonNotification, WebServiceUtil.ItemType.OPTIONAL, ItemSize.IdNonNotification, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
 
                     // 顔通知ID
                     WebServiceUtil.CheckItemValue(item.IdKaoTuuti, ItemID.IdKaoTuuti, WebServiceUtil.ItemType.MANDATORY, ItemSize.IdKaoTuuti, WebServiceUtil.ValueType.HALFWIDTHNUMBERS);
 
                     // 終了コード
                     WebServiceUtil.CheckItemValue(item.ResultCode, ItemID.ResultCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.ResultCode, WebServiceUtil.ValueType.OTHER);
+
+                    //「顧客ID」「非通知ID」が共に未設定「タグ無し・空文字・設定値が０」の場合
+                    if ((string.IsNullOrEmpty(item.IdCustomer) || item.IdCustomer == "0") && (string.IsNullOrEmpty(item.IdNonNotification) || item.IdNonNotification == "0"))
+                    {
+                        throw new WebServiceException("5001", "「顧客ID」「非通知ID」が共に未設定「タグ無し・空文字・設定値が０」の場合");
+                    }
                 }
                 catch (WebServiceException wex)
                 {
@@ -229,35 +248,97 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 if (result.ResultCode == WebServiceUtil.Succeed)
                 {
-                    try
+                    //顧客IDが設定されている場合
+                    if (!string.IsNullOrEmpty(KaoTourokuResultInformation.IdCustomer) && KaoTourokuResultInformation.IdCustomer != "0")
+                    {
+                        try
+                        {
+                            if (KaoTourokuResultInformation.ResultCode == WebServiceUtil.Succeed)
+                            {
+                                // 顔認証登録結果の登録
+                                this.DbContext.IC9L20137Repository.UpdateFaceNotificationHisInfo(KaoTourokuResultInformation.IdKaoTouroku,
+                                                                                                           KaoTourokuResultInformation.IdCustomer,
+                                                                                                           KaoTourokuResultInformation.IdKaoTuuti,
+                                                                                                           ref ret);
+                                //おもてなし_顧客基本テーブルに該当データが存在しない場合
+                                if (ret == -10)
+                                {
+                                    result.ResultCode = "1102";
+                                    result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
+                                }
+
+                                //顔通知履歴テーブルに該当データが存在しない場合
+                                if (ret == -20)
+                                {
+                                    result.ResultCode = "1101";
+                                    result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
+                                }
+                            }
+                            else
+                            {
+                                try
+                                {
+                                    // 顔認証登録結果の登録
+                                    ret = this.DbContext.IC9L20137Repository.UpdateFaceNotificationHisInfo(KaoTourokuResultInformation.IdKaoTuuti);
+
+                                    // 更新結果0件の場合、データ存在エラーとする。
+                                    if (ret == 0)
+                                    {
+                                        result.ResultCode = "1101";
+                                        result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
+                                    }
+                                }
+                                catch (Exception)
+                                {
+                                    result.ResultCode = "9001";
+                                    result.Message = WebServiceUtil.ErrorTypeMessage.Update;
+                                }
+                            }
+                        }
+                        catch (Exception)
+                        {
+                            if (ret == -100)
+                            {
+                                result.ResultCode = "9002";
+                            }
+                            else
+                            {
+                                result.ResultCode = "9001";
+                            }
+                            result.Message = WebServiceUtil.ErrorTypeMessage.Update;
+                        }
+                    }
+
+                    //非通知IDが設定されている場合
+                    if (!string.IsNullOrEmpty(KaoTourokuResultInformation.IdNonNotification) && KaoTourokuResultInformation.IdNonNotification != "0")
                     {
                         if (KaoTourokuResultInformation.ResultCode == WebServiceUtil.Succeed)
                         {
-                            // 顔認証登録結果の登録
-                            this.DbContext.IC9L20137Repository.UpdateFaceNotificationHisInfo(KaoTourokuResultInformation.IdKaoTouroku,
-                                                                                                       KaoTourokuResultInformation.IdCustomer,
-                                                                                                       KaoTourokuResultInformation.IdKaoTuuti,
-                                                                                                       ref ret);
-                            //おもてなし_顧客基本テーブルに該当データが存在しない場合
-                            if (ret == -10)
-                            {
-                                result.ResultCode = "1102";
-                                result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
-                            }
-
-                            //顔通知履歴テーブルに該当データが存在しない場合
-                            if (ret == -20)
-                            {
-                                result.ResultCode = "1101";
-                                result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
-                            }
-                        }
-                        else
-                        {
+                            var IdKaoTuuti = KaoTourokuResultInformation.IdKaoTuuti;
+                            var IdNonNotification = KaoTourokuResultInformation.IdNonNotification;
+                            var IdKaoTouroku = KaoTourokuResultInformation.IdKaoTouroku;
                             try
                             {
                                 // 顔認証登録結果の登録
-                                ret = this.DbContext.IC9L20137Repository.UpdateFaceNotificationHisInfo(KaoTourokuResultInformation.IdKaoTuuti);
+                                ret = this.DbContext.IC9L20137Repository.UpdateKaotorokuCodeForIdNonNotification(IdNonNotification, IdKaoTouroku);
+
+                                // 更新結果0件の場合、データ存在エラーとする。
+                                if (ret == 0)
+                                {
+                                    result.ResultCode = "1103";
+                                    result.Message = WebServiceUtil.ErrorTypeMessage.Existence;
+                                }
+                            }
+                            catch (Exception)
+                            {
+                                result.ResultCode = "9003";
+                                result.Message = WebServiceUtil.ErrorTypeMessage.Update;
+                            }
+
+                            try
+                            {
+                                // 顔認証登録結果の登録
+                                ret = this.DbContext.IC9L20137Repository.UpdateKaotorokuCodeForIdKaoTuuti(IdKaoTuuti, IdKaoTouroku);
 
                                 // 更新結果0件の場合、データ存在エラーとする。
                                 if (ret == 0)
@@ -272,18 +353,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 result.Message = WebServiceUtil.ErrorTypeMessage.Update;
                             }
                         }
-                    }
-                    catch (Exception)
-                    {
-                        if (ret == -100)
-                        {
-                            result.ResultCode = "9002";
-                        }
-                        else
-                        {
-                            result.ResultCode = "9001";
-                        }
-                        result.Message = WebServiceUtil.ErrorTypeMessage.Update;
                     }
                 }
             }

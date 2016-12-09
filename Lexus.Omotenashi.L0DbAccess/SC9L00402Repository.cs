@@ -506,7 +506,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  , T05.KB_NOSYASYU");
             sql.AppendLine("  , T05.CD_NOGYOTAI");
             sql.AppendLine("  , T05.NO_NOSEIRI");
-            sql.AppendLine("  , TO_DATE(T05.DD_SYOTORO,'YYYYMMDD') AS DD_SYOTORO");
+            sql.AppendLine("  , CASE WHEN TRIM(T05.DD_SYOTORO) IS NULL THEN ''");
+            sql.AppendLine("         ELSE TO_CHAR(TO_DATE(T05.DD_SYOTORO,'YYYYMMDD'))");
+            sql.AppendLine("    END AS DD_SYOTORO");
             sql.AppendLine("  , T05.MJ_SYAMEI");
             sql.AppendLine("  , T05.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("  , T08.CD_JTSTAFF AS CD_STAFF");
@@ -624,11 +626,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  TVWL010T T1");
             sql.AppendLine("  LEFT JOIN TVWL011T T2");
             sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
-            sql.AppendLine("  AND TRIM(T2.CD_KAISYA) = :CD_KAISYA");
-            //sql.AppendLine("  AND TRIM(T1.KJ_RIKUSIM) = :KJ_RIKUSIM");
-            //sql.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = :KB_NOSYASYU");
-            //sql.AppendLine("  AND TRIM(T1.CD_NOGYOTAID) = :CD_NOGYOTAID");
-            //sql.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
+
+            sql.AppendLine("WHERE");
+            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
+
             if (!string.IsNullOrEmpty(rikusimKj))
             {
                 sql.AppendLine("          AND RTRIM(T2.KJ_RIKUSIM, ' 　') = :KJ_RIKUSIM ");
@@ -658,8 +659,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
             }
-            sql.AppendLine("WHERE");
-            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
             if (!string.IsNullOrEmpty(CdDcstmr))
             {
                 sql.AppendLine("          AND T1.CD_DCSTMR = :CD_DCSTMR");
@@ -671,6 +670,44 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// ゲートカメラマスタ情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public DataTable GetGetoCameraMaster(string kaisyaCd, string tenpoCd)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine(" SELECT TRIM(CD_GETO) AS CD_GCAMERA ");
+            sb.AppendLine("     , MJ_GCAMERANM ");
+            sb.AppendLine("     , CD_PAREA ");
+            sb.AppendLine("     , MIN(NO_DISPODR) AS NO_DISPODR ");
+            sb.AppendLine("  FROM TVWL201M ");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("   AND CD_TENPO = :CD_TENPO ");
+            sb.AppendLine(" GROUP BY CD_GETO ");
+            sb.AppendLine("        , MJ_GCAMERANM ");
+            sb.AppendLine("        , CD_PAREA ");
+            sb.AppendLine(" ORDER BY NO_DISPODR  "); 
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
 
             // 実行
             DataTable dt = new DataTable();

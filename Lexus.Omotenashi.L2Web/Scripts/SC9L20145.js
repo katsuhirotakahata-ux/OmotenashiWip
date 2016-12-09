@@ -4,6 +4,10 @@ $(function(){
             return false;
         } else {
             $("#SC9L20145_Loading").show();
+            setTimeout(function () {
+                $("#SC9L20145_Loading").css("z-index", "5000")
+            }, 100);
+
             $('.inputRowBox1').removeClass('activebtn');
             $(this).addClass('activebtn');
             $.post("../SC9L20145/SearchFaceInfo",
@@ -14,6 +18,9 @@ $(function(){
                     $('.searchResultDetail').html(data);
                     BindResetBtnCliceEvent();
                     $("#SC9L20145_Loading").hide();
+                    setTimeout(function () {
+                        $("#SC9L20145_Loading").css("z-index", "0")
+                    }, 100);
                 });
         }
     });

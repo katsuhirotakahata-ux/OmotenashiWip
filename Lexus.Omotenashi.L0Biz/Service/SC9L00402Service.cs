@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
@@ -10,9 +7,6 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using System.Configuration;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -41,14 +35,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="tuutiDt">通知日</param>
+        /// 
         /// <returns></returns>
-        public List<SC9L00402Detail> GetInitData(string kaisyaCd, string tenpoCd, string tuutiDt)
+        public List<SC9L00402SelectItems> GetInitData(string kaisyaCd, string tenpoCd)
         {
-            List<SC9L00402Detail> dto = new List<SC9L00402Detail>();
+            List<SC9L00402SelectItems> dto = new List<SC9L00402SelectItems>();
 
-            //DataTable dt = this.DbContext.SC9L20123Repository.GetCarAndCostomerInfoList(kaisyaCd, tenpoCd, tuutiDt);
-            //CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+            DataTable dt = this.DbContext.SC9L00402.GetGetoCameraMaster(kaisyaCd, tenpoCd);
+            CommonUtil.SetDTOListValueFromDataTable(dto, dt);
 
             return dto;
         }
@@ -226,8 +220,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public string CreateNewCustomer(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string flgToho, string visitPurposeSel,string mode, ref decimal? OutCdVcl, ref decimal? OutCdCstmr)
         {
 
-            var customerEntity = new TVWL010TDTO();
-            var carEntity = new TVWL011TDTO();
+            TVWL010TDTO customerEntity = null;
+            TVWL011TDTO carEntity = null;
             TVWL013TDTO renkeiEntity = null;
 
             //AI21車両情報顧客情報取得
@@ -380,10 +374,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 carEntity.CdSksikino = ProgramId;
                 carEntity.CdKsnkino = ProgramId;
             }
-            else
-            {
-                return "0";
-            }
 
             if (dtOmtns == null || dtOmtns.Rows.Count == 0)
             {
@@ -401,8 +391,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 renkeiEntity.CdKsnkino = ProgramId;
             }
 
-            OutCdCstmr = customerEntity.CdCstmr;
-            OutCdVcl = carEntity.CdVcl;
+            if (customerEntity != null && carEntity != null)
+            {
+                OutCdCstmr = customerEntity.CdCstmr;
+                OutCdVcl = carEntity.CdVcl;
+            }
+            else
+            {
+                var customer = new TVWL010TDTO();
+                var car = new TVWL011TDTO();
+                CommonUtil.SetDTOValueFromDataTable(customer, dtOmtns);
+                CommonUtil.SetDTOValueFromDataTable(car, dtOmtns);
+
+                OutCdCstmr = customer.CdCstmr;
+                OutCdVcl = car.CdVcl;
+            }
 
             var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
             if (string.IsNullOrEmpty(mode))

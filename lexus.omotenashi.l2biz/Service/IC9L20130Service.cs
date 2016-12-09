@@ -116,17 +116,17 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// <summary>
             /// 顔画像ファイルベース名
             /// </summary>
-            public static readonly int MjKaoImageBaseName = 256;
+            public static readonly int MjKaoImageBaseName = 128;
 
             /// <summary>
             /// 顔画像ファイル拡張子
             /// </summary>
-            public static readonly int MjKaoImageExt = 256;
+            public static readonly int MjKaoImageExt = 5;
 
             /// <summary>
             /// カメラコード
             /// </summary>
-            public static readonly int CameraCode = 128;
+            public static readonly int CameraCode = 10;
         }
 
         /// <summary>
@@ -453,133 +453,134 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 Log.Error(ex.Message);
                                 continue;
                             }
-                        }
-                        //おもてなし_顧客基本の取得
-                        DataTable dtKokyakukihon = this.DbContext.IC9L20130Repository.GetKokyakuKihon(kaisyaCd, tenpoCd,kaoTourokuId);
-                        //おもてなし_顧客基本に紐付くデータが存在する場合
-                        if (dtKokyakukihon.Rows.Count > 0)
-                        {
-                            //おもてなし_顧客基本の該当データの行を取得
-                            DataRow dtKokyakukihonRow = dtKokyakukihon.Rows[ItemSelect.numLineIndex];
-                            //該当データの顧客IDを保持
-                            decimal kokyakuId = dtKokyakukihonRow.Field<decimal>("CD_CSTMR");
 
-                            try
+                            //おもてなし_顧客基本の取得
+                            DataTable dtKokyakukihon = this.DbContext.IC9L20130Repository.GetKokyakuKihon(kaisyaCd, tenpoCd, kaoTourokuId);
+                            //おもてなし_顧客基本に紐付くデータが存在する場合
+                            if (dtKokyakukihon.Rows.Count > 0)
                             {
-                                //おもてなし_顧客基本の更新
-                                var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
-                                var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
-                                var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
+                                //おもてなし_顧客基本の該当データの行を取得
+                                DataRow dtKokyakukihonRow = dtKokyakukihon.Rows[ItemSelect.numLineIndex];
+                                //該当データの顧客IDを保持
+                                decimal kokyakuId = dtKokyakukihonRow.Field<decimal>("CD_CSTMR");
 
-                                if (this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(null, kaisyaCd, tenpoCd, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath) < 1)
+                                try
                                 {
-                                    //更新件数が0件の場合、9002：おもてなし_顧客基本_更新エラーとする
-                                    result.resultCode = ItemError.updateKokyakukihonError;
-                                    result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
-                                    resultList.Add(result);
-                                    continue;
-                                }
+                                    //おもてなし_顧客基本の更新
+                                    var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
+                                    var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
+                                    var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
 
-                            }
-                            catch (Exception ex)
-                            {
-                                result.resultCode = ItemError.updateKokyakukihonError;
-                                result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
-                                resultList.Add(result);
-                                Log.Error(ex.Message);
-                                continue;
-                            }
-
-                            //顧客関連性の取得
-                            DataTable dtKokyakuKnarensei = this.DbContext.IC9L20130Repository.GetKokyakuKanrensei(kokyakuId);
-                            //顧客関連性に紐付くデータが存在する場合
-                            if (dtKokyakuKnarensei.Rows.Count > 0)
-                            {
-                                //顧客関連の該当データの行を取得
-                                DataRow dtKokyakuKnarenseiRow = dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex];
-                                //該当データの車両IDを保持
-                                decimal syaryoId = dtKokyakuKnarenseiRow.Field<decimal>("CD_VCL");
-                                //該当データの顧客IDを保持する
-                                decimal KokyakuId = dtKokyakuKnarenseiRow.Field<decimal>("CD_CSTMR");
-                                //来店通知の取得
-                                DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
-
-                                //来店通知に紐付くデータが存在する場合
-                                if (dtRaitenTuti.Rows.Count > 0)
-                                {
-                                    decimal raitenTutiId = dtRaitenTuti.Rows[ItemSelect.numLineIndex].Field<decimal>("CD_RTT");
-                                    //来店客リストを取得する	
-                                    DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(raitenTutiId, kaotutiCd);
-                                    //※ 該当データが取得できる場合、終了コードへ「正常終了」を設定し次の繰り返しへ
-                                    if (RaitenKyakuList.Rows.Count != 0)
+                                    if (this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(null, kaisyaCd, tenpoCd, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath) < 1)
                                     {
-                                        result.resultCode = WebServiceUtil.Succeed;
-                                        result.resultMessage = string.Empty;
+                                        //更新件数が0件の場合、9002：おもてなし_顧客基本_更新エラーとする
+                                        result.resultCode = ItemError.updateKokyakukihonError;
+                                        result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
                                         resultList.Add(result);
                                         continue;
                                     }
 
-                                    //おもてなし_顧客基本の更新と来店_客リストの登録を実施
-                                    try
-                                    {
-                                        this.DbContext.Connection.Open();
-                                        using (DbTransaction tx = this.DbContext.Connection.BeginTransaction())
-                                        {
-                                            try
-                                            {
-                                                //来店通知の該当データの行を取得
-                                                DataRow dtRaitenTutiRow = dtRaitenTuti.Rows[ItemSelect.numLineIndex];
-                                                //来店_客リストの登録
-                                                this.DbContext.IC9L20130Repository.SaveRaitenKyakuList(
-                                                    tx,
-                                                    dtRaitenTutiRow.Field<decimal>("CD_RTT"),
-                                                    kaotutiCd,
-                                                    kokyakuId,
-                                                    dtKokyakukihonRow.Field<string>("KN_OKYAKUSE"),
-                                                    dtKokyakukihonRow.Field<string>("KN_OKYAKUME"),
-                                                    dtKokyakukihonRow.Field<string>("KJ_OKYAKUM"),
-                                                    dtKokyakuKnarenseiRow.Field<string>("KB_ZOKUGARA"));
-                                            }
-                                            catch (Exception ex)
-                                            {
-                                                tx.Rollback();
-                                                result.resultCode = ItemError.saveRaitenKyakulistError;
-                                                result.resultMessage = ItemErrorMessage.msgSaveRaitenKyakulistError;
-                                                resultList.Add(result);
-                                                Log.Error(ex.Message);
-                                                continue;
-                                            }
-                                            //更新と登録が正常終了した場合はコミットする
-                                            tx.Commit();
+                                }
+                                catch (Exception ex)
+                                {
+                                    result.resultCode = ItemError.updateKokyakukihonError;
+                                    result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
+                                    resultList.Add(result);
+                                    Log.Error(ex.Message);
+                                    continue;
+                                }
 
-                                            //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
-                                            linkingPushFlg = true;
+                                //顧客関連性の取得
+                                DataTable dtKokyakuKnarensei = this.DbContext.IC9L20130Repository.GetKokyakuKanrensei(kokyakuId);
+                                //顧客関連性に紐付くデータが存在する場合
+                                if (dtKokyakuKnarensei.Rows.Count > 0)
+                                {
+                                    //顧客関連の該当データの行を取得
+                                    DataRow dtKokyakuKnarenseiRow = dtKokyakuKnarensei.Rows[ItemSelect.numLineIndex];
+                                    //該当データの車両IDを保持
+                                    decimal syaryoId = dtKokyakuKnarenseiRow.Field<decimal>("CD_VCL");
+                                    //該当データの顧客IDを保持する
+                                    decimal KokyakuId = dtKokyakuKnarenseiRow.Field<decimal>("CD_CSTMR");
+                                    //来店通知の取得
+                                    DataTable dtRaitenTuti = this.DbContext.IC9L20130Repository.GetRaitenTuti(kaisyaCd, tenpoCd, syaryoId, KokyakuId);
+
+                                    //来店通知に紐付くデータが存在する場合
+                                    if (dtRaitenTuti.Rows.Count > 0)
+                                    {
+                                        decimal raitenTutiId = dtRaitenTuti.Rows[ItemSelect.numLineIndex].Field<decimal>("CD_RTT");
+                                        //来店客リストを取得する	
+                                        DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(raitenTutiId, kaotutiCd);
+                                        //※ 該当データが取得できる場合、終了コードへ「正常終了」を設定し次の繰り返しへ
+                                        if (RaitenKyakuList.Rows.Count != 0)
+                                        {
+                                            result.resultCode = WebServiceUtil.Succeed;
+                                            result.resultMessage = string.Empty;
+                                            resultList.Add(result);
+                                            continue;
+                                        }
+
+                                        //おもてなし_顧客基本の更新と来店_客リストの登録を実施
+                                        try
+                                        {
+                                            this.DbContext.Connection.Open();
+                                            using (DbTransaction tx = this.DbContext.Connection.BeginTransaction())
+                                            {
+                                                try
+                                                {
+                                                    //来店通知の該当データの行を取得
+                                                    DataRow dtRaitenTutiRow = dtRaitenTuti.Rows[ItemSelect.numLineIndex];
+                                                    //来店_客リストの登録
+                                                    this.DbContext.IC9L20130Repository.SaveRaitenKyakuList(
+                                                        tx,
+                                                        dtRaitenTutiRow.Field<decimal>("CD_RTT"),
+                                                        kaotutiCd,
+                                                        kokyakuId,
+                                                        dtKokyakukihonRow.Field<string>("KN_OKYAKUSE"),
+                                                        dtKokyakukihonRow.Field<string>("KN_OKYAKUME"),
+                                                        dtKokyakukihonRow.Field<string>("KJ_OKYAKUM"),
+                                                        dtKokyakuKnarenseiRow.Field<string>("KB_ZOKUGARA"));
+                                                }
+                                                catch (Exception ex)
+                                                {
+                                                    tx.Rollback();
+                                                    result.resultCode = ItemError.saveRaitenKyakulistError;
+                                                    result.resultMessage = ItemErrorMessage.msgSaveRaitenKyakulistError;
+                                                    resultList.Add(result);
+                                                    Log.Error(ex.Message);
+                                                    continue;
+                                                }
+                                                //更新と登録が正常終了した場合はコミットする
+                                                tx.Commit();
+
+                                                //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
+                                                linkingPushFlg = true;
+                                            }
+                                        }
+                                        finally
+                                        {
+                                            this.DbContext.Connection.Close();
                                         }
                                     }
-                                    finally
+                                    else
                                     {
-                                        this.DbContext.Connection.Close();
+                                        //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
+                                        sinkiOrNolinkingPushFlg = true;
                                     }
                                 }
+                                //顧客関連性の取得に失敗した場合は「顧客関連性_存在エラー」とする
                                 else
                                 {
-                                    //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
-                                    sinkiOrNolinkingPushFlg = true;
+                                    result.resultCode = ItemError.kokyakukanrenError;
+                                    result.resultMessage = ItemErrorMessage.msgKokyakukanrenError;
                                 }
                             }
-                            //顧客関連性の取得に失敗した場合は「顧客関連性_存在エラー」とする
+                            //おもてなし_顧客基本の取得に失敗した場合は「おもてなし_顧客基本_存在エラー」とする
                             else
                             {
-                                result.resultCode = ItemError.kokyakukanrenError;
-                                result.resultMessage = ItemErrorMessage.msgKokyakukanrenError;
+                                //おもてなし_顧客基本_存在エラー
+                                result.resultCode = ItemError.kokyakukihonError;
+                                result.resultMessage = ItemErrorMessage.msgKokyakukihonError;
                             }
-                        }
-                        //おもてなし_顧客基本の取得に失敗した場合は「おもてなし_顧客基本_存在エラー」とする
-                        else
-                        {
-                            //おもてなし_顧客基本_存在エラー
-                            result.resultCode = ItemError.kokyakukihonError;
-                            result.resultMessage = ItemErrorMessage.msgKokyakukihonError;
                         }
                     }
 

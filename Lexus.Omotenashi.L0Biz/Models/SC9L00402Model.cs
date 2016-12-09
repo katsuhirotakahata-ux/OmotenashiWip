@@ -20,6 +20,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string visitPurposeSel { get; set; }
 
         /// <summary>
+        /// 来店入口リスト
+        /// </summary>
+        public List<SC9L00402SelectItems> ItemList { get; set; }
+
+        /// <summary>
         /// ナンバー
         /// </summary>
         public string number { get; set; }
@@ -48,5 +53,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 明細部
         /// </summary>
         public List<SC9L00402Detail> Detail { get; set; }
+
+        public string MSG20123013 { get; set; }
+        public string MSG20123014 { get; set; }
+
     }
 }
