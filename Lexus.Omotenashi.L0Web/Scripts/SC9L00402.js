@@ -14,6 +14,21 @@ $(function () {
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
 
+        if ($("#flgToho").val() == "0")
+        {
+            if (noSeiriNo == "" && KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == "") {
+                alert($("#MSG20123014").val());
+                CloseLoading();
+                return false;
+            }
+        } else {
+            if (KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == "") {
+                alert($("#MSG20123013").val());
+                CloseLoading();
+                return false;
+            }
+        }
+
         $.ajax({
             type: "POST",
             cache: false,
@@ -69,7 +84,7 @@ $(function () {
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
         var flgToho = $("#flgToho").val();
-        //var visitPurposeSel = $("#visitPurposeSel").val();
+        var visitPurposeSel = $("#visitPurposeSel").val();
         var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 
@@ -129,7 +144,7 @@ function BindRowCliceEvent() {
         var NoTel = $("#item_NoTel", this).val().trim();
         var CdDcstmr = $("#item_CdDcstmr", this).val();
         var flgToho = $("#flgToho").val();
-        //var visitPurposeSel = $("#visitPurposeSel").val();
+        var visitPurposeSel = $("#visitPurposeSel").val();
         var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 

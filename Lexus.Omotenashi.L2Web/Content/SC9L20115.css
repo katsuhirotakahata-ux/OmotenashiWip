@@ -904,11 +904,11 @@ andon */
 }
 
 .faceList{
-    height: 745px;
+    height: 692px;
     overflow-x:hidden;
     /*display: -webkit-box;*/ /* Safari */
     /*display: -ms-flexbox;*/
-    margin: 0 5px 5px 5px;
+    margin: 0 5px 0px 5px;
     -webkit-box-flex: 1;
     -ms-flex: 1;
     -webkit-box-align: center;
@@ -917,9 +917,11 @@ andon */
     align-items:         center;
     border-left: 5px solid #1f1f1f;
     border-right: 5px solid #1f1f1f;
+/*
     border-bottom: 5px solid #1f1f1f;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
+*/
     /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #0d0d0d), color-stop(0.57, #404040), color-stop(0.46, #404040), color-stop(0.00, #0d0d0d));
     background: -webkit-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
     background: -ms-linear-gradient(top, #0d0d0d 0%, #404040 46%, #404040 56%, #0d0d0d 100%);
@@ -928,7 +930,7 @@ andon */
 
 .faceListRightArrow{
     width: 270px;
-    height: 40px;
+    height: 56px;
     line-height: 10px;
     text-align: center;
     color: #ffffff;
@@ -1015,6 +1017,44 @@ andon */
     background-size:contain;
     border-radius: 5px;
     margin: 0 1px 1px 1px;
+}
+
+.faceChipNonNotifyBtn{
+    width: 195px;
+    height: 50px;
+    line-height: 10px;
+    text-align: center;
+    color: #ffffff;
+    font-size: 25px;
+    background-image:url("../Image/SC9L20115/ChipIcon02.png"), -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #1f1f1f), color-stop(0.52, #454545), color-stop(0.00, #1f1f1f));
+    background-image:url("../Image/SC9L20115/ChipIcon02.png"), -webkit-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background-image:url("../Image/SC9L20115/ChipIcon02.png"), -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background-image:url("../Image/SC9L20115/ChipIcon02.png"), linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:contain;
+    border-radius: 5px;
+    margin: 0 1px 1px 1px;
+    float: left;
+}
+
+.faceChipNonNotifyListBtn{
+    width: 60px;
+    height: 50px;
+    line-height: 10px;
+    text-align: center;
+    color: #ffffff;
+    font-size: 25px;
+    background-image:url("../Image/SC9L20115/NonNotifyList.png"), -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #1f1f1f), color-stop(0.52, #454545), color-stop(0.00, #1f1f1f));
+    background-image:url("../Image/SC9L20115/NonNotifyList.png"), -webkit-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background-image:url("../Image/SC9L20115/NonNotifyList.png"), -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background-image:url("../Image/SC9L20115/NonNotifyList.png"), linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:contain;
+    border-radius: 5px;
+    margin: 0 1px 1px 1px;
+    float: left;
 }
 
 .faceChip {
@@ -1350,14 +1390,26 @@ LoadingIcon */
     position:absolute;
     z-index:501;
     width:1860px;
-    height:1010px;  
+    height:1020px;  
     top: 50%;  /*上端を中央に*/
     left: 50%;  /*左端を中央に*/
-    margin: -520px 0 0 -930px;  /*縦横の半分をネガティブマージンでずらす*/
+    margin: -550px 0 0 -930px;  /*縦横の半分をネガティブマージンでずらす*/
     border-radius: 20px;
     display:none;
  }
- 
+
+  #POPUP_SC9L20145 {
+    position:absolute;
+    z-index:501;
+    width: 990px;
+    height: 785px;
+    top: 50%;
+    left: 50%;
+    margin: -390px 0 0 -490px;
+    border-radius: 20px;
+    display:none;
+ }
+
     .visIconBottonArea .visIconBotton.stopDisabled {
         background-image: url("../Image/SC9L20115/ChipIcon02.png"), -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #bababa), color-stop(0.00, #474747));
         background-image: url("../Image/SC9L20115/ChipIcon02.png"), -webkit-linear-gradient(#bababa, #474747);

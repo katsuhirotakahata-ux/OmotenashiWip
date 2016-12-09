@@ -1294,9 +1294,9 @@ var selectId = '';
                 inst.selectedMonth = inst.currentMonth = date.getMonth();
                 inst.selectedYear = inst.currentYear = date.getFullYear();
             } else {
-            inst.selectedDay = inst.currentDay = $('a', td).html();
-            inst.selectedMonth = inst.currentMonth = month;
-            inst.selectedYear = inst.currentYear = year;
+                inst.selectedDay = inst.currentDay = $('a', td).html();
+                inst.selectedMonth = inst.currentMonth = month;
+                inst.selectedYear = inst.currentYear = year;
             }
             this._selectDate(id, this._formatDate(inst,
                 inst.currentDay, inst.currentMonth, inst.currentYear));

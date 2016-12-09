@@ -10,6 +10,11 @@
   display: none;
 }
 
+#OC9L00206-tab input {
+  margin: 0 1px;
+  border: 1px solid #000;
+}
+
 .OC9L00206-name-list {
   background: none;
   margin: 0;
@@ -57,7 +62,7 @@
 .OC9L00206-person-name-input {
   background-color: #fff;
   color: #000;
-  width: 400px;
+  width: 402px;
 }
 
 .OC9L00206-person-suffix {

@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <summary>
         /// 登録ＮＯ業態コード(表示)
         /// </summary>
-        [JsonProperty(PropertyName = "syasyuKubunDisplay")]
+        [JsonProperty(PropertyName = "gyoutaiDisplay")]
         public string CdNoGyotaiD { get; set; }
 
         /// <summary>

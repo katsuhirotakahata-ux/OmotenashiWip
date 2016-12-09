@@ -1,0 +1,58 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using System.Data;
+using System.Data.Common;
+using System.Diagnostics;
+using Newtonsoft.Json;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L1Biz.Models;
+using Lexus.Omotenashi.L1DbAccess;
+using Lexus.Omotenashi.L1DbAccess.DTO;
+
+
+namespace Lexus.Omotenashi.L1Web.Controllers
+{
+    public class SC9L10101Controller : BaseController<SC9L10101Model>
+    {
+        #region コンストラクタ
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L10101Controller()
+            : base(new SC9L10101Model())
+        {
+
+        }
+
+        #endregion
+
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult Load(string date)
+        {
+            if (string.IsNullOrEmpty(date))
+            {
+                DateTime today = DateTime.Now;
+                date = today.ToString("yyyy/MM/dd");
+            }
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. date:{0}", date));
+
+            var todoList = this.Context.SC9L10101Service.GetReservationData(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, date);
+            var content = Content(JsonConvert.SerializeObject(todoList), "application/json");
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return content;
+        }
+    }
+}

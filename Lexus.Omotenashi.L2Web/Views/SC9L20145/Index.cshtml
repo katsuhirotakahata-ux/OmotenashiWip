@@ -1,0 +1,73 @@
+﻿@model Lexus.Omotenashi.L2Biz.Models.SC9L20145Model
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <meta charset="UTF-8">
+    <title>ReceptionBoard</title>
+	<meta name="Author" content=""/>
+	<!-- Css -->
+	<link rel="stylesheet" type="text/css" href="../Content/L2Common.css">
+	<link rel="stylesheet" type="text/css" href="../Content/L2Common_PopUp.css">
+	<link rel="stylesheet" type="text/css" href="../Content/SC9L20145.css">
+	
+	<!-- Script -->
+    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L20145.js?1"></script>
+	
+</head>
+<body>
+    <!-- Loading -->
+    <div id="SC9L20145_Loading">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+    </div>
+    <!-- End Loading -->
+
+	<!-- MainArea -->
+    <div class="popupMain">
+        <div class="closebtn">ⓧ</div>
+        <div class="popupHeader">顔 削除/非通知 一覧</div>
+        <!-- ContentsArea -->
+        <div class="popupContentsArea">
+            <!-- popupFaceAuthenticationInfoArea -->
+            <div class="popupFaceAuthenticationInfoArea">
+                <ul class="inputRow inputRowBoxArea" >
+                    <li class="inputRowBox1 activebtn" data-kbn="0">削除</li>
+                    <li class="inputRowBox1" data-kbn="1">非通知</li>
+                </ul>
+                
+                <!-- FaceAuthenticationArea -->
+                <div id="FaceAuthenticationArea">
+                    <div class="faceAuthentication searchResultDetail">
+                        @Html.Partial("_Detail", Model)
+                    </div>
+                    @*<div class="faceList">
+
+                        <div class="faceChip">
+                            <div class="faceChipCancelImg"></div>
+                            <div class="faceChipImg">
+                                <img src="../Images/Face/Face001.png" />
+                            </div>
+                        </div>
+
+                        <div class="faceChip">
+                            <div class="faceChipCancelImg"></div>
+                            <div class="faceChipImg">
+                                <img src="../Images/Face/Face002.png" />
+                            </div>
+                        </div>
+
+                    </div>*@
+
+                </div>
+                <!-- End FaceAuthenticationArea -->
+            </div>
+            <!-- End popupFaceAuthenticationInfoArea -->
+        </div>        
+        <!-- End ContentsArea -->
+    </div>
+	<!-- End MainArea -->
+</body>
+</html>

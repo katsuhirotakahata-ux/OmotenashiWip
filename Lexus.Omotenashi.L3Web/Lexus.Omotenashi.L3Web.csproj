@@ -131,8 +131,8 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AtscLoginController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
-    <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\DebugWebServiceController.cs" />
+    <Compile Include="Controllers\DummyLoginController.cs" />
     <Compile Include="Controllers\OC9L00206Controller.cs" />
     <Compile Include="Controllers\OC9L00207Controller.cs" />
     <Compile Include="Controllers\OC9L00208Controller.cs" />
@@ -159,7 +159,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="WebService\WebServices.asmx.cs">
       <DependentUpon>WebServices.asmx</DependentUpon>
-      <SubType>Component</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -211,17 +210,11 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\close.png">
       <Link>Image\close.png</Link>
     </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\ChipIcon01.png">
-      <Link>Image\ChipIcon01.png</Link>
-    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\e_care.png">
       <Link>Image\e_care.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\lexus_logo.png">
       <Link>Image\lexus_logo.png</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Image\LoadingIcon.png">
-      <Link>Image\LoadingIcon.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\no_image.png">
       <Link>Image\no_image.png</Link>
@@ -234,6 +227,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\toku.png">
       <Link>Image\toku.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
+      <Link>Scripts\Common.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00203.js">
       <Link>Scripts\OC9L00203.js</Link>
@@ -270,9 +266,6 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00216.js">
       <Link>Scripts\OC9L00216.js</Link>
-    </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00217.js">
-      <Link>Scripts\OC9L00217.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
@@ -377,14 +370,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00215.cshtml">
       <Link>Views\Shared\_OC9L00215.cshtml</Link>
     </Content>
-    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00217.cshtml">
-      <Link>Views\Shared\_OC9L00217.cshtml</Link>
-    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\OC9L00216\Index.cshtml">
       <Link>Views\OC9L00216\Index.cshtml</Link>
     </Content>
-    <Content Include="Image\cancel1.png" />
-    <Content Include="Image\update1.png" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
@@ -425,7 +413,9 @@
     <Content Include="Scripts\SC9L30321.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Scripts\SC9L30328.js" />
-    <Content Include="Web.config" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
@@ -437,7 +427,7 @@
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\DummyLogin\Login.cshtml" />
-    <Content Include="Views\DebugWebService\Index.cshtml" />
+    <Content Include="Views\DummyLoginTest\Index.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Scripts\Tag\chip.tag" />
@@ -456,6 +446,7 @@
     <Content Include="Views\Shared\_PopupLayout.cshtml" />
     <Content Include="Views\SC9L30313\Index.cshtml" />
     <Content Include="Views\SC9L30328\Index.cshtml" />
+    <Content Include="Views\DebugWebService\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -491,7 +482,16 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>64028</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:54388/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
     </VisualStudio>

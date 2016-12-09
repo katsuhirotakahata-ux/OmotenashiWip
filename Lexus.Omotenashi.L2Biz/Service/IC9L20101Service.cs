@@ -583,7 +583,25 @@ namespace Lexus.Omotenashi.L2Biz.Service
             customerEntity.KjKyayobi2 = dt.Rows[0]["KJ_KYYOBIT2"].ToString();
             customerEntity.KjKyyobit2 = dt.Rows[0]["KJ_KYAYOBI2"].ToString();
         }
-        
+
+        /// <summary>
+        /// ゲートコードを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdGcamera"></param>
+        public string GetGetoCd(string kaisyaCd, string tenpoCd, string cdGcamera)
+        {
+            var ret = string.Empty;
+            DataTable dt = this.DbContext.IC9L20101Repository.GetGetoCameraMaster(kaisyaCd, tenpoCd, cdGcamera);
+
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                ret = dt.Rows[0]["CD_GETO"].ToString();
+            }
+            return ret;
+        }
+
         #endregion
 
         #region 非公開関数

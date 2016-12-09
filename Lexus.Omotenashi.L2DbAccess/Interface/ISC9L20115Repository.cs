@@ -102,13 +102,13 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <summary>
         /// 顔通知履歴のステータスチェック処理
         /// <param name="kaoTutiId">顔通知ID</param>
-        /// <param name="status">チェック対象のステータス</param>
+        /// <param name="statusCdList">チェック対象のステータス</param>
         /// <returns>
         /// 引数[kaoTutiId]に該当する顔通知履歴のステータスが
         /// 引数[status]と一致する場合Ture
         /// 上記以外の場合 False
         /// </returns>
-        bool KaoTutiRirekiStatusCheck(decimal kaoTutiId, string status);
+        bool KaoTutiRirekiStatusCheck(decimal kaoTutiId, string[] statusCdList);
 
         /// <summary>
         /// 顔通知情報の紐づけチェック
@@ -119,6 +119,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 上記以外の場合 False
         /// </returns>
         bool KaoInfoAssignCheck(decimal KaoTutiId);
-
+        
+        /// <summary>
+        /// 顔画像チップの非通知設定処理
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>更新結果</returns>
+        int FaceChipNonNotifySetting(decimal KaoTutiId);
     }
 }

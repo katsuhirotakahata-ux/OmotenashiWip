@@ -7,6 +7,7 @@ using System.Data;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
@@ -340,6 +341,26 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 更新処理
             return this.DbContext.SC9L20115Repository.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId);
         }
+        
+        /// <summary>
+        /// 顔画像チップの非通知設定処理
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns>更新結果</returns>
+        public string FaceChipNonNotifySetting(decimal KaoTutiId)
+        {
+            // 顔画像の排他チェック
+            if (!KaoHimodukeExclusiveCheck(KaoTutiId))
+            {
+                // 排他エラー
+                return ResultCode.ExclusiveError;
+            }
+
+            // 更新処理
+            this.DbContext.SC9L20115Repository.FaceChipNonNotifySetting(KaoTutiId);
+
+            return ResultCode.Success;
+        }
         #endregion
 
         #region 非公開関数
@@ -427,7 +448,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private bool KaoHimodukeExclusiveCheck(decimal KaoTutiId)
         {
             // 顔画像のステータスチェック(既に削除されているかチェックする)
-            if (this.DbContext.SC9L20115Repository.KaoTutiRirekiStatusCheck(KaoTutiId, "9"))
+            if (this.DbContext.SC9L20115Repository.KaoTutiRirekiStatusCheck(KaoTutiId, new string[] { L2Constant.TVWL226TConst.KB_ZYOUTAI.NonNotify, L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete }))
             {
                 // 既に削除済み
                 return false;
