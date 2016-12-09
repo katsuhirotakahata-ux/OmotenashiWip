@@ -53,10 +53,11 @@ var L30313Const;
         ErrMessage: [],
 
         /* マスタ登録時のパラメータobjの作成 */
-        _createRegistPara: function (aDrinkCode, aDrinkName, aDispNo, aDispChecked) {
+        _createRegistPara: function (aDrinkCode, aDrinkName, aDrinkNameAW, aDispNo, aDispChecked) {
             var obj = {
                 drinkCode: aDrinkCode,
                 drinkName: aDrinkName,
+                drinkNameAW: aDrinkNameAW,
                 dispNo: aDispNo,
                 dispEnable: L30313Biz._IsChecked(aDispChecked),
             }
@@ -93,20 +94,22 @@ var L30313Const;
             // ドリンクIDを割り振る
             var drId = L30313Biz._createDRId();
             var drName = $("#L30313_txtNewDrinkName").val();
+            var drNameAW = $("#L30313_txtNewDrinkNameAW").val();
             var dispNo = L30313._getMaxDispNo();
 
             // 追加チェック
-            var errCode = L30313._IsAddRow(drId, drName, dispNo);
+            var errCode = L30313._IsAddRow(drId, drName, drNameAW, dispNo);
             if (errCode != L30313Const.INPUT_ERR.SUCCESS) {
                 L30313._errorAlert(errCode);
                 return false;
             }
 
             // テーブルに行を追加する
-            L30313._createRow(drId, dispNo, drName);
+            L30313._createRow(drId, dispNo, drName, drNameAW);
 
             // 入力値をクリアする
             $("#L30313_txtNewDrinkName").val("");
+            $("#L30313_txtNewDrinkNameAW").val("");
 
             return false;
         },
@@ -116,7 +119,7 @@ var L30313Const;
             var para = [];
 
             // 呈茶不要を追加
-            var TopObj = L30313Model._createRegistPara("00", "呈茶不要", 0, "on");
+            var TopObj = L30313Model._createRegistPara("00", "呈茶不要", "呈茶不要", 0, "on");
 
             // パラメータとして追加する
             para.push(TopObj)
@@ -132,7 +135,8 @@ var L30313Const;
                 } else {
                     Obj = L30313Model._createRegistPara(id,
                                                     $("#L30313_trDrName_" + id)[0].innerText,
-                                                    setCnt,
+                                                    $("#L30313_trDrNameAW_" + id)[0].innerText,
+                                                   setCnt,
                                                     $("#L30313_chkID_" + id + ":checked").val());
 
                     // パラメータとして追加する
@@ -211,11 +215,11 @@ var L30313Const;
         },
 
         /* 新規追加できるか確認する */
-        _IsAddRow: function (drId, drName, dispNo) {
+        _IsAddRow: function (drId, drName, drNameAW, dispNo) {
             var err = L30313Const.INPUT_ERR.SUCCESS;
 
             // 必須項目エラー
-            if (drName.trim() == "") {
+            if (drName.trim() == "" || drNameAW.trim() == "") {
                 err = L30313Const.INPUT_ERR.INPUT;
             }
 
@@ -241,13 +245,14 @@ var L30313Const;
         },
         
         /* テーブルに行を追加する */
-        _createRow: function ( DRid , DispOrder , DrinkName) {
+        _createRow: function ( DRid , DispOrder, DrinkName, DrinkNameAW) {
             var addhtml = [];
 
             // id設定
             var trID = "L30313_tr_" + DRid;
             var dispID = "L30313_trdispNo_" + DRid;
             var Name = "L30313_trDrName_" + DRid;
+            var NameAW = "L30313_trDrNameAW_" + DRid;
             var chkID = "L30313_chkID_" + DRid;
             var upID = "L30313_btnSortUp_" + DRid;
             var downID = "L30313_btnSortDown_" + DRid;
@@ -269,19 +274,28 @@ var L30313Const;
             addhtml.push('             ' + DrinkName + '');
             addhtml.push('         </div>');
             addhtml.push('     </div>');
+            addhtml.push('     <div class="L30313-Add-Drink-td2">');
+            addhtml.push('         <div>');
+            addhtml.push('             <input class="L30313-Add-Drink-td2-bar" type="image" src="../Image/verticalline1.png" />');
+            addhtml.push('         </div>');
+            addhtml.push('     </div>');
             addhtml.push('     <div class="L30313-Add-Drink-td4">');
+            addhtml.push('         <div id="' + NameAW + '" style="font-size: 25pt; color: white;">');
+            addhtml.push('             ' + DrinkNameAW + '');
+            addhtml.push('         </div>');
+            addhtml.push('     </div>');
+            addhtml.push('     <div class="L30313-Add-Drink-td5">');
             addhtml.push('         <input id="' + chkID + '" class="L3-chk L3-chk-light" type="checkbox" checked="checked">');
             addhtml.push('         <label class="L3-chk-btn" for="' + chkID + '"></label>');
             addhtml.push('     </div>');
-            addhtml.push('     <div class="L30313-Add-Drink-td5">');
+            addhtml.push('     <div class="L30313-Add-Drink-td6">');
             addhtml.push('         <input id="' + upID + '" class="L3-btn L30313-btn" type="button" value="↑" />');
             addhtml.push('         <input id="' + downID + '" class="L3-btn L30313-btn" type="button" value="↓" />');
             addhtml.push('     </div>');
-            addhtml.push('     <div class="L30313-Add-Drink-td6">');
+            addhtml.push('     <div class="L30313-Add-Drink-td7">');
             addhtml.push('         <input id="' + delID + '" class="L3-chk-btn L30313-btn" type="checkbox" />');
             addhtml.push('     </div>');
             addhtml.push(' </div>');
-
 
             // テーブルに追加する
             $("#L30313_masterTable").append(addhtml.join(''));

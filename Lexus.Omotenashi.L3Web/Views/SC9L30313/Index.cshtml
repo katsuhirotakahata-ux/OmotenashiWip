@@ -33,43 +33,47 @@
     <div id="divLoadingIcon">
         <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
     </div>
-    <table style="height: 94%; width: 100%; margin-left:1.5%;margin-top:1.5%;">
+    <table style="height: 98%; width: 100%; margin-left:0.5%;margin-top:0.5%;">
         <tr style="height: 100%; width: 100%;">
-            <td style="height: 100%; width: 55%">
+            <td style="height: 100%; width: 83%">
                 <div class="L30313-Area1">
                     
                     <div class="L30313-Head">
-                        <div style="display:inline-block;padding-top:2%;width:5%;">No</div>
-                        <div style="display:inline-block;padding-top:2%;width:49%;">飲   物</div>
-                        <div style="display:inline-block;padding-top:2%;width:15%;">有効/無効</div>
-                        <div style="display:inline-block;padding-top:2%;width:10%;">表示順</div>
-                        <div style="display:inline-block;padding-top:2%;width:10%;">削除</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:5%;">No</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:32%;">飲   物</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:31%;">短 縮 名</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:10%;">有効/無効</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:7%;">表示順</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:7%;">削除</div>
                     </div>
 
                     <!-- ヘッダー -->
                     <div class="L30313-Add-Drink-tr">
-                        <div style="display:inline-block;padding-top:2%;width:10%;"></div>
-                        <div style="display:inline-block;padding-top:2%;width:49%;">
+                        <div style="display:inline-block;padding-top:1%;width:10%;"></div>
+                        <div style="display:inline-block;padding-top:1%;width:32%;">
                             <input id="L30313_txtNewDrinkName" class="L3-txt" type="text" maxlength="30" name="" value="" placeholder="新規追加">
+                        </div>
+                        <div style="display:inline-block;padding-top:1%;width:30%;">
+                            <input id="L30313_txtNewDrinkNameAW" class="L3-txt" type="text" maxlength="30" name="" value="" placeholder="新規追加">
                             <input id="L30313_btnRowAdd" class="L3-btn L30313-btn" type="button" value="＋" />
                         </div>
-                        <div style="display:inline-block;padding-top:2%;width:35%;">
+                        <div style="display:inline-block;padding-top:1%;width:35%;">
                         </div>
                     </div>
 
                     <!-- 呈茶不要 -->
                     <div class="L30313-Add-Drink-tr">
-                        <div style="display:inline-block;padding-top:2%;width:8%;">
+                        <div style="display:inline-block;padding-top:1.5%;width:8%;">
                             <div class="L30313-Add-Drink-td1-btn" >
                                 0
                             </div>
                         </div>
-                        <div style="display:inline-block;padding-top:2%;width:2%;">
+                        <div style="display:inline-block;padding-top:1.5%;width:2%;">
                             <div>
                                 <input class="L30313-Add-Drink-td2-bar" type="image" src="../Image/verticalline1.png"/>
                             </div>
                         </div>
-                        <div style="display:inline-block;padding-top:2%;width:84%;">
+                        <div style="display:inline-block;padding-top:1.5%;width:84%;">
                             <div id="L30313_DR00_DrName" style="font-size:25pt;color:white;">
                                 呈茶不要
                             </div>
@@ -106,15 +110,25 @@
                                             @rData.drinkName
                                         </div>
                                     </div>
+                                    <div class="L30313-Add-Drink-td2">
+                                        <div>
+                                            <input class="L30313-Add-Drink-td2-bar" type="image" src="../Image/verticalline1.png" />
+                                        </div>
+                                    </div>
                                     <div class="L30313-Add-Drink-td4">
+                                        <div id="L30313_trDrNameAW_@rData.cdDrink" style="font-size: 25pt; color: white;">
+                                            @rData.drinkNameAW
+                                        </div>
+                                    </div>
+                                    <div class="L30313-Add-Drink-td5">
                                         <input id="L30313_chkID_@rData.cdDrink" class="L3-chk L3-chk-light" type="checkbox" @rData.kbDisp>
                                         <label class="L3-chk-btn" for="L30313_chkID_@rData.cdDrink"></label>
                                     </div>
-                                    <div class="L30313-Add-Drink-td5">
+                                    <div class="L30313-Add-Drink-td6">
                                         <input id="L30313_btnSortUp_@rData.cdDrink" class="L3-btn L30313-btn" type="button" value="↑" />
                                         <input id="L30313_btnSortDown_@rData.cdDrink" class="L3-btn L30313-btn" type="button" value="↓" />
                                     </div>
-                                    <div class="L30313-Add-Drink-td6">
+                                    <div class="L30313-Add-Drink-td7">
                                         <input id="L30313_chkRowDel_@rData.cdDrink" class="L3-chk-btn L30313-btn" type="checkbox" />
                                     </div>
                                 </div>

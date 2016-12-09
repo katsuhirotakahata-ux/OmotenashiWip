@@ -258,6 +258,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             insertData.CdTenpo = cmnkey.TenpoCd;
             insertData.CdDrink = drinkCd;
             insertData.MjDname = infoc.drinkName;
+            insertData.MjDnameAW = infoc.drinkNameAW;
             insertData.KbDisp = infoc.dispEnable;
             insertData.KbOrder = infoc.dispNo;
             insertData.DtSakusei = now;
