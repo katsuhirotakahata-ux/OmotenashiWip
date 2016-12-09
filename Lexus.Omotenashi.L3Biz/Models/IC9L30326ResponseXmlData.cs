@@ -120,7 +120,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaList", IsNullable = false)]
-            private List<AreaList> outAreaList;
+            private AreaList outAreaList;
 
             /// <summary>
             /// AreaListタグ用のプロパティ
@@ -129,7 +129,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <returns></returns>
             /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaList", IsNullable = false)]
-            public List<AreaList> AreaList
+            public AreaList AreaList
             {
                 get { return outAreaList; }
                 set { outAreaList = value; }
@@ -181,8 +181,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 get { return outMessage; }
                 set { outMessage = value; }
             }
-
         }
+
 
         /// <summary>
         /// AreaListタグ用クラス
@@ -190,7 +190,34 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <remarks></remarks>
         public class AreaList
         {
+            /// <summary>
+            /// AreaInfoタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaInfo", IsNullable = false)]
+            private List<AreaInfo> outAreaInfo;
 
+            /// <summary>
+            /// AreaListタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaInfo", IsNullable = false)]
+            public List<AreaInfo> AreaInfo
+            {
+                get { return outAreaInfo; }
+                set { outAreaInfo = value; }
+            }
+        }
+
+
+        /// <summary>
+        /// AreaInfoタグ用クラス
+        /// </summary>
+        /// <remarks></remarks>
+        public class AreaInfo
+        {
             /// <summary>
             /// AreaCodeタグの定義
             /// </summary>
@@ -211,7 +238,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "AreaName", IsNullable = true)]
             private string outAreaName;
-
 
             /// <summary>
             /// DisplayOrderタグの定義
@@ -241,7 +267,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "Manseki", IsNullable = true)]
             private string outManseki;
 
-            
             /// <summary>
             /// AreaCodeタグ用のプロパティ
             /// </summary>
@@ -267,6 +292,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 get { return outAreaKbn; }
                 set { outAreaKbn = value; }
             }
+
             /// <summary>
             /// AreaNameタグ用のプロパティ
             /// </summary>

@@ -147,14 +147,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
             };
 
             // AreaList値の設定
-            createRespDetail.AreaList = new List<IC9L30326ResponseXmlData.AreaList>();
+            createRespDetail.AreaList = new IC9L30326ResponseXmlData.AreaList();
+            createRespDetail.AreaList.AreaInfo = new List<IC9L30326ResponseXmlData.AreaInfo>();
 
             if (tAreaInfoData != null)
             {
                 // リクエストの件数だけ結果をセットする
                 foreach (IC9L30326AreaInfoData info in tAreaInfoData)
                 {
-                    createRespDetail.AreaList.Add(new IC9L30326ResponseXmlData.AreaList()
+                    createRespDetail.AreaList.AreaInfo.Add(new IC9L30326ResponseXmlData.AreaInfo()
                     {
                         AreaCode = info.CdTarea,
                         AreaKbn = info.KbnTarea,
