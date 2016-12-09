@@ -139,13 +139,13 @@ SC9L10101.setReservationList = function (data) {
     var parameter =
       'CdVcl=' + (item.CdVcl || 0) +
       '&CdCstmr=' + (item.CdCstmr || 0) +
-      '&CdTodoId=' + (item.CdTodoId || 0) +
+      '&CdTodoId=' + (item.CdTodoid || 0) +
       '&CdYoyaku=' + (item.CdYoyaku || 0) +
       '&DtYoyaku=' + (item.DtYoyaku || '');
     chip.append('<span class="parameter" css="display: none;">' + parameter + '</span>');
     chip.click(function() {
       var para = $(this).find('.parameter').text();
-      SC9L10101.openDetailsDialog(para);
+      SC9L10101.openDetailsDialog(para, SC9L10101.DETAILS_DIALOG_SELECT);
     });
 
     $('#chip-list').append(chip);
@@ -473,14 +473,31 @@ SC9L10101.detailsDialogId = 'POPUP_SC9L10103';
 SC9L10101.detailsDialogPath = '/SC9L10103';
 
 /**
+ * 予約詳細画面の表示モード
+ */
+SC9L10101.detailsDialogMode = null;
+
+/**
+ * 新規作成で予約詳細画面を開く
+ */
+SC9L10101.DETAILS_DIALOG_NEW = 0;
+
+/**
+ * 予約リストを選択して予約詳細画面を開く
+ */
+SC9L10101.DETAILS_DIALOG_SELECT = 1;
+
+/**
  * 予約詳細画面を開きます。
  * @param {string} parameter - 詳細画面のパラメータ
+ * @param {string} mode - 詳細画面の表示モード
  */
-SC9L10101.openDetailsDialog = function(parameter) {
+SC9L10101.openDetailsDialog = function(parameter, mode) {
   if ($('#divLoadingIcon').is(':visible')) {
     return;
   }
   $('#divLoadingIcon').show();
+  SC9L10101.detailsDialogMode = mode;
   var frame = $('<iframe ' +
     'id="' + SC9L10101.detailsDialogId + '" ' +
     'class="details-dialog-popup" ' +
@@ -494,12 +511,31 @@ SC9L10101.openDetailsDialog = function(parameter) {
 };
 
 /**
- * 予約詳細画面を閉じます。
+ * 予約詳細画面を登録して閉じます。
  */
-SC9L10101.closeDetailsDialog = function() {
+SC9L10101.registDetailsDialog = function() {
   $('#' + SC9L10101.detailsDialogId).hide();
 
   setTimeout(function() {
     $('#' + SC9L10101.detailsDialogId).remove();
   }, 1000);
+
+  // TODO: 更新されたデータの再読み込み
+};
+
+/**
+ * 予約詳細画面をキャンセルして閉じます。
+ * @param {number} vclCd - 車両ID
+ * @param {number} cstmrCd - 顧客ID
+ */
+SC9L10101.cancelDetailsDialog = function(vclCd, cstmrCd) {
+  $('#' + SC9L10101.detailsDialogId).hide();
+
+  setTimeout(function() {
+    $('#' + SC9L10101.detailsDialogId).remove();
+  }, 1000);
+
+  if (SC9L10101.detailsDialogMode == SC9L10101.DETAILS_DIALOG_NEW) {
+    // TODO: 不要な車両基本、顧客基本の削除
+  }
 };
