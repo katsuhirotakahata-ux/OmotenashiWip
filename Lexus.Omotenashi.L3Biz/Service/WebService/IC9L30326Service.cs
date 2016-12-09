@@ -11,7 +11,7 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L0Biz.Util;      // WebServiceUtil
 using Lexus.Omotenashi.L3Biz.Models;    // IC9L30326AreaInfoData
 using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
-using Lexus.Omotenashi.L3.DbUtil;       // L3CommonUtil
+using Lexus.Omotenashi.L3Biz;           // DbUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -111,7 +111,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 変換
             List<IC9L30326AreaInfoData> list = new List<IC9L30326AreaInfoData>();
-            L3CommonUtil.SetDTOListValueFromDTOList<IC9L30326AreaInfoData, IC9L30326AreaInfoDataDTO>(list, dto);
+            DbUtil.SetDTOListValueFromDTOList<IC9L30326AreaInfoData, IC9L30326AreaInfoDataDTO>(list, dto);
 
             return list;
         }

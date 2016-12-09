@@ -9,7 +9,7 @@ using Lexus.Omotenashi.L0Biz;           // WebServiceException
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L0Biz.Util;      // WebServiceUtil
-using Lexus.Omotenashi.L3.DbUtil;       // L3CommonUtil
+using Lexus.Omotenashi.L3Biz;       // DbUtil
 using Lexus.Omotenashi.L3Biz.Models;    // IC9L30329CustomerInfoData
 using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -131,7 +131,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 変換
             IC9L30329CustomerInfoData customer = new IC9L30329CustomerInfoData();
-            L3CommonUtil.SetDTOValueFromDTO<IC9L30329CustomerInfoData, IC9L30329CustomerInfoDataDTO>(customer, customerDTO);
+            DbUtil.SetDTOValueFromDTO<IC9L30329CustomerInfoData, IC9L30329CustomerInfoDataDTO>(customer, customerDTO);
 
             // 呈茶実績の取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetDrinkInfo"));
@@ -140,7 +140,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 変換
             customer.DrinkInfoDataList = new List<IC9L30329DrinkInfoData>();
-            L3CommonUtil.SetDTOListValueFromDTOList<IC9L30329DrinkInfoData, IC9L30329DrinkInfoDataDTO>(customer.DrinkInfoDataList, drinkInfoDTO);
+            DbUtil.SetDTOListValueFromDTOList<IC9L30329DrinkInfoData, IC9L30329DrinkInfoDataDTO>(customer.DrinkInfoDataList, drinkInfoDTO);
 
             return customer;
         }
