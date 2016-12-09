@@ -220,8 +220,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public string CreateNewCustomer(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string flgToho, string visitPurposeSel,string mode, ref decimal? OutCdVcl, ref decimal? OutCdCstmr)
         {
 
-            var customerEntity = new TVWL010TDTO();
-            var carEntity = new TVWL011TDTO();
+            TVWL010TDTO customerEntity = null;
+            TVWL011TDTO carEntity = null;
             TVWL013TDTO renkeiEntity = null;
 
             //AI21車両情報顧客情報取得
@@ -391,8 +391,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 renkeiEntity.CdKsnkino = ProgramId;
             }
 
-            OutCdCstmr = customerEntity.CdCstmr;
-            OutCdVcl = carEntity.CdVcl;
+            if (customerEntity != null && carEntity != null)
+            {
+                OutCdCstmr = customerEntity.CdCstmr;
+                OutCdVcl = carEntity.CdVcl;
+            }
+            else
+            {
+                var customer = new TVWL010TDTO();
+                var car = new TVWL011TDTO();
+                CommonUtil.SetDTOValueFromDataTable(customer, dtOmtns);
+                CommonUtil.SetDTOValueFromDataTable(car, dtOmtns);
+
+                OutCdCstmr = customer.CdCstmr;
+                OutCdVcl = car.CdVcl;
+            }
 
             var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
             if (string.IsNullOrEmpty(mode))

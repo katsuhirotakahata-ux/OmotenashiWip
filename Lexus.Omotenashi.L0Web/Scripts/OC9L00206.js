@@ -307,7 +307,7 @@ OC9L00206.setPerson = function(data) {
 
   if (data.holder.cstmrCd != 0) {
     // 既存データの表示
-    OC9L00206.setReadOnly(true);
+    OC9L00206.setReadOnly(data.holder.dcstmrCd);
     OC9L00206.changed = false;
   } else {
     // 新規データ登録

@@ -2,6 +2,11 @@
 //
 SC9L10101 = function () {
 };
+/**
+ * 来店予定リストのパス
+ */
+SC9L10101.controllerPath = '/SC9L10101';
+
 SC9L10101.kaisyaCd = null;
 SC9L10101.tenpoCd = null;
 SC9L10101.yoyakuDt = null;
@@ -19,12 +24,11 @@ SC9L10101.load = function (date) {
   var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
-    url: '/SC9L10101/Load',
+    url: SC9L10101.controllerPath + '/Load',
     data: {
       'date': date,
     },
     success: function (data) {
-      console.log(data);
       SC9L10101.kaisyaCd = data.CdKaisya;
       SC9L10101.tenpoCd = data.CdTenpo;
       SC9L10101.yoyakuDt = data.DtYoyaku;
@@ -64,7 +68,6 @@ SC9L10101.setReservationList = function (data) {
   $('#sonota-num').text(data.totalSonota);
   for (var i = 0; i < data.reservationList.length; i++) {
     var item = data.reservationList[i];
-    console.log(item.CdStatus);
     var chip = $('<div id="' + item.CdYoyaku + '" class="reservation-chip"></div>');
     if (item.CdStatus == '01') {
       chip.addClass('schedule-chip');
@@ -132,6 +135,19 @@ SC9L10101.setReservationList = function (data) {
     }
     chip.append('<div class="chip-other"><div class="chip-todo">' + todo + '<div class="chip-anniversary">' + cake + '</div>');
 
+    // 詳細画面を開く処理
+    var parameter =
+      'CdVcl=' + (item.CdVcl || 0) +
+      '&CdCstmr=' + (item.CdCstmr || 0) +
+      '&CdTodoId=' + (item.CdTodoId || 0) +
+      '&CdYoyaku=' + (item.CdYoyaku || 0) +
+      '&DtYoyaku=' + (item.DtYoyaku || '');
+    chip.append('<span class="parameter" css="display: none;">' + parameter + '</span>');
+    chip.click(function() {
+      var para = $(this).find('.parameter').text();
+      SC9L10101.openDetailsDialog(para);
+    });
+
     $('#chip-list').append(chip);
   }
   $("#divLoadingIcon").hide();
@@ -173,6 +189,12 @@ SC9L10101.setFilter = function (data) {
     for (var i = 0; i < data.serviceFilter.length; i++) {
       $('#service').append($('<option>').val(data.serviceFilter[i].KjMeka).text(data.serviceFilter[i].KjMeka));
     }
+  }
+}
+
+SC9L10101.openSmbWindow = function (smbUrl) {
+  if (smbUrl) {
+    window.open(smbUrl, 'popupSmb', 'width=400, height=300, menubar=no, toolbar=no, scrollbars=yes');
   }
 }
 //
@@ -333,14 +355,11 @@ $(function () {
     });
     // グラフ表示
     $("#graph-open").click(function () {
-      console.log(SC9L10101.yoyakuDt);
       var date = new Date(SC9L10101.yoyakuDt);
-      console.log(date);
       $('.graph-day').text(date.getFullYear() + '年' + ('0' + (date.getMonth() + 1)).substr(-2) + '月' + ('0' + date.getDate()).substr(-2) + '日');
       var graphData = '';
       for (var i = 20; i > 0; i--) {
         graphData += '<tr><td style="width:4px"></td><td style="background-color:#808080;width:0.4vw"></td>';
-        console.log(SC9L10101.graphList.length);
         for (var j = 0; j < 45; j++)
         {
           if (j < SC9L10101.graphList.length) {
@@ -371,8 +390,6 @@ $(function () {
       }
       $('#graph-data').html('<table id="graph-data" style="width:100%;height:100%;border-collapse:collapse;">' + graphData + '</table>');
       $('#graph').fadeIn('fast');
-      console.log(SC9L10101.graphList);
-      console.log(graphData);
     });
     $('#graph-button').click(function () {
             $('#graph').fadeOut('fast');
@@ -443,4 +460,46 @@ SC9L10101.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrow
   if (XMLHttpRequest.statusText) {
     return XMLHttpRequest.statusText;
   }
+};
+
+/**
+ * 予約詳細画面のID
+ */
+SC9L10101.detailsDialogId = 'POPUP_SC9L10103';
+
+/**
+ * 予約詳細画面のパス
+ */
+SC9L10101.detailsDialogPath = '/SC9L10103';
+
+/**
+ * 予約詳細画面を開きます。
+ * @param {string} parameter - 詳細画面のパラメータ
+ */
+SC9L10101.openDetailsDialog = function(parameter) {
+  if ($('#divLoadingIcon').is(':visible')) {
+    return;
+  }
+  $('#divLoadingIcon').show();
+  var frame = $('<iframe ' +
+    'id="' + SC9L10101.detailsDialogId + '" ' +
+    'class="details-dialog-popup" ' +
+    'src="' + SC9L10101.detailsDialogPath + '?' + parameter + '" ' +
+    'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+  $('body').append(frame);
+  frame.load(function() {
+    $('#divLoadingIcon').hide();
+    $(this).show();
+  });
+};
+
+/**
+ * 予約詳細画面を閉じます。
+ */
+SC9L10101.closeDetailsDialog = function() {
+  $('#' + SC9L10101.detailsDialogId).hide();
+
+  setTimeout(function() {
+    $('#' + SC9L10101.detailsDialogId).remove();
+  }, 1000);
 };

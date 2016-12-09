@@ -538,5 +538,24 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("KB_KYAYOB10")]
         public string KBKYAYOB10 { get; set; }
+
+        /// <summary>
+        /// ソースシステム
+        /// </summary>
+        [Column("CD_SRSYSTEM")]
+        public int CDSRCSYS { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal? CDCSTMR { get; set; }
+
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal? CDVCL{ get; set; }
     }
 }

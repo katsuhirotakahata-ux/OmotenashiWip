@@ -283,7 +283,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Syaryo.NoNoseiri = car.NoNoSeiri ?? string.Empty;
             Syaryo.MjSyamei = car.MjSyamei ?? string.Empty;
             Syaryo.MjColor = car.MjColor ?? string.Empty;
-            Syaryo.DdSyotoro = DateTime.Parse(car.DdSyotoro);
+            DateTime date;
+            if (DateTime.TryParse(car.DdSyotoro, out date))
+            {
+                Syaryo.DdSyotoro = date;
+            }
+            else
+            {
+                Syaryo.DdSyotoro = null;
+            }
             Syaryo.CdHankaisy = car.CdHankaisy ?? string.Empty;
             Syaryo.CdHantenpo = car.CdHantenpo ?? string.Empty;
             Syaryo.MjFramekat = car.MjFrameKat ?? string.Empty;
@@ -291,6 +299,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // おもてなし_車両基本
             this.ServiceContext.OmotenashiSyaryoService.CreateUpdate(Syaryo);
+            car.CdVcl = Syaryo.CdVcl;
 
             // 顧客関連性
             this.ServiceContext.OmotenashiKokyakuService.CreateUpdateRelation(Syaryo.CdVcl, Syaryo.CdCstmr, car.CdRiyousya);

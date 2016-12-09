@@ -143,6 +143,7 @@
     <Compile Include="Controllers\OC9L00211Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
     <Compile Include="Controllers\SC9L10101Controller.cs" />
+    <Compile Include="Controllers\SC9L10103Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -234,6 +235,7 @@
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
     <Content Include="Content\Common.css" />
+    <Content Include="Content\SC9L10103.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -317,20 +319,11 @@
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\animeicn-1.png" />
-    <Content Include="Image\cake.png" />
-    <Content Include="Image\caution.png" />
-    <Content Include="Image\close.png" />
     <Content Include="Image\data.png" />
-    <Content Include="Image\e_care.png" />
     <Content Include="Image\graph.png" />
-    <Content Include="Image\lexus_logo.png" />
     <Content Include="Image\new.png" />
-    <Content Include="Image\no_image.png" />
-    <Content Include="Image\setting.png" />
     <Content Include="Image\smb.png" />
     <Content Include="Image\testDrive.png" />
-    <Content Include="Image\todo.png" />
-    <Content Include="Image\toku.png" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
@@ -347,6 +340,7 @@
     <Content Include="Scripts\knockout-2.2.0.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
     <Content Include="Scripts\SC9L10101.js" />
+    <Content Include="Scripts\SC9L10103.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -365,6 +359,7 @@
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Views\SC9L10101\Graph.cshtml" />
     <Content Include="Views\SC9L10101\Index.cshtml" />
+    <Content Include="Views\SC9L10103\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

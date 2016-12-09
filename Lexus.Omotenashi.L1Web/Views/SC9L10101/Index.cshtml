@@ -5,22 +5,17 @@
 
 @section header{
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00206.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00207.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00208.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00209.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00210.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00211.css")" />
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L10101.css")" />
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00206.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00207.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00208.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00209.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00210.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00211.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L10101.js")"></script>
+
+  <script>
+    $(function() {
+      SC9L10101.controllerPath = "@Url.Content("~/SC9L10101")";
+      SC9L10101.detailsDialogPath = "@Url.Content("~/SC9L10103")";
+    });
+  </script>
 }
 <!-- Loading -->
     <div id="divLoadingIcon">
@@ -79,7 +74,7 @@
             </select>
         </div>
         <div class="button-box">
-            <img src="~/Image/smb.png" class="button" onclick=""/>
+            <img src="~/Image/smb.png" class="button" onclick="SC9L10101.openSmbWindow('@System.Configuration.ConfigurationManager.AppSettings["SmbMainUrl"]');"/>
             <img src="~/Image/new.png" class="button" onclick="openShinkiYoyaku()"/>
             <img src="~/Image/testDrive.png" class="button" onclick="openShijouYoyaku()" style="display:none"/>
             <img src="~/Image/data.png" class="button" onclick="csv()"/>
