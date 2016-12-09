@@ -347,8 +347,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                             //件名
                             var subject = subjectFormat != null ? subjectFormat : string.Empty;
-                            StringFormatKey2Value(ref subject, "KJ_SIYOM", notifyEntity.KjSiyom);
-                            StringFormatKey2Value(ref subject, "MJ_UMOKUTEKI", notifyEntity.MjRtmokuteki);
+                            StringFormatKey2Value(ref subject, "KJ_SIYOM", string.IsNullOrWhiteSpace(notifyEntity.KjSiyom) ? notifyEntity.KjOkyakum : notifyEntity.KjSiyom) ;
+                            StringFormatKey2Value(ref subject, "MJ_UMOKUTEKI", string.IsNullOrWhiteSpace(notifyEntity.MjRtmokuteki) ? string.Empty : string.Format("({0})",notifyEntity.MjRtmokuteki));
 
                             string mjKatudo = string.Empty;
                             if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
@@ -359,7 +359,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                             //内容
                             var body = bodyFormat != null ? bodyFormat : string.Empty;
-                            StringFormatKey2Value(ref body, "DT_KENTI", ((DateTime)notifyEntity.DtKenti).ToString("yyyy年MM月dd日 hh:mm"));
+                            StringFormatKey2Value(ref body, "DT_KENTI", ((DateTime)notifyEntity.DtKenti).ToString("yyyy年MM月dd日 HH:mm"));
                             StringFormatKey2Value(ref body, "KJ_OKYAKUM", notifyEntity.KjOkyakum);
                             if (!string.IsNullOrEmpty(notifyEntity.KjSiyom) && !string.IsNullOrEmpty(notifyEntity.KjOkyakum) && notifyEntity.KjSiyom != notifyEntity.KjOkyakum)
                             {
