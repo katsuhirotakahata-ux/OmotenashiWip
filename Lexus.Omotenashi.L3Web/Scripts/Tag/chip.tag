@@ -1,6 +1,6 @@
 <chip>
     <!-- お客様チップ -->
-    <style scoped>
+    <style>
      :scope {
          box-sizing: border-box;
          display: block;
@@ -346,13 +346,13 @@
              // 遅延
              self.isDelayWarning = false;
              self.isIncomplete = true;
-             self.visitor.isAlert = self.isIncomplete && self.visitor.isConfirmComplete == '0';
+             self.visitor.isAlert = self.visitor.isConfirmComplete == '0';
          }
          else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
              // 警告
              self.isDelayWarning = true;
              self.isIncomplete = false;
-             self.visitor.isAlert = self.isDelayWarning && self.visitor.isConfirmDelay == '0';
+             self.visitor.isAlert = self.visitor.isConfirmDelay == '0';
          }
          else {
              // 正常
@@ -603,6 +603,7 @@
 
      ///
 
+     self.updateAlertStatus();
      self.refresh();
     </script>
 </chip>

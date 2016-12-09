@@ -466,7 +466,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 }
                 else
                 {
-                    visitor.hkDate = null;
+                    visitor.hkDate = visitor.outsideDate;
                 }
 
                 // 同伴者画像

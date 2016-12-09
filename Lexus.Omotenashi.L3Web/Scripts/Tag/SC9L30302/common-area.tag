@@ -1,6 +1,6 @@
 <common-area>
     <!-- 汎用エリア -->
-    <style scoped>
+    <style>
      :scope {
          box-sizing: border-box;
          display: block;
@@ -404,13 +404,24 @@
       * エリア内の警告数を取得
       */
      self.countAlert = function() {
-         return self.visitors.reduce(function(p, c, index, array) {
-             if (c.teaServing == 1)
+         return self.area.visitors.reduce(function(p, c, index, array) {
+             if (c.teaServing == 1) {
                  return p + 1;
-             else if (c.isAlert)
-                 return p + 1;
-             else
+             }
+             else if (!L3Common.isNullOrEmpty(c.hkDate)) {
+                 var now = new Date();
+                 var deadline = new Date(parseInt(c.hkDate.replace("/Date(", "").replace(")/",""), 10));
+
+                 if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
+                     return p + 1;
+                 }
+                 else {
+                     return p;
+                 }
+             }
+             else {
                  return p;
+             }
          }, 0);
      }
 
@@ -708,6 +719,14 @@
              self.scrollIndex = 0;
              self.refresh();
          }
+     });
+
+     /**
+      * 警告バッチ更新
+      */
+     self.app.ev.on('UpdateAlert', function() {
+         self.alertCount = self.countAlert();
+         self.update();
      });
      ///
     </script>
