@@ -85,7 +85,6 @@ $(function () {
         var NoTel = $("#NoTel").val();
         var flgToho = $("#flgToho").val();
         var visitPurposeSel = $("#visitPurposeSel").val();
-        var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 
         $.ajax({
@@ -143,9 +142,10 @@ function BindRowCliceEvent() {
         var KjOkyakum = $("#item_KjOkyakum", this).val().trim();
         var NoTel = $("#item_NoTel", this).val().trim();
         var CdDcstmr = $("#item_CdDcstmr", this).val();
+        var CdCstmr = $("#item_CdCstmr", this).val();
+        var CdVcl = $("#item_CdVcl", this).val();
         var flgToho = $("#flgToho").val();
         var visitPurposeSel = $("#visitPurposeSel").val();
-        var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 
         $.ajax({
@@ -162,6 +162,8 @@ function BindRowCliceEvent() {
                 KjOkyakum: KjOkyakum,
                 NoTel: NoTel,
                 CdDcstmr: CdDcstmr,
+                CdCstmr: CdCstmr,
+                CdVcl: CdVcl,
                 flgToho: flgToho,
                 visitPurposeSel: visitPurposeSel,
                 mode: mode
