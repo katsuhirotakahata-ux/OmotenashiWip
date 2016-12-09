@@ -15,8 +15,6 @@ namespace Lexus.Omotenashi.L3.DbUtil
     {
         #region ユーティリティメッソド
 
-
-
         /// <summary>
         /// DTOリストの項目値を設定する
         /// </summary>
@@ -62,14 +60,14 @@ namespace Lexus.Omotenashi.L3.DbUtil
                         CustomAttributeData columnAttributeSetObj = pSetObj.CustomAttributes.First(o => o.AttributeType.Name == "ColumnAttribute");
 
                         // DTO項目がColumnAttributeを設定された場合
-                        if (columnAttribute != null)
+                        if (columnAttributeSetObj != null)
                         {
                             // 列名
                             string columnNm = columnAttribute.ConstructorArguments[0].Value.ToString();
                             // 列名
                             string columnNmSetObj = columnAttributeSetObj.ConstructorArguments[0].Value.ToString();
 
-                            if (columnNm == columnNmSetObj)
+                            if ((columnNm == columnNmSetObj) && (p.GetValue(Obj) != null))
                             {
                                 SetValue(setObj, pSetObj, columnNm, p.GetValue(Obj));
                                 break;
@@ -109,6 +107,10 @@ namespace Lexus.Omotenashi.L3.DbUtil
                 case "System.DateTime":
                     DateTime dt;
                     p.SetValue(dto, DateTime.TryParse(val.ToString(), out dt) ? DateTime.Parse(val.ToString()) : val);
+                    break;
+                case "System.Decimal":
+                    Decimal dcml;
+                    p.SetValue(dto, Decimal.TryParse(val.ToString(), out dcml) ? Decimal.Parse(val.ToString()) : val);
                     break;
                 default:
                     p.SetValue(dto, val);

@@ -100,15 +100,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>エリア情報</returns>
         public List<IC9L30326AreaInfoData> GetTAreaInfo(string kaisyaCd, string tenpoCd)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
-            // 会社コード
-            WebServiceUtil.CheckItemValue(kaisyaCd, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
-
-            // 店舗コード
-            WebServiceUtil.CheckItemValue(tenpoCd, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
-
+            // エリア情報一覧を取得する
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTAreaInfo"));
             List<IC9L30326AreaInfoDataDTO> dto = DbContext.IC9L30326.GetTAreaInfo(kaisyaCd, tenpoCd);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetTAreaInfo"));
             if (dto.Count < 1)
             {
                 return null;
@@ -118,46 +113,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
             List<IC9L30326AreaInfoData> list = new List<IC9L30326AreaInfoData>();
             L3CommonUtil.SetDTOListValueFromDTOList<IC9L30326AreaInfoData, IC9L30326AreaInfoDataDTO>(list, dto);
 
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-
             return list;
         }
-
-#if false
-        /// <summary>
-        /// DataTableの項目値をDTOに設定する
-        /// </summary>
-        /// <param name="dto">DTO</param>
-        /// <param name="dt">DataTable</param>
-        public static void SetDTOValueFromDataTable(object obj, DataTable dt)
-        {
-            // DB列名を設定されたDTOプロパティを取得する
-            IEnumerable<PropertyInfo> properties = obj.GetType().GetProperties(BindingFlags.GetProperty | BindingFlags.Instance
-                | BindingFlags.Public).Where(o => o.GetCustomAttributes(typeof(ColumnAttribute), true).Length > 0);
-
-            if (dt.Rows.Count > 0)
-            {
-                // DTOのプロパティに紐付いたDataTableの値を設定する
-                foreach (PropertyInfo p in properties)
-                {
-                    // DTO項目のColumnAttributeを取得する
-                    CustomAttributeData columnAttribute = p.CustomAttributes.First(o => o.AttributeType.Name == "ColumnAttribute");
-
-                    // DTO項目がColumnAttributeを設定された場合
-                    if (columnAttribute != null)
-                    {
-                        // 列名
-                        string columnNm = columnAttribute.ConstructorArguments[0].Value.ToString();
-                        if (dt.Columns.Contains(columnNm) && !(dt.Rows[0][columnNm] is DBNull))
-                        {
-                            SetValue(obj, p, columnNm, dt.Rows[0][columnNm]);
-                        }
-                    }
-                }
-            }
-        }
-#endif
-
 
         /// <summary>
         /// ResponseXMLの生成

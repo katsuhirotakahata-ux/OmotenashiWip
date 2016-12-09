@@ -7,41 +7,112 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.L3DbAccess.Common.Attribute;
 using System.Data;
 
-namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313
+namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
 {
     /// <summary>
-    /// お客様詳細画面用のDTO
+    /// 顧客情報を保持するデータクラス
     /// </summary>
-    public class IC9L30328AreaInfoDataDTO
+    public class IC9L30329CustomerInfoDataDTO
     {
         /// <summary>
-        /// ドリンクID
+        /// 顧客ID
         /// </summary>
-        [Column("CD_DRINK")]
-        public string cdDrink { get; set; }
+        [Column("CD_CSTMR")]
+        public string CustomerID { get; set; }
 
         /// <summary>
-        /// ドリンク名称
+        /// お客様姓カナ
+        /// </summary>
+        [Column("KN_OKYAKUSE")]
+        public string OkyakuSei { get; set; }
+
+        /// <summary>
+        /// お客様名カナ
+        /// </summary>
+        [Column("KN_OKYAKUME")]
+        public string OkyakuMei { get; set; }
+
+        /// <summary>
+        /// 使用者姓カナ
+        /// </summary>
+        [Column("KN_SIYOSEI")]
+        public string SiyosyaSei { get; set; }
+
+        /// <summary>
+        /// 使用者名カナ
+        /// </summary>
+        [Column("KN_SIYOMEI")]
+        public string SiyosyaMei { get; set; }
+
+        /// <summary>
+        /// 担当SC名
+        /// </summary>
+        [Column("KJ_TANSCMEI")]
+        public string TantoSCMei { get; set; }
+
+        /// <summary>
+        /// 担当SCペア名
+        /// </summary>
+        [Column("KJ_TANSCPMEI")]
+        public string TantoSCPMei { get; set; }
+
+        /// <summary>
+        /// 受付時来店目的コード
+        /// </summary>
+        [Column("CD_UMOKUTEKI")]
+        public string Mokuteki { get; set; }
+
+        /// <summary>
+        /// 顔画像
+        /// </summary>
+        [Column("MJ_SKAOIMG")]
+        public string KaoImag { get; set; }
+
+        /// <summary>
+        /// 留意事項
+        /// </summary>
+        [Column("MJ_RYUUI")]
+        public string Ryui { get; set; }
+
+        /// <summary>
+        /// 呈茶日時（最新）
+        /// </summary>
+        [Column("DT_TJISSEKI")]
+        public DateTime? TJisseki { get; set; }
+
+        /// <summary>
+        /// 呈茶メモ
+        /// </summary>
+        [Column("MJ_RTMEMO")]
+        public string RTMemo { get; set; }
+
+        /// <summary>
+        /// 商談メモ
+        /// </summary>
+        [Column("MJ_ZYUYOMEM")]
+        public string SDMemo { get; set; }
+
+        /// <summary>
+        /// 呈茶実績
+        /// </summary>
+        public List<IC9L30329DrinkInfoDataDTO> DrinkInfoDataList { get; set; }
+    }
+
+    /// <summary>
+    /// 呈茶履歴を保持するデータクラス
+    /// </summary>
+    public class IC9L30329DrinkInfoDataDTO
+    {
+        /// <summary>
+        /// 呈茶日時
+        /// </summary>
+        [Column("DT_TEICYA")]
+        public DateTime TeicyaDate { get; set; }
+
+        /// <summary>
+        /// ドリンク名
         /// </summary>
         [Column("MJ_DNAME")]
-        public string drinkName { get; set; }
-
-        /// <summary>
-        /// 表示順番
-        /// </summary>
-        [Column("NU_DISPORDR")]
-        public string dispOrder { get; set; }
-
-        /// <summary>
-        /// 表示区分(1:表示、0:非表示)
-        /// </summary>
-        [Column("KB_DISP")]
-        public string kbDisp { get; set; }
-
-        /// <summary>
-        /// 削除区分(1:削除、0:使用)
-        /// </summary>
-        [Column("KB_DELETE")]
-        public string isDelete { get; set; }
+        public string DrinkName { get; set; }
     }
 }

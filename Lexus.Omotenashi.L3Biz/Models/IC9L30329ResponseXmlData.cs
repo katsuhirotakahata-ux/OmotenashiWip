@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 namespace Lexus.Omotenashi.L3Biz.Models
 {
     /// <summary>
-    /// IC9L30328_顧客情報一覧取得IFの応答用XMLのIFクラス
+    /// IC9L30329_顧客情報一覧取得IFの応答用XMLのIFクラス
     /// </summary>
     /// <remarks>応答用のXML情報を格納するクラス</remarks>
-    [System.Xml.Serialization.XmlRoot("Response", Namespace = "http://tempuri.org/IC9L30328Response.xsd")]
-    public class IC9L30328ResponseXmlData
+    [System.Xml.Serialization.XmlRoot("Response", Namespace = "http://tempuri.org/IC9L30329Response.xsd")]
+    public class IC9L30329ResponseXmlData
     {
         /// <summary>
         /// Headタグの定義
@@ -332,26 +332,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
-            /// DisplayOrderタグの定義
-            /// </summary>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DisplayOrder", IsNullable = false)]
-            private string outDisplayOrder;
-
-            /// <summary>
-            /// DisplayOrderタグ用のプロパティ
-            /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DisplayOrder", IsNullable = false)]
-            public string DisplayOrder
-            {
-                get { return outDisplayOrder; }
-                set { outDisplayOrder = value; }
-            }
-
-            /// <summary>
             /// Imageタグの定義
             /// </summary>
             /// <remarks></remarks>
@@ -375,7 +355,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// Ryuuiタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Ryuui", IsNullable = false)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Ryuui", IsNullable = true)]
             private string outRyuui;
 
             /// <summary>
@@ -384,7 +364,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Ryuui", IsNullable = false)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Ryuui", IsNullable = true)]
             public string Ryuui
             {
                 get { return outRyuui; }
@@ -442,8 +422,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// TeichaDateタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TeichaDate", IsNullable = false)]
-            private DateTime outTeichaDate;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TeichaDate", IsNullable = true)]
+            private DateTime? outTeichaDate;
 
             /// <summary>
             /// TeichaDateタグ用のプロパティ
@@ -451,8 +431,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TeichaDate", IsNullable = false)]
-            public DateTime TeichaDate
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TeichaDate", IsNullable = true)]
+            public DateTime? TeichaDate
             {
                 get { return outTeichaDate; }
                 set { outTeichaDate = value; }

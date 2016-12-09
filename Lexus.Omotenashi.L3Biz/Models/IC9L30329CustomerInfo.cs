@@ -10,7 +10,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// <summary>
     /// 顧客情報を保持するデータクラス
     /// </summary>
-    public class IC9L30328CustomerInfoData
+    public class IC9L30329CustomerInfoData
     {
         /// <summary>
         /// 顧客ID
@@ -76,7 +76,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 呈茶日時（最新）
         /// </summary>
         [Column("DT_TJISSEKI")]
-        public DateTime TJisseki { get; set; }
+        public DateTime? TJisseki { get; set; }
 
         /// <summary>
         /// 呈茶メモ
@@ -93,13 +93,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 呈茶実績
         /// </summary>
-        public List<IC9L30328DrinkInfoData> DrinkInfoDataList { get; set; }
+        public List<IC9L30329DrinkInfoData> DrinkInfoDataList { get; set; }
     }
 
     /// <summary>
     /// 呈茶履歴を保持するデータクラス
     /// </summary>
-    public class IC9L30328DrinkInfoData
+    public class IC9L30329DrinkInfoData
     {
         /// <summary>
         /// 呈茶日時

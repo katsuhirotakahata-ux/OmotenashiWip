@@ -9,36 +9,38 @@ using Lexus.Omotenashi.L0Biz;           // WebServiceException
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L0Biz.Util;      // WebServiceUtil
-using Lexus.Omotenashi.L3Biz.Models;    // IC9L30326AreaInfoData
+using Lexus.Omotenashi.L3.DbUtil;       // L3CommonUtil
+using Lexus.Omotenashi.L3Biz.Models;    // IC9L30329CustomerInfoData
 using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
     #region サービスコンテキスト
     public partial class L3ServiceContext
     {
-        private IIC9L30328Service _IC9L30328 = null;
-        public IIC9L30328Service IC9L30328Service
+        private IIC9L30329Service _IC9L30329 = null;
+        public IIC9L30329Service IC9L30329Service
         {
-            get { return _IC9L30328 ?? (_IC9L30328 = new IC9L30328Service((L3ServiceContext)this)); }
+            get { return _IC9L30329 ?? (_IC9L30329 = new IC9L30329Service((L3ServiceContext)this)); }
         }
     }
     #endregion
 
-    class IC9L30328Service : BaseService<L3ServiceContext, L3DbAccessContext>, IIC9L30328Service
+    class IC9L30329Service : BaseService<L3ServiceContext, L3DbAccessContext>, IIC9L30329Service
     {
         #region 変数
         /// <summary>
         /// 機能ID
         /// </summary>
-        private readonly string FUNC_ID = "IC9L30328";
+        private readonly string FUNC_ID = "IC9L30329";
         #endregion
 
         #region コンストラクタ
-        public IC9L30328Service(L3ServiceContext context)
+        public IC9L30329Service(L3ServiceContext context)
             : base(context)
         {
         }
@@ -120,45 +122,27 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="cdNotifyVisit">来店通知ID</param>
         /// <param name="customerId">顧客ID</param>
         /// <returns>顧客情報</returns>
-        public IC9L30328CustomerInfoData GetCustomerInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, string customerId)
+        public IC9L30329CustomerInfoData GetCustomerInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, string customerId)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
-            IC9L30328CustomerInfoData custmerInfo = null;
-
-            // 会社コードのチェックを行う
-            WebServiceUtil.CheckItemValue(kaisyaCd, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
-
-            // 店舗コードのチェックを行う
-            WebServiceUtil.CheckItemValue(tenpoCd, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
-
-            // 来店通知IDのチェックを行う
-            WebServiceUtil.CheckItemValue(kaisyaCd, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
-
-            // 顧客IDのチェックを行う
-            WebServiceUtil.CheckItemValue(tenpoCd, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
-
             // 顧客情報の取得
-            DataTable customerInfoData = DbContext.IC9L30328.GetCustomerInfo(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
-            if (1 <= customerInfoData.Rows.Count)
-            {
-                // データの領域確保
-                custmerInfo = new IC9L30328CustomerInfoData();
-                CommonUtil.SetDTOValueFromDataTable(custmerInfo, customerInfoData);
-            }
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCustomerInfo"));
+            IC9L30329CustomerInfoDataDTO customerDTO = DbContext.IC9L30329.GetCustomerInfo(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetCustomerInfo"));
+
+            // 変換
+            IC9L30329CustomerInfoData customer = new IC9L30329CustomerInfoData();
+            L3CommonUtil.SetDTOValueFromDTO<IC9L30329CustomerInfoData, IC9L30329CustomerInfoDataDTO>(customer, customerDTO);
 
             // 呈茶実績の取得
-            DataTable drinkInfoData = DbContext.IC9L30328.GetDrinkInfo(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
-            if (1 <= drinkInfoData.Rows.Count)
-            {
-                // データの領域確保
-                custmerInfo.DrinkInfoDataList = new List<IC9L30328DrinkInfoData>();
-                CommonUtil.SetDTOListValueFromDataTable(custmerInfo.DrinkInfoDataList, drinkInfoData);
-            }
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetDrinkInfo"));
+            List<IC9L30329DrinkInfoDataDTO> drinkInfoDTO = DbContext.IC9L30329.GetDrinkInfo(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetDrinkInfo"));
 
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            // 変換
+            customer.DrinkInfoDataList = new List<IC9L30329DrinkInfoData>();
+            L3CommonUtil.SetDTOListValueFromDTOList<IC9L30329DrinkInfoData, IC9L30329DrinkInfoDataDTO>(customer.DrinkInfoDataList, drinkInfoDTO);
 
-            return custmerInfo;
+            return customer;
         }
 
 
@@ -170,23 +154,23 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="tAreaInfoData">エリア情報</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        public IC9L30328ResponseXmlData CreateResponseXml(string retCode, string msg, IC9L30328CustomerInfoData customerInfo, DateTime rcvDate)
+        public IC9L30329ResponseXmlData CreateResponseXml(string retCode, string msg, IC9L30329CustomerInfoData customerInfo, DateTime rcvDate)
         {
             // Responseクラス生成
-            IC9L30328ResponseXmlData createResponse = new IC9L30328ResponseXmlData();
+            IC9L30329ResponseXmlData createResponse = new IC9L30329ResponseXmlData();
 
             // Headerクラスに値をセット
-            IC9L30328ResponseXmlData.RootHead createRespHead = new IC9L30328ResponseXmlData.RootHead()
+            IC9L30329ResponseXmlData.RootHead createRespHead = new IC9L30329ResponseXmlData.RootHead()
             {
                 ReceivedDate = rcvDate.ToString("yyyy/MM/dd HH:mm:ss"),
                 TransmissionDate = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")
             };
 
             // Detailクラス生成
-            IC9L30328ResponseXmlData.RootDetail createRespDetail = new IC9L30328ResponseXmlData.RootDetail();
+            IC9L30329ResponseXmlData.RootDetail createRespDetail = new IC9L30329ResponseXmlData.RootDetail();
 
             // Common値の設定
-            createRespDetail.Common = new IC9L30328ResponseXmlData.DetailCommon()
+            createRespDetail.Common = new IC9L30329ResponseXmlData.DetailCommon()
             {
                 ResultCode = retCode,
                 Message = msg
@@ -195,7 +179,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             if (customerInfo != null) 
             {
                 // CustomerInfo値の設定
-                createRespDetail.CustomerInfo = new IC9L30328ResponseXmlData.CustomerInfo()
+                createRespDetail.CustomerInfo = new IC9L30329ResponseXmlData.CustomerInfo()
                 {
                     CustomerId = customerInfo.CustomerID,
                     Okyakumei = customerInfo.OkyakuMei,
@@ -204,26 +188,23 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     Siyoumei = customerInfo.SiyosyaMei,
                     Tanto = customerInfo.TantoSCMei,
                     Pair = customerInfo.TantoSCPMei,
-                    DisplayOrder = customerInfo.CustomerID,
                     Image = customerInfo.KaoImag,
                     Ryuui = customerInfo.Ryui
                 };
 
                 // DrinkInfo値の設定
-                createRespDetail.CustomerInfo.DrinkInfo = new IC9L30328ResponseXmlData.DrinkInfo()
-                {
-                    TeichaDate = customerInfo.TJisseki,
-                    Memo = customerInfo.RTMemo
-                };
+                createRespDetail.CustomerInfo.DrinkInfo = new IC9L30329ResponseXmlData.DrinkInfo();
+                if (customerInfo.TJisseki.HasValue) { createRespDetail.CustomerInfo.DrinkInfo.TeichaDate = customerInfo.TJisseki.Value; }
+                createRespDetail.CustomerInfo.DrinkInfo.Memo = customerInfo.RTMemo;
 
                 // Results値の設定
-                createRespDetail.CustomerInfo.DrinkInfo.Results = new List<IC9L30328ResponseXmlData.Results>();
+                createRespDetail.CustomerInfo.DrinkInfo.Results = new List<IC9L30329ResponseXmlData.Results>();
                 if (customerInfo.DrinkInfoDataList != null)
                 {
                     // リクエストの件数だけ結果をセットする
-                    foreach (IC9L30328DrinkInfoData info in customerInfo.DrinkInfoDataList)
+                    foreach (IC9L30329DrinkInfoData info in customerInfo.DrinkInfoDataList)
                     {
-                        createRespDetail.CustomerInfo.DrinkInfo.Results.Add(new IC9L30328ResponseXmlData.Results()
+                        createRespDetail.CustomerInfo.DrinkInfo.Results.Add(new IC9L30329ResponseXmlData.Results()
                         {
                             TaichaDate = info.TeicyaDate,
                             DrinkName = info.DrinkName
@@ -234,7 +215,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 if (customerInfo.Mokuteki == L3Constant.DB_L2.CD_MOKUTEKI.NEGOTIATION)  // 受付時来店目的が[商談]の場合
                 {
                     // BussinessInfo値の設定
-                    createRespDetail.CustomerInfo.BusinessInfo = new IC9L30328ResponseXmlData.BusinessInfo()
+                    createRespDetail.CustomerInfo.BusinessInfo = new IC9L30329ResponseXmlData.BusinessInfo()
                     {
                         Memo = customerInfo.SDMemo
                     };
@@ -256,7 +237,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <param name="xmlData">Xmlデータ</param>
         /// <returns>無し</returns>
         /// <exception cref="AppException">XML項目がチェックに違反した場合に送出する。</exception>
-        public void CheckXmlData(IC9L30328RequestXmlData xmlData)
+        public void CheckXmlData(IC9L30329RequestXmlData xmlData)
         {
             if (xmlData.Head == null)
             {

@@ -59,6 +59,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
+                sql.AppendLine("-- エリア情報一覧取得(IC9L30326)");
                 sql.AppendLine("SELECT ");
                 sql.AppendLine("  T1.CD_TAREA, ");
                 sql.AppendLine("  T1.KB_TAREA, ");
@@ -84,8 +85,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      AND L301M.CD_TENPO    = L302M.CD_TENPO ");
                 sql.AppendLine("      AND L301M.CD_TAREA    = L302M.CD_TAREA ");
                 sql.AppendLine("    WHERE ");
-                sql.AppendLine("        L301M.CD_KAISYA   = :CD_KAISYA ");
-                sql.AppendLine("    AND L301M.CD_TENPO    = :CD_TENPO ");
+                sql.AppendLine("        L301M.CD_KAISYA     = :CD_KAISYA ");
+                sql.AppendLine("    AND L301M.CD_TENPO      = :CD_TENPO ");
                 sql.AppendLine("  ) T1 ");
                 sql.AppendLine("  LEFT JOIN ( SELECT ");
                 sql.AppendLine("                L310T.CD_KAISYA, ");
