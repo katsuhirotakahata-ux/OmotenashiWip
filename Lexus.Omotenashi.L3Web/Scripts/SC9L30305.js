@@ -492,6 +492,9 @@ var app = {
         //戻るボタン　クリック処理
         //------------------------------
         onclick: function (e) {
+
+            L30305._Loading();
+
             window.location.href = L30305Model.Setting.Screen.Main;
         },
 
