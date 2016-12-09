@@ -335,9 +335,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                             //内容
                             var body = bodyFormat != null ? bodyFormat : string.Empty;
-                            StringFormatKey2Value(ref body, "DT_KENTI：YYYY年MM月DD日 hh24:mm", ((DateTime)notifyEntity.DtKenti).ToString("YYYY年MM月DD日 hh24:mm"));
+                            StringFormatKey2Value(ref body, "DT_KENTI", ((DateTime)notifyEntity.DtKenti).ToString("yyyy年MM月dd日 hh:mm"));
                             StringFormatKey2Value(ref body, "KJ_OKYAKUM", notifyEntity.KjOkyakum);
-                            StringFormatKey2Value(ref body, "KJ_SIYOM", notifyEntity.KjSiyom == notifyEntity.KjOkyakum ? string.Empty : notifyEntity.KjSiyom);
+                            if (!string.IsNullOrEmpty(notifyEntity.KjSiyom) && !string.IsNullOrEmpty(notifyEntity.KjOkyakum) && notifyEntity.KjSiyom != notifyEntity.KjOkyakum)
+                            {
+                                StringFormatKey2Value(ref body, "KJ_SIYOM", "(使用者：" + notifyEntity.KjSiyom + ")");
+                            }
+                            else
+                            {
+                                StringFormatKey2Value(ref body, "KJ_SIYOM", string.Empty);
+                            }
                             StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
                             StringFormatKey2Value(ref body, "MJ_KATUDO", mjKatudo);
                             StringFormatKey2Value(ref body, "MJ_SYASYU", notifyEntity.MjSyasyu);
