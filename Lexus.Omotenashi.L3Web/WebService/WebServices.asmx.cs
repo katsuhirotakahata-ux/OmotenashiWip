@@ -208,7 +208,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             paraXml += "            </Request>";
 #endif
 
-            const string FUNC_ID = "IC9L30326";
+            const string FUNC_ID = "IC9L30329";
             DateTime rcvTime = DateTime.Now;                // 受信時間
             IC9L30329RequestXmlData xmlData = null;         // RequestXML
             IC9L30329ResponseXmlData resData = null;        // ResponseXML
