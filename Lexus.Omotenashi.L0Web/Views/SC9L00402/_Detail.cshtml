@@ -2,7 +2,7 @@
 @using Lexus.Omotenashi.L0Biz.Models
 
 @if (Model != null && Model.Detail != null && Model.Detail.Count != 0)
-    {
+{
 <table class="resultTblDetail">
     @if (Model != null && Model.Detail != null)
     {
@@ -37,11 +37,13 @@
             @Html.HiddenFor(model => item.KjOkyakum)
             @Html.HiddenFor(model => item.NoTel)
             @Html.HiddenFor(model => item.CdDcstmr)
+            @Html.HiddenFor(model => item.CdCstmr)
+            @Html.HiddenFor(model => item.CdVcl)
         </tr>
         }
     }
 </table>
-    }
+}
 else
 {
     <span class="resultTblDetail" style="font-size:25px;">該当する情報が存在しません</span>

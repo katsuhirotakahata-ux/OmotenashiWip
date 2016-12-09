@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.Interface;
 
@@ -45,7 +46,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("UPDATE TVWL226T");
                 sql.AppendLine("SET");
-                sql.AppendLine("  KB_ZYOUTAI = '1'/*1:連携前*/");
+                sql.AppendLine("  KB_ZYOUTAI = :KB_ZYOUTAI");
                 sql.AppendLine("     , DT_KOSIN = SYSDATE ");
                 sql.AppendLine("     , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("     , CD_KSNKINO = :CD_KSNKINO ");
@@ -55,6 +56,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
+                command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
                 command.Add(":CD_KAOTUTI", IdKaoTuuti);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
@@ -121,7 +123,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                                 sql2.AppendLine("UPDATE TVWL226T");
                                 sql2.AppendLine("SET");
                                 sql2.AppendLine("  CD_KAOTOROKU = :CD_KAOTOROKU");
-                                sql2.AppendLine("  , KB_ZYOUTAI = '3'/*3:登録完了*/");
+                                sql2.AppendLine("  , KB_ZYOUTAI = :KB_ZYOUTAI");
                                 sql2.AppendLine("  , DT_KOSIN = SYSDATE ");
                                 sql2.AppendLine("  , CD_KSNSYA = :CD_KSNSYA ");
                                 sql2.AppendLine("  , CD_KSNKINO = :CD_KSNKINO ");
@@ -133,6 +135,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                                 // パラメータ構築
                                 command.Parameters.Clear();
                                 command.Add(":CD_KAOTOROKU", IdKaoTouroku);
+                                command.Add(":KB_ZYOUTAI", L2Constant.TVWL226TConst.KB_ZYOUTAI.RegistComplete);
                                 command.Add(":CD_KAOTUTI", IdKaoTuuti);
                                 command.Add(":CD_KSNSYA", this.UserId);
                                 command.Add(":CD_KSNKINO", this.ProgramId);

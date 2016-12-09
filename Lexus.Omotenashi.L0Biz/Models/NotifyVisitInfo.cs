@@ -47,6 +47,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public DateTime? DtZraiten { get; set; }
 
+        /// <summary>
+        /// 通知処理する通知IDのリスト
+        /// </summary>
+        public string[] TutiIds { get; set; }
+
         #region STEP1廃止
         
         ///// <summary>
