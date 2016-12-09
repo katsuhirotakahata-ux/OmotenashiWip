@@ -525,7 +525,7 @@
          self.chips = self.getDisplayChip(self.scrollIndex, self.rows, self.rowNums);
          // エリア内の警告数
          self.alertCount = self.countAlert();
-         //
+         // 空き席情報更新
          self.seatStatus = self.getSeatStatus();
          // 再描画
          self.update();

@@ -768,6 +768,7 @@ var closePopUpTeicyaJisseki;
             p.done(function (response) {
                 app.areas[areaCd].visitors = response.visitors;
                 app.areas[areaCd].kbManseki = response.kbManseki;
+                app.areas[areaCd].tableSeatInfo = response.tableSeatInfo;
             });
             return p;
         };
