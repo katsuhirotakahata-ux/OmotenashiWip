@@ -150,7 +150,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("GetMainChipStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}"
                                   , kaisyaCd, tenpoCd, rttCd));
             bool ret = this.DbContext.VisitorRepository.GetMainChip(kaisyaCd, tenpoCd, rttCd);
-            Log.Trace(string.Format("GetMainChipStatus End"));
             return ret;
         }
 
@@ -202,7 +201,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tareaCd"></param>
         private void UpdateMainChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, string tareaCd)
         {
-            SqlTraceLog(LogDiv.SQL_START, "UpdateMainChip");
             var ret = this.DbContext.VisitorRepository.UpdateMainChip(kaisyaCd, tenpoCd, rttCd, cstmrCd, tareaCd);
             if (ret == 0)
                 //0件更新はエラー
@@ -212,7 +210,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                          " rttCd:" + rttCd.ToString() +
                                                          " cstmrCd:" + cstmrCd.ToString() +
                                                          " tareaCd:" + tareaCd);
-            SqlTraceLog(LogDiv.SQL_END, "UpdateMainChip");
         }
 
         /// <summary>
@@ -224,7 +221,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             SqlTraceLog(LogDiv.SQL_START, "GetCustomersList");
             var ret = this.DbContext.VisitorRepository.GetCustomersList(rttCd);
-            SqlTraceLog(LogDiv.SQL_END, "GetCustomersList");
 
             return ret;
         }
@@ -237,7 +233,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cstmrCd"></param>
         public void CreateCustomer(string kaisyaCd, string tenpoCd, decimal cstmrCd)
         {
-            SqlTraceLog(LogDiv.SQL_START, "CreateCustomer");
             var ret = this.DbContext.VisitorRepository.CreateVisitor(kaisyaCd, tenpoCd, cstmrCd);
             if (ret == 0)
                 //0件登録はエラー
@@ -245,7 +240,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                          " パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                          " tenpoCd:" + tenpoCd +
                                                          " cstmrCd:" + cstmrCd.ToString());
-            SqlTraceLog(LogDiv.SQL_END, "CreateCustomer");
         }
 
         /// <summary>
@@ -259,7 +253,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             SqlTraceLog(LogDiv.SQL_START, "GetTAreaCode");
             var ret = this.DbContext.VisitorRepository.GetTAreaCode(kaisyaCd, tenpoCd, rttCd);
-            SqlTraceLog(LogDiv.SQL_END, "GetTAreaCode");
 
             return ret;
         }
@@ -274,9 +267,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cstmrCd"></param>
         private void DelUpdateVisitor(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
-            SqlTraceLog(LogDiv.SQL_START, "DelUpdateVisitor");
             var ret = this.DbContext.VisitorRepository.UpdateVisitorDel(kaisyaCd, tenpoCd, rttCd, cstmrCd);
-            SqlTraceLog(LogDiv.SQL_END, "DelUpdateVisitor");
         }
 
         /// <summary>
@@ -288,7 +279,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             SqlTraceLog(LogDiv.SQL_START, "GetAllCustomer");
             List<VisitorCustomerInfoDTO> getDate = this.DbContext.VisitorRepository.GetCustomerData(rttCd);
-            SqlTraceLog(LogDiv.SQL_END, "GetAllCustomer");
             return getDate;
         }
 
@@ -301,7 +291,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cstmrCd"></param>
         private void SetNearCustomer(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
         {
-            SqlTraceLog(LogDiv.SQL_START, "SetNearCustomer");
             var ret = this.DbContext.VisitorRepository.UpdateNearCustomer(kaisyaCd, tenpoCd, rttCd, cstmrCd);
             if (ret == 0)
                 throw new ApplicationException("DB Update Err (AC9L30312 SetNearCustomer " +
@@ -309,7 +298,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                          " tenpoCd:" + tenpoCd +
                                                          " rttCd:" + rttCd.ToString() +
                                                          " cstmrCd:" + cstmrCd.ToString());
-            SqlTraceLog(LogDiv.SQL_END, "SetNearCustomer");
         }
 
         /// <summary>
@@ -320,14 +308,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="rttCd"></param>
         private void SetMainCustomer(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
-            SqlTraceLog(LogDiv.SQL_START, "SetMainCustomer");
             var ret = this.DbContext.VisitorRepository.UpdateMainChipCustomer(kaisyaCd, tenpoCd, rttCd);
             if (ret == 0)
                 throw new ApplicationException("DB Update Err (AC9L30312 SetMainCustomer " +
                                                          "パラメータ:" + "kaisyaCd:" + kaisyaCd +
                                                          " tenpoCd:" + tenpoCd +
                                                          " RttCd:" + rttCd.ToString());
-            SqlTraceLog(LogDiv.SQL_END, "SetMainCustomer");
         }
 
         #region "ログ出力"

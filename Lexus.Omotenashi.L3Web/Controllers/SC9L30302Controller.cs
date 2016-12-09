@@ -247,12 +247,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpPost]
         public ActionResult MoveVisitor(string id, string chipNo, string prev, string next, string tsiji)
         {
-            var ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
-
             var func = new Func<ActionResult>(() =>
             {
-
+                var ck = CreateCommonKey();
                 // 店内お客様位置登録API呼び出し
                 var va = new VisitorAreaInfo();
                 va.RttCd = Int32.Parse(id);
@@ -264,7 +261,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 return Json(ret);
             });
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Wrapper(func);
         }
 

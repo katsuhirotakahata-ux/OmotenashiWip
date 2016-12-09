@@ -164,9 +164,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // コピーチップを作成
-            SqlTraceLog(LogDiv.SQL_START, "SetCopyChip");
             int cnt = DbContext.VisitorChipRepository.SetChipDataCopy(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo, chipMaxNo);
-            SqlTraceLog(LogDiv.SQL_END, "SetCopyChip");
             if (cnt <= 0)
                 throw new ApplicationException("DB Insert Err (AC9L30322 SetChipDataCopy " +
                                                                "パラメータ:" + "kaisyaCd:" + kaisyaCd +
@@ -264,9 +262,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void SetChipCre_L310T(string kaisyaCd, string tenpoCd, decimal RttCd, decimal CstmrCd)
         {
             // チップデータを作成する
-            SqlTraceLog(LogDiv.SQL_START, "SetChipCre_L310T");
             var cnt = this.DbContext.VisitorChipRepository.SetCreateChip_L310T(kaisyaCd, tenpoCd, RttCd, CstmrCd);
-            SqlTraceLog(LogDiv.SQL_END, "SetChipCre_L310T");
             if (cnt <= 0)
                 throw new ApplicationException("DB Insert Err (AC9L30323 SetChipCre_L310T " +
                                                                "パラメータ:" + "kaisyaCd:" + kaisyaCd +
@@ -285,9 +281,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void SetChipCre_L301T(string kaisyaCd, string tenpoCd, decimal RttCd, decimal CstmrCd)
         {
             // チップデータの作成を行う
-            SqlTraceLog(LogDiv.SQL_START, "SetChipCre_L301T");
             var cnt = this.DbContext.VisitorChipRepository.SetCreateChip_L301T(kaisyaCd, tenpoCd, CstmrCd);
-            SqlTraceLog(LogDiv.SQL_END, "SetChipCre_L301T");
             if (cnt <= 0)
                 throw new ApplicationException("DB Insert Err (AC9L30323 SetChipCre_L301T " +
                                                                "パラメータ:" + "kaisyaCd:" + kaisyaCd +
@@ -305,9 +299,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void SetUpdateChip(string kaisyaCd, string tenpoCd, decimal RttCd, string deleteKb)
         {
             // チップデータに削除フラグを立てる
-            SqlTraceLog(LogDiv.SQL_START, "SetChipDel_L310T");
             var cnt = this.DbContext.VisitorChipRepository.SetUpdateChip(kaisyaCd, tenpoCd, RttCd, deleteKb);
-            SqlTraceLog(LogDiv.SQL_END, "SetChipDel_L310T");
             if (cnt <= 0)
                 throw new ApplicationException("DB Update Err (AC9L30323 SetChipDel_L310T " +
                                                                "パラメータ:" + "kaisyaCd:" + kaisyaCd +
@@ -326,7 +318,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             SqlTraceLog(LogDiv.SQL_START, "GetCountChip_L310T");
             bool ret = this.DbContext.VisitorChipRepository.GetCountChip_L310T(kaisyaCd, tenpoCd, RttCd);
-            SqlTraceLog(LogDiv.SQL_END, "GetCountChip_L310T");
             return ret;
         }
 
@@ -341,7 +332,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             SqlTraceLog(LogDiv.SQL_START, "GetCountChip_L310T");
             bool ret = this.DbContext.VisitorChipRepository.GetCountChip_L301T(kaisyaCd, tenpoCd, CstmrCd);
-            SqlTraceLog(LogDiv.SQL_END, "GetCountChip_L310T");
             return ret;
         }
 

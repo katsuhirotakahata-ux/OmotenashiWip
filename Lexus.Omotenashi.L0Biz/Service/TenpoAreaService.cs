@@ -74,10 +74,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 throw new ArgumentException("Argment Err (AC9L30325 tenpoCd)");
             }
 
-            dbaccess = "UpdateVisitorTable";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
             int cnt = this.DbContext.VisitorTable.UpdateVisitorTable(kaisyaCd, tenpoCd, RttCd, ChipNo, TAreaCd, TableNo);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
+
             if (cnt <= 0){
                 throw new ApplicationException("DB Update Err (AC9L30325 " + dbaccess + 
                                  string.Format(" kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, ChipNo:{3}, TAreaCd:{4}, TableNo:{5} )",
@@ -115,7 +113,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<TenpoAreaDTO> dtoList = new List<TenpoAreaDTO>();
             SqlTraceLog(LogDiv.SQL_START, "GetAreaCapacity");
             dtoList = this.DbContext.VisitorTable.GetAreaCapacity(kaisyaCd, tenpoCd, tAreaCd);
-            SqlTraceLog(LogDiv.SQL_END, "GetAreaCapacity");
 
             // 取得情報の格納
             var freeAreaDataList = new List<TenpoAreaModel.FreeAreaData>();
@@ -170,7 +167,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<TenpoAreaDTO> list = new List<TenpoAreaDTO>();
             SqlTraceLog(LogDiv.SQL_START, "GetAreaCapacity");
             list = this.DbContext.VisitorTable.GetTableCapacity(kaisyaCd, tenpoCd, tAreaCd);
-            SqlTraceLog(LogDiv.SQL_END, "GetAreaCapacity");
 
             // 取得情報の格納
             List<TenpoAreaModel.AreaData> areaDataList = new List<TenpoAreaModel.AreaData>();
