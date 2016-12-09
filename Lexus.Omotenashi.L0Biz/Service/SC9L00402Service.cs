@@ -217,7 +217,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="KjOkyakum"></param>
         /// <param name="NoTel"></param>
         /// <returns></returns>
-        public string CreateNewCustomer(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string flgToho, string visitPurposeSel,string mode, ref decimal? OutCdVcl, ref decimal? OutCdCstmr)
+        public string CreateNewCustomer(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string orgCdCstmr, string orgCdVcl, string flgToho, string visitPurposeSel, string mode, ref decimal? OutCdVcl, ref decimal? OutCdCstmr)
         {
 
             TVWL010TDTO customerEntity = null;
@@ -395,19 +395,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 OutCdCstmr = customerEntity.CdCstmr;
                 OutCdVcl = carEntity.CdVcl;
+                var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
             }
             else
             {
-                var customer = new TVWL010TDTO();
-                var car = new TVWL011TDTO();
-                CommonUtil.SetDTOValueFromDataTable(customer, dtOmtns);
-                CommonUtil.SetDTOValueFromDataTable(car, dtOmtns);
+                customerEntity = new TVWL010TDTO();
+                carEntity = new TVWL011TDTO();
+                var dt = this.DbContext.SC9L00402.GetCarAndCostomerInfo(kaisyaCd, orgCdCstmr, orgCdVcl);
+                CommonUtil.SetDTOValueFromDataTable(customerEntity, dt);
+                CommonUtil.SetDTOValueFromDataTable(carEntity, dt);
 
-                OutCdCstmr = customer.CdCstmr;
-                OutCdVcl = car.CdVcl;
+                OutCdCstmr = customerEntity.CdCstmr;
+                OutCdVcl = carEntity.CdVcl;
             }
 
-            var cnt = this.ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
             if (string.IsNullOrEmpty(mode))
             {
                 return "0";
@@ -439,7 +440,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     CustomerInfo = customerEntity,
                     FgToho = flgToho ?? "0",
                     FgSraiten = "0",
-                    DtZraiten = null
+                    DtZraiten = null,
+                    TutiIds = new string[] { "2110" }
                 });
             }
             catch (Exception)

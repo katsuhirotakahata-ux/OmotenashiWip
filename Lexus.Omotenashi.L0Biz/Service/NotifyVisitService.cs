@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 using System.Net;
 using System.IO;
@@ -124,7 +125,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 通知ID(3-3.	駐車エリア管理へ来店通知する)
         /// </summary>
-        private const string TUTI_ID_RAITEN_4210 = "4210";
+        private const string TUTI_ID_RAITEN_4210 = "4210";        
+        
+        /// <summary>
+        /// 通知ID(管理モニター（受付PC）へ来店通知する（手動追加）)
+        /// </summary>
+        private const string TUTI_ID_RAITEN_2110 = "2110";
 
         /// <summary>
         /// 通知ID(来店通知 IC9L20101:ナンバー受信→SC9L20104:来店表示(受付タブレット))
@@ -199,7 +205,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             //3)	各種端末に通知
             //予定リストテーブルEntity.活動コードが「１１、１３」のみである場合は処理をしない
-            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0
+                && (info.TutiIds == null || info.TutiIds.Contains("2090")))
             {
                 var planInfoListTarget = info.PlanInfoList.FindAll(t => t.CdNyusyukko != "11" && t.CdNyusyukko != "13");
 
@@ -280,21 +287,38 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //3-1.	管理モニター（受付PC）へ来店通知する
-            Log.Trace(" 管理モニター（受付PC）へ来店通知 開始");
-            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20115);
-            Log.Trace(" 管理モニター（受付PC）へ来店通知 終了");
-
+            if (info.TutiIds == null || info.TutiIds.Contains(TUTI_ID_RAITEN_SC9L20115))
+            {
+                Log.Trace(" 管理モニター（受付PC）へ来店通知 開始");
+                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20115);
+                Log.Trace(" 管理モニター（受付PC）へ来店通知 終了");
+            }
 
             //3-2.	人管理モニター（受付PC）へ来店通知する	
-            Log.Trace(" 人管理モニター（受付PC）へ来店通知 開始");
-            this.ServiceContext.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
-            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200);
-            Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
+            if (info.TutiIds == null || info.TutiIds.Contains(TUTI_ID_RAITEN_4200))
+            {
+                Log.Trace(" 人管理モニター（受付PC）へ来店通知 開始");
+                this.ServiceContext.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
+                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200);
+                Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
+            }
 
             //3-3.	駐車エリア管理へ来店通知する
             Log.Trace(" 駐車エリア管理へ来店通知 開始");
             SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4210);
             Log.Trace(" 駐車エリア管理へ来店通知 終了");
+
+
+            //管理モニター（受付PC）へ来店通知する（手動追加）
+            if (info.TutiIds != null && info.TutiIds.Contains(TUTI_ID_RAITEN_2110))
+            {
+                Log.Trace(" 管理モニター（受付PC）へ来店通知（手動追加） 開始");
+                Dictionary<string, string> parameters = new Dictionary<string, string>();
+                // 来店通知ID
+                parameters["CAMERACODE"] = notifyEntity.CdGcamera;
+                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_2110, parameters);
+                Log.Trace(" 管理モニター（受付PC）へ来店通知（手動追加） 終了");
+            }
 
             //3-3.	来店通知eMailを送信する
             var CdMail = this.ServiceContext.SettingMaster.GetSettingMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "L02", "0001");
