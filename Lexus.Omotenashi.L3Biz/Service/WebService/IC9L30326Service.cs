@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L0Biz.Util;      // WebServiceUtil
 using Lexus.Omotenashi.L3Biz.Models;    // IC9L30326AreaInfoData
 using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
+using Lexus.Omotenashi.L3.DbUtil;       // L3CommonUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -107,17 +108,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // 店舗コード
             WebServiceUtil.CheckItemValue(tenpoCd, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
 
-            List<IC9L30326AreaInfoDataDTO> dt = DbContext.IC9L30326.GetTAreaInfo(kaisyaCd, tenpoCd);
-            if (dt.Count < 1)
+            List<IC9L30326AreaInfoDataDTO> dto = DbContext.IC9L30326.GetTAreaInfo(kaisyaCd, tenpoCd);
+            if (dto.Count < 1)
             {
                 return null;
             }
 
+            // 変換
             List<IC9L30326AreaInfoData> list = new List<IC9L30326AreaInfoData>();
-            //CommonUtil.SetDTOListValueFromDataTable(list, dt);
-
-            //CommonUtil.SetDTOValueFromDataTable(list, dt);
-
+            L3CommonUtil.SetDTOListValueFromDTOList<IC9L30326AreaInfoData, IC9L30326AreaInfoDataDTO>(list, dto);
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
 

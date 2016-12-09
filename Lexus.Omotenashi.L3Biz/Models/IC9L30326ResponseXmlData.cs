@@ -221,13 +221,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             private string outDisplayOrder;
 
             /// <summary>
-            /// CapacityClassタグの定義
-            /// </summary>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CapacityClass", IsNullable = true)]
-            private string outCapacityClass;
-
-            /// <summary>
             /// Capacityタグの定義
             /// </summary>
             /// <remarks></remarks>
@@ -298,19 +291,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outDisplayOrder; }
                 set { outDisplayOrder = value; }
-            }
-
-            /// <summary>
-            /// CapacityClassタグ用のプロパティ
-            /// </summary>
-            /// <value></value>
-            /// <returns></returns>
-            /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CapacityClass", IsNullable = true)]
-            public string CapacityClass
-            {
-                get { return outCapacityClass; }
-                set { outCapacityClass = value; }
             }
 
             /// <summary>
