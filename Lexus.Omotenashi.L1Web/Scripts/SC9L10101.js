@@ -539,7 +539,9 @@ SC9L10101.registDetailsDialog = function() {
     $('#' + SC9L10101.detailsDialogId).remove();
   }, 1000);
 
-  // TODO: 更新されたデータの再読み込み
+  // 画面のデータを更新します
+  $('#divLoadingIcon').show();
+  SC9L10101.load(SC9L10101.yoyakuDt);
 };
 
 /**
@@ -555,6 +557,34 @@ SC9L10101.cancelDetailsDialog = function(vclCd, cstmrCd) {
   }, 1000);
 
   if (SC9L10101.detailsDialogMode == SC9L10101.DETAILS_DIALOG_NEW) {
-    // TODO: 不要な車両基本、顧客基本の削除
+    // 不要な車両基本、顧客基本の削除
+    SC9L10101.deleteVclAndCstmr(vclCd, cstmrCd, 'SC9L00402');
   }
 };
+
+/**
+ * 新規作成された車両情報と顧客情報を削除します
+ * @param {number} vclCd - 車両ID
+ * @param {number} cstmrCd - 顧客ID
+ * @param {string} sksikinoCd - データ作成アプリID
+ */
+SC9L10101.deleteVclAndCstmr = function(vclCd, cstmrCd, sksikinoCd) {
+  var dfd = new jQuery.Deferred();
+  $.ajax({
+    type: 'POST',
+    url: SC9L10101.controllerPath + '/DeleteVclAndCstmr',
+    data: {
+      'vclCd': vclCd,
+      'cstmrCd': cstmrCd,
+      'sksikinoCd': sksikinoCd,
+    },
+    success: function(data) {
+      dfd.resolve();
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      dfd.reject('ToDoリストの読み込みに失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+    }
+  });
+  return dfd.promise();
+}

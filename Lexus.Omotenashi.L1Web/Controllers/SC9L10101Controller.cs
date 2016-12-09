@@ -82,5 +82,17 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             var data = Encoding.GetEncoding("Shift-jis").GetBytes(csv);
             return File(data, "text/csv", date.ToString("yyyyMMdd") + "_来店実績.csv");
         }
+
+        [HttpPost]
+        public void DeleteVclAndCstmr(decimal vclCd, decimal cstmrCd, string sksikinoCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. vclCd:{0}, cstmrCd:{1}", vclCd, cstmrCd));
+
+            this.Context.SC9L10101Service.DeleteVclAndCstmr(this.UserInfo.CdKaisya, vclCd, cstmrCd, this.UserInfo.CdSyain + "@" + this.UserInfo.CdDealer, sksikinoCd);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+        }
     }
 }
