@@ -79,7 +79,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // 最大収容組数表示区分の取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetKbDispcapa"));
             SC9L30328_DISPCAPA_DTO kbCapa = this.DbContext.SC9L30328.GetKbDispcapa(kaisyaCd, tenpoCd, tareaCd);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetKbDispcapa"));
 
             // L0 サービスコンテキスト
             L0ServiceContext l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
@@ -92,15 +91,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 case L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE:
                     // 店内空き情報取得（エリア単位）APIの実行
-                    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAreaCapacity"));
                     TenpoAreaModel.AreaCapacity areaCapacity = 
                         l0context.TenpoAreaService.GetAreaCapacity(kaisyaCd, tenpoCd, tAreaCds);
-                    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetAreaCapacity"));
 
                     // 指定した店内エリアコードの人数掛を取得
                     Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetNoPeople"));
                     SC9L30328_NOPEOPLE_DTO people = this.DbContext.SC9L30328.GetNoPeople(kaisyaCd, tenpoCd, tareaCd);
-                    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetNoPeople"));
 
                     // 取得結果の格納
                     model.SetAreaCapacityParameter(areaCapacity, people.NoPeople);
@@ -110,7 +106,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTableCapacity"));
                     TenpoAreaModel.TableCapacity tableCapacity = 
                         l0context.TenpoAreaService.GetTableCapacity(kaisyaCd, tenpoCd, tAreaCds);
-                    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetTableCapacity"));
 
                     // 取得結果の格納
                     model.SetTableCapacityParameter(tableCapacity);
@@ -192,9 +187,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             dto.CdTarea = tareaCd;
             dto.KbManseki = mansekiKb.ToString();
 
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, dto.TableName + "-UpdateTenpoAreaM"));
             int ret = this.DbContext.SC9L30328.UpdateKbManseki(dto);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-UpdateTenpoAreaM"));
 
             return ret;
         }

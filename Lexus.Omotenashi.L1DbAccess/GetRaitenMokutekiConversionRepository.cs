@@ -28,7 +28,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="CD_Tenpo">店舗コード</param>
         /// <param name="NO_SYOHIN">SMB商品番号</param>
         /// <returns>通知用来店目的名称</returns>
-        public RaitenMokutekiConversionDTO GetRaitenMokutekiConversion(string CD_Kaisya, string CD_Tenpo, string CD_Svkategr)
+        public RaitenMokutekiConversionDTO GetRaitenMokutekiConversion(string CD_Kaisya, string CD_Tenpo, string NO_SYOHIN)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
@@ -45,7 +45,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", CD_Kaisya);
             command.Add(":CD_TENPO", CD_Tenpo);
-            command.Add(":NO_SYOHIN", CD_Svkategr);
+            command.Add(":NO_SYOHIN", NO_SYOHIN);
             DataTable dt = new DataTable();
             this.Fill(dt, command);
 

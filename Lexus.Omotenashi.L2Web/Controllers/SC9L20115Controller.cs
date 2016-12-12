@@ -9,6 +9,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service;
 
@@ -102,6 +103,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 {"SC9L20115","2170"},
                 {"SC9L30302","4220"}
             };
+
+            /// <summary>
+            /// 顔画像非通知登録処理
+            /// </summary>
+            public static readonly Dictionary<string, string> FacePictureNonNotify = new Dictionary<string, string>()
+            {
+                {"SC9L20115","2270"}
+            };
         }
 
         #endregion
@@ -137,6 +146,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 else
                 {
                     this.Model.FaceAreaInitDispType = "02";
+                }
+
+                // カメラ設定画面表示フラグを取得する
+                L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID);
+                SettingMasterModel set = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L02", "0002");
+
+                if (set == null || string.IsNullOrWhiteSpace(set.SettingValue))
+                {
+                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02,CD_SETTING=0002]", MethodBase.GetCurrentMethod().Name));
+                    this.Model.isDispGKSetting = "0";
+                }
+                else
+                {
+                    this.Model.isDispGKSetting = set.SettingValue.Trim();
                 }
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
@@ -384,6 +407,67 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 resultCode = "9999";
                 message = Message[Msg.MSG20115003];
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return Json(new { ResultCode = resultCode, Message = message });
+        }
+
+        /// <summary>
+        /// 顔写真非通知設定処理
+        /// </summary>
+        /// <param name="KaoTutiId">顔通知ID</param>
+        /// <returns></returns>
+        public ActionResult FaceChipNonNotifySetting(decimal KaoTutiId)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            string resultCode = "0";
+            string message = string.Empty;
+            var watch = Stopwatch.StartNew();
+            try
+            {
+                string param = string.Format("(param:KaoTutiId=[{0}])", KaoTutiId);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+                // トランザクション開始
+                this.Context.Start();
+
+                // 更新処理
+                resultCode = this.Context.SC9L20115Service.FaceChipNonNotifySetting(KaoTutiId);
+                
+                if (SC9L20115Service.ResultCode.Success.Equals(resultCode))
+                {
+                    // トランザクション終了[コミット]
+                    this.Context.Success();
+
+                    // Push通知
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, 0, string.Empty, TitiId.FacePictureNonNotify);
+                }
+                else
+                {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+
+                    // 排他エラー
+                    Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                    message = Message[Msg.MSG20115001];
+                }
+            }
+            catch (Exception e)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+
+                resultCode = "9999";
+                message = Message[Msg.MSG20115008];
             }
 
             Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));

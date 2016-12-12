@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
@@ -20,7 +19,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="tuutiDt">通知日</param>
         /// <returns></returns>
-        List<SC9L00402Detail> GetInitData(string kaisyaCd, string tenpoCd, string tuutiDt);
+        List<SC9L00402SelectItems> GetInitData(string kaisyaCd, string tenpoCd);
 
         /// <summary>
         /// 明細部データを取得

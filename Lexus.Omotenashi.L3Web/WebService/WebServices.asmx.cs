@@ -47,7 +47,21 @@ namespace Lexus.Omotenashi.L3Web.WebService
         public IC9L30326ResponseXmlData IC9L30326(string paraXml)
         {
             Log.Trace("エリア情報一覧取得 開始");
-             
+
+
+#if true
+            paraXml = "<?xml version=\"1.0\" encoding=\"utf-16\"?>";
+            paraXml += "            <Request xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">";
+            paraXml += "                <Head>";
+            paraXml += "                    <TransmissionDate>2016/12/06 13:33:20</TransmissionDate>";
+           paraXml += "                </Head>";
+            paraXml += "                <Detail>";
+            paraXml += "                    <CdKaisya>L3</CdKaisya>";
+            paraXml += "                    <CdTenpo>301</CdTenpo>";
+            paraXml += "                </Detail>";
+            paraXml += "            </Request>";
+#endif
+ 
             const string FUNC_ID = "IC9L30326";
             DateTime rcvTime = DateTime.Now;                // 受信時間
             IC9L30326RequestXmlData xmlData = null;         // RequestXML
@@ -58,6 +72,10 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
             try
             {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), false, paraXml.ToString());
+                Log.Trace(paraXml.ToString());
+
                 // サービスコンテキスト
                 l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
@@ -101,7 +119,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 outXml.Serialize(writer, resData);
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
-                Log.Info(writer.ToString());
+                Log.Trace(writer.ToString());
             }
 
             Log.Trace("エリア情報一覧取得 終了");
@@ -246,34 +264,53 @@ namespace Lexus.Omotenashi.L3Web.WebService
         /// <returns></returns>
         [WebMethod]
         [ValidateInput(false)]
-        public IC9L30328ResponseXmlData IC9L30328(string paraXml)
+        public IC9L30329ResponseXmlData IC9L30329(string paraXml)
         {
             Log.Trace("顧客詳細情報取得 開始");
 
-            const string FUNC_ID = "IC9L30326";
+#if true
+            paraXml = "<?xml version=\"1.0\" encoding=\"utf-16\"?>";
+            paraXml += "            <Request xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">";
+            paraXml += "                <Head>";
+            paraXml += "                    <TransmissionDate>2016/12/06 13:33:20</TransmissionDate>";
+            paraXml += "                </Head>";
+            paraXml += "                <Detail>";
+            paraXml += "                    <CdKaisya>L3</CdKaisya>";
+            paraXml += "                    <CdTenpo>301</CdTenpo>";
+            paraXml += "                    <CdNotifyVisit>13030301</CdNotifyVisit>";
+            paraXml += "                    <CustomerId>13030301</CustomerId>";
+            paraXml += "                </Detail>";
+            paraXml += "            </Request>";
+#endif
+
+            const string FUNC_ID = "IC9L30329";
             DateTime rcvTime = DateTime.Now;                // 受信時間
-            IC9L30328RequestXmlData xmlData = null;         // RequestXML
-            IC9L30328ResponseXmlData resData = null;        // ResponseXML
-            IC9L30328CustomerInfoData custmerInfo = null;   // 顧客情報
+            IC9L30329RequestXmlData xmlData = null;         // RequestXML
+            IC9L30329ResponseXmlData resData = null;        // ResponseXML
+            IC9L30329CustomerInfoData custmerInfo = null;   // 顧客情報
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = string.Empty;                  // Message
 
             try
             {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), false, paraXml.ToString());
+                Log.Trace(paraXml.ToString());
+
                 // サービスコンテキスト
                 l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
                 using (StringReader reader = new StringReader(paraXml))
                 {
-                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30328RequestXmlData));
-                    xmlData = (IC9L30328RequestXmlData)inXml.Deserialize(reader);
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30329RequestXmlData));
+                    xmlData = (IC9L30329RequestXmlData)inXml.Deserialize(reader);
                 }
 
                 // リクエストデータの項目チェックを実施
-                l3ServiceContext.IC9L30328Service.CheckXmlData(xmlData);
+                l3ServiceContext.IC9L30329Service.CheckXmlData(xmlData);
 
                 // 顧客情報の取得
-                custmerInfo = l3ServiceContext.IC9L30328Service.GetCustomerInfo(xmlData.Detail.CdKaisya, 
+                custmerInfo = l3ServiceContext.IC9L30329Service.GetCustomerInfo(xmlData.Detail.CdKaisya, 
                                                                                 xmlData.Detail.CdTenpo, 
                                                                                 xmlData.Detail.CdNotifyVisit, 
                                                                                 xmlData.Detail.CustomerId);
@@ -298,15 +335,15 @@ namespace Lexus.Omotenashi.L3Web.WebService
             }
 
             // ResponseXML生成
-            resData = l3ServiceContext.IC9L30328Service.CreateResponseXml(resultCode, message, custmerInfo, rcvTime);
+            resData = l3ServiceContext.IC9L30329Service.CreateResponseXml(resultCode, message, custmerInfo, rcvTime);
 
             using (StringWriter writer = new StringWriter())
             {
-                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30328ResponseXmlData));
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30329ResponseXmlData));
                 outXml.Serialize(writer, resData);
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
-                Log.Info(writer.ToString());
+                Log.Trace(writer.ToString());
             }
 
             Log.Trace("顧客詳細情報取得 終了");

@@ -263,6 +263,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 {
                     try
                     {
+                        var CdGeto = l2ServiceContext.IC9L20101Service.GetGetoCd(CdKaisya, CdTenpo, CdKamera);
                         // 来店通知テーブルに登録する
                         int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
                             CdKaisya,
@@ -272,10 +273,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             NoSyasyu,
                             NoGyotai,
                             NoSeiri,
-                            CdKamera,
+                            CdGeto,
                             KbSyasyu,
                             KbInOut,
-                            VclPicNm,
+                            CdKaisya + "\\" + CdTenpo + "\\" + CdKamera + "\\" + VclPicNm,
                             L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,       // 1:非通知対象
                             L2Constant.TVWL225TConst.FG_TOHO.CarIn,                      // 0:徒歩でない
                             L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfNonNotify);      // 91:対象外(非通知)
@@ -301,6 +302,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         try
                         {
                             // 来店通知テーブルに登録する
+                            var CdGeto = l2ServiceContext.IC9L20101Service.GetGetoCd(CdKaisya, CdTenpo, CdKamera);
                             int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
                                 CdKaisya,
                                 CdTenpo,
@@ -312,7 +314,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 CdKamera,
                                 KbSyasyu,
                                 KbInOut,
-                                VclPicNm,
+                                CdKaisya + "\\" + CdTenpo + "\\" + CdKamera + "\\" + VclPicNm,
                                 L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //1:非通知対象
                                 L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //0:徒歩でない
                                 L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfVisit);     //90：対象外(来店中)
@@ -453,6 +455,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     try
                                     {
                                         // 来店通知テーブルに登録する
+                                        var CdGeto = l2ServiceContext.IC9L20101Service.GetGetoCd(CdKaisya, CdTenpo, CdKamera);
                                         int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
                                             CdKaisya,
                                             CdTenpo,
@@ -464,7 +467,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             CdKamera,
                                             KbSyasyu,
                                             KbInOut,
-                                            VclPicNm,
+                                            CdKaisya + "\\" + CdTenpo + "\\" + CdKamera + "\\" + VclPicNm,
                                             L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //1:非通知対象
                                             L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //0:徒歩でない
                                             L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfVisit);     //90：対象外(来店中)
@@ -671,6 +674,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         try
                                         {
                                             // 来店通知テーブルに登録する
+                                            var CdGeto = l2ServiceContext.IC9L20101Service.GetGetoCd(CdKaisya, CdTenpo, CdKamera);
                                             int insert = l2ServiceContext.IC9L20101Service.CreateNonNotificationVehicleInfo(
                                                 CdKaisya,
                                                 CdTenpo,
@@ -682,7 +686,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                 CdKamera,
                                                 KbSyasyu,
                                                 KbInOut,
-                                                VclPicNm,
+                                                CdKaisya + "\\" + CdTenpo + "\\" + CdKamera + "\\" + VclPicNm,
                                                 L2Constant.TVWL225TConst.KB_RTT.NotNotificationTarget,  //1:非通知対象
                                                 L2Constant.TVWL225TConst.FG_TOHO.CarIn,                 //0:徒歩でない
                                                 L2Constant.TVWL225TConst.CD_UKEST.ExcludedOfVisit);     //90：対象外(来店中)
@@ -976,7 +980,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 XmlSerializer outXml = new XmlSerializer(typeof(IC9L20130ResponseXmlData));
                 outXml.Serialize(writer, resData);
                 // エビデンス出力
-                // WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACE_AUTHENTICATION, rcvTime, false, writer.ToString());
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID_RCV_FACE_AUTHENTICATION, rcvTime, false, writer.ToString());
                 Log.Info(writer.ToString());
             }
 

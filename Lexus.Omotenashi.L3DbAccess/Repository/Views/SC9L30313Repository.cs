@@ -51,6 +51,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 SELECT
                   CD_DRINK,
                   MJ_DNAME,
+                  MJ_DNAMEA,
                   NU_DISPORDR,
                   CASE WHEN KB_DISP = 1 THEN 'checked'
                   ELSE '' END KB_DISP ,

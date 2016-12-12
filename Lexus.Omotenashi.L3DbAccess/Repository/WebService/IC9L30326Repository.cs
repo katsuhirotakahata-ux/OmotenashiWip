@@ -10,6 +10,7 @@ using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.Interface;
 using Lexus.Omotenashi.L3DbAccess.Repository.WebService;
+using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30326;
 
 namespace Lexus.Omotenashi.L3DbAccess
 {
@@ -49,7 +50,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>エリア情報</returns>
-        public DataTable GetTAreaInfo(string kaisyaCd, string tenpoCd)
+        public List<IC9L30326AreaInfoDataDTO> GetTAreaInfo(string kaisyaCd, string tenpoCd)
         {
             DataTable dt = new DataTable();
 
@@ -58,6 +59,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
 
+                sql.AppendLine("-- エリア情報一覧取得(IC9L30326)");
                 sql.AppendLine("SELECT ");
                 sql.AppendLine("  T1.CD_TAREA, ");
                 sql.AppendLine("  T1.KB_TAREA, ");
@@ -83,8 +85,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      AND L301M.CD_TENPO    = L302M.CD_TENPO ");
                 sql.AppendLine("      AND L301M.CD_TAREA    = L302M.CD_TAREA ");
                 sql.AppendLine("    WHERE ");
-                sql.AppendLine("        L301M.CD_KAISYA   = :CD_KAISYA ");
-                sql.AppendLine("    AND L301M.CD_TENPO    = :CD_TENPO ");
+                sql.AppendLine("        L301M.CD_KAISYA     = :CD_KAISYA ");
+                sql.AppendLine("    AND L301M.CD_TENPO      = :CD_TENPO ");
                 sql.AppendLine("  ) T1 ");
                 sql.AppendLine("  LEFT JOIN ( SELECT ");
                 sql.AppendLine("                L310T.CD_KAISYA, ");
@@ -120,7 +122,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 this.Fill(dt, command);
             }
 
-            return dt;
+            List<IC9L30326AreaInfoDataDTO> list = new List<IC9L30326AreaInfoDataDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+
+            return list;
         }
 
         #endregion

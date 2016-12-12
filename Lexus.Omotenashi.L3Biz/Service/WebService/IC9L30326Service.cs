@@ -11,9 +11,11 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L0Biz.Util;      // WebServiceUtil
 using Lexus.Omotenashi.L3Biz.Models;    // IC9L30326AreaInfoData
 using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
+using Lexus.Omotenashi.L3Biz;           // DbUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30326;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -98,28 +100,21 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>エリア情報</returns>
         public List<IC9L30326AreaInfoData> GetTAreaInfo(string kaisyaCd, string tenpoCd)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
-            // 会社コード
-            WebServiceUtil.CheckItemValue(kaisyaCd, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
-
-            // 店舗コード
-            WebServiceUtil.CheckItemValue(tenpoCd, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
-
-            DataTable dt = DbContext.IC9L30326.GetTAreaInfo(kaisyaCd, tenpoCd);
-            if (dt.Rows.Count < 1)
+            // エリア情報一覧を取得する
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTAreaInfo"));
+            List<IC9L30326AreaInfoDataDTO> dto = DbContext.IC9L30326.GetTAreaInfo(kaisyaCd, tenpoCd);
+            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetTAreaInfo"));
+            if (dto.Count < 1)
             {
                 return null;
             }
 
+            // 変換
             List<IC9L30326AreaInfoData> list = new List<IC9L30326AreaInfoData>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dt);
-
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            DbUtil.SetDTOListValueFromDTOList<IC9L30326AreaInfoData, IC9L30326AreaInfoDataDTO>(list, dto);
 
             return list;
         }
-
 
         /// <summary>
         /// ResponseXMLの生成
@@ -152,14 +147,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
             };
 
             // AreaList値の設定
-            createRespDetail.AreaList = new List<IC9L30326ResponseXmlData.AreaList>();
+            createRespDetail.AreaList = new IC9L30326ResponseXmlData.AreaList();
+            createRespDetail.AreaList.AreaInfo = new List<IC9L30326ResponseXmlData.AreaInfo>();
 
             if (tAreaInfoData != null)
             {
                 // リクエストの件数だけ結果をセットする
                 foreach (IC9L30326AreaInfoData info in tAreaInfoData)
                 {
-                    createRespDetail.AreaList.Add(new IC9L30326ResponseXmlData.AreaList()
+                    createRespDetail.AreaList.AreaInfo.Add(new IC9L30326ResponseXmlData.AreaInfo()
                     {
                         AreaCode = info.CdTarea,
                         AreaKbn = info.KbnTarea,

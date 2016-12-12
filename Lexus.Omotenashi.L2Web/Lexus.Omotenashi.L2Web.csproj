@@ -152,6 +152,7 @@
     <Compile Include="Controllers\SC9L20121Controller.cs" />
     <Compile Include="Controllers\SC9L20124Controller.cs" />
     <Compile Include="Controllers\SC9L20125Controller.cs" />
+    <Compile Include="Controllers\SC9L20145Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -222,6 +223,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\toku.png">
       <Link>Image\toku.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
+      <Link>Scripts\Common.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00203.js">
       <Link>Scripts\OC9L00203.js</Link>
     </Content>
@@ -269,6 +273,7 @@
     <Content Include="Content\Management.css" />
     <Content Include="Content\SC9L20124.css" />
     <Content Include="Content\SC9L20125.css" />
+    <Content Include="Content\SC9L20145.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -314,6 +319,7 @@
     <Content Include="Content\Site.css" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\animeicn-1.png" />
+    <Content Include="Image\Common\FaceCancel.png" />
     <Content Include="Image\Common\Answering.png" />
     <Content Include="Image\Common\arrow_left.png" />
     <Content Include="Image\Common\arrow_right.png" />
@@ -321,6 +327,7 @@
     <Content Include="Image\Common\bunkatu.png" />
     <Content Include="Image\Common\Complete.png" />
     <Content Include="Image\Common\FaceDel.png" />
+    <Content Include="Image\Common\FaceNoImage.jpg" />
     <Content Include="Image\Common\HurryUp.png" />
     <Content Include="Image\Common\InfoIconBirthdayL.png" />
     <Content Include="Image\Common\InfoIconTodoL.png" />
@@ -342,6 +349,7 @@
     <Content Include="Image\SC9L20115\Car000.png" />
     <Content Include="Image\SC9L20115\DeleteIcon.png" />
     <Content Include="Image\SC9L20115\FaceMore.png" />
+    <Content Include="Image\SC9L20115\NonNotifyList.png" />
     <Content Include="Image\SC9L20115\NotificationSetting.png" />
     <Content Include="Image\SC9L20115\PrinterSetting.png" />
     <Content Include="Image\SC9L20121\BtnBefore01.png" />
@@ -384,7 +392,6 @@
     <Content Include="Image\SC9L20115\ChipIcon01.png" />
     <Content Include="Image\SC9L20115\ChipIcon02.png" />
     <Content Include="Image\SC9L20115\SettingIcon.png" />
-    <Content Include="Scripts\common.js" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
       <Link>Views\Shared\SC9L00401.cshtml</Link>
@@ -443,6 +450,7 @@
     <Content Include="Scripts\SC9L20116.js" />
     <Content Include="Scripts\SC9L20121.js" />
     <Content Include="Scripts\SC9L20124.js" />
+    <Content Include="Scripts\SC9L20145.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
@@ -486,6 +494,12 @@
     <Content Include="Views\SC9L20116\Index.cshtml" />
     <Content Include="Views\SC9L20115\_GateCameraSetting.cshtml" />
     <Content Include="Views\OC9L00206\Index.cshtml" />
+    <Content Include="Views\SC9L20145\Index.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\SC9L20145\_Detail.cshtml">
+      <SubType>Code</SubType>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -531,7 +545,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>57244</DevelopmentServerPort>
+          <DevelopmentServerPort>51498</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>

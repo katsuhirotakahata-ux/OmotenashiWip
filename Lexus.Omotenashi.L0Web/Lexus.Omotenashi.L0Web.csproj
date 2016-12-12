@@ -40,6 +40,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Data.Entity" />
@@ -234,6 +235,7 @@
     <Content Include="Image\Common\btn_bg.png" />
     <Content Include="Image\Common\bunkatu.png" />
     <Content Include="Image\Common\ChipIcon01.png" />
+    <Content Include="Image\Common\FaceNoImage.jpg" />
     <Content Include="Image\e_care.png" />
     <Content Include="Image\lexus_logo.png" />
     <Content Include="Image\LoadingIcon.png" />
@@ -241,6 +243,7 @@
     <Content Include="Image\setting.png" />
     <Content Include="Image\todo.png" />
     <Content Include="Image\toku.png" />
+    <Content Include="Scripts\Common.js" />
     <Content Include="Scripts\OC9L00203.js" />
     <Content Include="Scripts\OC9L00204.js" />
     <Content Include="Scripts\OC9L00205.js" />
@@ -358,7 +361,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>57239</DevelopmentServerPort>
+          <DevelopmentServerPort>52432</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:62347/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

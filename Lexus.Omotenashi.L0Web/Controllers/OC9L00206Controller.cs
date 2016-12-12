@@ -45,6 +45,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", kaisyaCd, vclCd, cstmrCd, rttCd));
 
             var person = this.Context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
+            if (!string.IsNullOrEmpty(person.KaoImgPath))
+            {
+                person.KaoImgPath = Url.Content(person.KaoImgPath);
+            }
             var content = Content(JsonConvert.SerializeObject(person), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

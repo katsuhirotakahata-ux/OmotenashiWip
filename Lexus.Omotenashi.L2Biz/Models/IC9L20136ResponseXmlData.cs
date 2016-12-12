@@ -269,6 +269,26 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
             /// <summary>
+            /// IdNonNotificationタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "IdNonNotification", IsNullable = false)]
+            private String outIdNonNotification;
+
+            /// <summary>
+            /// IdNonNotificationタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "IdNonNotification", IsNullable = false)]
+            public String IdNonNotification
+            {
+                get { return outIdNonNotification; }
+                set { outIdNonNotification = value; }
+            }
+
+            /// <summary>
             /// IdKaoTuutiタグの定義
             /// </summary>
             /// <remarks></remarks>

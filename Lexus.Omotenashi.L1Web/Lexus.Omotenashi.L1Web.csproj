@@ -142,6 +142,8 @@
     <Compile Include="Controllers\OC9L00210Controller.cs" />
     <Compile Include="Controllers\OC9L00211Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
+    <Compile Include="Controllers\SC9L10101Controller.cs" />
+    <Compile Include="Controllers\SC9L10103Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -202,6 +204,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\toku.png">
       <Link>Image\toku.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
+      <Link>Scripts\Common.js</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00203.js">
       <Link>Scripts\OC9L00203.js</Link>
     </Content>
@@ -230,6 +235,7 @@
       <Link>Scripts\SC9L00401.js</Link>
     </Content>
     <Content Include="Content\Common.css" />
+    <Content Include="Content\SC9L10103.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -239,6 +245,7 @@
     <Content Include="Content\themes\base\datepicker.css" />
     <Content Include="Content\themes\base\dialog.css" />
     <Content Include="Content\themes\base\draggable.css" />
+    <Content Include="Content\SC9L10101.css" />
     <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
     <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
     <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
@@ -311,6 +318,12 @@
     </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
+    <Content Include="Image\animeicn-1.png" />
+    <Content Include="Image\data.png" />
+    <Content Include="Image\graph.png" />
+    <Content Include="Image\new.png" />
+    <Content Include="Image\smb.png" />
+    <Content Include="Image\testDrive.png" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
@@ -326,6 +339,8 @@
     <Content Include="Scripts\knockout-2.2.0.debug.js" />
     <Content Include="Scripts\knockout-2.2.0.js" />
     <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\SC9L10101.js" />
+    <Content Include="Scripts\SC9L10103.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
@@ -342,6 +357,9 @@
     <Content Include="Views\DummyLoginTest\Index.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
+    <Content Include="Views\SC9L10101\Graph.cshtml" />
+    <Content Include="Views\SC9L10101\Index.cshtml" />
+    <Content Include="Views\SC9L10103\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -361,6 +379,10 @@
     <ProjectReference Include="..\Lexus.Omotenashi.L1Biz\Lexus.Omotenashi.L1Biz.csproj">
       <Project>{8859c59d-a5d9-48a1-adb1-b74547854d48}</Project>
       <Name>Lexus.Omotenashi.L1Biz</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Lexus.Omotenashi.L1DbAccess\Lexus.Omotenashi.L1DbAccess.csproj">
+      <Project>{6f0bdc59-007f-4c3f-ae61-25ee052f6aff}</Project>
+      <Name>Lexus.Omotenashi.L1DbAccess</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

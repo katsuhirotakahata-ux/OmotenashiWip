@@ -87,6 +87,10 @@ var L30303Const;
             L30303Model.Setting.chipNo = query.chipNo;
             var chipNo = L30303Model.Setting.chipNo;
 
+            /* ReadOnly設定 */ 
+            OC9L00206.setReadOnly(true);
+            OC9L00207.setReadOnly(true);
+
             // 並列に読み込み
             $.when(
                 OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),             // お客様情報

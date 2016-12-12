@@ -2,98 +2,71 @@
   情報共通部品 - 車両情報関連で利用するスタイル
 ---------------------------------------------------*/
 
-.common-details-car {
+.OC9L00207-car {
   background: none;
-  color: #fff;
-  font-size: 16px;
   margin: 0;
   padding: 5px;
   table-layout: fixed;
-  /*width: 100%;*/
+  width: 100%;
 }
 
-  .common-details-car tr th {
+  .OC9L00207-car tr th {
     color: #ddf;
     font-size: 16px;
     font-weight: normal;
     text-align: left;
+    vertical-align: middle;
     width: 90px;
   }
-/*
-  .common-details-car tr td {
-    font-size: 24px;
-    font-weight: normal;
-    /*text-align: center;
-    width: 90%;
-    width: auto;
-  }
-*/
 
-.details-disabled
-{
+  .OC9L00207-car tr td {
     color: #fff;
+    font-size: 20px;
     font-weight: normal;
     text-align: left;
-    background-color: #888;
-    border: none;
-}
+    vertical-align: middle;
+  }
 
-#common-details-rikusi
-{
-  vertical-align: middle;
+  .OC9L00207-car tr td span {
+    vertical-align: middle;
+  }
+
+.OC9L00207-input {
+  display: none;
   font-size: 24px;
   font-weight: normal;
   text-align: center;
+  vertical-align: middle;
+}
+
+#OC9L00207-rikusi-input {
   width: 125px;
 }
 
-#common-details-syasyu
-{
-  vertical-align: middle;
-  font-size: 24px;
-  font-weight: normal;
-  text-align: center;
+#OC9L00207-syasyu-input {
   width: 93px;
 }
 
-#common-details-gyotai
-{
-  vertical-align: middle;
-  font-size: 24px;
-  font-weight: normal;
-  text-align: center;
+#OC9L00207-gyotai-input {
   width: 50px;
 }
 
-#common-details-seiri {
-  /*font-size: 32px;*/
-  vertical-align: middle;
-  font-size: 24px;
-  font-weight: normal;
-  text-align: center;
+#OC9L00207-seiri {
+  font-size: 26px;
+}
+
+#OC9L00207-seiri-input {
   width: 100px;
 }
 
-#common-details-syamei {
-  vertical-align: middle;
-  font-size: 24px;
-  font-weight: normal;
-  text-align: center;
+#OC9L00207-syamei-input {
   width: 220px;
 }
 
-#common-details-color {
-  vertical-align: middle;
-  font-size: 24px;
-  font-weight: normal;
-  text-align: center;
+#OC9L00207-color-input {
   width: 50px;
 }
 
-#common-details-frt {
-  vertical-align: middle;
-  font-size: 24px;
-  font-weight: normal;
-  text-align: center;
+#OC9L00207-frt-input {
   width: 250px;
 }

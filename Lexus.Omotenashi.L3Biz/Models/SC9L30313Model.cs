@@ -58,6 +58,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.cdDrink = list[i].cdDrink;
                     data.dispOrder = list[i].dispOrder;
                     data.drinkName = list[i].drinkName;
+                    data.drinkNameAW = list[i].drinkNameAW;
                     data.isDelete = list[i].isDelete;
                     data.kbDisp = list[i].kbDisp;
                     wData.Add(data);
@@ -84,6 +85,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [Column("MJ_DNAME")]
         public string drinkName { get; set; }
+
+        /// <summary>
+        /// ドリンク名称(アップルウォッチ用)
+        /// </summary>
+        [Column("MJ_DNAMEA")]
+        public string drinkNameAW { get; set; }
 
         /// <summary>
         /// 表示順番
@@ -121,6 +128,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [System.Runtime.Serialization.DataMember()]
         public string drinkName { get; set; }
+
+        /// <summary>
+        /// ドリンク名(アップルウォッチ)
+        /// </summary>
+        [System.Runtime.Serialization.DataMember()]
+        public string drinkNameAW { get; set; }
 
         /// <summary>
         /// 表示順

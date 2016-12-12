@@ -108,10 +108,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // コミット
                 this.Context.Success();
             }
+            catch (ArgumentException ex)
+            {
+                result = ReturnCode.ERR_ARG;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            catch (ApplicationException ex)
+            {
+                result = ReturnCode.ERR_DB_UPDATE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
             catch (Exception ex)
             {
                 result = ReturnCode.ERR_SEQUENCE;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
 
@@ -131,6 +146,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.errMsg1 = Message[Msg.MSG30313001];    // 登録エラー
             ViewBag.errMsg2 = Message[Msg.MSG30313002];    // 入力エラー：登録限界
             ViewBag.errMsg3 = Message[Msg.MSG30313003];    // 入力エラー：ドリンク名重複
+            ViewBag.errMsg4 = Message[Msg.MSG30313004];    // 入力エラー：入力エラー
+
         }
         #endregion
 

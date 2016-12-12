@@ -471,7 +471,7 @@ var L3Log = function (funcId, userId) {
      */
     this.warning = function (code, msg, params) {
         var key = this.funcId + '-WARNING';
-        this._output(key, code, msg);
+        this._output(key, code, msg, params);
     };
 
     /**
@@ -481,7 +481,7 @@ var L3Log = function (funcId, userId) {
      */
     this.info = function (code, msg, params) {
         var key = this.funcId + '-INFO';
-        this._output(key, code, msg);
+        this._output(key, code, msg, params);
     };
 
     /**
@@ -503,10 +503,10 @@ var L3Log = function (funcId, userId) {
             old += '\n';
         }
         var str = (new Date()).toISOString() + ' -- ' + code + ':' + msg;
-        if (params != null) {
+        if (!L3Common.isNullOrEmpty(params)) {
             var paramString = ' ';
-            for (var key in params) {
-                    paramString += key + ': ' + params[key] + ', ';
+            for (var k in params) {
+                    paramString += k + ': ' + params[k] + ', ';
             }
             str += paramString;
         }

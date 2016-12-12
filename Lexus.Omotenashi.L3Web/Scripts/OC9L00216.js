@@ -387,7 +387,7 @@ function getUrlVars() {
     for (var i = 0; i < max; i++) {
         array = hash[i].split('=');   //keyと値に分割。
         //vars.push(array[0]);        //末尾にクエリ文字列のkeyを挿入。
-        vars[array[0]] = array[1];    //先ほど確保したkeyに、値を代入。
+        vars[array[0]] = decodeURIComponent(array[1]);    //先ほど確保したkeyに、値を代入。
     }
     return vars;
 }

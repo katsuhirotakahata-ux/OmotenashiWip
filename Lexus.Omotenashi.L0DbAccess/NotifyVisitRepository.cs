@@ -1074,16 +1074,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T2");
             sb.AppendLine("    ON T2.CD_KAISYA = T1.CD_KAISYA");
             sb.AppendLine("    AND T1." + column1 + " = T2.CD_KUBUN");
+            sb.AppendLine("  AND T2.MJ_BLOCKID = :MJ_BLOCKID1");
+            sb.AppendLine("  AND T2.MJ_KUBUNID = :MJ_KUBUNID1"); 
             sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T3");
             sb.AppendLine("    ON T3.CD_KAISYA = T1.CD_KAISYA");
             sb.AppendLine("    AND T1." + column2 + " = T3.CD_KUBUN");
+            sb.AppendLine("  AND T3.MJ_BLOCKID = :MJ_BLOCKID2");
+            sb.AppendLine("  AND T3.MJ_KUBUNID = :MJ_KUBUNID2");
             sb.AppendLine("WHERE");
             sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND T1.CD_OKYAKU = :CD_OKYAKU");
-            sb.AppendLine("  AND T2.MJ_BLOCKID = :MJ_BLOCKID1");
-            sb.AppendLine("  AND T2.MJ_KUBUNID = :MJ_KUBUNID1");
-            sb.AppendLine("  AND T3.MJ_BLOCKID = :MJ_BLOCKID2");
-            sb.AppendLine("  AND T3.MJ_KUBUNID = :MJ_KUBUNID2");
 
             command.CommandText = sb.ToString();
 

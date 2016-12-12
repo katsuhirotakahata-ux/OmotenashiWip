@@ -3,32 +3,36 @@
 </div>
 <div class="common-details-sub-content">
   <div class="common-details-sub-content-scroll">
-    <table class="common-details-car">
-      <tr style="vertical-align:middle;"><th>登録No.</th>
-        <td><input type="text" id="common-details-rikusi" class="details-disabled" disabled="disabled" /></td>
-        <td><input type="text" id="common-details-syasyu" class="details-disabled" disabled="disabled" /></td>
-        <td><input type="text" id="common-details-gyotai" class="details-disabled" disabled="disabled" /></td>
-        <td><input type="text" id="common-details-seiri" class="details-disabled" disabled="disabled" /></td>
-        @*
+    <table class="OC9L00207-car">
+      <tr>
+        <th>登録No.</th>
         <td colspan="2">
-          <span id="common-details-rikusi"></span>
-          <span id="common-details-syasyu"></span>
-          <span id="common-details-gyotai"></span>
-          <span id="common-details-seiri"></span>
-          <span id="common-details-park"></span>
+          <span id="OC9L00207-rikusi"></span>
+          <span id="OC9L00207-syasyu"></span>
+          <span id="OC9L00207-gyotai"></span>
+          <span id="OC9L00207-seiri"></span>
+          <input id="OC9L00207-rikusi-input" class="OC9L00207-input" type="text" />
+          <input id="OC9L00207-syasyu-input" class="OC9L00207-input" type="text" />
+          <input id="OC9L00207-gyotai-input" class="OC9L00207-input" type="text" />
+          <input id="OC9L00207-seiri-input" class="OC9L00207-input" type="text" />
         </td>
-        *@
       </tr>
-      <tr><th>車名・色</th>
-        @*
-        <td id="common-details-syamei"></td>
-        <td id="common-details-color"></td>
-        *@
-        <td colspan="2"><input type="text" id="common-details-syamei" class="details-disabled" disabled="disabled"></td>
-        <td colspan="2"><input type="text" id="common-details-color" class="custom-color-picker-plus details-disabled" disabled="disabled" value="" readonly="readonly"></td>
+      <tr>
+        <th>車名・色</th>
+        <td>
+          <span id="OC9L00207-syamei"></span>
+          <input id="OC9L00207-syamei-input" class="OC9L00207-input" type="text" >
+        </td>
+        <td>
+          <span id="OC9L00207-color"></span>
+          <input id="OC9L00207-color-input" class="custom-color-picker-plus OC9L00207-input" value="" readonly="readonly" type="text" />
+        </td>
       </tr>
-      <tr><th>初度登録日</th>
-        <td colspan="4"><input type="text" id="common-details-frt" class="details-disabled" disabled="disabled"></td>
+      <tr id="OC9L00207-frt-row">
+        <th>初度登録日</th>
+        <td colspan="2">
+          <span id="OC9L00207-frt"></span>
+        </td>
       </tr>
     </table>
   </div>

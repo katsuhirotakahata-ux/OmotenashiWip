@@ -78,12 +78,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // 顧客・車両Noを検索
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
             List<SC9L30305_Visitor_DTO> customerList = this.DbContext.ISC9L30305.GetAllClosedCustomer(cdKaisya, cdTenpo);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetViewInfo"));
 
             // 顔写真リストを取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetImgList"));
             List<SC9L30305_VisitorImg_DTO> customerImgList = this.DbContext.ISC9L30305.GetAllCustomerImgList(cdKaisya, cdTenpo);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetImgList"));
 
             SC9L30305Model ResultData = new SC9L30305Model();
             ResultData.setParameter(cdKaisya, cdTenpo, customerList, customerImgList);
