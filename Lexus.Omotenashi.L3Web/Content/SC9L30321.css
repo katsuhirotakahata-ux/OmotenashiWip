@@ -58,3 +58,25 @@
 #L30321-back-time {
     width: auto;
 }
+
+#L30321-divLoadingIcon {
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 275px;
+  display: block;
+  visibility:hidden;
+  position: absolute;
+  z-index: 1000;
+  opacity: 0.6;
+  background-color: black;
+  -webkit-tap-highlight-color: #000000;
+  border-radius:5px;
+}
+#L30321-imgLoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
+}
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
+}

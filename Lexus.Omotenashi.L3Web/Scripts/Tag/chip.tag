@@ -1,6 +1,6 @@
 <chip>
     <!-- お客様チップ -->
-    <style scoped>
+    <style>
      :scope {
          box-sizing: border-box;
          display: block;
@@ -179,7 +179,7 @@
      }
     </style>
 
-    <div class="L3-Drop-Shadow L3-Visitor L3-Chip-Size-Normal {chipColor} {isAlert ? 'L30302-blinking' : ''}"
+    <div class="L3-Drop-Shadow L3-Visitor L3-Chip-Size-Normal {chipColor} {visitor.isAlert ? 'L30302-blinking' : ''}"
          draggable="true"
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
@@ -325,34 +325,40 @@
       * TODO警告状態更新
       */
      self.updateAlertStatus = function() {
-         if (L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
+         var targetDate = self.visitor.hkDate;
+         if (app.isTakaoka && self.visitor.statusCode == '20' && self.area.category == '03') {
+             // 高岳での洗車・外出の場合は戻り時間を納期として利用する
+             targetDate = self.visitor.outsideDate;
+         }
+         
+         if (L3Common.isNullOrEmpty(targetDate)) {
              // 引き渡し予定時間が空の場合は通常表示
              self.isDelayWarning = false;
              self.isIncomplete = false;
-             self.isAlert = false;
+             self.visitor.isAlert = false;
              return;
          }
 
          var now = new Date();
-         var deadline = new Date(parseInt(self.visitor.outsideDate.replace("/Date(", "").replace(")/",""), 10));
+         var deadline = new Date(parseInt(targetDate.replace("/Date(", "").replace(")/",""), 10));
 
          if (now.getTime() >= deadline.getTime()) {
              // 遅延
              self.isDelayWarning = false;
              self.isIncomplete = true;
-             self.isAlert = self.isIncomplete && self.visitor.isConfirmComplete == '0';
+             self.visitor.isAlert = self.visitor.isConfirmComplete == '0';
          }
          else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
              // 警告
              self.isDelayWarning = true;
              self.isIncomplete = false;
-             self.isAlert = self.isDelayWarning && self.visitor.isConfirmDelay == '0';
+             self.visitor.isAlert = self.visitor.isConfirmDelay == '0';
          }
          else {
              // 正常
              self.isDelayWarning = false;
              self.isIncomplete = false;
-             self.isAlert = false;
+             self.visitor.isAlert = false;
          }
      };
 
@@ -450,11 +456,6 @@
       * @type {number}
       */
      self.teaServingTimer = undefined;
-     /**
-      * 明滅フラグ
-      * @type {bool}
-      */
-     self.isAlert = false;
      /**
       * 遅延警告フラグ
       * @type {bool}
@@ -602,6 +603,7 @@
 
      ///
 
+     self.updateAlertStatus();
      self.refresh();
     </script>
 </chip>

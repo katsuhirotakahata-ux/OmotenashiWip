@@ -63,25 +63,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string dbaccess = "GetTeicyaMaster";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             List<OC9L00216DTO.OC9L00216_Drink_DTO> teicyaMaster = DbContext.OC9L00216.GetTeicyaMaster(kaisyaCd, tenpoCd);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             // 来店者情報の取得
             dbaccess = "GetCustomerData";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             List<OC9L00216DTO.OC9L00216_Visitor_DTO> customerData = DbContext.OC9L00216.GetCustomerData(kaisyaCd, tenpoCd, rttCd);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             // 座席情報の取得
             dbaccess = "GetMyLocation";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             OC9L00216DTO.OC9L00216_MyLocation_DTO seatData = DbContext.OC9L00216.GetMyLocation(kaisyaCd, tenpoCd, rttCd, rchipNo);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             // テーブルNoの取得
             dbaccess = "GetTableNo";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             List<OC9L00216DTO.OC9L00216_TableNo_DTO> tableList = DbContext.OC9L00216.GetTableNo(kaisyaCd, tenpoCd, rttCd, rchipNo);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             // 結果の格納
             OC9L00216Model model = new OC9L00216Model();

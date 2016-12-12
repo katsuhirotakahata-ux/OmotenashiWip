@@ -335,7 +335,9 @@ L3Common = {
         html.push('<div id="' + data.id + '_panel" class="L3-WaitPanel" style="z-index:' + (data.zidx - 1) + '"></div>');
         $('body').append(html.join(''));
 
-        $('#' + data.id + '_popup').fadeIn('fast');
+        setTimeout(function(){
+            $('#' + data.id + '_popup').fadeIn('fast');
+        }, 400);
     },
     /**
      * ポップアップ非表示
@@ -343,9 +345,25 @@ L3Common = {
      */
     closePopup: function (id) {
         $('#' + id + '_popup').fadeOut('fast');
-        $('#' + id + '_panel').remove("");
-        $('#' + id + '_popup').remove("");
+        setTimeout(function(){
+            $('#' + id + '_panel').remove("");
+            $('#' + id + '_popup').remove("");
+        }, 200);
     },
+
+    
+    /**
+     * Ajax の通信で発生したエラーメッセージを取得します。
+     * @param {Object} XMLHttpRequest - 
+     */
+    getAjaxErrorMessage: function (XMLHttpRequest, textStatus, errorThrown) {
+        if (errorThrown && errorThrown.message) {
+            return errorThrown.message;
+        }
+        if (XMLHttpRequest.statusText) {
+            return XMLHttpRequest.statusText;
+        }
+    }
 
 };
 
@@ -441,9 +459,9 @@ var L3Log = function (funcId, userId) {
      * @param {string} code
      * @param {string} msg
      */
-    this.error = function (code, msg) {
+    this.error = function (code, msg, params) {
         var key = this.funcId + '-ERROR';
-        this._output(key, code, msg);
+        this._output(key, code, msg, params);
     };
 
     /**
@@ -451,9 +469,9 @@ var L3Log = function (funcId, userId) {
      * @param {string} code
      * @param {string} msg
      */
-    this.warning = function (code, msg) {
+    this.warning = function (code, msg, params) {
         var key = this.funcId + '-WARNING';
-        this._output(key, code, msg);
+        this._output(key, code, msg, params);
     };
 
     /**
@@ -461,9 +479,9 @@ var L3Log = function (funcId, userId) {
      * @param {string} code
      * @param {string} msg
      */
-    this.info = function (code, msg) {
+    this.info = function (code, msg, params) {
         var key = this.funcId + '-INFO';
-        this._output(key, code, msg);
+        this._output(key, code, msg, params);
     };
 
     /**
@@ -472,7 +490,7 @@ var L3Log = function (funcId, userId) {
      * @param {string} code
      * @param {string} msg
      */
-    this._output = function (key, code, msg) {
+    this._output = function (key, code, msg, params) {
         var old = '';
         if (window.sessionStorage.getItem(key)) {
             old = window.sessionStorage.getItem(key);
@@ -485,6 +503,13 @@ var L3Log = function (funcId, userId) {
             old += '\n';
         }
         var str = (new Date()).toISOString() + ' -- ' + code + ':' + msg;
+        if (!L3Common.isNullOrEmpty(params)) {
+            var paramString = ' ';
+            for (var k in params) {
+                    paramString += k + ': ' + params[k] + ', ';
+            }
+            str += paramString;
+        }
         window.sessionStorage.setItem(key, old + str);
     };
 }

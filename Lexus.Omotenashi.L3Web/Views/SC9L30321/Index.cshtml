@@ -19,8 +19,18 @@
     <script src="@Url.Content("~/Scripts/SC9L30321.js")"></script>
     <script>
         L30321Model.RegistStaff = '@Url.Action("RegistStaffSchedule")';
+
+        // エラーメッセージ
+        L30321Model.errMsg[0] = '@ViewBag.errMsg0';
     </script>
 }
+
+
+<!-- Loading -->
+<div id="L30321-divLoadingIcon">
+    <img id="L30321-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+</div>
+
 <div style="width: 100%; height: 60%;">
     <table id="set-option">
         <tr id="txt-area">

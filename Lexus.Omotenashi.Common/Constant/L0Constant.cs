@@ -48,6 +48,48 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region おもてなし_留意事項(TVWL012T) 定数値
+
+        /// <summary>
+        /// おもてなし_留意事項クラス
+        /// </summary>
+        public static class TVWL012TConst
+        {
+            /// <summary>
+            /// 工程コード
+            /// </summary>
+            public static class CD_KOTEI
+            {
+                /// <summary>
+                /// 出迎え
+                /// </summary>
+                public static readonly string DEMUKAE = "1";
+
+                /// <summary>
+                /// 店内
+                /// </summary>
+                public static readonly string TENNAI = "2";
+
+                /// <summary>
+                /// 回送
+                /// </summary>
+                public static readonly string KAISO = "3";
+
+                /// <summary>
+                /// 引渡し
+                /// </summary>
+                public static readonly string HIKIWATASHI = "4";
+
+                /// <summary>
+                /// 共通
+                /// </summary>
+                public static readonly string KYOTSU = "5";
+            }
+
+        }
+
+        #endregion
+
         #region 顧客関連性(TVWL013T) 定数値
 
         /// <summary>
