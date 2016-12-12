@@ -685,16 +685,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 NoFrame = dto.NOFRAME ?? string.Empty,
             };
             l0Context.OmotenashiSyaryoService.CreateUpdate(syaryoModel);
-
-            var vclResult = GetTVWL011(dto.CDNORIKUSI, dto.KBNOSYASYU, dto.CDNOGYOTAI, dto.NONOSEIRI);
-            if (vclResult.Any())
-            {
-                var result = vclResult.FirstOrDefault();
-                if (result != null)
-                {
-                    dto.CDVCL = result.CdVcl;
-                }
-            }
+            dto.CDVCL = syaryoModel.CdVcl;
         }
 
         /// <summary>
@@ -704,6 +695,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private void CreateKokyaku(GetReservationBatchDTO dto)
         {
             L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
+            List<SettingMasterModel> settingList = settingManager.GetSettingMaster(dto.CdKaisya, dto.CDTENPO, "L00");
+            var filteredList = settingList.Where(s => s.SettingValue.StartsWith("KB_KYAYOB")).OrderBy(a => a.SettingCode).Take(2).ToArray();
             OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
             {
                 CdCstmr = 0,
@@ -717,22 +711,25 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 NoTel = dto.NOTEL,
                 NoKeitai = dto.NOKEITAI,
                 KbSex = dto.KBSEIBETU,
-                //KjKyyobit1 = dto.KjKyYobiT1,
-                //KjKyayobi1 = dto.KjKyaYobi1,
-                //KjKyyobit2 = dto.KjKyYobiT2,
-                //KjKyayobi2 = dto.KjKyaYobi2,
+
                 //CdKaotoroku = dto.CdKaotoroku.HasValue ? dto.CdKaotoroku.Value : 0,
                 //MjSkaoimg = dto.MjSKaoImg,
                 //MjLkaoimg = dto.MjLkaoImg,
                 //MjRtmemo = dto.MjRtmemo,
             };
-            l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
-
-            decimal? cstmr = GetTVWL010(dto.CDOKYAKU);
-            if (cstmr.HasValue)
+            var dicYobi = dto.getDicKbkyayobi();
+            if (filteredList.Any() &&  filteredList[0] != null)
             {
-                dto.CDCSTMR = cstmr.Value;
+                kokyakuModel.KjKyayobi1 = filteredList[0].SettingValue ?? string.Empty;
+                kokyakuModel.KjKyyobit1 = dicYobi[kokyakuModel.KjKyayobi1] ?? string.Empty;
             }
+            if (filteredList.Count() >= 2 &&  filteredList[1] != null)
+            {
+                kokyakuModel.KjKyayobi2 = filteredList[1].SettingValue ?? string.Empty;
+                kokyakuModel.KjKyyobit2 = dicYobi[kokyakuModel.KjKyayobi2] ?? string.Empty;
+            }
+            l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
+            dto.CDCSTMR = kokyakuModel.CdCstmr;
         }
 
         /// <summary>

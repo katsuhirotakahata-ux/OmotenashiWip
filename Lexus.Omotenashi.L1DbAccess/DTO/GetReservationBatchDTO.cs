@@ -591,7 +591,7 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 車両ID
         /// </summary>
         [Column("CD_VCL")]
-        public decimal? CDVCL{ get; set; }
+        public decimal? CDVCL { get; set; }
 
         /// <summary>
         /// 入出庫区分(for icrop-j)
@@ -622,5 +622,22 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("KJ_KIKKAKE")]
         public string KJKIKKAKE { get; set; }
+
+        public Dictionary<string, string> getDicKbkyayobi()
+        {
+            var dic = new Dictionary<string, string>();
+            dic.Add("KB_KYAYOBI1", KBKYAYOBI1);
+            dic.Add("KB_KYAYOBI2", KBKYAYOBI2);
+            dic.Add("KB_KYAYOBI3", KBKYAYOBI3);
+            dic.Add("KB_KYAYOBI4", KBKYAYOBI4);
+            dic.Add("KB_KYAYOBI5", KBKYAYOBI5);
+            dic.Add("KB_KYAYOBI6", KBKYAYOBI6);
+            dic.Add("KB_KYAYOBI7", KBKYAYOBI7);
+            dic.Add("KB_KYAYOBI8", KBKYAYOBI8);
+            dic.Add("KB_KYAYOBI9", KBKYAYOBI9);
+            dic.Add("KB_KYAYOB10", KBKYAYOB10);
+            return dic;
+        }
+
     }
 }
