@@ -174,5 +174,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <returns>来店通知ID</returns>
         decimal GetRttCd(DbTransaction trans = null);
+
+        /// <summary>
+        /// ゲートカメラマスタ情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdGcamera"></param>
+        /// <returns></returns>
+        string GetGetoCameraMaster(string kaisyaCd, string tenpoCd, string cdGcamera);
     }
 }

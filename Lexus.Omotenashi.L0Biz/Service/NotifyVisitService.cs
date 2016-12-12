@@ -656,6 +656,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //購入店舗名
                 notifyEntity.MjKonyutenpo = this.DbContext.NotifyVisitRepository.GetMjKonyutenpo(carVclCd, carCstmr);
 
+                //ゲートカメラコード 
+                notifyEntity.CdGcamera = this.DbContext.NotifyVisitRepository.GetGetoCameraMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdGcamera);
+
+                //車両画像ファイル名=来店通知Entity.会社コード＋"/"+来店通知Entity.店舗コード＋"/"＋来店通知Entity.カメラコード+"/"＋来店通知Entity.車両画像ファイル名
+                notifyEntity.MjVclpicnm = notifyEntity.CdKaisya + "\\" + notifyEntity.CdTenpo + "\\" + notifyEntity.CdGcamera + "\\" + notifyEntity.MjVclpicnm;
 
                 //基幹顧客ID IS NULL　なら1、以外は0
                 if (string.IsNullOrWhiteSpace(customerEntity.KnOkyakuse)
