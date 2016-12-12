@@ -123,7 +123,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             DateTime rcvTime = DateTime.Now;                        // 受信時間
             IC9L30327RequestXmlData xmlData = null;                 // RequestXML
             IC9L30327ResponseXmlData resData = null;                // ResponseXML
-            List<IC9L30327CustomerInfoData> tCustomerList = null;   // エリア情報
+            IC9L30327Model tCustomerList = null;                    // 指定エリア内顧客情報
             string resultCode = WebServiceUtil.Succeed;             // 終了コード
             string message = string.Empty;                          // Message
             
@@ -131,7 +131,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             const string FUNC_ID = "IC9L30327";
             string result = string.Empty;
 
-            Log.Info("エリア内顧客情報一覧取得 開始");
+            Log.Trace("エリア内顧客情報一覧取得 開始");
 
             var startDate = DateTime.Now;
 
@@ -144,12 +144,17 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 {
                     XmlSerializer inXml = new XmlSerializer(typeof(IC9L30327RequestXmlData));
                     xmlData = (IC9L30327RequestXmlData)inXml.Deserialize(reader);
+
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, reader.ToString());
+                    Log.Info(reader.ToString());
                 }
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30327Service.CheckXmlData(xmlData);
 
                 // エリア一覧情報の取得
-                tCustomerList = l3ServiceContext.IC9L30327Service.GetCustomerInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.AreaCode);
+                //tCustomerList = l3ServiceContext.IC9L30327Service.GetCustomerInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.AreaCode);
+                tCustomerList = l3ServiceContext.IC9L30327Service.GetCustomerInfo(xmlData);
             }
             catch (WebServiceException wex)     // 引数エラー
             {
@@ -158,12 +163,18 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 //tAreaList = new List<IC9L30326AreaInfoData>();
                 Log.Error(wex.Message);
             }
-            catch (XmlException xmlEx)          // XMLエラー
+            catch (InvalidOperationException xmlEx) // XMLエラー
             {
                 Log.Error(xmlEx.Message);
                 resultCode = WebServiceUtil.XmlError;
                 message = xmlEx.Message;
             }
+            //catch (XmlException xmlEx)          // XMLエラー
+            //{
+            //    Log.Error(xmlEx.Message);
+            //    resultCode = WebServiceUtil.XmlError;
+            //    message = xmlEx.Message;
+            //}
             catch (Exception e)                 // DB例外エラー
             {
                 resultCode = WebServiceUtil.SystemError;

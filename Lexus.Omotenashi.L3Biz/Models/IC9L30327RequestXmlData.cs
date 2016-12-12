@@ -98,7 +98,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <summary>
             /// Sizeのタグ定義
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Index", IsNullable = false)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Size", IsNullable = false)]
             private string outSize;
 
             #endregion
@@ -148,7 +148,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <summary>
             /// Sizeタグ用のプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Index", IsNullable = false)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Size", IsNullable = false)]
             public string Size
             {
                 get { return outSize; }

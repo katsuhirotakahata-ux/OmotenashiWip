@@ -109,7 +109,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// CustomerListタグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CustomerList", IsNullable = false)]
-            private List<CustomerList> outAreaList;
+            private CustomerList outAreaList;
             #endregion
 
             #region プロパティ
@@ -127,7 +127,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// CustomerListタグ用のプロパティ
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CustomerList", IsNullable = false)]
-            public List<CustomerList> CustomerList
+            public CustomerList CustomerList
             {
                 get { return outAreaList; }
                 set { outAreaList = value; }
@@ -194,19 +194,26 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <remarks></remarks>
         public class CustomerList
         {
+            #region コンストラクタ
+            public CustomerList()
+            {
+                outCustomerInfo = new List<CustomerInfo>();
+            }
+            #endregion
+
             #region 変数
             /// <summary>
             /// Countタグの定義
             /// </summary>
             /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "Count", IsNullable = false)]
-            private decimal outCount;
+            private string outCount;
 
             /// <summary>
             /// Indexタグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "Index", IsNullable = false)]
-            private decimal outIndex;
+            private string outIndex;
 
 
             /// <summary>
@@ -223,7 +230,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             /// <value></value>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "Count", IsNullable = false)]
-            public decimal Count
+            public string Count
             {
                 get { return outCount; }
                 set { outCount = value; }
@@ -234,7 +241,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             /// <value></value>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "Index", IsNullable = false)]
-            public decimal Index
+            public string Index
             {
                 get { return outIndex; }
                 set { outIndex = value; }
@@ -265,13 +272,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// CdNotifyVisitタグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdNotifyVisit", IsNullable = false)]
-            private decimal outCdNotifyVisit;
+            private string outCdNotifyVisit;
 
             /// <summary>
             /// CustomerIdタグの定義
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CustomerId", IsNullable = false)]
-            private decimal outCustomerId;
+            private string outCustomerId;
 
             /// <summary>
             /// Okyakuseiタグの定義
@@ -304,7 +311,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// CdNotifyVisitタグ用のプロパティ
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdNotifyVisit", IsNullable = false)]
-            public decimal NotifyVisit
+            public string NotifyVisit
             {
                 get { return outCdNotifyVisit; }
                 set { outCdNotifyVisit = value; }
@@ -314,7 +321,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// CustomerIdタグ用のプロパティ
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CustomerId", IsNullable = false)]
-            public decimal CustomerId
+            public string CustomerId
             {
                 get { return outCustomerId; }
                 set { outCustomerId = value; }

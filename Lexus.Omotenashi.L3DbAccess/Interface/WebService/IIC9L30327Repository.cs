@@ -14,11 +14,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
     /// </summary>
     public interface IIC9L30327Repository
     {
-        ///// <summary>
-        ///// エリア情報を取得
-        ///// <param name="kaisyaCd">会社コード</param>
-        ///// <param name="tenpoCd">店舗コード</param>
-        ///// <returns>エリア情報</returns>
-        DataTable GetCustomerInfo(string kaisyaCd, string tenpoCd,  string areaCd);
+        /// <summary>
+        /// エリア情報を取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="startindex">リスト取得開始位置</param>
+        /// <param name="getcount">リスト要求数</param>
+        /// <returns>エリア情報</returns>
+        List<IC9L30327_DTO> GetCustomerInfo(string kaisyaCd, string tenpoCd, string areaCd, string startindex, string getcount);
     }
 }

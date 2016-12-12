@@ -18,7 +18,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="areaCd">エリアコード</param>
         /// <returns>エリア情報</returns>
-        List<IC9L30327CustomerInfoData> GetCustomerInfo(string kaisyaCd, string tenpoCd, string areaCd);
+        IC9L30327Model GetCustomerInfo(IC9L30327RequestXmlData xmlData);
 
         /// <summary>
         /// ResponseXMLの生成
@@ -28,7 +28,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="tAreaInfoData">エリア情報</param>
         /// <param name="rcvDate">受信日時</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        IC9L30327ResponseXmlData CreateResponseXml(string retCode, string msg, List<IC9L30327CustomerInfoData> tCustomerInfoData, DateTime rcvDate);
+        IC9L30327ResponseXmlData CreateResponseXml(string retCode, string msg, IC9L30327Model tCustomerInfoData, DateTime rcvDate);
 
         /// <summary>
         /// プロパティに読み込んだ要求XML設定値をチェックする

@@ -11,7 +11,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// <summary>
     /// 店内エリア内顧客情報一覧を保持するデータクラス
     /// </summary>
-    public class IC9L30327CustomerInfoData
+    public class _IC9L30327CustomerInfoData
     {
         /// <summary>
         /// 来店通知コード

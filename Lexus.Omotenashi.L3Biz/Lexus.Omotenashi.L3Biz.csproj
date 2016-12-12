@@ -65,6 +65,7 @@
     <Compile Include="Models\IC9L30326RequestXmlData.cs" />
     <Compile Include="Models\IC9L30326ResponseXmlData.cs" />
     <Compile Include="Models\IC9L30327CustomerInfoData.cs" />
+    <Compile Include="Models\IC9L30327Model.cs" />
     <Compile Include="Models\IC9L30327RequestXmlData.cs" />
     <Compile Include="Models\IC9L30327ResponseXmlData.cs" />
     <Compile Include="Models\IC9L30328CustomerInfo.cs" />
