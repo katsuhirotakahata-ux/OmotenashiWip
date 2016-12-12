@@ -423,14 +423,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public void GetCustomersYobiKbn(string kaisyaCd, string tenpoCd, bool ai21Kbn, string CdDcstmr, ref TVWL010TDTO customerEntity)
         {
             L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
-            var column1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0001");
-            var kbnId1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0002");
-            var column2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0003");
-            var kbnId2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0004");
-            if (column1 == null || kbnId1 == null || column2 == null || kbnId2 == null)
+            var column1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0001") ?? new SettingMasterModel();
+            var kbnId1 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0002") ?? new SettingMasterModel();
+            var column2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0003") ?? new SettingMasterModel();
+            var kbnId2 = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L00", "0004") ?? new SettingMasterModel();
+            if (column1.SettingValue == null
+                && column2.SettingValue == null)
             {
                 return;
             }
+
             //顧客予備区分のタイトルと値名称の取得  i-CROP-J
             var yobiKbnInfo = this.DbContext.NotifyVisitRepository.GetCustomersYobiKbn(
                kaisyaCd, CdDcstmr, ai21Kbn,
@@ -654,6 +656,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 //購入店舗名
                 notifyEntity.MjKonyutenpo = this.DbContext.NotifyVisitRepository.GetMjKonyutenpo(carVclCd, carCstmr);
 
+                //ゲートカメラコード 
+                notifyEntity.CdGcamera = this.DbContext.NotifyVisitRepository.GetGetoCameraMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdGcamera);
+
+                //車両画像ファイル名=来店通知Entity.会社コード＋"/"+来店通知Entity.店舗コード＋"/"＋来店通知Entity.カメラコード+"/"＋来店通知Entity.車両画像ファイル名
+                notifyEntity.MjVclpicnm = notifyEntity.CdKaisya + "\\" + notifyEntity.CdTenpo + "\\" + notifyEntity.CdGcamera + "\\" + notifyEntity.MjVclpicnm;
 
                 //基幹顧客ID IS NULL　なら1、以外は0
                 if (string.IsNullOrWhiteSpace(customerEntity.KnOkyakuse)

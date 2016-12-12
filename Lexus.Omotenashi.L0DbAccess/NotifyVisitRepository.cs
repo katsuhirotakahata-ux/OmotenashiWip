@@ -1057,11 +1057,17 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL構築
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine("SELECT");
-            sb.AppendLine("  T2.MJ_KUBUNMEI AS KJ_KYYOBIT1");
-            sb.AppendLine("  , T2.MJ_KUBUNNAI AS KJ_KYAYOBI1");
-            sb.AppendLine("  , T3.MJ_KUBUNMEI AS KJ_KYYOBIT2");
-            sb.AppendLine("  , T3.MJ_KUBUNNAI AS KJ_KYAYOBI2");
+            sb.AppendLine("SELECT T1.CD_KAISYA");
+            if (!string.IsNullOrEmpty(column1))
+            {
+                sb.AppendLine("  , T2.MJ_KUBUNMEI AS KJ_KYYOBIT1");
+                sb.AppendLine("  , T2.MJ_KUBUNNAI AS KJ_KYAYOBI1");
+            }
+            if (!string.IsNullOrEmpty(column2))
+            {
+                sb.AppendLine("  , T3.MJ_KUBUNMEI AS KJ_KYYOBIT2");
+                sb.AppendLine("  , T3.MJ_KUBUNNAI AS KJ_KYAYOBI2");
+            }
             sb.AppendLine("FROM");
             if (ai21kbn)
             {
@@ -1071,16 +1077,26 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 sb.AppendLine("  TBTEC13G@ai21j T1");
             }
-            sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T2");
-            sb.AppendLine("    ON T2.CD_KAISYA = T1.CD_KAISYA");
-            sb.AppendLine("    AND T1." + column1 + " = T2.CD_KUBUN");
-            sb.AppendLine("  AND T2.MJ_BLOCKID = :MJ_BLOCKID1");
-            sb.AppendLine("  AND T2.MJ_KUBUNID = :MJ_KUBUNID1"); 
-            sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T3");
-            sb.AppendLine("    ON T3.CD_KAISYA = T1.CD_KAISYA");
-            sb.AppendLine("    AND T1." + column2 + " = T3.CD_KUBUN");
-            sb.AppendLine("  AND T3.MJ_BLOCKID = :MJ_BLOCKID2");
-            sb.AppendLine("  AND T3.MJ_KUBUNID = :MJ_KUBUNID2");
+            if (!string.IsNullOrEmpty(column1))
+            {
+                sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T2");
+                sb.AppendLine("    ON T2.CD_KAISYA = T1.CD_KAISYA");
+                sb.AppendLine("    AND T1." + column1 + " = T2.CD_KUBUN");
+                sb.AppendLine("  AND T2.MJ_BLOCKID = :MJ_BLOCKID1");
+                sb.AppendLine("  AND T2.MJ_KUBUNID = :MJ_KUBUNID1");
+                command.Add(":MJ_BLOCKID1", MjBlockid1);
+                command.Add(":MJ_KUBUNID1", MjKubunid1);
+            }
+            if (!string.IsNullOrEmpty(column2))
+            {
+                sb.AppendLine("  LEFT JOIN TBV0231M@ai21j T3");
+                sb.AppendLine("    ON T3.CD_KAISYA = T1.CD_KAISYA");
+                sb.AppendLine("    AND T1." + column2 + " = T3.CD_KUBUN");
+                sb.AppendLine("  AND T3.MJ_BLOCKID = :MJ_BLOCKID2");
+                sb.AppendLine("  AND T3.MJ_KUBUNID = :MJ_KUBUNID2");
+                command.Add(":MJ_BLOCKID2", MjBlockid2);
+                command.Add(":MJ_KUBUNID2", MjKubunid2);
+            }
             sb.AppendLine("WHERE");
             sb.AppendLine("  T1.CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND T1.CD_OKYAKU = :CD_OKYAKU");
@@ -1090,10 +1106,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_OKYAKU", CdCstmr);
-            command.Add(":MJ_BLOCKID1", MjBlockid1);
-            command.Add(":MJ_KUBUNID1", MjKubunid1);
-            command.Add(":MJ_BLOCKID2", MjBlockid2);
-            command.Add(":MJ_KUBUNID2", MjKubunid2);
 
             // 実行
             DataTable dt = new DataTable();
@@ -1225,6 +1237,64 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
 
             return rttCd;
+        }
+
+
+        /// <summary>
+        /// ゲートカメラマスタ情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdGcamera"></param>
+        /// <returns></returns>
+        public string GetGetoCameraMaster(string kaisyaCd, string tenpoCd, string cdGcamera)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  CD_KAISYA");
+            sb.AppendLine("  , CD_TENPO");
+            sb.AppendLine("  , CD_GCAMERA");
+            sb.AppendLine("  , MJ_GCAMERANM");
+            sb.AppendLine("  , CD_GETO");
+            sb.AppendLine("  , NO_DISPODR");
+            sb.AppendLine("  , CD_PAREA");
+            sb.AppendLine("  , DT_SAKUSEI");
+            sb.AppendLine("  , DT_KOSIN");
+            sb.AppendLine("  , CD_SKSISYA");
+            sb.AppendLine("  , CD_KSNSYA");
+            sb.AppendLine("  , CD_SKSIKINO");
+            sb.AppendLine("  , CD_KSNKINO");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL201M");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("  and CD_TENPO = :CD_TENPO");
+            sb.AppendLine("  and TRIM(CD_GCAMERA) = :CD_GCAMERA");
+            sb.AppendLine("ORDER BY");
+            sb.AppendLine("  CD_KAISYA");
+            sb.AppendLine("  , CD_TENPO");
+            sb.AppendLine("  , CD_GCAMERA");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_GCAMERA", cdGcamera);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+            var ret = string.Empty;
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                ret = dt.Rows[0]["CD_GETO"].ToString();
+            }
+            return ret;
         }
 
         #endregion
