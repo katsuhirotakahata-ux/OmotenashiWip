@@ -50,6 +50,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("SELECT");
             sql.AppendLine("  NVL(T1.CD_KAISYA, T2.CD_KAISYA) AS CD_KAISYA");
             sql.AppendLine("  , :CD_TENPO AS CD_TENPO");
+            sql.AppendLine("  , null AS CD_CSTMR");
+            sql.AppendLine("  , null AS CD_VCL");
             sql.AppendLine("  , NVL(T1.CD_DCSTMR, T2.CD_DCSTMR) AS CD_DCSTMR");
             sql.AppendLine("  , NVL(T1.CD_NORIKUSI, T2.CD_NORIKUSI) AS CD_NORIKUSI");
             sql.AppendLine("  , NVL(T1.KJ_RIKUSIM, T2.KJ_RIKUSIM) AS KJ_RIKUSIM");
@@ -251,6 +253,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("    SELECT");
             sql.AppendLine("      T10.CD_KAISYA");
             sql.AppendLine("      , :CD_TENPO AS CD_TENPO");
+            sql.AppendLine("      , T10.CD_CSTMR");
+            sql.AppendLine("      , T11.CD_VCL");
             sql.AppendLine("      , T10.CD_DCSTMR");
             sql.AppendLine("      , T11.CD_NORIKUSI");
             sql.AppendLine("      , T11.KJ_RIKUSIM");
@@ -298,7 +302,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(noGyotaiCd))
             {
-                sql.AppendLine("          AND TRIM(T11.CD_NOGYOTAID) = :CD_NOGYOTAI ");
+                sql.AppendLine("          AND TRIM(T11.CD_NOGYOTAI) = :CD_NOGYOTAI ");
                 // 登録NO業態コード(半角カナ変換)
                 string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
                             Microsoft.VisualBasic.VbStrConv.Katakana |
@@ -506,9 +510,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  , T05.KB_NOSYASYU");
             sql.AppendLine("  , T05.CD_NOGYOTAI");
             sql.AppendLine("  , T05.NO_NOSEIRI");
-            sql.AppendLine("  , CASE WHEN TRIM(T05.DD_SYOTORO) IS NULL THEN ''");
-            sql.AppendLine("         ELSE TO_CHAR(TO_DATE(T05.DD_SYOTORO,'YYYYMMDD'))");
-            sql.AppendLine("    END AS DD_SYOTORO");
+            sql.AppendLine("  , TO_DATE(T05.DD_SYOTORO,'YYYYMMDD') AS DD_SYOTORO"); 
             sql.AppendLine("  , T05.MJ_SYAMEI");
             sql.AppendLine("  , T05.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("  , T08.CD_JTSTAFF AS CD_STAFF");
@@ -708,6 +710,45 @@ namespace Lexus.Omotenashi.L0DbAccess
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
             command.Add(":CD_TENPO", tenpoCd);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 顧客車両情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="CdCstmr"></param>
+        /// <param name="CdVcl"></param>
+        /// <returns></returns>
+        public DataTable GetCarAndCostomerInfo(string kaisyaCd, string CdCstmr, string CdVcl)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT");
+            sql.AppendLine("  T1.*");
+            sql.AppendLine("  , T2.*");
+            sql.AppendLine("FROM");
+            sql.AppendLine("  TVWL010T T1");
+            sql.AppendLine("  LEFT JOIN TVWL011T T2");
+            sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
+            sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR");
+            sql.AppendLine("    AND T2.CD_VCL = :CD_VCL");
+
+            command.CommandText = sql.ToString();
+
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_CSTMR", CdCstmr);
+            command.Add(":CD_VCL", CdVcl);
 
             // 実行
             DataTable dt = new DataTable();
