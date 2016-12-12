@@ -146,6 +146,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.errMsg1 = Message[Msg.MSG30313001];    // 登録エラー
             ViewBag.errMsg2 = Message[Msg.MSG30313002];    // 入力エラー：登録限界
             ViewBag.errMsg3 = Message[Msg.MSG30313003];    // 入力エラー：ドリンク名重複
+            ViewBag.errMsg4 = Message[Msg.MSG30313004];    // 入力エラー：入力エラー
+
         }
         #endregion
 

@@ -25,6 +25,7 @@
         L30313Model.ErrMessage[0] = '@ViewBag.errMsg1';
         L30313Model.ErrMessage[1] = '@ViewBag.errMsg2';
         L30313Model.ErrMessage[2] = '@ViewBag.errMsg3';
+        L30313Model.ErrMessage[3] = '@ViewBag.errMsg4';
     </script>
 }
 
@@ -49,16 +50,25 @@
 
                     <!-- ヘッダー -->
                     <div class="L30313-Add-Drink-tr">
-                        <div style="display:inline-block;padding-top:1%;width:10%;"></div>
-                        <div style="display:inline-block;padding-top:1%;width:32%;">
-                            <input id="L30313_txtNewDrinkName" class="L3-txt" type="text" maxlength="30" name="" value="" placeholder="新規追加">
-                        </div>
-                        <div style="display:inline-block;padding-top:1%;width:30%;">
-                            <input id="L30313_txtNewDrinkNameAW" class="L3-txt" type="text" maxlength="30" name="" value="" placeholder="新規追加">
-                            <input id="L30313_btnRowAdd" class="L3-btn L30313-btn" type="button" value="＋" />
-                        </div>
-                        <div style="display:inline-block;padding-top:1%;width:35%;">
-                        </div>
+                        <table style="width: 100%">
+                            <tr style="display: inline-block; padding-top: 1%; width: 10%;">
+                            </tr>
+                            <tr style="display: inline-block; padding-top: 1%; width: 32%;">
+                                <td>
+                                    <input id="L30313_txtNewDrinkName" class="L3-txt" type="text" maxlength="30" name="" value="" placeholder="新規追加">
+                                </td>
+                            </tr>
+                            <tr style="display: inline-block; padding-top: 1%; width: 30%;">
+                                <td>
+                                    <input id="L30313_txtNewDrinkNameAW" class="L3-txt" type="text" maxlength="30" name="" value="" placeholder="新規追加">
+                                </td>
+                                <td>
+                                    <input id="L30313_btnRowAdd" class="L3-btn L30313-btn" type="button" value="＋" />
+                                </td>
+                            </tr>
+                            <tr style="display: inline-block; padding-top: 1%; width: 35%;">
+                            </tr>
+                        </table>
                     </div>
 
                     <!-- 呈茶不要 -->

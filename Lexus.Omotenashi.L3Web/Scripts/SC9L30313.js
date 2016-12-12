@@ -221,6 +221,7 @@ var L30313Const;
             // 必須項目エラー
             if (drName.trim() == "" || drNameAW.trim() == "") {
                 err = L30313Const.INPUT_ERR.INPUT;
+                return err;
             }
 
             // 登録限界チェックエラー
@@ -310,13 +311,14 @@ var L30313Const;
         _errorAlert: function (errCode) {
             var ErrMsg = "";
             switch (errCode) {
-                case L30313Const.INPUT_ERR.INPUT:
-                    break;
                 case L30313Const.INPUT_ERR.ADD_MAX:
                     ErrMsg = L30313Model.ErrMessage[1];
                     break;
                 case L30313Const.INPUT_ERR.DUPLICATE_NAME:
                     ErrMsg = L30313Model.ErrMessage[2];
+                    break;
+                case L30313Const.INPUT_ERR.INPUT:
+                    ErrMsg = L30313Model.ErrMessage[3];
                     break;
             }
 
