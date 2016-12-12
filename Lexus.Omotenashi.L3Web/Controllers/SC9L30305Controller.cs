@@ -20,11 +20,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         private readonly string FUNC_ID = "SC9L30305";
 
-        /// <summary>
-        /// サービスコンテキスト
-        /// </summary>
-        private L3ServiceContext _serviceContext = null;
-
         #endregion
 
 
@@ -36,15 +31,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public SC9L30305Controller()
             : base(new SC9L30305Model())
         {
-            _serviceContext = new L3ServiceContext(FUNC_ID);
-            _serviceContext.SetUserIdFunc(new Func<string>(() =>
-            {
-                var userId = Request.Cookies["L3Omotenashi.UserId"];
-                if (userId != null)
-                    return userId.Value;
-                else
-                    return "unknown";
-            }));
         }
 
         #endregion
@@ -114,7 +100,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                ret = _serviceContext.SC9L30305.GetViewInfo(ck.KaisyaCd, ck.TenpoCd);
+                ret = this.Context.SC9L30305.GetViewInfo(ck.KaisyaCd, ck.TenpoCd);
             }
             catch (ArgumentException ex)
             {
@@ -157,7 +143,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 this.Context.Start();
 
                 // 退店取消
-                ret = _serviceContext.SC9L30305.RegistOutside(ck, outsideInfo);
+                ret = this.Context.SC9L30305.RegistOutside(ck, outsideInfo);
 
                 // コミット
                 this.Context.Success();
@@ -193,7 +179,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult GetPushNofityNo()
         {
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, FUNC_ID));
-            var ret = _serviceContext.SC9L30305.GetPushNofityNo();
+            var ret = this.Context.SC9L30305.GetPushNofityNo();
             Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, FUNC_ID));
 
             return Json(ret, JsonRequestBehavior.AllowGet);
