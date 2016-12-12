@@ -355,7 +355,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// Ryuuiタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Ryuui", IsNullable = true)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Ryuui", IsNullable = false)]
             private string outRyuui;
 
             /// <summary>
@@ -364,7 +364,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Ryuui", IsNullable = true)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "Ryuui", IsNullable = false)]
             public string Ryuui
             {
                 get { return outRyuui; }
