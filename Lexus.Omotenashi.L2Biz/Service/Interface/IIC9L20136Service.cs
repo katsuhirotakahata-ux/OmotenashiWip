@@ -33,8 +33,9 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// </summary>
         /// <param name="CdKaisya">会社コード</param>
         /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="KbGet">取得区分</param>
         /// <param name="resultList">顔認証紐付結果リスト</param>
         /// <returns></returns>
-        void GetAndUpdateFaceLinkingInfo(string CdKaisya, string CdTenpo, ref IC9L20136ResponseXmlData.ResultLinkingKaoImageList resultList);
+        void GetAndUpdateFaceLinkingInfo(string CdKaisya, string CdTenpo, string KbGet, ref IC9L20136ResponseXmlData.ResultLinkingKaoImageList resultList);
     }
 }
