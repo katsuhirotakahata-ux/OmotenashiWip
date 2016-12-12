@@ -342,30 +342,26 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("DELETE");
                 sql.AppendLine("  FROM TVWL011T");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
-                sql.AppendLine("   AND CD_VCL = :CD_VCL1");
-                sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR1");
+                sql.AppendLine("   AND CD_VCL = :CD_VCL");
+                sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
                 sql.AppendLine("   AND DT_SAKUSEI = DT_KOSIN");
                 sql.AppendLine("   AND NOT EXISTS(");
                 sql.AppendLine("       SELECT *");
                 sql.AppendLine("         FROM TVWL101T");
-                sql.AppendLine("        WHERE CD_VCL = :CD_VCL2");
-                sql.AppendLine("          AND CD_CSTMR = :CD_CSTMR2)");
+                sql.AppendLine("        WHERE CD_VCL = TVWL011T.CD_VCL");
+                sql.AppendLine("          AND CD_CSTMR = TVWL011T.CD_CSTMR)");
                 sql.AppendLine("   AND NOT EXISTS(");
                 sql.AppendLine("       SELECT *");
                 sql.AppendLine("         FROM TVWL225T");
-                sql.AppendLine("        WHERE CD_VCL = :CD_VCL3");
-                sql.AppendLine("          AND CD_CSTMR = :CD_CSTMR3)");
+                sql.AppendLine("        WHERE CD_VCL = TVWL011T.CD_VCL");
+                sql.AppendLine("          AND CD_CSTMR = TVWL011T.CD_CSTMR)");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_VCL1", vclCd);
-                command.Add(":CD_CSTMR1", cstmrCd);
-                command.Add(":CD_VCL2", vclCd);
-                command.Add(":CD_CSTMR2", cstmrCd);
-                command.Add(":CD_VCL3", vclCd);
-                command.Add(":CD_CSTMR3", cstmrCd);
+                command.Add(":CD_VCL", vclCd);
+                command.Add(":CD_CSTMR", cstmrCd);
 
                 // 実行
                 ret = this.ExecuteNonQuery(command);
@@ -390,21 +386,19 @@ namespace Lexus.Omotenashi.L1DbAccess
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("DELETE");
                 sql.AppendLine("  FROM TVWL013T");
-                sql.AppendLine(" WHERE CD_VCL = :CD_VCL1");
-                sql.AppendLine("  AND CD_CSTMR = :CD_CSTMR1");
+                sql.AppendLine(" WHERE CD_VCL = :CD_VCL");
+                sql.AppendLine("  AND CD_CSTMR = :CD_CSTMR");
                 sql.AppendLine("  AND NOT EXISTS(");
                 sql.AppendLine("      SELECT *");
                 sql.AppendLine("        FROM TVWL011T");
-                sql.AppendLine("       WHERE CD_VCL = :CD_VCL2");
-                sql.AppendLine("         AND CD_CSTMR = :CD_CSTMR2)");
+                sql.AppendLine("       WHERE CD_VCL = TVWL013T.CD_VCL");
+                sql.AppendLine("         AND CD_CSTMR = TVWL013T.CD_CSTMR)");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_VCL1", vclCd);
-                command.Add(":CD_CSTMR1", cstmrCd);
-                command.Add(":CD_VCL2", vclCd);
-                command.Add(":CD_CSTMR2", cstmrCd);
+                command.Add(":CD_VCL", vclCd);
+                command.Add(":CD_CSTMR", cstmrCd);
 
                 // 実行
                 ret = this.ExecuteNonQuery(command);
@@ -428,24 +422,22 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("DELETE");
                 sql.AppendLine("  FROM TVWL010T");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
-                sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR1");
+                sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR");
                 sql.AppendLine("   AND DT_SAKUSEI = DT_KOSIN");
                 sql.AppendLine("   AND NOT EXISTS(");
                 sql.AppendLine("       SELECT *");
                 sql.AppendLine("         FROM TVWL101T");
-                sql.AppendLine("        WHERE CD_CSTMR = :CD_CSTMR2)");
+                sql.AppendLine("        WHERE CD_CSTMR = TVWL010T.CD_CSTMR)");
                 sql.AppendLine("   AND NOT EXISTS(");
                 sql.AppendLine("       SELECT *");
                 sql.AppendLine("         FROM TVWL225T");
-                sql.AppendLine("        WHERE CD_CSTMR = :CD_CSTMR3)");
+                sql.AppendLine("        WHERE CD_CSTMR = TVWL010T.CD_CSTMR)");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_CSTMR1", cstmrCd);
-                command.Add(":CD_CSTMR2", cstmrCd);
-                command.Add(":CD_CSTMR3", cstmrCd);
+                command.Add(":CD_CSTMR", cstmrCd);
 
                 // 実行
                 this.ExecuteNonQuery(command);
