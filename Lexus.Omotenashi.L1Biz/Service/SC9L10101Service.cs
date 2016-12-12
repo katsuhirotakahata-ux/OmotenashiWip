@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L1Biz.Service.Interface;
 using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using System.Configuration;
+using System.Reflection;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
@@ -300,6 +301,114 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
                 return sb.ToString();
+        }
+
+        /// <summary>
+        /// CSV項目
+        /// </summary>
+        private class CsvItem
+        {
+            /// <summary>
+            /// 列名
+            /// </summary>
+            public string Column { get; set; }
+
+            /// <summary>
+            /// 表示名
+            /// </summary>
+            public string Name { get; set; }
+
+            /// <summary>
+            /// プロパティ
+            /// </summary>
+            public PropertyInfo Property { get; set; }
+        }
+
+        /// <summary>
+        /// CSV項目リスト
+        /// </summary>
+        List<CsvItem> CsvItemList = new List<CsvItem>()
+        {
+            new CsvItem(){Column = "DtYoyaku", Name="予約年月日"},
+            new CsvItem(){Column = "TmYotei", Name="予約時間"},
+            new CsvItem(){Column = "MeigiKnOkyakuse", Name="名義人カナ姓"},
+            new CsvItem(){Column = "MeigiKnOkyakume", Name="名義人カナ名"},
+            new CsvItem(){Column = "MeigiKjOkyakum", Name="名義人名漢字"},
+            new CsvItem(){Column = "SiyosyaKnOkyakuse", Name="使用者カナ姓"},
+            new CsvItem(){Column = "SiyosyaKnOkyakume", Name="使用者カナ名"},
+            new CsvItem(){Column = "SiyosyaKjOkyakum", Name="使用者名漢字"},
+            new CsvItem(){Column = "KjRikusim", Name="登録NO陸支名称"},
+            new CsvItem(){Column = "KbNosyasyu", Name="登録NO車種区分"},
+            new CsvItem(){Column = "CdNogyotai", Name="登録NO業態コード"},
+            new CsvItem(){Column = "NoNoseiri", Name="登録NO整理番号"},
+            new CsvItem(){Column = "MjSyamei", Name="車名"},
+            new CsvItem(){Column = "KjColor", Name="カラー"},
+            new CsvItem(){Column = "MjMokup", Name="来店目的名称"},
+            new CsvItem(){Column = "MjNyusyukko", Name="入出庫区分名称"},
+            new CsvItem(){Column = "MjDaisyame", Name="代車車名"},
+            new CsvItem(){Column = "KjHantenpo", Name="購入店舗"},
+            new CsvItem(){Column = "KjTanto", Name="担当SC"},
+            new CsvItem(){Column = "KjMeka", Name="担当サービス"},
+            new CsvItem(){Column = "DdSyknmanr", Name="車検満了日"},
+            new CsvItem(){Column = "DdSyodotor", Name="初度登録日"},
+            new CsvItem(){Column = "NoTel", Name="電話番号"},
+            new CsvItem(){Column = "DdHkyotei", Name="引渡年月日"},
+            new CsvItem(){Column = "TmHkyotei", Name="引渡時間"},
+        };
+
+        /// <summary>
+        /// 来店予定リストをCSVで取得します。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="yoyskuDt"></param>
+        /// <returns></returns>
+        public string GetCsv(string kaisyaCd, string tenpoCd, string yoyskuDt)
+        {
+            // プロパティの設定
+            IEnumerable<PropertyInfo> properties = ((new SC9L10101DTO()).GetType()).GetProperties(
+                BindingFlags.GetProperty | BindingFlags.Instance | BindingFlags.Public);
+            var properyList = new List<PropertyInfo>();
+            foreach (var item in CsvItemList)
+            {
+                item.Property = properties.Where(p => p.Name == item.Column).FirstOrDefault();
+            }
+
+            // ヘッダの設定
+            StringBuilder csv = new StringBuilder();
+            csv.AppendLine(string.Join(",", CsvItemList.Select(item => item.Name)));
+
+            // データの設定
+            DataTable dtList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
+            var list = new List<SC9L10101DTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dtList);
+            foreach (var dto in list)
+            {
+                csv.AppendLine(string.Join(",", CsvItemList.Select(item => GetCsvValue(item, dto, yoyskuDt))));
+            }
+
+            return csv.ToString();
+        }
+
+        /// <summary>
+        /// 指定された項目の値を取得します。
+        /// </summary>
+        /// <param name="item"></param>
+        /// <param name="dto"></param>
+        /// <param name="yoyskuDt"></param>
+        /// <returns></returns>
+        private string GetCsvValue(CsvItem item, SC9L10101DTO dto, string yoyskuDt)
+        {
+            if (item.Property != null &&
+                item.Property.GetValue(dto) != null)
+            {
+                return item.Property.GetValue(dto).ToString();
+            }
+            if (item.Column == "DtYoyaku")
+            {
+                return yoyskuDt.Replace("/", "");
+            }
+            return string.Empty;
         }
     }
 }

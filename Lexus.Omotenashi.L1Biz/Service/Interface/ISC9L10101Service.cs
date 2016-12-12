@@ -14,5 +14,6 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
     {
         SC9L10101Model GetReservationData(string kaisyaCd, string tenpoCd, string yoyskuDt);
         GraphModel GetGraphData(string kaisyaCd, string tenpoCd, string yoyskuDt);
+        string GetCsv(string kaisyaCd, string tenpoCd, string yoyskuDt);
     }
 }

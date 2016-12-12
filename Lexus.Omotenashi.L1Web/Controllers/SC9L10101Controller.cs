@@ -12,6 +12,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L1Biz.Models;
 using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
+using System.Text;
 
 
 namespace Lexus.Omotenashi.L1Web.Controllers
@@ -67,6 +68,19 @@ namespace Lexus.Omotenashi.L1Web.Controllers
             model.Date = date.ToString("yyyy年MM月dd日");
 
             return View(model);
+        }
+
+        public ActionResult Csv()
+        {
+            DateTime date;
+            if (!DateTime.TryParse(Request["date"], out date))
+            {
+                date = DateTime.Now;
+            }
+
+            var csv = this.Context.SC9L10101Service.GetCsv(UserInfo.CdKaisya, UserInfo.CdSyozoTen, date.ToString("yyyy/MM/dd"));
+            var data = Encoding.GetEncoding("Shift-jis").GetBytes(csv);
+            return File(data, "text/csv", date.ToString("yyyyMMdd") + "_来店実績.csv");
         }
     }
 }

@@ -209,28 +209,7 @@ function dateSubmit() {
 }
 //
 function csv() {
-    var bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
-
-    //ファイル作成
-    var blob = new Blob([bom, SC9L10101.csvData], {
-        type: 'text/csv'
-    });
-
-    //ダウンロード実行
-    if (window.navigator.msSaveOrOpenBlob) {
-        //IEの場合
-        navigator.msSaveBlob(blob, SC9L10101.csvName);
-    } else {
-        //IE以外(Chrome, Firefox)
-        var downloadLink = $('<a></a>');
-        downloadLink.attr('href', window.URL.createObjectURL(blob));
-        downloadLink.attr('download', SC9L10101.csvName);
-        downloadLink.attr('target', '_blank');
-
-        $('body').append(downloadLink);
-        downloadLink[0].click();
-        downloadLink.remove();
-    }
+  window.open(SC9L10101.controllerPath + '/Csv?date=' + $('#SC9L10101-datepicker').val());
 }
 //
 $(function () {
