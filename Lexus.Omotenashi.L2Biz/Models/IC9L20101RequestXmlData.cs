@@ -322,7 +322,7 @@ namespace Lexus.Omotenashi.L2Biz.Models
             XElement detailNode = WebServiceUtil.Track(dataXml, "Request", "Detail");
             DdKenchi = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "DdKenchi"));
             CdKaisya = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdKaisya"));
-            CdTenpo = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdTenpo"));
+            CdTenpo = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdTenpo")).PadRight(3,' ');
             CdHanbaitn = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdHanbaitn"));
             CdKamera = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "CdKamera"));
             NoRikush = WebServiceUtil.Value(WebServiceUtil.Track(detailNode, "NoRikush"));
