@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Diagnostics;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -37,6 +38,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         public OC9L00214Model GetWorkStatus(string CdKaisya, string CdTenpo, decimal rttId)
         {
+
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. CdKaisya:{0}, CdTenpo:{1}, rttId:{2} ", CdKaisya, CdTenpo, rttId));
+
             OC9L00214Model ret = new OC9L00214Model();
             ret.CdKaisya = CdKaisya;
             ret.CdTenpo = CdTenpo;
@@ -58,6 +63,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             ret.SetRepositoryDto(rData);
 
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
 

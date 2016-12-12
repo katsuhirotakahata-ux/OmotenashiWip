@@ -25,8 +25,13 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public SC9L30313Model()
         {
             DrinkData = null;
+            errMsg = new Dictionary<string,string>{};
         }
 
+        /// <summary>
+        /// エラーメッセージ(ローカル用)
+        /// </summary>
+        public Dictionary<string, string> errMsg { get; set; }
     }
 
     /// <summary>
@@ -53,6 +58,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.cdDrink = list[i].cdDrink;
                     data.dispOrder = list[i].dispOrder;
                     data.drinkName = list[i].drinkName;
+                    data.drinkNameAW = list[i].drinkNameAW;
                     data.isDelete = list[i].isDelete;
                     data.kbDisp = list[i].kbDisp;
                     wData.Add(data);
@@ -81,6 +87,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string drinkName { get; set; }
 
         /// <summary>
+        /// ドリンク名称(アップルウォッチ用)
+        /// </summary>
+        [Column("MJ_DNAMEA")]
+        public string drinkNameAW { get; set; }
+
+        /// <summary>
         /// 表示順番
         /// </summary>
         [Column("NU_DISPORDR")]
@@ -103,12 +115,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
     /// マスタ登録時のパラメータ
     /// </summary>
     [System.Runtime.Serialization.DataContract]
-    class L30313_REGIST_DRINK
+    public class L30313_REGIST_DRINK
     {
         /// <summary>
         /// ドリンクコード
         /// </summary>
-       // [System.Runtime.Serialization.DataMember()]
+        [System.Runtime.Serialization.DataMember()]
         public string drinkCode { get; set; }
 
         /// <summary>
@@ -116,6 +128,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         [System.Runtime.Serialization.DataMember()]
         public string drinkName { get; set; }
+
+        /// <summary>
+        /// ドリンク名(アップルウォッチ)
+        /// </summary>
+        [System.Runtime.Serialization.DataMember()]
+        public string drinkNameAW { get; set; }
 
         /// <summary>
         /// 表示順

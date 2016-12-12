@@ -32,6 +32,8 @@ OC9L00215.InitNoTable = null;            /* 初期選択テーブルNoコード 
 OC9L00215.SelectVisitorInfo = null;      /* 選択中の来店者情報               */
 OC9L00215.ChangeMemoInfo = [];           /* 変更されたメモ情報               */
 
+OC9L00215.errMsg = [];                   /* エラーメッセージ                 */
+
 /**
  * コールバック関数
  */
@@ -60,7 +62,7 @@ OC9L00215.load = function (cdKaisya, cdTenpo, cstmrId, rttId, chipNo) {
     /* Load時のパラメータ保持 */
     OC9L00215.cdKaisya = cdKaisya;
     OC9L00215.cdTenpo = cdTenpo;
-    OC9L00215.rttId = rttId;
+    OC9L00215.rttId = rttId; 
     OC9L00215.chipNo = chipNo;
     
     var dfd = jQuery.Deferred();
@@ -80,7 +82,7 @@ OC9L00215.load = function (cdKaisya, cdTenpo, cstmrId, rttId, chipNo) {
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.error(XMLHttpRequest);
-            dfd.reject('来店者メモ情報の読み込みに失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            dfd.reject('来店者メモ情報の読み込みに失敗しました: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
         }
     });
     return dfd.promise();
@@ -123,7 +125,7 @@ OC9L00215._GetTableInfo = function (cdKaisya, cdTenpo, rttId, chipNo) {
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.error(XMLHttpRequest);
-            dfd.reject('店内エリア情報の読み込みに失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            dfd.reject('店内エリア情報の読み込みに失敗しました: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
         }
     });
     return dfd.promise();
@@ -225,6 +227,9 @@ OC9L00215._setModel = function (data) {
 
     // 店内エリア選択およびテーブルNo切替
     OC9L00215._selectArea(data.chipInfo.CdTArea, data.chipInfo.CdTableNo);
+
+    // エラーメッセージセット
+    OC9L00215.errMsg = data.errMsg;
 
 }
 
@@ -428,7 +433,7 @@ OC9L00215.CallBackVisitorChange = function (obj) {
             OC9L00215._SetSelectVisitorInfo();
 
             console.error(XMLHttpRequest);
-            var errmsg = '来店者情報の読み込みに失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
+            var errmsg = '来店者情報の読み込みに失敗しました: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown);
 
             dfd.reject(errmsg);
             alert(errmsg);
@@ -479,13 +484,12 @@ OC9L00215.commit = function (obj, chipMerge) {
 
                 dfd.resolve();
             } else {
-                console.error(msg);
-                dfd.reject('来店者メモ情報登録に失敗: ' + msg);
+                dfd.reject(msg);
             }
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             console.error(XMLHttpRequest);
-            dfd.reject('来店者メモ情報登録に失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+            dfd.reject(OC9L00215.errMsg[0] + ':' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
         }
     });
     return dfd.promise();

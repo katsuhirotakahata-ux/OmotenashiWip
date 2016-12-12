@@ -2,3 +2,25 @@
     display:inline-block;
     width:20%;
 }
+
+/*=======================================================
+LoadingIcon */
+#L30303-divLoadingIcon {
+  left: 0px;
+  top: -60px;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+  position: relative;
+  z-index: 100;
+  opacity: 0.6;
+  background-color: black;
+  -webkit-tap-highlight-color: #000000;
+}
+#L30303-imgLoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
+}
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
+}

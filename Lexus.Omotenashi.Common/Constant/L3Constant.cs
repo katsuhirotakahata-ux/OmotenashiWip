@@ -11,6 +11,18 @@ namespace Lexus.Omotenashi.Common.Constant
     /// </summary>
     public class L3Constant
     {
+        public static class TENPO_CONST
+        {
+            /// <summary>
+            /// 高岳：会社コード
+            /// </summary>
+            public const string TAKAOKA_CD_KAISYA = "02";
+            /// <summary>
+            /// 高岳：店舗コード
+            /// </summary>
+            public const string TAKAOKA_CD_TENPO = "108";
+        }
+
         #region API定数
         public static class API_CONST
         {
@@ -86,22 +98,22 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 来店目的CD 1:サービス
                 /// </summary>
-                public const string SERVICE = "1";
+                public const string SERVICE = "10";
 
                 /// <summary>
                 /// 来店目的CD 2:洗車
                 /// </summary>
-                public const string WASH = "2";
+                public const string WASH = "20";
 
                 /// <summary>
                 /// 来店目的CD 3:商談
                 /// </summary>
-                public const string NEGOTIATION = "3";
+                public const string NEGOTIATION = "30";
 
                 /// <summary>
                 /// 来店目的CD 9:その他
                 /// </summary>
-                public const string OTHER = "9";
+                public const string OTHER = "99";
             }
         }
 

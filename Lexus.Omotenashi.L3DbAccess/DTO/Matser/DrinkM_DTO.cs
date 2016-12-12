@@ -27,6 +27,9 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// <summary>カラム名：ドリンク名</summary>
         public const string MJ_DNAME = "MJ_DNAME";
 
+        /// <summary>カラム名：ドリンク名</summary>
+        public const string MJ_DNAMEA = "MJ_DNAMEA";
+
         /// <summary>カラム名：表示順</summary>
         public const string NU_DISPORDR = "NU_DISPORDR";
 
@@ -72,6 +75,12 @@ namespace Lexus.Omotenashi.L3Biz.DTO
         /// </summary>
         [Column(MJ_DNAME)]
         public string MjDname { get; set; }
+
+        /// <summary>
+        /// ドリンク名
+        /// </summary>
+        [Column(MJ_DNAMEA)]
+        public string MjDnameAW { get; set; }
 
         /// <summary>
         /// 表示順

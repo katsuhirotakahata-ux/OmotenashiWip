@@ -43,6 +43,8 @@
     <Compile Include="Common\Attribute\PrimaryKeyAttribute.cs" />
     <Compile Include="Common\Attribute\SequenceAttribute.cs" />
     <Compile Include="DTO\BaseDTO.cs" />
+    <Compile Include="DTO\IC9L30326_DTO.cs" />
+    <Compile Include="DTO\IC9L30328_DTO.cs" />
     <Compile Include="DTO\Matser\TenpoAreaM_DTO.cs" />
     <Compile Include="DTO\Matser\TenpoAreaTableM_DTO.cs" />
     <Compile Include="DTO\Matser\DrinkM_DTO.cs" />
@@ -64,7 +66,6 @@
     <Compile Include="DTO\Transaction\VisitorTenpoInfoT_DTO.cs" />
     <Compile Include="DTO\PushNotify_DTO.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
-    <Compile Include="Interface\Api\IVisitorSetSCRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
     <Compile Include="Interface\IL3PushNotifyRepository.cs" />
@@ -75,12 +76,14 @@
     <Compile Include="Interface\Views\ISC9L30313Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30321Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30328Repository.cs" />
+    <Compile Include="Interface\WebService\IIC9L30326Repository.cs" />
+    <Compile Include="Interface\WebService\IIC9L30329Repository.cs" />
     <Compile Include="L3BaseRepository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
-    <Compile Include="Repository\Api\VisitorSetSCRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
+    <Compile Include="Repository\WebService\IC9L30326Repository.cs" />
     <Compile Include="Repository\L3PushNotifyRepository.cs" />
     <Compile Include="Repository\Views\SC9L30302Repository.cs" />
     <Compile Include="Repository\Views\SC9L30303Repository.cs" />
@@ -89,6 +92,7 @@
     <Compile Include="Repository\Views\SC9L30321Repository.cs" />
     <Compile Include="Repository\Views\SC9L30328Repository.cs" />
     <Compile Include="Repository\VisitorRepository.cs" />
+    <Compile Include="Repository\WebService\IC9L30329Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

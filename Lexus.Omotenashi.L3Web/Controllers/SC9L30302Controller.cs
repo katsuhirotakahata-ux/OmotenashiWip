@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
@@ -44,6 +45,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         // GET: /SC9L30302/
         public ActionResult Index()
         {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
             // 定数引き渡し
             ViewBag.KbTennaiArea = L3Constant.DB.KB_TAREA.TENPO_AREA;
             ViewBag.KbTennaiRecept = L3Constant.DB.KB_TAREA.RAITEN;
@@ -52,6 +56,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // アプリケーションパス
             ViewBag.BaseUrl = "http://" + Request.Url.Authority +
                 Request.ApplicationPath.TrimEnd('/');
+
+            // エラーメッセージ
+            ViewBag.ErrMsg0 = Message[Msg.MSG30302001]; // 退店登録API失敗時のエラーメッセージ
+            ViewBag.ErrMsg1 = Message[Msg.MSG30302002]; // エリア移動失敗時のエラーメッセージ
+            ViewBag.ErrMsg2 = Message[Msg.MSG30302003]; // SC社員紐づけAPI失敗時のエラーメッセージ
+            ViewBag.ErrMsg3 = Message[Msg.MSG30302004]; // SC社員紐づけ解除API失敗時のエラーメッセージ
+            ViewBag.ErrMsg4 = Message[Msg.MSG30302005]; // 満席状態登録API失敗時のエラーメッセージ
 
             Model = new SC9L30302Model();
             /*
@@ -77,7 +88,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
                 ViewBag.FaceCameraImagePathBase = "~/";
             }
-            
+            ViewBag.IsTakaoka = UserInfo.CdKaisya == L3Constant.TENPO_CONST.TAKAOKA_CD_KAISYA &&
+                                UserInfo.CdSyozoTen == L3Constant.TENPO_CONST.TAKAOKA_CD_TENPO;
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return View(Model);
         }
 
@@ -88,9 +102,30 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpGet]
         public ActionResult GetAllData()
         {
-            var ret = GetAllDataRaw();
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            try
+            {
+                var ret = GetAllDataRaw();
 
-            return Json(ret, JsonRequestBehavior.AllowGet);
+                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
 
         /// <summary>
@@ -102,30 +137,51 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult GetAreaData(string areaCd)
         {
             var ck = CreateCommonKey();
-            var ret = Context.SC9L30302.GetAreaData(ck, areaCd);
-            var l0context = new L0ServiceContext(FUNC_ID, Context);
-            var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd, new [] { areaCd });
-            if (available.Result == ReturnCode.SUCCESS)
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            try
             {
-                var seat = Array.Find(available.FreeAreaData, s => s.Cd == ret.areaCd.Trim());
-                if (seat != null)
+                var ret = Context.SC9L30302.GetAreaData(ck, areaCd);
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+                var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd, new[] { areaCd });
+                if (available.Result == ReturnCode.SUCCESS)
                 {
-                    ret.count = seat.EmptyTable;
-                }
-            }
-            var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd, new[] { areaCd });
-            if (tableInfo.Result == ReturnCode.SUCCESS)
-            {
-                var seat = Array.Find(tableInfo.AreaData, a => a.Cd == ret.areaCd.Trim());
-                if (seat != null)
-                {
-                    foreach (var ti in seat.TableData)
+                    var seat = Array.Find(available.FreeAreaData, s => s.Cd == ret.areaCd.Trim());
+                    if (seat != null)
                     {
-                        ret.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
+                        ret.count = seat.EmptyTable;
                     }
                 }
+                var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd, new[] { areaCd });
+                if (tableInfo.Result == ReturnCode.SUCCESS)
+                {
+                    var seat = Array.Find(tableInfo.AreaData, a => a.Cd == ret.areaCd.Trim());
+                    if (seat != null)
+                    {
+                        foreach (var ti in seat.TableData.Take(2))
+                        {
+                            ret.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
+                        }
+                    }
+                }
+                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+                return Json(ret);
             }
-            return Json(ret);
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
 
         /// <summary>
@@ -151,12 +207,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult GetVisitorInfo(string rttCd, string chipNo)
         {
             var ck = CreateCommonKey();
-            int cd;
-            var no = Int32.Parse(chipNo);
-            Int32.TryParse(rttCd, out cd);
-            var ret = Context.SC9L30302.GetVisitorInfo(ck, cd, no);
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            try
+            {
+                int cd;
+                var no = Int32.Parse(chipNo);
+                Int32.TryParse(rttCd, out cd);
+                var ret = Context.SC9L30302.GetVisitorInfo(ck, cd, no);
 
-            return Json(ret);
+                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+                return Json(ret);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
 
         /// <summary>
@@ -174,7 +250,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var func = new Func<ActionResult>(() =>
             {
                 var ck = CreateCommonKey();
-
                 // 店内お客様位置登録API呼び出し
                 var va = new VisitorAreaInfo();
                 va.RttCd = Int32.Parse(id);
@@ -185,6 +260,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 return Json(ret);
             });
+
             return Wrapper(func);
         }
 
@@ -224,11 +300,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var func = new Func<ActionResult>(() =>
             {
                 var ck = CreateCommonKey();
-                var cs = new CombineSCInfo();
-                cs.rttCd = Int32.Parse(rttId);
-                cs.syainCd = scId;
-                cs.operationKbn = "0";
-                var ret = Context.SC9L30302.SetStaffBindInfo(ck, cs);
+                var rttCd = Decimal.Parse(rttId);
+                var ret = Context.SC9L30302.SetStaffBindInfo(ck, rttCd, scId, "0");
 
                 return Json(ret);
             });
@@ -247,11 +320,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var func = new Func<ActionResult>(() =>
             {
                 var ck = CreateCommonKey();
-                var cs = new CombineSCInfo();
-                cs.rttCd = Int32.Parse(rttId);
-                cs.syainCd = scId;
-                cs.operationKbn = "1";
-                var ret = Context.SC9L30302.SetStaffBindInfo(ck, cs);
+                var rttCd = Decimal.Parse(rttId);
+                var ret = Context.SC9L30302.SetStaffBindInfo(ck, rttCd, scId, "1");
 
                 return Json(ret);
             });
@@ -265,10 +335,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpGet]
         public ActionResult GetSchedule()
         {
-            //TBV0214M@ai21j
             var ck = CreateCommonKey();
-            var ret = Context.SC9L30302.GetStaffData(ck);
-            return Json(ret, JsonRequestBehavior.AllowGet);
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            try
+            {
+                //TBV0214M@ai21j
+                var ret = Context.SC9L30302.GetStaffData(ck);
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
 
         /// <summary>
@@ -324,6 +416,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpGet]
         public ActionResult GetPushNotificationInfo()
         {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
             var idDict = new Dictionary<string, int>();
             var propDict = new Dictionary<string, string>();
 
@@ -398,6 +493,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             addProp(PushNotify.VISITOR_ZAITEN_KB);
             addProp(PushNotify.TENPO_OUT_AREA);
 
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Json(new { ids = idDict, props = propDict }, JsonRequestBehavior.AllowGet);
         }
 
@@ -433,9 +529,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult SendChipCopyNotify(string rttId, string tareaCd)
         {
             var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
             decimal rtt;
             Decimal.TryParse(rttId, out rtt);
             var ret = Context.L3PushNotify.SendNotifyVisitorChipCopy(FUNC_ID, ck, rtt, tareaCd);
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Json(ret);
         }
 
@@ -471,38 +571,51 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private IEnumerable<Area> GetAllDataRaw()
         {
             var ck = CreateCommonKey();
-            var ret = Context.SC9L30302.GetAllAreas(ck);
-            var l0context = new L0ServiceContext(FUNC_ID, Context);
-            var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd,
-                ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE).Select(a => a.areaCd).ToArray());
-            if (available.Result == 0)
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            IEnumerable<Area> ret = null;
+            try
             {
-                foreach (var r in ret)
+                ret = Context.SC9L30302.GetAllAreas(ck);
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+                var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd,
+                    ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE).Select(a => a.areaCd).ToArray());
+                if (available.Result == 0)
                 {
-                    var seat = Array.Find(available.FreeAreaData, s => s.Cd == r.areaCd.Trim());
-                    if (seat != null)
+                    foreach (var r in ret)
                     {
-                        r.count = seat.UsingTable;
-                        r.max = seat.UsingTable + seat.EmptyTable;
+                        var seat = Array.Find(available.FreeAreaData, s => s.Cd == r.areaCd.Trim());
+                        if (seat != null)
+                        {
+                            r.count = seat.UsingTable;
+                            r.max = seat.UsingTable + seat.EmptyTable;
+                        }
                     }
                 }
-            }
-            var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd,
-                ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE_PEOPLE).Select(a => a.areaCd).ToArray());
-            if (tableInfo.Result == ReturnCode.SUCCESS)
-            {
-                foreach (var r in ret)
+                var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd,
+                    ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE_PEOPLE).Select(a => a.areaCd).ToArray());
+                if (tableInfo.Result == ReturnCode.SUCCESS)
                 {
-                    var seat = Array.Find(tableInfo.AreaData, a => a.Cd == r.areaCd.Trim());
-                    if (seat != null)
+                    foreach (var r in ret)
                     {
-                        foreach (var ti in seat.TableData)
+                        var seat = Array.Find(tableInfo.AreaData, a => a.Cd == r.areaCd.Trim());
+                        if (seat != null)
                         {
-                            r.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
+                            foreach (var ti in seat.TableData.Take(2))
+                            {
+                                r.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
+                            }
                         }
                     }
                 }
             }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return ret;
         }
 
@@ -513,6 +626,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         private ActionResult Wrapper(Func<ActionResult> action)
         {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, action.Method.Name));
+
             try
             {
                 Context.Start();
@@ -521,24 +637,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 Context.Success();
 
+                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, action.Method.Name));
                 return ret;
             }
             catch (ArgumentException ex)
             {
-                Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
                 return Json(ReturnCode.ERR_ARG);
             }
             catch (ApplicationException ex)
             {
-                Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
                 return Json(ReturnCode.ERR_SEQUENCE);
             }
             catch (Exception ex)
             {
-                Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
                 return Json(ReturnCode.ERR_SEQUENCE);
             }
         }

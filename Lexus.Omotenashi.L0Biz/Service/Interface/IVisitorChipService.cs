@@ -16,13 +16,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="oparationKb">操作区分(0:コピー/1:統合)</param>
+        /// <param name="operationKb">操作区分(0:コピー/1:統合)</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="chipNo">チップNo</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="areaCd">店内エリアコード</param>
         /// <returns></returns>
-        void SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? chipNo, string oparationKb, string areaCd = null);
+        void SetCopyChip(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal? chipNo, string operationKb, string areaCd = null);
 
         /// <summary>
         /// お客様チップを作成、削除する

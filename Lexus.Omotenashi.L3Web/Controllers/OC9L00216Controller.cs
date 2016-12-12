@@ -10,6 +10,7 @@ using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
@@ -43,6 +44,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // 表示項目を取得する
                 L0ServiceContext L0Service = new L0ServiceContext(FUNC_ID, this.Context);
                 Model = L0Service.OC9L00216.GetTeicyaJissekiInfo(cdKaisya, cdTenpo, cdRtt, chipNo);
+                ViewBag.errMsg0 = Message[Msg.MSG00216001];
+                ViewBag.errMsg1 = Message[Msg.MSG00216002];
+
                 // 顔画像パス基準位置設定取得
                 ViewBag.FaceCameraImagePathBase = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE];
             }
@@ -83,23 +87,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 SendNotify4020(kaisyaCd, tenpoCd, aData.rttCd.ToString(), aData.chipNo.ToString());
 
             }
-            catch (ArgumentException ex)
-            {
-                err = "引数エラー:" + ex.Message;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
-            catch (ApplicationException ex)
-            {
-                err = "アプリエラー:" + ex.Message;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
             catch (Exception ex)
             {
-                err = "例外エラー:" + ex.Message;
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
+                err = "err";
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -139,29 +131,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 SendNotify4020(kaisyaCd, tenpoCd, aData.RttCd.ToString(), aData.RchipNo.ToString());
 
             }
-            catch (ArgumentException ex)
-            {
-                err = "引数エラー:" + ex.Message;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
-            catch (ApplicationException ex)
-            {
-                err = "アプリエラー:" + ex.Message;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-                this.Context.Abort();
-            }
             catch (Exception ex)
             {
-                err = "例外エラー:" + ex.Message;
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
+                err = "err";
             }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return Json(err);
         }
-
         
         /// <summary>
         /// プッシュ通知送信処理
