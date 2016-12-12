@@ -48,20 +48,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
         {
             Log.Trace("エリア情報一覧取得 開始");
 
-
-#if true
-            paraXml = "<?xml version=\"1.0\" encoding=\"utf-16\"?>";
-            paraXml += "            <Request xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">";
-            paraXml += "                <Head>";
-            paraXml += "                    <TransmissionDate>2016/12/06 13:33:20</TransmissionDate>";
-           paraXml += "                </Head>";
-            paraXml += "                <Detail>";
-            paraXml += "                    <CdKaisya>L3</CdKaisya>";
-            paraXml += "                    <CdTenpo>301</CdTenpo>";
-            paraXml += "                </Detail>";
-            paraXml += "            </Request>";
-#endif
- 
             const string FUNC_ID = "IC9L30326";
             DateTime rcvTime = DateTime.Now;                // 受信時間
             IC9L30326RequestXmlData xmlData = null;         // RequestXML
@@ -267,21 +253,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
         public IC9L30329ResponseXmlData IC9L30329(string paraXml)
         {
             Log.Trace("顧客詳細情報取得 開始");
-
-#if true
-            paraXml = "<?xml version=\"1.0\" encoding=\"utf-16\"?>";
-            paraXml += "            <Request xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">";
-            paraXml += "                <Head>";
-            paraXml += "                    <TransmissionDate>2016/12/06 13:33:20</TransmissionDate>";
-            paraXml += "                </Head>";
-            paraXml += "                <Detail>";
-            paraXml += "                    <CdKaisya>L3</CdKaisya>";
-            paraXml += "                    <CdTenpo>301</CdTenpo>";
-            paraXml += "                    <CdNotifyVisit>13030301</CdNotifyVisit>";
-            paraXml += "                    <CustomerId>13030301</CustomerId>";
-            paraXml += "                </Detail>";
-            paraXml += "            </Request>";
-#endif
 
             const string FUNC_ID = "IC9L30329";
             DateTime rcvTime = DateTime.Now;                // 受信時間
