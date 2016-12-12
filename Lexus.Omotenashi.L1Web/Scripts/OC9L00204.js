@@ -131,7 +131,7 @@
                         style = '';
                     this._isPopup = true;
                     this._palette = null;
-                    var v = e.val();
+                    var v = ChangeColorStr(e.val());
                     if (color !== null) {
                         if (color != v) e.val(ChangeColor(color));
                     } else {
@@ -716,7 +716,6 @@ $(function() {
     $('.custom-color-picker').colorpicker({
         hideButton: true,
         defaultPalette: 'theme',
-        color: 'white',
         customTheme: ['white', 'silver', 'black', 'red', 'orange',
                       'yellow', 'green', 'lightblue', 'blue', 'purple']
     });
@@ -729,7 +728,6 @@ $(function() {
     $('.custom-color-picker-plus').colorpicker({
         hideButton: false,
         defaultPalette: 'theme',
-        color: 'white',
         customTheme: ['white', 'silver', 'black', 'red', 'orange',
                       'yellow', 'green', 'lightblue', 'blue', 'purple']
     });
@@ -758,4 +756,29 @@ function ChangeColor(color) {
         color = '紫';
     }
     return color;
+}
+
+function ChangeColorStr(color) {
+  if (color.match(/白/)) {
+    color = 'white';
+  } else if (color.match(/銀/)) {
+    color = 'silver';
+  } else if (color.match(/黒/)) {
+    color = 'black';
+  } else if (color.match(/赤/)) {
+    color = 'red';
+  } else if (color.match(/橙/)) {
+    color = 'orange';
+  } else if (color.match(/黄/)) {
+    color = 'yellow';
+  } else if (color.match(/緑/)) {
+    color = 'green';
+  } else if (color.match(/水色/)) {
+    color = 'lightblue';
+  } else if (color.match(/青/)) {
+    color = 'blue';
+  } else if (color.match(/紫/)) {
+    color = 'purple';
+  }
+  return color;
 }
