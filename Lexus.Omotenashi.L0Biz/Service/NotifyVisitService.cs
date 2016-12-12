@@ -657,8 +657,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.MjKonyutenpo = this.DbContext.NotifyVisitRepository.GetMjKonyutenpo(carVclCd, carCstmr);
 
                 //ゲートカメラコード 
+                var gateCameraCd = notifyEntity.CdGcamera.Trim();
+                // ゲートカメラコード←ゲートコードを設定
                 notifyEntity.CdGcamera = this.DbContext.NotifyVisitRepository.GetGetoCameraMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdGcamera);
-
+                // パスにはカメラコードのまま設定する
                 //車両画像ファイル名=来店通知Entity.会社コード＋"/"+来店通知Entity.店舗コード＋"/"＋来店通知Entity.通知日＋"/"＋来店通知Entity.カメラコード+"/"＋来店通知Entity.車両画像ファイル名
                 if (string.IsNullOrWhiteSpace(notifyEntity.MjVclpicnm))
                 {
@@ -666,7 +668,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 else
                 {
-                    notifyEntity.MjVclpicnm = notifyEntity.CdKaisya.Trim() + "\\" + notifyEntity.CdTenpo.Trim() + "\\" + notifyEntity.DtKenti.ToString("yyyyMMdd") + "\\" + notifyEntity.CdGcamera.Trim() + "\\" + notifyEntity.MjVclpicnm.Trim();
+                    notifyEntity.MjVclpicnm = notifyEntity.CdKaisya.Trim() + "\\" + notifyEntity.CdTenpo.Trim() + "\\" + notifyEntity.DtKenti.ToString("yyyyMMdd") + "\\" + gateCameraCd + "\\" + notifyEntity.MjVclpicnm.Trim();
                 }
 
                 //顧客予備区分
