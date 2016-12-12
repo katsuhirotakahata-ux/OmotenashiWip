@@ -1255,7 +1255,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                 l2ServiceContext.IC9L20136Service.CheckData(xmlData);
 
                 //顔認証紐付結果取得更新
-                l2ServiceContext.IC9L20136Service.GetAndUpdateFaceLinkingInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, ref ResultList);
+                l2ServiceContext.IC9L20136Service.GetAndUpdateFaceLinkingInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.KbGet, ref ResultList);
 
                 // トランザクション終了[コミット]
                 l2ServiceContext.Success();
