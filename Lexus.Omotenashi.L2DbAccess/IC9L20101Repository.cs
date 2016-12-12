@@ -642,7 +642,6 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("    GROUP BY ");
             sb.AppendLine("    T1.CD_KAISYA");
             sb.AppendLine("    ,T1.CD_TENPO");
-            sb.AppendLine("    ,T1.CD_RTT");
 
             command.CommandText = sb.ToString();
 
