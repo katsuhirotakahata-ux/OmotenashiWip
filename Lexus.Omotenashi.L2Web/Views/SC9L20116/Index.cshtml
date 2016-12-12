@@ -56,12 +56,12 @@
         function loadParts(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, rttCd, yoyakuId, mokutekiCode, mokutekiName, matiGaisyutuKbn, modoriDate, modoriTime) {
             // 並列に読み込み
             $.when(
-                OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),
+                OC9L00206.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd),
                 OC9L00207.load(kaisyaCd, vclCd, cstmrCd),
                 OC9L00208.load(kaisyaCd, vclCd, cstmrCd),
-                OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId),
+                OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId, rttCd),
                 OC9L00210.load(kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd),
-                OC9L00211.load(kaisyaCd, tenpoCd, vclCd, cstmrCd),
+                OC9L00211.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, null),
                 OC9L00212.load(kaisyaCd, tenpoCd, rttCd, mokutekiCode, mokutekiName, matiGaisyutuKbn, modoriDate, modoriTime),
                 OC9L00213.load(kaisyaCd, tenpoCd, rttCd , null))
             .done(function () {
