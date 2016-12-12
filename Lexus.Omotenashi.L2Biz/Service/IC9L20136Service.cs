@@ -53,6 +53,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// </summary>
             public static readonly string TenpoCode = "003";
 
+            /// <summary>
+            /// 取得区分
+            /// </summary>
+            public static readonly string KbGet = "004";
+
         }
 
         /// <summary>
@@ -74,6 +79,28 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// 店舗コード
             /// </summary>
             public static readonly int TenpoCode = 3;
+
+            /// <summary>
+            /// 取得区分
+            /// </summary>
+            public static readonly int KbGet = 1;
+
+        }
+
+        /// <summary>
+        /// 取得区分
+        /// </summary>
+        public static class GetKubun
+        {
+            /// <summary>
+            /// 1:新規情報
+            /// </summary>
+            public static readonly string New = "1";
+
+            /// <summary>
+            /// 2:非通知登録済み情報
+            /// </summary>
+            public static readonly string NonNotif = "2";
 
         }
 
@@ -138,6 +165,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 // 店舗コード
                 WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+
+                // 取得区分
+                WebServiceUtil.CheckItemValue(xmlData.Detail.KbGet, ItemID.KbGet, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbGet, WebServiceUtil.ValueType.OTHER);
         }
 
 
@@ -146,72 +176,81 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// </summary>
         /// <param name="CdKaisya">会社コード</param>
         /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="KbGet">取得区分</param>
         /// <param name="resultList">顔認証紐付結果リスト</param>
         /// <returns></returns>
-        public void GetAndUpdateFaceLinkingInfo(string CdKaisya, string CdTenpo, ref IC9L20136ResponseXmlData.ResultLinkingKaoImageList resultList)
+        public void GetAndUpdateFaceLinkingInfo(string CdKaisya, string CdTenpo, string KbGet, ref IC9L20136ResponseXmlData.ResultLinkingKaoImageList resultList)
         {
             List<IC9L20136ResponseXmlData.ResultLinkingInformation> list = new List<IC9L20136ResponseXmlData.ResultLinkingInformation>();
-            
-            //非通知情報取得
-            DataTable dtKaoHtt = this.DbContext.IC9L20136Repository.GetNonNotifFaceInfo(CdKaisya, CdTenpo);
 
-            foreach (DataRow item in dtKaoHtt.Rows)
+            //リクエストXML．取得区分が「2:非通知登録済み情報」の場合
+            if (KbGet == GetKubun.NonNotif)
             {
-                if (string.IsNullOrEmpty(item["CD_KAOTOROKU"].ToString()) ||
-                    string.IsNullOrEmpty(item["CD_KAOHTT"].ToString()) ||
-                    string.IsNullOrEmpty(item["MJ_SKAOIMG"].ToString()))
+                //非通知情報取得
+                DataTable dtKaoHtt = this.DbContext.IC9L20136Repository.GetNonNotifFaceInfo(CdKaisya, CdTenpo);
+
+                foreach (DataRow item in dtKaoHtt.Rows)
                 {
-                    Log.Error("顔非通知ID(" + item["CD_KAOHTT"].ToString() + ")に不正データが存在する");
-                }
-                else
-                {
-                    list.Add(new IC9L20136ResponseXmlData.ResultLinkingInformation()
+                    if (string.IsNullOrEmpty(item["CD_KAOTOROKU"].ToString()) ||
+                        string.IsNullOrEmpty(item["CD_KAOHTT"].ToString()) ||
+                        string.IsNullOrEmpty(item["MJ_SKAOIMG"].ToString()))
                     {
-                        IdKaoTouroku = item["CD_KAOTOROKU"].ToString(),
-                        IdCustomer = "0",
-                        IdKaoTuuti = item["CD_KAOTUTI"].ToString(),
-                        MjKaoImageSPath = item["MJ_SKAOIMG"].ToString(),
-                        IdNonNotification = item["CD_KAOHTT"].ToString()
-                    });
-                }
-            }
-
-            // 顔認証紐付結果取得
-            DataTable dt = this.DbContext.IC9L20136Repository.GetFaceLinkingInfo(CdKaisya, CdTenpo);
-
-            foreach (DataRow dr in dt.Rows)
-            {
-                if (string.IsNullOrEmpty(dr["CD_KAOTOROKU"].ToString()) ||
-                    string.IsNullOrEmpty(dr["CD_CSTMR"].ToString()) ||
-                    string.IsNullOrEmpty(dr["MJ_SKAOIMG"].ToString()))
-                {
-                    Log.Error("顔通知ID(" + dr["CD_KAOTUTI"].ToString() + ")に不正データが存在する");
-                }
-                else
-                {
-                    var ri = new IC9L20136ResponseXmlData.ResultLinkingInformation()
+                        Log.Error("顔非通知ID(" + item["CD_KAOHTT"].ToString() + ")に不正データが存在する");
+                    }
+                    else
                     {
-                        IdKaoTouroku = dr["CD_KAOTOROKU"].ToString(),
-                        IdCustomer = dr["CD_CSTMR"].ToString(),
-                        IdKaoTuuti = dr["CD_KAOTUTI"].ToString(),
-                        MjKaoImageSPath = dr["MJ_SKAOIMG"].ToString(),
-                        IdNonNotification = "0"
-                    };
-                    list.Add(ri);
+                        list.Add(new IC9L20136ResponseXmlData.ResultLinkingInformation()
+                        {
+                            IdKaoTouroku = item["CD_KAOTOROKU"].ToString(),
+                            IdCustomer = "0",
+                            IdKaoTuuti = item["CD_KAOTUTI"].ToString(),
+                            MjKaoImageSPath = item["MJ_SKAOIMG"].ToString(),
+                            IdNonNotification = item["CD_KAOHTT"].ToString()
+                        });
+                    }
                 }
             }
 
-            try
+            //リクエストXML．取得区分が「1:新規情報」の場合
+            if (KbGet == GetKubun.New)
             {
-                //顔認証紐付情報の更新
-                int ret = this.DbContext.IC9L20136Repository.UpdateFaceLinkingInfo(CdKaisya, CdTenpo);
+                // 顔認証紐付結果取得
+                DataTable dt = this.DbContext.IC9L20136Repository.GetFaceLinkingInfo(CdKaisya, CdTenpo);
 
-                resultList.ResultLinkingInformation = list;
+                foreach (DataRow dr in dt.Rows)
+                {
+                    if (string.IsNullOrEmpty(dr["CD_KAOTOROKU"].ToString()) ||
+                        string.IsNullOrEmpty(dr["CD_CSTMR"].ToString()) ||
+                        string.IsNullOrEmpty(dr["MJ_SKAOIMG"].ToString()))
+                    {
+                        Log.Error("顔通知ID(" + dr["CD_KAOTUTI"].ToString() + ")に不正データが存在する");
+                    }
+                    else
+                    {
+                        var ri = new IC9L20136ResponseXmlData.ResultLinkingInformation()
+                        {
+                            IdKaoTouroku = dr["CD_KAOTOROKU"].ToString(),
+                            IdCustomer = dr["CD_CSTMR"].ToString(),
+                            IdKaoTuuti = dr["CD_KAOTUTI"].ToString(),
+                            MjKaoImageSPath = dr["MJ_SKAOIMG"].ToString(),
+                            IdNonNotification = "0"
+                        };
+                        list.Add(ri);
+                    }
+                }
 
-            }
-            catch (Exception)
-            {
-                throw new WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
+                try
+                {
+                    //顔認証紐付情報の更新
+                    int ret = this.DbContext.IC9L20136Repository.UpdateFaceLinkingInfo(CdKaisya, CdTenpo);
+
+                    resultList.ResultLinkingInformation = list;
+
+                }
+                catch (Exception)
+                {
+                    throw new WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
+                }
             }
         }
 
