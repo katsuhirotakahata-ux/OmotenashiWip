@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
 
             string returnUrl = Request.QueryString["ReturnUrl"];
-            Model.ReturnUrl = returnUrl ?? string.Empty;
+            Model.ReturnUrl = returnUrl ?? "/SC9L30302";
             return View(Model);
         }
 

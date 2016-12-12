@@ -510,7 +510,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  , T05.KB_NOSYASYU");
             sql.AppendLine("  , T05.CD_NOGYOTAI");
             sql.AppendLine("  , T05.NO_NOSEIRI");
-            sql.AppendLine("  , CASE WHEN TRIM(T05.DD_SYOTORO) IS NULL THEN ''");
+            sql.AppendLine("  , CASE WHEN TRIM(T05.DD_SYOTORO) IS NULL THEN NULL");
             sql.AppendLine("         ELSE TO_DATE(T05.DD_SYOTORO,'YYYYMMDD')");
             sql.AppendLine("    END AS DD_SYOTORO");
             sql.AppendLine("  , T05.MJ_SYAMEI");

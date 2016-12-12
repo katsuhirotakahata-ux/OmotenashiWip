@@ -94,7 +94,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
             if (count == 0)
             {
                 Log.Error(LogUtil.CreateDbUpdateErrMsg(FUNC_ID, UserId, ReturnCode.ERR_DB_UPDATE_L310T));
-                throw new ApplicationException();
+                throw new ApplicationException("DB  Update Err (SC9L30301 VisitorAreaSetPosi.Set "
+                                                    + " KaisyaCd:" + ck.KaisyaCd
+                                                    + " TenpoCd:" + ck.TenpoCd
+                                                    + " RttCd:" + arg.RttCd.ToString()
+                                                    + " ChipNo:" + arg.ChipNo.ToString()
+                                                    + " TareaCd:" + arg.TAreaCd);
             }
             
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
@@ -145,9 +150,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
             updateData.CdRtt = arg.RttCd;
             updateData.NoRaitenChip = arg.ChipNo;
 
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, updateData.TableName + "-UpdateVisitorStatus"));
             int count = DbContext.visitorAreaSetPosi.UpdateVisitorStatus(updateData);
-            Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, updateData.TableName + "-UpdateVisitorStatus"));
+            
             return count;
         }
 

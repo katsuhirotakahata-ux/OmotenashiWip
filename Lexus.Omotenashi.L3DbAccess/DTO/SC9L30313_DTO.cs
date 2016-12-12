@@ -27,6 +27,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30313
         public string drinkName { get; set; }
 
         /// <summary>
+        /// ドリンク名称(アップルウォッチ用)
+        /// </summary>
+        [Column("MJ_DNAMEA")]
+        public string drinkNameAW { get; set; }
+
+        /// <summary>
         /// 表示順番
         /// </summary>
         [Column("NU_DISPORDR")]

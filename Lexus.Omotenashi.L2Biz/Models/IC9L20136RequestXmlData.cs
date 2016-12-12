@@ -123,6 +123,26 @@ namespace Lexus.Omotenashi.L2Biz.Models
                 get { return outCdTenpo; }
                 set { outCdTenpo = value; }
             }
+
+            /// <summary>
+            /// KbGetタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KbGet", IsNullable = false)]
+            private String outKbGet;
+
+            /// <summary>
+            /// KbGetタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KbGet", IsNullable = false)]
+            public String KbGet
+            {
+                get { return outKbGet; }
+                set { outKbGet = value; }
+            }
         }
     }
 }

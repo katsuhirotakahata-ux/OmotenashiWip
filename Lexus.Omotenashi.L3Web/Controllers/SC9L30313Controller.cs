@@ -2,13 +2,15 @@
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Web.Mvc;
+using System.Web.Script.Serialization;
+using Newtonsoft.Json;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
-
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -50,26 +52,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// Index()
         /// </summary>
         /// <returns></returns>
-        public ActionResult Index(string CdKaisya, string CdTenpo)
+        public ActionResult Index()
         {
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId));
 
-            // アプリケーションパス
-            ViewBag.BaseUrl = "http://" + Request.Url.Authority + Request.ApplicationPath.TrimEnd('/');
-
-            //CommonKey cmnKey = CreateCommonKey();
-            //ViewBag.CdKaisya = cmnKey.KaisyaCd;
-            //ViewBag.CdTenpo = cmnKey.TenpoCd;
             CommonKey cmnKey = new CommonKey
             {
-                KaisyaCd = CdKaisya,
-                TenpoCd = CdTenpo
+                KaisyaCd = UserInfo.CdKaisya,
+                TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
             };
 
             try
             {
                 // 表示項目を取得する
                 Model.DrinkData = this.Context.SC9L30313.GetTeicyaMasterDisp(cmnKey);
+
+                // エラーメッセージを表示
+                SetErrMsg();
             }
             catch (Exception ex) 
             {
@@ -86,16 +85,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="aData">登録データ</param>
         /// <returns>View</returns>
-        public JsonResult RegistMasterTable(string cdKaisya, string cdTenpo, string aData)
+        public JsonResult RegistMasterTable(string aData)
         {
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, aData));
-            int result = ReturnCode.SUCCESS;
 
             CommonKey cmnKey = new CommonKey
             {
-                KaisyaCd = cdKaisya,
-                TenpoCd = cdTenpo
+                KaisyaCd = UserInfo.CdKaisya,
+                TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
             };
+
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, cmnKey.KaisyaCd, cmnKey.TenpoCd, aData));
+            int result = ReturnCode.SUCCESS;
 
             try
             {
@@ -108,17 +108,48 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // コミット
                 this.Context.Success();
             }
+            catch (ArgumentException ex)
+            {
+                result = ReturnCode.ERR_ARG;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
+            catch (ApplicationException ex)
+            {
+                result = ReturnCode.ERR_DB_UPDATE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                this.Context.Abort();
+            }
             catch (Exception ex)
             {
                 result = ReturnCode.ERR_SEQUENCE;
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo, aData));
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, cmnKey.KaisyaCd, cmnKey.TenpoCd, aData));
             return Json(result);
         }
 
         #endregion
+
+        #region 共通メッセージ取得
+
+        /// <summary>
+        /// 指定のメッセージを複数取得
+        /// </summary>
+        private void SetErrMsg()
+        {
+            ViewBag.errMsg1 = Message[Msg.MSG30313001];    // 登録エラー
+            ViewBag.errMsg2 = Message[Msg.MSG30313002];    // 入力エラー：登録限界
+            ViewBag.errMsg3 = Message[Msg.MSG30313003];    // 入力エラー：ドリンク名重複
+            ViewBag.errMsg4 = Message[Msg.MSG30313004];    // 入力エラー：入力エラー
+
+        }
+        #endregion
+
     }
 }

@@ -80,6 +80,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 throw new ArgumentException("Argment Err (SC9L30303:GetParameter  CdTenpo)");
 
             // 詳細画面で必要なパラメータをDBから取得
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetParameter"));
             SC9L30303_DTO rData =  this.DbContext.SC9L30303.GetParameter(CdKaisya, CdTenpo, rttId);
             ret.setParameter(rData);
 

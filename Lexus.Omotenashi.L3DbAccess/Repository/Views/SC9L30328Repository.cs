@@ -1,17 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Common;
-using System.Data.OracleClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
-using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L3Biz.DTO;
-using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
-using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
 
@@ -54,8 +44,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             var cmd = this.Connection.CreateCommand();
 
             cmd.CommandText =
-                @"
-                -- 店内利用状況詳細(SC9L30328)
+                @"-- 店内利用状況詳細(SC9L30328)
                 SELECT
                   KB_DISPCAPA
                 FROM
@@ -77,7 +66,80 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             return dto;
         }
 
-        //満席フラグを立てて更新
+        /// <summary>
+        /// テーブル人数の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tAreaCd">店内エリアコード</param>
+        /// <returns>テーブル人数の値</returns>
+        public SC9L30328_NOPEOPLE_DTO GetNoPeople(string kaisyaCd, string tenpoCd, string tAreaCd)
+        {
+            var cmd = this.Connection.CreateCommand();
+
+            cmd.CommandText =
+                @"-- 店内利用状況詳細(SC9L30328)
+                SELECT
+                  NO_PEOPLE
+                FROM
+                  TVWL302M
+                WHERE
+                      CD_KAISYA = :CD_KAISYA
+                  AND CD_TENPO  = :CD_TENPO
+                  AND CD_TAREA  = :CD_TAREA
+                GROUP BY
+                    NO_PEOPLE";
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_TAREA", tAreaCd);
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, cmd);
+
+            var dto = new SC9L30328_NOPEOPLE_DTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
+        }
+
+        /// <summary>
+        /// 満席フラグの更新
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tAreaCd">店内エリアコード</param>
+        /// <param name="mansekiKb">満席フラグ</param>
+        /// <returns>更新結果</returns>
+        public int UpdateKbManseki(TenpoAreaM_DTO dto)
+        {
+            var cmd = this.Connection.CreateCommand();
+
+            cmd.CommandText =
+                @"-- 店内利用状況詳細(SC9L30328)
+                UPDATE
+                  TVWL301M
+                SET
+                  KB_MANSEKI    = :KB_MANSEKI,
+                  DT_KOSIN      = SYSTIMESTAMP,
+                  CD_KSNSYA     = :CD_KSNSYA,
+                  CD_KSNKINO    = :CD_KSNKINO
+                WHERE
+                      CD_KAISYA = :CD_KAISYA
+                  AND CD_TENPO  = :CD_TENPO
+                  AND CD_TAREA  = :CD_TAREA";
+
+            cmd.Add(":CD_KAISYA", dto.CdKaisya);
+            cmd.Add(":CD_TENPO", dto.CdTenpo);
+            cmd.Add(":CD_TAREA", dto.CdTarea);
+
+            cmd.Add(":KB_MANSEKI", dto.KbManseki);
+            cmd.Add(":CD_KSNSYA", dto.CdKsnsya);
+            cmd.Add(":CD_KSNKINO", dto.CdKsnkino);
+
+            int ret = this.ExecuteNonQuery(cmd);
+
+            return ret;
+        }
 
         #endregion
 

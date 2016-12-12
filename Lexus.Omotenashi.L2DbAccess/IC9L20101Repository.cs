@@ -165,6 +165,9 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine(" LEFT JOIN TBAZ018M@AI21J M018 /* 車両付加DB */");
             sql.AppendLine("    ON VHC.CD_KAISYA = M018.CD_KAISYA");
             sql.AppendLine("    AND VHC.ID_CSTMR = M018.CD_OKYAKU");
+            sql.AppendLine("    AND VHC.CD_NORIKUSI = M018.CD_NORIKUSI");
+            sql.AppendLine("    AND VHC.KB_NOSYASYU = M018.KB_NOSYASYU");
+            sql.AppendLine("    AND VHC.CD_NOGYOTAI = M018.CD_NOGYOTAI");
             sql.AppendLine("    AND VHC.NO_NOSEIRI = M018.NO_NOSEIRI");
             sql.AppendLine(" LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
             sql.AppendLine("    ON M018.CD_KAISYA = M201.CD_KAISYA");
@@ -222,7 +225,9 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , VHC.KB_NOSYASYU");
             sql.AppendLine("  , VHC.CD_NOGYOTAI");
             sql.AppendLine("  , VHC.NO_NOSEIRI");
-            sql.AppendLine("  , TO_DATE(VHC.DD_SYOTORO,'YYYYMMDD') AS DD_SYOTORO");
+            sql.AppendLine("  , CASE WHEN TRIM(VHC.DD_SYOTORO) IS NULL THEN NULL");
+            sql.AppendLine("         ELSE TO_DATE(VHC.DD_SYOTORO,'YYYYMMDD')");
+            sql.AppendLine("    END AS DD_SYOTORO");
             sql.AppendLine("  , VHC.MJ_SYAMEI");
             sql.AppendLine("  , VHC.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("  , T08.CD_JTTENPO AS CD_STAFFTEN");
@@ -274,6 +279,9 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine(" LEFT JOIN TBAZ018M@AI21J M018 /* 車両付加DB */");
             sql.AppendLine("    ON VHC.CD_KAISYA = M018.CD_KAISYA");
             sql.AppendLine("    AND VHC.ID_CSTMR = M018.CD_OKYAKU");
+            sql.AppendLine("    AND VHC.CD_NORIKUSI = M018.CD_NORIKUSI");
+            sql.AppendLine("    AND VHC.KB_NOSYASYU = M018.KB_NOSYASYU");
+            sql.AppendLine("    AND VHC.CD_NOGYOTAI = M018.CD_NOGYOTAI");
             sql.AppendLine("    AND VHC.NO_NOSEIRI = M018.NO_NOSEIRI");
             sql.AppendLine(" LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
             sql.AppendLine("    ON M018.CD_KAISYA = M201.CD_KAISYA");

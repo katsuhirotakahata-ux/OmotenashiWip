@@ -296,7 +296,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="dto"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public decimal GetTargetCustomer(VisitorStatusT_DTO dto, decimal chipNo)
+        public decimal GetTargetCustomer(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
         {
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText =
@@ -309,13 +309,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                       CD_KAISYA   = :CD_KAISYA
                   AND CD_TENPO    = :CD_TENPO
                   AND CD_RTT      = :CD_RTT
-                  AND NO_RCHIP    = :NO_RCHIP
-                ";
+                  AND NO_RCHIP    = :NO_RCHIP";
 
             // パラメータ設定
-            cmd.Add(":CD_KAISYA", dto.CdKaisya);
-            cmd.Add(":CD_TENPO", dto.CdTenpo);
-            cmd.Add(":CD_RTT",   dto.CdRtt);
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_RTT",   rttId);
             cmd.Add(":NO_RCHIP", chipNo);
 
             // コマンド実行

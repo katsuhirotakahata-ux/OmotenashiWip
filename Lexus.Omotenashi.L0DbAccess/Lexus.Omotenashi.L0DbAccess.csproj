@@ -55,7 +55,6 @@
     <Compile Include="DTO\OC9L00214DTO.cs" />
     <Compile Include="DTO\OC9L00215DTO.cs" />
     <Compile Include="DTO\OC9L00216DTO.cs" />
-    <Compile Include="DTO\OC9L00217DTO.cs" />
     <Compile Include="DTO\ReservationDTO.cs" />
     <Compile Include="DTO\SettingMasterDTO.cs" />
     <Compile Include="DTO\StaffDTO.cs" />
