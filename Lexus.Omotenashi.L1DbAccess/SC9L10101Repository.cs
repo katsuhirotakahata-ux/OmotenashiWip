@@ -330,12 +330,10 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
-        /// <param name="sksisyaCd">作成者名</param>
-        /// <param name="sksikinoCd">作成機能名</param>
         /// <returns>削除した件数</returns>
-        public int DeleteTVWL011T(string kaisyaCd, decimal vclCd, decimal cstmrCd, string sksisyaCd, string sksikinoCd)
+        public int DeleteTVWL011T(string kaisyaCd, decimal vclCd, decimal cstmrCd)
         {
-            DataTable dt = new DataTable();
+            int ret = 0;
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
@@ -346,22 +344,17 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_VCL = :CD_VCL1");
                 sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR1");
-                sql.AppendLine("   AND DT_SAKUSEI > :DT_SAKUSEI");
-                sql.AppendLine("   AND AND DT_SAKUSEI = DT_KOSIN");
-                sql.AppendLine("   AND AND CD_SKSISYA = :CD_SKSISYA");
-                sql.AppendLine("   AND AND CD_SKSISYA = CD_KSNSYA");
-                sql.AppendLine("   AND AND CD_SKSIKINO = :CD_SKSIKINO");
-                sql.AppendLine("   AND AND CD_SKSIKINO = CD_KSNKINO");
-                sql.AppendLine("   AND (SELECT COUNT(*)");
-                sql.AppendLine("          FROM TVWL101T");
-                sql.AppendLine("         WHERE CD_VCL = :CD_VCL2");
-                sql.AppendLine("           AND CD_CSTMR = :CD_CSTMR2");
-                sql.AppendLine("       ) = '0'");
-                sql.AppendLine("   AND (SELECT COUNT(*)");
-                sql.AppendLine("          FROM TVWL225T");
-                sql.AppendLine("         WHERE CD_VCL = :CD_VCL3");
-                sql.AppendLine("           AND CD_CSTMR = :CD_CSTMR3");
-                sql.AppendLine("       ) = '0'");
+                sql.AppendLine("   AND DT_SAKUSEI = DT_KOSIN");
+                sql.AppendLine("   AND NOT EXISTS(");
+                sql.AppendLine("       SELECT *");
+                sql.AppendLine("         FROM TVWL101T");
+                sql.AppendLine("        WHERE CD_VCL = :CD_VCL2");
+                sql.AppendLine("          AND CD_CSTMR = :CD_CSTMR2)");
+                sql.AppendLine("   AND NOT EXISTS(");
+                sql.AppendLine("       SELECT *");
+                sql.AppendLine("         FROM TVWL225T");
+                sql.AppendLine("        WHERE CD_VCL = :CD_VCL3");
+                sql.AppendLine("          AND CD_CSTMR = :CD_CSTMR3)");
 
                 command.CommandText = sql.ToString();
 
@@ -369,19 +362,55 @@ namespace Lexus.Omotenashi.L1DbAccess
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_VCL1", vclCd);
                 command.Add(":CD_CSTMR1", cstmrCd);
-                command.Add(":DT_SAKUSEI", new DateTime().ToString("yyyy/MM/dd"));
-                command.Add(":CD_SKSISYA", this);
-                command.Add(":CD_SKSIKINO", sksikinoCd);
                 command.Add(":CD_VCL2", vclCd);
                 command.Add(":CD_CSTMR2", cstmrCd);
                 command.Add(":CD_VCL3", vclCd);
                 command.Add(":CD_CSTMR3", cstmrCd);
 
                 // 実行
-                this.Fill(dt, command);
+                ret = this.ExecuteNonQuery(command);
 
             }
-            return 0;
+            return ret;
+        }
+
+        /// <summary>
+        /// 顧客関連性情報を削除する
+        /// </summary>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns>削除した件数</returns>
+        public int DeleteTVWL013T(decimal vclCd, decimal cstmrCd)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("DELETE");
+                sql.AppendLine("  FROM TVWL013T");
+                sql.AppendLine(" WHERE CD_VCL = :CD_VCL1");
+                sql.AppendLine("  AND CD_CSTMR = :CD_CSTMR1");
+                sql.AppendLine("  AND NOT EXISTS(");
+                sql.AppendLine("      SELECT *");
+                sql.AppendLine("        FROM TVWL011T");
+                sql.AppendLine("       WHERE CD_VCL = :CD_VCL2");
+                sql.AppendLine("         AND CD_CSTMR = :CD_CSTMR2)");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_VCL1", vclCd);
+                command.Add(":CD_CSTMR1", cstmrCd);
+                command.Add(":CD_VCL2", vclCd);
+                command.Add(":CD_CSTMR2", cstmrCd);
+
+                // 実行
+                ret = this.ExecuteNonQuery(command);
+
+            }
+            return ret;
         }
 
         /// <summary>
@@ -389,49 +418,37 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="cstmrCd">顧客ID</param>
-        /// <param name="sksisyaCd">データ作成ユーザーID</param>
-        /// <param name="sksikinoCd">データ作成アプリID</param>
         /// <returns></returns>
-        public void DeleteTVWL010T(string kaisyaCd, decimal cstmrCd, string sksisyaCd, string sksikinoCd)
+        public void DeleteTVWL010T(string kaisyaCd, decimal cstmrCd)
         {
-            DataTable dt = new DataTable();
-
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
                 sql.AppendLine("DELETE");
-                sql.AppendLine("  FROM TVWL011T");
+                sql.AppendLine("  FROM TVWL010T");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR1");
-                sql.AppendLine("   AND DT_SAKUSEI > :DT_SAKUSEI");
-                sql.AppendLine("   AND AND DT_SAKUSEI = DT_KOSIN");
-                sql.AppendLine("   AND AND CD_SKSISYA = :CD_SKSISYA");
-                sql.AppendLine("   AND AND CD_SKSISYA = CD_KSNSYA");
-                sql.AppendLine("   AND AND CD_SKSIKINO = :CD_SKSIKINO");
-                sql.AppendLine("   AND AND CD_SKSIKINO = CD_KSNKINO");
-                sql.AppendLine("   AND (SELECT COUNT(*)");
-                sql.AppendLine("          FROM TVWL101T");
-                sql.AppendLine("         WHERE CD_CSTMR = :CD_CSTMR2");
-                sql.AppendLine("       ) = '0'");
-                sql.AppendLine("   AND (SELECT COUNT(*)");
-                sql.AppendLine("          FROM TVWL225T");
-                sql.AppendLine("         WHERE CD_CSTMR = :CD_CSTMR3");
-                sql.AppendLine("       ) = '0'");
+                sql.AppendLine("   AND DT_SAKUSEI = DT_KOSIN");
+                sql.AppendLine("   AND NOT EXISTS(");
+                sql.AppendLine("       SELECT *");
+                sql.AppendLine("         FROM TVWL101T");
+                sql.AppendLine("        WHERE CD_CSTMR = :CD_CSTMR2)");
+                sql.AppendLine("   AND NOT EXISTS(");
+                sql.AppendLine("       SELECT *");
+                sql.AppendLine("         FROM TVWL225T");
+                sql.AppendLine("        WHERE CD_CSTMR = :CD_CSTMR3)");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_CSTMR1", cstmrCd);
-                command.Add(":DT_SAKUSEI", new DateTime().ToString("yyyy/MM/dd"));
-                command.Add(":CD_SKSISYA", this);
-                command.Add(":CD_SKSIKINO", sksikinoCd);
                 command.Add(":CD_CSTMR2", cstmrCd);
                 command.Add(":CD_CSTMR3", cstmrCd);
 
                 // 実行
-                this.Fill(dt, command);
+                this.ExecuteNonQuery(command);
 
             }
         }

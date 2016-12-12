@@ -412,21 +412,30 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
 
         /// <summary>
-        /// 車両情報と顧客情報を削除する
+        /// 車両情報と顧客関連性情報と顧客情報を削除する
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
-        /// <param name="sksisyaCd">データ作成ユーザーID</param>
-        /// <param name="sksikinoCd">データ作成アプリID</param>
         /// <returns></returns>
-        public void DeleteVclAndCstmr(string kaisyaCd, decimal vclCd, decimal cstmrCd, string sksisyaCd, string sksikinoCd)
+        public void DeleteVclAndCstmr(string kaisyaCd, decimal vclCd, decimal cstmrCd)
         {
-            int returnCount = this.DbContext.SC9L10101Repository.DeleteTVWL011T(kaisyaCd, vclCd, cstmrCd, sksisyaCd, sksikinoCd);
-            if (returnCount != 0)
+            // 車両情報を削除
+            int del011tCount = this.DbContext.SC9L10101Repository.DeleteTVWL011T(kaisyaCd, vclCd, cstmrCd);
+            // 削除出来なかった場合は以降の処理を行わない
+            if (del011tCount == 0)
             {
-                this.DbContext.SC9L10101Repository.DeleteTVWL010T(kaisyaCd, cstmrCd, sksisyaCd, sksikinoCd);
+                return;
             }
+            // 顧客関連性情報を削除
+            int del013tCount = this.DbContext.SC9L10101Repository.DeleteTVWL013T(vclCd, cstmrCd);
+            // 削除出来なかった場合は以降の処理を行わない
+            if (del013tCount == 0)
+            {
+                return;
+            }
+            // 顧客情報を削除
+            this.DbContext.SC9L10101Repository.DeleteTVWL010T(kaisyaCd, cstmrCd);
         }
     }
 }

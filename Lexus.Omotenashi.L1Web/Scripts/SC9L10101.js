@@ -590,7 +590,7 @@ SC9L10101.cancelDetailsDialog = function(vclCd, cstmrCd) {
 
   if (SC9L10101.detailsDialogMode == SC9L10101.DETAILS_DIALOG_NEW) {
     // 不要な車両基本、顧客基本の削除
-    SC9L10101.deleteVclAndCstmr(vclCd, cstmrCd, 'SC9L00402');
+    SC9L10101.deleteVclAndCstmr(vclCd, cstmrCd);
   }
 };
 
@@ -598,9 +598,8 @@ SC9L10101.cancelDetailsDialog = function(vclCd, cstmrCd) {
  * 新規作成された車両情報と顧客情報を削除します
  * @param {number} vclCd - 車両ID
  * @param {number} cstmrCd - 顧客ID
- * @param {string} sksikinoCd - データ作成アプリID
  */
-SC9L10101.deleteVclAndCstmr = function(vclCd, cstmrCd, sksikinoCd) {
+SC9L10101.deleteVclAndCstmr = function(vclCd, cstmrCd) {
   var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
@@ -608,7 +607,6 @@ SC9L10101.deleteVclAndCstmr = function(vclCd, cstmrCd, sksikinoCd) {
     data: {
       'vclCd': vclCd,
       'cstmrCd': cstmrCd,
-      'sksikinoCd': sksikinoCd,
     },
     success: function(data) {
       dfd.resolve();
