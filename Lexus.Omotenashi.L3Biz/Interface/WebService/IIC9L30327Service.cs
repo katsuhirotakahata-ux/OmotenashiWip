@@ -25,10 +25,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// </summary>
         /// <param name="retCode">終了コード</param>
         /// <param name="msg">メッセージ</param>
-        /// <param name="tAreaInfoData">エリア情報</param>
+        /// <param name="tAreaInfoData">顧客情報</param>
         /// <param name="rcvDate">受信日時</param>
+        /// <param name="xmlData">リクエストXML情報</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        IC9L30327ResponseXmlData CreateResponseXml(string retCode, string msg, IC9L30327Model tCustomerInfoData, DateTime rcvDate);
+        IC9L30327ResponseXmlData CreateResponseXml(string retCode, string msg, IC9L30327Model tCustomerInfoData, DateTime rcvDate, IC9L30327RequestXmlData xmlData);
 
         /// <summary>
         /// プロパティに読み込んだ要求XML設定値をチェックする

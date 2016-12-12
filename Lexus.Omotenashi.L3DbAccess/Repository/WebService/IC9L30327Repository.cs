@@ -76,7 +76,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     	CASE WHEN KB_ONAJI = '1' THEN L225T.KN_OKYAKUSE ELSE L225T.KN_SIYOSEI END SEI,
                     	CASE WHEN KB_ONAJI = '1' THEN L225T.KN_OKYAKUME ELSE L225T.KN_SIYOMEI END MEI,
                     	NVL(L226T.MJ_SKAOIMG, '') MJ_SKAOIMG,
-                    	L225T.FG_RYUUI
+                    	L225T.FG_RYUUI 
                     FROM 
                       TVWL310T L310T 
                     INNER JOIN TVWL225T L225T ON L310T.CD_RTT = L225T.CD_RTT
@@ -95,11 +95,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 cmd.CommandText += blnlimit ? @") WHERE ROW_ID BETWEEN :START AND :END " : string.Empty;
 
                 // パラメータ設定
-                cmd.Add(":CD_KAISYA", kaisyaCd);
-                cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":KB_RCHIP", L2Constant.TVWL225TConst.KB_ONAJI.Same);
-                cmd.Add(":CD_TAREA", areaCd);
-                cmd.Add(":KB_DELETE",L3Constant.DB.KB_DELETE.NO_DELETE);
                 if (blnlimit)
                 {
                     decimal decStart = decimal.Parse(startindex);
@@ -107,6 +102,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     cmd.Add(":START", decStart);
                     cmd.Add(":END", decEnd);
                 }
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":KB_RCHIP", L2Constant.TVWL225TConst.KB_ONAJI.Same);
+                cmd.Add(":CD_TAREA", areaCd);
+                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
                 // コマンド実行
                 this.Fill(dt, cmd);

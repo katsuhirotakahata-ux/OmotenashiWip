@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
 
             // ResponseXML生成
-            resData = l3ServiceContext.IC9L30327Service.CreateResponseXml(resultCode, message, tCustomerList, rcvTime);
+            resData = l3ServiceContext.IC9L30327Service.CreateResponseXml(resultCode, message, tCustomerList, rcvTime, xmlData);
 
             using (StringWriter writer = new StringWriter())
             {

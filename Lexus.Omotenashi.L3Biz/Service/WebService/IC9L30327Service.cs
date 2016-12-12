@@ -129,21 +129,27 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            //// 会社コード
-            //WebServiceUtil.CheckItemValue(kaisyaCd, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
-            //// 店舗コード
-            //WebServiceUtil.CheckItemValue(tenpoCd, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
-            //// エリアコード
-            //WebServiceUtil.CheckItemValue(areCd, ItemID.AreaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.AreaCode, WebServiceUtil.ValueType.OTHER);
-
+            //データ取得
             List<IC9L30327_DTO> list = new List<IC9L30327_DTO>();
             list = DbContext.IC9L30327.GetCustomerInfo(xmlData.Detail.CdKaisya,  xmlData.Detail.CdTenpo, xmlData.Detail.AreaCode, xmlData.Detail.Index, xmlData.Detail.Size);
-            if (list.Count < 1) 
-                return null;
 
+            List<L30327_CustomerInfoData> tList = new List<L30327_CustomerInfoData>();
             IC9L30327Model ResultData = new IC9L30327Model();
-            ResultData.setParameter(xmlData.Head.TransmissionDate, "0000", string.Empty, list);
+            ResultData.Count = "0";
+            //ResultData.ResultCode = "0000";
+            //ResultData.Message = string.Empty;
 
+            if (list != null && list.Count > 0)
+            {
+                //変換
+                DbUtil.SetDTOListValueFromDTOList<L30327_CustomerInfoData, IC9L30327_DTO>(tList, list);
+            }
+            ResultData.ReceivedDate = xmlData.Head.TransmissionDate;
+            ResultData.TransmissionDate = DateTime.Now.ToString();
+            ResultData.Count = tList.Count.ToString();
+            ResultData.Data = (tList.Count != 0) ? tList : null;
+
+            //ResultData.setParameter(xmlData.Head.TransmissionDate, "0000", string.Empty, list);
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
 
             return ResultData;
@@ -155,10 +161,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         /// <param name="retCode">終了コード</param>
         /// <param name="msg">メッセージ</param>
-        /// <param name="tAreaInfoData">エリア情報</param>
+        /// <param name="IC9L30327Model">顧客情報</param>
         /// <param name="rcvDate">受信日時</param>
+        /// <param name="IC9L30327RequestXmlData">リクエストXML</param>
         /// <returns>ResponseXMLオブジェクト</returns>
-        public IC9L30327ResponseXmlData CreateResponseXml(string retCode, string msg, IC9L30327Model tCustomerInfoData, DateTime rcvDate)
+        public IC9L30327ResponseXmlData CreateResponseXml(string retCode, string msg, IC9L30327Model tCustomerInfoData, DateTime rcvDate, IC9L30327RequestXmlData xmlData)
         {
             // Responseクラス生成
             IC9L30327ResponseXmlData createResponse = new IC9L30327ResponseXmlData();
@@ -183,25 +190,30 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // CustomerList値の設定
             createRespDetail.CustomerList = new IC9L30327ResponseXmlData.CustomerList();
             createRespDetail.CustomerList.Count = "0";
-            createRespDetail.CustomerList.Index = "0";
+            createRespDetail.CustomerList.Index = string.IsNullOrEmpty(xmlData.Detail.Index)? "0" : "";
 
             if (tCustomerInfoData != null)
             {
-                // リクエストの件数だけ結果をセットする
-                foreach (L30327_CustomerInfoData info in tCustomerInfoData.Data)
+                //データ件数をセット
+                createRespDetail.CustomerList.Count = tCustomerInfoData.Count;
+
+                if (tCustomerInfoData.Data != null)
                 {
-                    createRespDetail.CustomerList.CustomerInfo.Add(new IC9L30327ResponseXmlData.CustomerInfo()
+                    // リクエストの件数だけ結果をセットする
+                    foreach (L30327_CustomerInfoData info in tCustomerInfoData.Data)
                     {
-                        NotifyVisit = info.CdRtt,
-                        CustomerId = info.CdCstmr,
-                        Okyakusei = info.KnOkyakuse,
-                        Okyakumei = info.KnOkyakume,
-                        ImageUrl = info.ImageUrl,
-                        RyuuiFlag = info.RyuuiFlag
-                    });
+                        createRespDetail.CustomerList.CustomerInfo.Add(new IC9L30327ResponseXmlData.CustomerInfo()
+                        {
+                            NotifyVisit = info.CdRtt,
+                            CustomerId = info.CdCstmr,
+                            Okyakusei = info.KnOkyakuse,
+                            Okyakumei = info.KnOkyakume,
+                            ImageUrl = info.ImageUrl,
+                            RyuuiFlag = info.RyuuiFlag
+                        });
+                    }
                 }
             }
-            //ImageUrl = (info.ImageUrl != null ? info.ImageUrl : ""),
 
             //Header,Detailにセットした値をResponseに反映
             createResponse.Head = createRespHead;
@@ -233,13 +245,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
             // 会社コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
 
             // 店舗コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
 
             //エリアコード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.AreaCode, ItemID.AreaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.AreaCode, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.AreaCode, ItemID.AreaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.AreaCode, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
 
             // リスト取得開始位置
             WebServiceUtil.CheckItemValue(xmlData.Detail.Index, ItemID.Index, WebServiceUtil.ItemType.OPTIONAL, ItemSize.Index, WebServiceUtil.ValueType.NUMERIC);
