@@ -221,13 +221,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // カメラコード
                     Parameter["CAMERACODE"] = notifyEntity.CdGcamera;
                     // お客様カナ姓
-                    Parameter["OKYAKUSEI"] = customerEntity.KnOkyakuse;
+                    Parameter["OKYAKUSEI"] = ChangeUtility.RemoveCompanyName(customerEntity.KnOkyakuse);
                     // お客様カナ名
-                    Parameter["OKYAKUMEI"] = customerEntity.KnOkyakume;
+                    Parameter["OKYAKUMEI"] = ChangeUtility.RemoveCompanyName(customerEntity.KnOkyakume);
                     // 使用者カナ姓
-                    Parameter["SHIYOUSYASEI"] = customerEntity.KnOkyakuse;
+                    Parameter["SHIYOUSYASEI"] = ChangeUtility.RemoveCompanyName(customerEntity.KnOkyakuse);
                     // 使用者カナ名
-                    Parameter["SHIYOUSYAMEI"] = customerEntity.KnOkyakume;
+                    Parameter["SHIYOUSYAMEI"] = ChangeUtility.RemoveCompanyName(customerEntity.KnOkyakume);
                     // 登録番号
                     Parameter["SYABAN"] = notifyEntity.NoNoseiri;
                     // 0埋め
@@ -668,6 +668,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     notifyEntity.MjVclpicnm = notifyEntity.CdKaisya.Trim() + "\\" + notifyEntity.CdTenpo.Trim() + "\\" + notifyEntity.CdGcamera.Trim() + "\\" + notifyEntity.MjVclpicnm.Trim();
                 }
+
+                //顧客予備区分
+                notifyEntity.KjKyayobi1 = info.CustomerInfo.KjKyayobi1;
+                notifyEntity.KjKyayobi2 = info.CustomerInfo.KjKyayobi2;
+                notifyEntity.KjKyyobit1 = info.CustomerInfo.KjKyyobit1;
+                notifyEntity.KjKyyobit2 = info.CustomerInfo.KjKyyobit2;
 
                 //基幹顧客ID IS NULL　なら1、以外は0
                 if (string.IsNullOrWhiteSpace(customerEntity.KnOkyakuse)

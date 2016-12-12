@@ -602,6 +602,47 @@ namespace Lexus.Omotenashi.L2Biz.Service
             return ret;
         }
 
+        /// <summary>
+        /// 顧客情報を取得
+        /// </summary>
+        /// <param name="CdCstmr">顧客ID</param>
+        public L0DbAccess.DTO.TVWL010TDTO GetCustomerInfo(decimal CdCstmr)
+        {
+            L0DbAccess.DTO.TVWL010TDTO CustomerInfoDto = new L0DbAccess.DTO.TVWL010TDTO();
+            DataTable dt = this.DbContext.IC9L20101Repository.GetCustomerInfo(CdCstmr);
+
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                CommonUtil.SetDTOValueFromDataTable(CustomerInfoDto, dt);
+                return CustomerInfoDto;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 車両情報を取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        public L0DbAccess.DTO.TVWL011TDTO GetCarInfo(decimal CdVcl, decimal CdCstmr)
+        {
+            L0DbAccess.DTO.TVWL011TDTO CarInfoDto = new L0DbAccess.DTO.TVWL011TDTO();
+            DataTable dt = this.DbContext.IC9L20101Repository.GetCarInfo(CdVcl,CdCstmr);
+
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                CommonUtil.SetDTOValueFromDataTable(CarInfoDto, dt);
+                return CarInfoDto;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
         #endregion
 
         #region 非公開関数

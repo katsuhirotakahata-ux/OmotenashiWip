@@ -362,33 +362,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         {
                             // 予定情報よりおもてなし顧客Entity生成
                             ReservationModel resRow = resInfoList[0];
-                            customerEntity = new TVWL010TDTO()
-                            {
-                                CdCstmr = string.IsNullOrWhiteSpace(resRow.CdCstmr) ? 0 : decimal.Parse(resRow.CdCstmr),
-                                CdDcstmr = resRow.CdOkyaku,
-                                KnOkyakuse = resRow.KnOkyakuse,
-                                KnOkyakume = resRow.KnOkyakume,
-                                KjOkyakum = Trim(resRow.KjOkyakum1) + Trim(resRow.KjOkyakum2),
-                                CdStaff = resRow.CdTntsc
-                            };
 
-                            // 基幹のお客様コードが存在する場合
-                            if (!string.IsNullOrWhiteSpace(customerEntity.CdDcstmr))
-                            {
-                                TVWL010TDTO aaa = new TVWL010TDTO();
-                                // 顧客予備区分を取得する
-                                l2ServiceContext.IC9L20101Service.SetKokyakuYobi((decimal)customerEntity.CdCstmr, ref aaa);
-                            }
+                            decimal CdCstmr = string.IsNullOrWhiteSpace(resRow.CdCstmr) ? 0 : decimal.Parse(resRow.CdCstmr);
+
+                            customerEntity = l2ServiceContext.IC9L20101Service.GetCustomerInfo(CdCstmr);
 
                             // 予定情報よりおもてなし車両Entityを生成
-                            carEntity = new TVWL011TDTO()
-                            {
-                                CdVcl = string.IsNullOrWhiteSpace(resRow.CdVcl) ? 0 : decimal.Parse(resRow.CdVcl),
-                                CdCstmr = string.IsNullOrWhiteSpace(resRow.CdCstmr) ? 0 : decimal.Parse(resRow.CdCstmr),
-                                MjSyamei = resRow.MjSyamei,
-                                MjColor = resRow.KjColor,
-                                DdSyotoro = resRow.DdSyodotor
-                            };
+                            decimal CdVcl = string.IsNullOrWhiteSpace(resRow.CdVcl) ? 0 : decimal.Parse(resRow.CdVcl);
+                            carEntity = l2ServiceContext.IC9L20101Service.GetCarInfo(CdVcl, CdCstmr);
 
                             // 予定が存在する場合
                             foreach (ReservationModel item in resInfoList)
@@ -573,6 +554,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     }
 
                                     customerEntity.CdKaisya = CdKaisya;
+                                    customerEntity.KnOkyakuse = ChangeUtility.ChangecompanyName(Trim(customerEntity.KnOkyakuse));
+                                    customerEntity.KnOkyakume = ChangeUtility.ChangecompanyName(Trim(customerEntity.KnOkyakume));
                                     customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum);
                                     customerEntity.DtSakusei = DateTime.Now;
                                     customerEntity.DtKosin = DateTime.Now;
@@ -721,8 +704,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             }
 
                                             customerEntity.KbSex = customerEntityAi21j.KbSex;
-                                            customerEntity.KnOkyakuse = Trim(customerEntityAi21j.KnOkyakuse);
-                                            customerEntity.KnOkyakume = Trim(customerEntityAi21j.KnOkyakume);
+                                            customerEntity.KnOkyakuse = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakuse));
+                                            customerEntity.KnOkyakume = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakume));
                                             customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntityAi21j.KjOkyakum);
                                             customerEntity.CdStaff = customerEntityAi21j.CdStaff;
                                             customerEntity.CdStafften = customerEntityAi21j.CdStafften;
@@ -773,8 +756,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         }
 
                                         customerEntity.KbSex = customerEntityAi21j.KbSex;
-                                        customerEntity.KnOkyakuse = Trim(customerEntityAi21j.KnOkyakuse);
-                                        customerEntity.KnOkyakume = Trim(customerEntityAi21j.KnOkyakume);
+                                        customerEntity.KnOkyakuse = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakuse));
+                                        customerEntity.KnOkyakume = ChangeUtility.ChangecompanyName(Trim(customerEntityAi21j.KnOkyakume));
                                         customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntityAi21j.KjOkyakum);
                                         customerEntity.CdStaff = customerEntityAi21j.CdStaff;
                                         customerEntity.CdStafften = customerEntityAi21j.CdStafften;

@@ -744,6 +744,65 @@ namespace Lexus.Omotenashi.L2DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 顧客情報を取得
+        /// </summary>
+        /// <param name="CdCstmr">顧客ID</param>
+        public DataTable GetCustomerInfo(decimal CdCstmr) {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT * ");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL010T");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("  CD_CSTMR = :CD_CSTMR");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_CSTMR", CdCstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 車両情報を取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        public DataTable GetCarInfo(decimal CdVcl, decimal CdCstmr) {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT * ");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL011T");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("      CD_VCL = :CD_VCL");
+            sb.AppendLine("  AND CD_CSTMR = :CD_CSTMR");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_VCL", CdVcl);
+            command.Add(":CD_CSTMR", CdCstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
         #endregion
     }
 }
