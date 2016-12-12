@@ -75,6 +75,8 @@
                         $("#url").val("WebService/WebServices.asmx/IC9L30329");
                         break;
                 }
+                $("#SndXml").text("");
+                $("#RcvXml").text("");
             });
 
 
@@ -238,6 +240,18 @@
                 };
 
                 for (var i = 0; i < lines.length; i++) {
+
+                    //if (i == 1) {
+                    //    formatted += "<Response>\n";
+                    //    continue;
+                    //}
+                    //if (i == lines.length - 1) {
+                    //    formatted += "</Response>\n";
+                    //    continue;
+                    //}
+                    //if (i == 2 || i == 3 || i == lines.length -2) {
+                    //    continue;
+                    //}
                     var ln = lines[i];
                     var single = Boolean(ln.match(/<.+\/>/)); // is this line a single tag? ex. <br />
                     var closing = Boolean(ln.match(/<\/.+>/)); // is this a closing tag? ex. </a>
@@ -249,7 +263,7 @@
 
                     indent += transitions[fromTo];
                     for (var j = 0; j < indent; j++) {
-                        padding += '\t';
+                        padding += '   ';
                     }
                     if (fromTo == 'opening->closing')
                         formatted = formatted.substr(0, formatted.length - 1) + ln + '\n'; // substr removes line break (\n) from prev loop
@@ -296,11 +310,14 @@
       <div style="height:90%;width:100%;background-color:white;background-color:transparent;">
           <table style="height:98%;width:99%;background-color:#E0E0E0;margin:0.5%;">
               <tr style="height:100%;width:100%;">
-                  <td style="height:100%;width:48%; background-color:#B0B0B0;">
+                  <td style="height:100%;width:42%; background-color:#B0B0B0;">
                       <div style="height: 5%; margin-top: 20px;font-size:18pt; margin-left: 10px;">
                           <div style="display: inline-block;">URL</div>
                           <div style="display: inline-block; margin-left: 75px;">
                               <input type="text" style="font-size: 18pt; height: 28px; width: 600px;margin-left:40px;" id="url" value="WebService/WebServices.asmx/" />
+                          </div>
+                          <div id="Send" style="display: inline-block;height:80%;width:18%;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:18pt;text-align:center;color:white;padding-top:7px;cursor:pointer;">
+                              送信
                           </div>
                       </div>
                       <div style="height:15%;margin-top:20px;margin-left:10px;">
@@ -320,7 +337,7 @@
                               <div style="display:inline-block;margin-left:55px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="tenpo" value=""/></div>
                           </div>
                       </div>
-                      <div style="height:70%;">
+                      <div style="height:75%;">
                           <div id="Panel01" style="height:100%;width:100%;">
                               <div>
                                   <textarea id="txtfreeText" style="height: 570px; width: 98%; margin-left: 0.5%;"></textarea>
@@ -358,20 +375,15 @@
                               </div>
                           </div>
                       </div>
-                      <div style="height:5%;margin-left:8px;">
-                          <div id="Send" style="height:80%;width:98%;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:18pt;text-align:center;color:white;padding-top:7px;cursor:pointer;">
-                              送信
-                          </div>
-                      </div>
                   </td>
                   <td style="height: 100%; width: 48%; background-color: #B0B0B0;">
                       <div style="font-size:25pt;">Send Xml</div>
                       <div>
-                          <textarea id="SndXml" style="height: 370px; width: 98%; margin-left:0.5%;" readonly="readonly"></textarea>
+                          <textarea id="SndXml" style="height: 250px; width: 98%; margin-left:0.5%;" readonly="readonly"></textarea>
                       </div>
                       <div style="font-size:25pt;">Receive Xml</div>
                       <div>
-                          <textarea id="RcvXml" style="height: 370px; width: 98%; margin-left:0.5%;" readonly="readonly"></textarea>
+                          <textarea id="RcvXml" style="height: 490px; width: 98%; margin-left:0.5%;" readonly="readonly"></textarea>
                       </div>
                   </td>
               </tr>
