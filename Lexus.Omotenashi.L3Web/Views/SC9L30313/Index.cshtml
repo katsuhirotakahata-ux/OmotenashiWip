@@ -2,15 +2,15 @@
 
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30313Model
 @{
-    Layout = "~/Views/Shared/_PopupLayout.cshtml";
-    ViewBag.Title = "呈茶マスタ設定";
-    ViewBag.PopupSize = 2;   /* ポップアップ：小 */
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    ViewBag.Title = "Drink Master";
 }
 
 @using Lexus.Omotenashi.L3Biz.Models;
 
 @section css {
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/Common.css")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30313.css")" />
 }
 
@@ -18,111 +18,155 @@
     <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30313.js")"></script>
     <script type="text/javascript">
+
         L30313Model.Setting.Action.RegistMasterTable = '@Url.Action("RegistMasterTable")'
 
-        L30313Model.Setting.Screen.Main = '@Url.Action("Index", "SC9L30313")'
-        L30313Model.Setting.CdKaisya = '@ViewBag.CdKaisya'
-        L30313Model.Setting.CdTenpo = '@ViewBag.CdTenpo'
+        // エラーメッセージ
+        L30313Model.ErrMessage[0] = '@ViewBag.errMsg1';
+        L30313Model.ErrMessage[1] = '@ViewBag.errMsg2';
+        L30313Model.ErrMessage[2] = '@ViewBag.errMsg3';
+        L30313Model.ErrMessage[3] = '@ViewBag.errMsg4';
     </script>
 }
-<div class="L30313-Popup">
 
-<table id="headerTable">
-    <tr class="L30313_tr_list">
-        <td class="L30313_tr1">No.</td>
-        <td class="L30313_tr2">ドリンクID</td>
-        <td class="L30313_tr3">飲物</td>
-        <td class="L30313_tr4">有効/無効</td>
-        <td class="L30313_tr5" colspan="2">表示順</td>
-        <!--<td class="L30313_tr6"></td>-->
-        <td class="L30313_tr7">削除</td>
-    </tr>
+<div class="L30313">
+    <!-- Loading -->
+    <div id="divLoadingIcon">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+    </div>
+    <table style="height: 98%; width: 100%; margin-left:0.5%;margin-top:0.5%;">
+        <tr style="height: 100%; width: 100%;">
+            <td style="height: 100%; width: 83%">
+                <div class="L30313-Area1">
+                    
+                    <div class="L30313-Head">
+                        <div style="display:inline-block;padding-top:1.5%;width:5%;">No</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:32%;">飲   物</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:31%;">短 縮 名</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:10%;">有効/無効</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:7%;">表示順</div>
+                        <div style="display:inline-block;padding-top:1.5%;width:7%;">削除</div>
+                    </div>
 
-    <tr id="L30313-separate-txt">
-        <td class="L30313_tr1"></td>
-        <td class="L30313_tr2"></td>
-        <td class="L30313_tr3">
-            <input id="L30313_txtNewDrinkName" class="L3-txt" type="text" maxlength="32"  name="" value="" placeholder="新規追加" >
-        </td>
-        <td class="L30313_tr4">
-            <input id="L30313_btnRowAdd" class="L3-btn L30313-btn"  type="button" value="追加" />
-        </td>
-        <td class="L30313_tr5"></td>
-        <td class="L30313_tr6"></td>
-        <td class="L30313_tr7"></td>
-    </tr>
-    
-    <tr class="L30313_DR00">
-      @{
-            string chk = "checked";
-            string drName = "呈茶不要";
-        }
+                    <!-- ヘッダー -->
+                    <div class="L30313-Add-Drink-tr">
+                        <table style="width: 100%">
+                            <tr style="display: inline-block; padding-top: 1%; width: 10%;">
+                            </tr>
+                            <tr style="display: inline-block; padding-top: 1%; width: 32%;">
+                                <td>
+                                    <input id="L30313_txtNewDrinkName" class="L3-txt" type="text" maxlength="30" name="" value="" placeholder="新規追加">
+                                </td>
+                            </tr>
+                            <tr style="display: inline-block; padding-top: 1%; width: 30%;">
+                                <td>
+                                    <input id="L30313_txtNewDrinkNameAW" class="L3-txt" type="text" maxlength="30" name="" value="" placeholder="新規追加">
+                                </td>
+                                <td>
+                                    <input id="L30313_btnRowAdd" class="L3-btn L30313-btn" type="button" value="＋" />
+                                </td>
+                            </tr>
+                            <tr style="display: inline-block; padding-top: 1%; width: 35%;">
+                            </tr>
+                        </table>
+                    </div>
 
-        @if ((Model.DrinkData != null) && (Model.DrinkData.DrinkList != null))
-        {
-            for (int i = 0; i < Model.DrinkData.DrinkList.Length; i++)
-            {
-                L30313_Drink rData = Model.DrinkData.DrinkList[i];
-                // 呈茶不要は省く
-                if (rData.cdDrink == "00")
-                {
-                    drName = rData.drinkName;
-                    chk = rData.kbDisp;
-                    break;
-                }
-            }
-        }
-        <td class="L30313_tr1 L30313_tr L3-txt-Disable">0</td>
-        <td class="L30313_tr2 L30313_tr"></td>
-        <td id="L30313_DR00_DrName" class="L30313_tr3 L30313_tr L3-txt-Disable">@drName</td>
-        <td class="L30313_tr4 L30313_tr"></td>
-        <td class="L30313_tr5"></td>
-        <td class="L30313_tr6"></td>
-        <td class="L30313_tr7"></td>
-    </tr>
+                    <!-- 呈茶不要 -->
+                    <div class="L30313-Add-Drink-tr">
+                        <div style="display:inline-block;padding-top:1.5%;width:8%;">
+                            <div class="L30313-Add-Drink-td1-btn" >
+                                0
+                            </div>
+                        </div>
+                        <div style="display:inline-block;padding-top:1.5%;width:2%;">
+                            <div>
+                                <input class="L30313-Add-Drink-td2-bar" type="image" src="../Image/verticalline1.png"/>
+                            </div>
+                        </div>
+                        <div style="display:inline-block;padding-top:1.5%;width:84%;">
+                            <div id="L30313_DR00_DrName" style="font-size:25pt;color:white;">
+                                呈茶不要
+                            </div>
+                        </div>
+                    </div>
 
-</table>
-<div class="L30313-scrollbar">
-<div class="L30313_table_div">
+                    <div class="L30313-scrollbar" id="L30313_masterTable">
 
-    <table id="L30313_masterTable" class="L30313_table">
-        @if ((Model.DrinkData != null) && (Model.DrinkData.DrinkList != null))
-        {
-            for (int i = 0; i < Model.DrinkData.DrinkList.Length; i++)
-            {
-                L30313_Drink rData = Model.DrinkData.DrinkList[i];
-                // 呈茶不要は省く
-                if (rData.cdDrink == "00")
-                {
-                    continue;
-                }
-                <tr id="L30313_@rData.cdDrink">
-
-                <td id="L30313_trdispNo_@rData.cdDrink" class="L30313_tr1 L30313_tr L3-txt-Disable">@rData.dispOrder</td>
-                <td class="L30313_tr2 L30313_tr">L30313_@rData.cdDrink</td>
-                <td id="L30313_trDrName_@rData.cdDrink" class="L30313_tr3 L30313_tr L3-txt-Disable">@rData.drinkName</td>
-                <td class="L30313_tr4 L30313_tr">
-                    <input id="L30313_chkID_@rData.cdDrink" class="L3-chk L3-chk-light" type="checkbox" name="example" @rData.kbDisp>
-                    <label class="L3-chk-btn" for="L30313_chkID_@rData.cdDrink"></label>
-                </td>
-                <td class="L30313_tr5">
-                    <input id="L30313_btnSortUp_@rData.cdDrink" class="L3-btn L30313-btn" type="button" value="↑" />
-                </td>
-                <td class="L30313_tr6">
-                    <input id="L30313_btnSortDown_@rData.cdDrink" class="L3-btn L30313-btn" type="button" value="↓" />
-                </td>
-                <td class="L30313_tr7">
-                    <input id="L30313_chkRowDel_@rData.cdDrink" class="L3-chk-btn L30313-btn" type="checkbox" checked="checked" />
-                </td>
-            </tr>
-            }
-        }   
+                        @*<table id="L30313_masterTable" class="L30313_table">*@
+                            @if ((Model.DrinkData != null) && (Model.DrinkData.DrinkList != null))
+                            {
+                                for (int i = 0; i < Model.DrinkData.DrinkList.Length; i++)
+                                {
+                                    L30313_Drink rData = Model.DrinkData.DrinkList[i];
+                                    // 呈茶不要は省く
+                                    if (rData.cdDrink == "00")
+                                    {
+                                        continue;
+                                    }
+                                    
+                                <div id="L30313_tr_@rData.cdDrink" class="L30313-Add-Drink-tr2">
+                                    <div class="L30313-Add-Drink-td1">
+                                        <div class="L30313-Add-Drink-td1-btn" id="L30313_trdispNo_@rData.cdDrink">
+                                            @rData.dispOrder
+                                        </div>
+                                    </div>
+                                    <div class="L30313-Add-Drink-td2">
+                                        <div>
+                                            <input class="L30313-Add-Drink-td2-bar" type="image" src="../Image/verticalline1.png" />
+                                        </div>
+                                    </div>
+                                    <div class="L30313-Add-Drink-td3">
+                                        <div id="L30313_trDrName_@rData.cdDrink" style="font-size: 25pt; color: white;">
+                                            @rData.drinkName
+                                        </div>
+                                    </div>
+                                    <div class="L30313-Add-Drink-td2">
+                                        <div>
+                                            <input class="L30313-Add-Drink-td2-bar" type="image" src="../Image/verticalline1.png" />
+                                        </div>
+                                    </div>
+                                    <div class="L30313-Add-Drink-td4">
+                                        <div id="L30313_trDrNameAW_@rData.cdDrink" style="font-size: 25pt; color: white;">
+                                            @rData.drinkNameAW
+                                        </div>
+                                    </div>
+                                    <div class="L30313-Add-Drink-td5">
+                                        <input id="L30313_chkID_@rData.cdDrink" class="L3-chk L3-chk-light" type="checkbox" @rData.kbDisp>
+                                        <label class="L3-chk-btn" for="L30313_chkID_@rData.cdDrink"></label>
+                                    </div>
+                                    <div class="L30313-Add-Drink-td6">
+                                        <input id="L30313_btnSortUp_@rData.cdDrink" class="L3-btn L30313-btn" type="button" value="↑" />
+                                        <input id="L30313_btnSortDown_@rData.cdDrink" class="L3-btn L30313-btn" type="button" value="↓" />
+                                    </div>
+                                    <div class="L30313-Add-Drink-td7">
+                                        <input id="L30313_chkRowDel_@rData.cdDrink" class="L3-chk-btn L30313-btn" type="checkbox" />
+                                    </div>
+                                </div>
+                                }
+                            }
+                    </div>
+                </div>
+            </td>
+            <td style="height: 100%; width:1%"></td>     <!-- 余白 -->
+            <td style="height: 100%; width: 15%;margin-left:1%;">
+                <div class="L30313-Area2">
+                    <div class="L30313-Head">
+                        <div style="height:100%;padding-top:8%;">管理</div>
+                    </div>
+                    <div class="L30313-Body">
+                        <div id="L30313_btnRegist" class="L30313-menu-btn">
+                            <div >更新</div>
+                            <input type="image" src="../Image/update1.png"/>
+                        </div>
+                        
+                        <div id="L30313_btnClose" class="L30313-menu-btn">
+                            <div style="font-size:18pt;">キャンセル</div>
+                            <input type="image" src="../Image/cancel1.png"/>
+                        </div>
+                    </div>
+                </div>
+            </td>
+            <td style="height: 100%; width: 29%"></td>   <!-- 余白 -->
+        </tr>
     </table>
-</div>
-</div>
-<div class="L30313_Regist">
-    <input id="L30313_btnClose" class="L3-btn L30313-btn" type="button" value="キャンセル" />
-    <input id="L30313_btnRegist" class="L3-btn L30313-btn"  type="button" value="登     録" />
-</div>
-
 </div>

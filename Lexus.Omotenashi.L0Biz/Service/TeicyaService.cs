@@ -185,10 +185,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 呈茶指示区分
             string KbTeicyaSiji = (sevInfo.instructKbn == L3Constant.DB.KB_TSIJIOPR.REGIST) ? L3Constant.DB.KB_TSIJI.DOING : L3Constant.DB.KB_TSIJI.NONE;
 
-            string dbaccess = "UpdateTeicyaSiji";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
             int ret = this.DbContext.TeicyaRepository.UpdateTeicyaSiji(kaisyaCd, tenpoCd, sevInfo.rttCd, sevInfo.chipNo, KbTeicyaSiji, now);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             return ret;
         }
@@ -204,10 +201,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns></returns>
         private int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo sevInfo, DateTime now)
         {
-            string dbaccess = "InsertTeicyaSiji";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
             int ret = this.DbContext.TeicyaRepository.InsertTeicyaSiji(kaisyaCd, tenpoCd, sevInfo.rttCd, sevInfo.chipNo, sevInfo.instructKbn, now);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             return ret;
         }
@@ -238,7 +232,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string L03Block = "L03";  // TODO:
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             var settingMaster = this.DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L03Block);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             // 設定値マスタの情報を変数へ格納
             var nextTeicyaTime = ""; // 設定値マスタ: 次回呈茶予定までの間隔
@@ -341,11 +334,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private int UpdateVisitorTenpoInfo(string kaisyaCd, string tenpoCd, 
             ServingResultInfo sr, string nextTeicyaTime, string isTeicyaTime)
         {
-            string dbaccess = "UpdateVisitorTenpoInfo";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
             int ret = this.DbContext.TeicyaRepository.UpdateVisitorTenpoInfo(kaisyaCd, tenpoCd,
                 sr.RttCd,sr.RchipNo, sr.TableNo, L3Constant.DB.KB_TSIJI.NONE, nextTeicyaTime, isTeicyaTime);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             return ret;
         }
@@ -361,11 +351,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private int UpdateVisitorStatus(string kaisyaCd, string tenpoCd, 
             ServingResultInfo sr, CustomerInfoArray ci)
         {
-            string dbaccess = "UpdateVisitorStatus";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
             int ret = this.DbContext.TeicyaRepository.UpdateVisitorStatus(kaisyaCd, tenpoCd,
                 sr.RttCd, ci.CstmrCd, ci.HuyoKbn, ci.DrinkId);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             return ret;
         }
@@ -379,11 +366,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="ci"></param>
         private void InsertTeicyaActualHistory(string kaisyaCd, string tenpoCd, ServingResultInfo sr, CustomerInfoArray ci)
         {
-            string dbaccess = "InsertTeicyaActualHistory";
-            SqlTraceLog(LogDiv.SQL_START, dbaccess);
             int ret = this.DbContext.TeicyaRepository.InsertTeicyaActualHistory(kaisyaCd, tenpoCd,
                 sr.RttCd, ci.CstmrCd, ci.DrinkId, sr.TAreaCd, sr.TableNo);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
         }
 
         #endregion

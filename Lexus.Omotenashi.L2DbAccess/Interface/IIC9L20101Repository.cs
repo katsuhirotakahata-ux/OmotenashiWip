@@ -110,5 +110,20 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="CdCstmr"></param>
         /// <returns></returns>
         DataTable GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
+        /// 顧客予備区分を設定する
+        /// </summary>
+        /// <param name="kokyakuId">顧客ID</param>
+        DataTable GetKokyakuYobi(decimal kokyakuId); 
+
+        /// <summary>
+        /// ゲートカメラマスタ情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdGcamera"></param>
+        /// <returns></returns>
+        DataTable GetGetoCameraMaster(string kaisyaCd, string tenpoCd, string cdGcamera);
     }
 }

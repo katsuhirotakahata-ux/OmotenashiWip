@@ -131,8 +131,8 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AtscLoginController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\DebugWebServiceController.cs" />
     <Compile Include="Controllers\DummyLoginController.cs" />
-    <Compile Include="Controllers\DummyLoginTestController.cs" />
     <Compile Include="Controllers\OC9L00206Controller.cs" />
     <Compile Include="Controllers\OC9L00207Controller.cs" />
     <Compile Include="Controllers\OC9L00208Controller.cs" />
@@ -224,6 +224,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\toku.png">
       <Link>Image\toku.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
+      <Link>Scripts\Common.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00203.js">
       <Link>Scripts\OC9L00203.js</Link>
@@ -406,7 +409,9 @@
     <Content Include="Scripts\SC9L30321.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Scripts\SC9L30328.js" />
-    <Content Include="Web.config" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
@@ -437,6 +442,7 @@
     <Content Include="Views\Shared\_PopupLayout.cshtml" />
     <Content Include="Views\SC9L30313\Index.cshtml" />
     <Content Include="Views\SC9L30328\Index.cshtml" />
+    <Content Include="Views\DebugWebService\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

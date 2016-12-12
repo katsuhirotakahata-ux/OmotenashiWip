@@ -28,7 +28,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public List<OC9L00216DTO.OC9L00216_Drink_DTO> GetTeicyaMaster(string kaisyaCd, string tenpoCd)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("-- 呈茶実績登録画面(OC9L00216)");
+            sb.AppendLine("-- 呈茶実績登録画面(OC9L00216-1)");
             sb.AppendLine("SELECT");
             sb.AppendLine("	CD_DRINK,");
             sb.AppendLine("	MJ_DNAME");
@@ -67,7 +67,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetCustomerData(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("-- 呈茶実績登録画面(OC9L00216)");
+            sb.AppendLine("-- 呈茶実績登録画面(OC9L00216-2)");
             sb.AppendLine("SELECT");
             sb.AppendLine("  L227T.CD_CSTMR,");
             sb.AppendLine("  L226T.MJ_SKAOIMG,");
@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public OC9L00216DTO.OC9L00216_MyLocation_DTO GetMyLocation(string kaisyaCd, string tenpoCd, decimal rttCd, decimal rchipNo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("-- 呈茶実績登録画面(OC9L00216)");
+            sb.AppendLine("-- 呈茶実績登録画面(OC9L00216-3)");
             sb.AppendLine("SELECT");
             sb.AppendLine("  L301M.CD_TAREA,");
             sb.AppendLine("  L301M.MJ_TANAME,");
@@ -147,7 +147,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public List<OC9L00216DTO.OC9L00216_TableNo_DTO> GetTableNo(string kaisyaCd, string tenpoCd, decimal rttCd, decimal rchipNo)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("-- 呈茶実績登録画面(OC9L00216)");
+            sb.AppendLine("-- 呈茶実績登録画面(OC9L00216-4)");
             sb.AppendLine("SELECT");
             sb.AppendLine("  L302M.CD_TABLENO");
             sb.AppendLine("FROM");

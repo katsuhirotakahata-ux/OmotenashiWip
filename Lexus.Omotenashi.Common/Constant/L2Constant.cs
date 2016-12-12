@@ -11,7 +11,7 @@ namespace Lexus.Omotenashi.Common.Constant
     /// </summary>
     public class L2Constant
     {
-        #region 顔通知履歴(TVWL226T) 定数値
+        #region 来店目的(TVWL221M) 定数値
 
         /// <summary>
         /// 来店目的マスタクラス
@@ -293,9 +293,14 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string NonNotification = "50";
 
                 /// <summary>
-                /// 対象外
+                /// 対象外(来店中)
                 /// </summary>
-                public static readonly string Excluded = "90";
+                public static readonly string ExcludedOfVisit = "90";
+
+                /// <summary>
+                /// 対象外(非通知)
+                /// </summary>
+                public static readonly string ExcludedOfNonNotify = "91";
             }
 
             /// <summary>
@@ -415,6 +420,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 登録済
                 /// </summary>
                 public static readonly string Registered = "4";
+
+                /// <summary>
+                /// 非通知
+                /// </summary>
+                public static readonly string NonNotify = "8";
 
                 /// <summary>
                 /// 削除

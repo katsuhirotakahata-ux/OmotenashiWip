@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Xml;
 using Lexus.Omotenashi.L2Biz.Models;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L2Biz.Service.Interface
 {
@@ -186,5 +187,20 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <returns>陸支名称DB存在有無</returns>
         /// <remarks></remarks>
         int CheckRikush(string rikush);
+
+        /// <summary>
+        /// 顧客予備区分を設定する
+        /// </summary>
+        /// <param name="kokyakuId">顧客ID</param>
+        /// <param name="customerEntity">顧客Entity</param>
+        void SetKokyakuYobi(decimal kokyakuId, ref L0DbAccess.DTO.TVWL010TDTO customerEntity);
+
+        /// <summary>
+        /// ゲートコードを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdGcamera"></param>
+        string GetGetoCd(string kaisyaCd, string tenpoCd, string cdGcamera);
     }
 }

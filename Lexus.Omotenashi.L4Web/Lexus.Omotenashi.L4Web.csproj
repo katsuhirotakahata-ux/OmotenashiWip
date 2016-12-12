@@ -151,6 +151,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00203.css">
       <Link>Content\OC9L00203.css</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00204.css">
+      <Link>Content\OC9L00204.css</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\OC9L00206.css">
       <Link>Content\OC9L00206.css</Link>
     </Content>
@@ -198,6 +201,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\toku.png">
       <Link>Image\toku.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\Common.js">
+      <Link>Scripts\Common.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\OC9L00203.js">
       <Link>Scripts\OC9L00203.js</Link>

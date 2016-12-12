@@ -15,7 +15,7 @@ namespace Lexus.Omotenashi.L1DbAccess
     class UpdLastestUpdateRepository : BaseRepository, IUpdLastestUpdateRepository
     {
         // プログラムID定数
-        const string strProgramId = "AC9L10102";
+        const string strProgramId = "BC9L10104";
         #region コンストラクタ
         public UpdLastestUpdateRepository(BaseDbAccessContext context)
             : base(context)

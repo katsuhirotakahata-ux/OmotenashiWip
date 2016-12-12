@@ -6,9 +6,10 @@ using System.Xml.Serialization;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
-using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Xml;
@@ -121,12 +122,12 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
                 if (xmlData.Head == null)
                 {
-                    throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
                 }
 
                 if (xmlData.Detail == null)
                 {
-                    throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
+                    throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
                 }
 
                 // 送信日付
@@ -149,11 +150,35 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns></returns>
         public void GetAndUpdateFaceLinkingInfo(string CdKaisya, string CdTenpo, ref IC9L20136ResponseXmlData.ResultLinkingKaoImageList resultList)
         {
+            List<IC9L20136ResponseXmlData.ResultLinkingInformation> list = new List<IC9L20136ResponseXmlData.ResultLinkingInformation>();
+            
+            //非通知情報取得
+            DataTable dtKaoHtt = this.DbContext.IC9L20136Repository.GetNonNotifFaceInfo(CdKaisya, CdTenpo);
+
+            foreach (DataRow item in dtKaoHtt.Rows)
+            {
+                if (string.IsNullOrEmpty(item["CD_KAOTOROKU"].ToString()) ||
+                    string.IsNullOrEmpty(item["CD_KAOHTT"].ToString()) ||
+                    string.IsNullOrEmpty(item["MJ_SKAOIMG"].ToString()))
+                {
+                    Log.Error("顔非通知ID(" + item["CD_KAOHTT"].ToString() + ")に不正データが存在する");
+                }
+                else
+                {
+                    list.Add(new IC9L20136ResponseXmlData.ResultLinkingInformation()
+                    {
+                        IdKaoTouroku = item["CD_KAOTOROKU"].ToString(),
+                        IdCustomer = "0",
+                        IdKaoTuuti = item["CD_KAOTUTI"].ToString(),
+                        MjKaoImageSPath = item["MJ_SKAOIMG"].ToString(),
+                        IdNonNotification = item["CD_KAOHTT"].ToString()
+                    });
+                }
+            }
 
             // 顔認証紐付結果取得
             DataTable dt = this.DbContext.IC9L20136Repository.GetFaceLinkingInfo(CdKaisya, CdTenpo);
 
-            List<IC9L20136ResponseXmlData.ResultLinkingInformation> list = new List<IC9L20136ResponseXmlData.ResultLinkingInformation>();
             foreach (DataRow dr in dt.Rows)
             {
                 if (string.IsNullOrEmpty(dr["CD_KAOTOROKU"].ToString()) ||
@@ -169,7 +194,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         IdKaoTouroku = dr["CD_KAOTOROKU"].ToString(),
                         IdCustomer = dr["CD_CSTMR"].ToString(),
                         IdKaoTuuti = dr["CD_KAOTUTI"].ToString(),
-                        MjKaoImageSPath = dr["MJ_SKAOIMG"].ToString()
+                        MjKaoImageSPath = dr["MJ_SKAOIMG"].ToString(),
+                        IdNonNotification = "0"
                     };
                     list.Add(ri);
                 }
@@ -185,7 +211,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             }
             catch (Exception)
             {
-                throw new L2WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
+                throw new WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
             }
         }
 

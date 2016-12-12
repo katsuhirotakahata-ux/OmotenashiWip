@@ -28,7 +28,37 @@ SC9L20115 = {
         // ローディングアイコン種別：顔画像エリア
         LOAD_TYPE_FACE: "3"
     },
-    SC9L00402ControllerPath : "/SC9L00402"
+    ACTIONS : {
+        // 受付詳細を開く際の排他制御
+        CAN_OPEN_DETAILS: "",
+        // 来店通知チップ削除取消
+        DELETE_CANCEL_VISITCHIP: "",
+        // 来店通知チップ削除
+        DELETE_VISITCHIP: "",
+        // 顔写真削除
+        FACECHIP_DELETE: "",
+        // ゲートカメラ情報取得
+        GET_GATECAMERAINFO: "",
+        // 来店通知チップ非通知解除
+        HITUTICANCEL_VISITCHIP: "",
+        // 受付完了
+        RECEPTION_COMPLETION: "",
+        // アンドンエリアのリロード
+        RELOAD_ANDON_AREA: "",
+        // 顔認識エリアのリロード
+        RELOAD_FACE_AREA: "",
+        // 来店通知情報エリアのリロード
+        RELOAD_NOTIFYVISIT_AREA: "",
+        // 来店通知チップの検索
+        SEARCH_RAITENCHIP: "",
+        // 顔画像ドラッグ＆ドロップ
+        UPDATE_FACEDRAG: "",
+        // 顔画像ドラッグ＆ドロップ
+        FACECHIP_NON_NOTIFY_SETTING: ""
+    },
+    SC9L20116ControllerPath: "/SC9L20116",
+    SC9L20124ControllerPath: "/SC9L20124",
+    SC9L20145ControllerPath: "/SC9L20145"
 }
 
 $(function () {
@@ -119,6 +149,13 @@ $(function () {
             // 表示中の場合は閉じる
             SC9L00402.Hide();
         }
+
+        // 非通知設定管理(顔認証)
+        if ($('#POPUP_SC9L20145').is(':visible')) {
+            $('#overlay').hide();
+            // 表示中の場合は閉じる
+            SC9L20145ClosePopUp();
+        }
     });
 
     /////////////////////////////////////////////////////////////////////////
@@ -176,7 +213,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "SearchRaitenChip",
+            SC9L20115.ACTIONS.SEARCH_RAITENCHIP,
             postParam
         ).done(function (data) {
 
@@ -235,7 +272,7 @@ $(function () {
             };
 
             L2Common.executePost(
-                "GetGateCameraInfo",
+                SC9L20115.ACTIONS.GET_GATECAMERAINFO,
                 postParam
             ).done(function (data) {
                 $("#GateCameraSetting").html(data);
@@ -347,7 +384,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "ReceptionCompletion",
+            SC9L20115.ACTIONS.RECEPTION_COMPLETION,
             postParam
         ).done(function (data) {
             if (data.ResultCode != "0") {
@@ -384,7 +421,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "CanOpenDetails",
+            SC9L20115.ACTIONS.CAN_OPEN_DETAILS,
             postParam
         ).done(function (data) {
             if (data.ResultCode != "0") {
@@ -417,7 +454,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "DeleteVisitChip",
+            SC9L20115.ACTIONS.DELETE_VISITCHIP,
             postParam
         ).done(function (data) {
             if (data.ResultCode != "0") {
@@ -444,7 +481,7 @@ $(function () {
         var targetChip = $(this).parents(".visitChip");
         var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
 
-        var frame = $('<iframe id="POPUP_SC9L20124" class="popup" src="../SC9L20124/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+        var frame = $('<iframe id="POPUP_SC9L20124" class="popup" src="' + SC9L20115.SC9L20124ControllerPath + '/Index?NotifyVisitId=' + RaitenTutiId + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
         $("#mainArea").append(frame);
         $('#divLoadingIcon').show();
@@ -473,7 +510,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "DeleteCancelVisitChip",
+            SC9L20115.ACTIONS.DELETE_CANCEL_VISITCHIP,
             postParam
         ).done(function (data) {
             if (data.ResultCode != "0") {
@@ -510,7 +547,7 @@ $(function () {
         };
 
         L2Common.executePost(
-            "HitutiCancelVisitChip",
+            SC9L20115.ACTIONS.HITUTICANCEL_VISITCHIP,
             postParam
         ).done(function (data) {
             if (data.ResultCode != "0") {
@@ -536,15 +573,15 @@ $(function () {
         ReloadFaceArea(false);
     });
 
-    //顔削除ボタンへの顔画像チップdroppableイベント
-    $(".faceChipDeleteBtn").droppable({
+    //顔非通知設定ボタンへの顔画像チップdroppableイベント
+    $(".faceChipNonNotifyBtn").droppable({
         accept: ".faceChip",
         tolerance: "touch",
         classes: {
             "ui-droppable-hover": "draggableIn"
         },
         drop: function (event, ui) {
-            FaceDragDeleteBtn($("#KaoTutiId", ui.draggable).val());
+            FaceDragNonNotifySettingBtn($("#KaoTutiId", ui.draggable).val());
         }
     });
 
@@ -555,6 +592,26 @@ $(function () {
         var targetChip = $(this).parents(".faceChip");
 
         FaceDragDeleteBtn(targetChip.find("#KaoTutiId").val());
+    });
+
+    // 非通知ボタン押下
+    $(document).on("click", ".faceChipNonNotifyListBtn", function () {
+
+        // パラメータ作成
+        var targetChip = $(this).parents(".visitChip");
+        var RaitenTutiId = $(targetChip).find("#RaitenTutiId").val();
+
+        var frame = $('<iframe id="POPUP_SC9L20145" class="popup" src="' + SC9L20115.SC9L20145ControllerPath + '/Index" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+
+        $("#mainArea").append(frame);
+        $('#divLoadingIcon').show();
+
+        frame.load(function () {
+            $('#divLoadingIcon').hide();
+            $('#overlay').show();
+            $(this).show();
+        });
+
     });
 });
 
@@ -577,11 +634,12 @@ function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cam
         RaitenTutiId: raitenTutiId,
         KokyakuId: kokyakuId,
         UseKokyakuId: useKokyakuId,
-        CameraCode: cameraCode
+        CameraCode: cameraCode,
+        DropChipArea: $(".tabHeader.active").data("idx") + ""
     };
 
     L2Common.executePost(
-        "UpdateFaceDrag",
+        SC9L20115.ACTIONS.UPDATE_FACEDRAG,
         postParam
     ).done(function (data) {
         if (data.ResultCode != "0") {
@@ -613,7 +671,34 @@ function FaceDragDeleteBtn(kaoTutiId) {
     };
 
     L2Common.executePost(
-        "FaceChipDelete",
+        SC9L20115.ACTIONS.FACECHIP_DELETE,
+        postParam
+    ).done(function (data) {
+        if (data.ResultCode != "0") {
+            // 異常終了時
+            ShowMessage(data.Message);
+        }
+
+        // 顔エリア更新
+        ReloadFaceArea(false);
+    }).fail(function (data) {
+    }).always(function (data) {
+    });
+}
+
+// 顔写真ドラッグ処理(非通知ボタン)
+function FaceDragNonNotifySettingBtn(kaoTutiId) {
+
+    // ロードアイコン表示
+    OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
+    isOperation = true;
+
+    var postParam = {
+        KaoTutiId: kaoTutiId
+    };
+
+    L2Common.executePost(
+        SC9L20115.ACTIONS.FACECHIP_NON_NOTIFY_SETTING,
         postParam
     ).done(function (data) {
         if (data.ResultCode != "0") {
@@ -651,7 +736,7 @@ function OpenReceptionDetail(targetChip)
     }
 
     var frame =
-        $('<iframe id="POPUP_SC9L20116" class="popup" src="../SC9L20116/Index?KaisyaCode=' + KaisyaCode
+        $('<iframe id="POPUP_SC9L20116" class="popup" src="' + SC9L20115.SC9L20116ControllerPath + '/Index?KaisyaCode=' + KaisyaCode
             + '&TenpoCode=' + TenpoCode
             + '&RaitenTutiId=' + RaitenTutiId
             + '&RaitenMokutekiCode=' + RaitenMokutekiCode
@@ -717,7 +802,7 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
 
     // 来店通知リスト取得
     L2Common.executePost(
-        "ReloadNotifyVisitArea",
+        SC9L20115.ACTIONS.RELOAD_NOTIFYVISIT_AREA,
         param
     ).done(function (data) {
         updateTag.html(data);
@@ -733,7 +818,7 @@ function ReloadAndonArea() {
 
     // アンドン情報取得      
     L2Common.executePost(
-        "ReloadAndonArea",
+        SC9L20115.ACTIONS.RELOAD_ANDON_AREA,
         null
     ).done(function (data) {
         $("#VisitNotifyAndonArea").html(data);
@@ -754,7 +839,7 @@ function ReloadFaceArea(isDispLoading) {
     };
 
     L2Common.executePost(
-        "ReloadFaceArea",
+        SC9L20115.ACTIONS.RELOAD_FACE_AREA,
         postParam
     ).done(function (data) {
         $("#FaceListArea").html(data);
@@ -866,6 +951,9 @@ function PushReload(tutiId, cameraCode) {
     // 「来店」タブ更新
     if (setList[2] == "1" && selectTub == "1") {
         ReloadChipArea("1", cameraCode, true);
+        if (tutiId == "2100") {
+            audio.play();
+        }
     }
     else if (setList[2] == "1" && selectTub != "1") {
         
@@ -960,6 +1048,9 @@ function SC9L20124ClosePopUp() {
     setTimeout(function () {
         $("#POPUP_SC9L20124").remove();
     }, 1000);
+
+    // 来店エリア更新
+    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
 }
 
 // SC9L20115 受付詳細画面クローズ
@@ -970,4 +1061,20 @@ function SC9L20116ClosePopUp() {
     setTimeout(function () {
         $("#POPUP_SC9L20116").remove();
     }, 1000);
+
+    // 来店エリア更新
+    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+}
+
+// SC9L20145_非通知設定管理(顔認証)画面クローズ
+function SC9L20145ClosePopUp() {
+    $("#POPUP_SC9L20145").hide();
+    $('#overlay').hide();
+
+    setTimeout(function () {
+        $("#POPUP_SC9L20145").remove();
+    }, 1000);
+
+    // 顔画像エリア更新
+    ReloadFaceArea(false);
 }

@@ -135,7 +135,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KjSyainMei = dto.KjSyainMei,
                 CdSyozoTen = dto.CdSyozoTen,
                 CdDealer = splited[1],
-                DdSaisinUp = dto.DdSaisinUp,
             };
             return userInfo;
         }

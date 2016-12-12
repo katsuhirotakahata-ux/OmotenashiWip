@@ -156,7 +156,7 @@ OC9L00212.setModel = function (data) {
     });
 
     $("#InputAssistance li").click(function () {
-        $("#sntagymeMj").val($("#sntagymeMj").val() + $(this).data("value"));
+        $("#sntagymeMj").val($("#sntagymeMj").val() + $(this).data("value") + "\n");
     });
 
     $("#sntagymeMj").bind('input propertychange', function (e) {

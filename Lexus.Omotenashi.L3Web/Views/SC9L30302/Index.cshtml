@@ -51,8 +51,20 @@
         L30302Model.Setting.PathPrefix = '@WebUtil.PathPrefix.Replace("~", "")';
         L30302Model.Setting.AutoRefreshInterval = '@ViewBag.AutoRefreshInterval';
         L30302Model.Setting.FaceCameraImagePathBase = '@ViewBag.FaceCameraImagePathBase';
+        L30302Model.Setting.IsTakaoka = '@ViewBag.IsTakaoka';
+
+        L30302Model.Setting.ErrMsg[0] = '@ViewBag.ErrMsg0'; // 退店登録API失敗時のエラーメッセージ
+        L30302Model.Setting.ErrMsg[1] = '@ViewBag.ErrMsg1'; // エリア移動失敗時のエラーメッセージ
+        L30302Model.Setting.ErrMsg[2] = '@ViewBag.ErrMsg2'; // SC社員紐づけAPI失敗時のエラーメッセージ
+        L30302Model.Setting.ErrMsg[3] = '@ViewBag.ErrMsg3'; // SC社員紐づけ解除API失敗時のエラーメッセージ
+        L30302Model.Setting.ErrMsg[4] = '@ViewBag.ErrMsg4'; // 満席状態登録API失敗時のエラーメッセージ
     </script>
 }
+
+<!-- Loading -->
+<div id="L30302-divLoadingIcon" style="visibility:hidden">
+    <img id="L30302-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+</div>
 
 <div id="L30302-main-area" class="L3-Display">
 

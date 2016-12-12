@@ -4,6 +4,7 @@ using System.Runtime.Serialization;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
@@ -34,28 +35,49 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 画面表示
         /// </summary>
-        /// <param name="seiriNo">登録No整理番号</param>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
         /// <returns>View</returns>
         public ActionResult Index(string cdKaisya, string cdTenpo)
         {
-            Log.Trace(LogUtil.CreateCommonStartMsg(cdKaisya, cdTenpo));
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
             var staffId = HttpContext.Request.Params["cdSyain"];
 
-            var ck = CreateCommonKey();
-            Model = Context.SC9L30321.GetStaffSchedule(ck, staffId);
+            try
+            {
+                Model = Context.SC9L30321.GetStaffSchedule(ck, staffId);
 
-            Model.WorkCategoryList = new List<SC9L30321Model.WorkCategory>();
-            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("出勤", L3Constant.DB.KB_SCHEDULE.OFFICE_IN));
-            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("外出", L3Constant.DB.KB_SCHEDULE.GOING_OUT));
-            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("退勤", L3Constant.DB.KB_SCHEDULE.OFFICE_OUT));
-            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("休暇", L3Constant.DB.KB_SCHEDULE.HOLIDAY));
-            Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("応対", L3Constant.DB.KB_SCHEDULE.SERVING));
+                Model.WorkCategoryList = new List<SC9L30321Model.WorkCategory>();
+                Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("出勤", L3Constant.DB.KB_SCHEDULE.OFFICE_IN));
+                Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("外出", L3Constant.DB.KB_SCHEDULE.GOING_OUT));
+                Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("退勤", L3Constant.DB.KB_SCHEDULE.OFFICE_OUT));
+                Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("休暇", L3Constant.DB.KB_SCHEDULE.HOLIDAY));
+                Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("応対", L3Constant.DB.KB_SCHEDULE.SERVING));
 
-            Model.StaffId = staffId;
-            Model.StaffName = HttpContext.Request.Params["staffName"];
+                Model.StaffId = staffId;
+                Model.StaffName = HttpContext.Request.Params["staffName"];
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(cdKaisya, cdTenpo));
+                ViewBag.errMsg0 = Message[Msg.MSG30321001];
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return View(Model);
         }
 
@@ -66,40 +88,48 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns>View</returns>
         public ActionResult RegistStaffSchedule(string scId, string date, string detail, string category, string startDate, string endDate)
         {
-            int ret = ReturnCode.SUCCESS;
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            string ret = "OK";
             try
             {
                 Context.Start();
-                var ck = CreateCommonKey();
-
-                Log.Trace(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
 
                 // SCスケジュール登録
-                ret = Context.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
+                int res = Context.SC9L30321.RegistStaffSchedule(ck, scId, detail, category, startDate, endDate);
+                if (res != ReturnCode.SUCCESS) 
+                {
+                    ret = "err";
+                }
                 // SC在店設定変更通知
                 Context.L3PushNotify.SendNotifyScScheduleSet(FUNC_ID, ck);
 
-                Log.Trace(LogUtil.CreateCommonStartMsg(ck.KaisyaCd, ck.TenpoCd));
                 Context.Success();
             }
             catch (ArgumentException ex)
             {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                ret = "err";
                 Context.Abort();
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                ret = ReturnCode.ERR_ARG;
             }
             catch (ApplicationException ex)
             {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                ret = "err";
                 Context.Abort();
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                ret = ReturnCode.ERR_SEQUENCE;
             }
             catch (Exception ex)
             {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                ret = "err";
                 Context.Abort();
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                ret = ReturnCode.ERR_SEQUENCE;
             }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Json(ret);
         }
     }

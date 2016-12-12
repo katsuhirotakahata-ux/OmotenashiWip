@@ -1,12 +1,13 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
-using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System;
@@ -401,7 +402,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             if (result < 1)
             {
-                throw new L2WebServiceException(WebServiceUtil.ErrorType.Update + "01", WebServiceUtil.ErrorTypeMessage.Update);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Update + "01", WebServiceUtil.ErrorTypeMessage.Update);
             }
 
             return result;
@@ -562,6 +563,45 @@ namespace Lexus.Omotenashi.L2Biz.Service
             //生成したResponseオブジェクトを返却
             return createResponse;
         }
+
+        /// <summary>
+        /// 顧客予備区分を設定する
+        /// </summary>
+        /// <param name="kokyakuId">顧客ID</param>
+        /// <param name="customerEntity">顧客Entity</param>
+        public void SetKokyakuYobi(decimal kokyakuId, ref L0DbAccess.DTO.TVWL010TDTO customerEntity) 
+        {
+            DataTable dt = this.DbContext.IC9L20101Repository.GetKokyakuYobi(kokyakuId);
+
+            if (dt.Rows.Count == 0)
+            {
+                return;
+            }
+
+            customerEntity.KjKyayobi1 = dt.Rows[0]["KJ_KYYOBIT1"].ToString();
+            customerEntity.KjKyyobit1 = dt.Rows[0]["KJ_KYAYOBI1"].ToString();
+            customerEntity.KjKyayobi2 = dt.Rows[0]["KJ_KYYOBIT2"].ToString();
+            customerEntity.KjKyyobit2 = dt.Rows[0]["KJ_KYAYOBI2"].ToString();
+        }
+
+        /// <summary>
+        /// ゲートコードを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdGcamera"></param>
+        public string GetGetoCd(string kaisyaCd, string tenpoCd, string cdGcamera)
+        {
+            var ret = string.Empty;
+            DataTable dt = this.DbContext.IC9L20101Repository.GetGetoCameraMaster(kaisyaCd, tenpoCd, cdGcamera);
+
+            if (dt != null && dt.Rows.Count != 0)
+            {
+                ret = dt.Rows[0]["CD_GETO"].ToString();
+            }
+            return ret;
+        }
+
         #endregion
 
         #region 非公開関数

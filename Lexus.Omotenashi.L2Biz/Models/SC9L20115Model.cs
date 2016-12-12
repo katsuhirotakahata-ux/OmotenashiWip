@@ -80,5 +80,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// ゲートカメラ情報リスト
         /// </summary>
         public List<SC9L20115GateCameraData> GateCameraList { get; set; }
+
+        /// <summary>
+        /// カメラ設定画面表示フラグ
+        /// </summary>
+        public string isDispGKSetting { get; set; }
     }
 }

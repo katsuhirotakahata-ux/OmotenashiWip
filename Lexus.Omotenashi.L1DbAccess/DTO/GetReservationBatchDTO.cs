@@ -124,36 +124,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string MJDAISYAME { get; set; }
 
         /// <summary>
-        /// 代車登録NO陸支コード
-        /// </summary>
-        [Column("CD_DNORIKUSI")]
-        public string CDDNORIKUSI { get; set; }
-
-        /// <summary>
-        /// 代車登録NO陸支名称
-        /// </summary>
-        [Column("KJ_DRIKUSIM")]
-        public string KJDRIKUSIM { get; set; }
-
-        /// <summary>
-        /// 代車登録NO車種コード
-        /// </summary>
-        [Column("KB_DNOSYASYU")]
-        public string KBDNOSYASYU { get; set; }
-
-        /// <summary>
-        /// 代車登録NO業態コード
-        /// </summary>
-        [Column("CD_DNOGYOTAI")]
-        public string CDDNOGYOTAI { get; set; }
-
-        /// <summary>
-        /// 代車登録NO整理番号
-        /// </summary>
-        [Column("NO_DNOSEIRI")]
-        public string NODNOSEIRI { get; set; }
-
-        /// <summary>
         /// 一見お客様名
         /// </summary>
         [Column("MJ_ICHKKKJ")]
@@ -568,5 +538,24 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("KB_KYAYOB10")]
         public string KBKYAYOB10 { get; set; }
+
+        /// <summary>
+        /// ソースシステム
+        /// </summary>
+        [Column("CD_SRSYSTEM")]
+        public int CDSRCSYS { get; set; }
+
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        [Column("CD_CSTMR")]
+        public decimal? CDCSTMR { get; set; }
+
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal? CDVCL{ get; set; }
     }
 }

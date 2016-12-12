@@ -1,4 +1,5 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using Lexus.Omotenashi.L1DbAccess.Interface;
 using System;
@@ -20,7 +21,104 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
         #endregion
 
-        #region メソッド
+        /// <summary>
+        /// おもてなし_顧客基本を基幹顧客IDで取得します。
+        /// </summary>
+        /// <param name="cdDcstmr">基幹顧客ID</param>
+        /// <returns>TVWL010TDTO</returns>
+        public TVWL010TDTO GetCustomer(string cdDcstmr)
+        {
+            string sql =
+                "SELECT CD_CSTMR, CD_DCSTMR, CD_KAISYA, "
+              + "KN_OKYAKUSE, KN_OKYAKUME, KJ_OKYAKUM, "
+              + "CD_STAFFTEN, CD_STAFF, NO_TEL, NO_KEITAI, KB_SEX, "
+              + "KJ_KYYOBIT1, KJ_KYAYOBI1, KJ_KYYOBIT2, KJ_KYAYOBI2, "
+              + "CD_KAOTOROKU, MJ_SKAOIMG, MJ_LKAOIMG, "
+              + "MJ_RTMEMO "
+              + "FROM TVWL010T "
+              + "WHERE CD_DCSTMR = :CD_DCSTMR ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_DCSTMR", cdDcstmr);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            var dto = new TVWL010TDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
+        }
+
+        public List<TVWL011TDTO> GetVclList(string cdnorikusi, string kbnosyasyu, string cdnogyotai, string nonoseiri)
+        {
+            string sql =
+                " SELECT CD_VCL "
+              + "      , CD_CSTMR "
+              + "      , CD_KAISYA "
+              + "      , CD_NORIKUSI "
+              + "      , KJ_RIKUSIM "
+              + "      , KB_NOSYASYU "
+              + "      , CD_NOGYOTAI "
+              + "      , CD_NOGYOTAID "
+              + "      , NO_NOSEIRI "
+              + "      , MJ_SYAMEI "
+              + "      , MJ_COLOR "
+              + "      , DD_SYOTORO "
+              + "      , CD_HANKAISY "
+              + "      , CD_HANTENPO "
+              + "      , MJ_FRAMEKAT "
+              + "      , NO_FRAME "
+              + "   FROM TVWL011T "
+              + "  WHERE CD_NORIKUSI = :CD_NORIKUSI "
+              + "    AND KB_NOSYASYU = :KB_NOSYASYU "
+              + "    AND CD_NOGYOTAI = :CD_NOGYOTAI "
+              + "    AND NO_NOSEIRI  = :NO_NOSEIRI ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_NORIKUSI", cdnorikusi);
+            command.Add(":KB_NOSYASYU", kbnosyasyu);
+            command.Add(":CD_NOGYOTAI", cdnogyotai);
+            command.Add(":NO_NOSEIRI", nonoseiri);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            var list = new List<TVWL011TDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
+
+        }
+
+
+
+        /// <summary>
+        /// 各DBから予約情報を抽出する。
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_NowDate">処理当日</param>
+        /// <param name="CD_Kaisya">最新更新日自</param>
+        /// <param name="CD_Kaisya">最新更新日至</param>
+        /// <returns>検索した他シスＤＢのリスト</returns>
+        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        {
+            //var lstSmb = new List<GetReservationBatchDTO>();
+            var lstSmb = GetReservationBatchFromSmb(CD_Kaisya, CD_Tenpo, DD_CurrentDate, DD_LastupdateFrom, DD_LastupdateTo);
+            return lstSmb;
+
+            //var lstIcropj = GetReservationBatchFromICj(CD_Kaisya, CD_Tenpo, DD_CurrentDate, DD_LastupdateFrom, DD_LastupdateTo);
+            //var lstNoa = getReservationBatchFromNoa(CD_Kaisya, CD_Tenpo, DD_CurrentDate, DD_LastupdateFrom, DD_LastupdateTo);
+
+            //return lstSmb.Union(lstIcropj).Union(lstNoa).ToList();
+        }
+
+        #region SMB取得メソッド
         /// <summary>
         /// SMBの予約情報を抽出し、ストール予約テーブルの更新日時の昇順でリストを返します。
         /// 抽出条件：対象の会社コード、店舗コードと一致するものかつ
@@ -34,98 +132,93 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="CD_Kaisya">最新更新日自</param>
         /// <param name="CD_Kaisya">最新更新日至</param>
         /// <returns>検索した他シスＤＢのリスト</returns>
-        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        private List<GetReservationBatchDTO> GetReservationBatchFromSmb(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
-            sb.AppendLine(" S.DT_NYUUKOYT");
-            sb.AppendLine(",S.DT_SYUKOYT");
-            sb.AppendLine(",NVL(R.DD_YOTEI,TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT ELSE S.DT_NYUUKOYT END,'YYYYMMDD')) DD_YOTEI");
-            sb.AppendLine(",NVL(R.TM_YOTEI,TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT ELSE S.DT_NYUUKOYT END,'HH24MI')) TM_YOTEI");
-            sb.AppendLine(",SR.DT_SIYOST");
-            sb.AppendLine(",SR.DT_SIYOED");
-            sb.AppendLine(",R.CD_KATUMOKU");
-            sb.AppendLine(",S.KB_NOUSYA");
-            sb.AppendLine(",CM.MJ_KUBUNNAI MJ_NOUSYA");
-            sb.AppendLine(",SR.NO_SAGYJUN");
-            sb.AppendLine(",SR.KB_KOUTEI");
-            sb.AppendLine(",R.KB_SNYUUKO");
-            sb.AppendLine(",SR.KB_NYUUKO");
-            sb.AppendLine(",SR.NO_SYOHIN");
-            sb.AppendLine(",TSM.KJ_SYOHINM");
-            sb.AppendLine(",SR.CD_TEITENSB");
-            sb.AppendLine(",TSB.KJ_SEIBIMEI");
-            sb.AppendLine(",D.DT_YOYAKSTA");
-            sb.AppendLine(",DM.MJ_DAISYAME");
-            //sb.AppendLine(",DM.CD_NORIKUSI CD_DNORIKUSI");
-            //sb.AppendLine(",RKDD.KJ_RIKUSIM KJ_DRIKUSIM");
-            //sb.AppendLine(",DM.KB_NOSYASYU KB_DNOSYASYU");
-            //sb.AppendLine(",DM.CD_NOGYOTAI CD_DNOGYOTAI");
-            //sb.AppendLine(",DM.NO_NOSEIRI NO_DNOSEIRI");
-            sb.AppendLine(",S.MJ_ICHKKKJ");
-            sb.AppendLine(",S.CD_NORIKUSI");
-            sb.AppendLine(",RKD.KJ_RIKUSIM");
-            sb.AppendLine(",S.KB_NOSYASYU");
-            sb.AppendLine(",S.CD_NOGYOTAI");
-            sb.AppendLine(",S.NO_NOSEIRI");
-            sb.AppendLine(",SR22.MJ_SYAMEI");
-            sb.AppendLine(",SR22.CD_COLOR");
-            sb.AppendLine(",SYND.KJ_SYAINMEI");
-            sb.AppendLine(",SYND.CD_SYAIN");
-            sb.AppendLine(",SR22.KB_SINCYU");
-            sb.AppendLine(",SYND2.KJ_SYAINMEI STALL_KJ_SYAINMEI");
-            sb.AppendLine(",TO_CHAR(SR22.DD_SYODOTOR,'YYYY/MM/DD') DD_SYODOTOR");
-            sb.AppendLine(",TO_CHAR(SR22.DD_SYKNMANR,'YYYY/MM/DD') DD_SYKNMANR");
-            sb.AppendLine(",SD.MJ_SNTAGYME");
-            sb.AppendLine(",REPLACE(JYM.MJ_ZYUYOMEM,CHR(10),' ') MJ_ZYUYOMEM");
-            sb.AppendLine(",NYKR.NU_SOUKOUKM");
-            sb.AppendLine(",TM.KJ_TENPOMEI");
-            sb.AppendLine(",TM2.KJ_TENPOMEI MJ_STAFFTEN");
-            sb.AppendLine(",S.CD_KAISYA");
-            sb.AppendLine(",S.CD_TENPO");
-            sb.AppendLine(",S.NO_YOYAKUID");
-            sb.AppendLine(",S.CD_OKYAKU");
-            sb.AppendLine(",S.MJ_YOYKMEMO");
-            sb.AppendLine(",SR.CD_YOYKMSAI");
-            sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN");
-            sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM");
-            sb.AppendLine(",SR.MJ_GYME");
-            sb.AppendLine(",NVL(S.NO_YOYAKUID,R.CD_RAITENID) CD_RAITENID");
-            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'YYYYMMDD') H_DATE");
-            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'HH24MI') H_TIME");
-            sb.AppendLine(",SY3.KJ_SYAINMEI H_STAFF");
-            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'YYYYMMDD') N_DATE");
-            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'HH24MI') N_TIME");
-            sb.AppendLine(",SY4.KJ_SYAINMEI N_STAFF");
-            sb.AppendLine(",NVL(R2.DD_YOTEI,TO_CHAR(S.DT_SYUKOYT,'YYYYMMDD')) W_DATE");
-            sb.AppendLine(",NVL(R2.TM_YOTEI,TO_CHAR(S.DT_SYUKOYT,'HH24MI')) W_TIME");
-            sb.AppendLine(",KM.KN_OKYAKUSE");
-            sb.AppendLine(",KM.KN_OKYAKUME");
-            sb.AppendLine(",KM.KJ_OKYAKUM1");
-            sb.AppendLine(",KM.KJ_OKYAKUM2");
-            sb.AppendLine(",KM.NO_TEL");
-            sb.AppendLine(",KF.DD_SEINEN");
-            sb.AppendLine(",FF.DD_SEINEN2 FMLBTHCNT");
-            sb.AppendLine(",TO_CHAR(SF.DD_NOUSYA,'YYYY/MM/DD') DD_NOUSYA");
-            sb.AppendLine(",TMHN.KJ_TENTANMS");
-            sb.AppendLine(",TSA.CD_SVKATEGR");
-            sb.AppendLine(",TSA.MJ_KATEGRME");
-            sb.AppendLine(",S.DT_KOSIN");
-            sb.AppendLine(",SF.MJ_SIYOSYA");
-            sb.AppendLine(",SF.DD_SAISINNK");
-            sb.AppendLine(",SR22.MJ_FRAMEKAT");
-            sb.AppendLine(",SR22.NO_FRAME");
-            sb.AppendLine(",ECARE.DT_WNGHASEI");
-            sb.AppendLine(",CY.KB_KYAYOBI1");
-            sb.AppendLine(",CY.KB_KYAYOBI2");
-            sb.AppendLine(",CY.KB_KYAYOBI3");
-            sb.AppendLine(",CY.KB_KYAYOBI4");
-            sb.AppendLine(",CY.KB_KYAYOBI5");
-            sb.AppendLine(",CY.KB_KYAYOBI6");
-            sb.AppendLine(",CY.KB_KYAYOBI7");
-            sb.AppendLine(",CY.KB_KYAYOBI8");
-            sb.AppendLine(",CY.KB_KYAYOBI9");
-            sb.AppendLine(",CY.KB_KYAYOB10");
+            sb.AppendLine(" S.DT_NYUUKOYT");                                                //ストール予約DB.入庫予定日時
+            sb.AppendLine(",S.DT_SYUKOYT");                                                 //ストール予約DB.出庫予定日時
+            sb.AppendLine(",NVL(R.DD_YOTEI,TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT ELSE S.DT_NYUUKOYT END,'YYYYMMDD')) DD_YOTEI");  //来店予定DB.来店予定日
+            sb.AppendLine(",NVL(R.TM_YOTEI,TO_CHAR(CASE WHEN S.KB_NOUSYA='3' THEN S.DT_SYUKOYT ELSE S.DT_NYUUKOYT END,'HH24MI')) TM_YOTEI");    //来店予定DB.来店予定時間
+            sb.AppendLine(",SR.DT_SIYOST");                                                 //ストール予約明細ＤＢ.使用終了日
+            sb.AppendLine(",SR.DT_SIYOED");                                                 //ストール予約明細ＤＢ.使用終了日
+            sb.AppendLine(",R.CD_KATUMOKU");                                                //来店予定DB.活動目的コード
+            sb.AppendLine(",S.KB_NOUSYA");                                                  //ストール予約DB.納車区分
+            sb.AppendLine(",CM.MJ_KUBUNNAI MJ_NOUSYA");                                     //コード区分DB.納車名称
+            sb.AppendLine(",SR.NO_SAGYJUN");                                                //ストール予約明細ＤＢ.作業順
+            sb.AppendLine(",SR.KB_KOUTEI");                                                 //ストール予約明細ＤＢ.工程区分
+            sb.AppendLine(",R.KB_SNYUUKO");                                                 //来店予定DB.サービス入庫区分
+            sb.AppendLine(",SR.KB_NYUUKO");                                                 //ストール予約明細ＤＢ.
+            sb.AppendLine(",SR.NO_SYOHIN");                                                 //ストール予約明細ＤＢ.
+            sb.AppendLine(",TSM.KJ_SYOHINM");                                               //店舗整備マスタＤＢ.商品名称
+            sb.AppendLine(",SR.CD_TEITENSB");                                               //ストール予約明細ＤＢ.定点整備コード
+            sb.AppendLine(",TSB.KJ_SEIBIMEI");                                              //定点整備名称ＤＢ.整備名称
+            sb.AppendLine(",D.DT_YOYAKSTA");                                                //代車予約DB.
+            sb.AppendLine(",DM.MJ_DAISYAME");                                               //代車マスタ.代車名
+            sb.AppendLine(",S.MJ_ICHKKKJ");                                                 //ストール予約DB.一見お客様名
+            sb.AppendLine(",S.CD_NORIKUSI");                                                //ストール予約DB.登録NO陸支コード
+            sb.AppendLine(",RKD.KJ_RIKUSIM");                                               //陸支コードDB.登録NO陸支名称
+            sb.AppendLine(",S.KB_NOSYASYU");                                                //ストール予約DB.登録NO車種コード
+            sb.AppendLine(",S.CD_NOGYOTAI");                                                //ストール予約DB.登録NO業態コード
+            sb.AppendLine(",S.NO_NOSEIRI");                                                 //ストール予約DB.登録NO整理番号
+            sb.AppendLine(",SR22.MJ_SYAMEI");                                               //車両基本DB.車名
+            sb.AppendLine(",SR22.CD_COLOR");                                                //車両基本DB.カラーコード
+            sb.AppendLine(",SYND.KJ_SYAINMEI");                                             //社員DB.社員名
+            sb.AppendLine(",SYND.CD_SYAIN");                                                //社員DB.社員コード
+            sb.AppendLine(",SR22.KB_SINCYU");                                               //車両基本DB.顧客分類（新中区分）
+            sb.AppendLine(",SYND2.KJ_SYAINMEI STALL_KJ_SYAINMEI");                          //社員DB.ストール社員名(エンジニア単位）
+            sb.AppendLine(",TO_CHAR(SR22.DD_SYODOTOR,'YYYY/MM/DD') DD_SYODOTOR");           //車両基本DB.初度登録年月日
+            sb.AppendLine(",TO_CHAR(SR22.DD_SYKNMANR,'YYYY/MM/DD') DD_SYKNMANR");           //車両基本DB.車検満了日
+            sb.AppendLine(",SD.MJ_SNTAGYME");                                               //ストール予約詳細DB.その他ご用命
+            sb.AppendLine(",REPLACE(JYM.MJ_ZYUYOMEM,CHR(10),' ') MJ_ZYUYOMEM");             //重要メモ.重要メモ
+            sb.AppendLine(",NYKR.NU_SOUKOUKM");                                             //入庫暦DB.走行キロ
+            sb.AppendLine(",TM.KJ_TENPOMEI");                                               //共通店舗DB.店舗名
+            sb.AppendLine(",TM2.KJ_TENPOMEI MJ_STAFFTEN");                                  //共通店舗DB.スタッフ名
+            sb.AppendLine(",S.CD_KAISYA");                                                  //ストール予約DB.会社コード
+            sb.AppendLine(",S.CD_TENPO");                                                   //ストール予約DB.店舗コード
+            sb.AppendLine(",S.NO_YOYAKUID");                                                //ストール予約DB.予約ID
+            sb.AppendLine(",S.CD_OKYAKU");                                                  //ストール予約DB.お客様コード
+            sb.AppendLine(",S.MJ_YOYKMEMO");                                                //ストール予約DB.予約時メモ
+            sb.AppendLine(",SR.CD_YOYKMSAI");                                               //ストール予約明細ＤＢ.予約明細コード
+            sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN");                                      //エンジニア計画ＤＢ.ストール社員コード
+            sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM");                                //社員DB.ストール社員名
+            sb.AppendLine(",SR.MJ_GYME");                                                   //ストール予約明細ＤＢ.ご用命
+            sb.AppendLine(",NVL(S.NO_YOYAKUID,R.CD_RAITENID) CD_RAITENID");                 //ストール予約明細ＤＢ.予約ID または 来店予定DB.来店ID
+            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'YYYYMMDD') H_DATE");                      //ストール予約明細ＤＢ.
+            sb.AppendLine(",TO_CHAR(S2.DT_SIYOST,'HH24MI') H_TIME");                        //ストール予約明細ＤＢ.
+            sb.AppendLine(",SY3.KJ_SYAINMEI H_STAFF");                                      //社員DB.社員名
+            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'YYYYMMDD') N_DATE");                      //ストール予約明細ＤＢ.
+            sb.AppendLine(",TO_CHAR(S3.DT_SIYOST,'HH24MI') N_TIME");                        //ストール予約明細ＤＢ.
+            sb.AppendLine(",SY4.KJ_SYAINMEI N_STAFF");                                      //社員DB.社員名
+            sb.AppendLine(",NVL(R2.DD_YOTEI,TO_CHAR(S.DT_SYUKOYT,'YYYYMMDD')) W_DATE");     //来店予定DB.
+            sb.AppendLine(",NVL(R2.TM_YOTEI,TO_CHAR(S.DT_SYUKOYT,'HH24MI')) W_TIME");       //来店予定DB.
+            sb.AppendLine(",KM.KN_OKYAKUSE");                                               //顧客基本DB.お客様名カナ（姓）
+            sb.AppendLine(",KM.KN_OKYAKUME");                                               //顧客基本DB.お客様名カナ（名）
+            sb.AppendLine(",KM.KJ_OKYAKUM1");                                               //顧客基本DB.お客様名（姓）
+            sb.AppendLine(",KM.KJ_OKYAKUM2");                                               //顧客基本DB.お客様名（名）
+            sb.AppendLine(",KM.NO_TEL");                                                    //顧客基本DB.電話番号
+            sb.AppendLine(",KF.DD_SEINEN");                                                 //顧客付加DB.生年月日
+            sb.AppendLine(",FF.DD_SEINEN2 FMLBTHCNT");                                      //家族DB.生年月日
+            sb.AppendLine(",TO_CHAR(SF.DD_NOUSYA,'YYYY/MM/DD') DD_NOUSYA");                 //車両付加DB.納車日
+            sb.AppendLine(",TMHN.KJ_TENTANMS");                                             //共通店舗DB.販売店舗名称
+            sb.AppendLine(",TSA.CD_SVKATEGR");                                              //サービスカテゴリマスタＤＢ.カテゴリコード
+            sb.AppendLine(",TSA.MJ_KATEGRME");                                              //サービスカテゴリマスタＤＢ.カテゴリ名称
+            sb.AppendLine(",S.DT_KOSIN");                                                   //ストール予約DB.更新年月日
+            sb.AppendLine(",SF.MJ_SIYOSYA");                                                //車両付加DB.使用者
+            sb.AppendLine(",SF.DD_SAISINNK");                                               //車両付加DB.最新入庫日
+            sb.AppendLine(",SR22.MJ_FRAMEKAT");                                             //車両基本DB.フレーム型式
+            sb.AppendLine(",SR22.NO_FRAME");                                                //車両基本DB.フレームＮＯ
+            sb.AppendLine(",ECARE.DT_WNGHASEI");                                            //ｅケアＷＮＧＤＢ.WNG発生日時
+            sb.AppendLine(",CY.KB_KYAYOBI1");                                               //顧客メモDB.顧客予備区分１
+            sb.AppendLine(",CY.KB_KYAYOBI2");                                               //顧客メモDB.顧客予備区分２
+            sb.AppendLine(",CY.KB_KYAYOBI3");                                               //顧客メモDB.顧客予備区分３
+            sb.AppendLine(",CY.KB_KYAYOBI4");                                               //顧客メモDB.顧客予備区分４
+            sb.AppendLine(",CY.KB_KYAYOBI5");                                               //顧客メモDB.顧客予備区分５
+            sb.AppendLine(",CY.KB_KYAYOBI6");                                               //顧客メモDB.顧客予備区分６
+            sb.AppendLine(",CY.KB_KYAYOBI7");                                               //顧客メモDB.顧客予備区分７
+            sb.AppendLine(",CY.KB_KYAYOBI8");                                               //顧客メモDB.顧客予備区分８
+            sb.AppendLine(",CY.KB_KYAYOBI9");                                               //顧客メモDB.顧客予備区分９
+            sb.AppendLine(",CY.KB_KYAYOB10");                                               //顧客メモDB.顧客予備区分１0
             sb.AppendLine(" FROM TBSA001G@ai21j S ");
             sb.AppendLine(" LEFT JOIN TBSA003G@ai21j SD ON SD.CD_KAISYA=S.CD_KAISYA AND SD.CD_TENPO=S.CD_TENPO AND SD.NO_YOYAKUID=S.NO_YOYAKUID AND SD.MJ_SAKUJYO='0'");
             sb.AppendLine(" LEFT JOIN TBSA005G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.NO_YOYAKUID AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
@@ -140,7 +233,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBFY232M@ai21j TSS ON TSS.CD_KAISYA=SR.CD_KAISYA AND TSS.KB_NYUUKO=SR.KB_NYUUKO AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
             sb.AppendLine(" LEFT JOIN TBTPK00G@ai21j D ON D.CD_KAISYA=S.CD_KAISYA AND D.CD_SYUTENPO=S.CD_TENPO AND D.CD_OKYAKU=S.CD_OKYAKU AND TO_CHAR(D.DT_YOYAKSTA,'YYYY/MM/DD') <= TO_CHAR(S.DT_NYUUKOYT,'YYYY/MM/DD') AND TO_CHAR(D.DT_YOYAKEND,'YYYY/MM/DD') >= TO_CHAR(S.DT_NYUUKOYT,'YYYY/MM/DD') ");
             sb.AppendLine(" LEFT JOIN TBTPK01M@ai21j DM ON DM.CD_KAISYA=D.CD_KAISYA AND DM.CD_SYUTENPO=D.CD_SYUTENPO AND DM.NO_DAISYA=D.NO_DAISYA");
-            //sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKDD ON RKDD.CD_KAISYA=DM.CD_KAISYA AND RKDD.CD_RIKUSI=DM.CD_NORIKUSI");
             sb.AppendLine(" LEFT JOIN TBAZ017M@ai21j SR22 ON SR22.CD_KAISYA=S.CD_KAISYA AND SR22.CD_NORIKUSI=S.CD_NORIKUSI AND SR22.KB_NOSYASYU=S.KB_NOSYASYU AND SR22.CD_NOGYOTAI=S.CD_NOGYOTAI AND SR22.NO_NOSEIRI=S.NO_NOSEIRI");
             sb.AppendLine(" LEFT JOIN TBV0201M@ai21j TM ON TM.CD_KAISYA=S.CD_KAISYA AND TM.CD_TENPO=S.CD_TENPO");
             sb.AppendLine(" LEFT JOIN TBAZ006M@ai21j KTD ON KTD.CD_KAISYA=S.CD_KAISYA AND KTD.CD_OKYAKU=S.CD_OKYAKU AND (KTD.KB_TANTOBUN='1' OR KTD.KB_TANTOBUN IS NULL)");
@@ -186,8 +278,11 @@ namespace Lexus.Omotenashi.L1DbAccess
             var list = new List<GetReservationBatchDTO>();
             CommonUtil.SetDTOListValueFromDataTable<GetReservationBatchDTO>(list, dt);
 
+            //システム由来を１(SMB)に設定
+            list.ForEach(a => a.CDSRCSYS = 1);
+
             //家族情報がある場合、家族の誕生日のリストを追加する
-            foreach (var item in list.Where(a=>a.FMLBTHCNT > 0))
+            foreach (var item in list.Where(a => a.FMLBTHCNT > 0))
             {
                 item.FMLBTHS = GetCustomerFamilyBirthday(item.CdKaisya, item.CDOKYAKU);
             }
@@ -233,6 +328,95 @@ namespace Lexus.Omotenashi.L1DbAccess
             
         }
 
+        #endregion
+
+        #region ICJ取得メソッド
+        /// <summary>
+        /// ICJ来店予定DBの非連動データを抽出し、リストを返します。
+        /// 抽出条件：対象の会社コード、店舗コードと一致するものかつ
+        /// 　　　　　来店予定DBの更新日時が最新更新日マスタの最新更新日自から最新更新日至のものかつ
+        /// 　　　　　来店予定DBの入庫、出庫予定日が処理当日以降のもの
+        /// 整列条件：
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_NowDate">処理当日</param>
+        /// <param name="CD_Kaisya">最新更新日自</param>
+        /// <param name="CD_Kaisya">最新更新日至</param>
+        /// <returns>検索した他シスＤＢのリスト</returns>
+        private List<GetReservationBatchDTO> GetReservationBatchFromICj(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" select");
+            sb.AppendLine("-- S.DT_NYUUKOYT");
+            sb.AppendLine("--,S.DT_SYUKOYT");
+            sb.AppendLine("  S.DD_YOTEI");
+            sb.AppendLine(" ,S.TM_YOTEI");
+            sb.AppendLine("--,SR.DT_SIYOST");
+            sb.AppendLine("--,SR.DT_SIYOED");
+            sb.AppendLine("--,S.CD_KATUMOKU → 変換テーブルTBTLC32M");
+            sb.AppendLine("--,S.KB_NOUSYA");
+            sb.AppendLine("--,CM.MJ_KUBUNNAI MJ_NOUSYA");
+            sb.AppendLine("--,SR.NO_SAGYJUN");
+            sb.AppendLine("--,SR.KB_KOUTEI");
+            sb.AppendLine(",S.KB_SNYUUKO");
+            sb.AppendLine("--,SR.KB_NYUUKO");
+            sb.AppendLine("--,SR.NO_SYOHIN");
+            sb.AppendLine("--,TSM.KJ_SYOHINM");
+            sb.AppendLine("--,SR.CD_TEITENSB");
+            sb.AppendLine("--,TSB.KJ_SEIBIMEI");
+            sb.AppendLine("--,D.DT_YOYAKSTA");
+            sb.AppendLine(",S.CD_KAISYA");                  //--会社コード
+            sb.AppendLine(",S.CD_TENPO");                   //--店舗コード
+            sb.AppendLine(",S.CD_RAITENID");               //来店予定ID
+
+
+            sb.AppendLine(" FROM TBTLC14G@ai21j S");
+            sb.AppendLine("-- LEFT JOIN TBSA005G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.NO_YOYAKUID AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
+            sb.AppendLine("-- LEFT JOIN TBTLC14G@ai21j R ON R.CD_KAISYA=S.CD_KAISYA AND R.CD_TENPO=S.CD_TENPO AND R.NO_YOYAKUID=S.NO_YOYAKUID AND R.KB_SNYUUKO <> '9'");
+            sb.AppendLine("-- LEFT JOIN TBSA015M@ai21j TSM ON TSM.CD_KAISYA=SR.CD_KAISYA AND TSM.CD_TENPO=SR.CD_TENPO AND TSM.NO_SYOHIN=SR.NO_SYOHIN");
+            sb.AppendLine("-- LEFT JOIN TBSA006M@ai21j TSA ON TSA.CD_KAISYA=TSM.CD_KAISYA AND TSA.CD_SVKATEGR=TSM.CD_SVKATEGR AND TSA.MJ_YOYKRNKE='1'");
+            sb.AppendLine("-- LEFT JOIN TBTPK00G@ai21j D ON D.CD_KAISYA=S.CD_KAISYA AND D.CD_SYUTENPO=S.CD_TENPO AND D.CD_OKYAKU=S.CD_OKYAKU ");
+            sb.AppendLine("-- AND TO_CHAR(D.DT_YOYAKSTA,'YYYY/MM/DD') <= TO_CHAR(S.DD_YOTEI,'YYYY/MM/DD') ");
+            sb.AppendLine(" --AND TO_CHAR(D.DT_YOYAKEND,'YYYY/MM/DD') >= TO_CHAR(S.DT_NYUUKOYT,'YYYY/MM/DD')");
+
+            sb.AppendLine(" WHERE ");
+            sb.AppendLine(" S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
+            sb.AppendLine(" --AND S.DT_KOSIN >= '16-9-1'");
+            sb.AppendLine(" AND S.NO_YOYAKUID = 0 ");
+            sb.AppendLine(" AND S.KB_SNYUUKO = ' '");
+            sb.AppendLine(" --AND ((S.DT_NYUUKOYT >= '16-9-1' OR (S.DT_SYUKOYT >= '16-9-1')))");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_Kaisya", CD_Kaisya);
+            command.Add(":CD_Tenpo", CD_Tenpo);
+            //command.Add(":DD_NowDate", DD_CurrentDate);
+            //command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
+            //command.Add(":DD_LastupdateTo", DD_LastupdateTo);
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+            var list = new List<GetReservationBatchDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<GetReservationBatchDTO>(list, dt);
+
+            //システム由来を２(ICJ)に設定
+            list.ForEach(a => a.CDSRCSYS = 2);
+
+            return list;
+        }
+        #endregion
+
+        #region Noa取得メソッド
+        private List<GetReservationBatchDTO> getReservationBatchFromNoa(string cD_Kaisya, string cD_Tenpo, string dD_CurrentDate, string dD_LastupdateFrom, string dD_LastupdateTo)
+        {
+            //krti:NotImplemented
+
+            //システム由来を3(NOA)に設定
+            //list.ForEach(a => a.CDSRCSYS = 3);
+
+            return new List<GetReservationBatchDTO>();
+        }
         #endregion
     }
 }

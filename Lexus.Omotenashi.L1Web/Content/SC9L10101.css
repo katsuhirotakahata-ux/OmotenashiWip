@@ -1,0 +1,327 @@
+﻿#menu {
+    height: 90px;
+    margin-top: 5px;
+    margin-left: 0.5vw;
+    margin-right: 0.5vw;
+    margin-bottom: 5px;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
+    background: -webkit-linear-gradient(#000, #303030);
+    background: -ms-linear-gradient(#000, #303030);
+    background: linear-gradient(#000, #303030);
+    border-radius: 8px 8px;
+}
+
+.calendar-control {
+    width:11vw;
+    text-align:center;
+    float:left;
+}
+.calendar-control input {
+    width:10vw;
+    height:50px;
+    margin-top:20px;
+    font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size:inherit;
+    text-align:center;
+    border:solid 1px #000;
+    background-color:white;
+
+}
+
+.schedule-number-box {
+    width:30.5vw;
+    border-left: 0.5vw solid #595959;
+    border-right: 0.5vw solid #595959;
+    height:90px;
+    float:left;
+    background-color: #595959;
+    
+}
+.schedule-number-top {
+    height:44px;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
+    background: -webkit-linear-gradient(#000, #303030);
+    background: -ms-linear-gradient(#000, #303030);
+    background: linear-gradient(#000, #303030);
+    font-size:20px;
+}
+.schedule-number-bottom {
+    height:44px;
+    background-color: #6a6a6a;
+    border-bottom: 1px solid #000000;
+    border-bottom-left-radius: 10px 10px;
+    border-bottom-right-radius: 10px 10px;
+}
+.schedule-number-total {
+    margin-top:5px;
+    float:left;
+    width:7.5vw;
+    height: 39px;
+    text-align:center;
+
+}
+.schedule-number-name {
+    float:left;
+    width:5.5vw;
+    border-left: 1px solid #c0c0c0;
+    text-align:center;
+    height:44px;
+    border-top: 10px solid #000000;
+    background-color: #0070c0;
+}
+.schedule-number-num {
+    float:left;
+    width:5.5vw;
+    border-left: 1px solid #c0c0c0;
+    text-align:center;
+    height:44px;
+}
+
+.filter-box {
+    width:29vw;
+    margin-left:3.5vw;
+    height:90px;
+    float:left;
+    text-align:center;
+}
+.filter,
+.sabFilter{
+    width:12vw;
+    height:50px;
+    margin-top:20px;
+    font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size:20px;
+}
+#okyaku {
+    margin-top:20px;
+    width:10vw;
+    height:50px;
+    font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size:20px;
+}
+#kensaku {
+    background-color:#07c;
+    border-radius:10px 10px;
+    border:1px solid #000;
+    color:white;
+    height:50px;
+    margin-top:20px;
+    font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size:20px;
+}
+
+.button-box {
+    width:25vw;
+    height:90px;
+    float:left;
+    text-align:center;
+}
+.button {
+    max-width: 80px;
+    height: 80px;
+    margin-top:5px;
+}
+
+#chip-list {
+    height:83vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+}
+.reservation-chip {
+    width:98vw;
+    height:145px;
+    margin-left:0.5vw;
+    margin-right:0.5vw;
+    margin-bottom:5px;
+    border-radius: 10px 10px;
+    overflow:hidden;
+}
+.schedule-chip {
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
+  background: -webkit-linear-gradient(#000, #303030);
+  background: -ms-linear-gradient(#000, #303030);
+  background: linear-gradient(#000, #303030);
+}
+.already-chip {
+    background:linear-gradient(#aaa ,#666);
+}
+.untreated-chip {
+    background:linear-gradient(#f00 ,#a00);
+}
+.chip-date {
+    float:left;
+    width:7vw;
+    height:145px;
+}
+.chip-time {
+    padding-top:15px;
+    height:50%;
+    font-size:30px;
+    text-align:center;
+}
+
+.chip-okyakusama {
+    float:left;
+    width:29vw;
+}
+.chip-okyakusama-name {
+    height:95px;
+    font-size:35px;
+    overflow:hidden;
+    padding-top:15px;
+}
+.chip-okyakusama-numberPlate {
+    height:50px;
+    font-size:25px;
+    float:left;
+}
+
+.car-number {
+    font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size:40px;
+    font-weight:600;
+}
+.chip-car-syamei {
+    padding-top:15px;
+    width:5vw;
+    height:50px;
+    font-size:25px;
+    float:left;
+}
+.chip-car-color {
+    padding-top:15px;
+    width:5vw;
+    height:50px;
+    font-size:25px;
+    float:left;
+}
+
+.chip-content {
+    width:28vw;
+    float:left;
+}
+.chip-work {
+    height:55px;
+}
+.chip-work div {
+    margin-top:15px;
+    float:left;
+}
+.chip-loaner {
+    height:85px;
+}
+.chip-title {
+    font-size:18px;
+    float:left;
+    width:100%;
+}
+.chip-responsible {
+    float:left;
+    width:20vw;
+}
+.chip-tenpo-name {
+    margin-top:5px;
+    height:45px;
+    text-align:center;
+    width:6vw;
+}
+.chip-sc {
+    height:45px;
+}
+.chip-sc-title {
+    text-align:right;
+    float:left;
+    width:6vw;
+}
+.chip-sc-name {
+    text-align:left;
+    float:left;
+}
+.chip-service {
+    height:35px;
+}
+.chip-service-title {
+    text-align:right;
+    float:left;
+    width:6vw;
+}
+.chip-service-name {
+    text-align:left;
+    float:left;
+}
+.chip-notice {
+    float:left;
+    width:4vw;
+}
+.chip-consideration {
+    height:45px;
+}
+.chip-vip {
+    height:45px;
+}
+.chip-eCare {
+    height:45px;
+}
+.chip-other {
+    float:left;
+    width:4vw;
+}
+.chip-todo {
+    height:70px;
+}
+.chip-anniversary {
+    height:70px;
+}
+
+.graph-day {
+    font-size:25px;
+    text-align:left;
+    width:30%;
+    float:left;
+    padding-top:10px;
+    padding-left:10px;
+}
+.graph-title {
+    text-align:center;
+    width:40%;
+    float:left;
+}
+.graph-button {
+    text-align:right;
+    width:30%;
+    float:left;
+}
+.graph-button img {
+    height:45px;
+    margin-top:10px;
+    margin-right:10px;
+}
+.graph-body {
+    width:84%;
+    height:83vh;
+    margin-top:1vh;
+    margin-left:8%;
+    margin-right:8%;
+    padding-top:5vh;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
+    background: -webkit-linear-gradient(#000, #303030);
+    background: -ms-linear-gradient(#000, #303030);
+    background: linear-gradient(#000, #303030);
+}
+.graph-num {
+    float:left;
+    width:5%;
+    height:85%;
+    font-size:27px;
+    text-align:right;
+}
+
+/* 予約詳細画面固有スタイル */
+.details-dialog-popup {
+  display: none;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}

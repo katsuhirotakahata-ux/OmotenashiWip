@@ -31,5 +31,11 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="dto">おもてなし_車両基本DTO</param>
         /// <returns>処理結果</returns>
         int UpdateTVWL011T(TVWL011TDTO dto);
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        /// <returns>車両ID</returns>
+        decimal GetCdVcl(TVWL011TDTO dto);
     }
 }

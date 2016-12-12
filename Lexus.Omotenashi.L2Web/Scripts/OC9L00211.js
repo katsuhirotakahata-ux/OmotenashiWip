@@ -100,25 +100,29 @@ OC9L00211.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, yoyakuDate) {
 OC9L00211.commit = function() {
   OC9L00211.closeDialog();
   var dfd = new jQuery.Deferred();
-  var data = OC9L00211.getCautionList();
-  var result = $.ajax({
-    type: 'POST',
-    url: OC9L00211.controllerPath + '/Commit',
-    contentType: 'application/json',
-    data: JSON.stringify(data),
-    success: function(msg) {
-      if (msg == 'OK') {
-        dfd.resolve();
-      } else {
-        console.error(msg);
-        dfd.reject('留意事項の保存に失敗: ' + msg);
+  if (OC9L00211.changed) {
+    var data = OC9L00211.getCautionList();
+    var result = $.ajax({
+      type: 'POST',
+      url: OC9L00211.controllerPath + '/Commit',
+      contentType: 'application/json',
+      data: JSON.stringify(data),
+      success: function(msg) {
+        if (msg == 'OK') {
+          dfd.resolve();
+        } else {
+          console.error(msg);
+          dfd.reject('留意事項の保存に失敗: ' + msg);
+        }
+      },
+      error: function(XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        dfd.reject('留意事項の保存に失敗: ' + OC9L00211.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
       }
-    },
-    error: function(XMLHttpRequest, textStatus, errorThrown) {
-      console.error(XMLHttpRequest);
-      dfd.reject('留意事項の保存に失敗: ' + OC9L00211.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-    }
-  });
+    });
+  } else {
+    dfd.resolve();
+  }
   return dfd.promise();
 };
 
@@ -599,10 +603,10 @@ OC9L00211.getCautionFromLi = function(li) {
  * @this {tr}
  */
 OC9L00211.clickRow = function() {
-  $(this).addClass(SELECTED_LIST_ROW);
+  $(this).addClass(OC9L00211.SELECTED_LIST_ROW);
   var caution = OC9L00211.getCautionFromLi($(this));
   if (OC9L00211.selectedRow != null && OC9L00211.selectedRow.id != caution.id) {
-    $('#' + OC9L00211.selectedRow.id).removeClass(SELECTED_LIST_ROW);
+    $('#' + OC9L00211.selectedRow.id).removeClass(OC9L00211.SELECTED_LIST_ROW);
   }
   OC9L00211.selectedRow = caution;
 };

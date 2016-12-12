@@ -18,6 +18,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public CustomerDetailsPersonInfoModel()
         {
+            CdCstmr = 0;
         }
 
         /// <summary>

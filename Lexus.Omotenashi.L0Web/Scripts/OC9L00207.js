@@ -2,14 +2,14 @@
  * @fileoverview 情報共通部品 - 車両情報関連で利用するJavaScript
  */
 
-OC9L00207 = function () {
+OC9L00207 = function() {
 };
 
 /**
  * 車両情報を管理するコントローラへのパスを設定します。
  * @param {string} path - コントローラのパス
  */
-OC9L00207.setControllerPath = function (path) {
+OC9L00207.setControllerPath = function(path) {
   OC9L00207.controllerPath = path;
 };
 
@@ -39,15 +39,39 @@ OC9L00207.cstmrCd = 0;
 OC9L00207.riyousyaCd = 0;
 
 /**
- * 対象データの画面表示しない項目
+ * 登録ＮＯ陸支コード
  */
-OC9L00207.rikusiCd = "";        // 初度登録日
-OC9L00207.gyoutaiCd = "";       // 登録ＮＯ業態コード
-OC9L00207.tourokuYMD = "";      // 初度登録年月日
-OC9L00207.hanbaikaisyaCd = "";  // 販売会社
-OC9L00207.hanbaitenpoCd = "";   // 販売店舗コード
-OC9L00207.frameKatasiki = "";   // フレーム型式
-OC9L00207.frameNo = "";         // フレームＮＯ
+OC9L00207.rikusiCd = '';
+
+/**
+ * 登録ＮＯ業態コード
+ */
+OC9L00207.gyoutaiCd = '';
+
+/**
+ * 初度登録年月日
+ */
+OC9L00207.tourokuYMD = '';
+
+/**
+ * 販売会社
+ */
+OC9L00207.hanbaikaisyaCd = '';
+
+/**
+ * 販売店舗コード
+ */
+OC9L00207.hanbaitenpoCd = '';
+
+/**
+ * フレーム型式
+ */
+OC9L00207.frameKatasiki = '';
+
+/**
+ * フレームＮＯ
+ */
+OC9L00207.frameNo = '';
 
 /**
  * データが更新されたか管理するフラグ
@@ -61,7 +85,7 @@ OC9L00207.changed = false;
  * @param {number} cstmrCd - 顧客ID
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00207.load = function (kaisyaCd, vclCd, cstmrCd) {
+OC9L00207.load = function(kaisyaCd, vclCd, cstmrCd) {
   OC9L00207.kaisyaCd = kaisyaCd;
   OC9L00207.vclCd = vclCd;
   OC9L00207.cstmrCd = cstmrCd;
@@ -73,11 +97,11 @@ OC9L00207.load = function (kaisyaCd, vclCd, cstmrCd) {
       'vclCd': vclCd,
       'cstmrCd': cstmrCd
     },
-    success: function (data) {
+    success: function(data) {
       OC9L00207.setCar(data);
       dfd.resolve();
     },
-    error: function (XMLHttpRequest, textStatus, errorThrown) {
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
       dfd.reject('車両情報の読み込みに失敗: ' + OC9L00207.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
     }
@@ -89,7 +113,7 @@ OC9L00207.load = function (kaisyaCd, vclCd, cstmrCd) {
  * 車両情報を保存します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00207.commit = function () {
+OC9L00207.commit = function() {
   var dfd = new jQuery.Deferred();
   if (OC9L00207.changed) {
     var data = OC9L00207.getCar();
@@ -98,7 +122,7 @@ OC9L00207.commit = function () {
       url: OC9L00207.controllerPath + '/Commit',
       contentType: 'application/json',
       data: JSON.stringify(data),
-      success: function (msg) {
+      success: function(msg) {
         if (msg.substr(0, 3) == 'OK:') {
           OC9L00207.vclCd = msg.substr(3);
           dfd.resolve();
@@ -107,7 +131,7 @@ OC9L00207.commit = function () {
           dfd.reject('車両情報の保存に失敗: ' + msg);
         }
       },
-      error: function (XMLHttpRequest, textStatus, errorThrown) {
+      error: function(XMLHttpRequest, textStatus, errorThrown) {
         console.error(XMLHttpRequest);
         dfd.reject('車両情報の保存に失敗: ' + OC9L00207.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
       }
@@ -122,19 +146,25 @@ OC9L00207.commit = function () {
  * 車両情報を画面に設定します。
  * @param {Object} data - 車両情報
  */
-OC9L00207.setCar = function (data) {
+OC9L00207.setCar = function(data) {
 
   var readOnly = false;
 
   if (data != null) {
     // 車両情報を画面に設定する
-    $('#common-details-rikusi').val(data.rikusiMei);
-    $('#common-details-syasyu').val(data.syasyuKubun);
-    $('#common-details-gyotai').val(data.syasyuKubunDisplay);
-    $('#common-details-seiri').val(data.seiriNo);
-    $('#common-details-syamei').val(data.syamei);
-    $('#common-details-color').val(data.color);
-    $('#common-details-frt').val(OC9L00207.getWarekiDateString(data.tourokuYMD));
+    $('#OC9L00207-rikusi').text(data.rikusiMei);
+    $('#OC9L00207-rikusi-input').val(data.rikusiMei);
+    $('#OC9L00207-syasyu').text(data.syasyuKubun);
+    $('#OC9L00207-syasyu-input').val($.trim(data.syasyuKubun));
+    $('#OC9L00207-gyotai').text(data.gyoutaiDisplay);
+    $('#OC9L00207-gyotai-input').val($.trim(data.gyoutaiDisplay));
+    $('#OC9L00207-seiri').text(data.seiriNo);
+    $('#OC9L00207-seiri-input').val(data.seiriNo);
+    $('#OC9L00207-syamei').text(data.syamei);
+    $('#OC9L00207-syamei-input').val(data.syamei);
+    $('#OC9L00207-color').text(data.color);
+    $('#OC9L00207-color-input').val(data.color);
+    $('#OC9L00207-frt').text(OC9L00207.getWarekiDateString(data.tourokuYMD));
 
     OC9L00207.rikusiCd = data.rikusiCd;
     OC9L00207.gyoutaiCd = data.gyoutaiCd;
@@ -145,18 +175,25 @@ OC9L00207.setCar = function (data) {
     OC9L00207.frameNo = data.frameNo;
     OC9L00207.riyousyaCd = data.riyousyaCd;
 
-    if (data.frameKatasiki != null && data.frameNo != null) {
-      readOnly = true;
-    }
+    readOnly = OC9L00207.isOtherSystemData(data);
+    OC9L00207.changed = false;
   } else {
     // 車両情報を初期化する
-    $('#common-details-rikusi').val("");
-    $('#common-details-syasyu').val("");
-    $('#common-details-gyotai').val("");
-    $('#common-details-seiri').val("");
-    $('#common-details-syamei').val("");
-    $('#common-details-color').val("");
-    $('#common-details-frt').val("");
+    $('#OC9L00207-rikusi').text('');
+    $('#OC9L00207-rikusi-input').val('');
+    $('#OC9L00207-syasyu').text('');
+    $('#OC9L00207-syasyu-input').val('');
+    $('#OC9L00207-gyotai').text('');
+    $('#OC9L00207-gyotai-input').val('');
+    $('#OC9L00207-seiri').text('');
+    $('#OC9L00207-seiri-input').val('');
+    $('#OC9L00207-syamei').text('');
+    $('#OC9L00207-syamei-input').val('');
+    $('#OC9L00207-color').text('');
+    $('#OC9L00207-color-input').val('');
+    $('#OC9L00207-frt').text('');
+
+    OC9L00207.changed = true;
   }
 
   // 車両情報の入力を制御する
@@ -164,47 +201,60 @@ OC9L00207.setCar = function (data) {
 };
 
 /**
+ * 他システムからの車両情報であるか判定します。
+ * @param {object} data - 車両情報
+ * @return {boolean} 他システムからの車両情報なら true
+ */
+OC9L00207.isOtherSystemData = function(data) {
+  if (data.frameKatasiki || data.frameNo || data.tourokuYMD) {
+    return true;
+  } else {
+    return false;
+  }
+};
+
+/**
  * 車両情報の入力を制御します。
  * @param {boolean} readOnly - true の場合は読み込み専用。false なら編集可能
  */
-OC9L00207.setReadOnly = function (readOnly) {
+OC9L00207.setReadOnly = function(readOnly) {
 
   if (readOnly) {
     // 他システムからの車両情報とみなす(変更不可)
-    $('#common-details-rikusi').addClass("details-disabled");
-    $('#common-details-syasyu').addClass("details-disabled");
-    $('#common-details-gyotai').addClass("details-disabled");
-    $('#common-details-seiri').addClass("details-disabled");
-    $('#common-details-syamei').addClass("details-disabled");
-    $('#common-details-color').addClass("details-disabled");
-    //$('#common-details-frt').addClass("details-disabled");    // 初度登録日は変更不可
-
-    $('#common-details-rikusi').prop("disabled", true);
-    $('#common-details-syasyu').prop("disabled", true);
-    $('#common-details-gyotai').prop("disabled", true);
-    $('#common-details-seiri').prop("disabled", true);
-    $('#common-details-syamei').prop("disabled", true);
-    $('#common-details-color').prop("disabled", true);
-
-    $(".evo-pointer").prop("disabled", true);
+    $('#OC9L00207-rikusi').show();
+    $('#OC9L00207-rikusi-input').hide();
+    $('#OC9L00207-syasyu').show();
+    $('#OC9L00207-syasyu-input').hide();
+    $('#OC9L00207-gyotai').show();
+    $('#OC9L00207-gyotai-input').hide();
+    $('#OC9L00207-seiri').show();
+    $('#OC9L00207-seiri-input').hide();
+    $('#OC9L00207-syamei').show();
+    $('#OC9L00207-syamei-input').hide();
+    $('#OC9L00207-color').show();
+    $('#OC9L00207-color-input').hide();
+    $('.evo-pointer').hide();
   } else {
     // 変更可とみなす
-    $('#common-details-rikusi').removeClass("details-disabled");
-    $('#common-details-syasyu').removeClass("details-disabled");
-    $('#common-details-gyotai').removeClass("details-disabled");
-    $('#common-details-seiri').removeClass("details-disabled");
-    $('#common-details-syamei').removeClass("details-disabled");
-    $('#common-details-color').removeClass("details-disabled");
-    //$('#common-details-frt').removeClass("details-disabled"); // 初度登録日は変更不可
+    $('#OC9L00207-rikusi').hide();
+    $('#OC9L00207-rikusi-input').show();
+    $('#OC9L00207-syasyu').hide();
+    $('#OC9L00207-syasyu-input').show();
+    $('#OC9L00207-gyotai').hide();
+    $('#OC9L00207-gyotai-input').show();
+    $('#OC9L00207-seiri').hide();
+    $('#OC9L00207-seiri-input').show();
+    $('#OC9L00207-syamei').hide();
+    $('#OC9L00207-syamei-input').show();
+    $('#OC9L00207-color').hide();
+    $('#OC9L00207-color-input').show();
+    $('.evo-pointer').show();
+  }
 
-    $('#common-details-rikusi').prop("disabled", false);
-    $('#common-details-syasyu').prop("disabled", false);
-    $('#common-details-gyotai').prop("disabled", false);
-    $('#common-details-seiri').prop("disabled", false);
-    $('#common-details-syamei').prop("disabled", false);
-    $('#common-details-color').prop("disabled", false);
-
-    $(".evo-pointer").prop("disabled", false);
+  if ($('#OC9L00207-frt').text()) {
+    $('#OC9L00207-frt-row').show();
+  } else {
+    $('#OC9L00207-frt-row').hide();
   }
 };
 
@@ -212,7 +262,7 @@ OC9L00207.setReadOnly = function (readOnly) {
  * 画面から車両情報を取得する
  * @return {Object} 車両情報オブジェクト
  */
-OC9L00207.getCar = function () {
+OC9L00207.getCar = function() {
 
   var data = new Object();
   data.vclCd = OC9L00207.vclCd;
@@ -220,13 +270,13 @@ OC9L00207.getCar = function () {
   data.riyousyaCd = OC9L00207.riyousyaCd;
   data.kaisyaCd = OC9L00207.kaisyaCd;
   data.rikusiCd = OC9L00207.rikusiCd;
-  data.rikusiMei = $('#common-details-rikusi').val();
-  data.syasyuKubun = $('#common-details-syasyu').val();
+  data.rikusiMei = $('#OC9L00207-rikusi-input').val();
+  data.syasyuKubun = $('#OC9L00207-syasyu-input').val();
   data.gyoutaiCd = OC9L00207.gyoutaiCd;
-  data.syasyuKubunDisplay = $('#common-details-gyotai').val();
-  data.seiriNo = $('#common-details-seiri').val();
-  data.syamei = $('#common-details-syamei').val();
-  data.color = $('#common-details-color').val();
+  data.gyoutaiDisplay = $('#OC9L00207-gyotai-input').val();
+  data.seiriNo = $('#OC9L00207-seiri-input').val();
+  data.syamei = $('#OC9L00207-syamei-input').val();
+  data.color = $('#OC9L00207-color-input').val();
   data.tourokuYMD = OC9L00207.tourokuYMD;
   data.hanbaikaisyaCd = OC9L00207.hanbaikaisyaCd;
   data.hanbaitenpoCd = OC9L00207.hanbaitenpoCd;
@@ -239,25 +289,25 @@ OC9L00207.getCar = function () {
 /**
  * 車両情報の値を変更する
  */
-OC9L00207.changeValue = function () {
+OC9L00207.changeValue = function() {
   OC9L00207.changed = true;
 };
 
 /**
  * 日付を 元号○年○月○日 のフォーマットで取得する
- * @param {Date} date - 対象日付
+ * @param {Date} str - 対象日付
  * @return {string} 元号○年○月○日 にフォーマットされた文字列
  */
-OC9L00207.getWarekiDateString = function (str) {
-  var wareki = "";
+OC9L00207.getWarekiDateString = function(str) {
+  var wareki = '';
   if (str) {
-    str = str.replace(/-/g, "/");
+    str = str.replace(/-/g, '/');
     var date = new Date(str);
-      wareki = date.toLocaleDateString("ja-JP-u-ca-japanese",
-      { era: "long", year: "numeric", month: "long", day: "numeric" });
+    wareki = date.toLocaleDateString('ja-JP-u-ca-japanese',
+    { era: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     // IE11では取得した和暦が'月‎月'の3文字(中央に不明な空白文字)となる場合がある
     // ※文字コード '月'8206 '‎'24180 '月'8206
-    wareki = wareki.replace("月‎月", "月");
+    wareki = wareki.replace('月‎月', '月');
   }
   return wareki;
 };
@@ -269,7 +319,7 @@ OC9L00207.getWarekiDateString = function (str) {
   * @param {Object} errorThrown - 例外情報
   * @return {string} エラーメッセージ
   */
-OC9L00207.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrown) {
+OC9L00207.getAjaxErrorMessage = function(XMLHttpRequest, textStatus, errorThrown) {
   if (errorThrown && errorThrown.message) {
     return errorThrown.message;
   }
@@ -279,40 +329,148 @@ OC9L00207.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrow
 };
 
 /**
-  * OC9L00207から顧客ID、利用者IDを取得する。
-  * @param {number} XMLHttpRequest - Httpリクエスト
-  * @param {number} textStatus - エラーステータス
-  * @return {string} エラーメッセージ
-  */
-OC9L00207.setCstmrCd = function (cstmrCds, riyousyaCds) {
-
+ * 顧客ID、利用者IDを設定する。
+ * @param {number} cstmrCd - 顧客ID
+ * @param {number} riyousyaCd - 利用者ID
+ */
+OC9L00207.setCstmrCd = function(cstmrCd, riyousyaCd) {
   // 対象データの顧客ID
-  OC9L00207.cstmrCd = cstmrCds;
-
+  OC9L00207.cstmrCd = cstmrCd;
   // 対象データの利用者ID
-  OC9L00207.riyousyaCd = riyousyaCds;
-
+  OC9L00207.riyousyaCd = riyousyaCd;
 };
 
-$(function () {
+/**
+ * 半角変換の制御フラグ
+ */
+OC9L00207.hankakuMode = true;
+
+/**
+ * 入力を半角に制御します。
+ * @param {string} id - 制御対象のID
+ * @param {number} maxLength - 最大文字数
+ */
+OC9L00207.setHankakuBox = function(id, maxLength) {
+  var text = $('#' + id);
+
+  // 日本語入力中は制御しない
+  text.on('compositionstart', function() {
+    OC9L00207.hankakuMode = false;
+  });
+
+  // 日本語入力確定で変換を行う
+  text.on('compositionend', function() {
+    OC9L00207.hankakuMode = true;
+    OC9L00207.convertHankaku(this, maxLength);
+  });
+
+  // 日本語入力中でない文字入力で変換を行う
+  text.on('keyup', function() {
+    if (OC9L00207.hankakuMode) {
+      OC9L00207.convertHankaku(this, maxLength);
+    }
+  });
+
+  // フォーカス喪失時は必ず変換を行う
+  text.on('blur', function() {
+    OC9L00207.convertHankaku(this, maxLength);
+  });
+};
+
+/**
+ * 入力された文字列を半角に変換します。
+ * @param {Object} text - 対象のテキストボックス
+ * @param {number} maxLength - 最大文字数
+ */
+OC9L00207.convertHankaku = function(text, maxLength) {
+  var s = $(text).val();
+
+  // 全角を半角に変換
+  s = s.replace(/[！-～]/g, function(s) {
+    return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+  });
+
+  if (s.length > maxLength) {
+    s = s.substr(0, maxLength);
+  }
+
+  if ($(text).val() != s) {
+    var cp = text.selectionStart;
+    $(text).val(s);
+    text.setSelectionRange(cp, cp);
+  }
+};
+
+/**
+ * 全角カナを半角カナに変換する際に利用する全角カナ定義
+ */
+OC9L00207.zenKana = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン' +
+    'ァィゥェォャュョッーガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポヴ';
+
+/**
+ * 全角カナを半角カナに変換する際に利用する半角カナ定義
+ */
+OC9L00207.hanKana = new Array('ｱ', 'ｲ', 'ｳ', 'ｴ', 'ｵ', 'ｶ', 'ｷ', 'ｸ', 'ｹ', 'ｺ', 'ｻ', 'ｼ', 'ｽ', 'ｾ', 'ｿ',
+    'ﾀ', 'ﾁ', 'ﾂ', 'ﾃ', 'ﾄ', 'ﾅ', 'ﾆ', 'ﾇ', 'ﾈ', 'ﾉ', 'ﾊ', 'ﾋ', 'ﾌ', 'ﾍ', 'ﾎ',
+    'ﾏ', 'ﾐ', 'ﾑ', 'ﾒ', 'ﾓ', 'ﾔ', 'ﾕ', 'ﾖ', 'ﾗ', 'ﾘ', 'ﾙ', 'ﾚ', 'ﾛ', 'ﾜ', 'ｦ', 'ﾝ',
+    'ｧ', 'ｨ', 'ｩ', 'ｪ', 'ｫ', 'ｬ', 'ｭ', 'ｮ', 'ｯ', 'ｰ',
+    'ｶﾞ', 'ｷﾞ', 'ｸﾞ', 'ｹﾞ', 'ｺﾞ', 'ｻﾞ', 'ｼﾞ', 'ｽﾞ', 'ｾﾞ', 'ｿﾞ', 'ﾀﾞ', 'ﾁﾞ', 'ﾂﾞ', 'ﾃﾞ', 'ﾄﾞ',
+    'ﾊﾞ', 'ﾋﾞ', 'ﾌﾞ', 'ﾍﾞ', 'ﾎﾞ', 'ﾊﾟ', 'ﾋﾟ', 'ﾌﾟ', 'ﾍﾟ', 'ﾎﾟ', 'ｳﾞ');
+
+/**
+ * 変更された登録ＮＯ業態コード(表示)を元に登録ＮＯ業態コードを更新します。
+ */
+OC9L00207.updateGyoutaiCd = function() {
+  var s = $('#OC9L00207-gyotai-input').val();
+
+  // 全角を半角に変換
+  s = s.replace(/[！-～]/g, function(s) {
+    return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+  });
+
+  // ひらがなを全角カナに変換
+  s = s.replace(/[\u3041-\u3096]/g, function(match) {
+    return String.fromCharCode(match.charCodeAt(0) + 0x60);
+  });
+
+  // 全角カナを半角カナに変換
+  var han = '';
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charAt(i);
+    var pos = OC9L00207.zenKana.indexOf(c, 0);
+    if (pos == -1) {
+      han += c;
+    } else {
+      han += OC9L00207.hanKana[pos];
+    }
+  }
+
+  OC9L00207.gyoutaiCd = han;
+};
+
+$(function() {
+  //　入力制御
+  OC9L00207.setHankakuBox('OC9L00207-syasyu-input', 3);
+  OC9L00207.setHankakuBox('OC9L00207-seiri-input', 4);
 
   // 項目変更イベントを登録する
-  $('#common-details-rikusi').change(function () {
+  $('#OC9L00207-rikusi-input').change(function() {
     OC9L00207.changeValue();
   });
-  $('#common-details-syasyu').change(function () {
+  $('#OC9L00207-syasyu-input').change(function() {
     OC9L00207.changeValue();
   });
-  $('#common-details-gyotai').change(function () {
+  $('#OC9L00207-gyotai-input').change(function() {
+    OC9L00207.changeValue();
+    OC9L00207.updateGyoutaiCd();
+  });
+  $('#OC9L00207-seiri-input').change(function() {
     OC9L00207.changeValue();
   });
-  $('#common-details-seiri').change(function () {
+  $('#OC9L00207-syamei-input').change(function() {
     OC9L00207.changeValue();
   });
-  $('#common-details-syamei').change(function () {
-    OC9L00207.changeValue();
-  });
-  $('#common-details-color').change(function () {
+  $('#OC9L00207-color-input').change(function() {
     OC9L00207.changeValue();
   });
 });

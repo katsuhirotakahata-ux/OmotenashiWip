@@ -7,6 +7,37 @@
     }
 }
 
+<style type="text/css">
+    .faceListLeftArrow {
+        background: url("@Url.Content(WebUtil.PathPrefix + "/Image/Common/arrow_left.png")") repeat-x #333333;
+        background-size: 45px 150px;
+    }
+
+    .faceListRightArrow {
+        background: url("@Url.Content(WebUtil.PathPrefix + "/Image/Common/arrow_right.png")") repeat-x #333333;
+        background-size: 45px 150px;
+    }
+
+    .faceAdd {
+        background-image: url("@Url.Content(WebUtil.PathPrefix + "/Image/Common/ChipIcon01.png")"), linear-gradient(#2476ff, #001ca8);
+        background-size: cover;
+        background-position: center;
+        border-radius: 10px;
+    }
+    .faceSplit {
+        background-image: url("@Url.Content(WebUtil.PathPrefix + "/Image/Common/bunkatu.png")"), linear-gradient(#2476ff, #001ca8);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .popupAddCompanion .btn-kankei {
+        background: url("@Url.Content(WebUtil.PathPrefix + "/Image/Common/btn_bg.png")") no-repeat;
+        background-size: 100% 100%;
+    }
+</style>
+
+
+
 <div class="popupChipHeader">来店者情報</div>
 <!-- ContentsArea -->
 <div class="popupContentsArea">
@@ -19,9 +50,9 @@
                     for (var i = 0; i < vmodel.visitorList.Count; i++)
                     {
                         if(i < 4){
-                            <span class="faceChip" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@vmodel.visitorList[i].skaoimgMj"/></span>
+                            <span class="faceChip" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@vmodel.visitorList[i].skaoimgMj" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
                         }else{
-                            <span class="faceChip hidden" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@vmodel.visitorList[i].skaoimgMj"/></span>
+                            <span class="faceChip hidden" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@vmodel.visitorList[i].skaoimgMj" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
                         }
                     }
 
@@ -72,7 +103,7 @@
                         </ul>
                         <ul class="inputRow">
                             <li class="visitorImg">
-                                <img class="faceImg" src="@item.lkaoimgMj" />
+                                <img class="faceImg" src="@item.lkaoimgMj" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
                             </li>
                         </ul>
                     </div>
@@ -192,7 +223,7 @@
 
             <ul class="inputRow">
                 <li class="visitorImg">
-                    <img class="faceImg" src="../Image/no_image.png" />
+                    <img class="faceImg" src="@Url.Content(WebUtil.PathPrefix + "/Image/no_image.png")" />
                 </li>
             </ul>
         </div>

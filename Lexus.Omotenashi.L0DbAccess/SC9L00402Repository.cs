@@ -141,11 +141,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("          AND TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%'");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%' )");
             }
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("          AND TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%'");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
@@ -211,7 +211,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      AND T05.KB_SYAMASSY <> '1'");
             if (!string.IsNullOrEmpty(rikusimKj))
             {
-                sql.AppendLine("          AND P044.KJ_RIKUSIM = :KJ_RIKUSIM ");
+                sql.AppendLine("          AND RTRIM(P044.KJ_RIKUSIM,'　 ') = :KJ_RIKUSIM ");
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
             {
@@ -227,11 +227,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("          AND TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%'");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T04.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
             }
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("          AND TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%'");
+                sql.AppendLine("          AND (TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T04.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
@@ -243,7 +243,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             sql.AppendLine("  ) T2");
             sql.AppendLine("    ON T1.CD_KAISYA = T2.CD_KAISYA");
-            sql.AppendLine("    AND T1.CD_DCSTMR = T2.CD_DCSTMR");
+            sql.AppendLine("    AND T1.CD_NORIKUSI = T2.CD_NORIKUSI");
+            sql.AppendLine("    AND T1.KB_NOSYASYU = T2.KB_NOSYASYU");
+            sql.AppendLine("    AND T1.CD_NOGYOTAI = T2.CD_NOGYOTAI");
+            sql.AppendLine("    AND T1.NO_NOSEIRI = T2.NO_NOSEIRI");
             sql.AppendLine("  UNION");
             sql.AppendLine("    SELECT");
             sql.AppendLine("      T10.CD_KAISYA");
@@ -283,7 +286,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      AND T10.CD_DCSTMR IS NULL");
             if (!string.IsNullOrEmpty(rikusimKj))
             {
-                sql.AppendLine("          AND RTRIM(T11.KJ_RIKUSIM,'　') = :KJ_RIKUSIM ");
+                sql.AppendLine("          AND RTRIM(T11.KJ_RIKUSIM,'　 ') = :KJ_RIKUSIM ");
                 command.Add(":KJ_RIKUSIM", rikusimKj);
             }
             if (!string.IsNullOrEmpty(noSyasyuKb))
@@ -312,13 +315,27 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(KnOkyakuse))
             {
-                sql.AppendLine("          AND TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%'");
-                command.Add(":KN_OKYAKUSE", KnOkyakuse);
+                sql.AppendLine("          AND (TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE ||'%' OR TRIM(T10.KN_OKYAKUSE) LIKE '%'|| :KN_OKYAKUSE_HAN ||'%')");
+                string KnOkyakuse_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
+                            Microsoft.VisualBasic.VbStrConv.Wide,
+                            0x411);
+                command.Add(":KN_OKYAKUSE", KnOkyakuse_zen);
+                string KnOkyakuse_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
+                            Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                command.Add(":KN_OKYAKUSE_HAN", KnOkyakuse_han);
             }
             if (!string.IsNullOrEmpty(KnOkyakume))
             {
-                sql.AppendLine("          AND TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%'");
-                command.Add(":KN_OKYAKUME", KnOkyakume);
+                sql.AppendLine("          AND (TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME ||'%' OR TRIM(T10.KN_OKYAKUME) LIKE '%'|| :KN_OKYAKUME_HAN ||'%')");
+                string KnOkyakume_zen = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                             Microsoft.VisualBasic.VbStrConv.Wide,
+                             0x411);
+                command.Add(":KN_OKYAKUME", KnOkyakume_zen);
+                string KnOkyakume_han = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                            Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                command.Add(":KN_OKYAKUME_HAN", KnOkyakume_han);
             }
             if (!string.IsNullOrEmpty(KjOkyakum))
             {
@@ -609,11 +626,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  TVWL010T T1");
             sql.AppendLine("  LEFT JOIN TVWL011T T2");
             sql.AppendLine("    ON T1.CD_CSTMR = T2.CD_CSTMR");
-            sql.AppendLine("  AND TRIM(T2.CD_KAISYA) = :CD_KAISYA");
-            //sql.AppendLine("  AND TRIM(T1.KJ_RIKUSIM) = :KJ_RIKUSIM");
-            //sql.AppendLine("  AND TRIM(T1.KB_NOSYASYU) = :KB_NOSYASYU");
-            //sql.AppendLine("  AND TRIM(T1.CD_NOGYOTAID) = :CD_NOGYOTAID");
-            //sql.AppendLine("  AND TRIM(T1.NO_NOSEIRI) = :NO_NOSEIRI");
+
+            sql.AppendLine("WHERE");
+            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
+
             if (!string.IsNullOrEmpty(rikusimKj))
             {
                 sql.AppendLine("          AND RTRIM(T2.KJ_RIKUSIM, ' 　') = :KJ_RIKUSIM ");
@@ -628,7 +644,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(noGyotaiCd))
             {
-                sql.AppendLine("          AND TRIM(T2.CD_NOGYOTAID) = :CD_NOGYOTAI ");
+                sql.AppendLine("          AND TRIM(T2.CD_NOGYOTAI) = :CD_NOGYOTAI ");
                 // 登録NO業態コード(半角カナ変換)
                 string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
                             Microsoft.VisualBasic.VbStrConv.Katakana |
@@ -643,8 +659,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 command.Add(":NO_NOSEIRI", keyNoSeiriNo);
             }
-            sql.AppendLine("WHERE");
-            sql.AppendLine("  TRIM(T1.CD_KAISYA) = :CD_KAISYA");
             if (!string.IsNullOrEmpty(CdDcstmr))
             {
                 sql.AppendLine("          AND T1.CD_DCSTMR = :CD_DCSTMR");
@@ -656,6 +670,44 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// ゲートカメラマスタ情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public DataTable GetGetoCameraMaster(string kaisyaCd, string tenpoCd)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine(" SELECT TRIM(CD_GETO) AS CD_GCAMERA ");
+            sb.AppendLine("     , MJ_GCAMERANM ");
+            sb.AppendLine("     , CD_PAREA ");
+            sb.AppendLine("     , MIN(NO_DISPODR) AS NO_DISPODR ");
+            sb.AppendLine("  FROM TVWL201M ");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("   AND CD_TENPO = :CD_TENPO ");
+            sb.AppendLine(" GROUP BY CD_GETO ");
+            sb.AppendLine("        , MJ_GCAMERANM ");
+            sb.AppendLine("        , CD_PAREA ");
+            sb.AppendLine(" ORDER BY NO_DISPODR  "); 
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
 
             // 実行
             DataTable dt = new DataTable();

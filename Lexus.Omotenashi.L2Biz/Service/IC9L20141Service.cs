@@ -5,10 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
-using Lexus.Omotenashi.L2Biz.Util;
 using Lexus.Omotenashi.L2DbAccess;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using System.Xml;
@@ -82,9 +83,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
             public static readonly string MjRaitenMokuteki = "006";
 
             /// <summary>
-            /// 待ち/預かり区分
+            /// 待ち/外出区分
             /// </summary>
-            public static readonly string KbMatiazukari = "007";
+            public static readonly string KbGaisyutu = "007";
 
             /// <summary>
             /// 戻り日付
@@ -133,9 +134,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
             public static readonly int MjRaitenMokuteki = 10;
 
             /// <summary>
-            ///  待ち/預かり区分
+            ///  待ち/外出区分
             /// </summary>
-            public static readonly int KbMatiazukari = 1;
+            public static readonly int KbGaisyutu = 1;
 
             /// <summary>
             /// 戻り日付
@@ -193,7 +194,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// <summary>
             /// データ登録エラー
             /// </summary>
-            public static readonly string SaveError = "来店通知_登録エラー";
+            public static readonly string SaveError = "来店通知_更新エラー";
 
         }
 
@@ -234,7 +235,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             //生成したResponseオブジェクトを返却
             return createResponse;
         }
- 
+
         /// <summary>
         /// プロパティに読み込んだ要求XML設定値をチェックし、
         /// データをDBに登録する
@@ -246,7 +247,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         {
             if (xmlData.Head == null)
             {
-                throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.TransmissionDate, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
 
             // 送信日付
@@ -254,7 +255,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             if (xmlData.Detail == null)
             {
-                throw new L2WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
             // 会社コード
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
@@ -270,31 +271,67 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             // 来店目的名称
             WebServiceUtil.CheckItemValue(xmlData.Detail.MjRaitenMokuteki, ItemID.MjRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.MjRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
+            Encoding sjisEnc = Encoding.GetEncoding("Shift_JIS");
+            if (sjisEnc.GetByteCount(xmlData.Detail.MjRaitenMokuteki) > ItemSize.MjRaitenMokuteki)
+            {
+                throw new WebServiceException(WebServiceUtil.ErrorType.Length + ItemID.MjRaitenMokuteki, WebServiceUtil.ErrorTypeMessage.Length);
+            }
 
-            // 待ち/預かり区分
-            WebServiceUtil.CheckItemValue(xmlData.Detail.KbMatiazukari, ItemID.KbMatiazukari, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbMatiazukari, WebServiceUtil.ValueType.OTHER);
+            // 待ち/外出区分
+            WebServiceUtil.CheckItemValue(xmlData.Detail.KbGaisyutu, ItemID.KbGaisyutu, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbGaisyutu, WebServiceUtil.ValueType.OTHER);
 
             // 戻り日付
-            WebServiceUtil.CheckItemValue(xmlData.Detail.DdModori, ItemID.DdModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.DdModori, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.DdModori, ItemID.DdModori, WebServiceUtil.ItemType.OPTIONAL, ItemSize.DdModori, WebServiceUtil.ValueType.OTHER);
+            DateTime dataTime = new DateTime();
+            if (!string.IsNullOrEmpty(xmlData.Detail.DdModori) && 
+                !DateTime.TryParseExact(xmlData.Detail.DdModori, "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
+            {
+                throw new WebServiceException(WebServiceUtil.ErrorType.Type + ItemID.DdModori, WebServiceUtil.ErrorTypeMessage.Type);
+            }
 
             // 戻り時間
-            WebServiceUtil.CheckItemValue(xmlData.Detail.TmModori, ItemID.TmModori, WebServiceUtil.ItemType.MANDATORY, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.TmModori, ItemID.TmModori, WebServiceUtil.ItemType.OPTIONAL, ItemSize.TmModori, WebServiceUtil.ValueType.OTHER);
+            if (!string.IsNullOrEmpty(xmlData.Detail.TmModori) &&
+                !DateTime.TryParseExact(xmlData.Detail.TmModori, "HHmm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dataTime))
+            {
+                throw new WebServiceException(WebServiceUtil.ErrorType.Type + ItemID.TmModori, WebServiceUtil.ErrorTypeMessage.Type);
+            }
 
+            var ret = 0;
             try
             {
-                var ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), decimal.Parse(xmlData.Detail.CdRaitenMokuteki), xmlData.Detail.MjRaitenMokuteki, xmlData.Detail.KbMatiazukari, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
-
-                if (ret == 0)
-                {
-                    throw new L2WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
-                }
+                ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), xmlData.Detail.CdRaitenMokuteki, xmlData.Detail.MjRaitenMokuteki, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
             }
             catch (Exception)
             {
-                throw new L2WebServiceException(ItemError.SaveError, ItemErrorMessage.SaveError);
+                throw new WebServiceException(ItemError.SaveError, ItemErrorMessage.SaveError);
+            }
+            if (ret == 0)
+            {
+                throw new WebServiceException(ItemError.MandatoryError, ItemErrorMessage.MandatoryError);
             }
         }
 
+        /// <summary>
+        /// 来店通知情報を取得する
+        /// </summary>
+        /// <param name="notifyVisitId">来店通知ID</param>
+        /// <returns>来店通知情報</returns>
+        public TVWL225TDTO GetNotifyVisitInfo(string notifyVisitId)
+        {
+            DataTable dt = this.DbContext.IC9L20141Repository.GetNotifyVisitInfo(notifyVisitId);
+
+            // 来店通知情報該当無の場合
+            if (dt.Rows.Count <= 0)
+            {
+                return null;
+            }
+
+            TVWL225TDTO dto = new TVWL225TDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
+        }
         #endregion
 
         #region 非公開関数

@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Linq;
-using Lexus.Omotenashi.L2Biz.Util;
+using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.Common.Util;
 
 namespace Lexus.Omotenashi.L2Biz.Models
@@ -126,11 +126,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
             private string outMjRaitenMokuteki;
 
             /// <summary>
-            /// KbMatiazukariタグの定義
+            /// KbGaisyutuタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KbMatiazukari", IsNullable = false)]
-            private string outKbMatiazukari;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KbGaisyutu", IsNullable = false)]
+            private string outKbGaisyutu;
 
             /// <summary>
             /// DdModoriタグの定義
@@ -212,16 +212,16 @@ namespace Lexus.Omotenashi.L2Biz.Models
             }
 
              /// <summary>
-            /// KbMatiazukariタグ用のプロパティ
+            /// KbGaisyutuタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KbMatiazukari", IsNullable = false)]
-            public string KbMatiazukari
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "KbGaisyutu", IsNullable = false)]
+            public string KbGaisyutu
             {
-                get { return outKbMatiazukari; }
-                set { outKbMatiazukari = value; }
+                get { return outKbGaisyutu; }
+                set { outKbGaisyutu = value; }
             }
 
              /// <summary>

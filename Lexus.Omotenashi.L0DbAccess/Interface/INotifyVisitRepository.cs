@@ -168,5 +168,11 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <returns></returns>
         int GetRikush(string rikush);
+
+        /// <summary>
+        /// 来店通知IDを取得
+        /// </summary>
+        /// <returns>来店通知ID</returns>
+        decimal GetRttCd(DbTransaction trans = null);
     }
 }

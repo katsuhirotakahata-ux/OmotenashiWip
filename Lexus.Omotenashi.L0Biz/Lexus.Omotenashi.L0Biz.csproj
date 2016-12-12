@@ -76,7 +76,6 @@
     <Compile Include="Models\OC9L00214Model.cs" />
     <Compile Include="Models\OC9L00215Model.cs" />
     <Compile Include="Models\OC9L00216Model.cs" />
-    <Compile Include="Models\OC9L00217Model.cs" />
     <Compile Include="Models\OmotenashiKokyakuModel.cs" />
     <Compile Include="Models\OmotenashiSyaryoModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
@@ -85,6 +84,7 @@
     <Compile Include="Models\SettingMasterModel.cs" />
     <Compile Include="Models\TenpoAreaModel.cs" />
     <Compile Include="Models\UserInfo.cs" />
+    <Compile Include="Models\SC9L00402SelectItems.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\CustomerDetailsService.cs" />
     <Compile Include="Service\FaceAuthenticationService.cs" />
@@ -131,6 +131,8 @@
     <Compile Include="Service\VisitorService.cs" />
     <Compile Include="Service\OmotenashiKokyakuService.cs" />
     <Compile Include="Service\OmotenashiSyaryoService.cs" />
+    <Compile Include="Util\WebServiceUtil.cs" />
+    <Compile Include="WebServiceException.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
@@ -148,6 +150,7 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

@@ -14,6 +14,21 @@ $(function () {
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
 
+        if ($("#flgToho").val() == "0")
+        {
+            if (noSeiriNo == "" && KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == "") {
+                alert($("#MSG20123014").val());
+                CloseLoading();
+                return false;
+            }
+        } else {
+            if (KnOkyakuse == "" && KnOkyakume == "" && KjOkyakum == "" && NoTel == "") {
+                alert($("#MSG20123013").val());
+                CloseLoading();
+                return false;
+            }
+        }
+
         $.ajax({
             type: "POST",
             cache: false,
@@ -69,7 +84,7 @@ $(function () {
         var KjOkyakum = $("#KjOkyakum").val();
         var NoTel = $("#NoTel").val();
         var flgToho = $("#flgToho").val();
-        //var visitPurposeSel = $("#visitPurposeSel").val();
+        var visitPurposeSel = $("#visitPurposeSel").val();
         var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 
@@ -129,7 +144,7 @@ function BindRowCliceEvent() {
         var NoTel = $("#item_NoTel", this).val().trim();
         var CdDcstmr = $("#item_CdDcstmr", this).val();
         var flgToho = $("#flgToho").val();
-        //var visitPurposeSel = $("#visitPurposeSel").val();
+        var visitPurposeSel = $("#visitPurposeSel").val();
         var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 
@@ -172,16 +187,16 @@ function BindRowCliceEvent() {
 // popUpクローズ処理
 function ClosePopUp(data) {
     if (data == null) {
-        if (window.parent.SC9L00402 != undefined && (typeof window.parent.SC9L00402.Cancel) !== "function") {
+        if (window.parent.SC9L00402 == undefined || (typeof window.parent.SC9L00402.Cancel) !== "function") {
             return;
         }
         window.parent.SC9L00402.Cancel();
     }
     else {
-        if (window.parent.SC9L00402 != undefined && (typeof window.parent.SC9L00402.SelectCustomer) !== "function") {
+        if (window.parent.SC9L00402 == undefined || (typeof window.parent.SC9L00402.SelectCustomer) !== "function") {
             return;
         }
-        window.parent.SC9L00402.SelectCustomer(data.CdVcl, data.CdCstmr);
+        window.parent.SC9L00402.SelectCustomer(data.CdCstmr, data.CdVcl);
     }
 }
 

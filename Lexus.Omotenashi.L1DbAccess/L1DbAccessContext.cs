@@ -17,6 +17,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         private IGetLastestUpdateRepository _GetLastestUpdate;
         private IUpdLastestUpdateRepository _UpdLastestUpdate;
         private IGetRaitenMokutekiConversionRepository _GetRaitenMokutekiConversion;
+        private ISC9L10101Repository _SC9L10101Repository;
         #endregion
 
         #region コンストラクタ
@@ -45,6 +46,10 @@ namespace Lexus.Omotenashi.L1DbAccess
         public IGetRaitenMokutekiConversionRepository GetRaitenMokutekiConversion
         {
             get { return _GetRaitenMokutekiConversion ?? (_GetRaitenMokutekiConversion = new GetRaitenMokutekiConversionRepository(this)); }
+        }
+        public ISC9L10101Repository SC9L10101Repository
+        {
+            get { return _SC9L10101Repository ?? (_SC9L10101Repository = new SC9L10101Repository(this)); }
         }
         #endregion
     }

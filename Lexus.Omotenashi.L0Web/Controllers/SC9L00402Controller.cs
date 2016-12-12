@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L0Web.Controllers
 {
@@ -63,6 +64,10 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 //引数：画面表示モード
                 this.Model.displayMode = Request.Params["displayMode"];
                 this.Model.flgToho = "0";
+                this.Model.MSG20123013 = Message[Msg.MSG20123013];
+                this.Model.MSG20123014 = Message[Msg.MSG20123014];
+
+                this.Model.ItemList = this.Context.SC9L00402Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return View(this.Model);
@@ -128,70 +133,79 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                         if (rikushCount < 1)
                         {
-                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"陸支名がマスタに存在しません。\"" + "})";
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123001] + "\"" + "})";
                         }
                     }
 
                     // 車番エンジン認識車種区分
                     if (!string.IsNullOrEmpty(noSyasyuKb))
                     {
-                        Regex regex = new Regex(@"^[0-9]+$");
+                        Regex regex = new Regex(@"^[0-9０-９a-zA-ZＡ-Ｚ]+$");
                         if (!regex.IsMatch(noSyasyuKb))
                         {
-                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"車両区分は数字で入力してください。\"" + "})";
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123002] + "\"" + "})";
                         }
+                        noSyasyuKb = Microsoft.VisualBasic.Strings.StrConv(noSyasyuKb,
+                            Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
                     }
 
                     // 車番エンジン認識業態コード
                     if (!string.IsNullOrEmpty(noGyotaiCd))
                     {
-                        Regex regex = new Regex(@"^[a-zA-Zあ-を]+$");
+                        Regex regex = new Regex(@"^[a-zA-Zあ-をＡ-Ｚ]+$");
                         if (!regex.IsMatch(noGyotaiCd))
                         {
-                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"業態コードはひらがな・英字で入力してください。\"" + "})";
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123003] + "\"" + "})";
                         }
+                        noGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                        Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Wide,
+                            0x411);
                     }
 
                     // 車番エンジン認識整理番号
                     if (!string.IsNullOrEmpty(noSeiriNo))
                     {
-                        Regex regex = new Regex(@"^[0-9]+$");
+                        Regex regex = new Regex(@"^[0-9０-９]+$");
                         if (!regex.IsMatch(noSeiriNo))
                         {
-                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"整理番号は数字で入力してください。\"" + "})";
+                            return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123004] + "\"" + "})";
                         }
+                        noSeiriNo = Microsoft.VisualBasic.Strings.StrConv(noSeiriNo,
+                            Microsoft.VisualBasic.VbStrConv.Uppercase | Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
                     }
                     else
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"整理番号は必須です。\"" + "})";
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123005] + "\"" + "})";
                     }
                 }
 
                 //カナ氏名（性）
                 if (!string.IsNullOrEmpty(KnOkyakuse))
                 {
-                    Regex regex = new Regex(@"^[ア-ヲ]+$");
+                    Regex regex = new Regex(@"^[ｦ-ﾟｰア-ヲ]+$");
                     if (!regex.IsMatch(KnOkyakuse))
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(性)はカタカナで入力してください。\"" + "})";
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123006] + "\"" + "})";
                     }
                     if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KnOkyakuse) > 30)
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(性)は30バイト以内で入力してください。\"" + "})";
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123007] + "\"" + "})";
                     }
                 }
 
                 //カナ氏名（名）
                 if (!string.IsNullOrEmpty(KnOkyakume))
                 {
-                    Regex regex = new Regex(@"^[ア-ヲ]+$");
+                    Regex regex = new Regex(@"^[ｦ-ﾟｰア-ヲ]+$");
                     if (!regex.IsMatch(KnOkyakume))
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"カナ氏名(名)はカタカナで入力してください。\"" + "})";
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123008] + "\"" + "})";
                     }
                     if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KnOkyakume) > 30)
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"ナ氏名(名)は30バイト以内で入力してください。\"" + "})";
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123009] + "\"" + "})";
                     }
                 }
 
@@ -206,11 +220,11 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                         {
                             str = str + "," + item;
                         }
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + string.Format("漢字氏名で登録できない文字「{0}」が含まれています。", str.Substring(1)) + "\"" + "})";
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + string.Format(Message[Msg.MSG20123010], str.Substring(1)) + "\"" + "})";
                     }
                     if (Encoding.GetEncoding("Shift_JIS").GetByteCount(KjOkyakum) > 120)
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"漢字氏名は120バイト以内で入力してください。\"" + "})";
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123011] + "\"" + "})";
                     }
                 }
 
@@ -219,7 +233,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 {
                     if (Encoding.GetEncoding("Shift_JIS").GetByteCount(NoTel) > 20)
                     {
-                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"電話番号は20バイト以内で入力してください。\"" + "})";
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123012] + "\"" + "})";
                     }
                 }
 

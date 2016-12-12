@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// <param name="dto"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        decimal GetTargetCustomer(VisitorStatusT_DTO dto, decimal chipNo);
+        decimal GetTargetCustomer(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo);
 
         /// <summary>
         /// 来店者/店内情報テーブルの更新

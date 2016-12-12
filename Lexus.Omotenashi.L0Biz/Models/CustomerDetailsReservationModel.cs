@@ -41,6 +41,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             }
             MjDaisyame = dto.MjDaisyame;
             MjZyuyoMem = dto.MjZyuyomem;
+            CdStatus = dto.CdStatus;
             if (!string.IsNullOrEmpty(dto.CdVcl))
             {
                 CdVcl = decimal.Parse(dto.CdVcl);
@@ -147,6 +148,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [JsonProperty(PropertyName = "memo")]
         public string MjZyuyoMem { get; set; }
+
+        /// <summary>
+        /// ステータスコード
+        /// </summary>
+        [JsonProperty(PropertyName = "status")]
+        public string CdStatus { get; set; }
 
         /// <summary>
         /// 車両ID

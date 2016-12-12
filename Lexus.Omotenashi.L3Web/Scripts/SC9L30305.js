@@ -78,7 +78,21 @@ var app = {
         closePopup: function (updated) {
             L3Common.closePopup(L30305Const.POPUP);
             gPushQueue.StartMonitor();
-        }
+        },
+
+        /**
+         * 処理中パネル表示
+         */
+        _Loading: function () {
+            $("#L30305-divLoadingIcon").css("visibility", "visible");
+        },
+
+        /**
+         * 処理中パネル非表示
+         */
+        _LoadComplete: function () {
+            $("#L30305-divLoadingIcon").css("visibility", "hidden");
+        },
     },
 
     /////////
@@ -165,7 +179,12 @@ var app = {
             /**
              * 店舗コード
              */
-            CdTenpo: ''
+            CdTenpo: '',
+
+            /**
+             * エラーメッセージ
+             */
+            ErrMsg: '',
 
         },
 
@@ -435,6 +454,10 @@ var app = {
         //ドロップ処理
         //------------------------------
         onDropCustomer: function (e) {
+
+            /* 処理中パネル表示 */
+            L30305._Loading();
+
             var text = e.dataTransfer.getData('text');
             var data = JSON.parse(text);
 
@@ -447,14 +470,20 @@ var app = {
 
             //API実行成功の場合
             p.done(function (response) {
-                if (response == L3Const.ERR_CODE.SUCCESS) {
+                if (response === L3Const.ERR_CODE.SUCCESS) {
                 }
                 else {
-                    log.error(res, '退店キャンセル処理API失敗');
+                    log.error(response, '退店キャンセル処理API失敗');
+                    alert(L30305Model.Setting.ErrMsg + response);
                 }
             });
             p.fail(function (response) {
-                log.error(res, '退店キャンセル処理API失敗');
+                log.error(response, '退店キャンセル処理API失敗');
+                alert(L30305Model.Setting.ErrMsg + response);
+            });
+            p.always(function (response) {
+                /* 処理中パネル非表示 */
+                L30305._LoadComplete();
             });
         },
 
@@ -463,6 +492,9 @@ var app = {
         //戻るボタン　クリック処理
         //------------------------------
         onclick: function (e) {
+
+            L30305._Loading();
+
             window.location.href = L30305Model.Setting.Screen.Main;
         },
 
@@ -604,4 +636,7 @@ $(function () {
     app.ev.on('PopupVisitorDetail', function (data) {
         L30305Biz.popupVisitorDetail(L30305Model.Setting.CdKaisya, L30305Model.Setting.CdTenpo, data.rttId, data.chipNo);
     });
+
+    /* 処理中パネル非表示 */
+    L30305._LoadComplete();
 });

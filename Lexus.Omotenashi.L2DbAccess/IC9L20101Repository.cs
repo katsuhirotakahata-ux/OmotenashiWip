@@ -614,7 +614,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             sb.AppendLine("SELECT");
             sb.AppendLine("  SUM(");
-            sb.AppendLine("  CASE WHEN T2.KB_RCHIP = '1' AND T2.DD_TAITEN IS NOT NULL ");
+            sb.AppendLine("  CASE WHEN T2.KB_RCHIP = '1' AND T2.DD_TAITEN IS NULL ");
             sb.AppendLine("  THEN 1");
             sb.AppendLine("  ELSE 0 END");
             sb.AppendLine("  ) AS FG_RAITEN");
@@ -645,6 +645,89 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":CD_CSTMR", CdCstmr);
             command.Add(":DT_KENTI1", DateTime.Today);
             command.Add(":DT_KENTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// 顧客予備区分を設定する
+        /// </summary>
+        /// <param name="kokyakuId">顧客ID</param>
+        public DataTable GetKokyakuYobi(decimal kokyakuId)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+
+            sql.AppendLine("SELECT KJ_KYYOBIT1");
+            sql.AppendLine("     , KJ_KYAYOBI1");
+            sql.AppendLine("     , KJ_KYYOBIT2");
+            sql.AppendLine("     , KJ_KYAYOBI2");
+            sql.AppendLine("  FROM TVWL010T");
+            sql.AppendLine(" WHERE CD_CSTMR = :CD_CSTMR");
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_CSTMR", kokyakuId);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+
+        /// <summary>
+        /// ゲートカメラマスタ情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cdGcamera"></param>
+        /// <returns></returns>
+        public DataTable GetGetoCameraMaster(string kaisyaCd, string tenpoCd, string cdGcamera)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  CD_KAISYA");
+            sb.AppendLine("  , CD_TENPO");
+            sb.AppendLine("  , CD_GCAMERA");
+            sb.AppendLine("  , MJ_GCAMERANM");
+            sb.AppendLine("  , CD_GETO");
+            sb.AppendLine("  , NO_DISPODR");
+            sb.AppendLine("  , CD_PAREA");
+            sb.AppendLine("  , DT_SAKUSEI");
+            sb.AppendLine("  , DT_KOSIN");
+            sb.AppendLine("  , CD_SKSISYA");
+            sb.AppendLine("  , CD_KSNSYA");
+            sb.AppendLine("  , CD_SKSIKINO");
+            sb.AppendLine("  , CD_KSNKINO");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL201M");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("  and CD_TENPO = :CD_TENPO");
+            sb.AppendLine("  and TRIM(CD_GCAMERA) = :CD_GCAMERA");
+            sb.AppendLine("ORDER BY");
+            sb.AppendLine("  CD_KAISYA");
+            sb.AppendLine("  , CD_TENPO");
+            sb.AppendLine("  , CD_GCAMERA");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":CD_GCAMERA", cdGcamera);
 
             // 実行
             DataTable dt = new DataTable();

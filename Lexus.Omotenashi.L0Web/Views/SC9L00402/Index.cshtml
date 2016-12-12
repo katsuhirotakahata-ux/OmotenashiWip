@@ -19,6 +19,8 @@
 <body>
 	@Html.HiddenFor(model => model.displayMode)
     @Html.HiddenFor(model => model.flgToho)
+    @Html.HiddenFor(model => model.MSG20123013)
+    @Html.HiddenFor(model => model.MSG20123014)
     
     <!-- Loading -->
     <div id="SC9L00402_Loading" class="divLoadingIcon">
@@ -42,13 +44,19 @@
                         <li>
                             <div class="popupButton">徒歩</div>
                         </li>
-@*                        <li>
+                        <li>
                             <label for="visitPurposeSel">来店入口</label>
                             <select id="visitPurposeSel" class="visitPurposeSel" size="1">
-                                <option value="00">1F駐車場</option>
-                                <option value="01">2F駐車場</option>
+                                @if (Model.ItemList!=null)
+                                {
+                                    foreach (var item in Model.ItemList)
+                                    {
+                                <option value="@item.CdGcamera">@item.MjGcameranm</option>
+                                        
+                                    }
+                                }
                             </select>
-                        </li>*@
+                        </li>
                     </ul>
                     <ul class="inputRow">
                         <li>

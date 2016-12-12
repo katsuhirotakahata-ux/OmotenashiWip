@@ -1,16 +1,15 @@
-﻿using System;
+﻿using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
+using Lexus.Omotenashi.L0Biz.Service;
+using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L0Biz.Models;
-using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L3Web.Controllers;
-using Newtonsoft.Json;
 
-namespace Lexus.Omotenashi.L0Web.Controllers
+namespace Lexus.Omotenashi.L3Web.Controllers
 {
     public class OC9L00206Controller : BaseController<CustomerDetailsPersonModel>
     {
@@ -46,8 +45,12 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", kaisyaCd, vclCd, cstmrCd, rttCd));
 
-            var l0context = new L0ServiceContext("OC9L00206", this.Context);
-            var person = l0context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00206", this.Context);
+            var person = l0Context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
+            if (!string.IsNullOrEmpty(person.KaoImgPath))
+            {
+                person.KaoImgPath = Url.Content(person.KaoImgPath);
+            }
             var content = Content(JsonConvert.SerializeObject(person), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -69,8 +72,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", person.CdKaisya, person.CdVcl, person.Holder.CdCstmr, person.CdRtt));
 
                 this.Context.Start();
-                var l0context = new L0ServiceContext("OC9L00206", Context);
-                l0context.CustomerDetailsService.CommitCustomerDetailsPerson(person);
+                L0ServiceContext l0Context = new L0ServiceContext("OC9L00206", this.Context);
+                l0Context.CustomerDetailsService.CommitCustomerDetailsPerson(person);
                 this.Context.Success();
 
                 Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

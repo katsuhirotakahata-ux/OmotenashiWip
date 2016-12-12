@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using System.Data.Common;
+using Lexus.Omotenashi.L1Biz.Models;
+using Lexus.Omotenashi.L1DbAccess.DTO;
+
+namespace Lexus.Omotenashi.L1Biz.Service.Interface
+{
+    public interface ISC9L10101Service
+    {
+        SC9L10101Model GetReservationData(string kaisyaCd, string tenpoCd, string yoyskuDt);
+    }
+}
