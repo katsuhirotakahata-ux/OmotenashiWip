@@ -287,8 +287,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     //3-1.	iPhone（AS用)へ来店通知する
                     Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
                     SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
-                    //3-2.	iPhone（警備員用)へ来店通知する
-                    SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_KEIBI, Parameter);
                     Log.Info(" iPhone（AppleWatch用)へ来店通知 終了");
 
                 }
@@ -310,12 +308,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200);
                 Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
             }
-
-            //3-3.	駐車エリア管理へ来店通知する
-            Log.Trace(" 駐車エリア管理へ来店通知 開始");
-            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4210);
-            Log.Trace(" 駐車エリア管理へ来店通知 終了");
-
 
             //管理モニター（受付PC）へ来店通知する（手動追加）
             if (info.TutiIds != null && info.TutiIds.Contains(TUTI_ID_RAITEN_2110))
