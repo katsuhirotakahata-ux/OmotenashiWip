@@ -58,7 +58,7 @@
                             {
                                 if (L2Constant.TVWL225TConst.FG_TOHO.CarIn.Equals(item.FgToho))
                                 { 
-                                    <img class="gkCarPic" src="@item.MjVclpicnm" onerror="carPicReload(this, '@item.MjVclpicnm');">
+                                    <img class="gkCarPic" src='@Url.Content(item.MjVclpicnm)'  onerror="carPicReload(this, '@Url.Content(item.MjVclpicnm)');">
                                 }
                                 else
                                 {
