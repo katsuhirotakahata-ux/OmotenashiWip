@@ -119,26 +119,26 @@ namespace Lexus.Omotenashi.L0Biz.Models
         {
             get
             {
-                string str = string.Empty;
-                L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L20123");
-                List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
-                        CdKaisya,
-                        CdTenpo,
-                        DateTime.Now.Date.ToString("yyyyMMdd"),
-                        KjRikusim,
-                        KbNosyasyu,
-                        CdNogyotai,
-                        NoNoseiri);
+                string str = "-";
+                if (!string.IsNullOrEmpty(KjRikusim) && !string.IsNullOrEmpty(KbNosyasyu) && !string.IsNullOrEmpty(CdNogyotai) && !string.IsNullOrEmpty(NoNoseiri))
+                {
+                    // STEP1では全て設定されている場合のみ実施
+                    L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L20123");
+                    List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
+                            CdKaisya,
+                            CdTenpo,
+                            DateTime.Now.Date.ToString("yyyyMMdd"),
+                            KjRikusim.Trim(),
+                            KbNosyasyu.Trim(),
+                            CdNogyotai.Trim(),
+                            NoNoseiri.Trim());
 
-                if (resInfoList.Count != 0)
-                //if (true)
-                {
-                    str = "有";
+                    if (resInfoList.Count != 0)
+                    {
+                        str = "有";
+                    }
                 }
-                else
-                {
-                    str = "-";
-                }
+                
                 return str;
             }
         }

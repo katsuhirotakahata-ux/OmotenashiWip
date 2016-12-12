@@ -302,7 +302,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             if (!string.IsNullOrEmpty(noGyotaiCd))
             {
-                sql.AppendLine("          AND TRIM(T11.CD_NOGYOTAID) = :CD_NOGYOTAI ");
+                sql.AppendLine("          AND TRIM(T11.CD_NOGYOTAI) = :CD_NOGYOTAI ");
                 // 登録NO業態コード(半角カナ変換)
                 string keyNoGyotaiCd = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
                             Microsoft.VisualBasic.VbStrConv.Katakana |

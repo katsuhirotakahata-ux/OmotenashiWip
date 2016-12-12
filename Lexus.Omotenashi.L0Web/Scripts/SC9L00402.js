@@ -1,5 +1,5 @@
 $(function () {
-    //searchCstVcl
+    // 検索ボタン押下
     $('#searchCstVcl').on('click', function (e) {
 
         // ローディングアイコン表示
@@ -54,7 +54,7 @@ $(function () {
         });
     });
 
-    //searchCstVcl
+    // 徒歩ボタン押下
     $('.popupButton').on('click', function (e) {
         if ($(this).hasClass('active')) {
             $(this).removeClass('active');

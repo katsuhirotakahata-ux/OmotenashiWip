@@ -91,13 +91,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
             TVWL013TDTO renkeiEntity = null;
 
             // おもてなし顧客基本を作成
+            // お客様カナ姓
+            string KnOkyakuseReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakuse,
+                        Microsoft.VisualBasic.VbStrConv.Katakana |
+                        Microsoft.VisualBasic.VbStrConv.Narrow,
+                        0x411);
+
+            // お客様カナ名
+            string KnOkyakumeReg = Microsoft.VisualBasic.Strings.StrConv(KnOkyakume,
+                        Microsoft.VisualBasic.VbStrConv.Katakana |
+                        Microsoft.VisualBasic.VbStrConv.Narrow,
+                        0x411);
+
             var CdCstmr = this.ServiceContext.NotifyVisitService.GetCstmrCd();
             customerEntity = new TVWL010TDTO()
             {
                 CdCstmr = CdCstmr,
                 CdKaisya = kaisyaCd,
-                KnOkyakuse = KnOkyakuse,
-                KnOkyakume = KnOkyakume,
+                KnOkyakuse = KnOkyakuseReg,
+                KnOkyakume = KnOkyakumeReg,
                 KjOkyakum = KjOkyakum,
                 NoTel = NoTel,
                 DtSakusei = DateTime.Now,
@@ -430,6 +442,76 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KbRtt = "0"
             };
 
+            // 予約情報の取得
+            // 登録NO業態コード(半角カナ変換)
+            string NoGyotaiCdReg = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                        Microsoft.VisualBasic.VbStrConv.Katakana |
+                        Microsoft.VisualBasic.VbStrConv.Narrow,
+                        0x411);
+            // 登録NO整理番号(左0埋め)
+            string NoSeiriNoReg = noSeiriNo.PadLeft(4, '0');
+            List<TVWL101TDTO> reservationEntityList = new List<TVWL101TDTO>();
+            List<ReservationModel> resInfoList = this.ServiceContext.Reservation.GetReservationList(
+                    kaisyaCd,
+                    tenpoCd,
+                    DateTime.Now.Date.ToString("yyyyMMdd"),
+                    rikusimKj,
+                    noSyasyuKb,
+                    NoGyotaiCdReg,
+                    NoSeiriNoReg);
+
+            foreach (ReservationModel item in resInfoList)
+            {
+                // 予定リストテーブルEntityを生成
+                reservationEntityList.Add(new TVWL101TDTO()
+                {
+                    CdYoyaku = string.IsNullOrWhiteSpace(item.CdYoyaku) ? 0 : decimal.Parse(item.CdYoyaku),
+                    CdKaisya = item.CdKaisya,
+                    CdTenpo = item.CdTenpo,
+                    CdOkyaku = item.CdOkyaku,
+                    DtYoyaku = item.DtYoyaku,
+                    TmYotei = item.TmYotei,
+                    KnOkyakuse = item.KnOkyakuse,
+                    KnOkyakume = item.KnOkyakume,
+                    KjOkyakum1 = item.KjOkyakum1,
+                    KjOkyakum2 = item.KjOkyakum2,
+                    CdNorikusi = item.CdNorikusi,
+                    KjRikusim = item.KjRikusim,
+                    KbNosyasyu = item.KbNosyasyu,
+                    CdNogyotai = item.CdNogyotai,
+                    NoNoseiri = item.NoNoseiri,
+                    MjSyamei = item.MjSyamei,
+                    KjColor = item.KjColor,
+                    CdColor = item.CdColor,
+                    KjSyaryopoint = item.KjSyaryopoint,
+                    CdMokuteki = item.CdMokuteki,
+                    KjMokuteki = item.MjMokup,
+                    KjTutimoku = item.MjMokua,
+                    CdNyusyukko = item.CdNyushukko,
+                    MjDaisyame = item.MjDaisyame,
+                    KjDrikusim = item.KjDrikusim,
+                    KbDnosyasyu = item.KbDnosyasyu,
+                    CdDnogyotai = item.CdDnogyotai,
+                    NoDnoseiri = item.NoDnoseiri,
+                    KjHantenpo = item.KjHantenpo,
+                    KjTanto = item.KjTanto,
+                    KjMeka = item.KjMeka,
+                    DdSyknmanr = item.DdSyknmanr,
+                    DdSyodotor = item.DdSyodotor,
+                    MjZyuyomem = item.MjZyuyomem,
+                    MjSiyosya = item.MjSiyosya,
+                    CdStatus = item.CdStatus,
+                    CdVcl = string.IsNullOrWhiteSpace(item.CdVcl) ? 0 : decimal.Parse(item.CdVcl),
+                    CdCstmr = string.IsNullOrWhiteSpace(item.CdCstmr) ? 0 : decimal.Parse(item.CdCstmr),
+                    CdTodoid = string.IsNullOrWhiteSpace(item.CdTodoid) ? 0 : decimal.Parse(item.CdTodoid),
+                    CdTntsc = item.CdTntsc,
+                    NoTel = item.NoTel,
+                    DdHkyotei = item.DdHkyotei,
+                    TmHkyotei = item.TmHkyotei
+                });
+            }
+
+
             var resultCode = "0";
             try
             {
@@ -438,6 +520,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Notification = notifyEntity,
                     VehicleInfo = carEntity,
                     CustomerInfo = customerEntity,
+                    PlanInfoList = reservationEntityList,
                     FgToho = flgToho ?? "0",
                     FgSraiten = "0",
                     DtZraiten = null,
