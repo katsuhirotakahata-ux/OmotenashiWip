@@ -125,5 +125,18 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="cdGcamera"></param>
         /// <returns></returns>
         DataTable GetGetoCameraMaster(string kaisyaCd, string tenpoCd, string cdGcamera);
+
+        /// <summary>
+        /// 顧客情報を取得
+        /// </summary>
+        /// <param name="CdCstmr">顧客ID</param>
+        DataTable GetCustomerInfo(decimal CdCstmr);
+
+        /// <summary>
+        /// 車両情報を取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        DataTable GetCarInfo(decimal CdVcl, decimal CdCstmr);
     }
 }
