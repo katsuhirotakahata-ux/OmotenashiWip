@@ -365,7 +365,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L010T.CD_CSTMR,
                         L010T.KB_SEX,
                         --L010T.MJ_SKAOIMG,
-                        L010T.MJ_RTMEMO
+                        L010T.MJ_RTMEMO,
+
+                        T1.DD_HKYOTEI,   -- 引渡年月日
+                        T1.TM_HKYOTEI    -- 引渡時間
                       FROM
                         TVWL310T L310T
                       LEFT JOIN
@@ -401,6 +404,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL226T L226T
                       ON
                         L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
+                      LEFT JOIN
+                        (SELECT
+                           L101T.CD_CSTMR,
+                           L101T.DD_HKYOTEI,
+                           L101T.TM_HKYOTEI
+                         FROM
+                           TVWL101T L101T
+                         WHERE
+                               L101T.DT_YOYAKU = :yoyakuDt) T1
+                      ON
+                        L310T.CD_CSTMR = T1.CD_CSTMR
                       WHERE
                             L310T.CD_RTT    = :rttId
                         AND L310T.CD_KAISYA = :kaisyaCd
@@ -414,7 +428,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
                 cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
                 cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
-                //cmd.Parameters.Add(new OracleParameter(":today", DateTime.Now.Date));
+                cmd.Parameters.Add(new OracleParameter(":yoyakuDt", DateTime.Now.ToString("yyyyMMdd")));
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
@@ -435,60 +449,62 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             {
                 cmd.CommandText =
                     @"-- お客様行先管理画面
-                      SELECT
-                        L224V.CD_KAISYA,
-                        L224V.CD_TENPO,
-                        L224V.CD_SYAIN,
-                        L224V.KJ_SYAINMEI,
-                        T2.DT_SCHEDULE,
-                        T2.DT_SCHESTAT,
-                        T2.DT_SCHEEND,
-                        T2.KB_SCHEDULE,
-                        T2.MJ_SCHEDULE
+                    SELECT
+                      L224V.CD_KAISYA,
+                      L224V.CD_TENPO,
+                      L224V.CD_SYAIN,
+                      L224V.KJ_SYAINMEI,
+                      T2.DT_SCHEDULE,
+                      T2.DT_SCHESTAT,
+                      T2.DT_SCHEEND,
+                      T2.KB_SCHEDULE,
+                      T2.MJ_SCHEDULE
+                    FROM
+                      TVWL224V L224V
+                    LEFT JOIN
+                      (SELECT
+                        TVWL224V.CD_KAISYA,
+                        TVWL224V.CD_TENPO,
+                        TVWL224V.CD_SYAIN,
+                        TVWL224V.KJ_SYAINMEI,
+                        L311T.DT_SCHEDULE,
+                        L311T.DT_SCHESTAT,
+                        L311T.DT_SCHEEND,
+                        L311T.KB_SCHEDULE,
+                        L311T.MJ_SCHEDULE,
+                        T1.MAX_SEQ_NO
                       FROM
-                        TVWL224V L224V,
+                        TVWL224V
+                      LEFT JOIN
+                        TVWL311T L311T
+                      ON
+                        TVWL224V.CD_SYAIN  = L311T.CD_SYAIN
+                      LEFT JOIN
                         (SELECT
-                          TVWL224V.CD_KAISYA,
-                          TVWL224V.CD_TENPO,
-                          TVWL224V.CD_SYAIN,
-                          TVWL224V.KJ_SYAINMEI,
-                          L311T.CD_KAISYA,
-                          L311T.CD_TENPO,
-                          L311T.DT_SCHEDULE,
-                          L311T.DT_SCHESTAT,
-                          L311T.DT_SCHEEND,
-                          L311T.KB_SCHEDULE,
-                          L311T.MJ_SCHEDULE,
-                          T1.MAX_SEQ_NO
-                        FROM
-                          TVWL224V
-                        LEFT JOIN
-                          TVWL311T L311T
-                        ON
-                          TVWL224V.CD_SYAIN  = L311T.CD_SYAIN
-                        LEFT JOIN
-                          (select
-                             TVWL311T.CD_SYAIN,
-                             MAX(TVWL311T.NO_SEQ) as MAX_SEQ_NO
-                           FROM
-                             TVWL311T
-                           WHERE
-                                 TVWL311T.CD_KAISYA   = :kaisyaCd
-                             AND TVWL311T.CD_TENPO    = :tenpoCd
-                             AND TRUNC(TVWL311T.DT_SCHEDULE, 'DD') = TRUNC(:today, 'DD')
-                           GROUP BY
-                             TVWL311T.CD_SYAIN) T1
-                         ON
-                           TVWL224V.CD_SYAIN = T1.CD_SYAIN
+                           TVWL311T.CD_SYAIN,
+                           MAX(TVWL311T.NO_SEQ) as MAX_SEQ_NO
+                         FROM
+                           TVWL311T
                          WHERE
-                               TVWL224V.CD_KAISYA = :kaisyaCd
-                           AND TVWL224V.CD_TENPO  = :tenpoCd
-                           AND L311T.NO_SEQ       = T1.MAX_SEQ_NO
-                           AND TRUNC(L311T.DT_SCHEDULE, 'DD') = TRUNC(:today, 'DD')) T2
-                       WHERE
-                             L224V.CD_KAISYA = :kaisyaCd
-                         AND L224V.CD_TENPO  = :tenpoCd
-                         AND L224V.CD_SYAIN  = T2.CD_SYAIN(+)";
+                               TVWL311T.CD_KAISYA                = :kaisyaCd
+                           AND TVWL311T.CD_TENPO                 = :tenpoCd
+                           AND TRUNC(TVWL311T.DT_SCHEDULE, 'DD') >= TRUNC(:today, 'DD')
+                           AND TRUNC(TVWL311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')
+                         GROUP BY
+                           TVWL311T.CD_SYAIN) T1
+                      ON
+                        TVWL224V.CD_SYAIN = T1.CD_SYAIN
+                      WHERE
+                            TVWL224V.CD_KAISYA             = :kaisyaCd
+                        AND TVWL224V.CD_TENPO              = :tenpoCd
+                        AND L311T.NO_SEQ                   = T1.MAX_SEQ_NO
+                        AND TRUNC(L311T.DT_SCHEDULE, 'DD') >= TRUNC(:today, 'DD')
+                        AND TRUNC(L311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')) T2
+                    ON
+                      L224V.CD_SYAIN  = T2.CD_SYAIN
+                    WHERE
+                          L224V.CD_KAISYA = :kaisyaCd
+                      AND L224V.CD_TENPO  = :tenpoCd";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
@@ -608,7 +624,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        public DataTable GetNotes(string kaisyaCd, string tenpoCd, int cstmrCd)
+        public DataTable GetNotes(string kaisyaCd, string tenpoCd, decimal cstmrCd)
         {
             var dt = new DataTable();
 

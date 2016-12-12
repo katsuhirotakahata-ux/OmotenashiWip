@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
-            
+
             Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo));
             return View(this.Model);
         }

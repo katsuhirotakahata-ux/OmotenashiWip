@@ -48,16 +48,23 @@
     <Compile Include="Common\Util.cs" />
     <Compile Include="Common\VDO.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiService.cs" />
-    <Compile Include="Interface\Api\IVisitorSetSCService.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutService.cs" />
     <Compile Include="Interface\IL3PushNotifyService.cs" />
+    <Compile Include="Interface\WebService\IIC9L30326Service.cs" />
     <Compile Include="Interface\Views\ISC9L30302Service.cs" />
     <Compile Include="Interface\Views\ISC9L30303Service.cs" />
     <Compile Include="Interface\Views\ISC9L30305Service.cs" />
     <Compile Include="Interface\Views\ISC9L30313Service.cs" />
     <Compile Include="Interface\Views\ISC9L30321Service.cs" />
     <Compile Include="Interface\Views\ISC9L30328Service.cs" />
+    <Compile Include="Interface\WebService\IIC9L30329Service.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
+    <Compile Include="Models\IC9L30326AreaInfoData.cs" />
+    <Compile Include="Models\IC9L30326RequestXmlData.cs" />
+    <Compile Include="Models\IC9L30326ResponseXmlData.cs" />
+    <Compile Include="Models\IC9L30329CustomerInfo.cs" />
+    <Compile Include="Models\IC9L30329RequestXmlData.cs" />
+    <Compile Include="Models\IC9L30329ResponseXmlData.cs" />
     <Compile Include="Models\SC9L30302Model.cs" />
     <Compile Include="Models\SC9L30303Model.cs" />
     <Compile Include="Models\SC9L30304Model.cs" />
@@ -67,8 +74,8 @@
     <Compile Include="Models\SC9L30328Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\Api\VisitorAreaSetPosiService.cs" />
-    <Compile Include="Service\Api\VisitorSetSCService.cs" />
     <Compile Include="Service\Api\VisitorTenpoOutService.cs" />
+    <Compile Include="Service\WebService\IC9L30326Service.cs" />
     <Compile Include="Service\L3PushNotifyService.cs" />
     <Compile Include="Service\L3ServiceContext.cs" />
     <Compile Include="Service\Views\SC9L30302Service.cs" />
@@ -77,6 +84,7 @@
     <Compile Include="Service\Views\SC9L30313Service.cs" />
     <Compile Include="Service\Views\SC9L30321Service.cs" />
     <Compile Include="Service\Views\SC9L30328Service.cs" />
+    <Compile Include="Service\WebService\IC9L30329Service.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

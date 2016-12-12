@@ -47,7 +47,9 @@ var L30321Const;
             category: '1',
             startDate: {},
             endDate: {}
-        }
+        },
+        
+        errMsg: []
     },
 
     /**
@@ -65,6 +67,17 @@ var L30321Const;
      * 画面処理.
      */
     L30321 = {
+
+        // 処理中パネル非表示
+        _Loading: function () {
+            $("#L30321-divLoadingIcon").css("visibility", "visible");
+        },
+
+        // 処理中パネル非表示
+        _LoadComplete: function () {
+            $("#L30321-divLoadingIcon").css("visibility", "hidden");
+        },
+
         /**
          * 閉じるボタンクリックイベント
          */
@@ -79,28 +92,9 @@ var L30321Const;
          * 登録ボタンクリックイベント
          */
         onBtnRegist: function (e) {
-            var end;
-            if (L3Common.isNullOrEmpty($('#L30321-back-time').val()) ||
-                $('#L30321-back-time').val() == 0) {
-                end = null;
-            }
-            else {
-                end = $('#L30321-back-time').val();
-            }
-            var d = L3Common.post(L30321Model.RegistStaff,
-                {
-                    scId: L30321Model.ScheduleData.scId,
-                    date: L30321Model.ScheduleData.date,
-                    category: $('#L30321-work-situation').val(),
-                    detail: $('#L30321-destination').val(),
-                    startDate: new Date(),
-                    endDate: end
-                });
-            d.done(function (response) {
-                if (response == 0) {
-                    setTimeout(function () { parent.L30302.closePopup(false) }, 1);
-                }
-            });
+
+            L30321Biz._setStaffData();
+
         }
     },
 
@@ -109,8 +103,54 @@ var L30321Const;
      */
     L30321Biz = {
 
-        // 画面処理のデータ操作を行う時に定義をする
+        /* マスタ登録 */
+        _setStaffData: function () {
 
+            var end;
+            if (L3Common.isNullOrEmpty($('#L30321-back-time').val()) ||
+                $('#L30321-back-time').val() == 0) {
+                end = null;
+            }
+            else {
+                end = $('#L30321-back-time').val();
+            }
+
+            /* 処理中パネル表示 */
+            L30321._Loading();
+
+            L3Common.post(L30321Model.RegistStaff,
+            {
+                scId: L30321Model.ScheduleData.scId,
+                date: L30321Model.ScheduleData.date,
+                category: $('#L30321-work-situation').val(),
+                detail: $('#L30321-destination').val(),
+                startDate: new Date(),
+                endDate: end
+            },
+            function (aData, aTextStatus, aJqXHR) {
+                // 成功時
+                if (aData != "OK") {
+                    // エラーアラートを表示する
+                    alert(L30321Model.errMsg[0]);
+                } else {
+                    setTimeout(function () {
+                        parent.L30302.closePopup(false)
+                    }, 1);
+                }
+
+                /* 処理中パネル非表示 */
+                L30321._LoadComplete();
+
+            },
+            function (aJqXHR, aTextStatus, aErrorThrown) {
+                // 通信エラー等時の処理
+                alert(L30321Model.errMsg[0] + ':' + L3Common.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+
+                /* 処理中パネル非表示 */
+                L30321._LoadComplete();
+
+            });
+        },
     }
 })();
 

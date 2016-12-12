@@ -30,11 +30,44 @@ var L30328Const;
      * 画面内定数.
      */
     L30328Model = {
+
         /**
-         * スタッフスケジュール登録アクションURL
-         * @type {string}
+         * 設定
          */
-        AreaInfo: ''
+        Setting: {
+            /**
+             * アプリケーションのベースURL
+             * @type {string}
+             */
+            BaseUrl: '',
+            /**
+             * Action URL
+             */
+            Action: {
+                UpdateMansekiFlag: "",
+            },
+            /**
+             * 会社コード
+             */
+            CdKaisya: '',
+            /**
+             * 店舗コード
+             */
+            CdTenpo: '',
+            /**
+             * 店内エリアコード
+             */
+            CdTarea: '',
+            /**
+             * 満席フラグ
+             */
+            FgManseki: true,
+
+            /**
+             * エラーメッセージ
+             */
+            ErrMsg: "",
+        },
     },
 
     /**
@@ -44,12 +77,37 @@ var L30328Const;
 
         // 画面内で使用する定数の定義
         // 全文字大文字とする
+
+        /**
+         * 満席フラグ
+         */
+        KB_MANSEKI: {
+            /**
+             * 満席
+             */
+            MANSEKI: 1,
+
+            /**
+             * 空席有
+             */
+            EMPTY: 0,
+        },
     },
 
     /**
      * 画面処理.
      */
     L30328 = {
+
+        /**
+         * 画面ロード時処理
+         */
+        load: function () {
+
+            // 満席フラグの初期値を取得
+            L30328Model.Setting.FgManseki = $('#L30328-MansekiCheck').prop('checked');
+        },
+
         /**
          * 閉じるボタンクリックイベント
          */
@@ -61,32 +119,45 @@ var L30328Const;
         },
 
         /**
+         * チェックボックスの状態から登録ボタンを制御する処理
+         */
+        checkManseki: function (e) {
+            // 現在のチェックボックスの状態
+            var checkboxStatus = e.target.checked;
+
+            // チェックボックスが初期状態と異なる場合、登録ボタンを有効化
+            if (checkboxStatus !== L30328Model.Setting.FgManseki) {
+                $('#L30328-btnRegist').prop('disabled', false).removeClass('L3-btn-Disable').addClass('L3-btnShadow');
+            }
+            // 同じ場合、無効化
+            else {
+                $('#L30328-btnRegist').prop('disabled', true).removeClass('L3-btnShadow').addClass('L3-btn-Disable');
+            }
+        },
+
+        /**
          * 登録ボタンクリックイベント
          */
-        onBtnRegist: function (e) {
-            var end;
-            if (L3Common.isNullOrEmpty($('#L30328-back-time').val()) ||
-                $('#L30328-back-time').val() == 0) {
-                end = null;
-            }
-            else {
-                end = $('#L30328-back-time').val();
-            }
-            var d = L3Common.post(L30328Model.RegistStaff,
-                {
-                    //scId: L30328Model.ScheduleData.scId,
-                    date: L30328Model.ScheduleData.date,
-                    category: $('#L30328-work-situation').val(),
-                    detail: $('#L30302-destination').val(),
-                    startDate: new Date(),
-                    endDate: end
-                });
-            d.done(function (response) {
-                if (response == 0) {
-                    setTimeout(function () { parent.L30302.closePopup(false) }, 1);
-                }
-            });
-        }
+        onbtnRegist: function (e) {
+            // 現在のチェックボックスの状態
+            var checkboxStatus = $('#L30328-MansekiCheck').prop('checked');
+            
+            L30328Biz._registerManseki(checkboxStatus);
+        },
+
+        /**
+         * 処理中パネル表示
+         */
+        _Loading: function () {
+            $("#L30328-divLoadingIcon").css("visibility", "visible");
+        },
+
+        /**
+         * 処理中パネル非表示
+         */
+        _LoadComplete: function () {
+            $("#L30328-divLoadingIcon").css("visibility", "hidden");
+        },
     },
 
     /**
@@ -94,8 +165,40 @@ var L30328Const;
      */
     L30328Biz = {
 
-        // 画面処理のデータ操作を行う時に定義をする
+        /**
+         * 満席フラグの更新
+         */
+        _registerManseki: function (status) {
 
+            /* 処理中パネル表示 */
+            L30328._Loading();
+
+            // 満席フラグの設定
+            var KbManseki = status ? L30328Const.KB_MANSEKI.MANSEKI : L30328Const.KB_MANSEKI.EMPTY;
+
+            var p = L3Common.post(L30328Model.Setting.Action.UpdateMansekiFlag,
+                {
+                    tareaCd: L30328Model.Setting.CdTarea,
+                    mansekiKb: KbManseki
+                });
+            p.done(function (response) {
+                if (response === L3Const.ERR_CODE.SUCCESS) {
+                    setTimeout(function () { parent.L30302.closePopup(false) }, 1);
+                }
+                else {
+                    alert(L30328Model.Setting.ErrMsg + response);
+                }
+
+                /* 処理中パネル非表示 */
+                L30328._LoadComplete();
+            });
+            p.fail(function (response) {
+                alert(L30328Model.Setting.ErrMsg + response);
+
+                /* 処理中パネル非表示 */
+                L30328._LoadComplete();
+            });
+        },
     }
 })();
 
@@ -103,40 +206,25 @@ var L30328Const;
  * 画面イベント処理.
  */
 $(function () {
-    //var setControlActivate = function () {
-    //    if (L30328Model.ScheduleData.category == '2') {
-    //        $('#L30328-destination').removeAttr('disabled');
-    //        $('#L30328-back-time').removeAttr('disabled');
-    //    }
-    //    else {
-    //        $('#L30328-destination').attr('disabled', true);
-    //        $('#L30328-back-time').attr('disabled', true);
-    //    }
-    //};
 
-    //var params = L3Common.getUrlVars();
-    //L30328Model.ScheduleData.scId = params.cdSyain;
-    //L30328Model.ScheduleData.name = params.staffName;
+    L30328.load();
 
     /* ボタンイベント */
 
     /* 登録ボタン */
-    $("#btnRegist").on('click', L30328.onBtnRegist);
+    $("#L30328-btnRegist").on('click', L30328.onbtnRegist);
 
     /* キャンセルボタン */
-    $("#btnCancel").on('click', L30328.onbtnClose);
+    $("#L30328-btnCancel").on('click', L30328.onbtnClose);
 
     /* 閉じるボタン */
     $("#L3_btnPopUpClose").on('click', L30328.onbtnClose);
 
-    /* 出退勤状況 */
-    $('#L30328-work-situation').on('change', function (e) {
-        L30328Model.ScheduleData.category = $('#L30328-work-situation').val();
-        setControlActivate();
-    });
+    /* 満席チェックボックス */
+    $('#L30328-MansekiCheck').on('change', L30328.checkManseki);
 
-  
-    //setControlActivate();
+    /* 処理中パネル非表示 */
+    L30328._LoadComplete();
 });
 
 
