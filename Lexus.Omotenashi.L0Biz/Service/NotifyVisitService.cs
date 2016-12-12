@@ -244,7 +244,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             notifyEntity.CdKaisya, notifyEntity.CdTenpo,
                             (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr);
                     }
-
+                    //購入店舗名
+                    if (!string.IsNullOrEmpty(notifyEntity.MjKonyutenpo) && notifyEntity.CdTenpo != vehicleEntity.CdHantenpo)
+                    {
+                        Parameter["KONYUTENPO"] = notifyEntity.MjKonyutenpo;
+                    }
+                    else
+                    {
+                        Parameter["KONYUTENPO"] = string.Empty;
+                    }
                     //担当SC名
                     Parameter["TANTO"] = notifyEntity.KjTanscmei;
                     // 応対スタッフ名
