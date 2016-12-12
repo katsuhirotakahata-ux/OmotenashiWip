@@ -222,7 +222,9 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , VHC.KB_NOSYASYU");
             sql.AppendLine("  , VHC.CD_NOGYOTAI");
             sql.AppendLine("  , VHC.NO_NOSEIRI");
-            sql.AppendLine("  , TO_DATE(VHC.DD_SYOTORO,'YYYYMMDD') AS DD_SYOTORO");
+            sql.AppendLine("  , CASE WHEN TRIM(VHC.DD_SYOTORO) IS NULL THEN NULL");
+            sql.AppendLine("         ELSE TO_DATE(VHC.DD_SYOTORO,'YYYYMMDD')");
+            sql.AppendLine("    END AS DD_SYOTORO");
             sql.AppendLine("  , VHC.MJ_SYAMEI");
             sql.AppendLine("  , VHC.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("  , T08.CD_JTTENPO AS CD_STAFFTEN");
