@@ -83,7 +83,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         L225T.NO_NOSEIRI,
                         L225T.MJ_SYASYU,
                         L225T.MJ_COLOR,
-                        L103M.MJ_MOKUA
+                        L103M.MJ_MOKUA,
+                        L012T.MJ_RYUUI
                       FROM
                         TVWL227T L227T
                       LEFT JOIN
@@ -98,15 +99,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         TVWL103M L103M
                       ON
                         L225T.MJ_UMOKUTEKI = L103M.MJ_MOKUP
+                      RIGHT JOIN
+                        TVWL012T L012T
+                      ON
+                        L225T.CD_CSTMR = L012T.CD_CSTMR
                       WHERE
                             L225T.CD_KAISYA = :kaisyaCd
                         AND L225T.CD_TENPO  = :tenpoCd
                         AND L227T.CD_RTT    = :rttId
-                        AND L227T.CD_CSTMR  = :cstmrCd";
+                        AND L227T.CD_CSTMR  = :cstmrCd
+                        AND L012T.CD_KOTEI  = :kotei";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
                 cmd.Parameters.Add(new OracleParameter(":cstmrCd", cstmrId));
+                cmd.Parameters.Add(new OracleParameter(":kotei", L0Constant.TVWL012TConst.CD_KOTEI.HIKIWATASHI));
 
                 var dt = new DataTable();
                 Fill(dt, cmd);

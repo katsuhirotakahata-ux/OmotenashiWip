@@ -646,11 +646,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             L012T.CD_KAISYA = :kaisyaCd
                         AND L012T.CD_TENPO  = :tenpoCd
                         AND L012T.CD_CSTMR  = :cstmrCd
-                        AND L012T.CD_KOTEI  = '2'";
+                        AND L012T.CD_KOTEI  = :kotei";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":cstmrCd", cstmrCd));
+                cmd.Parameters.Add(new OracleParameter(":kotei", L0Constant.TVWL012TConst.CD_KOTEI.TENNAI));
 
                 Fill(dt, cmd);
             }
