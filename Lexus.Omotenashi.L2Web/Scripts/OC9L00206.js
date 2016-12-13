@@ -282,11 +282,15 @@ OC9L00206.setPerson = function(data) {
     $('#OC9L00206-kounyu-tenpo-head').text('購入店舗');
     $('#OC9L00206-kounyu-tenpo').text(OC9L00206.getText(data.storeName));
 
-    $('.OC9L00206-yobi').show();
-    $('#OC9L00206-yobi-title1').text(OC9L00206.getText(data.holder.yobiTitle1));
-    $('#OC9L00206-yobi-value1').text(OC9L00206.getText(data.holder.yobiValue1));
-    $('#OC9L00206-yobi-title2').text(OC9L00206.getText(data.holder.yobiTitle2));
-    $('#OC9L00206-yobi-value2').text(OC9L00206.getText(data.holder.yobiValue2));
+    if (data.holder.yobiValue1 || data.holder.yobiValue2) {
+      $('.OC9L00206-yobi').show();
+      $('#OC9L00206-yobi-title1').text(OC9L00206.getText(data.holder.yobiTitle1));
+      $('#OC9L00206-yobi-value1').text(OC9L00206.getText(data.holder.yobiValue1));
+      $('#OC9L00206-yobi-title2').text(OC9L00206.getText(data.holder.yobiTitle2));
+      $('#OC9L00206-yobi-value2').text(OC9L00206.getText(data.holder.yobiValue2));
+    } else {
+      $('.OC9L00206-yobi').hide();
+    }
   } else {
     // 基幹顧客情報は非表示
     $('#OC9L00206-kounyu-tenpo-head').text('');
