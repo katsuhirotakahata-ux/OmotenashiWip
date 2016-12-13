@@ -131,9 +131,9 @@
                         style = '';
                     this._isPopup = true;
                     this._palette = null;
-                    var v = e.val();
+                    var v = ChangeColorStr(e.val());
                     if (color !== null) {
-                        if (color != v) e.val(ChangeColor(color)).change();
+                        if (color != v) e.val(ChangeColor(color));
                     } else {
                         if (v !== '') {
                             color = this.options.color = v;
@@ -554,7 +554,7 @@
             if (this.options.history && this._paletteIdx > 0) {
                 this._add2History(c);
             }
-            this.element.trigger('change.color', c);
+            this.element.trigger('change.color', c).change();
         },
 
         _setColorInd: function(c, idx) {
@@ -716,7 +716,6 @@ $(function() {
     $('.custom-color-picker').colorpicker({
         hideButton: true,
         defaultPalette: 'theme',
-        color: 'white',
         customTheme: ['white', 'silver', 'black', 'red', 'orange',
                       'yellow', 'green', 'lightblue', 'blue', 'purple']
     });
@@ -729,33 +728,81 @@ $(function() {
     $('.custom-color-picker-plus').colorpicker({
         hideButton: false,
         defaultPalette: 'theme',
-        color: 'white',
         customTheme: ['white', 'silver', 'black', 'red', 'orange',
                       'yellow', 'green', 'lightblue', 'blue', 'purple']
     });
 });
 
 function ChangeColor(color) {
-    if (color.match(/white/)) {
+    switch (true) {
+      case /white/.test(color):
         color = '白';
-    } else if (color.match(/silver/)) {
+        break;
+      case /silver/.test(color):
         color = '銀';
-    } else if (color.match(/black/)) {
+        break;
+      case /black/.test(color):
         color = '黒';
-    } else if (color.match(/red/)) {
+        break;
+      case /red/.test(color):
         color = '赤';
-    } else if (color.match(/orange/)) {
+        break;
+      case /orange/.test(color):
         color = '橙';
-    } else if (color.match(/yellow/)) {
+        break;
+      case /yellow/.test(color):
         color = '黄';
-    } else if (color.match(/green/)) {
+        break;
+      case /green/.test(color):
         color = '緑';
-    } else if (color.match(/lightblue/)) {
+        break;
+      case /lightblue/.test(color):
         color = '水色';
-    } else if (color.match(/blue/)) {
+        break;
+      case /blue/.test(color):
         color = '青';
-    } else if (color.match(/purple/)) {
+        break;
+      case /purple/.test(color):
         color = '紫';
+        break;
+      default:
     }
     return color;
+}
+
+function ChangeColorStr(color) {
+  switch (color) {
+    case '白':
+      color = 'white';
+      break;
+    case '銀':
+      color = 'silver';
+      break;
+    case '黒':
+      color = 'black';
+      break;
+    case '赤':
+      color = 'red';
+      break;
+    case '橙':
+      color = 'orange';
+      break;
+    case '黄':
+      color = 'yellow';
+      break;
+    case '緑':
+      color = 'green';
+      break;
+    case '水色':
+      color = 'lightblue';
+      break;
+    case '青':
+      color = 'blue';
+      break;
+    case '紫':
+      color = 'purple';
+      break;
+    default:
+  }
+  return color;
 }

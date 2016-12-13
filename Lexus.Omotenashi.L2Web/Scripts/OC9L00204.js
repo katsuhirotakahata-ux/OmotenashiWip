@@ -734,51 +734,75 @@ $(function() {
 });
 
 function ChangeColor(color) {
-    if (color.match(/white/)) {
+    switch (true) {
+      case /white/.test(color):
         color = '白';
-    } else if (color.match(/silver/)) {
+        break;
+      case /silver/.test(color):
         color = '銀';
-    } else if (color.match(/black/)) {
+        break;
+      case /black/.test(color):
         color = '黒';
-    } else if (color.match(/red/)) {
+        break;
+      case /red/.test(color):
         color = '赤';
-    } else if (color.match(/orange/)) {
+        break;
+      case /orange/.test(color):
         color = '橙';
-    } else if (color.match(/yellow/)) {
+        break;
+      case /yellow/.test(color):
         color = '黄';
-    } else if (color.match(/green/)) {
+        break;
+      case /green/.test(color):
         color = '緑';
-    } else if (color.match(/lightblue/)) {
+        break;
+      case /lightblue/.test(color):
         color = '水色';
-    } else if (color.match(/blue/)) {
+        break;
+      case /blue/.test(color):
         color = '青';
-    } else if (color.match(/purple/)) {
+        break;
+      case /purple/.test(color):
         color = '紫';
+        break;
+      default:
     }
     return color;
 }
 
 function ChangeColorStr(color) {
-  if (color.match(/白/)) {
-    color = 'white';
-  } else if (color.match(/銀/)) {
-    color = 'silver';
-  } else if (color.match(/黒/)) {
-    color = 'black';
-  } else if (color.match(/赤/)) {
-    color = 'red';
-  } else if (color.match(/橙/)) {
-    color = 'orange';
-  } else if (color.match(/黄/)) {
-    color = 'yellow';
-  } else if (color.match(/緑/)) {
-    color = 'green';
-  } else if (color.match(/水色/)) {
-    color = 'lightblue';
-  } else if (color.match(/青/)) {
-    color = 'blue';
-  } else if (color.match(/紫/)) {
-    color = 'purple';
+  switch (color) {
+    case '白':
+      color = 'white';
+      break;
+    case '銀':
+      color = 'silver';
+      break;
+    case '黒':
+      color = 'black';
+      break;
+    case '赤':
+      color = 'red';
+      break;
+    case '橙':
+      color = 'orange';
+      break;
+    case '黄':
+      color = 'yellow';
+      break;
+    case '緑':
+      color = 'green';
+      break;
+    case '水色':
+      color = 'lightblue';
+      break;
+    case '青':
+      color = 'blue';
+      break;
+    case '紫':
+      color = 'purple';
+      break;
+    default:
   }
   return color;
 }
