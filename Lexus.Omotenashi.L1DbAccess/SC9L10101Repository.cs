@@ -123,10 +123,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '14'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '23'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '24')");
-                sql.AppendLine(" ORDER BY CASE TVWL101T.CD_STATUS");
-                sql.AppendLine("     WHEN '01' THEN 1");
-                sql.AppendLine("     ELSE 2 END");
-                sql.AppendLine("        , TVWL101T.TM_YOTEI");
+                sql.AppendLine(" ORDER BY TVWL101T.TM_YOTEI");
                 sql.AppendLine("        , TVWL101T.KN_OKYAKUSE");
                 sql.AppendLine("        , TVWL101T.KN_OKYAKUME");
                 sql.AppendLine("        , TVWL101T.CD_YOYAKU");

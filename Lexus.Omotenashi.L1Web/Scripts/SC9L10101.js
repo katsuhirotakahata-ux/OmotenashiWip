@@ -67,13 +67,16 @@ SC9L10101.setReservationList = function(data) {
   $('#sabis-num').text(data.totalService);
   $('#syodan-num').text(data.totalSyoudan);
   $('#sonota-num').text(data.totalSonota);
+  var rearArray = new Array();
   for (var i = 0; i < data.reservationList.length; i++) {
     var item = data.reservationList[i];
     var chip = $('<div id="' + item.CdYoyaku + '" class="reservation-chip"></div>');
     if (item.CdStatus == '01') {
       chip.addClass('schedule-chip');
+      $('#chip-list').append(chip);
     } else {
       chip.addClass('already-chip');
+      rearArray.push(chip);
     }
     chip.append('<div class="chip-date"><div class="chip-time">' + item.TmYotei.substr(0, 2) + ':' + item.TmYotei.substr(-2) + '</div></div>');
 
@@ -150,9 +153,8 @@ SC9L10101.setReservationList = function(data) {
       var para = $(this).find('.parameter').text();
       SC9L10101.openDetailsDialog(para, SC9L10101.DETAILS_DIALOG_SELECT);
     });
-
-    $('#chip-list').append(chip);
   }
+  $('#chip-list').append(rearArray);
   $('#divLoadingIcon').hide();
 }
 
