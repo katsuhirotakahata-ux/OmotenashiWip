@@ -435,6 +435,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213.cshtml">
       <Link>Views\Shared\_OC9L00213.cshtml</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
+      <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
+    </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
