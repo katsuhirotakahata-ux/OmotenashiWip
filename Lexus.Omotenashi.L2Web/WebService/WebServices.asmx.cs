@@ -458,6 +458,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         throw new WebServiceException("9001", "");
                                     }
                                 }
+                                else
+                                {
+                                    //来店通知API処理へ
+                                    RunNotifyVisitService(ref resultCode, ref message, cnt);
+                                }
                             }
                             else
                             {
