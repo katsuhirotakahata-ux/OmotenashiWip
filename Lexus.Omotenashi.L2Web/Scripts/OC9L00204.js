@@ -734,33 +734,33 @@ $(function() {
 });
 
 // 色の変換用のマップ
-var colorMap = new Object();
-colorMap['white'] = '白';
-colorMap['白'] = 'white';
-colorMap['silver'] = '銀';
-colorMap['銀'] = 'silver';
-colorMap['black'] = '黒';
-colorMap['黒'] = 'black';
-colorMap['red'] = '赤';
-colorMap['赤'] = 'red';
-colorMap['orange'] = '橙';
-colorMap['橙'] = 'orange';
-colorMap['yellow'] = '黄';
-colorMap['黄'] = 'yellow';
-colorMap['green'] = '緑';
-colorMap['緑'] = 'green';
-colorMap['lightblue'] = '水色';
-colorMap['水色'] = 'lightblue';
-colorMap['blue'] = '青';
-colorMap['青'] = 'blue';
-colorMap['purple'] = '紫';
-colorMap['紫'] = 'purple';
+var colorMap = new Map();
+colorMap.set('white', '白');
+colorMap.set('白', 'white');
+colorMap.set('silver', '銀');
+colorMap.set('銀', 'silver');
+colorMap.set('black', '黒');
+colorMap.set('黒', 'black');
+colorMap.set('red', '赤');
+colorMap.set('赤', 'red');
+colorMap.set('orange', '橙');
+colorMap.set('橙', 'orange');
+colorMap.set('yellow', '黄');
+colorMap.set('黄', 'yellow');
+colorMap.set('green', '緑');
+colorMap.set('緑', 'green');
+colorMap.set('lightblue', '水色');
+colorMap.set('水色', 'lightblue');
+colorMap.set('blue', '青');
+colorMap.set('青', 'blue');
+colorMap.set('purple', '紫');
+colorMap.set('紫', 'purple');
 
 // 色文字表現を、英語なら日本語に、日本語なら英語に変えて返します。
 function changeColor(color) {
   // スペースとセミコロンを削除します
   color = color.replace(/\s+/, '').replace(';', '');
   // マップに値があれば変換します
-  color = colorMap[color] || color;
+  color = colorMap.get(color) || color;
   return color;
 }
