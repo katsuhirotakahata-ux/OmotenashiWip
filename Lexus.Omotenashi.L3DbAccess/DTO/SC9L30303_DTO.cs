@@ -25,11 +25,23 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30303
         /// </summary>
         [Column("CD_CSTMR")]
         public decimal? idCustomer { get; set; }
-
+        
         /// <summary>
         /// ToDoID    
         /// </summary>
         [Column("CD_TODOID")]
         public decimal? idTodo { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        [Column("CD_YOYAKU")]
+        public decimal? cdYoyaku { get; set; }
+
+        /// <summary>
+        /// 予約日    
+        /// </summary>
+        [Column("DT_YOYAKU")]
+        public string dtYoyaku { get; set; }
     }
 }
