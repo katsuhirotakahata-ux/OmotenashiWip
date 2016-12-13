@@ -52,7 +52,7 @@ var fCallBackVisitorDelete = null;
 var fCallBackCommit = null;
 
 OC9L00213.SetCallBackVisitorChange = function (CallBackVisitorChange) {
-    fCallBackVisitorChange = CallBackVisitorChange;
+    fCallBackVisitorChage = CallBackVisitorChange;
 }
 
 OC9L00213.SetCallBackVisitorDelete = function (CallBackVisitorDelete) {
