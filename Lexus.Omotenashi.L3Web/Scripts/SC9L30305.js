@@ -465,7 +465,8 @@ var app = {
             var p = L3Common.post(L30305Model.Setting.Action.RegistInside,
                     {
                         id: data.rttId,
-                        chipNo: data.chipNo
+                        chipNo: data.chipNo,
+                        cstmrId: data.cstmr
                     });
 
             //API実行成功の場合

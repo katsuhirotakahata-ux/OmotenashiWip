@@ -498,7 +498,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 退店取消時のプッシュ通知送信
         /// </summary>
-        public PushResult SendNotifyVisitorTenpoOutCancel(string funcId, CommonKey cmnKey, decimal rtt, string kbTaiten)
+        public PushResult SendNotifyVisitorTenpoOutCancel(string funcId, CommonKey cmnKey, decimal rtt, decimal cstmrId, string kbTaiten)
         {
             PushNotify.ID pushId;
             PushResult wPush;
@@ -516,11 +516,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
-            // 来店受付管理画面へ通知送信
-            pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_RAITEN;
-            wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
+            var kb = DbContext.L3PushNotify.GetChipType(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, cstmrId);
+            if (kb == L3Constant.DB.KB_RCHIP.PARENT)
+            {
+                // 来店受付管理画面へ通知送信
+                pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_RAITEN;
+                wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
+                if (wPush.Result == PushNotify.ERR)
+                    ret.SetErrId(pushId);
+            }
 
             return ret;
         }
