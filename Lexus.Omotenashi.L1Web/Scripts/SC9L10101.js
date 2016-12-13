@@ -393,7 +393,7 @@ $(function() {
                '&CdTodoId=0' +
                '&CdYoyaku=0' +
                '&DtYoyaku=' + (SC9L10101.yoyakuDt || '');
-            SC9L10101.openDetailsDialog(parameter);
+            SC9L10101.openDetailsDialog(parameter, SC9L10101.DETAILS_DIALOG_NEW);
           },
           function() {
             $('#overlay').hide();
