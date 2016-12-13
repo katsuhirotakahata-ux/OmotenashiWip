@@ -15,7 +15,7 @@
     <AssemblyName>Lexus.Omotenashi.L3Web</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -153,6 +153,7 @@
     <Compile Include="Controllers\SC9L30313Controller.cs" />
     <Compile Include="Controllers\SC9L30321Controller.cs" />
     <Compile Include="Controllers\SC9L30328Controller.cs" />
+    <Compile Include="Controllers\SC9L30403Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -275,6 +276,7 @@
     <Content Include="Content\SC9L30305.css" />
     <Content Include="Content\SC9L30313.css" />
     <Content Include="Content\SC9L30321.css" />
+    <Content Include="Content\SC9L30403.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -407,6 +409,7 @@
     <Content Include="Scripts\SC9L30305.js" />
     <Content Include="Scripts\SC9L30313.js" />
     <Content Include="Scripts\SC9L30321.js" />
+    <Content Include="Scripts\SC9L30403.js" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Scripts\SC9L30328.js" />
     <Content Include="Web.config">
@@ -443,6 +446,7 @@
     <Content Include="Views\SC9L30313\Index.cshtml" />
     <Content Include="Views\SC9L30328\Index.cshtml" />
     <Content Include="Views\DebugWebService\Index.cshtml" />
+    <Content Include="Views\SC9L30403\index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

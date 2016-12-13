@@ -1,0 +1,91 @@
+﻿@*駐車不可台数設定画面(SC9L30403)*@
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30403.css")" />
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/l3Common.js")"></script>
+    <script src="@Url.Content("~/Scripts/SC9L30403.js")"></script>
+}
+
+<div class="L3-Popup L30403-Popup">
+    <div class="L3-Popup-Head">
+        <p class="L30403-Title">駐車不可台数設定</p>
+    </div>
+
+    <div class="L30403-List-Head">
+        <span>駐車場名称</span>
+        <span>駐車不可台数</span>
+    </div>
+    
+    <div class="L30403-Scrollbar">
+        <table class="L30403-Table">
+        <tr>
+            <td class="L3-txt-Disable L30403-Table-Name">１Ｆ駐車場</td>
+            <td class="L3-txt L30403-Table-Count">5</td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="＋"/></td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="－"/></td>
+        </tr>
+        <tr>
+            <td class="L3-txt-Disable L30403-Table-Name">２Ｆ駐車場</td>
+            <td class="L3-txt L30403-Table-Count">4</td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="＋"/></td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="－"/></td>
+        </tr>
+        <tr>
+            <td class="L3-txt-Disable L30403-Table-Name">タワーＰ</td>
+            <td class="L3-txt L30403-Table-Count">3</td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="＋"/></td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="－"/></td>
+        </tr>
+        <tr>
+            <td class="L3-txt-Disable L30403-Table-Name">星ヶ丘Ｐ</td>
+            <td class="L3-txt L30403-Table-Count">2</td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="＋"/></td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="－"/></td>
+        </tr>
+        <tr>
+            <td class="L3-txt-Disable L30403-Table-Name">腹部Ｐ</td>
+            <td class="L3-txt L30403-Table-Count">4</td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="＋"/></td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="－"/></td>
+        </tr>
+        <tr>
+            <td class="L3-txt-Disable L30403-Table-Name">第２工場</td>
+            <td class="L3-txt L30403-Table-Count">1</td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="＋"/></td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="－"/></td>
+        </tr>
+        <tr>
+            <td class="L3-txt-Disable L30403-Table-Name">洗車場</td>
+            <td class="L3-txt L30403-Table-Count">0</td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="＋"/></td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="－"/></td>
+        </tr>
+        <tr>
+            <td class="L3-txt-Disable L30403-Table-Name">第１工場ストール</td>
+            <td class="L3-txt L30403-Table-Count">3</td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="＋"/></td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="－"/></td>
+        </tr>
+        <tr>
+            <td class="L3-txt-Disable L30403-Table-Name">第２工場ストール</td>
+            <td class="L3-txt L30403-Table-Count">3</td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="＋"/></td>
+            <td class="L30403-Table-Btn"><input class="L3-btnShadow" type="button" value="－"/></td>
+        </tr>
+    </table>
+    </div>
+
+    <div class="L30403-btns">
+        <input class="L3-btnShadow" id="L30403-Cancel" type="button" value="キャンセル" />
+        <input class="L3-btnShadow" id="L30403-Regist" type="button" value="登　　　   　録"/>
+    </div>
+@*    <!--1ダイアログを準備-->
+<div id="dialog" title="Backbone.js">
+  <p>Backbone.jsはクライアントサイドMVCフレームワークの定番ライブラリの1つです。プレゼンテーションをView（ビュー）に、ビジネスロジック（ドメイン）をModel（モデル）に定義するスタイルで処理を記述します。</p>
+  <p>このことにより、コードの保守性、再利用性、テスト可能性などを向上させることができます。</p>
+</div>*@
+</div>

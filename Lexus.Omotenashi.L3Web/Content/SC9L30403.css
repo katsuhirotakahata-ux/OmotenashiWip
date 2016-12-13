@@ -1,0 +1,74 @@
+﻿/**
+ * @fileOverview 駐車不可台数設定(SC9L30403).
+ */
+.L30403-Popup {
+    font-size: 18pt;
+    height: 660px;
+    width: 600px;
+}
+/* 画面のタイトル */
+.L30403-Title {
+    letter-spacing: 0.3em;
+    margin-top: 0%;
+}
+/* 駐車場名称、駐車不可台数 */
+.L30403-List-Head {
+    margin: 3% 0;
+}
+.L30403-List-Head span {
+    margin: auto -3% auto 23%;
+}
+/*スクロールバー*/
+.L30403-Scrollbar {
+    height: 67%;
+    overflow-y: scroll;
+    scrollbar-base-color:#414141;
+    scrollbar-track-color:#414141;
+    scrollbar-face-color:#414141;
+    scrollbar-shadow-color:#414141;
+    scrollbar-darkshadow-color:#414141;
+    scrollbar-highlight-color:#414141;
+    scrollbar-3dlight-color:#414141;
+    scrollbar-arrow-color:#414141;
+    filter:chroma(color=#414141);
+}
+/* テーブル */
+.L30403-Table {
+    margin: auto 4%;
+    width: 95%;
+}
+.L30403-Table td {
+    border: solid 6px #414141;
+}
+.L30403-Table .L30403-Table-Name {
+    padding: 2.4% 0;
+    text-align: center;
+    width: 60%;
+}
+.L30403-Table .L30403-Table-Count {
+    color: #000000;
+    text-align: center;
+    width: 20%;
+}
+.L30403-Table .L30403-Table-Btn {
+    border: none;
+}
+.L30403-Table .L30403-Table-Btn input {
+    font-size: 20pt;
+    padding: 20% 0;
+    width: 100%;
+}
+/*登録、キャンセルボタン*/
+.L30403-btns {
+    margin: 1% 5%;
+}
+.L30403-btns #L30403-Cancel,
+.L30403-btns #L30403-Regist {
+    font-size: 18pt;
+    padding: 5% 5%;
+    width: 48%;
+}
+.L30403-btns #L30403-Cancel {
+    letter-spacing: 0.5em;
+    margin-right: 2%;
+}
