@@ -324,6 +324,7 @@
     <Content Include="Views\SC9L00402\Index.cshtml" />
     <Content Include="Views\SC9L00402\_Detail.cshtml" />
     <Content Include="Views\OC9L00102\Index.cshtml" />
+    <Content Include="Views\Shared\_OC9L00213_FaceAddList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

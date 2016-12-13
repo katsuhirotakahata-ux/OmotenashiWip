@@ -370,6 +370,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\OC9L00216\Index.cshtml">
       <Link>Views\OC9L00216\Index.cshtml</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
+      <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
+    </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\Camera1.png" />

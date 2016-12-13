@@ -367,6 +367,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , DD_SYOTORO = :DD_SYOTORO");
             sb.AppendLine("  , CD_HANKAISY = :CD_HANKAISY");
             sb.AppendLine("  , CD_HANTENPO = :CD_HANTENPO");
+            sb.AppendLine("  , MJ_FRAMEKAT = :MJ_FRAMEKAT");
+            sb.AppendLine("  , NO_FRAME = :NO_FRAME");
             sb.AppendLine("  , DT_KOSIN = :DT_KOSIN");
             sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");

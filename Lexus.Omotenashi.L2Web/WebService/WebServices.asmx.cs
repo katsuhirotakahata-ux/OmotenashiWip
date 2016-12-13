@@ -721,6 +721,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             carEntity.DdSyotoro = carEntityAi21j.DdSyotoro;
                                             carEntity.CdHankaisy = carEntityAi21j.CdHankaisy;
                                             carEntity.CdHantenpo = carEntityAi21j.CdHantenpo;
+                                            carEntity.MjFramekat = carEntityAi21j.MjFramekat;
+                                            carEntity.NoFrame = carEntityAi21j.NoFrame;
                                             carEntity.DtKosin = DateTime.Now;
                                             carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
                                             carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
@@ -773,6 +775,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         carEntity.DdSyotoro = carEntityAi21j.DdSyotoro;
                                         carEntity.CdHankaisy = carEntityAi21j.CdHankaisy;
                                         carEntity.CdHantenpo = carEntityAi21j.CdHantenpo;
+                                        carEntity.MjFramekat = carEntityAi21j.MjFramekat;
+                                        carEntity.NoFrame = carEntityAi21j.NoFrame;
                                         carEntity.DtKosin = DateTime.Now;
                                         carEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
                                         carEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;

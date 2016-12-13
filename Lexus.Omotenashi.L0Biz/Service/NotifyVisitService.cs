@@ -311,7 +311,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 Log.Trace(" 人管理モニター（受付PC）へ来店通知 開始");
                 this.ServiceContext.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
-                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200);
+
+                // パラメータ配列
+                Dictionary<string, string> SC9L30302_Param = new Dictionary<string, string>();
+                SC9L30302_Param.Add("kaisyaCd", notifyEntity.CdKaisya);
+                SC9L30302_Param.Add("tenpoCd", notifyEntity.CdTenpo);
+                SC9L30302_Param.Add("rttCd", notifyEntity.CdRtt.ToString());
+                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200, SC9L30302_Param);
                 Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
             }
 

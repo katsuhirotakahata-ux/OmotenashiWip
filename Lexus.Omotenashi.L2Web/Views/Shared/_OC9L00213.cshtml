@@ -63,7 +63,7 @@
          </div>
         <div class="facebtn">
             <ul class="faceAdd"></ul>
-            @if (!string.IsNullOrEmpty(vmodel.ChipNo) && vmodel.visitorList != null && vmodel.visitorList.Count > 0 && vmodel.visitorList[0].ukestCd >= 30)
+            @if (!string.IsNullOrEmpty(vmodel.ChipNo) && vmodel.visitorList != null && vmodel.visitorList.Count > 0)
             {
                 <ul class="faceSplit"></ul>
             }
@@ -231,41 +231,7 @@
 </div>
 <!-- End ContentsArea -->
 
-<div class="popupAddCompanion popupMain">
-    <!-- ContentsArea -->
-    <div class="popupContentsArea">
-        <div class="popupACHeader">同伴者の追加</div>
-        <div class="FaceAuthenticationArea">
-            <div>
-                <div class="btn-kankei" value="0">ご本人</div>
-                <div class="btn-kankei" value="1">配偶者</div>
-                <div class="btn-kankei" value="2">お子様</div>
-                <div class="btn-kankei" value="3">ご両親</div>
-                <div class="btn-kankei" value="4">ご友人</div>
-                <div class="btn-kankei" value="5">その他</div>
-            </div>
-            <div class="faceAuthentication">
-                <div class="faceListLeftArrow"></div>
-                <div class="faceList pac">
-                    @if (vmodel.nopeggingList != null)
-                    {
-                        for (var i = 0; i < vmodel.nopeggingList.Count; i++)
-                        {
-                            if (i < 8)
-                            {
-                                <span class="faceChip pac"><img id="@vmodel.nopeggingList[i].kaotutiCd" class="faceImg" src="@vmodel.nopeggingList[i].skaoimgMj" data-Limg="@vmodel.nopeggingList[i].lkaoimgMj"/></span>
-                            }
-                            else
-                            {
-                                <span class="faceChip pac hidden"><img id="@vmodel.nopeggingList[i].kaotutiCd" class="faceImg" src="@vmodel.nopeggingList[i].skaoimgMj" data-Limg="@vmodel.nopeggingList[i].lkaoimgMj"/></span>
-                            }
-                        }
-                    }
-                </div>
-                <div class="faceListRightArrow"></div>
-            </div>
-            <div class="closeButton">閉じる</div>
-        </div>
-    </div>
-
+<div id="FaceAddList" class="popupAddCompanion popupMain">
+    <!-- 同伴者追加 -->
+    @Html.Partial("_OC9L00213_FaceAddList", vmodel)
 </div>
