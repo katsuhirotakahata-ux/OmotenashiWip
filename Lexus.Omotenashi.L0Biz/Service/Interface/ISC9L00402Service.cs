@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="KjOkyakum"></param>
         /// <param name="NoTel"></param>
         /// <returns></returns>
-        string CreateNewCustomer(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string flgToho, string visitPurposeSel,string mode, ref decimal? OutCdVcl, ref decimal? OutCdCstmr);
+        string CreateNewCustomer(string kaisyaCd, string tenpoCd, string userId, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string orgCdCstmr, string orgCdVcl, string flgToho, string visitPurposeSel, string mode, ref decimal? OutCdVcl, ref decimal? OutCdCstmr);
 
     }
 }

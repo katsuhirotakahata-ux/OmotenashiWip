@@ -184,7 +184,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 //カナ氏名（性）
                 if (!string.IsNullOrEmpty(KnOkyakuse))
                 {
-                    Regex regex = new Regex(@"^[ｦ-ﾟｰア-ヲ]+$");
+                    Regex regex = new Regex(@"^[\p{IsKatakana}\u31F0-\u31FF\u3099-\u309C\uFF65-\uFF9F]+$");
                     if (!regex.IsMatch(KnOkyakuse))
                     {
                         return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123006] + "\"" + "})";
@@ -198,7 +198,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 //カナ氏名（名）
                 if (!string.IsNullOrEmpty(KnOkyakume))
                 {
-                    Regex regex = new Regex(@"^[ｦ-ﾟｰア-ヲ]+$");
+                    Regex regex = new Regex(@"^[\p{IsKatakana}\u31F0-\u31FF\u3099-\u309C\uFF65-\uFF9F]+$");
                     if (!regex.IsMatch(KnOkyakume))
                     {
                         return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123008] + "\"" + "})";
@@ -263,7 +263,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// 顧客車両情報リストの行選択
         /// </summary>
         /// <returns></returns>
-        public string SelctCstVdlListRow(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string flgToho, string visitPurposeSel, string mode, string newKbn)
+        public string SelctCstVdlListRow(string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string CdCstmr, string CdVcl, string flgToho, string visitPurposeSel, string mode, string newKbn)
         {
             try
             {
@@ -277,7 +277,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 decimal? OutCdVcl = null;
                 decimal? OutCdCstmr = null;
 
-                var ResultCode = this.Context.SC9L00402Service.CreateNewCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr, flgToho, visitPurposeSel, mode, ref OutCdVcl, ref OutCdCstmr);
+                var ResultCode = this.Context.SC9L00402Service.CreateNewCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr, CdCstmr, CdVcl, flgToho, visitPurposeSel, mode, ref OutCdVcl, ref OutCdCstmr);
 
                 string ret = "";
                 if (ResultCode != "0")
