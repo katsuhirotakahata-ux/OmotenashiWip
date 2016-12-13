@@ -245,13 +245,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, WebServiceUtil.ErrorTypeMessage.Necessary);
             }
             // 会社コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 
             // 店舗コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
 
             //エリアコード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.AreaCode, ItemID.AreaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.AreaCode, WebServiceUtil.ValueType.HALFWIDTHALPHANUMERIC);
+            WebServiceUtil.CheckItemValue(xmlData.Detail.AreaCode, ItemID.AreaCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.AreaCode, WebServiceUtil.ValueType.OTHER);
 
             // リスト取得開始位置
             WebServiceUtil.CheckItemValue(xmlData.Detail.Index, ItemID.Index, WebServiceUtil.ItemType.OPTIONAL, ItemSize.Index, WebServiceUtil.ValueType.NUMERIC);
