@@ -102,6 +102,17 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// </summary>
             public static readonly string NonNotif = "2";
 
+            /// <summary>
+            /// 取得区分の取りうる値の範囲
+            /// </summary>
+            public static string[] Range
+            {
+                get
+                {
+                    return new string[] { New, NonNotif };
+                }
+            }
+
         }
 
         #endregion
@@ -167,7 +178,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
 
                 // 取得区分
-                WebServiceUtil.CheckItemValue(xmlData.Detail.KbGet, ItemID.KbGet, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbGet, WebServiceUtil.ValueType.OTHER);
+                WebServiceUtil.CheckItemValue(xmlData.Detail.KbGet, ItemID.KbGet, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbGet, WebServiceUtil.ValueType.RANGE, GetKubun.Range);
         }
 
 
