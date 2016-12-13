@@ -141,11 +141,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("   AND TRIM(T226.CD_TENPO) = TRIM(:CD_TENPO) ");
                 sql.AppendLine("   AND TO_CHAR(T226.DT_KAOTUTI,'YYYYMMDD') = TO_CHAR(SYSDATE,'YYYYMMDD') ");
                 sql.AppendLine("   AND T226.KB_ZYOUTAI = :KB_ZYOUTAI2 ");
-                sql.AppendLine("   AND T226.CD_KAOTOROKU IS NOT NULL ");
-                sql.AppendLine("   AND T226.MJ_SKAOIMG IS NOT NULL ");
                 sql.AppendLine("   AND EXISTS (SELECT 1 FROM TVWL227T T227 ");
-                sql.AppendLine("               WHERE T226.CD_KAOTUTI = T227.CD_KAOTUTI ");
-                sql.AppendLine("                 AND T227.CD_CSTMR IS NOT NULL) ");
+                sql.AppendLine("               WHERE T226.CD_KAOTUTI = T227.CD_KAOTUTI) ");
 
                 command.CommandText = sql.ToString();
 
