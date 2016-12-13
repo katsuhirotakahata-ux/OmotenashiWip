@@ -62,9 +62,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.CdTenpo = tenpoCd;
             model.DtYoyaku = yoyskuDt;
             StringBuilder sb = new StringBuilder();
-            List<GraphModel> graphList = new List<GraphModel>();
-            GraphModel graphData = new GraphModel();
-            int graphTime = 0;
             foreach (SC9L10101DTO dto in list)
             {
                 // ステータスがnullの場合、01をセットする
@@ -72,25 +69,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     dto.CdStatus = "01";
                 }
-                while (int.Parse(dto.TmYotei) > graphTime){
-                    if (graphTime > 0)
-                    {
-                        graphData.yoyakuTime = graphTime;
-                        graphList.Add(graphData);
-                        graphData = new GraphModel();
-                        graphTime += 15;
-                    }
-                    else
-                    {
-                        graphTime = (int.Parse(dto.TmYotei) / 100) * 100;
-                    }
-                    if ((graphTime + 40) % 100 == 0)
-                    {
-                        graphTime += 40;
-                    }
-                }
-                // 件数作成
 
+                // 件数作成
                 if (dto.CdStatus == "01")
                 {
                     model.totalReservation++;
@@ -101,7 +81,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     {
                         model.totalService++;
                     }
-                    graphData.serviceCount++;
                 }
                 else if (dto.KbMokuteki == "2")
                 {
@@ -109,7 +88,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     {
                         model.totalSensya++;
                     }
-                    graphData.sensyaCount++;
                 }
                 else if (dto.KbMokuteki == "3")
                 {
@@ -117,7 +95,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     {
                         model.totalSyoudan++;
                     }
-                    graphData.syodanCount++;
                 }
                 else if (dto.KbMokuteki == "4")
                 {
@@ -125,7 +102,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     {
                         model.totalSonota++;
                     }
-                    graphData.sonotaCount++;
                 }
 
                 // CSV作成
@@ -180,7 +156,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 車名を短縮する処理
                 dto.MjSyamei = ChangeSyamei(dto.MjSyamei);
             }
-            graphList.Add(graphData);
             model.reservationList = list;
             model.statusFilter = statusList;
             model.mokutekiFilter = mokuteList;
@@ -189,7 +164,110 @@ namespace Lexus.Omotenashi.L1Biz.Service
             model.serviceFilter = serviceList;
             model.csvName = yoyskuDt.Replace("/", "") + "_来店実績.csv";
             model.csvData = sb.ToString();
-            model.graphList = graphList;
+            return model;
+        }
+
+        /// <summary>
+        /// グラフの時間間隔(分)
+        /// </summary>
+        private const int GraphInterval = 15;
+
+        /// <summary>
+        /// グラフ開始時刻のデフォルト値
+        /// </summary>
+        private const int GraphBeginDefault = 9;
+
+        /// <summary>
+        /// グラフ開始時刻の設定キー名
+        /// </summary>
+        private const string GraphGeginKey = "YoyakuGraphBegin";
+
+        /// <summary>
+        /// グラフ終了時刻のデフォルト値
+        /// </summary>
+        private const int GraphEndDefault = 20;
+
+        /// <summary>
+        /// グラフ終了時刻の設定キー名
+        /// </summary>
+        private const string GraphEndKey = "YoyakuGraphEnd";
+
+        /// <summary>
+        /// グラフ用データを取得します。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="yoyskuDt"></param>
+        /// <returns></returns>
+        public GraphModel GetGraphData(string kaisyaCd, string tenpoCd, string yoyskuDt)
+        {
+            // 開始・終了時刻を設定
+            int beginTime;
+            if (!int.TryParse(ConfigurationManager.AppSettings[GraphGeginKey], out beginTime))
+            {
+                beginTime = GraphBeginDefault;
+            }
+            int endTime;
+            if (!int.TryParse(ConfigurationManager.AppSettings[GraphEndKey], out endTime))
+            {
+                endTime = GraphEndDefault;
+            }
+            int minTime = beginTime * (60 / GraphInterval);
+            int maxTime = endTime * (60 / GraphInterval);
+
+            // 時間帯別の件数保持用
+            List<GraphItemModel> graphList = new List<GraphItemModel>();
+            for (int i = minTime; i <= maxTime; i++)
+            {
+                var graph = new GraphItemModel();
+                graph.YoyakuTime = string.Format("{0}:{1:00}", i / (60 / GraphInterval), (i % (60 / GraphInterval)) * GraphInterval);
+                graphList.Add(graph);
+            }
+
+            // 時間外の件数保持用
+            GraphItemModel otherGraph = new GraphItemModel();
+            graphList.Add(otherGraph);
+
+            DataTable dtList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
+            var list = new List<SC9L10101DTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dtList);
+            foreach (SC9L10101DTO dto in list)
+            {
+                int time = 0;
+                int tm;
+                if (int.TryParse(dto.TmYotei, out tm))
+                {
+                    time = (tm / 100) * (60 / GraphInterval) + (tm % 100) / GraphInterval;
+                }
+
+                GraphItemModel graph = otherGraph;
+                if (time >= minTime && time <= maxTime)
+                {
+                    graph = graphList[time - minTime];
+                }
+
+                switch (dto.KbMokuteki)
+                {
+                    case "1":
+                        graph.ServiceCount++;
+                        break;
+
+                    case "2":
+                        graph.SensyaCount++;
+                        break;
+
+                    case "3":
+                        graph.SyodanCount++;
+                        break;
+
+                    default:
+                        graph.SonotaCount++;
+                        break;
+                }
+            }
+
+            GraphModel model = new GraphModel();
+            model.Items = graphList;
             return model;
         }
 

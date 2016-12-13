@@ -54,5 +54,19 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             return content;
         }
+
+        public ActionResult Graph()
+        {
+            DateTime date;
+            if (!DateTime.TryParse(Request["date"], out date))
+            {
+                date = DateTime.Now;
+            }
+
+            var model = this.Context.SC9L10101Service.GetGraphData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, date.ToString("yyyy/MM/dd"));
+            model.Date = date.ToString("yyyy年MM月dd日");
+
+            return View(model);
+        }
     }
 }

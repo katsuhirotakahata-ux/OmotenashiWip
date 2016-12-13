@@ -1,106 +1,141 @@
-﻿<div id="graph" class="details-dialog-out" style="display:none">
-  <div class="details-dialog-in">
-    <div class="details-dialog-title">
-        <div class="graph-day"></div>
-      <div class="graph-title">来店グラフ</div>
-      <div class="graph-button"><img id="graph-button" src="~/Image/close.png" alt="✖"/> </div>
-    </div>
-        <div class="graph-body">
-            <div class="graph-num">
-                <div style="color:white;height:7%"></div>
-                <div style="color:white;height:10%;margin-right:20%">18</div>
-                <div style="color:white;height:10%;margin-right:20%">16</div>
-                <div style="color:white;height:10%;margin-right:20%">14</div>
-                <div style="color:white;height:10%;margin-right:20%">12</div>
-                <div style="color:white;height:10%;margin-right:20%">10</div>
-                <div style="color:white;height:10%;margin-right:20%">8</div>
-                <div style="color:white;height:10%;margin-right:20%">6</div>
-                <div style="color:white;height:10%;margin-right:20%">4</div>
-                <div style="color:white;height:10%;margin-right:20%">2</div>
-                <div style="color:white;height:10%;margin-right:20%">0</div>
-            </div>
-            <div style="float:left;width:75%;height:100%;">
-                <div style="width:100%;height:85%;">
-                    <table id="graph-data" style="width:100%;height:100%;border-collapse:collapse;">
-            <tr><td style="width:4px"></td><td style="background-color:#808080;width:0.4vw"></td>
-                <td style="background-color:#303030;border-left:0.5vw solid #303030;border-right:0.5vw solid #303030"></td>
-            
-            </tr>
-                <tr style="height:2px;"><td style="background-color:#808080" colspan="49"></td></tr>
-                    </table>
-                </div>
-                <div style="width:100%;height:15%;padding-left:10px;">
-                    <table style="width:100%;height:100%;table-layout:fixed;font-size:25px;margin-top:5vh;">
-                        <tr>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg)translateX(0.625em);">9:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg)translateX(0.625em);">9:30</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">10:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">10:30</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">11:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">11:30</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">12:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">12:30</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">13:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">13:30</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">14:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">14:30</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">15:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">15:30</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">16:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">16:30</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">17:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">17:30</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">18:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">18:30</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">19:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">19:30</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);">20:00</div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:rotate(-90deg);"></div></td>
-                            <td style="color:white;vertical-align:top;"><div style="transform:translateY(-2em)">時間外</div></td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-            <div style="float:right;width:20%;height:80%;font-size:25px;padding-top:45vh">
-                <div>
-                    <div style="margin:8px;width:18px;height:18px;background-color:orange;float:left;margin-left:4vw"></div>
-                    <div style="float:none;color:white">サービス</div>
-                </div>
-                <div>
-                    <div style="margin:8px;width:18px;height:18px;background-color:blue;float:left;margin-left:4vw"></div>
-                    <div style="float:none;color:white">洗車</div>
-                </div>
-                <div>
-                    <div style="margin:8px;width:18px;height:18px;background-color:green;float:left;margin-left:4vw"></div>
-                    <div style="float:none;color:white">商談</div>
-                </div>
-                <div>
-                    <div style="margin:8px;width:18px;height:18px;background-color:lightgreen;float:left;margin-left:4vw"></div>
-                    <div style="float:none;color:white">その他</div>
-                </div>
-            </div>
+﻿@model Lexus.Omotenashi.L1Biz.Models.GraphModel
+@{
+  Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="">
+<head>
+  <title>来店グラフ</title>
+  @Styles.Render("~/Content/themes/base/css")
+  @Styles.Render("~/Content/css")
+  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css")" />
+  @Scripts.Render("~/bundles/modernizr")
+  @Scripts.Render("~/bundles/jquery")
+  @Scripts.Render("~/bundles/jqueryui")
+  <script>
+    $(function() {
+      $('#common-details').fadeIn('fast');
+
+      $('.common-details-close').click(function() {
+        $('#common-details').fadeOut('fast');
+        if ((typeof window.parent.SC9L10101) == 'function' &&
+            (typeof window.parent.SC9L10101.closeGraphDialog) == 'function') {
+          window.parent.SC9L10101.closeGraphDialog();
+        }
+      });
+    });
+  </script>
+</head>
+<body class="graph-body">
+  <div id="divLoadingIcon">
+      <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
+  </div>
+  <div id="common-details">
+    <div class="common-details-border">
+      <div class="common-details-title">
+        <div>来店グラフ</div>
+        <div class="common-details-close">
+          <img id="common-details-close-img" src="@Url.Content(WebUtil.PathPrefix + "/Image/close.png")" alt="✖" />
         </div>
+        <div class="graph-day">@Model.Date</div>
+      </div>
+      <div class="graph-body-out">
+        <div class="graph-body-in">
+
+          <!-- グラフ件数 -->
+          <div class="graph-count-area">
+            <div class="graph-count-offset"></div>
+            <div class="graph-count-num">18</div>
+            <div class="graph-count-num">16</div>
+            <div class="graph-count-num">14</div>
+            <div class="graph-count-num">12</div>
+            <div class="graph-count-num">10</div>
+            <div class="graph-count-num">8</div>
+            <div class="graph-count-num">6</div>
+            <div class="graph-count-num">4</div>
+            <div class="graph-count-num">2</div>
+            <div class="graph-count-num">0</div>
+          </div>
+
+          <div class="graph-main-area">
+
+            <!-- 図 -->
+            <div class="graph-chart-area">
+              <table class="graph-chart-table">
+                @for (int i = 20; i > 0; i--)
+                {
+                  <tr>
+                    <td class="graph-left-space"></td>
+                    <td class="graph-y-axis"></td>
+                    @for (int t = 0; t < @Model.Items.Count - 1; t++)
+                    {
+                      <td class="graph-cell @Model.GetItemClass(t, i)"></td>
+                    }
+                    <td class="graph-cell"></td>
+                    <td class="graph-cell @Model.GetOtherClass(i)"></td>
+                  </tr>
+                  if ((i % 2) == 1)
+                  {
+                    <tr class="graph-extension-line">
+                      <td colspan="@(Model.Items.Count + 3)"></td>
+                    </tr>
+                  }
+                }
+              </table>
+            </div>
+
+            <!-- グラフ時間 -->
+            <div class="graph-time-area">
+              <table class="graph-time-table">
+                <tr>
+                  @for (int t = 0; t < @Model.Items.Count - 1; t++)
+                  {
+                    if (t % 2 == 0)
+                    {
+                      if (Model.Items[t].YoyakuTime.Length == 4)
+                      {
+                        <td><div class="graph-time-min">@Model.Items[t].YoyakuTime</div></td>
+                      }
+                      else
+                      {
+                        <td><div class="graph-time">@Model.Items[t].YoyakuTime</div></td>
+                      }
+                    }
+                    else
+                    {
+                      <td><div class="graph-time"></div></td>
+                    }
+                  }
+                  <td><div class="graph-time"></div></td>
+                  <td><div class="graph-time-other">時間外</div></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- グラフ凡例 -->
+          <div class="graph-legend">
+            <div>
+              <div class="graph-legend-mark graph-service"></div>
+              <div class="graph-legend-name">サービス</div>
+            </div>
+            <div>
+              <div class="graph-legend-mark graph-sensya"></div>
+              <div class="graph-legend-name">洗車</div>
+            </div>
+            <div>
+              <div class="graph-legend-mark graph-syodan"></div>
+              <div class="graph-legend-name">商談</div>
+            </div>
+            <div>
+              <div class="graph-legend-mark graph-sonota"></div>
+              <div class="graph-legend-name">その他</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
+</body>
+</html>

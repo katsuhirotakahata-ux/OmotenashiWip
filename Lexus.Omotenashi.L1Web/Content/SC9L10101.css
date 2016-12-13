@@ -273,48 +273,165 @@
     height:70px;
 }
 
+/* グラフ固有スタイル */
+.graph-dialog-popup {
+  display: none;
+  height: 1080px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 1920px;
+}
+
 .graph-day {
-    font-size:25px;
-    text-align:left;
-    width:30%;
-    float:left;
-    padding-top:10px;
-    padding-left:10px;
+  font-size: 25px;
+  left: 70px;
+  position: absolute;
+  text-align: left;
+  top: 35px;
 }
-.graph-title {
-    text-align:center;
-    width:40%;
-    float:left;
-}
-.graph-button {
-    text-align:right;
-    width:30%;
-    float:left;
-}
-.graph-button img {
-    height:45px;
-    margin-top:10px;
-    margin-right:10px;
-}
+
 .graph-body {
-    width:84%;
-    height:915px;
-    margin-top:10px;
-    margin-left:8%;
-    margin-right:8%;
-    padding-top:51px;
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
-    background: -webkit-linear-gradient(#000, #303030);
-    background: -ms-linear-gradient(#000, #303030);
-    background: linear-gradient(#000, #303030);
+  background: none;
 }
-.graph-num {
-    float:left;
-    width:5%;
-    height:85%;
-    font-size:27px;
-    text-align:right;
+
+.graph-body-out {
+  height: 100%;
+  padding: 20px 100px 100px 100px;
+  position: relative;
+  width :100%;
 }
+
+.graph-body-in {
+  background-color: #000;
+  height: 100%;
+  padding: 10px;
+  width: 100%;
+}
+
+.graph-count-area {
+  float: left;
+  font-size: 27px;
+  height: 85%;
+  text-align: right;
+  width: 5%;
+}
+
+.graph-count-offset {
+  height: 7%;
+}
+
+.graph-count-num {
+  color: #fff;
+  height: 10%;
+  margin-right: 20%;
+}
+
+.graph-main-area {
+  float: left;
+  height: 100%;
+  width: 75%;
+}
+
+.graph-chart-area {
+  height: 85%;
+  width: 100%;
+}
+
+.graph-chart-table {
+  border-collapse: collapse;
+  height: 100%;
+  width: 100%;
+}
+
+.graph-left-space {
+  width: 4px;
+}
+
+.graph-y-axis {
+  background-color: #888;
+  width: 2px;
+}
+
+.graph-cell {
+  border-left: solid 2px;
+  border-right: solid 2px;
+  color: #000;
+  margin: 3px;
+  width: 9px;
+}
+
+.graph-extension-line {
+  background-color: #888;
+  height: 2px;
+}
+
+.graph-service {
+  background-color: orange;
+}
+
+.graph-sensya {
+  background-color: blue;
+}
+
+.graph-syodan {
+  background-color: green;
+}
+
+.graph-sonota {
+  background-color: lightgreen;
+}
+
+.graph-time-area {
+  height: 15%;
+  padding-left: 12px;
+  width: 100%;
+}
+
+.graph-time-table {
+  color: white;
+  font-size: 25px;
+  height: 100%;
+  margin-top: 50px;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.graph-time-min {
+  transform: rotate(-90deg)translateX(0.625em);
+}
+
+.graph-time {
+  transform:rotate(-90deg);
+}
+
+.graph-time-other {
+  transform: translateY(-2em);
+}
+
+.graph-legend {
+  position: absolute;
+  bottom: 200px;
+  height: 300px;
+  right: 20px;
+  width: 300px;
+}
+
+.graph-legend-mark {
+  float: left;
+  height: 18px;
+  margin: 8px;
+  width: 18px;
+}
+
+.graph-legend-name {
+  color: #fff;
+  margin: 20px 0;
+}
+
+  .graph-legend-name:after {
+    clear: both;
+  }
 
 /* 予約詳細画面固有スタイル */
 .details-dialog-popup {

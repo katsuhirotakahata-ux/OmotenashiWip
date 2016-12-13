@@ -116,10 +116,5 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// 出力データ
         /// </summary>
         public string csvData { get; set; }
-
-        /// <summary>
-        /// 来店グラフ
-        /// </summary>
-        public List<GraphModel> graphList { get; set; }
     }
 }

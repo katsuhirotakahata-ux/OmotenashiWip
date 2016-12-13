@@ -359,45 +359,8 @@ $(function () {
         });
     });
     // グラフ表示
-    $("#graph-open").click(function () {
-      var date = new Date(SC9L10101.yoyakuDt);
-      $('.graph-day').text(date.getFullYear() + '年' + ('0' + (date.getMonth() + 1)).substr(-2) + '月' + ('0' + date.getDate()).substr(-2) + '日');
-      var graphData = '';
-      for (var i = 20; i > 0; i--) {
-        graphData += '<tr><td style="width:4px"></td><td style="background-color:#808080;width:0.4vw"></td>';
-        for (var j = 0; j < 45; j++)
-        {
-          if (j < SC9L10101.graphList.length) {
-            var data = SC9L10101.graphList[j];
-            var color = "";
-            if (i <= graphData.sonotaCount) {
-              color = "lightgreen";
-            } else if (i <= data.sonotaCount + data.syodanCount) {
-              color = "green";
-            } else if (i <= data.sonotaCount + data.syodanCount + data.sensyaCount) {
-              color = "blue";
-            } else if (i <= data.sonotaCount + data.syodanCount + data.sensyaCount + data.serviceCount) {
-              color = "orange";
-            } else {
-              color = "#303030";
-            }
-            graphData += '<td style="background-color:';
-            graphData += color;
-            graphData += ';border-left:0.5vw solid #303030;border-right:0.5vw solid #303030"></td>';
-          } else {
-            graphData += '<td style="background-color:#303030;border-left:0.5vw solid #303030;border-right:0.5vw solid #303030"></td>';
-          }
-        }
-        graphData += '</tr>';
-        if (i % 2 == 1) {
-          graphData += '<tr style="height:2px;"><td style="background-color:#808080" colspan="49"></td></tr>';
-        }
-      }
-      $('#graph-data').html('<table id="graph-data" style="width:100%;height:100%;border-collapse:collapse;">' + graphData + '</table>');
-      $('#graph').fadeIn('fast');
-    });
-    $('#graph-button').click(function () {
-            $('#graph').fadeOut('fast');
+    $("#graph-open").click(function() {
+      SC9L10101.openGraphDialog();
     });
     $(document).ready(function () {
       $("#divLoadingIcon").show();
@@ -465,6 +428,43 @@ SC9L10101.getAjaxErrorMessage = function (XMLHttpRequest, textStatus, errorThrow
   if (XMLHttpRequest.statusText) {
     return XMLHttpRequest.statusText;
   }
+};
+
+
+/**
+ * グラフ画面のID
+ */
+SC9L10101.graphDialogId = 'POPUP_GRAPH';
+
+/**
+ * グラフ画面を開きます。
+ */
+SC9L10101.openGraphDialog = function() {
+  if ($('#divLoadingIcon').is(':visible')) {
+    return;
+  }
+  $('#divLoadingIcon').show();
+  var frame = $('<iframe ' +
+    'id="' + SC9L10101.graphDialogId + '" ' +
+    'class="graph-dialog-popup" ' +
+    'src="' + SC9L10101.controllerPath + '/Graph?date=' + $('#SC9L10101-datepicker').val() + '" ' +
+    'scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+  $('body').append(frame);
+  frame.load(function() {
+    $('#divLoadingIcon').hide();
+    $(this).show();
+  });
+};
+
+/**
+ * グラフ画面を閉じます。
+ */
+SC9L10101.closeGraphDialog = function() {
+  $('#' + SC9L10101.graphDialogId).hide();
+
+  setTimeout(function() {
+    $('#' + SC9L10101.graphDialogId).remove();
+  }, 1000);
 };
 
 /**
