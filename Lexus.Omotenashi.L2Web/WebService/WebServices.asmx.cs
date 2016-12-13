@@ -356,7 +356,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 keyNoSeiriNo);
                         reservationEntityList = new List<TVWL101TDTO>();
 
-                        Log.Info("来店予定情報取得 終了　Count：" + reservationEntityList.Count);
+                        Log.Info("来店予定情報取得 終了　Count：" + resInfoList.Count);
 
                         if (resInfoList.Count > 0)
                         {
