@@ -694,5 +694,46 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
              */
             return dt.AsEnumerable().Select(r => r[VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString());
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public bool IsTeiyaHuyo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
+        {
+            var dt = new DataTable();
+            using(var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- お客様行先管理画面
+                      SELECT
+                        L301T.KB_THUYO
+                      FROM
+                        TVWL227T L227T
+                      LEFT JOIN
+                        TVWL301T L301T
+                      ON
+                        L227T.CD_CSTMR = L301T.CD_CSTMR
+                      LEFT JOIN
+                        TVWL310T L310T
+                      ON
+                        L227T.CD_CSTMR = L310T.CD_CSTMR
+                      WHERE
+                            L227T.CD_RTT    = :rttId
+                        AND L310T.DD_TAITEN IS NULL
+                        AND (L310T.NO_RCHIP  = :chipNo   OR L310T.NO_RCHIP  IS NULL)
+                        AND (L310T.KB_DELETE = :noDelete OR L310T.KB_DELETE IS NULL)";
+
+                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
+                cmd.Parameters.Add(new OracleParameter(":noDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
+                
+                Fill(dt, cmd);
+            }
+            return dt.AsEnumerable().All(r => ((string)r[0]) == L3Constant.DB.KB_THUYO.UN_NECESSARY);
+        }
     }
 }

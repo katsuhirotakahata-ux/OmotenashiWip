@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 
@@ -113,6 +114,10 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 通知ID:2250  退店取消:お客様行先管理 ⇒ 来店リスト
             /// </summary>
             VISITOR_TENPO_OUT_CANCEL_RAITEN = 2250,
+            /// <summary>
+            /// 通知ID:3200  退店登録:お客様行先管理 ⇒ お見送り受付
+            /// </summary>
+            VISITOR_TENPO_OUT_SEND_OFF = 3200,
             #endregion
 
             #region お客様位置行先管理
@@ -416,7 +421,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 退店登録時のプッシュ通知送信
         /// </summary>
-        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, decimal rtt, string kbTaiten)
+        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, decimal rtt, decimal cstmrId, string kbTaiten)
         {
             PushNotify.ID pushId;
             PushResult wPush;
@@ -443,7 +448,38 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             bool Send = true;
             if (kbTaiten == "1")
             {
-                // 全ての人が退店したら、通知を送信する必要がある
+                var allOut = false;
+                var kb = DbContext.L3PushNotify.GetChipType(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, cstmrId);
+                if (kb == L3Constant.DB.KB_RCHIP.PARENT)
+                {
+                    allOut = true;
+                }
+                else if (DbContext.L3PushNotify.CountCustomer(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt) == 1)
+                {
+                    allOut = true;
+                }
+
+                if(allOut)
+                {
+                    // 全ての人が退店したら、通知を送信する必要がある
+                    // メインチップもしくは、最後のコピーチップ
+                    var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, cstmrId);
+                    pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
+                    var param = GetCommonParameter(cmnKey);
+                    param["CUSTOMERID"] = cstmrId.ToString();         // 顧客ID
+                    param["OKYAKUSEI"] = dto.LastName;  // 姓
+                    param["OKYAKUMEI"] = dto.FirstName; // 名
+                    param["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff");    // 通知時間
+                    param["MOKUTEKI"] = dto.Purpose;    // 目的
+                    param["SYAMEI"] = dto.CarName;      // 車名
+                    param["IRO"] = dto.Color;           // 車色
+                    param["SEIRI"] = dto.Number;        // 整理番号
+                    param["IMAGEURL"] = dto.ImageUrl;   // 写真URL
+                    param["RYUUI"] = dto.Note;          // 留意事項
+                    wPush = SendNotify(pushId, funcId, cmnKey, param);
+                    if (wPush.Result == PushNotify.ERR)
+                        ret.SetErrId(pushId);
+                }
             }
 
             // 来店表示へ通知送信
