@@ -131,9 +131,9 @@
                         style = '';
                     this._isPopup = true;
                     this._palette = null;
-                    var v = ChangeColorStr(e.val());
+                    var v = changeColor(e.val());
                     if (color !== null) {
-                        if (color != v) e.val(ChangeColor(color));
+                        if (color != v) e.val(changeColor(color));
                     } else {
                         if (v !== '') {
                             color = this.options.color = v;
@@ -245,7 +245,7 @@
                 select + '<div class="evo-color" style="float:left">' +
                  // class="evo-colortxt-ie"
                 '<div style="' + style + '" class="' + css + '"></div><span>' +
-                (c ? ChangeColor(c) : '') + '</span></div></div>';
+                (c ? changeColor(c) : '') + '</span></div></div>';
         },
 
         _paletteHTML1: function() {
@@ -547,7 +547,7 @@
                 if (!noHide) {
                     this.hidePalette();
                 }
-                this._setBoxColor(this.element.val(ChangeColor(c)).next(), c);
+                this._setBoxColor(this.element.val(changeColor(c)).next(), c);
             } else {
                 this._setColorInd(c, 1);
             }
@@ -560,7 +560,7 @@
         _setColorInd: function(c, idx) {
             var $box = this['_cTxt' + idx];
             this._setBoxColor($box, c);
-            $box.next().html(ChangeColor(c));
+            $box.next().html(changeColor(c));
         },
 
         _setBoxColor: function($box, c) {
@@ -733,76 +733,34 @@ $(function() {
     });
 });
 
-function ChangeColor(color) {
-    switch (true) {
-      case /white/.test(color):
-        color = '白';
-        break;
-      case /silver/.test(color):
-        color = '銀';
-        break;
-      case /black/.test(color):
-        color = '黒';
-        break;
-      case /red/.test(color):
-        color = '赤';
-        break;
-      case /orange/.test(color):
-        color = '橙';
-        break;
-      case /yellow/.test(color):
-        color = '黄';
-        break;
-      case /green/.test(color):
-        color = '緑';
-        break;
-      case /lightblue/.test(color):
-        color = '水色';
-        break;
-      case /blue/.test(color):
-        color = '青';
-        break;
-      case /purple/.test(color):
-        color = '紫';
-        break;
-      default:
-    }
-    return color;
-}
+// 色の変換用のマップ
+var colorMap = new Object();
+colorMap['white'] = '白';
+colorMap['白'] = 'white';
+colorMap['silver'] = '銀';
+colorMap['銀'] = 'silver';
+colorMap['black'] = '黒';
+colorMap['黒'] = 'black';
+colorMap['red'] = '赤';
+colorMap['赤'] = 'red';
+colorMap['orange'] = '橙';
+colorMap['橙'] = 'orange';
+colorMap['yellow'] = '黄';
+colorMap['黄'] = 'yellow';
+colorMap['green'] = '緑';
+colorMap['緑'] = 'green';
+colorMap['lightblue'] = '水色';
+colorMap['水色'] = 'lightblue';
+colorMap['blue'] = '青';
+colorMap['青'] = 'blue';
+colorMap['purple'] = '紫';
+colorMap['紫'] = 'purple';
 
-function ChangeColorStr(color) {
-  switch (color) {
-    case '白':
-      color = 'white';
-      break;
-    case '銀':
-      color = 'silver';
-      break;
-    case '黒':
-      color = 'black';
-      break;
-    case '赤':
-      color = 'red';
-      break;
-    case '橙':
-      color = 'orange';
-      break;
-    case '黄':
-      color = 'yellow';
-      break;
-    case '緑':
-      color = 'green';
-      break;
-    case '水色':
-      color = 'lightblue';
-      break;
-    case '青':
-      color = 'blue';
-      break;
-    case '紫':
-      color = 'purple';
-      break;
-    default:
-  }
+// 色文字表現を、英語なら日本語に、日本語なら英語に変えて返します。
+function changeColor(color) {
+  // スペースとセミコロンを削除します
+  color = color.replace(/\s+/, '').replace(';', '');
+  // マップに値があれば変換します
+  color = colorMap[color] || color;
   return color;
 }
