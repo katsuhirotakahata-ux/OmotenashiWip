@@ -52,7 +52,6 @@
                                     foreach (var item in Model.ItemList)
                                     {
                                 <option value="@item.CdGcamera">@item.MjGcameranm</option>
-                                        
                                     }
                                 }
                             </select>
@@ -63,7 +62,7 @@
                             <div class="inputTitle">ナンバー</div>
                         </li>
                         <li>
-                            <input id="rikusimKj" class="regnumTxt" maxlength="4" type="text" value="">
+                            <input id="rikusimKj" class="regnumTxt" type="text" value="">
                             <input id="noSyasyuKb" class="regnumTxt" maxlength="3" type="text" value="">
                             <input id="noGyotaiCd" class="regnumTxt" maxlength="1" type="text" value="">
                             <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
@@ -128,32 +127,6 @@
                    <li>
                        <div class="searchResultDetail">
                            @Html.Partial("_Detail", Model)
-                           @*<table class="resultTblDetail">
-                              <tr>
-                                 <td>名古屋 303 な 8888</td>
-                                 <td>LX (赤)</td>
-                                 <td>高岳 花子</td>
-                                 <td>031234321</td>
-                                 <td>担当A</td>
-                                 <td>-</td>
-                              </tr>
-                              <tr>
-                                 <td>名古屋 328 あ 8888</td>
-                                 <td>LS (黒)</td>
-                                 <td>豊田 次郎</td>
-                                 <td>031234321</td>
-                                 <td>担当A</td>                                 
-                                 <td>6ｹｱ</td>
-                              </tr>
-                              <tr>
-                                 <td>名古屋 339 か 8888</td>
-                                 <td>NX (銀)</td>
-                                 <td>小田 和樹</td>
-                                 <td>031234321</td>
-                                 <td>担当A</td>                                 
-                                 <td>洗車</td>
-                              </tr>
-                           </table>*@
                        </div>
                    </li>
                </ul>

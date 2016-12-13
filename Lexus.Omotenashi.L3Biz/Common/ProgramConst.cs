@@ -25,7 +25,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// <summary>
             /// 顔画像パス基準位置設定
             /// </summary>
-            public const string FACE_CAMERA_IMAGE_PATH_BASE = "FaceCameraImagePathBase";
+            public const string FACE_CAMERA_IMAGE_PATH_BASE = "FacePicturePath";
         }
         #endregion
     }
