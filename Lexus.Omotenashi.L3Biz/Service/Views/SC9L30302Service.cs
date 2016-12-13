@@ -210,11 +210,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// 呈茶指示区分
         /// </summary>
-        public int teaServing { get; set; }
+        public string teaServing { get; set; }
         /// <summary>
         /// 呈茶不要区分
         /// </summary>
-        public int teaRequire { get; set; }
+        public string teaRequire { get; set; }
         /// <summary>
         /// 顔写真画像ファイル名
         /// </summary>
@@ -402,10 +402,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.chipNo = (decimal)wrapper(row, VisitorTenpoInfoT_DTO.NO_RAITEN_CHIP, 1m);                               // チップNo
                 visitor.chipType = wrapper(row, VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, L3Constant.DB.KB_RCHIP.PARENT).ToString();// チップ区分
                 visitor.tableNo = wrapper(row, VisitorTenpoInfoT_DTO.CD_TABLE_NO, string.Empty).ToString();                     // テーブルNo
-                visitor.teaServing = Int32.Parse(wrapper(row, VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, "0").ToString());           // 呈茶指示
                 visitor.nextTeicyaDate = (DateTime)wrapper(row, VisitorTenpoInfoT_DTO.DT_NEXT_TEICYA, DateTime.MaxValue);       // 次回呈茶予定日時
 
-                visitor.teaRequire = Int32.Parse(wrapper(row, VisitorStatusT_DTO.KB_THUYO, "0").ToString());                    // 呈茶不要区分
+                // 呈茶不要区分
+                if (DbContext.SC9L30302.IsTeiyaHuyo(ck.KaisyaCd, ck.TenpoCd, rttId, chipNo))
+                    visitor.teaRequire = L3Constant.DB.KB_THUYO.UN_NECESSARY;
+                else
+                    visitor.teaRequire = L3Constant.DB.KB_THUYO.NECESSARY;
+                // 呈茶指示
+                visitor.teaServing = wrapper(row, VisitorTenpoInfoT_DTO.KB_TEICYA_SIJI, L3Constant.DB.KB_TSIJI.NONE).ToString();
+                if (visitor.teaRequire == L3Constant.DB.KB_THUYO.NECESSARY &&
+                    visitor.teaServing == L3Constant.DB.KB_TSIJI.DOING)
+                {
+                    visitor.teaServing = L3Constant.DB.KB_TSIJI.DOING;
+                }
                 
                 visitor.cstmrId = (decimal)wrapper(row, SC9L30302Repository.CD_CSTMR, 0m);                                      // 顧客ID
                 visitor.same = wrapper(row, SC9L30302Repository.KB_ONAJI, "1").ToString();                                      // お客様名同一フラグ
@@ -681,7 +691,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             if (ret == ReturnCode.SUCCESS)
             {
-                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ExistKbn);
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.CstmrCd, ro.ExistKbn);
                 Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return ReturnCode.SUCCESS;
             }
@@ -1056,9 +1066,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTableNums"));
                 var dt = DbContext.SC9L30302.GetTableNums(row[TenpoAreaM_DTO.CD_KAISYA].ToString(), row[TenpoAreaM_DTO.CD_TENPO].ToString(), tarea);
 
-                dict[tarea].tables = dt.AsEnumerable()
-                    .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = Decimal.ToInt32((decimal)r[TenpoAreaTableM_DTO.NO_PEOPLE]) })
-                    .ToList();
+                if (dt.Rows.Count > 0)
+                {
+                    dict[tarea].tables = dt.AsEnumerable()
+                        .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = Decimal.ToInt32((decimal)r[TenpoAreaTableM_DTO.NO_PEOPLE]) })
+                        .ToList();
+                }
             }
 
             // 表示区画設定を画面側で利用しやすい形に整形

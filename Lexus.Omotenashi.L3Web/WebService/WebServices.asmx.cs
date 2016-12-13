@@ -120,52 +120,127 @@ namespace Lexus.Omotenashi.L3Web.WebService
         /// <returns></returns>
         [WebMethod]
         [ValidateInput(false)]
-        public string IC9L30327(string paraXml)
+        public IC9L30327ResponseXmlData IC9L30327(string paraXml)
         {
+
+                        
+            DateTime rcvTime = DateTime.Now;                        // 受信時間
+            IC9L30327RequestXmlData xmlData = null;                 // RequestXML
+            IC9L30327ResponseXmlData resData = null;                // ResponseXML
+            IC9L30327Model tCustomerList = null;                    // 指定エリア内顧客情報
+            string resultCode = WebServiceUtil.Succeed;             // 終了コード
+            string message = string.Empty;                          // Message
+            
+            
             const string FUNC_ID = "IC9L30327";
             string result = string.Empty;
 
-            Log.Info("エリア内顧客情報一覧取得 開始");
+            Log.Trace("エリア内顧客情報一覧取得 開始");
 
             var startDate = DateTime.Now;
 
             try
             {
                 // サービスコンテキスト
-                var l0ServiceContext = new L0ServiceContext(FUNC_ID);
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
-                // パラメータ取得
-                var xdoc = XDocument.Parse(paraXml);
-                var kaisyaCd = xdoc.Element("CdKaisya");
-                var tenpoCd = xdoc.Element("CdTenpo");
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30327RequestXmlData));
+                    xmlData = (IC9L30327RequestXmlData)inXml.Deserialize(reader);
 
-                // レスポンス生成
-                var resultXml = new XDocument(new XElement("Response",
-                    new XElement("Head",
-                        new XElement("ReceivedDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")),
-                        new XElement("TransmissionDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"))),
-                    new XElement("Detail",
-                        new XElement("Common",
-                            new XElement("ResultCode", "0000"),
-                            new XElement("Message", string.Empty)),
-                        new XElement("CustomerList",
-                            new XElement("Count", 1),
-                            new XElement("Index", 0),
-                            new XElement("CustomerInfo",
-                                new XElement("CustomerId", "0001"),
-                                new XElement("Okyakusei", "苗字"),
-                                new XElement("Okyakumei", "名前"),
-                                new XElement("ImageUrl", "/image/no-image.png"),
-                                new XElement("RyuuiFlag", 0))))));
-                result = resultXml.ToString();
+                    // エビデンス出力
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, reader.ToString());
+                    Log.Info(reader.ToString());
+                }
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30327Service.CheckXmlData(xmlData);
+
+                // エリア一覧情報の取得
+                //tCustomerList = l3ServiceContext.IC9L30327Service.GetCustomerInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.AreaCode);
+                tCustomerList = l3ServiceContext.IC9L30327Service.GetCustomerInfo(xmlData);
             }
-            catch (Exception ex)
+            catch (WebServiceException wex)     // 引数エラー
             {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                //tAreaList = new List<IC9L30326AreaInfoData>();
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            //catch (XmlException xmlEx)          // XMLエラー
+            //{
+            //    Log.Error(xmlEx.Message);
+            //    resultCode = WebServiceUtil.XmlError;
+            //    message = xmlEx.Message;
+            //}
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
             }
 
-            Log.Info("エリア内顧客情報一覧取得 終了");
 
-            return result;
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30327Service.CreateResponseXml(resultCode, message, tCustomerList, rcvTime, xmlData);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30327ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+                Log.Info(writer.ToString());
+            }
+
+            Log.Trace("エリア内顧客情報一覧取得 終了");
+
+            return resData;
+        
+            
+#region コメントアウト
+            //try
+            //{
+            //    // サービスコンテキスト
+            //    var l0ServiceContext = new L0ServiceContext(FUNC_ID);
+
+            //    // パラメータ取得
+            //    var xdoc = XDocument.Parse(paraXml);
+            //    var kaisyaCd = xdoc.Element("CdKaisya");
+            //    var tenpoCd = xdoc.Element("CdTenpo");
+
+            //    // レスポンス生成
+            //    var resultXml = new XDocument(new XElement("Response",
+            //        new XElement("Head",
+            //            new XElement("ReceivedDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")),
+            //            new XElement("TransmissionDate", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"))),
+            //        new XElement("Detail",
+            //            new XElement("Common",
+            //                new XElement("ResultCode", "0000"),
+            //                new XElement("Message", string.Empty)),
+            //            new XElement("CustomerList",
+            //                new XElement("Count", 1),
+            //                new XElement("Index", 0),
+            //                new XElement("CustomerInfo",
+            //                    new XElement("CustomerId", "0001"),
+            //                    new XElement("Okyakusei", "苗字"),
+            //                    new XElement("Okyakumei", "名前"),
+            //                    new XElement("ImageUrl", "/image/no-image.png"),
+            //                    new XElement("RyuuiFlag", 0))))));
+            //    result = resultXml.ToString();
+            //}
+            //catch (Exception ex)
+            //{
+            //}
+            //Log.Info("エリア内顧客情報一覧取得 終了");
+            //return result;
+#endregion
         }
 
         /// <summary>
