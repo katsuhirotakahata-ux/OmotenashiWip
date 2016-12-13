@@ -491,11 +491,6 @@
                      if (nt.getTime() < now.getTime()) {
                          visitor.teaServing = '1';
                      }
-                     else {
-                         setTimeout(function() {
-                             self.refresh();
-                         },nt.getTime() - now.getTime());
-                     }
                  }
             }
          });
@@ -617,8 +612,8 @@
                  prev: data.areaCd,
                  next: self.areaCd,
                  tsiji: (self.app.areas[data.areaCd].category == '02' ||
-                         self.app.areas[data.areaCd].category == '03') && 
-                        (self.app.areas[self.areaCd].category != '02' && 
+                         self.app.areas[data.areaCd].category == '03') &&
+                        (self.app.areas[self.areaCd].category != '02' &&
                          self.app.areas[self.areaCd].category != '03')
              };
 
