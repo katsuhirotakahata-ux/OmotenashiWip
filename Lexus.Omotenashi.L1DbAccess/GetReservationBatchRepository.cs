@@ -415,8 +415,8 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             sb.AppendLine(" WHERE ");
             sb.AppendLine(" S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
-            //sb.AppendLine(" AND S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
-            //sb.AppendLine(" AND S.DD_YOTEI >= TO_DATE(:DD_NowDate || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" AND S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" AND S.DD_YOTEI >= TO_DATE(:DD_NowDate || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine(" AND S.NO_YOYAKUID = 0 ");
             sb.AppendLine(" AND S.KB_SNYUUKO = ' '");
 
@@ -424,9 +424,9 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.CommandText = sb.ToString();
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
-            //command.Add(":DD_NowDate", DD_CurrentDate);
-            //command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
-            //command.Add(":DD_LastupdateTo", DD_LastupdateTo);
+            command.Add(":DD_NowDate", DD_CurrentDate);
+            command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
+            command.Add(":DD_LastupdateTo", DD_LastupdateTo);
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);

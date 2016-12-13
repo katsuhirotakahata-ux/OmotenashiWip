@@ -83,10 +83,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
 #if DEBUG
             strCurrentDate = "20160901";
             strLastestDatefrom = "2016/08/01 16:05:00";
+#endif
 
             // SMB、ai21、i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
             var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
-#endif
 
             // 抽出件数をログ出力
             Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
