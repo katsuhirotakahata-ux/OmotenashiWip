@@ -497,6 +497,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             TVWL224V.CD_KAISYA             = :kaisyaCd
                         AND TVWL224V.CD_TENPO              = :tenpoCd
+                        AND TVWL224V.KB_SC                 = :sc
                         AND L311T.NO_SEQ                   = T1.MAX_SEQ_NO
                         AND TRUNC(L311T.DT_SCHEDULE, 'DD') >= TRUNC(:today, 'DD')
                         AND TRUNC(L311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')) T2
@@ -504,11 +505,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       L224V.CD_SYAIN  = T2.CD_SYAIN
                     WHERE
                           L224V.CD_KAISYA = :kaisyaCd
-                      AND L224V.CD_TENPO  = :tenpoCd";
+                      AND L224V.CD_TENPO  = :tenpoCd
+                      AND L224V.KB_SC     = :sc";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":today", today));
+                cmd.Parameters.Add(new OracleParameter(":sc", "1"));
 
                 Fill(dt, cmd);
             }
@@ -733,7 +736,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 
                 Fill(dt, cmd);
             }
-            return dt.AsEnumerable().All(r => ((string)r[0]) == L3Constant.DB.KB_THUYO.UN_NECESSARY);
+            return dt.AsEnumerable().All(r => (r[0].ToString()) == L3Constant.DB.KB_THUYO.UN_NECESSARY);
         }
     }
 }

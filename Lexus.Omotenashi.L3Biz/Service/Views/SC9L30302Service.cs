@@ -1066,9 +1066,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTableNums"));
                 var dt = DbContext.SC9L30302.GetTableNums(row[TenpoAreaM_DTO.CD_KAISYA].ToString(), row[TenpoAreaM_DTO.CD_TENPO].ToString(), tarea);
 
-                dict[tarea].tables = dt.AsEnumerable()
-                    .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = Decimal.ToInt32((decimal)r[TenpoAreaTableM_DTO.NO_PEOPLE]) })
-                    .ToList();
+                if (dt.Rows.Count > 0)
+                {
+                    dict[tarea].tables = dt.AsEnumerable()
+                        .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = Decimal.ToInt32((decimal)r[TenpoAreaTableM_DTO.NO_PEOPLE]) })
+                        .ToList();
+                }
             }
 
             // 表示区画設定を画面側で利用しやすい形に整形

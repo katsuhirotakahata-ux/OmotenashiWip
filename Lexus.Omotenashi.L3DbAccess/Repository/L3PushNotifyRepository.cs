@@ -2,6 +2,7 @@
 using System.Data;
 using System.Data.Common;
 using System.Data.OracleClient;
+using System.Linq;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -119,6 +120,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.CarName = dt.Rows[0]["MJ_SYASYU"].ToString();
                     result.Color = dt.Rows[0]["MJ_COLOR"].ToString();
                     result.Purpose = dt.Rows[0]["MJ_MOKUA"].ToString();
+                    result.Note = dt.AsEnumerable().Select(r => r["MJ_RYUUI"].ToString()).Aggregate((a, b) => a + b);
                 }
 
                 return result;

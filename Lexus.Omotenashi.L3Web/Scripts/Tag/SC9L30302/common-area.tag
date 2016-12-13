@@ -435,7 +435,7 @@
                  return 1;
              }
              else {
-                 return visitor.teaServing == 1 ? 2 : 1;
+                 return visitor.teaServing == '1' && visitor.teaRequire == '0' ? 2 : 1;
              }
          };
 
