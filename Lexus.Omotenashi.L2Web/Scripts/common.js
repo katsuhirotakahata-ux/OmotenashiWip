@@ -138,3 +138,108 @@ Common.commitTime = function(text) {
     text.setSelectionRange(cp, cp);
   }
 };
+
+/**
+ * 名前のカナ入力用のテキストボックスを設定します。
+ *
+ * 半角カナ、記号、スペースのみ入力可能。
+ * 全角かな、全角カナは即座に半角カナに変換。
+ *
+ * @param {object} element 対象のjQueryのオブジェクト。例 $("#id1")。
+ * @param {number} maxLength - 最大文字数
+ */
+Common.setKanabox = function(element, maxLength) {
+  // 日本語入力中は制御しない
+  element.on('compositionstart', function() {
+    Common.convertKanaMode = false;
+  });
+
+  // 日本語入力確定で半角カナ変換を行う
+  element.on('compositionend', function() {
+    Common.convertKanaMode = true;
+    Common.convertHankakuKana(this, maxLength);
+  });
+
+  // 日本語入力中でない文字入力で半角カナ変換を行う
+  element.on('keyup', function() {
+    if (Common.convertKanaMode) {
+      Common.convertHankakuKana(this, maxLength);
+    }
+  });
+
+  // フォーカス喪失時は必ず半角カナ変換を行う
+  element.on('blur', function() {
+    Common.convertHankakuKana(this, maxLength);
+  });
+};
+
+/**
+ * 半角カナ変換の制御フラグ
+ */
+Common.convertKanaMode = true;
+
+/**
+ * 全角カナを半角カナに変換する際に利用する全角カナ定義
+ */
+Common.zenKana = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン' +
+    'ァィゥェォャュョッー―－‐ガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポヴ';
+
+/**
+ * 全角カナを半角カナに変換する際に利用する半角カナ定義
+ */
+Common.hanKana = new Array('ｱ', 'ｲ', 'ｳ', 'ｴ', 'ｵ', 'ｶ', 'ｷ', 'ｸ', 'ｹ', 'ｺ', 'ｻ', 'ｼ', 'ｽ', 'ｾ', 'ｿ',
+    'ﾀ', 'ﾁ', 'ﾂ', 'ﾃ', 'ﾄ', 'ﾅ', 'ﾆ', 'ﾇ', 'ﾈ', 'ﾉ', 'ﾊ', 'ﾋ', 'ﾌ', 'ﾍ', 'ﾎ',
+    'ﾏ', 'ﾐ', 'ﾑ', 'ﾒ', 'ﾓ', 'ﾔ', 'ﾕ', 'ﾖ', 'ﾗ', 'ﾘ', 'ﾙ', 'ﾚ', 'ﾛ', 'ﾜ', 'ｦ', 'ﾝ',
+    'ｧ', 'ｨ', 'ｩ', 'ｪ', 'ｫ', 'ｬ', 'ｭ', 'ｮ', 'ｯ', 'ｰ', 'ｰ', 'ｰ', 'ｰ',
+    'ｶﾞ', 'ｷﾞ', 'ｸﾞ', 'ｹﾞ', 'ｺﾞ', 'ｻﾞ', 'ｼﾞ', 'ｽﾞ', 'ｾﾞ', 'ｿﾞ', 'ﾀﾞ', 'ﾁﾞ', 'ﾂﾞ', 'ﾃﾞ', 'ﾄﾞ',
+    'ﾊﾞ', 'ﾋﾞ', 'ﾌﾞ', 'ﾍﾞ', 'ﾎﾞ', 'ﾊﾟ', 'ﾋﾟ', 'ﾌﾟ', 'ﾍﾟ', 'ﾎﾟ', 'ｳﾞ');
+
+/**
+ * 入力された文字列を半角カナに変換します。
+ * @param {Object} text - 対象のテキストボックス
+ * @param {number} maxLength - 最大文字数
+ */
+Common.convertHankakuKana = function(text, maxLength) {
+  var s = $(text).val();
+
+  // 全角記号を半角記号に変換
+  s = s.replace(/[！-～]/g, function(match) {
+    return String.fromCharCode(match.charCodeAt(0) - 0xFEE0);
+  });
+  s = s.replace(/”/g, "\"")
+    .replace(/’/g, "'")
+    .replace(/‘/g, "`")
+    .replace(/￥/g, "\\")
+    .replace(/　/g, " ")
+    .replace(/〜/g, "~");
+
+  // ひらがなを全角カナに変換
+  s = s.replace(/[\u3041-\u3096]/g, function(match) {
+    return String.fromCharCode(match.charCodeAt(0) + 0x60);
+  });
+
+  // 全角カナを半角カナに変換
+  var han = '';
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charAt(i);
+    var pos = Common.zenKana.indexOf(c, 0);
+    if (pos == -1) {
+      han += c;
+    } else {
+      han += Common.hanKana[pos];
+    }
+  }
+
+  // 半角カナ・記号以外を削除
+  han = han.replace(/[^ｱ-ﾝﾞﾟｦｧ-ｫｬ-ｮｯｰ\u0020-\u002f\u003a-\u0040\u005b-\u0060\u007b-\u007f]/g, '');
+
+  if (han.length > maxLength) {
+    han = han.substr(0, maxLength);
+  }
+
+  if ($(text).val() != han) {
+    var cp = text.selectionStart;
+    $(text).val(han);
+    text.setSelectionRange(cp, cp);
+  }
+};
