@@ -205,61 +205,67 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             //3)	各種端末に通知
             //予定リストテーブルEntity.活動コードが「１１、１３」のみである場合は処理をしない
-            if (info.PlanInfoList != null && info.PlanInfoList.Count != 0
-                && (info.TutiIds == null || info.TutiIds.Contains("2090")))
+            if (info.TutiIds == null || info.TutiIds.Contains("2090"))
             {
-                var planInfoListTarget = info.PlanInfoList.FindAll(t => t.CdNyusyukko != "11" && t.CdNyusyukko != "13");
+                List<TVWL101TDTO> planInfoListTarget = new List<TVWL101TDTO>();
 
+                if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
+                {
+                    planInfoListTarget = info.PlanInfoList.FindAll(t => t.CdNyusyukko != "11" && t.CdNyusyukko != "13");
+                }
+
+
+                // パラメータ配列
+                Dictionary<string, string> Parameter = new Dictionary<string, string>();
+                // 来店通知ID
+                Parameter["TUTI"] = notifyEntity.CdRtt.ToString();
+                // 来店時刻
+                Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
+                // カメラコード
+                Parameter["CAMERACODE"] = notifyEntity.CdGcamera;
+                // お客様カナ姓
+                Parameter["OKYAKUSEI"] = ChangeUtility.RemoveCompanyName(notifyEntity.KnOkyakuse);
+                // お客様カナ名
+                Parameter["OKYAKUMEI"] = ChangeUtility.RemoveCompanyName(notifyEntity.KnOkyakume);
+                // 使用者カナ姓
+                Parameter["SHIYOUSYASEI"] = ChangeUtility.RemoveCompanyName(notifyEntity.KnSiyosei);
+                // 使用者カナ名
+                Parameter["SHIYOUSYAMEI"] = ChangeUtility.RemoveCompanyName(notifyEntity.KnSiyomei);
+                // 登録番号
+                Parameter["SYABAN"] = notifyEntity.NoNoseiri;
+                // 0埋め
+                Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+
+                if (vehicleEntity != null)
+                {
+                    // 車種
+                    Parameter["SYASYU"] = vehicleEntity.MjSyamei;
+                    // 車色
+                    Parameter["IRO"] = vehicleEntity.MjColor;
+                    // 留意事項
+                    Parameter["RYUI"] = this.DbContext.NotifyVisitRepository.GetFgRyuui(
+                        notifyEntity.CdKaisya, notifyEntity.CdTenpo,
+                        (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr);
+                }
+                //購入店舗名
+                if (!string.IsNullOrEmpty(notifyEntity.MjKonyutenpo) && notifyEntity.CdTenpo != vehicleEntity.CdHantenpo)
+                {
+                    Parameter["KONYUTENPO"] = notifyEntity.MjKonyutenpo;
+                }
+                else
+                {
+                    Parameter["KONYUTENPO"] = string.Empty;
+                }
+                //担当SC名
+                Parameter["TANTO"] = notifyEntity.KjTanscmei;
+                // 応対スタッフ名
+                Parameter["OTAICODE"] = "";
+                Parameter["OTAI"] = "";
+
+                // 予定リストのレコード数
+                Parameter["MAXYOTEI"] = planInfoListTarget.Count.ToString();
                 if (planInfoListTarget.Count != 0)
                 {
-                    // パラメータ配列
-                    Dictionary<string, string> Parameter = new Dictionary<string, string>();
-                    // 来店通知ID
-                    Parameter["TUTI"] = notifyEntity.CdRtt.ToString();
-                    // 来店時刻
-                    Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
-                    // カメラコード
-                    Parameter["CAMERACODE"] = notifyEntity.CdGcamera;
-                    // お客様カナ姓
-                    Parameter["OKYAKUSEI"] = customerEntity.KnOkyakuse;
-                    // お客様カナ名
-                    Parameter["OKYAKUMEI"] = customerEntity.KnOkyakume;
-                    // 使用者カナ姓
-                    Parameter["SHIYOUSYASEI"] = customerEntity.KnOkyakuse;
-                    // 使用者カナ名
-                    Parameter["SHIYOUSYAMEI"] = customerEntity.KnOkyakume;
-                    // 登録番号
-                    Parameter["SYABAN"] = notifyEntity.NoNoseiri;
-                    // 0埋め
-                    Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
-
-                    if (vehicleEntity != null)
-                    {
-                        // 車種
-                        Parameter["SYASYU"] = vehicleEntity.MjSyamei;
-                        // 車色
-                        Parameter["IRO"] = vehicleEntity.MjColor;
-                        // 留意事項
-                        Parameter["RYUI"] = this.DbContext.NotifyVisitRepository.GetFgRyuui(
-                            notifyEntity.CdKaisya, notifyEntity.CdTenpo,
-                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr);
-                    }
-                    //購入店舗名
-                    if (!string.IsNullOrEmpty(notifyEntity.MjKonyutenpo) && notifyEntity.CdTenpo != vehicleEntity.CdHantenpo)
-                    {
-                        Parameter["KONYUTENPO"] = notifyEntity.MjKonyutenpo;
-                    }
-                    else
-                    {
-                        Parameter["KONYUTENPO"] = string.Empty;
-                    }
-                    //担当SC名
-                    Parameter["TANTO"] = notifyEntity.KjTanscmei;
-                    // 応対スタッフ名
-                    Parameter["OTAICODE"] = "";
-                    // 予定リストのレコード数
-                    Parameter["MAXYOTEI"] = planInfoListTarget.Count.ToString();
-
                     int i = 1;
                     planInfoListTarget.Sort();
                     var pNameCon = new string[] { "MOKUTEKI", "KATUDO", "YOTEI", "HIKYOTEI", "MEM", "DAISYA" };
@@ -283,15 +289,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                         i++;
                     }
-
-                    //3-1.	iPhone（AS用)へ来店通知する
-                    Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
-                    SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
-                    //3-2.	iPhone（警備員用)へ来店通知する
-                    SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_KEIBI, Parameter);
-                    Log.Info(" iPhone（AppleWatch用)へ来店通知 終了");
-
                 }
+
+                //3-1.	iPhone（AS用)へ来店通知する
+                Log.Info(" iPhone（AppleWatch用)へ来店通知 開始");
+                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_SC9L20128_AS, Parameter);
+                Log.Info(" iPhone（AppleWatch用)へ来店通知 終了");
+
             }
 
             //3-1.	管理モニター（受付PC）へ来店通知する
@@ -307,15 +311,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 Log.Trace(" 人管理モニター（受付PC）へ来店通知 開始");
                 this.ServiceContext.VisitorChipService.SetVisitorChip(notifyEntity.CdKaisya, notifyEntity.CdTenpo, "0", notifyEntity.CdRtt, notifyEntity.CdCstmr);
-                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200);
+
+                // パラメータ配列
+                Dictionary<string, string> SC9L30302_Param = new Dictionary<string, string>();
+                SC9L30302_Param.Add("kaisyaCd", notifyEntity.CdKaisya);
+                SC9L30302_Param.Add("tenpoCd", notifyEntity.CdTenpo);
+                SC9L30302_Param.Add("rttCd", notifyEntity.CdRtt.ToString());
+                SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4200, SC9L30302_Param);
                 Log.Trace(" 人管理モニター（受付PC）へ来店通知 終了");
             }
-
-            //3-3.	駐車エリア管理へ来店通知する
-            Log.Trace(" 駐車エリア管理へ来店通知 開始");
-            SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_4210);
-            Log.Trace(" 駐車エリア管理へ来店通知 終了");
-
 
             //管理モニター（受付PC）へ来店通知する（手動追加）
             if (info.TutiIds != null && info.TutiIds.Contains(TUTI_ID_RAITEN_2110))
@@ -665,10 +669,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.MjKonyutenpo = this.DbContext.NotifyVisitRepository.GetMjKonyutenpo(carVclCd, carCstmr);
 
                 //ゲートカメラコード 
+                var gateCameraCd = notifyEntity.CdGcamera.Trim();
+                // ゲートカメラコード←ゲートコードを設定
                 notifyEntity.CdGcamera = this.DbContext.NotifyVisitRepository.GetGetoCameraMaster(notifyEntity.CdKaisya, notifyEntity.CdTenpo, notifyEntity.CdGcamera);
+                // パスにはカメラコードのまま設定する
+                //車両画像ファイル名=来店通知Entity.会社コード＋"/"+来店通知Entity.店舗コード＋"/"＋来店通知Entity.通知日＋"/"＋来店通知Entity.カメラコード+"/"＋来店通知Entity.車両画像ファイル名
+                if (string.IsNullOrWhiteSpace(notifyEntity.MjVclpicnm))
+                {
+                    notifyEntity.MjVclpicnm = string.Empty;
+                }
+                else
+                {
+                    notifyEntity.MjVclpicnm = notifyEntity.CdKaisya.Trim() + "\\" + notifyEntity.CdTenpo.Trim() + "\\" + notifyEntity.DtKenti.ToString("yyyyMMdd") + "\\" + gateCameraCd + "\\" + notifyEntity.MjVclpicnm.Trim();
+                }
 
-                //車両画像ファイル名=来店通知Entity.会社コード＋"/"+来店通知Entity.店舗コード＋"/"＋来店通知Entity.カメラコード+"/"＋来店通知Entity.車両画像ファイル名
-                notifyEntity.MjVclpicnm = notifyEntity.CdKaisya + "\\" + notifyEntity.CdTenpo + "\\" + notifyEntity.CdGcamera + "\\" + notifyEntity.MjVclpicnm;
+                //顧客予備区分
+                notifyEntity.KjKyayobi1 = info.CustomerInfo.KjKyayobi1;
+                notifyEntity.KjKyayobi2 = info.CustomerInfo.KjKyayobi2;
+                notifyEntity.KjKyyobit1 = info.CustomerInfo.KjKyyobit1;
+                notifyEntity.KjKyyobit2 = info.CustomerInfo.KjKyyobit2;
 
                 //基幹顧客ID IS NULL　なら1、以外は0
                 if (string.IsNullOrWhiteSpace(customerEntity.KnOkyakuse)

@@ -72,6 +72,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 表示用データ取得
                 this.Model = this.Context.SC9L20124Service.GetViewModel(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId);
+
+                // なせかIndex関数でメッセージの取得処理をやっておかないとメッセージが表示できない。。。
+                string msg = Message[Msg.MSG20124001];
             }
             catch (Exception e)
             {

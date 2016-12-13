@@ -62,7 +62,7 @@ OC9L00215.load = function (cdKaisya, cdTenpo, cstmrId, rttId, chipNo) {
     /* Load時のパラメータ保持 */
     OC9L00215.cdKaisya = cdKaisya;
     OC9L00215.cdTenpo = cdTenpo;
-    OC9L00215.rttId = rttId; 
+    OC9L00215.rttId = rttId;
     OC9L00215.chipNo = chipNo;
     
     var dfd = jQuery.Deferred();
