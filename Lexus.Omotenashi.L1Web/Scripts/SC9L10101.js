@@ -22,9 +22,6 @@ SC9L10101.mokutekiFilter = new Array();
 SC9L10101.katudoFilter = new Array();
 SC9L10101.tantoFilter = new Array();
 SC9L10101.serviceFilter = new Array();
-SC9L10101.csvName = '';
-SC9L10101.csvData = '';
-SC9L10101.graphList = new Array();
 
 SC9L10101.load = function(date) {
   $.ajax({
@@ -46,9 +43,6 @@ SC9L10101.load = function(date) {
       SC9L10101.katudoFilter = data.katudoFilter;
       SC9L10101.tantoFilter = data.tantoFilter;
       SC9L10101.serviceFilter = data.serviceFilter;
-      SC9L10101.csvName = data.csvName;
-      SC9L10101.csvData = data.csvData;
-      SC9L10101.graphList = data.graphList;
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);

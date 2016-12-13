@@ -34,7 +34,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyskuDt">予約年月日</param>
         /// <returns>来店予定リスト</returns>
-        public DataTable GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt)
+        public List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt)
         {
             DataTable dt = new DataTable();
 
@@ -142,7 +142,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                 this.Fill(dt, command);
 
             }
-            return dt;
+
+            var list = new List<SC9L10101DTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
         }
 
         /// <summary>
@@ -151,7 +154,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>ステータスフィルター情報</returns>
-        public DataTable GetStatusFilter(string kaisyaCd, string tenpoCd)
+        public List<FilterDTO> GetStatusFilter(string kaisyaCd, string tenpoCd)
         {
             DataTable dt = new DataTable();
 
@@ -177,7 +180,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                 this.Fill(dt, command);
 
             }
-            return dt;
+
+            var list = new List<FilterDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
         }
 
         /// <summary>
@@ -186,7 +192,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>来店目的フィルター情報</returns>
-        public DataTable GetMokutekiFilter(string kaisyaCd, string tenpoCd)
+        public List<FilterDTO> GetMokutekiFilter(string kaisyaCd, string tenpoCd)
         {
             DataTable dt = new DataTable();
 
@@ -211,7 +217,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                 this.Fill(dt, command);
 
             }
-            return dt;
+
+            var list = new List<FilterDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
         }
 
         /// <summary>
@@ -220,7 +229,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>入出庫区分フィルター情報</returns>
-        public DataTable GetKatudoFilter(string kaisyaCd, string tenpoCd)
+        public List<FilterDTO> GetKatudoFilter(string kaisyaCd, string tenpoCd)
         {
             DataTable dt = new DataTable();
 
@@ -249,7 +258,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                 this.Fill(dt, command);
 
             }
-            return dt;
+
+            var list = new List<FilterDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
         }
 
         /// <summary>
@@ -258,7 +270,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>担当SCフィルター情報</returns>
-        public DataTable GetTantoFilter(string kaisyaCd, string tenpoCd)
+        public List<FilterDTO> GetTantoFilter(string kaisyaCd, string tenpoCd)
         {
             DataTable dt = new DataTable();
 
@@ -286,7 +298,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                 this.Fill(dt, command);
 
             }
-            return dt;
+
+            var list = new List<FilterDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
         }
 
         /// <summary>
@@ -295,7 +310,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>サービスフィルター情報</returns>
-        public DataTable GetServiceFilter(string kaisyaCd, string tenpoCd)
+        public List<FilterDTO> GetServiceFilter(string kaisyaCd, string tenpoCd)
         {
             DataTable dt = new DataTable();
 
@@ -321,7 +336,10 @@ namespace Lexus.Omotenashi.L1DbAccess
                 this.Fill(dt, command);
 
             }
-            return dt;
+
+            var list = new List<FilterDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            return list;
         }
 
         /// <summary>

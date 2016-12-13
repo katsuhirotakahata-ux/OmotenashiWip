@@ -17,12 +17,12 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyskuDt">予約年月日</param>
         /// <returns>来店予定リスト</returns>
-        DataTable GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt);
-        DataTable GetStatusFilter(string kaisyaCd, string tenpoCd);
-        DataTable GetMokutekiFilter(string kaisyaCd, string tenpoCd);
-        DataTable GetKatudoFilter(string kaisyaCd, string tenpoCd);
-        DataTable GetTantoFilter(string kaisyaCd, string tenpoCd);
-        DataTable GetServiceFilter(string kaisyaCd, string tenpoCd);
+        List<SC9L10101DTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyskuDt);
+        List<FilterDTO> GetStatusFilter(string kaisyaCd, string tenpoCd);
+        List<FilterDTO> GetMokutekiFilter(string kaisyaCd, string tenpoCd);
+        List<FilterDTO> GetKatudoFilter(string kaisyaCd, string tenpoCd);
+        List<FilterDTO> GetTantoFilter(string kaisyaCd, string tenpoCd);
+        List<FilterDTO> GetServiceFilter(string kaisyaCd, string tenpoCd);
         int DeleteTVWL011T(string kaisyaCd, decimal vclCd, decimal cstmrCd);
         int DeleteTVWL013T(decimal vclCd, decimal cstmrCd);
         int DeleteTVWL010T(string kaisyaCd, decimal cstmrCd);

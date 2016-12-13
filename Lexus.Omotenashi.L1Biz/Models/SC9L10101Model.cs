@@ -33,19 +33,9 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public int totalReservation { get; set; }
 
         /// <summary>
-        /// 来店予定の未来店の件数
-        /// </summary>
-        public int delayReservation { get; set; }
-
-        /// <summary>
         /// 洗車の合計件数
         /// </summary>
         public int totalSensya { get; set; }
-
-        /// <summary>
-        /// 洗車の未来店の件数
-        /// </summary>
-        public int delaySensya { get; set; }
 
         /// <summary>
         /// ｻｰﾋﾞｽの合計件数
@@ -53,29 +43,14 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public int totalService { get; set; }
 
         /// <summary>
-        /// ｻｰﾋﾞｽの未来店の件数
-        /// </summary>
-        public int delayService { get; set; }
-
-        /// <summary>
         /// 商談の合計件数
         /// </summary>
         public int totalSyoudan { get; set; }
 
         /// <summary>
-        /// 商談の未来店の件数
-        /// </summary>
-        public int delaySyoudan { get; set; }
-
-        /// <summary>
         /// その他の合計件数
         /// </summary>
         public int totalSonota { get; set; }
-
-        /// <summary>
-        /// その他の未来店の件数
-        /// </summary>
-        public int delaySonota { get; set; }
 
         /// <summary>
         /// 来店予定リスト
@@ -106,15 +81,5 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// サービスフィルター
         /// </summary>
         public List<FilterDTO> serviceFilter { get; set; }
-
-        /// <summary>
-        /// 出力ファイル名
-        /// </summary>
-        public string csvName { get; set; }
-
-        /// <summary>
-        /// 出力データ
-        /// </summary>
-        public string csvData { get; set; }
     }
 }

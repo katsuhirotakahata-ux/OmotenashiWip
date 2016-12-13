@@ -31,6 +31,51 @@ namespace Lexus.Omotenashi.L1Biz.Service
         #endregion
 
         /// <summary>
+        /// 未来店のステータスコード
+        /// </summary>
+        private const string StatusCdNotVisit = "01";
+
+        /// <summary>
+        /// 来店中のステータスコード
+        /// </summary>
+        private const string StatusCdVisit = "02";
+
+        /// <summary>
+        /// 退店済のステータスコード
+        /// </summary>
+        private const string StatusCdLeave = "03";
+
+        /// <summary>
+        /// ステータス名称
+        /// </summary>
+        private Dictionary<string, string> StatusName = new Dictionary<string, string>()
+        {
+            {StatusCdNotVisit, "来店予定"},
+            {StatusCdVisit, "来店中"},
+            {StatusCdLeave, "退店済"},
+        };
+
+        /// <summary>
+        /// サービスの来店目的分類コード
+        /// </summary>
+        private const string MokutekiService = "1";
+
+        /// <summary>
+        /// 洗車の来店目的分類コード
+        /// </summary>
+        private const string MokutekiSensya = "2";
+
+        /// <summary>
+        /// 商談の来店目的分類コード
+        /// </summary>
+        private const string MokutekiSyodan = "3";
+
+        /// <summary>
+        /// その他の来店目的分類コード
+        /// </summary>
+        private const string MokutekiSonota = "4";
+
+        /// <summary>
         /// 初期表示用の画面表示情報を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -39,132 +84,52 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns></returns>
         public SC9L10101Model GetReservationData(string kaisyaCd, string tenpoCd, string yoyskuDt)
         {
-            DataTable dtList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
-            DataTable statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
-            DataTable mokutekiFilter = this.DbContext.SC9L10101Repository.GetMokutekiFilter(kaisyaCd, tenpoCd);
-            DataTable katudoFilter = this.DbContext.SC9L10101Repository.GetKatudoFilter(kaisyaCd, tenpoCd);
-            DataTable tantoFilter = this.DbContext.SC9L10101Repository.GetTantoFilter(kaisyaCd, tenpoCd);
-            DataTable serviceFilter = this.DbContext.SC9L10101Repository.GetServiceFilter(kaisyaCd, tenpoCd);
-            var list = new List<SC9L10101DTO>();
-            var statusList = new List<FilterDTO>();
-            var mokuteList = new List<FilterDTO>();
-            var katudoList = new List<FilterDTO>();
-            var tantoList = new List<FilterDTO>();
-            var serviceList = new List<FilterDTO>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dtList);
-            CommonUtil.SetDTOListValueFromDataTable(statusList, statusFilter);
-            CommonUtil.SetDTOListValueFromDataTable(mokuteList, mokutekiFilter);
-            CommonUtil.SetDTOListValueFromDataTable(katudoList, katudoFilter);
-            CommonUtil.SetDTOListValueFromDataTable(tantoList, tantoFilter);
-            CommonUtil.SetDTOListValueFromDataTable(serviceList, serviceFilter);
-            
             var model = new SC9L10101Model();
             model.CdKaisya = kaisyaCd;
             model.CdTenpo = tenpoCd;
             model.DtYoyaku = yoyskuDt;
-            StringBuilder sb = new StringBuilder();
-            foreach (SC9L10101DTO dto in list)
+            model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
+            model.statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
+            model.mokutekiFilter = this.DbContext.SC9L10101Repository.GetMokutekiFilter(kaisyaCd, tenpoCd);
+            model.katudoFilter = this.DbContext.SC9L10101Repository.GetKatudoFilter(kaisyaCd, tenpoCd);
+            model.tantoFilter = this.DbContext.SC9L10101Repository.GetTantoFilter(kaisyaCd, tenpoCd);
+            model.serviceFilter = this.DbContext.SC9L10101Repository.GetServiceFilter(kaisyaCd, tenpoCd);
+
+            foreach (SC9L10101DTO dto in model.reservationList)
             {
-                // ステータスがnullの場合、01をセットする
+                // ステータスがnullの場合、未来店のステータスコードをセットする
                 if (dto.CdStatus == null)
                 {
-                    dto.CdStatus = "01";
+                    dto.CdStatus = StatusCdNotVisit;
                 }
 
                 // 件数作成
-                if (dto.CdStatus == "01")
+                if (dto.CdStatus == StatusCdNotVisit)
                 {
                     model.totalReservation++;
-                }
-                if (dto.KbMokuteki == "1")
-                {
-                    if (dto.CdStatus == "01")
+                    switch (dto.KbMokuteki)
                     {
-                        model.totalService++;
-                    }
-                }
-                else if (dto.KbMokuteki == "2")
-                {
-                    if (dto.CdStatus == "01")
-                    {
-                        model.totalSensya++;
-                    }
-                }
-                else if (dto.KbMokuteki == "3")
-                {
-                    if (dto.CdStatus == "01")
-                    {
-                        model.totalSyoudan++;
-                    }
-                }
-                else if (dto.KbMokuteki == "4")
-                {
-                    if (dto.CdStatus == "01")
-                    {
-                        model.totalSonota++;
-                    }
-                }
+                        case MokutekiService:
+                            model.totalService++;
+                            break;
 
-                // CSV作成
-                sb.Append(dto.TmYotei);
-                sb.Append(",");
-                sb.Append(dto.MeigiKnOkyakuse);
-                sb.Append(",");
-                sb.Append(dto.MeigiKnOkyakume);
-                sb.Append(",");
-                sb.Append(dto.MeigiKjOkyakum);
-                sb.Append(",");
-                sb.Append(dto.SiyosyaKnOkyakuse);
-                sb.Append(",");
-                sb.Append(dto.SiyosyaKnOkyakume);
-                sb.Append(",");
-                sb.Append(dto.SiyosyaKjOkyakum);
-                sb.Append(",");
-                sb.Append(dto.KjRikusim);
-                sb.Append(",");
-                sb.Append(dto.KbNosyasyu);
-                sb.Append(",");
-                sb.Append(dto.CdNogyotai);
-                sb.Append(",");
-                sb.Append(dto.NoNoseiri);
-                sb.Append(",");
-                sb.Append(dto.MjSyamei);
-                sb.Append(",");
-                sb.Append(dto.KjColor);
-                sb.Append(",");
-                sb.Append(dto.MjMokup);
-                sb.Append(",");
-                sb.Append(dto.MjNyusyukko);
-                sb.Append(",");
-                sb.Append(dto.MjDaisyame);
-                sb.Append(",");
-                sb.Append(dto.KjHantenpo);
-                sb.Append(",");
-                sb.Append(dto.KjTanto);
-                sb.Append(",");
-                sb.Append(dto.KjMeka);
-                sb.Append(",");
-                sb.Append(dto.DdSyknmanr);
-                sb.Append(",");
-                sb.Append(dto.DdSyodotor);
-                sb.Append(",");
-                sb.Append(dto.NoTel);
-                sb.Append(",");
-                sb.Append(dto.DdHkyotei);
-                sb.Append(",");
-                sb.AppendLine(dto.TmHkyotei);
+                        case MokutekiSensya:
+                            model.totalSensya++;
+                            break;
+
+                        case MokutekiSyodan:
+                            model.totalSyoudan++;
+                            break;
+
+                        default:
+                            model.totalSonota++;
+                            break;
+                    }
+                }
 
                 // 車名を短縮する処理
                 dto.MjSyamei = ChangeSyamei(dto.MjSyamei);
             }
-            model.reservationList = list;
-            model.statusFilter = statusList;
-            model.mokutekiFilter = mokuteList;
-            model.katudoFilter = katudoList;
-            model.tantoFilter = tantoList;
-            model.serviceFilter = serviceList;
-            model.csvName = yoyskuDt.Replace("/", "") + "_来店実績.csv";
-            model.csvData = sb.ToString();
             return model;
         }
 
@@ -229,9 +194,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             GraphItemModel otherGraph = new GraphItemModel();
             graphList.Add(otherGraph);
 
-            DataTable dtList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
-            var list = new List<SC9L10101DTO>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dtList);
+            var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
             foreach (SC9L10101DTO dto in list)
             {
                 int time = 0;
@@ -249,15 +212,15 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 switch (dto.KbMokuteki)
                 {
-                    case "1":
+                    case MokutekiService:
                         graph.ServiceCount++;
                         break;
 
-                    case "2":
+                    case MokutekiSensya:
                         graph.SensyaCount++;
                         break;
 
-                    case "3":
+                    case MokutekiSyodan:
                         graph.SyodanCount++;
                         break;
 
@@ -331,6 +294,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         {
             new CsvItem(){Column = "DtYoyaku", Name="予約年月日"},
             new CsvItem(){Column = "TmYotei", Name="予約時間"},
+            new CsvItem(){Column = "StatusName", Name="ステータス"},
             new CsvItem(){Column = "MeigiKnOkyakuse", Name="名義人カナ姓"},
             new CsvItem(){Column = "MeigiKnOkyakume", Name="名義人カナ名"},
             new CsvItem(){Column = "MeigiKjOkyakum", Name="名義人名漢字"},
@@ -368,7 +332,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // プロパティの設定
             IEnumerable<PropertyInfo> properties = ((new SC9L10101DTO()).GetType()).GetProperties(
                 BindingFlags.GetProperty | BindingFlags.Instance | BindingFlags.Public);
-            var properyList = new List<PropertyInfo>();
             foreach (var item in CsvItemList)
             {
                 item.Property = properties.Where(p => p.Name == item.Column).FirstOrDefault();
@@ -379,9 +342,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             csv.AppendLine(string.Join(",", CsvItemList.Select(item => item.Name)));
 
             // データの設定
-            DataTable dtList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
-            var list = new List<SC9L10101DTO>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dtList);
+            var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
             foreach (var dto in list)
             {
                 csv.AppendLine(string.Join(",", CsvItemList.Select(item => GetCsvValue(item, dto, yoyskuDt))));
@@ -404,11 +365,34 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 return item.Property.GetValue(dto).ToString();
             }
-            if (item.Column == "DtYoyaku")
+            switch (item.Column)
             {
-                return yoyskuDt.Replace("/", "");
+                case "DtYoyaku":
+                    return yoyskuDt.Replace("/", "");
+
+                case "StatusName":
+                    return GetStatusName(dto.CdStatus);
+
+                default:
+                    return string.Empty;
             }
-            return string.Empty;
+        }
+
+        /// <summary>
+        /// ステータス名称を取得する
+        /// </summary>
+        /// <param name="statusCd">ステータスコード</param>
+        /// <returns>ステータス名称</returns>
+        private string GetStatusName(string statusCd)
+        {
+            if (StatusName.ContainsKey(statusCd))
+            {
+                return StatusName[statusCd];
+            }
+            else
+            {
+                return string.Empty;
+            }
         }
 
         /// <summary>
