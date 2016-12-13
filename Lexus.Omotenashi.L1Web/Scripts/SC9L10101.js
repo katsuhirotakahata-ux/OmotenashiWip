@@ -27,7 +27,6 @@ SC9L10101.csvData = '';
 SC9L10101.graphList = new Array();
 
 SC9L10101.load = function(date) {
-  var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
     url: SC9L10101.controllerPath + '/Load',
@@ -50,15 +49,13 @@ SC9L10101.load = function(date) {
       SC9L10101.csvName = data.csvName;
       SC9L10101.csvData = data.csvData;
       SC9L10101.graphList = data.graphList;
-      dfd.resolve();
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
       $('#divLoadingIcon').hide();
-      dfd.reject('ToDoリストの読み込みに失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      alert('来店予定リストの読み込みに失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
     }
   });
-  return dfd.promise();
 };
 
 /**
@@ -600,7 +597,6 @@ SC9L10101.cancelDetailsDialog = function(vclCd, cstmrCd) {
  * @param {number} cstmrCd - 顧客ID
  */
 SC9L10101.deleteVclAndCstmr = function(vclCd, cstmrCd) {
-  var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
     url: SC9L10101.controllerPath + '/DeleteVclAndCstmr',
@@ -609,14 +605,12 @@ SC9L10101.deleteVclAndCstmr = function(vclCd, cstmrCd) {
       'cstmrCd': cstmrCd,
     },
     success: function(data) {
-      dfd.resolve();
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
-      dfd.reject('ToDoリストの読み込みに失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      alert('車両情報と顧客情報の削除に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
     }
   });
-  return dfd.promise();
 }
 
 /**
