@@ -1,15 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Diagnostics;
+using System.Reflection;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L3Web.Controllers;
 
-namespace Lexus.Omotenashi.L0Web.Controllers
+namespace Lexus.Omotenashi.L3Web.Controllers
 {
     public class OC9L00213Controller : BaseController<OC9L00213Model>
     {
@@ -39,14 +39,16 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns>来店者情報</returns>
         [HttpPost]
-        public object Load(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, string CustomerId, string ChipNo)
+        public object Load(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, string CustomerId, string ChipNo, string TAreaCd)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. KaisyaCode:{0}, TenpoCode:{1}, RaitenTutiId:{2}", KaisyaCode, TenpoCode, RaitenTutiId));
+            Log.Trace(string.Format("Begin. KaisyaCode:{0}, TenpoCode:{1}, RaitenTutiId:{2}, CustomerId:{3}, ChipNo:{4}, TAreaCd:{5}", KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo, TAreaCd));
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
             var person = l0Context.OC9L00213.Load(KaisyaCode, TenpoCode, RaitenTutiId);
 
+            person.ChipNo = ChipNo;
+            person.TAreaCd = TAreaCd;
             @ViewData["person"] = person;
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -163,6 +165,42 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         }
 
         /// <summary>
+        /// 未紐づけ顔画像情報取得
+        /// </summary>
+        /// <param name="KaisyaCode">会社コード</param>
+        /// <param name="TenpoCode">店舗コード</param>
+        /// <returns></returns>
+        public ActionResult GetFaceAddList(string KaisyaCode, string TenpoCode, string[] JogaiKaoTutiId)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            OC9L00213Model model = new OC9L00213Model();
+
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:KaisyaCode=[{0}], TenpoCode=[{1}], JogaiKaoTutiId=[{2}])"
+                , KaisyaCode, TenpoCode, JogaiKaoTutiId == null ? "" : string.Join(",", JogaiKaoTutiId));
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+            try
+            {
+                L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+                this.Model = l0Context.OC9L00213.GetNotPeggingFaceInfoList(KaisyaCode, TenpoCode, JogaiKaoTutiId);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return PartialView("_OC9L00213_FaceAddList", this.Model);
+        }
+
+        /// <summary>
         /// 来店客リスト削除
         /// </summary>
         /// <param name="FaceNotifyId">顔通知ID</param>
@@ -189,14 +227,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns></returns>
         [HttpPost]
-        public int CopyFaceChip(decimal rttCd, decimal CstmrCd, decimal ChipNo)
+        public int CopyFaceChip(decimal rttCd, decimal CstmrCd, decimal ChipNo, string TAreaCd)
         {
             //「AC9L30322 コピーチップ登録」を呼び出し、コピーチップを作成する
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. rttCd:{0}, CstmrCd:{1}, ChipNo:{2}", rttCd, CstmrCd, ChipNo));
+            Log.Trace(string.Format("Begin. rttCd:{0}, CstmrCd:{1}, ChipNo:{2}, TAreaCd:{3}", rttCd, CstmrCd, ChipNo, TAreaCd));
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
-            l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY);
+            l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY, TAreaCd);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 

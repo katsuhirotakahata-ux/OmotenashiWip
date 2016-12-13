@@ -52,7 +52,7 @@ var fCallBackVisitorDelete = null;
 var fCallBackCommit = null;
 
 OC9L00213.SetCallBackVisitorChange = function (CallBackVisitorChange) {
-    fCallBackVisitorChange = CallBackVisitorChange;
+    fCallBackVisitorChage = CallBackVisitorChange;
 }
 
 OC9L00213.SetCallBackVisitorDelete = function (CallBackVisitorDelete) {
@@ -161,12 +161,30 @@ OC9L00213.setReadOnly = function (readOnly) {
  * @param {Object} data - 来店者情報
  */
 OC9L00213.setModel = function (data) {
-    $(".popupChip.visitChip").html(data);
+    $(".popupChipHeader").parent().html(data);
+    //$(".popupChip.visitChip").html(data);
 
     //同伴者追加ボタン
     $('.faceAdd').on('click', function () {
-        $('#overlay').show();
-        $('.popupAddCompanion').show();
+
+        var data = {
+            KaisyaCode: OC9L00213.KaisyaCode,
+            TenpoCode: OC9L00213.TenpoCode
+        };
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: OC9L00213.controllerPath + '/GetFaceAddList',
+            data: data,
+            traditional: true
+        }).done(function (data) {
+            $("#FaceAddList").html(data);
+            $('#overlay').show();
+            $('#FaceAddList').show();
+        }).fail(function (data) {
+        }).always(function (data) {
+        });
     });
 
     //face
