@@ -751,7 +751,6 @@ function OpenReceptionDetail(targetChip)
     $('#divLoadingIcon').show();
 
     frame.load(function () {
-        $('#divLoadingIcon').hide();
         $('#overlay').show();
         $(this).show();
     });
