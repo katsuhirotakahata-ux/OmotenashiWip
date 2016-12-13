@@ -91,10 +91,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 抽出件数をログ出力
             Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
 
+            // 設定値マスタから業務ブロック=L00の中で顧客予備区分のものをコード順に上位2件取得する
+            var yobiList = GetYobiKubunList(strKaisya, strTenpo);
+
             // 項目編集してDBに書き込む
             foreach (GetReservationBatchDTO dto in Getlist)
             {
-                EditDetails(strCurrentDate, GetLastest, dto);
+                EditDetails(strCurrentDate, GetLastest, dto, yobiList);
             }
 
             // 最新更新日マスタを更新
@@ -107,7 +110,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="strCurrentDate">処理日時</param>
         /// <param name="GetLastest">最新更新日</param>
         /// <param name="dto">GetReservationBatchDTO</param>
-        private void EditDetails(string strCurrentDate, LastestUpdateDTO GetLastest, GetReservationBatchDTO dto)
+        private void EditDetails(string strCurrentDate, LastestUpdateDTO GetLastest, GetReservationBatchDTO dto, List<SettingMasterModel> yobiList)
         {
             ReservationDTO update = new ReservationDTO();
 
@@ -125,7 +128,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.CdSmbyoyaku = dto.CDRAITENID.PadLeft(raitenIdItemLength, '0');
 
             // 顧客ID検索
-            GetCstmr(dto);
+            GetCstmr(dto, yobiList);
             update.CdCstmr = dto.CDCSTMR.HasValue ? dto.CDCSTMR.ToString() : string.Empty;
 
             // 車両ID検索
@@ -336,7 +339,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // ステータス (来店予定「01」を設定　insert時は格納するが、update時は格納しない）
             update.CdStatus = strStatusRaitenyotei;
 
-            //本人と家族の生年月日から誕生日フラグを設定する
+            // 本人と家族の生年月日から誕生日フラグを設定する
             if (IsBirthdayRecent(dto))
             {
                 update.KbExtbirth = "1";
@@ -346,7 +349,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.KbExtbirth = "0";
             }
 
-            //eケアフラグ
+            // eケアフラグ
             if (IsApplyEcare(dto, strCurrentDate))
             {
                 update.KbExtecare = "1";
@@ -356,7 +359,27 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.KbExtecare = "0";
             }
 
-            update.KbExtvip = "0";
+            // 顧客予備区分10件のDictionaryを取得する
+            var dicYobi = dto.GetDicKbkyayobi();
+
+            // 顧客予備区分からVIPフラグを設定する
+            foreach (var item in yobiList)
+            {
+                var key = item.SettingValue ?? string.Empty;
+                if (string.IsNullOrEmpty(key))
+                {
+                    update.KbExtbirth = "0";
+                }
+                else if (string.IsNullOrEmpty(dicYobi[key]))
+                {
+                    update.KbExtvip = "0";
+                }
+                else
+                {
+                    update.KbExtvip = "1";
+                    break;
+                }
+            }
 
             // 来店目的 サービスカテゴリ名称を来店目的に格納
             update.CdMokuteki = strRaitenOther;
@@ -641,7 +664,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// おもてなし顧客IDを取得しdtoのCDCSTMRに格納する。なければ新規作成してから格納する。
         /// </summary>
         /// <param name="dto"></param>
-        private void GetCstmr(GetReservationBatchDTO dto)
+        private void GetCstmr(GetReservationBatchDTO dto, List<SettingMasterModel> yobiList)
         {
             if (string.IsNullOrEmpty(dto.CDOKYAKU))
             {
@@ -654,7 +677,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             else
             {
-                CreateKokyaku(dto);
+                CreateKokyaku(dto, yobiList);
             }
         }
 
@@ -692,12 +715,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// OmotenashiSyaryoServiceでおもてなし_顧客基本を作成してもらい、設定された顧客IDをdto.CDCSTMRへ格納する
         /// </summary>
         /// <param name="dto"></param>
-        private void CreateKokyaku(GetReservationBatchDTO dto)
+        private void CreateKokyaku(GetReservationBatchDTO dto, List<SettingMasterModel> yobiList)
         {
-            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
-            var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
-            List<SettingMasterModel> settingList = settingManager.GetSettingMaster(dto.CdKaisya, dto.CDTENPO, "L00");
-            var filteredList = settingList.Where(s => s.SettingValue.StartsWith("KB_KYAYOB")).OrderBy(a => a.SettingCode).Take(2).ToArray();
             OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
             {
                 CdCstmr = 0,
@@ -711,23 +730,26 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 NoTel = dto.NOTEL,
                 NoKeitai = dto.NOKEITAI,
                 KbSex = dto.KBSEIBETU,
-
-                //CdKaotoroku = dto.CdKaotoroku.HasValue ? dto.CdKaotoroku.Value : 0,
-                //MjSkaoimg = dto.MjSKaoImg,
-                //MjLkaoimg = dto.MjLkaoImg,
-                //MjRtmemo = dto.MjRtmemo,
+                CdKaotoroku = 0,
+                MjSkaoimg = string.Empty,
+                MjLkaoimg = string.Empty,
+                MjRtmemo = string.Empty
             };
-            var dicYobi = dto.getDicKbkyayobi();
-            if (filteredList.Any() &&  filteredList[0] != null)
+
+            // 顧客予備区分10件のDictionaryを取得する
+            var dicYobi = dto.GetDicKbkyayobi();
+
+            if (yobiList.Any() &&  yobiList[0] != null)
             {
-                kokyakuModel.KjKyayobi1 = filteredList[0].SettingValue ?? string.Empty;
+                kokyakuModel.KjKyayobi1 = yobiList[0].SettingValue ?? string.Empty;
                 kokyakuModel.KjKyyobit1 = dicYobi[kokyakuModel.KjKyayobi1] ?? string.Empty;
             }
-            if (filteredList.Count() >= 2 &&  filteredList[1] != null)
+            if (yobiList.Count() >= 2 && yobiList[1] != null)
             {
-                kokyakuModel.KjKyayobi2 = filteredList[1].SettingValue ?? string.Empty;
+                kokyakuModel.KjKyayobi2 = yobiList[1].SettingValue ?? string.Empty;
                 kokyakuModel.KjKyyobit2 = dicYobi[kokyakuModel.KjKyayobi2] ?? string.Empty;
             }
+            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
             dto.CDCSTMR = kokyakuModel.CdCstmr;
         }
@@ -778,6 +800,21 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private List<L0DbAccess.DTO.TVWL011TDTO> GetTVWL011(string cdnorikusi, string kbnosyasyu, string cdnogyotai, string nonoseiri)
         {
             return this.DbContext.GetReservationBatch.GetVclList(cdnorikusi, kbnosyasyu, cdnogyotai.PadRight(3), nonoseiri);
+        }
+
+        /// <summary>
+        /// 設定値マスタから顧客予備区分2件取得
+        /// </summary>
+        /// <param name="strKaisya">会社コード</param>
+        /// <param name="strTenpo">店舗コード</param>
+        /// <returns></returns>
+        private List<SettingMasterModel> GetYobiKubunList(string strKaisya, string strTenpo)
+        {
+            var l0Context = new L0ServiceContext(strProgramId);
+            var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
+
+            List<SettingMasterModel> settingList = settingManager.GetSettingMaster(strKaisya, strTenpo, "L00");
+            return settingList.Where(s => s.SettingValue.StartsWith("KB_KYAYOB")).OrderBy(s => s.SettingCode).Take(2).ToList();
         }
     }
 }
