@@ -17,7 +17,13 @@
             }
             else
             {
-                <td>@item.MjSyamei ( @ChangeUtility.ChangeColorName(item.MjColor) )</td>
+                string colName = ChangeUtility.ChangeColorName(item.MjColor);
+                if (string.IsNullOrWhiteSpace(colName)) { 
+                    <td>@item.MjSyamei ( @item.MjColor )</td>
+                }
+                else {
+                    <td>@item.MjSyamei ( @colName )</td>
+                }
             }
 
             <td>@item.KjOkyakum</td>
@@ -37,6 +43,8 @@
             @Html.HiddenFor(model => item.KjOkyakum)
             @Html.HiddenFor(model => item.NoTel)
             @Html.HiddenFor(model => item.CdDcstmr)
+            @Html.HiddenFor(model => item.CdCstmr)
+            @Html.HiddenFor(model => item.CdVcl)
         </tr>
         }
     }

@@ -308,9 +308,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                             result.Message = WebServiceUtil.ErrorTypeMessage.Update;
                         }
                     }
-
                     //非通知IDが設定されている場合
-                    if (!string.IsNullOrEmpty(KaoTourokuResultInformation.IdNonNotification) && KaoTourokuResultInformation.IdNonNotification != "0")
+                    else if (!string.IsNullOrEmpty(KaoTourokuResultInformation.IdNonNotification) && KaoTourokuResultInformation.IdNonNotification != "0")
                     {
                         if (KaoTourokuResultInformation.ResultCode == WebServiceUtil.Succeed)
                         {
