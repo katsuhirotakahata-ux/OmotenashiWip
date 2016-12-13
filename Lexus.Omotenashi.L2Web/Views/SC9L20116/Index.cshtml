@@ -54,6 +54,9 @@
 
          */
         function loadParts(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, rttCd, yoyakuId, mokutekiCode, mokutekiName, matiGaisyutuKbn, modoriDate, modoriTime) {
+            
+            window.parent.OpenLoadingIcon("1");
+
             // 並列に読み込み
             $.when(
                 OC9L00206.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd),
@@ -66,10 +69,12 @@
                 OC9L00213.load(kaisyaCd, tenpoCd, rttCd , null))
             .done(function () {
                 // 全データの読み込みが完了
+                window.parent.CloseLoadingIcon("1");
             })
             .fail(function (msg) {
                 // エラーが発生
                 alert(msg);
+                window.parent.CloseLoadingIcon("1");
             });
         }
 
@@ -77,6 +82,9 @@
         * 共通部品の全データ保存
         */
         function commitParts() {
+            
+            window.parent.OpenLoadingIcon("1");
+
             // 順番に保存
             OC9L00206.commit()
             .then(OC9L00207.commit)
@@ -101,6 +109,7 @@
                     if ((typeof window.parent.SC9L20116ClosePopUp) !== "function") {
                         return;
                     }
+                    window.parent.CloseLoadingIcon("1");
                     window.parent.SC9L20116ClosePopUp();
                 },
                 error: function(XMLHttpRequest, textStatus, errorThrown) {
@@ -111,6 +120,7 @@
           .fail(function (msg) {
               // エラーが発生
               alert(msg);
+              window.parent.CloseLoadingIcon("1");
           });
         }
 
@@ -182,7 +192,13 @@
 </script>
 </head>
 <body>
+        <!-- Loading -->
+        <div id="SC9L20116_Loading">
+            <img id="SC9L20116_imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
+        </div>
+        <!-- End Loading -->
     <div class="popupMain">
+
         <!-- Overlay -->
         <div id="overlay"></div>
         <!-- End Overlay -->
