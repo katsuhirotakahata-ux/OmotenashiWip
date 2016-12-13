@@ -187,7 +187,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (KbGet == GetKubun.NonNotif)
             {
                 //非通知情報取得
-                DataTable dtKaoHtt = this.DbContext.IC9L20136Repository.GetNonNotifFaceInfo(CdKaisya, CdTenpo);
+                DataTable dtKaoHtt = this.DbContext.IC9L20136Repository.GetNonNotifFaceInfo(CdKaisya, CdTenpo, false);
 
                 foreach (DataRow item in dtKaoHtt.Rows)
                 {
@@ -209,11 +209,36 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         });
                     }
                 }
+                resultList.ResultLinkingInformation = list;
             }
 
             //リクエストXML．取得区分が「1:新規情報」の場合
             if (KbGet == GetKubun.New)
             {
+                //非通知情報取得
+                DataTable dtKaoHtt = this.DbContext.IC9L20136Repository.GetNonNotifFaceInfo(CdKaisya, CdTenpo, true);
+
+                foreach (DataRow item in dtKaoHtt.Rows)
+                {
+                    if (string.IsNullOrEmpty(item["CD_KAOTOROKU"].ToString()) ||
+                        string.IsNullOrEmpty(item["CD_KAOHTT"].ToString()) ||
+                        string.IsNullOrEmpty(item["MJ_SKAOIMG"].ToString()))
+                    {
+                        Log.Error("顔非通知ID(" + item["CD_KAOHTT"].ToString() + ")に不正データが存在する");
+                    }
+                    else
+                    {
+                        list.Add(new IC9L20136ResponseXmlData.ResultLinkingInformation()
+                        {
+                            IdKaoTouroku = item["CD_KAOTOROKU"].ToString(),
+                            IdCustomer = "0",
+                            IdKaoTuuti = item["CD_KAOTUTI"].ToString(),
+                            MjKaoImageSPath = item["MJ_SKAOIMG"].ToString(),
+                            IdNonNotification = item["CD_KAOHTT"].ToString()
+                        });
+                    }
+                }
+
                 // 顔認証紐付結果取得
                 DataTable dt = this.DbContext.IC9L20136Repository.GetFaceLinkingInfo(CdKaisya, CdTenpo);
 

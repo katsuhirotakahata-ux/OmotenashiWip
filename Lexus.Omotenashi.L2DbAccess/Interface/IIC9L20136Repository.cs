@@ -30,6 +30,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>非通知情報</returns>
-        DataTable GetNonNotifFaceInfo(string kaisyaCd, string tenpoCd);
+        DataTable GetNonNotifFaceInfo(string kaisyaCd, string tenpoCd, bool kbn);
     }
 }
