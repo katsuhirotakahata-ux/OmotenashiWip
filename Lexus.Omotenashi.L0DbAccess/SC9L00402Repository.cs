@@ -392,6 +392,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  , T05.NO_NOSEIRI");
             sql.AppendLine("  , T05.DD_SYODOTOR AS DD_SYOTORO");
             sql.AppendLine("  , T05.MJ_SYAMEI");
+            sql.AppendLine("  , T05.MJ_FRAMEKAT");
+            sql.AppendLine("  , T05.NO_FRAME");
             sql.AppendLine("  , T05.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("  , P008.CD_STAFF");
             sql.AppendLine("  , M2141.KJ_SYAINMEI AS KJ_TNTSC");
@@ -514,6 +516,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("         ELSE TO_DATE(T05.DD_SYOTORO,'YYYYMMDD')");
             sql.AppendLine("    END AS DD_SYOTORO");
             sql.AppendLine("  , T05.MJ_SYAMEI");
+            sql.AppendLine("  , T05.MJ_FRAMEKAT");
+            sql.AppendLine("  , T05.NO_FRAME");
             sql.AppendLine("  , T05.CD_COLOR AS MJ_COLOR");
             sql.AppendLine("  , T08.CD_JTSTAFF AS CD_STAFF");
             sql.AppendLine("  , M2141.KJ_SYAINMEI AS KJ_TNTSC");
