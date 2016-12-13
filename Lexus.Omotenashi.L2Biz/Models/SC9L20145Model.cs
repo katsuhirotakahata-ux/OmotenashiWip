@@ -28,5 +28,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// 明細部
         /// </summary>
         public List<SC9L20145Detail> Detail { get; set; }
+        
+        /// <summary>
+        /// 排他エラーメッセージ
+        /// </summary>
+        public string MSG20145001 { get; set; }
     }
 }
