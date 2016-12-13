@@ -58,6 +58,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
             [Column("KB_ZOKUGARA")]
             public string KbZokugara { get; set; }
 
+            /// <summary>
+            /// 呈茶不要フラグ
+            /// </summary>
+            [Column("KB_THUYO")]
+            public string KbThuyo { get; set; }
+
             ///// <summary>
             ///// ドリンクID
             ///// </summary>
