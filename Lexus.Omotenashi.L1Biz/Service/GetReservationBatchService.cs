@@ -91,7 +91,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 抽出件数をログ出力
             Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
 
-            // 設定値マスタから業務ブロック=L00の中で顧客予備区分のものをコード順に上位2件取得する
+            // 設定値マスタから業務ブロック=「L0:共通」の中で顧客予備区分のものをコード順に上位2件取得する
             var yobiList = GetYobiKubunList(strKaisya, strTenpo);
 
             // 項目編集してDBに書き込む
@@ -362,13 +362,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 顧客予備区分10件のDictionaryを取得する
             var dicYobi = dto.GetDicKbkyayobi();
 
-            // 顧客予備区分からVIPフラグを設定する
+            // 顧客予備区分から○特フラグを設定する
             foreach (var item in yobiList)
             {
                 var key = item.SettingValue ?? string.Empty;
                 if (string.IsNullOrEmpty(key))
                 {
-                    update.KbExtbirth = "0";
+                    update.KbExtvip = "0";
                 }
                 else if (string.IsNullOrEmpty(dicYobi[key]))
                 {
@@ -377,6 +377,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 else
                 {
                     update.KbExtvip = "1";
+
+                    //yobiListは想定2件で、1件目が1で2件目が0となってもフラグは1とするため、上書きされないためにbreakする
                     break;
                 }
             }
@@ -663,7 +665,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <summary>
         /// おもてなし顧客IDを取得しdtoのCDCSTMRに格納する。なければ新規作成してから格納する。
         /// </summary>
-        /// <param name="dto"></param>
+        /// <param name="dto">バッチ処理dto</param>
+        /// <param name="yobiList">顧客予備区分リスト</param>
         private void GetCstmr(GetReservationBatchDTO dto, List<SettingMasterModel> yobiList)
         {
             if (string.IsNullOrEmpty(dto.CDOKYAKU))
@@ -714,7 +717,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <summary>
         /// OmotenashiSyaryoServiceでおもてなし_顧客基本を作成してもらい、設定された顧客IDをdto.CDCSTMRへ格納する
         /// </summary>
-        /// <param name="dto"></param>
+        /// <param name="dto">バッチ処理dto</param>
+        /// <param name="yobiList">顧客予備区分リスト</param>
         private void CreateKokyaku(GetReservationBatchDTO dto, List<SettingMasterModel> yobiList)
         {
             OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
@@ -757,7 +761,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <summary>
         /// OmotenashiSyaryoServiceで顧客IDと車両IDの関連付けを作成してもらう
         /// </summary>
-        /// <param name="dto"></param>
+        /// <param name="dto">バッチ処理dto</param>
         private void CreateKokyakuSyaryoRelation(GetReservationBatchDTO dto)
         {
             if (dto.CDVCL.HasValue && dto.CDCSTMR.HasValue)
@@ -807,7 +811,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         /// <param name="strKaisya">会社コード</param>
         /// <param name="strTenpo">店舗コード</param>
-        /// <returns></returns>
+        /// <returns>顧客予備区分リスト</returns>
         private List<SettingMasterModel> GetYobiKubunList(string strKaisya, string strTenpo)
         {
             var l0Context = new L0ServiceContext(strProgramId);
