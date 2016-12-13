@@ -365,7 +365,6 @@ namespace Lexus.Omotenashi.L1DbAccess
 
                 // 実行
                 ret = this.ExecuteNonQuery(command);
-
             }
             return ret;
         }
@@ -402,7 +401,6 @@ namespace Lexus.Omotenashi.L1DbAccess
 
                 // 実行
                 ret = this.ExecuteNonQuery(command);
-
             }
             return ret;
         }
@@ -413,8 +411,10 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <returns></returns>
-        public void DeleteTVWL010T(string kaisyaCd, decimal cstmrCd)
+        public int DeleteTVWL010T(string kaisyaCd, decimal cstmrCd)
         {
+            int ret = 0;
+
             using (DbCommand command = this.Connection.CreateCommand())
             {
                 // SQL構築
@@ -440,9 +440,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                 command.Add(":CD_CSTMR", cstmrCd);
 
                 // 実行
-                this.ExecuteNonQuery(command);
-
+                ret = this.ExecuteNonQuery(command);
             }
+            return ret;
         }
 
         #endregion

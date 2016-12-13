@@ -422,20 +422,25 @@ namespace Lexus.Omotenashi.L1Biz.Service
         {
             // 車両情報を削除
             int del011tCount = this.DbContext.SC9L10101Repository.DeleteTVWL011T(kaisyaCd, vclCd, cstmrCd);
-            // 削除出来なかった場合は以降の処理を行わない
+            // 削除出来なかった場合はエラーを返します
             if (del011tCount == 0)
             {
-                return;
+                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL011T kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2})", kaisyaCd, vclCd, cstmrCd));
             }
             // 顧客関連性情報を削除
             int del013tCount = this.DbContext.SC9L10101Repository.DeleteTVWL013T(vclCd, cstmrCd);
-            // 削除出来なかった場合は以降の処理を行わない
+            // 削除出来なかった場合はエラーを返します
             if (del013tCount == 0)
             {
-                return;
+                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL013T vclCd:{0}, cstmrCd:{1})", vclCd, cstmrCd));
             }
             // 顧客情報を削除
-            this.DbContext.SC9L10101Repository.DeleteTVWL010T(kaisyaCd, cstmrCd);
+            int del010tCount = this.DbContext.SC9L10101Repository.DeleteTVWL010T(kaisyaCd, cstmrCd);
+            // 削除出来なかった場合はエラーを返します
+            if (del010tCount == 0)
+            {
+                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL010T kaisyaCd:{0}, cstmrCd:{1})", kaisyaCd, cstmrCd));
+            }
         }
     }
 }

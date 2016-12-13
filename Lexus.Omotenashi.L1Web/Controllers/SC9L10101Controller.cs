@@ -86,13 +86,22 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         [HttpPost]
         public void DeleteVclAndCstmr(decimal vclCd, decimal cstmrCd)
         {
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. vclCd:{0}, cstmrCd:{1}", vclCd, cstmrCd));
+            try
+            {
+                var watch = Stopwatch.StartNew();
+                Log.Trace(string.Format("Begin. vclCd:{0}, cstmrCd:{1}", vclCd, cstmrCd));
 
-            this.Context.SC9L10101Service.DeleteVclAndCstmr(this.UserInfo.CdKaisya, vclCd, cstmrCd);
+                this.Context.Start();
+                this.Context.SC9L10101Service.DeleteVclAndCstmr(this.UserInfo.CdKaisya, vclCd, cstmrCd);
+                this.Context.Success();
 
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
+                Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+                Log.Error(ex);
+            }
         }
     }
 }

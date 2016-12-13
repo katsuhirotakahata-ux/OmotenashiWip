@@ -25,6 +25,6 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         DataTable GetServiceFilter(string kaisyaCd, string tenpoCd);
         int DeleteTVWL011T(string kaisyaCd, decimal vclCd, decimal cstmrCd);
         int DeleteTVWL013T(decimal vclCd, decimal cstmrCd);
-        void DeleteTVWL010T(string kaisyaCd, decimal cstmrCd);
+        int DeleteTVWL010T(string kaisyaCd, decimal cstmrCd);
     }
 }
