@@ -1,5 +1,5 @@
 $(function () {
-    //searchCstVcl
+    // 検索ボタン押下
     $('#searchCstVcl').on('click', function (e) {
 
         // ローディングアイコン表示
@@ -54,7 +54,7 @@ $(function () {
         });
     });
 
-    //searchCstVcl
+    // 徒歩ボタン押下
     $('.popupButton').on('click', function (e) {
         if ($(this).hasClass('active')) {
             $(this).removeClass('active');
@@ -85,7 +85,6 @@ $(function () {
         var NoTel = $("#NoTel").val();
         var flgToho = $("#flgToho").val();
         var visitPurposeSel = $("#visitPurposeSel").val();
-        var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 
         $.ajax({
@@ -143,9 +142,10 @@ function BindRowCliceEvent() {
         var KjOkyakum = $("#item_KjOkyakum", this).val().trim();
         var NoTel = $("#item_NoTel", this).val().trim();
         var CdDcstmr = $("#item_CdDcstmr", this).val();
+        var CdCstmr = $("#item_CdCstmr", this).val();
+        var CdVcl = $("#item_CdVcl", this).val();
         var flgToho = $("#flgToho").val();
         var visitPurposeSel = $("#visitPurposeSel").val();
-        var visitPurposeSel = "";
         var mode = $("#displayMode").val();
 
         $.ajax({
@@ -162,6 +162,8 @@ function BindRowCliceEvent() {
                 KjOkyakum: KjOkyakum,
                 NoTel: NoTel,
                 CdDcstmr: CdDcstmr,
+                CdCstmr: CdCstmr,
+                CdVcl: CdVcl,
                 flgToho: flgToho,
                 visitPurposeSel: visitPurposeSel,
                 mode: mode
