@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             List<SC9L30403Model> list = new List<SC9L30403Model>();
             try
             {
-                Model = Context.SC9L30403.GetPareaInfo(ck.KaisyaCd, ck.TenpoCd);
+                Model = Context.SC9L30403.GetPareaInfo(ck);
             }
             catch (ArgumentException ex)
             {
@@ -83,7 +83,58 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return View(Model);
         }
 
-        // 駐車不可台数更新 method
+        /// <summary>
+        /// 駐車不可台数の更新
+        /// </summary>
+        /// <param name="jsonDataList">更新する駐車エリアマスタのリスト</param>
+        /// <returns>更新結果</returns>
+        [HttpPost]
+        public ActionResult RegisterMasterTable(string jsonDataList)
+        {
+            CommonKey ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            var ret = ReturnCode.SUCCESS;
+
+            try
+            {
+                // トランザクション処理の開始
+                Context.Start();
+
+                // 更新処理
+                Context.SC9L30403.UpdatePareaM(ck, jsonDataList);
+
+                // コミット
+                Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                ret = ReturnCode.ERR_ARG;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                // ロールバック
+                Context.Abort();
+            }
+            catch (ApplicationException ex)
+            {
+                ret = ReturnCode.ERR_DB_UPDATE_L306M;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                // ロールバック
+                Context.Abort();
+            }
+            catch (Exception ex)
+            {
+                ret = ReturnCode.ERR_SEQUENCE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                // ロールバック
+                Context.Abort();
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Json(ret);
+        }
 
         #endregion
     }

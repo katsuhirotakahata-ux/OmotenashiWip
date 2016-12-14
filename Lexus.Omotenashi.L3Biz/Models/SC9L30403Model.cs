@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Runtime.Serialization;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
+    #region 駐車不可台数設定情報の取得
     /// <summary>
     /// 駐車不可台数設定モデル
     /// </summary>
@@ -52,4 +49,26 @@ namespace Lexus.Omotenashi.L3Biz.Models
         [Column("NU_DISABLE")]
         public int NuDisable { get; set; }
     }
+    #endregion
+
+    #region 駐車不可台数の更新
+    /// <summary>
+    /// 駐車不可台数更新時のパラメータ
+    /// </summary>
+    [DataContract]
+    public class L30403_PareaM
+    {
+        /// <summary>
+        /// 駐車エリアコード
+        /// </summary>
+        [DataMember()]
+        public string PareaCd { get; set; }
+
+        /// <summary>
+        /// 駐車不可台数
+        /// </summary>
+        [DataMember()]
+        public int DisableNu { get; set; }
+    }
+    #endregion
 }

@@ -22,6 +22,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 {
     public class SC9L30403Repository : L3BaseRepository, ISC9L30403Repository
     {
+
+        #region 定数
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private const string FUNC_ID = "SC9L30403";
+        #endregion
+
         #region コンストラクタ
         /// <summary>
         /// コンストラクタ
@@ -68,6 +76,43 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             CommonUtil.SetDTOListValueFromDataTable<SC9L30403_DTO>(list, dt);
 
             return list;
+        }
+
+        /// <summary>
+        /// 駐車不可台数の更新
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="pareaCd">駐車エリアコード</param>
+        /// <param name="disableNumber">駐車不可台数</param>
+        public void UpdatePareaM(string kaisyaCd, string tenpoCd, string pareaCd, int disableNumber)
+        {
+            var cmd = Connection.CreateCommand();
+
+            cmd.CommandText =
+                @"-- 駐車不可台数設定画面(SC9L30403)
+                UPDATE
+                  TVWL306M
+                SET
+                  NU_DISABLE      = :NU_DISABLE,
+                  DT_KOSIN        = SYSTIMESTAMP,
+                  CD_KSNSYA       = :CD_KSNSYA,
+                  CD_KSNKINO      = :CD_KSNKINO
+                WHERE
+                      CD_KAISYA   = :CD_KAISYA
+                  AND CD_TENPO    = :CD_TENPO
+                  AND CD_PAREA    = :CD_PAREA
+                  AND NU_DISABLE <> :NU_DISABLE";
+
+            cmd.Add(":NU_DISABLE", disableNumber);
+            cmd.Add(":CD_KSNSYA", UserId);
+            cmd.Add(":CD_KSNKINO", FUNC_ID);
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_PAREA", pareaCd);
+            
+            ExecuteNonQuery(cmd);
         }
         #endregion
     }

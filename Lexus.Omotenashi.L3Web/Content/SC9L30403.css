@@ -1,10 +1,15 @@
 ﻿/**
  * @fileOverview 駐車不可台数設定(SC9L30403).
  */
+
+body {
+    width: 630px;
+}
+
 .L30403-Popup {
     font-size: 18pt;
     height: 660px;
-    width: 600px;
+    width: 100%;
 }
 /* 画面のタイトル */
 .L30403-Title {
@@ -20,7 +25,7 @@
 }
 /*スクロールバー*/
 .L30403-Scrollbar {
-    height: 67%;
+    height: 76%;
     overflow-y: scroll;
     scrollbar-base-color:#414141;
     scrollbar-track-color:#414141;
@@ -37,9 +42,16 @@
     margin: auto 4%;
     width: 95%;
 }
+
+.L30403-Table-Cd,
+.L30403-Table-Capa {
+    display: none;
+}
+
 .L30403-Table td {
     border: solid 6px #414141;
 }
+
 .L30403-Table .L30403-Table-Name {
     padding: 2.4% 0;
     text-align: center;
@@ -71,4 +83,30 @@
 .L30403-btns #L30403-Cancel {
     letter-spacing: 0.5em;
     margin-right: 2%;
+}
+
+/*-----------------*/
+/* 画面ローディング */
+/*-----------------*/
+#L30403-divLoadingIcon {
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  z-index: 100;
+  opacity: 0.6;
+  background-color: black;
+  -webkit-tap-highlight-color: #000000;
+  border-radius:5px;
+}
+
+#L30403-imgLoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
+}
+
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
 }
