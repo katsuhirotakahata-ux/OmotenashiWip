@@ -82,6 +82,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.NO_TEL");
                 sql.AppendLine("     , TVWL101T.DD_HKYOTEI");
                 sql.AppendLine("     , TVWL101T.TM_HKYOTEI");
+                sql.AppendLine("     , TVWL101T.DT_KOSIN");
                 sql.AppendLine("  FROM TVWL101T");
                 sql.AppendLine("  LEFT JOIN TVWL013T");
                 sql.AppendLine("    ON TVWL013T.CD_VCL = TVWL101T.CD_VCL");
