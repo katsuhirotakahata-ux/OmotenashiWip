@@ -118,6 +118,10 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 通知ID:3200  退店登録:お客様行先管理 ⇒ お見送り受付
             /// </summary>
             VISITOR_TENPO_OUT_SEND_OFF = 3200,
+            /// <summary>
+            /// 通知ID:3210  退店取消:お客様行先管理 ⇒ お見送り受付
+            /// </summary>
+            VISITOR_TENPO_OUT_CANCEL_SEND_OFF = 3210,
             #endregion
 
             #region お客様位置行先管理
@@ -515,6 +519,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
+
+            // お見送り受付(AppleWatch)へ通知送信
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_SEND_OFF;
+            wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
 
             var kb = DbContext.L3PushNotify.GetChipType(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, cstmrId);
             if (kb == L3Constant.DB.KB_RCHIP.PARENT)
