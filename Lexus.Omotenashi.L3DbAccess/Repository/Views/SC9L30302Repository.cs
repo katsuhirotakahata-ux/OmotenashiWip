@@ -767,7 +767,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 
                 Fill(dt, cmd);
             }
-            return dt.AsEnumerable().All(r => (r[0].ToString()) == L3Constant.DB.KB_THUYO.UN_NECESSARY);
+            if (dt.Rows.Count == 0)
+                return false;
+            else 
+                return dt.AsEnumerable().All(r => (r[0].ToString()) == L3Constant.DB.KB_THUYO.UN_NECESSARY);
         }
     }
 }
