@@ -103,7 +103,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
             if (ret == ReturnCode.SUCCESS)
             {
-                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOutCancel(FUNC_ID, ck, ro.RttCd, ro.ExistKbn);
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOutCancel(FUNC_ID, ck, ro.RttCd, ro.CstmrCd, ro.ExistKbn);
                 return ReturnCode.SUCCESS;
             }
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));

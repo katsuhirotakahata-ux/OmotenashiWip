@@ -220,13 +220,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  KB_THUYO    = :KB_THUYO,");
             sb.AppendLine("  DT_TJISSEKI =");
             sb.AppendLine("    CASE");
-            sb.AppendLine("    WHEN :KB_THUYO = :THUYO");
+            sb.AppendLine("    WHEN :KB_THUYO = :THUYO AND :CD_DRINK <> :DRINK_NONE AND :CD_DRINK IS NOT NULL");
             sb.AppendLine("      THEN SYSTIMESTAMP");
             sb.AppendLine("      ELSE DT_TJISSEKI");
             sb.AppendLine("      END,");
             sb.AppendLine("  CD_DRINK    =");
             sb.AppendLine("    CASE");
-            sb.AppendLine("    WHEN :KB_THUYO = :THUYO");
+            sb.AppendLine("    WHEN :KB_THUYO = :THUYO AND :CD_DRINK <> :DRINK_NONE AND :CD_DRINK IS NOT NULL");
             sb.AppendLine("      THEN :CD_DRINK");
             sb.AppendLine("      ELSE CD_DRINK");
             sb.AppendLine("      END,");
@@ -243,7 +243,14 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             // 更新内容
             cmd.Add(":KB_THUYO", thuyoKb);
-            cmd.Add(":CD_DRINK", drinkCd);
+            if (drinkCd == null)
+            {
+                cmd.Add(":CD_DRINK", DBNull.Value);
+            }
+            else 
+            {
+                cmd.Add(":CD_DRINK", drinkCd);
+            }
             cmd.Add(":CD_KSNSYA", UserId);
             cmd.Add(":CD_KSNKINO", ProgramId);
 
@@ -252,6 +259,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_CSTMR", cstmrCd);
             cmd.Add(":THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
+            cmd.Add(":DRINK_NONE", "00");
 
             // コマンド実行
             int count = this.ExecuteNonQuery(cmd);

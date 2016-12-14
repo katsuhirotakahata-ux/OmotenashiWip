@@ -497,6 +497,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             TVWL224V.CD_KAISYA             = :kaisyaCd
                         AND TVWL224V.CD_TENPO              = :tenpoCd
+                        AND TVWL224V.KB_SC                 = :sc
                         AND L311T.NO_SEQ                   = T1.MAX_SEQ_NO
                         AND TRUNC(L311T.DT_SCHEDULE, 'DD') >= TRUNC(:today, 'DD')
                         AND TRUNC(L311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')) T2
@@ -504,11 +505,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       L224V.CD_SYAIN  = T2.CD_SYAIN
                     WHERE
                           L224V.CD_KAISYA = :kaisyaCd
-                      AND L224V.CD_TENPO  = :tenpoCd";
+                      AND L224V.CD_TENPO  = :tenpoCd
+                      AND L224V.KB_SC     = :sc";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":today", today));
+                cmd.Parameters.Add(new OracleParameter(":sc", "1"));
 
                 Fill(dt, cmd);
             }
@@ -643,11 +646,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             L012T.CD_KAISYA = :kaisyaCd
                         AND L012T.CD_TENPO  = :tenpoCd
                         AND L012T.CD_CSTMR  = :cstmrCd
-                        AND L012T.CD_KOTEI  = '2'";
+                        AND L012T.CD_KOTEI  = :kotei";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":cstmrCd", cstmrCd));
+                cmd.Parameters.Add(new OracleParameter(":kotei", L0Constant.TVWL012TConst.CD_KOTEI.TENNAI));
 
                 Fill(dt, cmd);
             }
@@ -693,6 +697,77 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             }
              */
             return dt.AsEnumerable().Select(r => r[VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString());
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public bool IsTeicyaHuyo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, string chipType)
+        {
+            var dt = new DataTable();
+            using(var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- お客様行先管理画面
+                      SELECT
+                        T1.KB_THUYO
+                      FROM
+                        (SELECT
+                           L301T.CD_CSTMR,
+                           L301T.KB_THUYO
+                         FROM
+                           TVWL310T L310T
+                         JOIN
+                           TVWL227T L227T
+                         ON
+                           L310T.CD_RTT = L227T.CD_RTT
+                         LEFT JOIN
+                           TVWL301T L301T
+                         ON
+                           L227T.CD_CSTMR = L301T.CD_CSTMR
+                         WHERE
+                               L227T.CD_RTT   = :rttId
+                           AND L310T.CD_RTT   = :rttId
+                           AND L310T.NO_RCHIP = :chipNo) T1
+                      WHERE
+                        T1.CD_CSTMR IN
+                        (SELECT
+                           L227T.CD_CSTMR
+                         FROM
+                           TVWL227T L227T
+                         LEFT JOIN
+                           TVWL310T L310T
+                         ON
+                           L227T.CD_CSTMR = L310T.CD_CSTMR
+                         WHERE";
+                if (chipType == L3Constant.DB.KB_RCHIP.PARENT)
+                {
+                    cmd.CommandText +=
+                       @"      L227T.CD_RTT    = :rttId
+                           AND (
+                                L310T.NO_RCHIP = :chipNo
+                             OR L310T.NO_RCHIP IS NULL
+                           )
+                        )";
+                }
+                else
+                {
+                    cmd.CommandText +=
+                       @"      L227T.CD_RTT    = :rttId
+                           AND L310T.NO_RCHIP = :chipNo
+                        )";
+                }
+
+                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
+                
+                Fill(dt, cmd);
+            }
+            return dt.AsEnumerable().All(r => (r[0].ToString()) == L3Constant.DB.KB_THUYO.UN_NECESSARY);
         }
     }
 }

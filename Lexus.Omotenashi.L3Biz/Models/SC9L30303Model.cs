@@ -40,11 +40,20 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30303
         /// </summary>
         public decimal? idRtt { get; set; }
 
-
         /// <summary>
         /// ToDoID    
         /// </summary>
         public decimal? idTodo { get; set; }
+
+        /// <summary>
+        /// 予約ID
+        /// </summary>
+        public decimal? cdYoyaku { get; set; }
+
+        /// <summary>
+        /// 予約日    
+        /// </summary>
+        public string dtYoyaku { get; set; }
 
         /// <summary>
         /// パラメータを設定
@@ -53,16 +62,11 @@ namespace Lexus.Omotenashi.L3Biz.Models.SC9L30303
         {
 
             this.idVehicle = para.idVehicle;       /* 車両ID */
-            if (para.idVehicle == null)
-                this.idVehicle = 0;
-
             this.idCustomer = para.idCustomer;     /* 顧客ID */
-            if (para.idCustomer == null)
-                this.idCustomer = 0;
-
             this.idTodo = para.idTodo;             /* ToDoID */
-            if (para.idTodo == null)
-                this.idTodo = 0;
+            this.cdYoyaku = para.cdYoyaku;         /* 予約ID */
+            this.dtYoyaku = para.dtYoyaku;         /* 予約日 */
+
         }
     }
 }

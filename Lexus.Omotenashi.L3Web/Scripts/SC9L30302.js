@@ -339,14 +339,14 @@ var closePopUpTeicyaJisseki;
             this.facePix = '/image/no_image.png';
             /**
              * 呈茶指示(0:指示なし/1:指示あり)
-             * @type {number}
+             * @type {string}
              */
-            this.teaServing = 0;
+            this.teaServing = '0';
             /**
              * 呈茶不要区分(0:呈茶/1:不要)
-             * @type {number}
+             * @type {string}
              */
-            this.teaRequire = 1;
+            this.teaRequire = '1';
             /**
              * 次回呈茶予定日時
              * @type {string}
@@ -747,7 +747,7 @@ var closePopUpTeicyaJisseki;
                 });
             p.done(function (visitor) {
                 var func = function () {
-                    visitor.teaServing = 1;
+                    visitor.teaServing = '1';
                     var areaCd = self.findChipArea(rttId);
                     app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
                 };
@@ -827,11 +827,12 @@ var closePopUpTeicyaJisseki;
          * @param {number} rttId - 来店通知ID
          * @param {number} aChipNo - チップNo
          */
-        self.registOutside = function (rttId, aChipNo) {
+        self.registOutside = function (rttId, aChipNo, cstmr) {
             var p = self.post(L30302Model.Setting.Action.RegistOutside,
                 {
                     id: rttId,
-                    chipNo: aChipNo
+                    chipNo: aChipNo,
+                    cstmrId: cstmr
                 });
             return p;
         };
@@ -890,7 +891,7 @@ var closePopUpTeicyaJisseki;
         self.checkTeaServing = function (rttId, areaCd, tableNo) {
             // TODO: サーバー処理
             var visitor = self.findChip(rttId);
-            visitor.teaServing = 0;
+            visitor.teaServing = '0';
             //
             // サイズが変わるため表示チップ数やスクロールの有無を変更する可能性が
             // ある為、エリア単位で更新する
@@ -1076,7 +1077,7 @@ var app = {
         }
         return result;
     },
-    
+
     /**
      * 作業完了直前通知時間(分)
      */
@@ -1112,6 +1113,7 @@ $(function () {
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
         pushData.forEach(function (elm) {
+            biz.log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para);
             switch (elm.id) {
                 case L30302.NOTIFY_ID.ids.SC_SCHEDULE_SET_VISITOR:          // SC在店設定変更通知
                     var p = biz.getSchedule();
@@ -1237,16 +1239,16 @@ $(function () {
      * @event {RegistOutside}
      */
     app.ev.on(L30302.API.REGIST_OUTSIDE, function (data) {
-        var p = biz.registOutside(data.rttId, data.chipNo);
+        var p = biz.registOutside(data.rttId, data.chipNo, data.cstmr);
         p.done(function (returnCode) {
             if (returnCode == 0) {
             }
             else {
-                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[0], data);
+                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[0], data.rttId);
             }
         });
         p.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.rttId);
         });
     });
 
@@ -1261,11 +1263,11 @@ $(function () {
             if (returnCode == 0) {
             }
             else {
-                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1], data);
+                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1], data.id);
             }
         });
         m.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.id);
         });
     });
 
@@ -1285,11 +1287,11 @@ $(function () {
             if (returnCode == 0) {
             }
             else {
-                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[2], data);
+                biz.log.error(returnCode, L30302Model.Setting.ErrMsg[2], data.rttId);
             }
         });
         promise.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[2] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[2] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.rttId);
         });
     });
 
@@ -1309,11 +1311,11 @@ $(function () {
             if (response == 0) {
             }
             else {
-                biz.log.error(response, L30302Model.Setting.ErrMsg[3], data);
+                biz.log.error(response, L30302Model.Setting.ErrMsg[3], data.rttId);
             }
         });
         promise.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[3] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[3] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.rttId);
         });
     };
     app.ev.on(L30302.API.UNBIND_STAFF, onUnbindStaff);
@@ -1330,11 +1332,11 @@ $(function () {
             if (pr == 0) {
             }
             else {
-                biz.log.error(pr, L30302Model.Setting.ErrMsg[4], data);
+                biz.log.error(pr, L30302Model.Setting.ErrMsg[4], data.areaCd);
             }
         });
         p.fail(function (jqXHR, textStatus, errorThrown) {
-            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[4] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
+            biz.log.error(textStatus, L30302Model.Setting.ErrMsg[4] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.areaCd);
         });
     };
     app.ev.on(L30302.API.TOGGLE_MANSEKI, onToggleManseki);

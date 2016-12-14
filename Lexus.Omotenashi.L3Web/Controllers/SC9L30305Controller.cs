@@ -126,7 +126,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="id"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistInside(string id, string chipNo)
+        public ActionResult RegistInside(string id, string chipNo, string cstmrId)
         {
             var ck = CreateCommonKey();
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, id, chipNo));
@@ -135,6 +135,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             outsideInfo.RttCd = Decimal.Parse(id);
             outsideInfo.ExistKbn = VisitorTenpoOutService.KB_TAITEN.CANCEL;
             outsideInfo.ChipNo = Decimal.Parse(chipNo);
+            outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
 
             var ret = ReturnCode.SUCCESS;
             try

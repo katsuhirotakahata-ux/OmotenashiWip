@@ -54,13 +54,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
                 cmd.CommandText =
                     @"-- 詳細画面(SC9L30303) 
-                      SELECT CD_VCL  
-                           , CD_CSTMR 
-                           , CD_TODOID
-                        FROM TVWL225T 
-                       WHERE CD_KAISYA = :CD_KAISYA  
-                         AND CD_TENPO  = :CD_TENPO
-                         AND CD_RTT    = :CD_RTT  ";
+                       SELECT L225T.CD_VCL  
+                            , L225T.CD_CSTMR 
+                            , L225T.CD_TODOID 
+                            , L225T.CD_YOYAKU
+                            , L101T.DT_YOYAKU
+                         FROM TVWL225T L225T 
+                    LEFT JOIN TVWL101T L101T
+                           ON L101T.CD_YOYAKU = L225T.CD_YOYAKU
+                       WHERE L225T.CD_KAISYA = :CD_KAISYA  
+                         AND L225T.CD_TENPO  = :CD_TENPO
+                         AND L225T.CD_RTT    = :CD_RTT  ";
 
                 cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));

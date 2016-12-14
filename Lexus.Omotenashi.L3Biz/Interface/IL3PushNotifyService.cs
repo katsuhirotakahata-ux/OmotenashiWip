@@ -56,7 +56,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rtt"></param>
         /// <param name="kbTaiten"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, decimal rtt, string kbTaiten);
+        PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, decimal rtt, decimal cstmrId, string kbTaiten);
 
         /// <summary>
         /// 退店取消通知
@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="rtt"></param>
         /// <param name="kbTaiten"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorTenpoOutCancel(string funcId, CommonKey cmnKey, decimal rtt, string kbTaiten);
+        PushResult SendNotifyVisitorTenpoOutCancel(string funcId, CommonKey cmnKey, decimal rtt, decimal cstmrId, string kbTaiten);
 
         /// <summary>
         /// 店内お客様位置通知

@@ -49,6 +49,8 @@
         L30303Model.Setting.idCustomer = @Model.idCustomer
         L30303Model.Setting.idRtt = @Model.idRtt
         L30303Model.Setting.idTodo = @Model.idTodo
+        L30303Model.Setting.cdYoyaku = @Model.cdYoyaku
+        L30303Model.Setting.dtYoyaku = @Model.dtYoyaku
 
         /* 画面描画開始 */
         L30303.Load();
@@ -95,7 +97,7 @@
                 </div>
                 <div class="common-details-col-out">
                     <div class="common-details-col-in">
-                        <div class="common-details-row2 popupChip visitChip">
+                        <div class="common-details-row2">
                             <!-- 来店者リスト　 -->
                             @Html.Partial("_OC9L00213")
                         </div>

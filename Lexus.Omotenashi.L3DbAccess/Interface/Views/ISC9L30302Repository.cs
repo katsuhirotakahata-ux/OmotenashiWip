@@ -89,5 +89,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="chipNo"></param>
         /// <returns></returns>
         IEnumerable<string> GetAreaCode(string kaisyaCd, string tenpoCd, int rttId);
+        /// <summary>
+        /// 呈茶不要区分をチップ単位で取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="chipType"></param>
+        /// <returns></returns>
+        bool IsTeicyaHuyo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, string chipType);
     }
 }
