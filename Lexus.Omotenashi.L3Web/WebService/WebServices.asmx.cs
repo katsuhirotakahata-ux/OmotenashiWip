@@ -150,7 +150,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                     xmlData = (IC9L30327RequestXmlData)inXml.Deserialize(reader);
 
                     // エビデンス出力
-                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, reader.ToString());
+                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), false, paraXml.ToString());
                     Log.Info(reader.ToString());
                 }
                 // リクエストデータの項目チェックを実施

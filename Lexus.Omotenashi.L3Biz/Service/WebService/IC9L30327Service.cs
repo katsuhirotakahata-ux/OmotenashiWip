@@ -190,7 +190,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // CustomerList値の設定
             createRespDetail.CustomerList = new IC9L30327ResponseXmlData.CustomerList();
             createRespDetail.CustomerList.Count = "0";
-            createRespDetail.CustomerList.Index = string.IsNullOrEmpty(xmlData.Detail.Index)? "0" : "";
+            if (xmlData != null &&
+                xmlData.Detail != null &&
+                string.IsNullOrEmpty(xmlData.Detail.Index))
+            {
+                createRespDetail.CustomerList.Index = "0";
+            }
+            else
+            {
+                createRespDetail.CustomerList.Index = "";
+            }
 
             if (tCustomerInfoData != null)
             {

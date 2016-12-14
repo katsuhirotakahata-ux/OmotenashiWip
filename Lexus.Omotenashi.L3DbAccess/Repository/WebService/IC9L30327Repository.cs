@@ -66,7 +66,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 DbCommand cmd = this.Connection.CreateCommand();
                 cmd.CommandText = @"--指定エリア内の顧客情報一覧の取得(IC9L30327)";
 
-                cmd.CommandText += blnlimit? @" SELECT * FROM (" : string.Empty;
+                cmd.CommandText += blnlimit? @"
+                    SELECT * FROM (" : string.Empty;
             
                 cmd.CommandText += @"
                     SELECT
