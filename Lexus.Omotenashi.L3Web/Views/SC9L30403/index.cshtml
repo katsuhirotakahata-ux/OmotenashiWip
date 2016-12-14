@@ -1,20 +1,21 @@
 ﻿@*駐車不可台数設定画面(SC9L30403)*@
 
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30403Model
+@{
+    ViewBag.Title = "駐車不可台数設定画面";
+    ViewBag.PopupSize = 2;
+    Layout = "~/Views/Shared/_PopupLayout.cshtml";
+}
+
 @section css {
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30403.css")" />
 }
 
 @section scripts {
-    <script src="@Url.Content("~/Scripts/l3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30403.js")"></script>
 }
 
-<div class="L3-Popup L30403-Popup">
-    <div class="L3-Popup-Head">
-        <p class="L30403-Title">駐車不可台数設定</p>
-    </div>
-
+<div class="L30403-Popup">
     <div class="L30403-List-Head">
         <span>駐車場名称</span>
         <span>駐車不可台数</span>

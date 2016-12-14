@@ -1,12 +1,74 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using System.Data;
+using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.Interface.Views;
+using Lexus.Omotenashi.L3DbAccess.Repository.Views;
+
+namespace Lexus.Omotenashi.L3DbAccess
+{
+    public partial class L3DbAccessContext : BaseDbAccessContext
+    {
+        private ISC9L30403Repository _SC9L30403 = null;
+        public ISC9L30403Repository SC9L30403
+        {
+            get { return _SC9L30403 ?? (_SC9L30403 = new SC9L30403Repository(this)); }
+        }
+    }
+}
+
 
 namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 {
-    class SC9L30403Repository
+    public class SC9L30403Repository : L3BaseRepository, ISC9L30403Repository
     {
+        #region コンストラクタ
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30403Repository(L3DbAccessContext context)
+            : base(context)
+        {
+        }
+        #endregion
+
+        #region メソッド
+        /// <summary>
+        /// 駐車不可台数情報の取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>駐車不可台数取得DTOリスト</returns>
+        public List<SC9L30403_DTO> GetNuDisableInfo(string kaisyaCd, string tenpoCd)
+        {
+            var cmd = Connection.CreateCommand();
+
+            cmd.CommandText =
+                @"-- 駐車不可台数設定(SC9L30403)
+                SELECT
+                  CD_PAREA,
+                  MJ_PANAME,
+                  NU_CAPACITY,
+                  NU_DISABLE
+                FROM
+                  TVWL306M
+                WHERE
+                      CD_KAISYA = :CD_KAISYA
+                  AND CD_TENPO = :CD_TENPO
+                ORDER BY
+                  NU_PAREAORD";
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+
+            DataTable dt = new DataTable();
+            Fill(dt, cmd);
+
+            List<SC9L30403_DTO> list = new List<SC9L30403_DTO>();
+            CommonUtil.SetDTOListValueFromDataTable<SC9L30403_DTO>(list, dt);
+
+            return list;
+        }
+        #endregion
     }
 }
