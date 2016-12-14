@@ -5,23 +5,37 @@
 
 @section header{
   <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/SC9L10101.css")" />
+  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L10101.css")" />
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
   <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L10101.js")"></script>
+  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/SC9L00402PopUp.js")"></script>
+  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L10101.js")"></script>
 
   <script>
     $(function() {
+      SC9L00402.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00402")');
       SC9L10101.controllerPath = "@Url.Content("~/SC9L10101")";
       SC9L10101.detailsDialogPath = "@Url.Content("~/SC9L10103")";
+      SC9L10101.cautionImg = "@Url.Content(WebUtil.PathPrefix + "/Image/caution.png")";
+      SC9L10101.tokuImg = "@Url.Content(WebUtil.PathPrefix + "/Image/toku.png")";
+      SC9L10101.eCareImg = "@Url.Content(WebUtil.PathPrefix + "/Image/e_care.png")";
+      SC9L10101.todoImg = "@Url.Content(WebUtil.PathPrefix + "/Image/todo.png")";
+      SC9L10101.cakeImg = "@Url.Content(WebUtil.PathPrefix + "/Image/cake.png")";
     });
   </script>
 }
+
 <!-- Loading -->
-    <div id="divLoadingIcon">
-        <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
-    </div>
-<div>
+<div id="divLoadingIcon">
+    <img id="imgLoadingIcon" src="@Url.Content("~/Image/animeicn-1.png")">
+</div>
+<!-- End Loading -->
+
+<!-- Overlay -->
+<div id="overlay"></div>
+<!-- End Overlay -->
+
+<div id="mainArea" class="main">
     <div id="menu">
         <div class="calendar-control">
             <input type="hidden" id="SC9L10101-datepicker" name="date" class="day-picker-noyear" value="" onchange="dateSubmit()"/>
@@ -75,7 +89,7 @@
         </div>
         <div class="button-box">
             <img src="~/Image/smb.png" class="button" onclick="SC9L10101.openSmbWindow('@System.Configuration.ConfigurationManager.AppSettings["SmbMainUrl"]');"/>
-            <img src="~/Image/new.png" class="button" onclick="openShinkiYoyaku()"/>
+            <img src="~/Image/new.png" id="newButton" class="button"/>
             <img src="~/Image/testDrive.png" class="button" onclick="openShijouYoyaku()" style="display:none"/>
             <img src="~/Image/data.png" class="button" onclick="csv()"/>
             <img src="~/Image/graph.png" class="button" id="graph-open"/>
@@ -84,4 +98,3 @@
     <div id="chip-list">
     </div>
 </div>
-@Html.Partial("Graph")

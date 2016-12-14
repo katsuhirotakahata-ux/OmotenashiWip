@@ -142,7 +142,7 @@ OC9L00212.setReadOnly = function (readOnly) {
 OC9L00212.setModel = function (data) {
     $(".popupChip.bookChip2").html(data);
 
-    L2Common.setTimebox($("#modoriTime"), 15, { my: "left top", at: "right top", collision: "fit" });
+    Common.setTimebox($("#modoriTime"), 15, { my: "left top", at: "right top", collision: "fit" });
 
     $('#modoriDate').datepicker({
         showWeek: false,

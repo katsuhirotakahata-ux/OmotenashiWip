@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// 活動目的名
         /// </summary>
         //[Column("KJ_KMNM")]
-        //public string KJKMNM { get; set; }
+        public string KJKMNM { get; set; }
 
         /// <summary>
         /// 納車区分
@@ -250,6 +250,18 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KJTENPOMEI { get; set; }
 
         /// <summary>
+        /// スタッフ店舗コード
+        /// </summary>
+        [Column("CD_STAFFTEN")]
+        public string CDSTAFFTEN { get; set; }
+
+        /// <summary>
+        /// スタッフコード
+        /// </summary>
+        [Column("CD_STAFF")]
+        public string CDSTAFF { get; set; }
+
+        /// <summary>
         /// スタッフ名
         /// </summary>
         [Column("MJ_STAFFTEN")]
@@ -394,6 +406,18 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string DDSEINEN { get; set; }
 
         /// <summary>
+        /// 性別
+        /// </summary>
+        [Column("KB_SEIBETU")]
+        public string KBSEIBETU { get; set; }
+
+        /// <summary>
+        /// 携帯電話番号
+        /// </summary>
+        [Column("NO_KEITAI")]
+        public string NOKEITAI { get; set; }
+
+        /// <summary>
         /// ストール予約DB　更新年月日
         /// </summary>
         [Column("DT_KOSIN")]
@@ -422,6 +446,18 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("MJ_KATEGRME")]
         public string MJKATEGRME { get; set; }
+
+        /// <summary>
+        /// 販売会社
+        /// </summary>
+        [Column("CD_HANKAISY")]
+        public string CDHANKAISY { get; set; }
+
+        /// <summary>
+        /// 販売店舗コード
+        /// </summary>
+        [Column("CD_HANTENPO")]
+        public string CDHANTENPO { get; set; }
 
         /// <summary>
         /// 使用者
@@ -551,11 +587,57 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("CD_CSTMR")]
         public decimal? CDCSTMR { get; set; }
 
-
         /// <summary>
         /// 車両ID
         /// </summary>
         [Column("CD_VCL")]
-        public decimal? CDVCL{ get; set; }
+        public decimal? CDVCL { get; set; }
+
+        /// <summary>
+        /// 入出庫区分(for icrop-j)
+        /// </summary>
+        [Column("KB_NYUSYUKO")]
+        public string KBNYUSYUKO { get; set; }
+
+        /// <summary>
+        /// 活動項目ID(for icrop-j)
+        /// </summary>
+        [Column("CD_ACTITEM")]
+        public string CDACTITEM { get; set; }
+
+        /// <summary>
+        /// 活動項目明細NO(for icrop-j)
+        /// </summary>
+        [Column("NO_ACTITMDT")]
+        public string NOACTITMDT { get; set; }
+
+        /// <summary>
+        /// 活動種別コード(for icrop-j)
+        /// </summary>
+        [Column("CD_KIKKAKE")]
+        public string CDKIKKAKE { get; set; }
+
+        /// <summary>
+        /// 活動種別名(for icrop-j)
+        /// </summary>
+        [Column("KJ_KIKKAKE")]
+        public string KJKIKKAKE { get; set; }
+
+        public Dictionary<string, string> GetDicKbkyayobi()
+        {
+            var dic = new Dictionary<string, string>();
+            dic.Add("KB_KYAYOBI1", KBKYAYOBI1);
+            dic.Add("KB_KYAYOBI2", KBKYAYOBI2);
+            dic.Add("KB_KYAYOBI3", KBKYAYOBI3);
+            dic.Add("KB_KYAYOBI4", KBKYAYOBI4);
+            dic.Add("KB_KYAYOBI5", KBKYAYOBI5);
+            dic.Add("KB_KYAYOBI6", KBKYAYOBI6);
+            dic.Add("KB_KYAYOBI7", KBKYAYOBI7);
+            dic.Add("KB_KYAYOBI8", KBKYAYOBI8);
+            dic.Add("KB_KYAYOBI9", KBKYAYOBI9);
+            dic.Add("KB_KYAYOB10", KBKYAYOB10);
+            return dic;
+        }
+
     }
 }

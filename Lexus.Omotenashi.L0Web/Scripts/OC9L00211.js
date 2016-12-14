@@ -63,13 +63,15 @@ OC9L00211.rowCount = 0;
  * @param {number} vclCd - 車両ID
  * @param {number} cstmrCd - 顧客ID
  * @param {string} yoyakuDate - ストール予約メモを取得する日付(未指定の場合は当日)
+ * @param {string} tabName - 初期状態で表示するタブ名
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00211.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, yoyakuDate) {
+OC9L00211.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, yoyakuDate, tabName) {
   OC9L00211.kaisyaCd = kaisyaCd;
   OC9L00211.vclCd = vclCd;
   OC9L00211.cstmrCd = cstmrCd;
   OC9L00211.setYoyakuDate(yoyakuDate);
+  OC9L00211.activeTab(tabName);
   var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
@@ -535,6 +537,35 @@ OC9L00211.adjustTabSize = function() {
   $('#OC9L00211-tc4').height(h);
   $('#OC9L00211-tc5').height(h);
   $('#OC9L00211-tc6').height(h);
+};
+
+/**
+ * 指定したタブ名のタブをアクティブにする
+ * @param {string} tabName - タブ名
+ */
+OC9L00211.activeTab = function(tabName) {
+  var tabIndex;
+  switch (tabName) {
+    case OC9L00211.PROC_NAME.WELCOME:
+      tabIndex = 0;
+      break;
+    case OC9L00211.PROC_NAME.IN_STORE:
+      tabIndex = 1;
+      break;
+    case OC9L00211.PROC_NAME.FORWARDING:
+      tabIndex = 2;
+      break;
+    case OC9L00211.PROC_NAME.DELIVERY:
+      tabIndex = 3;
+      break;
+    case OC9L00211.PROC_NAME.COMMON:
+      tabIndex = 4;
+      break;
+    default:
+      tabIndex = 5;
+      break;
+  }
+  $('#OC9L00211-tab').tabs({ active: tabIndex });
 };
 
 /**

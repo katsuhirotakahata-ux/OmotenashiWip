@@ -67,7 +67,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             dto.CdKaisya = CdKaisya;
             dto.CdTenpo = CdTenpo;
             dto.DtYoyaku = DtYoyaku ?? string.Empty;
-            dto.TmYotei = TmYotei ?? string.Empty;
+            dto.TmYotei = TmYotei ?? "0000";
             dto.CdMokuteki = CdMokuteki ?? string.Empty;
             dto.MjMokup = MjMokuP ?? string.Empty;
             dto.CdNyushukko = CdNyusyukko ?? string.Empty;

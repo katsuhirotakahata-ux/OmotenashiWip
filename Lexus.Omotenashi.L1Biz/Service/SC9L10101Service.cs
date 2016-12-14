@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L1Biz.Service.Interface;
 using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
 using System.Configuration;
+using System.Reflection;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
@@ -30,6 +31,51 @@ namespace Lexus.Omotenashi.L1Biz.Service
         #endregion
 
         /// <summary>
+        /// 未来店のステータスコード
+        /// </summary>
+        private const string StatusCdNotVisit = "01";
+
+        /// <summary>
+        /// 来店中のステータスコード
+        /// </summary>
+        private const string StatusCdVisit = "02";
+
+        /// <summary>
+        /// 退店済のステータスコード
+        /// </summary>
+        private const string StatusCdLeave = "03";
+
+        /// <summary>
+        /// ステータス名称
+        /// </summary>
+        private Dictionary<string, string> StatusName = new Dictionary<string, string>()
+        {
+            {StatusCdNotVisit, "来店予定"},
+            {StatusCdVisit, "来店中"},
+            {StatusCdLeave, "退店済"},
+        };
+
+        /// <summary>
+        /// サービスの来店目的分類コード
+        /// </summary>
+        private const string MokutekiService = "1";
+
+        /// <summary>
+        /// 洗車の来店目的分類コード
+        /// </summary>
+        private const string MokutekiSensya = "2";
+
+        /// <summary>
+        /// 商談の来店目的分類コード
+        /// </summary>
+        private const string MokutekiSyodan = "3";
+
+        /// <summary>
+        /// その他の来店目的分類コード
+        /// </summary>
+        private const string MokutekiSonota = "4";
+
+        /// <summary>
         /// 初期表示用の画面表示情報を取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -38,149 +84,154 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns></returns>
         public SC9L10101Model GetReservationData(string kaisyaCd, string tenpoCd, string yoyskuDt)
         {
-            DataTable dtList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
-            DataTable statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
-            DataTable mokutekiFilter = this.DbContext.SC9L10101Repository.GetMokutekiFilter(kaisyaCd, tenpoCd);
-            DataTable katudoFilter = this.DbContext.SC9L10101Repository.GetKatudoFilter(kaisyaCd, tenpoCd);
-            DataTable tantoFilter = this.DbContext.SC9L10101Repository.GetTantoFilter(kaisyaCd, tenpoCd);
-            DataTable serviceFilter = this.DbContext.SC9L10101Repository.GetServiceFilter(kaisyaCd, tenpoCd);
-            var list = new List<SC9L10101DTO>();
-            var statusList = new List<FilterDTO>();
-            var mokuteList = new List<FilterDTO>();
-            var katudoList = new List<FilterDTO>();
-            var tantoList = new List<FilterDTO>();
-            var serviceList = new List<FilterDTO>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dtList);
-            CommonUtil.SetDTOListValueFromDataTable(statusList, statusFilter);
-            CommonUtil.SetDTOListValueFromDataTable(mokuteList, mokutekiFilter);
-            CommonUtil.SetDTOListValueFromDataTable(katudoList, katudoFilter);
-            CommonUtil.SetDTOListValueFromDataTable(tantoList, tantoFilter);
-            CommonUtil.SetDTOListValueFromDataTable(serviceList, serviceFilter);
-            
             var model = new SC9L10101Model();
             model.CdKaisya = kaisyaCd;
             model.CdTenpo = tenpoCd;
             model.DtYoyaku = yoyskuDt;
-            StringBuilder sb = new StringBuilder();
-            List<GraphModel> graphList = new List<GraphModel>();
-            GraphModel graphData = new GraphModel();
-            int graphTime = 0;
-            foreach (SC9L10101DTO dto in list)
+            model.reservationList = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
+            model.statusFilter = this.DbContext.SC9L10101Repository.GetStatusFilter(kaisyaCd, tenpoCd);
+            model.mokutekiFilter = this.DbContext.SC9L10101Repository.GetMokutekiFilter(kaisyaCd, tenpoCd);
+            model.katudoFilter = this.DbContext.SC9L10101Repository.GetKatudoFilter(kaisyaCd, tenpoCd);
+            model.tantoFilter = this.DbContext.SC9L10101Repository.GetTantoFilter(kaisyaCd, tenpoCd);
+            model.serviceFilter = this.DbContext.SC9L10101Repository.GetServiceFilter(kaisyaCd, tenpoCd);
+
+            foreach (SC9L10101DTO dto in model.reservationList)
             {
-                while (int.Parse(dto.TmYotei) > graphTime){
-                    if (graphTime > 0)
-                    {
-                        graphData.yoyakuTime = graphTime;
-                        graphList.Add(graphData);
-                        graphData = new GraphModel();
-                        graphTime += 15;
-                    }
-                    else
-                    {
-                        graphTime = (int.Parse(dto.TmYotei) / 100) * 100;
-                    }
-                    if ((graphTime + 40) % 100 == 0)
-                    {
-                        graphTime += 40;
-                    }
-                }
-                // 件数作成
-                model.totalReservation++;
-                if (dto.CdMokuteki == "10")
+                // ステータスがnullの場合、未来店のステータスコードをセットする
+                if (dto.CdStatus == null)
                 {
-                    if (dto.CdStatus == "01")
-                    {
-                        model.totalService++;
-                    }
-                    graphData.serviceCount++;
-                }
-                else if (dto.CdMokuteki == "20")
-                {
-                    if (dto.CdStatus == "01")
-                    {
-                        model.totalSensya++;
-                    }
-                    graphData.sensyaCount++;
-                }
-                else if (dto.CdMokuteki == "30")
-                {
-                    if (dto.CdStatus == "01")
-                    {
-                        model.totalSyoudan++;
-                    }
-                    graphData.syodanCount++;
-                }
-                else if (dto.CdMokuteki == "99")
-                {
-                    if (dto.CdStatus == "01")
-                    {
-                        model.totalSonota++;
-                    }
-                    graphData.sonotaCount++;
+                    dto.CdStatus = StatusCdNotVisit;
                 }
 
-                // CSV作成
-                sb.Append(dto.TmYotei);
-                sb.Append(",");
-                sb.Append(dto.MeigiKnOkyakuse);
-                sb.Append(",");
-                sb.Append(dto.MeigiKnOkyakume);
-                sb.Append(",");
-                sb.Append(dto.MeigiKjOkyakum);
-                sb.Append(",");
-                sb.Append(dto.SiyosyaKnOkyakuse);
-                sb.Append(",");
-                sb.Append(dto.SiyosyaKnOkyakume);
-                sb.Append(",");
-                sb.Append(dto.SiyosyaKjOkyakum);
-                sb.Append(",");
-                sb.Append(dto.KjRikusim);
-                sb.Append(",");
-                sb.Append(dto.KbNosyasyu);
-                sb.Append(",");
-                sb.Append(dto.CdNogyotai);
-                sb.Append(",");
-                sb.Append(dto.NoNoseiri);
-                sb.Append(",");
-                sb.Append(dto.MjSyamei);
-                sb.Append(",");
-                sb.Append(dto.KjColor);
-                sb.Append(",");
-                sb.Append(dto.MjMokup);
-                sb.Append(",");
-                sb.Append(dto.MjNyusyukko);
-                sb.Append(",");
-                sb.Append(dto.MjDaisyame);
-                sb.Append(",");
-                sb.Append(dto.KjHantenpo);
-                sb.Append(",");
-                sb.Append(dto.KjTanto);
-                sb.Append(",");
-                sb.Append(dto.KjMeka);
-                sb.Append(",");
-                sb.Append(dto.DdSyknmanr);
-                sb.Append(",");
-                sb.Append(dto.DdSyodotor);
-                sb.Append(",");
-                sb.Append(dto.NoTel);
-                sb.Append(",");
-                sb.Append(dto.DdHkyotei);
-                sb.Append(",");
-                sb.AppendLine(dto.TmHkyotei);
+                // 件数作成
+                if (dto.CdStatus == StatusCdNotVisit)
+                {
+                    model.totalReservation++;
+                    switch (dto.KbMokuteki)
+                    {
+                        case MokutekiService:
+                            model.totalService++;
+                            break;
+
+                        case MokutekiSensya:
+                            model.totalSensya++;
+                            break;
+
+                        case MokutekiSyodan:
+                            model.totalSyoudan++;
+                            break;
+
+                        default:
+                            model.totalSonota++;
+                            break;
+                    }
+                }
 
                 // 車名を短縮する処理
                 dto.MjSyamei = ChangeSyamei(dto.MjSyamei);
             }
-            graphList.Add(graphData);
-            model.reservationList = list;
-            model.statusFilter = statusList;
-            model.mokutekiFilter = mokuteList;
-            model.katudoFilter = katudoList;
-            model.tantoFilter = tantoList;
-            model.serviceFilter = serviceList;
-            model.csvName = yoyskuDt.Replace("/", "") + "_来店実績.csv";
-            model.csvData = sb.ToString();
-            model.graphList = graphList;
+            return model;
+        }
+
+        /// <summary>
+        /// グラフの時間間隔(分)
+        /// </summary>
+        private const int GraphInterval = 15;
+
+        /// <summary>
+        /// グラフ開始時刻のデフォルト値
+        /// </summary>
+        private const int GraphBeginDefault = 9;
+
+        /// <summary>
+        /// グラフ開始時刻の設定キー名
+        /// </summary>
+        private const string GraphGeginKey = "YoyakuGraphBegin";
+
+        /// <summary>
+        /// グラフ終了時刻のデフォルト値
+        /// </summary>
+        private const int GraphEndDefault = 20;
+
+        /// <summary>
+        /// グラフ終了時刻の設定キー名
+        /// </summary>
+        private const string GraphEndKey = "YoyakuGraphEnd";
+
+        /// <summary>
+        /// グラフ用データを取得します。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="yoyskuDt"></param>
+        /// <returns></returns>
+        public GraphModel GetGraphData(string kaisyaCd, string tenpoCd, string yoyskuDt)
+        {
+            // 開始・終了時刻を設定
+            int beginTime;
+            if (!int.TryParse(ConfigurationManager.AppSettings[GraphGeginKey], out beginTime))
+            {
+                beginTime = GraphBeginDefault;
+            }
+            int endTime;
+            if (!int.TryParse(ConfigurationManager.AppSettings[GraphEndKey], out endTime))
+            {
+                endTime = GraphEndDefault;
+            }
+            int minTime = beginTime * (60 / GraphInterval);
+            int maxTime = endTime * (60 / GraphInterval);
+
+            // 時間帯別の件数保持用
+            List<GraphItemModel> graphList = new List<GraphItemModel>();
+            for (int i = minTime; i <= maxTime; i++)
+            {
+                var graph = new GraphItemModel();
+                graph.YoyakuTime = string.Format("{0}:{1:00}", i / (60 / GraphInterval), (i % (60 / GraphInterval)) * GraphInterval);
+                graphList.Add(graph);
+            }
+
+            // 時間外の件数保持用
+            GraphItemModel otherGraph = new GraphItemModel();
+            graphList.Add(otherGraph);
+
+            var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
+            foreach (SC9L10101DTO dto in list)
+            {
+                int time = 0;
+                int tm;
+                if (int.TryParse(dto.TmYotei, out tm))
+                {
+                    time = (tm / 100) * (60 / GraphInterval) + (tm % 100) / GraphInterval;
+                }
+
+                GraphItemModel graph = otherGraph;
+                if (time >= minTime && time <= maxTime)
+                {
+                    graph = graphList[time - minTime];
+                }
+
+                switch (dto.KbMokuteki)
+                {
+                    case MokutekiService:
+                        graph.ServiceCount++;
+                        break;
+
+                    case MokutekiSensya:
+                        graph.SensyaCount++;
+                        break;
+
+                    case MokutekiSyodan:
+                        graph.SyodanCount++;
+                        break;
+
+                    default:
+                        graph.SonotaCount++;
+                        break;
+                }
+            }
+
+            GraphModel model = new GraphModel();
+            model.Items = graphList;
             return model;
         }
 
@@ -213,6 +264,167 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
                 return sb.ToString();
+        }
+
+        /// <summary>
+        /// CSV項目
+        /// </summary>
+        private class CsvItem
+        {
+            /// <summary>
+            /// 列名
+            /// </summary>
+            public string Column { get; set; }
+
+            /// <summary>
+            /// 表示名
+            /// </summary>
+            public string Name { get; set; }
+
+            /// <summary>
+            /// プロパティ
+            /// </summary>
+            public PropertyInfo Property { get; set; }
+        }
+
+        /// <summary>
+        /// CSV項目リスト
+        /// </summary>
+        List<CsvItem> CsvItemList = new List<CsvItem>()
+        {
+            new CsvItem(){Column = "DtYoyaku", Name="予約年月日"},
+            new CsvItem(){Column = "TmYotei", Name="予約時間"},
+            new CsvItem(){Column = "StatusName", Name="ステータス"},
+            new CsvItem(){Column = "MeigiKnOkyakuse", Name="名義人カナ姓"},
+            new CsvItem(){Column = "MeigiKnOkyakume", Name="名義人カナ名"},
+            new CsvItem(){Column = "MeigiKjOkyakum", Name="名義人名漢字"},
+            new CsvItem(){Column = "SiyosyaKnOkyakuse", Name="使用者カナ姓"},
+            new CsvItem(){Column = "SiyosyaKnOkyakume", Name="使用者カナ名"},
+            new CsvItem(){Column = "SiyosyaKjOkyakum", Name="使用者名漢字"},
+            new CsvItem(){Column = "KjRikusim", Name="登録NO陸支名称"},
+            new CsvItem(){Column = "KbNosyasyu", Name="登録NO車種区分"},
+            new CsvItem(){Column = "CdNogyotai", Name="登録NO業態コード"},
+            new CsvItem(){Column = "NoNoseiri", Name="登録NO整理番号"},
+            new CsvItem(){Column = "MjSyamei", Name="車名"},
+            new CsvItem(){Column = "KjColor", Name="カラー"},
+            new CsvItem(){Column = "MjMokup", Name="来店目的名称"},
+            new CsvItem(){Column = "MjNyusyukko", Name="入出庫区分名称"},
+            new CsvItem(){Column = "MjDaisyame", Name="代車車名"},
+            new CsvItem(){Column = "KjHantenpo", Name="購入店舗"},
+            new CsvItem(){Column = "KjTanto", Name="担当SC"},
+            new CsvItem(){Column = "KjMeka", Name="担当サービス"},
+            new CsvItem(){Column = "DdSyknmanr", Name="車検満了日"},
+            new CsvItem(){Column = "DdSyodotor", Name="初度登録日"},
+            new CsvItem(){Column = "NoTel", Name="電話番号"},
+            new CsvItem(){Column = "DdHkyotei", Name="引渡年月日"},
+            new CsvItem(){Column = "TmHkyotei", Name="引渡時間"},
+        };
+
+        /// <summary>
+        /// 来店予定リストをCSVで取得します。
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="yoyskuDt"></param>
+        /// <returns></returns>
+        public string GetCsv(string kaisyaCd, string tenpoCd, string yoyskuDt)
+        {
+            // プロパティの設定
+            IEnumerable<PropertyInfo> properties = ((new SC9L10101DTO()).GetType()).GetProperties(
+                BindingFlags.GetProperty | BindingFlags.Instance | BindingFlags.Public);
+            foreach (var item in CsvItemList)
+            {
+                item.Property = properties.Where(p => p.Name == item.Column).FirstOrDefault();
+            }
+
+            // ヘッダの設定
+            StringBuilder csv = new StringBuilder();
+            csv.AppendLine(string.Join(",", CsvItemList.Select(item => item.Name)));
+
+            // データの設定
+            var list = this.DbContext.SC9L10101Repository.GetReservationList(kaisyaCd, tenpoCd, yoyskuDt);
+            foreach (var dto in list)
+            {
+                csv.AppendLine(string.Join(",", CsvItemList.Select(item => GetCsvValue(item, dto, yoyskuDt))));
+            }
+
+            return csv.ToString();
+        }
+
+        /// <summary>
+        /// 指定された項目の値を取得します。
+        /// </summary>
+        /// <param name="item"></param>
+        /// <param name="dto"></param>
+        /// <param name="yoyskuDt"></param>
+        /// <returns></returns>
+        private string GetCsvValue(CsvItem item, SC9L10101DTO dto, string yoyskuDt)
+        {
+            if (item.Property != null &&
+                item.Property.GetValue(dto) != null)
+            {
+                return item.Property.GetValue(dto).ToString();
+            }
+            switch (item.Column)
+            {
+                case "DtYoyaku":
+                    return yoyskuDt.Replace("/", "");
+
+                case "StatusName":
+                    return GetStatusName(dto.CdStatus);
+
+                default:
+                    return string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// ステータス名称を取得する
+        /// </summary>
+        /// <param name="statusCd">ステータスコード</param>
+        /// <returns>ステータス名称</returns>
+        private string GetStatusName(string statusCd)
+        {
+            if (StatusName.ContainsKey(statusCd))
+            {
+                return StatusName[statusCd];
+            }
+            else
+            {
+                return string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// 車両情報と顧客関連性情報と顧客情報を削除する
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns></returns>
+        public void DeleteVclAndCstmr(string kaisyaCd, decimal vclCd, decimal cstmrCd)
+        {
+            // 車両情報を削除
+            int del011tCount = this.DbContext.SC9L10101Repository.DeleteTVWL011T(kaisyaCd, vclCd, cstmrCd);
+            // 削除出来なかった場合はエラーを返します
+            if (del011tCount == 0)
+            {
+                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL011T kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2})", kaisyaCd, vclCd, cstmrCd));
+            }
+            // 顧客関連性情報を削除
+            int del013tCount = this.DbContext.SC9L10101Repository.DeleteTVWL013T(vclCd, cstmrCd);
+            // 削除出来なかった場合はエラーを返します
+            if (del013tCount == 0)
+            {
+                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL013T vclCd:{0}, cstmrCd:{1})", vclCd, cstmrCd));
+            }
+            // 顧客情報を削除
+            int del010tCount = this.DbContext.SC9L10101Repository.DeleteTVWL010T(kaisyaCd, cstmrCd);
+            // 削除出来なかった場合はエラーを返します
+            if (del010tCount == 0)
+            {
+                throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL010T kaisyaCd:{0}, cstmrCd:{1})", kaisyaCd, cstmrCd));
+            }
         }
     }
 }
