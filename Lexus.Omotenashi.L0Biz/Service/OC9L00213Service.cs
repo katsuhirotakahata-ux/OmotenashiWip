@@ -60,7 +60,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.visitorList.Add(visitor);
             }
 
-            List<OC9L00213DTO> nplist = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd);
+            List<OC9L00213DTO> nplist = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd, null);
             model.nopeggingList = new List<OC9L00213VisitorModel>();
 
             foreach (OC9L00213DTO dto in nplist)
@@ -72,6 +72,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.nopeggingList.Add(nopegging);
             }
 
+            return model;
+        }
+
+        /// <summary>
+        /// 未紐づけ顔画像情報取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="JogaiKaoTutiId">取得除外顔通知IDリスト</param>
+        /// <returns></returns>
+        public OC9L00213Model GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId)
+        {
+            OC9L00213Model model = new OC9L00213Model();
+
+            // 顔画像パス構築
+            string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+
+            List<OC9L00213DTO> nplist = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd, JogaiKaoTutiId);
+            model.nopeggingList = new List<OC9L00213VisitorModel>();
+
+            foreach (OC9L00213DTO dto in nplist)
+            {
+                OC9L00213VisitorModel nopegging = new OC9L00213VisitorModel();
+                nopegging.kaotutiCd = dto.kaotutiCd;
+                nopegging.skaoimgMj = FacePicPath + dto.skaoimgMj;
+                nopegging.lkaoimgMj = FacePicPath + dto.lkaoimgMj;
+                model.nopeggingList.Add(nopegging);
+            }
             return model;
         }
 

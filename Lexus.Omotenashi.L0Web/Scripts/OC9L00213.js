@@ -161,23 +161,43 @@ OC9L00213.setReadOnly = function (readOnly) {
  * @param {Object} data - 来店者情報
  */
 OC9L00213.setModel = function (data) {
-    $(".popupChip.visitChip").html(data);
+    $(".popupChipHeader").parent().html(data);
+    //$(".popupChip.visitChip").html(data);
 
     //同伴者追加ボタン
     $('.faceAdd').on('click', function () {
+
+        var faceList = $('.faceChip:not(.pac)');
+        var kaoTutiIdList = [];
+
+        for (var i = 0; i < faceList.length; i++) {
+            kaoTutiIdList.push($(faceList[i]).find('img').attr('id'));
+        }
+
+        var data = {
+            KaisyaCode: OC9L00213.KaisyaCode,
+            TenpoCode: OC9L00213.TenpoCode,
+            JogaiKaoTutiId: kaoTutiIdList
+        };
+
+        $.ajax({
+            type: "POST",
+            cache: false,
+            url: OC9L00213.controllerPath + '/GetFaceAddList',
+            data: data,
+            traditional: true
+        }).done(function (data) {
+            $("#FaceAddList").html(data);
         $('#overlay').show();
-        $('.popupAddCompanion').show();
+            $('#FaceAddList').show();
+        }).fail(function (data) {
+        }).always(function (data) {
+    });
     });
 
     //face
     $('.faceList span:not(.pac)').on('click', facechipClick);
 
-    //閉じるボタン
-    $('.closeButton').on('click', function () {
-        //OC9L00213.load(OC9L00213.KaisyaCode, OC9L00213.TenpoCode, OC9L00213.RaitenTutiId);
-        $('.popupAddCompanion').hide();
-        $('#overlay').hide();
-    });
 
     //リスト左矢印押下
     $('.faceListLeftArrow').on('click', function () {
@@ -194,31 +214,6 @@ OC9L00213.setModel = function (data) {
             $('.faceList span:not(.hidden):last', this.parentNode).next().removeClass('hidden');
         }
     });
-
-    //drag&drop
-    $('.popupAddCompanion .faceList span').draggable({
-        helper: "clone",
-        containment: "document",
-        start: function (event, ui) {
-            // ﾄﾞﾗｯｸﾞ対象を半透明へ
-            $(this).css({ opacity: 0.3 });
-        },
-        stop: function (event, ui) {
-            // ﾄﾞﾗｯｸﾞ対象を半透明から解除
-            $(this).css({ opacity: 1 });
-        }
-    }
-    );
-
-    $('.btn-kankei').droppable({
-        accept: ".faceChip",
-        tolerance: 'intersect',
-        hoverClass: 'dropTargetVisitChip',
-        drop: function (event, ui) {
-            OC9L00213.FaceDragRelationChip($("img", ui.draggable).attr('id'), $(this).attr('value'), $(ui.draggable).html());
-        }
-    }
-    );
 
     //続柄ボタン
     $('.inputRowBoxArea').children('.inputRowBox1').on('click', relationClick);
@@ -453,113 +448,6 @@ OC9L00213.getModel = function () {
     Array.prototype.push.apply(data['visitorList'], OC9L00213.DelFace);
 
     return data;
-}
-
-/**
- * 一週間を示すミリ秒
- * @const {number}
- */
-var ONE_WEEK_MILLISECONDS = 1000 * 60 * 60 * 24 * 7;
-
-
-
-/**
- * 現在時刻を設定する
- */
-function setHeaderDateTime() {
-    $('#header-time').text(formatDateTime(new Date()));
-}
-
-/**
- * 現在の日付を取得する
- * @return {string} yyyy/MM/dd にフォーマットされた文字列
- */
-function getCurrentDateString() {
-    return getDateString(new Date());
-}
-
-/**
- * 日付を yyyy/MM/dd のフォーマットで取得する
- * @param {Date} date - 対象日付
- * @return {string} yyyy/MM/dd にフォーマットされた文字列
- */
-function getDateString(date) {
-    var text = '';
-    if (date) {
-        text += date.getFullYear() + '/';
-        text += ('0' + (date.getMonth() + 1)).slice(-2) + '/';
-        text += ('0' + date.getDate()).slice(-2);
-    }
-    return text;
-}
-
-/**
- * 日付を MM/dd のフォーマットで取得する
- * @param {Date} date - 対象日付
- * @return {string} MM/dd にフォーマットされた文字列
- */
-function getMonthDayString(date) {
-    var text = '';
-    if (date) {
-        text += ('0' + (date.getMonth() + 1)).slice(-2) + '/';
-        text += ('0' + date.getDate()).slice(-2);
-    }
-    return text;
-}
-
-/**
- * 時刻を hh:mm のフォーマットで取得する
- * @param {Date} time - 対象時刻
- * @return {string} hh:mm にフォーマットされた文字列
- */
-function getTimeString(time) {
-    var text = '';
-    if (time) {
-        text += ('0' + time.getHours()).slice(-2) + ':';
-        text += ('0' + time.getMinutes()).slice(-2);
-    }
-    return text;
-}
-
-/**
- * 日付を 元号○年○月○日 のフォーマットで取得する
- * @param {Date} date - 対象日付
- * @return {string} 元号○年○月○日 にフォーマットされた文字列
- */
-function getWarekiDateString(date) {
-    var wareki = '';
-    if (date) {
-        wareki = date.toLocaleDateString('ja-JP-u-ca-japanese',
-          { era: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-        // IE11では取得した和暦が'月‎月'の3文字(中央に不明な空白文字)となる場合がある
-        // ※文字コード '月'8206 '‎'24180 '月'8206
-        wareki = wareki.replace('月‎月', '月');
-    }
-    return wareki;
-}
-
-/**
- * yyyyMMdd形式の日付文字列をMM/dd形式の日付文字列に変換する
- * @param {string} yyyymmdd - yyyyMMdd形式の日付文字列
- * @return {string} MM/dd形式の日付文字列
- */
-function convertYYMMDDtoMMsDD(yyyymmdd) {
-    if (yyyymmdd) {
-        return yyyymmdd.substr(4, 2) + '/' + yyyymmdd.substr(6, 2);
-    }
-    return '';
-}
-
-/**
- * hhmm形式の時刻文字列をhh:mm形式の時刻文字列に変換する
- * @param {string} hhmm - hhmm形式の時刻文字列
- * @return {string} hh:mm形式の時刻文字列
- */
-function convertHHMMtoHHcMM(hhmm) {
-    if (hhmm) {
-        return hhmm.substr(0, 2) + ':' + hhmm.substr(2, 2);
-    }
-    return '';
 }
 
 /**

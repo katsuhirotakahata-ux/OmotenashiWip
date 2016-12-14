@@ -10,9 +10,22 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
 {
     public interface IOC9L00213Repository
     {
+        /// <summary>
+        /// 来店者情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
         List<OC9L00213DTO> GetOC9L00213(string kaisyaCd, string tenpoCd, decimal rttCd);
 
-        List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd);
+        /// <summary>
+        /// 未紐づけ顔情報リストを取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="JogaiKaoTutiId">取得除外顔通知IDリスト</param>
+        /// <returns>未紐づけ顔情報リスト</returns>
+        List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId);
 
         /// <summary>
         /// 来店客リスト作成
