@@ -318,6 +318,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 customerEntity.CdKaisya = kaisyaCd;
+                customerEntity.KnOkyakuse = ChangeUtility.ChangecompanyName(customerEntity.KnOkyakuse);
+                customerEntity.KnOkyakume = ChangeUtility.ChangecompanyName(customerEntity.KnOkyakume);
                 customerEntity.KjOkyakum = ChangeUtility.ChangecompanyName(customerEntity.KjOkyakum);
                 customerEntity.DtSakusei = DateTime.Now;
                 customerEntity.DtKosin = DateTime.Now;

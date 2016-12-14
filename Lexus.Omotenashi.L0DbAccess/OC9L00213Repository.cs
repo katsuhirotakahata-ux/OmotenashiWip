@@ -25,9 +25,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 来店者情報を取得
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="rttCd"></param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         public List<OC9L00213DTO> GetOC9L00213(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
@@ -73,13 +73,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             return list;
         }
 
-
         /// <summary>
         /// 未紐づけ顔情報リストを取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="JogaiKaoTutiId">取得除外顔通知IDリスト</param>
         /// <returns>未紐づけ顔情報リスト</returns>
-        public List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd)
+        public List<OC9L00213DTO> GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId)
         {
             List<OC9L00213DTO> list = new List<OC9L00213DTO>();
             DataTable dt = new DataTable();
@@ -121,6 +121,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          FROM TVWL227T T6 ");
                 sql.AppendLine("         WHERE T5.CD_KAOTUTI = T6.CD_KAOTUTI ");
                 sql.AppendLine("  ) ");
+
+                if (JogaiKaoTutiId != null && JogaiKaoTutiId.Count() >= 0)
+                {
+                    sql.Append("   AND T5.CD_KAOTUTI NOT IN (");
+                    sql.Append(string.Join(",", JogaiKaoTutiId));
+                    sql.AppendLine(")");
+                }
+
                 sql.AppendLine("  ORDER BY T5.DT_KAOTUTI DESC ");
                 sql.AppendLine("         , T5.CD_KAOTUTI ");
 
