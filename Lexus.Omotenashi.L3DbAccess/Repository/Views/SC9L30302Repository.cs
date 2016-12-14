@@ -568,12 +568,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo)
+        public DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId)
         {
             var dt = new DataTable();
 
             using (var cmd = Connection.CreateCommand())
             {
+                /*
                 cmd.CommandText =
                     @"-- お客様行先管理画面
                       SELECT
@@ -603,16 +604,61 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             L227T.CD_RTT     =  :rttId
                         AND L310T.DD_TAITEN  IS NULL
-                        AND (L310T.NO_RCHIP  <> :chipNo OR
-                             L310T.NO_RCHIP  IS NULL)
+                        AND (L310T.KB_DELETE  =  :noDelete OR
+                             L310T.KB_DELETE IS NULL)
+                        AND (L310T.CD_CSTMR  <> :cstmrId OR
+                             L310T.CD_CSTMR  IS NULL)
                         AND (L010T.CD_KAISYA IS NULL OR
                              L010T.CD_KAISYA =  :kaisyaCd)
                       ORDER BY
-                        L227T.KB_ZOKUGARA ASC";
+                        L227T.KB_ZOKUGARA ASC";*/
+                cmd.CommandText =
+                    @"--
+                      SELECT
+                       L227T.CD_RTT,
+                       L227T.CD_CSTMR,
+                       L227T.CD_KAOTUTI,
+                       L227T.KB_ZOKUGARA,
+                       L010T.CD_KAISYA,
+                       L010T.CD_CSTMR,
+                       --L010T.MJ_SKAOIMG,
+                       L226T.MJ_SKAOIMG,
+                       TAI.CD_CSTMR
+                      FROM
+                       TVWL227T L227T -- 来店/客リストテー
+                      LEFT JOIN
+                       TVWL010T L010T -- おもてなし/顧客基
+                      ON
+                       L227T.CD_CSTMR = L010T.CD_CSTMR
+                      LEFT JOIN
+                       TVWL226T L226T
+                      ON
+                       L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
+                      LEFT JOIN (
+                       SELECT CD_CSTMR
+                         FROM TVWL310T L310T
+                        WHERE CD_KAISYA = :kaisyaCd
+                          AND CD_TENPO  = :tenpoCd
+                          AND CD_RTT = :rttId
+                          AND KB_DELETE = :noDelete
+                          AND DD_TAITEN  IS NOT NULL -- 退店日に変更して
+                        GROUP BY CD_CSTMR
+                      ) TAI
+                      ON L227T.CD_CSTMR = TAI.CD_CSTMR
+                      WHERE
+                           L227T.CD_RTT     =  :rttId
+                       AND (L010T.CD_KAISYA IS NULL OR
+                            L010T.CD_KAISYA =  :kaisyaCd)
+                       AND TAI.CD_CSTMR IS NULL
+                       AND L227T.CD_CSTMR <> :cstmrId
+                      ORDER BY
+                       L227T.KB_ZOKUGARA ASC";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
+                cmd.Parameters.Add(new OracleParameter(":cstmrId", cstmrId));
+                cmd.Parameters.Add(new OracleParameter(":noDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
 
                 Fill(dt, cmd);
             }
