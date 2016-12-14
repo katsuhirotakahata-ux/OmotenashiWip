@@ -202,5 +202,18 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="cdGcamera"></param>
         string GetGetoCd(string kaisyaCd, string tenpoCd, string cdGcamera);
+
+        /// <summary>
+        /// 顧客情報を取得
+        /// </summary>
+        /// <param name="CdCstmr">顧客ID</param>
+        L0DbAccess.DTO.TVWL010TDTO GetCustomerInfo(decimal CdCstmr);
+
+        /// <summary>
+        /// 車両情報を取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        L0DbAccess.DTO.TVWL011TDTO GetCarInfo(decimal CdVcl, decimal CdCstmr);
     }
 }

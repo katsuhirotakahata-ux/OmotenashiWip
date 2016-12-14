@@ -67,11 +67,11 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                // パラメータ構築
                command.Add(":CD_RTT", rttCd);
-               command.Add(":CD_UMOKUTEKI", mokutekiCd);
-               command.Add(":MJ_UMOKUTEKI", matiazukariMj);
-               command.Add(":KB_UMATIGAISYUTU", matiazukariKb);
-               command.Add(":DD_UMODORI", modoriDd);
-               command.Add(":TM_UMODORI", modoriTm);
+               command.Add(":CD_UMOKUTEKI", mokutekiCd ?? "");
+               command.Add(":MJ_UMOKUTEKI", matiazukariMj ?? "");
+               command.Add(":KB_UMATIGAISYUTU", matiazukariKb ?? "");
+               command.Add(":DD_UMODORI", modoriDd ?? "");
+               command.Add(":TM_UMODORI", modoriTm ?? "");
                //command.Add(":MJ_SNTAGYME", sntagymeMj ?? "");
                command.Add(":CD_KSNSYA", this.UserId);
                command.Add(":CD_KSNKINO", this.ProgramId);

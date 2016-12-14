@@ -1,0 +1,16 @@
+﻿body {
+  background-color: #000;
+}
+
+.header {
+  position: relative;
+  width: 1920px;
+}
+
+.main {
+  background-color: #595959;
+  height: 1020px;
+  position: absolute;
+  top: 60px;
+  width: 1920px;
+}

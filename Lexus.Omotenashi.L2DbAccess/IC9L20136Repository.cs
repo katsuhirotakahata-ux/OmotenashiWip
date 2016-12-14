@@ -72,7 +72,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <returns>非通知情報</returns>
-        public DataTable GetNonNotifFaceInfo(string kaisyaCd, string tenpoCd)
+        public DataTable GetNonNotifFaceInfo(string kaisyaCd, string tenpoCd, bool kbn)
         {
             DataTable dt = new DataTable();
 
@@ -92,9 +92,17 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("    AND T1.CD_KAISYA = T2.CD_KAISYA");
                 sql.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO");
                 sql.AppendLine("WHERE");
-                sql.AppendLine("  TO_CHAR(T1.DT_KAOTUTI, 'YYYYMMDD') = TO_CHAR(SYSDATE, 'YYYYMMDD')");
-                sql.AppendLine("  AND T1.CD_KAOTOROKU = '0'");
-                sql.AppendLine("  AND T1.KB_ZYOUTAI = :KB_ZYOUTAI");
+                if (kbn)
+                {
+                    sql.AppendLine("  TO_CHAR(T1.DT_KAOTUTI, 'YYYYMMDD') = TO_CHAR(SYSDATE, 'YYYYMMDD')");
+                    sql.AppendLine("  AND T1.CD_KAOTOROKU = '0'");
+                    sql.AppendLine("  AND T1.KB_ZYOUTAI = :KB_ZYOUTAI");
+                }
+                else
+                {
+                    sql.AppendLine("  T1.CD_KAOTOROKU <> '0'");
+                    sql.AppendLine("  AND T1.KB_ZYOUTAI = :KB_ZYOUTAI");
+                }
                 sql.AppendLine("  AND T1.CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("  AND T1.CD_TENPO = :CD_TENPO");
                 command.CommandText = sql.ToString();
@@ -133,11 +141,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("   AND TRIM(T226.CD_TENPO) = TRIM(:CD_TENPO) ");
                 sql.AppendLine("   AND TO_CHAR(T226.DT_KAOTUTI,'YYYYMMDD') = TO_CHAR(SYSDATE,'YYYYMMDD') ");
                 sql.AppendLine("   AND T226.KB_ZYOUTAI = :KB_ZYOUTAI2 ");
-                sql.AppendLine("   AND T226.CD_KAOTOROKU IS NOT NULL ");
-                sql.AppendLine("   AND T226.MJ_SKAOIMG IS NOT NULL ");
                 sql.AppendLine("   AND EXISTS (SELECT 1 FROM TVWL227T T227 ");
-                sql.AppendLine("               WHERE T226.CD_KAOTUTI = T227.CD_KAOTUTI ");
-                sql.AppendLine("                 AND T227.CD_CSTMR IS NOT NULL) ");
+                sql.AppendLine("               WHERE T226.CD_KAOTUTI = T227.CD_KAOTUTI) ");
 
                 command.CommandText = sql.ToString();
 

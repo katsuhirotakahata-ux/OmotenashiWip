@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz;
 using Lexus.Omotenashi.L2Biz.Service;
@@ -70,6 +71,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 //引数：画面表示モード
                 this.Model.Detail = this.Context.SC9L20145Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
+
+                this.Model.MSG20145001 = Message[Msg.MSG20145001];
 
                 Log.Info("非通知設定管理(顔認証)画面： 初期表示処理 終了");
                 return View(this.Model);

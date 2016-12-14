@@ -285,8 +285,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
-                command.Add(":MJ_RSIYO", "1");
-                command.Add(":MJ_SIYO", "1");
+                command.Add(":MJ_RSIYO", L2Constant.TVWL221MConst.MJ_RSIYO.Use);
+                command.Add(":MJ_SIYO", L2Constant.TVWL221MConst.MJ_SIYO.Use);
 
                 // 実行
                 this.Fill(dt, command);

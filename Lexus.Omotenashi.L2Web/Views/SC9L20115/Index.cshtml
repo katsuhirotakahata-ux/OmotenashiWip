@@ -69,6 +69,7 @@
         SC9L20115.SC9L20145ControllerPath = '@Url.Content("~/SC9L20145")';
     </script>
 }
+    @Html.HiddenFor(model => model.MSG20115009)
 
     <!-- Loading -->
     <div id="divLoadingIcon">
@@ -79,18 +80,6 @@
     <!-- Overlay -->
     <div id="overlay"></div>
     <!-- End Overlay -->
-
-    <!-- Header -->
-@*
-    <div id="headerArea" class="header">
-        <div class="headerLogo">
-            <img id="Logo" src="@Url.Content("~/Image/Common/Logo.png")" alt="">
-        </div>
-        <div class="headerTitle">ReceptionBoard</div>
-        <div class="dateTime"></div>
-    </div>
-*@
-    <!-- End Header -->
 
     <!-- MainArea -->
     <div id="mainArea" class="main">

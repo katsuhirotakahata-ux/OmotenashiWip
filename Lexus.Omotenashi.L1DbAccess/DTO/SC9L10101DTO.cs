@@ -100,6 +100,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string CdMokuteki { get; set; }
 
         /// <summary>
+        /// 来店目的分類
+        /// </summary>
+        [Column("KB_MOKUTEKI")]
+        public string KbMokuteki { get; set; }
+
+        /// <summary>
         /// 来店目的名称
         /// </summary>
         [Column("MJ_MOKUP")]
