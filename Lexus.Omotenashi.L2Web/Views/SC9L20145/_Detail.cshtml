@@ -14,7 +14,7 @@
                 @{
             var img = @ConfigurationManager.AppSettings["FacePicturePath"] + @item.MjSkaoimg;
                 }
-                <img src="@Url.Content(img)" />
+                <img src="@Url.Content(img)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
             </div>
         </div>
         }

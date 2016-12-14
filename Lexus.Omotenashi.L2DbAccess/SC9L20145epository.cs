@@ -70,52 +70,49 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sb.AppendLine("  CD_KAISYA = :CD_KAISYA");
                     sb.AppendLine("  and CD_TENPO = :CD_TENPO");
                     sb.AppendLine("  and DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
-                    sb.AppendLine("  AND KB_ZYOUTAI = '9'");
+                    sb.AppendLine("  AND KB_ZYOUTAI = '" + L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete + "'");
                     sb.AppendLine("ORDER BY");
                     sb.AppendLine("  CD_KAOTUTI desc");
+
+                    // パラメータ構築
+                    command.Add(":CD_KAISYA", kaisyaCd);
+                    command.Add(":CD_TENPO", tenpoCd);
+                    command.Add(":DT_KAOTUTI1", DateTime.Today);
+                    command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
                 }
                 else
                 {
-                    //非通知
-                    sb.AppendLine("SELECT");
-                    sb.AppendLine("  TVWL226T.CD_KAOTUTI");
-                    sb.AppendLine("  , TVWL226T.CD_KAISYA");
-                    sb.AppendLine("  , TVWL226T.CD_TENPO");
-                    sb.AppendLine("  , TVWL226T.DT_KAOTUTI");
-                    sb.AppendLine("  , TVWL226T.CD_KAOTOROKU");
-                    sb.AppendLine("  , TVWL226T.MJ_SKAOIMG");
-                    sb.AppendLine("  , TVWL226T.MJ_LKAOIMG");
-                    sb.AppendLine("  , TVWL226T.KB_ZYOUTAI");
-                    sb.AppendLine("  , TVWL226T.DT_SAKUSEI");
-                    sb.AppendLine("  , TVWL226T.DT_KOSIN");
-                    sb.AppendLine("  , TVWL226T.CD_SKSISYA");
-                    sb.AppendLine("  , TVWL226T.CD_KSNSYA");
-                    sb.AppendLine("  , TVWL226T.CD_SKSIKINO");
-                    sb.AppendLine("  , TVWL226T.CD_KSNKINO");
-                    sb.AppendLine("  , TVWL229T.CD_KAOHTT");
-                    sb.AppendLine("FROM");
-                    sb.AppendLine("  TVWL226T");
-                    sb.AppendLine("  INNER JOIN TVWL229T");
-                    sb.AppendLine("    ON TVWL226T.CD_KAISYA = TVWL229T.CD_KAISYA");
-                    sb.AppendLine("    AND TVWL226T.CD_TENPO = TVWL229T.CD_TENPO");
-                    sb.AppendLine("    AND TVWL226T.CD_KAOTUTI = TVWL229T.CD_KAOTUTI");
-                    sb.AppendLine("WHERE");
-                    sb.AppendLine("  TVWL226T.CD_KAISYA = :CD_KAISYA");
-                    sb.AppendLine("  AND TVWL226T.CD_TENPO = :CD_TENPO");
-                    sb.AppendLine("  AND TVWL226T.DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
-                    sb.AppendLine("  AND TVWL226T.KB_ZYOUTAI = '8'");
-                    sb.AppendLine("ORDER BY");
-                    sb.AppendLine("  TVWL229T.CD_KAOHTT DESC");
-                    sb.AppendLine("  , TVWL229T.CD_KAOTUTI DESC");
+                    //非通知                
+                    sb.AppendLine(" SELECT T1.CD_KAOHTT "); 
+                    sb.AppendLine("      , T2.CD_KAOTUTI ");
+                    sb.AppendLine("      , T2.CD_KAISYA ");
+                    sb.AppendLine("      , T2.CD_TENPO ");
+                    sb.AppendLine("      , T2.DT_KAOTUTI ");
+                    sb.AppendLine("      , T2.CD_KAOTOROKU ");
+                    sb.AppendLine("      , T2.MJ_SKAOIMG ");
+                    sb.AppendLine("      , T2.MJ_LKAOIMG ");
+                    sb.AppendLine("      , T2.KB_ZYOUTAI ");
+                    sb.AppendLine("      , T2.DT_SAKUSEI ");
+                    sb.AppendLine("      , T2.DT_KOSIN ");
+                    sb.AppendLine("      , T2.CD_SKSISYA ");
+                    sb.AppendLine("      , T2.CD_KSNSYA ");
+                    sb.AppendLine("      , T2.CD_SKSIKINO ");
+                    sb.AppendLine("      , T2.CD_KSNKINO ");
+                    sb.AppendLine("   FROM TVWL229T T1 ");
+                    sb.AppendLine("   LEFT JOIN TVWL226T T2 ");
+                    sb.AppendLine("     ON T1.CD_KAOTUTI = T2.CD_KAOTUTI ");
+                    sb.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
+                    sb.AppendLine("    AND T2.CD_TENPO = :CD_TENPO ");
+                    sb.AppendLine("  ORDER BY ");
+                    sb.AppendLine("        T1.CD_KAOHTT DESC ");
+                    sb.AppendLine("      , T1.CD_KAOTUTI DESC ");
+
+                    // パラメータ構築
+                    command.Add(":CD_KAISYA", kaisyaCd);
+                    command.Add(":CD_TENPO", tenpoCd);
                 }
 
                 command.CommandText = sb.ToString();
-
-                // パラメータ構築
-                command.Add(":CD_KAISYA", kaisyaCd);
-                command.Add(":CD_TENPO", tenpoCd);
-                command.Add(":DT_KAOTUTI1", DateTime.Today);
-                command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
 
                 // 実行
                 this.Fill(dt, command);
