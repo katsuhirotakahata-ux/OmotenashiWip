@@ -462,3 +462,9 @@ function getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown) {
         return XMLHttpRequest.statusText;
     }
 }
+
+$(function () {
+    // 半角カナの入力制御
+    Common.setKanabox($('.kanasei'), 30);
+    Common.setKanabox($('.kanamei'), 30);
+});
