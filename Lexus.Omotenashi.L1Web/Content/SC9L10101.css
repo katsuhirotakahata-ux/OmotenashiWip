@@ -1,8 +1,8 @@
 ﻿#menu {
     height: 90px;
     margin-top: 5px;
-    margin-left: 0.5vw;
-    margin-right: 0.5vw;
+    margin-left: 9px;
+    margin-right: 9px;
     margin-bottom: 5px;
     background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
     background: -webkit-linear-gradient(#000, #303030);
@@ -12,12 +12,12 @@
 }
 
 .calendar-control {
-    width:11vw;
+    width:211px;
     text-align:center;
     float:left;
 }
 .calendar-control input {
-    width:10vw;
+    width:192px;
     height:50px;
     margin-top:20px;
     font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
@@ -29,9 +29,9 @@
 }
 
 .schedule-number-box {
-    width:30.5vw;
-    border-left: 0.5vw solid #595959;
-    border-right: 0.5vw solid #595959;
+    width:585px;
+    border-left: 9px solid #595959;
+    border-right: 9px solid #595959;
     height:90px;
     float:left;
     background-color: #595959;
@@ -55,14 +55,14 @@
 .schedule-number-total {
     margin-top:5px;
     float:left;
-    width:7.5vw;
+    width:144px;
     height: 39px;
     text-align:center;
 
 }
 .schedule-number-name {
     float:left;
-    width:5.5vw;
+    width:105px;
     border-left: 1px solid #c0c0c0;
     text-align:center;
     height:44px;
@@ -71,22 +71,22 @@
 }
 .schedule-number-num {
     float:left;
-    width:5.5vw;
+    width:105px;
     border-left: 1px solid #c0c0c0;
     text-align:center;
     height:44px;
 }
 
 .filter-box {
-    width:29vw;
-    margin-left:3.5vw;
+    width:556px;
+    margin-left:67px;
     height:90px;
     float:left;
     text-align:center;
 }
 .filter,
 .sabFilter{
-    width:12vw;
+    width:230px;
     height:50px;
     margin-top:20px;
     font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
@@ -94,7 +94,7 @@
 }
 #okyaku {
     margin-top:20px;
-    width:10vw;
+    width:192px;
     height:50px;
     font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
     font-size:20px;
@@ -111,7 +111,7 @@
 }
 
 .button-box {
-    width:25vw;
+    width:480px;
     height:90px;
     float:left;
     text-align:center;
@@ -123,15 +123,15 @@
 }
 
 #chip-list {
-    height:83vh;
+    height:915px;
     overflow-y:auto;
     overflow-x:hidden;
 }
 .reservation-chip {
-    width:98vw;
+    width:1881px;
     height:145px;
-    margin-left:0.5vw;
-    margin-right:0.5vw;
+    margin-left:9px;
+    margin-right:9px;
     margin-bottom:5px;
     border-radius: 10px 10px;
     overflow:hidden;
@@ -150,7 +150,7 @@
 }
 .chip-date {
     float:left;
-    width:7vw;
+    width:134px;
     height:145px;
 }
 .chip-time {
@@ -162,7 +162,7 @@
 
 .chip-okyakusama {
     float:left;
-    width:29vw;
+    width:556px;
 }
 .chip-okyakusama-name {
     height:95px;
@@ -183,21 +183,21 @@
 }
 .chip-car-syamei {
     padding-top:15px;
-    width:5vw;
+    width:96px;
     height:50px;
     font-size:25px;
     float:left;
 }
 .chip-car-color {
     padding-top:15px;
-    width:5vw;
+    width:96px;
     height:50px;
     font-size:25px;
     float:left;
 }
 
 .chip-content {
-    width:28vw;
+    width:537px;
     float:left;
 }
 .chip-work {
@@ -217,13 +217,13 @@
 }
 .chip-responsible {
     float:left;
-    width:20vw;
+    width:384px;
 }
 .chip-tenpo-name {
     margin-top:5px;
     height:45px;
     text-align:center;
-    width:6vw;
+    width:115px;
 }
 .chip-sc {
     height:45px;
@@ -231,7 +231,7 @@
 .chip-sc-title {
     text-align:right;
     float:left;
-    width:6vw;
+    width:115px;
 }
 .chip-sc-name {
     text-align:left;
@@ -243,7 +243,7 @@
 .chip-service-title {
     text-align:right;
     float:left;
-    width:6vw;
+    width:115px;
 }
 .chip-service-name {
     text-align:left;
@@ -251,7 +251,7 @@
 }
 .chip-notice {
     float:left;
-    width:4vw;
+    width:76px;
 }
 .chip-consideration {
     height:45px;
@@ -264,7 +264,7 @@
 }
 .chip-other {
     float:left;
-    width:4vw;
+    width:76px;
 }
 .chip-todo {
     height:70px;
@@ -273,55 +273,172 @@
     height:70px;
 }
 
+/* グラフ固有スタイル */
+.graph-dialog-popup {
+  display: none;
+  height: 1080px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 1920px;
+}
+
 .graph-day {
-    font-size:25px;
-    text-align:left;
-    width:30%;
-    float:left;
-    padding-top:10px;
-    padding-left:10px;
+  font-size: 25px;
+  left: 70px;
+  position: absolute;
+  text-align: left;
+  top: 35px;
 }
-.graph-title {
-    text-align:center;
-    width:40%;
-    float:left;
-}
-.graph-button {
-    text-align:right;
-    width:30%;
-    float:left;
-}
-.graph-button img {
-    height:45px;
-    margin-top:10px;
-    margin-right:10px;
-}
+
 .graph-body {
-    width:84%;
-    height:83vh;
-    margin-top:1vh;
-    margin-left:8%;
-    margin-right:8%;
-    padding-top:5vh;
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
-    background: -webkit-linear-gradient(#000, #303030);
-    background: -ms-linear-gradient(#000, #303030);
-    background: linear-gradient(#000, #303030);
+  background: none;
 }
-.graph-num {
-    float:left;
-    width:5%;
-    height:85%;
-    font-size:27px;
-    text-align:right;
+
+.graph-body-out {
+  height: 100%;
+  padding: 20px 100px 100px 100px;
+  position: relative;
+  width :100%;
 }
+
+.graph-body-in {
+  background-color: #000;
+  height: 100%;
+  padding: 10px;
+  width: 100%;
+}
+
+.graph-count-area {
+  float: left;
+  font-size: 27px;
+  height: 85%;
+  text-align: right;
+  width: 5%;
+}
+
+.graph-count-offset {
+  height: 7%;
+}
+
+.graph-count-num {
+  color: #fff;
+  height: 10%;
+  margin-right: 20%;
+}
+
+.graph-main-area {
+  float: left;
+  height: 100%;
+  width: 75%;
+}
+
+.graph-chart-area {
+  height: 85%;
+  width: 100%;
+}
+
+.graph-chart-table {
+  border-collapse: collapse;
+  height: 100%;
+  width: 100%;
+}
+
+.graph-left-space {
+  width: 4px;
+}
+
+.graph-y-axis {
+  background-color: #888;
+  width: 2px;
+}
+
+.graph-cell {
+  border-left: solid 2px;
+  border-right: solid 2px;
+  color: #000;
+  margin: 3px;
+  width: 9px;
+}
+
+.graph-extension-line {
+  background-color: #888;
+  height: 2px;
+}
+
+.graph-service {
+  background-color: orange;
+}
+
+.graph-sensya {
+  background-color: blue;
+}
+
+.graph-syodan {
+  background-color: green;
+}
+
+.graph-sonota {
+  background-color: lightgreen;
+}
+
+.graph-time-area {
+  height: 15%;
+  padding-left: 12px;
+  width: 100%;
+}
+
+.graph-time-table {
+  color: white;
+  font-size: 25px;
+  height: 100%;
+  margin-top: 50px;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.graph-time-min {
+  transform: rotate(-90deg)translateX(0.625em);
+}
+
+.graph-time {
+  transform:rotate(-90deg);
+}
+
+.graph-time-other {
+  transform: translateY(-2em);
+}
+
+.graph-legend {
+  position: absolute;
+  bottom: 200px;
+  height: 300px;
+  right: 20px;
+  width: 300px;
+}
+
+.graph-legend-mark {
+  float: left;
+  height: 18px;
+  margin: 8px;
+  width: 18px;
+}
+
+.graph-legend-name {
+  color: #fff;
+  margin: 20px 0;
+}
+
+  .graph-legend-name:after {
+    clear: both;
+  }
 
 /* 予約詳細画面固有スタイル */
 .details-dialog-popup {
   display: none;
-  height: 100%;
+  height: 1080px;
   left: 0;
   position: absolute;
   top: 0;
-  width: 100%;
+  width: 1920px;
 }

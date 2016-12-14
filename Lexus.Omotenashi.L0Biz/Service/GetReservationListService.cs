@@ -75,6 +75,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 ReservationModel reservationModel = new ReservationModel
                 {
+                    CdYoyaku = dto.CdYoyaku,
                     CdKaisya = dto.CdKaisya,
                     CdTenpo = dto.CdTenpo,
                     CdOkyaku = dto.CdOkyaku,
@@ -97,10 +98,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     MjMokup = dto.MjMokup,
                     CdNyushukko = dto.CdNyushukko,
                     MjDaisyame = dto.MjDaisyame,
-                    //KjDrikusim = dto.KjDrikusim,
-                    //KbDnosyasyu = dto.KbDnosyasyu,
-                    //CdDnogyotai = dto.CdDnogyotai,
-                    //NoDnoseiri = dto.NoDnoseiri,
                     KjHantenpo = dto.KjHantenpo,
                     KjTanto = dto.KjTanto,
                     KjMeka = dto.KjMeka,

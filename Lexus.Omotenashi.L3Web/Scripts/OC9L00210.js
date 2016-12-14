@@ -73,14 +73,16 @@ OC9L00210.staffList = new Array();
  * @param {number} todoId - ToDoリストID (無い場合は null)
  * @param {number} yoyakuId - 予約ID (来店予定と紐付ける情報)
  * @param {number} rttCd - 来店通知ID (来店通知と紐付ける情報)
+ * @param {string} tabName - 初期状態で表示するタブ名
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00210.load = function(kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd) {
+OC9L00210.load = function(kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd, tabName) {
   OC9L00210.kaisyaCd = kaisyaCd;
   OC9L00210.tenpoCd = tenpoCd;
   OC9L00210.todoId = todoId;
   OC9L00210.yoyakuId = yoyakuId;
   OC9L00210.rttCd = rttCd;
+  OC9L00210.activeTab(tabName);
   var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
@@ -430,6 +432,32 @@ OC9L00210.adjustTabSize = function() {
   $('#OC9L00210-tc3').height(h);
   $('#OC9L00210-tc4').height(h);
   $('#OC9L00210-tc5').height(h);
+};
+
+/**
+ * 指定したタブ名のタブをアクティブにする
+ * @param {string} tabName - タブ名
+ */
+OC9L00210.activeTab = function(tabName) {
+  var tabIndex;
+  switch (tabName) {
+    case OC9L00210.PROC_NAME.WELCOME:
+      tabIndex = 0;
+      break;
+    case OC9L00210.PROC_NAME.IN_STORE:
+      tabIndex = 1;
+      break;
+    case OC9L00210.PROC_NAME.FORWARDING:
+      tabIndex = 2;
+      break;
+    case OC9L00210.PROC_NAME.DELIVERY:
+      tabIndex = 3;
+      break;
+    default:
+      tabIndex = 4;
+      break;
+  }
+  $('#OC9L00210-tab').tabs({ active: tabIndex });
 };
 
 /**

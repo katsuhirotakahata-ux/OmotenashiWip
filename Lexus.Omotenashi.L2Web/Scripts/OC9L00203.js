@@ -455,7 +455,7 @@ var selectId = '';
                 date = new Date($('#' + inst.id).val());
               } else {
                 date = new Date();
-                $('#' + inst.id).val(date.getFullYear() + '/' + ('0' + date.getMonth()).slice(-2) + '/' + ('0' + date.getDate()).slice(-2));
+                $('#' + inst.id).val(this.formatDate(this._get(inst, 'dateFormat'), date, this._getFormatConfig(inst)));
               }
               dateStr = this.formatDate(altFormat, date, this._getFormatConfig(inst));
               inst.trigger = $('<input type="button" />').addClass(inst.id).val(dateStr);

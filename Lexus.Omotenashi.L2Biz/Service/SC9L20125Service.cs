@@ -129,6 +129,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
                 // SC9L30302 お客様行先管理へのPush通知
                 SendPushToSC9L30302(l0SvcCnt, kaisyaCd, tenpoCd, "4220", raitenInfo.CdRtt);
+
+                // AppleWatchへのPush通知
+                SendPushToAppleWatch(l0SvcCnt, kaisyaCd, tenpoCd, "2120", raitenInfo.CdRtt);
             }
 
             // SC9L20125 非通知管理設定へのPush通知
@@ -239,6 +242,25 @@ namespace Lexus.Omotenashi.L2Biz.Service
             SendPushCommon(svcCon, kaisyaCd, tenpoCd, tutiId, param);
         }
 
+        /// <summary>
+        /// AppleWatchへの通知処理
+        /// </summary>
+        /// <param name="svcCon">L0ServiceContext</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="tutiId">通知ID</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        private void SendPushToAppleWatch(L0ServiceContext svcCon, string kaisyaCd, string tenpoCd, string tutiId, decimal raitenTutiId)
+        {
+            // パラメータ作成
+            Dictionary<string, string> param = new Dictionary<string, string>();
+
+            // 来店通知ID
+            param.Add("TUTI", raitenTutiId.ToString());
+
+            // Push通知
+            SendPushCommon(svcCon, kaisyaCd, tenpoCd, tutiId, param);
+        }
         #endregion
     }
 }

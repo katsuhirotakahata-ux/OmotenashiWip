@@ -185,7 +185,7 @@
                         resvState = item.MjKatudo;
                         loanerTitle = "代車";
                         loanerName = Model.GetDisplayValue(item.MjDaisha);
-                        loanerRegName = Model.GetDisplayValueOfSeiriNo(item.NoDnoseiri);
+                        //loanerRegName = Model.GetDisplayValueOfSeiriNo(item.NoDnoseiri);
                     }
                         
                         <li>
@@ -195,7 +195,7 @@
                         <li>@loanerTitle</li>
                         <li>
                             <div class="loanerName Ellipsis">@loanerName</div>
-                            <div class="loanerRegName Ellipsis">@loanerRegName</div>
+                            @*<div class="loanerRegName Ellipsis">@loanerRegName</div>*@
                         </li>
                     }
                 </ul>
@@ -233,19 +233,45 @@
                             if (L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete.Equals(item.CdUkest))
                             {
                                 <!-- Watchで来店目的入力済みの場合 -->
-                                <select class="visitPurposeSel">
-                                    @foreach (var rmItem in Model.RaitenMokutekiList)
-                                    {
-                                        if (rmItem.CdMokuteki == item.CdUmokuteki)
+                                if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(item.FgYotei))
+                                {
+                                    <!-- 予約無しの場合 -->
+                                    <select class="visitPurposeSel">
+                                        @if (item.CdUmokuteki == "99")
                                         {
-                                            <option value="@rmItem.CdMokuteki" selected>@rmItem.MjMokuteki</option>
+                                            <!-- Watchでその他が選択された場合 -->
+                                            <option value="00" selected></option>
+                                            foreach (var rmItem in Model.RaitenMokutekiList)
+                                            {
+                                                <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                            }
                                         }
                                         else
                                         {
-                                            <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                            <!-- Watchでその他以外が選択された場合 -->
+                                            <option value="00"></option>
+                                            foreach (var rmItem in Model.RaitenMokutekiList)
+                                            {
+                                                if (rmItem.CdMokuteki == item.CdUmokuteki)
+                                                {
+                                                    <option value="@rmItem.CdMokuteki" selected>@rmItem.MjMokuteki</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                                }
+                                            }
                                         }
-                                    }
-                                </select>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <!-- 予約有の場合 -->
+                                    <select class="visitPurposeSel" disabled>
+                                        <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
+                                    </select>
+                                }
+
                                 if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
                                 {
                                     <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="1">待ち</div>
@@ -262,19 +288,19 @@
                             else
                             {
                                 <!--未処理又はお出迎え中の場合 -->
-                            
                                 if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(item.FgYotei))
                                 {
                                     <select class="visitPurposeSel">
-                                        @foreach (var rmItem in Model.RaitenMokutekiList)
+                                        <option value="00"></option>
+                                        @for (int i = 0; i < Model.RaitenMokutekiList.Count(); i++)
                                         {
-                                            if (rmItem.CdMokuteki == "20")
+                                            if (i == 0)
                                             {
-                                                <option value="@rmItem.CdMokuteki" selected>@rmItem.MjMokuteki</option>
+                                                <option value="@Model.RaitenMokutekiList[i].CdMokuteki" selected>@Model.RaitenMokutekiList[i].MjMokuteki</option>
                                             }
                                             else
                                             {
-                                                <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
+                                                <option value="@Model.RaitenMokutekiList[i].CdMokuteki">@Model.RaitenMokutekiList[i].MjMokuteki</option>
                                             }
                                         }
                                     </select>

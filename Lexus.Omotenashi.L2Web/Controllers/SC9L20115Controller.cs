@@ -48,7 +48,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             public static readonly Dictionary<string, string> RitenChipDelete = new Dictionary<string, string>()
             {
                 {"SC9L20115", "2120"},
-                {"SC9L30302", "4200"}
+                {"SC9L30302", "4200"},
+                {"AppleWatch", "2120"}
             };
 
             /// <summary>
@@ -162,8 +163,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.isDispGKSetting = set.SettingValue.Trim();
                 }
 
-                // なせかIndex関数でメッセージの取得処理をやっておかないとメッセージが表示できない。。。
-                var sss = Message[Msg.MSG20115002];
+                this.Model.MSG20115009 = Message[Msg.MSG20115009];
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
                 return View(this.Model);

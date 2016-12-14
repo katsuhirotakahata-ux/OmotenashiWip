@@ -27,7 +27,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <returns>eケア情報</returns>
-        public ActionResult Load(string kaisyaCd, int vclCd, int cstmrCd)
+        public ActionResult Load(string kaisyaCd, decimal vclCd, decimal cstmrCd)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}", kaisyaCd, vclCd, cstmrCd));

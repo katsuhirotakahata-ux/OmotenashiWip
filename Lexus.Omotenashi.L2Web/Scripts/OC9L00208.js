@@ -164,9 +164,9 @@ $(function() {
   $('.OC9L00208-car-portal').click(function() {
     var url = $('.' + OC9L00208.SELECTED_LIST_ROW).find('.url').val();
     if (url) {
-      window.location.href = url;
+      window.open(url, 'popupSmb', 'width=400, height=300, menubar=no, toolbar=no, scrollbars=yes');
     } else if (OC9L00208.listUrl) {
-      window.location.href = OC9L00208.listUrl;
+      window.open(OC9L00208.listUrl, 'popupSmb', 'width=400, height=300, menubar=no, toolbar=no, scrollbars=yes');
     }
   });
 });
