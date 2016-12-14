@@ -188,11 +188,11 @@ OC9L00213.setModel = function (data) {
             traditional: true
         }).done(function (data) {
             $("#FaceAddList").html(data);
-        $('#overlay').show();
+            $('#overlay').show();
             $('#FaceAddList').show();
         }).fail(function (data) {
         }).always(function (data) {
-    });
+        });
     });
 
     //face

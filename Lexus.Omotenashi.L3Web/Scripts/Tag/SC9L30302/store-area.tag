@@ -121,6 +121,12 @@
                  }
              } 
          }
+         var comp = function(a, b) {
+             return a.dispAreaNo[0] - b.dispAreaNo[0];
+         };
+         self.first.sort(comp);
+         self.second.sort(comp);
+         self.third.sort(comp);
          self.storeCategory = opts.category;
      }
 

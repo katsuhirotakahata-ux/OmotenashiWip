@@ -234,10 +234,10 @@
         <div class="L30302-block L30302-chip-area" style="width: {visitorWidth}px;">
             <div id="L30302-chip-scroll-{area.areaCd}" class="L30302-block L30302-chip-area-inner" style="width: {visitorWidth + 17}px;">
                 <div class="L30302-block L30302-visitor" each="{visitors}">
-                    <div if="{teaServing == 0 || area.category == '02'|| area.category == '03'}">
+                    <div if="{teaRequire == '1' || teaServing == '0' || area.category == '02'|| area.category == '03'}">
                         <chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></chip>
                     </div>
-                    <div if="{teaServing == 1 && area.category != '02' && area.category != '03'}">
+                    <div if="{teaRequire == '0' && teaServing == '1' && area.category != '02' && area.category != '03'}">
                         <large-chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></large-chip>
                     </div>
                 </div>
@@ -435,7 +435,7 @@
                  return 1;
              }
              else {
-                 return visitor.teaServing == 1 ? 2 : 1;
+                 return visitor.teaServing == '1' && visitor.teaRequire == '0' ? 2 : 1;
              }
          };
 
@@ -453,7 +453,7 @@
              var h = getHeight(elm);
              // 現在の行の許容量を計算
              var maxChip = 0;
-             if (row[0] != null) {
+             if (row[013030206] != null) {
                  maxChip = getHeight(row[0]) * self.area.columnSpan;
              }
              else {
@@ -485,12 +485,19 @@
          // 自動呈茶指示
          var now = new Date();
          self.visitors.forEach(function (visitor) {
-             if (!L3Common.isNullOrEmpty(visitor.nextTeicyaDate)) {
-                 var nt = new Date(parseInt(visitor.nextTeicyaDate.replace("/Date(", "").replace(")/",""), 10));
-                 if (nt.getTime() < now.getTime()) {
-                     visitor.teaServing = '1';
+            if (visitor.teaRequire == '0') {
+                 if (!L3Common.isNullOrEmpty(visitor.nextTeicyaDate)) {
+                     var nt = new Date(parseInt(visitor.nextTeicyaDate.replace("/Date(", "").replace(")/",""), 10));
+                     if (nt.getTime() < now.getTime()) {
+                         visitor.teaServing = '1';
+                     }
+                     else {
+                         setTimeout(function () {
+                             visitor.teaServing = '1';
+                         }, nt.getTime() - now.getTime());
+                     }
                  }
-             }
+            }
          });
 
          // 呈茶指示のあるものを先頭に並び替え
@@ -610,8 +617,8 @@
                  prev: data.areaCd,
                  next: self.areaCd,
                  tsiji: (self.app.areas[data.areaCd].category == '02' ||
-                         self.app.areas[data.areaCd].category == '03') && 
-                        (self.app.areas[self.areaCd].category != '02' && 
+                         self.app.areas[data.areaCd].category == '03') &&
+                        (self.app.areas[self.areaCd].category != '02' &&
                          self.app.areas[self.areaCd].category != '03')
              };
 

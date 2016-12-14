@@ -578,3 +578,24 @@
 .facebtn {
     background-color:#4c4c4c;
 }
+
+#SC9L20116_Loading {
+  left: 0px;
+  top: 0px;
+  width: 1920px;
+  height: 1080px;
+  display: none;
+  position: relative;
+  border-radius: 10px;
+  opacity: 0.6;
+  background-color: black;
+  -webkit-tap-highlight-color: #000000;
+}
+
+#SC9L20116_imgLoadingIcon {
+	animation:LoadingAnimation2 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
+}
+@keyframes LoadingAnimation2 {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
+}

@@ -1,6 +1,7 @@
 ﻿using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -27,17 +28,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <returns>eケア情報</returns>
-        public object Load(string kaisyaCd, int vclCd, int cstmrCd)
+        public ActionResult Load(string kaisyaCd, decimal vclCd, decimal cstmrCd)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}", kaisyaCd, vclCd, cstmrCd));
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00208", this.Context);
             var ecare = l0Context.CustomerDetailsService.LoadCustomerDetailsECare(kaisyaCd, vclCd, cstmrCd);
+            var content = Content(JsonConvert.SerializeObject(ecare), "application/json");
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
-            return ecare;
+            return content;
         }
 
         /// <summary>

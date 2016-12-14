@@ -17,6 +17,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
     public class GetReservationBatchService : BaseService<L1ServiceContext, L1DbAccessContext>, IGetReservationBatchService
     {
         #region 定数定義
+        // プログラムID定数
+        const string strProgramId = "BC9L10104";
+
         // 納車区分定数定義
         const string strMati = "0";
         const string strNobiki = "1";
@@ -81,16 +84,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
             strCurrentDate = "20160901";
             strLastestDatefrom = "2016/08/01 16:05:00";
 #endif
+
             // SMB、ai21、i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
             var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
 
             // 抽出件数をログ出力
             Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
 
+            // 設定値マスタから業務ブロック=「L0:共通」の中で顧客予備区分のものをコード順に上位2件取得する
+            var yobiList = GetYobiKubunList(strKaisya, strTenpo);
+
             // 項目編集してDBに書き込む
             foreach (GetReservationBatchDTO dto in Getlist)
             {
-                EditDetails(strCurrentDate, GetLastest, dto);
+                EditDetails(strCurrentDate, GetLastest, dto, yobiList);
             }
 
             // 最新更新日マスタを更新
@@ -103,30 +110,35 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="strCurrentDate">処理日時</param>
         /// <param name="GetLastest">最新更新日</param>
         /// <param name="dto">GetReservationBatchDTO</param>
-        private void EditDetails(string strCurrentDate, LastestUpdateDTO GetLastest, GetReservationBatchDTO dto)
+        private void EditDetails(string strCurrentDate, LastestUpdateDTO GetLastest, GetReservationBatchDTO dto, List<SettingMasterModel> yobiList)
         {
             ReservationDTO update = new ReservationDTO();
 
-            // 会社、店舗、お客様コード
+            // 会社、店舗
             update.CdKaisya = dto.CdKaisya;
             update.CdTenpo = dto.CDTENPO.PadRight(tenpoItemLength);
 
-            update.CdOkyaku = string.Empty;
-            if (!string.IsNullOrEmpty(dto.CDOKYAKU))
-            {
-                update.CdOkyaku = dto.CDOKYAKU;
-            }
+            // お客様コード
+            update.CdOkyaku = dto.CDOKYAKU ?? string.Empty;
+
             // 電話番号
             update.NoTel = dto.NOTEL ?? string.Empty;
 
             // SMB予約ID
             update.CdSmbyoyaku = dto.CDRAITENID.PadLeft(raitenIdItemLength, '0');
 
-            // 顧客ID、車両ID、ToDoID
-            GetCstmr(dto);
-            update.CdCstmr = dto.CDCSTMR.ToString();    //krti:strange converting
+            // 顧客ID検索
+            GetCstmr(dto, yobiList);
+            update.CdCstmr = dto.CDCSTMR.HasValue ? dto.CDCSTMR.ToString() : string.Empty;
+
+            // 車両ID検索
             GetVcl(dto);
-            update.CdVcl = dto.CDVCL.ToString();        //krti:strange converting
+            update.CdVcl = dto.CDVCL.HasValue ? dto.CDVCL.ToString(): string.Empty;
+
+            // 顧客車両関連付
+            CreateKokyakuSyaryoRelation(dto);
+
+            // ToDoID
             update.CdTodoid = "";
 
             // 来店予定日、予定時間、引渡予定日、引渡時間の編集
@@ -141,6 +153,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                     break;
+
                 // 納引
                 case strNobiki:
                     update.DtYoyaku = dto.HDATE;
@@ -148,6 +161,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.DdHkyotei = dto.NDATE;
                     update.TmHkyotei = dto.NTIME;
                     break;
+
                 // 納車
                 case strNousya:
                     update.DtYoyaku = dto.DDYOTEI;
@@ -155,6 +169,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.DdHkyotei = dto.NDATE;
                     update.TmHkyotei = dto.NTIME;
                     break;
+
                 // 引取
                 case strHikitori:
                     update.DtYoyaku = dto.HDATE;
@@ -162,6 +177,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                     break;
+
                 // 預り
                 case strAzukari:
                     update.DtYoyaku = dto.DDYOTEI;
@@ -169,6 +185,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                     break;
+
                 default:
                     update.DtYoyaku = dto.DDYOTEI;
                     update.TmYotei = dto.TMYOTEI;
@@ -176,6 +193,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                     break;
             }
+
             // お客様名カナ（ユーティリティを使用）
             update.KnOkyakuse = dto.KNOKYAKUSE ?? string.Empty;
             update.KnOkyakume = dto.KNOKYAKUME ?? string.Empty;
@@ -271,6 +289,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.StallKjSyainmei = dto.STALLKJSYAINMEI;
                 }
             }
+
             // ストール単位
             else if (!string.IsNullOrEmpty(dto.STALLSYAINM))
             {
@@ -313,13 +332,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 「入庫：1」＋「納車区分：0～5」を設定（活動名称マスタに準拠）
                 update.CdNyushukko = strNyuko + dto.KBNOUSYA;
             }
+            
             // 使用者
             update.MjSiyosya = dto.MJSIYOSYA ?? string.Empty;
 
             // ステータス (来店予定「01」を設定　insert時は格納するが、update時は格納しない）
             update.CdStatus = strStatusRaitenyotei;
 
-            //本人と家族の生年月日から誕生日フラグを設定する
+            // 本人と家族の生年月日から誕生日フラグを設定する
             if (IsBirthdayRecent(dto))
             {
                 update.KbExtbirth = "1";
@@ -329,7 +349,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.KbExtbirth = "0";
             }
 
-            //eケアフラグ
+            // eケアフラグ
             if (IsApplyEcare(dto, strCurrentDate))
             {
                 update.KbExtecare = "1";
@@ -339,7 +359,29 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.KbExtecare = "0";
             }
 
-            update.KbExtvip = "0";
+            // 顧客予備区分10件のDictionaryを取得する
+            var dicYobi = dto.GetDicKbkyayobi();
+
+            // 顧客予備区分から○特フラグを設定する
+            foreach (var item in yobiList)
+            {
+                var key = item.SettingValue ?? string.Empty;
+                if (string.IsNullOrEmpty(key))
+                {
+                    update.KbExtvip = "0";
+                }
+                else if (string.IsNullOrEmpty(dicYobi[key]))
+                {
+                    update.KbExtvip = "0";
+                }
+                else
+                {
+                    update.KbExtvip = "1";
+
+                    //yobiListは想定2件で、1件目が1で2件目が0となってもフラグは1とするため、上書きされないためにbreakする
+                    break;
+                }
+            }
 
             // 来店目的 サービスカテゴリ名称を来店目的に格納
             update.CdMokuteki = strRaitenOther;
@@ -355,17 +397,38 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     update.CdMokuteki = strRaitenService;
                 }
             }
+            
             // 通知用来店目的名称の編集
-            //string strSvkategrCd = dto.CDSVKATEGR.PadRight(svkategrLength);
-            string smbSyohin = dto.NOSYOHIN;
             update.MjMokua = string.Empty;
             update.MjMokup = string.Empty;
 
-            var GetRaitenmokuteki = this.DbContext.GetRaitenMokutekiConversion.GetRaitenMokutekiConversion(dto.CdKaisya, dto.CDTENPO, dto.NOSYOHIN);
-            if (GetRaitenmokuteki != null)
+            if (dto.CDSRCSYS == 1)
             {
-                update.MjMokua = GetRaitenmokuteki.MjMokua ?? string.Empty;
-                update.MjMokup = GetRaitenmokuteki.MjMokup ?? string.Empty;
+                // SMB目的名称
+                var GetRaitenmokuteki = this.DbContext.GetRaitenMokutekiConversion.GetRaitenMokutekiConversion(dto.CdKaisya, dto.CDTENPO, dto.NOSYOHIN);
+                if (GetRaitenmokuteki != null)
+                {
+                    update.MjMokua = GetRaitenmokuteki.MjMokua ?? string.Empty;
+                    update.MjMokup = GetRaitenmokuteki.MjMokup ?? string.Empty;
+                }
+            }
+            else if (dto.CDSRCSYS == 2)
+            {
+                // ICJ目的名称
+                if (dto.CDACTITEM == "0")
+                {
+                    update.MjMokua = dto.KJKMNM ?? string.Empty;
+                    update.MjMokup = dto.KJKMNM ?? string.Empty;
+                }
+                else
+                {
+                    update.MjMokua = dto.KJKIKKAKE ?? string.Empty;
+                    update.MjMokup = dto.KJKIKKAKE ?? string.Empty;
+                }
+            }
+            else if (dto.CDSRCSYS == 3)
+            {
+                // NOA目的名称
             }
 
             // おもてなし「来店予定リストＤＢ」更新呼び出し
@@ -393,6 +456,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         this.DbContext.Updreservation.UpdReservation(update);
                         break;
+            
                     // 納車
                     case strNousya:
                         // 納車日時を設定、活動は「納車」を設定
@@ -404,6 +468,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         this.DbContext.Updreservation.UpdReservation(update);
                         break;
+                    
                     // 引取
                     case strHikitori:
                         // 出庫日時を設定、活動は「引渡」を設定
@@ -415,6 +480,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                         update.CdSmbyoyaku = strNewRaitenId + dto.CDRAITENID.PadLeft(newraitenIdItemLength, '0');
                         this.DbContext.Updreservation.UpdReservation(update);
                         break;
+
                     // 預り
                     case strAzukari:
                         // 出庫日時を設定、活動は「引渡」を設定
@@ -472,7 +538,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             int beforeDays = -7;
             int afterDays = 7;
 
-            //現在日時を日付型に変換
+            //現在日時をDatetime変換
             string formattedToday = string.Format("{0}/{1}/{2}", yoteibi.Substring(0, 4), yoteibi.Substring(4, 2), yoteibi.Substring(6, 2));
             DateTime dtToday;
             if (!DateTime.TryParse(formattedToday, out dtToday))
@@ -573,14 +639,23 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="dto"></param>
         private void GetVcl(GetReservationBatchDTO dto)
         {
+            if (!dto.CDCSTMR.HasValue)
+            {
+                return;
+            }
+
             var vclResult = GetTVWL011(dto.CDNORIKUSI, dto.KBNOSYASYU, dto.CDNOGYOTAI, dto.NONOSEIRI);
             if (vclResult.Any())
             {
-                dto.CDVCL = vclResult.FirstOrDefault().CdVcl;
+                var result = vclResult.FirstOrDefault();
+                if (result != null)
+                {
+                    dto.CDVCL = result.CdVcl;
+                }
             }
             else
             {
-                if (!string.IsNullOrEmpty(dto.CDOKYAKU))
+                if (!string.IsNullOrWhiteSpace(dto.CDOKYAKU))
                 {
                     CreateSyaryo(dto);
                 }
@@ -590,8 +665,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <summary>
         /// おもてなし顧客IDを取得しdtoのCDCSTMRに格納する。なければ新規作成してから格納する。
         /// </summary>
-        /// <param name="dto"></param>
-        private void GetCstmr(GetReservationBatchDTO dto)
+        /// <param name="dto">バッチ処理dto</param>
+        /// <param name="yobiList">顧客予備区分リスト</param>
+        private void GetCstmr(GetReservationBatchDTO dto, List<SettingMasterModel> yobiList)
         {
             if (string.IsNullOrEmpty(dto.CDOKYAKU))
             {
@@ -604,7 +680,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
             else
             {
-                CreateKokyaku(dto);
+                CreateKokyaku(dto, yobiList);
             }
         }
 
@@ -614,42 +690,37 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="dto"></param>
         private void CreateSyaryo(GetReservationBatchDTO dto)
         {
-            L0ServiceContext l0Context = new L0ServiceContext("BC9L10104");
+            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
             OmotenashiSyaryoModel syaryoModel = new OmotenashiSyaryoModel()
             {
-                CdVcl = 0,    //vclTarget.CDVCL,
+                CdVcl = 0,
                 CdCstmr = dto.CDCSTMR.Value,
                 CdKaisya = dto.CdKaisya ?? string.Empty,
                 CdNorikusi = dto.CDNORIKUSI ?? string.Empty,
                 KjRikusim = dto.KJRIKUSIM ?? string.Empty,
                 KbNosyasyu = dto.KBNOSYASYU ?? string.Empty,
                 CdNogyotai = dto.CDNOGYOTAI ?? string.Empty,
-                CdNogyotaid = string.Empty,
+                CdNogyotaid = dto.CDNOGYOTAI ?? string.Empty,
                 NoNoseiri = dto.NONOSEIRI ?? string.Empty,
                 MjSyamei = dto.MJSYAMEI ?? string.Empty,
-                //MjColor = convertColor(vclTarget.CDCOLOR) ?? string.Empty,
-                //DdSyotoro = DateTime.Parse(vclTarget.DdSyotoro),
-                //CdHankaisy = vclTarget.CdHankaisy ?? string.Empty,
-                //CdHantenpo = vclTarget.CdHantenpo ?? string.Empty,
+                MjColor = dto.CDCOLOR != null ? ChangeUtility.ChangeColorName(dto.CDCOLOR) : string.Empty,
+                DdSyotoro = dto.DDSYODOTOR != null ? DateTime.Parse(dto.DDSYODOTOR): DateTime.MinValue,
+                CdHankaisy = dto.CDHANKAISY ?? string.Empty,
+                CdHantenpo = dto.CDHANTENPO ?? string.Empty,
                 MjFramekat = dto.MJFRAMEKAT ?? string.Empty,
                 NoFrame = dto.NOFRAME ?? string.Empty,
             };
             l0Context.OmotenashiSyaryoService.CreateUpdate(syaryoModel);
-
-            var vclResult = GetTVWL011(dto.CDNORIKUSI, dto.KBNOSYASYU, dto.CDNOGYOTAI, dto.NONOSEIRI);
-            if (vclResult.Any())
-            {
-                dto.CDVCL = vclResult.FirstOrDefault().CdVcl;
-            }
+            dto.CDVCL = syaryoModel.CdVcl;
         }
 
         /// <summary>
         /// OmotenashiSyaryoServiceでおもてなし_顧客基本を作成してもらい、設定された顧客IDをdto.CDCSTMRへ格納する
         /// </summary>
-        /// <param name="dto"></param>
-        private void CreateKokyaku(GetReservationBatchDTO dto)
+        /// <param name="dto">バッチ処理dto</param>
+        /// <param name="yobiList">顧客予備区分リスト</param>
+        private void CreateKokyaku(GetReservationBatchDTO dto, List<SettingMasterModel> yobiList)
         {
-            L0ServiceContext l0Context = new L0ServiceContext("BC9L10104");
             OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
             {
                 CdCstmr = 0,
@@ -658,26 +729,45 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 KnOkyakuse = dto.KNOKYAKUSE,
                 KnOkyakume = dto.KNOKYAKUME,
                 KjOkyakum = dto.KJOKYAKUM1 + dto.KJOKYAKUM2,
-                //CdStafften = cstmrTarget.CdStaffTen,
-                //CdStaff = cstmrTarget.CdStaff,
+                CdStafften = dto.CDSTAFFTEN,
+                CdStaff = dto.CDSTAFF,
                 NoTel = dto.NOTEL,
-                //NoKeitai = cstmrTarget.NoKeitai,
-                //KbSex = cstmrTarget.KbSex,
-                //KjKyyobit1 = cstmrTarget.KjKyYobiT1,
-                //KjKyayobi1 = cstmrTarget.KjKyaYobi1,
-                //KjKyyobit2 = cstmrTarget.KjKyYobiT2,
-                //KjKyayobi2 = cstmrTarget.KjKyaYobi2,
-                //CdKaotoroku = cstmrTarget.CdKaotoroku.HasValue ? cstmrTarget.CdKaotoroku.Value : 0,
-                //MjSkaoimg = cstmrTarget.MjSKaoImg,
-                //MjLkaoimg = cstmrTarget.MjLkaoImg,
-                //MjRtmemo = cstmrTarget.MjRtmemo,
+                NoKeitai = dto.NOKEITAI,
+                KbSex = dto.KBSEIBETU,
+                CdKaotoroku = 0,
+                MjSkaoimg = string.Empty,
+                MjLkaoimg = string.Empty,
+                MjRtmemo = string.Empty
             };
-            l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
 
-            decimal? cstmr = GetTVWL010(dto.CDOKYAKU);
-            if (cstmr.HasValue)
+            // 顧客予備区分10件のDictionaryを取得する
+            var dicYobi = dto.GetDicKbkyayobi();
+
+            if (yobiList.Any() &&  yobiList[0] != null)
             {
-                dto.CDCSTMR = cstmr.Value;
+                kokyakuModel.KjKyayobi1 = yobiList[0].SettingValue ?? string.Empty;
+                kokyakuModel.KjKyyobit1 = dicYobi[kokyakuModel.KjKyayobi1] ?? string.Empty;
+            }
+            if (yobiList.Count() >= 2 && yobiList[1] != null)
+            {
+                kokyakuModel.KjKyayobi2 = yobiList[1].SettingValue ?? string.Empty;
+                kokyakuModel.KjKyyobit2 = dicYobi[kokyakuModel.KjKyayobi2] ?? string.Empty;
+            }
+            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
+            dto.CDCSTMR = kokyakuModel.CdCstmr;
+        }
+
+        /// <summary>
+        /// OmotenashiSyaryoServiceで顧客IDと車両IDの関連付けを作成してもらう
+        /// </summary>
+        /// <param name="dto">バッチ処理dto</param>
+        private void CreateKokyakuSyaryoRelation(GetReservationBatchDTO dto)
+        {
+            if (dto.CDVCL.HasValue && dto.CDCSTMR.HasValue)
+            {
+                L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+                l0Context.OmotenashiKokyakuService.CreateUpdateRelation(dto.CDVCL.Value, dto.CDCSTMR.Value, null);
             }
         }
 
@@ -693,7 +783,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 return null;
             }
             L0DbAccess.DTO.TVWL010TDTO dto = this.DbContext.GetReservationBatch.GetCustomer(cdokyaku);
-            return dto.CdCstmr;
+            if (dto == null)
+            {
+                return null;
+            }
+            else
+            {
+                return dto.CdCstmr;
+            }
         }
 
         /// <summary>
@@ -709,5 +806,19 @@ namespace Lexus.Omotenashi.L1Biz.Service
             return this.DbContext.GetReservationBatch.GetVclList(cdnorikusi, kbnosyasyu, cdnogyotai.PadRight(3), nonoseiri);
         }
 
+        /// <summary>
+        /// 設定値マスタから顧客予備区分2件取得
+        /// </summary>
+        /// <param name="strKaisya">会社コード</param>
+        /// <param name="strTenpo">店舗コード</param>
+        /// <returns>顧客予備区分リスト</returns>
+        private List<SettingMasterModel> GetYobiKubunList(string strKaisya, string strTenpo)
+        {
+            var l0Context = new L0ServiceContext(strProgramId);
+            var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
+
+            List<SettingMasterModel> settingList = settingManager.GetSettingMaster(strKaisya, strTenpo, "L00");
+            return settingList.Where(s => s.SettingValue.StartsWith("KB_KYAYOB")).OrderBy(s => s.SettingCode).Take(2).ToList();
+        }
     }
 }

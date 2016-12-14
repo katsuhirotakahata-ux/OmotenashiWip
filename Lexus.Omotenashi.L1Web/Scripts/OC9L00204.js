@@ -131,9 +131,9 @@
                         style = '';
                     this._isPopup = true;
                     this._palette = null;
-                    var v = e.val();
+                    var v = changeColor(e.val());
                     if (color !== null) {
-                        if (color != v) e.val(ChangeColor(color));
+                        if (color != v) e.val(changeColor(color));
                     } else {
                         if (v !== '') {
                             color = this.options.color = v;
@@ -245,7 +245,7 @@
                 select + '<div class="evo-color" style="float:left">' +
                  // class="evo-colortxt-ie"
                 '<div style="' + style + '" class="' + css + '"></div><span>' +
-                (c ? ChangeColor(c) : '') + '</span></div></div>';
+                (c ? changeColor(c) : '') + '</span></div></div>';
         },
 
         _paletteHTML1: function() {
@@ -547,7 +547,7 @@
                 if (!noHide) {
                     this.hidePalette();
                 }
-                this._setBoxColor(this.element.val(ChangeColor(c)).next(), c);
+                this._setBoxColor(this.element.val(changeColor(c)).next(), c);
             } else {
                 this._setColorInd(c, 1);
             }
@@ -560,7 +560,7 @@
         _setColorInd: function(c, idx) {
             var $box = this['_cTxt' + idx];
             this._setBoxColor($box, c);
-            $box.next().html(ChangeColor(c));
+            $box.next().html(changeColor(c));
         },
 
         _setBoxColor: function($box, c) {
@@ -716,7 +716,6 @@ $(function() {
     $('.custom-color-picker').colorpicker({
         hideButton: true,
         defaultPalette: 'theme',
-        color: 'white',
         customTheme: ['white', 'silver', 'black', 'red', 'orange',
                       'yellow', 'green', 'lightblue', 'blue', 'purple']
     });
@@ -729,33 +728,39 @@ $(function() {
     $('.custom-color-picker-plus').colorpicker({
         hideButton: false,
         defaultPalette: 'theme',
-        color: 'white',
         customTheme: ['white', 'silver', 'black', 'red', 'orange',
                       'yellow', 'green', 'lightblue', 'blue', 'purple']
     });
 });
 
-function ChangeColor(color) {
-    if (color.match(/white/)) {
-        color = '白';
-    } else if (color.match(/silver/)) {
-        color = '銀';
-    } else if (color.match(/black/)) {
-        color = '黒';
-    } else if (color.match(/red/)) {
-        color = '赤';
-    } else if (color.match(/orange/)) {
-        color = '橙';
-    } else if (color.match(/yellow/)) {
-        color = '黄';
-    } else if (color.match(/green/)) {
-        color = '緑';
-    } else if (color.match(/lightblue/)) {
-        color = '水色';
-    } else if (color.match(/blue/)) {
-        color = '青';
-    } else if (color.match(/purple/)) {
-        color = '紫';
-    }
-    return color;
+// 色の変換用のマップ
+var colorMap = new Map();
+colorMap.set('white', '白');
+colorMap.set('白', 'white');
+colorMap.set('silver', '銀');
+colorMap.set('銀', 'silver');
+colorMap.set('black', '黒');
+colorMap.set('黒', 'black');
+colorMap.set('red', '赤');
+colorMap.set('赤', 'red');
+colorMap.set('orange', '橙');
+colorMap.set('橙', 'orange');
+colorMap.set('yellow', '黄');
+colorMap.set('黄', 'yellow');
+colorMap.set('green', '緑');
+colorMap.set('緑', 'green');
+colorMap.set('lightblue', '水色');
+colorMap.set('水色', 'lightblue');
+colorMap.set('blue', '青');
+colorMap.set('青', 'blue');
+colorMap.set('purple', '紫');
+colorMap.set('紫', 'purple');
+
+// 色文字表現を、英語なら日本語に、日本語なら英語に変えて返します。
+function changeColor(color) {
+  // スペースとセミコロンを削除します
+  color = color.replace(/\s+/, '').replace(';', '');
+  // マップに値があれば変換します
+  color = colorMap.get(color) || color;
+  return color;
 }

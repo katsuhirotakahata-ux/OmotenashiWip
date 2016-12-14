@@ -85,5 +85,10 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// カメラ設定画面表示フラグ
         /// </summary>
         public string isDispGKSetting { get; set; }
+
+        /// <summary>
+        /// 来店目的未選択時のエラーメッセージ
+        /// </summary>
+        public string MSG20115009 { get; set; }
     }
 }

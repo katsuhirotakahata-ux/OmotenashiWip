@@ -60,7 +60,7 @@ function BindResetBtnCliceEvent() {
             error:
                 function (e) {
                     $("#SC9L20145_Loading").hide();
-                    alert("既に別端末にて、更新済みの為画面を最新化します。");
+                    alert($("#MSG20145001").val());
                     $("#SC9L20145_Loading").show();
                     $.post("../SC9L20145/SearchFaceInfo",
                         {

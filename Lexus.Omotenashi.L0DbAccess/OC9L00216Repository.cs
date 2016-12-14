@@ -68,14 +68,21 @@ namespace Lexus.Omotenashi.L0DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("-- 呈茶実績登録画面(OC9L00216-2)");
-            sb.AppendLine("SELECT");
-            sb.AppendLine("  L227T.CD_CSTMR,");
-            sb.AppendLine("  L226T.MJ_SKAOIMG,");
-            sb.AppendLine("  L227T.KB_ZOKUGARA");
-            sb.AppendLine("FROM");
-            sb.AppendLine("  TVWL227T L227T");
-            sb.AppendLine("LEFT JOIN TVWL226T L226T");
-            sb.AppendLine("       ON L226T.CD_KAOTUTI = L227T.CD_KAOTUTI");
+            sb.AppendLine("SELECT ");
+            sb.AppendLine("  L227T.CD_CSTMR    AS CSTMR,");
+            sb.AppendLine("  L226T.MJ_SKAOIMG  AS KAO_IMG,");
+            sb.AppendLine("  L227T.KB_ZOKUGARA AS ZOKUGARA, ");
+            sb.AppendLine("  L301T.KB_THUYO     AS THUYO");
+            sb.AppendLine("FROM ");
+            sb.AppendLine("  TVWL225T L225T ");
+            sb.AppendLine("LEFT JOIN TVWL227T L227T ");
+            sb.AppendLine("       ON L225T.CD_RTT     = L227T.CD_RTT ");
+            sb.AppendLine("LEFT JOIN TVWL226T L226T ");
+            sb.AppendLine("       ON L226T.CD_KAOTUTI = L227T.CD_KAOTUTI ");
+            sb.AppendLine("LEFT JOIN TVWL301T L301T ");
+            sb.AppendLine("       ON L301T.CD_KAISYA  = L226T.CD_KAISYA ");
+            sb.AppendLine("      AND L301T.CD_TENPO   = L226T.CD_TENPO ");
+            sb.AppendLine("      AND L301T.CD_CSTMR   = L227T.CD_CSTMR ");
             sb.AppendLine("WHERE");
             sb.AppendLine("      L227T.CD_RTT         = :CD_RTT");
             sb.AppendLine("ORDER BY");
@@ -92,7 +99,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             CommonUtil.SetDTOListValueFromDataTable<OC9L00216DTO.OC9L00216_Visitor_DTO>(list, dt);
             return list;
         }
-
+        
         /// <summary>
         /// 座席情報の取得
         /// </summary>
@@ -177,6 +184,53 @@ namespace Lexus.Omotenashi.L0DbAccess
             CommonUtil.SetDTOListValueFromDataTable<OC9L00216DTO.OC9L00216_TableNo_DTO>(list, dt);
             return list;
         }
+
+        /// <summary>
+        /// 来店時紐づけ無し時に来店者のデータ取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>お客様情報</returns>
+        public List<OC9L00216DTO.OC9L00216_Visitor_DTO> GetUsedCarCustomerData(string kaisyaCd, string tenpoCd, decimal rttCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("-- 呈茶実績登録画面(OC9L00216-5)              ");
+            sb.AppendLine("SELECT L310T.CD_CSTMR    AS CSTMR             ");
+            sb.AppendLine("     , NULL              AS KAO_IMG           ");
+            sb.AppendLine("     , L013T.KB_ZOKUGARA AS ZOKUGARA          ");
+            sb.AppendLine("     , L301T.KB_THUYO    AS THUYO             ");
+            sb.AppendLine("  FROM TVWL310T L310T                         ");
+            sb.AppendLine("LEFT JOIN TVWL301T L301T                      ");
+            sb.AppendLine("    ON L310T.CD_KAISYA = L301T.CD_KAISYA      ");
+            sb.AppendLine("   AND L310T.CD_TENPO  = L301T.CD_TENPO       ");
+            sb.AppendLine("   AND L310T.CD_CSTMR  = L301T.CD_CSTMR       ");
+            sb.AppendLine("LEFT JOIN TVWL225T L225T                      ");
+            sb.AppendLine("    ON L310T.CD_RTT    = L225T.CD_RTT         ");
+            sb.AppendLine("LEFT JOIN TVWL013T L013T                      ");
+            sb.AppendLine("    ON L225T.CD_VCL    = L013T.CD_VCL         ");
+            sb.AppendLine("   AND L225T.CD_CSTMR  = L013T.CD_CSTMR       ");
+            sb.AppendLine("   AND L310T.CD_CSTMR  = L013T.CD_KANRENCSTMR ");
+            sb.AppendLine(" WHERE L310T.CD_KAISYA = :CD_KAISYA           ");
+            sb.AppendLine("   AND L310T.CD_TENPO  = :CD_TENPO            ");
+            sb.AppendLine("   AND L310T.CD_RTT    = :CD_RTT              ");
+            sb.AppendLine("   AND L310T.KB_RCHIP  = :KB_RCHIP            ");
+
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_RTT", rttCd);
+            cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+
+            var dt = new DataTable();
+            this.Fill(dt, cmd);
+            var list = new List<OC9L00216DTO.OC9L00216_Visitor_DTO>();
+            CommonUtil.SetDTOListValueFromDataTable<OC9L00216DTO.OC9L00216_Visitor_DTO>(list, dt);
+            return list;
+        }
+
         #endregion
     }
 }
