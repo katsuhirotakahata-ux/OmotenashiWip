@@ -303,6 +303,107 @@ namespace Lexus.Omotenashi.L0DbAccess
             return dt;
         }
 
+        /// <summary>
+        /// 来店通知テーブルの目的名称と目的コードを更新する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="mokutekiCd">来店目的コード</param>
+        /// <param name="mokutekiMj">来店目的名称</param>
+        /// <returns>処理結果</returns>
+        public int UpdateMokutekiInfo(decimal rttCd, string mokutekiCd, string mokutekiMj)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine("UPDATE TVWL225T");
+                    sql.AppendLine("SET");
+                    sql.AppendLine("  CD_UMOKUTEKI = :CD_UMOKUTEKI");
+                    sql.AppendLine("  , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
+                    sql.AppendLine("  , DT_KOSIN = SYSDATE");
+                    sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                    sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("WHERE");
+                    sql.AppendLine("  CD_RTT = :CD_RTT");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_RTT", rttCd);
+                    command.Add(":CD_UMOKUTEKI", mokutekiCd ?? "");
+                    command.Add(":MJ_UMOKUTEKI", mokutekiMj ?? "");
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店目的情報に関連する部分を更新する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <param name="yoyakuFg">複数予約フラグ</param>
+        /// <param name="rtmokutekiMj">来店通知来店目的名称</param>
+        /// <param name="mokutekiCd">来店目的コード</param>
+        /// <param name="mokutekiMj">来店目的名称</param>
+        /// <returns>処理結果</returns>
+        public int UpdateYoteiInfo(decimal rttCd, string yoyakuCd, string yoyakuFg, string rtmokutekiMj, string mokutekiCd, string mokutekiMj)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine("UPDATE TVWL225T");
+                    sql.AppendLine("SET");
+                    sql.AppendLine("  CD_YOYAKU = :CD_YOYAKU");
+                    sql.AppendLine("  , FG_YOYAKU = :FG_YOYAKU");
+                    sql.AppendLine("  , MJ_RTMOKUTEKI = :MJ_RTMOKUTEKI");
+                    sql.AppendLine("  , CD_UMOKUTEKI = :CD_UMOKUTEKI");
+                    sql.AppendLine("  , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
+                    sql.AppendLine("  , DT_KOSIN = SYSDATE");
+                    sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                    sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+                    sql.AppendLine("WHERE");
+                    sql.AppendLine("  CD_RTT = :CD_RTT");
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_RTT", rttCd);
+                    command.Add(":CD_YOYAKU", yoyakuCd ?? "");
+                    command.Add(":FG_YOYAKU", yoyakuFg ?? "");
+                    command.Add(":MJ_RTMOKUTEKI", rtmokutekiMj ?? "");
+                    command.Add(":CD_UMOKUTEKI", mokutekiCd ?? "");
+                    command.Add(":MJ_UMOKUTEKI", mokutekiMj ?? "");
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
+
         #endregion
     }
 }

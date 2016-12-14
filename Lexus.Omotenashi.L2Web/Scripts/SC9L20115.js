@@ -364,6 +364,7 @@ $(function () {
 
     // 受付完了ボタン押下
     $(document).on("click", ".finshBtn", function () {
+        var targetChip = $(this).parents(".visitChip");
         var mokutekiCd = $(targetChip).find(".visitPurposeSel").val();
         if (mokutekiCd == "00")
         {
@@ -375,7 +376,6 @@ $(function () {
         isOperation = true;
 
         // パラメータ作成
-        var targetChip = $(this).parents(".visitChip");
 
         var postParam = {
             RaitenTutiId: $(targetChip).find("#RaitenTutiId").val(),

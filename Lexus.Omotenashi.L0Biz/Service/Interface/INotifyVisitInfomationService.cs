@@ -50,5 +50,26 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         string UpdateVcl(decimal NotifyVisitID, OmotenashiSyaryoModel Syaryo);
+
+        /// <summary>
+        /// 来店通知テーブルの来店目的情報に関連する部分を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="UMokuteki">受付時来店目的名称</param>
+        /// <param name="CdUMokuteki">来店目的コード</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        string UpdateMokuteki(decimal NotifyVisitID, string UMokuteki, string CdUMokuteki);
+
+        /// <summary>
+        /// 来店通知テーブルの来店目的情報に関連する部分を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="Yotei">来店予定取得APIの結果クラスのリスト</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        string UpdateYotei(decimal NotifyVisitID, List<ReservationModel> Yotei);
     }
 }

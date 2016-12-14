@@ -237,6 +237,89 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ResultCode.Success;
         }
 
+        /// <summary>
+        /// 来店通知テーブルの来店目的情報に関連する部分を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="UMokuteki">受付時来店目的名称</param>
+        /// <param name="CdUMokuteki">来店目的コード</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateMokuteki(decimal NotifyVisitID, string UMokuteki, string CdUMokuteki)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+            // 受付時来店目的名称
+            if (string.IsNullOrEmpty(UMokuteki))
+            {
+                throw new ArgumentException("Invalid value of argument [UMokuteki]");
+            }
+            // 来店目的コード
+            if (string.IsNullOrEmpty(CdUMokuteki))
+            {
+                throw new ArgumentException("Invalid value of argument [CdUMokuteki]");
+            }
+
+            // 来店通知の目的情報を更新
+            this.DbContext.NotifyVisitInfomation.UpdateMokutekiInfo(NotifyVisitID, CdUMokuteki, UMokuteki);
+
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの来店目的情報に関連する部分を更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="Yotei">来店予定取得APIの結果クラスのリスト</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateYotei(decimal NotifyVisitID, List<ReservationModel> Yotei)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+            // 来店予定取得APIの結果クラスのリスト
+            if (Yotei == null || Yotei.Count == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [Yotei]");
+            }
+
+            //引数.Yotei　を　来店目的コード、予約日時の昇順でソートする
+            var sortYotei = Yotei.OrderBy(t => t.CdMokuteki).ThenBy(t => t.DtYoyaku);
+
+            string yoyakuCd = string.Empty; 
+            string yoyakuFg = string.Empty; 
+            string rtmokutekiMj = string.Empty; 
+            string mokutekiCd = string.Empty; 
+            string mokutekiMj = string.Empty;
+            bool isFirst = true;
+            foreach (var item in sortYotei)
+            {
+                if (isFirst)
+                {
+                    yoyakuCd = item.CdYoyaku;
+                    mokutekiCd = item.CdMokuteki;
+                    mokutekiMj = item.MjMokup;
+                    isFirst = false;
+                }
+                rtmokutekiMj = rtmokutekiMj + "/" + item.MjMokup;
+            }
+            rtmokutekiMj = rtmokutekiMj.Substring(1);
+            yoyakuFg = Yotei.Count > 1 ? "1" : "0";
+
+            // テーブル更新
+            this.DbContext.NotifyVisitInfomation.UpdateYoteiInfo(NotifyVisitID, yoyakuCd, yoyakuFg, rtmokutekiMj, mokutekiCd, mokutekiMj);
+
+            return ResultCode.Success;
+        }
+
         #endregion
 
         #region 非公開メソッド
