@@ -235,3 +235,10 @@
     <!-- 同伴者追加 -->
     @Html.Partial("_OC9L00213_FaceAddList", vmodel)
 </div>
+<script type="text/javascript">
+    $(function () {
+        // 半角カナの入力制御
+        Common.setKanabox($('.kanasei'), 30);
+        Common.setKanabox($('.kanamei'), 30);
+    });
+</script>
