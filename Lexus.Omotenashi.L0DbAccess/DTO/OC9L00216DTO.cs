@@ -43,25 +43,25 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
             /// <summary>
             /// 顧客ID
             /// </summary>
-            [Column("CD_CSTMR")]
+            [Column("CSTMR")]
             public int CdCstmr { get; set; }
 
             /// <summary>
             /// 顔画像(S)パス
             /// </summary>
-            [Column("MJ_SKAOIMG")]
+            [Column("KAO_IMG")]
             public string MjSkaoimg { get; set; }
 
             /// <summary>
             /// 続柄
             /// </summary>
-            [Column("KB_ZOKUGARA")]
+            [Column("ZOKUGARA")]
             public string KbZokugara { get; set; }
 
             /// <summary>
             /// 呈茶不要フラグ
             /// </summary>
-            [Column("KB_THUYO")]
+            [Column("THUYO")]
             public string KbThuyo { get; set; }
 
             ///// <summary>
