@@ -8,14 +8,14 @@
 
 
 @section css {
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/OC9L00216.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00216.css")" />
 }
 
 @section scripts {
-    <script src="@Url.Content("~/Scripts/OC9L00216.js")"></script>
+    <script src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00216.js")"></script>
     <script type="text/javascript">
 
-        OC9L00216.setControllerPath('@Url.Content("~/OC9L00216")');
+        OC9L00216.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00216")');
 
         /* 共通パラメータ登録 */
         L00216.Load('@Model.CdTarea', '@Model.CdTableNo', '@Model.CdTableNo', '@Model.KbTsiji');
@@ -24,8 +24,6 @@
 
 
 @Html.Partial("_OC9L00216")
-
-
 
 <div class="L00216-Popup">
     <div class="L00216-Body">
@@ -55,9 +53,9 @@
                     <div class="L00216-TableNo-Data" 
                         id="L00216-TableNo-Data-@(@Model.CdTableNoData[i].TrimEnd())" 
                         style=
-                            "@( @Model.CdTableNoData[i] == @Model.CdTableNo ? 
+                            "@( @Model.CdTableNoData[i] == @Model.CdTableNo ?
                                 @"border: double 1px #ff3c00;
-                                  background: rgba(237,125,49,0.4);" : "" )
+                                  background: rgba(237,125,49,0.4);" : "")
                              @( int.Parse(@Model.CdTableNoData[i]) >= 7 ?
                                 "display: none;" : "")">@Model.CdTableNoData[i]</div>
                 }
@@ -80,7 +78,7 @@
                             <input id="L00216-Table-Image" type="image" 
                                 src=
                                     "@( @Model.VisitorData[i].mjSkaoimg != null ?
-                                        @Model.VisitorData[i].mjSkaoimg : "/Image/no_image.png"
+                                        @Model.VisitorData[i].mjSkaoimg : WebUtil.PathPrefix + "/Image/no_image.png"
                                     )"
                             />
                         </td>
@@ -99,8 +97,8 @@
                             </select>
                         </td>
                     </tr>
+                    }
                 }
-            }
             </table>
         </div>
 
