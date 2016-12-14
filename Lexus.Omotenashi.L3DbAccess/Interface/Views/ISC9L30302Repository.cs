@@ -96,7 +96,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
+        /// <param name="chipType"></param>
         /// <returns></returns>
-        bool IsTeiyaHuyo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo);
+        bool IsTeicyaHuyo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, string chipType);
     }
 }
