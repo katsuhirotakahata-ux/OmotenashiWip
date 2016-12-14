@@ -158,7 +158,12 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                 // エリア一覧情報の取得
                 //tCustomerList = l3ServiceContext.IC9L30327Service.GetCustomerInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.AreaCode);
-                tCustomerList = l3ServiceContext.IC9L30327Service.GetCustomerInfo(xmlData);
+                tCustomerList = l3ServiceContext.IC9L30327Service.GetAreaVisitors(xmlData.Detail.CdKaisya,
+                                                                                  xmlData.Detail.CdTenpo,
+                                                                                  xmlData.Detail.AreaCode,
+                                                                                  xmlData.Detail.Index,
+                                                                                  xmlData.Detail.Size,
+                                                                                  xmlData.Head.TransmissionDate);
             }
             catch (WebServiceException wex)     // 引数エラー
             {

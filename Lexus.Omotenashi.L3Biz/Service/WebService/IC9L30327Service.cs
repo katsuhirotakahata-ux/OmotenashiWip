@@ -125,13 +125,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// 顧客情報一覧を取得する
         /// <param name="xmlData">IC9L30327RequestXmlData</param>
         /// <returns>エリア情報</returns>
-        public IC9L30327Model GetCustomerInfo(IC9L30327RequestXmlData xmlData)
+        public IC9L30327Model GetAreaVisitors(string kaisyaCd, string tenpoCd, string AreaCode, string Index, string Size, string TransmissionDate)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             //データ取得
             List<IC9L30327_DTO> list = new List<IC9L30327_DTO>();
-            list = DbContext.IC9L30327.GetCustomerInfo(xmlData.Detail.CdKaisya,  xmlData.Detail.CdTenpo, xmlData.Detail.AreaCode, xmlData.Detail.Index, xmlData.Detail.Size);
+            list = DbContext.IC9L30327.GetCustomerInfo(kaisyaCd, tenpoCd, AreaCode, Index, Size);
 
             List<L30327_CustomerInfoData> tList = new List<L30327_CustomerInfoData>();
             IC9L30327Model ResultData = new IC9L30327Model();
@@ -144,7 +144,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 //変換
                 DbUtil.SetDTOListValueFromDTOList<L30327_CustomerInfoData, IC9L30327_DTO>(tList, list);
             }
-            ResultData.ReceivedDate = xmlData.Head.TransmissionDate;
+            ResultData.ReceivedDate = TransmissionDate;
             ResultData.TransmissionDate = DateTime.Now.ToString();
             ResultData.Count = tList.Count.ToString();
             ResultData.Data = (tList.Count != 0) ? tList : null;
