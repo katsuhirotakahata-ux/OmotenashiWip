@@ -706,7 +706,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public bool IsTeiyaHuyo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
+        public bool IsTeicyaHuyo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, string chipType)
         {
             var dt = new DataTable();
             using(var cmd = Connection.CreateCommand())
@@ -714,26 +714,56 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText =
                     @"-- お客様行先管理画面
                       SELECT
-                        L301T.KB_THUYO
+                        T1.KB_THUYO
                       FROM
-                        TVWL227T L227T
-                      LEFT JOIN
-                        TVWL301T L301T
-                      ON
-                        L227T.CD_CSTMR = L301T.CD_CSTMR
-                      LEFT JOIN
-                        TVWL310T L310T
-                      ON
-                        L227T.CD_CSTMR = L310T.CD_CSTMR
+                        (SELECT
+                           L301T.CD_CSTMR,
+                           L301T.KB_THUYO
+                         FROM
+                           TVWL310T L310T
+                         JOIN
+                           TVWL227T L227T
+                         ON
+                           L310T.CD_RTT = L227T.CD_RTT
+                         LEFT JOIN
+                           TVWL301T L301T
+                         ON
+                           L227T.CD_CSTMR = L301T.CD_CSTMR
+                         WHERE
+                               L227T.CD_RTT   = :rttId
+                           AND L310T.CD_RTT   = :rttId
+                           AND L310T.NO_RCHIP = :chipNo) T1
                       WHERE
-                            L227T.CD_RTT    = :rttId
-                        AND L310T.DD_TAITEN IS NULL
-                        AND (L310T.NO_RCHIP  = :chipNo   OR L310T.NO_RCHIP  IS NULL)
-                        AND (L310T.KB_DELETE = :noDelete OR L310T.KB_DELETE IS NULL)";
+                        T1.CD_CSTMR IN
+                        (SELECT
+                           L227T.CD_CSTMR
+                         FROM
+                           TVWL227T L227T
+                         LEFT JOIN
+                           TVWL310T L310T
+                         ON
+                           L227T.CD_CSTMR = L310T.CD_CSTMR
+                         WHERE";
+                if (chipType == L3Constant.DB.KB_RCHIP.PARENT)
+                {
+                    cmd.CommandText +=
+                       @"      L227T.CD_RTT    = :rttId
+                           AND (
+                                L310T.NO_RCHIP = :chipNo
+                             OR L310T.NO_RCHIP IS NULL
+                           )
+                        )";
+                }
+                else
+                {
+                    cmd.CommandText +=
+                       @"      L227T.CD_RTT    = :rttId
+                           AND L310T.NO_RCHIP = :chipNo
+                        )";
+                }
 
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
                 cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
-                cmd.Parameters.Add(new OracleParameter(":noDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
                 
                 Fill(dt, cmd);
             }

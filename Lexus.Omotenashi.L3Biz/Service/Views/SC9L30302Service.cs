@@ -405,7 +405,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.nextTeicyaDate = (DateTime)wrapper(row, VisitorTenpoInfoT_DTO.DT_NEXT_TEICYA, DateTime.MaxValue);       // 次回呈茶予定日時
 
                 // 呈茶不要区分
-                if (DbContext.SC9L30302.IsTeiyaHuyo(ck.KaisyaCd, ck.TenpoCd, rttId, chipNo))
+                if (DbContext.SC9L30302.IsTeicyaHuyo(ck.KaisyaCd, ck.TenpoCd, rttId, chipNo, visitor.chipType))
                     visitor.teaRequire = L3Constant.DB.KB_THUYO.UN_NECESSARY;
                 else
                     visitor.teaRequire = L3Constant.DB.KB_THUYO.NECESSARY;
