@@ -2,6 +2,8 @@
 using System.Data;
 using System.Data.Common;
 using System.Data.OracleClient;
+using System.Linq;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.Interface.Common;
@@ -60,6 +62,122 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 }
             }
             return ret;
+        }
+
+
+
+        /// <summary>
+        /// お見送り表示用顧客情報取得
+        /// </summary>
+        /// <param name="cstmrId"></param>
+        /// <returns></returns>
+        public SendOffInfo_DTO GetSendOffCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 顧客情報取得
+                      SELECT
+                        L010T.KN_OKYAKUME,
+                        L010T.KN_OKYAKUSE,
+                        L225T.NO_NOSEIRI,
+                        L225T.MJ_SYASYU,
+                        L225T.MJ_COLOR,
+                        L103M.MJ_MOKUA,
+                        L012T.MJ_RYUUI
+                      FROM
+                        TVWL227T L227T
+                      LEFT JOIN
+                        TVWL225T L225T
+                      ON
+                        L227T.CD_RTT = L225T.CD_RTT
+                      LEFT JOIN
+                        TVWL010T L010T
+                      ON
+                        L225T.CD_CSTMR = L010T.CD_CSTMR
+                      LEFT JOIN
+                        TVWL103M L103M
+                      ON
+                        L225T.MJ_UMOKUTEKI = L103M.MJ_MOKUP
+                      RIGHT JOIN
+                        TVWL012T L012T
+                      ON
+                        L225T.CD_CSTMR = L012T.CD_CSTMR
+                      WHERE
+                            L225T.CD_KAISYA = :kaisyaCd
+                        AND L225T.CD_TENPO  = :tenpoCd
+                        AND L227T.CD_RTT    = :rttId
+                        AND L227T.CD_CSTMR  = :cstmrCd
+                        AND L012T.CD_KOTEI  = :kotei";
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+                cmd.Parameters.Add(new OracleParameter(":cstmrCd", cstmrId));
+                cmd.Parameters.Add(new OracleParameter(":kotei", L0Constant.TVWL012TConst.CD_KOTEI.HIKIWATASHI));
+
+                var dt = new DataTable();
+                Fill(dt, cmd);
+                var result = new SendOffInfo_DTO();
+
+                if (dt.Rows.Count == 1)
+                {
+                    result.FirstName = dt.Rows[0]["KN_OKYAKUME"].ToString();
+                    result.LastName = dt.Rows[0]["KN_OKYAKUSE"].ToString();
+                    result.Number = dt.Rows[0]["NO_NOSEIRI"].ToString();
+                    result.CarName = dt.Rows[0]["MJ_SYASYU"].ToString();
+                    result.Color = dt.Rows[0]["MJ_COLOR"].ToString();
+                    result.Purpose = dt.Rows[0]["MJ_MOKUA"].ToString();
+                    result.Note = dt.AsEnumerable().Select(r => r["MJ_RYUUI"].ToString()).Aggregate((a, b) => a + b);
+                }
+
+                return result;
+            }
+        }
+
+        public string GetChipType(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- チップ区分取得
+                      SELECT
+                        L310T.KB_RCHIP
+                      FROM
+                        TVWL310T L310T
+                      WHERE
+                            L310T.CD_RTT = :rttId
+                        AND L310T.CD_CSTMR = :cstmrId";
+                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+                cmd.Parameters.Add(new OracleParameter(":cstmrId", cstmrId));
+
+                var dt = new DataTable();
+                Fill(dt, cmd);
+                return dt.Rows[0][0].ToString();
+            }
+        }
+
+        public decimal CountCustomer(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- チップ区分取得
+                      SELECT
+                        COUNT(*)
+                      FROM
+                        TVWL310T L310T
+                      WHERE
+                            L310T.CD_RTT    = :rttId
+                        AND L310T.DD_TAITEN IS NULL
+                        AND L310T.KB_DELETE = :noDelete";
+                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+                cmd.Parameters.Add(new OracleParameter(":taiten", rttId));
+                cmd.Parameters.Add(new OracleParameter(":noDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
+
+                var dt = new DataTable();
+                Fill(dt, cmd);
+                return (decimal)dt.Rows[0][0];
+            }
         }
     }
 }

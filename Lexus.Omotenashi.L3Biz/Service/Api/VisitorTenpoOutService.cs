@@ -45,12 +45,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         public decimal ChipNo { get; set; }   
 
-        ///// <summary>
-        ///// 顧客ID
-        ///// </summary>
-        //public int[] CstmrCd { get; set; }   
-
-       
+        /// <summary>
+        /// 顧客ID
+        /// </summary>
+        public decimal CstmrCd { get; set; }
     }
     #endregion
 }

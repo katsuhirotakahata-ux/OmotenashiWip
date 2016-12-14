@@ -280,8 +280,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                         + " tareaCd:"  + arg.TAreaCd
                                                         + " tableNo:"  + arg.TableNo);
                 }
-                // 呈茶実績履歴を追加する
-                InsertTeicyaActualHistory(kaisyaCd, tenpoCd, arg, arg.CustomerInfoArray[i]);
+
+                // 呈茶空以外は実績を残す
+                if (arg.CustomerInfoArray[i].DrinkId != null) 
+                {
+                    // 呈茶実績履歴を追加する
+                    InsertTeicyaActualHistory(kaisyaCd, tenpoCd, arg, arg.CustomerInfoArray[i]);
+                }
             }
 
             Log.Trace(string.Format("Set TeicyaJisekiService End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
@@ -311,10 +316,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             for (int i = 0; i < resultInfo.CustomerInfoArray.Length; i++)
             {
-                if (String.IsNullOrEmpty(resultInfo.CustomerInfoArray[i].DrinkId))
-                {
-                    throw new ArgumentException("Argment Err (AC9L30316 DrinkId)");
-                }
+                //if (String.IsNullOrEmpty(resultInfo.CustomerInfoArray[i].DrinkId))
+                //{
+                //    throw new ArgumentException("Argment Err (AC9L30316 DrinkId)");
+                //}
                 if (String.IsNullOrEmpty(resultInfo.CustomerInfoArray[i].HuyoKbn))
                 {
                     throw new ArgumentException("Argment Err (AC9L30316 HuyoKbn)");

@@ -271,15 +271,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="chipNo"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistOutside(string id, string chipNo)
+        public ActionResult RegistOutside(string id, string chipNo, string cstmrId)
         {
             var func = new Func<ActionResult>(() =>
             {
                 var ck = CreateCommonKey();
 
                 var outsideInfo = new RegistOutside();
-                outsideInfo.RttCd = Int32.Parse(id);
-                outsideInfo.ChipNo = Int32.Parse(chipNo);
+                outsideInfo.RttCd = Decimal.Parse(id);
+                outsideInfo.ChipNo = Decimal.Parse(chipNo);
+                outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
                 outsideInfo.ExistKbn = "1";
                 var ret = Context.SC9L30302.RegistOutside(ck, outsideInfo);
 

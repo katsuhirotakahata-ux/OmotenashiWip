@@ -36,14 +36,16 @@ var L30303Const;
         commitAreaInfo: null,            /* 来店者メモから取得したエリア情報   */
         commitIsMarge: false,            /* コピーチップをマージするかのフラグ */
 
-        Setting: {                       /* 設定 */
+        Setting: {                       /* 設定       */
             cdKaisya: '',                /* 会社コード */
             cdTenpo: '',                 /* 店舗コード */
-            idVehicle: -1,               /* 車両ID */
-            idCustomer: -1,              /* 顧客ID */
+            idVehicle: -1,               /* 車両ID     */
+            idCustomer: -1,              /* 顧客ID     */
             idRtt: -1,                   /* 来店通知ID */
-            idTodo: -1,                  /* ToDoID */
-            chipNo: -1,                  /* チップID */
+            idTodo: -1,                  /* ToDoID     */
+            chipNo: -1,                  /* チップID   */
+            cdYoyaku: -1,                /* 予約ID     */
+            dtYoyaku: ''                 /* 予約日     */
         },
     },
 
@@ -81,29 +83,30 @@ var L30303Const;
             var cstmrCd = L30303Model.Setting.idCustomer;
             var todoId = L30303Model.Setting.idTodo;
             var rttCd = L30303Model.Setting.idRtt;
+            var cdYoyaku = L30303Model.Setting.cdYoyaku;
+            var dtYoyaku = L30303Model.Setting.dtYoyaku;
 
             /* クエリストリングを取得 */
             var query = L3Common.getUrlVars();
             L30303Model.Setting.chipNo = query.chipNo;
             var chipNo = L30303Model.Setting.chipNo;
 
-            /* ReadOnly設定 */ 
-            OC9L00206.setReadOnly(true);
-            OC9L00207.setReadOnly(true);
 
             // 並列に読み込み
             $.when(
-                OC9L00206.load(kaisyaCd, vclCd, cstmrCd, rttCd),             // お客様情報
-                OC9L00207.load(kaisyaCd, vclCd, cstmrCd),                    // 車両情報
-                OC9L00214.load(kaisyaCd, tenpoCd, rttCd),                    // 作業状況
-                OC9L00213.load(kaisyaCd, tenpoCd, rttCd, cstmrCd, chipNo),                    // 来店者情報
-                OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo),   // 来店者メモ情報
-                OC9L00210.load(kaisyaCd, todoId),                            // 留意事項
-                OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd)               // ToDoリスト 
+                OC9L00206.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd),            // お客様情報
+                OC9L00207.load(kaisyaCd, vclCd, cstmrCd),                            // 車両情報
+                OC9L00214.load(kaisyaCd, tenpoCd, rttCd),                            // 作業状況
+                OC9L00213.load(kaisyaCd, tenpoCd, rttCd, cstmrCd, chipNo),           // 来店者情報
+                OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo),           // 来店者メモ情報
+                OC9L00210.load(kaisyaCd, todoId, cdYoyaku, rttCd, "店内"),           // 留意事項
+                OC9L00211.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, dtYoyaku, "店内")  // ToDoリスト 
             )
             .done(function () {
                 // 全データの読み込みが完了
                 L30303._LoadComplete();
+                /* ReadOnly設定 */
+                L30303._setReadOnly();
             })
             .fail(function (msg) {
                 // エラーが発生
@@ -111,6 +114,8 @@ var L30303Const;
                 L30303._LoadComplete();
                 $("#L30303_regist").css("background", "gray");
                 $("#L30303_regist").attr("disabled", "true");
+                /* ReadOnly設定 */
+                L30303._setReadOnly();
             });
 
             // 来店者変更時のコールバック関数設定
@@ -129,6 +134,12 @@ var L30303Const;
             OC9L00215.SetCallbackIsMargeChip(L30303.ConfirmCopyChip);
         },
         
+        // 画面の読み取り専用設定
+        _setReadOnly: function () {
+            OC9L00206.setReadOnly(true);
+            OC9L00207.setReadOnly(true);
+        },
+
         // 処理中パネル非表示
         _Loading: function () {
             $("#L30303-divLoadingIcon").css("visibility", "visible");

@@ -68,6 +68,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             dbaccess = "GetCustomerData";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             List<OC9L00216DTO.OC9L00216_Visitor_DTO> customerData = DbContext.OC9L00216.GetCustomerData(kaisyaCd, tenpoCd, rttCd);
+            if(customerData.Count <= 0)
+            {
+                // 来店者リストが0件の時は、来店者を取得する
+                customerData = DbContext.OC9L00216.GetUsedCarCustomerData(kaisyaCd, tenpoCd, rttCd);
+            }
 
             // 座席情報の取得
             dbaccess = "GetMyLocation";
