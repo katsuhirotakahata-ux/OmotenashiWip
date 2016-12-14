@@ -75,9 +75,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             {
                 if (L2Constant.TVWL226TConst.KB_ZYOUTAI.New.Equals(dto.KbZyoutai))
                 {
-                    // 過去に顔登録されていない顔情報の場合
-                    // 指定された続柄にて来店客リストを作成
-                    InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+                    // 指定された続柄がご本人の場合
+                    if (L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(zokugaraKbn))
+                    {
+                        // 続柄「ご本人」として
+                        // おもてなし顧客から来店客リストを作成する
+                        InsertTVWL227TFromPrincipal(raitenTutiId, kaoTutiId, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+                    }
+                    else
+                    {
+                        // 過去に顔登録されていない顔情報の場合
+                        // 指定された続柄にて来店客リストを作成
+                        InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+                    }
                 }
                 else
                 {
