@@ -364,6 +364,12 @@ $(function () {
 
     // 受付完了ボタン押下
     $(document).on("click", ".finshBtn", function () {
+        var mokutekiCd = $(targetChip).find(".visitPurposeSel").val();
+        if (mokutekiCd == "00")
+        {
+            alert($("#MSG20115009").val());
+            return;
+        }
 
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
         isOperation = true;
