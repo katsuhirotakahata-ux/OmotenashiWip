@@ -1,0 +1,144 @@
+﻿@{
+    ViewBag.Title = "Vehicle Info Board";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30402.css")" />
+}
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryui")
+    @Scripts.Render("~/bundles/riot")
+    <script src="@Url.Content("~/Scripts/icrop.push.lexus.js")"></script>
+    <script src="@Url.Content("~/Scripts/L3PushNotification.js")"></script>
+    <script src="@Url.Content("~/Scripts/SC9L30402.js")"></script>
+    <script src="@Url.Content("~/Scripts/tag/SC9L30402/car-chip.tag")" type="riot/tag"></script>
+}
+
+<div class="L30402-root">
+    <div class="L30402-head">
+        <div class="L30402-head-left">
+            <!-- 検索 -->
+            <div class="L30402-row">
+                <input style="" type="text">
+                <div class="L30402-search-btn">検索</div>
+            </div>
+        </div>
+        <div class="L30402-head-right">
+            <!-- 戻る -->
+            <div class="L30402-head-btn">
+                <span class="L30402-font-small">戻る</span>
+            </div>
+            <!-- 設定 -->
+            <div class="L30402-head-btn">
+                <span class="L30402-font-small">設定</span>
+            </div>
+        </div>
+    </div>
+    <div class="L30402-main">
+        <!-- エリアリスト -->
+        <div class="L30402-area-panel" style="width: 25%;">
+            <!-- タイトル -->
+            <div class="L30402-area-title">
+                <span>駐車エリア</span>
+            </div>
+            <!-- -->
+            <div>
+                <!-- 上スクロールボタン -->
+                <div>
+                </div>
+                <!-- -->
+                <div class="L30402-area-list">
+                    <div class="L30402-area-chip">
+                        <div class="L30402-flex-center" style="width: 80%;">
+                            <span class="L30402-font-large">コイン</span>
+                        </div>
+                        <span>|</span>
+                        <div class="L30402-flex-center L30402-capacity L30402-capacity-normal" style="width: 20%;">
+                            <span>11</span>
+                        </div>
+                    </div>
+                    <div class="L30402-area-chip">
+                        <div class="L30402-flex-center" style="width: 80%;">
+                            <span class="L30402-font-large">1F</span>
+                        </div>
+                        <span>|</span>
+                        <div class="L30402-flex-center L30402-capacity L30402-capacity-warning" style="width: 20%;">
+                            <span>1</span>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- 下スクロールボタン -->
+                <div>
+                </div>
+            </div>
+        </div>
+        <!-- メインエリア -->
+        <div class="L30402-area-panel" style="width: 48%;">
+            <!-- タイトル -->
+            <div class="L30402-area-title">
+                <span id="L30402-select-area-title">2F</span>
+            </div>
+            <!-- -->
+            <div>
+                <!-- 上スクロールボタン -->
+                <div>
+                </div>
+                <div class="L30402-car-chip-list">
+                    <car-chip area="01"></car-chip>
+                </div>
+                <!-- 下スクロールボタン -->
+                <div>
+                </div>
+            </div>
+        </div>
+        <!-- 1F -->
+        <div class="L30402-area-panel" style="width: 36%;">
+            <!-- タイトル -->
+            <div class="L30402-area-title">
+                <span>1F</span>
+            </div>
+            <!-- -->
+            <div class="L30402-car-chip-list">
+            </div>
+        </div>
+        <!-- 回送者 -->
+        <div class="L30402-area-panel">
+            <!-- タイトル -->
+            <div class="L30402-area-title">
+                <span>回送車</span>
+            </div>
+            <!-- 上スクロール -->
+            <div>
+            </div>
+            <!-- -->
+            <div>
+                <div class="L30402-redirect-list">
+                    <div class="L30402-redirect-chip">
+                        <div class="L30402-row">
+                            <span class="L30402-atom L30402-font-normal">RC</span>
+                            <span class="L30402-atom L30402-font-normal">黒</span>
+                            <span class="L30402-atom L30402-font-normal">0200</span>
+                            <span class="L30402-atom L30402-font-large">ノダ ヒロアキ</span>
+                            <span class="L30402-atom L30402-font-normal">様</span>
+                        </div>
+                        <div class="L30402-row">
+                            <span class="L30402-atom L30402-font-small">引渡</span>
+                            <span class="L30402-atom L30402-font-small">10/14</span>
+                            <span class="L30402-atom L30402-font-small">11:00</span>
+                            <span class="L30402-atom L30402-font-small">回送</span>
+                            <span class="L30402-atom L30402-font-small">9:20</span>
+                            <span class="L30402-atom L30402-font-small">回送者</span>
+                            <span class="L30402-atom L30402-font-small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 下スクロール -->
+            <div>
+            </div>
+        </div>
+    </div>
+</div>

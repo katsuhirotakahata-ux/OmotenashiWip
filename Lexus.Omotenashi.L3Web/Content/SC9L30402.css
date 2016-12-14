@@ -1,0 +1,197 @@
+﻿body {
+    background-color: dimgray;
+    box-sizing: border-box;
+    height: 1079px;
+    margin: 0;
+    width: 1920px;
+    padding: 0;
+}
+
+.L30402-root {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.L30402-head {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.L30402-head-left {
+    display: flex;
+}
+
+.L30402-head-right {
+    display: flex;
+}
+
+.L30402-head-btn {
+    background-color: silver;
+    border-radius: 5px;
+    color: gold;
+    display: flex;
+    padding: 5px;
+}
+
+.L30402-search-btn {
+    background-color: royalblue;
+    border-radius: 5px;
+    color: white;
+}
+
+.L30402-main {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.L30402-area-panel {
+    background-color: lightgray;
+    border-radius: 5px;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    flex-wrap: wrap; 
+    margin: 10px;
+}
+
+.L30402-area-title {
+    background-color: black;
+    border-radius: 5px;
+    color: white;
+    display: flex;
+    flex: 0 0 auto;
+    font-size: 36px;
+    justify-content: center;
+}
+
+.L30402-car-chip-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.L30402-car-chip {
+    background-color: black;
+    border-radius: 5px;
+    color: white;
+    margin: 10px;
+    padding: 5px;
+    width: 192px;
+}
+
+.L30402-row {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: row;
+    margin: 5px;
+}
+
+.L30402-status {
+    border-radius: 5px;
+    display: flex;
+    flex: 1 0 auto;
+    justify-content: center;
+    margin: 5px;
+}
+
+.L30402-car-chip-status-wait {
+    background-color: royalblue;
+}
+
+.L30402-car-chip-status-normal {
+    background-color: green;
+}
+
+.L30402-car-chip-status-complete {
+    background-color: lightgray;
+}
+
+.L30402-car-chip-status-warning {
+    background-color: gold;
+}
+
+.L30402-car-chip-status-alert {
+    background-color: red;
+}
+
+.L30402-font-large {
+    font-size: 24px;
+}
+
+.L30402-font-normal {
+    font-size: 18px;
+}
+
+.L30402-font-small {
+    font-size: 14px;
+}
+
+.L30402-circle {
+    border-radius: 50%;
+    border-color: white;
+    border-width: 1px;
+    border-style: solid;
+    height: 32px;
+    width: 32px;
+}
+
+.L30402-atom {
+    margin: 2px;
+}
+
+.L30402-flex-center {
+    display: flex;
+    justify-content: center;
+}
+
+.L30402-area-chip {
+    align-items: center;
+    border-radius: 5px;
+    background-color: black;
+    color: white;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    margin: 10px;
+}
+
+.L30402-capacity {
+    border-radius: 5px;
+    flex: 0 0 auto;
+    margin: 5px;
+}
+
+.L30402-capacity-normal {
+    background-color: gray;
+}
+
+.L30402-capacity-warning {
+    background-color: gold;
+}
+
+.L30402-capacity-over {
+    background-color: red;
+}
+
+.L30402-redirect-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.L30402-redirect-chip {
+    border-radius: 5px;
+    background-color: black;
+    color: white;
+    margin: 10px;
+}
