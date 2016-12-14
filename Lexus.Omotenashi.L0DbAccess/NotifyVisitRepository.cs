@@ -367,6 +367,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , DD_SYOTORO = :DD_SYOTORO");
             sb.AppendLine("  , CD_HANKAISY = :CD_HANKAISY");
             sb.AppendLine("  , CD_HANTENPO = :CD_HANTENPO");
+            sb.AppendLine("  , MJ_FRAMEKAT = :MJ_FRAMEKAT");
+            sb.AppendLine("  , NO_FRAME = :NO_FRAME");
             sb.AppendLine("  , DT_KOSIN = :DT_KOSIN");
             sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
@@ -589,13 +591,17 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL構築
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine(" SELECT KJ_SYAINMEI ");
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  T2.KJ_SYAINMEI");
             sb.AppendLine(" FROM");
-            sb.AppendLine("   TVWL224V ");
-            sb.AppendLine(" WHERE");
-            sb.AppendLine("   CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("  AND CD_TENPO = :CD_TENPO ");
-            sb.AppendLine("  AND CD_PEASYAIN = :CD_SYAIN ");
+            sb.AppendLine("  TVWL224V T1");
+            sb.AppendLine("  INNER JOIN TVWL224V T2");
+            sb.AppendLine("    ON T1.CD_PEASYAIN = T2.CD_SYAIN");
+            sb.AppendLine("    AND T1.CD_KAISYA = T2.CD_KAISYA");
+            sb.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO");
+            sb.AppendLine("WHERE T1.CD_SYAIN = :CD_SYAIN");
+            sb.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine("    AND T1.CD_TENPO = :CD_TENPO");
 
             command.CommandText = sb.ToString();
 
