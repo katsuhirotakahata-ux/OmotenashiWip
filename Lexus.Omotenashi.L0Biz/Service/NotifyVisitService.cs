@@ -450,7 +450,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
                kaisyaCd, CdDcstmr, ai21Kbn,
                 "02", kbnId1.SettingValue, column1.SettingValue,
                 "02", kbnId2.SettingValue, column2.SettingValue);
-            Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(customerEntity, yobiKbnInfo);
+            var yobiDto = new TVWL010TDTO();
+            Common.DbUtil.CommonUtil.SetDTOValueFromDataTable(yobiDto, yobiKbnInfo);
+            customerEntity.KjKyayobi1 = yobiDto.KjKyayobi1;
+            customerEntity.KjKyyobit1 = yobiDto.KjKyyobit1;
+            customerEntity.KjKyayobi2 = yobiDto.KjKyayobi2;
+            customerEntity.KjKyyobit2 = yobiDto.KjKyyobit2;
         }
 
         /// <summary>
