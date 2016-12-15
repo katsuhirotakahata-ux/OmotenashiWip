@@ -105,15 +105,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
-                var l0context = new L0ServiceContext(FUNC_ID, Context);
-                l0context.VisitorService.SetInitStatus("01", "77 ", 1000000, 13000006);
-                
                 // ドリンクマスタを登録
-                //result = this.Context.SC9L30313.RegistDrinkMaster(cmnKey, aData);
+                result = this.Context.SC9L30313.RegistDrinkMaster(cmnKey, aData);
 
                 // コミット
                 this.Context.Success();
-                return Json(result);
             }
             catch (ArgumentException ex)
             {
