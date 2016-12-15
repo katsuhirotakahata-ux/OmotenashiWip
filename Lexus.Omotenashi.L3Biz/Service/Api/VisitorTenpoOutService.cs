@@ -134,7 +134,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             visitor.CdRtt = registOutside.RttCd;
 
             int count = 0;
-            string strchipKbn = string.Empty;
+            // 対象チップの区分取得
+            SqlTraceLog(LogDiv.SQL_START, "GetChipKbn");
+            string chipKbn = this.DbContext.visitorTenpoOut.GetChipKbn(visitor, registOutside.ChipNo);
+            SqlTraceLog(LogDiv.SQL_END, "GetChipKbn");
             decimal customerID = 0M;
 
             // 退店区分が　0　の場合
@@ -206,15 +209,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             else if (registOutside.ExistKbn == KB_TAITEN.REGISTER)
             {
                 // ===退店登録===
-                // 対象チップの区分取得
-                SqlTraceLog(LogDiv.SQL_START, "GetChipKbn");
-                strchipKbn = this.DbContext.visitorTenpoOut.GetChipKbn(visitor, registOutside.ChipNo);
-                SqlTraceLog(LogDiv.SQL_END, "GetChipKbn");
-                switch (strchipKbn)
+                switch (chipKbn)
                 {
                     case L3Constant.DB.KB_RCHIP.PARENT:
                         // チップ区分:1 チップ退店
-                        count = this.DbContext.visitorTenpoOut.SetTaiten(visitor, strchipKbn, registOutside.ChipNo);
+                        count = this.DbContext.visitorTenpoOut.SetTaiten(visitor, chipKbn, registOutside.ChipNo);
                         if (count == 0)
                         {
                             //更新0件の場合はError
@@ -227,7 +226,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
                     case L3Constant.DB.KB_RCHIP.CHILD:
                         // チップ区分:2 チップ退店
-                        count = this.DbContext.visitorTenpoOut.SetTaiten(visitor, strchipKbn, registOutside.ChipNo);
+                        count = this.DbContext.visitorTenpoOut.SetTaiten(visitor, chipKbn, registOutside.ChipNo);
                         if (count == 0)
                         {
                             //更新0件の場合はError
@@ -252,7 +251,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 }
 
                 //退店登録した退店通知IDに紐付く顧客全ての呈茶情報をクリア
-                count = this.DbContext.visitorTenpoOut.ClearTeicya(visitor,strchipKbn, customerID);
+                count = this.DbContext.visitorTenpoOut.ClearTeicya(visitor,chipKbn, customerID);
                 //if (count == 0)
                 //{
                 //    //更新0件の場合はError
@@ -265,14 +264,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             
 
             // 予約ステータス変更API実行
-            var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
-            if (registOutside.ExistKbn == KB_TAITEN.REGISTER)
+            if (chipKbn == L3Constant.DB.KB_RCHIP.PARENT)
             {
-                l0context.ReservationsCustomer.Leave(registOutside.RttCd);
-            }
-            else if (registOutside.ExistKbn == KB_TAITEN.CANCEL)
-            {
-                l0context.ReservationsCustomer.LeaveCancel(registOutside.RttCd);
+                var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+                if (registOutside.ExistKbn == KB_TAITEN.REGISTER)
+                {
+                    l0context.ReservationsCustomer.Leave(registOutside.RttCd);
+                }
+                else if (registOutside.ExistKbn == KB_TAITEN.CANCEL)
+                {
+                    l0context.ReservationsCustomer.LeaveCancel(registOutside.RttCd);
+                }
             }
 
             Log.Info(string.Format("Set End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
