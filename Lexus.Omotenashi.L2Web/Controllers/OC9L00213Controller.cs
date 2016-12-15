@@ -8,6 +8,7 @@ using System.Reflection;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L2Web.Controllers
 {
@@ -49,6 +50,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             person.ChipNo = ChipNo;
             person.TAreaCd = TAreaCd;
+            person.MSG00213001 = Message[Msg.MSG00213001];
             @ViewData["person"] = person;
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
