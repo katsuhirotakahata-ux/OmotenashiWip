@@ -481,8 +481,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
                 // 同伴者画像
                 Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCompanionImages"));
-                visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id, chipNo)
+                visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id, visitor.cstmrId)
                     .AsEnumerable()
+                    .Distinct()
                     .Select(r =>
                         {
                             if (r[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
