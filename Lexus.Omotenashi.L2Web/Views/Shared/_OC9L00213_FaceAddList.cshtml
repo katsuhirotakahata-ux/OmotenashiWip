@@ -13,7 +13,7 @@
             <div class="btn-kankei" value="5">その他</div>
         </div>
         <div class="faceAuthentication">
-            <div class="faceListLeftArrow"></div>
+            <div id="faceListLeftArrow" class="faceListLeftArrow"></div>
             <div class="faceList pac">
                 @if (Model.nopeggingList != null)
                 {
@@ -30,7 +30,7 @@
                     }
                 }
             </div>
-            <div class="faceListRightArrow"></div>
+            <div id="faceListRightArrow" class="faceListRightArrow"></div>
         </div>
         <div class="closeButton">閉じる</div>
     </div>
@@ -67,6 +67,22 @@
             hoverClass: 'dropTargetVisitChip',
             drop: function (event, ui) {
                 OC9L00213.FaceDragRelationChip($("img", ui.draggable).attr('id'), $(this).attr('value'), $(ui.draggable).html());
+            }
+        });
+
+        //リスト左矢印押下
+        $('#faceListLeftArrow').on('click', function () {
+            if ($('.faceList span:first', this.parentNode).hasClass('hidden')) {
+                $('.faceList span:not(.hidden):last', this.parentNode).addClass('hidden');
+                $('.faceList span:not(.hidden):first', this.parentNode).prev().removeClass('hidden');
+            }
+        });
+
+        //リスト右矢印押下
+        $('#faceListRightArrow').on('click', function () {
+            if ($('.faceList span:last', this.parentNode).hasClass('hidden')) {
+                $('.faceList span:not(.hidden):first', this.parentNode).addClass('hidden');
+                $('.faceList span:not(.hidden):last', this.parentNode).next().removeClass('hidden');
             }
         });
     });

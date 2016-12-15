@@ -58,5 +58,26 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="CdTenpo">販売店舗コード</param>
         /// <returns>来店通知情報</returns>
         DataTable GetTenpoInfo(string CdKaisya, string CdTenpo);
+
+        /// <summary>
+        /// 来店通知テーブルの目的名称と目的コードを更新する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="mokutekiCd">来店目的コード</param>
+        /// <param name="mokutekiMj">来店目的名称</param>
+        /// <returns>処理結果</returns>
+        int UpdateMokutekiInfo(decimal rttCd, string mokutekiCd, string mokutekiMj);
+
+        /// <summary>
+        /// 来店目的情報に関連する部分を更新する
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <param name="yoyakuFg">複数予約フラグ</param>
+        /// <param name="rtmokutekiMj">来店通知来店目的名称</param>
+        /// <param name="mokutekiCd">来店目的コード</param>
+        /// <param name="mokutekiMj">来店目的名称</param>
+        /// <returns>処理結果</returns>
+        int UpdateYoteiInfo(decimal rttCd, string yoyakuCd, string yoyakuFg, string rtmokutekiMj, string mokutekiCd, string mokutekiMj);
     }
 }

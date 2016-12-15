@@ -100,7 +100,7 @@
                                     <input id="OC9L00216-Table-Image" type="image" 
                                 src=
                                     "@( @Model.VisitorData[i].mjSkaoimg != null ?
-                                        @ViewBag.FaceCameraImagePathBase + @Model.VisitorData[i].mjSkaoimg : "/Image/no_image.png"
+                                        @ViewBag.FaceCameraImagePathBase + @Model.VisitorData[i].mjSkaoimg : WebUtil.PathPrefix + "/Image/no_image.png"
                                     )"
                             />
                                 </td>
