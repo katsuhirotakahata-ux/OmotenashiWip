@@ -71,7 +71,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId, int chipNo);
+        DataTable GetCompanionImages(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId);
         /// <summary>
         /// 留意事項取得
         /// </summary>
