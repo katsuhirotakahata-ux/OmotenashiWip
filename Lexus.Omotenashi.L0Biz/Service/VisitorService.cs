@@ -316,6 +316,48 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                          " RttCd:" + rttCd.ToString());
         }
 
+        #region 来店者作成
+        /// <summary>
+        /// 来店者作成
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns></returns>
+        public int CreateVisitor(string kaisyaCd, string tenpoCd, decimal[] cstmrCd)
+        {
+            return 0;
+            //Log.Trace(string.Format("CreateVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}", kaisyaCd, tenpoCd));
+            //var watch = Stopwatch.StartNew();
+            
+            //// 必須項目チェック
+            //if (String.IsNullOrEmpty(kaisyaCd))
+            //    throw new ArgumentException("Argment Err (kaisyaCd)");
+
+            //if (String.IsNullOrEmpty(tenpoCd))
+            //    throw new ArgumentException("Argment Err (tenpoCd)");
+
+            //if (cstmrCd == null)
+            //    throw new ArgumentException("Argment Err (cstmrCd)");
+
+            //for (int i = 0; i < cstmrCd.Length; i++)
+            //{
+            //    // データチェック処理
+            //    SqlTraceLog(LogDiv.SQL_START, "CountCustomer");
+            //    int count = DbContext.VisitorRepository.CountCustomer(kaisyaCd, tenpoCd, cstmrCd[i]);
+            //    // データが存在しない場合
+            //    if (count == 0)
+            //    {
+            //        // 未登録の顧客IDを同伴者テーブルに追加
+            //        CreateCustomer(kaisyaCd, tenpoCd, cstmrCd[i]);
+            //    }
+            //}
+
+            //Log.Trace(string.Format("CreateVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            //return (int)ErrCode.OK;
+        }
+        #endregion
+
         #region "ログ出力"
         /// <summary>
         /// Sqlログ出力
