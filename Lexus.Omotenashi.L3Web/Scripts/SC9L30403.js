@@ -99,8 +99,11 @@ var L30403Const;
 
             // 取得情報配列からパラメータを設定
             $.each(L30403Model.PareaInfo, function (index, val) {
-                var obj = L30403Model._createUpdatePara(val.Cd, val.DisableNu);
-                para.push(obj);
+                // 駐車不可台数が変更されている場合のみパラメータを設定
+                if (!L3Common.isNullOrEmpty(val.Cd) && val.DisableNu !== val.InitDisableNu) {
+                    var obj = L30403Model._createUpdatePara(val.Cd, val.DisableNu);
+                    para.push(obj);
+                }
             });
 
             // DB登録
@@ -120,7 +123,7 @@ var L30403Const;
             }
 
             // 登録ボタンの活性状態を制御
-            this.checkRegisterButton();
+            this._checkRegisterButton();
         },
 
         /* - ボタン */
@@ -128,7 +131,7 @@ var L30403Const;
             // 押された箇所を取得
             var id = e.id.replace("L30403-Minus-", "");
 
-            // 最大駐車可能台数未満ならば、+1 する
+            // 0 未満ならば、-1 する
             if (L30403Model.PareaInfo[id].DisableNu > 0) {
                 L30403Model.PareaInfo[id].DisableNu -= 1;
                 // 描画を更新する
@@ -136,18 +139,26 @@ var L30403Const;
             }
 
             // 登録ボタンの活性状態を制御
-            this.checkRegisterButton();
+            this._checkRegisterButton();
         },
 
         /* 登録ボタンの活性状態を制御 */
-        checkRegisterButton: function () {
+        _checkRegisterButton: function () {
+            
+            var isEnable = true;
+
             $.each(L30403Model.PareaInfo, function (index, val) {
+                // 各行の要素が初期値と異なれば登録ボタンを有効にする
                 if (val.DisableNu !== val.InitDisableNu) {
                     $('#L30403-Regist').prop('disabled', false).removeClass('L3-btn-Disable').addClass('L3-btnShadow');
+                    isEnable = false;
                     return false;
                 }
-                $('#L30403-Regist').prop('disabled', true).removeClass('L3-btnShadow').addClass('L3-btn-Disable');
             });
+
+            if (isEnable) {
+                $('#L30403-Regist').prop('disabled', true).removeClass('L3-btnShadow').addClass('L3-btn-Disable');
+            }
         },
 
         /**
