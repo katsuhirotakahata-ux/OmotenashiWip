@@ -90,6 +90,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
 
                 List<object> faceChipList = new List<object>();
                 decimal newCstId = 0;
+                List<decimal> newCstIdList = new List<decimal>();
 
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
@@ -100,6 +101,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                                                                                            visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
                             // 返却リストへ設定
                             faceChipList.Add(new { KaoTutiId = visitor.kaotutiCd, CstmrId = newCstId });
+                            newCstIdList.Add(newCstId);
                             break;
                         case 1://modify
                             newCstId = l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
@@ -123,6 +125,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 {
                     //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
                     l0Context.VisitorService.DelVisitor(model.visitorList[0].kaiyaCd, model.visitorList[0].tenpoCd.PadRight(3, ' '), model.visitorList[0].rttCd, deleteList.ToArray());
+                }
+
+                //「12．来店者情報を更新」の「1-1)（追加の場合）来店者情報を追加する」を実施した場合
+                if (newCstIdList.Count > 0)
+                {
+                    //「AC9L30312_来店者情報登録」APIの「CreateVisitor」関数を実行
+                    l0Context.VisitorService.CreateVisitor(model.visitorList[0].kaiyaCd, model.visitorList[0].tenpoCd.PadRight(3, ' '), newCstIdList.ToArray());
                 }
 
                 // トランザクション終了[コミット]
