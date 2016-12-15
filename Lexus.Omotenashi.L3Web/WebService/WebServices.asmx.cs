@@ -141,6 +141,10 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
             try
             {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), false, paraXml.ToString());
+                Log.Info(paraXml.ToString());
+
                 // サービスコンテキスト
                 l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
@@ -148,16 +152,11 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 {
                     XmlSerializer inXml = new XmlSerializer(typeof(IC9L30327RequestXmlData));
                     xmlData = (IC9L30327RequestXmlData)inXml.Deserialize(reader);
-
-                    // エビデンス出力
-                    WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), false, paraXml.ToString());
-                    Log.Info(reader.ToString());
                 }
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30327Service.CheckXmlData(xmlData);
 
                 // エリア一覧情報の取得
-                //tCustomerList = l3ServiceContext.IC9L30327Service.GetCustomerInfo(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, xmlData.Detail.AreaCode);
                 tCustomerList = l3ServiceContext.IC9L30327Service.GetAreaVisitors(xmlData.Detail.CdKaisya,
                                                                                   xmlData.Detail.CdTenpo,
                                                                                   xmlData.Detail.AreaCode,
@@ -169,7 +168,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
             {
                 resultCode = wex.ResultCode;
                 message = wex.Message;
-                //tAreaList = new List<IC9L30326AreaInfoData>();
                 Log.Error(wex.Message);
             }
             catch (InvalidOperationException xmlEx) // XMLエラー
@@ -178,12 +176,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 resultCode = WebServiceUtil.XmlError;
                 message = xmlEx.Message;
             }
-            //catch (XmlException xmlEx)          // XMLエラー
-            //{
-            //    Log.Error(xmlEx.Message);
-            //    resultCode = WebServiceUtil.XmlError;
-            //    message = xmlEx.Message;
-            //}
             catch (Exception e)                 // DB例外エラー
             {
                 resultCode = WebServiceUtil.SystemError;
