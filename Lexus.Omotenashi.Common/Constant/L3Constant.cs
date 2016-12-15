@@ -588,6 +588,7 @@ namespace Lexus.Omotenashi.Common.Constant
         #region "フォーマット"
 
         public const string DD_RAITEN_FORMAT = "yyyy-MM-dd";
+        public const string DD_RAITEN_FORMAT_SQL = "YYYY-MM-DD";
 
         #endregion
 
