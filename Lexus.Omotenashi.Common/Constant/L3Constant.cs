@@ -585,5 +585,11 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region "フォーマット"
+
+        public const string DD_RAITEN_FORMAT = "yyyy-MM-dd";
+
+        #endregion
+
     }
 }
