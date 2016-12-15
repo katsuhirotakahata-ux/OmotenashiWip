@@ -85,14 +85,12 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    WHERE L301T.CD_KAISYA = :CD_KAISYA      ");
             sb.AppendLine("      AND L301T.CD_TENPO  = :CD_TENPO       ");
             sb.AppendLine("      AND L301T.CD_CSTMR  = :CD_CSTMR       ");
-            sb.AppendLine("      AND L301T.DD_RAITEN = :NOW            ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cstmrId);
-            command.Add(":NOW", );
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);
