@@ -1308,7 +1308,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
         public IC9L20137ResponseXmlData IC9L20137(string paraXml)
         {
             var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
+            Log.Info(string.Format("{0} WebService Begin.", MethodBase.GetCurrentMethod().Name));
 
             // RequestXML
             IC9L20137RequestXmlData xmlData = null;

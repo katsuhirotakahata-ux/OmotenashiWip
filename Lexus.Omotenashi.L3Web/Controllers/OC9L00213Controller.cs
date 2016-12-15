@@ -122,7 +122,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (deleteFlg)
                 {
                     //「AC9L30312_来店者情報登録」APIの「DelVisitor」関数を実行
-                    l0ServiceContent.VisitorService.DelVisitor(model.visitorList[0].kaiyaCd, model.visitorList[0].tenpoCd.PadRight(3, ' '), model.visitorList[0].rttCd, deleteList.ToArray());
+                    l0Context.VisitorService.DelVisitor(model.visitorList[0].kaiyaCd, model.visitorList[0].tenpoCd.PadRight(3, ' '), model.visitorList[0].rttCd, deleteList.ToArray());
                 }
 
                 // トランザクション終了[コミット]

@@ -90,5 +90,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd"></param>
         /// <returns></returns>
         int UpdateMainChipCustomer(string kaisyaCd, string tenpoCd, decimal rttCd);
+
+        /// <summary>
+        /// 来店者作成　顧客件数取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cstmrd"></param>
+        /// <returns></returns>
+        int CountCustomer(string kaisyaCd, string tenpoCd, decimal cstmrd);
     }
 }

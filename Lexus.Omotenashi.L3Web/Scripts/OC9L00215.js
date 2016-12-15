@@ -396,6 +396,10 @@ OC9L00215.CallBackVisitorChange = function (obj) {
     /* 変更内容を保存 */
     OC9L00215._SaveVisitorInfo();
 
+    if (obj.cstmrId == undefined) {
+        obj.cstmrId = 0;
+    }
+
     /* 来店者情報を取得 */
     var dfd = jQuery.Deferred();
     $.ajax({
@@ -455,6 +459,8 @@ OC9L00215.CallBackVisitorDelete = function (obj) {
  * 来店者情報画面コールバック関数  来店者情報登録完了時
  */
 OC9L00215.commit = function (obj, chipMerge) {
+
+    obj = $.parseJSON(obj);
 
     /* 変更内容を保存 */
     OC9L00215._SaveVisitorInfo();

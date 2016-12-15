@@ -370,7 +370,7 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
     var target = $('.faceList:not(.pac) span:last');
 
     if ($(target).length == 0) {
-        html = '<span class="faceChip"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
+        html = '<span id="0" class="faceChip"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
         $('.faceList:not(.pac)').append(html);
         //face
         $('.faceList span:not(.pac)').on('click', facechipClick);
@@ -378,9 +378,9 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
     } else {
         var index = $('.faceList:not(.pac) span:not(.hidden)').index(target);
         if (index > 2 || index == -1) {
-            html = '<span class="faceChip hidden"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
+            html = '<span id="0" class="faceChip hidden"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
         } else {
-            html = '<span class="faceChip"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
+            html = '<span id="0" class="faceChip"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
         }
         $(target).after(html);
         //face

@@ -148,6 +148,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     (CD_KAISYA,      ");
             sb.AppendLine("      CD_TENPO,       ");
             sb.AppendLine("      CD_CSTMR,       ");
+            sb.AppendLine("      DD_RAITEN,       ");
             sb.AppendLine("      KB_THUYO,       ");
             sb.AppendLine("      DT_TJISSEKI,    ");
             sb.AppendLine("      CD_DRINK,       ");
@@ -161,6 +162,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     (:CD_KAISYA,     ");
             sb.AppendLine("      :CD_TENPO,      ");
             sb.AppendLine("      :CD_CSTMR,      ");
+            sb.AppendLine("      TO_CHAR(SYSDATE,'YYYY-MM-DD'),");
             sb.AppendLine("      :KB_THUYO,      ");
             sb.AppendLine("      NULL ,          ");
             sb.AppendLine("      NULL ,          ");
@@ -354,6 +356,40 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
 
             return this.ExecuteNonQuery(cmd);
+        }
+
+        /// <summary>
+        /// 来店者作成　顧客件数取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cstmrd"></param>
+        /// <returns></returns>
+        public int CountCustomer(string kaisyaCd, string tenpoCd, decimal cstmrd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("  --来店者/同伴者ステータステーブル　顧客件数取得(AC9L30312) ");
+            sb.AppendLine(" SELECT                                                   ");
+            sb.AppendLine("   COUNT(1)                                               ");
+            sb.AppendLine(" FROM                                                     ");
+            sb.AppendLine("   TVWL301T                                               ");
+            sb.AppendLine(" WHERE                                                    ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                             ");
+            sb.AppendLine("   AND CD_TENPO  = :CD_TENPO                              ");
+            sb.AppendLine("   AND CD_CSTMR  = :CD_CSTMR                              ");
+            sb.AppendLine("   AND DD_RAITEN = TO_CHAR(SYSDATE, 'YYYY-MM-DD')         ");
+
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_CSTMR", cstmrd);
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, cmd);
+
+            return int.Parse(dt.Rows[0][0].ToString());
         }
         #endregion
     }
