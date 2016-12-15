@@ -117,7 +117,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
                 command.Add(":TENNAI", L0Constant.TVWL012TConst.CD_KOTEI.TENNAI);
-                command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.DD_RAITEN_FORMAT));
+                command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
                 // 実行
                 this.Fill(dt, command);

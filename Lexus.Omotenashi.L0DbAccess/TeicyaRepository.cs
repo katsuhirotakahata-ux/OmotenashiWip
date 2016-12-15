@@ -259,7 +259,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_CSTMR", cstmrCd);
-            cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.DD_RAITEN_FORMAT));
+            cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
             cmd.Add(":THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
             cmd.Add(":DRINK_NONE", "00");
 

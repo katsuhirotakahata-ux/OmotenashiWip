@@ -475,7 +475,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_CSTMR", CstmrCd);
             cmd.Add(":KB_THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
-            cmd.Add(":FORMAT", L3Constant.DD_RAITEN_FORMAT_SQL);
+            cmd.Add(":FORMAT", L3Constant.Format.DD_RAITEN_SQL);
             cmd.Add(":USER_ID", UserId);
             cmd.Add(":PROGRAM_ID", ProgramId);
 

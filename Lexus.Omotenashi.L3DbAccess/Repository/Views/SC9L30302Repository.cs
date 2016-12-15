@@ -430,7 +430,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
                 cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
                 cmd.Parameters.Add(new OracleParameter(":yoyakuDt", DateTime.Now.ToString("yyyyMMdd")));
-                cmd.Parameters.Add(new OracleParameter(":NOW_DATE", DateTime.Now.ToString(L3Constant.DD_RAITEN_FORMAT)));
+                cmd.Parameters.Add(new OracleParameter(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN)));
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
@@ -813,7 +813,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
                 cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
-                cmd.Parameters.Add(new OracleParameter(":NOW_DATE", DateTime.Now.ToString(L3Constant.DD_RAITEN_FORMAT)));
+                cmd.Parameters.Add(new OracleParameter(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN)));
                 
                 Fill(dt, cmd);
             }

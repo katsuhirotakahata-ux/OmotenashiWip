@@ -93,7 +93,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cstmrId);
-            command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.DD_RAITEN_FORMAT));
+            command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);
