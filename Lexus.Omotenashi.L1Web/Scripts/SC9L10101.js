@@ -79,7 +79,13 @@ SC9L10101.setReservationList = function(data) {
       chip.addClass('already-chip');
       rearArray.push(chip);
     }
-    chip.append('<div class="chip-date"><div class="chip-time">' + item.TmYotei.substr(0, 2) + ':' + item.TmYotei.substr(-2) + '</div></div>');
+    var yoteiTime = '';
+    if (item.TmYotei == '0000') {
+      yoteiTime = '--:--';
+    } else {
+      yoteiTime = item.TmYotei.substr(0, 2) + ':' + item.TmYotei.substr(-2);
+    }
+    chip.append('<div class="chip-date"><div class="chip-time">' + yoteiTime + '</div></div>');
 
     var meigiName = '';
     if (item.MeigiKnOkyakuse) {
