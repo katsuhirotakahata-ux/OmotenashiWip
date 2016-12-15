@@ -444,6 +444,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   (CD_KAISYA,         ");
             sb.AppendLine("    CD_TENPO,          ");
             sb.AppendLine("    CD_CSTMR,          ");
+            sb.AppendLine("    DD_RAITEN,       ");
             sb.AppendLine("    KB_THUYO,          ");
             sb.AppendLine("    DT_TJISSEKI,       ");
             sb.AppendLine("    CD_DRINK,          ");
@@ -455,8 +456,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    CD_KSNKINO )       ");
             sb.AppendLine("  VALUES               ");
             sb.AppendLine("   (:CD_KAISYA,        ");
-            sb.AppendLine("    :CD_TENPO,        ");
+            sb.AppendLine("    :CD_TENPO,         ");
             sb.AppendLine("    :CD_CSTMR,         ");
+            sb.AppendLine("    TO_CHAR(SYSDATE,'YYYY-MM-DD'),");
             sb.AppendLine("    :KB_THUYO,         ");
             sb.AppendLine("    NULL,              ");
             sb.AppendLine("    NULL,              ");

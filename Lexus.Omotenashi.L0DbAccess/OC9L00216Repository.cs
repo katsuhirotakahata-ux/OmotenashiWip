@@ -72,7 +72,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  L227T.CD_CSTMR    AS CSTMR,");
             sb.AppendLine("  L226T.MJ_SKAOIMG  AS KAO_IMG,");
             sb.AppendLine("  L227T.KB_ZOKUGARA AS ZOKUGARA, ");
-            sb.AppendLine("  L301T.KB_THUYO     AS THUYO");
+            sb.AppendLine("  NVL ( L301T.KB_THUYO , '0') AS THUYO");
             sb.AppendLine("FROM ");
             sb.AppendLine("  TVWL225T L225T ");
             sb.AppendLine("LEFT JOIN TVWL227T L227T ");
@@ -199,7 +199,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("SELECT L310T.CD_CSTMR    AS CSTMR             ");
             sb.AppendLine("     , NULL              AS KAO_IMG           ");
             sb.AppendLine("     , L013T.KB_ZOKUGARA AS ZOKUGARA          ");
-            sb.AppendLine("     , L301T.KB_THUYO    AS THUYO             ");
+            sb.AppendLine("     , NVL ( L301T.KB_THUYO , '0')  AS THUYO  ");
             sb.AppendLine("  FROM TVWL310T L310T                         ");
             sb.AppendLine("LEFT JOIN TVWL301T L301T                      ");
             sb.AppendLine("    ON L310T.CD_KAISYA = L301T.CD_KAISYA      ");
