@@ -99,8 +99,8 @@ var L30303Const;
                 OC9L00214.load(kaisyaCd, tenpoCd, rttCd),                            // 作業状況
                 OC9L00213.load(kaisyaCd, tenpoCd, rttCd, cstmrCd, chipNo),           // 来店者情報
                 OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo),           // 来店者メモ情報
-                OC9L00210.load(kaisyaCd, todoId, cdYoyaku, rttCd, "店内"),           // 留意事項
-                OC9L00211.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, dtYoyaku, "店内")  // ToDoリスト 
+                OC9L00210.load(kaisyaCd, tenpoCd, todoId, cdYoyaku, rttCd, "店内"),  // ToDoリスト
+                OC9L00211.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, dtYoyaku, "店内")  // 留意事項
             )
             .done(function () {
                 // 全データの読み込みが完了
