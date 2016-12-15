@@ -237,6 +237,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      CD_KAISYA = :CD_KAISYA");
             sb.AppendLine("  AND CD_TENPO  = :CD_TENPO");
             sb.AppendLine("  AND CD_CSTMR  = :CD_CSTMR");
+            sb.AppendLine("  AND DD_RAITEN  = :NOW_DATE");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -258,6 +259,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_CSTMR", cstmrCd);
+            cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.DD_RAITEN_FORMAT));
             cmd.Add(":THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
             cmd.Add(":DRINK_NONE", "00");
 
