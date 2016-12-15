@@ -167,11 +167,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       FROM
                         TVWL310T L310T
                       WHERE
-                            L310T.CD_RTT    = :rttId
+                            L310T.CD_KAISYA = :kaisyaCd
+                        AND L310T.CD_TENPO  = :tenpoCd
+                        AND L310T.CD_RTT    = :rttId
                         AND L310T.DD_TAITEN IS NULL
                         AND L310T.KB_DELETE = :noDelete";
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":taiten", rttId));
                 cmd.Parameters.Add(new OracleParameter(":noDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
 
                 var dt = new DataTable();
