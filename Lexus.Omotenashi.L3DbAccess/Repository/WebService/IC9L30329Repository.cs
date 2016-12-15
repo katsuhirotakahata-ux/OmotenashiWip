@@ -92,6 +92,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    ON L225T.CD_KAISYA   = L301T.CD_KAISYA ");
                 sql.AppendLine("   AND L225T.CD_TENPO    = L301T.CD_TENPO ");
                 sql.AppendLine("   AND L225T.CD_CSTMR    = L301T.CD_CSTMR ");
+                sql.AppendLine("   AND L301T.DD_RAITEN   = :NOW_DATE      ");
                 sql.AppendLine("  LEFT JOIN TVWL303M L303M                -- 呈茶ドリンクマスタ ");
                 sql.AppendLine("    ON L301T.CD_KAISYA   = L303M.CD_KAISYA ");
                 sql.AppendLine("   AND L301T.CD_TENPO    = L303M.CD_TENPO ");
@@ -115,6 +116,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
                 command.Add(":TENNAI", L0Constant.TVWL012TConst.CD_KOTEI.TENNAI);
+                command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.DD_RAITEN_FORMAT));
 
                 // 実行
                 this.Fill(dt, command);

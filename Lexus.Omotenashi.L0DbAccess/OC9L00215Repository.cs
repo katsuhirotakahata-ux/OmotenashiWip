@@ -5,6 +5,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
@@ -85,12 +86,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    WHERE L301T.CD_KAISYA = :CD_KAISYA      ");
             sb.AppendLine("      AND L301T.CD_TENPO  = :CD_TENPO       ");
             sb.AppendLine("      AND L301T.CD_CSTMR  = :CD_CSTMR       ");
+            sb.AppendLine("      AND L301T.DD_RAITEN = :NOW_DATE       ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cstmrId);
+            command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.DD_RAITEN_FORMAT));
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);
