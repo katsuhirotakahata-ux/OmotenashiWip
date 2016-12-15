@@ -330,7 +330,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 Log.Trace(" 管理モニター（受付PC）へ来店通知（手動追加） 開始");
                 Dictionary<string, string> parameters = new Dictionary<string, string>();
                 // 来店通知ID
-                parameters["CAMERACODE"] = notifyEntity.CdGcamera;
+                parameters["CAMERACODE"] = notifyEntity.CdGcamera.Trim();
                 SendPush(notifyEntity.CdKaisya, notifyEntity.CdTenpo, TUTI_ID_RAITEN_2110, parameters);
                 Log.Trace(" 管理モニター（受付PC）へ来店通知（手動追加） 終了");
             }
