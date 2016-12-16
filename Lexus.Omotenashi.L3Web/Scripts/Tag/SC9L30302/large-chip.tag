@@ -70,7 +70,7 @@
          right: 0;
          text-align: center;
          width: 100%;
-         z-index: 250;
+         z-index: 98;
      }
      /* 同伴者画像 */
      .L30302-companion-face {
