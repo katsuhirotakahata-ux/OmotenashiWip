@@ -37,6 +37,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 来店者メモ情報(SC9L00215-1)");
             sb.AppendLine("    SELECT L301M.CD_TAREA  ,   ");
+            sb.AppendLine("           L301M.KB_TAREA,     ");
             sb.AppendLine("           L301M.MJ_TANAME ,   ");
             sb.AppendLine("           L302M.CD_TABLENO    ");
             sb.AppendLine("      FROM TVWL301M L301M      ");

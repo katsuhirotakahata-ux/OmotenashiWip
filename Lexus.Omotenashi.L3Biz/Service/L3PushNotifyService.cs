@@ -471,15 +471,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, cstmrId);
                     pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
                     var param = GetCommonParameter(cmnKey);
-                    param["CUSTOMERID"] = cstmrId.ToString();         // 顧客ID
+                    param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
                     param["OKYAKUSEI"] = dto.okyakuSei;         // お客様姓
                     param["OKYAKUMEI"] = dto.okyakuMei;         // お客様名
                     param["SHIYOUSYASEI"] = dto.siyoSei;        // 使用者姓
                     param["SHIYOUSYAMEI"] = dto.siyoMei;        // 使用者名
                     param["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 通知時間
-                    param["MOKUTEKI"] = dto.Purpose;    // 目的
+                    param["MOKUTEKI"] = dto.Purpose;            // 目的
                     param["SYASYU"] = dto.CarName;              // 車名
-                    param["IRO"] = dto.Color;           // 車色
+                    param["IRO"] = dto.Color;                   // 車色
                     param["SYABAN"] = dto.Number;               // 整理番号
                     // 写真URL
                     if (string.IsNullOrEmpty(dto.ImageUrl))

@@ -458,18 +458,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    CD_KSNKINO )       ");
             sb.AppendLine("  VALUES               ");
             sb.AppendLine("   (:CD_KAISYA,        ");
-            sb.AppendLine("    :CD_TENPO,        ");
+            sb.AppendLine("    :CD_TENPO,         ");
             sb.AppendLine("    :CD_CSTMR,         ");
             sb.AppendLine("    TO_CHAR(SYSDATE, :FORMAT),");
             sb.AppendLine("    :KB_THUYO,         ");
             sb.AppendLine("    NULL,              ");
             sb.AppendLine("    NULL,              ");
-            sb.AppendLine("    SYSTIMESTAMP,         ");
-            sb.AppendLine("    SYSTIMESTAMP,         ");
-            sb.AppendLine("    :USER_ID,           ");
-            sb.AppendLine("    :USER_ID,           ");
-            sb.AppendLine("    :PROGRAM_ID,         ");
-            sb.AppendLine("    :PROGRAM_ID)        ");
+            sb.AppendLine("    SYSTIMESTAMP,      ");
+            sb.AppendLine("    SYSTIMESTAMP,      ");
+            sb.AppendLine("    :USER_ID,          ");
+            sb.AppendLine("    :USER_ID,          ");
+            sb.AppendLine("    :PROGRAM_ID,       ");
+            sb.AppendLine("    :PROGRAM_ID)       ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();

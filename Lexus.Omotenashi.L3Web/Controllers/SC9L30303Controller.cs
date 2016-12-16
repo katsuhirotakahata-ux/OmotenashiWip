@@ -43,7 +43,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // パラメータ取得
-                this.Model = this.Context.SC9L30303.GetParameter(cdKaisya, cdTenpo, cdRtt);
+                this.Model = this.Context.SC9L30303.GetParameter(cdKaisya, cdTenpo, cdRtt, chipNo);
 
             }
             catch (ArgumentException ex) 

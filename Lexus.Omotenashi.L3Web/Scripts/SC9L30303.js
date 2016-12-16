@@ -36,19 +36,19 @@ var L30303Const;
         commitAreaInfo: null,            /* 来店者メモから取得したエリア情報   */
         commitIsMarge: false,            /* コピーチップをマージするかのフラグ */
 
-        Setting: {                       /* 設定       */
-            cdKaisya: '',                /* 会社コード */
-            cdTenpo: '',                 /* 店舗コード */
-            idVehicle: -1,               /* 車両ID     */
-            idCustomer: -1,              /* 顧客ID     */
-            idRtt: -1,                   /* 来店通知ID */
-            idTodo: -1,                  /* ToDoID     */
-            chipNo: -1,                  /* チップID   */
-            cdYoyaku: -1,                /* 予約ID     */
-            dtYoyaku: ''                 /* 予約日     */
+        Setting: {                       /* 設定           */
+            cdKaisya: '',                /* 会社コード     */
+            cdTenpo: '',                 /* 店舗コード     */
+            idVehicle: -1,               /* 車両ID         */
+            idCustomer: -1,              /* 顧客ID         */
+            idCustomerChip: -1,          /* 顧客ID(チップ) */
+            idRtt: -1,                   /* 来店通知ID     */
+            idTodo: -1,                  /* ToDoID         */
+            chipNo: -1,                  /* チップID       */
+            cdYoyaku: -1,                /* 予約ID         */
+            dtYoyaku: ''                 /* 予約日         */
         },
-    },
-
+    }, 
     /**
      * 画面内定数.
      */
@@ -80,7 +80,8 @@ var L30303Const;
             var kaisyaCd = L30303Model.Setting.cdKaisya;
             var tenpoCd = L30303Model.Setting.cdTenpo;
             var vclCd = L30303Model.Setting.idVehicle;
-            var cstmrCd = L30303Model.Setting.idCustomer;
+            var cstmrCd = L30303Model.Setting.idCustomer; 
+            var idCustomerChip = L30303Model.Setting.idCustomerChip;
             var todoId = L30303Model.Setting.idTodo;
             var rttCd = L30303Model.Setting.idRtt;
             var cdYoyaku = L30303Model.Setting.cdYoyaku;
@@ -97,8 +98,8 @@ var L30303Const;
                 OC9L00206.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd),            // お客様情報
                 OC9L00207.load(kaisyaCd, vclCd, cstmrCd),                            // 車両情報
                 OC9L00214.load(kaisyaCd, tenpoCd, rttCd),                            // 作業状況
-                OC9L00213.load(kaisyaCd, tenpoCd, rttCd, cstmrCd, chipNo),           // 来店者情報
-                OC9L00215.load(kaisyaCd, tenpoCd, cstmrCd, rttCd, chipNo),           // 来店者メモ情報
+                OC9L00213.load(kaisyaCd, tenpoCd, rttCd, idCustomerChip, chipNo),    // 来店者情報
+                OC9L00215.load(kaisyaCd, tenpoCd, idCustomerChip, rttCd, chipNo),    // 来店者メモ情報
                 OC9L00210.load(kaisyaCd, tenpoCd, todoId, cdYoyaku, rttCd, "店内"),  // ToDoリスト
                 OC9L00211.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, dtYoyaku, "店内")  // 留意事項
             )
