@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("WHERE");
             sb.AppendLine("      L227T.CD_RTT         = :CD_RTT");
             sb.AppendLine("ORDER BY");
-            sb.AppendLine("  L227T.KB_ZOKUGARA");
+            sb.AppendLine("  L227T.KB_ZOKUGARA , L227T.CD_CSTMR");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
