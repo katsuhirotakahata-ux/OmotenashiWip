@@ -30,8 +30,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             return View();
         }
 
-        private L0ServiceContext l0ServiceContent = null;
-
         /// <summary>
         /// 来店者情報を読み込みます。
         /// </summary>

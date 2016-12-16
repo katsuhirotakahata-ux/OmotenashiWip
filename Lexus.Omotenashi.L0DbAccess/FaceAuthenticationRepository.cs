@@ -169,6 +169,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 if (pCstInfo.CdKaotoroku == null || pCstInfo.CdKaotoroku == 0)
                 {
                     // 登録されていない場合
+                    // 顧客関連性を削除
+                    DeleteTVWL013T(raitenTutiId, kaoTutiId);
+
                     // 続柄変更前の来店_客リストを削除
                     DeleteTVWL227T(raitenTutiId, kaoTutiId);
 
@@ -183,6 +186,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                     if (pVisCstListInfo != null)
                     {
                         // ご本人が来店されている場合
+                        // 顧客関連性を削除
+                        DeleteTVWL013T(raitenTutiId, kaoTutiId);
+
                         // 続柄変更前の来店_客リストを削除
                         DeleteTVWL227T(raitenTutiId, kaoTutiId);
 
@@ -232,14 +238,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 TVWL010TDTO pCstInfo = GetPrincipalCustomerInfo(raitenTutiId);
 
                 // 来店客リストを取得(ご本人)
-                TVWL227TDTO pVisCstListInfo = GetTVWL227T(raitenTutiId, kaoTutiId, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+                TVWL227TDTO pVisCstListInfo = GetTVWL227T(raitenTutiId, 0, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
                 
                 // ご本人に顔が登録されいるか判断
                 decimal replacementCdCstm;
                 if (pCstInfo.CdKaotoroku == null || pCstInfo.CdKaotoroku == 0)
                 {
                     // 登録されているいない場合
-                    replacementCdCstm = pVisCstListInfo.CdCstmr;
+                    replacementCdCstm = GetCdCstmrFromSeq();
                 }
                 else
                 {
@@ -646,6 +652,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("           , NVL(T2.KJ_OKYAKUM, T4.KJ_OKYAKUM) AS KJ_OKYAKUM ");
                     sql.AppendLine("           , T3.MJ_SKAOIMG ");
                     sql.AppendLine("           , T3.MJ_LKAOIMG ");
+                    sql.AppendLine("           , T3.MJ_SSKAOIMG ");
+                    sql.AppendLine("           , T4.CD_KAOTOROKU ");
                     sql.AppendLine("        FROM TVWL227T T2 ");
                     sql.AppendLine("       INNER JOIN TVWL226T T3 ");
                     sql.AppendLine("          ON T3.CD_KAOTUTI = T2.CD_KAOTUTI ");
@@ -662,6 +670,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , KJ_OKYAKUM = UI.KJ_OKYAKUM ");
                     sql.AppendLine("      , MJ_SKAOIMG = UI.MJ_SKAOIMG ");
                     sql.AppendLine("      , MJ_LKAOIMG = UI.MJ_LKAOIMG ");
+                    sql.AppendLine("      , MJ_SSKAOIMG = UI.MJ_SSKAOIMG ");
+                    sql.AppendLine("      , CD_KAOTOROKU = UI.CD_KAOTOROKU ");
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -680,6 +690,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , CD_KSNSYA ");
                     sql.AppendLine("      , CD_SKSIKINO ");
                     sql.AppendLine("      , CD_KSNKINO ");
+                    sql.AppendLine("      , MJ_SSKAOIMG ");
+                    sql.AppendLine("      , CD_KAOTOROKU ");
                     sql.AppendLine(" ) VALUES ( ");
                     sql.AppendLine("        UI.CD_CSTMR ");
                     sql.AppendLine("      , :CD_KAISYA ");
@@ -694,6 +706,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , :CD_KSNSYA ");
                     sql.AppendLine("      , :CD_SKSIKINO ");
                     sql.AppendLine("      , :CD_KSNKINO ");
+                    sql.AppendLine("      , UI.MJ_SSKAOIMG ");
+                    sql.AppendLine("      , UI.CD_KAOTOROKU ");
                     sql.AppendLine(" ) ");
 
                     command.CommandText = sql.ToString();
