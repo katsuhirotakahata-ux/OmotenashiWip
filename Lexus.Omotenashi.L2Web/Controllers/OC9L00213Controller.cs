@@ -94,20 +94,23 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 decimal newCstId = 0;
                 List<decimal> newCstIdList = new List<decimal>();
 
+                // 続柄区分順にソートする
+                model.visitorList.Sort((a, b) => a.zokugaraKb - b.zokugaraKb);
+
                 foreach (OC9L00213VisitorModel visitor in model.visitorList)
                 {
                     switch (visitor.actionFlg)
                     {
                         case 0://add
-                            newCstId = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
-                                                                                           visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
+                            newCstId = l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
+                                                                                           visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString(), true);
                             // 返却リストへ設定
                             faceChipList.Add(new { KaoTutiId = visitor.kaotutiCd, CstmrId = newCstId });  
                             newCstIdList.Add(newCstId);
                             break;
                         case 1://modify
                             newCstId = l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
-                                                                                           visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
+                                                                                           visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString(), false);
                             // 返却リストへ設定
                             faceChipList.Add(new { KaoTutiId = visitor.kaotutiCd, CstmrId = newCstId });  
                             break;
@@ -245,12 +248,35 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Log.Trace(string.Format("Begin. rttCd:{0}, CstmrCd:{1}, ChipNo:{2}, TAreaCd:{3}", rttCd, CstmrCd, ChipNo, TAreaCd));
 
             L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
-            l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY, TAreaCd);
+            try
+            {
+                // トランザクション開始
+                l0Context.Start();
+
+                l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY, TAreaCd);
+
+                // コミット
+                l0Context.Success();
+
+                // SC9L30302 お客様行先管理へのPush通知
+                Dictionary<string, string> pushParams = new Dictionary<string, string>();
+                pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
+                pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
+                pushParams.Add("rttCd", rttCd.ToString());
+            
+                //SC9L30302 お客様行先管理へのPush通知
+                l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "4150", pushParams);
+            }
+            catch (Exception)
+            {
+                // トランザクション終了[ロールバック]
+                l0Context.Abort();
+                throw;
+            }
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return 0;
         }
-
     }
 }

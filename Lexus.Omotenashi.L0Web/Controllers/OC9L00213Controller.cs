@@ -107,7 +107,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                             break;
                         case 1://modify
                             newCstId = l0Context.FaceAuthenticationService.UpdateFacePicFromVisitChip(visitor.kaiyaCd, visitor.tenpoCd, visitor.rttCd, visitor.kaotutiCd,
-                                                                                           visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString());
+                                                                                           visitor.okyakuseKn, visitor.okyakumeKn, visitor.okyakumKj, visitor.zokugaraKb.ToString() , false);
                             // 返却リストへ設定
                             faceChipList.Add(new { KaoTutiId = visitor.kaotutiCd, CstmrId = newCstId });
                             break;

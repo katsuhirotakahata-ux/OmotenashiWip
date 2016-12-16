@@ -540,6 +540,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+
                     // 排他エラー
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     message = Message[Msg.MSG20115001];
@@ -668,6 +671,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+
                     // 排他エラー
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     resultCode = "7000";
@@ -735,6 +741,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+
                     // 排他エラー
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     resultCode = "7000";
@@ -803,6 +812,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+
                     // 排他エラー
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     resultCode = "7000";
