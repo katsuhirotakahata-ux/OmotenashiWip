@@ -376,15 +376,24 @@ $(function() {
         name = changeKatakana(name);
         name = changeHankaku(name);
         $('.reservation-chip').hide();
-        $('.reservation-chip').each(function() {
-            var okyakuName = $(this).find('.mojitest').text().replace(/\s+/g, '');
-            okyakuName = changeKatakana(okyakuName);
-            okyakuName = changeHankaku(okyakuName);
-            // 名前に検索文字が含まれていたら表示
-            if (okyakuName.indexOf(name) != -1) {
-                $(this).show();
-            }
-        });
+        for (var i = 0; i < SC9L10101.reservationList.length; i++) {
+          var item = SC9L10101.reservationList[i];
+          var meigiName = (item.MeigiKnOkyakuse || '') + (item.MeigiKnOkyakume || '');
+          meigiName = changeKatakana(meigiName);
+          meigiName = changeHankaku(meigiName);
+          // 名義人名に検索文字が含まれていたら表示
+          if (meigiName.indexOf(name) != -1) {
+            $('#' + item.CdYoyaku).show();
+            continue;
+          }
+          var siyosyaName = (item.SiyosyaKnOkyakuse || '') + (item.SiyosyaKnOkyakume || '');
+          siyosyaName = changeKatakana(siyosyaName);
+          siyosyaName = changeHankaku(siyosyaName);
+          // 使用者名に検索文字が含まれていたら表示
+          if (siyosyaName.indexOf(name) != -1) {
+            $('#' + item.CdYoyaku).show();
+          }
+        }
     });
     // グラフ表示
     $('#graph-open').click(function() {
