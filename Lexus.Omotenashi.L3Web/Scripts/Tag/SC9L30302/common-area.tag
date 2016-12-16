@@ -228,7 +228,7 @@
              disable="{!isScroll}"
              onclick="{_onClickUp}">
             <img class="L30302-scroll-image L30302-scroll-image-up" if="{isScroll}"
-                 src="{app.pathPrefix}/image/UpArrow1.png"></img>
+                 src="/L3/image/UpArrow1.png"></img>
         </div>
         <!-- お客様チップ表示エリア -->
         <div class="L30302-block L30302-chip-area" style="width: {visitorWidth}px;">
@@ -248,7 +248,7 @@
              disable="{!isScroll}"
              onclick="{_onClickDown}">
             <img class="L30302-scroll-image L30302-scroll-image-down" if="{isScroll}"
-                 src="{app.pathPrefix}/image/UpArrow1.png"></img>
+                 src="/L3/image/UpArrow1.png"></img>
         </div>
     </div>
 
