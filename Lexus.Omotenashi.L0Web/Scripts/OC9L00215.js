@@ -547,6 +547,16 @@ OC9L00215._getModel = function () {
     if ($('#OC9L00215_TeicyaSiji:checked').val() == "on") {
         ret.wrtData.kbTeicya = "1";    // 指示
     }
+    var fromAreaKb = OC9L00215.TArea.find(function (elm) {
+        return elm.cdTArea == OC9L00215.InitCdTArea;
+    }).kbTArea;
+    var destAreaKb = OC9L00215.TArea.find(function (elm) {
+        return elm.cdTArea == ret.wrtData.cdTArea;
+    }).kbTArea;
+    if ((fromAreaKb == '02' || fromAreaKb == '03') &&
+        (destAreaKb != '02' && destAreaKb != '03')) {
+        ret.wrtData.kbTeicya = "1";    // 指示
+    }
 
     // 来店者メモ情報(変更分)
     if (OC9L00215.ChangeMemoInfo.length > 0) {

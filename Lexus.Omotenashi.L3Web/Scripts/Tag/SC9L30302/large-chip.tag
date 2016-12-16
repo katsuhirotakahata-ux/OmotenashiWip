@@ -189,7 +189,7 @@
                 </div>
                 <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size"
                      if="{visitor.teaServing == 1}">
-                    <img class="L30302-face-size" src="{app.pathPrefix}/image/sc9l30302/Drink1.png" draggable="false"/>
+                    <img class="L30302-face-size" src="/L3/image/sc9l30302/Drink1.png" draggable="false"/>
                 </div>
                 <div if="{visitor.scId != null && visitor.scId != ''}" class="L30302-staff-name">
                     <p style="margin: 5px;">{visitor.scName}</p>

@@ -143,6 +143,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     OC9L00215TableInfo wArea = new OC9L00215TableInfo();
                     wArea.cdTArea = wTableDto[i].cdTArea;
+                    wArea.kbTArea = wTableDto[i].kbTArea;
                     wArea.mjTAreaName = wTableDto[i].mjTAreaName;
                     wArea.cdTableNo = new List<string> { };
                     Tarea.Add(wArea);
