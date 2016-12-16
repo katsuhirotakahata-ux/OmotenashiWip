@@ -242,9 +242,21 @@ OC9L00213.setModel = function (data) {
     //同伴者分割
     $('.faceSplit').on('click', function () {
         var selectChip = $(".faceChip.FSelected");
+        var cstId = 0;
+        if (selectChip.length == 0) {
+            cstId = OC9L00213.CustomerId;
+        }
+        else {
+            cstId = $(selectChip).attr('id');
+            if (cstId == "0") {
+                alert($("#vmodel_MSG00213001").val());
+                return;
+            }
+        }
+
         var visitorInfo = {
             rttCd: OC9L00213.RaitenTutiId,
-            CstmrCd: OC9L00213.CustomerId,
+            CstmrCd: cstId,
             ChipNo: OC9L00213.ChipNo,
             TAreaCd: OC9L00213.TAreaCd,
         };

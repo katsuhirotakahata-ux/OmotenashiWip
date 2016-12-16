@@ -43,5 +43,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns></returns>
         int DelFaceChip(string FaceNotifyId, decimal RaitenTutiId);
+
+        /// <summary>
+        /// 使用者の情報を取得
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        TVWL010TDTO GetSiyosyaInfo(decimal rttCd);
     }
 }

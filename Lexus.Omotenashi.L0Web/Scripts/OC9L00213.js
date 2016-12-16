@@ -242,9 +242,21 @@ OC9L00213.setModel = function (data) {
     //同伴者分割
     $('.faceSplit').on('click', function () {
         var selectChip = $(".faceChip.FSelected");
+        var cstId = 0;
+        if (selectChip.length == 0) {
+            cstId = OC9L00213.CustomerId;
+        }
+        else {
+            cstId = $(selectChip).attr('id');
+            if (cstId == "0") {
+                alert($("#vmodel_MSG00213001").val());
+                return;
+            }
+        }
+
         var visitorInfo = {
             rttCd: OC9L00213.RaitenTutiId,
-            CstmrCd: OC9L00213.CustomerId,
+            CstmrCd: cstId,
             ChipNo: OC9L00213.ChipNo,
             TAreaCd: OC9L00213.TAreaCd,
         };
@@ -334,10 +346,22 @@ relationClick = function (e) {
         if ($(this).index() == 0) {
             $('.inputRowBoxArea li:last', '.original').click();
             $('input', '.original').attr('readonly', false);
+            $('#kanasei', '.original').val("");
+            $('#kanamei', '.original').val("");
+            $('#kanzime', '.original').val("");
+
             $('.original').removeClass('original');
             $(this).closest('.visitorInfo').addClass('original');
             $('input', '.original').attr('readonly', true);
+
+            $('#kanasei', '.original').val($("#vmodel_SihosyaKanaSei").val());
+            $('#kanamei', '.original').val($("#vmodel_SihosyaKanaMei").val());
+            $('#kanzime', '.original').val($("#vmodel_SihosyaKanjiMei").val());
         } else {
+            $('#kanasei', $(this).closest('.visitorInfo')).val("");
+            $('#kanamei', $(this).closest('.visitorInfo')).val("");
+            $('#kanzime', $(this).closest('.visitorInfo')).val("");
+
             $(this).closest('.visitorInfo').removeClass('original');
             $(this).closest('.visitorInfo').find("input").attr('readonly', false);
         }

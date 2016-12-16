@@ -69,6 +69,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="DTO\TVWL226TDTO.cs" />
+    <Compile Include="DTO\TVWL227TDTO.cs" />
     <Compile Include="DTO\VisitorCustomerInfoDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="FaceAuthenticationRepository.cs" />

@@ -25,6 +25,32 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
         #endregion
 
+        #region 非公開定数
+        /// <summary>
+        /// 更新タイプ
+        /// </summary>
+        private enum UpdateType
+        {
+            /// <summary>
+            /// その他続柄から本人へ変更
+            /// </summary>
+            UpdateOtherToPrincipal,
+            /// <summary>
+            /// 本人からその他続柄へ変更
+            /// </summary>
+            UpdatePrincipalToOther,
+            /// <summary>
+            /// その他続柄からその他続柄へ変更
+            /// </summary>
+            UpdateOtherToOther,
+            /// <summary>
+            /// 続柄変更なし
+            /// </summary>
+            UpdateNotChange
+        }
+
+        #endregion
+
         #region 公開関数
 
         /// <summary>
@@ -40,60 +66,56 @@ namespace Lexus.Omotenashi.L0DbAccess
         public decimal LinkFacePicToVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
             , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn)
         {
-            // 顔通知IDから顧客情報を取得
-            TVWL226TDTO dto = GetTVWL226T(kaoTutiId);
+            // 顔通知IDから顔通知履歴を取得
+            TVWL226TDTO kaoTutiHisInfo = GetTVWL226T(kaoTutiId);
 
-            // 続柄の指定有無
-            if (string.IsNullOrWhiteSpace(zokugaraKbn))
+            // 来店_客リストの存在有無
+            if (ExistVisitFaceInfo(raitenTutiId))
             {
-                if (L2Constant.TVWL226TConst.KB_ZYOUTAI.New.Equals(dto.KbZyoutai))
+                // 来店_客リストに既に存在する場合
+                // 紐づけ対象の顔情報が過去に登録された情報か判断
+                if (kaoTutiHisInfo.CdKaotoroku == 0)
                 {
-                    // 過去に顔登録されていない顔情報の場合
-                    // 来店_客リストに既に使用者のデータが作成されているか判断
-                    if (ExistVisitFaceInfo(raitenTutiId))
-                    {
-                        // 続柄「その他」として来店客リストを作成
-                        InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
-                    }
-                    else
-                    {
-                        // 来店客リストに使用者のデータがない場合
-                        // 続柄「ご本人」として
-                        // おもてなし顧客から来店客リストを作成する
-                        InsertTVWL227TFromPrincipal(raitenTutiId, kaoTutiId, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
-                    }
+                    // 未登録の場合
+                    // 顧客IDを新規採番し、続柄「その他」として来店客リストを作成
+                    InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other, 0);
                 }
                 else
                 {
-                    // 過去に顔登録されているの顔情報の場合
-                    // 続柄「その他」として
-                    // 登録されている顧客情報を元に来店客リストを作成する
-                    InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
+                    // 登録済みの場合
+                    // 登録されている顧客情報を元に、続柄「その他」として来店客リストを作成する
+                    InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, string.Empty, string.Empty, string.Empty, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
                 }
             }
             else
             {
-                if (L2Constant.TVWL226TConst.KB_ZYOUTAI.New.Equals(dto.KbZyoutai))
+                // 来店_客リストに既に存在しない場合
+                // 来店通知IDから顧客情報(ご本人)を取得
+                TVWL010TDTO pCstInfo = GetPrincipalCustomerInfo(raitenTutiId);
+
+                // ご本人が既に顔認証登録済みか判断
+                if (pCstInfo.CdKaotoroku != null && pCstInfo.CdKaotoroku != 0)
                 {
-                    // 指定された続柄がご本人の場合
-                    if (L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(zokugaraKbn))
+                    // 顔認証登録済みの場合
+                    // 紐づけ対象の顔情報が過去に登録された情報か判断
+                    if (kaoTutiHisInfo.CdKaotoroku == 0)
                     {
-                        // 続柄「ご本人」として
-                        // おもてなし顧客から来店客リストを作成する
-                        InsertTVWL227TFromPrincipal(raitenTutiId, kaoTutiId, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+                        // 未登録の場合
+                        // 顧客IDを新規採番し、続柄「その他」として来店客リストを作成
+                        InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other, 0);
                     }
                     else
                     {
-                        // 過去に顔登録されていない顔情報の場合
-                        // 指定された続柄にて来店客リストを作成
-                        InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+                        // 登録済みの場合
+                        // 登録されている顧客情報を元に、続柄「その他」として来店客リストを作成する
+                        InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, string.Empty, string.Empty, string.Empty, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
                     }
                 }
                 else
                 {
-                    // 過去に顔登録されているの顔情報の場合
-                    // おもてなし顧客から来店客リストを作成する
-                    InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, zokugaraKbn);
+                    // 顔認証未登録の場合
+                    // ご本人の顧客情報を元に、続柄「ご本人」として来店客リストを作成する
+                    InsertTVWL227TFromPrincipal(raitenTutiId, kaoTutiId, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
                 }
             }
 
@@ -127,14 +149,169 @@ namespace Lexus.Omotenashi.L0DbAccess
         public decimal UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
             , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn)
         {
-            // 来店客リストを更新
-            UpdateTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+            // 変更前の来店客リストを取得
+            TVWL227TDTO befVisCstListInfo = GetTVWL227T(raitenTutiId, kaoTutiId, string.Empty);
 
-            // おもてなし顧客基本を作成/更新
-            InsertOrUpdateOmotenashiCustomer(kaisyaCd, raitenTutiId, kaoTutiId);
+            // 顔通知IDから顔通知履歴を取得
+            TVWL226TDTO kaoTutiHisInfo = GetTVWL226T(kaoTutiId);
 
-            // 顧客関連性を作成/更新
-            InsertOrUpdateCustomerRelationship(raitenTutiId, kaoTutiId);
+            // 更新タイプを判断
+            UpdateType type = JudgeUpdateType(befVisCstListInfo, zokugaraKbn);
+
+            // 更新タイプにより処理を振り分け
+            if (type.Equals(UpdateType.UpdateOtherToPrincipal))
+            {
+                // その他続柄から本人へ変更
+                // 来店通知IDから顧客情報(ご本人)を取得
+                TVWL010TDTO pCstInfo = GetPrincipalCustomerInfo(raitenTutiId);
+
+                // ご本人に顔情報が登録されいるか判断
+                if (pCstInfo.CdKaotoroku == null || pCstInfo.CdKaotoroku == 0)
+                {
+                    // 登録されていない場合
+                    // 顧客関連性を削除
+                    DeleteTVWL013T(raitenTutiId, kaoTutiId);
+
+                    // 続柄変更前の来店_客リストを削除
+                    DeleteTVWL227T(raitenTutiId, kaoTutiId);
+
+                    // ご本人の顧客情報を元に、続柄「ご本人」として来店客リストを作成する
+                    InsertTVWL227TFromPrincipal(raitenTutiId, kaoTutiId, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+                }
+                else
+                {
+                    // 来店客リストを取得(ご本人)
+                    TVWL227TDTO pVisCstListInfo = GetTVWL227T(raitenTutiId, 0, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+
+                    if (pVisCstListInfo != null)
+                    {
+                        // ご本人が来店されている場合
+                        // 顧客関連性を削除
+                        DeleteTVWL013T(raitenTutiId, kaoTutiId);
+
+                        // 続柄変更前の来店_客リストを削除
+                        DeleteTVWL227T(raitenTutiId, kaoTutiId);
+
+                        // ご本人の顧客情報を元に、続柄「ご本人」として来店客リストを作成する
+                        InsertTVWL227TFromPrincipal(raitenTutiId, kaoTutiId, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+                    }
+                    else
+                    {
+                        // ご本人が来店されていない場合
+                        // 旧ご本人の顧客情報を退避する
+                        decimal replacementCdCstm = GetReplacementCdCstmr(raitenTutiId, pCstInfo.CdKaotoroku, pCstInfo.CdCstmr);
+
+                        if (replacementCdCstm == 0)
+                        {
+                            // 取得できない場合、顧客ID新規採番
+                            replacementCdCstm = GetCdCstmrFromSeq();
+
+                            // 旧ご本人の顧客情報を引き継ぎ、採番された顧客IDでおもてなし顧客を作成する
+                            InsertTVWL010TFromOldPrincipal(replacementCdCstm, decimal.Parse(pCstInfo.CdCstmr.ToString()));
+                        }
+
+                        // 顧客関連性を削除
+                        DeleteTVWL013T(raitenTutiId, kaoTutiId);
+
+                        // 顧客関連性を作成する
+                        // 旧ご本人の顧客情報をその他で作成
+                        InsertTVWL013T(raitenTutiId, replacementCdCstm, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
+
+                        // 続柄変更前の来店_客リストを削除 
+                        DeleteTVWL227T(raitenTutiId, kaoTutiId);
+
+                        // ご本人の顧客情報を元に、続柄「ご本人」として来店客リストを作成する
+                        InsertTVWL227TFromPrincipal(raitenTutiId, kaoTutiId, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+                    }
+                }
+
+                // おもてなし顧客基本を作成/更新
+                InsertOrUpdateOmotenashiCustomer(kaisyaCd, raitenTutiId, kaoTutiId);
+
+                // 顧客関連性を作成/更新
+                InsertOrUpdateCustomerRelationship(raitenTutiId, kaoTutiId);
+            }
+            else if (type.Equals(UpdateType.UpdatePrincipalToOther))
+            {
+                // 本人からその他続柄へ変更
+                // 来店通知IDから顧客情報(ご本人)を取得
+                TVWL010TDTO pCstInfo = GetPrincipalCustomerInfo(raitenTutiId);
+
+                // 来店客リストを取得(ご本人)
+                TVWL227TDTO pVisCstListInfo = GetTVWL227T(raitenTutiId, 0, L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+                
+                // ご本人に顔が登録されいるか判断
+                decimal replacementCdCstm;
+                if (pCstInfo.CdKaotoroku == null || pCstInfo.CdKaotoroku == 0)
+                {
+                    // 登録されているいない場合
+                    replacementCdCstm = GetCdCstmrFromSeq();
+                }
+                else
+                {
+                    // 登録されている場合
+                    // 旧ご本人の顧客情報を退避する
+                    replacementCdCstm = GetReplacementCdCstmr(raitenTutiId, pCstInfo.CdKaotoroku, pCstInfo.CdCstmr);
+
+                    if (replacementCdCstm == 0)
+                    {
+                        // 取得できない場合、顧客ID新規採番
+                        replacementCdCstm = GetCdCstmrFromSeq();
+
+                        // 旧ご本人の顧客情報を引き継ぎ採番された顧客IDでおもてなし顧客を作成する
+                        InsertTVWL010TFromOldPrincipal(replacementCdCstm, decimal.Parse(pCstInfo.CdCstmr.ToString()));
+                    }
+                }
+
+                // 続柄変更前の来店_客リストを削除 
+                DeleteTVWL227T(raitenTutiId, kaoTutiId);
+
+                // 来店客リストを作成
+                InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn, replacementCdCstm);
+
+                // おもてなし顧客基本を作成/更新
+                InsertOrUpdateOmotenashiCustomer(kaisyaCd, raitenTutiId, kaoTutiId);
+
+                // 顧客関連性を作成/更新
+                InsertOrUpdateCustomerRelationship(raitenTutiId, kaoTutiId);
+            }
+            else
+            {
+                // 続柄変更無し 又は その他続柄からその他続柄へ変更 の場合
+                // 変更前の来店_客リストが存在しない場合
+                if (befVisCstListInfo == null)
+                {
+                    if (kaoTutiHisInfo.CdKaotoroku == 0)
+                    {
+                        // 未登録の場合
+                        // 顧客IDを新規採番し、指定された続柄で来店客リストを作成
+                        InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn, 0);
+                    }
+                    else
+                    {
+                        // 登録済みの場合
+                        // 登録されている顧客情報を元に、指定された続柄で来店客リストを作成する
+                        InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+                    }
+                }
+                else
+                {
+                    // 引数の情報で来店客リストを更新
+                    UpdateTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+                }
+
+                // おもてなし顧客基本を作成/更新
+                InsertOrUpdateOmotenashiCustomer(kaisyaCd, raitenTutiId, kaoTutiId);
+
+                // 顧客関連性を作成/更新
+                InsertOrUpdateCustomerRelationship(raitenTutiId, kaoTutiId);
+            }
+
+            if (befVisCstListInfo == null)
+            {
+                // 顔通知履歴を更新
+                UpdateTVWL226T(kaoTutiId, L2Constant.TVWL226TConst.KB_ZYOUTAI.LinkBefore);
+            }
 
             // 更新した顧客ID
             decimal ret = GetCdCstmrFromTVWL227T(raitenTutiId, kaoTutiId);
@@ -157,9 +334,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // 続柄がご本人でない場合
                 // 顧客関連性を削除
                 DeleteTVWL013T(raitenTutiId, kaoTutiId);
-
-                // おもてなし_顧客基本を削除
-                DeleteTVWL010T(raitenTutiId, kaoTutiId);
             }
 
             // 来店_客リストを削除
@@ -329,9 +503,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 来店_客リストにご本人のデータの存在有無を判定
+        /// 来店_客リストの存在有無を判定
         /// </summary>
-        /// <param name="raitenTutiId"></param>
+        /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns></returns>
         private bool ExistVisitFaceInfo(decimal raitenTutiId)
         {
@@ -346,13 +520,13 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine(" SELECT CD_RTT ");
                 sql.AppendLine("   FROM TVWL227T ");
                 sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
-                sql.AppendLine("    AND KB_ZOKUGARA = :KB_ZOKUGARA ");
+                //sql.AppendLine("    AND KB_ZOKUGARA = :KB_ZOKUGARA ");
 
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
                 command.Add(":CD_RTT", raitenTutiId);
-                command.Add(":KB_ZOKUGARA", L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+                //command.Add(":KB_ZOKUGARA", L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
 
                 // 実行
                 this.Fill(dt, command);
@@ -396,6 +570,65 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 更新タイプの判断
+        /// </summary>
+        /// <param name="visCstListInfo">来店_客リストDTO</param>
+        /// <param name="zokugaraKbn">変更後の続柄</param>
+        /// <returns>更新タイプ</returns>
+        private UpdateType JudgeUpdateType(TVWL227TDTO visCstListInfo, string zokugaraKbn)
+        {
+            // 続柄更新タイプの判断
+            UpdateType type;
+
+            // 来店客リストの存在有無
+            if (visCstListInfo == null)
+            {
+                // 来店客リストが存在しない場合
+                if (L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(zokugaraKbn))
+                {
+                    // 指定された続柄が「ご本人」の場合
+                    // その他続柄から本人へ変更
+                    type = UpdateType.UpdateOtherToPrincipal;
+                }
+                else
+                {
+                    // 指定された続柄が「ご本人」以外の場合
+                    // その他続柄からその他続柄へ変更
+                    type = UpdateType.UpdateOtherToOther;
+                }
+            }
+            else
+            {
+                // 来店客リストが存在する
+                // 変更前の続柄
+                string befZokugara = visCstListInfo.KbZokugara;
+                if (befZokugara == zokugaraKbn)
+                {
+                    // 続柄変更無しの場合
+                    // 続柄変更無し
+                    type = UpdateType.UpdateNotChange;
+                }
+                else if (L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(zokugaraKbn))
+                {
+                    // その他続柄から本人へ変更
+                    type = UpdateType.UpdateOtherToPrincipal;
+                }
+                else if (L2Constant.TVWL227TConst.KB_ZOKUGARA.Other.Equals(zokugaraKbn))
+                {
+                    // 本人からその他続柄へ変更
+                    type = UpdateType.UpdatePrincipalToOther;
+                }
+                else
+                {
+                    // その他続柄からその他続柄へ変更
+                    type = UpdateType.UpdateOtherToOther;
+                }
+
+            }
+            return type;
+        }
+
+        /// <summary>
         /// おもてなし_顧客基本を作成/更新する
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
@@ -419,6 +652,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("           , NVL(T2.KJ_OKYAKUM, T4.KJ_OKYAKUM) AS KJ_OKYAKUM ");
                     sql.AppendLine("           , T3.MJ_SKAOIMG ");
                     sql.AppendLine("           , T3.MJ_LKAOIMG ");
+                    sql.AppendLine("           , T3.MJ_SSKAOIMG ");
+                    sql.AppendLine("           , T4.CD_KAOTOROKU ");
                     sql.AppendLine("        FROM TVWL227T T2 ");
                     sql.AppendLine("       INNER JOIN TVWL226T T3 ");
                     sql.AppendLine("          ON T3.CD_KAOTUTI = T2.CD_KAOTUTI ");
@@ -435,6 +670,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , KJ_OKYAKUM = UI.KJ_OKYAKUM ");
                     sql.AppendLine("      , MJ_SKAOIMG = UI.MJ_SKAOIMG ");
                     sql.AppendLine("      , MJ_LKAOIMG = UI.MJ_LKAOIMG ");
+                    sql.AppendLine("      , MJ_SSKAOIMG = UI.MJ_SSKAOIMG ");
+                    sql.AppendLine("      , CD_KAOTOROKU = UI.CD_KAOTOROKU ");
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -453,6 +690,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , CD_KSNSYA ");
                     sql.AppendLine("      , CD_SKSIKINO ");
                     sql.AppendLine("      , CD_KSNKINO ");
+                    sql.AppendLine("      , MJ_SSKAOIMG ");
+                    sql.AppendLine("      , CD_KAOTOROKU ");
                     sql.AppendLine(" ) VALUES ( ");
                     sql.AppendLine("        UI.CD_CSTMR ");
                     sql.AppendLine("      , :CD_KAISYA ");
@@ -467,6 +706,8 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , :CD_KSNSYA ");
                     sql.AppendLine("      , :CD_SKSIKINO ");
                     sql.AppendLine("      , :CD_KSNKINO ");
+                    sql.AppendLine("      , UI.MJ_SSKAOIMG ");
+                    sql.AppendLine("      , UI.CD_KAOTOROKU ");
                     sql.AppendLine(" ) ");
 
                     command.CommandText = sql.ToString();
@@ -655,9 +896,12 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="kaoTutiId">来店通知ID</param>
         /// <param name="kaoTutiId">顔通知ID</param>
+        /// <param name="okyakuSeiKana">お客様カナ姓</param>
+        /// <param name="okyakuMeiKana">お客様カナ名</param>
+        /// <param name="okyakuMeiKanji">お客さま名漢字</param>
         /// <param name="zokugaraKbn">続柄区分</param>
         /// <returns></returns>
-        private int InsertTVWL227TFromOmotenashiCustomer(decimal raitenTutiId, decimal kaoTutiId, string zokugaraKbn)
+        private int InsertTVWL227TFromOmotenashiCustomer(decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanj, string zokugaraKbn)
         {
             int ret = 0;
             try
@@ -685,9 +929,41 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine(" SELECT :CD_RTT ");
                     sql.AppendLine("      , :CD_KAOTUTI ");
                     sql.AppendLine("      , T2.CD_CSTMR ");
-                    sql.AppendLine("      , T2.KN_OKYAKUSE ");
-                    sql.AppendLine("      , T2.KN_OKYAKUME ");
-                    sql.AppendLine("      , T2.KJ_OKYAKUM ");
+
+                    // お客様カナ姓の指定有無
+                    if (string.IsNullOrWhiteSpace(okyakuSeiKana))
+                    {
+                        sql.AppendLine("      , T2.KN_OKYAKUSE ");
+
+                    }
+                    else
+                    {
+                        sql.AppendLine("      , :KN_OKYAKUSE ");
+                        command.Add(":KN_OKYAKUSE", okyakuSeiKana);
+                    }
+
+                    // お客様カナ名の指定有無
+                    if (string.IsNullOrWhiteSpace(okyakuMeiKana))
+                    {
+                        sql.AppendLine("      , T2.KN_OKYAKUME ");
+                    }
+                    else
+                    {
+                        sql.AppendLine("      , :KN_OKYAKUME ");
+                        command.Add(":KN_OKYAKUME", okyakuMeiKana);
+                    }
+
+                    // お客さま名漢字の指定有無
+                    if (string.IsNullOrWhiteSpace(okyakuMeiKanj))
+                    {
+                        sql.AppendLine("      , T2.KJ_OKYAKUM ");
+                    }
+                    else
+                    {
+                        sql.AppendLine("      , :KJ_OKYAKUM ");
+                        command.Add(":KJ_OKYAKUM", okyakuMeiKanj);
+                    }
+
                     sql.AppendLine("      , :KB_ZOKUGARA ");
                     sql.AppendLine("      , SYSDATE ");
                     sql.AppendLine("      , SYSDATE ");
@@ -732,13 +1008,21 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="okyakuMeiKanji">お客さま名漢字</param>
         /// <param name="zokugaraKbn">続柄区分</param>
         /// <returns></returns>
-        private int InsertTVWL227T(decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn)
+        private int InsertTVWL227T(decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn, decimal kokyakuId)
         {
             int ret = 0;
             try
             {
                 // 顧客IDを新規採番
-                decimal kokyakuId = GetCdCstmrFromSeq();
+                decimal cstId = GetCdCstmrFromSeq();
+                if (kokyakuId == 0)
+                {
+                    cstId = GetCdCstmrFromSeq();
+                }
+                else
+                {
+                    cstId = kokyakuId;
+                }
 
                 using (DbCommand command = this.Connection.CreateCommand())
                 {
@@ -781,7 +1065,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // パラメータ構築;
                     command.Add(":CD_RTT", raitenTutiId);
                     command.Add(":CD_KAOTUTI", kaoTutiId);
-                    command.Add(":CD_CSTMR", kokyakuId);
+                    command.Add(":CD_CSTMR", cstId);
                     command.Add(":KN_OKYAKUSE", okyakuSeiKana ?? string.Empty);
                     command.Add(":KN_OKYAKUME", okyakuMeiKana ?? string.Empty);
                     command.Add(":KJ_OKYAKUM", okyakuMeiKanji ?? string.Empty);
@@ -1069,6 +1353,8 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <summary>
         /// 作成した来店_客リストの顧客IDを取得
         /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kaoTutiId">顔通知ID</param>
         /// <returns>顧客ID</returns>
         private decimal GetCdCstmrFromTVWL227T(decimal raitenTutiId, decimal kaoTutiId)
         {
@@ -1107,7 +1393,320 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return cdCstmr;
         }
-        
+
+        /// <summary>
+        /// 来店通知IDよりご本人の顧客情報を取得
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>おもてなし顧客基本DTO</returns>
+        private TVWL010TDTO GetPrincipalCustomerInfo(decimal raitenTutiId)
+        {
+            TVWL010TDTO dto = new TVWL010TDTO();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T3.* ");
+                sql.AppendLine("   FROM TVWL225T T1 ");
+                sql.AppendLine("  INNER JOIN TVWL013T T2 ");
+                sql.AppendLine("     ON T2.CD_VCL = T1.CD_VCL ");
+                sql.AppendLine("    AND T2.CD_CSTMR = T1.CD_CSTMR ");
+                sql.AppendLine("    AND T2.KB_ZOKUGARA = :KB_ZOKUGARA ");
+                sql.AppendLine("  INNER JOIN TVWL010T T3 ");
+                sql.AppendLine("     ON T3.CD_CSTMR = T2.CD_KANRENCSTMR ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", raitenTutiId);
+                command.Add(":KB_ZOKUGARA", L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            }
+
+            return dto;
+        }
+
+        /// <summary>
+        /// 来店_客リストの顧客IDを取得
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kaoTutiId">顔通知ID</param>
+        /// <param name="zokugaraKbn">続柄区分</param>
+        /// <returns>来店_客リストDTO</returns>
+        private TVWL227TDTO GetTVWL227T(decimal raitenTutiId, decimal kaoTutiId, string zokugaraKbn)
+        {
+            TVWL227TDTO dto = new TVWL227TDTO();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL227T ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+                if (kaoTutiId != 0)
+                {
+                    sql.AppendLine("    AND CD_KAOTUTI = :CD_KAOTUTI ");
+                    command.Add(":CD_KAOTUTI", kaoTutiId);
+                }
+
+                if (!string.IsNullOrWhiteSpace(zokugaraKbn))
+                {
+                    sql.AppendLine("    AND KB_ZOKUGARA = :KB_ZOKUGARA ");
+                    command.Add(":KB_ZOKUGARA", zokugaraKbn);
+                }
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", raitenTutiId);
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    CommonUtil.SetDTOValueFromDataTable(dto, dt);
+                }
+                else 
+                {
+                    dto = null;
+                }
+            }
+
+            return dto;
+        }
+
+        /// <summary>
+        /// 付け替え先の顧客ID取得を取得
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kaoTourokuId">顔登録ID</param>
+        /// <param name="principalCustId">ご本人の顧客ID</param>
+        /// <returns>顧客ID</returns>
+        private decimal GetReplacementCdCstmr(decimal raitenTutiId, decimal? kaoTourokuId, decimal? principalCustId)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" SELECT CD_CSTMR ");
+            sql.AppendLine("   FROM ( ");
+            sql.AppendLine("      SELECT T1.CD_CSTMR ");
+            sql.AppendLine("           , CASE WHEN T4.CD_RTT IS NOT NULL THEN 0 ");
+            sql.AppendLine("                  ELSE 1 ");
+            sql.AppendLine("             END AS SORT1 ");
+            sql.AppendLine("           , CASE WHEN T2.CD_VCL IS NOT NULL THEN 0 ");
+            sql.AppendLine("                  ELSE 1 ");
+            sql.AppendLine("             END AS SORT2 ");
+            sql.AppendLine("           , T2.DT_KOSIN AS SORT3 ");
+            sql.AppendLine("           , T1.DT_KOSIN AS SORT4 ");
+            sql.AppendLine("        FROM TVWL010T T1 ");
+            sql.AppendLine("        LEFT JOIN TVWL013T T2 ");
+            sql.AppendLine("          ON T2.CD_KANRENCSTMR = T1.CD_CSTMR ");
+            sql.AppendLine("        LEFT JOIN (SELECT * FROM TVWL225T T3 WHERE T3.CD_RTT = :CD_RTT) T4 ");
+            sql.AppendLine("          ON T4.CD_VCL = T2.CD_VCL ");
+            sql.AppendLine("         AND T4.CD_CSTMR = T2.CD_CSTMR ");
+            sql.AppendLine("       WHERE 0=0 ");
+            sql.AppendLine("         AND T1.CD_KAOTOROKU = :CD_KAOTOROKU ");
+            sql.AppendLine("         AND T1.CD_CSTMR <> :CD_CSTMR ");
+            sql.AppendLine(" ) T6 ");
+            sql.AppendLine("  ORDER BY  ");
+            sql.AppendLine("        SORT1 ");
+            sql.AppendLine("      , SORT2 ");
+            sql.AppendLine("      , SORT3 ");
+            sql.AppendLine("      , SORT4 "); 
+
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_RTT", raitenTutiId);
+            command.Add(":CD_KAOTOROKU", kaoTourokuId);
+            command.Add(":CD_CSTMR", principalCustId);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            decimal cdCstmr = 0;
+
+            if (dt.Rows.Count > 0)
+            {
+                try
+                {
+                    cdCstmr = (decimal)dt.Rows[0]["CD_CSTMR"];
+                }
+                catch (Exception)
+                {
+                    cdCstmr = 0;
+                }
+            }
+
+            return cdCstmr;
+        }
+
+        /// <summary>
+        /// おもてなし顧客基本より来店客リストを作成する
+        /// </summary>
+        /// <param name="newCustId">顧客ID(新)</param>
+        /// <param name="oldCustId">顧客ID(旧)</param>
+        /// <returns></returns>
+        private int InsertTVWL010TFromOldPrincipal(decimal newCustId, decimal oldCustId)
+        {
+            int ret = 0;
+
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" INSERT  ");
+                    sql.AppendLine("   INTO TVWL010T ( ");
+                    sql.AppendLine("        CD_CSTMR ");
+                    sql.AppendLine("      , CD_DCSTMR ");
+                    sql.AppendLine("      , CD_KAISYA ");
+                    sql.AppendLine("      , KN_OKYAKUSE ");
+                    sql.AppendLine("      , KN_OKYAKUME ");
+                    sql.AppendLine("      , KJ_OKYAKUM ");
+                    sql.AppendLine("      , CD_STAFFTEN ");
+                    sql.AppendLine("      , CD_STAFF ");
+                    sql.AppendLine("      , NO_TEL ");
+                    sql.AppendLine("      , NO_KEITAI ");
+                    sql.AppendLine("      , KB_SEX ");
+                    sql.AppendLine("      , KJ_KYYOBIT1 ");
+                    sql.AppendLine("      , KJ_KYAYOBI1 ");
+                    sql.AppendLine("      , KJ_KYYOBIT2 ");
+                    sql.AppendLine("      , KJ_KYAYOBI2 ");
+                    sql.AppendLine("      , CD_KAOTOROKU ");
+                    sql.AppendLine("      , MJ_SKAOIMG ");
+                    sql.AppendLine("      , MJ_LKAOIMG ");
+                    sql.AppendLine("      , MJ_RTMEMO ");
+                    sql.AppendLine("      , DT_SAKUSEI ");
+                    sql.AppendLine("      , DT_KOSIN ");
+                    sql.AppendLine("      , CD_SKSISYA ");
+                    sql.AppendLine("      , CD_KSNSYA ");
+                    sql.AppendLine("      , CD_SKSIKINO ");
+                    sql.AppendLine("      , CD_KSNKINO ");
+                    sql.AppendLine("      , MJ_SSKAOIMG ");
+                    sql.AppendLine(" ) ");
+                    sql.AppendLine(" SELECT :CD_CSTMR_NEW ");
+                    sql.AppendLine("      , CD_DCSTMR ");
+                    sql.AppendLine("      , CD_KAISYA ");
+                    sql.AppendLine("      , KN_OKYAKUSE ");
+                    sql.AppendLine("      , KN_OKYAKUME ");
+                    sql.AppendLine("      , KJ_OKYAKUM ");
+                    sql.AppendLine("      , CD_STAFFTEN ");
+                    sql.AppendLine("      , CD_STAFF ");
+                    sql.AppendLine("      , NO_TEL ");
+                    sql.AppendLine("      , NO_KEITAI ");
+                    sql.AppendLine("      , KB_SEX ");
+                    sql.AppendLine("      , KJ_KYYOBIT1 ");
+                    sql.AppendLine("      , KJ_KYAYOBI1 ");
+                    sql.AppendLine("      , KJ_KYYOBIT2 ");
+                    sql.AppendLine("      , KJ_KYAYOBI2 ");
+                    sql.AppendLine("      , CD_KAOTOROKU ");
+                    sql.AppendLine("      , MJ_SKAOIMG ");
+                    sql.AppendLine("      , MJ_LKAOIMG ");
+                    sql.AppendLine("      , MJ_RTMEMO ");
+                    sql.AppendLine("      , SYSDATE ");
+                    sql.AppendLine("      , SYSDATE ");
+                    sql.AppendLine("      , :CD_SKSISYA ");
+                    sql.AppendLine("      , :CD_KSNSYA ");
+                    sql.AppendLine("      , :CD_SKSIKINO ");
+                    sql.AppendLine("      , :CD_KSNKINO ");
+                    sql.AppendLine("      , MJ_SSKAOIMG ");
+                    sql.AppendLine("   FROM TVWL010T ");
+                    sql.AppendLine("  WHERE CD_CSTMR = :CD_CSTMR_OLD "); 
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築;
+                    command.Add(":CD_CSTMR_NEW", newCustId);
+                    command.Add(":CD_CSTMR_OLD", oldCustId);
+                    command.Add(":CD_SKSISYA", this.UserId);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_SKSIKINO", this.ProgramId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL227T Insert Error", ex);
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 来店通知から顧客関連性を作成
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kaoTutiId">顔通知ID</param>
+        /// <returns></returns>
+        private int InsertTVWL013T(decimal raitenTutiId, decimal custId, string zokugaraKbn)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" INSERT  ");
+                    sql.AppendLine("   INTO TVWL013T ( ");
+                    sql.AppendLine("        CD_VCL ");
+                    sql.AppendLine("      , CD_CSTMR ");
+                    sql.AppendLine("      , CD_KANRENCSTMR ");
+                    sql.AppendLine("      , KB_ZOKUGARA ");
+                    sql.AppendLine("      , DT_SAKUSEI ");
+                    sql.AppendLine("      , DT_KOSIN ");
+                    sql.AppendLine("      , CD_SKSISYA ");
+                    sql.AppendLine("      , CD_KSNSYA ");
+                    sql.AppendLine("      , CD_SKSIKINO ");
+                    sql.AppendLine("      , CD_KSNKINO ");
+                    sql.AppendLine(" ) ");
+                    sql.AppendLine(" SELECT CD_VCL ");
+                    sql.AppendLine("      , CD_CSTMR ");
+                    sql.AppendLine("      , :CD_KANRENCSTMR ");
+                    sql.AppendLine("      , :KB_ZOKUGARA ");
+                    sql.AppendLine("      , SYSDATE ");
+                    sql.AppendLine("      , SYSDATE ");
+                    sql.AppendLine("      , :CD_SKSISYA ");
+                    sql.AppendLine("      , :CD_KSNSYA ");
+                    sql.AppendLine("      , :CD_SKSIKINO ");
+                    sql.AppendLine("      , :CD_KSNKINO ");
+                    sql.AppendLine("   FROM TVWL225T ");
+                    sql.AppendLine("  WHERE CD_RTT = :CD_RTT "); 
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_RTT", raitenTutiId);
+                    command.Add(":CD_KANRENCSTMR", custId);
+                    command.Add(":KB_ZOKUGARA", zokugaraKbn);
+                    command.Add(":CD_SKSISYA", this.UserId);
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_SKSIKINO", this.ProgramId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL013T Delete Error", ex);
+            }
+            return ret;
+        }
         #endregion
     }
 }
