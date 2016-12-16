@@ -128,21 +128,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // トランザクション終了[ロールバック]
                 this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                ret = "エラー";
+                ret = "メインチップ顧客変更失敗";
             }
             catch (ApplicationException ex)
             {
                 // トランザクション終了[ロールバック]
                 this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                ret = "エラー";
+                ret = "メインチップ顧客変更失敗";
             }
             catch (Exception ex)
             {
                 // トランザクション終了[ロールバック]
                 this.Context.Abort();
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                ret = "エラー";
+                ret = "メインチップ顧客変更失敗";
             }
 
             Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo));

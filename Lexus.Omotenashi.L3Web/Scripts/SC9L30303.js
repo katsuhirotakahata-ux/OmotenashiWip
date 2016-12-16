@@ -305,7 +305,7 @@ var L30303Const;
                 data: {
                     'cdKaisya': L30303Model.Setting.cdKaisya,
                     'cdTenpo': L30303Model.Setting.cdTenpo,
-                    'rttId': L30303Model.Setting.idRtt,
+                    'rttId': L30303Model.Setting.idRtt
                 },
                 success: function (data) {
                     dfd.resolve();
@@ -315,9 +315,8 @@ var L30303Const;
                     dfd.reject('メインチップ顧客変更失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
                 }
             });
+
             return dfd.promise();
-
-
         }
 
     }
