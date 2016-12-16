@@ -494,7 +494,7 @@ var L3Log = function (funcId, userId) {
         var old = '';
         if (window.sessionStorage.getItem(key)) {
             old = window.sessionStorage.getItem(key);
-            if (old.split('\n').length > 3000) {
+            if (old.split('\n').length > 8) {
                 var idx = old.indexOf('\n');
                 if (idx >= 0) {
                     old = old.substring(idx + 1);
