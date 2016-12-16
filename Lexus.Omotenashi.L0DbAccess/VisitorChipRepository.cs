@@ -338,12 +338,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   WHERE CD_KAISYA = :CD_KAISYA ");
             sb.AppendLine("     AND CD_TENPO  = :CD_TENPO ");
             sb.AppendLine("     AND CD_CSTMR  = :CD_CSTMR ");
+            sb.AppendLine("     AND DD_RAITEN  = :NOW_DATE");
            
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
             cmd.Add(":CD_CSTMR", CstmrCd);
+            cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
             DataTable dt = new DataTable();
             this.Fill(dt, cmd);
