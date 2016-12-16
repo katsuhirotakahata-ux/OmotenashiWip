@@ -294,26 +294,35 @@
             // Push通知処理                                                                                                  //
             //---------------------------------------------------------------------------------------------------------------//
             $("#PushId").on("change", function () {
-                for (var i = 1 ; i < 8 ; i++) {
+                for (var i = 3 ; i < 8 ; i++) {
                     $("#Push" + i).attr("disabled", "disabled");
                 }
                 var val = $("#PushId").val();
                 var list =[]
                 switch (val) {
-                    case "4210":
+                    case "":
+                        break;
+                    case "4030":
+                        list = ["1", "2", "3", "5", "6"];
+                        break;
+                    case "4010":
+                        list = ["1", "2", "3", "4"];
+                        break;
+                    case "4160":
+                        list = ["1", "2", "3", "7"];
+                        break;
+                    default:
                         list = ["1", "2", "3"];
                 }
                 pushInputEnable(list);
             });
             function pushInputEnable(list) {
-                for (var i = 0 ; i < list.length ; i++) {
+                for (var i = 2 ; i < list.length ; i++) {
                     $("#Push" + list[i]).removeAttr("disabled");
                 }
             }
 
-            function post() {
-
-                $("#SndXml").text(Xml.join("\n"));
+            $("#PushSend").on("click", function () {
 
                 var obj = {
                     tutiId: $("#PushId").val(),
@@ -328,27 +337,31 @@
 
                 var ajaxDo = $.ajax({
                     type: "POST",
-                    url: $("#url").val(),
+                    url: "DebugWebService/SendPush",
                     data: JSON.stringify(obj),
                     contentType: "application/json; charset=utf-8",
                 })
                 .done(function (data, textStatus, xhr) {
-                    alert("通知を送信しました");
+                    if (data == "OK") {
+                        alert("送信しました");
+                    } else {
+                        alert("送信に失敗しました");
+                    }
                 })
                 .fail(function (XMLHttpRequest, textStatus, errorThrown) {
-                    alert("通知を送信に失敗しました");
+                    alert("送信に失敗しました");
                 })
                 .always(function (XMLHttpRequest, textStatus) {
                 });
                 return ajaxDo;
-            }
+            });
             function getPushVal(id) {
-                var val = null;
-                var dis = $(id).attr("disabled");
-                if (dis != undefined) {
-                    val = $(id).val;
+                var v = null;
+                var dis = $("#" + id).is(':disabled');
+                if (dis == false) {
+                    v = $("#" + id).val();
                 }
-                return val;
+                return v;
             }
 
         });
@@ -370,7 +383,7 @@
       <div style="height:10%;width:100%;background-color:white;background:-ms-linear-gradient(top, #646464, #7b7b7b, #363636);overflow:hidden;">
           <table>
               <tr>
-                  <td><div id="btn99" class="mbtn"><div style="padding-top:20px;font-size:16pt;"></div>プッシュ通知</div></td>
+                  <td><div id="btn99" class="mbtn"><div style="padding-top:23px;font-size:16pt;"></div>Push通知</div></td>
                   <td><div id="btn01" class="mbtn"><div style="padding-top:20px;">汎用</div></div></td>
                   <td><div id="btn02" class="mbtn"><div style="padding-top:10px;font-size:16pt;">エリア情報<br />一覧取得</div></div></td>
                   <td><div id="btn03" class="mbtn"><div style="padding-top:10px;font-size:16pt;">エリア内顧客<br />情報一覧取得</div></div></td>
@@ -472,8 +485,37 @@
                       <div style="height: 5%; margin-top: 20px;font-size:18pt; margin-left: 10px;">
                           <select style="height:45px;width:500px;font-size:18pt;" id="PushId">
                               <option id=""></option>
-                              <option value="4210">4210:ゲートカメラ読取(駐車)</option>
                               <option value="4200">4200:ゲートカメラ読取(人)</option>
+                              <option value="4200">4200:来店通知の削除操作</option>
+                              <option value="4200">4200:来店通知の削除の取り消し操作</option>
+                              <option value="4220">4220:来店通知の非通知追加設定操作</option>
+                              <option value="4220">4220:来店通知の非通知の取り消し操作</option>
+                              <option value="4220">4220:非通知設定の解除操作</option>
+                              <option value="2030">2030:来店目的の登録操作</option>
+                              <option value="2030">2030:来店目的の登録操作</option>
+                              <option value="4140">4140:顔リストから通知リストへのD＆D</option>
+                              <option value="4240">4240:受付詳細登録操作</option>
+                              <option value="4150">4150:チップコピー操作</option>
+                              <option value="3020">3020:RFIDリーダー読込操作</option>
+                              <option value="3020">3020:手動による車両位置の移動操作</option>
+                              <option value="4010">4010:SC紐づけ登録操作</option>
+                              <option value="4010">4010:SC紐づけ解除操作</option>
+                              <option value="4180">4180:在店情報変更操作</option>
+                              <option value="4020">4020:呈茶指示登録操作</option>
+                              <option value="4020">4020:呈茶指示取消操作</option>
+                              <option value="4020">4020:呈茶実績登録</option>
+                              <option value="4030">4030:エリア移動操作（各フロアへのDrop操作）</option>
+                              <option value="4030">4030:エリア移動操作時のコピーチップ統合操作</option>
+                              <option value="4130">4130:満席登録操作</option>
+                              <option value="4130">4130:満席取消操作</option>
+                              <option value="4050">4050:作業状況更新操作</option>
+                              <option value="4250">4250:顧客詳細登録操作</option>
+                              <option value="4030">4030:店内エリア変更操作</option>
+                              <option value="4150">4150:チップコピー操作</option>
+                              <option value="4160">4160:テーブルNo変更操作</option>
+                              <option value="4090">4090:納車取消操作</option>
+                              <option value="4120">4120:退店登録操作</option>
+                              <option value="4190">4190:退店取消操作</option>
 
                           </select>
                           <div id="PushSend" style="display: inline-block;height:35px;width:250px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
@@ -483,11 +525,11 @@
                       <div style="height:15%;margin-top:20px;margin-left:10px;">
                           <div style="font-size:18pt;margin-top:10px;">
                               <div style="display:inline-block;">会社コード</div>
-                              <div style="display:inline-block;margin-left:65px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push1" value=""/></div>
+                              <div style="display:inline-block;margin-left:65px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push1" value=""/></div>
                           </div>
                           <div style="font-size:18pt;margin-top:10px;">
                               <div style="display:inline-block;">店舗コード</div>
-                              <div style="display:inline-block;margin-left:65px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push2" value=""/></div>
+                              <div style="display:inline-block;margin-left:65px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push2" value=""/></div>
                           </div>
                           <div style="font-size:18pt;margin-top:10px;">
                               <div style="display:inline-block;">来店通知ID</div>
