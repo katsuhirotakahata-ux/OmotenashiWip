@@ -62,7 +62,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             ret.SetRepositoryDto(rData);
-            
+
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
         }
