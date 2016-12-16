@@ -229,9 +229,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 設定値マスタの情報を取得
             string dbaccess = "GetSettingMaster";
-            string L03Block = "L03";  // TODO:
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
-            var settingMaster = this.DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L03Block);
+            var settingMaster = this.DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L03);
 
             // 設定値マスタの情報を変数へ格納
             var nextTeicyaTime = ""; // 設定値マスタ: 次回呈茶予定までの間隔

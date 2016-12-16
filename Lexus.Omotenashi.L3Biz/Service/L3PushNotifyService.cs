@@ -482,7 +482,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     param["IRO"] = dto.Color;                   // 車色
                     param["SYABAN"] = dto.Number;               // 整理番号
                     // 写真URL
-                    param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + dto.ImageUrl;
+                    if (string.IsNullOrEmpty(dto.ImageUrl))
+                        param["IMAGEURL"] = WebUtil.PathPrefix + "/no_iamge.pmg";
+                    else
+                        param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + dto.ImageUrl;
                     param["RYUI"] = dto.Note;                   // 留意事項
                     wPush = SendNotify(pushId, funcId, cmnKey, param);
                     if (wPush.Result == PushNotify.ERR)
