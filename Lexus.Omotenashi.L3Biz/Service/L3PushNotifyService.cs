@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
@@ -470,16 +471,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, cstmrId);
                     pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
                     var param = GetCommonParameter(cmnKey);
-                    param["CUSTOMERID"] = cstmrId.ToString();         // 顧客ID
-                    param["OKYAKUSEI"] = dto.LastName;  // 姓
-                    param["OKYAKUMEI"] = dto.FirstName; // 名
-                    param["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss.fff");    // 通知時間
-                    param["MOKUTEKI"] = dto.Purpose;    // 目的
-                    param["SYAMEI"] = dto.CarName;      // 車名
-                    param["IRO"] = dto.Color;           // 車色
-                    param["SEIRI"] = dto.Number;        // 整理番号
-                    param["IMAGEURL"] = dto.ImageUrl;   // 写真URL
-                    param["RYUUI"] = dto.Note;          // 留意事項
+                    param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
+                    param["OKYAKUSEI"] = dto.okyakuSei;         // お客様姓
+                    param["OKYAKUMEI"] = dto.okyakuMei;         // お客様名
+                    param["SHIYOUSYASEI"] = dto.siyoSei;        // 使用者姓
+                    param["SHIYOUSYAMEI"] = dto.siyoMei;        // 使用者名
+                    param["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 通知時間
+                    param["MOKUTEKI"] = dto.Purpose;            // 目的
+                    param["SYASYU"] = dto.CarName;              // 車名
+                    param["IRO"] = dto.Color;                   // 車色
+                    param["SYABAN"] = dto.Number;               // 整理番号
+                    // 写真URL
+                    param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + dto.ImageUrl;
+                    param["RYUI"] = dto.Note;                   // 留意事項
                     wPush = SendNotify(pushId, funcId, cmnKey, param);
                     if (wPush.Result == PushNotify.ERR)
                         ret.SetErrId(pushId);
