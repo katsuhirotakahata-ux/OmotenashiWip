@@ -109,7 +109,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
         public decimal UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId
-            , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn)
+            , string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn, bool isNew)
         {
             // ログパラメータ作成
             string param =
@@ -122,12 +122,24 @@ namespace Lexus.Omotenashi.L0Biz.Service
             CommonParamCheak(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
 
             // 顔画像の排他チェック
+            if (isNew)
+            {
+                if (!KaoHimodukeExclusiveCheck(kaoTutiId))
+                {
+                    Log.Info(" 来店チップに紐づく顔画像情報の更新処理 終了 [排他エラー]");
+                    // 排他エラー
+                    throw new ApplicationException(ResultCode.ExclusiveError);
+                }
+            }
+            else
+            {
             if (!KaoHimodukeUpdateExclusiveCheck(raitenTutiId, kaoTutiId))
             {
                 Log.Info(" 来店チップに紐づく顔画像情報の更新処理 終了 [排他エラー]");
 
                 // 排他エラー
                 throw new ApplicationException(ResultCode.ExclusiveError);
+                }
             }
 
             // 顔情報更新処理

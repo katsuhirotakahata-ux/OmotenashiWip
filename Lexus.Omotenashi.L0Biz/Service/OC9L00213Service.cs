@@ -72,6 +72,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 model.nopeggingList.Add(nopegging);
             }
 
+            TVWL010TDTO kokyaku = this.DbContext.OC9L00213.GetSiyosyaInfo(rttCd);
+
+            if (kokyaku != null)
+            {
+                model.SihosyaKanaSei = kokyaku.KnOkyakuse;
+                model.SihosyaKanaMei = kokyaku.KnOkyakume;
+                model.SihosyaKanjiMei = kokyaku.KjOkyakum;
+            }
+
             return model;
         }
 
