@@ -267,7 +267,7 @@
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.todo != null}" src="{app.pathPrefix}/image/todo.png"
+                        <img if="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
