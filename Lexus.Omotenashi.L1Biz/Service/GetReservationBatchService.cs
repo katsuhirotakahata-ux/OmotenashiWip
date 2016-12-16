@@ -369,16 +369,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.KbExtvip = "0";
             foreach (var item in yobiList)
             {
-                var key = item.SettingValue ?? string.Empty;
-                if (string.IsNullOrEmpty(key))
-                {
-                    update.KbExtvip = "0";
-                }
-                else if (string.IsNullOrEmpty(dicYobi[key]))
-                {
-                    update.KbExtvip = "0";
-                }
-                else
+                var key = item.SettingValue;
+                if (!string.IsNullOrEmpty(key) &&
+                    !string.IsNullOrEmpty(dicYobi[key]))
                 {
                     update.KbExtvip = "1";
 
