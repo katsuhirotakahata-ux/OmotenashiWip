@@ -384,7 +384,10 @@
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\Camera1.png" />
+    <Content Include="Image\ChipIcon01.png" />
+    <Content Include="Image\Config3.png" />
     <Content Include="Image\CustomerIcon1.png" />
+    <Content Include="Image\LoadingIcon.png" />
     <Content Include="Image\SC9L30302\Drink1.png" />
     <Content Include="Image\SC9L30302\Info1.png" />
     <Content Include="Image\Memo1.png" />
@@ -392,6 +395,8 @@
     <Content Include="Image\SC9L30304\woman.png" />
     <Content Include="Image\SC9L30305\back.png" />
     <Content Include="Image\UpArrow1.png" />
+    <Content Include="Image\update1.png" />
+    <Content Include="Image\verticalline1.png" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
