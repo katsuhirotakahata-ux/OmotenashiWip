@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Text;
@@ -83,6 +84,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("       ON L301T.CD_KAISYA  = L226T.CD_KAISYA ");
             sb.AppendLine("      AND L301T.CD_TENPO   = L226T.CD_TENPO ");
             sb.AppendLine("      AND L301T.CD_CSTMR   = L227T.CD_CSTMR ");
+            sb.AppendLine("      AND L301T.DD_RAITEN  = :NOW_DATE      ");
             sb.AppendLine("WHERE");
             sb.AppendLine("      L227T.CD_RTT         = :CD_RTT");
             sb.AppendLine("ORDER BY");
@@ -92,6 +94,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.CommandText = sb.ToString();
 
             cmd.Add(":CD_RTT", rttCd);
+            cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
             var dt = new DataTable();
             this.Fill(dt, cmd);
@@ -205,6 +208,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    ON L310T.CD_KAISYA = L301T.CD_KAISYA      ");
             sb.AppendLine("   AND L310T.CD_TENPO  = L301T.CD_TENPO       ");
             sb.AppendLine("   AND L310T.CD_CSTMR  = L301T.CD_CSTMR       ");
+            sb.AppendLine("   AND L301T.DD_RAITEN = :NOW_DATE            ");
             sb.AppendLine("LEFT JOIN TVWL225T L225T                      ");
             sb.AppendLine("    ON L310T.CD_RTT    = L225T.CD_RTT         ");
             sb.AppendLine("LEFT JOIN TVWL013T L013T                      ");
@@ -223,6 +227,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+            cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
             var dt = new DataTable();
             this.Fill(dt, cmd);

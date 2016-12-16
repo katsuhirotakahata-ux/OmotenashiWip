@@ -585,5 +585,22 @@ namespace Lexus.Omotenashi.Common.Constant
 
         #endregion
 
+        #region "フォーマット"
+
+        public static class Format
+        {
+            /// <summary>
+            /// 来店日の日付フォーマット(コード)
+            /// </summary>
+            public const string DD_RAITEN = "yyyy-MM-dd";
+            /// <summary>
+            /// 来店日の日付フォーマット(SQL)
+            /// </summary>
+            public const string DD_RAITEN_SQL = "YYYY-MM-DD";
+        }
+
+
+        #endregion
+
     }
 }

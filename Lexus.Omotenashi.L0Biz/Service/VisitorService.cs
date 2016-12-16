@@ -320,41 +320,45 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <summary>
         /// 来店者作成
         /// </summary>
-        /// <param name="kaisyaCd">会社コード</param>
-        /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="cstmrCd"></param>
         /// <returns></returns>
         public int CreateVisitor(string kaisyaCd, string tenpoCd, decimal[] cstmrCd)
         {
-            return 0;
-            //Log.Trace(string.Format("CreateVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}", kaisyaCd, tenpoCd));
-            //var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("CreateVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}"
+                , kaisyaCd, tenpoCd));
+            var watch = Stopwatch.StartNew();
             
-            //// 必須項目チェック
-            //if (String.IsNullOrEmpty(kaisyaCd))
-            //    throw new ArgumentException("Argment Err (kaisyaCd)");
+            // 必須項目チェック
+            if (String.IsNullOrEmpty(kaisyaCd))
+                throw new ArgumentException("Argment Err (kaisyaCd)");
 
-            //if (String.IsNullOrEmpty(tenpoCd))
-            //    throw new ArgumentException("Argment Err (tenpoCd)");
+            if (String.IsNullOrEmpty(tenpoCd))
+                throw new ArgumentException("Argment Err (tenpoCd)");
 
-            //if (cstmrCd == null)
-            //    throw new ArgumentException("Argment Err (cstmrCd)");
+            if (cstmrCd == null ||
+                cstmrCd.Length <= 0)
+                throw new ArgumentException("Argment Err (cstmrCd)");
 
-            //for (int i = 0; i < cstmrCd.Length; i++)
-            //{
-            //    // データチェック処理
-            //    SqlTraceLog(LogDiv.SQL_START, "CountCustomer");
-            //    int count = DbContext.VisitorRepository.CountCustomer(kaisyaCd, tenpoCd, cstmrCd[i]);
-            //    // データが存在しない場合
-            //    if (count == 0)
-            //    {
-            //        // 未登録の顧客IDを同伴者テーブルに追加
-            //        CreateCustomer(kaisyaCd, tenpoCd, cstmrCd[i]);
-            //    }
-            //}
+            //顧客IDの数だけループ開始
+            foreach (var cs in cstmrCd)
+            {
+                // データチェック処理
+                SqlTraceLog(LogDiv.SQL_START, "CountCustomer");
+                int count = DbContext.VisitorRepository.CountCustomer(kaisyaCd, tenpoCd, cs);
+                SqlTraceLog(LogDiv.SQL_END, "CountCustomer");
 
-            //Log.Trace(string.Format("CreateVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-            //return (int)ErrCode.OK;
+                // データが存在しない場合
+                if (count == 0)
+                {
+                    // 未登録の顧客IDを同伴者テーブルに追加
+                    CreateCustomer(kaisyaCd, tenpoCd, cs);
+                }
+            }
+
+            Log.Trace(string.Format("CreateVisitor End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return (int)ErrCode.OK;
         }
         #endregion
 

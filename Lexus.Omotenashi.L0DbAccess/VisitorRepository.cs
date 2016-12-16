@@ -162,7 +162,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     (:CD_KAISYA,     ");
             sb.AppendLine("      :CD_TENPO,      ");
             sb.AppendLine("      :CD_CSTMR,      ");
-            sb.AppendLine("      TO_CHAR(SYSDATE,'YYYY-MM-DD'),");
+            sb.AppendLine("      TO_CHAR(SYSDATE, :DD_RAITEN),");
             sb.AppendLine("      :KB_THUYO,      ");
             sb.AppendLine("      NULL ,          ");
             sb.AppendLine("      NULL ,          ");
@@ -179,6 +179,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_CSTMR", cstmrCd);
             cmd.Add(":KB_THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
+            cmd.Add(":DD_RAITEN", L3Constant.Format.DD_RAITEN_SQL);
             cmd.Add(":USER_ID", UserId);
             cmd.Add(":PROGRAM_ID", ProgramId);
 
@@ -377,7 +378,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("       CD_KAISYA = :CD_KAISYA                             ");
             sb.AppendLine("   AND CD_TENPO  = :CD_TENPO                              ");
             sb.AppendLine("   AND CD_CSTMR  = :CD_CSTMR                              ");
-            sb.AppendLine("   AND DD_RAITEN = TO_CHAR(SYSDATE, 'YYYY-MM-DD')         ");
+            sb.AppendLine("   AND DD_RAITEN = :DD_RAITEN                             ");
 
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
@@ -385,11 +386,18 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_CSTMR", cstmrd);
+            cmd.Add(":DD_RAITEN", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
             DataTable dt = new DataTable();
             this.Fill(dt, cmd);
 
-            return int.Parse(dt.Rows[0][0].ToString());
+            int cnt = 0;
+            if ((dt != null) && (dt.Rows.Count > 0))
+            {
+                int.TryParse(dt.Rows[0][0].ToString(), out cnt);
+            }
+
+            return cnt;
         }
         #endregion
     }
