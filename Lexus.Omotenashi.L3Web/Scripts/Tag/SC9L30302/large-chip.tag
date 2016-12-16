@@ -58,7 +58,7 @@
          margin: 0;
          position: absolute;
          top: 0px;
-         z-index: 500;
+         z-index: 99;
      }
      /* 紐づけスタッフ名 */
      .L30302-staff-name {
@@ -228,13 +228,13 @@
         </div>
         <!-- 注意事項 -->
         <div class="L30302-row" if="{visitor.notesFlag == '1'}">
-            <img src="{app.pathPrefix}/image/sc9l30302/Warning1.png" draggable="false"
+            <img src="/L3/image/sc9l30302/Warning1.png" draggable="false"
                  class="L30302-icon L30302-vip" />
             <span class="L30302-memo">{visitor.notes}</span>
         </div>
         <!-- メモ -->
         <div class="L30302-row" if="{visitor.memo != ''}">
-            <img src="{app.pathPrefix}/image/Memo1.png" draggable="false" class="L30302-icon" />
+            <img src="/L3/image/Memo1.png" draggable="false" class="L30302-icon" />
             <div class="L30302-memo-body">
                 <span class="L30302-memo" each="{str in visitor.memo.split('\n')}">{str}<br>
                 </span>

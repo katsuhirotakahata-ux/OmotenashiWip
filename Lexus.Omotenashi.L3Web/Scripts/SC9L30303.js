@@ -183,7 +183,8 @@ var L30303Const;
             L30303Model.commitAreaInfo = OC9L00215.GetAreaInfo();
 
             OC9L00215.commit(obj, L30303Model.commitIsMarge)  // 来店者メモ情報
-            .then(L30303.SendPush)        　　                // プッシュ通知送信
+            .then(L30303.SendPush)        　　                                    // プッシュ通知送信
+            .then(L30303.SetMainChipCustomer)                               // メインチップ顧客変更
             .done(function () {
 
                 // 処理中パネル非表示
@@ -289,6 +290,32 @@ var L30303Const;
                     dfd.reject('通知失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
                 }
             });
+            return dfd.promise();
+        },
+
+        /*
+         * メインチップ顧客を変更する
+         */
+        SetMainChipCustomer: function () {
+
+            var dfd = jQuery.Deferred();
+            $.ajax({
+                type: 'POST',
+                url: L30303Model.controllerPath + '/SetMainChipCustomer',
+                data: {
+                    'cdKaisya': L30303Model.Setting.cdKaisya,
+                    'cdTenpo': L30303Model.Setting.cdTenpo,
+                    'rttId': L30303Model.Setting.idRtt
+                },
+                success: function (data) {
+                    dfd.resolve();
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.error(XMLHttpRequest);
+                    dfd.reject('メインチップ顧客変更失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+                }
+            });
+
             return dfd.promise();
         }
 
