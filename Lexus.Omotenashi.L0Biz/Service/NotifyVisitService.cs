@@ -258,8 +258,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         Parameter["KONYUTENPO"] = string.Empty;
                     }
-                    //担当SC名
-                    Parameter["TANTO"] = notifyEntity.KjTanscmei == null ? null : notifyEntity.KjTanscmei.Split('　')[0];
+                    //担当SC
+                    Parameter["TANTOCODE"] = customerEntity.CdStaff;
+                    Parameter["TANTOMEI"] = notifyEntity.KjTanscmei == null ? null : notifyEntity.KjTanscmei.Split('　')[0];
+
                     // 応対スタッフ名
                     Parameter["OTAICODE"] = "";
                     Parameter["OTAI"] = "";
