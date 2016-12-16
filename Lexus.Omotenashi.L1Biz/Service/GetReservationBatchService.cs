@@ -438,9 +438,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // おもてなし「来店予定リストＤＢ」更新呼び出し
             this.DbContext.Updreservation.UpdReservation(update);
 
-            // 更新したSMB予約の更新日時を採取
-            //GetLastest.DtLastUpdatefrom = dto.DTKOSIN;
-
             // 納車区分が「納引、納車、引取、預り」の場合は、
             // 引渡または納車用の予約を新たに作成
             // 予約IDは新規に振り直し作成
