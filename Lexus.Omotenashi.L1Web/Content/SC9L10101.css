@@ -168,7 +168,11 @@
     height:95px;
     font-size:35px;
     overflow:hidden;
-    padding-top:15px;
+}
+.chip-sama {
+    float:right;
+    margin-right:50px;
+    font-size:35px;
 }
 .chip-okyakusama-numberPlate {
     height:50px;
