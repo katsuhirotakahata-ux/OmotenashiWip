@@ -398,6 +398,9 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
     $('.inputRowBoxArea li:eq(' + dropVal + ')', '.visitorInfo:last').click();
 
     $('.visitorinitInfo').hide();
+
+    // 半角カナの入力制御
+    Common.setKanabox($('.inputRowText1'), 30);
 }
 
 

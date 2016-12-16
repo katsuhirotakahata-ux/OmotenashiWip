@@ -481,8 +481,8 @@ OC9L00215.commit = function (obj, chipMerge) {
             if (msg == 'OK') {
 
                 // データの初期化
-                OC9L00215.InitCdTArea = data.wrtData.CdTArea;
-                OC9L00215.InitNoTable = data.wrtData.CdTableNo;
+                OC9L00215.InitCdTArea = data.wrtData.cdTArea;
+                OC9L00215.InitNoTable = data.wrtData.cdTableNo;
                 OC9L00215.ChangeMemoInfo = [];
 
                 // 呈茶指示のチェックを外す

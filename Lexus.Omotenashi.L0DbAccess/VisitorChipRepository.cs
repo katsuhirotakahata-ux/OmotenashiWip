@@ -338,12 +338,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   WHERE CD_KAISYA = :CD_KAISYA ");
             sb.AppendLine("     AND CD_TENPO  = :CD_TENPO ");
             sb.AppendLine("     AND CD_CSTMR  = :CD_CSTMR ");
+            sb.AppendLine("     AND DD_RAITEN  = :NOW_DATE");
            
             DbCommand cmd = this.Connection.CreateCommand();
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
             cmd.Add(":CD_CSTMR", CstmrCd);
+            cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
             DataTable dt = new DataTable();
             this.Fill(dt, cmd);
@@ -444,6 +446,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   (CD_KAISYA,         ");
             sb.AppendLine("    CD_TENPO,          ");
             sb.AppendLine("    CD_CSTMR,          ");
+            sb.AppendLine("    DD_RAITEN,         ");
             sb.AppendLine("    KB_THUYO,          ");
             sb.AppendLine("    DT_TJISSEKI,       ");
             sb.AppendLine("    CD_DRINK,          ");
@@ -457,6 +460,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   (:CD_KAISYA,        ");
             sb.AppendLine("    :CD_TENPO,        ");
             sb.AppendLine("    :CD_CSTMR,         ");
+            sb.AppendLine("    TO_CHAR(SYSDATE, :FORMAT),");
             sb.AppendLine("    :KB_THUYO,         ");
             sb.AppendLine("    NULL,              ");
             sb.AppendLine("    NULL,              ");
@@ -473,6 +477,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_CSTMR", CstmrCd);
             cmd.Add(":KB_THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
+            cmd.Add(":FORMAT", L3Constant.Format.DD_RAITEN_SQL);
             cmd.Add(":USER_ID", UserId);
             cmd.Add(":PROGRAM_ID", ProgramId);
 
