@@ -224,7 +224,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     // 来店時刻
                     Parameter["JIKOKU"] = notifyEntity.DtKenti.ToString();
                     // カメラコード
-                    Parameter["CAMERACODE"] = notifyEntity.CdGcamera;
+                    Parameter["CAMERACODE"] = notifyEntity.CdGcamera == null ? null : notifyEntity.CdGcamera.Trim().Trim('　');
                     // お客様カナ姓
                     Parameter["OKYAKUSEI"] = ChangeUtility.RemoveCompanyName(notifyEntity.KnOkyakuse);
                     // お客様カナ名
@@ -259,7 +259,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         Parameter["KONYUTENPO"] = string.Empty;
                     }
                     //担当SC名
-                    Parameter["TANTO"] = notifyEntity.KjTanscmei;
+                    Parameter["TANTO"] = notifyEntity.KjTanscmei == null ? null : notifyEntity.KjTanscmei.Split('　')[0];
                     // 応対スタッフ名
                     Parameter["OTAICODE"] = "";
                     Parameter["OTAI"] = "";
