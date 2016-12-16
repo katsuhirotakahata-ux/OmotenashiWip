@@ -380,10 +380,14 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
+    <None Include="Properties\PublishProfiles\release.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\Camera1.png" />
+    <Content Include="Image\ChipIcon01.png" />
+    <Content Include="Image\Config3.png" />
     <Content Include="Image\CustomerIcon1.png" />
+    <Content Include="Image\LoadingIcon.png" />
     <Content Include="Image\SC9L30302\Drink1.png" />
     <Content Include="Image\SC9L30302\Info1.png" />
     <Content Include="Image\Memo1.png" />
@@ -391,6 +395,8 @@
     <Content Include="Image\SC9L30304\woman.png" />
     <Content Include="Image\SC9L30305\back.png" />
     <Content Include="Image\UpArrow1.png" />
+    <Content Include="Image\update1.png" />
+    <Content Include="Image\verticalline1.png" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
@@ -433,7 +439,6 @@
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\DummyLogin\Login.cshtml" />
-    <Content Include="Views\DummyLoginTest\Index.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Scripts\Tag\chip.tag" />

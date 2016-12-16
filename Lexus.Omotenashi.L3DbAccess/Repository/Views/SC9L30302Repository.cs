@@ -381,6 +381,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             L310T.CD_KAISYA = L301T.CD_KAISYA
                         AND L310T.CD_TENPO  = L301T.CD_TENPO
                         AND L310T.CD_CSTMR  = L301T.CD_CSTMR
+                        AND L301T.DD_RAITEN = :NOW_DATE    
                       LEFT JOIN
                         TVWL307T L307T
                       ON
@@ -429,6 +430,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
                 cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
                 cmd.Parameters.Add(new OracleParameter(":yoyakuDt", DateTime.Now.ToString("yyyyMMdd")));
+                cmd.Parameters.Add(new OracleParameter(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN)));
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
@@ -775,6 +777,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            TVWL301T L301T
                          ON
                            L227T.CD_CSTMR = L301T.CD_CSTMR
+                           AND L301T.DD_RAITEN = :NOW_DATE
                          WHERE
                                L227T.CD_RTT   = :rttId
                            AND L310T.CD_RTT   = :rttId
@@ -810,6 +813,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
                 cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
+                cmd.Parameters.Add(new OracleParameter(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN)));
                 
                 Fill(dt, cmd);
             }
