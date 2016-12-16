@@ -383,6 +383,7 @@
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\Camera1.png" />
+    <Content Include="Image\cancel1.png" />
     <Content Include="Image\ChipIcon01.png" />
     <Content Include="Image\Config3.png" />
     <Content Include="Image\CustomerIcon1.png" />
