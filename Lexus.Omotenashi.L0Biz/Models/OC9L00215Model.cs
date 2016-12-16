@@ -46,6 +46,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string cdTArea { get; set; }
 
         /// <summary>
+        /// 店内エリア区分
+        /// </summary>
+        public string kbTArea { get; set; }
+
+        /// <summary>
         /// 店内エリア名称
         /// </summary>
         public string mjTAreaName { get; set; }

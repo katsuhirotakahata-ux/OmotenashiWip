@@ -195,7 +195,7 @@
             </div>
             <!-- バッジ -->
             <div if="{alertCount > 0}" style="float: left; height: auto; width:48px; position: relative;">
-                <img style="height: 32px; width: 32px;" src="{app.pathPrefix}/image/sc9l30302/Info1.png"/>
+                <img style="height: 32px; width: 32px;" src="/L3/image/sc9l30302/Info1.png"/>
                 <div class="L3-Drop-Shadow L30302-icons">
                     <span>{alertCount}</span>
                 </div>
