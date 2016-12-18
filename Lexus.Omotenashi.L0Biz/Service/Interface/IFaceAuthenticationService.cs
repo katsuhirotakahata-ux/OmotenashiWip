@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns>来店チップへ紐づけた顧客ID</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
-        decimal UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn);
+        decimal UpdateFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal kaoTutiId, string okyakuSeiKana, string okyakuMeiKana, string okyakuMeiKanji, string zokugaraKbn, bool isNew);
 
         /// <summary>
         /// 来店チップに紐づく顔画像の紐づけ解除処理

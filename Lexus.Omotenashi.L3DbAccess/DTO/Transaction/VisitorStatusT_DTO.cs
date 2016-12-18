@@ -24,11 +24,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>カラム名：来店通知ID</summary>
         public const string CD_RTT = "CD_RTT";
 
+        /// <summary>カラム名：来店日</summary>
+        public const string DD_RAITEN = "DD_RAITEN";
+
         /// <summary>カラム名：顧客ID/// </summary>
         public const string CD_CSTMR = "CD_CSTMR";
-
-        /// <summary>カラム名：退店日</summary>
-        public const string DD_TAITEN = "DD_TAITEN";
 
         /// <summary>カラム名：呈茶不要区分</summary>
         public const string KB_THUYO = "KB_THUYO";
@@ -72,17 +72,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public decimal CdRtt { get; set; }
 
         /// <summary>
+        /// 来店日
+        /// </summary>
+        [PrimaryKey]
+        [Column(DD_RAITEN)]
+        public string DdRaiten { get; set; }
+
+        /// <summary>
         /// 顧客ID
         /// </summary>
         [PrimaryKey]
         [Column(CD_CSTMR)]
         public decimal CdCustomer { get; set; }
-
-        /// <summary>
-        /// 退店日
-        /// </summary>
-        [Column(DD_TAITEN)]
-        public DateTime? DdTaiten { get; set; }
 
         /// <summary>
         /// 呈茶不要区分

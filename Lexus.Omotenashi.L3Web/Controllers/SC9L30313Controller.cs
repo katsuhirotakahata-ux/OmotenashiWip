@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -87,6 +88,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns>View</returns>
         public JsonResult RegistMasterTable(string aData)
         {
+
+
 
             CommonKey cmnKey = new CommonKey
             {

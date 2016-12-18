@@ -54,7 +54,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         #endregion
 
         #region メソッド
-
         /// <summary>
         /// 詳細画面で必要なパラメータを取得
         /// </summary>
@@ -62,7 +61,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="CdTenpo"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public SC9L30303Model GetParameter(string CdKaisya, string CdTenpo, decimal rttId) 
+        public SC9L30303Model GetParameter(string CdKaisya, string CdTenpo, decimal rttId, decimal noChip) 
         {
             SC9L30303Model ret = new SC9L30303Model();
             ret.cdKaisya = CdKaisya;         /* 会社ｺｰﾄﾞ   */
@@ -81,7 +80,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             // 詳細画面で必要なパラメータをDBから取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetParameter"));
-            SC9L30303_DTO rData =  this.DbContext.SC9L30303.GetParameter(CdKaisya, CdTenpo, rttId);
+            SC9L30303_DTO rData = this.DbContext.SC9L30303.GetParameter(CdKaisya, CdTenpo, rttId, noChip);
             ret.setParameter(rData);
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));

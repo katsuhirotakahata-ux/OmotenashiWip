@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0DbAccess.Interface;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 
@@ -218,6 +219,43 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 使用者の情報を取得
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        public TVWL010TDTO GetSiyosyaInfo(decimal rttCd)
+        {
+            TVWL010TDTO dto = new TVWL010TDTO();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T3.* ");
+                sql.AppendLine("   FROM TVWL225T T1 ");
+                sql.AppendLine("  INNER JOIN TVWL013T T2 ");
+                sql.AppendLine("     ON T2.CD_VCL = T1.CD_VCL ");
+                sql.AppendLine("    AND T2.CD_CSTMR = T1.CD_CSTMR ");
+                sql.AppendLine("    AND T2.KB_ZOKUGARA = :KB_ZOKUGARA ");
+                sql.AppendLine("  INNER JOIN TVWL010T T3 ");
+                sql.AppendLine("     ON T3.CD_CSTMR = T2.CD_KANRENCSTMR ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", rttCd);
+                command.Add(":KB_ZOKUGARA", L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            }
+
+            return dto;
+        }
         #endregion
     }
 }

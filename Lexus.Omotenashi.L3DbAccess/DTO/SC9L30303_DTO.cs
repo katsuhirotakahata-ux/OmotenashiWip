@@ -25,6 +25,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30303
         /// </summary>
         [Column("CD_CSTMR")]
         public decimal? idCustomer { get; set; }
+
+        /// <summary>
+        /// 顧客ID(チップの顧客ID)   
+        /// </summary>
+        [Column("CHIP_CSTMR")]
+        public decimal? idCustomerChip { get; set; }
         
         /// <summary>
         /// ToDoID    

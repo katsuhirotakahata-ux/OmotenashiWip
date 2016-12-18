@@ -304,7 +304,9 @@ paket-files/
 /Lexus.Omotenashi.L1Web/obj/Release
 /Lexus.Omotenashi.L2Batch/bin/Debug
 /Lexus.Omotenashi.L2Batch/obj
+/Lexus.Omotenashi.L2Biz/bin/Release
 /Lexus.Omotenashi.L2Biz/obj/Release
+/Lexus.Omotenashi.L2DbAccess/bin/Release
 /Lexus.Omotenashi.L2DbAccess/obj/Release
 /Lexus.Omotenashi.L2Web/obj/Release
 /Lexus.Omotenashi.L3Biz/bin/Release
@@ -315,3 +317,5 @@ paket-files/
 /Lexus.Omotenashi.L4Web/obj/Release
 /Lexus.Omotenashi.L4DbAccess/obj/Release
 /Lexus.Omotenashi.L4Biz/obj/Release
+/Lexus.Omotenashi.L2Biz/bin/Release
+/Lexus.Omotenashi.L2DbAccess/bin/Release

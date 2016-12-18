@@ -36,7 +36,10 @@
     }
 </style>
 
-
+@Html.HiddenFor(model => vmodel.MSG00213001)
+@Html.HiddenFor(model => vmodel.SihosyaKanaSei)
+@Html.HiddenFor(model => vmodel.SihosyaKanaMei)
+@Html.HiddenFor(model => vmodel.SihosyaKanjiMei)
 
 <div class="popupChipHeader">来店者情報</div>
 <!-- ContentsArea -->
@@ -63,7 +66,7 @@
          </div>
         <div class="facebtn">
             <ul class="faceAdd"></ul>
-            @if (!string.IsNullOrEmpty(vmodel.ChipNo) && vmodel.visitorList != null && vmodel.visitorList.Count > 0)
+            @if (!string.IsNullOrEmpty(vmodel.ChipNo))
             {
                 <ul class="faceSplit"></ul>
             }

@@ -59,6 +59,26 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 時間経過による呈茶必要/不要区分
             /// </summary>
             public const string IS_TEICYA_TIME = "0002";
+
+            /// <summary>
+            /// 作業直前通知基準
+            /// </summary>
+            public const string DELAY_ALERT_TIME = "0003";
+
+            /// <summary>
+            /// カメラ使用区分
+            /// </summary>
+            public const string ENABLE_CAMERA = "0004";
+
+            /// <summary>
+            /// 画面自動リフレッシュ間隔
+            /// </summary>
+            public const string AUTO_REFRESH_INTERVAL = "0005";
+
+            /// <summary>
+            /// 商談時の初期店内エリアコード
+            /// </summary>
+            public const string INIT_POS_NEGO = "0006";
         }
 
 
@@ -582,6 +602,23 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
         }
+
+        #endregion
+
+        #region "フォーマット"
+
+        public static class Format
+        {
+            /// <summary>
+            /// 来店日の日付フォーマット(コード)
+            /// </summary>
+            public const string DD_RAITEN = "yyyy-MM-dd";
+            /// <summary>
+            /// 来店日の日付フォーマット(SQL)
+            /// </summary>
+            public const string DD_RAITEN_SQL = "YYYY-MM-DD";
+        }
+
 
         #endregion
 

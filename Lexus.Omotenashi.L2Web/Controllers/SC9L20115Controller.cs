@@ -309,10 +309,12 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 this.Context.Start();
 
                 // 顔紐づけ処理
-                l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId
+                decimal cstId = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId
                     , string.Empty, string.Empty, string.Empty, string.Empty);
 
                 // AC9L30312_来店者情報登録APIの呼び出し
+                l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, new decimal[] { cstId });
+
                 l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
 
                 // トランザクション終了[コミット]
@@ -538,6 +540,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+
                     // 排他エラー
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     message = Message[Msg.MSG20115001];
@@ -666,6 +671,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+
                     // 排他エラー
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     resultCode = "7000";
@@ -733,6 +741,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+
                     // 排他エラー
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     resultCode = "7000";
@@ -801,6 +812,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
+                    // トランザクション終了[ロールバック]
+                    this.Context.Abort();
+
                     // 排他エラー
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     resultCode = "7000";
