@@ -635,7 +635,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 renkeiEntity.CdKsnsya = FUNC_ID_RECV_NUMBER;
                                 renkeiEntity.CdSksikino = FUNC_ID_RECV_NUMBER;
                                 renkeiEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
-                                l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+                                if (l0ServiceContext.NotifyVisitService.GetRenKeiInfo(renkeiEntity.CdVcl, renkeiEntity.CdCstmr, renkeiEntity.CdKanrencstmr) == 0)
+                                {
+                                    l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+                                }
+                                else {
+                                    l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
+                                }
 
                                 //来店通知API処理へ
                                 RunNotifyVisitService(ref resultCode, ref message);

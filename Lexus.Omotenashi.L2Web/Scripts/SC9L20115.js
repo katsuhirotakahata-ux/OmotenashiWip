@@ -423,7 +423,12 @@ $(function () {
 
         var postParam = {
             areaCode: DispArea,
-            RaitenTutiId: RaitenTutiId
+            RaitenTutiId: RaitenTutiId,
+            RaitenMokutekiCd: $(targetChip).find(".visitPurposeSel").val(),
+            RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
+            MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn"),
+            ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
+            ModoriTime: $(targetChip).find(".hkYoteiTime").val()
         };
 
         L2Common.executePost(

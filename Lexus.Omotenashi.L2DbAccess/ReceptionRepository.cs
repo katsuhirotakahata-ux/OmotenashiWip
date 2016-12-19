@@ -98,6 +98,47 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return ret;
         }
+
+        /// <summary>
+        /// 受付仮登録処理
+        /// </summary>
+        /// <param name="dto">受付完了処理DTO</param>
+        /// <returns>処理結果</returns>
+        public int ReceptionTemporarilyRegister(ReceptionCompletionDTO dto)
+        {
+            int ret = 0;
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" UPDATE TVWL225T ");
+                sql.AppendLine("    SET CD_UMOKUTEKI = :CD_MOKUTEKI ");
+                sql.AppendLine("      , MJ_UMOKUTEKI = :MJ_MOKUTEKI ");
+                sql.AppendLine("      , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
+                sql.AppendLine("      , DD_UMODORI = :DD_MODORI ");
+                sql.AppendLine("      , TM_UMODORI = :TM_MODORI ");
+                sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+                sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+                sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_MOKUTEKI", dto.RaitenMokutekiCd);
+                command.Add(":MJ_MOKUTEKI", dto.RaitenMokutekiName);
+                command.Add(":KB_UMATIGAISYUTU", dto.MatiazukariKbn);
+                command.Add(":DD_MODORI", dto.ModoriDate);
+                command.Add(":TM_MODORI", dto.ModoriTime);
+                command.Add(":CD_KSNSYA", this.UserId);
+                command.Add(":CD_KSNKINO", this.ProgramId);
+                command.Add(":CD_RTT", dto.RaitenTutiId);
+
+                ret = this.ExecuteNonQuery(command);
+            }
+            return ret;
+        }
         #endregion
 
         #region 非公開メソッド

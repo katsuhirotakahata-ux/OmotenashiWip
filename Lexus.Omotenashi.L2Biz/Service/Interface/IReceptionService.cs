@@ -38,5 +38,20 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// 上記外の場合はFalse
         /// </returns>
         bool ReceptionStatusCheck(decimal raitenTutiId, string[] statusList);
+
+        /// <summary>
+        /// 受付情報の仮登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="raitenMokutekiCd">来店目的コード</param>
+        /// <param name="raitenMokutekiName">来店目的名称</param>
+        /// <param name="matiazukariKbn">待ち預り区分</param>
+        /// <param name="modoriDate">引渡し希望日</param>
+        /// <param name="modoriTime">引渡し希望時</param>
+        /// <returns></returns>
+        string ReceptionTemporarilyRegister(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string raitenMokutekiCd, string raitenMokutekiName
+            , string matiazukariKbn, string modoriDate, string modoriTime);
     }
 }
