@@ -129,6 +129,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 車名を短縮する処理
                 dto.MjSyamei = ChangeSyamei(dto.MjSyamei);
+
+                // データ更新日時をセットする
+                if (model.DtKosin < dto.DtKosin)
+                {
+                    model.DtKosin = dto.DtKosin;
+                }
             }
             return model;
         }

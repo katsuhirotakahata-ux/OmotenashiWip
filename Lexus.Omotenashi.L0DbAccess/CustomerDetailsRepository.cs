@@ -456,6 +456,34 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 来店通知IDを指定して来店目的を取得します。
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>来店目的を設定した予約情報</returns>
+        public ReservationDTO GetRaitenMokuteki(decimal cdRtt)
+        {
+            string sql =
+                "SELECT CD_UMOKUTEKI CD_MOKUTEKI, MJ_UMOKUTEKI MJ_MOKUP "
+              + "FROM TVWL225T "
+              + "WHERE CD_RTT = :CD_RTT ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_RTT", cdRtt);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            var dto = new ReservationDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
+        }
+
+        /// <summary>
         /// 予約IDを採番して取得します。
         /// </summary>
         /// <returns>予約ID</returns>

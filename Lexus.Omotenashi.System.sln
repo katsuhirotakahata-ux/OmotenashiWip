@@ -38,6 +38,7 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L1Batch", "Lexus.Omotenashi.L1Batch\Lexus.Omotenashi.L1Batch.csproj", "{AE070495-23BE-44FD-A975-5C69BA515C7C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L3Batch", "Lexus.Omotenashi.L3Batch\Lexus.Omotenashi.L3Batch.csproj", "{77992776-2BD3-41D1-B5F2-3C0B90ABF678}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lexus.Omotenashi.L2Batch", "Lexus.Omotenashi.L2Batch\Lexus.Omotenashi.L2Batch.csproj", "{77992776-2BD3-41D1-B5F2-3C0B90ABF678}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

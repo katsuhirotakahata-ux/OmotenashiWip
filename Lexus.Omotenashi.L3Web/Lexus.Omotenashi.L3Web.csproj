@@ -384,10 +384,12 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
+    <Content Include="WebService\WebServices.asmx" />
     <None Include="Properties\PublishProfiles\release.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\Camera1.png" />
+    <Content Include="Image\cancel1.png" />
     <Content Include="Image\ChipIcon01.png" />
     <Content Include="Image\Config3.png" />
     <Content Include="Image\CustomerIcon1.png" />
@@ -468,6 +470,15 @@
     <Content Include="Views\SC9L30402\Index.cshtml" />
     <Content Include="Scripts\Tag\SC9L30402\area-chip.tag" />
     <Content Include="Scripts\Tag\SC9L30402\car-chip.tag" />
+    <Content Include="Web_goguchi.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Web_goguchi.Debug.config">
+      <DependentUpon>Web_goguchi.config</DependentUpon>
+    </None>
+    <None Include="Web_goguchi.Release.config">
+      <DependentUpon>Web_goguchi.config</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
