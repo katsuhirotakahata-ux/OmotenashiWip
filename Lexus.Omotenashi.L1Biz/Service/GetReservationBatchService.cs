@@ -100,6 +100,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 EditDetails(strCurrentDate, GetLastest, dto, yobiList);
             }
 
+            // SMB予約の更新日時を採取
+            GetLastest.DtLastUpdatefrom = Getlist.Max(a => a.DTKOSIN);
+
             // 最新更新日マスタを更新
             this.DbContext.UpdLastestUpdate.UpdLastestUpdate(GetLastest);
         }
@@ -363,18 +366,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var dicYobi = dto.GetDicKbkyayobi();
 
             // 顧客予備区分から○特フラグを設定する
+            update.KbExtvip = "0";
             foreach (var item in yobiList)
             {
-                var key = item.SettingValue ?? string.Empty;
-                if (string.IsNullOrEmpty(key))
-                {
-                    update.KbExtvip = "0";
-                }
-                else if (string.IsNullOrEmpty(dicYobi[key]))
-                {
-                    update.KbExtvip = "0";
-                }
-                else
+                var key = item.SettingValue;
+                if (!string.IsNullOrEmpty(key) &&
+                    !string.IsNullOrEmpty(dicYobi[key]))
                 {
                     update.KbExtvip = "1";
 
@@ -433,9 +430,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             // おもてなし「来店予定リストＤＢ」更新呼び出し
             this.DbContext.Updreservation.UpdReservation(update);
-
-            // 更新したSMB予約の更新日時を採取
-            GetLastest.DtLastUpdatefrom = dto.DTKOSIN;
 
             // 納車区分が「納引、納車、引取、預り」の場合は、
             // 引渡または納車用の予約を新たに作成

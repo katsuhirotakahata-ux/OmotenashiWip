@@ -29,5 +29,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 上記外の場合はFalse
         /// </returns>
         bool ReceptionStatusCheck(decimal raitenTutiId, string[] statusList);
+
+        /// <summary>
+        /// 受付仮登録処理
+        /// </summary>
+        /// <param name="dto">受付完了処理DTO</param>
+        /// <returns>処理結果</returns>
+        int ReceptionTemporarilyRegister(ReceptionCompletionDTO dto);
     }
 }

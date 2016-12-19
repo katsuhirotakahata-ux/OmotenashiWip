@@ -242,5 +242,11 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("TM_HKYOTEI")]
         public string TmHkyotei { get; set; }
+
+        /// <summary>
+        /// データ更新日時
+        /// </summary>
+        [Column("DT_KOSIN")]
+        public DateTime DtKosin { get; set; }
     }
 }
