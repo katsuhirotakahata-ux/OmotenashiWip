@@ -385,6 +385,7 @@
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\Camera1.png" />
+    <Content Include="Image\cancel1.png" />
     <Content Include="Image\ChipIcon01.png" />
     <Content Include="Image\Config3.png" />
     <Content Include="Image\CustomerIcon1.png" />
@@ -459,6 +460,15 @@
     <Content Include="Views\SC9L30313\Index.cshtml" />
     <Content Include="Views\SC9L30328\Index.cshtml" />
     <Content Include="Views\DebugWebService\Index.cshtml" />
+    <Content Include="Web_goguchi.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Web_goguchi.Debug.config">
+      <DependentUpon>Web_goguchi.config</DependentUpon>
+    </None>
+    <None Include="Web_goguchi.Release.config">
+      <DependentUpon>Web_goguchi.config</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
