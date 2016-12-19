@@ -639,6 +639,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 {
                                     l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
                                 }
+                                else {
+                                    l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
+                                }
 
                                 //来店通知API処理へ
                                 RunNotifyVisitService(ref resultCode, ref message);
