@@ -346,10 +346,22 @@ relationClick = function (e) {
         if ($(this).index() == 0) {
             $('.inputRowBoxArea li:last', '.original').click();
             $('input', '.original').attr('readonly', false);
+            $('#kanasei', '.original').val("");
+            $('#kanamei', '.original').val("");
+            $('#kanzime', '.original').val("");
+
             $('.original').removeClass('original');
             $(this).closest('.visitorInfo').addClass('original');
             $('input', '.original').attr('readonly', true);
+
+            $('#kanasei', '.original').val($("#vmodel_SihosyaKanaSei").val());
+            $('#kanamei', '.original').val($("#vmodel_SihosyaKanaMei").val());
+            $('#kanzime', '.original').val($("#vmodel_SihosyaKanjiMei").val());
         } else {
+            $('#kanasei', $(this).closest('.visitorInfo')).val("");
+            $('#kanamei', $(this).closest('.visitorInfo')).val("");
+            $('#kanzime', $(this).closest('.visitorInfo')).val("");
+
             $(this).closest('.visitorInfo').removeClass('original');
             $(this).closest('.visitorInfo').find("input").attr('readonly', false);
         }
