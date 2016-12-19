@@ -183,7 +183,6 @@ var L30303Const;
             L30303Model.commitAreaInfo = OC9L00215.GetAreaInfo();
 
             OC9L00215.commit(obj, L30303Model.commitIsMarge)  // 来店者メモ情報
-//            .then(L30303.SendPush)        　　                                    // プッシュ通知送信
             .then(L30303.SetMainChipCustomer)                               // メインチップ顧客変更
             .done(function () {
 

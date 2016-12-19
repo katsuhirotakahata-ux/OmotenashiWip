@@ -14,6 +14,7 @@
 @section scripts {
     @Scripts.Render("~/bundles/jqueryui")
     @Scripts.Render("~/bundles/riot")
+    <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     <script src="@Url.Content("~/Scripts/icrop.push.lexus.js")"></script>
     <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/L3PushNotification.js")"></script>
