@@ -27,17 +27,10 @@ var L30403Const;
         Setting: {
 
             /**
-             * アプリケーションのベースURL
-             * @type {string}
-             */
-            BaseUrl: '',
-
-            /**
              * Action URL
              */
             Action: {
                 RegisterMasterTable: '',
-
             },
 
             /**
@@ -56,11 +49,6 @@ var L30403Const;
             };
             return obj;
         },
-
-        /**
-         * 取得情報配列
-         */
-        PareaInfo: [],
     },
 
     /**
@@ -73,30 +61,6 @@ var L30403Const;
      */
     L30403 = {
 
-        /**
-         * 画面取得時、テーブル情報を配列に格納
-         */
-        load: function () {
-            
-            // テーブル情報からパラメータを設定
-            var tr = $('[id*=L30403-Parea-]');
-            $(tr).each(function (index, val) {
-                var cd = $(val).children('.L30403-Table-Cd').text();
-                var nu = $(val).children('.L30403-Table-Count').text();
-                var capa = $(val).children('.L30403-Table-Capa').text();
-                var obj = {
-                    Cd: cd,
-                    InitDisableNu: Number(nu),
-                    DisableNu: Number(nu),
-                    Capa: Number(capa)
-                };
-                L30403Model.PareaInfo.push(obj);
-            });
-
-            /* 処理中パネル非表示 */
-            L30403._LoadComplete();
-        },
-
         /** 
          * 登録ボタン 
          */
@@ -104,11 +68,22 @@ var L30403Const;
             // 更新情報を格納するパラメータ
             var para = [];
 
-            // 取得情報配列からパラメータを設定
-            $.each(L30403Model.PareaInfo, function (index, val) {
+            // テーブル情報からパラメータを設定
+            var tr = $('[id*=L30403-Parea-]');
+            $(tr).each(function (index, val) {
+
+                // 現在の駐車不可台数
+                var current = Number($('#L30403-Parea-' + index).children('.L30403-Table-Count').text());
+
+                // 駐車不可台数の初期値
+                var initValue = Number($('#L30403-Parea-' + index).attr('initValue'));
+
                 // 駐車不可台数が変更されている場合のみパラメータを設定
-                if (!L3Common.isNullOrEmpty(val.Cd) && val.DisableNu !== val.InitDisableNu) {
-                    var obj = L30403Model._createUpdatePara(val.Cd, val.DisableNu);
+                if (current !== initValue) {
+                    // 駐車エリアコード
+                    var cd = $('#L30403-Parea-' + index).attr('cd');
+
+                    var obj = L30403Model._createUpdatePara(cd, current);
                     para.push(obj);
                 }
             });
@@ -124,11 +99,17 @@ var L30403Const;
             // 押された箇所を取得
             var id = Number($(ev).attr('id').replace("L30403-Plus-", ""));
 
+            // 現在の駐車不可台数
+            var current = Number($('#L30403-Parea-' + id).children('.L30403-Table-Count').text());
+
+            // 駐車不可台数上限
+            var max = Number($('#L30403-Parea-' + id).attr('max'));
+
             // 最大駐車可能台数未満ならば、+1 する
-            if (L30403Model.PareaInfo[id].DisableNu < L30403Model.PareaInfo[id].Capa) {
-                L30403Model.PareaInfo[id].DisableNu += 1;
+            if (current < max) {
+                current += 1;
                 // 描画を更新する
-                $('#L30403-NuDisable-' + id).text(L30403Model.PareaInfo[id].DisableNu);
+                $('#L30403-NuDisable-' + id).text(current);
             }
 
             // 登録ボタンの活性状態を制御
@@ -142,11 +123,14 @@ var L30403Const;
             // 押された箇所を取得
             var id = Number($(ev).attr('id').replace("L30403-Minus-", ""));
 
-            // 0 未満ならば、-1 する
-            if (L30403Model.PareaInfo[id].DisableNu > 0) {
-                L30403Model.PareaInfo[id].DisableNu -= 1;
+            // 現在の駐車不可台数
+            var current = Number($('#L30403-Parea-' + id).children('.L30403-Table-Count').text());
+
+            // 0 より大きい値ならば、-1 する
+            if (current > 0) {
+                current -= 1;
                 // 描画を更新する
-                $('#L30403-NuDisable-' + id).text(L30403Model.PareaInfo[id].DisableNu);
+                $('#L30403-NuDisable-' + id).text(current);
             }
 
             // 登録ボタンの活性状態を制御
@@ -160,10 +144,17 @@ var L30403Const;
             
             var isEnable = true;
 
-            $.each(L30403Model.PareaInfo, function (index, val) {
-                // 各行の要素が初期値と異なれば登録ボタンを有効にする
-                if (val.DisableNu !== val.InitDisableNu) {
-                    $('#L30403-Regist').prop('disabled', false).removeClass('L3-btn-Disable').addClass('L3-btnShadow');
+            // テーブル情報からパラメータを設定
+            var tr = $('[id*=L30403-Parea-]');
+            $(tr).each(function (index, val) {
+
+                // 現在の駐車不可台数
+                var current = Number($('#L30403-Parea-' + index).children('.L30403-Table-Count').text());
+
+                // 駐車不可台数の初期値
+                var initValue = Number($('#L30403-Parea-' + index).attr('initValue'));
+
+                if (current !== initValue) {
                     isEnable = false;
                     return false;
                 }
@@ -171,6 +162,9 @@ var L30403Const;
 
             if (isEnable) {
                 $('#L30403-Regist').prop('disabled', true).removeClass('L3-btnShadow').addClass('L3-btn-Disable');
+            }
+            else {
+                $('#L30403-Regist').prop('disabled', false).removeClass('L3-btn-Disable').addClass('L3-btnShadow');
             }
         },
 
@@ -202,14 +196,14 @@ var L30403Const;
 
             var p = L3Common.post(L30403Model.Setting.Action.RegisterMasterTable,
                 {
-                    jsonDataList: JSON.stringify(para)
+                    aData: para
                 });
             p.done(function (response) {
                 if (response === L3Const.ERR_CODE.SUCCESS) {
                     setTimeout(function () { parent.L30402.closePopup(false) }, 1);
                 }
                 else {
-                    alert(L30403Model.Setting.ErrMsg + response);
+                    alert(L30403Model.Setting.ErrMsg);
                 }
 
                 /* 処理中パネル非表示 */
@@ -228,8 +222,8 @@ var L30403Const;
 
 $(function () {
 
-    // 画面読み込み時処理
-    L30403.load();
+    /* 処理中パネル非表示 */
+    L30403._LoadComplete();
 
     // 登録ボタン
     $('#L30403-Regist').on('click', function () {

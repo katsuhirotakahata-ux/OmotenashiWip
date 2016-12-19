@@ -83,7 +83,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             List<L30403_PareaDisable> list = new List<L30403_PareaDisable>();
             DbUtil.SetDTOListValueFromDTOList<L30403_PareaDisable, SC9L30403_DTO>(list, dtoList);
             model.PareaDisable = list.ToArray();
-            model.Result = ReturnCode.SUCCESS;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return model;
@@ -93,8 +92,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 駐車不可台数の更新
         /// </summary>
         /// <param name="ck">共通キークラス</param>
-        /// <param name="jsonDataList">更新する駐車エリアマスタのリスト</param>
-        public void UpdatePareaM(CommonKey ck, string jsonDataList)
+        /// <param name="aData">更新する駐車エリアマスタのリスト</param>
+        public void UpdatePareaM(CommonKey ck, L30403_PareaM[] aData)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -110,16 +109,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 throw new ArgumentException("Argment Err (SC9L30403:UpdatePareaM  tenpoCd)");
             }
 
-            // string形式の駐車エリアマスタをjson形式にデシリアイズする
-            DataContractJsonSerializer serializer = new DataContractJsonSerializer(typeof(L30403_PareaM[]));
-            byte[] bytes = Encoding.UTF8.GetBytes(jsonDataList);
-            MemoryStream ms = new MemoryStream(bytes);
-            L30403_PareaM[] infoc = (L30403_PareaM[])serializer.ReadObject(ms);
-
             // 駐車エリアマスタの更新
-            foreach (var item in infoc)
+            foreach (var item in aData)
             {
-                DbContext.SC9L30403.UpdatePareaM(ck.KaisyaCd, ck.TenpoCd, item.PareaCd, item.DisableNu);
+                DbContext.SC9L30403.UpdatePAreaM(ck.KaisyaCd, ck.TenpoCd, item.PAreaCd, item.DisableNu);
             }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));

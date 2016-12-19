@@ -85,7 +85,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="pareaCd">駐車エリアコード</param>
         /// <param name="disableNumber">駐車不可台数</param>
-        public void UpdatePareaM(string kaisyaCd, string tenpoCd, string pareaCd, int disableNumber)
+        public void UpdatePAreaM(string kaisyaCd, string tenpoCd, string pareaCd, int disableNumber)
         {
             var cmd = Connection.CreateCommand();
 

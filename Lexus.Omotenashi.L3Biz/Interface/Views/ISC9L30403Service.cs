@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// 駐車不可台数の更新
         /// </summary>
         /// <param name="ck">共通キークラス</param>
-        /// <param name="jsonDataList">更新する駐車エリアマスタのリスト</param>
-        void UpdatePareaM(CommonKey ck, string jsonDataList);
+        /// <param name="aData">更新する駐車エリアマスタのリスト</param>
+        void UpdatePareaM(CommonKey ck, L30403_PareaM[] aData);
     }
 }

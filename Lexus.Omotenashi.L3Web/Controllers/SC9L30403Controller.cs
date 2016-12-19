@@ -62,7 +62,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // エラーメッセージ
             ViewBag.ErrMsg = Message[Msg.MSG30403001];
 
-            List<SC9L30403Model> list = new List<SC9L30403Model>();
             try
             {
                 Model = Context.SC9L30403.GetPareaInfo(ck);
@@ -90,10 +89,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// 駐車不可台数の更新
         /// </summary>
-        /// <param name="jsonDataList">更新する駐車エリアマスタのリスト</param>
+        /// <param name="aData">更新する駐車エリアマスタのリスト</param>
         /// <returns>更新結果</returns>
         [HttpPost]
-        public ActionResult RegisterMasterTable(string jsonDataList)
+        public ActionResult RegisterMasterTable(L30403_PareaM[] aData)
         {
             CommonKey ck = CreateCommonKey();
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
@@ -106,7 +105,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Start();
 
                 // 更新処理
-                Context.SC9L30403.UpdatePareaM(ck, jsonDataList);
+                Context.SC9L30403.UpdatePareaM(ck, aData);
 
                 // コミット
                 Context.Success();

@@ -41,7 +41,7 @@
                 {
                     if (Model.PareaDisable[i] != null)
                     {
-                    <tr id="L30403-Parea-@i">
+                    <tr id="L30403-Parea-@i" cd="@Model.PareaDisable[i].CdParea" max="@Model.PareaDisable[i].NuCapacity" initValue="@Model.PareaDisable[i].NuDisable">
                         <td class="L30403-Table-Cd">@Model.PareaDisable[i].CdParea</td>
                         <td class="L3-txt-Disable L30403-Table-Name">@Model.PareaDisable[i].MjPaname</td>
                         <td class="L3-txt L30403-Table-Count" id="L30403-NuDisable-@i">@Model.PareaDisable[i].NuDisable</td>

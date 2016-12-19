@@ -10,11 +10,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
     public class SC9L30403Model
     {
         /// <summary>
-        /// 結果コード
-        /// </summary>
-        public int Result { get; set; }
-
-        /// <summary>
         /// 駐車不可台数情報配列
         /// </summary>
         public L30403_PareaDisable[] PareaDisable { get; set; }
@@ -62,7 +57,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 駐車エリアコード
         /// </summary>
         [DataMember()]
-        public string PareaCd { get; set; }
+        public string PAreaCd { get; set; }
 
         /// <summary>
         /// 駐車不可台数
