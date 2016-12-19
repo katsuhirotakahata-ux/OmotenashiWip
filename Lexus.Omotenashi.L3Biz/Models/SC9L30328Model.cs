@@ -51,6 +51,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public void SetTableCapacityParameter(TenpoAreaModel.TableCapacity tc)
         {
             if (tc != null && 
+                tc.AreaData != null &&
                 tc.AreaData[0] != null && 
                 tc.AreaData.Length > 0)
             {
@@ -79,6 +80,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         {
             if (ac != null &&
                 ac.FreeAreaData != null &&
+                ac.FreeAreaData[0] != null &&
                 ac.FreeAreaData.Length > 0)
             {
                 CdTarea = ac.FreeAreaData[0].Cd;
