@@ -127,6 +127,49 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return this.DbContext.ReceptionRepository.ReceptionStatusCheck(raitenTutiId, statusList);
         }
+
+        /// <summary>
+        /// 受付情報の仮登録
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="raitenMokutekiCd">来店目的コード</param>
+        /// <param name="raitenMokutekiName">来店目的名称</param>
+        /// <param name="matiazukariKbn">待ち預り区分</param>
+        /// <param name="modoriDate">引渡し希望日</param>
+        /// <param name="modoriTime">引渡し希望時</param>
+        /// <returns></returns>
+        public string ReceptionTemporarilyRegister(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string raitenMokutekiCd, string raitenMokutekiName
+            , string matiazukariKbn, string modoriDate, string modoriTime)
+        {
+            // 排他チェック
+            string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
+                                    , L2Constant.TVWL225TConst.CD_UKEST.Welcome
+                                    , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+
+            if (!ReceptionStatusCheck(raitenTutiId, uketukeStaus))
+            {
+                return ResultCode.ExclusiveError;
+            }
+
+            ReceptionCompletionDTO dto = new ReceptionCompletionDTO()
+            {
+                KaisyaCd = kaisyaCd,
+                TenpoCd = tenpoCd,
+                RaitenTutiId = raitenTutiId,
+                RaitenMokutekiCd = raitenMokutekiCd,
+                RaitenMokutekiName = raitenMokutekiName,
+                MatiazukariKbn = matiazukariKbn,
+                ModoriDate = modoriDate,
+                ModoriTime = modoriTime
+            };
+
+            // 受付完了処理
+            this.DbContext.ReceptionRepository.ReceptionTemporarilyRegister(dto);
+
+            return ResultCode.Success;
+        }
         #endregion
     }
 }

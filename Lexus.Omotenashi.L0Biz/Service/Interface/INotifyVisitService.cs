@@ -61,5 +61,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <returns>陸支名称DB存在有無</returns>
         /// <remarks></remarks>
         int CheckRikush(string rikush);
+
+        /// <summary>
+        /// 顧客関連情報取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdKanrencstmr">関連顧客ID</param>
+        /// <returns></returns>
+        int GetRenKeiInfo(decimal CdVcl, decimal CdCstmr, decimal CdKanrencstmr);
+        
     }
 }
