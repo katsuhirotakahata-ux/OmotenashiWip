@@ -255,11 +255,29 @@ SC9L10101.setFilter = function(data) {
   });
 }
 
+SC9L10101.smbWindow;
+SC9L10101.interval;
+// SMB画面を開く処理
 SC9L10101.openSmbWindow = function(smbUrl) {
   if (smbUrl) {
-    window.open(smbUrl, 'popupSmb', 'width=400, height=300, menubar=no, toolbar=no, scrollbars=yes');
+    if (!SC9L10101.smbWindow || SC9L10101.smbWindow.closed) {
+      SC9L10101.smbWindow = window.open(smbUrl, 'popupSmb', 'width=400, height=300, menubar=no, toolbar=no, scrollbars=yes');
+      SC9L10101.interval = setInterval(SC9L10101.smbCheck, 1000);
+    } else {
+      SC9L10101.smbWindow.focus();
+    }
   }
 }
+
+// 更新処理
+SC9L10101.smbCheck = function () {
+  // SMB画面が閉じたら来店予定リストを読み込む
+  if (SC9L10101.smbWindow.closed) {
+    SC9L10101.load($('#SC9L10101-datepicker').val());
+    clearInterval(SC9L10101.interval);
+  }
+}
+
 //
 function dateSubmit() {
     $('#divLoadingIcon').show();
