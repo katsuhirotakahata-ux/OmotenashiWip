@@ -35,9 +35,12 @@
         @if (Model != null &&
          Model.PareaDisable != null)
         {
+
             <table class="L30403-Table">
                 @for (int i = 0; i < Model.PareaDisable.Length; i++)
                 {
+                    if (Model.PareaDisable[i] != null)
+                    {
                     <tr id="L30403-Parea-@i">
                         <td class="L30403-Table-Cd">@Model.PareaDisable[i].CdParea</td>
                         <td class="L3-txt-Disable L30403-Table-Name">@Model.PareaDisable[i].MjPaname</td>
@@ -48,7 +51,7 @@
                         <td class="L30403-Table-Btn">
                             <input class="L3-btnShadow" id="L30403-Minus-@i" type="button" value="－" /></td>
                     </tr>
-
+                    }
                 }
             </table>
 
