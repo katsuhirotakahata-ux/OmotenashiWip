@@ -242,9 +242,21 @@ OC9L00213.setModel = function (data) {
     //同伴者分割
     $('.faceSplit').on('click', function () {
         var selectChip = $(".faceChip.FSelected");
+        var cstId = 0;
+        if (selectChip.length == 0) {
+            cstId = OC9L00213.CustomerId;
+        }
+        else {
+            cstId = $(selectChip).attr('id');
+            if (cstId == "0") {
+                alert($("#vmodel_MSG00213001").val());
+                return;
+            }
+        }
+
         var visitorInfo = {
             rttCd: OC9L00213.RaitenTutiId,
-            CstmrCd: OC9L00213.CustomerId,
+            CstmrCd: cstId,
             ChipNo: OC9L00213.ChipNo,
             TAreaCd: OC9L00213.TAreaCd,
         };
@@ -334,10 +346,22 @@ relationClick = function (e) {
         if ($(this).index() == 0) {
             $('.inputRowBoxArea li:last', '.original').click();
             $('input', '.original').attr('readonly', false);
+            $('#kanasei', '.original').val("");
+            $('#kanamei', '.original').val("");
+            $('#kanzime', '.original').val("");
+
             $('.original').removeClass('original');
             $(this).closest('.visitorInfo').addClass('original');
             $('input', '.original').attr('readonly', true);
+
+            $('#kanasei', '.original').val($("#vmodel_SihosyaKanaSei").val());
+            $('#kanamei', '.original').val($("#vmodel_SihosyaKanaMei").val());
+            $('#kanzime', '.original').val($("#vmodel_SihosyaKanjiMei").val());
         } else {
+            $('#kanasei', $(this).closest('.visitorInfo')).val("");
+            $('#kanamei', $(this).closest('.visitorInfo')).val("");
+            $('#kanzime', $(this).closest('.visitorInfo')).val("");
+
             $(this).closest('.visitorInfo').removeClass('original');
             $(this).closest('.visitorInfo').find("input").attr('readonly', false);
         }
@@ -370,7 +394,7 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
     var target = $('.faceList:not(.pac) span:last');
 
     if ($(target).length == 0) {
-        html = '<span class="faceChip"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
+        html = '<span id="0" class="faceChip"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
         $('.faceList:not(.pac)').append(html);
         //face
         $('.faceList span:not(.pac)').on('click', facechipClick);
@@ -378,9 +402,9 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
     } else {
         var index = $('.faceList:not(.pac) span:not(.hidden)').index(target);
         if (index > 2 || index == -1) {
-            html = '<span class="faceChip hidden"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
+            html = '<span id="0" class="faceChip hidden"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
         } else {
-            html = '<span class="faceChip"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
+            html = '<span id="0" class="faceChip"><input type="button" class="delFacebtn" value="×">' + addHtml + '</span>';
         }
         $(target).after(html);
         //face
@@ -398,6 +422,9 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
     $('.inputRowBoxArea li:eq(' + dropVal + ')', '.visitorInfo:last').click();
 
     $('.visitorinitInfo').hide();
+
+    // 半角カナの入力制御
+    Common.setKanabox($('.inputRowText1'), 30);
 }
 
 

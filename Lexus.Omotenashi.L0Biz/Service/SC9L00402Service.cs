@@ -204,7 +204,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     CustomerInfo = customerEntity,
                     FgToho = flgToho ?? "0",
                     FgSraiten = "0",
-                    DtZraiten = null
+                    DtZraiten = null,
+                    TutiIds = new string[] { "2110" }
                 });
             }
             catch (Exception)

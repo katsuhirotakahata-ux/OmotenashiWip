@@ -456,7 +456,7 @@ var app = {
         onDropCustomer: function (e) {
 
             /* 処理中パネル表示 */
-            L30305._Loading();
+            //L30305._Loading();
 
             var text = e.dataTransfer.getData('text');
             var data = JSON.parse(text);
@@ -465,7 +465,8 @@ var app = {
             var p = L3Common.post(L30305Model.Setting.Action.RegistInside,
                     {
                         id: data.rttId,
-                        chipNo: data.chipNo
+                        chipNo: data.chipNo,
+                        cstmrId: data.cstmr
                     });
 
             //API実行成功の場合
@@ -483,7 +484,7 @@ var app = {
             });
             p.always(function (response) {
                 /* 処理中パネル非表示 */
-                L30305._LoadComplete();
+                //L30305._LoadComplete();
             });
         },
 

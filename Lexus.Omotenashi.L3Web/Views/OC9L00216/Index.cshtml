@@ -100,20 +100,24 @@
                                     <input id="OC9L00216-Table-Image" type="image" 
                                 src=
                                     "@( @Model.VisitorData[i].mjSkaoimg != null ?
-                                        @ViewBag.FaceCameraImagePathBase + @Model.VisitorData[i].mjSkaoimg : "/Image/no_image.png"
+                                        @ViewBag.FaceCameraImagePathBase + @Model.VisitorData[i].mjSkaoimg : WebUtil.PathPrefix + "/Image/no_image.png"
                                     )"
                             />
                                 </td>
                                 <td class="OC9L00216-tblCell OC9L00216-Table-Column-Right">
                                     @Model.VisitorData[i].kbZokugara
-                                    <select id="OC9L00216-Select-@Model.VisitorData[i].cdCstmr" name="drink">
+                                    <select id="OC9L00216-Select-@Model.VisitorData[i].cdCstmr" name="drink" TeicyaNone="@Model.VisitorData[i].kbThuyo">
                                         <option value=""></option>
                                         @if (Model.DrinkData != null)
                                         {
                                             for (int j = 0; j < Model.DrinkData.Length; j++)
                                             {
                                                 DrinkData dData = Model.DrinkData[j];
-                                                <option value="@dData.cdDrink">@dData.drinkName</option>
+                                                if (dData.cdDrink == "00" && Model.VisitorData[i].kbThuyo == "1"){
+                                                    <option value="@dData.cdDrink" selected="selected">@dData.drinkName</option>
+                                                } else {
+                                                    <option value="@dData.cdDrink">@dData.drinkName</option>
+                                                }
                                             }
                                         }
                                     </select>

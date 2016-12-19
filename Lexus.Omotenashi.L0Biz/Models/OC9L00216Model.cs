@@ -94,6 +94,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
                     data.cdCstmr = visitorDTO[i].CdCstmr;
                     data.kbZokugara = ConfigureRelationship(visitorDTO[i].KbZokugara);
                     data.mjSkaoimg = visitorDTO[i].MjSkaoimg;
+                    data.kbThuyo = visitorDTO[i].KbThuyo;
                     vList.Add(data);
                 }
             }
@@ -168,6 +169,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public string kbZokugara { get; set; }
 
+        /// <summary>
+        /// 呈茶不要
+        /// </summary>
+        public string kbThuyo { get; set; }
     }
 
     /// <summary>

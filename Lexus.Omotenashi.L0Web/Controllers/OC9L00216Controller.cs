@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 ViewBag.errMsg1 = Message[Msg.MSG00216002];
 
                 // 顔画像パス基準位置設定取得
-                ViewBag.FaceCameraImagePathBase = ConfigurationManager.AppSettings["FaceCameraImagePathBase"];
+                ViewBag.FaceCameraImagePathBase = ConfigurationManager.AppSettings["FacePicturePath"];
             }
             catch (Exception ex)
             {

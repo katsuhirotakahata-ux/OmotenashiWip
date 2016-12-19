@@ -175,13 +175,20 @@ OC9L00216._isbtnTeicyaJisseki = function () {
     }
 
     // 画面読み込み時、飲み物が全て未選択の場合のみ登録ボタンは非活性
+    var changeFlag = false;
     var tr = $(".OC9L00216-Table-Row");
     $(tr).each(function () {
         var id = this.id.replace("OC9L00216-Tr-", "");
         var drinkId = $("#" + this.id).find('select option:selected').val();
-        if (drinkId != "") {
+        var TeicyaNone = $("#" + "OC9L00216-Select-" + id).attr("TeicyaNone");
+        if ((TeicyaNone == "1" && (drinkId != "00")) ||   // 呈茶不要の時で変更された
+            (TeicyaNone == "0" && (drinkId != ""))) {     // 呈茶必要の時で変更された
+            changeFlag = true;
+        }
+        
+        /* 変更フラグ */
+        if (changeFlag == true) {
             $(".OC9L00216-btnRegist").prop('disabled', false).removeClass('OC9L00216-btnDisable').addClass('OC9L00216-btnShadow');
-            return false;
         } else {
             $(".OC9L00216-btnRegist").prop('disabled', true).removeClass('OC9L00216-btnShadow').addClass('OC9L00216-btnDisable');
         }
@@ -274,10 +281,13 @@ OC9L00216.CommitTeicyaActual = function () {
     var customerInfoArray = [];
     $(tr).each(function () {
         var id = this.id.replace("OC9L00216-Tr-", "");
-        var drinkId = $("#" + this.id).find('select option:selected').val();
 
-        if (id != "" && drinkId != "" && drinkId != undefined) {
-            var huyoKbn = (drinkId == "" || drinkId == OC9L00216.DRINK_NOT_NEED ? OC9L00216.KB_THUYO_NONE : OC9L00216.KB_THUYO_DONE);
+        var drinkId = $("#" + this.id).find('select option:selected').val();
+        var TeicyaNone = $("#" + "OC9L00216-Select-" + id).attr("TeicyaNone");
+        if ((TeicyaNone == "1" && (drinkId != "00")) ||   // 呈茶不要の時で変更された
+            (TeicyaNone == "0" && (drinkId != ""))) {     // 呈茶必要の時で変更された
+
+            var huyoKbn = (drinkId == OC9L00216.DRINK_NOT_NEED ? OC9L00216.KB_THUYO_NONE : OC9L00216.KB_THUYO_DONE);
 
             var drinkData = {
                 CstmrCd: id,
@@ -286,7 +296,6 @@ OC9L00216.CommitTeicyaActual = function () {
             };
             customerInfoArray.push(drinkData);
         }
-
     })
 
     var result = $.ajax({

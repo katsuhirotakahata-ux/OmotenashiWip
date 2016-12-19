@@ -31,6 +31,26 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 移動先店内エリアコード
         /// </summary>
         public string TAreaCd { get; set; }
+
+        /// <summary>
+        /// 同伴者を新規追加した場合に顧客IDが必要な処理で表示するエラーメッセージ
+        /// </summary>
+        public string MSG00213001 { get; set; }
+
+        /// <summary>
+        /// 使用者のカナ氏名姓
+        /// </summary>
+        public string SihosyaKanaSei { get; set; }
+
+        /// <summary>
+        /// 使用者のカナ氏名名
+        /// </summary>
+        public string SihosyaKanaMei { get; set; }
+
+        /// <summary>
+        /// 使用者の漢字氏名
+        /// </summary>
+        public string SihosyaKanjiMei { get; set; }
     }
 
 
