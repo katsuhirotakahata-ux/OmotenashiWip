@@ -570,7 +570,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="areaCode">エリアコード</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns></returns>
-        public ActionResult CanOpenDetails(string areaCode, decimal RaitenTutiId)
+        public ActionResult CanOpenDetails(string areaCode, decimal RaitenTutiId, string RaitenMokutekiCd, string RaitenMokutekiName
+            , string MatiAzukariKbn, string ModoriDate, string ModoriTime)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -578,30 +579,42 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 return new EmptyResult();
             }
 
-
             string resultCode = "0";
             string message = string.Empty;
+            var watch = Stopwatch.StartNew();
             try
             {
-                string param = string.Format("(param:areaCode=[{0}], RaitenTutiId=[{1}])", areaCode, RaitenTutiId);
-                Log.Info(" 受付詳細を開く際の排他制御処理 開始" + param);
+                string param = string.Format("(param:RaitenTutiId=[{0}],RaitenMokutekiCd=[{1}],RaitenMokutekiCd=[{2}],MatiAzukariKbn=[{3}],ModoriDate=[{4}],ModoriTime=[{5}])"
+                    , RaitenTutiId, RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ModoriDate, ModoriTime);
+                Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 if (areaCode == "1")
                 {
-                    // 受付ステータスが更新可能なステータスかどうかチェック
-                    string[] uketukeStaus = { L2Constant.TVWL225TConst.CD_UKEST.Untreated
-                                        , L2Constant.TVWL225TConst.CD_UKEST.Welcome
-                                        , L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete };
+                    // 引渡し希望日時をDateTime型へ変換
+                    DateTime mDate;
+                    DateTime mTime;
+                    DateTime.TryParseExact(ModoriDate, "MM/dd", null, System.Globalization.DateTimeStyles.None, out mDate);
+                    DateTime.TryParseExact(ModoriTime, "HH:mm", null, System.Globalization.DateTimeStyles.None, out mTime);
 
-                    if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, uketukeStaus))
+                    // トランザクション開始
+                    this.Context.Start();
+
+                    // 受付完了処理
+                    resultCode = this.Context.ReceptionService.ReceptionTemporarilyRegister(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId
+                            , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, mDate.ToString("yyyyMMdd"), mTime.ToString("HHmm"));
+
+                    if (ReceptionService.ResultCode.Success.Equals(resultCode))
                     {
-                        // 更新可能な場合
-                        resultCode = "0";
+                        // トランザクション終了[コミット]
+                        this.Context.Success();
                     }
                     else
                     {
+                        // トランザクション終了[ロールバック]
+                        this.Context.Abort();
+
                         // 排他エラー
-                        Log.Info(" 受付詳細を開く際の排他制御処理 排他エラー ");
+                        Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                         resultCode = "7000";
                         message = Message[Msg.MSG20115001];
                     }
@@ -616,7 +629,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 message = "受付詳細を開く際の排他制御処理失敗しました。再度操作して下さい。";
             }
 
-            Log.Info(" 受付詳細を開く際の排他制御処理終了");
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return Json(new { ResultCode = resultCode, Message = message });
         }
 

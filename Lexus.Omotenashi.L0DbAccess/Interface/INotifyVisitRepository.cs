@@ -183,5 +183,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cdGcamera"></param>
         /// <returns></returns>
         string GetGetoCameraMaster(string kaisyaCd, string tenpoCd, string cdGcamera);
+
+        /// <summary>
+        /// 顧客関連情報取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdKanrencstmr">関連顧客ID</param>
+        /// <returns></returns>
+        int GetRenKeiInfo(decimal CdVcl, decimal CdCstmr, decimal CdKanrencstmr);
     }
 }
