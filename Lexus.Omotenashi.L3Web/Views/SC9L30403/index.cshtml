@@ -14,6 +14,8 @@
 @section scripts {
     <script src="@Url.Content("~/Scripts/SC9L30403.js")"></script>
     <script type="text/javascript">
+        L30403Model.Setting.ErrMsg = '@ViewBag.ErrMsg';
+
         L30403Model.Setting.Action.RegisterMasterTable = '@Url.Action("RegisterMasterTable")';
     </script>
 }

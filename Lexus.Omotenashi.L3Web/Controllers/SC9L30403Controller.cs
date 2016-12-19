@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -57,6 +58,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             CommonKey ck = CreateCommonKey();
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            // エラーメッセージ
+            ViewBag.ErrMsg = Message[Msg.MSG30403001];
 
             List<SC9L30403Model> list = new List<SC9L30403Model>();
             try

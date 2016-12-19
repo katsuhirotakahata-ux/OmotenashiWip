@@ -20,15 +20,18 @@ var L30403Const;
      * 画面Model.
      */
     L30403Model = {
+
         /**
          * 設定
-        */
+         */
         Setting: {
+
             /**
              * アプリケーションのベースURL
              * @type {string}
              */
             BaseUrl: '',
+
             /**
              * Action URL
              */
@@ -36,12 +39,12 @@ var L30403Const;
                 RegisterMasterTable: '',
 
             },
-        },
 
-        /**
-         * エラーメッセージ 
-         */
-        ErrMessage: '',
+            /**
+             * エラーメッセージ 
+             */
+            ErrMsg: '',
+        },
 
         /** 
          * マスタ更新時のパラメータobj作成 
@@ -70,15 +73,17 @@ var L30403Const;
      */
     L30403 = {
 
-        /* テーブル情報の取得 */
+        /**
+         * 画面取得時、テーブル情報を配列に格納
+         */
         load: function () {
             
             // テーブル情報からパラメータを設定
             var tr = $('[id*=L30403-Parea-]');
-            $(tr).each(function () {
-                var cd = $('#' + this.id + ' .L30403-Table-Cd').text();
-                var nu = $('#' + this.id + ' .L30403-Table-Count').text();
-                var capa = $('#' + this.id + ' .L30403-Table-Capa').text();
+            $(tr).each(function (index, val) {
+                var cd = $(val).children('.L30403-Table-Cd').text();
+                var nu = $(val).children('.L30403-Table-Count').text();
+                var capa = $(val).children('.L30403-Table-Capa').text();
                 var obj = {
                     Cd: cd,
                     InitDisableNu: Number(nu),
@@ -92,7 +97,9 @@ var L30403Const;
             L30403._LoadComplete();
         },
 
-        /* 登録ボタン */
+        /** 
+         * 登録ボタン 
+         */
         onbtnRegister: function () {
             // 更新情報を格納するパラメータ
             var para = [];
@@ -110,10 +117,12 @@ var L30403Const;
             L30403Biz._setMasterTable(para);
         },
 
-        /* + ボタン */
-        onbtnPlus: function (e) {
+        /**
+         * + ボタン 
+         */
+        onbtnPlus: function (ev) {
             // 押された箇所を取得
-            var id = e.id.replace("L30403-Plus-", "");
+            var id = Number($(ev).attr('id').replace("L30403-Plus-", ""));
 
             // 最大駐車可能台数未満ならば、+1 する
             if (L30403Model.PareaInfo[id].DisableNu < L30403Model.PareaInfo[id].Capa) {
@@ -126,10 +135,12 @@ var L30403Const;
             this._checkRegisterButton();
         },
 
-        /* - ボタン */
-        onbtnMinus: function (e) {
+        /** 
+         * - ボタン 
+         */
+        onbtnMinus: function (ev) {
             // 押された箇所を取得
-            var id = e.id.replace("L30403-Minus-", "");
+            var id = Number($(ev).attr('id').replace("L30403-Minus-", ""));
 
             // 0 未満ならば、-1 する
             if (L30403Model.PareaInfo[id].DisableNu > 0) {
@@ -142,7 +153,9 @@ var L30403Const;
             this._checkRegisterButton();
         },
 
-        /* 登録ボタンの活性状態を制御 */
+        /** 
+         * 登録ボタンの活性状態を制御 
+         */
         _checkRegisterButton: function () {
             
             var isEnable = true;
@@ -193,17 +206,17 @@ var L30403Const;
                 });
             p.done(function (response) {
                 if (response === L3Const.ERR_CODE.SUCCESS) {
-                    //setTimeout(function () { parent.L30302.closePopup(false) }, 1);
+                    setTimeout(function () { parent.L30402.closePopup(false) }, 1);
                 }
                 else {
-                    //alert(L30403Model.Setting.ErrMsg + response);
+                    alert(L30403Model.Setting.ErrMsg + response);
                 }
 
                 /* 処理中パネル非表示 */
                 L30403._LoadComplete();
             });
             p.fail(function (response) {
-                //alert(L30403Model.Setting.ErrMsg + response);
+                alert(L30403Model.Setting.ErrMsg + response);
 
                 /* 処理中パネル非表示 */
                 L30403._LoadComplete();
@@ -226,8 +239,8 @@ $(function () {
 
     // キャンセルボタン
     $('#L30403-Cancel').on('click', function () {
-        //// ポップアップを閉じる
-        //parent.closePopup();
+        // ポップアップを閉じる
+        parent.L30402.closePopup(false);
     });
 
     // + ボタン
