@@ -333,7 +333,7 @@
              case '0':
                  return '';
              case '1':
-                 return self.area.count;
+                 return self.area.max - self.area.count;
              case '2':
                  var result = '';
                  for (var key in self.area.tableSeatInfo) {

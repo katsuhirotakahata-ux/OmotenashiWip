@@ -325,7 +325,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// テーブル着席可能人数
         /// </summary>
-        public int people { get; set; }
+        public decimal people { get; set; }
     }
 
     public class SC9L30302Service : BaseService<L3ServiceContext, L3DbAccessContext>, ISC9L30302Service
@@ -1053,7 +1053,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 if (dt.Rows.Count > 0)
                 {
                     dict[tarea].tables = dt.AsEnumerable()
-                        .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = Decimal.ToInt32((decimal)r[TenpoAreaTableM_DTO.NO_PEOPLE]) })
+                        .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = r[TenpoAreaTableM_DTO.NO_PEOPLE] == DBNull.Value ? 0 : (decimal)r[TenpoAreaTableM_DTO.NO_PEOPLE] })
                         .ToList();
                 }
             }
