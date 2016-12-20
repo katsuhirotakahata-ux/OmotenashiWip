@@ -610,6 +610,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "ON m200.CD_HANBAITN = t011.CD_HANKAISY "
               + "LEFT JOIN TBV0201M@ai21j m201 "
               + "ON m201.CD_KAISYA = m200.CD_KAISYA "
+              + "AND m201.CD_TENPO = t011.CD_HANTENPO "
               + "LEFT JOIN TVWL224V v224 "
               + "ON v224.CD_KAISYA = t101.CD_KAISYA "
               + "AND v224.CD_TENPO = t010.CD_STAFFTEN "
