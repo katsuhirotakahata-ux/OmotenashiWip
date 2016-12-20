@@ -331,8 +331,9 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "FROM TVWL221M "
               + "WHERE CD_KAISYA = :CD_KAISYA "
               + "  AND CD_TENPO = :CD_TENPO "
-              + "  AND MJ_RSIYO = '1' "
-              + "  AND MJ_SIYO = '1' ";
+              + "  AND MJ_SRSIYO = '1' "
+              + "  AND MJ_SIYO = '1' "
+              + "ORDER BY CD_MOKUTEKI ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
