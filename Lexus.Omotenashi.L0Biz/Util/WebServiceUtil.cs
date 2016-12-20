@@ -281,7 +281,7 @@ namespace Lexus.Omotenashi.L0Biz.Util
         /// </returns>
         public static string Value(XElement element)
         {
-            return element == null ? string.Empty : element.Value.Trim();
+            return element == null ? string.Empty : element.Value;
         }
 
         #endregion

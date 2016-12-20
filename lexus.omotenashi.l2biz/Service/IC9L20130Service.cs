@@ -635,9 +635,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private void CreateFaceHistoryInfo(DateTime tutiDt, IC9L20130RequestXmlData.RootKaoNinshoInformation info, decimal kaotutiCd, decimal kaoTourokuId, string zyotaiKb)
         {
             // 顔通知履歴を作成する
-            var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
-            var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
-            var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
+            var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
+            var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
+            var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
             this.DbContext.IC9L20130Repository.SaveKaoTuti(kaotutiCd, info.CdKaisya, info.CdTenpo, tutiDt, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath, zyotaiKb, info.CameraCode);
         }
 
