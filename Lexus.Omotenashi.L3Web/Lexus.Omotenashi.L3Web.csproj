@@ -15,7 +15,7 @@
     <AssemblyName>Lexus.Omotenashi.L3Web</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -155,6 +155,7 @@
     <Compile Include="Controllers\SC9L30328Controller.cs" />
     <Compile Include="Controllers\SC9L30402Controller.cs" />
     <Compile Include="Controllers\SC9L30403Controller.cs" />
+    <Compile Include="Controllers\SC9L30405Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -286,6 +287,7 @@
     <Content Include="Content\SC9L30321.css" />
     <Content Include="Content\SC9L30402.css" />
     <Content Include="Content\SC9L30403.css" />
+    <Content Include="Content\SC9L30405.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -384,6 +386,7 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
+    <Content Include="Scripts\SC9L30405.js" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Properties\PublishProfiles\release.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
@@ -473,6 +476,7 @@
     <Content Include="Web_goguchi.config">
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="Views\SC9L30405\index.cshtml" />
     <None Include="Web_goguchi.Debug.config">
       <DependentUpon>Web_goguchi.config</DependentUpon>
     </None>
