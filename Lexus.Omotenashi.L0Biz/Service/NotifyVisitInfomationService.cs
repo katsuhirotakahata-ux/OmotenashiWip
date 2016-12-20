@@ -320,6 +320,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ResultCode.Success;
         }
 
+        /// <summary>
+        /// 来店通知テーブルの留意事項有無フラグを更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="FgRyuui">留意事項有無フラグ</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateRyuui(decimal NotifyVisitID, string FgRyuui)
+        {
+            // 来店通知ID
+            if (NotifyVisitID == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [NotifyVisitID]");
+            }
+            // 留意事項有無フラグ
+            if (string.IsNullOrEmpty(FgRyuui))
+            {
+                throw new ArgumentException("Invalid value of argument [FgRyuui]");
+            }
+
+            // テーブル更新
+            this.DbContext.NotifyVisitInfomation.UpdateRyuuiInfo(NotifyVisitID, FgRyuui);
+
+            return ResultCode.Success;
+        }
+
         #endregion
 
         #region 非公開メソッド
