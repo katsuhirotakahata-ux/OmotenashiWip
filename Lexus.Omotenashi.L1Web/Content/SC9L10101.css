@@ -162,7 +162,7 @@
 
 .chip-okyakusama {
     float:left;
-    width:556px;
+    width:650px;
 }
 .chip-okyakusama-name {
     height:95px;
@@ -201,7 +201,7 @@
 }
 
 .chip-content {
-    width:537px;
+    width:550px;
     float:left;
 }
 .chip-work {
@@ -215,13 +215,19 @@
     height:85px;
 }
 .chip-title {
+    margin-top:15px;
     font-size:18px;
     float:left;
-    width:100%;
+    height:85px;
+}
+.chip-daisya {
+    margin-top:50px;
+    float:left;
+    height:85px;
 }
 .chip-responsible {
     float:left;
-    width:384px;
+    width:400px;
 }
 .chip-tenpo-name {
     margin-top:5px;
@@ -234,7 +240,7 @@
 .chip-sc-title {
     text-align:right;
     float:left;
-    width:110px;
+    width:100px;
 }
 .chip-sc-name {
     text-align:left;
@@ -246,7 +252,7 @@
 .chip-service-title {
     text-align:right;
     float:left;
-    width:110px;
+    width:100px;
 }
 .chip-service-name {
     text-align:left;
