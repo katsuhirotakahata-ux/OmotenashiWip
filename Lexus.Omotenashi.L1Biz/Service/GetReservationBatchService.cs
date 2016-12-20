@@ -500,7 +500,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         private bool IsBirthdayRecent(GetReservationBatchDTO dto)
         {
             //来店予定日が未設定の場合は判定不可のためfalse
-            if (string.IsNullOrEmpty(dto.DDYOTEI))
+            if (string.IsNullOrEmpty(dto.DDYOTEI) || dto.DDYOTEI.Length < 8)
             {
                 return false;
             }
