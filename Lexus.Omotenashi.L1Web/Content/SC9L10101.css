@@ -254,7 +254,8 @@
 }
 .chip-notice {
     float:left;
-    width:76px;
+    width:60px;
+    padding-top:10px;
 }
 .chip-consideration {
     height:45px;
@@ -267,13 +268,14 @@
 }
 .chip-other {
     float:left;
-    width:76px;
+    width:60px;
+    padding-top:30px;
 }
 .chip-todo {
-    height:70px;
+    height:45px;
 }
 .chip-anniversary {
-    height:70px;
+    height:45px;
 }
 
 /* グラフ固有スタイル */
