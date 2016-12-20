@@ -623,7 +623,7 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         [Column("KJ_KIKKAKE")]
         public string KJKIKKAKE { get; set; }
 
-        public Dictionary<string, string> GetDicKbkyayobi()
+        public Dictionary<string, string> GetDicKbkyayobiVal()
         {
             var dic = new Dictionary<string, string>();
             dic.Add("KB_KYAYOBI1", KBKYAYOBI1);
@@ -636,6 +636,23 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
             dic.Add("KB_KYAYOBI8", KBKYAYOBI8);
             dic.Add("KB_KYAYOBI9", KBKYAYOBI9);
             dic.Add("KB_KYAYOB10", KBKYAYOB10);
+            return dic;
+        }
+
+
+        public Dictionary<string, string> GetDicKbkyayobi()
+        {
+            var dic = new Dictionary<string, string>();
+            dic.Add("KB_KYAYOBI1", "0101");
+            dic.Add("KB_KYAYOBI2", "0102");
+            dic.Add("KB_KYAYOBI3", "0103");
+            dic.Add("KB_KYAYOBI4", "0104");
+            dic.Add("KB_KYAYOBI5", "0105");
+            dic.Add("KB_KYAYOBI6", "0106");
+            dic.Add("KB_KYAYOBI7", "0107");
+            dic.Add("KB_KYAYOBI8", "0108");
+            dic.Add("KB_KYAYOBI9", "0109");
+            dic.Add("KB_KYAYOB10", "0110");
             return dic;
         }
 
