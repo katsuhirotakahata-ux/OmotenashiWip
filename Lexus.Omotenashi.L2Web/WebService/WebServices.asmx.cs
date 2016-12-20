@@ -272,7 +272,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             NoRikush,
                             NoSyasyu,
                             NoGyotai,
-                            NoSeiri,
+                            keyNoSeiriNo,
                             CdGeto,
                             KbSyasyu,
                             KbInOut,
@@ -294,7 +294,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     checkInfo = l2ServiceContext.IC9L20101Service.CheckVisitVehicleInfo(
                         CdKaisya,
                         CdTenpo,
-                        NoSeiri);//TODO 通知IDどうするか
+                        keyNoSeiriNo);//TODO 通知IDどうするか
 
                     // 該当有
                     if (checkInfo)
@@ -310,7 +310,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 NoRikush,
                                 NoSyasyu,
                                 NoGyotai,
-                                NoSeiri,
+                                keyNoSeiriNo,
                                 CdGeto,
                                 KbSyasyu,
                                 KbInOut,
@@ -335,7 +335,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             KjRikusim = NoRikush,
                             KbNosyasyu = NoSyasyu,
                             CdNogyotai = NoGyotai,
-                            NoNoseiri = NoSeiri,
+                            NoNoseiri = keyNoSeiriNo,
                             CdGcamera = CdKamera,
                             KbSyasyu = xmlData.KbSyasyu,
                             MjVclpicnm = VclPicNm,
@@ -444,7 +444,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             NoRikush,
                                             NoSyasyu,
                                             NoGyotai,
-                                            NoSeiri,
+                                            keyNoSeiriNo,
                                             CdGeto,
                                             KbSyasyu,
                                             KbInOut,
@@ -482,7 +482,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                      NoRikush,
                                      NoSyasyu,
                                      NoGyotai,
-                                     NoSeiri);
+                                     keyNoSeiriNo);
 
                             //i-CROP-J車両情報顧客情報取得
                             DataTable dtIcj = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForICJ(
@@ -491,7 +491,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                      NoRikush,
                                      NoSyasyu,
                                      NoGyotai,
-                                     NoSeiri);
+                                     keyNoSeiriNo);
 
                             //おもてなし車両情報顧客情報取得
                             DataTable dtOmtns = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForOmotenashi(
@@ -500,7 +500,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     NoRikush,
                                     NoSyasyu,
                                     NoGyotai,
-                                    NoSeiri);
+                                    keyNoSeiriNo);
 
                             if (dtOmtns == null)
                             {
@@ -676,7 +676,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                 NoRikush,
                                                 NoSyasyu,
                                                 NoGyotai,
-                                                NoSeiri,
+                                                keyNoSeiriNo,
                                                 CdGeto,
                                                 KbSyasyu,
                                                 KbInOut,
