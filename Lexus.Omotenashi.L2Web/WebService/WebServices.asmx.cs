@@ -470,6 +470,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 }
                                 else
                                 {
+                                    notifyEntity.FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.VisitAgain;
+                                    DateTime ZRaiten;
+                                    if (DateTime.TryParse(zenkaiRaiten.Rows[0]["DT_ZRITEN"].ToString(), out ZRaiten))
+                                    {
+                                        notifyEntity.DtZraiten = ZRaiten;
+                                    }
+
                                     //来店通知API処理へ
                                     RunNotifyVisitService(ref resultCode, ref message, cnt);
                                 }
@@ -713,16 +720,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     else
                                     {
                                         //来店中人数　＝　0　の場合は「再来店」　※本日の来店実績がある
+                                        notifyEntity.FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.VisitAgain;
+                                        DateTime ZRaiten;
+                                        if (DateTime.TryParse(zenkaiRaiten.Rows[0]["DT_ZRITEN"].ToString(), out ZRaiten))
+                                        {
+                                            notifyEntity.DtZraiten = ZRaiten;
+                                        }
+
                                         //「再来店」と判断した場合、以下のおもてなしDB更新処理を実施後、来店通知API処理を実施
                                         if (dtAi21j != null || dtIcj != null)
                                         {
-                                            notifyEntity.FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.VisitAgain;
-                                            DateTime ZRaiten;
-                                            if (DateTime.TryParse(zenkaiRaiten.Rows[0]["DT_ZRITEN"].ToString(), out ZRaiten))
-                                            {
-                                                notifyEntity.DtZraiten = ZRaiten;
-                                            }
-
                                             //AI21J顧客情報
                                             var customerEntityAi21j = new TVWL010TDTO();
                                             var carEntityAi21j = new TVWL011TDTO();
