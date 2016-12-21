@@ -42,7 +42,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND KB_RCHIP  = :KB_RCHIP ");
             sb.AppendLine("    AND KB_DELETE = :KB_DELETE ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
@@ -50,13 +51,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
 
             if (dt.Rows.Count != 0)
                 return true;
 
             return false;
+        }
+            }
         }
 
         /// <summary>
@@ -85,7 +89,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND KB_RCHIP = :KB_RCHIP                ");
             sb.AppendLine("    AND KB_DELETE = :KB_DELETE              ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
@@ -98,7 +103,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
             cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
 
-            return this.ExecuteNonQuery(cmd);
+                return ExecuteNonQuery(cmd);
+            }
         }
 
         /// <summary>
@@ -120,17 +126,21 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("             ON L301T.CD_CSTMR = L227T.CD_CSTMR ");
             sb.AppendLine("          WHERE L227T.CD_RTT = :CD_RTT )        ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_RTT", rttCd);
 
             List<VisitorCustomerInfoDTO> list = new List<VisitorCustomerInfoDTO>();
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
 
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
             
             return list;
+        }
+            }
         }
 
         /// <summary>
@@ -162,7 +172,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     (:CD_KAISYA,     ");
             sb.AppendLine("      :CD_TENPO,      ");
             sb.AppendLine("      :CD_CSTMR,      ");
-            sb.AppendLine("      TO_CHAR(SYSDATE,'YYYY-MM-DD'),");
+            sb.AppendLine("      TO_CHAR(SYSDATE, :DD_RAITEN),");
             sb.AppendLine("      :KB_THUYO,      ");
             sb.AppendLine("      NULL ,          ");
             sb.AppendLine("      NULL ,          ");
@@ -173,16 +183,19 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      :PROGRAM_ID,    ");
             sb.AppendLine("      :PROGRAM_ID )   ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_CSTMR", cstmrCd);
             cmd.Add(":KB_THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
+                cmd.Add(":DD_RAITEN", L3Constant.Format.DD_RAITEN_SQL);
             cmd.Add(":USER_ID", UserId);
             cmd.Add(":PROGRAM_ID", ProgramId);
 
-            return this.ExecuteNonQuery(cmd);
+                return ExecuteNonQuery(cmd);
+            }
         }
 
         /// <summary>
@@ -207,21 +220,63 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND L225T.CD_KAISYA = :CD_KAISYA             ");
             sb.AppendLine("    AND L225T.CD_TENPO  = :CD_TENPO              ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
             cmd.Add(":CD_RTT", rttCd);
 
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
 
             if (dt.Rows[0][0] == DBNull.Value)
                 return null;
 
             return dt.Rows[0][0].ToString();
         }
+            }
+        }
 
+        /// <summary>
+        /// 来店目的コードを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        public string GetMokutekiCode(string kaisyaCd, string tenpoCd, decimal rttCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("--来店目的名コードを取得(AC9L30312) ");
+            sb.AppendLine("SELECT                              ");
+            sb.AppendLine("  L225T.CD_UMOKUTEKI                ");
+            sb.AppendLine("FROM                                ");
+            sb.AppendLine("  TVWL225T L225T                    ");
+            sb.AppendLine("WHERE                               ");
+            sb.AppendLine("      L225T.CD_RTT    = :CD_RTT     ");
+            sb.AppendLine("  AND L225T.CD_KAISYA = :CD_KAISYA  ");
+            sb.AppendLine("  AND L225T.CD_TENPO  = :CD_TENPO   ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                cmd.Add(":CD_RTT", rttCd);
+
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    if (dt.Rows[0][0] == DBNull.Value)
+                        return null;
+
+                    return dt.Rows[0][0].ToString();
+                }
+            }
+        }
 
         /// <summary>
         /// 来店者情報 削除
@@ -251,7 +306,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("      AND L310T.CD_RTT    = :CD_RTT)        ");
             sb.AppendLine("   SET L3CSTMR = L2CSTMR                    ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
@@ -260,7 +316,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.CHILD);
             cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
 
-            return this.ExecuteNonQuery(cmd);
+                return ExecuteNonQuery(cmd);
+            }
         }
 
         /// <summary>
@@ -281,16 +338,20 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  WHERE CD_RTT = :CD_RTT          ");
             sb.AppendLine("  ORDER BY KB_ZOKUGARA ,DT_SAKUSEI");
 
-            DbCommand cmd = this.Connection.CreateCommand();
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_RTT", rttCd);
 
             List<VisitorCustomerInfoDTO> data = new List<VisitorCustomerInfoDTO>();
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
 
             CommonUtil.SetDTOListValueFromDataTable(data, dt);
             return data;
+        }
+            }
         }
 
         /// <summary>
@@ -312,7 +373,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    AND CD_RTT    = :CD_RTT             ");
             sb.AppendLine("    AND KB_RCHIP  = :KB_RCHIP           ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
@@ -320,7 +382,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":CD_CSTMR", cstmrCd);
             cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
 
-            return this.ExecuteNonQuery(cmd);
+                return ExecuteNonQuery(cmd);
+            }
         }
 
         /// <summary>
@@ -348,14 +411,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("       AND L310T.CD_RTT    = :CD_RTT)        ");
             sb.AppendLine("   SET L3CSTMR = L2CSTMR                     ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
             cmd.CommandText = sb.ToString();
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_RTT", rttCd);
             cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
 
-            return this.ExecuteNonQuery(cmd);
+                return ExecuteNonQuery(cmd);
+            }
         }
 
         /// <summary>
@@ -377,19 +442,30 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("       CD_KAISYA = :CD_KAISYA                             ");
             sb.AppendLine("   AND CD_TENPO  = :CD_TENPO                              ");
             sb.AppendLine("   AND CD_CSTMR  = :CD_CSTMR                              ");
-            sb.AppendLine("   AND DD_RAITEN = TO_CHAR(SYSDATE, 'YYYY-MM-DD')         ");
+            sb.AppendLine("   AND DD_RAITEN = :DD_RAITEN                             ");
 
-            DbCommand cmd = this.Connection.CreateCommand();
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
             cmd.CommandText = sb.ToString();
 
             cmd.Add(":CD_KAISYA", kaisyaCd);
             cmd.Add(":CD_TENPO", tenpoCd);
             cmd.Add(":CD_CSTMR", cstmrd);
+                cmd.Add(":DD_RAITEN", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
-            DataTable dt = new DataTable();
-            this.Fill(dt, cmd);
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
 
-            return int.Parse(dt.Rows[0][0].ToString());
+                    int cnt = 0;
+                    if ((dt != null) && (dt.Rows.Count > 0))
+                    {
+                        int.TryParse(dt.Rows[0][0].ToString(), out cnt);
+                    }
+
+                    return cnt;
+                }
+            }
         }
         #endregion
     }

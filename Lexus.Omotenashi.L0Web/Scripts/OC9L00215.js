@@ -481,8 +481,8 @@ OC9L00215.commit = function (obj, chipMerge) {
             if (msg == 'OK') {
 
                 // データの初期化
-                OC9L00215.InitCdTArea = data.wrtData.CdTArea;
-                OC9L00215.InitNoTable = data.wrtData.CdTableNo;
+                OC9L00215.InitCdTArea = data.wrtData.cdTArea;
+                OC9L00215.InitNoTable = data.wrtData.cdTableNo;
                 OC9L00215.ChangeMemoInfo = [];
 
                 // 呈茶指示のチェックを外す
@@ -545,6 +545,16 @@ OC9L00215._getModel = function () {
 
     // 呈茶指示
     if ($('#OC9L00215_TeicyaSiji:checked').val() == "on") {
+        ret.wrtData.kbTeicya = "1";    // 指示
+    }
+    var fromAreaKb = OC9L00215.TArea.find(function (elm) {
+        return elm.cdTArea == OC9L00215.InitCdTArea;
+    }).kbTArea;
+    var destAreaKb = OC9L00215.TArea.find(function (elm) {
+        return elm.cdTArea == ret.wrtData.cdTArea;
+    }).kbTArea;
+    if ((fromAreaKb == '02' || fromAreaKb == '03') &&
+        (destAreaKb != '02' && destAreaKb != '03')) {
         ret.wrtData.kbTeicya = "1";    // 指示
     }
 

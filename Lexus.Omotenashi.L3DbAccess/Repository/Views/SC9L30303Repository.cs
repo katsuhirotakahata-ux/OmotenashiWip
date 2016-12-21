@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public SC9L30303_DTO GetParameter(string kaisyaCd, string tenpoCd, decimal rttID)
+        public SC9L30303_DTO GetParameter(string kaisyaCd, string tenpoCd, decimal rttID, decimal noChip)
         {
             using (var cmd = this.Connection.CreateCommand())
             {
@@ -56,12 +56,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     @"-- 詳細画面(SC9L30303) 
                        SELECT L225T.CD_VCL  
                             , L225T.CD_CSTMR 
+                            , L310T.CD_CSTMR AS CHIP_CSTMR 
                             , L225T.CD_TODOID 
                             , L225T.CD_YOYAKU
                             , L101T.DT_YOYAKU
                          FROM TVWL225T L225T 
                     LEFT JOIN TVWL101T L101T
                            ON L101T.CD_YOYAKU = L225T.CD_YOYAKU
+                    LEFT JOIN TVWL310T L310T
+                           ON L310T.CD_RTT = L225T.CD_RTT
+                          AND L310T.NO_RCHIP = :NO_RCHIP
                        WHERE L225T.CD_KAISYA = :CD_KAISYA  
                          AND L225T.CD_TENPO  = :CD_TENPO
                          AND L225T.CD_RTT    = :CD_RTT  ";
@@ -69,6 +73,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":CD_RTT", rttID));
+                cmd.Parameters.Add(new OracleParameter(":NO_RCHIP", noChip));
 
                 var dt = new DataTable();
                 this.Fill(dt, cmd);

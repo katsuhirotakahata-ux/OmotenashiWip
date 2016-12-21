@@ -56,6 +56,15 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         string GetTAreaCode(string kaisyaCd, string tenpoCd, decimal rttCd);
 
         /// <summary>
+        /// 来店目的コードを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        string GetMokutekiCode(string kaisyaCd, string tenpoCd, decimal rttCd);
+
+        /// <summary>
         /// 来店者削除
         /// </summary>
         /// <param name="kaisyaCd"></param>

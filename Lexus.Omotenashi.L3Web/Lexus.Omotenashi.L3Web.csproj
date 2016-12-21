@@ -380,10 +380,15 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
+    <Content Include="WebService\WebServices.asmx" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\Camera1.png" />
+    <Content Include="Image\cancel1.png" />
+    <Content Include="Image\ChipIcon01.png" />
+    <Content Include="Image\Config3.png" />
     <Content Include="Image\CustomerIcon1.png" />
+    <Content Include="Image\LoadingIcon.png" />
     <Content Include="Image\SC9L30302\Drink1.png" />
     <Content Include="Image\SC9L30302\Info1.png" />
     <Content Include="Image\Memo1.png" />
@@ -391,6 +396,8 @@
     <Content Include="Image\SC9L30304\woman.png" />
     <Content Include="Image\SC9L30305\back.png" />
     <Content Include="Image\UpArrow1.png" />
+    <Content Include="Image\update1.png" />
+    <Content Include="Image\verticalline1.png" />
     <Content Include="Scripts\icrop.push.Lexus.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
@@ -433,7 +440,6 @@
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\DummyLogin\Login.cshtml" />
-    <Content Include="Views\DummyLoginTest\Index.cshtml" />
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Scripts\Tag\chip.tag" />
@@ -453,6 +459,24 @@
     <Content Include="Views\SC9L30313\Index.cshtml" />
     <Content Include="Views\SC9L30328\Index.cshtml" />
     <Content Include="Views\DebugWebService\Index.cshtml" />
+    <Content Include="Web_goguchi_taka.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Web_goguchi_taka.Debug.config">
+      <DependentUpon>Web_goguchi_taka.config</DependentUpon>
+    </None>
+    <None Include="Web_goguchi_taka.Release.config">
+      <DependentUpon>Web_goguchi_taka.config</DependentUpon>
+    </None>
+    <Content Include="Web_goguchi_hoshi.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web_goguchi_hoshi.Debug.config">
+      <DependentUpon>Web_goguchi_hoshi.config</DependentUpon>
+    </Content>
+    <Content Include="Web_goguchi_hoshi.Release.config">
+      <DependentUpon>Web_goguchi_hoshi.config</DependentUpon>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

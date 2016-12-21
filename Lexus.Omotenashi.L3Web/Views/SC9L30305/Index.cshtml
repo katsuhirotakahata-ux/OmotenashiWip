@@ -14,6 +14,7 @@
 @section scripts {
     @Scripts.Render("~/bundles/jqueryui")
     @Scripts.Render("~/bundles/riot")
+    <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     <script src="@Url.Content("~/Scripts/icrop.push.lexus.js")"></script>
     <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/L3PushNotification.js")"></script>
@@ -75,7 +76,7 @@
         <div id="back" class="L30305-back">
             <div class="L3-Size-Max L30305-shadow L30305-btnback">
                 <div class="L30305-btnback-label">戻る</div>
-                <img class="L30305-btnback-icon" src="@Url.Content(WebUtil.PathPrefix + "/Image/SC9L30305/Back.png")" unselectable="on"/>
+                <img class="L30305-btnback-icon" src="@Url.Content("Image/SC9L30305/Back.png")" unselectable="on"/>
             </div>
         </div>
 
@@ -84,7 +85,7 @@
         <div class="L30305-inside">
             <div class="L3-Size-Max L30305-shadow L30305-inside-btn">
                 <div class="L30305-btn-label">入店</div>
-                <img class="L30305-btn-icon" src="@Url.Content(WebUtil.PathPrefix + "/image/CustomerIcon1.png")" unselectable="on"/>
+                <img class="L30305-btn-icon" src="@Url.Content("Image/CustomerIcon1.png")" unselectable="on"/>
             </div>
         </div>
     </div>

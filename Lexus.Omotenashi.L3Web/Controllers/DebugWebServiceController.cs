@@ -50,6 +50,73 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// ステータス初期登録
+        /// </summary>
+        public ActionResult SendPush(string tutiId, string kaisya, string tenpo, string rtt, string scset, string befArea ,string aftrArea , string chip)
+        {
+            string ret = "OK";
+            try 
+            { 
+                if ((tutiId == null) || ( string.IsNullOrEmpty(tutiId)))
+                    throw new Exception("");
+                if ((kaisya == null) || ( string.IsNullOrEmpty(kaisya)))
+                    throw new Exception("");
+                if ((tenpo == null) || ( string.IsNullOrEmpty(tenpo)))
+                    throw new Exception("");
+
+                var param = new Dictionary<string, string>();
+                param[PushNotify.KAISYA_CD] = kaisya;
+                param[PushNotify.TENPO_CD] = tenpo;
+                if (rtt != null)
+                    param[PushNotify.RTT_CD] = rtt;
+                if (scset != null)
+                    param[PushNotify.SC_OPERATION_KBN] = scset;
+                if (befArea != null)
+                    param[PushNotify.MOVE_PREV_TENPO_AREA] = befArea;
+                if (aftrArea != null)
+                    param[PushNotify.MOVE_NEXT_TENPO_AREA] = aftrArea;
+                if (chip != null)
+                    param[PushNotify.CHIP_NO] = chip;
+
+                var context = new L0ServiceContext("Debug", this.Context);
+                context.GeneralPurposeNotification.Notify(kaisya, tenpo, tutiId, param);
+            }
+            catch(Exception ex){
+                var a = ex;
+                ret = "ERR";
+            }
+
+            return Json(ret);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        /// <summary>
         /// 呈茶指示登録
         /// </summary>
         /// <returns></returns>

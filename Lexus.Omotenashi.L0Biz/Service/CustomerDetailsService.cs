@@ -166,6 +166,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             ServiceContext.OmotenashiKokyakuService.CreateUpdate(holder, user);
+            if (person.CdRtt != 0)
+            {
+                // 来店通知の顧客情報を更新
+                ServiceContext.NotifyVisitInfomationService.UpdateCstmr(person.CdRtt, holder, user);
+            }
 
             // 採番された顧客IDを呼び出し元に戻す
             person.Holder.CdCstmr = holder.CdCstmr;
@@ -332,6 +337,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// おもてなしで作成した予約情報
+        /// </summary>
+        private const string LYOYAKU_OMOTENASHI = "1";
+
+        /// <summary>
+        /// 予約の無い来店で来店目的を入力するために作成した予約情報（来店予約リストDBには登録しない）
+        /// </summary>
+        private const string LYOYAKU_MOKUTEKI_ONLY = "M";
+
+        /// <summary>
         /// 予約情報を読み込みます。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -371,12 +386,26 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 {
                     data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster));
                 }
+                if (list.Count == 0)
+                {
+                    // 予約の無い来店通知の来店目的入力用
+                    var dto = DbContext.CustomerDetails.GetRaitenMokuteki(cdRtt.Value);
+                    if (dto != null)
+                    {
+                        var reserve = new CustomerDetailsReservationModel();
+                        reserve.KbLYoyaku = LYOYAKU_MOKUTEKI_ONLY;
+                        reserve.Checked = false;
+                        reserve.CdMokuteki = dto.CdMokuteki;
+                        reserve.MjMokuP = dto.MjMokup;
+                        data.ReserveList.Add(reserve);
+                    }
+                }
             }
             else
             {
                 // 新規予約入力
                 var reserve = new CustomerDetailsReservationModel();
-                reserve.KbLYoyaku = "1";
+                reserve.KbLYoyaku = LYOYAKU_OMOTENASHI;
                 reserve.CdKaisya = cdKaisya;
                 reserve.CdTenpo = cdTenpo;
                 reserve.DtYoyaku = DateTime.Now.ToString("yyyyMMdd");
@@ -395,7 +424,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             foreach (var reserve in reservation.ReserveList)
             {
-                if (reserve.KbLYoyaku == "1")
+                if (reserve.KbLYoyaku == LYOYAKU_OMOTENASHI)
                 {
                     if (reserve.CdYoyaku == 0)
                     {
@@ -416,6 +445,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     {
                         ServiceContext.ReservationsCustomer.Visit(reserve.CdYoyaku, reservation.CdRtt);
                     }
+                }
+                if (reservation.ReserveList.Count == 1 &&
+                    reservation.ReserveList[0].KbLYoyaku == LYOYAKU_MOKUTEKI_ONLY)
+                {
+                    // 来店通知の目的を更新
+                    ServiceContext.NotifyVisitInfomationService.UpdateMokuteki(
+                        reservation.CdRtt,
+                        reservation.ReserveList[0].MjMokuP,
+                        reservation.ReserveList[0].CdMokuteki);
                 }
             }
         }

@@ -14,13 +14,13 @@
 
         $(function () {
             
-            var selectbtn = "btn01";
+            var selectbtn = "btn99";
             load();
 
             function load() {
                 // ボタン初期化
-                $("#btn01").css("background", "-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84)");
-                $("#btn01").css("background-color", "");
+                $("#btn99").css("background", "-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84)");
+                $("#btn99").css("background-color", "");
                 // 送信時間設定
                 for (var i = 2015; i <= 2020; i++) $('#Year').append($('<option>').html(i).val(i));
                 for (var i = 1; i <= 12; i++) $('#Month').append($('<option>').html(i).val(i));
@@ -36,8 +36,22 @@
                 $('#Day').val(date.getDate())
                 $('#Hour').val(date.getHours())
                 $('#Minitus').val(date.getMinutes())
-            }
 
+                changefunc("PushService");
+            }
+            function changefunc(func) {
+                $('#WebService').css("display", "none");
+                $('#PushService').css("display", "none");
+
+                switch (func) {
+                    case "WebService":
+                        $('#WebService').css("display", "");
+                        break;
+                    case "PushService":
+                        $('#PushService').css("display", "");
+                        break;
+                }
+            }
             $("[id*=btn]").on("click", function () {
                 // ボタン切替
                 $($("[id*=btn]")).each(function () {
@@ -75,11 +89,20 @@
                         $("#url").val("WebService/WebServices.asmx/IC9L30329");
                         break;
                 }
+
+                if ("btn99" == selectbtn) {
+                    changefunc("PushService");
+                } else {
+                    changefunc("WebService");
+                }
+
                 $("#SndXml").text("");
                 $("#RcvXml").text("");
             });
 
-
+            //---------------------------------------------------------------------------------------------------------------//
+            // WebService通知処理                                                                                                  //
+            //---------------------------------------------------------------------------------------------------------------//
             // お客様チップ：送信ボタン
             $("#Send").on("click", function () {
                 switch (selectbtn) {
@@ -97,14 +120,12 @@
                         break;
                 }
             });
-
             function btn01Send() {
                 var xml = [];
                 xml.push(txtfreeText.textContent);
                 post(header(xml));
                 return;
             }
-
             function btn02Send() {
                 var xml = [];
                 xml.push("    <CdKaisya>" + $("#kaisya").val() + "</CdKaisya>");
@@ -112,7 +133,6 @@
                 post(header(xml));
                 return;
             }
-
             function btn03Send() {
                 var xml = [];
                 xml.push("    <CdKaisya>" + $("#kaisya").val() + "</CdKaisya>");
@@ -123,7 +143,6 @@
                 post(header(xml));
                 return;
             }
-
             function btn04Send() {
                 var xml = [];
                 xml.push("    <CdKaisya>" + $("#kaisya").val() + "</CdKaisya>");
@@ -133,7 +152,6 @@
                 post(header(xml));
                 return;
             }
-
             function header(detail) {
                 var xml = [];
 
@@ -152,7 +170,6 @@
                 xml.push("</Request>");
                 return xml;
             }
-
             function post(Xml) {
 
                 $("#SndXml").text(Xml.join("\n"));
@@ -197,7 +214,6 @@
                 });
                 return ajaxDo;
             }
-            
             function getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown) {
                 if (errorThrown && errorThrown.message) {
                     return errorThrown.message;
@@ -274,6 +290,80 @@
                 return formatted;
             };
 
+            //---------------------------------------------------------------------------------------------------------------//
+            // Push通知処理                                                                                                  //
+            //---------------------------------------------------------------------------------------------------------------//
+            $("#PushId").on("change", function () {
+                for (var i = 3 ; i < 8 ; i++) {
+                    $("#Push" + i).attr("disabled", "disabled");
+                }
+                var val = $("#PushId").val();
+                var list =[]
+                switch (val) {
+                    case "":
+                        break;
+                    case "4030":
+                        list = ["1", "2", "3", "5", "6"];
+                        break;
+                    case "4010":
+                        list = ["1", "2", "3", "4"];
+                        break;
+                    case "4160":
+                        list = ["1", "2", "3", "7"];
+                        break;
+                    default:
+                        list = ["1", "2", "3"];
+                }
+                pushInputEnable(list);
+            });
+            function pushInputEnable(list) {
+                for (var i = 2 ; i < list.length ; i++) {
+                    $("#Push" + list[i]).removeAttr("disabled");
+                }
+            }
+
+            $("#PushSend").on("click", function () {
+
+                var obj = {
+                    tutiId: $("#PushId").val(),
+                    kaisya: getPushVal("Push1"),
+                    tenpo: getPushVal("Push2"),
+                    rtt: getPushVal("Push3"),
+                    scset: getPushVal("Push4"),
+                    befArea: getPushVal("Push5"),
+                    aftrArea: getPushVal("Push6"),
+                    chip: getPushVal("Push7"),
+                }
+
+                var ajaxDo = $.ajax({
+                    type: "POST",
+                    url: "DebugWebService/SendPush",
+                    data: JSON.stringify(obj),
+                    contentType: "application/json; charset=utf-8",
+                })
+                .done(function (data, textStatus, xhr) {
+                    if (data == "OK") {
+                        alert("送信しました");
+                    } else {
+                        alert("送信に失敗しました");
+                    }
+                })
+                .fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert("送信に失敗しました");
+                })
+                .always(function (XMLHttpRequest, textStatus) {
+                });
+                return ajaxDo;
+            });
+            function getPushVal(id) {
+                var v = null;
+                var dis = $("#" + id).is(':disabled');
+                if (dis == false) {
+                    v = $("#" + id).val();
+                }
+                return v;
+            }
+
         });
 
 </script>
@@ -284,15 +374,16 @@
   <!-- ヘッダー -->
 　<div style="background:linear-gradient(#000, #303030);height:80px;padding:0;margin:0;margin-top:-18px;">
      <div style="color:white;text-align:center;font-size:32pt;padding:15px;">
-         Debug WebService
+         Debug WebService / Push Service
      </div>
 　</div>
    
   <!-- ボディ -->
   <div style="height:95%;width:99.6%;background-color:#808080;padding:0%;margin:0.2%;">
-      <div style="height:10%;width:100%;background-color:white;background:-ms-linear-gradient(top, #646464, #7b7b7b, #363636);">
+      <div style="height:10%;width:100%;background-color:white;background:-ms-linear-gradient(top, #646464, #7b7b7b, #363636);overflow:hidden;">
           <table>
               <tr>
+                  <td><div id="btn99" class="mbtn"><div style="padding-top:23px;font-size:16pt;"></div>Push通知</div></td>
                   <td><div id="btn01" class="mbtn"><div style="padding-top:20px;">汎用</div></div></td>
                   <td><div id="btn02" class="mbtn"><div style="padding-top:10px;font-size:16pt;">エリア情報<br />一覧取得</div></div></td>
                   <td><div id="btn03" class="mbtn"><div style="padding-top:10px;font-size:16pt;">エリア内顧客<br />情報一覧取得</div></div></td>
@@ -303,12 +394,11 @@
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
                   <td><div id="" class="mbtn"><div style=""></div></div></td>
-                  <td><div id="" class="mbtn"><div style=""></div></div></td>
               </tr>
           </table>
       </div>
       <div style="height:90%;width:100%;background-color:white;background-color:transparent;">
-          <table style="height:98%;width:99%;background-color:#E0E0E0;margin:0.5%;">
+          <table id="WebService" style="height:98%;width:99%;background-color:#E0E0E0;margin:0.5%;">
               <tr style="height:100%;width:100%;">
                   <td style="height:100%;width:42%; background-color:#B0B0B0;">
                       <div style="height: 5%; margin-top: 20px;font-size:18pt; margin-left: 10px;">
@@ -384,6 +474,138 @@
                       <div style="font-size:25pt;">Receive Xml</div>
                       <div>
                           <textarea id="RcvXml" style="height: 490px; width: 98%; margin-left:0.5%;" readonly="readonly"></textarea>
+                      </div>
+                  </td>
+              </tr>
+          </table>
+
+          <table id="PushService" style="height:98%;width:99%;background-color:#E0E0E0;margin:0.5%;display:none;">
+              <tr style="height:100%;width:100%;">
+                  <td style="height:100%;width:42%; background-color:#B0B0B0;">
+                      <div style="height: 5%; margin-top: 20px;font-size:18pt; margin-left: 10px;">
+                          <select style="height:45px;width:500px;font-size:18pt;" id="PushId">
+                              <option id=""></option>
+                              <option value="4200">4200:ゲートカメラ読取(人)</option>
+                              <option value="4200">4200:来店通知の削除操作</option>
+                              <option value="4200">4200:来店通知の削除の取り消し操作</option>
+                              <option value="4220">4220:来店通知の非通知追加設定操作</option>
+                              <option value="4220">4220:来店通知の非通知の取り消し操作</option>
+                              <option value="4220">4220:非通知設定の解除操作</option>
+                              <option value="2030">2030:来店目的の登録操作</option>
+                              <option value="2030">2030:来店目的の登録操作</option>
+                              <option value="4140">4140:顔リストから通知リストへのD＆D</option>
+                              <option value="4240">4240:受付詳細登録操作</option>
+                              <option value="4150">4150:チップコピー操作</option>
+                              <option value="3020">3020:RFIDリーダー読込操作</option>
+                              <option value="3020">3020:手動による車両位置の移動操作</option>
+                              <option value="4010">4010:SC紐づけ登録操作</option>
+                              <option value="4010">4010:SC紐づけ解除操作</option>
+                              <option value="4180">4180:在店情報変更操作</option>
+                              <option value="4020">4020:呈茶指示登録操作</option>
+                              <option value="4020">4020:呈茶指示取消操作</option>
+                              <option value="4020">4020:呈茶実績登録</option>
+                              <option value="4030">4030:エリア移動操作（各フロアへのDrop操作）</option>
+                              <option value="4030">4030:エリア移動操作時のコピーチップ統合操作</option>
+                              <option value="4130">4130:満席登録操作</option>
+                              <option value="4130">4130:満席取消操作</option>
+                              <option value="4050">4050:作業状況更新操作</option>
+                              <option value="4250">4250:顧客詳細登録操作</option>
+                              <option value="4030">4030:店内エリア変更操作</option>
+                              <option value="4150">4150:チップコピー操作</option>
+                              <option value="4160">4160:テーブルNo変更操作</option>
+                              <option value="4090">4090:納車取消操作</option>
+                              <option value="4120">4120:退店登録操作</option>
+                              <option value="4190">4190:退店取消操作</option>
+
+                          </select>
+                          <div id="PushSend" style="display: inline-block;height:35px;width:250px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
+                              送信(L3受信)
+                          </div>
+                      </div>
+                      <div style="height:15%;margin-top:20px;margin-left:10px;">
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">会社コード</div>
+                              <div style="display:inline-block;margin-left:65px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push1" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">店舗コード</div>
+                              <div style="display:inline-block;margin-left:65px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push2" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">来店通知ID</div>
+                              <div style="display:inline-block;margin-left:51px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push3" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">SC紐付操作</div>
+                              <div style="display:inline-block;margin-left:47px;">
+                                  <select style="height:35px;width:84px;font-size:12pt;" disabled="disabled" id="Push4">
+                                      <option value=""></option>
+                                      <option value="0">登録</option>
+                                      <option value="1">解除</option>
+                                  </select>
+                              </div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">移動前店内エリアコード</div>
+                              <div style="display:inline-block;margin-left:51px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push5" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">移動後店内エリアコード</div>
+                              <div style="display:inline-block;margin-left:51px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push6" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">チップID</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push7" value=""/></div>
+                          </div>
+                          <!--
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;">汎用エリア</div>
+                              <div style="display:inline-block;margin-left:58px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn1"/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName1" value=""/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue1" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;margin-left:173px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn2"/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName2" value=""/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue2" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;margin-left:173px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn3"/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName3" value=""/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue3" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;margin-left:173px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn4"/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName4" value=""/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue4" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;margin-left:173px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn5"/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName5" value=""/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue5" value=""/></div>
+                          </div>
+                          <div style="font-size:18pt;margin-top:10px;">
+                              <div style="display:inline-block;margin-left:173px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn6"/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName6" value=""/></div>
+                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue6" value=""/></div>
+                          </div>
+                          -->
+                      </div>
+                      <div style="height:75%;">
+                      </div>
+                  </td>
+                  <td style="height:100%;width:42%; background-color:#B0B0B0;">
+                      <div style="height: 5%; margin-top: 20px;font-size:18pt; margin-left: 10px;">
+                          <select style="height:45px;width:500px;font-size:18pt;">
+                              <option id=""></option>
+                          </select>
+                          <div id="anPushSend" style="display: inline-block;height:35px;width:250px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
+                              送信(L3送信)
+                          </div>
+                      </div>
+                      <div style="height:15%;margin-top:20px;margin-left:10px;">
+                      </div>
+                      <div style="height:75%;">
                       </div>
                   </td>
               </tr>

@@ -325,7 +325,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// テーブル着席可能人数
         /// </summary>
-        public int people { get; set; }
+        public decimal people { get; set; }
     }
 
     public class SC9L30302Service : BaseService<L3ServiceContext, L3DbAccessContext>, ISC9L30302Service
@@ -334,23 +334,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 機能ID
         /// </summary>
         public const string FUNC_ID = "SC9L30302";
-
-        /// <summary>
-        /// 設定値マスタ：設定ブロック
-        /// </summary>
-        public const string SETTING_BLOCK = "L03";
-        /// <summary>
-        /// 設定値マスタ：作業直前通知基準
-        /// </summary>
-        public const string SETTING_DELAY_ALERT_TIME = "0003";
-        /// <summary>
-        /// 設定値マスタ：カメラ使用区分
-        /// </summary>
-        public const string SETTING_ENABLE_CAMERA = "0004";
-        /// <summary>
-        /// 設定値マスタ：画面自動リフレッシュ間隔
-        /// </summary>
-        public const string SETTING_AUTO_REFRESH_INTERVAL = "0005";
 
         /// <summary>
         /// 紐付け設定
@@ -547,7 +530,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
-            SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_ENABLE_CAMERA);
+            SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.ENABLE_CAMERA);
 
             // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
             if (smm == null || smm.SettingValue.Trim() != "1")
@@ -574,7 +557,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var dict = CreateDict(allAreas);
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
-            SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_ENABLE_CAMERA);
+            SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.ENABLE_CAMERA);
 
             // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
             if (smm == null || smm.SettingValue.Trim() != "1")
@@ -643,7 +626,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
-            SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_DELAY_ALERT_TIME);
+            SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.DELAY_ALERT_TIME);
 
             if (model != null)
             {
@@ -664,7 +647,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
-            SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, SETTING_BLOCK, SETTING_AUTO_REFRESH_INTERVAL);
+            SettingMasterModel model = l0Context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL);
 
             if (model != null)
             {
@@ -1070,7 +1053,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 if (dt.Rows.Count > 0)
                 {
                     dict[tarea].tables = dt.AsEnumerable()
-                        .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = Decimal.ToInt32((decimal)r[TenpoAreaTableM_DTO.NO_PEOPLE]) })
+                        .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = r[TenpoAreaTableM_DTO.NO_PEOPLE] == DBNull.Value ? 0 : (decimal)r[TenpoAreaTableM_DTO.NO_PEOPLE] })
                         .ToList();
                 }
             }

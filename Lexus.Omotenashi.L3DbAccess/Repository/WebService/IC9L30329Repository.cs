@@ -63,7 +63,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 StringBuilder sql = new StringBuilder();
 
                 sql.AppendLine("-- 顧客情報取得(IC9L30329)");
-                sql.AppendLine("SELECT L225T.CD_CSTMR, ");
+                sql.AppendLine("SELECT ");
+                sql.AppendLine("       L227T.CD_CSTMR, ");
                 sql.AppendLine("       L225T.KN_OKYAKUSE, ");
                 sql.AppendLine("       L225T.KN_OKYAKUME, ");
                 sql.AppendLine("       L225T.KN_SIYOSEI, ");
@@ -76,32 +77,33 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("       L301T.DT_TJISSEKI, ");
                 sql.AppendLine("       L010T.MJ_RTMEMO, ");
                 sql.AppendLine("       L101T.MJ_ZYUYOMEM ");
-                sql.AppendLine("  FROM TVWL225T L225T                     -- 来店通知 ");
-                sql.AppendLine(" INNER JOIN TVWL227T L227T                -- 来店_客リスト ");
+                sql.AppendLine("  FROM TVWL227T L227T                           -- 来店_客リスト ");
+                sql.AppendLine(" INNER JOIN TVWL225T L225T                   -- 来店通知 ");
                 sql.AppendLine("    ON L225T.CD_RTT      = L227T.CD_RTT ");
-                sql.AppendLine("   AND L225T.CD_CSTMR    = L227T.CD_CSTMR ");
+                sql.AppendLine("   AND L227T.CD_CSTMR    = L227T.CD_CSTMR ");
                 sql.AppendLine("   AND L225T.CD_KAISYA   = :CD_KAISYA ");
                 sql.AppendLine("   AND L225T.CD_TENPO    = :CD_TENPO ");
-                sql.AppendLine("   AND L225T.CD_RTT      = :CD_RTT ");
-                sql.AppendLine("   AND L225T.CD_CSTMR    = :CD_CSTMR ");
+                sql.AppendLine("   AND L227T.CD_RTT      = :CD_RTT ");
+                sql.AppendLine("   AND L227T.CD_CSTMR    = :CD_CSTMR ");
+                sql.AppendLine(" INNER JOIN TVWL301T L301T                -- 来店者/同伴者ステータス ");
+                sql.AppendLine("    ON L225T.CD_KAISYA   = L301T.CD_KAISYA ");
+                sql.AppendLine("   AND L225T.CD_TENPO    = L301T.CD_TENPO ");
+                sql.AppendLine("   AND L227T.CD_CSTMR    = L301T.CD_CSTMR ");
+                sql.AppendLine("   AND L301T.DD_RAITEN   = :NOW_DATE      ");
                 sql.AppendLine("  LEFT JOIN TVWL226T L226T                -- 顔通知履歴 ");
                 sql.AppendLine("    ON L227T.CD_KAOTUTI  = L226T.CD_KAOTUTI ");
                 sql.AppendLine("   AND L225T.CD_KAISYA   = L226T.CD_KAISYA ");
                 sql.AppendLine("   AND L225T.CD_TENPO    = L226T.CD_TENPO ");
-                sql.AppendLine(" INNER JOIN TVWL301T L301T                -- 来店者/同伴者ステータス ");
-                sql.AppendLine("    ON L225T.CD_KAISYA   = L301T.CD_KAISYA ");
-                sql.AppendLine("   AND L225T.CD_TENPO    = L301T.CD_TENPO ");
-                sql.AppendLine("   AND L225T.CD_CSTMR    = L301T.CD_CSTMR ");
                 sql.AppendLine("  LEFT JOIN TVWL303M L303M                -- 呈茶ドリンクマスタ ");
                 sql.AppendLine("    ON L301T.CD_KAISYA   = L303M.CD_KAISYA ");
                 sql.AppendLine("   AND L301T.CD_TENPO    = L303M.CD_TENPO ");
                 sql.AppendLine("   AND L301T.CD_DRINK    = L303M.CD_DRINK ");
                 sql.AppendLine("  LEFT JOIN TVWL010T L010T                -- 顧客詳細 ");
-                sql.AppendLine("    ON L225T.CD_CSTMR    = L010T.CD_CSTMR ");
+                sql.AppendLine("    ON L227T.CD_CSTMR    = L010T.CD_CSTMR ");
                 sql.AppendLine("  LEFT JOIN TVWL012T L012T                -- 留意事項 ");
                 sql.AppendLine("    ON L225T.CD_KAISYA   = L012T.CD_KAISYA ");
                 sql.AppendLine("   AND L225T.CD_TENPO    = L012T.CD_TENPO ");
-                sql.AppendLine("   AND L225T.CD_CSTMR    = L012T.CD_CSTMR ");
+                sql.AppendLine("   AND L227T.CD_CSTMR    = L012T.CD_CSTMR ");
                 sql.AppendLine("   AND L012T.CD_KOTEI    = :TENNAI ");
                 sql.AppendLine("  LEFT JOIN TVWL101T L101T                -- 来店予定リスト");
                 sql.AppendLine("    ON L225T.CD_YOYAKU   = L101T.CD_YOYAKU ");
@@ -115,6 +117,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":CD_RTT", cdNotifyVisit);
                 command.Add(":CD_CSTMR", customerId);
                 command.Add(":TENNAI", L0Constant.TVWL012TConst.CD_KOTEI.TENNAI);
+                command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
                 // 実行
                 this.Fill(dt, command);

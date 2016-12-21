@@ -168,7 +168,11 @@
     height:95px;
     font-size:35px;
     overflow:hidden;
-    padding-top:15px;
+}
+.chip-sama {
+    float:right;
+    margin-right:50px;
+    font-size:35px;
 }
 .chip-okyakusama-numberPlate {
     height:50px;
@@ -222,8 +226,7 @@
 .chip-tenpo-name {
     margin-top:5px;
     height:45px;
-    text-align:center;
-    width:115px;
+    text-align:left;
 }
 .chip-sc {
     height:45px;
@@ -231,7 +234,7 @@
 .chip-sc-title {
     text-align:right;
     float:left;
-    width:115px;
+    width:110px;
 }
 .chip-sc-name {
     text-align:left;
@@ -243,7 +246,7 @@
 .chip-service-title {
     text-align:right;
     float:left;
-    width:115px;
+    width:110px;
 }
 .chip-service-name {
     text-align:left;

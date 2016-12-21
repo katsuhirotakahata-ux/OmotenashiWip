@@ -80,35 +80,37 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       SELECT
                         L010T.KN_OKYAKUME,
                         L010T.KN_OKYAKUSE,
+                        L225T.KN_SIYOMEI,
+                        L225T.KN_SIYOSEI,
                         L225T.NO_NOSEIRI,
                         L225T.MJ_SYASYU,
                         L225T.MJ_COLOR,
                         L103M.MJ_MOKUA,
                         L012T.MJ_RYUUI
                       FROM
-                        TVWL227T L227T
+                        TVWL010T L010T
                       LEFT JOIN
                         TVWL225T L225T
                       ON
-                        L227T.CD_RTT = L225T.CD_RTT
+                        L010T.CD_CSTMR = L225T.CD_CSTMR
                       LEFT JOIN
-                        TVWL010T L010T
+                        TVWL227T L227T
                       ON
-                        L225T.CD_CSTMR = L010T.CD_CSTMR
+                        L225T.CD_RTT = L227T.CD_RTT
                       LEFT JOIN
                         TVWL103M L103M
                       ON
                         L225T.MJ_UMOKUTEKI = L103M.MJ_MOKUP
-                      RIGHT JOIN
+                      LEFT JOIN
                         TVWL012T L012T
                       ON
-                        L225T.CD_CSTMR = L012T.CD_CSTMR
+                        L010T.CD_CSTMR = L012T.CD_CSTMR
                       WHERE
-                            L225T.CD_KAISYA = :kaisyaCd
-                        AND L225T.CD_TENPO  = :tenpoCd
-                        AND L227T.CD_RTT    = :rttId
-                        AND L227T.CD_CSTMR  = :cstmrCd
-                        AND L012T.CD_KOTEI  = :kotei";
+                             L010T.CD_KAISYA = :kaisyaCd
+                        AND (L225T.CD_TENPO  = :tenpoCd OR L225T.CD_TENPO IS NULL)
+                        AND (L225T.CD_RTT    = :rttId   OR L225T.CD_RTT IS NULL)
+                        AND  L010T.CD_CSTMR  = :cstmrCd
+                        AND (L012T.CD_KOTEI  = :kotei   OR L012T.CD_KOTEI IS NULL)";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
@@ -119,10 +121,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 Fill(dt, cmd);
                 var result = new SendOffInfo_DTO();
 
-                if (dt.Rows.Count == 1)
+                if (dt.Rows.Count > 0)
                 {
-                    result.FirstName = dt.Rows[0]["KN_OKYAKUME"].ToString();
-                    result.LastName = dt.Rows[0]["KN_OKYAKUSE"].ToString();
+                    result.okyakuMei = dt.Rows[0]["KN_OKYAKUME"].ToString();
+                    result.okyakuSei = dt.Rows[0]["KN_OKYAKUSE"].ToString();
+                    result.siyoMei = dt.Rows[0]["KN_SIYOMEI"].ToString();
+                    result.siyoSei = dt.Rows[0]["KN_SIYOSEI"].ToString();
                     result.Number = dt.Rows[0]["NO_NOSEIRI"].ToString();
                     result.CarName = dt.Rows[0]["MJ_SYASYU"].ToString();
                     result.Color = dt.Rows[0]["MJ_COLOR"].ToString();
@@ -167,11 +171,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       FROM
                         TVWL310T L310T
                       WHERE
-                            L310T.CD_RTT    = :rttId
+                            L310T.CD_KAISYA = :kaisyaCd
+                        AND L310T.CD_TENPO  = :tenpoCd
+                        AND L310T.CD_RTT    = :rttId
                         AND L310T.DD_TAITEN IS NULL
                         AND L310T.KB_DELETE = :noDelete";
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":taiten", rttId));
                 cmd.Parameters.Add(new OracleParameter(":noDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
 
                 var dt = new DataTable();

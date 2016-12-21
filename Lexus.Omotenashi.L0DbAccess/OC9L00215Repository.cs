@@ -5,6 +5,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
@@ -36,6 +37,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             StringBuilder sb = new StringBuilder();
             sb.AppendLine(" -- 来店者メモ情報(SC9L00215-1)");
             sb.AppendLine("    SELECT L301M.CD_TAREA  ,   ");
+            sb.AppendLine("           L301M.KB_TAREA,     ");
             sb.AppendLine("           L301M.MJ_TANAME ,   ");
             sb.AppendLine("           L302M.CD_TABLENO    ");
             sb.AppendLine("      FROM TVWL301M L301M      ");
@@ -85,12 +87,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    WHERE L301T.CD_KAISYA = :CD_KAISYA      ");
             sb.AppendLine("      AND L301T.CD_TENPO  = :CD_TENPO       ");
             sb.AppendLine("      AND L301T.CD_CSTMR  = :CD_CSTMR       ");
+            sb.AppendLine("      AND L301T.DD_RAITEN = :NOW_DATE       ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_CSTMR", cstmrId);
+            command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);

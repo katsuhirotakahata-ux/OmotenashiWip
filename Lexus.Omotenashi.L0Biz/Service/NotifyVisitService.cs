@@ -548,6 +548,18 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return ct;
         }
 
+        /// <summary>
+        /// 顧客関連情報取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdKanrencstmr">関連顧客ID</param>
+        /// <returns></returns>
+        public int GetRenKeiInfo(decimal CdVcl, decimal CdCstmr, decimal CdKanrencstmr) {
+            int ct = this.DbContext.NotifyVisitRepository.GetRenKeiInfo(CdVcl, CdCstmr, CdKanrencstmr);
+            return ct;
+        }
+
         #endregion
 
         #region 非公開関数
@@ -795,8 +807,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.KjKyayobi2 = customerEntity.KjKyayobi2;
                 notifyEntity.KjKyyobit2 = customerEntity.KjKyyobit2;
                 notifyEntity.CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Untreated;
-                notifyEntity.FgSraiten = info.FgSraiten;
-                notifyEntity.DtZraiten = info.DtZraiten;
+                //notifyEntity.FgSraiten = info.FgSraiten;
+                //notifyEntity.DtZraiten = info.DtZraiten;
                 notifyEntity.DtSakusei = DateTime.Now;
                 notifyEntity.DtKosin = DateTime.Now;
                 notifyEntity.CdSksisya = ProgramId;

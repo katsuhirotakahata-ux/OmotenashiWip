@@ -18,6 +18,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttID"></param>
         /// <returns></returns>
-        SC9L30303_DTO GetParameter(string kaisyaCd, string tenpoCd, decimal rttID);
+        SC9L30303_DTO GetParameter(string kaisyaCd, string tenpoCd, decimal rttID, decimal noChip);
     }
 }

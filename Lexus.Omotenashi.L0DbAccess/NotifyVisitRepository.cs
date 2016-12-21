@@ -440,6 +440,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_HANKAISY", ChangeNulltoDBNull(dto.CdHankaisy));        // 販売会社 
             command.Add(":CD_HANTENPO", ChangeNulltoDBNull(dto.CdHantenpo));        // 販売店舗コード 
             command.Add(":MJ_FRAMEKAT", ChangeNulltoDBNull(dto.MjFramekat));        // フレーム型式 
+
+            if (!string.IsNullOrEmpty(dto.NoFrame))
+            {
+                dto.NoFrame = dto.NoFrame.PadLeft(9, ' ');
+            }
             command.Add(":NO_FRAME", ChangeNulltoDBNull(dto.NoFrame));        // フレームＮＯ 
             command.Add(":DT_SAKUSEI", ChangeNulltoDBNull(dto.DtSakusei));        // データ作成日時 
             command.Add(":DT_KOSIN", ChangeNulltoDBNull(dto.DtKosin));        // テータ更新日時 
@@ -1303,6 +1308,42 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 顧客関連情報取得
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="CdKanrencstmr">関連顧客ID</param>
+        /// <returns></returns>
+        public int GetRenKeiInfo(decimal CdVcl, decimal CdCstmr, decimal CdKanrencstmr)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine("  CD_VCL");
+            sb.AppendLine("FROM");
+            sb.AppendLine("  TVWL013T");
+            sb.AppendLine("WHERE");
+            sb.AppendLine("      CD_VCL = :CD_VCL");
+            sb.AppendLine("  AND CD_CSTMR = :CD_CSTMR");
+            sb.AppendLine("  AND CD_KANRENCSTMR = :CD_KANRENCSTMR");
+
+            command.CommandText = sb.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_VCL", CdVcl);
+            command.Add(":CD_CSTMR", CdCstmr);
+            command.Add(":CD_KANRENCSTMR", CdKanrencstmr);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt.Rows.Count;
+        }
         #endregion
     }
 }

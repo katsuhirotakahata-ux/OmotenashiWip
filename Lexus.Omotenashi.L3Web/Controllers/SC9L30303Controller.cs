@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
+using Lexus.Omotenashi.L0Biz.Service;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -43,7 +44,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // パラメータ取得
-                this.Model = this.Context.SC9L30303.GetParameter(cdKaisya, cdTenpo, cdRtt);
+                this.Model = this.Context.SC9L30303.GetParameter(cdKaisya, cdTenpo, cdRtt, chipNo);
 
             }
             catch (ArgumentException ex) 
@@ -99,6 +100,54 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return ret;
         }
 
+        /// <summary>
+        /// メインチップ顧客を変更する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public string SetMainChipCustomer(string cdKaisya, string cdTenpo, decimal rttId)
+        {
+            string ret = "OK";
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, cdKaisya, cdTenpo, rttId));
+            try
+            {
+                // トランザクション開始
+                L0ServiceContext l0ServiceContent = new L0ServiceContext(FUNC_ID, this.Context);
+                this.Context.Start();
+
+                // メインチップ顧客を変更する
+                l0ServiceContent.VisitorService.SetMainChipCustomer(cdKaisya, cdTenpo, rttId);
+
+                // トランザクション終了[コミット]
+                this.Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                ret = "メインチップ顧客変更失敗";
+            }
+            catch (ApplicationException ex)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                ret = "メインチップ顧客変更失敗";
+            }
+            catch (Exception ex)
+            {
+                // トランザクション終了[ロールバック]
+                this.Context.Abort();
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                ret = "メインチップ顧客変更失敗";
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, cdKaisya, cdTenpo));
+            return ret;
+        }
 
     }
 }

@@ -54,6 +54,11 @@ OC9L00209.reservation = null;
 OC9L00209.selectedIndex = 0;
 
 /**
+ * 画面表示中の予約情報
+ */
+OC9L00209.selectedReserve = null;
+
+/**
  * 予約情報を読み込みます。
  * @param {string} kaisyaCd - 会社コード
  * @param {string} tenpoCd - 店舗コード
@@ -193,6 +198,18 @@ OC9L00209.MOKUTEKI_CD_LOUNGE = '43';
 OC9L00209.MOKUTEKI_CD_OTHER = '99';
 
 /**
+ * おもてなしで作成した予約情報
+ * @const {string}
+ */
+OC9L00209.LYOYAKU_OMOTENASHI = '1';
+
+/**
+ * 予約の無い来店で来店目的を入力するために作成した予約情報（来店予約リストDBには登録しない）
+ * @const {string}
+ */
+OC9L00209.LYOYAKU_MOKUTEKI_ONLY = 'M';
+
+/**
  * 選択項目を生成します。
  * @param {Object} mokutekiList - 目的マスタリスト
  */
@@ -220,7 +237,10 @@ OC9L00209.setReservationItem = function(index) {
   OC9L00209.selectedIndex = index;
   if (index >= 0 && index < OC9L00209.reservation.reserveList.length) {
     var reserve = OC9L00209.reservation.reserveList[index];
-    if (reserve.yoyakuId == 0 || reserve.lYoyakuFlag == '1') {
+    OC9L00209.selectedReserve = reserve;
+    if (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
+      OC9L00209.setMokutekiOnly(reserve);
+    } else if (reserve.yoyakuId == 0 || reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI) {
       switch (reserve.mokutekiCd) {
         case OC9L00209.MOKUTEKI_CD_CARWASH:
           OC9L00209.setReservationLCarWash(reserve);
@@ -258,6 +278,7 @@ OC9L00209.setReservationItem = function(index) {
     $('#OC9L00209-prev').prop('disabled', (index < 1));
     $('#OC9L00209-next').prop('disabled', (index >= OC9L00209.reservation.reserveList.length - 1));
   } else {
+    OC9L00209.selectedReserve = null;
     OC9L00209.clearReservation();
   }
 };
@@ -277,6 +298,31 @@ OC9L00209.clearReservation = function() {
   $('#OC9L00209-nyusyukko-select').hide();
   $('#OC9L00209-nyusyukko-input').hide();
 
+  $('#OC9L00209-yoyaku-row').hide();
+  $('#OC9L00209-mokuteki-row').hide();
+  $('#OC9L00209-delivery-row').hide();
+  $('#OC9L00209-daisya-row').hide();
+  $('#OC9L00209-memo-row').hide();
+};
+
+/**
+ * 目的のみを表示する
+ * @param {Object} reserve - 予約情報
+ */
+OC9L00209.setMokutekiOnly = function(reserve) {
+  $('#OC9L00209-mokuteki').hide();
+  $('#OC9L00209-mokuteki-select').show();
+  $('#OC9L00209-mokuteki-select').val(reserve.mokutekiCd);
+  $('#OC9L00209-nyusyukko').hide();
+  $('#OC9L00209-nyusyukko-select').hide();
+  if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
+    $('#OC9L00209-nyusyukko-input').val(reserve.mokutekiNamePc || '');
+    $('#OC9L00209-nyusyukko-input').show();
+  } else {
+    $('#OC9L00209-nyusyukko-input').hide();
+  }
+
+  $('#OC9L00209-yoyaku-row').hide();
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
   $('#OC9L00209-memo-row').hide();
@@ -500,6 +546,13 @@ OC9L00209.changedMokuteki = function() {
       $('#OC9L00209-memo-row').show();
       break;
   }
+
+  if (OC9L00209.selectedReserve &&
+    OC9L00209.selectedReserve.lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
+    $('#OC9L00209-nyusyukko-select').hide();
+    $('#OC9L00209-nyusyukko-input').hide();
+    $('#OC9L00209-memo-row').hide();
+  }
 };
 
 /**
@@ -545,15 +598,19 @@ OC9L00209.updateReservationItem = function() {
     var reserve = OC9L00209.reservation.reserveList[index];
     reserve.checked = $('#OC9L00209-check').prop('checked');
 
-    if (reserve.lYoyakuFlag == '1') {
-      reserve.yoyakuDate = OC9L00209.toYYYYMMDD($('#OC9L00209-yoyaku-date-input').val());
-      reserve.yoyakuTime = OC9L00209.toHHMM($('#OC9L00209-yoyaku-time-input').val());
+    if (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI ||
+      reserve.lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
       reserve.mokutekiCd = $('#OC9L00209-mokuteki-select').val();
       if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
         reserve.mokutekiNamePc = $('#OC9L00209-nyusyukko-input').val();
       } else {
         reserve.mokutekiNamePc = OC9L00209.getMokutekiName(reserve.mokutekiCd);
       }
+    }
+
+    if (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI) {
+      reserve.yoyakuDate = OC9L00209.toYYYYMMDD($('#OC9L00209-yoyaku-date-input').val());
+      reserve.yoyakuTime = OC9L00209.toHHMM($('#OC9L00209-yoyaku-time-input').val());
       if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_CARWASH) {
         reserve.nyusyukkoCd = $('#OC9L00209-nyusyukko-select').val();
       } else {

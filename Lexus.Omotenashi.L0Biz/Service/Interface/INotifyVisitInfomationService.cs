@@ -71,5 +71,15 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
         string UpdateYotei(decimal NotifyVisitID, List<ReservationModel> Yotei);
+
+        /// <summary>
+        /// 来店通知テーブルの留意事項有無フラグを更新する
+        /// </summary>
+        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="FgRyuui">留意事項有無フラグ</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        string UpdateRyuui(decimal NotifyVisitID, string FgRyuui);
     }
 }
