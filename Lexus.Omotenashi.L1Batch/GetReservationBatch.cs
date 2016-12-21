@@ -25,9 +25,10 @@ namespace Lexus.Omotenashi.L1Batch
             L1ServiceContext cont = new L1ServiceContext("BC9L10104");
             string kaisyaCode = ConfigurationManager.AppSettings["KaisyaCode"];
             string[] tenpoCodes = ConfigurationManager.AppSettings["TenpoCode"].Split(',');
+            string strCurrentDate = ConfigurationManager.AppSettings["CurrentDate"];
             foreach (string tenpoCode in tenpoCodes)
             {
-                cont.GetReservationBatch.GetReservationBatch(kaisyaCode, tenpoCode);
+                cont.GetReservationBatch.GetReservationBatch(kaisyaCode, tenpoCode, strCurrentDate);
             }
             // バッチ処理終了時間をログ出力
             Log.Info(string.Format("GetReservationBatchEnd. "));

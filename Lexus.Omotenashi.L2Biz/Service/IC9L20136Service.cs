@@ -259,40 +259,40 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 // 顔認証ありの場合のみ紐づけデータを取得する
                 if (set != null && set.SettingValue == "1")
                 {
-                // 顔認証紐付結果取得
-                DataTable dt = this.DbContext.IC9L20136Repository.GetFaceLinkingInfo(CdKaisya, CdTenpo);
+                    // 顔認証紐付結果取得
+                    DataTable dt = this.DbContext.IC9L20136Repository.GetFaceLinkingInfo(CdKaisya, CdTenpo);
 
-                foreach (DataRow dr in dt.Rows)
-                {
-                    if (string.IsNullOrEmpty(dr["CD_KAOTOROKU"].ToString()) ||
-                        string.IsNullOrEmpty(dr["CD_CSTMR"].ToString()) ||
-                        string.IsNullOrEmpty(dr["MJ_SKAOIMG"].ToString()))
+                    foreach (DataRow dr in dt.Rows)
                     {
-                        Log.Error("顔通知ID(" + dr["CD_KAOTUTI"].ToString() + ")に不正データが存在する");
-                    }
-                    else
-                    {
-                        var ri = new IC9L20136ResponseXmlData.ResultLinkingInformation()
+                        if (string.IsNullOrEmpty(dr["CD_KAOTOROKU"].ToString()) ||
+                            string.IsNullOrEmpty(dr["CD_CSTMR"].ToString()) ||
+                            string.IsNullOrEmpty(dr["MJ_SKAOIMG"].ToString()))
                         {
-                            IdKaoTouroku = dr["CD_KAOTOROKU"].ToString(),
-                            IdCustomer = dr["CD_CSTMR"].ToString(),
-                            IdKaoTuuti = dr["CD_KAOTUTI"].ToString(),
-                            MjKaoImageSPath = dr["MJ_SKAOIMG"].ToString(),
-                            IdNonNotification = "0"
-                        };
-                        list.Add(ri);
+                            Log.Error("顔通知ID(" + dr["CD_KAOTUTI"].ToString() + ")に不正データが存在する");
+                        }
+                        else
+                        {
+                            var ri = new IC9L20136ResponseXmlData.ResultLinkingInformation()
+                            {
+                                IdKaoTouroku = dr["CD_KAOTOROKU"].ToString(),
+                                IdCustomer = dr["CD_CSTMR"].ToString(),
+                                IdKaoTuuti = dr["CD_KAOTUTI"].ToString(),
+                                MjKaoImageSPath = dr["MJ_SKAOIMG"].ToString(),
+                                IdNonNotification = "0"
+                            };
+                            list.Add(ri);
+                        }
                     }
-                }
 
-                try
-                {
-                    //顔認証紐付情報の更新
-                    int ret = this.DbContext.IC9L20136Repository.UpdateFaceLinkingInfo(CdKaisya, CdTenpo);
-                }
-                catch (Exception)
-                {
-                    throw new WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
-                }
+                    try
+                    {
+                        //顔認証紐付情報の更新
+                        int ret = this.DbContext.IC9L20136Repository.UpdateFaceLinkingInfo(CdKaisya, CdTenpo);
+                    }
+                    catch (Exception)
+                    {
+                        throw new WebServiceException("9001", WebServiceUtil.ErrorTypeMessage.Update);
+                    }
                 }
                 resultList.ResultLinkingInformation = list;
             }

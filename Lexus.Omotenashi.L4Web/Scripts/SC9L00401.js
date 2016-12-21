@@ -409,6 +409,9 @@ function clearErrorMessage() {
  * @return {boolean} URLとして正しい場合は true
  */
 function isUrl(url) {
+  if (url && url.substr(0, 2) == '/L') {
+    return true;
+  }
   return /^(https?|ftp)(:\/\/[-_.!~*\'()a-zA-Z0-9;\/?:\@&=+\$,%#]+)$/.test(url);
 }
 

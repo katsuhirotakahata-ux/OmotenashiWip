@@ -177,6 +177,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\HeaderMenu.html">
+      <Link>HeaderMenu.html</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\cake.png">
       <Link>Image\cake.png</Link>
     </Content>
@@ -321,7 +324,6 @@
       <Link>Views\OC9L00206\Index.cshtml</Link>
     </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
-    <Content Include="HeaderMenu.html" />
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\data.png" />
     <Content Include="Image\graph.png" />
