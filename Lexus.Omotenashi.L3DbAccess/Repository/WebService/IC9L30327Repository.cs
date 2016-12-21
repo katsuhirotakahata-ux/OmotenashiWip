@@ -118,15 +118,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 //  L310T.CD_RTT DESC ";
                 #endregion
 
-                cmd.CommandText += blnlimit ? @") WHERE ROW_ID BETWEEN :START AND :END " : string.Empty;
+                cmd.CommandText += blnlimit ? @") WHERE ROW_ID BETWEEN :decStart AND :decEnd " : string.Empty;
 
                 // パラメータ設定
                 if (blnlimit)
                 {
                     decimal decStart = decimal.Parse(startindex);
-                    decimal decEnd = decStart + decimal.Parse(getcount);
-                    cmd.Add(":START", decStart);
-                    cmd.Add(":END", decEnd);
+                    decimal decEnd = decStart + decimal.Parse(getcount) -1;
+                    cmd.Add(":decStart", decStart);
+                    cmd.Add(":decEnd", decEnd);
                 }
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
