@@ -220,7 +220,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("   AND T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("   AND TRIM(T1.CD_TENPO) = TRIM(:CD_TENPO) ");
                 sql.AppendLine("   AND T1.DT_KENTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
-                sql.AppendLine("   AND T2.CD_RTT = T2.CD_RTT ");
+                sql.AppendLine("   AND T2.CD_RTT = T1.CD_RTT ");
                 sql.AppendLine("   AND T2.KB_RCHIP = '1' ");
                 sql.AppendLine("   AND T2.DD_TAITEN IS NULL ");
                 command.CommandText = sql.ToString();
