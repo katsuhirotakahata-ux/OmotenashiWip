@@ -109,7 +109,7 @@ SC9L10101.setReservationList = function(data) {
     if (meigiName) {
       meigiName += '<div class="chip-sama">様</div>';
     }
-    chip.append('<div class="chip-okyakusama"><div class="chip-okyakusama-name"><div>' + meigiName + '</div></div><div class="chip-car-syamei">' + (item.MjSyamei || '') + '</div><div class="chip-car-color">' + (item.KjColor || '') + '</div><div class="chip-okyakusama-numberPlate"><div style="float:left;width:217px;margin-top:15px;">' + (item.KjRikusim || '') + ' ' + (item.KbNosyasyu || '') + ' ' + (item.CdNogyotai || '') + '</div><samp class="car-number">' + (item.NoNoseiri || '') + '</samp></div></div>');
+    chip.append('<div class="chip-okyakusama"><div class="chip-okyakusama-name"><div>' + meigiName + '</div></div><div class="chip-car-syamei">' + (item.MjSyamei || '') + '</div><div class="chip-car-color">' + (item.KjColor || '') + '</div><div class="chip-okyakusama-numberPlate"><div style="float:left;width:217px;margin-top:15px;">' + (item.KjRikusim || '') + ' ' + (item.KbNosyasyu || '') + ' ' + (item.CdNogyotaid || '') + '</div><samp class="car-number">' + (item.NoNoseiri || '') + '</samp></div></div>');
     var daisyaName = '';
     if (item.MjDaisyame) {
       daisyaName = '<div class="chip-title">代車</div><div class="chip-daisya">　　' + item.MjDaisyame + '</div>';

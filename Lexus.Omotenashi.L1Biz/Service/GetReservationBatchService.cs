@@ -11,6 +11,7 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.Common.Util;
 using System.Globalization;
 using Lexus.Omotenashi.L0Biz.Service;
+using Microsoft.VisualBasic;
 
 namespace Lexus.Omotenashi.L1Biz.Service
 {
@@ -99,11 +100,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 EditDetails(strCurrentDate, GetLastest, dto, yobiList, codeKubunList);
             }
 
-            // SMB予約の更新日時を採取
-            GetLastest.DtLastUpdatefrom = Getlist.Max(a => a.DTKOSIN);
+            if (Getlist.Count > 0)
+            {
+                // SMB予約の更新日時を採取
+                GetLastest.DtLastUpdatefrom = Getlist.Max(a => a.DTKOSIN);
 
-            // 最新更新日マスタを更新
-            this.DbContext.UpdLastestUpdate.UpdLastestUpdate(GetLastest);
+                // 最新更新日マスタを更新
+                this.DbContext.UpdLastestUpdate.UpdLastestUpdate(GetLastest);
+            }
         }
 
         /// <summary>
@@ -226,6 +230,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             update.KjRikusim = dto.KJRIKUSIM ?? string.Empty;
             update.KbNosyasyu = dto.KBNOSYASYU ?? string.Empty;
             update.CdNogyotai = dto.CDNOGYOTAI ?? string.Empty;
+            update.CdNogyotaid = ConvertGyotaiCd(dto.CDNOGYOTAI ?? string.Empty);
             update.NoNoseiri = dto.NONOSEIRI ?? string.Empty;
 
             // 車名
@@ -650,6 +655,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
 
         /// <summary>
+        /// 登録ＮＯ業態コードを表示用に変換する。
+        /// </summary>
+        /// <param name="gyoutaiCd"></param>
+        /// <returns></returns>
+        private string ConvertGyotaiCd(string gyoutaiCd)
+        {
+            return Strings.StrConv(gyoutaiCd, VbStrConv.Wide | VbStrConv.Hiragana, 0x411);
+        }
+
+        /// <summary>
         /// おもてなし車両IDを取得しdtoのCDVCLに格納する。なければ新規作成してから格納する。
         /// </summary>
         /// <param name="dto"></param>
@@ -716,11 +731,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 KjRikusim = dto.KJRIKUSIM ?? string.Empty,
                 KbNosyasyu = dto.KBNOSYASYU ?? string.Empty,
                 CdNogyotai = dto.CDNOGYOTAI ?? string.Empty,
-                CdNogyotaid = dto.CDNOGYOTAI ?? string.Empty,
+                CdNogyotaid = ConvertGyotaiCd(dto.CDNOGYOTAI ?? string.Empty),
                 NoNoseiri = dto.NONOSEIRI ?? string.Empty,
                 MjSyamei = dto.MJSYAMEI ?? string.Empty,
                 MjColor = dto.CDCOLOR != null ? ChangeUtility.ChangeColorName(dto.CDCOLOR) : string.Empty,
-                DdSyotoro = dto.DDSYODOTOR != null ? DateTime.Parse(dto.DDSYODOTOR): DateTime.MinValue,
+                DdSyotoro = dto.DDSYODOTOR != null ? (DateTime?)DateTime.Parse(dto.DDSYODOTOR): null,
                 CdHankaisy = dto.CDHANKAISY ?? string.Empty,
                 CdHantenpo = dto.CDHANTENPO ?? string.Empty,
                 MjFramekat = dto.MJFRAMEKAT ?? string.Empty,

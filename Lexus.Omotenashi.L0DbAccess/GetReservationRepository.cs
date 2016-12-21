@@ -44,6 +44,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",KJ_RIKUSIM");
                 sb.AppendLine(",KB_NOSYASYU");
                 sb.AppendLine(",CD_NOGYOTAI");
+                sb.AppendLine(",CD_NOGYOTAID");
                 sb.AppendLine(",NO_NOSEIRI");
                 sb.AppendLine(",MJ_SYAMEI");
                 sb.AppendLine(",KJ_COLOR");
@@ -113,6 +114,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",KJ_RIKUSIM");
                 sb.AppendLine(",KB_NOSYASYU");
                 sb.AppendLine(",CD_NOGYOTAI");
+                sb.AppendLine(",CD_NOGYOTAID");
                 sb.AppendLine(",NO_NOSEIRI");
                 sb.AppendLine(",MJ_SYAMEI");
                 sb.AppendLine(",KJ_COLOR");
