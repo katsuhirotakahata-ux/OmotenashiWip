@@ -388,6 +388,7 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
+    <Content Include="Image\check1.png" />
     <Content Include="Scripts\SC9L30405.js" />
     <Content Include="Scripts\SC9L30604.js" />
     <Content Include="WebService\WebServices.asmx" />

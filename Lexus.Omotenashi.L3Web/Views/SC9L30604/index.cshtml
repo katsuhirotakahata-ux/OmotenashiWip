@@ -2,29 +2,82 @@
 
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30604Model
 @{
-    ViewBag.Title = "車 両 検 索 結 果 一 覧";
+    ViewBag.Title = "回 送 車 両 情 報";
     ViewBag.PopupSize = 2;
     Layout = "~/Views/Shared/_PopupLayout.cshtml";
 }
 
 @section css {
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30405.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30604.css")" />
 }
 
 @section scripts {
-    <script src="@Url.Content("~/Scripts/SC9L30405.js")"></script>
-    <script type="text/javascript"></script>
+    <script src="@Url.Content("~/Scripts/SC9L30604.js")"></script>
+    <script type="text/javascript">
+
+        L30604Model.Setting.Action.Commit = '@Url.Action("Commit")';
+        L30604Model.KaisyaCd = @Model.cdKaisya
+        L30604Model.TenpoCd = @Model.cdTenpo
+        L30604Model.vclId = @Model.idVehicle
+        L30604Model.orgParkAreaCd = @Model.orgParkAreaCd
+        L30604Model.dstParkAreaCd = @Model.dstParkAreaCd
+        L30604Model.cdAnsSyain = @Model.cdAnsSyain
+
+        /* エラーメッセージ */
+        L30604Model.errMsg[0] = '@ViewBag.ErrMsg0';
+
+    </script>
+
 }
 
-<div class="L30405-Popup">
 
-    <div class="L30405-ListHead">
+<!-- Loading -->
+<div id="L30604-divLoadingIcon" style="display:none">
+    <img id="L30604-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+</div>
+
+<div class="L30604">
+
+    <div class="L30604-row">
+        <div class="L30604-row1">
+            @Model.vclName  @Model.vclColor
+        </div>
+
+        <div class="L30604-row2">
+            @Model.noPlate
+        </div>
+
+        <div class="L30604-row3">
+            @Model.cstmrName 様
+        </div>
+
+        <div class="L30604-row4">
+            回送元：@Model.orgParkAreaName
+        </div>
+
+        <div class="L30604-row5">
+            回送先：@Model.dstParkAreaName
+        </div>
+
+        <div class="L30604-row6">
+            引渡予定日時：@Model.dtHikiwatashi @Model.tmHikiwatashi
+        </div>
+
+        <div class="L30604-row7">
+            指示日時：@Model.dtInstraction
+        </div>
+
+        <div class="L30604-row8">
+            回送車：@Model.ansSyainName
+            @{
+                if(Model.flgAnsSyain != "1"){
+                    <input id="L30604-checkImg" type="image" src="Image/check1.png"/>
+                }
+            }
+        </div>
     </div>
 
-    <div class="L30405-Scrollbar">
-    </div>
-
-    <div class="L30405-Button">
-        <input class="L3-btnShadow" id="L30405-Close" type="button" value="閉じる" />
+    <div class="L30604-Button">
+        <input class="L3-btnShadow" id="L30604-KaisoCancel" type="button" value="回送キャンセル" />
     </div>
 </div>

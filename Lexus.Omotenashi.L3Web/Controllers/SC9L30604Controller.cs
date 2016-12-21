@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -42,9 +44,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return cmnkey;
         }
 
-        //
-        // GET: /SC9L30405/
-
         /// <summary>
         /// 画面表示
         /// </summary>
@@ -57,6 +56,22 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
+                Model.vclName = "RC";
+                Model.vclColor  = "黒";
+                Model.noPlate = "名古屋 335 ほ 0650";
+                Model.cstmrName  = "度會 直也";
+                Model.orgParkAreaName = "２Ｆ";
+                Model.dstParkAreaName  = "洗車場";
+                Model.dtHikiwatashi  = "10/15";
+                Model.tmHikiwatashi = "11：30";
+                Model.dtInstraction = "10/12 11：30";
+                Model.ansSyainName = "倉橋";
+                Model.flgAnsSyain = "0";
+                if (!string.IsNullOrEmpty(Model.ansSyainName))
+                {
+                    Model.flgAnsSyain = "1";
+                }
+                ViewBag.ErrMsg0 = Message[Msg.MSG30602001]; // 回送キャンセル時のエラー処理
             }
             catch (ArgumentException ex)
             {
@@ -76,6 +91,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return View(Model);
+        }
+
+
+        /// <summary>
+        /// 画面表示
+        /// </summary>
+        /// <returns>View</returns>
+        public ActionResult Commit(string kaisyaCd, string TenpoCd, string vclId, string orgAreaCd, string dstAreaCd, string syainCd)
+        {
+            string ret = "OK";
+            CommonKey ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg("user:" + this.Context.UserId, "kaisya:" + ck.KaisyaCd, "tenpo:" + ck.TenpoCd, "vclId:" + vclId));
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Json(ret);
         }
 
         #endregion
