@@ -75,15 +75,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             string strLastestDatefrom = GetLastest.DtLastUpdatefrom;
             string strLastestDateto = GetLastest.DtLastUpdateto;
 
-            // 処理当日を取得
+            // 設定ファイルに処理日指定が無い場合、処理当日を設定
             if (string.IsNullOrEmpty(strCurrentDate))
             {
                 strCurrentDate = DateTime.Now.ToString("yyyyMMdd");
             }
-#if DEBUG
-            strCurrentDate = "20160901";
-            strLastestDatefrom = "2016/08/01 16:05:00";
-#endif
 
             // SMB、ai21、i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
             var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);

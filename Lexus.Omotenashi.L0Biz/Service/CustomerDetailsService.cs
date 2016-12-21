@@ -470,8 +470,88 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             reserve.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
             ReservationDTO dto = reserve.GetReservationDTO();
+
+            // 誕生日フラグの設定
+            dto.KbExtbirth = "0";
+            var yoyakuDate = DateTime.Parse(string.Format("{0}/{1}/{2}",
+                dto.DtYoyaku.Substring(0, 4), dto.DtYoyaku.Substring(4, 2), dto.DtYoyaku.Substring(6, 2)));
+            var cstmr = this.DbContext.CustomerDetails.GetCustomer(reserve.CdCstmr);
+            if (cstmr != null && string.IsNullOrWhiteSpace(cstmr.CdDcstmr))
+            {
+                var birth = this.DbContext.CustomerDetails.GetCustomerBirthday(cstmr.CdKaisya, cstmr.CdDcstmr);
+                if (birth != null && IsBirthdayWithinOneWeek(birth, yoyakuDate))
+                {
+                    dto.KbExtbirth = "1";
+                }
+                else
+                {
+                    var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cstmr.CdKaisya, cstmr.CdDcstmr, true);
+                    foreach (var fbirth in list)
+                    {
+                        if (IsBirthdayWithinOneWeek(fbirth, yoyakuDate))
+                        {
+                            dto.KbExtbirth = "1";
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // eケアフラグの設定
+            // TODO: 最新入庫日判定はeケア部品の修正に合わせる
+            string date = yoyakuDate.AddMonths(-6).ToString("yyyyMMdd");
+            var eCareList = DbContext.CustomerDetails.GetECareList(reserve.CdKaisya, reserve.CdVcl, reserve.CdCstmr, date);
+            if (eCareList.Count == 0)
+            {
+                dto.KbExtecare = "0";
+            }
+            else
+            {
+                dto.KbExtecare = "1";
+            }
+
+            // ○特フラグの設定
+            if (string.IsNullOrEmpty(cstmr.KjKyayobi1) && string.IsNullOrEmpty(cstmr.KjKyayobi2))
+            {
+                dto.KbExtvip = "0";
+            }
+            else
+            {
+                dto.KbExtvip = "1";
+            }
+
             DbContext.CustomerDetails.CreateReservation(dto, reserve.CdUserCstmr);
             
+        }
+
+        /// <summary>
+        /// 誕生日が予約日から一週間以内か判定します。
+        /// </summary>
+        /// <param name="birthday"></param>
+        /// <param name="yoyaku"></param>
+        /// <returns></returns>
+        private bool IsBirthdayWithinOneWeek(FamilyBirthdayDTO birthday, DateTime yoyaku)
+        {
+            DateTime date;
+            if (DateTime.TryParse(FormatBirthday(birthday), out date))
+            {
+                DateTime check = new DateTime(yoyaku.Year, date.Month, date.Day);
+                if (yoyaku.Month == 1 && check.Month == 12)
+                {
+                    check = check.AddYears(-1);
+                }
+                else if (yoyaku.Month == 12 && check.Month == 1)
+                {
+                    check = check.AddYears(1);
+                }
+                DateTime begin = yoyaku.AddDays(-7);
+                DateTime end = yoyaku.AddDays(7);
+                if (begin <= check && check <= end)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>
