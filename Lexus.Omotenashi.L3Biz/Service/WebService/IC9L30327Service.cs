@@ -213,7 +213,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     {
                         createRespDetail.CustomerList.CustomerInfo.Add(new IC9L30327ResponseXmlData.CustomerInfo()
                         {
-                            NotifyVisit = info.CdRtt,
+                            CdNotifyVisit = info.CdRtt,
                             CustomerId = info.CdCstmr,
                             Okyakusei = info.KnOkyakuse,
                             Okyakumei = info.KnOkyakume,
