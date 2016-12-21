@@ -333,17 +333,18 @@ namespace Lexus.Omotenashi.L1DbAccess
 
 
         /// <summary>
-        /// コード区分DBから家族DBからブロックID＝02,区分=0101～0110のレコードを取得します。
+        /// コード区分DBから指定された区分IDの情報を取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
+        /// <param name="idList">区分IDリスト</param>
         /// <returns>コード区分リスト</returns>
-        public List<Tuple<string, string, string, string>> GetCodeKubunListDB(string cdKaisya)
+        public List<CodeKubunDTO> GetCodeKubunListDB(string cdKaisya, string idList)
         {
             string sql =
-                  "SELECT * FROM TBV0231M@ai21j "
+                  "SELECT MJ_KUBUNID, CD_KUBUN, MJ_KUBUNMEI, MJ_KUBUNNAI FROM TBV0231M@ai21j "
                 + " WHERE CD_KAISYA = :CD_KAISYA "
                 + " AND MJ_BLOCKID = '02' "
-                + " AND MJ_KUBUNID IN('0101','0102','0103','0104','0105','0106','0107','0108','0109','0110') "
+                + " AND MJ_KUBUNID IN(" + idList + ") "
                 + " ORDER BY MJ_KUBUNID,CD_KUBUN";
 
             DbCommand command = this.Connection.CreateCommand();
@@ -352,13 +353,9 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             var dt = new DataTable();
             this.Fill(dt, command);
-            var lstCodeKubun = new List<Tuple<string, string, string, string>>();
-            foreach (DataRow row in dt.Rows)
-            {
-                var rec = Tuple.Create<string, string, string, string>(row["MJ_KUBUNID"].ToString(), row["CD_KUBUN"].ToString(), row["MJ_KUBUNMEI"].ToString(), row["MJ_KUBUNNAI"].ToString());
-                lstCodeKubun.Add(rec);
-            }
-            return lstCodeKubun;
+            var list = new List<CodeKubunDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<CodeKubunDTO>(list, dt);
+            return list;
         }
 
         #endregion

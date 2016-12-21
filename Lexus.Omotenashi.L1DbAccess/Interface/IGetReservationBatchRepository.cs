@@ -16,6 +16,6 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
 
         List<TVWL011TDTO> GetVclList(string cdnorikusi, string kbnosyasyu, string cdnogyotai, string nonoseiri);
 
-        List<Tuple<string, string, string, string>> GetCodeKubunListDB(string cdkaisya);
+        List<CodeKubunDTO> GetCodeKubunListDB(string cdKaisya, string idList);
     }
 }
