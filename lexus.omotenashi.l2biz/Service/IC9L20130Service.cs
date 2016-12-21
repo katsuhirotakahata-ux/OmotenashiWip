@@ -441,19 +441,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                         else
                         {
                             //該当データが存在しない場合
-                            try
-                            {
-                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjTourokuZyotaiKb);
-                            }
-                            catch (Exception ex)
-                            {
-                                result.resultCode = ItemError.saveKaotutiError;
-                                result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
-                                resultList.Add(result);
-                                Log.Error(ex.Message);
-                                continue;
-                            }
-
                             //おもてなし_顧客基本の取得
                             DataTable dtKokyakukihon = this.DbContext.IC9L20130Repository.GetKokyakuKihon(kaisyaCd, tenpoCd, kaoTourokuId);
                             //おもてなし_顧客基本に紐付くデータが存在する場合
@@ -463,32 +450,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 DataRow dtKokyakukihonRow = dtKokyakukihon.Rows[ItemSelect.numLineIndex];
                                 //該当データの顧客IDを保持
                                 decimal kokyakuId = dtKokyakukihonRow.Field<decimal>("CD_CSTMR");
-
-                                try
-                                {
-                                    //おもてなし_顧客基本の更新
-                                    var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
-                                    var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
-                                    var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
-
-                                    if (this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(null, kaisyaCd, tenpoCd, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath) < 1)
-                                    {
-                                        //更新件数が0件の場合、9002：おもてなし_顧客基本_更新エラーとする
-                                        result.resultCode = ItemError.updateKokyakukihonError;
-                                        result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
-                                        resultList.Add(result);
-                                        continue;
-                                    }
-
-                                }
-                                catch (Exception ex)
-                                {
-                                    result.resultCode = ItemError.updateKokyakukihonError;
-                                    result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
-                                    resultList.Add(result);
-                                    Log.Error(ex.Message);
-                                    continue;
-                                }
 
                                 //顧客関連性の取得
                                 DataTable dtKokyakuKnarensei = this.DbContext.IC9L20130Repository.GetKokyakuKanrensei(kokyakuId);
@@ -509,7 +470,45 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     {
                                         decimal raitenTutiId = dtRaitenTuti.Rows[ItemSelect.numLineIndex].Field<decimal>("CD_RTT");
                                         //来店客リストを取得する	
-                                        DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(raitenTutiId, kaotutiCd);
+                                        DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(raitenTutiId, kaoTourokuId);
+                                        try
+                                        {
+                                            //顔通知履歴を作成する
+                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjTourokuZyotaiKb);
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            result.resultCode = ItemError.saveKaotutiError;
+                                            result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                            resultList.Add(result);
+                                            Log.Error(ex.Message);
+                                            continue;
+                                        }
+                                        try
+                                        {
+                                            //おもてなし_顧客基本の更新
+                                            var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
+                                            var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
+                                            var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
+
+                                            if (this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(null, kaisyaCd, tenpoCd, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath) < 1)
+                                            {
+                                                //更新件数が0件の場合、9002：おもてなし_顧客基本_更新エラーとする
+                                                result.resultCode = ItemError.updateKokyakukihonError;
+                                                result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
+                                                resultList.Add(result);
+                                                continue;
+                                            }
+
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            result.resultCode = ItemError.updateKokyakukihonError;
+                                            result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
+                                            resultList.Add(result);
+                                            Log.Error(ex.Message);
+                                            continue;
+                                        }
                                         //※ 該当データが取得できる場合、終了コードへ「正常終了」を設定し次の繰り返しへ
                                         if (RaitenKyakuList.Rows.Count != 0)
                                         {
@@ -563,6 +562,44 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     }
                                     else
                                     {
+                                        try
+                                        {
+                                            //顔通知履歴を作成する
+                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjTourokuZyotaiKb);
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            result.resultCode = ItemError.saveKaotutiError;
+                                            result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                            resultList.Add(result);
+                                            Log.Error(ex.Message);
+                                            continue;
+                                        }
+                                        try
+                                        {
+                                            //おもてなし_顧客基本の更新
+                                            var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
+                                            var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
+                                            var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
+
+                                            if (this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(null, kaisyaCd, tenpoCd, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath) < 1)
+                                            {
+                                                //更新件数が0件の場合、9002：おもてなし_顧客基本_更新エラーとする
+                                                result.resultCode = ItemError.updateKokyakukihonError;
+                                                result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
+                                                resultList.Add(result);
+                                                continue;
+                                            }
+
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            result.resultCode = ItemError.updateKokyakukihonError;
+                                            result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
+                                            resultList.Add(result);
+                                            Log.Error(ex.Message);
+                                            continue;
+                                        }
                                         //通知ID:2200(新規/既存紐付無)のPush通知を送信する設定に変更
                                         sinkiOrNolinkingPushFlg = true;
                                     }
@@ -570,6 +607,45 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 //顧客関連性の取得に失敗した場合は「顧客関連性_存在エラー」とする
                                 else
                                 {
+                                    try
+                                    {
+                                        //顔通知履歴を作成する
+                                        CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjTourokuZyotaiKb);
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        result.resultCode = ItemError.saveKaotutiError;
+                                        result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                        resultList.Add(result);
+                                        Log.Error(ex.Message);
+                                        continue;
+                                    }
+                                    try
+                                    {
+                                        //おもてなし_顧客基本の更新
+                                        var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
+                                        var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
+                                        var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
+
+                                        if (this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(null, kaisyaCd, tenpoCd, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath) < 1)
+                                        {
+                                            //更新件数が0件の場合、9002：おもてなし_顧客基本_更新エラーとする
+                                            result.resultCode = ItemError.updateKokyakukihonError;
+                                            result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
+                                            resultList.Add(result);
+                                            continue;
+                                        }
+
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        result.resultCode = ItemError.updateKokyakukihonError;
+                                        result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
+                                        resultList.Add(result);
+                                        Log.Error(ex.Message);
+                                        continue;
+                                    }
+
                                     result.resultCode = ItemError.kokyakukanrenError;
                                     result.resultMessage = ItemErrorMessage.msgKokyakukanrenError;
                                 }
