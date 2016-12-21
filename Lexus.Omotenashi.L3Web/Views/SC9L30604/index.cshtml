@@ -1,0 +1,30 @@
+﻿<!-- 車両検索結果一覧画面(SC9L30604) -->
+
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30604Model
+@{
+    ViewBag.Title = "車 両 検 索 結 果 一 覧";
+    ViewBag.PopupSize = 2;
+    Layout = "~/Views/Shared/_PopupLayout.cshtml";
+}
+
+@section css {
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30405.css")" />
+}
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/SC9L30405.js")"></script>
+    <script type="text/javascript"></script>
+}
+
+<div class="L30405-Popup">
+
+    <div class="L30405-ListHead">
+    </div>
+
+    <div class="L30405-Scrollbar">
+    </div>
+
+    <div class="L30405-Button">
+        <input class="L3-btnShadow" id="L30405-Close" type="button" value="閉じる" />
+    </div>
+</div>

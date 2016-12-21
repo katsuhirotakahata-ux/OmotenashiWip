@@ -68,6 +68,7 @@
     <Compile Include="DTO\Transaction\VisitorStatusT_DTO.cs" />
     <Compile Include="DTO\Transaction\VisitorTenpoInfoT_DTO.cs" />
     <Compile Include="DTO\PushNotify_DTO.cs" />
+    <Compile Include="DTO\SC9L30604_DTO.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
@@ -81,6 +82,7 @@
     <Compile Include="Interface\Views\ISC9L30328Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30403Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30405Repository.cs" />
+    <Compile Include="Interface\Views\ISC9L30604Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30326Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30327Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30329Repository.cs" />
@@ -91,6 +93,7 @@
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
     <Compile Include="Repository\Views\SC9L30403Repository.cs" />
     <Compile Include="Repository\Views\SC9L30405Repository.cs" />
+    <Compile Include="Repository\Views\SC9L30604Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30326Repository.cs" />
     <Compile Include="Repository\L3PushNotifyRepository.cs" />
     <Compile Include="Repository\Views\SC9L30302Repository.cs" />

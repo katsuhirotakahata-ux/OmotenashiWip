@@ -156,6 +156,7 @@
     <Compile Include="Controllers\SC9L30402Controller.cs" />
     <Compile Include="Controllers\SC9L30403Controller.cs" />
     <Compile Include="Controllers\SC9L30405Controller.cs" />
+    <Compile Include="Controllers\SC9L30604Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -330,6 +331,7 @@
     <Content Include="Content\themes\base\theme.css" />
     <Content Include="Content\themes\base\tooltip.css" />
     <Content Include="Content\SC9L30328.css" />
+    <Content Include="Content\SC9L30604.css" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\SC9L00401.cshtml">
@@ -387,6 +389,7 @@
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
     <Content Include="Scripts\SC9L30405.js" />
+    <Content Include="Scripts\SC9L30604.js" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Properties\PublishProfiles\release.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
@@ -477,6 +480,7 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="Views\SC9L30405\index.cshtml" />
+    <Content Include="Views\SC9L30604\index.cshtml" />
     <None Include="Web_goguchi.Debug.config">
       <DependentUpon>Web_goguchi.config</DependentUpon>
     </None>
