@@ -807,8 +807,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.KjKyayobi2 = customerEntity.KjKyayobi2;
                 notifyEntity.KjKyyobit2 = customerEntity.KjKyyobit2;
                 notifyEntity.CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Untreated;
-                notifyEntity.FgSraiten = info.FgSraiten;
-                notifyEntity.DtZraiten = info.DtZraiten;
+                //notifyEntity.FgSraiten = info.FgSraiten;
+                //notifyEntity.DtZraiten = info.DtZraiten;
                 notifyEntity.DtSakusei = DateTime.Now;
                 notifyEntity.DtKosin = DateTime.Now;
                 notifyEntity.CdSksisya = ProgramId;

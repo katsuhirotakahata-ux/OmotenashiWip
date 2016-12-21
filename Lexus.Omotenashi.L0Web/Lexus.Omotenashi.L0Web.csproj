@@ -239,6 +239,8 @@
     <Content Include="Image\e_care.png" />
     <Content Include="Image\lexus_logo.png" />
     <Content Include="Image\LoadingIcon.png" />
+    <Content Include="Image\log.png" />
+    <Content Include="Image\log2.png" />
     <Content Include="Image\no_image.png" />
     <Content Include="Image\setting.png" />
     <Content Include="Image\todo.png" />

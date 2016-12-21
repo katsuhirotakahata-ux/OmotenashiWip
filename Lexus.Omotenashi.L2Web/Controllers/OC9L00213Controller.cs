@@ -251,19 +251,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション開始
                 l0Context.Start();
 
-            l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY, TAreaCd);
+                l0Context.VisitorChipService.SetCopyChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd, CstmrCd, ChipNo, VisitorChipService.OPERATION_COPY, TAreaCd);
 
                 // コミット
                 l0Context.Success();
 
                 // SC9L30302 お客様行先管理へのPush通知
+                L0ServiceContext l0ContextPush = new L0ServiceContext("OC9L00213", this.Context);
                 Dictionary<string, string> pushParams = new Dictionary<string, string>();
                 pushParams.Add("kaisyaCd", UserInfo.CdKaisya);
                 pushParams.Add("tenpoCd", UserInfo.CdSyozoTen);
                 pushParams.Add("rttCd", rttCd.ToString());
             
                 //SC9L30302 お客様行先管理へのPush通知
-                l0Context.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "4150", pushParams);
+                l0ContextPush.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "4150", pushParams);
             }
             catch (Exception)
             {

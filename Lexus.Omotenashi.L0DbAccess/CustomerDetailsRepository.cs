@@ -539,10 +539,16 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "CD_CSTMR, "
               + "CD_TNTSC, "
               + "NO_TEL, "
+              + "KB_EXTBIRTH, "
+              + "KB_EXTECARE, "
+              + "KB_EXTVIP, "
               + "KB_LYOYAKU, "
               + "DT_SAKUSEI, "
+              + "DT_KOSIN, "
               + "CD_SKSISYA, "
-              + "CD_SKSIKINO "
+              + "CD_KSNSYA, "
+              + "CD_SKSIKINO, "
+              + "CD_KSNKINO "
               + ") "
               + "SELECT "
               + "t101.CD_YOYAKU, "
@@ -575,9 +581,15 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "t101.CD_CSTMR, "
               + "t010.CD_STAFF, "
               + "t010.NO_TEL, "
+              + "t101.KB_EXTBIRTH, "
+              + "t101.KB_EXTECARE, "
+              + "t101.KB_EXTVIP, "
               + "t101.KB_LYOYAKU, "
               + "t101.DT_SAKUSEI, "
+              + "t101.DT_SAKUSEI, "
               + "t101.CD_SKSISYA, "
+              + "t101.CD_SKSISYA, "
+              + "t101.CD_SKSIKINO, "
               + "t101.CD_SKSIKINO "
               + "FROM  "
               + "(SELECT "
@@ -594,6 +606,9 @@ namespace Lexus.Omotenashi.L0DbAccess
               + ":CD_VCL CD_VCL, "
               + ":CD_CSTMR CD_CSTMR, "
               + ":CD_USER_CSTMR CD_USER_CSTMR, "
+              + ":KB_EXTBIRTH KB_EXTBIRTH, "
+              + ":KB_EXTECARE KB_EXTECARE, "
+              + ":KB_EXTVIP KB_EXTVIP, "
               + "'1' KB_LYOYAKU, "
               + "SYSDATE DT_SAKUSEI, "
               + ":CD_SKSISYA CD_SKSISYA, "
@@ -610,6 +625,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "ON m200.CD_HANBAITN = t011.CD_HANKAISY "
               + "LEFT JOIN TBV0201M@ai21j m201 "
               + "ON m201.CD_KAISYA = m200.CD_KAISYA "
+              + "AND m201.CD_TENPO = t011.CD_HANTENPO "
               + "LEFT JOIN TVWL224V v224 "
               + "ON v224.CD_KAISYA = t101.CD_KAISYA "
               + "AND v224.CD_TENPO = t010.CD_STAFFTEN "
@@ -634,6 +650,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_VCL", reserve.CdVcl);
             command.Add(":CD_CSTMR", reserve.CdCstmr);
             command.Add(":CD_USER_CSTMR", cdUserCstmr);
+            command.Add(":KB_EXTBIRTH", reserve.KbExtbirth);
+            command.Add(":KB_EXTECARE", reserve.KbExtecare);
+            command.Add(":KB_EXTVIP", reserve.KbExtvip);
             command.Add(":CD_SKSISYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
 
