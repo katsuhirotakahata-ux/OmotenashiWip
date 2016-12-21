@@ -142,7 +142,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // お客様名同一フラグ
-            if (Siyosha == null || Kokyaku.CdCstmr != Siyosha.CdCstmr)
+            if (Siyosha == null || Kokyaku.CdCstmr == Siyosha.CdCstmr)
             {
                 dto.KbOnaji = "1";
             }
