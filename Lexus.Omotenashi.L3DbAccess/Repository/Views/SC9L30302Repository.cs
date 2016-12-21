@@ -516,21 +516,36 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             TVWL224V.CD_KAISYA             = :kaisyaCd
                         AND TVWL224V.CD_TENPO              = :tenpoCd
-                        AND TVWL224V.KB_SC                 = :sc
+                        AND TVWL224V.CD_YAKUSYOKU          = 
+                            (SELECT
+                                MJ_SETVALUE
+                              FROM
+                                TVWL003M
+                              WHERE
+                                    TVWL003M.CD_GMBLOCK = :block
+                                AND TVWL003M.CD_SETTING = :scKbn)
                         AND L311T.NO_SEQ                   = T1.MAX_SEQ_NO
                         AND TRUNC(L311T.DT_SCHEDULE, 'DD') >= TRUNC(:today, 'DD')
                         AND TRUNC(L311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')) T2
                     ON
                       L224V.CD_SYAIN  = T2.CD_SYAIN
                     WHERE
-                          L224V.CD_KAISYA = :kaisyaCd
-                      AND L224V.CD_TENPO  = :tenpoCd
-                      AND L224V.KB_SC     = :sc";
+                          L224V.CD_KAISYA    = :kaisyaCd
+                      AND L224V.CD_TENPO     = :tenpoCd
+                      AND L224V.CD_YAKUSYOKU =
+                        (SELECT
+                           MJ_SETVALUE
+                         FROM
+                           TVWL003M
+                         WHERE
+                               TVWL003M.CD_GMBLOCK = :block
+                           AND TVWL003M.CD_SETTING = :scKbn)";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":today", today));
-                cmd.Parameters.Add(new OracleParameter(":sc", "1"));
+                cmd.Parameters.Add(new OracleParameter(":block", L3Constant.DB.CD_GMBLOCK.L03));
+                cmd.Parameters.Add(new OracleParameter(":scKbn", L3Constant.CD_SETTING.SC_STAFF_KB));
 
                 Fill(dt, cmd);
             }
