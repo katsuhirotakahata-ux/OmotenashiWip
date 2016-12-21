@@ -285,7 +285,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 surnameLength = dto.STALLKJSYAINMEI.IndexOf("　");
                 if (surnameLength > 0)
                 {
-                    update.StallKjSyainmei = dto.STALLKJSYAINMEI.Substring(0, surnameLength - 1);
+                    update.StallKjSyainmei = dto.STALLKJSYAINMEI.Substring(0, surnameLength);
                 }
                 else
                 {
@@ -299,7 +299,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 surnameLength = dto.STALLSYAINM.IndexOf("　");
                 if (surnameLength > 0)
                 {
-                    update.StallKjSyainmei = dto.STALLSYAINM.Substring(0, surnameLength - 1);
+                    update.StallKjSyainmei = dto.STALLSYAINM.Substring(0, surnameLength);
                 }
                 else
                 {
