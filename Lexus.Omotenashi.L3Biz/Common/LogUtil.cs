@@ -109,8 +109,8 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// <returns></returns>
         private static string CommonMsg(string funcId, string UserId) 
         {
-            return "" + (funcId == null ? "機能ID:<null>" : funcId) + "," 
-                      + (UserId == null ? "ユーザID:<null>" : UserId) + "";
+            return "" + (funcId == null ? "funcid:<null>" : funcId) + "," 
+                      + (UserId == null ? "userid:<null>" : UserId) + "";
         }
 
         /// <summary>
@@ -121,7 +121,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// <returns></returns>
         private static string CommonErrMsg(string funcId, string UserId, int ErrCode, string ErrMessage, params object[] args)
         {
-            var msg = new StringBuilder(string.Format(CommonMsg(funcId, UserId) + ",ErrCode=E{0}:{1},引数=[", ErrCode.ToString("0000"), ErrMessage));
+            var msg = new StringBuilder(string.Format(CommonMsg(funcId, UserId) + ",ErrCode=E{0}:{1},arg=[", ErrCode.ToString("0000"), ErrMessage));
             msg.Append(String.Join(",", args.Select(o => o == null ? "<null>" : o.ToString())));
             msg.Append("]");
             return msg.ToString();
@@ -170,7 +170,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CreateXMLErrMsg(string funcId, string UserId, params object[] args)
         {
-            return CommonErrMsg(funcId, UserId, (int)ERR_CODE.XML, "XMLエラー", args);
+            return CommonErrMsg(funcId, UserId, (int)ERR_CODE.XML, "XML error", args);
         }
 
         /// <summary>
@@ -178,7 +178,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CreateArgErrMsg(string funcId, string UserId, int ErrCode, params object[] args)
         {
-            return CommonErrMsg(funcId, UserId, ErrCode, "項目必須エラー", args);
+            return CommonErrMsg(funcId, UserId, ErrCode, "Item required error", args);
         }
 
         /// <summary>
@@ -186,7 +186,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CreateTypeErrMsg(string funcId, string UserId, int ErrCode, params object[] args)
         {
-            return CommonErrMsg(funcId, UserId, ErrCode, "項目型エラー", args);
+            return CommonErrMsg(funcId, UserId, ErrCode, "Item type error", args);
         }
 
         /// <summary>
@@ -194,7 +194,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CreateSizeErrMsg(string funcId, string UserId, int ErrCode, params object[] args)
         {
-            return CommonErrMsg(funcId, UserId, ErrCode, "項目サイズエラー", args);
+            return CommonErrMsg(funcId, UserId, ErrCode, "Item size error", args);
         }
 
         /// <summary>
@@ -202,7 +202,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CreateValueErrMsg(string funcId, string UserId, int ErrCode, params object[] args)
         {
-            return CommonErrMsg(funcId, UserId, ErrCode, "値チェックエラー", args);
+            return CommonErrMsg(funcId, UserId, ErrCode, "Value check error", args);
         }
         
         /// <summary>
@@ -210,7 +210,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CreateModuleErrMsg(string funcId, string UserId, int ErrCode, params object[] args)
         {
-            return CommonErrMsg(funcId, UserId, ErrCode, "モジュール固有エラー", args);
+            return CommonErrMsg(funcId, UserId, ErrCode, "module unique error", args);
         }
 
         /// <summary>
@@ -218,7 +218,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CreateNotExistsErrMsg(string funcId, string UserId, int ErrCode, params object[] args)
         {
-            return CommonErrMsg(funcId, UserId, ErrCode, "データ存在エラー", args);
+            return CommonErrMsg(funcId, UserId, ErrCode, "Data not exisit error", args);
         }
 
         /// <summary>
@@ -226,7 +226,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CreateDbUpdateErrMsg(string funcId, string UserId, int ErrCode, params object[] args)
         {
-            return CommonErrMsg(funcId, UserId, ErrCode, "データ更新エラー", args);
+            return CommonErrMsg(funcId, UserId, ErrCode, "Update error", args);
         }
 
         /// <summary>
@@ -234,7 +234,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CreateDbDuplicateErrMsg(string funcId, string UserId, int ErrCode, params object[] args)
         {
-            return CommonErrMsg(funcId, UserId, ErrCode, "データ重複エラー", args);
+            return CommonErrMsg(funcId, UserId, ErrCode, "Duplicate error", args);
         }
 
         /// <summary>
@@ -242,7 +242,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CreateSequenceErrMsg(string funcId, string UserId, int ErrCode, params object[] args)
         {
-            return CommonErrMsg(funcId, UserId, ErrCode, "シーケンスチェックエラー", args);
+            return CommonErrMsg(funcId, UserId, ErrCode, " Sequence check error ", args);
         }
 
         /// <summary>
@@ -250,7 +250,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CreateSequenceErrMsg(string funcId, string UserId, int ErrCode, Exception ex)
         {
-            return String.Format("{0},ErrCode={1}:シーケンスチェックエラー,例外=[{2},{3},{4}]",
+            return String.Format("{0},ErrCode={1}: Sequence check error , Exception=[{2},{3},{4}]",
                                     CommonMsg(funcId, UserId),
                                     (ErrCode).ToString("D4"), 
                                     ex.GetType().ToString(), 
@@ -263,7 +263,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         public static string CraetePushFailErrMsg(string funcId, string UserId)
         {
-            var msg = new StringBuilder(string.Format(CommonMsg(funcId, UserId) + ",ErrCode={0}:プッシュ通知エラー", ERR_CODE.PUSH, funcId));
+            var msg = new StringBuilder(string.Format(CommonMsg(funcId, UserId) + ",ErrCode={0}: Push notify error ", ERR_CODE.PUSH, funcId));
             return msg.ToString();
         }
 
@@ -287,7 +287,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// </summary>
         private static string CraetePushFailErrMsg(string funcId, string userId, PushNotify.ID pushId , string type , string msg , string stacktrace)
         {
-            return String.Format("{0},ErrCode={1}:プッシュ通知エラー,例外=[{2},{3},{4}]",
+            return String.Format("{0},ErrCode={1}: Push notify error , Exception =[{2},{3},{4}]",
                                     CommonMsg(funcId, userId),
                                     ((int)pushId).ToString("D4"),
                                     type,

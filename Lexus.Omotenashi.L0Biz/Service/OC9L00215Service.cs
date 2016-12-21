@@ -99,7 +99,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string dbaccess = "GetChipInfo";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             OC9L00215ChipInfoDTO wchipDto = this.DbContext.OC9L00215.GetChipInfo(cdKaisya, cdTenpo, rttId, chipNo);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             wChipData.ChipNo = chipNo;
             wChipData.CdTArea = wchipDto.cdTArea;
@@ -125,7 +124,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string dbaccess = "GetTableInfo";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             List<OC9L00215TableInfoDTO> wTableDto = this.DbContext.OC9L00215.GetTableInfo(cdKaisya, cdTenpo);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             List<OC9L00215TableInfo> Tarea = new List<OC9L00215TableInfo>();
             for (int i = 0; i < wTableDto.Count; i++)
@@ -185,7 +183,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string dbaccess = "GetVisitorInfo";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             OC9L00215VisitorInfoDTO wVstDto = this.DbContext.OC9L00215.GetVisitorInfo(cdKaisya, cdTenpo, cstmrId);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             wVstData.cstmrId = wVstDto.cstmrId;
             if (wVstDto.mjRtMemo != null)
@@ -259,7 +256,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string dbaccess = "GetSameTenpoChipCnt";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             cnt = this.DbContext.OC9L00215.GetSameTenpoAreaChipCnt(cdKaisya, cdTenpo, rttId, chipNo, cdTare);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return cnt;
@@ -274,7 +270,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void SqlTraceLog(LogDiv logdiv, string sqlName)
         {
             // 共通メッセージ
-            string msg = "機能ID:" + funcId + ", ユーザID:" + UserId;
+            string msg = "funcid:" + funcId + ", userid:" + UserId;
             switch (logdiv)
             {
                 case LogDiv.SQL_START:
