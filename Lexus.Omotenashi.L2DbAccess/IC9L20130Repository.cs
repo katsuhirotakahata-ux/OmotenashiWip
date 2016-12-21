@@ -213,12 +213,16 @@ namespace Lexus.Omotenashi.L2DbAccess
             {
                 // SQL構築
                 StringBuilder sql = new StringBuilder();
-                sql.AppendLine("SELECT CD_RTT ");
-                sql.AppendLine("  FROM TVWL225T ");
-                sql.AppendLine(" WHERE CD_VCL = :CD_VCL ");
-                sql.AppendLine("   AND CD_CSTMR = :CD_CSTMR ");
-                sql.AppendLine("   AND CD_KAISYA = :CD_KAISYA ");
-                sql.AppendLine("   AND TRIM(CD_TENPO) = TRIM(:CD_TENPO) ");
+                sql.AppendLine("SELECT T1.CD_RTT ");
+                sql.AppendLine("  FROM TVWL225T T1, TVWL310T T2");
+                sql.AppendLine(" WHERE T1.CD_VCL = :CD_VCL ");
+                sql.AppendLine("   AND T1.CD_CSTMR = :CD_CSTMR ");
+                sql.AppendLine("   AND T1.CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("   AND TRIM(T1.CD_TENPO) = TRIM(:CD_TENPO) ");
+                sql.AppendLine("   AND T1.DT_KENTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
+                sql.AppendLine("   AND T2.CD_RTT = T2.CD_RTT ");
+                sql.AppendLine("   AND T2.KB_RCHIP = '1' ");
+                sql.AppendLine("   AND T2.DD_TAITEN IS NULL ");
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
@@ -226,6 +230,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":CD_CSTMR", ownKokyakuId);
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":DT_KAOTUTI1", DateTime.Today);
+                command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
 
                 // 実行
                 this.Fill(dt, command);
