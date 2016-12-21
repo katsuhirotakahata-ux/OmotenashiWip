@@ -467,9 +467,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                 try
                                 {
                                     //おもてなし_顧客基本の更新
-                                    var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
-                                    var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
-                                    var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
+                                    var MjKaoImageSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_1." + info.MjKaoImageExt;
+                                    var MjKaoImageLPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_2." + info.MjKaoImageExt;
+                                    var MjKaoImageSSPath = info.CdKaisya + "\\" + info.CdTenpo.Trim() + "\\" + info.CameraCode + "\\" + info.MjKaoImageBaseName + "_3." + info.MjKaoImageExt;
 
                                     if (this.DbContext.IC9L20130Repository.UpdateKokyakuKihon(null, kaisyaCd, tenpoCd, kaoTourokuId, MjKaoImageSPath, MjKaoImageLPath, MjKaoImageSSPath) < 1)
                                     {

@@ -340,7 +340,8 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             KbSyasyu = xmlData.KbSyasyu,
                             MjVclpicnm = VclPicNm,
                             KbInout = xmlData.KbInOut,
-                            KbRtt = "0"
+                            KbRtt = "0",
+                            FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.FirstVisit
                         };
 
                         // 来店予定情報を取得
@@ -425,7 +426,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                             //8)	来店状況の取得	
                             //おもてなしDBの車両・顧客情報の検索で該当があった場合に実施	
-                            int cnt = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, (decimal)carEntity.CdVcl, (decimal)customerEntity.CdCstmr);
+                            DataTable zenkaiRaiten = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, (decimal)carEntity.CdVcl, (decimal)customerEntity.CdCstmr);
+                            int cnt = 0;
+                            if (zenkaiRaiten != null && zenkaiRaiten.Rows.Count != 0)
+                            {
+                                cnt = int.Parse(zenkaiRaiten.Rows[0][0].ToString());
+                            }
+                            else
+                            {
+                                cnt = -1;
+                            }
 
                             if (cnt != -1) 
                             {
@@ -460,6 +470,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 }
                                 else
                                 {
+                                    notifyEntity.FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.VisitAgain;
+                                    DateTime ZRaiten;
+                                    if (DateTime.TryParse(zenkaiRaiten.Rows[0]["DT_ZRITEN"].ToString(), out ZRaiten))
+                                    {
+                                        notifyEntity.DtZraiten = ZRaiten;
+                                    }
+
                                     //来店通知API処理へ
                                     RunNotifyVisitService(ref resultCode, ref message, cnt);
                                 }
@@ -658,7 +675,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                                 //8)	来店状況の取得	
                                 //おもてなしDBの車両・顧客情報の検索で該当があった場合に実施	
-                                int cnt = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, (decimal)carEntity.CdVcl, (decimal)customerEntity.CdCstmr);
+                                DataTable zenkaiRaiten = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, (decimal)carEntity.CdVcl, (decimal)customerEntity.CdCstmr);
+                                int cnt = 0;
+                                if (zenkaiRaiten != null && zenkaiRaiten.Rows.Count != 0)
+                                {
+                                    cnt = int.Parse(zenkaiRaiten.Rows[0][0].ToString());
+                                }
+                                else
+                                {
+                                    cnt = - 1;
+                                }
+
                                 if (cnt != -1)
                                 {
                                     if (cnt > 0)
@@ -693,6 +720,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     else
                                     {
                                         //来店中人数　＝　0　の場合は「再来店」　※本日の来店実績がある
+                                        notifyEntity.FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.VisitAgain;
+                                        DateTime ZRaiten;
+                                        if (DateTime.TryParse(zenkaiRaiten.Rows[0]["DT_ZRITEN"].ToString(), out ZRaiten))
+                                        {
+                                            notifyEntity.DtZraiten = ZRaiten;
+                                        }
+
                                         //「再来店」と判断した場合、以下のおもてなしDB更新処理を実施後、来店通知API処理を実施
                                         if (dtAi21j != null || dtIcj != null)
                                         {
