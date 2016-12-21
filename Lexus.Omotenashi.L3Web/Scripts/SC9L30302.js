@@ -746,11 +746,17 @@ var closePopUpTeicyaJisseki;
                     chipNo: aChipNo
                 });
             p.done(function (visitor) {
-                var func = function () {
+                var q = biz.post(L30302Model.Setting.Action.GetCompanionImage,
+                    {
+                        rttId: visitor.id,
+                        cstmrId: visitor.cstmrId
+                    });
+                q.done(function (response) {
+                    visitor.companionImages = response;
                     visitor.teaServing = '1';
                     var areaCd = self.findChipArea(rttId);
                     app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                };
+                });
             });
             return p;
         };
@@ -769,6 +775,22 @@ var closePopUpTeicyaJisseki;
                 app.areas[areaCd].visitors = response.visitors;
                 app.areas[areaCd].kbManseki = response.kbManseki;
                 app.areas[areaCd].tableSeatInfo = response.tableSeatInfo;
+
+                app.areas[areaCd].visitors.forEach(function (v) {
+                    var q = L3Common.post(L30302Model.Setting.Action.GetCompanionImage,
+                        {
+                            rttId: v.id,
+                            cstmrId: v.cstmrId
+                        });
+                    q.done(function (res) {
+                        v.companionImages = res;
+                        app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
+                            {
+                                rttId: v.id,
+                                chipNo: v.chipNo
+                            });
+                    });
+                });
             });
             return p;
         };
@@ -800,6 +822,21 @@ var closePopUpTeicyaJisseki;
             p.done(function (data) {
                 // 取得した店内エリア情報を画面用クラスに詰め替え
                 data.forEach(function (a) {
+                    a.visitors.forEach(function (v) {
+                        var p = L3Common.post(L30302Model.Setting.Action.GetCompanionImage,
+                            {
+                                rttId: v.id,
+                                cstmrId: v.cstmrId
+                            });
+                        p.done(function (response) {
+                            v.companionImages = response;
+                            app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
+                            {
+                                rttId: v.id,
+                                chipNo: v.chipNo
+                            });
+                        });
+                    });
                     app.areas[a.areaCd] = a;
                 });
             });
@@ -1232,13 +1269,13 @@ $(function () {
 
     // 初回全エリア更新処理実行
     biz.updateAll().done(function (d) {
-        biz.getSchedule().done(function (s) {
             ///////////////////
             /// 初期化
             ///////////////////
             riot.mixin(L30302.MIXIN, app);
             riot.mount('*');
-        });
+
+        biz.getSchedule();
     });
 
     /**

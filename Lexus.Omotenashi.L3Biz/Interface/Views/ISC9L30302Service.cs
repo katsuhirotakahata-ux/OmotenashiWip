@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using Lexus.Omotenashi.L3Biz.Service.Views;
-using Lexus.Omotenashi.L3DbAccess.Repository.Views;
+using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
 {
@@ -15,13 +11,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// </summary>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        Visitor GetVisitorInfo(CommonKey ck, int rttId, int chipNo);
+        IEnumerable<Visitor> GetVisitorInfo(CommonKey ck, IEnumerable<ChipKey> chipKeys);
+        IEnumerable<Visitor> GetVisitorInfo(CommonKey ck, decimal rttId, decimal chipNo);
 
         /// <summary>
         /// 全エリア情報取得
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
+        /// <param name="ck"></param>
+        /// <param name="withData"></param>
         /// <returns></returns>
         IEnumerable<Area> GetAllAreas(CommonKey ck);
         /// <summary>
@@ -104,5 +101,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="category"></param>
         /// <returns></returns>
         int SetTodoStatus(CommonKey ck, int rttId, string category);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="cstmrId"></param>
+        /// <returns></returns>
+        IEnumerable<string> GetCompanionImage(CommonKey ck, decimal rttId, decimal cstmrId);
     }
 }

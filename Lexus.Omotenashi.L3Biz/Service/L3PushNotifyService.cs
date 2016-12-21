@@ -684,7 +684,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // 通知送信
                 var context = new L0ServiceContext(funcId);
                 context.GeneralPurposeNotification.Notify(cmnKey.KaisyaCd, cmnKey.TenpoCd, ((int)pushId).ToString(), param);
-                Log.Info(LogUtil.CreateCommonMsg(funcId, UserId, "Push Notify Send Complete (Id:" + pushId.ToString() + ")"));
+                //Log.Info(LogUtil.CreateCommonMsg(funcId, UserId, "Push Notify Send Complete (Id:" + pushId.ToString() + ")"));
             }
             catch (ArgumentException ex)
             {

@@ -76,7 +76,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void SqlTraceLog(LogDiv logdiv, string sqlName)
         {
             // 共通メッセージ
-            string msg = "機能ID:" + funcId + ", ユーザID:" + UserId;
+            string msg = "funcid:" + funcId + ", userid:" + UserId;
             switch (logdiv)
             {
                 case LogDiv.SQL_START:

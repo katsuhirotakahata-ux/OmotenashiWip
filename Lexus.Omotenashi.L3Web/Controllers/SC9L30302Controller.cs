@@ -95,6 +95,35 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return View(Model);
         }
 
+        [HttpGet]
+        public ActionResult GetInitialData()
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            try
+            {
+                var ret = GetAllDataRaw();
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+        }
+
         /// <summary>
         /// 全データ取得
         /// </summary>
@@ -185,19 +214,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 店内空き情報取得
-        /// </summary>
-        /// <returns></returns>
-        //[HttpGet]
-        //public ActionResult GetAvailablesSeats()
-        //{
-        //    var ck = CreateCommonKey();
-        //    var l0context = new L0ServiceContext(FUNC_ID, Context);
-        //    var ret = l0context.TenpoAreaService.GetAreaCapacity.tenpoAreaInfo.Get(ck);
-        //    return Json(ret, JsonRequestBehavior.AllowGet);
-        //}
-
-        /// <summary>
         /// 来店情報取得
         /// </summary>
         /// <param name="rttCd"></param>
@@ -210,9 +226,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             try
             {
-                int cd;
-                var no = Int32.Parse(chipNo);
-                Int32.TryParse(rttCd, out cd);
+                decimal cd;
+                var no = Decimal.Parse(chipNo);
+                Decimal.TryParse(rttCd, out cd);
                 var ret = Context.SC9L30302.GetVisitorInfo(ck, cd, no);
 
                 Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
@@ -555,6 +571,31 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 {
                     var ck = CreateCommonKey();
                     var ret = Context.SC9L30302.GetAreaCode(ck, id);
+                    return Json(ret);
+                }
+                else
+                    return new EmptyResult();
+            });
+            return Wrapper(func);
+        }
+
+        /// <summary>
+        /// 同伴者画像リスト取得
+        /// </summary>
+        /// <param name="rttId">来店通知ID</param>
+        /// <param name="cstmrId">メイン顧客ID</param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetCompanionImage(string rttId, string cstmrId)
+        {
+            var func = new Func<ActionResult>(() =>
+            {
+                decimal id;
+                decimal cstmr;
+                if (Decimal.TryParse(rttId, out id) && Decimal.TryParse(cstmrId, out cstmr))
+                {
+                    var ck = CreateCommonKey();
+                    var ret = Context.SC9L30302.GetCompanionImage(ck, id, cstmr);
                     return Json(ret);
                 }
                 else
