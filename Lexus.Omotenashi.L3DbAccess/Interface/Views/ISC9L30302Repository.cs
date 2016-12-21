@@ -8,6 +8,18 @@ using Lexus.Omotenashi.L3DbAccess.Repository.Views;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
 {
+    public class ChipKey
+    {
+        public decimal CdRtt { get; set; }
+        public decimal ChipNo { get; set; }
+
+        public ChipKey(decimal rtt, decimal no)
+        {
+            CdRtt = rtt;
+            ChipNo = no;
+        }
+    }
+
     public interface ISC9L30302Repository
     {
         /// <summary>
@@ -16,7 +28,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        DataTable GetAllVisitors(string kaisyaCd, string tenpoCd);
+        IEnumerable<SC9L30302Repository.Visitor_DTO> GetAllVisitors(string kaisyaCd, string tenpoCd);
         /// <summary>
         /// 全エリア情報取得
         /// </summary>
@@ -39,7 +51,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        DataTable GetVisitorInfo(string kaisyaCd, string tenpoCd, int rttId, int chipNo);
+        DataTable GetVisitorInfo(string kaisyaCd, string tenpoCd, IEnumerable<ChipKey> keys);
         /// <summary>
         /// スタッフ情報取得
         /// </summary>
