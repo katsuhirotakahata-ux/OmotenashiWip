@@ -110,9 +110,9 @@ OC9L00208.getECare = function() {
  */
 OC9L00208.addCustomerDetailsEcare = function(ecare) {
   var tr = $('<tr></tr>');
-  tr.append(OC9L00208.createTextCol(null, ecare.content));
+  tr.append('<td>' + ecare.content.replace(/\\n/g, '<br />') + '</td>');
   tr.append(OC9L00208.createTextCol(null, ecare.date));
-  tr.append('<tr><input type="hidden" class="url" value="' + ecare.sysUrl + '" /></tr>');
+  tr.append('<td><input type="hidden" class="url" value="' + ecare.sysUrl + '" /></td>');
   tr.on('click', OC9L00208.clickRow);
   $('#common-details-ecare').append(tr);
   if (ecare.listUrl) {
