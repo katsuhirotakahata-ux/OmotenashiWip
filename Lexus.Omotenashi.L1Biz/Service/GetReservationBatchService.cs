@@ -535,6 +535,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <returns></returns>
         private bool InRegion(string dts, string yoteibi)
         {
+            //誕生日が未設定の場合は判定不可のためfalse
+            if (string.IsNullOrEmpty(dts) || dts.Length < 8)
+            {
+                return false;
+            }
+
             int beforeDays = -7;
             int afterDays = 7;
 
@@ -552,6 +558,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (!DateTime.TryParse(formatted, out dtBirthday))
             {
                 return false;
+            }
+
+            //年またぎ調整
+            if (dtToday.Month == 1 && dtBirthday.Month == 12)
+            {
+                dtBirthday = dtBirthday.AddYears(-1);
+            }
+            else if (dtToday.Month == 12 && dtBirthday.Month == 1)
+            {
+                dtBirthday = dtBirthday.AddYears(1);
             }
 
             DateTime begind = dtToday.AddDays(beforeDays);
