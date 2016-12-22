@@ -146,6 +146,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             // SC9L30402 駐車エリア管理へPush通知
             l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "4230", null);
+
+            // AppleWatchへの通知処理
+            Dictionary<string, string> AppleWatchParams = new Dictionary<string, string>();
+            AppleWatchParams.Add("TUTI", rttCd.ToString());
+            l0ServiceContent.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2120", AppleWatchParams);
         }
         #endregion
 

@@ -75,11 +75,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <summary>
         /// 来店通知テーブルの留意事項有無フラグを更新する
         /// </summary>
-        /// <param name="NotifyVisitID">来店通知ID</param>
-        /// <param name="FgRyuui">留意事項有無フラグ</param>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="FgRyuui">留意事項有無フラグ※留意事項有りの場合は1、以外は0</param>
         /// <returns>処理結果コード</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
-        string UpdateRyuui(decimal NotifyVisitID, string FgRyuui);
+        string UpdateRyuui(string CdKaisya, string CdTenpo, decimal CdCstmr, string FgRyuui);
     }
 }
