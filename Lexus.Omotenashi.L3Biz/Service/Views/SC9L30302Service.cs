@@ -279,6 +279,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 同伴者画像パスリスト
         /// </summary>
         public IList<string> companionImages { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public Visitor()
+        {
+            companionImages = new List<string>();
+        }
     }
 
     /// <summary>
@@ -384,7 +392,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetVisitorInfo"));
             var dt = DbContext.SC9L30302.GetVisitorInfo(ck.KaisyaCd, ck.TenpoCd, chipKeys);
-            foreach (DataRow row in dt.Rows)
+            foreach (DataRow row in dt.Rows.AsParallel())
             {
                 var visitor = new Visitor();
 
@@ -514,6 +522,35 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public IEnumerable<Area> GetAllAreaData(CommonKey ck)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAllAreaData"));
+            var areaData = this.DbContext.SC9L30302.GetAreaData(ck.KaisyaCd, ck.TenpoCd, null);
+
+            var dict = CreateDict(areaData);
+            var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
+            SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.ENABLE_CAMERA);
+
+            foreach (var area in areaData.AsEnumerable())
+            {
+                // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
+                if (smm == null || smm.SettingValue.Trim() != "1")
+                    dict[area["CD_TAREA"].ToString()].cameraCd = string.Empty;
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return JoinVisitorInfo(ck, dict);
+        }
+
+        /// <summary>
         /// エリア単位情報取得
         /// </summary>
         /// <param name="ck"></param>
@@ -574,7 +611,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            return JoinVisitorInfo(ck, dict);
+            //return JoinVisitorInfo(ck, dict);
+            return dict.Values;
         }
 
         /// <summary>

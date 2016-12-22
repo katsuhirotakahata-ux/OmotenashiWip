@@ -158,6 +158,66 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public ActionResult GetAllAreaData()
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            try
+            {
+                var ret = Context.SC9L30302.GetAllAreaData(ck);
+                var l0context = new L0ServiceContext(FUNC_ID, Context);
+                var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd,
+                    ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE).Select(a => a.areaCd).ToArray());
+                var tableInfo = l0context.TenpoAreaService.GetTableCapacity(ck.KaisyaCd, ck.TenpoCd,
+                    ret.Where(a => a.seatAvailableCategory == L3Constant.DB.KB_DISPCAPA.EMPTY_TABLE_PEOPLE).Select(a => a.areaCd).ToArray());
+                foreach (var area in ret)
+                {
+                    if (available.Result == ReturnCode.SUCCESS)
+                    {
+                        var seat = Array.Find(available.FreeAreaData, s => s.Cd == area.areaCd.Trim());
+                        if (seat != null)
+                        {
+                            area.count = seat.EmptyTable;
+                        }
+                    }
+                    if (tableInfo.Result == ReturnCode.SUCCESS)
+                    {
+                        var seat = Array.Find(tableInfo.AreaData, a => a.Cd == area.areaCd.Trim());
+                        if (seat != null)
+                        {
+                            foreach (var ti in seat.TableData.Take(2))
+                            {
+                                area.tableSeatInfo[ti.Steat.ToString()] = ti.EmptyTable;
+                            }
+                        }
+                    }
+                }
+                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+                return Json(ret);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+
+        }
+
+        /// <summary>
         /// エリア単位データ取得
         /// </summary>
         /// <param name="areaCd"></param>

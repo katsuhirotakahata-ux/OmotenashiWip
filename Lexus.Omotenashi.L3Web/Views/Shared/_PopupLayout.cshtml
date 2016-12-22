@@ -24,79 +24,13 @@
         <!-- ヘッダー -->
         <header class="L3-Popup-Head">
             <div style ="position:relative;">
-                @{
-                    int BUTTON_CNT = 3;
-                    string btncloseid = "L3_btnPopUpClose";
-                    
-                    // ポップアップのサイズを取得
-                    int popupsize = 9;
-                    if (ViewBag.PopupSize != null) {
-                        popupsize = ViewBag.PopupSize;
-                    }
-
-                    // 表示するボタンの設定
-                    int btnhdnCnt = BUTTON_CNT;
-                    if (ViewBag.btnCnt != null) {
-                        btnhdnCnt = BUTTON_CNT - ViewBag.btnCnt;
-                    }
-                    string[] hdn = { "visibility:hidden;", "visibility:hidden;", "visibility:hidden;" };
-                    for (var i = 0; i < BUTTON_CNT - btnhdnCnt; i++)
-                    {
-                        if (i < hdn.Length){
-                            hdn[i] = string.Empty;
-                        }    
-                    }
-
-                    switch (popupsize)
-                    {
-                        case 0:      // ポップアップのサイズが大の時
-                            string btncloseid0 = btncloseid;
-                            <div style="position:absolute; margin-left:25% ;display:inline-block; width: 50%;">@ViewBag.Title</div>
-                            <div style="display:inline-block; width: 83%;"></div>
-                            <div style="display:inline-block; width: 15%;text-align:right;">
-                            @{
-                                for (var i = BUTTON_CNT ; 0 < i; i--)
-                                {
-                                    var id1 = "L3_btnPopupButon" + i;
-                                    var id1img = "L3_btnPopupButon" + i + "_img"; 
-                                    <div id="@id1" class="L3-btn L3-Popup-Head-btn" style="@hdn[i-1]">
-                                        <input id="@id1img" type="image" src="~/" />
-                                    </div>
-                                }
-                            }
-                                <div style="display:inline-block;">
-                                    <input id="@btncloseid0" type="image" class="L3-Popup-Head-btnClose" src="~/Image/close.png" />
-                                </div>
-                            </div>
-                            break;
-                        case 1:      // ポップアップのサイズが中の時
-                            break;
-                        case 2:      // ポップアップのサイズが小の時
-                            string btncloseid1 = btncloseid;
                             <div style="position:absolute; margin-left:26% ;display:inline-block; width: 50%;">@ViewBag.Title</div>
                             <div style="display:inline-block; width: 68%;"></div>
                             <div style="display:inline-block; width: 30%; text-align:right;">
-                            @{
-                                for (var i = BUTTON_CNT; 0 < i; i--)
-                                {
-                                    var id2 = "L3_btnPopupButon" + i; 
-                                    var id2img = "L3_btnPopupButon" + i + "_img"; 
-                                    <div id="@id2" class="L3-btn L3-Popup-Head-btn" style="@hdn[i-1]">
-                                        <input id="@id2img" type="image" src="~/" />
-                                    </div>
-                                }
-                            }
                                 <div style="display:inline-block;">
-                                    <input id="@btncloseid1" type="image" class="L3-Popup-Head-btnClose" src="~/Image/close.png" />
+                        <input id="L3_btnPopUpClose" type="image" class="L3-Popup-Head-btnClose" src="~/Image/close.png" />
                                 </div>
                             </div>
-                            break;
-                        default:
-                            break;
-                    }
-                    
-                }
-
             </div>
         </header>
 

@@ -73,7 +73,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     SELECT
                         ROWNUM ROW_ID, 
                     	L310T.CD_RTT,
-                    	L227T.CD_CSTMR,
+                        CASE WHEN L227T.CD_CSTMR IS NULL THEN L225T.CD_CSTMR ELSE L227T.CD_CSTMR END CD_CSTMR,
                         CASE WHEN L225T.FG_NEW =:FG_NEW THEN '新規お客様' ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUSE ELSE L225T.KN_SIYOSEI END END SEI,
                         CASE WHEN L225T.FG_NEW =:FG_NEW THEN ''         ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUME ELSE L225T.KN_SIYOMEI END END MEI,
                     	NVL(L226T.MJ_SKAOIMG, '') MJ_SKAOIMG,

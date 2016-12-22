@@ -390,8 +390,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         T1.DD_HKYOTEI,   -- 引渡年月日
                         T1.TM_HKYOTEI    -- 引渡時間
                       FROM
-                        (SELECT *
-                         FROM TVWL310T
+                        (SELECT
+                           TVWL310T.CD_KAISYA,
+                           TVWL310T.CD_TENPO,
+                           TVWL310T.CD_RTT,
+                           TVWL310T.CD_TABLENO,
+                           TVWL310T.NO_RCHIP,
+                           TVWL310T.CD_CSTMR,
+                           TVWL310T.KB_RCHIP,
+                           TVWL310T.KB_TSIJI,
+                           TVWL310T.KB_DELETE,
+                           TVWL310T.DT_NTEICYA
+                         FROM
+                           TVWL310T
                          WHERE 
                                TVWL310T.CD_KAISYA = :kaisyaCd
                            AND TVWL310T.CD_TENPO  = :tenpoCd

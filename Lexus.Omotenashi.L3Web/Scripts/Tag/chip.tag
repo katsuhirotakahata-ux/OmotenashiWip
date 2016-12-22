@@ -213,11 +213,7 @@
                 </div>
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
-                    <!-- 使用者名 -->
-                    <div class="L30302-row {rowFontSize}"
-                         if="{visitor.newFlag != '1' && visitor.same != '1'}">
-                        {visitor.userSei} {visitor.userMei}
-                    </div>
+
                     <!-- 氏名 -->
                     <div class="L30302-row {rowFontSize}">
                         <div if="{visitor.newFlag != '1'}">
@@ -227,6 +223,11 @@
                         <div if="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}">
                             新規お客様
                         </div>
+                    </div>
+                    <!-- 使用者名 -->
+                    <div class="L30302-row {rowFontSize}"
+                         if="{visitor.newFlag != '1' && visitor.same != '1'}">
+                      {visitor.userSei} {visitor.userMei}
                     </div>
                     <div class="L30302-row {rowFontSize}">
                         <span style="overflow: hidden; width: 40%; text-align: left;">
@@ -262,7 +263,7 @@
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.notesFlag == '1'}" src="{app.pathPrefix}/image/sc9l30302/Warning1.png"
+                        <img if="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
