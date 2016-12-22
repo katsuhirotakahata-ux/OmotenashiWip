@@ -1,4 +1,4 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L1Biz.Service.Interface;
 using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
@@ -911,3 +911,4 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
     }
 }
+
