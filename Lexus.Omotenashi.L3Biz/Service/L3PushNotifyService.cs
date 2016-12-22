@@ -529,7 +529,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // お見送り受付(AppleWatch)へ通知送信
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_SEND_OFF;
-            wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
+            var param = GetCommonParameter(cmnKey);
+            param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
+            wPush = SendNotify(pushId, funcId, cmnKey, param);
+            //wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
