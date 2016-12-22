@@ -224,6 +224,7 @@ OC9L00213.setModel = function (data) {
     //初期表示
     if ($('.faceList:not(.pac) span:first').length == 0) {
         $('.visitorinitInfo').show();
+        $('.inputRowBoxArea').children('.inputRowBox1').off();
     } else {
         if (OC9L00213.CustomerId == null || $('#' + OC9L00213.CustomerId).length == 0) {
             $('.faceList:not(.pac) span:first').click();
@@ -306,6 +307,7 @@ delbtnClick = function (e) {
         var target = $('.faceList:not(.pac):not(.hidden) span:first');
         if ($(target).length == 0) {
             $('.visitorinitInfo').show();
+            $('.inputRowBoxArea').children('.inputRowBox1').off();
         } else {
             $(target).click();
         }
@@ -383,6 +385,7 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
     }
 
     var visitorhtml = $('<div class="visitorInfo added hidden"></div>').html($('.visitorinitInfo').html())
+    $('input', visitorhtml).prop("disabled", false);
     $('.faceImg', visitorhtml).attr('src', limgPath);
     if (dropVal == 0) {
         $('#kanasei', visitorhtml).val($('#common-details-meiginin-kana').html());
