@@ -249,9 +249,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
 
 
             /// <summary>
-            /// CustomerInfoタグ用のプロパティ
+            /// outCustomerInfoタグ用のプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CustomerInfo", IsNullable = false)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "outCustomerInfo", IsNullable = false)]
             public List<CustomerInfo> CustomerInfo
             {
                 get { return outCustomerInfo; }
