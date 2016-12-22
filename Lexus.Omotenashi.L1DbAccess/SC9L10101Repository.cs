@@ -54,6 +54,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.KJ_RIKUSIM");
                 sql.AppendLine("     , TVWL101T.KB_NOSYASYU");
                 sql.AppendLine("     , TVWL101T.CD_NOGYOTAI");
+                sql.AppendLine("     , TVWL101T.CD_NOGYOTAID");
                 sql.AppendLine("     , TVWL101T.NO_NOSEIRI");
                 sql.AppendLine("     , TVWL101T.MJ_SYAMEI");
                 sql.AppendLine("     , TVWL101T.KJ_COLOR");

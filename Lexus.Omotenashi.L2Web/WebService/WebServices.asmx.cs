@@ -95,9 +95,23 @@ namespace Lexus.Omotenashi.L2Web.WebService
         private const string ResultCodeCheckError_FgToho = "1004";
 
         /// <summary>
+        /// 終了コード：排他エラー
+        /// </summary>
+        private const string ResultCodeCheckError_Exclusive = "5001";
+
+        /// <summary>
         /// 終了コード：データ必須チェック：来店通知テーブル
         /// </summary>
         private const string ResultCode_DataRequired = "1101";
+
+        /// <summary>
+        /// 受付ｽﾃｰﾀｽ「00：未処理」
+        /// </summary>
+        private const string CONST_UKETSUKECODE_00 = "00";
+        /// <summary>
+        /// 受付ｽﾃｰﾀｽ「10：お出迎え中」
+        /// </summary>
+        private const string CONST_UKETSUKECODE_10 = "10";
 
         #region 機能ID
         /// <summary>
@@ -1156,13 +1170,29 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     //リクエストXML.キャンセルフラグ<>1の場合
                     if (!CONST_FGCANCEL_YES.Equals(xmlData.FgCancel))
                     {
+                        if (dto.CdUkest != CONST_UKETSUKECODE_00)
+                        {
+                            //終了コード「5001」を設定し処理を終了する
+                            resultCode = ResultCodeCheckError_Exclusive;
+                        }
+                        else
+                        {
                         // お出迎え対応スタッフ情報の更新
                         resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData);
                     }
+                    }
+                    else
+                    {
+                        if (dto.CdUkest != CONST_UKETSUKECODE_10 || xmlData.WelcomeStaffCode != dto.CdWelst)
+                        {
+                            //終了コード「5001」を設定し処理を終了する
+                            resultCode = ResultCodeCheckError_Exclusive;
+                        }
                     else
                     {
                         //リクエストXML.キャンセルフラグ＝1の場合
                         resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
+                        }
                     }
 
                     // トランザクション終了[コミット]

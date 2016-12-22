@@ -100,6 +100,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string CdNogyotai { get; set; }
 
         /// <summary>
+        /// 登録NO業態コード(表示)
+        /// </summary>
+        [Column("CD_NOGYOTAID")]
+        public string CdNogyotaid { get; set; }
+
+        /// <summary>
         /// 登録NO整理番号
         /// </summary>
         [Column("NO_NOSEIRI")]
