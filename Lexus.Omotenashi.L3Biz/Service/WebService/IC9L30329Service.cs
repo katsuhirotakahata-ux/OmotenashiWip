@@ -124,11 +124,18 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>顧客情報</returns>
         public IC9L30329CustomerInfoData GetCustomerInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, string customerId)
         {
-            // 顧客情報の取得
+            // 顧客情報の取得（客リストの基準）
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCustomerInfo"));
             IC9L30329CustomerInfoDataDTO customerDTO = DbContext.IC9L30329.GetCustomerInfo(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetCustomerInfo"));
 
+            if (customerDTO.CustomerID == null) {   // 客リストにデータが存在しない場合
+
+                // 顧客情報の取得（来店通知の名義人基準）
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCustomerInfoMeigi"));
+                customerDTO = DbContext.IC9L30329.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
+                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetCustomerInfoMeigi"));
+            }
             // 変換
             IC9L30329CustomerInfoData customer = new IC9L30329CustomerInfoData();
             DbUtil.SetDTOValueFromDTO<IC9L30329CustomerInfoData, IC9L30329CustomerInfoDataDTO>(customer, customerDTO);
