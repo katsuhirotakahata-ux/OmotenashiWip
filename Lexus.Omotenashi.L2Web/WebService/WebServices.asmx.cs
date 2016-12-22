@@ -1208,6 +1208,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         //来店表示（管理モニター）への通知
                         parameters.Add("CAMERACODE", dto.CdGcamera.Trim());
                         parameters.Add("TUTI", dto.CdRtt.ToString());
+                        parameters.Add("FGCANCEL", xmlData.FgCancel);
                         l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.KaisyaCode, xmlData.TenpoCode.PadRight(3, ' '), "2200", parameters);
                     }
                 }
