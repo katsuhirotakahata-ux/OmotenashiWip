@@ -69,6 +69,7 @@
     <Compile Include="DTO\Transaction\VisitorTenpoInfoT_DTO.cs" />
     <Compile Include="DTO\PushNotify_DTO.cs" />
     <Compile Include="DTO\SC9L30604_DTO.cs" />
+    <Compile Include="Interface\Api\IVehicleDeliveryRepository.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
@@ -89,6 +90,7 @@
     <Compile Include="L3BaseRepository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repository\Api\VehicleDeliveryRepository.cs" />
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
     <Compile Include="Repository\Views\SC9L30403Repository.cs" />
