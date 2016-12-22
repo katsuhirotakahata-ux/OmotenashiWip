@@ -74,8 +74,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                         ROWNUM ROW_ID, 
                     	L310T.CD_RTT,
                     	L227T.CD_CSTMR,
-                        CASE WHEN L225T.FG_NEW =:FG_NEW THEN '新規顧客' ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUSE ELSE L225T.KN_SIYOSEI END END SEI,
-                        CASE WHEN L225T.FG_NEW =:FG_NEW THEN ''         ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUME ELSE L225T.KN_SIYOMEI END END MEI,
+                        CASE WHEN L225T.FG_NEW =:FG_NEW THEN '新規顧客' ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUSE ELSE L225T.KN_SIYOSEI END SEI,
+                        CASE WHEN L225T.FG_NEW =:FG_NEW THEN ''         ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUME ELSE L225T.KN_SIYOMEI END MEI,
                     	NVL(L226T.MJ_SKAOIMG, '') MJ_SKAOIMG,
                     	L225T.FG_RYUUI 
                     FROM 
@@ -118,15 +118,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 //  L310T.CD_RTT DESC ";
                 #endregion
 
-                cmd.CommandText += blnlimit ? @") WHERE ROW_ID BETWEEN :START AND :END " : string.Empty;
+                cmd.CommandText += blnlimit ? @") WHERE ROW_ID BETWEEN :aSTART AND :aEND " : string.Empty;
 
                 // パラメータ設定
                 if (blnlimit)
                 {
                     decimal decStart = decimal.Parse(startindex);
                     decimal decEnd = decStart + decimal.Parse(getcount);
-                    cmd.Add(":START", decStart);
-                    cmd.Add(":END", decEnd);
+                    cmd.Add(":aSTART", decStart);
+                    cmd.Add(":aEND", decEnd);
                 }
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);

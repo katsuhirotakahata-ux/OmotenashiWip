@@ -38,7 +38,7 @@ var L30604Const;
         Setting: {            
             BaseUrl: '',     /* アプリケーションのベースURL */
             Action: {        /* Action URL @namespace       */
-                Commit: '',  /* 回送指示登録                */
+                KaisoCancel: '',  /* 回送指示登録                */
             }
          }
     },
@@ -85,7 +85,7 @@ var L30604Const;
             /* 処理中パネル表示 */
             L30604.LoadStart();
             
-            L3Common.post(L30604Model.Setting.Action.Commit,
+            L3Common.post(L30604Model.Setting.Action.KaisoCancel,
             {
                 kaisyaCd: L30604Model.KaisyaCd,
                 TenpoCd: L30604Model.TenpoCd,

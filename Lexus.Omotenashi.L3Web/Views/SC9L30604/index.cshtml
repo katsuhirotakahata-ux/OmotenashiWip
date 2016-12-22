@@ -14,22 +14,19 @@
 @section scripts {
     <script src="@Url.Content("~/Scripts/SC9L30604.js")"></script>
     <script type="text/javascript">
-
-        L30604Model.Setting.Action.Commit = '@Url.Action("Commit")';
-        L30604Model.KaisyaCd = @Model.cdKaisya
-        L30604Model.TenpoCd = @Model.cdTenpo
-        L30604Model.vclId = @Model.idVehicle
-        L30604Model.orgParkAreaCd = @Model.orgParkAreaCd
-        L30604Model.dstParkAreaCd = @Model.dstParkAreaCd
-        L30604Model.cdAnsSyain = @Model.cdAnsSyain
+        /* パラメータ設定 */
+        L30604Model.Setting.Action.KaisoCancel = '@Url.Action("KaisoCancel")';
+        L30604Model.KaisyaCd = '@ViewBag.cdKaisya'
+        L30604Model.TenpoCd = '@ViewBag.cdTenpo'
+        L30604Model.vclId = @ViewBag.idVehicle
+        L30604Model.orgParkAreaCd = '@Model.orgParkAreaCd'
+        L30604Model.dstParkAreaCd = '@Model.dstParkAreaCd'
+        L30604Model.cdAnsSyain = '@Model.cdAnsSyain'
 
         /* エラーメッセージ */
         L30604Model.errMsg[0] = '@ViewBag.ErrMsg0';
-
     </script>
-
 }
-
 
 <!-- Loading -->
 <div id="L30604-divLoadingIcon" style="display:none">
@@ -70,7 +67,7 @@
         <div class="L30604-row8">
             回送車：@Model.ansSyainName
             @{
-                if(Model.flgAnsSyain != "1"){
+                if(Model.flgAnsSyain == "1"){
                     <input id="L30604-checkImg" type="image" src="Image/check1.png"/>
                 }
             }

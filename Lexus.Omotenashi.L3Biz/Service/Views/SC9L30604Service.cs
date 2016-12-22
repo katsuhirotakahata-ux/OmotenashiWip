@@ -30,7 +30,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
     public class SC9L30604Service : BaseService<L3ServiceContext, L3DbAccessContext>, ISC9L30604Service
     {
         #region 変数
-
         #endregion
 
         #region 定数
@@ -52,6 +51,39 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         #endregion
 
         #region メソッド
+
+        /// <summary>
+        /// 回送車両の情報を取得する
+        /// </summary>
+        /// <param name="CdKaisya"></param>
+        /// <param name="CdTenpo"></param>
+        /// <param name="rttId"></param>
+        /// <param name="noChip"></param>
+        /// <returns></returns>
+        public SC9L30604Model GetKaisoVehicleInfo(string CdKaisya, string CdTenpo, decimal vclId)
+        {
+            SC9L30604Model ret = new SC9L30604Model();
+
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            // 会社コード
+            if (string.IsNullOrEmpty(CdKaisya))
+                throw new ArgumentException("Argment Err (SC9L30604:GetKaisoVehicleInfo  kaisyaCd)");
+
+            // 店舗コード
+            if (string.IsNullOrEmpty(CdTenpo))
+                throw new ArgumentException("Argment Err (SC9L30604:GetKaisoVehicleInfo  CdTenpo)");
+
+            // 詳細画面で必要なパラメータをDBから取得
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetParameter"));
+            SC9L30604_DTO rData = this.DbContext.SC9L30604.GetKaisoViechleInfo(CdKaisya, CdTenpo, vclId);
+            ret.setParameter(rData);
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+
+            return ret;
+        }
+
         #endregion
     }
 }

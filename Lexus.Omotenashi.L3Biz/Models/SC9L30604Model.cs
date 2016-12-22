@@ -1,5 +1,6 @@
 ﻿using System.Runtime.Serialization;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
@@ -92,6 +93,36 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 回送社員ありフラグ
         /// </summary>
         public string flgAnsSyain { get; set; }
+
+        public void setParameter(SC9L30604_DTO dto){
+
+            // 車両・顧客
+            this.vclName = dto.vclName;                    // 車名
+            this.vclColor = dto.vclColor;                  // 車色
+            this.noPlate  =  dto.vclRikusim + "  " +  dto.vclNoSyasyu + "  " +  dto.vclGyoutai + "  " +  dto.vclNoSeiri; // ナンバープレート
+            //this.cstmrName =
+
+            // 来店情報
+            this.dtHikiwatashi = dto.ddUmodori;            // 引渡し予定日
+            if (dto.ddUmodori.Length >= 8)
+                this.dtHikiwatashi = this.dtHikiwatashi.Substring(4, 2) + "/" + this.dtHikiwatashi.Substring(6, 2);
+
+            this.tmHikiwatashi = dto.tmUmodori;            // 引渡し予定時間
+            if (dto.ddUmodori.Length >= 4)
+                this.tmHikiwatashi = this.tmHikiwatashi.Substring(0, 2) + ":" + this.tmHikiwatashi.Substring(2, 2);
+
+            // 回送情報
+            this.orgParkAreaCd = dto.cdOrgParkingArea;  　 // 回送元駐車場コード
+            this.orgParkAreaName = dto.mjOrgParkingArea;   // 回送元駐車場名称
+            this.dstParkAreaCd = dto.cdDstParkingArea; 　  // 回送先駐車場コード
+            this.dstParkAreaName = dto.mjDstParkingArea;   // 回送先駐車場名称
+            this.dtInstraction = dto.dtKaisoSiji;          // 回送指示時間
+            this.cdAnsSyain = dto.cdKSyain;                // 回送応対社員コード
+            this.ansSyainName = dto.kjSyainMei;            // 回送応対社員名
+            this.flgAnsSyain = "0";                        // チェックアイコン非表示表示
+            if (string.IsNullOrEmpty(this.cdAnsSyain) == false)
+                this.flgAnsSyain = "1";                    // チェックアイコン表示
+        }
     }
     #endregion
 }
