@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -204,6 +204,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("  FROM TVWL221M");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("   AND MJ_SRSIYO = '1'");
+                sql.AppendLine("   AND MJ_SIYO = '1'");
                 sql.AppendLine(" ORDER BY CD_MOKUTEKI");
 
                 command.CommandText = sql.ToString();
@@ -465,3 +467,4 @@ namespace Lexus.Omotenashi.L1DbAccess
         #endregion
     }
 }
+

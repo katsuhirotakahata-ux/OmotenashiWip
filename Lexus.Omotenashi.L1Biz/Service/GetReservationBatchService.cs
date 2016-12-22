@@ -1,4 +1,4 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L1Biz.Service.Interface;
 using Lexus.Omotenashi.L1DbAccess;
 using Lexus.Omotenashi.L1DbAccess.DTO;
@@ -136,12 +136,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // SMB予約ID
             update.CdSmbyoyaku = dto.CDRAITENID.PadLeft(raitenIdItemLength, '0');
 
-            // 顧客ID検索
-            GetCstmr(dto, yobiList, codeKubunList);
+            // おもてなし_顧客基本
+            CreateKokyaku(dto, yobiList, codeKubunList);
             update.CdCstmr = dto.CDCSTMR.HasValue ? dto.CDCSTMR.ToString() : string.Empty;
 
-            // 車両ID検索
-            GetVcl(dto);
+            // おもてなし_車両基本
+            CreateSyaryo(dto);
             update.CdVcl = dto.CDVCL.HasValue ? dto.CDVCL.ToString(): string.Empty;
 
             // 顧客車両関連付
@@ -666,63 +666,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
 
         /// <summary>
-        /// おもてなし車両IDを取得しdtoのCDVCLに格納する。なければ新規作成してから格納する。
+        /// OmotenashiSyaryoServiceでおもてなし_車両基本を作成してもらい、設定された車両IDをdto.CDVCLへ格納する
         /// </summary>
         /// <param name="dto"></param>
-        private void GetVcl(GetReservationBatchDTO dto)
+        private void CreateSyaryo(GetReservationBatchDTO dto)
         {
             if (!dto.CDCSTMR.HasValue)
             {
                 return;
             }
 
-            var vclResult = GetTVWL011(dto.CDNORIKUSI, dto.KBNOSYASYU, dto.CDNOGYOTAI, dto.NONOSEIRI);
-            if (vclResult.Any())
-            {
-                var result = vclResult.FirstOrDefault();
-                if (result != null)
-                {
-                    dto.CDVCL = result.CdVcl;
-                }
-            }
-            else
-            {
-                if (!string.IsNullOrWhiteSpace(dto.CDOKYAKU))
-                {
-                    CreateSyaryo(dto);
-                }
-            }
-        }
-
-        /// <summary>
-        /// おもてなし顧客IDを取得しdtoのCDCSTMRに格納する。なければ新規作成してから格納する。
-        /// </summary>
-        /// <param name="dto">バッチ処理dto</param>
-        /// <param name="yobiList">顧客予備区分リスト</param>
-        /// <param name="codeKubunList">コード区分リスト</param>
-        private void GetCstmr(GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList)
-        {
-            if (string.IsNullOrEmpty(dto.CDOKYAKU))
-            {
-                return;
-            }
-            decimal? cstmr = GetTVWL010(dto.CDOKYAKU);
-            if (cstmr.HasValue)
-            {
-                dto.CDCSTMR = cstmr.Value;
-            }
-            else
-            {
-                CreateKokyaku(dto, yobiList, codeKubunList);
-            }
-        }
-
-        /// <summary>
-        /// OmotenashiSyaryoServiceでおもてなし_車両基本を作成してもらい、設定された車両IDをdto.CDVCLへ格納する
-        /// </summary>
-        /// <param name="dto"></param>
-        private void CreateSyaryo(GetReservationBatchDTO dto)
-        {
             L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
             OmotenashiSyaryoModel syaryoModel = new OmotenashiSyaryoModel()
             {
@@ -752,8 +705,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         /// <param name="dto">バッチ処理dto</param>
         /// <param name="yobiList">顧客予備区分リスト</param>
+        /// <param name="codeKubunList">コード区分リスト</param>
         private void CreateKokyaku(GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList)
         {
+            if (string.IsNullOrEmpty(dto.CDOKYAKU))
+            {
+                return;
+            }
+
             OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
             {
                 CdCstmr = 0,
@@ -881,41 +840,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
 
         /// <summary>
-        /// 基幹顧客IDでおもてなし_顧客基本を検索する
-        /// </summary>
-        /// <param name="cdokyaku">基幹顧客ID</param>
-        /// <returns></returns>
-        private decimal? GetTVWL010(string cdokyaku)
-        {
-            if (string.IsNullOrEmpty(cdokyaku))
-            {
-                return null;
-            }
-            L0DbAccess.DTO.TVWL010TDTO dto = this.DbContext.GetReservationBatch.GetCustomer(cdokyaku);
-            if (dto == null)
-            {
-                return null;
-            }
-            else
-            {
-                return dto.CdCstmr;
-            }
-        }
-
-        /// <summary>
-        /// おもてなし_車両基本を検索する
-        /// </summary>
-        /// <param name="cdnorikusi">登録ＮＯ陸支コード</param>
-        /// <param name="kbnosyasyu">登録ＮＯ車種区分</param>
-        /// <param name="cdnogyotai">登録ＮＯ業態コード</param>
-        /// <param name="nonoseiri">登録ＮＯ整理番号</param>
-        /// <returns></returns>
-        private List<L0DbAccess.DTO.TVWL011TDTO> GetTVWL011(string cdnorikusi, string kbnosyasyu, string cdnogyotai, string nonoseiri)
-        {
-            return this.DbContext.GetReservationBatch.GetVclList(cdnorikusi, kbnosyasyu, cdnogyotai.PadRight(3), nonoseiri);
-        }
-
-        /// <summary>
         /// 顧客予備区分設定情報
         /// </summary>
         private class YobiKubun
@@ -987,3 +911,4 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
     }
 }
+

@@ -33,6 +33,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// </summary>
         /// <param name="ck"></param>
         /// <returns></returns>
+        IEnumerable<Area> GetAllAreaData(CommonKey ck);
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
         int GetDelayAlertTime(CommonKey ck);
         /// <summary>
         /// 

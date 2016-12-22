@@ -94,7 +94,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":DT_YOYAKU", yoyakuDt);
                 command.Add(":KJ_RIKUSIM", rikusiMe);
                 command.Add(":KB_NOSYASYU", syasyuKb);
-                command.Add(":CD_NOGYOTAI", gyotaiCd);
+                command.Add(":CD_NOGYOTAI", gyotaiCd.PadRight(3));
                 command.Add(":NO_NOSEIRI", seiriNo);
             }
             else
