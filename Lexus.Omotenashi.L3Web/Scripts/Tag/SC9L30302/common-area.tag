@@ -195,7 +195,7 @@
             </div>
             <!-- バッジ -->
             <div if="{alertCount > 0}" style="float: left; height: auto; width:48px; position: relative;">
-                <img style="height: 32px; width: 32px;" src="/L3/image/sc9l30302/Info1.png"/>
+                <img style="height: 32px; width: 32px;" src="image/sc9l30302/Info1.png"/>
                 <div class="L3-Drop-Shadow L30302-icons">
                     <span>{alertCount}</span>
                 </div>
@@ -228,7 +228,7 @@
              disable="{!isScroll}"
              onclick="{_onClickUp}">
             <img class="L30302-scroll-image L30302-scroll-image-up" if="{isScroll}"
-                 src="/L3/image/UpArrow1.png"></img>
+                 src="image/UpArrow1.png"></img>
         </div>
         <!-- お客様チップ表示エリア -->
         <div class="L30302-block L30302-chip-area" style="width: {visitorWidth}px;">
@@ -248,7 +248,7 @@
              disable="{!isScroll}"
              onclick="{_onClickDown}">
             <img class="L30302-scroll-image L30302-scroll-image-down" if="{isScroll}"
-                 src="/L3/image/UpArrow1.png"></img>
+                 src="image/UpArrow1.png"></img>
         </div>
     </div>
 

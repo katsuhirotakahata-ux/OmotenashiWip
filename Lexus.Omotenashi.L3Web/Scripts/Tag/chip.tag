@@ -263,7 +263,7 @@
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.notesFlag == '1'}" src="{app.pathPrefix}/image/sc9l30302/Warning1.png"
+                        <img if="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
