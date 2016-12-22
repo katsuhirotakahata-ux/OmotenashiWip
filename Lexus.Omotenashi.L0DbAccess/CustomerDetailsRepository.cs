@@ -278,14 +278,53 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 最新入庫日を取得します。
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <returns>最新入庫日</returns>
+        public DateTime GetLastEnterTheShedDate(decimal cdVcl, decimal cdCstmr)
+        {
+            string sql =
+                "SELECT m18.DD_SAISINNK "
+              + "FROM TVWL011T t11 "
+              + "JOIN TVWL010T t10 "
+              + "  ON t10.CD_CSTMR = t11.CD_CSTMR "
+              + "JOIN TBAZ018M@ai21j m18 "
+              + "  ON m18.CD_KAISYA = t11.CD_KAISYA "
+              + " AND m18.CD_OKYAKU = t10.CD_DCSTMR "
+              + " AND m18.CD_NORIKUSI = t11.CD_NORIKUSI "
+              + " AND m18.KB_NOSYASYU = t11.KB_NOSYASYU "
+              + " AND m18.CD_NOGYOTAI = t11.CD_NOGYOTAI "
+              + " AND m18.NO_NOSEIRI = t11.NO_NOSEIRI "
+              + "WHERE t11.CD_VCL = :CD_VCL "
+              + "  AND t11.CD_CSTMR = :CD_CSTMR ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            DateTime date = DateTime.MinValue;
+            if (dt.Rows.Count == 1 && !dt.Rows[0].IsNull(0))
+            {
+                DateTime.TryParse(dt.Rows[0][0].ToString(), out date);
+            }
+            return date;
+        }
+
+        /// <summary>
         /// eケア情報を取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
-        /// <param name="date">6カ月前の日付</param>
+        /// <param name="date">取得基準の日付</param>
         /// <returns>eケア情報</returns>
-        public List<ECareDTO> GetECareList(string cdKaisya, decimal cdVcl, decimal cdCstmr, string date)
+        public List<ECareDTO> GetECareList(string cdKaisya, decimal cdVcl, decimal cdCstmr, DateTime date)
         {
             string sql =
                 "SELECT TVWL901T.DT_WNGHASEI "
@@ -308,7 +347,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_VCL", cdVcl);
             command.Add(":CD_CSTMR", cdCstmr);
-            command.Add(":DT_WNGHASEI", date);
+            command.Add(":DT_WNGHASEI", date.ToString("yyyyMMdd"));
 
             var dt = new DataTable();
             this.Fill(dt, command);

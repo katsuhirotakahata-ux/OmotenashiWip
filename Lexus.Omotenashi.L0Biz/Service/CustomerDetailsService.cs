@@ -322,8 +322,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             var data = new CustomerDetailsECareListModel();
 
-            // 半月前の日付を取得
-            string date = DateTime.Now.AddMonths(-6).ToString("yyyyMMdd");
+            // 半年前まはた最新入庫日のどちらか新しい日付を取得
+            DateTime date = DateTime.Now.AddMonths(-6);
+            DateTime lastDate = DbContext.CustomerDetails.GetLastEnterTheShedDate(cdVcl, cdCstmr);
+            if (date < lastDate)
+            {
+                date = lastDate;
+            }
             var eCareList = DbContext.CustomerDetails.GetECareList(cdKaisya, cdVcl, cdCstmr, date);
             foreach (var eCareDto in eCareList)
             {
@@ -476,7 +481,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var yoyakuDate = DateTime.Parse(string.Format("{0}/{1}/{2}",
                 dto.DtYoyaku.Substring(0, 4), dto.DtYoyaku.Substring(4, 2), dto.DtYoyaku.Substring(6, 2)));
             var cstmr = this.DbContext.CustomerDetails.GetCustomer(reserve.CdCstmr);
-            if (cstmr != null && string.IsNullOrWhiteSpace(cstmr.CdDcstmr))
+            if (cstmr != null && !string.IsNullOrWhiteSpace(cstmr.CdDcstmr))
             {
                 var birth = this.DbContext.CustomerDetails.GetCustomerBirthday(cstmr.CdKaisya, cstmr.CdDcstmr);
                 if (birth != null && IsBirthdayWithinOneWeek(birth, yoyakuDate))
@@ -498,8 +503,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // eケアフラグの設定
-            // TODO: 最新入庫日判定はeケア部品の修正に合わせる
-            string date = yoyakuDate.AddMonths(-6).ToString("yyyyMMdd");
+            DateTime date = yoyakuDate.AddMonths(-6);
+            DateTime lastDate = DbContext.CustomerDetails.GetLastEnterTheShedDate(reserve.CdVcl, reserve.CdCstmr);
+            if (date < lastDate)
+            {
+                date = lastDate;
+            }
             var eCareList = DbContext.CustomerDetails.GetECareList(reserve.CdKaisya, reserve.CdVcl, reserve.CdCstmr, date);
             if (eCareList.Count == 0)
             {
