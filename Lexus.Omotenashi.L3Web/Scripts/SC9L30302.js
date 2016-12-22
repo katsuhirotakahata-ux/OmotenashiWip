@@ -783,12 +783,14 @@ var closePopUpTeicyaJisseki;
                             cstmrId: v.cstmrId
                         });
                     q.done(function (res) {
-                        v.companionImages = res;
-                        app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
-                            {
-                                rttId: v.id,
-                                chipNo: v.chipNo
-                            });
+                        if (res instanceof Array) {
+                            v.companionImages = res;
+                            app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
+                                {
+                                    rttId: v.id,
+                                    chipNo: v.chipNo
+                                });
+                        }
                     });
                 });
             });

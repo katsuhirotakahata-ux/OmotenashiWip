@@ -570,7 +570,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (Int32.TryParse(rttId, out id))
                 {
                     var ck = CreateCommonKey();
-                    var ret = Context.SC9L30302.GetAreaCode(ck, id);
+                    var ret = Context.SC9L30302.GetAreaCode(ck, id).Distinct();
                     return Json(ret);
                 }
                 else
@@ -595,11 +595,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 if (Decimal.TryParse(rttId, out id) && Decimal.TryParse(cstmrId, out cstmr))
                 {
                     var ck = CreateCommonKey();
-                    var ret = Context.SC9L30302.GetCompanionImage(ck, id, cstmr);
+                    var ret = Context.SC9L30302.GetCompanionImage(ck, id, cstmr).ToList();
                     return Json(ret);
                 }
                 else
-                    return new EmptyResult();
+                    return Json(new string[] {});
             });
             return Wrapper(func);
         }
