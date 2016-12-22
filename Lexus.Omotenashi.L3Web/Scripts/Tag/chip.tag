@@ -206,18 +206,14 @@
             <!-- 上段 -->
             <div style="display: flex; width: 100%; height: auto; flex-direction: row; justify-content: space-between;">
                 <!-- 同伴者写真 -->
-                <div style="display: flex; flex-direction: column;">
+                <div style="display: flex; flex-direction: column;" if="{visitor.companionImages instanceof Array}">
                     <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 2)}"
                          src="{L3Common.isNullOrEmpty(img) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + img}"
                          draggable="false"/>
                 </div>
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
-                    <!-- 使用者名 -->
-                    <div class="L30302-row {rowFontSize}"
-                         if="{visitor.newFlag != '1' && visitor.same != '1'}">
-                        {visitor.userSei} {visitor.userMei}
-                    </div>
+
                     <!-- 氏名 -->
                     <div class="L30302-row {rowFontSize}">
                         <div if="{visitor.newFlag != '1'}">
@@ -227,6 +223,11 @@
                         <div if="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}">
                             新規お客様
                         </div>
+                    </div>
+                    <!-- 使用者名 -->
+                    <div class="L30302-row {rowFontSize}"
+                         if="{visitor.newFlag != '1' && visitor.same != '1'}">
+                      {visitor.userSei} {visitor.userMei}
                     </div>
                     <div class="L30302-row {rowFontSize}">
                         <span style="overflow: hidden; width: 40%; text-align: left;">

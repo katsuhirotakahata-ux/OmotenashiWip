@@ -213,7 +213,7 @@
                     </div>
                 </div>
                 <!-- 同伴者写真 -->
-                <div class="L30302-row" style="justify-content: flex-start;  width: 100%; margin: 0;">
+                <div class="L30302-row" style="justify-content: flex-start;  width: 100%; margin: 0;" if="{visitor.companionImages instanceof Array}">
                     <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 5)}"
                          src="{L3Common.isNullOrEmpty(img) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + img}"
                          draggable="false"/>
