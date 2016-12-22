@@ -92,7 +92,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("  FROM TVWL227T L227T                           -- 来店_客リスト ");
                 sql.AppendLine(" INNER JOIN TVWL225T L225T                   -- 来店通知 ");
                 sql.AppendLine("    ON L225T.CD_RTT      = L227T.CD_RTT ");
-                sql.AppendLine("   AND L227T.CD_CSTMR    = L227T.CD_CSTMR ");
+                sql.AppendLine("   AND L225T.CD_CSTMR    = L227T.CD_CSTMR ");
                 sql.AppendLine("   AND L225T.CD_KAISYA   = :CD_KAISYA ");
                 sql.AppendLine("   AND L225T.CD_TENPO    = :CD_TENPO ");
                 sql.AppendLine("   AND L227T.CD_RTT      = :CD_RTT ");

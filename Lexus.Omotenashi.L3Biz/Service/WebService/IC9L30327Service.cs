@@ -196,6 +196,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 createRespDetail.CustomerList.Index = "0";
             }
+            else if (!string.IsNullOrEmpty(xmlData.Detail.Index))
+            {
+                createRespDetail.CustomerList.Index = xmlData.Detail.Index;
+            }
             else
             {
                 createRespDetail.CustomerList.Index = "";
