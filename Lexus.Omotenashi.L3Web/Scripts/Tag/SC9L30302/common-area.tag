@@ -149,6 +149,7 @@
          margin: 0;
          overflow-y: scroll;
          padding: 0;
+         position: relative;
      }
      /* お客様チップ + お客様位置チップ */
      .L30302-visitor {
@@ -180,12 +181,44 @@
          -webkit-transform: rotate(180deg);
          transform: rotate(180deg);
      }
+     .L30302-loading {
+         background-image: "image/LoadingIcon.png";
+         background:
+     }
+     /* 画面ローディング */
+     .L30302-divLoadingIcon {
+         display: flex;
+         flex-direction: row;
+         left: 0px;
+         top: 0px;
+         width: 100%;
+         height: 100%;
+         position: absolute;
+         z-index: 100;
+         opacity: 0.6;
+         background-color: black;
+         -webkit-tap-highlight-color: #000000;
+         border-radius: 5px;
+         justify-content: center;
+         align-items: center;
+     }
+     
+     .L30302-imgLoadingIcon {
+         animation: LoadingAnimation 2s linear infinite;
+         flex: 0 0 auto;
+         width: 75px;
+         height: 75px;
+     }
     </style>
 
     <div class="L3-Size-Max L30302-block L30302-area L3-Drop-Shadow {backColor}"
          ondrop="{_onDrop}" ondragenter="{_onDragEnter}"
          ondragover="{_onDragEnter}" ondragleave="{_onDragLeave}"
          style="max-height: {maxHeight}px;">
+        <!-- Loading -->
+        <div class="L30302-divLoadingIcon" if="{isLoading}">
+            <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png">
+        </div>
         <!-- タイトル -->
         <div class="L30302-block L30302-title-area L3-Drop-Shadow {titleColor}">
             <!-- カメラアイコン -->
@@ -541,13 +574,14 @@
      ///
 
      // optsからメンバー変数に値を格納
-     if (opts.tarea === undefined)
+     if (L3Common.isNullOrEmpty(opts.tarea) || opts.tarea == '')
         return;
      self.areaCd = opts.tarea;
      self.category = opts.category;   // 店内エリア区分:店内エリアのコード値
      self.area = self.app.areas[self.areaCd];
      self.name = self.area.name;
      self.maxHeight = 490 * self.area.rowSpan + (self.area.rowSpan - 1) * 10;
+     self.isLoading = self.area.isLoading;
 
      // タイトル背景色設定
      switch(self.area.category) {
@@ -603,6 +637,11 @@
       * ドロップイベント
       */
      self._onDrop = function(eventArg) {
+         if (self.isLoading) {
+             eventArg.dataTransfer.dropEffect = 'none';
+             return;
+         }
+
          var data = JSON.parse(eventArg.dataTransfer.getData('text'));
          if ('rttId' in data) {
              var result = self.visitors.find(function(elm) {
@@ -724,6 +763,7 @@
              self.area = self.app.areas[self.areaCd];
              self.visitors = self.app.areas[self.areaCd].visitors;
              self.scrollIndex = 0;
+             self.isLoading = self.app.areas[self.areaCd].isLoading;
              self.refresh();
          }
      });

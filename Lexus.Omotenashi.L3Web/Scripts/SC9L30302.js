@@ -475,6 +475,10 @@ var closePopUpTeicyaJisseki;
              * テーブル情報
              */
             this.tables = [];
+            /**
+             * 読み込み中フラグ
+             */
+            this.isLoading = false;
         },
 
         /**
@@ -544,7 +548,7 @@ var closePopUpTeicyaJisseki;
         self.post = function (url, data) {
             var p = L3Common.post(url, data);
             p.always(function () {
-                self.log.info('0000', 'POST:' + url + ', DATA:' + data.toString(), data);
+                self.log.info('0000', 'POST:' + url, data);
             });
             return p;
         };
@@ -772,11 +776,10 @@ var closePopUpTeicyaJisseki;
                     areaCd: areaCd
                 });
             p.done(function (response) {
-                app.areas[areaCd].visitors = response.visitors;
-                app.areas[areaCd].kbManseki = response.kbManseki;
-                app.areas[areaCd].tableSeatInfo = response.tableSeatInfo;
-
-                app.areas[areaCd].visitors.forEach(function (v) {
+                app.areas[areaCd] = response;
+                $.each(app.areas[areaCd].visitors, function (i, v) {
+                    var rttId = v.id;
+                    var chipNo = v.chipNo;
                     var q = L3Common.post(L30302Model.Setting.Action.GetCompanionImage,
                         {
                             rttId: v.id,
@@ -784,17 +787,56 @@ var closePopUpTeicyaJisseki;
                         });
                     q.done(function (res) {
                         if (res instanceof Array) {
-                            v.companionImages = res;
+                            self.findChip(rttId, chipNo).companionImages = res;
                             app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
                                 {
-                                    rttId: v.id,
-                                    chipNo: v.chipNo
+                                    rttId: rttId,
+                                    chipNo: chipNo
                                 });
                         }
                     });
                 });
             });
             return p;
+        };
+
+        /**
+         * 全エリア更新
+         */
+        self.updateAllArea = function() {
+            var p = self.post(L30302Model.Setting.Action.GetAllAreaData,
+                {
+                    areaCd: null
+                });
+            p.done(function (response) {
+                if (response instanceof Array) {
+                    $.each(response, function (i, elm) {
+                        app.areas[elm.areaCd].visitors = elm.visitors;
+                        var area = app.areas[elm.areaCd];
+                        $.each(area.visitors, function (i, v) {
+                            var rttId = v.id;
+                            var chipNo = v.chipNo;
+                            var q = L3Common.post(L30302Model.Setting.Action.GetCompanionImage,
+                                {
+                                    rttId: rttId,
+                                    cstmrId: v.cstmrId
+                                });
+                            q.done(function (res) {
+                                if (res instanceof Array) {
+                                    self.findChip(rttId, chipNo).companionImages = res;
+                                    app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
+                                        {
+                                            rttId: rttId,
+                                            chipNo: chipNo
+                                        });
+                                }
+                            });
+                        });
+                    });
+                }
+            });
+            return p;
+
         };
 
         /**
@@ -820,26 +862,25 @@ var closePopUpTeicyaJisseki;
          * @return {Deferred}
          */
         self.updateAll = function () {
+            self.log.info('9999', 'START: GetAllData()');
             var p = self._get(L30302Model.Setting.Action.GetAllData);
             p.done(function (data) {
+            self.log.info('9999', 'DONE: GetAllData()');
                 // 取得した店内エリア情報を画面用クラスに詰め替え
-                data.forEach(function (a) {
-                    a.visitors.forEach(function (v) {
-                        var p = L3Common.post(L30302Model.Setting.Action.GetCompanionImage,
-                            {
-                                rttId: v.id,
-                                cstmrId: v.cstmrId
-                            });
-                        p.done(function (response) {
-                            v.companionImages = response;
-                            app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
-                            {
-                                rttId: v.id,
-                                chipNo: v.chipNo
-                            });
-                        });
-                    });
-                    app.areas[a.areaCd] = a;
+                $.each(data, function (i, area) {
+                    area.isLoading = true;
+                    app.areas[area.areaCd] = area;
+                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, area.areaCd);
+                });
+                self.log.info('9999', 'START: updateAllArea');
+                var q = self.updateAllArea();
+                q.done(function () {
+                    self.log.info('9999', 'DONE: updateAllArea');
+                    for (var key in app.areas) {
+                        var area = app.areas[key];
+                        area.isLoading = false;
+                        app.ev.trigger(L30302.EVENT.UPDATE_AREA, area.areaCd);
+                    }
                 });
             });
             return p;
@@ -1148,7 +1189,7 @@ $(function () {
         };
     }
 
-    gPushQueue.pushIntervalTimer = 5;
+    gPushQueue.pushIntervalTimer = 10;
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
         pushData.forEach(function (elm) {
@@ -1236,8 +1277,8 @@ $(function () {
                     }
                     var next = L30302.NOTIFY_ID.props.moveNextTenpoArea;
                     if (next in elm.para) {
-                        var p = biz.updateArea(elm.para[next]);
-                        p.done(function () {
+                        var q = biz.updateArea(elm.para[next]);
+                        q.done(function () {
                             app.ev.trigger(L30302.EVENT.UPDATE_AREA, elm.para[next]);
                         });
                     }
