@@ -95,7 +95,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public DataTable GetAreaData(string kaisyaCd, string tenpoCd, string areaCd = null)
+        public DataTable GetAreaData(string kaisyaCd, string tenpoCd, string layoutId = "0", string areaCd = null)
         {
             using (var cmd = Connection.CreateCommand())
             {
@@ -112,9 +112,40 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L301M.KB_MANSEKI,
                         L304M.CD_CAMERA
                       FROM
-                        TVWL301M L301M
+                        (SELECT
+                           TVWL301M.CD_KAISYA,
+                           TVWL301M.CD_TENPO,
+                           TVWL301M.CD_TAREA,
+                           TVWL301M.MJ_TANAME,
+                           TVWL301M.KB_TAREA,
+                           TVWL301M.KB_DISPCAPA,
+                           TVWL301M.KB_MANSEKI
+                         FROM
+                           TVWL301M
+                         WHERE
+                           TVWL301M.CD_TAREA IN (
+                             SELECT
+                               TVWL312M.CD_TAREA
+                             FROM
+                               TVWL312M
+                             WHERE
+                               TVWL312M.CD_VLAYOUT = :layout
+                            )
+                           OR TVWL301M.KB_TAREA = :raiten
+                           OR TVWL301M.KB_TAREA = :gaishutsu
+                        ) L301M
                       LEFT JOIN
-                        TVWL312M L312M
+                        (SELECT
+                           TVWL312M.CD_KAISYA,
+                           TVWL312M.CD_TENPO,
+                           TVWL312M.CD_TAREA,
+                           TVWL312M.CD_VLAYOUT,
+                           TVWL312M.NO_DISPAREA
+                         FROM
+                           TVWL312M
+                         WHERE
+                           TVWL312M.CD_VLAYOUT = :layout
+                         ) L312M
                       ON
                             L301M.CD_KAISYA = L312M.CD_KAISYA
                         AND L301M.CD_TENPO  = L312M.CD_TENPO
@@ -127,20 +158,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         AND L301M.CD_TENPO  = L304M.CD_TENPO
                       WHERE
                             L301M.CD_KAISYA = :kaisyaCd
-                        AND L301M.CD_TENPO  = :tenpoCd
-                        AND (   L312M.NO_DISPAREA IS NOT NULL
-                             OR L301M.KB_TAREA = :raiten
-                             OR L301M.KB_TAREA = :gaishutsu)";
+                        AND L301M.CD_TENPO  = :tenpoCd";
                 if (!string.IsNullOrEmpty(areaCd))
                 {
                     cmd.CommandText +=
                         " AND L301M.CD_TAREA  = :areaCd ";
                 }
                 cmd.CommandText +=
-                    @"ORDER BY
+                    @" ORDER BY
                         L312M.NO_DISPAREA";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":layout", layoutId));
                 cmd.Parameters.Add(new OracleParameter(":raiten", L3Constant.DB.KB_TAREA.RAITEN));
                 cmd.Parameters.Add(new OracleParameter(":gaishutsu", L3Constant.DB.KB_TAREA.TENPO_OUT));
                 if (!string.IsNullOrEmpty(areaCd))
@@ -160,9 +189,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public DataTable GetAllAreas(string kaisyaCd, string tenpoCd)
+        public DataTable GetAllAreas(string kaisyaCd, string tenpoCd, string layoutId = "0")
         {
-            return GetAreaData(kaisyaCd, tenpoCd, null);
+            return GetAreaData(kaisyaCd, tenpoCd, layoutId);
         }
 
         /// <summary>
@@ -748,12 +777,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 Fill(dt, cmd);
             }
 
-            /*
-            foreach (DataRow row in dt.Rows)
-            {
-                yield return row[VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString();
-            }
-             */
             return dt.AsEnumerable().Select(r => r[VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString());
         }
 
@@ -814,6 +837,47 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 result[new ChipKey((decimal)row["CD_RTT"], (decimal)row["NO_RCHIP"])] = row["CNT"] != row["CNT2"];
             }
             return result;
+        }
+
+        /// <summary>
+        /// レイアウト設定IDを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public string GetLayoutId(string kaisyaCd, string tenpoCd, string syainCd)
+        {
+
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- お客様行先管理画面
+                      SELECT
+                        L224V.CD_VLAYOUT
+                      FROM
+                        TVWL224V L224V
+                      WHERE
+                            L224V.CD_KAISYA = :kaisyaCd
+                        AND L224V.CD_TENPO  = :tenpoCd
+                        AND L224V.CD_SYAIN  = :syainCd";
+
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":syainCd", syainCd.PadRight(6, ' ')));
+                using (var dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+                    if (dt.Rows.Count > 0)
+                    {
+                        return dt.Rows[0][0].ToString();
+                    }
+                    else
+                    {
+                        return "0";
+                    }
+                }
+            }
         }
     }
 }

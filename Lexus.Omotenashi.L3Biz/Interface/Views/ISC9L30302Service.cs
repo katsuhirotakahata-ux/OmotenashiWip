@@ -20,20 +20,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="ck"></param>
         /// <param name="withData"></param>
         /// <returns></returns>
-        IEnumerable<Area> GetAreaLayout(CommonKey ck);
+        IEnumerable<Area> GetAreaLayout(CommonKey ck, string layoutId = "0");
         /// <summary>
         /// エリア単位情報取得
         /// </summary>
         /// <param name="ck"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        Area GetAreaData(CommonKey ck, string areaCd);
+        Area GetAreaData(CommonKey ck, string layoutId = "0", string areaCd = null);
         /// <summary>
         /// 
         /// </summary>
         /// <param name="ck"></param>
         /// <returns></returns>
-        IEnumerable<Area> GetAllAreaData(CommonKey ck);
+        IEnumerable<Area> GetAllAreaData(CommonKey ck, string layoutId);
         /// <summary>
         /// 
         /// </summary>
@@ -116,5 +116,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="cstmrId"></param>
         /// <returns></returns>
         IEnumerable<string> GetCompanionImage(CommonKey ck, decimal rttId, decimal cstmrId);
+
+        /// <summary>
+        /// レイアウト設定IDを取得する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="syainCd"></param>
+        string GetLayoutId(CommonKey ck, string syainCd);
     }
 }
