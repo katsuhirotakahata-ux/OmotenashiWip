@@ -15,4 +15,3 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         List<CodeKubunDTO> GetCodeKubunListDB(string cdKaisya, string idList);
     }
 }
-

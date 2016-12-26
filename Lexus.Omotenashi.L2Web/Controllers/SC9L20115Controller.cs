@@ -320,15 +320,15 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション終了[コミット]
                 this.Context.Success();
 
-                if (string.Equals(DropChipArea, "3"))
+                if (string.Equals(DropChipArea, "2"))
                 {
                     // Push通知
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssignToTaiten);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssign);
                 }
                 else
                 {
                     // Push通知
-                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssign);
+                    this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssignToTaiten);
                 }
             }
             catch (ApplicationException appEx)
