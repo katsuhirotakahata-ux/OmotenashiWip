@@ -495,12 +495,9 @@ namespace Lexus.Omotenashi.L1DbAccess
                 // 実行
                 this.Fill(dt, command);
             }
-            if (dt.Rows.Count > 0)
+            if (dt.Rows.Count > 0 && !dt.Rows[0].IsNull(0))
             {
-                if (!dt.Rows[0].IsNull(0))
-                {
-                    return dt.Rows[0].Field<DateTime>(0).ToString("s");
-                }
+                return dt.Rows[0].Field<DateTime>(0).ToString("s");
             }
 
             return string.Empty;
