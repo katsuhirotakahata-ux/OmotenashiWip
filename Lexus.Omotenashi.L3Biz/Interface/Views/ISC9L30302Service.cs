@@ -20,7 +20,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="ck"></param>
         /// <param name="withData"></param>
         /// <returns></returns>
-        IEnumerable<Area> GetAllAreas(CommonKey ck);
+        IEnumerable<Area> GetAreaLayout(CommonKey ck, string layoutId = "0");
         /// <summary>
         /// エリア単位情報取得
         /// </summary>

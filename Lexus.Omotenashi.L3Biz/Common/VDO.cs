@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
@@ -26,5 +27,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// 端末ID
         /// </summary>
         public string TanmatuID { get; set; }
+
+        /// <summary>
+        /// 設定値マスタのデータ
+        /// </summary>
+        public List<SettingMasterModel> mSetting { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public CommonKey() 
+        {
+            this.KaisyaCd = "";
+            this.TenpoCd = "";
+            this.TanmatuID = "";
+            this.mSetting = new List<SettingMasterModel>();
+        }
     }
 }

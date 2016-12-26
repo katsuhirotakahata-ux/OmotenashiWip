@@ -184,7 +184,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             OC9L00215VisitorInfoDTO wVstDto = this.DbContext.OC9L00215.GetVisitorInfo(cdKaisya, cdTenpo, cstmrId);
 
-            wVstData.cstmrId = wVstDto.cstmrId;
+            wVstData.cstmrId = cstmrId;
             if (wVstDto.mjRtMemo != null)
                 wVstData.MjRtMemo = wVstDto.mjRtMemo.Replace("\\n", "\n");
             if (wVstDto.dtTJisseki.HasValue)
