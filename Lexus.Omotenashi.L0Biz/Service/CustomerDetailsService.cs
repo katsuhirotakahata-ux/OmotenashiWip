@@ -372,14 +372,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             var nyusyukkoMaster = DbContext.CustomerDetails.GetNyusyukkoMaster(cdKaisya, cdTenpo);
 
-            if (cdYoyaku.HasValue && cdYoyaku != 0)
+            if (cdYoyaku.HasValue && cdYoyaku != 0 &&
+                !(cdRtt.HasValue && cdRtt != 0))
             {
                 // 指定された予約IDの予約情報読み込み
                 data.CdYoyaku = cdYoyaku.Value;
-                if (cdRtt.HasValue && cdRtt != 0)
-                {
-                    data.CdRtt = cdRtt.Value;
-                }
                 var dto = DbContext.CustomerDetails.GetReservation(cdYoyaku.Value);
                 if (dto != null)
                 {
