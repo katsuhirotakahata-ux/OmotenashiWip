@@ -107,14 +107,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
         [HttpPost]
         public string GetLatestUpdateDate(string yoyakuDt)
         {
-            var watch = Stopwatch.StartNew();
-            Log.Trace(string.Format("Begin. yoyakuDt:{0}", yoyakuDt));
-
-            string latestUpdateDate = this.Context.SC9L10101Service.GetLatestUpdateDate(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, yoyakuDt);
-
-            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
-
-            return latestUpdateDate;
+            return this.Context.SC9L10101Service.GetLatestUpdateDate(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, yoyakuDt);
         }
     }
 }
