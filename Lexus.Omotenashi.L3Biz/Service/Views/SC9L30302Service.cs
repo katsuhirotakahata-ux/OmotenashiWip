@@ -499,7 +499,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAllAreaData"));
-            var areaData = this.DbContext.SC9L30302.GetAreaData(ck.KaisyaCd, ck.TenpoCd);
+            var areaData = this.DbContext.SC9L30302.GetAreaData(ck.KaisyaCd, ck.TenpoCd, null);
 
             var dict = CreateDict(areaData);
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
@@ -556,13 +556,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public IEnumerable<Area> GetAreaLayout(CommonKey ck, string layoutId)
+        public IEnumerable<Area> GetAreaLayout(CommonKey ck)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             // エリア情報取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAllAreas"));
-            var allAreas = this.DbContext.SC9L30302.GetAllAreas(ck.KaisyaCd, ck.TenpoCd, layoutId);
+            var allAreas = this.DbContext.SC9L30302.GetAllAreas(ck.KaisyaCd, ck.TenpoCd);
 
             var dict = CreateDict(allAreas);
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);

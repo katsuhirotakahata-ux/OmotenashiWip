@@ -24,11 +24,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private readonly string FUNC_ID = "SC9L30302";
 
         /// <summary>
-        /// レイアウトIDのクッキー名
-        /// </summary>
-        protected readonly string LAYOUT_ID = "LOmotenashiLayoutId";
-
-        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30302Controller()
@@ -45,25 +40,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ck.KaisyaCd = UserInfo.CdKaisya;
             ck.TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ');
             return ck;
-        }
-
-        /// <summary>
-        /// レイアウトIDを取得
-        /// </summary>
-        /// <returns></returns>
-        private string GetLayoutId()
-        {
-            var cookie = Request.Cookies[LAYOUT_ID];
-            if (cookie != null)
-            {
-                return cookie.Value;
-            }
-            else
-            {
-                var layoutId = "0"; // TODO: レイアウトIDをユーザーマスタから取得
-                Request.Cookies.Add(new System.Web.HttpCookie(LAYOUT_ID, layoutId));
-                return layoutId;
-            }
         }
 
         //
@@ -702,8 +678,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             IEnumerable<Area> ret = null;
             try
             {
-                var layoutId = GetLayoutId();
-                ret = Context.SC9L30302.GetAreaLayout(ck, layoutId);
+                ret = Context.SC9L30302.GetAreaLayout(ck);
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
                 var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd,
                     ret.Where(a => a.seatAvailableCategory != L3Constant.DB.KB_DISPCAPA.NONE).Select(a => a.areaCd).ToArray());

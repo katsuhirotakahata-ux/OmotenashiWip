@@ -95,7 +95,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public DataTable GetAreaData(string kaisyaCd, string tenpoCd, string layoutId = "0", string areaCd = null)
+        public DataTable GetAreaData(string kaisyaCd, string tenpoCd, string areaCd = null)
         {
             using (var cmd = Connection.CreateCommand())
             {
@@ -114,17 +114,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       FROM
                         TVWL301M L301M
                       LEFT JOIN
-                        (SELECT
-                           TVWL312M.CD_KAISYA,
-                           TVWL312M.CD_TENPO,
-                           TVWL312M.CD_TAREA,
-                           TVWL312M.CD_VLAYOUT,
-                           TVWL312M.NO_DISPAREA
-                         FROM
-                           TVWL312M
-                         WHERE
-                           TVWL312M.CD_VLAYOUT = :layout
-                         )L312M
+                        TVWL312M L312M
                       ON
                             L301M.CD_KAISYA = L312M.CD_KAISYA
                         AND L301M.CD_TENPO  = L312M.CD_TENPO
@@ -151,7 +141,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L312M.NO_DISPAREA";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
-                cmd.Parameters.Add(new OracleParameter(":layout", layoutId));
                 cmd.Parameters.Add(new OracleParameter(":raiten", L3Constant.DB.KB_TAREA.RAITEN));
                 cmd.Parameters.Add(new OracleParameter(":gaishutsu", L3Constant.DB.KB_TAREA.TENPO_OUT));
                 if (!string.IsNullOrEmpty(areaCd))
@@ -171,9 +160,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public DataTable GetAllAreas(string kaisyaCd, string tenpoCd, string layoutId = "0")
+        public DataTable GetAllAreas(string kaisyaCd, string tenpoCd)
         {
-            return GetAreaData(kaisyaCd, tenpoCd, layoutId);
+            return GetAreaData(kaisyaCd, tenpoCd, null);
         }
 
         /// <summary>
