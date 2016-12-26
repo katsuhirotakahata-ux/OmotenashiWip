@@ -432,5 +432,17 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 throw new ApplicationException(string.Format("DB Delete Error (SC9L10101 DeleteTVWL010T kaisyaCd:{0}, cstmrCd:{1})", kaisyaCd, cstmrCd));
             }
         }
+
+        /// <summary>
+        /// 最新更新日時を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <returns>最新更新日時</returns>
+        public string GetLatestUpdateDate(string kaisyaCd, string tenpoCd, string yoyakuDt)
+        {
+            return this.DbContext.SC9L10101Repository.GetLatestUpdateDate(kaisyaCd, tenpoCd, yoyakuDt);
+        }
     }
 }
