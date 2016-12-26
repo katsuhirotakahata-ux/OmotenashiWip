@@ -14,14 +14,23 @@
                 <img src='@Url.Content(item.MjSkaoimg)' onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
             </div>
             
-            @if (!string.IsNullOrEmpty(item.KbZyoutai) && item.KbZyoutai.Equals("4"))
+            @if (!string.IsNullOrEmpty(item.KbZyoutai) && item.KbZyoutai.Equals("4") && item.CdCstmr != null)
             {
                 <div class="faceChipInfo">
                     <ul>
                         @if (string.IsNullOrWhiteSpace(item.KnSisei) && string.IsNullOrWhiteSpace(item.KnSimei))
                         {
+                            var name = Model.GetKokyakuMei(item.KnSSisei, item.KnSSimei);
+                            if (string.IsNullOrEmpty(name)) 
+                            { 
+                                <li><div class="faceChipSimei Ellipsis">新規お客様</div></li>
+                                <li>様</li>
+                            }
+                            else
+                            {
                             <li><div class="faceChipSimei Ellipsis">@Model.GetKokyakuMei(item.KnSSisei, item.KnSSimei)</div></li>
                             <li>様</li>
+                            }   
                             <li><div class="faceChipSimei Ellipsis">(@Model.FaceAreaData.GetZokugaraName(item.KbZokugara))</div></li>
                         }
                         else

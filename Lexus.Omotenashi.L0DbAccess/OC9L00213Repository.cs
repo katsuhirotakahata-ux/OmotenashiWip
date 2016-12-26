@@ -256,6 +256,33 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return dto;
         }
+
+        /// <summary>
+        /// 来店客リストを取得
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        public DataTable GetRaitenKyakuList(decimal rttCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL227T ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT "); 
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", rttCd);
+
+                this.Fill(dt, command);
+            }
+            return dt;
+        }
         #endregion
     }
 }

@@ -82,10 +82,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     
         /// <summary>
         /// 来店通知テーブルの留意事項有無フラグを更新する
+        /// 指定された顧客IDの来店中の来店通知テーブルを更新対象とする。
         /// </summary>
-        /// <param name="NotifyVisitID">来店通知ID</param>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
         /// <param name="FgRyuui">留意事項有無フラグ</param>
         /// <returns>処理結果コード</returns>
-        int UpdateRyuuiInfo(decimal rttCd, string FgRyuui);
+        int UpdateRyuuiInfo(string CdKaisya, string CdTenpo, decimal CdCstmr, string FgRyuui);
     }
 }
