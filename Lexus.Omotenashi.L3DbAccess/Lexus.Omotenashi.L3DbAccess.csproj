@@ -65,6 +65,7 @@
     <Compile Include="DTO\Transaction\TeicyaActualHistoryT_DTO.cs" />
     <Compile Include="DTO\Transaction\TeicyaSijiHistoryT_DTO.cs" />
     <Compile Include="DTO\Transaction\TodoHistoryT_DTO.cs" />
+    <Compile Include="DTO\Transaction\VehicleMoveHistoryT_DTO.cs" />
     <Compile Include="DTO\Transaction\VehicleStatusT_DTO.cs" />
     <Compile Include="DTO\Transaction\VisitorStatusT_DTO.cs" />
     <Compile Include="DTO\Transaction\VisitorTenpoInfoT_DTO.cs" />

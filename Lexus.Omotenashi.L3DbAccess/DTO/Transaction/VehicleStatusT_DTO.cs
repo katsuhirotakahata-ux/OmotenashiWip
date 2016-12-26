@@ -32,11 +32,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>カラム名：回送ステータス区分</summary>
         public const string KB_KAISOST = "KB_KAISOST";
 
-        /// <summary>カラム名：車両在店区分</summary>
-        public const string KB_VCZAITEN = "KB_VCZAITEN";
-
         /// <summary>カラム名：日跨ぎフラグ</summary> 
-        public const string KB_ADUKARI = "KB_ADUKARI"; // TODO: 名称未定なので変更の可能性あり
+        public const string KB_ADUKARI = "KB_ADUKARI";
 
         /// <summary>カラム名：納車日</summary>
         public const string DD_DELIVERY = "DD_DELIVERY";
@@ -105,12 +102,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column(KB_KAISOST)]
         public string KbKaisoSt { get; set; }
-
-        /// <summary>
-        /// 車両在店区分
-        /// </summary>
-        [Column(KB_VCZAITEN)]
-        public string KbVcZaiten { get; set; }
 
         /// <summary>
         /// 日跨ぎフラグ
