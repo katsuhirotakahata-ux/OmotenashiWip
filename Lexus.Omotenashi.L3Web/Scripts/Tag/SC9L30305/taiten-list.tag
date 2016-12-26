@@ -91,7 +91,7 @@
     <div class="L30305-scroll-up"
          disable="{!isScroll || start == 0}"
          onclick="{_onClickUp}">
-      <img class="L30305-scroll-image L30305-scroll-image-up" if="{isScroll}" src="/image/UpArrow1.png"></img>
+      <img class="L30305-scroll-image L30305-scroll-image-up" if="{isScroll}" src="image/UpArrow1.png"></img>
     </div>
 
     <div class="L30305-visitor-parent">
@@ -108,13 +108,7 @@
     <div class="L30305-scroll-down"
          disable="{!isScroll || start >= lastIndex}"
          onclick="{_onClickDown}">
-      <img class="L30305-scroll-image L30305-scroll-image-down" if="{isScroll}" src="/image/UpArrow1.png"></img>
-
-    <!--下スクロール-->
-    <div class="L30305-scroll-down"
-         disable="{!isScroll || start >= lastIndex}"
-         onclick="{_onClickDown}">
-      <img class="L30305-scroll-image L30305-scroll-image-down" if="{isScroll}" src="/image/UpArrow1.png"></img>
+      <img class="L30305-scroll-image L30305-scroll-image-down" if="{isScroll}" src="image/UpArrow1.png"></img>
     </div>
   </div>
 
