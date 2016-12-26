@@ -75,6 +75,7 @@
     <Compile Include="Interface\Api\IVehicleDeliveryRepository.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
+    <Compile Include="Interface\Api\IKaisoRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
     <Compile Include="Interface\IL3PushNotifyRepository.cs" />
     <Compile Include="Interface\IVisitorRepository.cs" />
@@ -97,6 +98,7 @@
     <Compile Include="Repository\Api\VehicleDeliveryRepository.cs" />
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
+    <Compile Include="Repository\Api\KaisoRepository.cs" />
     <Compile Include="Repository\Views\SC9L30403Repository.cs" />
     <Compile Include="Repository\Views\SC9L30405Repository.cs" />
     <Compile Include="Repository\Views\SC9L30604Repository.cs" />
