@@ -312,10 +312,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 decimal cstId = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId
                     , string.Empty, string.Empty, string.Empty, string.Empty);
 
-                // AC9L30312_来店者情報登録APIの呼び出し
-                l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, new decimal[] { cstId });
+                if (DropChipArea == "2")
+                {
+                    // AC9L30312_来店者情報登録APIの呼び出し
+                    l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, new decimal[] { cstId });
 
-                l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+                    l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+                }
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
