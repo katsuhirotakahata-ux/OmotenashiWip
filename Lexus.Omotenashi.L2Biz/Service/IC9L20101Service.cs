@@ -432,7 +432,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
 
             DataTable dtOmtns = l0DbCon.SC9L00402.GetCarAndCostomerInfoListForOmtns(
-                        kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr);
+                        kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr,null);
 
             if (dtOmtns == null && dtOmtns.Rows.Count == 0)
             {

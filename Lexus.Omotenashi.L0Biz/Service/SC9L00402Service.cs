@@ -238,7 +238,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             TVWL013TDTO renkeiEntity = null;
 
             //AI21車両情報顧客情報取得
-            DataTable dtAi21j = this.DbContext.SC9L00402.GetCarAndCostomerInfoListForAi21(
+            DataTable dtAi21j = string.IsNullOrWhiteSpace(CdDcstmr) ? null : this.DbContext.SC9L00402.GetCarAndCostomerInfoListForAi21(
                      kaisyaCd,
                      tenpoCd,
                      rikusimKj,
@@ -247,7 +247,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                      noSeiriNo, null, null, null, null, CdDcstmr);
 
             //i-CROP-J車両情報顧客情報取得
-            DataTable dtIcj = this.DbContext.SC9L00402.GetCarAndCostomerInfoListForICJ(
+            DataTable dtIcj = string.IsNullOrWhiteSpace(CdDcstmr) ? null : this.DbContext.SC9L00402.GetCarAndCostomerInfoListForICJ(
                      kaisyaCd,
                      tenpoCd,
                      rikusimKj,
@@ -262,7 +262,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                      rikusimKj,
                      noSyasyuKb,
                      noGyotaiCd,
-                     noSeiriNo, null, null, null, null,CdDcstmr);
+                     noSeiriNo, null, null, null, null, CdDcstmr, orgCdCstmr);
 
             if ((dtAi21j != null && dtAi21j.Rows.Count != 0)
                 || (dtIcj != null && dtIcj.Rows.Count != 0))
@@ -454,64 +454,73 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 登録NO整理番号(左0埋め)
             string NoSeiriNoReg = noSeiriNo.PadLeft(4, '0');
             List<TVWL101TDTO> reservationEntityList = new List<TVWL101TDTO>();
-            List<ReservationModel> resInfoList = this.ServiceContext.Reservation.GetReservationList(
-                    kaisyaCd,
-                    tenpoCd,
-                    DateTime.Now.Date.ToString("yyyyMMdd"),
-                    rikusimKj,
-                    noSyasyuKb,
-                    NoGyotaiCdReg,
-                    NoSeiriNoReg);
-
-            foreach (ReservationModel item in resInfoList)
+            List<ReservationModel> resInfoList;
+            // ※予定リスト取得はナンバー情報がかけていると日付けのみ検索するのでチェック
+            if (!string.IsNullOrWhiteSpace(rikusimKj)
+                && !string.IsNullOrWhiteSpace(noSyasyuKb)
+                && !string.IsNullOrWhiteSpace(NoGyotaiCdReg)
+                && !string.IsNullOrWhiteSpace(NoSeiriNoReg))
             {
-                // 予定リストテーブルEntityを生成
-                reservationEntityList.Add(new TVWL101TDTO()
+
+                resInfoList = this.ServiceContext.Reservation.GetReservationList(
+                        kaisyaCd,
+                        tenpoCd,
+                        DateTime.Now.Date.ToString("yyyyMMdd"),
+                        rikusimKj,
+                        noSyasyuKb,
+                        NoGyotaiCdReg,
+                        NoSeiriNoReg);
+
+                foreach (ReservationModel item in resInfoList)
                 {
-                    CdYoyaku = string.IsNullOrWhiteSpace(item.CdYoyaku) ? 0 : decimal.Parse(item.CdYoyaku),
-                    CdKaisya = item.CdKaisya,
-                    CdTenpo = item.CdTenpo,
-                    CdOkyaku = item.CdOkyaku,
-                    DtYoyaku = item.DtYoyaku,
-                    TmYotei = item.TmYotei,
-                    KnOkyakuse = item.KnOkyakuse,
-                    KnOkyakume = item.KnOkyakume,
-                    KjOkyakum1 = item.KjOkyakum1,
-                    KjOkyakum2 = item.KjOkyakum2,
-                    CdNorikusi = item.CdNorikusi,
-                    KjRikusim = item.KjRikusim,
-                    KbNosyasyu = item.KbNosyasyu,
-                    CdNogyotai = item.CdNogyotai,
-                    NoNoseiri = item.NoNoseiri,
-                    MjSyamei = item.MjSyamei,
-                    KjColor = item.KjColor,
-                    CdColor = item.CdColor,
-                    KjSyaryopoint = item.KjSyaryopoint,
-                    CdMokuteki = item.CdMokuteki,
-                    KjMokuteki = item.MjMokup,
-                    KjTutimoku = item.MjMokua,
-                    CdNyusyukko = item.CdNyushukko,
-                    MjDaisyame = item.MjDaisyame,
-                    KjDrikusim = item.KjDrikusim,
-                    KbDnosyasyu = item.KbDnosyasyu,
-                    CdDnogyotai = item.CdDnogyotai,
-                    NoDnoseiri = item.NoDnoseiri,
-                    KjHantenpo = item.KjHantenpo,
-                    KjTanto = item.KjTanto,
-                    KjMeka = item.KjMeka,
-                    DdSyknmanr = item.DdSyknmanr,
-                    DdSyodotor = item.DdSyodotor,
-                    MjZyuyomem = item.MjZyuyomem,
-                    MjSiyosya = item.MjSiyosya,
-                    CdStatus = item.CdStatus,
-                    CdVcl = string.IsNullOrWhiteSpace(item.CdVcl) ? 0 : decimal.Parse(item.CdVcl),
-                    CdCstmr = string.IsNullOrWhiteSpace(item.CdCstmr) ? 0 : decimal.Parse(item.CdCstmr),
-                    CdTodoid = string.IsNullOrWhiteSpace(item.CdTodoid) ? 0 : decimal.Parse(item.CdTodoid),
-                    CdTntsc = item.CdTntsc,
-                    NoTel = item.NoTel,
-                    DdHkyotei = item.DdHkyotei,
-                    TmHkyotei = item.TmHkyotei
-                });
+                    // 予定リストテーブルEntityを生成
+                    reservationEntityList.Add(new TVWL101TDTO()
+                    {
+                        CdYoyaku = string.IsNullOrWhiteSpace(item.CdYoyaku) ? 0 : decimal.Parse(item.CdYoyaku),
+                        CdKaisya = item.CdKaisya,
+                        CdTenpo = item.CdTenpo,
+                        CdOkyaku = item.CdOkyaku,
+                        DtYoyaku = item.DtYoyaku,
+                        TmYotei = item.TmYotei,
+                        KnOkyakuse = item.KnOkyakuse,
+                        KnOkyakume = item.KnOkyakume,
+                        KjOkyakum1 = item.KjOkyakum1,
+                        KjOkyakum2 = item.KjOkyakum2,
+                        CdNorikusi = item.CdNorikusi,
+                        KjRikusim = item.KjRikusim,
+                        KbNosyasyu = item.KbNosyasyu,
+                        CdNogyotai = item.CdNogyotai,
+                        NoNoseiri = item.NoNoseiri,
+                        MjSyamei = item.MjSyamei,
+                        KjColor = item.KjColor,
+                        CdColor = item.CdColor,
+                        KjSyaryopoint = item.KjSyaryopoint,
+                        CdMokuteki = item.CdMokuteki,
+                        KjMokuteki = item.MjMokup,
+                        KjTutimoku = item.MjMokua,
+                        CdNyusyukko = item.CdNyushukko,
+                        MjDaisyame = item.MjDaisyame,
+                        KjDrikusim = item.KjDrikusim,
+                        KbDnosyasyu = item.KbDnosyasyu,
+                        CdDnogyotai = item.CdDnogyotai,
+                        NoDnoseiri = item.NoDnoseiri,
+                        KjHantenpo = item.KjHantenpo,
+                        KjTanto = item.KjTanto,
+                        KjMeka = item.KjMeka,
+                        DdSyknmanr = item.DdSyknmanr,
+                        DdSyodotor = item.DdSyodotor,
+                        MjZyuyomem = item.MjZyuyomem,
+                        MjSiyosya = item.MjSiyosya,
+                        CdStatus = item.CdStatus,
+                        CdVcl = string.IsNullOrWhiteSpace(item.CdVcl) ? 0 : decimal.Parse(item.CdVcl),
+                        CdCstmr = string.IsNullOrWhiteSpace(item.CdCstmr) ? 0 : decimal.Parse(item.CdCstmr),
+                        CdTodoid = string.IsNullOrWhiteSpace(item.CdTodoid) ? 0 : decimal.Parse(item.CdTodoid),
+                        CdTntsc = item.CdTntsc,
+                        NoTel = item.NoTel,
+                        DdHkyotei = item.DdHkyotei,
+                        TmHkyotei = item.TmHkyotei
+                    });
+                }
             }
 
 
