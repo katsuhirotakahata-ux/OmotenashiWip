@@ -183,7 +183,12 @@
          draggable="true"
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
-         ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}">
+         ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}"
+         style="position: relative;">
+        <!-- Loading -->
+        <div class="L30302-divLoadingIcon" if="{isLoading}">
+            <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png">
+        </div>
         <!-- 左 -->
         <div class="L30302-avatar">
             <!-- 写真 -->
@@ -368,6 +373,7 @@
       */
      self.refresh = function() {
          self.visitor = self.app.getVisitorInfo(self.id, self.no);
+         self.isLoading = self.visitor.isLoading;
 
          self.inTime = L3Common.formatDate(
              new Date(parseInt(self.visitor.entryDate.replace("/Date(", "").replace(")/",""), 10)),

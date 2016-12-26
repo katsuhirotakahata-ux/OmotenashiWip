@@ -554,64 +554,6 @@ var closePopUpTeicyaJisseki;
         };
 
         /**
-         * ポップアップ表示
-         * @param {string} url
-         * @param {number} height
-         * @param {number} width
-        */
-        /*
-        this._popup = function (url, height, width) {
-            $('#popup').dialog({
-                autoOpen: true,
-                dialogClass: 'no-titlebar L30302-shadow',
-                height: height,
-                modal: true,
-                //position: [46, 52],
-                resizable: false,
-                title: 'お客様詳細',
-                width: width,
-                zIndex: 1000,
-                open: function (event, ui) {
-                    // ポップアップを開く
-                    $('#popup').append('<iframe id="popupFrame1" />');
-                    $("#popupFrame1").attr({
-                        align: 'center',
-                        marginheight: 0,
-                        marginwidth: 0,
-                        scrolling: 'no',
-                        src: url,
-                        style: 'border: 0;' +
-                            'border-radius: 5px;' +
-                            'margin: 0;' +
-                            'padding: 0;' +
-                            'top: 0;' +
-                            'left: 0;' +
-                            'width: ' + (width + 20) + 'px;' +
-                            'height: ' + (height - 2) + 'px;'
-                    });
-                    $("#popupFrame1").load(function() {
-                        $('#popup').css('visibility', 'visible');
-                    });
-                    $('#popup').css('overflow-x', 'hidden');
-                    $('#popup').css('border-radius', '5px');
-
-                    // 閉じるボタンを非表示にする
-                    $('.ui-dialog-titlebar-close').hide();
-
-                    $(".ui-widget-overlay").addClass("L3-WaitPanel");
-
-                    gPushQueue.StopMonitor();
-                },
-                close: function (event) {
-                    // ポップアップを閉じる時のイベント
-                    $('#popupFrame1').remove();
-                    gPushQueue.StartMonitor();
-                }
-            });
-        };
-        */
-
-        /**
          * お客様詳細ポップアップ
          * @param {string} cdKaisya - 会社コード
          * @param {string} cdTenpo - 店舗コード
@@ -801,13 +743,10 @@ var closePopUpTeicyaJisseki;
         };
 
         /**
-         * 全エリア更新
+         * 全エリアデータ取得・更新
          */
         self.updateAllArea = function() {
-            var p = self.post(L30302Model.Setting.Action.GetAllAreaData,
-                {
-                    areaCd: null
-                });
+            var p = self._get(L30302Model.Setting.Action.GetAllAreaData);
             p.done(function (response) {
                 if (response instanceof Array) {
                     $.each(response, function (i, elm) {
@@ -847,7 +786,8 @@ var closePopUpTeicyaJisseki;
          */
         self._get = function (url) {
             var promise = $.ajax({
-                url: url + '?' + (new Date()).getTime(),
+                url: url + '?_=' + (new Date()).getTime(),
+                contentType: 'application/json; charset=utf-8',
                 type: 'GET',
                 async: true
             });
@@ -873,6 +813,7 @@ var closePopUpTeicyaJisseki;
                     app.ev.trigger(L30302.EVENT.UPDATE_AREA, area.areaCd);
                 });
                 self.log.info('9999', 'START: updateAllArea');
+                // 全チップ情報を取得
                 var q = self.updateAllArea();
                 q.done(function () {
                     self.log.info('9999', 'DONE: updateAllArea');
@@ -1357,6 +1298,10 @@ $(function () {
         p.fail(function (jqXHR, textStatus, errorThrown) {
             biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.rttId);
         });
+
+        // 退店時にはスタッフ紐づけを解除する
+        var chip = biz.findChip(data.rttId, data.chipNo);
+        var promise = biz.unbindStaff(data.rttId, chip.scId);
     });
 
     /**

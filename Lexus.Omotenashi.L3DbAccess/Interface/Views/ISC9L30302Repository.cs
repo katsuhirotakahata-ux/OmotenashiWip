@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
@@ -13,10 +10,34 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         public decimal CdRtt { get; set; }
         public decimal ChipNo { get; set; }
 
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="rtt"></param>
+        /// <param name="no"></param>
         public ChipKey(decimal rtt, decimal no)
         {
             CdRtt = rtt;
             ChipNo = no;
+        }
+
+        public override bool Equals(object obj)
+        {
+            if (obj is ChipKey)
+            {
+                var other = (ChipKey)obj;
+                if (other.CdRtt == CdRtt &&
+                    other.ChipNo == ChipNo)
+                    return true;
+                else
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                throw new ArgumentException("");
+            }
         }
     }
 
@@ -91,7 +112,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        DataTable GetNotes(string kaisyaCd, string tenpoCd, decimal cstmrCd);
+        IDictionary<decimal, string> GetNotes(string kaisyaCd, string tenpoCd, IEnumerable<decimal> cstmrCd);
         /// <summary>
         /// 指定チップの店内エリアコードを取得する
         /// </summary>
@@ -110,6 +131,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="chipNo"></param>
         /// <param name="chipType"></param>
         /// <returns></returns>
-        bool IsTeicyaHuyo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, string chipType);
+        IDictionary<ChipKey, bool> IsTeicyaHuyo(string kaisyaCd, string tenpoCd);
     }
 }

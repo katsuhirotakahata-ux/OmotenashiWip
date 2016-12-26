@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
@@ -13,12 +12,10 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.DTO;
-using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
-using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.DTO.Transaction;
@@ -97,14 +94,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// エリア内の来店者リスト
         /// </summary>
         public IList<Visitor> visitors { get; set; }
-        /// <summary>
-        /// テーブルNoリスト
-        /// </summary>
-        public IList<Table> tables { get; set; }
-        /// <summary>
-        /// テーブル単位空き情報
-        /// </summary>
-        public Dictionary<string, int> tableSeatInfo { get; set; }
 
         /// <summary>
         /// コンストラクタ
@@ -112,8 +101,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public Area()
         {
             this.dispAreaNo = new List<int>();
-            this.tables = new List<Table>();
-            this.tableSeatInfo = new Dictionary<string, int>();
         }
     }
 
@@ -392,6 +379,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetVisitorInfo"));
             var dt = DbContext.SC9L30302.GetVisitorInfo(ck.KaisyaCd, ck.TenpoCd, chipKeys);
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-IsTeicyaHuyo"));
+            var teicyaHuyoDict = DbContext.SC9L30302.IsTeicyaHuyo(ck.KaisyaCd, ck.TenpoCd);
+
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetNotes"));
+            var notesCstmr = dt.AsEnumerable()
+                .Where(row => wrapper(row, SC9L30302Repository.FG_RYUUI, "0").ToString() == "1");
+            IDictionary<decimal, string> notesDict = new ConcurrentDictionary<decimal, string>();
+            if (notesCstmr.Count() > 0) {
+                notesDict = DbContext.SC9L30302.GetNotes(ck.KaisyaCd, ck.TenpoCd,
+                    notesCstmr.Select(row => (decimal)wrapper(row, SC9L30302Repository.CD_CSTMR, 0m)));
+            }
+
             foreach (DataRow row in dt.Rows.AsParallel())
             {
                 var visitor = new Visitor();
@@ -401,10 +401,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.chipType = wrapper(row, VisitorTenpoInfoT_DTO.KB_RAITEN_CHIP, L3Constant.DB.KB_RCHIP.PARENT).ToString();// チップ区分
                 visitor.tableNo = wrapper(row, VisitorTenpoInfoT_DTO.CD_TABLE_NO, string.Empty).ToString();                     // テーブルNo
                 visitor.nextTeicyaDate = (DateTime)wrapper(row, VisitorTenpoInfoT_DTO.DT_NEXT_TEICYA, DateTime.MaxValue);       // 次回呈茶予定日時
+                var chipKey = new ChipKey(visitor.id, visitor.chipNo);
 
                 // 呈茶不要区分
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-IsTeicyaHuyo"));
-                if (DbContext.SC9L30302.IsTeicyaHuyo(ck.KaisyaCd, ck.TenpoCd, visitor.id, visitor.chipNo, visitor.chipType))
+                if (teicyaHuyoDict.ContainsKey(chipKey) && teicyaHuyoDict[chipKey])
                     visitor.teaRequire = L3Constant.DB.KB_THUYO.UN_NECESSARY;
                 else
                     visitor.teaRequire = L3Constant.DB.KB_THUYO.NECESSARY;
@@ -478,42 +478,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     visitor.hkDate = visitor.outsideDate;
                 }
 
-                /*
-                // 同伴者画像
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCompanionImages"));
-                visitor.companionImages = DbContext.SC9L30302.GetCompanionImages(ck.KaisyaCd, ck.TenpoCd, visitor.id, visitor.cstmrId)
-                    .AsEnumerable()
-                    .Distinct()
-                    .Select(r =>
-                        {
-                            if (r[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
-                                return null;
-                            else
-                                return r[SC9L30302Repository.MJ_SKAOIMG].ToString().Replace("\\", "/");
-                        })
-                    .ToList();
-                 */
-                
                 // 留意事項取得
-                if (visitor.notesFlag == "1")
+                if (visitor.notesFlag == "1" && notesDict.ContainsKey(visitor.cstmrId))
                 {
-                    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetNotes"));
-                    var notes = DbContext.SC9L30302.GetNotes(ck.KaisyaCd, ck.TenpoCd, visitor.cstmrId);
-                    if (notes.Rows.Count > 0)
-                    {
-                        visitor.notes = notes.AsEnumerable().Select(r =>
-                        {
-                            var cell = r[SC9L30302Repository.MJ_RYUUI];
-                            if (cell == DBNull.Value)
-                            {
-                                return string.Empty;
-                            }
-                            else
-                            {
-                                return cell.ToString();
-                            }
-                        }).Aggregate((a, b) => a + b);
-                    }
+                    visitor.notes = notesDict[visitor.cstmrId];
                 }
 
                 Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -588,7 +556,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public IEnumerable<Area> GetAllAreas(CommonKey ck)
+        public IEnumerable<Area> GetAreaLayout(CommonKey ck)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -611,7 +579,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            //return JoinVisitorInfo(ck, dict);
             return dict.Values;
         }
 
@@ -1105,16 +1072,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     {
                         dict[tarea].dispAreaNo.Add(Decimal.ToInt32((decimal)row[VisitorDispAreaM_DTO.NO_DISPAREA]));
                     }
-                }
-
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetTableNums"));
-                var dt = DbContext.SC9L30302.GetTableNums(row[TenpoAreaM_DTO.CD_KAISYA].ToString(), row[TenpoAreaM_DTO.CD_TENPO].ToString(), tarea);
-
-                if (dt.Rows.Count > 0)
-                {
-                    dict[tarea].tables = dt.AsEnumerable()
-                        .Select(r => new Table { no = r[TenpoAreaTableM_DTO.CD_TABLE_NO].ToString(), people = r[TenpoAreaTableM_DTO.NO_PEOPLE] == DBNull.Value ? 0 : (decimal)r[TenpoAreaTableM_DTO.NO_PEOPLE] })
-                        .ToList();
                 }
             }
 
