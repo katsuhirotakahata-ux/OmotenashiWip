@@ -673,8 +673,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 来店通知チップ削除処理
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 
-                    // AC9L30323_お客様チップAPIの呼び出し
-                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", RaitenTutiId, KokyakuId);
+                    try
+                    {
+                        // AC9L30323_お客様チップAPIの呼び出し
+                        l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", RaitenTutiId, KokyakuId);
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Info(string.Format("{0} VisitorChipService.SetVisitorChip Error", MethodBase.GetCurrentMethod().Name));
+                        Log.Error(e.Message);
+                        Log.Error(e.StackTrace);
+                    }
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
