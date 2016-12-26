@@ -1,0 +1,51 @@
+﻿<car-chip-list>
+    <style>
+    :scope {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .L30402-car-chip-list {
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .L30402-car-chip-list-scroll {
+        align-content: flex-start;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: 100%;
+        overflow-y: scroll;
+    }
+    </style>
+
+    <div class="L30402-car-chip-list" ondrop="{onDrop}" ondragenter="{onDrag}" ondragover="{onDrag}"
+         ondragleave="{onDrag}" style="width: {width}px;">
+        <div class="L30402-car-chip-list-scroll" style="width: {width + 17}px;">
+            <car-chip each="{carId in cars}" carid="{carId}" width="196px" height="auto"></car-chip>
+        </div>
+    </div>
+
+    <script>
+        var self = this;
+        self.app = riot.mixin('App');
+        self.area = opts.area;
+        self.width = parseInt(opts.width);
+        self.height = opts.height;
+
+        self.cars = self.app.areas[self.area].carList;
+
+        self.onDrag = function(e) {
+            if (e.preventDefault) 
+                e.preventDefault();
+        };
+
+        self.onDrop = function(e) {
+            var str = e.dataTransfer.getData('text');
+            var data = JSON.parse(str);
+            console.log(data);
+        };
+    </script>
+</car-chip-list>

@@ -438,6 +438,8 @@
     <Content Include="Scripts\SC9L30321.js" />
     <Content Include="Scripts\SC9L30402.js" />
     <Content Include="Scripts\SC9L30403.js" />
+    <Content Include="Scripts\Tag\SC9L30402\area-chip-list.tag" />
+    <None Include="Scripts\Tag\SC9L30402\car-chip-list.tag" />
     <Content Include="Scripts\_references.js" />
     <Content Include="Scripts\SC9L30328.js" />
     <Content Include="Web.config">
@@ -457,7 +459,9 @@
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Scripts\Tag\chip.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\common-area.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\common-area.tag">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Scripts\Tag\SC9L30302\large-chip.tag" />
     <Content Include="Scripts\Tag\SC9L30302\outside-button.tag" />
     <Content Include="Scripts\Tag\SC9L30302\sc-chip.tag" />
@@ -477,6 +481,8 @@
     <Content Include="Views\SC9L30402\Index.cshtml" />
     <Content Include="Scripts\Tag\SC9L30402\area-chip.tag" />
     <Content Include="Scripts\Tag\SC9L30402\car-chip.tag" />
+    <Content Include="Scripts\Tag\SC9L30402\redirect-chip.tag" />
+    <Content Include="Scripts\Tag\SC9L30402\redirect-chip-list.tag" />
     <Content Include="Web_goguchi.config">
       <SubType>Designer</SubType>
     </Content>

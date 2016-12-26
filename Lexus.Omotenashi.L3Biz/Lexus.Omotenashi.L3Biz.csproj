@@ -85,6 +85,7 @@
     <Compile Include="Models\SC9L30313Model.cs" />
     <Compile Include="Models\SC9L30321Model.cs" />
     <Compile Include="Models\SC9L30328Model.cs" />
+    <Compile Include="Models\SC9L30402Model.cs" />
     <Compile Include="Models\SC9L30403Model.cs" />
     <Compile Include="Models\SC9L30604Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
