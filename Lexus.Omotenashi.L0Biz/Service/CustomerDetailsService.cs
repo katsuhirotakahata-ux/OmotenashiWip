@@ -712,6 +712,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cautionList"></param>
         public void CommitCustomerDetailsCautionList(CustomerDetailsCautionListModel cautionList)
         {
+            var exists = "0";
             foreach (string kotei in CustomerDetailsCautionProc.All)
             {
                 // 全店舗共通の留意事項
@@ -733,7 +734,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 else
                 {
                     DbContext.CustomerDetails.UpdateCautionList(dto);
+                    exists = "1";
                 }
+            }
+            if (cautionList.CdCstmr != 0)
+            {
+                ServiceContext.NotifyVisitInfomationService.UpdateRyuui(
+                    cautionList.CdKaisya, cautionList.CdTenpo, cautionList.CdCstmr, exists);
             }
         }
     }
