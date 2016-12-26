@@ -376,6 +376,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 指定された予約IDの予約情報読み込み
                 data.CdYoyaku = cdYoyaku.Value;
+                if (cdRtt.HasValue && cdRtt != 0)
+                {
+                    data.CdRtt = cdRtt.Value;
+                }
                 var dto = DbContext.CustomerDetails.GetReservation(cdYoyaku.Value);
                 if (dto != null)
                 {
