@@ -73,8 +73,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 throw new ArgumentException("Argment Err (SC9L30403:GetPareaInfo  tenpoCd)");
             }
+            // 登録NO整理番号
+            if (string.IsNullOrEmpty(NoNoseiri))
+            {
+                throw new ArgumentException("Argment Err (SC9L30403:GetPareaInfo  NoNoseiri)");
+            }
 
-            // 駐車不可台数情報の取得
+            // 車輌検索一覧情報の取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViechleInfo"));
             List<SC9L30405_DTO> dtoList = DbContext.SC9L30405.GetViechleInfo(ck.KaisyaCd, ck.TenpoCd, NoNoseiri);
 
