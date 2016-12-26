@@ -82,9 +82,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 strCurrentDate = DateTime.Now.ToString("yyyyMMdd");
             }
 
+            // 取得対象更新日、コンソール出力
+            Console.WriteLine("TargetRange:{0} ~ {1}, CurrentDate:{2}", strLastestDatefrom, strLastestDateto, strCurrentDate);
+            // 取得対象更新日、ログ出力
+            Log.Info(string.Format("TargetRange:{0} ~ {1}, CurrentDate:{2}", strLastestDatefrom, strLastestDateto, strCurrentDate));
+
             // SMB、ai21、i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
             var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
 
+            // 抽出件数をコンソール出力
+            Console.WriteLine("GetReservationBatch. count:{0} ", Getlist.Count);
             // 抽出件数をログ出力
             Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
 
@@ -94,11 +101,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // コード区分DBからコード区分情報を取得
             var codeKubunList = GetCodeKubunList(strKaisya, yobiList);
 
+            Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
+
             // 項目編集してDBに書き込む
             foreach (GetReservationBatchDTO dto in Getlist)
             {
                 EditDetails(strCurrentDate, GetLastest, dto, yobiList, codeKubunList);
             }
+
+            Console.WriteLine("GetReservationBatch. count:{0} ", Getlist.Count);
+            Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
 
             if (Getlist.Count > 0)
             {
@@ -107,6 +119,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 最新更新日マスタを更新
                 this.DbContext.UpdLastestUpdate.UpdLastestUpdate(GetLastest);
+
+                // 最新更新日をコンソール、ログ出力
+                Console.WriteLine("LastUpdate write:{0} ", GetLastest.DtLastUpdatefrom);
+                Log.Info(string.Format("GetReservationBatch. count:{0} ", GetLastest.DtLastUpdatefrom));
             }
         }
 
