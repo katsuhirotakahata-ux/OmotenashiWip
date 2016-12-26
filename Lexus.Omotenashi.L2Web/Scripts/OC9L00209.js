@@ -268,6 +268,7 @@ OC9L00209.setReservationItem = function(index) {
           break;
       }
     }
+    OC9L00209.setCustmerYoyakuDate(OC9L00209.toYYYYsMMsDD(reserve.yoyakuDate));
 
     if (OC9L00209.reservation.reserveList.length > 1) {
       $('.OC9L00209-buttons').show();
@@ -556,6 +557,24 @@ OC9L00209.changedMokuteki = function() {
 };
 
 /**
+ * 予約日の変更に応じて顧客情報部品に予約日を設定します。
+ */
+OC9L00209.changeYoyakuDate = function() {
+  OC9L00209.setCustmerYoyakuDate($('#OC9L00209-yoyaku-date-input').val());
+};
+
+/**
+ * 顧客情報部品に予約日を設定します。
+ * @param {string} yoyaku - 予約日
+ */
+OC9L00209.setCustmerYoyakuDate = function(yoyaku) {
+  if (typeof OC9L00206 == 'function' &&
+    typeof OC9L00206.setYoyakuDate == 'function') {
+    OC9L00206.setYoyakuDate(yoyaku);
+  }
+};
+
+/**
  * 予約情報の値を変更する
  */
 OC9L00209.changeValue = function() {
@@ -724,6 +743,7 @@ $(function() {
    * 予約日を変更
    */
   $('#OC9L00209-yoyaku-date-input').change(function() {
+    OC9L00209.changeYoyakuDate();
     OC9L00209.changeValue();
   });
 

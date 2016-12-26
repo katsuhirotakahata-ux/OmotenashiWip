@@ -181,34 +181,6 @@
          -webkit-transform: rotate(180deg);
          transform: rotate(180deg);
      }
-     .L30302-loading {
-         background-image: "image/LoadingIcon.png";
-         background:
-     }
-     /* 画面ローディング */
-     .L30302-divLoadingIcon {
-         display: flex;
-         flex-direction: row;
-         left: 0px;
-         top: 0px;
-         width: 100%;
-         height: 100%;
-         position: absolute;
-         z-index: 100;
-         opacity: 0.6;
-         background-color: black;
-         -webkit-tap-highlight-color: #000000;
-         border-radius: 5px;
-         justify-content: center;
-         align-items: center;
-     }
-     
-     .L30302-imgLoadingIcon {
-         animation: LoadingAnimation 2s linear infinite;
-         flex: 0 0 auto;
-         width: 75px;
-         height: 75px;
-     }
     </style>
 
     <div class="L3-Size-Max L30302-block L30302-area L3-Drop-Shadow {backColor}"
@@ -240,20 +212,12 @@
                  onclick="{_onClickCount}">
                 {seatStatus}
             </div>
-            <div if="{area.kbManseki == '0' && (area.seatAvailableCategory == '1' || area.seatAvailableCategory == '2')}"
+            <div if="{area.kbManseki == '0' && (area.seatAvailableCategory != '0')}"
                  class="L30302-count L3-Drop-Shadow" onclick="{_onClickCount}">
                 <!-- 空き席数のみの表示 -->
-                <span if="{area.seatAvailableCategory == '1'}">
+                <span if="{area.seatAvailableCategory != '0'}">
                     {seatStatus}
                 </span>
-                <!-- テーブル種別毎の空き席数の表示 -->
-                <div if="{area.seatAvailableCategory == '2'}"
-                     style="display: flex; flex-direction: column; padding: 0; margin: 0; width: auto; justify-content: space-around; height: 24px;">
-                    <span each="{line in seatStatus.split('\n').slice(0, -1)}"
-                          style="font-size: {30 / seatStatus.split('\n').length}px; flex: 0 0 auto;">
-                        {line}
-                    </span>
-                </div>
             </div>
         </div>
         <!-- 上スクロールボタン -->
@@ -366,14 +330,8 @@
              case '0':
                  return '';
              case '1':
-                 return self.area.max - self.area.count;
              case '2':
-                 var result = '';
-                 for (var key in self.area.tableSeatInfo) {
-                     var ti = self.area.tableSeatInfo[key];
-                     result += key + ' x ' + ti + '\n';
-                 }
-                 return result;
+                 return self.area.max - self.area.count;
          }
      }
 

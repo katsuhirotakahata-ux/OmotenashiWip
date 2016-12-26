@@ -464,6 +464,45 @@ namespace Lexus.Omotenashi.L1DbAccess
             return ret;
         }
 
+        /// <summary>
+        /// 最新更新日時を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <returns>最新更新日時</returns>
+        public string GetLatestUpdateDate(string kaisyaCd, string tenpoCd, string yoyakuDt)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT MAX(DT_KOSIN)");
+                sql.AppendLine("  FROM TVWL101T");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("   AND DT_YOYAKU = :DT_YOYAKU");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":DT_YOYAKU", yoyakuDt.Replace("/", ""));
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            if (dt.Rows.Count > 0 && !dt.Rows[0].IsNull(0))
+            {
+                return dt.Rows[0].Field<DateTime>(0).ToString("s");
+            }
+
+            return string.Empty;
+        }
+
         #endregion
     }
 }

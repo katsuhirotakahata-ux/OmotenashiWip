@@ -38,7 +38,7 @@ SC9L10103.load = function loadCustomerDetailsSample(kaisyaCd, tenpoCd, vclCd, cs
     OC9L00208.load(kaisyaCd, vclCd, cstmrCd),
     OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId, 0),
     OC9L00210.load(kaisyaCd, tenpoCd, todoId, yoyakuId, 0),
-    OC9L00211.load(kaisyaCd, null, vclCd, cstmrCd, yoyakuDate))
+    OC9L00211.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, yoyakuDate))
   .done(function() {
     // 全データの読み込みが完了
     SC9L10103.hideLoading();

@@ -666,6 +666,20 @@ namespace Lexus.Omotenashi.L1Biz.Service
         }
 
         /// <summary>
+        /// フレームＮＯを先頭2文字空白+前方0埋め7桁に変換する。
+        /// </summary>
+        /// <param name="frameNo"></param>
+        /// <returns></returns>
+        private string ConvertFrameNo(string frameNo)
+        {
+            if (frameNo == null)
+            {
+                return string.Empty;
+            }
+            return "  " + frameNo.Trim().PadLeft(7, '0');
+        }
+
+        /// <summary>
         /// OmotenashiSyaryoServiceでおもてなし_車両基本を作成してもらい、設定された車両IDをdto.CDVCLへ格納する
         /// </summary>
         /// <param name="dto"></param>
@@ -694,7 +708,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 CdHankaisy = dto.CDHANKAISY ?? string.Empty,
                 CdHantenpo = dto.CDHANTENPO ?? string.Empty,
                 MjFramekat = dto.MJFRAMEKAT ?? string.Empty,
-                NoFrame = dto.NOFRAME ?? string.Empty,
+                NoFrame = ConvertFrameNo(dto.NOFRAME),
             };
             l0Context.OmotenashiSyaryoService.CreateUpdate(syaryoModel);
             dto.CDVCL = syaryoModel.CdVcl;
@@ -741,17 +755,17 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (yobiList.Count > 0)
             {
                 var yobi = yobiList[0];
-                var title = codeKubunList.Where(a => a.MjKubunid == yobi.KubunId && a.CdKubun == "**").FirstOrDefault();
-                if (title != null && title.MjKubunmei != null)
-                {
-                    kokyakuModel.KjKyyobit1 = title.MjKubunmei;
-                }
                 if (dicYobi.ContainsKey(yobi.Column))
                 {
                     var value = codeKubunList.Where(a => a.MjKubunid == yobi.KubunId && a.CdKubun == dicYobi[yobi.Column]).FirstOrDefault();
-                    if (value != null && value.MjKubunnai != null)
+                    if (value != null && !string.IsNullOrEmpty(value.MjKubunnai))
                     {
                         kokyakuModel.KjKyayobi1 = value.MjKubunnai;
+                        var title = codeKubunList.Where(a => a.MjKubunid == yobi.KubunId && a.CdKubun == "**").FirstOrDefault();
+                        if (title != null && !string.IsNullOrEmpty(title.MjKubunmei))
+                        {
+                            kokyakuModel.KjKyyobit1 = title.MjKubunmei;
+                        }
                     }
                 }
             }
@@ -759,17 +773,17 @@ namespace Lexus.Omotenashi.L1Biz.Service
             if (yobiList.Count > 1)
             {
                 var yobi = yobiList[1];
-                var title = codeKubunList.Where(a => a.MjKubunid == yobi.KubunId && a.CdKubun == "**").FirstOrDefault();
-                if (title != null && title.MjKubunmei != null)
-                {
-                    kokyakuModel.KjKyyobit2 = title.MjKubunmei;
-                }
                 if (dicYobi.ContainsKey(yobi.Column))
                 {
                     var value = codeKubunList.Where(a => a.MjKubunid == yobi.KubunId && a.CdKubun == dicYobi[yobi.Column]).FirstOrDefault();
-                    if (value != null && value.MjKubunnai != null)
+                    if (value != null && !string.IsNullOrEmpty(value.MjKubunnai))
                     {
                         kokyakuModel.KjKyayobi2 = value.MjKubunnai;
+                        var title = codeKubunList.Where(a => a.MjKubunid == yobi.KubunId && a.CdKubun == "**").FirstOrDefault();
+                        if (title != null && !string.IsNullOrEmpty(title.MjKubunmei))
+                        {
+                            kokyakuModel.KjKyyobit2 = title.MjKubunmei;
+                        }
                     }
                 }
             }
@@ -777,53 +791,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
             dto.CDCSTMR = kokyakuModel.CdCstmr;
-        }
-
-        private static string GetYobiKubunVal(GetReservationBatchDTO dto, SettingMasterModel settingModel)
-        {
-            string val = string.Empty;
-            if (settingModel.SettingValue == "KB_KYAYOBI1")
-            {
-                val = dto.KBKYAYOBI1;
-            }
-            else if (settingModel.SettingValue == "KB_KYAYOBI2")
-            {
-                val = dto.KBKYAYOBI2;
-            }
-            else if (settingModel.SettingValue == "KB_KYAYOBI3")
-            {
-                val = dto.KBKYAYOBI3;
-            }
-            else if (settingModel.SettingValue == "KB_KYAYOBI4")
-            {
-                val = dto.KBKYAYOBI4;
-            }
-            else if (settingModel.SettingValue == "KB_KYAYOBI5")
-            {
-                val = dto.KBKYAYOBI5;
-            }
-            else if (settingModel.SettingValue == "KB_KYAYOBI6")
-            {
-                val = dto.KBKYAYOBI6;
-            }
-            else if (settingModel.SettingValue == "KB_KYAYOBI7")
-            {
-                val = dto.KBKYAYOBI7;
-            }
-            else if (settingModel.SettingValue == "KB_KYAYOBI8")
-            {
-                val = dto.KBKYAYOBI8;
-            }
-            else if (settingModel.SettingValue == "KB_KYAYOBI9")
-            {
-                val = dto.KBKYAYOBI9;
-            }
-            else if (settingModel.SettingValue == "KB_KYAYOB10")
-            {
-                val = dto.KBKYAYOB10;
-            }
-
-            return val;
         }
 
         /// <summary>

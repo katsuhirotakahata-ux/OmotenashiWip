@@ -16,5 +16,6 @@ namespace Lexus.Omotenashi.L1Biz.Service.Interface
         GraphModel GetGraphData(string kaisyaCd, string tenpoCd, string yoyskuDt);
         string GetCsv(string kaisyaCd, string tenpoCd, string yoyskuDt);
         void DeleteVclAndCstmr(string kaisyaCd, decimal vclCd, decimal cstmrCd);
+        string GetLatestUpdateDate(string kaisyaCd, string tenpoCd, string yoyakuDt);
     }
 }

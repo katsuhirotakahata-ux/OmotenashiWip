@@ -27,6 +27,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string CdKaisya { get; set; }
 
         /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [JsonProperty(PropertyName = "tenpoCd")]
+        public string CdTenpo { get; set; }
+
+        /// <summary>
         /// 車両ID
         /// </summary>
         [JsonProperty(PropertyName = "vclCd")]
