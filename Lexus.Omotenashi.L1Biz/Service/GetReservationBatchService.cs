@@ -758,11 +758,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 if (dicYobi.ContainsKey(yobi.Column))
                 {
                     var value = codeKubunList.Where(a => a.MjKubunid == yobi.KubunId && a.CdKubun == dicYobi[yobi.Column]).FirstOrDefault();
-                    if (value != null && string.IsNullOrEmpty(value.MjKubunnai))
+                    if (value != null && !string.IsNullOrEmpty(value.MjKubunnai))
                     {
                         kokyakuModel.KjKyayobi1 = value.MjKubunnai;
                         var title = codeKubunList.Where(a => a.MjKubunid == yobi.KubunId && a.CdKubun == "**").FirstOrDefault();
-                        if (title != null && string.IsNullOrEmpty(title.MjKubunmei))
+                        if (title != null && !string.IsNullOrEmpty(title.MjKubunmei))
                         {
                             kokyakuModel.KjKyyobit1 = title.MjKubunmei;
                         }
@@ -776,11 +776,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 if (dicYobi.ContainsKey(yobi.Column))
                 {
                     var value = codeKubunList.Where(a => a.MjKubunid == yobi.KubunId && a.CdKubun == dicYobi[yobi.Column]).FirstOrDefault();
-                    if (value != null && string.IsNullOrEmpty(value.MjKubunnai))
+                    if (value != null && !string.IsNullOrEmpty(value.MjKubunnai))
                     {
                         kokyakuModel.KjKyayobi2 = value.MjKubunnai;
                         var title = codeKubunList.Where(a => a.MjKubunid == yobi.KubunId && a.CdKubun == "**").FirstOrDefault();
-                        if (title != null && string.IsNullOrEmpty(title.MjKubunmei))
+                        if (title != null && !string.IsNullOrEmpty(title.MjKubunmei))
                         {
                             kokyakuModel.KjKyyobit2 = title.MjKubunmei;
                         }
