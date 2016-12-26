@@ -150,7 +150,7 @@
 }
 .chip-date {
     float:left;
-    width:134px;
+    width:150px;
     height:145px;
 }
 .chip-time {
@@ -187,14 +187,14 @@
 }
 .chip-car-syamei {
     padding-top:15px;
-    width:96px;
+    width:175px;
     height:50px;
     font-size:25px;
     float:left;
 }
 .chip-car-color {
     padding-top:15px;
-    width:96px;
+    width:100px;
     height:50px;
     font-size:25px;
     float:left;
