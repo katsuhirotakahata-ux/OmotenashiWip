@@ -66,6 +66,7 @@
     <Compile Include="DTO\TVWL228TDTO.cs" />
     <Compile Include="DTO\TVWL223TDTO.cs" />
     <Compile Include="DTO\TVWL225TDTO.cs" />
+    <Compile Include="DTO\TVWL229TDTO.cs" />
     <Compile Include="IC9L20101Repository.cs" />
     <Compile Include="IC9L20130Repository.cs" />
     <Compile Include="IC9L20132Repository.cs" />
