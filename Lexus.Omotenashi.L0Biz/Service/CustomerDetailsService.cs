@@ -620,7 +620,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 if (todoList.CdRtt.HasValue && todoList.CdRtt != 0)
                 {
-                    this.DbContext.CustomerDetails.UpdateRaitenTsuchiListTodoId(todoList.CdRtt.Value, null);
+                    this.DbContext.CustomerDetails.UpdateRaitenTsuchiListTodoId(todoList.CdRtt.Value, 0);
                 }
             }
             else
