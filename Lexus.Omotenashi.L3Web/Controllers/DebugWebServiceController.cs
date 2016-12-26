@@ -320,6 +320,88 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
         }
 
+        /// <summary>
+        /// 退店登録
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public ActionResult VehicleDeliveryService(int pattern = 0)
+        {
+            /* 引数(pattern)の値でテストケースを分岐(適当) */
+
+            var ret = ReturnCode.SUCCESS;
+
+            var ck = new CommonKey()
+            {
+                KaisyaCd =  UserInfo.CdKaisya,
+                TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
+            };
+
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            var rd = new RegistDeliveredCar();
+
+            switch (pattern)
+            {
+                case 1: // 納車登録
+                    rd.VclCd = 13070501;
+                    rd.ZaitenKbn = "0";
+                    break;
+                case 2: // 納車取消
+                    rd.VclCd = 13070502;
+                    rd.ZaitenKbn = "1";
+                    break;
+                case 3: // DB更新エラー
+                    rd.VclCd = 13070503; // DB上に存在しない
+                    rd.ZaitenKbn = "0";
+                    break;
+                default: // nullチェックの一つ
+                    rd = null;
+                    break;
+            }
+
+            try
+            {
+                // トランザクション処理の開始
+                Context.Start();
+
+                // 更新処理
+                ret = Context.vehicleDelivery.Set(ck, rd);
+
+                // コミット
+                Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                ret = ReturnCode.ERR_ARG;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                // ロールバック
+                Context.Abort();
+            }
+            catch (ApplicationException ex)
+            {
+                ret = ReturnCode.ERR_DB_UPDATE_L306M;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                // ロールバック
+                Context.Abort();
+            }
+            catch (Exception ex)
+            {
+                ret = ReturnCode.ERR_SEQUENCE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                // ロールバック
+                Context.Abort();
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Json(ret, JsonRequestBehavior.AllowGet);
+
+        }
+
+
     }
 
 
