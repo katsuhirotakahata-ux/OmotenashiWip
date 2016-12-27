@@ -480,14 +480,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
                 // 留意事項取得
                 if (visitor.notesFlag == "1" && notesDict.ContainsKey(visitor.cstmrId))
-                            {
+                {
                     visitor.notes = notesDict[visitor.cstmrId];
                 }
 
                 yield return visitor;
             }
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            }
+        }
 
         /// <summary>
         /// 

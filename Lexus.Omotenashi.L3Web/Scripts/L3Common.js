@@ -507,8 +507,8 @@ var L3Log = function (funcId, userId) {
             idx = parseInt(stridx);  /* ｷｬｽﾄ */
             if (idx <= this.logMaxCount) {
                 idx = idx + 1;
-                }
             }
+        }
 
         var now = new Date();
         var logStr = L3Common.formatDate(now, 'yyyy/MM/dd hh:mm:ss.fff');
@@ -517,7 +517,7 @@ var L3Log = function (funcId, userId) {
         if (!L3Common.isNullOrEmpty(params)) {
             var paramString = ' param:{';
             for (var k in params) {
-                    paramString += k + ': ' + params[k] + ', ';
+                    paramString += k + ':' + params[k] + ',';
             }
             logStr += paramString + "}";
         }

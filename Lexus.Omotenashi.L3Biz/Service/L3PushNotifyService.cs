@@ -485,7 +485,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     if (string.IsNullOrEmpty(dto.ImageUrl))
                         param["IMAGEURL"] = WebUtil.PathPrefix + "/no_image.png";
                     else
-                        param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + dto.ImageUrl;
+                        param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
                     param["RYUI"] = dto.Note;                   // 留意事項
                     wPush = SendNotify(pushId, funcId, cmnKey, param);
                     if (wPush.Result == PushNotify.ERR)
