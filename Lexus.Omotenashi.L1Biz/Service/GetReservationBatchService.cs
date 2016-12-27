@@ -102,12 +102,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             if (Getlist.Count > 0)
             {
-            // SMB予約の更新日時を採取
-            GetLastest.DtLastUpdatefrom = Getlist.Max(a => a.DTKOSIN);
+                // SMB予約の更新日時を採取
+                GetLastest.DtLastUpdatefrom = Getlist.Max(a => a.DTKOSIN);
 
-            // 最新更新日マスタを更新
-            this.DbContext.UpdLastestUpdate.UpdLastestUpdate(GetLastest);
-        }
+                // 最新更新日マスタを更新
+                this.DbContext.UpdLastestUpdate.UpdLastestUpdate(GetLastest);
+            }
         }
 
         /// <summary>
@@ -756,7 +756,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 var yobi = yobiList[0];
                 if (dicYobi.ContainsKey(yobi.Column))
-            {
+                {
                     var value = codeKubunList.Where(a => a.MjKubunid == yobi.KubunId && a.CdKubun == dicYobi[yobi.Column]).FirstOrDefault();
                     if (value != null && !string.IsNullOrEmpty(value.MjKubunnai))
                     {

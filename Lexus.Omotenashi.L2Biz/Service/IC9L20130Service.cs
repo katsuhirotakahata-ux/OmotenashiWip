@@ -471,19 +471,19 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                         decimal raitenTutiId = dtRaitenTuti.Rows[ItemSelect.numLineIndex].Field<decimal>("CD_RTT");
                                         //来店客リストを取得する	
                                         DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(raitenTutiId, kaoTourokuId);
-                            try
-                            {
+                                        try
+                                        {
                                             //顔通知履歴を作成する
-                                CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjTourokuZyotaiKb);
-                            }
-                            catch (Exception ex)
-                            {
-                                result.resultCode = ItemError.saveKaotutiError;
-                                result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
-                                resultList.Add(result);
-                                Log.Error(ex.Message);
-                                continue;
-                            }
+                                            CreateFaceHistoryInfo(tutiDt, info, kaotutiCd, kaoTourokuId, ItemUpdate.mjTourokuZyotaiKb);
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            result.resultCode = ItemError.saveKaotutiError;
+                                            result.resultMessage = ItemErrorMessage.msgSaveKaotutiError;
+                                            resultList.Add(result);
+                                            Log.Error(ex.Message);
+                                            continue;
+                                        }
                                         //※ 該当データが取得できる場合、終了コードへ「正常終了」を設定し次の繰り返しへ
                                         if (RaitenKyakuList.Rows.Count != 0)
                                         {
@@ -494,26 +494,26 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                         }
 
                                         //おもてなし_顧客基本の更新と来店_客リストの登録を実施
-                                try
-                                {
-                                    //おもてなし_顧客基本の更新
+                                        try
+                                        {
+                                            //おもてなし_顧客基本の更新
                                             if (UpdateKokyakuKihon(info, kaisyaCd, tenpoCd, kaoTourokuId) < 1)
-                                    {
-                                        //更新件数が0件の場合、9002：おもてなし_顧客基本_更新エラーとする
-                                        result.resultCode = ItemError.updateKokyakukihonError;
-                                        result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
-                                        resultList.Add(result);
-                                        continue;
-                                    }
-                                }
-                                catch (Exception ex)
-                                {
-                                    result.resultCode = ItemError.updateKokyakukihonError;
-                                    result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
-                                    resultList.Add(result);
-                                    Log.Error(ex.Message);
-                                    continue;
-                                }
+                                            {
+                                                //更新件数が0件の場合、9002：おもてなし_顧客基本_更新エラーとする
+                                                result.resultCode = ItemError.updateKokyakukihonError;
+                                                result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
+                                                resultList.Add(result);
+                                                continue;
+                                            }
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            result.resultCode = ItemError.updateKokyakukihonError;
+                                            result.resultMessage = ItemErrorMessage.msgUpdateKokyakukihonError;
+                                            resultList.Add(result);
+                                            Log.Error(ex.Message);
+                                            continue;
+                                        }
 
                                         try
                                         {

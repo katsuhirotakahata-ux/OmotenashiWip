@@ -50,6 +50,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 来店キャンセル時に実行する
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns></returns>
+        public void VisitCancel(decimal yoyakuCd)
+        {
+            // ステータスを更新
+            this.DbContext.ReservationsCustomer.UpdateVisitCancel(yoyakuCd);
+        }
+
+        /// <summary>
         /// 退店時に実行する
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>

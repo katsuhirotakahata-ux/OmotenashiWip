@@ -26,6 +26,13 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         void Visit(decimal yoyakuCd, decimal rttCd);
 
         /// <summary>
+        /// 来店キャンセル時に実行する
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns></returns>
+        void VisitCancel(decimal yoyakuCd);
+
+        /// <summary>
         /// 退店時に実行する
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>

@@ -133,12 +133,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             else
             {
-            if (!KaoHimodukeUpdateExclusiveCheck(raitenTutiId, kaoTutiId))
-            {
-                Log.Info(" 来店チップに紐づく顔画像情報の更新処理 終了 [排他エラー]");
+                if (!KaoHimodukeUpdateExclusiveCheck(raitenTutiId, kaoTutiId))
+                {
+                    Log.Info(" 来店チップに紐づく顔画像情報の更新処理 終了 [排他エラー]");
 
-                // 排他エラー
-                throw new ApplicationException(ResultCode.ExclusiveError);
+                    // 排他エラー
+                    throw new ApplicationException(ResultCode.ExclusiveError);
                 }
             }
 
