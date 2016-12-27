@@ -66,9 +66,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 来店_客リストを取得する
         /// </summary>
         /// <param name="kaoTutiId">顔通知ID</param>
-        /// <param name="kaoTorokuId">来店登録ID</param>
+        /// <param name="GroupId">グループID</param>
         /// <returns>取得結果</returns>
-        DataTable GetRaitenKyakuList(decimal raitenTutiId, decimal kaoTorokuId);
+        DataTable GetRaitenKyakuList(decimal raitenTutiId, decimal GroupId);
 
         /// <summary>
         /// おもてなし_顧客基本を更新する

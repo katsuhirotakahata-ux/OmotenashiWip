@@ -187,6 +187,13 @@ namespace Lexus.Omotenashi.L2Biz.Models
             private string outCameraCode;
 
             /// <summary>
+            /// GroupIdタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "GroupId", IsNullable = false)]
+            private string outGroupId;
+
+            /// <summary>
             /// CdKaisyaタグ用のプロパティ
             /// </summary>
             /// <value></value>
@@ -262,6 +269,19 @@ namespace Lexus.Omotenashi.L2Biz.Models
             {
                 get { return outCameraCode; }
                 set { outCameraCode = value; }
+            }
+
+            /// <summary>
+            /// GroupIdタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "GroupId", IsNullable = false)]
+            public string GroupId
+            {
+                get { return outGroupId; }
+                set { outGroupId = value; }
             }
         }
     }

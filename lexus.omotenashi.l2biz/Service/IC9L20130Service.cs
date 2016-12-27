@@ -86,6 +86,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// カメラコード
             /// </summary>
             public static readonly string CameraCode = "007";
+
+            /// <summary>
+            /// グループID
+            /// </summary>
+            public static readonly string GroupId = "008";
         }
 
         /// <summary>
@@ -127,6 +132,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
             /// カメラコード
             /// </summary>
             public static readonly int CameraCode = 10;
+
+            /// <summary>
+            /// グループID
+            /// </summary>
+            public static readonly int GroupId = 10;
         }
 
         /// <summary>
@@ -376,6 +386,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     // カメラコード
                     WebServiceUtil.CheckItemValue(info.CameraCode, ItemID.CameraCode, WebServiceUtil.ItemType.MANDATORY, ItemSize.CameraCode, WebServiceUtil.ValueType.OTHER);
 
+                    // グループID
+                    WebServiceUtil.CheckItemValue(info.GroupId, ItemID.GroupId, WebServiceUtil.ItemType.MANDATORY, ItemSize.GroupId, WebServiceUtil.ValueType.NUMERIC);
+
                     //Push通知用の会社コード
                     kaisyaCd = info.CdKaisya;
                     //Push通知用の店舗コード
@@ -384,6 +397,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     decimal kaotutiCd =this.DbContext.IC9L20130Repository.GetSequence();
                     //顔登録IDを数字に変換
                     decimal kaoTourokuId = decimal.Parse(info.IdKaoTouroku);
+                    //グループIDを数字に変換
+                    decimal GroupId = decimal.Parse(info.GroupId);
                     //状態区分を0:新規に設定
                     string zyotaiKb = ItemUpdate.mjSinkiZyotaiKb;
                     //顔登録IDが0(新規)以外だった場合、4(登録済み)を設定する
@@ -470,7 +485,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     {
                                         decimal raitenTutiId = dtRaitenTuti.Rows[ItemSelect.numLineIndex].Field<decimal>("CD_RTT");
                                         //来店客リストを取得する	
-                                        DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(raitenTutiId, kaoTourokuId);
+                                        DataTable RaitenKyakuList = this.DbContext.IC9L20130Repository.GetRaitenKyakuList(raitenTutiId, GroupId);
                                         try
                                         {
                                             //顔通知履歴を作成する

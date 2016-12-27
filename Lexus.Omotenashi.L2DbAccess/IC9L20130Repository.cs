@@ -249,9 +249,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店_客リストを取得する
         /// </summary>
         /// <param name="kaoTutiId">顔通知ID</param>
-        /// <param name="kaoTorokuId">来店登録ID</param>
+        /// <param name="GroupId">グループID</param>
         /// <returns>取得結果</returns>
-        public DataTable GetRaitenKyakuList(decimal raitenTutiId, decimal kaoTorokuId)
+        public DataTable GetRaitenKyakuList(decimal raitenTutiId, decimal GroupId)
         {
             DataTable dt = new DataTable();
 
@@ -275,18 +275,12 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  , T1.CD_KSNKINO");
                 sql.AppendLine("FROM");
                 sql.AppendLine("  TVWL227T T1,");
-                sql.AppendLine("(SELECT");
-                sql.AppendLine("  CD_KAOTOROKU");
-                sql.AppendLine("  , DT_KAOTUTI");
-                sql.AppendLine("  , CD_KAOTUTI");
-                sql.AppendLine("FROM");
-                sql.AppendLine("  TVWL226T");
+                sql.AppendLine("  TVWL226T T2");
                 sql.AppendLine("WHERE");
-                sql.AppendLine("  CD_KAOTOROKU = :CD_KAOTOROKU");
-                sql.AppendLine("  AND DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2) T2");
-                sql.AppendLine("WHERE");
-                sql.AppendLine("  T1.CD_RTT = :CD_RTT");
-                sql.AppendLine("  and T1.CD_KAOTUTI = T2.CD_KAOTUTI");
+                sql.AppendLine("      T1.CD_KAOTUTI = T2.CD_KAOTUTI");
+                sql.AppendLine("  AND T1.CD_RTT = :CD_RTT");
+                sql.AppendLine("  AND T2.CD_GROUP = :CD_GROUP");
+                sql.AppendLine("  AND T2.DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
                 sql.AppendLine("ORDER BY");
                 sql.AppendLine("  T1.CD_RTT");
                 sql.AppendLine("  , T1.CD_KAOTUTI");
@@ -295,7 +289,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 // パラメータ構築
                 command.Add(":CD_RTT", raitenTutiId);
-                command.Add(":CD_KAOTOROKU", kaoTorokuId);
+                command.Add(":CD_GROUP", GroupId);
                 command.Add(":DT_KAOTUTI1", DateTime.Today);
                 command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
 
