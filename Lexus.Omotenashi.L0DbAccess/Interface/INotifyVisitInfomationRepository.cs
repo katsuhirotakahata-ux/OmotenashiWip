@@ -79,7 +79,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="mokutekiMj">来店目的名称</param>
         /// <returns>処理結果</returns>
         int UpdateYoteiInfo(decimal rttCd, string yoyakuCd, string yoyakuFg, string rtmokutekiMj, string mokutekiCd, string mokutekiMj);
-    
+
         /// <summary>
         /// 来店通知テーブルの留意事項有無フラグを更新する
         /// 指定された顧客IDの来店中の来店通知テーブルを更新対象とする。

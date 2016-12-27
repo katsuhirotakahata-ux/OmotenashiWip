@@ -687,7 +687,7 @@ SC9L10101.getLatestUpdateDate = function (yoyakuDt) {
     error: function (XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
       console.log('最新更新日時の取得に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-  }
+    }
   });
 }
 

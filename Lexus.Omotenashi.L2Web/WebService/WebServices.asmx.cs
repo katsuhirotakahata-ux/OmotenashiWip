@@ -23,6 +23,7 @@ using System.Xml.Serialization;
 using System.IO;
 using System.Reflection;
 using System.Diagnostics;
+using System.Linq;
 
 namespace Lexus.Omotenashi.L2Web.WebService
 {
@@ -361,7 +362,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         // 来店予定情報を取得
                         Log.Info("来店予定情報取得 開始");
 
-                        List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
+                        List<ReservationModel> resInfoListAll = l0ServiceContext.Reservation.GetReservationList(
                                 CdKaisya,
                                 CdTenpo,
                                 DateTime.Now.Date.ToString("yyyyMMdd"),
@@ -371,12 +372,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 keyNoSeiriNo);
                         reservationEntityList = new List<TVWL101TDTO>();
 
-                        Log.Info("来店予定情報取得 終了　Count：" + resInfoList.Count);
+                        Log.Info("来店予定情報取得 終了　Count：" + resInfoListAll.Count);
 
-                        if (resInfoList.Count > 0)
+                        var resInfoList = resInfoListAll.Where(model => model.CdStatus == "01" || model.CdStatus == null);
+
+                        if (resInfoList.Count() > 0)
                         {
                             // 予定情報よりおもてなし顧客Entity生成
-                            ReservationModel resRow = resInfoList[0];
+                            ReservationModel resRow = resInfoList.First();
 
                             decimal CdCstmr = string.IsNullOrWhiteSpace(resRow.CdCstmr) ? 0 : decimal.Parse(resRow.CdCstmr);
 
@@ -1177,9 +1180,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                        // お出迎え対応スタッフ情報の更新
-                        resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData);
-                    }
+                            // お出迎え対応スタッフ情報の更新
+                            resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData);
+                        }
                     }
                     else
                     {
@@ -1188,10 +1191,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             //終了コード「5001」を設定し処理を終了する
                             resultCode = ResultCodeCheckError_Exclusive;
                         }
-                    else
-                    {
-                        //リクエストXML.キャンセルフラグ＝1の場合
-                        resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
+                        else
+                        {
+                            //リクエストXML.キャンセルフラグ＝1の場合
+                            resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
                         }
                     }
 

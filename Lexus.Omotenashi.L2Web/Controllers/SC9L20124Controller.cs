@@ -132,8 +132,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 try
                 {
-                //「AC9L30323_お客様チップ」APIを呼び出す
-                l0ServiceContent.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", rttCd, CstmrCd);
+                    //「AC9L30323_お客様チップ」APIを呼び出す
+                    l0ServiceContent.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", rttCd, CstmrCd);
                 }
                 catch (Exception e)
                 {

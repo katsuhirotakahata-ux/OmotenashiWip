@@ -78,6 +78,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",KB_EXTECARE");
                 sb.AppendLine(",KB_EXTVIP");
                 sb.AppendLine(",KB_LYOYAKU");
+                sb.AppendLine(",MJ_SNTAGYME");
                 sb.AppendLine(" FROM TVWL101T");
                 sb.AppendLine(" WHERE");
                 sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
@@ -148,6 +149,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",KB_EXTECARE");
                 sb.AppendLine(",KB_EXTVIP");
                 sb.AppendLine(",KB_LYOYAKU");
+                sb.AppendLine(",MJ_SNTAGYME");
                 sb.AppendLine(" FROM TVWL101T");
                 sb.AppendLine(" WHERE");
                 sb.AppendLine(" CD_KAISYA = :CD_KAISYA");

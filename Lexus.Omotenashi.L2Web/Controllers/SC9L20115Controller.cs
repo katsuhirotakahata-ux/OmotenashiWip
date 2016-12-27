@@ -314,10 +314,10 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 if (DropChipArea == "2")
                 {
-                // AC9L30312_来店者情報登録APIの呼び出し
-                l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, new decimal[] { cstId });
+                    // AC9L30312_来店者情報登録APIの呼び出し
+                    l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, new decimal[] { cstId });
 
-                l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+                    l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
                 }
 
                 // トランザクション終了[コミット]
@@ -678,8 +678,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                     try
                     {
-                    // AC9L30323_お客様チップAPIの呼び出し
-                    l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", RaitenTutiId, KokyakuId);
+                        // AC9L30323_お客様チップAPIの呼び出し
+                        l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", RaitenTutiId, KokyakuId);
                     }
                     catch (Exception e)
                     {

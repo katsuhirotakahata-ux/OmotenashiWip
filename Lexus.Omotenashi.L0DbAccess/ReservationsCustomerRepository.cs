@@ -88,6 +88,33 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 来店キャンセル時にステータスを来店予定にし
+        /// 来店通知IDをnullに更新する
+        /// </summary>
+        /// <param name="yoyakuCd">予約ID</param>
+        /// <returns></returns>
+        public void UpdateVisitCancel(decimal yoyakuCd)
+        {
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine(" UPDATE TVWL101T ");
+            sql.AppendLine("    SET CD_STATUS = '01' ");
+            sql.AppendLine("      , CD_RTT = NULL ");
+            sql.AppendLine("      , DT_KOSIN = SYSDATE ");
+            sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
+            sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
+            sql.AppendLine("  WHERE CD_YOYAKU = :CD_YOYAKU ");
+            sql.AppendLine("    AND CD_STATUS = '02' ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql.ToString();
+            command.Add(":CD_KSNSYA", this.UserId);
+            command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_YOYAKU", yoyakuCd);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
         /// 退店時にステータスを退店済に更新する
         /// </summary>
         /// <param name="rttCd">来店通知ID</param>
