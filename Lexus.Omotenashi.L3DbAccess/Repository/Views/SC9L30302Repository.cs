@@ -165,7 +165,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         " AND L301M.CD_TAREA  = :areaCd ";
                 }
                 cmd.CommandText +=
-                    @"ORDER BY
+                    @" ORDER BY
                         L312M.NO_DISPAREA";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
@@ -224,7 +224,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
                 using (var dt = new DataTable())
                 {
-                Fill(dt, cmd);
+                    Fill(dt, cmd);
                     var list = new List<Visitor_DTO>();
                     CommonUtil.SetDTOListValueFromDataTable<Visitor_DTO>(list, dt);
                     return list;
@@ -566,8 +566,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     ON
                       L224V.CD_SYAIN  = T2.CD_SYAIN
                     WHERE
-                          L224V.CD_KAISYA = :kaisyaCd
-                      AND L224V.CD_TENPO  = :tenpoCd
+                          L224V.CD_KAISYA    = :kaisyaCd
+                      AND L224V.CD_TENPO     = :tenpoCd
                       AND L224V.CD_YAKUSYOKU =
                         (SELECT
                            MJ_SETVALUE
@@ -647,44 +647,44 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText =
                     @"--
                       SELECT
-                       L227T.CD_RTT,
-                       L227T.CD_CSTMR,
-                       L227T.CD_KAOTUTI,
-                       L227T.KB_ZOKUGARA,
-                       L010T.CD_KAISYA,
-                       L010T.CD_CSTMR,
-                       --L010T.MJ_SKAOIMG,
-                       L226T.MJ_SKAOIMG,
-                       TAI.CD_CSTMR
+                        L227T.CD_RTT,
+                        L227T.CD_CSTMR,
+                        L227T.CD_KAOTUTI,
+                        L227T.KB_ZOKUGARA,
+                        L010T.CD_KAISYA,
+                        L010T.CD_CSTMR,
+                        --L010T.MJ_SKAOIMG,
+                        L226T.MJ_SKAOIMG,
+                        TAI.CD_CSTMR
                       FROM
-                       TVWL227T L227T -- 来店/客リストテー
+                        TVWL227T L227T -- 来店/客リストテー
                       LEFT JOIN
-                       TVWL010T L010T -- おもてなし/顧客基
+                        TVWL010T L010T -- おもてなし/顧客基
                       ON
-                       L227T.CD_CSTMR = L010T.CD_CSTMR
+                        L227T.CD_CSTMR = L010T.CD_CSTMR
                       LEFT JOIN
-                       TVWL226T L226T
+                        TVWL226T L226T
                       ON
-                       L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
+                        L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
                       LEFT JOIN (
-                       SELECT CD_CSTMR
-                         FROM TVWL310T L310T
-                        WHERE CD_KAISYA = :kaisyaCd
-                          AND CD_TENPO  = :tenpoCd
-                          AND CD_RTT = :rttId
-                          AND KB_DELETE = :noDelete
-                          AND DD_TAITEN  IS NOT NULL -- 退店日に変更して
-                        GROUP BY CD_CSTMR
-                      ) TAI
+                        SELECT CD_CSTMR
+                          FROM TVWL310T L310T
+                         WHERE CD_KAISYA = :kaisyaCd
+                           AND CD_TENPO  = :tenpoCd
+                           AND CD_RTT = :rttId
+                           AND KB_DELETE = :noDelete
+                           AND DD_TAITEN  IS NOT NULL -- 退店日に変更して
+                         GROUP BY CD_CSTMR
+                        ) TAI
                       ON L227T.CD_CSTMR = TAI.CD_CSTMR
                       WHERE
-                           L227T.CD_RTT     =  :rttId
-                       AND (L010T.CD_KAISYA IS NULL OR
+                            L227T.CD_RTT     =  :rttId
+                        AND (L010T.CD_KAISYA IS NULL OR
                             L010T.CD_KAISYA =  :kaisyaCd)
-                       AND TAI.CD_CSTMR IS NULL
-                       AND L227T.CD_CSTMR <> :cstmrId
+                        AND TAI.CD_CSTMR IS NULL
+                        AND L227T.CD_CSTMR <> :cstmrId
                       ORDER BY
-                       L227T.KB_ZOKUGARA ASC";
+                        L227T.KB_ZOKUGARA ASC";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
@@ -772,7 +772,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE)); 
+                cmd.Parameters.Add(new OracleParameter(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE));
                 
                 Fill(dt, cmd);
             }
@@ -812,12 +812,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          LEFT JOIN
                            TVWL301T L301T
                          ON
-                           L227T.CD_CSTMR = L301T.CD_CSTMR
+                               L227T.CD_CSTMR = L301T.CD_CSTMR
                            AND DD_RAITEN      = :NOW_DATE
                          GROUP BY L227T.CD_RTT) T1
                       ON
                         T1.RT = L310T.CD_RTT
-                         WHERE
+                      WHERE
                             L310T.CD_KAISYA = :kaisyaCd
                         AND L310T.CD_TENPO  = :tenpoCd
                         AND L310T.DD_TAITEN IS NULL

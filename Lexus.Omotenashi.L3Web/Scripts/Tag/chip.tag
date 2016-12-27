@@ -197,8 +197,8 @@
                          style="width: auto; height: 100%;" draggable="false"/>
             </div>
             <div show="{visitor.scId != ''}" class="L30302-staff-name">
-                 <p style="margin: 5px;">{visitor.scName}</p>
-             </div>
+                <p style="margin: 5px;">{visitor.scName}</p>
+            </div>
         </div>
         <!-- 右 -->
         <div class="L30302-right">
@@ -206,9 +206,9 @@
             <div style="display: flex; width: 100%; height: auto; flex-direction: row; justify-content: space-between;">
                 <!-- 同伴者写真 -->
                 <div style="display: flex; flex-direction: column;">
-                        <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 2)}"
-                             src="{L3Common.isNullOrEmpty(img) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + img}"
-                    draggable="false"/>
+                    <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 2)}"
+                         src="{L3Common.isNullOrEmpty(img) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + img}"
+                         draggable="false"/>
                 </div>
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
