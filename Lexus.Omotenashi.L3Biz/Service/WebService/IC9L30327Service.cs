@@ -14,6 +14,7 @@ using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -187,6 +188,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 Message = msg
             };
 
+            //AppleWatch用にPathを取得
+            string strFacePath = ConfigurationManager.AppSettings["FacePicturePathAppleWatch"];
+
             // CustomerList値の設定
             createRespDetail.CustomerList = new IC9L30327ResponseXmlData.CustomerList();
             createRespDetail.CustomerList.Count = "0";
@@ -221,7 +225,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                             CustomerId = info.CdCstmr != null ? info.CdCstmr : "",
                             Okyakusei = info.KnOkyakuse != null ? info.KnOkyakuse : "",
                             Okyakumei = info.KnOkyakume != null ? info.KnOkyakume : "",
-                            ImageUrl = info.ImageUrl != null ? info.ImageUrl : "",
+                            ImageUrl = info.ImageUrl != null ? strFacePath + info.ImageUrl : "",
                             RyuuiFlag = info.RyuuiFlag != null ? info.RyuuiFlag : ""
                         });
                     }

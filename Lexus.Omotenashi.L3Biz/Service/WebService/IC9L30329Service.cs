@@ -16,6 +16,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329;
+using System.Configuration;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -176,6 +177,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // Detailクラス生成
             IC9L30329ResponseXmlData.RootDetail createRespDetail = new IC9L30329ResponseXmlData.RootDetail();
 
+            //AppleWatch用にPathを取得
+            string strFacePath = ConfigurationManager.AppSettings["FacePicturePathAppleWatch"];
+
             // Common値の設定
             createRespDetail.Common = new IC9L30329ResponseXmlData.DetailCommon()
             {
@@ -195,7 +199,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     Siyoumei = customerInfo.SiyosyaMei != null ? customerInfo.SiyosyaMei : "",
                     Tanto = customerInfo.TantoSCMei != null ? customerInfo.TantoSCMei : "",
                     Pair = customerInfo.TantoSCPMei != null ? customerInfo.TantoSCPMei : "",
-                    Image = customerInfo.KaoImag != null ? customerInfo.KaoImag : "",
+                    Image = customerInfo.KaoImag != null ? strFacePath + customerInfo.KaoImag : "",
                     Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : ""
                 };
 
