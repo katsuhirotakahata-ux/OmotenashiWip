@@ -217,12 +217,12 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     {
                         createRespDetail.CustomerList.CustomerInfo.Add(new IC9L30327ResponseXmlData.CustomerInfo()
                         {
-                            CdNotifyVisit = info.CdRtt,
-                            CustomerId = info.CdCstmr,
-                            Okyakusei = info.KnOkyakuse,
-                            Okyakumei = info.KnOkyakume,
-                            ImageUrl = info.ImageUrl,
-                            RyuuiFlag = info.RyuuiFlag
+                            CdNotifyVisit = info.CdRtt != null ? info.CdRtt: "",
+                            CustomerId = info.CdCstmr != null ? info.CdCstmr : "",
+                            Okyakusei = info.KnOkyakuse != null ? info.KnOkyakuse : "",
+                            Okyakumei = info.KnOkyakume != null ? info.KnOkyakume : "",
+                            ImageUrl = info.ImageUrl != null ? info.ImageUrl : "",
+                            RyuuiFlag = info.RyuuiFlag != null ? info.RyuuiFlag : ""
                         });
                     }
                 }
