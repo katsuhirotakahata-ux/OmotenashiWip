@@ -104,6 +104,18 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             try
             {
                 this.Context.SC9L20145Service.Reset(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), searchType, KaoTutiId, KaoTourokuId, KaoTouHttId);
+                Model.Detail = this.Context.SC9L20145Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), searchType);
+                L0ServiceContext l0SvcCnt = new L0ServiceContext("SC9L20145", this.Context);
+                if (searchType == SEARCH_TYPE_DEL)
+                {
+                    l0SvcCnt.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), "2280", null);
+                }
+                else
+                {
+                    l0SvcCnt.GeneralPurposeNotification.Notify(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), "2290", null);
+                }
+
+                this.Context.Success();
             }
             catch (Exception)
             {
@@ -111,8 +123,6 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 throw;
             }
 
-            Model.Detail = this.Context.SC9L20145Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), searchType);
-            this.Context.Success();
             return PartialView("_Detail", Model);
         }
         #endregion

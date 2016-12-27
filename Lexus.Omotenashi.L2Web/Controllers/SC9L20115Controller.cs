@@ -312,10 +312,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 decimal cstId = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId
                     , string.Empty, string.Empty, string.Empty, string.Empty);
 
+                if (DropChipArea == "2")
+                {
                 // AC9L30312_来店者情報登録APIの呼び出し
                 l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, new decimal[] { cstId });
 
                 l0Context.VisitorService.SetMainChipCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+                }
 
                 // トランザクション終了[コミット]
                 this.Context.Success();
@@ -673,8 +676,17 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     // 来店通知チップ削除処理
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 
+                    try
+                    {
                     // AC9L30323_お客様チップAPIの呼び出し
                     l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "1", RaitenTutiId, KokyakuId);
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Info(string.Format("{0} VisitorChipService.SetVisitorChip Error", MethodBase.GetCurrentMethod().Name));
+                        Log.Error(e.Message);
+                        Log.Error(e.StackTrace);
+                    }
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
