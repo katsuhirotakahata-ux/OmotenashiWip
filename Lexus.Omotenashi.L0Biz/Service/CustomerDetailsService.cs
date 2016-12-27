@@ -153,7 +153,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 更新
                 if (holder.CdCstmr == user.CdCstmr)
                 {
-                    if (IsSameName(holder, user))
+                    // 更新前は名義人と利用者が同一
+                    if (IsSameName(holder, user) || IsEmptyName(user))
                     {
                         user = null;
                     }
@@ -162,6 +163,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // 利用者の名前が名義人から変更されたので、顧客IDを採番して新規登録
                         user.CdCstmr = 0;
                     }
+                }
+                else
+                {
+                    // 更新前は名義人と利用者が別
+                    // ※ 利用者の削除は考慮していないので、名義人と同一名を入力してもそのままとする
                 }
             }
 
