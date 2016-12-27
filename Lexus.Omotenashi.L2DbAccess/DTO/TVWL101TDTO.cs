@@ -313,6 +313,12 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string TmHkyotei { get; set; }
 
         /// <summary>
+        /// SMBその他ご用命
+        /// </summary>
+        [Column("MJ_SNTAGYME")]
+        public string MjSntagyme { get; set; }
+
+        /// <summary>
         /// データ作成日時
         /// </summary>
         [Column("DT_SAKUSEI")]

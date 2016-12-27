@@ -79,8 +79,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         model.modoriDd = ModoriDate;
                         //戻り予定時間						パラメータ．戻り予定時間
                         model.modoriTm = ModoriTime;
-                        //その他ご用命						来店予定リスト．SMBメモ	
-                        model.sntagymeMj = dto.mjSmbmem;
+                        //その他ご用命						来店予定リスト．SMBその他ご用命
+                        model.sntagymeMj = dto.mjSntagyme;
                     }
                     else
                     {
