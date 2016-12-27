@@ -140,9 +140,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                sql.AppendLine("UPDATE TVWL225T");
                sql.AppendLine("SET");
-               sql.AppendLine("  CD_UMOKUTEKI = :CD_UMOKUTEKI");
-               sql.AppendLine("  , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
-               sql.AppendLine("  , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
+               sql.AppendLine("  KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU");
                sql.AppendLine("  , DD_UMODORI = :DD_UMODORI");
                sql.AppendLine("  , TM_UMODORI = :TM_UMODORI");
                sql.AppendLine("  , MJ_SNTAGYME = :MJ_SNTAGYME");
@@ -160,8 +158,6 @@ namespace Lexus.Omotenashi.L0DbAccess
                command.Add(":CD_KAISYA", kaisyaCd);
                command.Add(":CD_TENPO", tenpoCd);
                command.Add(":CD_RTT", rttCd);
-               command.Add(":CD_UMOKUTEKI", mokutekiCd);
-               command.Add(":MJ_UMOKUTEKI", matiazukariMj??"");
                command.Add(":KB_UMATIGAISYUTU", matiazukariKb);
                command.Add(":DD_UMODORI", modoriDd);
                command.Add(":TM_UMODORI", modoriTm ?? "");
