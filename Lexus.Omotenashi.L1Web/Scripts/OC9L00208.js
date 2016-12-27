@@ -124,12 +124,12 @@ OC9L00208.addCustomerDetailsEcare = function(ecare) {
  * eケア情報をクリック（選択）する
  * @this {tr}
  */
-OC9L00208.clickRow = function() {
+OC9L00208.clickRow = function () {
   if ($(this).hasClass(OC9L00208.SELECTED_LIST_ROW)) {
     $('.' + OC9L00208.SELECTED_LIST_ROW).removeClass(OC9L00208.SELECTED_LIST_ROW);
   } else {
-  $('.' + OC9L00208.SELECTED_LIST_ROW).removeClass(OC9L00208.SELECTED_LIST_ROW);
-  $(this).addClass(OC9L00208.SELECTED_LIST_ROW);
+    $('.' + OC9L00208.SELECTED_LIST_ROW).removeClass(OC9L00208.SELECTED_LIST_ROW);
+    $(this).addClass(OC9L00208.SELECTED_LIST_ROW);
   }
 };
 

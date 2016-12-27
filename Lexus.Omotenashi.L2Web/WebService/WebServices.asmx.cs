@@ -1177,9 +1177,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                        // お出迎え対応スタッフ情報の更新
-                        resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData);
-                    }
+                            // お出迎え対応スタッフ情報の更新
+                            resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData);
+                        }
                     }
                     else
                     {
@@ -1188,10 +1188,10 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             //終了コード「5001」を設定し処理を終了する
                             resultCode = ResultCodeCheckError_Exclusive;
                         }
-                    else
-                    {
-                        //リクエストXML.キャンセルフラグ＝1の場合
-                        resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
+                        else
+                        {
+                            //リクエストXML.キャンセルフラグ＝1の場合
+                            resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
                         }
                     }
 
