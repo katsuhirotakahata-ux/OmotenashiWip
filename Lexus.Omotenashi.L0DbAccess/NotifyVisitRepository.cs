@@ -731,37 +731,37 @@ namespace Lexus.Omotenashi.L0DbAccess
             // SQL構築
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine("    SELECT T1.CD_KAISYA ");
-            sb.AppendLine("      FROM ");
-            sb.AppendLine("           TBAZ016M@AI21J T1 ");//Ai21j家族DB
-            sb.AppendLine("     WHERE ");
-            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
-            sb.AppendLine("       AND SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'MMDD') AND TO_CHAR(SYSDATE + 7 , 'MMDD') ");
-            sb.AppendLine("    UNION ALL ");
-            sb.AppendLine("    SELECT T1.CD_KAISYA ");
-            sb.AppendLine("      FROM ");
-            sb.AppendLine("           TBTEC10G@AI21J T1 ");//ICJ家族DB
-            sb.AppendLine("     WHERE ");
-            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
-            sb.AppendLine("       AND SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'MMDD') AND TO_CHAR(SYSDATE + 7 , 'MMDD') ");
-            sb.AppendLine("    UNION ALL ");
-            sb.AppendLine("    SELECT T1.CD_KAISYA ");
-            sb.AppendLine("      FROM ");
-            sb.AppendLine("           TBAZ001M@AI21J T1 ");//顧客付加ＤＢ
-            sb.AppendLine("     WHERE ");
-            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
-            sb.AppendLine("       AND SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'MMDD') AND TO_CHAR(SYSDATE + 7 , 'MMDD') ");
-            sb.AppendLine("    UNION ALL ");
-            sb.AppendLine("    SELECT T1.CD_KAISYA ");
-            sb.AppendLine("      FROM ");
-            sb.AppendLine("           TBTEC08G@AI21J T1 ");//Ｊ顧客付加ＤＢ
-            sb.AppendLine("     WHERE ");
-            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
-            sb.AppendLine("       AND SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'MMDD') AND TO_CHAR(SYSDATE + 7 , 'MMDD') ");
+            sb.AppendLine(" SELECT T1.CD_KAISYA ");
+            sb.AppendLine("   FROM ");
+            sb.AppendLine("        TBAZ016M@AI21J T1 ");
+            sb.AppendLine("  WHERE ");
+            sb.AppendLine("        T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("    AND T1.CD_OKYAKU = :CD_OKYAKU ");
+            sb.AppendLine("    AND TO_CHAR(SYSDATE, 'YYYY') || SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'YYYYMMDD') AND TO_CHAR(SYSDATE + 7 , 'YYYYMMDD') ");
+            sb.AppendLine(" UNION ALL ");
+            sb.AppendLine(" SELECT T1.CD_KAISYA ");
+            sb.AppendLine("   FROM ");
+            sb.AppendLine("        TBTEC10G@AI21J T1 ");
+            sb.AppendLine("  WHERE ");
+            sb.AppendLine("        T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("    AND T1.CD_OKYAKU = :CD_OKYAKU ");
+            sb.AppendLine("    AND TO_CHAR(SYSDATE, 'YYYY') || SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'YYYYMMDD') AND TO_CHAR(SYSDATE + 7 , 'YYYYMMDD') ");
+            sb.AppendLine(" UNION ALL ");
+            sb.AppendLine(" SELECT T1.CD_KAISYA ");
+            sb.AppendLine("   FROM ");
+            sb.AppendLine("        TBAZ001M@AI21J T1 ");
+            sb.AppendLine("  WHERE ");
+            sb.AppendLine("        T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("    AND T1.CD_OKYAKU = :CD_OKYAKU ");
+            sb.AppendLine("    AND TO_CHAR(SYSDATE, 'YYYY') || SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'YYYYMMDD') AND TO_CHAR(SYSDATE + 7 , 'YYYYMMDD') ");
+            sb.AppendLine(" UNION ALL ");
+            sb.AppendLine(" SELECT T1.CD_KAISYA ");
+            sb.AppendLine("   FROM ");
+            sb.AppendLine("        TBTEC08G@AI21J T1 ");
+            sb.AppendLine("  WHERE ");
+            sb.AppendLine("        T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("    AND T1.CD_OKYAKU = :CD_OKYAKU ");
+            sb.AppendLine("    AND TO_CHAR(SYSDATE, 'YYYY') || SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'YYYYMMDD') AND TO_CHAR(SYSDATE + 7 , 'YYYYMMDD') "); 
 
             command.CommandText = sb.ToString();
 
