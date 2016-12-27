@@ -206,6 +206,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\HeaderMenu.html">
+      <Link>HeaderMenu.html</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\cake.png">
       <Link>Image\cake.png</Link>
     </Content>
@@ -392,9 +395,7 @@
     <Content Include="Scripts\SC9L30405.js" />
     <Content Include="Scripts\SC9L30604.js" />
     <Content Include="WebService\WebServices.asmx" />
-    <None Include="Properties\PublishProfiles\release.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
-    <Content Include="HeaderMenu.html" />
     <Content Include="Image\Camera1.png" />
     <Content Include="Image\cancel1.png" />
     <Content Include="Image\ChipIcon01.png" />
@@ -491,9 +492,24 @@
     <None Include="Web_goguchi.Debug.config">
       <DependentUpon>Web_goguchi.config</DependentUpon>
     </None>
-    <None Include="Web_goguchi.Release.config">
-      <DependentUpon>Web_goguchi.config</DependentUpon>
+    <Content Include="Web_goguchi_taka.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Web_goguchi_taka.Debug.config">
+      <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>
+    <None Include="Web_goguchi_taka.Release.config">
+      <DependentUpon>Web_goguchi_taka.config</DependentUpon>
+    </None>
+    <Content Include="Web_goguchi_hoshi.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web_goguchi_hoshi.Debug.config">
+      <DependentUpon>Web_goguchi_hoshi.config</DependentUpon>
+    </Content>
+    <Content Include="Web_goguchi_hoshi.Release.config">
+      <DependentUpon>Web_goguchi_hoshi.config</DependentUpon>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -529,7 +545,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
+          <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>64028</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>

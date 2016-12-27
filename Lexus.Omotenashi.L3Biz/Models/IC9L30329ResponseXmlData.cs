@@ -423,7 +423,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "TeichaDate", IsNullable = true)]
-            private DateTime? outTeichaDate;
+            private string outTeichaDate;
 
             /// <summary>
             /// TeichaDateタグ用のプロパティ
@@ -432,7 +432,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <returns></returns>
             /// <remarks></remarks>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "TeichaDate", IsNullable = true)]
-            public DateTime? TeichaDate
+            public string TeichaDate
             {
                 get { return outTeichaDate; }
                 set { outTeichaDate = value; }
@@ -486,23 +486,23 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public class Results
         {
             /// <summary>
-            /// TaichaDateタグの定義
+            /// TeichaDateタグの定義
             /// </summary>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TaichaDate", IsNullable = false)]
-            private DateTime outTaichaDate;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TeichaDate", IsNullable = false)]
+            private string outTeichaDate;
 
             /// <summary>
-            /// TaichaDateタグ用のプロパティ
+            /// TeichaDateタグ用のプロパティ
             /// </summary>
             /// <value></value>
             /// <returns></returns>
             /// <remarks></remarks>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TaichaDate", IsNullable = false)]
-            public DateTime TaichaDate
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "TeichaDate", IsNullable = false)]
+            public string TeichaDate
             {
-                get { return outTaichaDate; }
-                set { outTaichaDate = value; }
+                get { return outTeichaDate; }
+                set { outTeichaDate = value; }
             }
 
             /// <summary>

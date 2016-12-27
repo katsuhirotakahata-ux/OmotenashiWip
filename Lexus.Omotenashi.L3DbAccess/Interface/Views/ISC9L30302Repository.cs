@@ -1,13 +1,46 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
 {
+    public class ChipKey
+    {
+        public decimal CdRtt { get; set; }
+        public decimal ChipNo { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="rtt"></param>
+        /// <param name="no"></param>
+        public ChipKey(decimal rtt, decimal no)
+        {
+            CdRtt = rtt;
+            ChipNo = no;
+        }
+
+        public override bool Equals(object obj)
+        {
+            if (obj is ChipKey)
+            {
+                var other = (ChipKey)obj;
+                if (other.CdRtt == CdRtt &&
+                    other.ChipNo == ChipNo)
+                    return true;
+                else
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                throw new ArgumentException("");
+            }
+        }
+    }
+
     public interface ISC9L30302Repository
     {
         /// <summary>
@@ -16,14 +49,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        DataTable GetAllVisitors(string kaisyaCd, string tenpoCd);
+        IEnumerable<SC9L30302Repository.Visitor_DTO> GetAllVisitors(string kaisyaCd, string tenpoCd);
         /// <summary>
         /// 全エリア情報取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        DataTable GetAllAreas(string kaisyaCd, string tenpoCd);
+        DataTable GetAllAreas(string kaisyaCd, string tenpoCd, string layoutId = "0");
         /// <summary>
         /// エリア単位情報取得
         /// </summary>
@@ -31,7 +64,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        DataTable GetAreaData(string kaisyaCd, string tenpoCd, string areaCd = null);
+        DataTable GetAreaData(string kaisyaCd, string tenpoCd, string layoutId = "0", string areaCd = null);
         /// <summary>
         /// 来店者情報取得
         /// </summary>
@@ -39,7 +72,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        DataTable GetVisitorInfo(string kaisyaCd, string tenpoCd, int rttId, int chipNo);
+        DataTable GetVisitorInfo(string kaisyaCd, string tenpoCd, IEnumerable<ChipKey> keys);
         /// <summary>
         /// スタッフ情報取得
         /// </summary>
@@ -79,7 +112,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        DataTable GetNotes(string kaisyaCd, string tenpoCd, decimal cstmrCd);
+        IDictionary<decimal, string> GetNotes(string kaisyaCd, string tenpoCd, IEnumerable<decimal> cstmrCd);
         /// <summary>
         /// 指定チップの店内エリアコードを取得する
         /// </summary>
@@ -98,6 +131,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="chipNo"></param>
         /// <param name="chipType"></param>
         /// <returns></returns>
-        bool IsTeicyaHuyo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, string chipType);
+        IDictionary<ChipKey, bool> IsTeicyaHuyo(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
+        /// レイアウト設定IDを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        string GetLayoutId(string kaisyaCd, string tenpoCd, string syainCd);
     }
 }

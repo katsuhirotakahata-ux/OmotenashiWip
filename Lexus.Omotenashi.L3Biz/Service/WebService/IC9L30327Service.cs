@@ -196,6 +196,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 createRespDetail.CustomerList.Index = "0";
             }
+            else if (!string.IsNullOrEmpty(xmlData.Detail.Index))
+            {
+                createRespDetail.CustomerList.Index = xmlData.Detail.Index;
+            }
             else
             {
                 createRespDetail.CustomerList.Index = "";
@@ -213,7 +217,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     {
                         createRespDetail.CustomerList.CustomerInfo.Add(new IC9L30327ResponseXmlData.CustomerInfo()
                         {
-                            NotifyVisit = info.CdRtt,
+                            CdNotifyVisit = info.CdRtt,
                             CustomerId = info.CdCstmr,
                             Okyakusei = info.KnOkyakuse,
                             Okyakumei = info.KnOkyakume,

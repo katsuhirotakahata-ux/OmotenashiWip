@@ -196,6 +196,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\HeaderMenu.html">
+      <Link>HeaderMenu.html</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\cake.png">
       <Link>Image\cake.png</Link>
     </Content>
@@ -317,7 +320,6 @@
     <Content Include="Content\themes\base\tooltip.css" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
-    <Content Include="HeaderMenu.html" />
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\Common\FaceCancel.png" />
     <Content Include="Image\Common\Answering.png" />

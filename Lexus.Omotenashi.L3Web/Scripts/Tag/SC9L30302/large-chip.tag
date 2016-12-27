@@ -188,23 +188,23 @@
                          src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"/>
                 </div>
                 <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size"
-                     if="{visitor.teaServing == 1}">
-                    <img class="L30302-face-size" src="/L3/image/sc9l30302/Drink1.png" draggable="false"/>
+                     show="{visitor.teaServing == 1}">
+                    <img class="L30302-face-size" src="image/sc9l30302/Drink1.png" draggable="false"/>
                 </div>
-                <div if="{visitor.scId != null && visitor.scId != ''}" class="L30302-staff-name">
+                <div show="{visitor.scId != null && visitor.scId != ''}" class="L30302-staff-name">
                     <p style="margin: 5px;">{visitor.scName}</p>
                 </div>
             </div>
             <div class="L30302-main-info">
                 <div class="L30302-name-area">
                     <!-- 名前 -->
-                    <div if="{visitor.newFlag == '1'}">
+                    <div show="{visitor.newFlag == '1'}">
                         <span class="L30302-name L30302-name-large">
                             新規お客様
                         </span>
                     </div>
-                    <div if="{visitor.newFlag != '1'}">
-                        <span if="{visitor.same != '1'}" class="L30302-company-name">
+                    <div show="{visitor.newFlag != '1'}">
+                        <span show="{visitor.same != '1'}" class="L30302-company-name">
                             {visitor.userSei}
                         </span>
                         <span class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
@@ -215,26 +215,26 @@
                 <!-- 同伴者写真 -->
                 <div class="L30302-row" style="justify-content: flex-start;  width: 100%; margin: 0;">
                     <img class="L30302-companion-face" each="{img in visitor.companionImages.slice(0, 5)}"
-                         src="{L3Common.isNullOrEmpty(img) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + img}"
+                         src="{L3Common.isNullOrEmpty(img) ? app.pathPrefix + 'image/no_image.png' : app.faceCameraImagePrefix + img}"
                          draggable="false"/>
                 </div>
             </div>
         </div>
         <!-- 特記事項 -->
-        <div class="L30302-row" if="{visitor.reportsFlag == '1'}">
+        <div class="L30302-row" show="{visitor.reportsFlag == '1'}">
             <img src="{app.pathPrefix}/image/toku.png" draggable="false"
                  class="L30302-icon L30302-warning" />
             <span class="L30302-memo">{visitor.reports}</span>
         </div>
         <!-- 注意事項 -->
-        <div class="L30302-row" if="{visitor.notesFlag == '1'}">
-            <img src="/L3/image/sc9l30302/Warning1.png" draggable="false"
+        <div class="L30302-row" show="{visitor.notesFlag == '1'}">
+            <img src="image/sc9l30302/Warning1.png" draggable="false"
                  class="L30302-icon L30302-vip" />
             <span class="L30302-memo">{visitor.notes}</span>
         </div>
         <!-- メモ -->
-        <div class="L30302-row" if="{visitor.memo != ''}">
-            <img src="/L3/image/Memo1.png" draggable="false" class="L30302-icon" />
+        <div class="L30302-row" show="{visitor.memo != ''}">
+            <img src="image/Memo1.png" draggable="false" class="L30302-icon" />
             <div class="L30302-memo-body">
                 <span class="L30302-memo" each="{str in visitor.memo.split('\n')}">{str}<br>
                 </span>
@@ -267,12 +267,6 @@
      self.areaCd = '';
 
      /**
-      * テーブルNoリスト
-      * @type {Array.number}
-      */
-     self.tables = [];
-
-     /**
       * 背景色クラス名
       */
      self.chipColor = '';
@@ -296,9 +290,6 @@
          else {
              self.chipColor = 'L3-Chip-Color-Normal';
          }
-
-         // テーブルNo情報設定
-         self.tables = self.app.areas[self.areaCd].tables;
 
          self.update();
      };

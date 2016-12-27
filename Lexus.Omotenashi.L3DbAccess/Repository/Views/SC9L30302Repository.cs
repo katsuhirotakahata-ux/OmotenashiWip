@@ -1,18 +1,14 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Data.OracleClient;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
-using Lexus.Omotenashi.L3Biz.DTO;
-using Lexus.Omotenashi.L3DbAccess.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
-using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
 
@@ -32,6 +28,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 {
     public class SC9L30302Repository : L3BaseRepository, ISC9L30302Repository
     {
+        public class Visitor_DTO
+        {
+            [Column("CD_RTT")]
+            public decimal CdRtt { get; set; }
+            
+            [Column("CD_TAREA")]
+            public string CdTArea { get; set; }
+
+            [Column("NO_RCHIP")]
+            public decimal NoRchip { get; set; }
+
+            [Column("KB_DELETE")]
+            public string KbDelete { get; set; }
+        }
+
         private readonly string FUNC_ID = "SC9L30302";
 
         /// <summary>
@@ -84,7 +95,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="areaCd"></param>
         /// <returns></returns>
-        public DataTable GetAreaData(string kaisyaCd, string tenpoCd, string areaCd = null)
+        public DataTable GetAreaData(string kaisyaCd, string tenpoCd, string layoutId = "0", string areaCd = null)
         {
             using (var cmd = Connection.CreateCommand())
             {
@@ -101,9 +112,40 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L301M.KB_MANSEKI,
                         L304M.CD_CAMERA
                       FROM
-                        TVWL301M L301M
+                        (SELECT
+                           TVWL301M.CD_KAISYA,
+                           TVWL301M.CD_TENPO,
+                           TVWL301M.CD_TAREA,
+                           TVWL301M.MJ_TANAME,
+                           TVWL301M.KB_TAREA,
+                           TVWL301M.KB_DISPCAPA,
+                           TVWL301M.KB_MANSEKI
+                         FROM
+                           TVWL301M
+                         WHERE
+                           TVWL301M.CD_TAREA IN (
+                             SELECT
+                               TVWL312M.CD_TAREA
+                             FROM
+                               TVWL312M
+                             WHERE
+                               TVWL312M.CD_VLAYOUT = :layout
+                            )
+                           OR TVWL301M.KB_TAREA = :raiten
+                           OR TVWL301M.KB_TAREA = :gaishutsu
+                        ) L301M
                       LEFT JOIN
-                        TVWL312M L312M
+                        (SELECT
+                           TVWL312M.CD_KAISYA,
+                           TVWL312M.CD_TENPO,
+                           TVWL312M.CD_TAREA,
+                           TVWL312M.CD_VLAYOUT,
+                           TVWL312M.NO_DISPAREA
+                         FROM
+                           TVWL312M
+                         WHERE
+                           TVWL312M.CD_VLAYOUT = :layout
+                         ) L312M
                       ON
                             L301M.CD_KAISYA = L312M.CD_KAISYA
                         AND L301M.CD_TENPO  = L312M.CD_TENPO
@@ -116,20 +158,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         AND L301M.CD_TENPO  = L304M.CD_TENPO
                       WHERE
                             L301M.CD_KAISYA = :kaisyaCd
-                        AND L301M.CD_TENPO  = :tenpoCd
-                        AND (   L312M.NO_DISPAREA IS NOT NULL
-                             OR L301M.KB_TAREA = :raiten
-                             OR L301M.KB_TAREA = :gaishutsu)";
+                        AND L301M.CD_TENPO  = :tenpoCd";
                 if (!string.IsNullOrEmpty(areaCd))
                 {
                     cmd.CommandText +=
                         " AND L301M.CD_TAREA  = :areaCd ";
                 }
                 cmd.CommandText +=
-                    @"ORDER BY
+                    @" ORDER BY
                         L312M.NO_DISPAREA";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":layout", layoutId));
                 cmd.Parameters.Add(new OracleParameter(":raiten", L3Constant.DB.KB_TAREA.RAITEN));
                 cmd.Parameters.Add(new OracleParameter(":gaishutsu", L3Constant.DB.KB_TAREA.TENPO_OUT));
                 if (!string.IsNullOrEmpty(areaCd))
@@ -149,9 +189,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public DataTable GetAllAreas(string kaisyaCd, string tenpoCd)
+        public DataTable GetAllAreas(string kaisyaCd, string tenpoCd, string layoutId = "0")
         {
-            return GetAreaData(kaisyaCd, tenpoCd, null);
+            return GetAreaData(kaisyaCd, tenpoCd, layoutId);
         }
 
         /// <summary>
@@ -160,7 +200,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public DataTable GetAllVisitors(string kaisyaCd, string tenpoCd)
+        public IEnumerable<Visitor_DTO> GetAllVisitors(string kaisyaCd, string tenpoCd)
         {
             using (var cmd = Connection.CreateCommand())
             {
@@ -182,9 +222,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":undelete", L3Constant.DB.KB_DELETE.NO_DELETE));
 
-                var dt = new DataTable();
-                Fill(dt, cmd);
-                return dt;
+                using (var dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+                    var list = new List<Visitor_DTO>();
+                    CommonUtil.SetDTOListValueFromDataTable<Visitor_DTO>(list, dt);
+                    return list;
+                }
             }
         }
 
@@ -296,10 +340,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public DataTable GetVisitorInfo(string kaisyaCd, string tenpoCd, int rttId, int chipNo)
+        public DataTable GetVisitorInfo(string kaisyaCd, string tenpoCd, IEnumerable<ChipKey> chipKeys)
         {
             using (var cmd = Connection.CreateCommand())
             {
+                var chipKeysStr = string.Join(",", chipKeys.Select(key => String.Format("({0}, {1})", key.CdRtt, key.ChipNo)));
                 cmd.CommandText =
                     @"-- お客様行先管理画面(SC9L30302)
                       SELECT
@@ -370,7 +415,24 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         T1.DD_HKYOTEI,   -- 引渡年月日
                         T1.TM_HKYOTEI    -- 引渡時間
                       FROM
-                        TVWL310T L310T
+                        (SELECT
+                           TVWL310T.CD_KAISYA,
+                           TVWL310T.CD_TENPO,
+                           TVWL310T.CD_RTT,
+                           TVWL310T.CD_TABLENO,
+                           TVWL310T.NO_RCHIP,
+                           TVWL310T.CD_CSTMR,
+                           TVWL310T.KB_RCHIP,
+                           TVWL310T.KB_TSIJI,
+                           TVWL310T.KB_DELETE,
+                           TVWL310T.DT_NTEICYA
+                         FROM
+                           TVWL310T
+                         WHERE 
+                               TVWL310T.CD_KAISYA = :kaisyaCd
+                           AND TVWL310T.CD_TENPO  = :tenpoCd
+                           AND (TVWL310T.CD_RTT, TVWL310T.NO_RCHIP) IN (" + chipKeysStr + @") 
+                           AND TVWL310T.KB_DELETE = :kbDelete) L310T
                       LEFT JOIN
                         TVWL010T L010T
                       ON
@@ -415,19 +477,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          WHERE
                                L101T.DT_YOYAKU = :yoyakuDt) T1
                       ON
-                        L310T.CD_CSTMR = T1.CD_CSTMR
-                      WHERE
-                            L310T.CD_RTT    = :rttId
-                        AND L310T.CD_KAISYA = :kaisyaCd
-                        AND L310T.CD_TENPO  = :tenpoCd
-                        AND L310T.NO_RCHIP  = :chipNo
-                        AND L310T.KB_DELETE = :kbDelete
-                        --AND TRUNC(L225T.DT_UKETSIKE, 'DD') = TRUNC(:today, 'DD')";
+                        L310T.CD_CSTMR = T1.CD_CSTMR";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
-                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
                 cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
                 cmd.Parameters.Add(new OracleParameter(":yoyakuDt", DateTime.Now.ToString("yyyyMMdd")));
                 cmd.Parameters.Add(new OracleParameter(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN)));
@@ -499,21 +552,36 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             TVWL224V.CD_KAISYA             = :kaisyaCd
                         AND TVWL224V.CD_TENPO              = :tenpoCd
-                        AND TVWL224V.KB_SC                 = :sc
+                        AND TVWL224V.CD_YAKUSYOKU          = 
+                            (SELECT
+                                MJ_SETVALUE
+                              FROM
+                                TVWL003M
+                              WHERE
+                                    TVWL003M.CD_GMBLOCK = :block
+                                AND TVWL003M.CD_SETTING = :scKbn)
                         AND L311T.NO_SEQ                   = T1.MAX_SEQ_NO
                         AND TRUNC(L311T.DT_SCHEDULE, 'DD') >= TRUNC(:today, 'DD')
                         AND TRUNC(L311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')) T2
                     ON
                       L224V.CD_SYAIN  = T2.CD_SYAIN
                     WHERE
-                          L224V.CD_KAISYA = :kaisyaCd
-                      AND L224V.CD_TENPO  = :tenpoCd
-                      AND L224V.KB_SC     = :sc";
+                          L224V.CD_KAISYA    = :kaisyaCd
+                      AND L224V.CD_TENPO     = :tenpoCd
+                      AND L224V.CD_YAKUSYOKU =
+                        (SELECT
+                           MJ_SETVALUE
+                         FROM
+                           TVWL003M
+                         WHERE
+                               TVWL003M.CD_GMBLOCK = :block
+                           AND TVWL003M.CD_SETTING = :scKbn)";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":today", today));
-                cmd.Parameters.Add(new OracleParameter(":sc", "1"));
+                cmd.Parameters.Add(new OracleParameter(":block", L3Constant.DB.CD_GMBLOCK.L03));
+                cmd.Parameters.Add(new OracleParameter(":scKbn", L3Constant.CD_SETTING.SC_STAFF_KB));
 
                 Fill(dt, cmd);
             }
@@ -576,9 +644,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
             using (var cmd = Connection.CreateCommand())
             {
-                /*
                 cmd.CommandText =
-                    @"-- お客様行先管理画面
+                    @"--
                       SELECT
                         L227T.CD_RTT,
                         L227T.CD_CSTMR,
@@ -587,74 +654,37 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L010T.CD_KAISYA,
                         L010T.CD_CSTMR,
                         --L010T.MJ_SKAOIMG,
-                        L226T.MJ_SKAOIMG
+                        L226T.MJ_SKAOIMG,
+                        TAI.CD_CSTMR
                       FROM
-                        TVWL227T L227T -- 来店/客リストテーブル
+                        TVWL227T L227T -- 来店/客リストテー
                       LEFT JOIN
-                        TVWL010T L010T -- おもてなし/顧客基本
+                        TVWL010T L010T -- おもてなし/顧客基
                       ON
                         L227T.CD_CSTMR = L010T.CD_CSTMR
-                      LEFT JOIN
-                        TVWL310T L310T -- 来店者/店内情報
-                      ON
-                            L227T.CD_RTT   =  L310T.CD_RTT
-                        AND L227T.CD_CSTMR =  L310T.CD_CSTMR
                       LEFT JOIN
                         TVWL226T L226T
                       ON
                         L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
-                      WHERE
-                            L227T.CD_RTT     =  :rttId
-                        AND L310T.DD_TAITEN  IS NULL
-                        AND (L310T.KB_DELETE  =  :noDelete OR
-                             L310T.KB_DELETE IS NULL)
-                        AND (L310T.CD_CSTMR  <> :cstmrId OR
-                             L310T.CD_CSTMR  IS NULL)
-                        AND (L010T.CD_KAISYA IS NULL OR
-                             L010T.CD_KAISYA =  :kaisyaCd)
-                      ORDER BY
-                        L227T.KB_ZOKUGARA ASC";*/
-                cmd.CommandText =
-                    @"--
-                      SELECT
-                       L227T.CD_RTT,
-                       L227T.CD_CSTMR,
-                       L227T.CD_KAOTUTI,
-                       L227T.KB_ZOKUGARA,
-                       L010T.CD_KAISYA,
-                       L010T.CD_CSTMR,
-                       --L010T.MJ_SKAOIMG,
-                       L226T.MJ_SKAOIMG,
-                       TAI.CD_CSTMR
-                      FROM
-                       TVWL227T L227T -- 来店/客リストテー
-                      LEFT JOIN
-                       TVWL010T L010T -- おもてなし/顧客基
-                      ON
-                       L227T.CD_CSTMR = L010T.CD_CSTMR
-                      LEFT JOIN
-                       TVWL226T L226T
-                      ON
-                       L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
                       LEFT JOIN (
-                       SELECT CD_CSTMR
-                         FROM TVWL310T L310T
-                        WHERE CD_KAISYA = :kaisyaCd
-                          AND CD_TENPO  = :tenpoCd
-                          AND CD_RTT = :rttId
-                          AND KB_DELETE = :noDelete
-                          AND DD_TAITEN  IS NOT NULL -- 退店日に変更して
-                        GROUP BY CD_CSTMR
-                      ) TAI
+                        SELECT CD_CSTMR
+                          FROM TVWL310T L310T
+                         WHERE CD_KAISYA = :kaisyaCd
+                           AND CD_TENPO  = :tenpoCd
+                           AND CD_RTT = :rttId
+                           AND KB_DELETE = :noDelete
+                           AND DD_TAITEN  IS NOT NULL -- 退店日に変更して
+                         GROUP BY CD_CSTMR
+                        ) TAI
                       ON L227T.CD_CSTMR = TAI.CD_CSTMR
                       WHERE
-                           L227T.CD_RTT     =  :rttId
-                       AND (L010T.CD_KAISYA IS NULL OR
+                            L227T.CD_RTT     =  :rttId
+                        AND (L010T.CD_KAISYA IS NULL OR
                             L010T.CD_KAISYA =  :kaisyaCd)
-                       AND TAI.CD_CSTMR IS NULL
-                       AND L227T.CD_CSTMR <> :cstmrId
+                        AND TAI.CD_CSTMR IS NULL
+                        AND L227T.CD_CSTMR <> :cstmrId
                       ORDER BY
-                       L227T.KB_ZOKUGARA ASC";
+                        L227T.KB_ZOKUGARA ASC";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
@@ -675,12 +705,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="cstmrCd"></param>
         /// <returns></returns>
-        public DataTable GetNotes(string kaisyaCd, string tenpoCd, decimal cstmrCd)
+        public IDictionary<decimal, string> GetNotes(string kaisyaCd, string tenpoCd, IEnumerable<decimal> cstmrCd)
         {
             var dt = new DataTable();
 
             using (var cmd = Connection.CreateCommand())
             {
+                var cstmrCdStr = string.Join(",", cstmrCd);
                 cmd.CommandText =
                     @"-- お客様行先管理画面
                       SELECT
@@ -693,18 +724,23 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             L012T.CD_KAISYA = :kaisyaCd
                         AND L012T.CD_TENPO  = :tenpoCd
-                        AND L012T.CD_CSTMR  = :cstmrCd
+                        AND L012T.CD_CSTMR  IN (" + cstmrCdStr + @")
                         AND L012T.CD_KOTEI  = :kotei";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
-                cmd.Parameters.Add(new OracleParameter(":cstmrCd", cstmrCd));
                 cmd.Parameters.Add(new OracleParameter(":kotei", L0Constant.TVWL012TConst.CD_KOTEI.TENNAI));
 
                 Fill(dt, cmd);
             }
 
-            return dt;
+            var result = new ConcurrentDictionary<decimal, string>();
+            foreach (DataRow row in dt.AsEnumerable())
+            {
+                result[(decimal)row["CD_CSTMR"]] = row["MJ_RYUUI"].ToString();
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -729,21 +765,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             L310T.CD_KAISYA = :kaisyaCd
                         AND L310T.CD_TENPO  = :tenpoCd
-                        AND L310T.CD_RTT    = :rttId";
+                        AND L310T.CD_RTT    = :rttId
+                        AND L310T.DD_TAITEN IS NULL
+                        AND L310T.KB_DELETE = :noDel";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+                cmd.Parameters.Add(new OracleParameter(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE));
                 
                 Fill(dt, cmd);
             }
 
-            /*
-            foreach (DataRow row in dt.Rows)
-            {
-                yield return row[VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString();
-            }
-             */
             return dt.AsEnumerable().Select(r => r[VisitorTenpoInfoT_DTO.CD_TENPO_AREA].ToString());
         }
 
@@ -754,7 +787,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <returns></returns>
-        public bool IsTeicyaHuyo(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo, string chipType)
+        public IDictionary<ChipKey, bool> IsTeicyaHuyo(string kaisyaCd, string tenpoCd)
         {
             var dt = new DataTable();
             using(var cmd = Connection.CreateCommand())
@@ -762,65 +795,89 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText =
                     @"-- お客様行先管理画面
                       SELECT
-                        T1.KB_THUYO
+                        L310T.CD_RTT,
+                        L310T.NO_RCHIP,
+                        T1.CNT,
+                        T1.CNT2
                       FROM
+                        TVWL310T L310T
+                      LEFT JOIN
                         (SELECT
-                           L301T.CD_CSTMR,
-                           L301T.KB_THUYO
+                           L227T.CD_RTT AS RT,
+                           COUNT(l227T.CD_CSTMR) AS CNT,
+                           COUNT(CASE WHEN NVL(KB_THUYO, '1') = :necessary THEN 1
+                                 ELSE NULL END) CNT2
                          FROM
-                           TVWL310T L310T
-                         JOIN
                            TVWL227T L227T
-                         ON
-                           L310T.CD_RTT = L227T.CD_RTT
                          LEFT JOIN
                            TVWL301T L301T
                          ON
-                           L227T.CD_CSTMR = L301T.CD_CSTMR
-                           AND L301T.DD_RAITEN = :NOW_DATE
-                         WHERE
-                               L227T.CD_RTT   = :rttId
-                           AND L310T.CD_RTT   = :rttId
-                           AND L310T.NO_RCHIP = :chipNo) T1
+                               L227T.CD_CSTMR = L301T.CD_CSTMR
+                           AND DD_RAITEN      = :NOW_DATE
+                         GROUP BY L227T.CD_RTT) T1
+                      ON
+                        T1.RT = L310T.CD_RTT
                       WHERE
-                        T1.CD_CSTMR IN
-                        (SELECT
-                           L227T.CD_CSTMR
-                         FROM
-                           TVWL227T L227T
-                         LEFT JOIN
-                           TVWL310T L310T
-                         ON
-                           L227T.CD_CSTMR = L310T.CD_CSTMR
-                         WHERE";
-                if (chipType == L3Constant.DB.KB_RCHIP.PARENT)
-                {
-                    cmd.CommandText +=
-                       @"      L227T.CD_RTT    = :rttId
-                           AND (
-                                L310T.NO_RCHIP = :chipNo
-                             OR L310T.NO_RCHIP IS NULL
-                           )
-                        )";
-                }
-                else
-                {
-                    cmd.CommandText +=
-                       @"      L227T.CD_RTT    = :rttId
-                           AND L310T.NO_RCHIP = :chipNo
-                        )";
-                }
+                            L310T.CD_KAISYA = :kaisyaCd
+                        AND L310T.CD_TENPO  = :tenpoCd
+                        AND L310T.DD_TAITEN IS NULL
+                        AND L310T.KB_DELETE = :noDel";
 
-                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":necessary", L3Constant.DB.KB_THUYO.NECESSARY));
                 cmd.Parameters.Add(new OracleParameter(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN)));
+                cmd.Parameters.Add(new OracleParameter(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE));
                 
                 Fill(dt, cmd);
             }
-            if (dt.Rows.Count == 0)
-                return false;
-            else 
-                return dt.AsEnumerable().All(r => (r[0].ToString()) == L3Constant.DB.KB_THUYO.UN_NECESSARY);
+            var result = new ConcurrentDictionary<ChipKey, bool>();
+            foreach(DataRow row in dt.AsEnumerable())
+            {
+                result[new ChipKey((decimal)row["CD_RTT"], (decimal)row["NO_RCHIP"])] = row["CNT"] != row["CNT2"];
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// レイアウト設定IDを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public string GetLayoutId(string kaisyaCd, string tenpoCd, string syainCd)
+        {
+
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- お客様行先管理画面
+                      SELECT
+                        L224V.CD_VLAYOUT
+                      FROM
+                        TVWL224V L224V
+                      WHERE
+                            L224V.CD_KAISYA = :kaisyaCd
+                        AND L224V.CD_TENPO  = :tenpoCd
+                        AND L224V.CD_SYAIN  = :syainCd";
+
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":syainCd", syainCd.PadRight(6, ' ')));
+                using (var dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+                    if (dt.Rows.Count > 0)
+                    {
+                        return dt.Rows[0][0].ToString();
+                    }
+                    else
+                    {
+                        return "0";
+                    }
+                }
+            }
         }
     }
 }

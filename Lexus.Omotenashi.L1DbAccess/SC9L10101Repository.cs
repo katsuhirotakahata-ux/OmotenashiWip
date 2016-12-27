@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -54,6 +54,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.KJ_RIKUSIM");
                 sql.AppendLine("     , TVWL101T.KB_NOSYASYU");
                 sql.AppendLine("     , TVWL101T.CD_NOGYOTAI");
+                sql.AppendLine("     , TVWL101T.CD_NOGYOTAID");
                 sql.AppendLine("     , TVWL101T.NO_NOSEIRI");
                 sql.AppendLine("     , TVWL101T.MJ_SYAMEI");
                 sql.AppendLine("     , TVWL101T.KJ_COLOR");
@@ -203,6 +204,8 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("  FROM TVWL221M");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("   AND MJ_SRSIYO = '1'");
+                sql.AppendLine("   AND MJ_SIYO = '1'");
                 sql.AppendLine(" ORDER BY CD_MOKUTEKI");
 
                 command.CommandText = sql.ToString();

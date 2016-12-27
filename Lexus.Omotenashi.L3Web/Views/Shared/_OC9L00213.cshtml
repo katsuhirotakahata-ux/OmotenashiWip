@@ -53,9 +53,9 @@
                     for (var i = 0; i < vmodel.visitorList.Count; i++)
                     {
                         if(i < 4){
-                            <span class="faceChip" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@vmodel.visitorList[i].skaoimgMj" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
+                            <span class="faceChip" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@Url.Content(@vmodel.visitorList[i].skaoimgMj)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
                         }else{
-                            <span class="faceChip hidden" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@vmodel.visitorList[i].skaoimgMj" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
+                            <span class="faceChip hidden" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@Url.Content(@vmodel.visitorList[i].skaoimgMj)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
                         }
                     }
 
@@ -68,7 +68,7 @@
             <ul class="faceAdd"></ul>
             @if (!string.IsNullOrEmpty(vmodel.ChipNo))
             {
-                <ul class="faceSplit"></ul>
+               <ul class="faceSplit"></ul>
             }
         </div>
     </div>
@@ -90,7 +90,7 @@
                             </ul>
                             <ul class="inputRow">
                                 <li class="inputRowCol4 inputRowlabel">漢字</li>
-                                <li><input type="text" class="inputRowText2" id="kanzime" value="@item.okyakumKj" readonly="readonly"/></li>
+                                <li><input type="text" class="inputRowText2" id="kanzime" value="@item.okyakumKj" readonly="readonly" maxlength="60"/></li>
                             </ul>
                         </div>
                         <ul class="inputRow">
@@ -126,7 +126,7 @@
                             <ul class="inputRow">
                                 <li class="inputRowCol4 inputRowlabel">漢字</li>
                                 <li>
-                                    <input type="text" class="inputRowText2" id="kanzime" value="@item.okyakumKj"/></li>
+                                    <input type="text" class="inputRowText2" id="kanzime" value="@item.okyakumKj" maxlength="60"/></li>
                             </ul>
                         </div>
                         <ul class="inputRow">
@@ -187,7 +187,7 @@
                         }
                         <ul class="inputRow">
                             <li class="visitorImg">
-                                <img class="faceImg" src="@item.lkaoimgMj" />
+                                <img class="faceImg" src="@Url.Content(@item.lkaoimgMj)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
                             </li>
                         </ul>
                     </div>
@@ -202,14 +202,14 @@
                 <ul class="inputRow">
                     <li class="inputRowCol4 inputRowlabel">カナ</li>
                     <li>
-                        <input type="text" class="inputRowText1" id="kanasei"/></li>
+                        <input type="text" class="inputRowText1" disabled id="kanasei"/></li>
                     <li>
-                        <input type="text" class="inputRowText1" id="kanamei"/></li>
+                        <input type="text" class="inputRowText1" disabled id="kanamei"/></li>
                 </ul>
                 <ul class="inputRow">
                     <li class="inputRowCol4 inputRowlabel">漢字</li>
                     <li>
-                        <input type="text" class="inputRowText2" id="kanzime"/></li>
+                        <input type="text" class="inputRowText2" disabled id="kanzime" maxlength="60"/></li>
                 </ul>
             </div>
             <ul class="inputRow">

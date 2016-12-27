@@ -79,6 +79,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 商談時の初期店内エリアコード
             /// </summary>
             public const string INIT_POS_NEGO = "0006";
+
+            /// <summary>
+            /// SCスタッフの役職区分コード
+            /// </summary>
+            public const string SC_STAFF_KB = "0007";
         }
 
 

@@ -73,9 +73,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     SELECT
                         ROWNUM ROW_ID, 
                     	L310T.CD_RTT,
-                    	L227T.CD_CSTMR,
-                        CASE WHEN L225T.FG_NEW =:FG_NEW THEN '新規顧客' ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUSE ELSE L225T.KN_SIYOSEI END SEI,
-                        CASE WHEN L225T.FG_NEW =:FG_NEW THEN ''         ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUME ELSE L225T.KN_SIYOMEI END MEI,
+                        CASE WHEN L227T.CD_CSTMR IS NULL THEN L225T.CD_CSTMR ELSE L227T.CD_CSTMR END CD_CSTMR,
+                        CASE WHEN L225T.FG_NEW =:FG_NEW THEN '新規お客様' ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUSE ELSE L225T.KN_SIYOSEI END END SEI,
+                        CASE WHEN L225T.FG_NEW =:FG_NEW THEN ''           ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUME ELSE L225T.KN_SIYOMEI END END MEI,
                     	NVL(L226T.MJ_SKAOIMG, '') MJ_SKAOIMG,
                     	L225T.FG_RYUUI 
                     FROM 
@@ -93,40 +93,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     ORDER BY 
                       L310T.CD_RTT DESC ";
 
-                #region oldSQL
-                //SELECT
-                    //    ROWNUM ROW_ID, 
-                    //    L310T.CD_RTT,
-                    //    L227T.CD_CSTMR,
-                    //    CASE WHEN KB_ONAJI = '1' THEN L225T.KN_OKYAKUSE ELSE L225T.KN_SIYOSEI END SEI,
-                    //    CASE WHEN KB_ONAJI = '1' THEN L225T.KN_OKYAKUME ELSE L225T.KN_SIYOMEI END MEI,
-                    //    NVL(L226T.MJ_SKAOIMG, '') MJ_SKAOIMG,
-                    //    L225T.FG_RYUUI 
-                    //FROM 
-                    //  TVWL310T L310T 
-                    //INNER JOIN TVWL225T L225T ON L310T.CD_RTT = L225T.CD_RTT
-                    //LEFT JOIN TVWL227T L227T ON L227T.CD_RTT = L310T.CD_RTT AND L227T.CD_CSTMR = L310T.CD_CSTMR 
-                    //LEFT JOIN TVWL226T L226T ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
-                    //WHERE
-                    //        L310T.CD_KAISYA = :CD_KAISYA 
-                    //    AND L310T.CD_TENPO  = :CD_TENPO 
-                    //    AND L310T.DD_TAITEN IS NULL 
-                    //    AND L310T.KB_RCHIP  = :KB_RCHIP  
-                    //    AND L310T.CD_TAREA = :CD_TAREA 
-                    //    AND L310T.KB_DELETE = :KB_DELETE 
-                    //ORDER BY 
-                //  L310T.CD_RTT DESC ";
-                #endregion
-
-                cmd.CommandText += blnlimit ? @") WHERE ROW_ID BETWEEN :aSTART AND :aEND " : string.Empty;
+                cmd.CommandText += blnlimit ? @") WHERE ROW_ID BETWEEN :decStart AND :decEnd " : string.Empty;
 
                 // パラメータ設定
                 if (blnlimit)
                 {
                     decimal decStart = decimal.Parse(startindex);
-                    decimal decEnd = decStart + decimal.Parse(getcount);
-                    cmd.Add(":aSTART", decStart);
-                    cmd.Add(":aEND", decEnd);
+                    decimal decEnd = decStart + decimal.Parse(getcount) -1;
+                    cmd.Add(":decStart", decStart);
+                    cmd.Add(":decEnd", decEnd);
                 }
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);

@@ -148,8 +148,8 @@
                             <div class="regNumSeiri">@Model.GetDisplayValueOfSeiriNo(item.NoNoseiri)</div>
                         </li>
                         <li>
-                            <div class="vclName">@item.MjSyasyu</div>
-                            <div class="vclColor">@item.MjColor</div>
+                            <div class="vclName Ellipsis">@item.MjSyasyu</div>
+                            <div class="vclColor Ellipsis">@item.MjColor</div>
                         </li>
                     }
                     else
@@ -216,7 +216,7 @@
                     <li>
                         @if (!string.IsNullOrWhiteSpace(item.KjTntsv))
                         {
-                            <div class="picStuff">サービス:</div>
+                            <div class="picStuff">ｻｰﾋﾞｽ:</div>
                             <div class="picStuffName Ellipsis">@Model.GetStaffNameOfSei(item.KjTntsv)</div>
                         }
                     </li>
@@ -290,20 +290,35 @@
                                 <!--未処理又はお出迎え中の場合 -->
                                 if (L2Constant.TVWL225TConst.FG_YOTEI.Off.Equals(item.FgYotei))
                                 {
+                                    {
+                                    string selCdMokuteki = string.Empty;
+
+                                    if (!string.IsNullOrWhiteSpace(item.CdUmokuteki))
+                                    {
+                                        // 仮登録されている場合はその値を初期選択
+                                        selCdMokuteki = item.CdUmokuteki;
+                                    }
+                                    else
+                                    {
+                                        // 仮登録されていない場合は、1件目を初期選択
+                                        selCdMokuteki = Model.RaitenMokutekiList[0].CdMokuteki;
+                                    }
+                                    
                                     <select class="visitPurposeSel">
                                         <option value="00"></option>
-                                        @for (int i = 0; i < Model.RaitenMokutekiList.Count(); i++)
+                                        @foreach (var rmItem in Model.RaitenMokutekiList)
                                         {
-                                            if (i == 0)
+                                            if (rmItem.CdMokuteki == selCdMokuteki)
                                             {
-                                                <option value="@Model.RaitenMokutekiList[i].CdMokuteki" selected>@Model.RaitenMokutekiList[i].MjMokuteki</option>
+                                                <option value="@rmItem.CdMokuteki" selected>@rmItem.MjMokuteki</option>
                                             }
                                             else
                                             {
-                                                <option value="@Model.RaitenMokutekiList[i].CdMokuteki">@Model.RaitenMokutekiList[i].MjMokuteki</option>
+                                                <option value="@rmItem.CdMokuteki">@rmItem.MjMokuteki</option>
                                             }
                                         }
                                     </select>
+                                    }
                                 }
                                 else
                                 {
@@ -311,11 +326,46 @@
                                         <option value="@item.CdMokuteki" selected>@item.MjMokuteki</option>
                                     </select>
                                 }
-                            
-                                <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="1">待ち</div>
-                                <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="2">外出</div>
-                                <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdHkyotei)"/>
-                                <input type="text" class="visitTimeTxt hkYoteiTime" value="@Model.GetHikitoriTime(item.TmHkyotei)" />
+
+                                // 待ち・外出
+                                if (!string.IsNullOrWhiteSpace(item.KbUmatigaisyutu))
+                                {
+                                    if (L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.Wait.Equals(item.KbUmatigaisyutu))
+                                    {
+                                        <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="1">待ち</div>
+                                        <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="2">外出</div>
+                                    }
+                                    else
+                                    {
+                                        <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="1">待ち</div>
+                                        <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="2">外出</div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="1">待ち</div>
+                                    <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="2">外出</div>
+                                }
+
+                                // 戻り予定日
+                                if (string.IsNullOrWhiteSpace(item.DdUmodori))
+                                {
+                                    <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdHkyotei)"/>
+                                }
+                                else
+                                {
+                                    <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdUmodori)"/>
+                                }
+                                
+                                // 戻り予定時間
+                                if (string.IsNullOrWhiteSpace(item.TmUmodori))
+                                {
+                                    <input type="text" class="visitTimeTxt hkYoteiTime" value="@Model.GetHikitoriTime(item.TmHkyotei)" />
+                                }
+                                else
+                                {
+                                    <input type="text" class="visitTimeTxt hkYoteiTime" value="@Model.GetHikitoriTime(item.TmUmodori)" />
+                                }
                             }
                         }
                         else

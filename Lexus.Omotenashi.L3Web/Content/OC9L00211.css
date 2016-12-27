@@ -118,4 +118,10 @@
   color: #fff;
   padding: 10px;
   white-space: pre-line;
+  -ms-touch-action: auto;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  -khtml-user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: initial;
 }

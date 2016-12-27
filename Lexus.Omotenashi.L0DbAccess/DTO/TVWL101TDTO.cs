@@ -103,6 +103,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string CdNogyotai { get; set; }
 
         /// <summary>
+        /// ìoò^ÇmÇnã∆ë‘ÉRÅ[Éh(ï\é¶)
+        /// </summary>
+        [Column("CD_NOGYOTAID")]
+        public string CdNogyotaid { get; set; }
+
+        /// <summary>
         /// ìoò^ÇmÇnêÆóùî‘çÜ
         /// </summary>
         [Column("NO_NOSEIRI")]

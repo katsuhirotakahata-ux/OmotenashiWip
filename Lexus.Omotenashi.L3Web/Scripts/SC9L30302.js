@@ -475,6 +475,10 @@ var closePopUpTeicyaJisseki;
              * テーブル情報
              */
             this.tables = [];
+            /**
+             * 読み込み中フラグ
+             */
+            this.isLoading = false;
         },
 
         /**
@@ -544,68 +548,10 @@ var closePopUpTeicyaJisseki;
         self.post = function (url, data) {
             var p = L3Common.post(url, data);
             p.always(function () {
-                self.log.info('0000', 'POST:' + url + ', DATA:' + data.toString(), data);
+                self.log.info('0000', 'POST:' + url, data);
             });
             return p;
         };
-
-        /**
-         * ポップアップ表示
-         * @param {string} url
-         * @param {number} height
-         * @param {number} width
-        */
-        /*
-        this._popup = function (url, height, width) {
-            $('#popup').dialog({
-                autoOpen: true,
-                dialogClass: 'no-titlebar L30302-shadow',
-                height: height,
-                modal: true,
-                //position: [46, 52],
-                resizable: false,
-                title: 'お客様詳細',
-                width: width,
-                zIndex: 1000,
-                open: function (event, ui) {
-                    // ポップアップを開く
-                    $('#popup').append('<iframe id="popupFrame1" />');
-                    $("#popupFrame1").attr({
-                        align: 'center',
-                        marginheight: 0,
-                        marginwidth: 0,
-                        scrolling: 'no',
-                        src: url,
-                        style: 'border: 0;' +
-                            'border-radius: 5px;' +
-                            'margin: 0;' +
-                            'padding: 0;' +
-                            'top: 0;' +
-                            'left: 0;' +
-                            'width: ' + (width + 20) + 'px;' +
-                            'height: ' + (height - 2) + 'px;'
-                    });
-                    $("#popupFrame1").load(function() {
-                        $('#popup').css('visibility', 'visible');
-                    });
-                    $('#popup').css('overflow-x', 'hidden');
-                    $('#popup').css('border-radius', '5px');
-
-                    // 閉じるボタンを非表示にする
-                    $('.ui-dialog-titlebar-close').hide();
-
-                    $(".ui-widget-overlay").addClass("L3-WaitPanel");
-
-                    gPushQueue.StopMonitor();
-                },
-                close: function (event) {
-                    // ポップアップを閉じる時のイベント
-                    $('#popupFrame1').remove();
-                    gPushQueue.StartMonitor();
-                }
-            });
-        };
-        */
 
         /**
          * お客様詳細ポップアップ
@@ -746,11 +692,17 @@ var closePopUpTeicyaJisseki;
                     chipNo: aChipNo
                 });
             p.done(function (visitor) {
-                var func = function () {
+                var q = biz.post(L30302Model.Setting.Action.GetCompanionImage,
+                    {
+                        rttId: visitor.id,
+                        cstmrId: visitor.cstmrId
+                    });
+                q.done(function (response) {
+                    visitor.companionImages = response;
                     visitor.teaServing = '1';
                     var areaCd = self.findChipArea(rttId);
                     app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                };
+                });
             });
             return p;
         };
@@ -766,11 +718,64 @@ var closePopUpTeicyaJisseki;
                     areaCd: areaCd
                 });
             p.done(function (response) {
-                app.areas[areaCd].visitors = response.visitors;
-                app.areas[areaCd].kbManseki = response.kbManseki;
-                app.areas[areaCd].tableSeatInfo = response.tableSeatInfo;
+                app.areas[areaCd] = response;
+                $.each(app.areas[areaCd].visitors, function (i, v) {
+                    var rttId = v.id;
+                    var chipNo = v.chipNo;
+                    var q = L3Common.post(L30302Model.Setting.Action.GetCompanionImage,
+                        {
+                            rttId: v.id,
+                            cstmrId: v.cstmrId
+                        });
+                    q.done(function (res) {
+                        if (res instanceof Array) {
+                            self.findChip(rttId, chipNo).companionImages = res;
+                            app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
+                                {
+                                    rttId: rttId,
+                                    chipNo: chipNo
+                                });
+                        }
+                    });
+                });
             });
             return p;
+        };
+
+        /**
+         * 全エリアデータ取得・更新
+         */
+        self.updateAllArea = function() {
+            var p = self._get(L30302Model.Setting.Action.GetAllAreaData);
+            p.done(function (response) {
+                if (response instanceof Array) {
+                    $.each(response, function (i, elm) {
+                        app.areas[elm.areaCd].visitors = elm.visitors;
+                        var area = app.areas[elm.areaCd];
+                        $.each(area.visitors, function (i, v) {
+                            var rttId = v.id;
+                            var chipNo = v.chipNo;
+                            var q = L3Common.post(L30302Model.Setting.Action.GetCompanionImage,
+                                {
+                                    rttId: rttId,
+                                    cstmrId: v.cstmrId
+                                });
+                            q.done(function (res) {
+                                if (res instanceof Array) {
+                                    self.findChip(rttId, chipNo).companionImages = res;
+                                    app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
+                                        {
+                                            rttId: rttId,
+                                            chipNo: chipNo
+                                        });
+                                }
+                            });
+                        });
+                    });
+                }
+            });
+            return p;
+
         };
 
         /**
@@ -781,7 +786,8 @@ var closePopUpTeicyaJisseki;
          */
         self._get = function (url) {
             var promise = $.ajax({
-                url: url + '?' + (new Date()).getTime(),
+                url: url + '?_=' + (new Date()).getTime(),
+                contentType: 'application/json; charset=utf-8',
                 type: 'GET',
                 async: true
             });
@@ -796,11 +802,26 @@ var closePopUpTeicyaJisseki;
          * @return {Deferred}
          */
         self.updateAll = function () {
+            self.log.info('9999', 'START: GetAllData()');
             var p = self._get(L30302Model.Setting.Action.GetAllData);
             p.done(function (data) {
+            self.log.info('9999', 'DONE: GetAllData()');
                 // 取得した店内エリア情報を画面用クラスに詰め替え
-                data.forEach(function (a) {
-                    app.areas[a.areaCd] = a;
+                $.each(data, function (i, area) {
+                    area.isLoading = true;
+                    app.areas[area.areaCd] = area;
+                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, area.areaCd);
+                });
+                self.log.info('9999', 'START: updateAllArea');
+                // 全チップ情報を取得
+                var q = self.updateAllArea();
+                q.done(function () {
+                    self.log.info('9999', 'DONE: updateAllArea');
+                    for (var key in app.areas) {
+                        var area = app.areas[key];
+                        area.isLoading = false;
+                        app.ev.trigger(L30302.EVENT.UPDATE_AREA, area.areaCd);
+                    }
                 });
             });
             return p;
@@ -1109,7 +1130,7 @@ $(function () {
         };
     }
 
-    gPushQueue.pushIntervalTimer = 5;
+    gPushQueue.pushIntervalTimer = 10;
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
         pushData.forEach(function (elm) {
@@ -1197,8 +1218,8 @@ $(function () {
                     }
                     var next = L30302.NOTIFY_ID.props.moveNextTenpoArea;
                     if (next in elm.para) {
-                        var p = biz.updateArea(elm.para[next]);
-                        p.done(function () {
+                        var q = biz.updateArea(elm.para[next]);
+                        q.done(function () {
                             app.ev.trigger(L30302.EVENT.UPDATE_AREA, elm.para[next]);
                         });
                     }
@@ -1232,13 +1253,13 @@ $(function () {
 
     // 初回全エリア更新処理実行
     biz.updateAll().done(function (d) {
-        biz.getSchedule().done(function (s) {
-            ///////////////////
-            /// 初期化
-            ///////////////////
-            riot.mixin(L30302.MIXIN, app);
-            riot.mount('*');
-        });
+        ///////////////////
+        /// 初期化
+        ///////////////////
+        riot.mixin(L30302.MIXIN, app);
+        riot.mount('*');
+
+        biz.getSchedule();
     });
 
     /**
@@ -1277,6 +1298,10 @@ $(function () {
         p.fail(function (jqXHR, textStatus, errorThrown) {
             biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.rttId);
         });
+
+        // 退店時にはスタッフ紐づけを解除する
+        var chip = biz.findChip(data.rttId, data.chipNo);
+        var promise = biz.unbindStaff(data.rttId, chip.scId);
     });
 
     /**

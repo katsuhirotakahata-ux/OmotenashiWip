@@ -483,7 +483,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     param["SYABAN"] = dto.Number;               // 整理番号
                     // 写真URL
                     if (string.IsNullOrEmpty(dto.ImageUrl))
-                        param["IMAGEURL"] = WebUtil.PathPrefix + "/no_iamge.pmg";
+                        param["IMAGEURL"] = WebUtil.PathPrefix + "/no_image.png";
                     else
                         param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE] + dto.ImageUrl;
                     param["RYUI"] = dto.Note;                   // 留意事項
@@ -529,7 +529,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // お見送り受付(AppleWatch)へ通知送信
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_CANCEL_SEND_OFF;
-            wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
+            var param = GetCommonParameter(cmnKey);
+            param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
+            wPush = SendNotify(pushId, funcId, cmnKey, param);
+            //wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
@@ -684,7 +687,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // 通知送信
                 var context = new L0ServiceContext(funcId);
                 context.GeneralPurposeNotification.Notify(cmnKey.KaisyaCd, cmnKey.TenpoCd, ((int)pushId).ToString(), param);
-                Log.Info(LogUtil.CreateCommonMsg(funcId, UserId, "Push Notify Send Complete (Id:" + pushId.ToString() + ")"));
+                //Log.Info(LogUtil.CreateCommonMsg(funcId, UserId, "Push Notify Send Complete (Id:" + pushId.ToString() + ")"));
             }
             catch (ArgumentException ex)
             {

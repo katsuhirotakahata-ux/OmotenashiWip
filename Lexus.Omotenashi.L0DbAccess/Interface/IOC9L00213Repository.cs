@@ -50,5 +50,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         TVWL010TDTO GetSiyosyaInfo(decimal rttCd);
+
+        /// <summary>
+        /// 来店客リストを取得
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        DataTable GetRaitenKyakuList(decimal rttCd);
     }
 }

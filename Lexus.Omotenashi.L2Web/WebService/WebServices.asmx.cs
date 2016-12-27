@@ -95,9 +95,23 @@ namespace Lexus.Omotenashi.L2Web.WebService
         private const string ResultCodeCheckError_FgToho = "1004";
 
         /// <summary>
+        /// 終了コード：排他エラー
+        /// </summary>
+        private const string ResultCodeCheckError_Exclusive = "5001";
+
+        /// <summary>
         /// 終了コード：データ必須チェック：来店通知テーブル
         /// </summary>
         private const string ResultCode_DataRequired = "1101";
+
+        /// <summary>
+        /// 受付ｽﾃｰﾀｽ「00：未処理」
+        /// </summary>
+        private const string CONST_UKETSUKECODE_00 = "00";
+        /// <summary>
+        /// 受付ｽﾃｰﾀｽ「10：お出迎え中」
+        /// </summary>
+        private const string CONST_UKETSUKECODE_10 = "10";
 
         #region 機能ID
         /// <summary>
@@ -272,7 +286,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             NoRikush,
                             NoSyasyu,
                             NoGyotai,
-                            NoSeiri,
+                            keyNoSeiriNo,
                             CdGeto,
                             KbSyasyu,
                             KbInOut,
@@ -294,7 +308,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     checkInfo = l2ServiceContext.IC9L20101Service.CheckVisitVehicleInfo(
                         CdKaisya,
                         CdTenpo,
-                        NoSeiri);//TODO 通知IDどうするか
+                        keyNoSeiriNo);//TODO 通知IDどうするか
 
                     // 該当有
                     if (checkInfo)
@@ -310,7 +324,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 NoRikush,
                                 NoSyasyu,
                                 NoGyotai,
-                                NoSeiri,
+                                keyNoSeiriNo,
                                 CdGeto,
                                 KbSyasyu,
                                 KbInOut,
@@ -335,12 +349,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                             KjRikusim = NoRikush,
                             KbNosyasyu = NoSyasyu,
                             CdNogyotai = NoGyotai,
-                            NoNoseiri = NoSeiri,
+                            NoNoseiri = keyNoSeiriNo,
                             CdGcamera = CdKamera,
                             KbSyasyu = xmlData.KbSyasyu,
                             MjVclpicnm = VclPicNm,
                             KbInout = xmlData.KbInOut,
-                            KbRtt = "0"
+                            KbRtt = "0",
+                            FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.FirstVisit
                         };
 
                         // 来店予定情報を取得
@@ -425,7 +440,16 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                             //8)	来店状況の取得	
                             //おもてなしDBの車両・顧客情報の検索で該当があった場合に実施	
-                            int cnt = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, (decimal)carEntity.CdVcl, (decimal)customerEntity.CdCstmr);
+                            DataTable zenkaiRaiten = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, (decimal)carEntity.CdVcl, (decimal)customerEntity.CdCstmr);
+                            int cnt = 0;
+                            if (zenkaiRaiten != null && zenkaiRaiten.Rows.Count != 0)
+                            {
+                                cnt = int.Parse(zenkaiRaiten.Rows[0][0].ToString());
+                            }
+                            else
+                            {
+                                cnt = -1;
+                            }
 
                             if (cnt != -1) 
                             {
@@ -444,7 +468,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                             NoRikush,
                                             NoSyasyu,
                                             NoGyotai,
-                                            NoSeiri,
+                                            keyNoSeiriNo,
                                             CdGeto,
                                             KbSyasyu,
                                             KbInOut,
@@ -460,6 +484,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 }
                                 else
                                 {
+                                    notifyEntity.FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.VisitAgain;
+                                    DateTime ZRaiten;
+                                    if (DateTime.TryParse(zenkaiRaiten.Rows[0]["DT_ZRITEN"].ToString(), out ZRaiten))
+                                    {
+                                        notifyEntity.DtZraiten = ZRaiten;
+                                    }
+
                                     //来店通知API処理へ
                                     RunNotifyVisitService(ref resultCode, ref message, cnt);
                                 }
@@ -482,7 +513,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                      NoRikush,
                                      NoSyasyu,
                                      NoGyotai,
-                                     NoSeiri);
+                                     keyNoSeiriNo);
 
                             //i-CROP-J車両情報顧客情報取得
                             DataTable dtIcj = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForICJ(
@@ -491,7 +522,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                      NoRikush,
                                      NoSyasyu,
                                      NoGyotai,
-                                     NoSeiri);
+                                     keyNoSeiriNo);
 
                             //おもてなし車両情報顧客情報取得
                             DataTable dtOmtns = l2ServiceContext.IC9L20101Service.GetCarAndCostomerInfoForOmotenashi(
@@ -500,7 +531,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     NoRikush,
                                     NoSyasyu,
                                     NoGyotai,
-                                    NoSeiri);
+                                    keyNoSeiriNo);
 
                             if (dtOmtns == null)
                             {
@@ -637,7 +668,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 renkeiEntity.CdKsnkino = FUNC_ID_RECV_NUMBER;
                                 if (l0ServiceContext.NotifyVisitService.GetRenKeiInfo(renkeiEntity.CdVcl, renkeiEntity.CdCstmr, renkeiEntity.CdKanrencstmr) == 0)
                                 {
-                                l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
+                                    l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, renkeiEntity);
                                 }
                                 else {
                                     l0ServiceContext.NotifyVisitService.RegistNotifyVisitinfo(customerEntity, carEntity, null);
@@ -658,7 +689,17 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                                 //8)	来店状況の取得	
                                 //おもてなしDBの車両・顧客情報の検索で該当があった場合に実施	
-                                int cnt = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, (decimal)carEntity.CdVcl, (decimal)customerEntity.CdCstmr);
+                                DataTable zenkaiRaiten = l2ServiceContext.IC9L20101Service.GetRaitenStatusInfo(CdKaisya, CdTenpo, (decimal)carEntity.CdVcl, (decimal)customerEntity.CdCstmr);
+                                int cnt = 0;
+                                if (zenkaiRaiten != null && zenkaiRaiten.Rows.Count != 0)
+                                {
+                                    cnt = int.Parse(zenkaiRaiten.Rows[0][0].ToString());
+                                }
+                                else
+                                {
+                                    cnt = - 1;
+                                }
+
                                 if (cnt != -1)
                                 {
                                     if (cnt > 0)
@@ -676,7 +717,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                                 NoRikush,
                                                 NoSyasyu,
                                                 NoGyotai,
-                                                NoSeiri,
+                                                keyNoSeiriNo,
                                                 CdGeto,
                                                 KbSyasyu,
                                                 KbInOut,
@@ -693,6 +734,13 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     else
                                     {
                                         //来店中人数　＝　0　の場合は「再来店」　※本日の来店実績がある
+                                        notifyEntity.FgSraiten = L2Constant.TVWL225TConst.FG_SRAITEN.VisitAgain;
+                                        DateTime ZRaiten;
+                                        if (DateTime.TryParse(zenkaiRaiten.Rows[0]["DT_ZRITEN"].ToString(), out ZRaiten))
+                                        {
+                                            notifyEntity.DtZraiten = ZRaiten;
+                                        }
+
                                         //「再来店」と判断した場合、以下のおもてなしDB更新処理を実施後、来店通知API処理を実施
                                         if (dtAi21j != null || dtIcj != null)
                                         {
@@ -1122,13 +1170,29 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     //リクエストXML.キャンセルフラグ<>1の場合
                     if (!CONST_FGCANCEL_YES.Equals(xmlData.FgCancel))
                     {
+                        if (dto.CdUkest != CONST_UKETSUKECODE_00)
+                        {
+                            //終了コード「5001」を設定し処理を終了する
+                            resultCode = ResultCodeCheckError_Exclusive;
+                        }
+                        else
+                        {
                         // お出迎え対応スタッフ情報の更新
                         resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData);
                     }
+                    }
+                    else
+                    {
+                        if (dto.CdUkest != CONST_UKETSUKECODE_10 || xmlData.WelcomeStaffCode != dto.CdWelst)
+                        {
+                            //終了コード「5001」を設定し処理を終了する
+                            resultCode = ResultCodeCheckError_Exclusive;
+                        }
                     else
                     {
                         //リクエストXML.キャンセルフラグ＝1の場合
                         resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
+                        }
                     }
 
                     // トランザクション終了[コミット]
@@ -1144,6 +1208,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         //来店表示（管理モニター）への通知
                         parameters.Add("CAMERACODE", dto.CdGcamera.Trim());
                         parameters.Add("TUTI", dto.CdRtt.ToString());
+                        parameters.Add("FGCANCEL", xmlData.FgCancel);
                         l0ServiceContent.GeneralPurposeNotification.Notify(xmlData.KaisyaCode, xmlData.TenpoCode.PadRight(3, ' '), "2200", parameters);
                     }
                 }

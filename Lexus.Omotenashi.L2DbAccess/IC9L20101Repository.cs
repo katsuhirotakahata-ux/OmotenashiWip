@@ -634,6 +634,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sb.AppendLine("  THEN 1");
             sb.AppendLine("  ELSE 0 END");
             sb.AppendLine("  ) AS FG_RAITEN");
+            sb.AppendLine("  , MAX(T1.DT_KENTI) AS DT_ZRITEN");
             sb.AppendLine("FROM");
             sb.AppendLine("  TVWL225T T1");
             sb.AppendLine("  INNER JOIN TVWL310T T2");

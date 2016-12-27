@@ -39,7 +39,7 @@
     </style>
 
     <div style="display: flex; flex-direction: row;">
-        <table class="L30302-tabel" style="width: {width}px; height: {leftHeight * 2}px;">
+        <table class="L30302-table" style="width: {width}px; height: {leftHeight * 2}px;">
             <tbody class="L30302-tbody">
                 <!-- 来店 -->
                 <tr class="L30302-tr" style="height: {leftHeight}px;">

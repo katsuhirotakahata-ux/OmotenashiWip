@@ -491,11 +491,14 @@ var L3Log = function (funcId, userId) {
      * @param {string} msg
      */
     this._output = function (key, code, msg, params) {
+        if (code != '9999')
+            return;
+
         var old = '';
-        if (window.sessionStorage.getItem(key)) {
-            old = window.sessionStorage.getItem(key);
-            if (old.split('\n').length > 8) {
-                var idx = old.indexOf('\n');
+        if (window.localStorage.getItem(key)) {
+            old = window.localStorage.getItem(key);
+            if (old.split('\n').length > 100) {
+                var idx = old.lastIndexOf('\n');
                 if (idx >= 0) {
                     old = old.substring(idx + 1);
                 }
@@ -510,7 +513,7 @@ var L3Log = function (funcId, userId) {
             }
             str += paramString;
         }
-        window.sessionStorage.setItem(key, old + str);
+        window.localStorage.setItem(key, old + str);
     };
 }
 

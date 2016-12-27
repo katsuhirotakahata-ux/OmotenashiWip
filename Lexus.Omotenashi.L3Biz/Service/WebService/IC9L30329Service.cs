@@ -124,11 +124,18 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns>顧客情報</returns>
         public IC9L30329CustomerInfoData GetCustomerInfo(string kaisyaCd, string tenpoCd, string cdNotifyVisit, string customerId)
         {
-            // 顧客情報の取得
+            // 顧客情報の取得（客リストの基準）
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCustomerInfo"));
             IC9L30329CustomerInfoDataDTO customerDTO = DbContext.IC9L30329.GetCustomerInfo(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetCustomerInfo"));
 
+            if (customerDTO.CustomerID == null) {   // 客リストにデータが存在しない場合
+
+                // 顧客情報の取得（来店通知の名義人基準）
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetCustomerInfoMeigi"));
+                customerDTO = DbContext.IC9L30329.GetCustomerInfoMeigi(kaisyaCd, tenpoCd, cdNotifyVisit, customerId);
+                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetCustomerInfoMeigi"));
+            }
             // 変換
             IC9L30329CustomerInfoData customer = new IC9L30329CustomerInfoData();
             DbUtil.SetDTOValueFromDTO<IC9L30329CustomerInfoData, IC9L30329CustomerInfoDataDTO>(customer, customerDTO);
@@ -181,20 +188,21 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 // CustomerInfo値の設定
                 createRespDetail.CustomerInfo = new IC9L30329ResponseXmlData.CustomerInfo()
                 {
-                    CustomerId = customerInfo.CustomerID,
-                    Okyakumei = customerInfo.OkyakuMei,
-                    Okyakusei = customerInfo.OkyakuSei,
-                    Siyousei = customerInfo.SiyosyaSei,
-                    Siyoumei = customerInfo.SiyosyaMei,
-                    Tanto = customerInfo.TantoSCMei,
-                    Pair = customerInfo.TantoSCPMei,
-                    Image = customerInfo.KaoImag,
-                    Ryuui = customerInfo.Ryui
+                    CustomerId = customerInfo.CustomerID != null ? customerInfo.CustomerID : "",
+                    Okyakumei = customerInfo.OkyakuMei != null ? customerInfo.OkyakuMei : "",
+                    Okyakusei = customerInfo.OkyakuSei != null ? customerInfo.OkyakuSei : "",
+                    Siyousei = customerInfo.SiyosyaSei != null ? customerInfo.SiyosyaSei : "",
+                    Siyoumei = customerInfo.SiyosyaMei != null ? customerInfo.SiyosyaMei : "",
+                    Tanto = customerInfo.TantoSCMei != null ? customerInfo.TantoSCMei : "",
+                    Pair = customerInfo.TantoSCPMei != null ? customerInfo.TantoSCPMei : "",
+                    Image = customerInfo.KaoImag != null ? customerInfo.KaoImag : "",
+                    Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : ""
                 };
 
                 // DrinkInfo値の設定
                 createRespDetail.CustomerInfo.DrinkInfo = new IC9L30329ResponseXmlData.DrinkInfo();
-                if (customerInfo.TJisseki.HasValue) { createRespDetail.CustomerInfo.DrinkInfo.TeichaDate = customerInfo.TJisseki.Value; }
+                //if (customerInfo.TJisseki.HasValue) { createRespDetail.CustomerInfo.DrinkInfo.TeichaDate = customerInfo.TJisseki.Value; }
+                if (customerInfo.TJisseki.HasValue) { createRespDetail.CustomerInfo.DrinkInfo.TeichaDate = customerInfo.TJisseki.Value.ToString("yyyy/MM/dd HH:mm:ss"); }
                 createRespDetail.CustomerInfo.DrinkInfo.Memo = customerInfo.RTMemo;
 
                 // Results値の設定
@@ -206,7 +214,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     {
                         createRespDetail.CustomerInfo.DrinkInfo.Results.Add(new IC9L30329ResponseXmlData.Results()
                         {
-                            TaichaDate = info.TeicyaDate,
+                            //TeichaDate = info.TeicyaDate,
+                            TeichaDate = info.TeicyaDate != null ? info.TeicyaDate.ToString("yyyy/MM/dd HH:mm:ss") : "",
                             DrinkName = info.DrinkName
                         });
                     }

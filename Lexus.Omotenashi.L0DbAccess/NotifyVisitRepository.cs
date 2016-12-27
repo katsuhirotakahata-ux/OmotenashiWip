@@ -440,6 +440,11 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_HANKAISY", ChangeNulltoDBNull(dto.CdHankaisy));        // 販売会社 
             command.Add(":CD_HANTENPO", ChangeNulltoDBNull(dto.CdHantenpo));        // 販売店舗コード 
             command.Add(":MJ_FRAMEKAT", ChangeNulltoDBNull(dto.MjFramekat));        // フレーム型式 
+
+            if (!string.IsNullOrEmpty(dto.NoFrame))
+            {
+                dto.NoFrame = dto.NoFrame.PadLeft(9, ' ');
+            }
             command.Add(":NO_FRAME", ChangeNulltoDBNull(dto.NoFrame));        // フレームＮＯ 
             command.Add(":DT_SAKUSEI", ChangeNulltoDBNull(dto.DtSakusei));        // データ作成日時 
             command.Add(":DT_KOSIN", ChangeNulltoDBNull(dto.DtKosin));        // テータ更新日時 
@@ -728,7 +733,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("    SELECT T1.CD_KAISYA ");
             sb.AppendLine("      FROM ");
-            sb.AppendLine("           TBAZ016M@AI21J T1 ");
+            sb.AppendLine("           TBAZ016M@AI21J T1 ");//Ai21j家族DB
             sb.AppendLine("     WHERE ");
             sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
             sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
@@ -736,7 +741,23 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("    UNION ALL ");
             sb.AppendLine("    SELECT T1.CD_KAISYA ");
             sb.AppendLine("      FROM ");
-            sb.AppendLine("           TBTEC10G@AI21J T1 ");
+            sb.AppendLine("           TBTEC10G@AI21J T1 ");//ICJ家族DB
+            sb.AppendLine("     WHERE ");
+            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
+            sb.AppendLine("       AND SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'MMDD') AND TO_CHAR(SYSDATE + 7 , 'MMDD') ");
+            sb.AppendLine("    UNION ALL ");
+            sb.AppendLine("    SELECT T1.CD_KAISYA ");
+            sb.AppendLine("      FROM ");
+            sb.AppendLine("           TBAZ001M@AI21J T1 ");//顧客付加ＤＢ
+            sb.AppendLine("     WHERE ");
+            sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
+            sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
+            sb.AppendLine("       AND SUBSTR(T1.DD_SEINEN,5) BETWEEN TO_CHAR(SYSDATE - 7 , 'MMDD') AND TO_CHAR(SYSDATE + 7 , 'MMDD') ");
+            sb.AppendLine("    UNION ALL ");
+            sb.AppendLine("    SELECT T1.CD_KAISYA ");
+            sb.AppendLine("      FROM ");
+            sb.AppendLine("           TBTEC08G@AI21J T1 ");//Ｊ顧客付加ＤＢ
             sb.AppendLine("     WHERE ");
             sb.AppendLine("           T1.CD_KAISYA = :CD_KAISYA ");
             sb.AppendLine("       AND T1.CD_OKYAKU = :CD_OKYAKU ");
