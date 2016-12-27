@@ -187,20 +187,20 @@ var L30303Const;
             .done(function () {
 
                 L30303.SendPush().done(function () {
-                // 処理中パネル非表示
-                L30303._LoadComplete();
+                    // 処理中パネル非表示
+                    L30303._LoadComplete();
 
-                /* 更新ボタンを押した */
-                switch (L30303Model.commitAction) {
-                    case L30303Const.ACTION.TEICYA_JISSEKI:   // 呈茶実績画面を表示
+                    /* 更新ボタンを押した */
+                    switch (L30303Model.commitAction) {
+                        case L30303Const.ACTION.TEICYA_JISSEKI:   // 呈茶実績画面を表示
                             /* ローカルのごみデータを削除するため画面を再読み込みさせる */
                             L30303.Load();
-                        OC9L00215.openPopupTeicya();
-                        break;
-                    default:                                  // 画面を閉じる
-                        L30303.Close(true) ;
-                        break;
-                }
+                            OC9L00215.openPopupTeicya();
+                            break;
+                        default:                                  // 画面を閉じる
+                            L30303.Close(true);
+                            break;
+                    }
                 });
 
             })

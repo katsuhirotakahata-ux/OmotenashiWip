@@ -190,16 +190,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 予約ステータス変更API実行
             if (strchipKbn == L3Constant.DB.KB_RCHIP.PARENT)
             {
-            var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
+                var l0context = new L0ServiceContext(ServiceContext.ProgramId, ServiceContext);
                 switch (registOutside.ExistKbn)
-            {
+                {
                     case KB_TAITEN.REGISTER:
-                l0context.ReservationsCustomer.Leave(registOutside.RttCd);
+                        l0context.ReservationsCustomer.Leave(registOutside.RttCd);
                         break;
                     case KB_TAITEN.CANCEL:
                         l0context.ReservationsCustomer.LeaveCancel(registOutside.RttCd);
                         break;
-            }
+                }
             }
 
             Log.Trace(string.Format("Set End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
