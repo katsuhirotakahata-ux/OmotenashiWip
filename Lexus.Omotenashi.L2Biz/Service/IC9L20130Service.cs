@@ -490,6 +490,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                             result.resultCode = WebServiceUtil.Succeed;
                                             result.resultMessage = string.Empty;
                                             resultList.Add(result);
+
+                                            //通知ID:2210(既存紐付有)のPush通知を送信する設定に変更
+                                            linkingPushFlg = true;
                                             continue;
                                         }
 

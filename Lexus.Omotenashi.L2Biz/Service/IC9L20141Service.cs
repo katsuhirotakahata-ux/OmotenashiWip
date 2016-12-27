@@ -266,17 +266,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
             // 来店通知ID
             WebServiceUtil.CheckItemValue(xmlData.Detail.CdNotifyVisit, ItemID.CdNotifyVisit, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdNotifyVisit, WebServiceUtil.ValueType.OTHER);
 
-            // 来店目的コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdRaitenMokuteki, ItemID.CdRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.CdRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
-
-            // 来店目的名称
-            WebServiceUtil.CheckItemValue(xmlData.Detail.MjRaitenMokuteki, ItemID.MjRaitenMokuteki, WebServiceUtil.ItemType.MANDATORY, ItemSize.MjRaitenMokuteki, WebServiceUtil.ValueType.OTHER);
-            Encoding sjisEnc = Encoding.GetEncoding("Shift_JIS");
-            if (sjisEnc.GetByteCount(xmlData.Detail.MjRaitenMokuteki) > ItemSize.MjRaitenMokuteki)
-            {
-                throw new WebServiceException(WebServiceUtil.ErrorType.Length + ItemID.MjRaitenMokuteki, WebServiceUtil.ErrorTypeMessage.Length);
-            }
-
             // 待ち/外出区分
             WebServiceUtil.CheckItemValue(xmlData.Detail.KbGaisyutu, ItemID.KbGaisyutu, WebServiceUtil.ItemType.MANDATORY, ItemSize.KbGaisyutu, WebServiceUtil.ValueType.OTHER);
 

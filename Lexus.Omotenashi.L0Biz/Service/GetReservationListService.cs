@@ -117,6 +117,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     KbExtbirth = dto.KbExtbirth,
                     KbExtecare = dto.KbExtecare,
                     KbExtvip = dto.KbExtvip,
+                    MjSntagyme = dto.MjSntagyme,
                 };
                 list.Add(reservationModel);
             }
