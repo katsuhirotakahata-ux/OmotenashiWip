@@ -24,6 +24,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private readonly string FUNC_ID = "SC9L30302";
 
         /// <summary>
+        /// レイアウトIDのクッキー名
+        /// </summary>
+        protected readonly string LAYOUT_ID = "LOmotenashiLayoutId";
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30302Controller()
@@ -40,6 +45,25 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ck.KaisyaCd = UserInfo.CdKaisya;
             ck.TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ');
             return ck;
+        }
+
+        /// <summary>
+        /// レイアウトIDを取得
+        /// </summary>
+        /// <returns></returns>
+        private string GetLayoutId()
+        {
+            var cookie = Request.Cookies.Get(LAYOUT_ID);
+            if (cookie != null)
+            {
+                return cookie.Value;
+            }
+            else
+            {
+                var layoutId = Context.SC9L30302.GetLayoutId(CreateCommonKey(), UserInfo.CdSyain); // レイアウトIDをDBから取得
+                Response.Cookies.Add(new System.Web.HttpCookie(LAYOUT_ID, layoutId));
+                return layoutId;
+            }
         }
 
         //
@@ -175,7 +199,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                var ret = Context.SC9L30302.GetAllAreaData(ck);
+                    var ret = Context.SC9L30302.GetAllAreaData(ck, GetLayoutId());
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
                 var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd,
                         ret.Where(a => a.seatAvailableCategory != L3Constant.DB.KB_DISPCAPA.NONE).Select(a => a.areaCd).ToArray());
@@ -187,6 +211,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         if (seat != null)
                         {
                             area.count = seat.EmptyTable;
+                                area.max = seat.UsingTable + seat.EmptyTable;
                         }
                     }
                 }
@@ -226,7 +251,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             try
             {
-                var ret = Context.SC9L30302.GetAreaData(ck, areaCd);
+                    var layoutId = GetLayoutId();
+                    var ret = Context.SC9L30302.GetAreaData(ck, layoutId, areaCd);
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
                 var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd, new[] { areaCd });
                 if (available.Result == ReturnCode.SUCCESS)
@@ -234,7 +260,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     var seat = Array.Find(available.FreeAreaData, s => s.Cd == ret.areaCd.Trim());
                     if (seat != null)
                     {
-                        ret.count = seat.EmptyTable;
+                            ret.count = seat.UsingTable;
+                            ret.max = seat.EmptyTable + seat.UsingTable;
                     }
                 }
                 Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
@@ -678,7 +705,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             IEnumerable<Area> ret = null;
             try
             {
-                ret = Context.SC9L30302.GetAreaLayout(ck);
+                var layoutId = GetLayoutId();
+                ret = Context.SC9L30302.GetAreaLayout(ck, layoutId);
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
                 var available = l0context.TenpoAreaService.GetAreaCapacity(ck.KaisyaCd, ck.TenpoCd,
                     ret.Where(a => a.seatAvailableCategory != L3Constant.DB.KB_DISPCAPA.NONE).Select(a => a.areaCd).ToArray());

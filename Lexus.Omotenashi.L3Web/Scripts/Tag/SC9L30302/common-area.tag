@@ -194,12 +194,12 @@
         <!-- タイトル -->
         <div class="L30302-block L30302-title-area L3-Drop-Shadow {titleColor}">
             <!-- カメラアイコン -->
-            <div class="L30302-camera L3-Drop-Shadow" if="{area.cameraCd != ''}"
+            <div class="L30302-camera L3-Drop-Shadow" show="{area.cameraCd != ''}"
                  onclick="{_onClickCamera}">
                 <img class="L30302-camera-img L3-Size-Max" src="{app.pathPrefix}/image/Camera1.png">
             </div>
             <!-- バッジ -->
-            <div if="{alertCount > 0}" style="float: left; height: auto; width:48px; position: relative;">
+            <div show="{alertCount > 0}" style="float: left; height: auto; width:48px; position: relative;">
                 <img style="height: 32px; width: 32px;" src="image/sc9l30302/Info1.png"/>
                 <div class="L3-Drop-Shadow L30302-icons">
                     <span>{alertCount}</span>
@@ -208,11 +208,11 @@
             <!-- エリア名称 -->
             <div class="L30302-title">{name}</div>
             <!-- 空き情報 -->
-            <div if="{area.kbManseki == '1'}" class="L3-Drop-Shadow L30302-count L30302-manseki"
+            <div show="{area.kbManseki == '1'}" class="L3-Drop-Shadow L30302-count L30302-manseki"
                  onclick="{_onClickCount}">
                 {seatStatus}
             </div>
-            <div if="{area.kbManseki == '0' && (area.seatAvailableCategory != '0')}"
+            <div show="{area.kbManseki == '0' && (area.seatAvailableCategory != '0')}"
                  class="L30302-count L3-Drop-Shadow" onclick="{_onClickCount}">
                 <!-- 空き席数のみの表示 -->
                 <span if="{area.seatAvailableCategory != '0'}">
@@ -224,7 +224,7 @@
         <div class="L30302-scroll-up"
              disable="{!isScroll}"
              onclick="{_onClickUp}">
-            <img class="L30302-scroll-image L30302-scroll-image-up" if="{isScroll}"
+            <img class="L30302-scroll-image L30302-scroll-image-up" show="{isScroll}"
                  src="image/UpArrow1.png"></img>
         </div>
         <!-- お客様チップ表示エリア -->
@@ -244,7 +244,7 @@
         <div class="L30302-scroll-down"
              disable="{!isScroll}"
              onclick="{_onClickDown}">
-            <img class="L30302-scroll-image L30302-scroll-image-down" if="{isScroll}"
+            <img class="L30302-scroll-image L30302-scroll-image-down" show="{isScroll}"
                  src="image/UpArrow1.png"></img>
         </div>
     </div>
@@ -331,7 +331,7 @@
                  return '';
              case '1':
              case '2':
-                 return self.area.max - self.area.count;
+                 return parseInt(self.area.max) - parseInt(self.area.count);
          }
      }
 

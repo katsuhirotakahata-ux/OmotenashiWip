@@ -186,7 +186,7 @@
          ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}"
          style="position: relative;">
         <!-- Loading -->
-        <div class="L30302-divLoadingIcon" if="{isLoading}">
+        <div class="L30302-divLoadingIcon" show="{isLoading}">
             <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png">
         </div>
         <!-- 左 -->
@@ -196,13 +196,7 @@
                     <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
                          style="width: auto; height: 100%;" draggable="false"/>
             </div>
-            <!--
-            <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size">
-                <img src="{app.pathPrefix}/image/sc9l30302/Drink1.png" if="{visitor.teaServing == '1'}"
-                     draggable="false" class="L30302-face-size"/>
-             </div>
-             -->
-             <div if="{visitor.scId != ''}" class="L30302-staff-name">
+            <div show="{visitor.scId != ''}" class="L30302-staff-name">
                  <p style="margin: 5px;">{visitor.scName}</p>
              </div>
         </div>
@@ -221,17 +215,17 @@
 
                     <!-- 氏名 -->
                     <div class="L30302-row {rowFontSize}">
-                        <div if="{visitor.newFlag != '1'}">
+                        <div show="{visitor.newFlag != '1'}">
                             {visitor.kanaSei} {visitor.kanaMei}
                         </div>
-                        <div if="{visitor.newFlag != '1'}"> 様</div>
-                        <div if="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}">
+                        <div show="{visitor.newFlag != '1'}"> 様</div>
+                        <div show="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}">
                             新規お客様
                         </div>
                     </div>
                     <!-- 使用者名 -->
                     <div class="L30302-row {rowFontSize}"
-                         if="{visitor.newFlag != '1' && visitor.same != '1'}">
+                         show="{visitor.newFlag != '1' && visitor.same != '1'}">
                       {visitor.userSei} {visitor.userMei}
                     </div>
                     <div class="L30302-row {rowFontSize}">
@@ -263,22 +257,22 @@
                       style="display: flex; width: 70%;">
                     <!-- 特記事項 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
+                        <img show="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
+                        <img show="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
+                        <img show="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
+                        <img show="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                 </div>

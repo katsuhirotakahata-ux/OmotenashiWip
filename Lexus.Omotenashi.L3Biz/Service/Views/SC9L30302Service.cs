@@ -484,9 +484,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     visitor.notes = notesDict[visitor.cstmrId];
                 }
 
-                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 yield return visitor;
             }
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             }
 
         /// <summary>
@@ -494,12 +494,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         /// <param name="ck"></param>
         /// <returns></returns>
-        public IEnumerable<Area> GetAllAreaData(CommonKey ck)
+        public IEnumerable<Area> GetAllAreaData(CommonKey ck, string layoutId)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAllAreaData"));
-            var areaData = this.DbContext.SC9L30302.GetAreaData(ck.KaisyaCd, ck.TenpoCd, null);
+            var areaData = this.DbContext.SC9L30302.GetAreaData(ck.KaisyaCd, ck.TenpoCd, layoutId);
 
             var dict = CreateDict(areaData);
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
@@ -523,7 +523,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         /// <param name="ck"></param>
         /// <param name="areaCd"></param>
-        public Area GetAreaData(CommonKey ck, string areaCd)
+        public Area GetAreaData(CommonKey ck, string layoutId, string areaCd)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -534,7 +534,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAreaData"));
-            var areaData = this.DbContext.SC9L30302.GetAreaData(ck.KaisyaCd, ck.TenpoCd, areaCd);
+            var areaData = this.DbContext.SC9L30302.GetAreaData(ck.KaisyaCd, ck.TenpoCd, layoutId, areaCd);
 
             var dict = CreateDict(areaData);
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
@@ -543,7 +543,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.ENABLE_CAMERA);
 
             // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
-            if (smm == null || smm.SettingValue.Trim() != "1")
+            if ((smm == null || smm.SettingValue.Trim() != "1") && dict.ContainsKey(areaCd))
                 dict[areaCd].cameraCd = string.Empty;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -556,13 +556,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <returns></returns>
-        public IEnumerable<Area> GetAreaLayout(CommonKey ck)
+        public IEnumerable<Area> GetAreaLayout(CommonKey ck, string layoutId)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
             // エリア情報取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAllAreas"));
-            var allAreas = this.DbContext.SC9L30302.GetAllAreas(ck.KaisyaCd, ck.TenpoCd);
+            var allAreas = this.DbContext.SC9L30302.GetAllAreas(ck.KaisyaCd, ck.TenpoCd, layoutId);
 
             var dict = CreateDict(allAreas);
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
@@ -936,6 +936,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                         return r[SC9L30302Repository.MJ_SKAOIMG].ToString().Replace("\\", "/");
                 })
                 .ToList();
+        }
+
+        /// <summary>
+        /// レイアウト設定IDを取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public string GetLayoutId(CommonKey ck, string syainCd)
+        {
+            var layoutId = DbContext.SC9L30302.GetLayoutId(ck.KaisyaCd, ck.TenpoCd, syainCd);
+            if (layoutId == null)
+                return "0";
+            else
+                return layoutId;
         }
 
         #region 内部処理
