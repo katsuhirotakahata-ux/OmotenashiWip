@@ -755,23 +755,23 @@ var closePopUpTeicyaJisseki;
                         $.each(area.visitors, function (i, v) {
                             var rttId = v.id;
                             var chipNo = v.chipNo;
-                    var q = L3Common.post(L30302Model.Setting.Action.GetCompanionImage,
-                        {
+                            var q = L3Common.post(L30302Model.Setting.Action.GetCompanionImage,
+                                {
                                     rttId: rttId,
-                            cstmrId: v.cstmrId
-                        });
-                    q.done(function (res) {
-                        if (res instanceof Array) {
+                                    cstmrId: v.cstmrId
+                                });
+                            q.done(function (res) {
+                                if (res instanceof Array) {
                                     self.findChip(rttId, chipNo).companionImages = res;
-                        app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
-                            {
+                                    app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
+                                        {
                                             rttId: rttId,
                                             chipNo: chipNo
+                                        });
+                                }
                             });
-                        }
+                        });
                     });
-                });
-            });
                 }
             });
             return p;
@@ -1253,11 +1253,11 @@ $(function () {
 
     // 初回全エリア更新処理実行
     biz.updateAll().done(function (d) {
-            ///////////////////
-            /// 初期化
-            ///////////////////
-            riot.mixin(L30302.MIXIN, app);
-            riot.mount('*');
+        ///////////////////
+        /// 初期化
+        ///////////////////
+        riot.mixin(L30302.MIXIN, app);
+        riot.mount('*');
 
         biz.getSchedule();
     });

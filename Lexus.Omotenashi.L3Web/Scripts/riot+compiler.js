@@ -1474,7 +1474,7 @@ function _each(dom, parent, expr) {
     // get the new items collection
     var items = tmpl(expr.val, parent),
       frag = createFrag(),
-    root = ref.parentNode;
+      root = ref.parentNode;
 
     // object loop. any changes cause full redraw
     if (!isArray(items)) {
@@ -1572,7 +1572,7 @@ function _each(dom, parent, expr) {
     // clone the items array
     oldItems = items.slice();
 
-      root.insertBefore(frag, ref);
+    root.insertBefore(frag, ref);
   };
 
   expr.unmount = function() {
