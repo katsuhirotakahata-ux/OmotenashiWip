@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -471,7 +472,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         NoGyotaiCdReg,
                         NoSeiriNoReg);
 
-                foreach (ReservationModel item in resInfoList)
+                // TODO:顧客ID/車両IDで検索できるAPIへ変更すること（暫定：予約来店済みの場合も取得できるので、未来店のものに絞る）
+                foreach (ReservationModel item in resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null) )
                 {
                     // 予定リストテーブルEntityを生成
                     reservationEntityList.Add(new TVWL101TDTO()
