@@ -244,6 +244,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KbExtvip { get; set; }
 
         /// <summary>
+        /// その他ご用命
+        /// </summary>
+        public string MjSntagyme { get; set; }
+
+        /// <summary>
         /// 作成日
         /// </summary>
         public string Dtsakusei { get; set; }
