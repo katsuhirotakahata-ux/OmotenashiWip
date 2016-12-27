@@ -448,7 +448,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
-
+    
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築

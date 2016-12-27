@@ -56,6 +56,18 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         }
 
         /// <summary>
+        /// 予約IDが一致するデータのステータスを来店中から来店予定にし、
+        /// 来店通知IDをnullに更新するテスト
+        /// </summary>
+        [TestMethod]
+        public void VisitCancelUnitTest()
+        {
+            decimal yoyakuCd = 1010502;
+            var context = new L0ServiceContext("AC9L10105");
+            context.ReservationsCustomer.VisitCancel(yoyakuCd);
+        }
+
+        /// <summary>
         /// 来店通知IDが一致するデータのステータスを来店中から退店済に更新するテスト
         /// </summary>
         [TestMethod]
