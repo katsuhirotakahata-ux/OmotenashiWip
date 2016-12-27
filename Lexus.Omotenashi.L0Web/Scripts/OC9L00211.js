@@ -24,6 +24,11 @@ OC9L00211.controllerPath = 'OC9L00211';
 OC9L00211.kaisyaCd = '';
 
 /**
+ * 対象データの店舗コード
+ */
+OC9L00211.tenpoCd = '';
+
+/**
  * 対象データの車両ID
  */
 OC9L00211.vclCd = 0;
@@ -59,7 +64,7 @@ OC9L00211.rowCount = 0;
 /**
  * 留意事項を読み込みます。
  * @param {string} kaisyaCd - 会社コード
- * @param {string} tenpoCd - 店舗コード(現状ではNULL固定)
+ * @param {string} tenpoCd - 店舗コード
  * @param {number} vclCd - 車両ID
  * @param {number} cstmrCd - 顧客ID
  * @param {string} yoyakuDate - ストール予約メモを取得する日付(未指定の場合は当日)
@@ -68,6 +73,7 @@ OC9L00211.rowCount = 0;
  */
 OC9L00211.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, yoyakuDate, tabName) {
   OC9L00211.kaisyaCd = kaisyaCd;
+  OC9L00211.tenpoCd = tenpoCd;
   OC9L00211.vclCd = vclCd;
   OC9L00211.cstmrCd = cstmrCd;
   OC9L00211.setYoyakuDate(yoyakuDate);
@@ -238,6 +244,7 @@ OC9L00211.setCautionList = function(data) {
 OC9L00211.getCautionList = function() {
   var data = new Object();
   data.kaisyaCd = OC9L00211.kaisyaCd;
+  data.tenpoCd = OC9L00211.tenpoCd;
   data.vclCd = OC9L00211.vclCd;
   data.cstmrCd = OC9L00211.cstmrCd;
 

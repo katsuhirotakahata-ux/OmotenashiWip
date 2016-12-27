@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2Biz.Models;
 using Lexus.Omotenashi.L2Biz.Service.Interface;
 using Lexus.Omotenashi.L2DbAccess;
@@ -81,7 +82,6 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public int Reset(string kaisyaCd, string tenpoCd, string searchType, string KaoTutiId, string KaoTourokuId, string KaoTouHttId)
         {
             int ret =0;
-            L0ServiceContext l0SvcCnt = new L0ServiceContext(ProgramId);
             if (searchType == SEARCH_TYPE_DEL)
             {
                 DataTable dt = this.DbContext.SC9L20145Repository.ExclusiveCheck(kaisyaCd, tenpoCd, searchType, KaoTutiId);
@@ -92,10 +92,30 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
                 else
                 {
-                    ret = this.DbContext.SC9L20145Repository.ResetDeleteFaceInfo(KaoTutiId);
-                }
+                    L0DbAccess.DTO.TVWL226TDTO dto = new L0DbAccess.DTO.TVWL226TDTO();
+                    CommonUtil.SetDTOValueFromDataTable(dto, dt);
 
-                l0SvcCnt.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2280", null);
+                    string kbZyoutai = string.Empty;
+                    if (dto.CdKaotoroku == 0)
+                    {
+                        // 顔登録IDがなければ、状態区分[0:新規]
+                        kbZyoutai = L2Constant.TVWL226TConst.KB_ZYOUTAI.New;
+                    }
+                    else
+                    {
+                        // 顔登録IDが存在する場合は、紐づくおもてなし顧客の有無を判断
+                        DataTable omtenashiCstDt = this.DbContext.SC9L20145Repository.GetOmotenashiKokyaku(dto.CdKaotoroku);
+                        if (dt == null || dt.Rows.Count == 0)
+                        {
+                            kbZyoutai = L2Constant.TVWL226TConst.KB_ZYOUTAI.New;
+                        }
+                        else
+                        {
+                            kbZyoutai = L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered;
+                        }
+                    }
+                    ret = this.DbContext.SC9L20145Repository.ResetDeleteFaceInfo(KaoTutiId, kbZyoutai);
+                }
             }
             else
             {
@@ -106,17 +126,28 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 }
                 else
                 {
-                    if (string.IsNullOrEmpty(dt.Rows[0][0].ToString()) || dt.Rows[0][0].ToString() == "0")
+                    TVWL229TDTO dto = new TVWL229TDTO();
+                    CommonUtil.SetDTOValueFromDataTable(dto, dt);
+                    if (dto.CdKaotoroku == 0)
                     {
-                        ret = this.DbContext.SC9L20145Repository.ResetDeleteFaceInfo(dt.Rows[0]["CD_KAOTUTI"].ToString());
+                        ret = this.DbContext.SC9L20145Repository.ResetDeleteFaceInfo(dto.CdKaotuti.ToString(), L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
                     }
                     else
                     {
-                        ret = this.DbContext.SC9L20145Repository.ResetNonNotifFaceInfo(KaoTutiId);
+                        // 顔登録IDが存在する場合は、紐づくおもてなし顧客の有無を判断
+                        DataTable omtenashiCstDt = this.DbContext.SC9L20145Repository.GetOmotenashiKokyaku(dto.CdKaotoroku);
+                        if (dt == null || dt.Rows.Count == 0)
+                    {
+                            ret = this.DbContext.SC9L20145Repository.ResetDeleteFaceInfo(dto.CdKaotuti.ToString(), L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+                    }
+                    else
+                    {
+                            ret = this.DbContext.SC9L20145Repository.ResetNonNotifFaceInfo(dto.CdKaotuti.ToString());
+                        }
+                    }
+                    // 顔認証非通知設定を削除する
                         ret = this.DbContext.SC9L20145Repository.DeleteNonNotifFaceInfo(KaoTouHttId);
                     }
-                }
-                l0SvcCnt.GeneralPurposeNotification.Notify(kaisyaCd, tenpoCd, "2290", null);
             }
             return ret;
         }

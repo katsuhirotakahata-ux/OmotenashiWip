@@ -196,8 +196,9 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 顔通知履歴を更新する
         /// </summary>
         /// <param name="CdKaotuti">顔通知ID</param>
+        /// <param name="KbZyoutai">状態区分</param>
         /// <returns>処理結果</returns>
-        public int ResetDeleteFaceInfo(string CdKaotuti)
+        public int ResetDeleteFaceInfo(string CdKaotuti, string KbZyoutai)
         {
             int ret;
 
@@ -220,7 +221,7 @@ namespace Lexus.Omotenashi.L2DbAccess
 
                 // パラメータ構築
                 command.Add(":CD_KAOTUTI", CdKaotuti);
-                command.Add(":KB_ZYOUTAI", "0");
+                command.Add(":KB_ZYOUTAI", KbZyoutai);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
 
@@ -307,6 +308,37 @@ namespace Lexus.Omotenashi.L2DbAccess
                 ret = this.ExecuteNonQuery(command);
             }
             return ret;
+        }
+
+        /// <summary>
+        /// おもてなし顧客を取得
+        /// </summary>
+        /// <param name="CdKaotouroku">顔登録ID</param>
+        /// <returns>おもてなし顧客情報</returns>
+        public DataTable GetOmotenashiKokyaku(decimal CdKaotouroku)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine(" SELECT * ");
+                sb.AppendLine("   FROM TVWL010T ");
+                sb.AppendLine("  WHERE CD_KAOTOROKU = :CD_KAOTOROKU ");
+
+                // パラメータ構築
+                command.Add(":CD_KAOTOROKU", CdKaotouroku);
+
+                command.CommandText = sb.ToString();
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
+        
         }
         #endregion
     }

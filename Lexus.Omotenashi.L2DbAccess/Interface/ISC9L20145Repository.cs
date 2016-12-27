@@ -35,8 +35,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 顔通知履歴を更新する
         /// </summary>
         /// <param name="CdKaotuti">顔通知ID</param>
+        /// <param name="KbZyoutai">状態区分</param>
         /// <returns>処理結果</returns>
-        int ResetDeleteFaceInfo(string CdKaotuti);
+        int ResetDeleteFaceInfo(string CdKaotuti, string KbZyoutai);
 
         /// <summary>
         /// 顔通知履歴を更新する
@@ -51,5 +52,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="KaoTouHttId">非顔認証非通知ID</param>
         /// <returns>処理結果</returns>
         int DeleteNonNotifFaceInfo(string KaoTouHttId);
+
+        /// <summary>
+        /// おもてなし顧客を取得
+        /// </summary>
+        /// <param name="CdKaotouroku">顔登録ID</param>
+        /// <returns>おもてなし顧客情報</returns>
+        DataTable GetOmotenashiKokyaku(decimal CdKaotouroku);
     }
 }

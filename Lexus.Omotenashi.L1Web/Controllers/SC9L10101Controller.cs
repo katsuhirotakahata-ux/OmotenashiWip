@@ -103,5 +103,11 @@ namespace Lexus.Omotenashi.L1Web.Controllers
                 Log.Error(ex);
             }
         }
+
+        [HttpPost]
+        public string GetLatestUpdateDate(string yoyakuDt)
+        {
+            return this.Context.SC9L10101Service.GetLatestUpdateDate(this.UserInfo.CdKaisya, this.UserInfo.CdSyozoTen, yoyakuDt);
+        }
     }
 }

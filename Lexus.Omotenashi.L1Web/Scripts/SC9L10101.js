@@ -16,6 +16,7 @@ SC9L10101.kaisyaCd = '';
 SC9L10101.tenpoCd = '';
 SC9L10101.yoyakuDt = '';
 SC9L10101.kosinDt = '';
+SC9L10101.LatestUpdateDate = '';
 SC9L10101.time = '';
 SC9L10101.reservationList = new Array();
 SC9L10101.statusFilter = new Array();
@@ -32,14 +33,11 @@ SC9L10101.load = function(date) {
       'date': date,
     },
     success: function(data) {
-      if (SC9L10101.yoyakuDt == data.DtYoyaku && SC9L10101.kosinDt == data.DtKosin) {
-        $('#divLoadingIcon').hide();
-        return;
-      }
       SC9L10101.kaisyaCd = data.CdKaisya;
       SC9L10101.tenpoCd = data.CdTenpo;
       SC9L10101.yoyakuDt = data.DtYoyaku;
       SC9L10101.kosinDt = data.DtKosin;
+      SC9L10101.LatestUpdateDate = data.DtKosin;
       $('#SC9L10101-datepicker').val(data.DtYoyaku);
       SC9L10101.setReservationList(data);
       SC9L10101.reservationList = data.reservationList;
@@ -274,7 +272,7 @@ SC9L10101.openSmbWindow = function(smbUrl) {
 SC9L10101.smbCheck = function () {
   // SMB画面が閉じたら来店予定リストを読み込む
   if (SC9L10101.smbWindow.closed) {
-    SC9L10101.load($('#SC9L10101-datepicker').val());
+    SC9L10101.load(SC9L10101.yoyakuDt);
     clearInterval(SC9L10101.interval);
   }
 }
@@ -429,8 +427,9 @@ $(function() {
     });
     // 画面読み込み時に実行
     $(document).ready(function() {
+      $('#divLoadingIcon').show();
       SC9L10101.load($('#SC9L10101-datepicker').val());
-      setInterval(UpdateCheck, 1000);
+      setInterval(SC9L10101.checkLatestUpdateDate, 1000);
     });
     // 顧客車両検索画面を開きます。
     $(document).on('click', '#newButton', function() {
@@ -672,13 +671,32 @@ SC9L10101.deleteVclAndCstmr = function(vclCd, cstmrCd) {
 }
 
 /**
- * 画面上の時間が変わった時にデータを更新します
+ * 最新更新日時を取得します
+ * @param {number} yoyakuDt - 予約年月日
  */
-function UpdateCheck() {
-  var time = new Date().getMinutes();
-  if (time % 10 == 0 && SC9L10101.time != time) {
-    SC9L10101.load($('#SC9L10101-datepicker').val());
-    SC9L10101.time = time;
+SC9L10101.getLatestUpdateDate = function (yoyakuDt) {
+  $.ajax({
+    type: 'POST',
+    url: SC9L10101.controllerPath + '/GetLatestUpdateDate',
+    data: {
+      'yoyakuDt': yoyakuDt,
+    },
+    success: function (data) {
+      SC9L10101.LatestUpdateDate = data;
+    },
+    error: function (XMLHttpRequest, textStatus, errorThrown) {
+      console.error(XMLHttpRequest);
+      console.log('最新更新日時の取得に失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
   }
+  });
 }
 
+/**
+ * 来店予定リストDBが更新された時に画面を更新します
+ */
+SC9L10101.checkLatestUpdateDate = function() {
+  SC9L10101.getLatestUpdateDate(SC9L10101.yoyakuDt);
+  if (SC9L10101.LatestUpdateDate > SC9L10101.kosinDt) {
+    SC9L10101.load(SC9L10101.yoyakuDt);
+  }
+}

@@ -211,6 +211,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                             if (seat != null)
                             {
                                 area.count = seat.EmptyTable;
+                                area.max = seat.UsingTable + seat.EmptyTable;
                             }
                         }
                     }
@@ -259,7 +260,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         var seat = Array.Find(available.FreeAreaData, s => s.Cd == ret.areaCd.Trim());
                         if (seat != null)
                         {
-                            ret.count = seat.EmptyTable;
+                            ret.count = seat.UsingTable;
+                            ret.max = seat.EmptyTable + seat.UsingTable;
                         }
                     }
                     Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));

@@ -331,7 +331,7 @@
                  return '';
              case '1':
              case '2':
-                 return self.area.max - self.area.count;
+                 return parseInt(self.area.max) - parseInt(self.area.count);
          }
      }
 

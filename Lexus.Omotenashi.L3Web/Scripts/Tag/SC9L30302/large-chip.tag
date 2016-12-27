@@ -204,12 +204,12 @@
                         </span>
                     </div>
                     <div show="{visitor.newFlag != '1'}">
-                        <span show="{visitor.same != '1'}" class="L30302-company-name">
-                            {visitor.userSei}
-                        </span>
-                        <span class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
-                            <span style="width: auto; overflow: hidden;">{visitor.kanaSei} 様</span>
-                        </span>
+                      <span class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
+                        <span style="width: auto; overflow: hidden;">{visitor.kanaSei} 様</span>
+                      </span>
+                      <span show="{visitor.same != '1'}" class="L30302-company-name">
+                        {visitor.userSei}
+                      </span>
                     </div>
                 </div>
                 <!-- 同伴者写真 -->
