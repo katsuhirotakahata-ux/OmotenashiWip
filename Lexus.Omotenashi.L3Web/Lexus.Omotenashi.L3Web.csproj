@@ -445,7 +445,9 @@
     <Content Include="Views\AtscLogin\Error.cshtml" />
     <Content Include="Views\AtscLogin\Login.cshtml" />
     <Content Include="Scripts\Tag\chip.tag" />
-    <Content Include="Scripts\Tag\SC9L30302\common-area.tag" />
+    <Content Include="Scripts\Tag\SC9L30302\common-area.tag">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Scripts\Tag\SC9L30302\large-chip.tag" />
     <Content Include="Scripts\Tag\SC9L30302\outside-button.tag" />
     <Content Include="Scripts\Tag\SC9L30302\sc-chip.tag" />
