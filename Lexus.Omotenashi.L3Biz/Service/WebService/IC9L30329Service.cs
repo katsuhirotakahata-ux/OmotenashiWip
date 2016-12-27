@@ -1,22 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;                      // DataTable
 using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;           // WebServiceException
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L0Biz.Util;      // WebServiceUtil
 using Lexus.Omotenashi.L3Biz;       // DbUtil
+using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;    // IC9L30329CustomerInfoData
-using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329;
-using System.Configuration;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -178,7 +178,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             IC9L30329ResponseXmlData.RootDetail createRespDetail = new IC9L30329ResponseXmlData.RootDetail();
 
             //AppleWatch用にPathを取得
-            string strFacePath = ConfigurationManager.AppSettings["FacePicturePathAppleWatch"];
+            string strFacePath = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW];
 
             // Common値の設定
             createRespDetail.Common = new IC9L30329ResponseXmlData.DetailCommon()
