@@ -133,7 +133,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
                             CdNogyotai.Trim(),
                             NoNoseiri.Trim());
 
-                    if (resInfoList.Count != 0)
+                    // 予約来店済みの場合も取得できるので、未来店のものに絞る
+                    if (resInfoList.Count(model => model.CdStatus == "01" || model.CdStatus == null ) != 0)
                     {
                         str = "有";
                     }
