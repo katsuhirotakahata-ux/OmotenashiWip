@@ -42,6 +42,7 @@
   <ItemGroup>
     <Compile Include="Common\Attribute\PrimaryKeyAttribute.cs" />
     <Compile Include="Common\Attribute\SequenceAttribute.cs" />
+    <Compile Include="DTO\AC9L30408_DTO.cs" />
     <Compile Include="DTO\BaseDTO.cs" />
     <Compile Include="DTO\IC9L30327_DTO.cs" />
     <Compile Include="DTO\IC9L30326_DTO.cs" />

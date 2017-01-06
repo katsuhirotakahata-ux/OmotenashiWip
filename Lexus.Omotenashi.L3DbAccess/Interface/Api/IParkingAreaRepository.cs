@@ -1,4 +1,5 @@
-﻿using System.Data;
+﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface
 {
@@ -9,8 +10,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <returns>
-        /// </returns>
-        DataTable GetParkingArea(string kaisyaCd, string tenpoCd);
+        /// <returns></returns>
+        List<AC9L30408_DTO> GetParkingArea(string kaisyaCd, string tenpoCd);
     }
 }

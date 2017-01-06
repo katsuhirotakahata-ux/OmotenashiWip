@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.L3Biz.Service.Api;
+﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L3Biz.Service.Api;
 
 namespace Lexus.Omotenashi.L3Biz.Service.Interface
 {
@@ -10,6 +11,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// </summary>
         /// <param name="commonKey">共通キー</param>
         /// <returns></returns>
-        ParkingArea Get(CommonKey commonKey);
+        List<ParkingInfo> Get(CommonKey commonKey);
     }
 }
