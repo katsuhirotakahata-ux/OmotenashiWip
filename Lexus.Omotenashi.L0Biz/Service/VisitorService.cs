@@ -357,7 +357,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Log.Trace(string.Format("CreateVisitor Begin. kaisyaCd:{0}, tenpoCd:{1}"
                 , kaisyaCd, tenpoCd));
             var watch = Stopwatch.StartNew();
-            
+
             // 必須項目チェック
             if (String.IsNullOrEmpty(kaisyaCd))
                 throw new ArgumentException("Argment Err (kaisyaCd)");

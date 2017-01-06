@@ -130,6 +130,13 @@ OC9L00206.commit = function() {
     dfd.reject('お客様名のカナ姓を入力してください。');
     return dfd.promise();
   }
+  if (((data.user.cstmrCd != 0 && data.user.cstmrCd != data.holder.cstmrCd) ||
+    data.user.meiKana ||
+    data.user.name) &&
+    !data.user.seiKana) {
+    dfd.reject('使用者のカナ姓を入力してください。');
+    return dfd.promise();
+  }
   if (OC9L00206.changed) {
     var result = $.ajax({
       type: 'POST',

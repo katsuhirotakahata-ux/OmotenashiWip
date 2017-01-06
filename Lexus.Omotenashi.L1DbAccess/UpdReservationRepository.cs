@@ -101,6 +101,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" :KB_EXTBIRTH AS KB_EXTBIRTH,");
                         sb.AppendLine(" :KB_EXTECARE AS KB_EXTECARE,");
                         sb.AppendLine(" :KB_EXTVIP AS KB_EXTVIP,");
+                        sb.AppendLine(" :MJ_SNTAGYME AS MJ_SNTAGYME,");
                         sb.AppendLine(" :DT_SAKUSEI AS DT_SAKUSEI,");
                         sb.AppendLine(" :DT_KOSIN AS DT_KOSIN,");
                         sb.AppendLine(" :CD_SKSIKINO AS CD_SKSIKINO,");
@@ -151,6 +152,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine("  TVWL101T.KB_EXTBIRTH = SMB.KB_EXTBIRTH,");
                         sb.AppendLine("  TVWL101T.KB_EXTECARE = SMB.KB_EXTECARE,");
                         sb.AppendLine("  TVWL101T.KB_EXTVIP = SMB.KB_EXTVIP,");
+                        sb.AppendLine("  TVWL101T.MJ_SNTAGYME = SMB.MJ_SNTAGYME,");
                         sb.AppendLine("  TVWL101T.DT_KOSIN = SMB.DT_KOSIN,");
                         sb.AppendLine("  TVWL101T.CD_KSNKINO = SMB.CD_KSNKINO");
                         sb.AppendLine("  WHEN NOT MATCHED THEN");
@@ -200,6 +202,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" KB_EXTBIRTH,");
                         sb.AppendLine(" KB_EXTECARE,");
                         sb.AppendLine(" KB_EXTVIP,");
+                        sb.AppendLine(" MJ_SNTAGYME,");
                         sb.AppendLine(" DT_SAKUSEI,");
                         sb.AppendLine(" DT_KOSIN,");
                         sb.AppendLine(" CD_SKSIKINO,");
@@ -250,6 +253,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" SMB.KB_EXTBIRTH,");
                         sb.AppendLine(" SMB.KB_EXTECARE,");
                         sb.AppendLine(" SMB.KB_EXTVIP,");
+                        sb.AppendLine(" SMB.MJ_SNTAGYME,");
                         sb.AppendLine(" SMB.DT_SAKUSEI,");
                         sb.AppendLine(" SMB.DT_KOSIN,");
                         sb.AppendLine(" SMB.CD_SKSIKINO,");
@@ -301,6 +305,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":KB_EXTBIRTH", dto.KbExtbirth);
                         command.Add(":KB_EXTECARE", dto.KbExtecare);
                         command.Add(":KB_EXTVIP", dto.KbExtvip);
+                        command.Add(":MJ_SNTAGYME", dto.MjSntagyme);
                         command.Add(":DT_SAKUSEI", strNow);
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_SKSIKINO", this.ProgramId);

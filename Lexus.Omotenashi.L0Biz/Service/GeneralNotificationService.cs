@@ -10,6 +10,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Security;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
@@ -211,7 +212,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             sb.AppendFormat(", \"{0}\":\"{1}\"", DATE_KEY, transDate.ToString(DATE_FORMAT));
             sb.Append("}], \"DATAS\":[{");
             sb.Append(string.Join(", ", parameters.Keys.Select(key =>
-                string.Format("\"{0}\":\"{1}\"", key, parameters[key]))));
+                string.Format("\"{0}\":\"{1}\"",
+                SecurityElement.Escape(key),
+                SecurityElement.Escape(parameters[key])))));
             sb.Append("}]}");
 
             return sb.ToString();
@@ -240,8 +243,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             foreach (var key in parameters.Keys)
             {
                 sb.AppendLine("        <item>");
-                sb.AppendFormat("          <key>{0}</key>\r\n", key);
-                sb.AppendFormat("          <value>{0}</value>\r\n", parameters[key]);
+                sb.AppendFormat("          <key>{0}</key>\r\n", SecurityElement.Escape(key));
+                sb.AppendFormat("          <value>{0}</value>\r\n", SecurityElement.Escape(parameters[key]));
                 sb.AppendLine("        </item>");
             }
             sb.AppendLine("      </Parameters>");

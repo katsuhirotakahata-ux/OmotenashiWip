@@ -25,6 +25,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         Dictionary<string, string> GetNyusyukkoMaster(string cdKaisya, string cdTenpo);
         ReservationDTO GetReservation(decimal cdYoyaku);
         List<ReservationDTO> GetReservationList(decimal cdRtt);
+        string GetRaitenUkestCd(decimal cdRtt);
         ReservationDTO GetRaitenMokuteki(decimal cdRtt);
         decimal GetYoyakuId();
         void CreateReservation(ReservationDTO reserve, decimal cdUserCstmr);
