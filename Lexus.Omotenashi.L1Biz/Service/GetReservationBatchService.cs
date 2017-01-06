@@ -386,6 +386,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
 
+            // その他ご用命
+            update.MjSntagyme = dto.MJSNTAGYME ?? string.Empty;
+
             // 来店目的 サービスカテゴリ名称を来店目的に格納
             update.CdMokuteki = strRaitenOther;
 
