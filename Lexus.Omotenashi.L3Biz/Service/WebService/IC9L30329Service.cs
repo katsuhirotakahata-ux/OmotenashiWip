@@ -199,7 +199,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     Siyoumei = customerInfo.SiyosyaMei != null ? customerInfo.SiyosyaMei : "",
                     Tanto = customerInfo.TantoSCMei != null ? customerInfo.TantoSCMei : "",
                     Pair = customerInfo.TantoSCPMei != null ? customerInfo.TantoSCPMei : "",
-                    Image = customerInfo.KaoImag != null ? strFacePath + customerInfo.KaoImag : "",
+                    Image = customerInfo.KaoImag != null ? System.IO.Path.Combine(strFacePath, customerInfo.KaoImag.Replace(@"\", "/")) : "",
                     Ryuui = customerInfo.Ryui != null ? customerInfo.Ryui : ""
                 };
 

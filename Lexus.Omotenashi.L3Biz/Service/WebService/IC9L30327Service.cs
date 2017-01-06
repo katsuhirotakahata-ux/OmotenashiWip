@@ -225,13 +225,13 @@ namespace Lexus.Omotenashi.L3Biz.Service
                             CustomerId = info.CdCstmr != null ? info.CdCstmr : "",
                             Okyakusei = info.KnOkyakuse != null ? info.KnOkyakuse : "",
                             Okyakumei = info.KnOkyakume != null ? info.KnOkyakume : "",
-                            ImageUrl = info.ImageUrl != null ? strFacePath + info.ImageUrl : "",
+                            ImageUrl = info.ImageUrl != null ? System.IO.Path.Combine(strFacePath,  info.ImageUrl.Replace(@"\","/")) : "",
                             RyuuiFlag = info.RyuuiFlag != null ? info.RyuuiFlag : ""
                         });
                     }
                 }
             }
-
+            
             //Header,Detailにセットした値をResponseに反映
             createResponse.Head = createRespHead;
             createResponse.Detail = createRespDetail;
