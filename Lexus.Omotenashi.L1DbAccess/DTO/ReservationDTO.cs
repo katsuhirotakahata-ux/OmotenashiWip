@@ -292,6 +292,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KbExtvip { get; set; }
 
         /// <summary>
+        /// その他ご用命
+        /// </summary>
+        [Column("MJ_SNTAGYME")]
+        public string MjSntagyme { get; set; }
+
+        /// <summary>
         /// ステータス
         /// </summary>
         [Column("CD_STATUS")]

@@ -24,7 +24,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 予約情報DTOで初期化
         /// </summary>
         /// <param name="dto"></param>
-        public CustomerDetailsReservationModel(ReservationDTO dto, Dictionary<string, string> nyusyukkoDict)
+        /// <param name="nyusyukkoDict"></param>
+        /// <param name="ukestCd"></param>
+        public CustomerDetailsReservationModel(ReservationDTO dto, Dictionary<string, string> nyusyukkoDict, string ukestCd = null)
         {
             CdYoyaku = decimal.Parse(dto.CdYoyaku);
             CdKaisya = dto.CdKaisya;
@@ -50,11 +52,20 @@ namespace Lexus.Omotenashi.L0Biz.Models
             {
                 CdCstmr = decimal.Parse(dto.CdCstmr);
             }
+            if (!string.IsNullOrEmpty(dto.CdRtt))
+            {
+                CdRtt = decimal.Parse(dto.CdRtt);
+            }
             DdHkYotei = dto.DdHkyotei;
             TmHkYotei = dto.TmHkyotei;
             KbLYoyaku = dto.KbLyoyaku;
-            Checked = true;
+            Checked = (ukestCd != CD_UKEST_DONE || CdRtt != 0);
         }
+
+        /// <summary>
+        /// 受付完了の受付ステータス
+        /// </summary>
+        private const string CD_UKEST_DONE = "30";
 
         /// <summary>
         /// 予約情報DTOを取得します。
@@ -74,6 +85,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             dto.MjZyuyomem = MjZyuyoMem ?? string.Empty;
             dto.CdVcl = (CdVcl == 0) ? string.Empty : CdVcl.ToString();
             dto.CdCstmr = (CdCstmr == 0) ? string.Empty : CdCstmr.ToString();
+            dto.CdRtt = (CdRtt == 0) ? string.Empty : CdRtt.ToString();
             return dto;
         }
 
@@ -166,6 +178,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [JsonProperty(PropertyName = "cstmrCd")]
         public decimal CdCstmr { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [JsonProperty(PropertyName = "rttCd")]
+        public decimal CdRtt { get; set; }
 
         /// <summary>
         /// 利用者顧客ID

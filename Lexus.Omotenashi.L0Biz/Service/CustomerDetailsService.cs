@@ -153,7 +153,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 更新
                 if (holder.CdCstmr == user.CdCstmr)
                 {
-                    if (IsSameName(holder, user))
+                    // 更新前は名義人と利用者が同一
+                    if (IsSameName(holder, user) || IsEmptyName(user))
                     {
                         user = null;
                     }
@@ -162,6 +163,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // 利用者の名前が名義人から変更されたので、顧客IDを採番して新規登録
                         user.CdCstmr = 0;
                     }
+                }
+                else
+                {
+                    // 更新前は名義人と利用者が別
+                    // ※ 利用者の削除は考慮していないので、名義人と同一名を入力してもそのままとする
                 }
             }
 
@@ -387,10 +393,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 来店通知IDに紐づく予約情報読み込み
                 data.CdRtt = cdRtt.Value;
+                var ukestCd = DbContext.CustomerDetails.GetRaitenUkestCd(cdRtt.Value);
                 var list = DbContext.CustomerDetails.GetReservationList(cdRtt.Value);
                 foreach (var dto in list)
                 {
-                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster));
+                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster, ukestCd));
                 }
                 if (list.Count == 0)
                 {
@@ -450,6 +457,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (reserve.Checked)
                     {
                         ServiceContext.ReservationsCustomer.Visit(reserve.CdYoyaku, reservation.CdRtt);
+                    }
+                    else if (reserve.CdRtt != 0)
+                    {
+                        ServiceContext.ReservationsCustomer.VisitCancel(reserve.CdYoyaku);
                     }
                 }
                 if (reservation.ReserveList.Count == 1 &&
@@ -716,11 +727,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var exists = "0";
             foreach (string kotei in CustomerDetailsCautionProc.All)
             {
-                // 全店舗共通の留意事項
-                // ※現時点では画面で店舗選択が無いので、店舗は null(DTO上はstring.Empty) で登録
+                // 店舗個別の留意事項
+                // ※現時点では画面で全店舗・個別店舗の選択が無いので、全データに店舗コードを設定して登録
                 CautionDTO dto = new CautionDTO();
                 dto.CdKaisya = cautionList.CdKaisya;
-                dto.CdTenpo = string.Empty;
+                dto.CdTenpo = cautionList.CdTenpo;
                 dto.CdVcl = cautionList.CdVcl;
                 dto.CdCstmr = cautionList.CdCstmr;
                 dto.CdKotei = kotei;
@@ -737,6 +748,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     DbContext.CustomerDetails.UpdateCautionList(dto);
                     exists = "1";
                 }
+
+                // 全店舗共通の留意事項
+                // ※現時点では対応しない
+                // 　読み込み時に店舗コードnullでも店舗コードを設定して登録するので
+                // 　データの整合性を取る(重複データを作成させない)ため店舗コードnullのデータを削除する
+                dto.CdTenpo = string.Empty;
+                DbContext.CustomerDetails.DeleteCautionList(dto);
             }
             if (cautionList.CdCstmr != 0)
             {

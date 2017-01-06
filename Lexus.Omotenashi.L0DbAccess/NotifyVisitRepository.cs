@@ -635,22 +635,25 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="CdVcl">車両ID</param>
         /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
-        public string GetFgRyuui(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr)
+        public string GetFgRyuui(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr,string[] CdKotei)
         {
             DbCommand command = this.Connection.CreateCommand();
 
             // SQL構築
             StringBuilder sb = new StringBuilder();
 
-            sb.AppendLine(" SELECT MJ_RYUUI ");
+            sb.AppendLine(" SELECT LISTAGG(MJ_RYUUI,',') WITHIN GROUP(order by CD_KOTEI) MJ_RYUUI ");
             sb.AppendLine(" FROM");
             sb.AppendLine("   TVWL012T ");
             sb.AppendLine(" WHERE");
             sb.AppendLine("      CD_VCL = :CD_VCL ");
             sb.AppendLine("  AND CD_CSTMR = :CD_CSTMR ");
             sb.AppendLine("  AND CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("  AND CD_TENPO = :CD_TENPO ");
-            sb.AppendLine("  AND CD_KOTEI = '1' ");
+            //sb.AppendLine("  AND CD_TENPO = :CD_TENPO ");
+            if (CdKotei != null && CdKotei.Length > 0)
+            {
+                sb.AppendLine("  AND CD_KOTEI IN('" + string.Join("','", CdKotei) + "')");
+            }
 
             command.CommandText = sb.ToString();
 
@@ -658,7 +661,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_VCL",  ChangeNulltoDBNull(CdVcl));
             command.Add(":CD_CSTMR",  ChangeNulltoDBNull(CdCstmr));
             command.Add(":CD_KAISYA", kaisyaCd);
-            command.Add(":CD_TENPO", tenpoCd);
+            //command.Add(":CD_TENPO", tenpoCd);
 
             // 実行
             DataTable dt = new DataTable();

@@ -470,6 +470,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  t101.CD_MOKUTEKI, t101.MJ_MOKUP, t101.CD_NYUSYUKKO, "
               + "  t101.MJ_DAISYAME, t101.MJ_ZYUYOMEM, CD_STATUS, "
               + "  t101.CD_VCL, t101.CD_CSTMR, "
+              + "  t101.CD_RTT, "
               + "  t101.DT_YOYAKU, t101.TM_YOTEI, "
               + "  t101.DD_HKYOTEI, t101.TM_HKYOTEI, "
               + "  t101.KB_LYOYAKU "
@@ -493,6 +494,32 @@ namespace Lexus.Omotenashi.L0DbAccess
             var list = new List<ReservationDTO>();
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
             return list;
+        }
+
+        /// <summary>
+        /// 来店通知IDを指定して受付ステータスを取得します
+        /// </summary>
+        /// <param name="cdRtt">来店通知ID</param>
+        /// <returns>受付ステータス</returns>
+        public string GetRaitenUkestCd(decimal cdRtt)
+        {
+            string sql =
+                "SELECT CD_UKEST "
+              + "FROM TVWL225T "
+              + "WHERE CD_RTT = :CD_RTT ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_RTT", cdRtt);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            return dt.Rows[0].Field<string>(0);
         }
 
         /// <summary>

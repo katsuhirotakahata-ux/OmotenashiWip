@@ -77,7 +77,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="CdVcl">車両ID</param>
         /// <param name="CdCstmr">顧客ID</param>
         /// <returns></returns>
-        string GetFgRyuui(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr);
+        string GetFgRyuui(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr, string[] CdKotei);
 
         /// <summary>
         /// 購入店舗名
