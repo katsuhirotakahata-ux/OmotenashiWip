@@ -9,6 +9,7 @@
             flex: 0 0 auto;
             flex-direction: row;
             margin: 10px;
+            height: 62px;
         }
 
         .L30402-capacity {

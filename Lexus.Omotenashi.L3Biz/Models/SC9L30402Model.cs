@@ -8,5 +8,140 @@ namespace Lexus.Omotenashi.L3Biz.Models
 {
     public class SC9L30402Model
     {
+        /// <summary>
+        /// 駐車場エリア情報
+        /// </summary>
+        public class AreaInfo
+        {
+            /// <summary>
+            /// エリア名
+            /// </summary>
+            public string areaName { get; set; }
+            /// <summary>
+            /// エリアコード
+            /// </summary>
+            public string areaCd { get; set; }
+            /// <summary>
+            /// 空き台数
+            /// </summary>
+            public int rest { get; set; }
+            /// <summary>
+            /// 表示順
+            /// </summary>
+            public int order { get; set; }
+            /// <summary>
+            /// 車両IDリスト
+            /// </summary>
+            public IList<string> carList { get; set; }
+
+            /// <summary>
+            /// コンストラクタ
+            /// </summary>
+            /// <param name="name"></param>
+            /// <param name="code"></param>
+            /// <param name="rest"></param>
+            public AreaInfo(string name, string code, int rest)
+            {
+                areaName = name;
+                areaCd = code;
+                this.rest = rest;
+
+                carList = new List<string>();
+            }
+        };
+
+        /// <summary>
+        /// 車両情報
+        /// </summary>
+        public class CarInfo {
+            /// <summary>
+            /// 車両ID
+            /// </summary>
+            public int carId {get; set;}
+            /// <summary>
+            /// 車名
+            /// </summary>
+            public string carModel {get; set;}
+            /// <summary>
+            /// 車色
+            /// </summary>
+            public string carColor {get; set;}
+            /// <summary>
+            /// 整理番号
+            /// </summary>
+            public string carNo {get; set;}
+            /// <summary>
+            /// お客様名
+            /// </summary>
+            public string firstName {get; set;}
+            /// <summary>
+            /// お客様姓
+            /// </summary>
+            public string lastName {get; set;}
+            /// <summary>
+            /// 引渡予定日
+            /// </summary>
+            public string date  { get; set; }
+            /// <summary>
+            /// 引渡予定時間
+            /// </summary>
+            public string time { get; set; }
+            /// <summary>
+            /// 目的
+            /// </summary>
+            public string purpose  { get; set; }
+            /// <summary>
+            /// 作業状態
+            /// </summary>
+            public string status  { get; set; }
+            /// <summary>
+            /// 作業状態コード
+            /// </summary>
+            public int workStatusCode  { get; set; }
+            /// <summary>
+            /// 回送指示日
+            /// </summary>
+            public string orderDate { get; set; }
+            /// <summary>
+            /// 回送指示時間
+            /// </summary>
+            public string orderTime { get; set; }
+            /// <summary>
+            /// 回送時間
+            /// </summary>
+            public string redirectTime { get; set; }
+            /// <summary>
+            /// 回送者
+            /// </summary>
+            public string staffName  { get; set; }
+
+            /// <summary>
+            /// コンストラクタ
+            /// </summary>
+            public CarInfo() {
+            }
+        };
+
+        /// <summary>
+        /// 回送情報
+        /// </summary>
+        public class RedirectInfo {
+            /// <summary>
+            /// 車名
+            /// </summary>
+            public string carModel { get; set; }
+            /// <summary>
+            /// 車色
+            /// </summary>
+            public string carColor { get; set; }
+            /// <summary>
+            /// 整理番号
+            /// </summary>
+            public string carNo { get; set; }
+            /// <summary>
+            /// お客様氏名
+            /// </summary>
+            public string name { get; set; }
+        };
     }
 }

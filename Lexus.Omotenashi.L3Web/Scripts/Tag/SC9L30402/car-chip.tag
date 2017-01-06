@@ -26,7 +26,7 @@
         }
 
         .L30402-car-chip-status-complete {
-            background-color: lightgray;
+            background-color: dimgray;
         }
 
         .L30402-car-chip-status-warning {
@@ -80,7 +80,9 @@
         var self = this;
         self.app = riot.mixin('App');
         self.carId = opts.carid;
-        var data = self.app.cars[self.carId];
+        var data = self.app.areas[opts.areacd].carList.find(function(item, index, array) {
+            return item.carId == self.carId;
+        });
         self.carModel = data.carModel;
         self.carColor = data.carColor;
         self.carNo = data.carNo;
@@ -94,8 +96,18 @@
 
         self.getStatusColorClass = function(code) {
             switch(code) {
-                default:
+                case 0:
+                    return 'L30402-car-chip-status-normal';
+                case 1:
+                    return 'L30402-car-chip-status-wait';
+                case 2:
+                    return 'L30402-car-chip-status-warning';
+                case 3:
+                    return 'L30402-car-chip-status-alert';
+                case 4:
                     return 'L30402-car-chip-status-complete';
+                default:
+                    return 'L30402-car-chip-status-normal';
             }
         };
 

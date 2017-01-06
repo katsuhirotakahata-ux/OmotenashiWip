@@ -21,10 +21,18 @@
     }
     </style>
 
+    <div class="L30402-scroll-btn-parent">
+        <div class="L30402-scroll-btn">
+        </div>
+    </div>
     <div class="L30402-car-chip-list" ondrop="{onDrop}" ondragenter="{onDrag}" ondragover="{onDrag}"
          ondragleave="{onDrag}" style="width: {width}px;">
         <div class="L30402-car-chip-list-scroll" style="width: {width + 17}px;">
-            <car-chip each="{carId in cars}" carid="{carId}" width="196px" height="auto"></car-chip>
+            <car-chip each="{car in cars}" areacd="{parent.area}" carid="{car.carId}" width="196px" height="auto"></car-chip>
+        </div>
+    </div>
+    <div class="L30402-scroll-btn-parent">
+        <div class="L30402-scroll-btn">
         </div>
     </div>
 
@@ -47,5 +55,9 @@
             var data = JSON.parse(str);
             console.log(data);
         };
+
+        self.app.ev.on('UpdateCarList', function(arg) {
+            self.update();
+        });
     </script>
 </car-chip-list>

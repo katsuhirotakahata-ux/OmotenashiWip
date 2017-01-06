@@ -86,6 +86,7 @@
     <Compile Include="Interface\Views\ISC9L30313Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30321Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30328Repository.cs" />
+    <Compile Include="Interface\Views\ISC9L30402Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30403Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30405Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30604Repository.cs" />
@@ -100,6 +101,7 @@
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
     <Compile Include="Repository\Api\KaisoRepository.cs" />
+    <Compile Include="Repository\Views\SC9L30402Repository.cs" />
     <Compile Include="Repository\Views\SC9L30403Repository.cs" />
     <Compile Include="Repository\Views\SC9L30405Repository.cs" />
     <Compile Include="Repository\Views\SC9L30604Repository.cs" />

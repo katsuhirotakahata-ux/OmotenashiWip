@@ -23,6 +23,7 @@
     flex-direction: row;
     justify-content: space-between;
     padding: 10px;
+    height: 100px;
 }
 
 .L30402-head-left {
@@ -60,10 +61,10 @@
 
 .L30402-main {
     display: flex;
-    flex: 1 0 100%;
+    flex: 1 0 auto;
     flex-direction: row;
     justify-content: flex-start;
-    height: 100%;
+    height: 920px;
     width: 100%;
 }
 
@@ -82,6 +83,7 @@
     color: white;
     display: flex;
     flex: 0 0 auto;
+    height: 54px;
     font-size: 36px;
     justify-content: center;
 }
@@ -115,5 +117,13 @@
 }
 
 .L30402-list-container {
-    flex: 1 0 auto;
+    flex: 1 1 100%;
+}
+
+.L30402-scroll-btn-parent {
+    flex: 0 0 16px;
+    height: 16px;
+}
+
+.L30402-scroll-btn {
 }

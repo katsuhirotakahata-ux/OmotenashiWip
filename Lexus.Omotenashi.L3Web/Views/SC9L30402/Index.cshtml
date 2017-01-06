@@ -10,6 +10,7 @@
 @section scripts {
     @Scripts.Render("~/bundles/jqueryui")
     @Scripts.Render("~/bundles/riot")
+    <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
     <script src="@Url.Content("~/Scripts/icrop.push.lexus.js")"></script>
     <script src="@Url.Content("~/Scripts/L3PushNotification.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30402.js")"></script>
@@ -24,6 +25,10 @@
         L30402Model.Setting.CdKaisya = '@ViewBag.CdKaisya';
         L30402Model.Setting.CdTenpo = '@ViewBag.CdTenpo';
         L30402Model.Setting.FixedAreaCode = '@ViewBag.FixedAreaCode';
+
+        L30402Model.API.GetAreaInfo = '@Url.Action("GetAreaInfo")';
+        L30402Model.API.GetAreaData = '@Url.Action("GetAreaData")';
+        L30402Model.API.GetKaisoList = '@Url.Action("GetKaisoList")';
     </script>
 }
 
@@ -51,21 +56,14 @@
     </div>
     <div class="L30402-main">
         <!-- エリアリスト -->
-        <div class="L30402-area-panel" style="width: 15%;">
+        <div class="L3-Drop-Shadow L30402-area-panel" style="width: 15%;">
             <!-- タイトル -->
             <div class="L3-Drop-Shadow L30402-area-title">
                 <span>駐車エリア</span>
             </div>
             <!-- -->
-            <div>
-                <!-- 上スクロールボタン -->
-                <div>
-                </div>
-                <!-- -->
+            <div class="L30402-list-container">
                 <area-chip-list></area-chip-list>
-                <!-- 下スクロールボタン -->
-                <div>
-                </div>
             </div>
         </div>
         <!-- 選択エリア -->
@@ -76,13 +74,7 @@
             </div>
             <!-- -->
             <div class="L30402-list-container">
-                <!-- 上スクロールボタン -->
-                <div>
-                </div>
                 <car-chip-list area="01" width="652"></car-chip-list>
-                <!-- 下スクロールボタン -->
-                <div>
-                </div>
             </div>
         </div>
         <!-- 固定エリア -->
@@ -93,30 +85,18 @@
             </div>
             <!-- -->
             <div class="L30402-list-container">
-                <!-- 上スクロールボタン -->
-                <div>
-                </div>
                 <car-chip-list area="@ViewBag.FixedAreaCode" width="440"></car-chip-list>
-                <!-- 下スクロールボタン -->
-                <div>
-                </div>
             </div>
         </div>
-        <!-- 回送者 -->
+        <!-- 回送車 -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 15%;">
             <!-- タイトル -->
             <div class="L3-Drop-Shadow L30402-area-title">
                 <span>回送車</span>
             </div>
+            <!-- -->
             <div class="L30402-list-container">
-                <!-- 上スクロール -->
-                <div>
-                </div>
-                <!-- -->
                 <redirect-chip-list></redirect-chip-list>
-                <!-- 下スクロール -->
-                <div>
-                </div>
             </div>
         </div>
     </div>

@@ -4,7 +4,11 @@
         border-radius: 5px;
         background-color: black;
         color: white;
+        display: flex;
+        flex-direction: column;
         margin: 10px;
+        height: 90px;
+        justify-content: center;
     }
     </style>
 
@@ -30,12 +34,18 @@
     <script>
         var self = this;
         self.app = riot.mixin('App');
-        var data = app.cars[opts.carid];
+        self.carId = opts.carid;
+
+        var data = self.app.redirects.find(function(item, index, array) {
+            return item.carId == self.carId;
+        });
         self.carModel = data.carModel;
         self.carColor = data.carColor;
         self.carNo = data.carNo;
         self.lastName = data.lastName;
         self.firstName = data.firstName;
+        self.date = data.date;
+        self.time = data.redirectTime;
         self.orderDate = data.orderDate;
         self.orderTime = data.orderTime;
         self.staffName = data.staffName;

@@ -37,8 +37,33 @@ var L30402Model;
              * 店舗コード
              */
             CdTenpo: '',
+            /**
+             * PUSH通知ログインユーザー名
+             */
             PushUser: '',
-            AutoRefreshInterval: 5
+            /**
+             * 自動更新間隔(分)
+             */
+            AutoRefreshInterval: 5,
+            /**
+             * 固定表示用の駐車場エリアコード
+             */
+            FixedAreaCode: ''
+        },
+
+        API: {
+            /*
+             * エリア情報取得
+             */
+            GetAreaInfo: '',
+            /*
+             * エリアデータ取得
+             */
+            GetAreaData: '',
+            /*
+             * 回送車情報取得
+             */
+            GetKaisoList: '',
         }
     };
 
@@ -57,25 +82,68 @@ var L30402Model;
         // アプリケーションデータ設定
         self.app = app;
 
-        /**
-         * エリアデータ取得
+        /*
+         * 全データ更新
          */
-        self.getAreaData = function(areaCd) {
+        self.updateAll = function () {
+            var d = new $.Deferred();
 
+            d.promise();
+            self.updateAreaList()
+            .done(function () {
+                self.updateAreaData();
+            })
+            .done(function () {
+                var p = self.updateKaisoList();
+                p.done(function () {
+                    d.resolve();
+                });
+            });
+
+            return d;
         };
 
         /**
-         * 駐車エリアリスト取得
+         * エリアデータ更新
          */
-        self.getAreaList = function() {
-
+        self.updateAreaData = function (areaCd) {
+            var areas = [L30402Model.Setting.FixedAreaCode];
+            var p = L3Common.post(L30402Model.API.GetAreaData, areas);
+            p.done(function (res) {
+                for(var key in res) {
+                    app.areas[key].carList = res[key];
+                }
+                $.each(areas, function (index, item) {
+                    self.app.ev.trigger('UpdateCarList', item);
+                });
+            });
+            return p;
         };
 
         /**
-         * 回送車リスト取得
+         * 駐車エリアリスト更新
          */
-        self.getKaisoList = function() {
+        self.updateAreaList = function() {
+            var p = L3Common.post(L30402Model.API.GetAreaInfo);
+            p.done(function (res) {
+                $.each(res, function (index, item) {
+                    self.app.areas[item.areaCd] = item;
+                });
+                self.app.ev.trigger('UpdateAreaList');
+            });
+            return p;
+        };
 
+        /**
+         * 回送車リスト更新
+         */
+        self.updateKaisoList = function() {
+            var p = L3Common.post(L30402Model.API.GetKaisoList);
+            p.done(function (res) {
+                self.app.redirects = res;
+                self.app.ev.trigger('UpdateRedirectList');
+            });
+            return p;
         };
 
         /*
@@ -203,54 +271,16 @@ var RedirectInfo = function() {
  */
 var app = {
     areas: { },
-    redirects: [],
-    cars: {}
+    redirects: []
 };
+
+/**
+ * ステータス文字
+ */
+var statuses = [ '待', '預', '外', '納' ];
 
 $(function () {
     app.ev = riot.observable();
-
-    // test data
-    app.areas['01'] = new AreaInfo('コイン', '01', 8);
-    app.areas['02'] = new AreaInfo('1F', '02', 7);
-    app.areas['03'] = new AreaInfo('2F', '03', 6);
-    app.areas['04'] = new AreaInfo('第2工場', '04', 5);
-    app.areas['05'] = new AreaInfo('洗車場', '05', 3);
-    app.areas['06'] = new AreaInfo('第1工場ストール', '06', 2);
-    app.areas['07'] = new AreaInfo('第2工場ストール', '07', 2);
-    app.areas['08'] = new AreaInfo('タワー', '08', 2);
-    app.areas['09'] = new AreaInfo('星ヶ丘', '09', 2);
-    app.areas['10'] = new AreaInfo('服部', '10', 2);
-    app.areas['11'] = new AreaInfo('退店・納車済', '11', 2);
-    for (var i = 0; i < 20; i++) {
-        var ci = new CarInfo();
-
-        ci.carId = i;
-        ci.firstName = '名前';
-        ci.lastName = '苗字';
-        ci.carModel = 'LS';
-        ci.carColor = '黒';
-        ci.carNo = '02' + L3Common.formatNumber(i, 2);
-        ci.purpose = '洗車';
-        ci.status = '待';
-        ci.date = '12/14';
-        ci.time = '10:' + L3Common.formatNumber(i, 2);
-        ci.orderDate = '12/14';
-        ci.orderTime = '10:' + L3Common.formatNumber(i, 2);
-        ci.redirectTime = '12:' + L3Common.formatNumber(i, 2);
-        ci.staffName = 'スタッフ'+i+'姓';
-
-        app.cars[i] = ci;
-        if (i < 5) {
-            app.areas['01'].carList.push(i);
-        }
-        else {
-            app.areas['02'].carList.push(i);
-        }
-    }
-    for (var i = 0; i < 8; i++) {
-        app.redirects.push(i);
-    }
 
     // 画面自動更新
     setTimeout(function () {
@@ -268,9 +298,12 @@ $(function () {
         };
     }
 
-    ///////////////////
-    /// 初期化
-    ///////////////////
-    riot.mixin(L30402.MIXIN, app);
-    riot.mount('*');
+    var p = biz.updateAll();
+    p.done(function () {
+        ///////////////////
+        /// 初期化
+        ///////////////////
+        riot.mixin(L30402.MIXIN, app);
+        riot.mount('*');
+    });
 });

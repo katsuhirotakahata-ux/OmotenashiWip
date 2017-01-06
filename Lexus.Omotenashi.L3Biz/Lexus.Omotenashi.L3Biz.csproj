@@ -54,6 +54,7 @@
     <Compile Include="Interface\Api\IVisitorTenpoOutService.cs" />
     <Compile Include="Interface\Api\IKaisoService.cs" />
     <Compile Include="Interface\IL3PushNotifyService.cs" />
+    <Compile Include="Interface\Views\ISC9L30402Service.cs" />
     <Compile Include="Interface\Views\ISC9L30403Service.cs" />
     <Compile Include="Interface\Views\ISC9L30405Service.cs" />
     <Compile Include="Interface\Views\ISC9L30604Service.cs" />
@@ -94,6 +95,7 @@
     <Compile Include="Service\Api\VisitorAreaSetPosiService.cs" />
     <Compile Include="Service\Api\VisitorTenpoOutService.cs" />
     <Compile Include="Service\Api\KaisoService.cs" />
+    <Compile Include="Service\Views\SC9L30402Service.cs" />
     <Compile Include="Service\Views\SC9L30403Service.cs" />
     <Compile Include="Service\Views\SC9L30405Service.cs" />
     <Compile Include="Service\Views\SC9L30604Service.cs" />

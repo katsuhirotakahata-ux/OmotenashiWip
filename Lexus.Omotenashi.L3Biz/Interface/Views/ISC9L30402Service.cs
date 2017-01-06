@@ -1,0 +1,32 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+
+namespace Lexus.Omotenashi.L3Biz.Interface.Views
+{
+    public interface ISC9L30402Service
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        IEnumerable<SC9L30402Model.AreaInfo> GetAreaInfo(CommonKey ck);
+
+        /// <summary>
+        /// エリアに紐づく車両データを取得
+        /// </summary>
+        /// <param name="areaCds"></param>
+        /// <returns></returns>
+        IDictionary<string, IList<SC9L30402Model.CarInfo>> GetAreaData(CommonKey ck, IList<string> areaCds);
+
+        /// <summary>
+        /// 回送車リスト取得
+        /// </summary>
+        /// <returns></returns>
+        IEnumerable<SC9L30402Model.CarInfo> GetKaisoList(CommonKey ck);
+    }
+}

@@ -24,7 +24,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             ViewBag.CdKaisya = UserInfo.CdKaisya;
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
-            ViewBag.FixedAreaCode = "02";
+            ViewBag.FixedAreaCode = "02";   // TODO: 固定エリアの表示対象駐車場エリアコード取得
 
             return View();
         }
@@ -38,6 +38,27 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ck.KaisyaCd = UserInfo.CdKaisya;
             ck.TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ');
             return ck;
+        }
+
+        [HttpPost]
+        public ActionResult GetAreaInfo()
+        {
+            var ck = CreateCommonKey();
+            return Json(Context.SC9L30402.GetAreaInfo(ck));
+        }
+
+        [HttpPost]
+        public ActionResult GetAreaData(string[] areaCds)
+        {
+            var ck = CreateCommonKey();
+            return Json(Context.SC9L30402.GetAreaData(ck, areaCds));
+        }
+
+        [HttpPost]
+        public ActionResult GetKaisoList()
+        {
+            var ck = CreateCommonKey();
+            return Json(Context.SC9L30402.GetKaisoList(ck));
         }
     }
 }
