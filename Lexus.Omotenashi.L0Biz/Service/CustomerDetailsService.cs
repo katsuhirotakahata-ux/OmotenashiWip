@@ -393,10 +393,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 来店通知IDに紐づく予約情報読み込み
                 data.CdRtt = cdRtt.Value;
+                var ukestCd = DbContext.CustomerDetails.GetRaitenUkestCd(cdRtt.Value);
                 var list = DbContext.CustomerDetails.GetReservationList(cdRtt.Value);
                 foreach (var dto in list)
                 {
-                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster));
+                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster, ukestCd));
                 }
                 if (list.Count == 0)
                 {
@@ -456,6 +457,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     if (reserve.Checked)
                     {
                         ServiceContext.ReservationsCustomer.Visit(reserve.CdYoyaku, reservation.CdRtt);
+                    }
+                    else if (reserve.CdRtt != 0)
+                    {
+                        ServiceContext.ReservationsCustomer.VisitCancel(reserve.CdYoyaku);
                     }
                 }
                 if (reservation.ReserveList.Count == 1 &&
