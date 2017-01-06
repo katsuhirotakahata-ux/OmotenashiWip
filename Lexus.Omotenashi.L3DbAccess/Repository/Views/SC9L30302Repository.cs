@@ -431,8 +431,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          WHERE 
                                TVWL310T.CD_KAISYA = :kaisyaCd
                            AND TVWL310T.CD_TENPO  = :tenpoCd
-                           AND (TVWL310T.CD_RTT, TVWL310T.NO_RCHIP) IN (" + chipKeysStr + @") 
-                           AND TVWL310T.KB_DELETE = :kbDelete) L310T
+                           AND (" + 
+                                  string.Join(" OR ", chipKeys.Select(key => "(TVWL310T.CD_RTT = " + key.CdRtt + " AND TVWL310T.NO_RCHIP = " + key.ChipNo + ")"))
+                           + @") AND TVWL310T.KB_DELETE = :kbDelete) L310T
                       LEFT JOIN
                         TVWL010T L010T
                       ON
