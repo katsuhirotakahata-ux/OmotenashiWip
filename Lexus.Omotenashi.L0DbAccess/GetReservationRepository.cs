@@ -13,6 +13,12 @@ namespace Lexus.Omotenashi.L0DbAccess
 {
     class GetReservationListRepository : BaseRepository, IGetReservationListRepository
     {
+
+        /// <summary>
+        /// ステータスコード：来店予定
+        /// </summary>
+        private const string STATUS_RAITENYOTEI = "01";
+
         #region コンストラクタ
         public GetReservationListRepository(BaseDbAccessContext context)
             : base(context)
@@ -88,6 +94,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND KB_NOSYASYU = :KB_NOSYASYU");
                 sb.AppendLine(" AND CD_NOGYOTAI = :CD_NOGYOTAI");
                 sb.AppendLine(" AND NO_NOSEIRI = :NO_NOSEIRI");
+                sb.AppendLine(" AND CD_STATUS = :CD_STATUS");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
@@ -97,6 +104,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":KB_NOSYASYU", syasyuKb);
                 command.Add(":CD_NOGYOTAI", gyotaiCd.PadRight(3));
                 command.Add(":NO_NOSEIRI", seiriNo);
+                command.Add(":CD_STATUS", STATUS_RAITENYOTEI);
             }
             else
             {
@@ -153,13 +161,15 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" FROM TVWL101T");
                 sb.AppendLine(" WHERE");
                 sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
-                sb.AppendLine(" and CD_TENPO = :CD_TENPO");
-                sb.AppendLine(" and DT_YOYAKU = :DT_YOYAKU");
+                sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
+                sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
+                sb.AppendLine(" AND CD_STATUS = :CD_STATUS");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":DT_YOYAKU", yoyakuDt);
+                command.Add(":CD_STATUS", STATUS_RAITENYOTEI);
             }
             this.Fill(dt, command);
             List<ReservationDTO> list = new List<ReservationDTO>();
@@ -229,6 +239,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
             sb.AppendLine(" AND CD_VCL = :CD_VCL");
             sb.AppendLine(" AND CD_CSTMR = :CD_CSTMR");
+            sb.AppendLine(" AND CD_STATUS = :CD_STATUS");
 
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", kaisyaCd);
@@ -236,6 +247,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":DT_YOYAKU", yoyakuDt);
             command.Add(":CD_VCL", vclCd);
             command.Add(":CD_CSTMR", cstmrCd);
+            command.Add(":CD_STATUS", STATUS_RAITENYOTEI);
 
             this.Fill(dt, command);
             List<ReservationDTO> list = new List<ReservationDTO>();
