@@ -81,13 +81,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 L306M.NU_CAPACITY,          -- 駐車可能台数
                 L306M.NU_DISABLE,           -- 駐車不可台数
                 NVL(L306TM.CNT, 0) AS CNT,  -- 使用台数
+                L306M.NU_CAPACITY - L306M.NU_DISABLE - NVL(L306TM.CNT, 0) AS NU_EMPTY, -- 空き数
                 CASE
                   WHEN (L306M.NU_CAPACITY - L306M.NU_DISABLE - NVL(L306TM.CNT, 0)) >= 2 
                     THEN :TWO
                   WHEN (L306M.NU_CAPACITY - L306M.NU_DISABLE - NVL(L306TM.CNT, 0)) = 1 
                     THEN :ONE
                   ELSE :ZERO
-                END AS KB_EMPTY              -- 駐車場空き区分（0：空き２台以上、1：空き１台、2：空き無）
+                END AS KB_EMPTY              -- 駐車場空き区分（2：空き２台以上、1：空き１台、0：空き無）
               FROM
                 TVWL306M L306M
               LEFT JOIN 

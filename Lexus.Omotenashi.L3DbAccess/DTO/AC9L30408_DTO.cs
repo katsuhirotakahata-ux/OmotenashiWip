@@ -50,6 +50,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public int Count { get; set; }
 
         /// <summary>
+        /// 駐車空き台数
+        /// </summary>
+        [Column("NU_EMPTY")]
+        public int NuEmpty { get; set; }
+
+        /// <summary>
         /// 駐車場空き区分
         /// </summary>
         [Column("KB_EMPTY")]
