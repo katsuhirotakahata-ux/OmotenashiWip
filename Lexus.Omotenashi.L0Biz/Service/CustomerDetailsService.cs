@@ -727,11 +727,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var exists = "0";
             foreach (string kotei in CustomerDetailsCautionProc.All)
             {
-                // 全店舗共通の留意事項
-                // ※現時点では画面で店舗選択が無いので、店舗は null(DTO上はstring.Empty) で登録
+                // 店舗個別の留意事項
+                // ※現時点では画面で全店舗・個別店舗の選択が無いので、全データに店舗コードを設定して登録
                 CautionDTO dto = new CautionDTO();
                 dto.CdKaisya = cautionList.CdKaisya;
-                dto.CdTenpo = string.Empty;
+                dto.CdTenpo = cautionList.CdTenpo;
                 dto.CdVcl = cautionList.CdVcl;
                 dto.CdCstmr = cautionList.CdCstmr;
                 dto.CdKotei = kotei;
@@ -748,6 +748,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     DbContext.CustomerDetails.UpdateCautionList(dto);
                     exists = "1";
                 }
+
+                // 全店舗共通の留意事項
+                // ※現時点では対応しない
+                // 　読み込み時に店舗コードnullでも店舗コードを設定して登録するので
+                // 　データの整合性を取る(重複データを作成させない)ため店舗コードnullのデータを削除する
+                dto.CdTenpo = string.Empty;
+                DbContext.CustomerDetails.DeleteCautionList(dto);
             }
             if (cautionList.CdCstmr != 0)
             {
