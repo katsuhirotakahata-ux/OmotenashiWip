@@ -120,11 +120,13 @@ namespace Lexus.Omotenashi.L0Biz.Models
             get
             {
                 string str = "-";
+                L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L00402");
+                List<ReservationModel> resInfoList;
                 if (!string.IsNullOrEmpty(KjRikusim) && !string.IsNullOrEmpty(KbNosyasyu) && !string.IsNullOrEmpty(CdNogyotai) && !string.IsNullOrEmpty(NoNoseiri))
                 {
-                    // STEP1では全て設定されている場合のみ実施
-                    L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L20123");
-                    List<ReservationModel> resInfoList = l0ServiceContext.Reservation.GetReservationList(
+                    // 登録番号が全て存在する場合は、登録番号で検索
+                    resInfoList = 
+                        l0ServiceContext.Reservation.GetReservationList(
                             CdKaisya,
                             CdTenpo,
                             DateTime.Now.Date.ToString("yyyyMMdd"),
@@ -139,7 +141,23 @@ namespace Lexus.Omotenashi.L0Biz.Models
                         str = "有";
                     }
                 }
-                
+                else if ((CdVcl != null && CdVcl != 0) && (CdCstmr != null && CdCstmr != 0))
+                {
+                    // 車両ID、顧客IDが存在する場合は、車両ID、顧客IDで検索
+                    resInfoList = 
+                        l0ServiceContext.Reservation.GetReservationList(
+                            CdKaisya,
+                            CdTenpo,
+                            DateTime.Now.Date.ToString("yyyyMMdd"),
+                            (decimal)CdVcl,
+                            (decimal)CdCstmr);
+
+                    // 予約来店済みの場合も取得できるので、未来店のものに絞る
+                    if (resInfoList.Count(model => model.CdStatus == "01" || model.CdStatus == null) != 0)
+                    {
+                        str = "有";
+                    }
+                }
                 return str;
             }
         }
