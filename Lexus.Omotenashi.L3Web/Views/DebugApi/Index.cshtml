@@ -1,0 +1,137 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>DummyLoginテストページ</title>
+    
+    <script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
+    <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
+    <script>
+
+        $(function () {
+
+            $("#AC9L30601_1").on('click', function () {  // 回送指示
+                var obj ={ kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30601_1_vcl').val(), rtt: $('#AC9L30601_1_rtt').val(), siji: $('#AC9L30601_1_siji').val(), org: $('#AC9L30601_1_org').val(), dst: $('#AC9L30601_1_dst').val() }
+                post('DebugApi/AC9L30601_1', obj);
+            });
+            $("#AC9L30601_2").on('click', function () {  // 回送応対
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30601_2_vcl').val(), rtt: $('#AC9L30601_2_rtt').val(), siji: $('#AC9L30601_2_siji').val(), syain: $('#AC9L30601_2_syain').val()}
+                post('DebugApi/AC9L30601_1', obj);
+            });
+
+            function post(controller, data) {
+
+                var ajaxDo = $.ajax({
+                    type: "POST",
+                    url: controller,
+                    data: JSON.stringify(data),
+                    contentType: "application/json; charset=utf-8",
+
+                })
+                .done(function (data, textStatus, xhr) {
+                    alert(data);
+                })
+                .fail(function (XMLHttpRequest, textStatus, errorThrown) {
+                    alert(getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+                })
+                .always(function (XMLHttpRequest, textStatus) {
+
+                });
+                return ajaxDo;
+            }
+            function getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown) {
+                if (errorThrown && errorThrown.message) {
+                    return errorThrown.message;
+                }
+                if (XMLHttpRequest.statusText) {
+                    return XMLHttpRequest.statusText;
+                }
+            }
+        });
+
+</script>
+
+</head>
+<body style="background-color:silver;margin:0;padding:0;height:1000px;overflow:hidden;">
+  
+  <!-- ヘッダー -->
+　<div style="background:linear-gradient(#000, #303030);height:80px;padding:0;margin:0;margin-top:-18px;">
+     <div style="color:white;text-align:center;font-size:32pt;padding:15px;">
+         Debug API
+     </div>
+　</div>
+   
+  <!-- ボディ -->
+    <div style="height: 85%; width: 99.6%; background-color: #808080; padding: 0%; margin: 0.2%; overflow:auto;">
+
+        <div style="font-size: 18pt; padding-top: 10px;margin-left:10px;height:42px;">
+            <div style="display: inline-block;">会社コード</div>
+            <div style="display: inline-block; margin-left: 25px;">
+                <input type="text" style="font-size: 18pt; height: 28px; width: 80px;" id="kaisya" value="" /></div>
+            <div style="display: inline-block; margin-left: 55px;">店舗コード</div>
+            <div style="display: inline-block; margin-left: 25px;">
+                <input type="text" style="font-size: 18pt; height: 28px; width: 80px;" id="tenpo" value="" /></div>
+        </div>
+        
+        <div class="tr"> <!-- 回送指示 -->
+            <div class="mTitle">回送指示/取消   </div><div id="AC9L30601_1" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ＩＤ    </div><div><input type="text" class="mItemValue" id="AC9L30601_1_vcl" value="" /></div>
+            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="AC9L30601_1_rtt" value="" /></div>
+            <div class="mItemTitle">指示区分</div>
+            <div><select class="ddp" id="AC9L30601_1_siji" >
+                    <option value="0">0:回送指示 登録</option>
+                    <option value="1">1:回送指示 取消</option>
+                    <option value="2">2:Error</option>
+                </select></div>
+            <div class="mItemTitle">回送元      </div><div><input type="text" class="mItemValue" id="AC9L30601_1_org" value="" /></div>
+            <div class="mItemTitle">回送先      </div><div><input type="text" class="mItemValue" id="AC9L30601_1_dst" value="" /></div>
+            <div style="width:420px"></div>
+        </div>
+  
+        <div class="tr"> <!-- 回送応対 -->
+            <div class="mTitle">回送応答/取消   </div><div id="AC9L30601_2" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ＩＤ    </div><div><input type="text" class="mItemValue" id="AC9L30601_2_vcl" value="" /></div>
+            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="AC9L30601_2_rtt" value="" /></div>
+            <div class="mItemTitle">指示区分</div>
+            <div><select class="ddp" id="AC9L30601_2_siji" >
+                    <option value="2">2:回送応対 登録</option>
+                    <option value="3">3:回送応対 取消</option>
+                </select></div>
+            <div class="mItemTitle">応対社員    </div><div><input type="text" class="mItemValue" id="AC9L30601_2_syain" value="" /></div>
+            <div style="width:625px"></div>
+        </div>
+    </div>
+
+  <style type="text/css">
+      .tr {
+          height:56px; width: 1900px;background:silver;  margin: 7px; text-align: center; font-size: 18pt; border-radius: 8px; color:black;
+      }
+      .tr > div {
+          display:inline-block;
+      }
+      .mTitle {
+          height:55px; width: 200px;margin: 5px; text-align: left; font-size: 16pt;
+      }
+      .mItemTitle {
+           margin-left: 0px; font-size: 16pt; width:120px;
+      }
+      .mItemValue {
+          font-size: 16pt; height: 28px; width:70px;
+      }
+      .mbtn {
+          height:45px; width: 120px; background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84); margin: 6px; text-align: center; font-size: 16pt; border-radius: 8px; color:white;cursor:pointer;
+      }
+      .mbtn > div{
+          padding-top: 8px; font-size: 12pt;
+      }
+      .ddp {
+          font-size:14pt; height:36px; 
+      }  
+  </style>
+
+</body>
+</html>

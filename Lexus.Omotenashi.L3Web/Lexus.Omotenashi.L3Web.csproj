@@ -157,6 +157,7 @@
     <Compile Include="Controllers\SC9L30403Controller.cs" />
     <Compile Include="Controllers\SC9L30405Controller.cs" />
     <Compile Include="Controllers\SC9L30604Controller.cs" />
+    <Compile Include="Controllers\DebugApiController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -489,6 +490,7 @@
     </Content>
     <Content Include="Views\SC9L30405\index.cshtml" />
     <Content Include="Views\SC9L30604\index.cshtml" />
+    <Content Include="Views\DebugApi\Index.cshtml" />
     <None Include="Web_goguchi.Debug.config">
       <DependentUpon>Web_goguchi.config</DependentUpon>
     </None>
