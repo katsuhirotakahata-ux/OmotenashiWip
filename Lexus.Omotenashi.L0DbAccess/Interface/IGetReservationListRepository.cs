@@ -11,5 +11,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
     public interface IGetReservationListRepository
     {
         List<ReservationDTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo);
+        List<ReservationDTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd);
     }
 }

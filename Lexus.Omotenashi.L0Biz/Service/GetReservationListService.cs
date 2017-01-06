@@ -123,6 +123,91 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             return list;
         }
+
+        /// <sammary>
+        /// 来店予定リストより情報を取得する。
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// </sammary>
+        public List<ReservationModel> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd)
+        {
+            // kaisyaCd, tenpoCd, yoteiDdいずれかがNULLあるいは空白の場合、例外処理
+            if (String.IsNullOrEmpty(kaisyaCd))
+            {
+                throw new ArgumentException("kaisyaCd");
+            }
+            if (String.IsNullOrEmpty(tenpoCd))
+            {
+                throw new ArgumentException("tenpoCd");
+            }
+            if (String.IsNullOrEmpty(yoyakuDt))
+            {
+                throw new ArgumentException("yoyakuDt");
+            }
+
+            //CHAR型桁合わせ
+            string tenpoCode = tenpoCd.PadRight(tenpoItemLength);
+
+            // DBアクセス層の呼び出し
+            var reservarionList = this.DbContext.GetReservationList.GetReservationList(kaisyaCd, tenpoCode, yoyakuDt, vclCd, cstmrCd);
+            List<ReservationModel> list = new List<ReservationModel>();
+
+            //レコード件数分モデルに格納する
+            foreach (ReservationDTO dto in reservarionList)
+            {
+                ReservationModel reservationModel = new ReservationModel
+                {
+                    CdYoyaku = dto.CdYoyaku,
+                    CdKaisya = dto.CdKaisya,
+                    CdTenpo = dto.CdTenpo,
+                    CdOkyaku = dto.CdOkyaku,
+                    DtYoyaku = dto.DtYoyaku,
+                    TmYotei = dto.TmYotei,
+                    KnOkyakuse = dto.KnOkyakuse,
+                    KnOkyakume = dto.KnOkyakume,
+                    KjOkyakum1 = dto.KjOkyakum1,
+                    KjOkyakum2 = dto.KjOkyakum2,
+                    KjRikusim = dto.KjRikusim,
+                    KbNosyasyu = dto.KbNosyasyu,
+                    CdNogyotai = dto.CdNogyotai,
+                    NoNoseiri = dto.NoNoseiri,
+                    MjSyamei = dto.MjSyamei,
+                    KjColor = dto.KjColor,
+                    CdColor = dto.CdColor,
+                    KjSyaryopoint = dto.KjSyaryopoint,
+                    CdMokuteki = dto.CdMokuteki,
+                    MjMokua = dto.MjMokua,
+                    MjMokup = dto.MjMokup,
+                    CdNyushukko = dto.CdNyushukko,
+                    MjDaisyame = dto.MjDaisyame,
+                    KjHantenpo = dto.KjHantenpo,
+                    KjTanto = dto.KjTanto,
+                    KjMeka = dto.KjMeka,
+                    DdSyknmanr = dto.DdSyknmanr,
+                    DdSyodotor = dto.DdSyodotor,
+                    NuSokoukm = dto.NuSokoukm,
+                    MjZyuyomem = dto.MjZyuyomem,
+                    MjSiyosya = dto.MjSiyosya,
+                    CdStatus = dto.CdStatus,
+                    CdVcl = dto.CdVcl,
+                    CdCstmr = dto.CdCstmr,
+                    CdTodoid = dto.CdTodoid,
+                    CdTntsc = dto.CdTntsc,
+                    NoTel = dto.NoTel,
+                    DdHkyotei = dto.DdHkyotei,
+                    TmHkyotei = dto.TmHkyotei,
+                    KbExtbirth = dto.KbExtbirth,
+                    KbExtecare = dto.KbExtecare,
+                    KbExtvip = dto.KbExtvip,
+                    MjSntagyme = dto.MjSntagyme,
+                };
+                list.Add(reservationModel);
+            }
+            return list;
+        }
         #endregion
     }
 }

@@ -496,14 +496,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
 
         /// <summary>
         /// フレーム型式
-        /// (廃止予定)
         /// </summary>
         [Column("MJ_FRAMEKAT")]
         public string MJFRAMEKAT { get; set; }
 
         /// <summary>
         /// フレームＮＯ
-        /// (廃止予定)
         /// </summary>
         [Column("NO_FRAME")]
         public string NOFRAME { get; set; }
