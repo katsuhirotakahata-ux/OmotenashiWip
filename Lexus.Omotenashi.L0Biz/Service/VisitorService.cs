@@ -123,13 +123,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             int result = DbContext.VisitorRepository.IsPAreaCd(kaisyaCd, vehicleId);
 
             // レコードが存在しない場合は、レコードを作成する
-            if (result == 0)
+            if (result == L3Constant.API_CONST.KB_ISPAREA.NO_RECORD)
             {
                 // 車両ステータステーブル登録
                 DbContext.VisitorRepository.CreateVehicle(kaisyaCd, tenpoCd, rttCd, vehicleId, pAreaCd);
             }
             // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLである場合、内容を初期値に更新する
-            else if (result == 1)
+            else if (result == L3Constant.API_CONST.KB_ISPAREA.RECORD_ONLY)
             {
                 // 車両ステータステーブルを初期値で更新
                 DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, rttCd, vehicleId, pAreaCd);
