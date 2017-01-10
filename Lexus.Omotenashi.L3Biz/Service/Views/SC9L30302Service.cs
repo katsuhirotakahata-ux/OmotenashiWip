@@ -768,13 +768,19 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 ret = context.NotifyVisitInfomationService.UpdateOutaiSC(rttCd, null);
 
-                // ステータスを出勤中に更新
-                RegistStaffSchedule(ck, syainCd, L3Constant.DB.KB_SCHEDULE.OFFICE_IN); 
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-CountOutaiVisitor"));
+                var visitorCnt = DbContext.SC9L30302.CountOutaiVisitor(ck.KaisyaCd, ck.TenpoCd, syainCd);
+                // 応対客が居なくなった場合はステータスを出勤中に更新
+                if (visitorCnt == 0)
+                {
+                    RegistStaffSchedule(ck, syainCd, L3Constant.DB.KB_SCHEDULE.OFFICE_IN);
+                }
             }
             else
             {
                 throw new ArgumentException("Argument Error (" + FUNC_ID + " OperationKbn)");
             }
+
             if (ret == "0")
             {
                 var result = ServiceContext.L3PushNotify.SendNotifyVisitorSetSc(FUNC_ID, ck, rttCd);

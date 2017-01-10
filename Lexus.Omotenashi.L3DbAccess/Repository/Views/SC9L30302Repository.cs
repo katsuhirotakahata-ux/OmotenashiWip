@@ -880,5 +880,52 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 }
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public int CountOutaiVisitor(string kaisyaCd, string tenpoCd, string syainCd)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 応対中客数をカウント
+                      SELECT
+                        COUNT(*) as CNT
+                      FROM
+                        TVWL310T L310T
+                      LEFT JOIN
+                        TVWL225T L225T
+                      ON
+                        L310T.CD_RTT = L225T.CD_RTT
+                      WHERE
+                            L310T.CD_KAISYA  = :kaisyaCd
+                        AND L310T.CD_TENPO   = :tenpoCd
+                        AND L310T.DD_TAITEN  IS NULL
+                        AND L310T.KB_DELETE  = :notDel
+                        AND L225T.CD_OUTAISC = :syainCd";
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":syainCd", syainCd));
+                cmd.Parameters.Add(new OracleParameter(":notDel", L3Constant.DB.KB_DELETE.NO_DELETE));
+
+                using (var dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+                    if (dt.Rows.Count > 0)
+                    {
+                        return Decimal.ToInt32((decimal)dt.Rows[0][0]);
+                    }
+                    else
+                    {
+                        return 0;
+                    }
+                }
+            }
+        }
     }
 }
