@@ -79,7 +79,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 cmnkey.TenpoCd = tenpo;
                 cmnkey.TanmatuID = "Test";
                 
-                KaisoSiji kSiji = new KaisoSiji();
+                KaisoSijiInfo kSiji = new KaisoSijiInfo();
                 kSiji.vclId = vcl;
                 kSiji.rttId = rtt;
                 kSiji.operationKb = siji;
@@ -99,12 +99,60 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 回送指示
         /// </summary>
         /// <returns></returns>
-        public ActionResult AC9L30601_2(string kaisya, string tenpo, string vcl, string rtt, string siji, string org, string syain)
+        public ActionResult AC9L30601_2(string valueType, string aKaisya, string aTenpo, decimal vcl, decimal? aRtt, string aSiji, string aSyain)
         {
             this.Model = this.UserInfo;
             try
             {
-                return Json("OK", JsonRequestBehavior.AllowGet);
+                this.Context.Start();
+
+                bool stringType = false;
+                if (valueType == "1")
+                    stringType = true;
+
+                string kaisya = IsString(aKaisya, stringType);
+                string tenpo = IsString(aTenpo, stringType);
+                decimal? rtt = aRtt;
+                string siji = IsString(aSiji, stringType);
+                string syain = IsString(aSyain, stringType);
+
+                //L0ServiceContext L0 = new L0ServiceContext(this.Context.ProgramId, this.Context);
+                CommonKey cmnkey = new CommonKey();
+                cmnkey.KaisyaCd = kaisya;
+                cmnkey.TenpoCd = tenpo;
+                cmnkey.TanmatuID = "Test";
+
+                KaisoAnswerInfo kSiji = new KaisoAnswerInfo();
+                kSiji.vclId = vcl;
+                kSiji.rttId = rtt;
+                kSiji.operationKb = siji;
+                kSiji.syainCd = syain;
+
+                int ret = this.Context.kaiso.SetKaisoAnswer(cmnkey, kSiji);
+                this.Context.Success();
+
+                string strret = ret.ToString();
+                switch (ret) 
+                {
+                    case 0:
+                        strret += ":OK";
+                        break;
+                    case 1:
+                        strret += ":回送指示無し";
+                        break;
+                    case 2:
+                        strret += ":回送応対済";
+                        break;
+                    case 3:
+                        strret += ":回送応対無し";
+                        break;
+                    case 4:
+                        strret += ":回送応対社員不一致";
+                        break;
+
+                }
+
+                return Json(strret, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
             {

@@ -19,8 +19,8 @@
                 post('DebugApi/AC9L30601_1', obj);
             });
             $("#AC9L30601_2").on('click', function () {  // 回送応対
-                var obj = { valueType: $('#valueType').val(), kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30601_2_vcl').val(), rtt: $('#AC9L30601_2_rtt').val(), siji: $('#AC9L30601_2_siji').val(), syain: $('#AC9L30601_2_syain').val() }
-                post('DebugApi/AC9L30601_1', obj);
+                var obj = { valueType: $('#valueType').val(), aKaisya: $('#kaisya').val(), aTenpo: $('#tenpo').val(), vcl: $('#AC9L30601_2_vcl').val(), aRtt: $('#AC9L30601_2_rtt').val(), aSiji: $('#AC9L30601_2_siji').val(), aSyain: $('#AC9L30601_2_syain').val() }
+                post('DebugApi/AC9L30601_2', obj);
             });
             $("#AC9L30312").on('click', function () {  // ステータス初期登録
                 var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30312_vcl').val(), rtt: $('#AC9L30312_rtt').val(), cstmr: $('#AC9L30312_cstmr').val(), parea: $('#AC9L30312_parea').val() }

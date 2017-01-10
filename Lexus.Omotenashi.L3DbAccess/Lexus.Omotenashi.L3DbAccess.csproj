@@ -72,6 +72,8 @@
     <Compile Include="DTO\Transaction\VisitorTenpoInfoT_DTO.cs" />
     <Compile Include="DTO\PushNotify_DTO.cs" />
     <Compile Include="DTO\SC9L30604_DTO.cs" />
+    <Compile Include="DTO\AC9L30601_DTO.cs" />
+    <Compile Include="DTO\Transaction\KaisoHistoryT_DTO.cs" />
     <Compile Include="Interface\Api\IParkingAreaRepository.cs" />
     <Compile Include="Interface\Api\IVehicleDeliveryRepository.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
