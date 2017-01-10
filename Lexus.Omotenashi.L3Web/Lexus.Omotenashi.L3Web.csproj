@@ -156,6 +156,7 @@
     <Compile Include="Controllers\SC9L30402Controller.cs" />
     <Compile Include="Controllers\SC9L30403Controller.cs" />
     <Compile Include="Controllers\SC9L30405Controller.cs" />
+    <Compile Include="Controllers\SC9L30406Controller.cs" />
     <Compile Include="Controllers\SC9L30604Controller.cs" />
     <Compile Include="Controllers\DebugApiController.cs" />
     <Compile Include="Global.asax.cs">
@@ -293,6 +294,7 @@
     <Content Include="Content\SC9L30402.css" />
     <Content Include="Content\SC9L30403.css" />
     <Content Include="Content\SC9L30405.css" />
+    <Content Include="Content\SC9L30406.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -394,6 +396,7 @@
     </Content>
     <Content Include="Image\check1.png" />
     <Content Include="Scripts\SC9L30405.js" />
+    <Content Include="Scripts\SC9L30406.js" />
     <Content Include="Scripts\SC9L30604.js" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
@@ -491,6 +494,7 @@
     <Content Include="Views\SC9L30405\index.cshtml" />
     <Content Include="Views\SC9L30604\index.cshtml" />
     <Content Include="Views\DebugApi\Index.cshtml" />
+    <Content Include="Views\SC9L30406\Index.cshtml" />
     <None Include="Web_goguchi.Debug.config">
       <DependentUpon>Web_goguchi.config</DependentUpon>
     </None>

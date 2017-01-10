@@ -57,6 +57,7 @@
     <Compile Include="Interface\Views\ISC9L30402Service.cs" />
     <Compile Include="Interface\Views\ISC9L30403Service.cs" />
     <Compile Include="Interface\Views\ISC9L30405Service.cs" />
+    <Compile Include="Interface\Views\ISC9L30406Service.cs" />
     <Compile Include="Interface\Views\ISC9L30604Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30326Service.cs" />
     <Compile Include="Interface\Views\ISC9L30302Service.cs" />
@@ -88,6 +89,7 @@
     <Compile Include="Models\SC9L30328Model.cs" />
     <Compile Include="Models\SC9L30402Model.cs" />
     <Compile Include="Models\SC9L30403Model.cs" />
+    <Compile Include="Models\SC9L30406Model.cs" />
     <Compile Include="Models\SC9L30604Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\Api\ParkingAreaService.cs" />
@@ -98,6 +100,7 @@
     <Compile Include="Service\Views\SC9L30402Service.cs" />
     <Compile Include="Service\Views\SC9L30403Service.cs" />
     <Compile Include="Service\Views\SC9L30405Service.cs" />
+    <Compile Include="Service\Views\SC9L30406Service.cs" />
     <Compile Include="Service\Views\SC9L30604Service.cs" />
     <Compile Include="Service\WebService\IC9L30326Service.cs" />
     <Compile Include="Service\L3PushNotifyService.cs" />
