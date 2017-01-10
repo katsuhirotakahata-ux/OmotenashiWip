@@ -189,14 +189,14 @@
          style="max-height: {maxHeight}px;">
         <!-- Loading -->
         <div class="L30302-divLoadingIcon" if="{isLoading}">
-            <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png">
+            <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png" />
         </div>
         <!-- タイトル -->
         <div class="L30302-block L30302-title-area L3-Drop-Shadow {titleColor}">
             <!-- カメラアイコン -->
             <div class="L30302-camera L3-Drop-Shadow" show="{area.cameraCd != ''}"
                  onclick="{_onClickCamera}">
-                <img class="L30302-camera-img L3-Size-Max" src="{app.pathPrefix}/image/Camera1.png">
+                <img class="L30302-camera-img L3-Size-Max" src="{app.pathPrefix}/image/Camera1.png" />
             </div>
             <!-- バッジ -->
             <div show="{alertCount > 0}" style="float: left; height: auto; width:48px; position: relative;">
@@ -228,7 +228,7 @@
              onmouseup="{_onMouseUpUp}"
              onmouseleave="{_onMouseLeaveUp}">
             <img class="L30302-scroll-image L30302-scroll-image-up" show="{isScroll}"
-                 src="image/UpArrow1.png"></img>
+                 src="image/UpArrow1.png" draggable="false" />
         </div>
         <!-- お客様チップ表示エリア -->
         <div class="L30302-block L30302-chip-area" style="width: {visitorWidth}px;">
@@ -251,7 +251,7 @@
              onmouseup="{_onMouseUpDown}"
              onmouseleave="{_onMouseLeaveDown}">
             <img class="L30302-scroll-image L30302-scroll-image-down" show="{isScroll}"
-                 src="image/UpArrow1.png"></img>
+                 src="image/UpArrow1.png" draggable="false" />
         </div>
     </div>
 
