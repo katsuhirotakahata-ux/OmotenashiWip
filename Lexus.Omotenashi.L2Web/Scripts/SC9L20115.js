@@ -1052,12 +1052,9 @@ function ShowMessage(message) {
 /////////////////////////////////////////////////////////////////////////
 // SC9L20124 非通知追加確認画面クローズ
 function SC9L20124ClosePopUp() {
-    $("#POPUP_SC9L20124").hide();
-    $('#overlay').hide();
 
-    setTimeout(function () {
-        $("#POPUP_SC9L20124").remove();
-    }, 1000);
+    // iFrameを非表示
+    CommonColsePopUp($("#POPUP_SC9L20124"));
 
     // 来店エリア更新
     ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
@@ -1065,12 +1062,9 @@ function SC9L20124ClosePopUp() {
 
 // SC9L20115 受付詳細画面クローズ
 function SC9L20116ClosePopUp() {
-    $("#POPUP_SC9L20116").hide();
-    $('#overlay').hide();
 
-    setTimeout(function () {
-        $("#POPUP_SC9L20116").remove();
-    }, 1000);
+    // iFrameを非表示
+    CommonColsePopUp($("#POPUP_SC9L20116"));
 
     // 来店エリア更新
     ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
@@ -1078,13 +1072,27 @@ function SC9L20116ClosePopUp() {
 
 // SC9L20145_非通知設定管理(顔認証)画面クローズ
 function SC9L20145ClosePopUp() {
-    $("#POPUP_SC9L20145").hide();
-    $('#overlay').hide();
 
-    setTimeout(function () {
-        $("#POPUP_SC9L20145").remove();
-    }, 1000);
+    // iFrameを非表示
+    CommonColsePopUp($("#POPUP_SC9L20145"));
 
     // 顔画像エリア更新
     ReloadFaceArea(false);
+}
+
+function CommonColsePopUp(iframe) {
+
+    // iFrameを非表示
+    iframe.hide();
+
+    // オーバーレイ非表示
+    $('#overlay').hide();
+
+    // iFrameを削除する前にフォーカスを移動
+    $('#SeachText').focus();
+
+    // iFrameを削除
+    setTimeout(function () {
+        iframe.remove();
+    }, 1000);
 }

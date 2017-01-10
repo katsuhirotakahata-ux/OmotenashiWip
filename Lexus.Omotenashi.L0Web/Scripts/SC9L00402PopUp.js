@@ -87,6 +87,9 @@ SC9L00402.Cancel = function () {
 SC9L00402.Hide = function () {
     frame.hide();
 
+    // 削除する前にフォーカスをセットする
+    $('input:visible').eq(0).focus();
+
     setTimeout(function () {
         frame.remove();
     }, 500);
