@@ -12,6 +12,7 @@
          box-sizing: border-box;
          height: auto;
          margin: 8px 8px 0 10px;
+         position: relative;
          width: 100%;
      }
      .L30302-sc-title-area {
@@ -50,6 +51,11 @@
     </style>
 
     <div class="L30302-sc-area" ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}" ondrop="{_onDrop}">
+        <!-- Loading -->
+        <div class="L30302-divLoadingIcon" show="{isLoading}">
+            <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png" />
+        </div>
+        <!-- 本体 -->
         <div class="L30302-sc-title-area">
             <p class="L30302-sc-title-text">SC</p>
         </div>
@@ -66,6 +72,7 @@
      var self = this;
      self.app = riot.mixin('App');
      self.list = [];
+     self.isLoading = true;
 
      self.refresh = function() {
          self.list = [];
@@ -117,7 +124,8 @@
      /**
       * スタッフスケジュール更新
       */
-     self.app.ev.on('UpdateSchedule', function (data) {
+     self.app.ev.on('UpdateSchedule', function (loading) {
+         self.isLoading = loading;
          self.refresh();
      });
     </script>

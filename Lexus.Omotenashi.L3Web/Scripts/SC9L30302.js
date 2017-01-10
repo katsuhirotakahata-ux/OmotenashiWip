@@ -836,9 +836,9 @@ var closePopUpTeicyaJisseki;
             p.done(function (data) {
                 // 取得したスケジュール情報を画面用クラスに詰め替え
                 data.forEach(function (elm) {
-                    app.staffs[elm.id] = elm;
+                    self.app.staffs[elm.id] = elm;
                 });
-                app.ev.trigger(L30302.EVENT.UPDATE_SCHEDULE);
+                self.app.ev.trigger(L30302.EVENT.UPDATE_SCHEDULE, false);
             });
             return p;
         };
@@ -1100,6 +1100,12 @@ var app = {
     },
 
     /**
+     * スタッフリスト読み込み中フラグ
+     * @type {bool}
+     */
+    isLoadingStaffList: true,
+
+    /**
      * 作業完了直前通知時間(分)
      */
     delayAlertTime: 5
@@ -1259,7 +1265,7 @@ $(function () {
         riot.mixin(L30302.MIXIN, app);
         riot.mount('*');
 
-        biz.getSchedule();
+        var p = biz.getSchedule();
     });
 
     /**
