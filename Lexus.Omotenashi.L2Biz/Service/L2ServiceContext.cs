@@ -28,6 +28,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         private IReceptionService _ReceptionService;
         private IIC9L20141Service _IC9L20141Service;
         private IIC9L20144Service _IC9L20144Service;
+        private ISC9L20138Service _SC9L20138Service;
         private ISC9L20145Service _SC9L20145Service;
         private IBC9L20140Service _BC9L20140Service;
         #endregion
@@ -98,6 +99,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         public IIC9L20144Service IC9L20144Service
         {
             get { return _IC9L20144Service ?? (_IC9L20144Service = new IC9L20144Service((L2ServiceContext)this)); }
+        }
+        public ISC9L20138Service SC9L20138Service
+        {
+            get { return _SC9L20138Service ?? (_SC9L20138Service = new SC9L20138Service((L2ServiceContext)this)); }
         }
         public ISC9L20145Service SC9L20145Service
         {

@@ -80,6 +80,9 @@
     <Compile Include="Models\IC9L20144ResponseXmlData.cs" />
     <Compile Include="Models\SC9L20145Detail.cs" />
     <Compile Include="Models\SC9L20145Model.cs" />
+    <Compile Include="Models\SC9L20138Model.cs" />
+    <Compile Include="Models\SC9L20138Detail.cs" />
+    <Compile Include="Models\SC9L20138Master.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\BC9L20140Service.cs" />
     <Compile Include="Service\IC9L20101Service.cs" />
@@ -103,6 +106,7 @@
     <Compile Include="Service\Interface\IIC9L20141Service.cs" />
     <Compile Include="Service\Interface\IIC9L20144Service.cs" />
     <Compile Include="Service\Interface\ISC9L20145Service.cs" />
+    <Compile Include="Service\Interface\ISC9L20138Service.cs" />
     <Compile Include="Service\L2ServiceContext.cs" />
     <Compile Include="Service\ReceptionService.cs" />
     <Compile Include="Service\SC9L20115Service.cs" />
@@ -114,6 +118,7 @@
     <Compile Include="Service\IC9L20141Service.cs" />
     <Compile Include="Service\IC9L20144Service.cs" />
     <Compile Include="Service\SC9L20145Service.cs" />
+    <Compile Include="Service\SC9L20138Service.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
