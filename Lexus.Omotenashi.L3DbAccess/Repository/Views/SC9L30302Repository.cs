@@ -893,7 +893,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
-                    @"-- 応対中客数をカウント
+                    @"-- SC9L30302 応対中客数をカウント
                       SELECT
                         COUNT(*) as CNT
                       FROM
@@ -923,6 +923,53 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     else
                     {
                         return 0;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 来店に紐づけられた応対社員コードを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public string GetOutaiSyainCode(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- SC9L30302 応対SCの社員コードを取得
+                      SELECT
+                        L225T.CD_OUTAISC
+                      FROM
+                        TVWL225T L225T
+                      WHERE
+                            L225T.CD_KAISYA = :kaisyaCd
+                        AND L225T.CD_TENPO  = :tenpoCd
+                        AND L225T.CD_RTT    = :rttId";
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
+
+                using (var dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+                    if (dt.Rows.Count > 0)
+                    {
+                        if (dt.Rows[0][0] == DBNull.Value)
+                        {
+                            return null;
+                        }
+                        else
+                        {
+                            return (string)dt.Rows[0][0];
+                        }
+                    }
+                    else
+                    {
+                        return null;
                     }
                 }
             }

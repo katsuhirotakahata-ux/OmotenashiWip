@@ -758,23 +758,51 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             string ret = string.Empty;
             var context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
-            if (oprKb == SC_REGIST)
+            // 応対中の来店をカウントし、0件になった場合に出勤状況を出勤中に更新する
+            var countAndUpdateSchedule = new Action<string>(s =>
             {
-                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(rttCd, syainCd);
-                // ステータスを応対中に更新
-                RegistStaffSchedule(ck, syainCd, L3Constant.DB.KB_SCHEDULE.SERVING);
-            }
-            else if (oprKb == SC_CANCEL)
-            {
-                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(rttCd, null);
-
+                // 応対中の客数をカウント
                 Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-CountOutaiVisitor"));
-                var visitorCnt = DbContext.SC9L30302.CountOutaiVisitor(ck.KaisyaCd, ck.TenpoCd, syainCd);
+                var visitorCnt = DbContext.SC9L30302.CountOutaiVisitor(ck.KaisyaCd, ck.TenpoCd, s);
                 // 応対客が居なくなった場合はステータスを出勤中に更新
                 if (visitorCnt == 0)
                 {
-                    RegistStaffSchedule(ck, syainCd, L3Constant.DB.KB_SCHEDULE.OFFICE_IN);
+                    RegistStaffSchedule(ck, s, L3Constant.DB.KB_SCHEDULE.OFFICE_IN);
                 }
+            });
+
+            if (oprKb == SC_REGIST)
+            {
+                // 設定前の応対SC社員コードを保存
+                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetOutaiSyainCode"));
+                var lastScCode = DbContext.SC9L30302.GetOutaiSyainCode(ck.KaisyaCd, ck.TenpoCd, rttCd);
+
+                // 紐づけ
+                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(rttCd, syainCd);
+                // ステータスを応対中に更新
+                var staffData = GetStaffData(ck);
+                if (staffData.Where(s => s.id == syainCd).Count() > 0)
+                {
+                    // 既に応対中で無い時のみ更新
+                    if (staffData.Single(s => s.id == syainCd).category != L3Constant.DB.KB_SCHEDULE.SERVING)
+                    {
+                        RegistStaffSchedule(ck, syainCd, L3Constant.DB.KB_SCHEDULE.SERVING);
+                    }
+                }
+
+                // 応対SCを上書きした場合は直前のスタッフに対応する来店を確認し出勤状況を更新する
+                if (lastScCode != null)
+                {
+                    countAndUpdateSchedule(lastScCode);
+                }
+            }
+            else if (oprKb == SC_CANCEL)
+            {
+                // 紐づけ解除
+                ret = context.NotifyVisitInfomationService.UpdateOutaiSC(rttCd, null);
+
+                // 紐づけ解除後にスタッフに紐づく来店を確認し出勤状況を更新する
+                countAndUpdateSchedule(syainCd);
             }
             else
             {
