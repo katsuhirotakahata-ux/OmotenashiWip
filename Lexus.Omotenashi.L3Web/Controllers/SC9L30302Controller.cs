@@ -643,7 +643,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="rttId"></param>
         /// <returns></returns>
         [HttpPost]
-        public async Task<ActionResult> GetAreaCode(string rttId)
+        public async Task<ActionResult> GetAreaCode(string rttId, bool includeOut)
         {
             return await Task.Run(() =>
             {
@@ -653,7 +653,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     if (Int32.TryParse(rttId, out id))
                     {
                         var ck = CreateCommonKey();
-                        var ret = Context.SC9L30302.GetAreaCode(ck, id).Distinct();
+                        var ret = Context.SC9L30302.GetAreaCode(ck, id, includeOut).Distinct();
                         return Json(ret);
                     }
                     else

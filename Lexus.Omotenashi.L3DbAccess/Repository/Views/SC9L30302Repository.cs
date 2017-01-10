@@ -375,6 +375,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.KJ_KYAYOBI2,
                         L225T.MJ_SYASYU,
                         L225T.MJ_COLOR,
+                        L225T.MJ_RTMOKUTEKI,    -- 来店通知来店目的名称
                         L225T.CD_UMOKUTEKI,
                         L225T.MJ_UMOKUTEKI,
                         L225T.CD_TODOID,
@@ -750,8 +751,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
+        /// <param name="includeOut">退店済みも結果に含めるかのフラグ</param>
         /// <returns></returns>
-        public IEnumerable<string> GetAreaCode(string kaisyaCd, string tenpoCd, int rttId)
+        public IEnumerable<string> GetAreaCode(string kaisyaCd, string tenpoCd, int rttId, bool includeOut)
         {
             var dt = new DataTable();
 
@@ -766,14 +768,18 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             L310T.CD_KAISYA = :kaisyaCd
                         AND L310T.CD_TENPO  = :tenpoCd
-                        AND L310T.CD_RTT    = :rttId
-                        AND L310T.DD_TAITEN IS NULL
+                        AND L310T.CD_RTT    = :rttId";
+                if (!includeOut)
+                {
+                    cmd.CommandText +=
+                    @"  AND L310T.DD_TAITEN IS NULL
                         AND L310T.KB_DELETE = :noDel";
+                    cmd.Parameters.Add(new OracleParameter(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE));
+                }
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE));
                 
                 Fill(dt, cmd);
             }

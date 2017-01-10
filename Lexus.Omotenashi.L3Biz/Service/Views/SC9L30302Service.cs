@@ -439,7 +439,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();                         // 整理番号
                 visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード
                 visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();                           // 来店目的コード
-                visitor.purpose = wrapper(row, SC9L30302Repository.MJ_MOKUTEKI, string.Empty).ToString();                       // 来店目的
+                if (row["MJ_UMOKUTEKI"] == DBNull.Value)
+                {
+                    visitor.purpose = row["MJ_RTMOKUTEKI"].ToString().Split('/')[0];
+                }
+                else
+                {
+                    visitor.purpose = wrapper(row, SC9L30302Repository.MJ_MOKUTEKI, string.Empty).ToString();                       // 来店目的(受付)
+                }
                 // 顔画像パス
                 if (row[SC9L30302Repository.MJ_SKAOIMG] == DBNull.Value)
                 {
@@ -907,11 +914,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
+        /// <param name="includeOut"></param>
         /// <returns></returns>
-        public IEnumerable<string> GetAreaCode(CommonKey ck, int rttId)
+        public IEnumerable<string> GetAreaCode(CommonKey ck, int rttId, bool includeOut)
         {
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAreaCode"));
-            return DbContext.SC9L30302.GetAreaCode(ck.KaisyaCd, ck.TenpoCd, rttId);
+            return DbContext.SC9L30302.GetAreaCode(ck.KaisyaCd, ck.TenpoCd, rttId, includeOut);
         }
 
         /// <summary>
