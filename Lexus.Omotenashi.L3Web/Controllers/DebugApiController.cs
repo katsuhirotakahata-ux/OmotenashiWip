@@ -55,11 +55,35 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 回送指示
         /// </summary>
         /// <returns></returns>
-        public ActionResult AC9L30601_1(string kaisya, string tenpo, string vcl, string rtt, string siji, string org, string dst)
+        public ActionResult AC9L30601_1(string aKaisya, string aTenpo, decimal vcl, decimal? aRtt, string aSiji, string aOrg, string aDst)
         {
             this.Model = this.UserInfo;
             try
             {
+                this.Context.Start();
+
+                string kaisya = IsString(aKaisya, false);
+                string tenpo = IsString(aTenpo, false);
+                decimal? rtt = aRtt;
+                string siji = IsString(aSiji, false);
+                string org = IsString(aOrg, false);
+                string dst = IsString(aDst, false);
+
+                //L0ServiceContext L0 = new L0ServiceContext(this.Context.ProgramId, this.Context);
+                CommonKey cmnkey = new CommonKey();
+                cmnkey.KaisyaCd = kaisya;
+                cmnkey.TenpoCd = tenpo;
+                cmnkey.TanmatuID = "Test";
+                
+                KaisoSiji kSiji = new KaisoSiji();
+                kSiji.vclId = vcl;
+                kSiji.rttId = rtt;
+                kSiji.operationKb = siji;
+                kSiji.prevParkingArea = org;
+                kSiji.nextParkingArea = dst;
+                this.Context.kaiso.SetKaisoSiji(cmnkey, kSiji);
+
+                this.Context.Success();
                 return Json("OK", JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)

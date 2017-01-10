@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// 来店通知ＩＤ
         /// </summary>
-        public decimal rttId { get; set; }
+        public decimal? rttId { get; set; }
 
         /// <summary>
         /// 回送指示区分
@@ -152,8 +152,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     break;
             }
 
+            DateTime nowTime = DateTime.Now;
+
             // 車両ステータス更新
-            int cnt = this.DbContext.kaiso.SetKaisoSiji(ck.KaisyaCd, Siji.vclId, strSiji, Siji.prevParkingArea, Siji.nextParkingArea);
+            int cnt = this.DbContext.kaiso.SetKaisoSiji(ck.KaisyaCd, Siji.vclId, strSiji, Siji.prevParkingArea, Siji.nextParkingArea, nowTime);
             if (cnt == 0)
             {
                 throw new ApplicationException("DB  Update Err (SC9L30601 SetKaisoSiji KaisyaCd:" + ck.KaisyaCd
@@ -164,7 +166,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
 
             // 回送指示履歴追加
-            cnt = this.DbContext.kaiso.SetKaisoSijiHistory(ck.KaisyaCd, ck.TenpoCd, Siji.vclId, Siji.rttId, strSijiHistory, Siji.prevParkingArea, Siji.nextParkingArea);
+            cnt = this.DbContext.kaiso.SetKaisoSijiHistory(ck.KaisyaCd, ck.TenpoCd, Siji.vclId, Siji.rttId, strSijiHistory, Siji.prevParkingArea, Siji.nextParkingArea, nowTime);
             if (cnt == 0)
             {
                 throw new ApplicationException("DB  Update Err (SC9L30601 SetKaisoSijiHistory KaisyaCd:" + ck.KaisyaCd

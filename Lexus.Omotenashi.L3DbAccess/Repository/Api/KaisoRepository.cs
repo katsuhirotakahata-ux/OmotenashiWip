@@ -34,7 +34,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             : base(context)
         {
         }
-
+        
         /// <summary>
         /// 回送指示登録/取消
         /// </summary>
@@ -43,7 +43,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="orgParkArea"></param>
         /// <param name="dstParkArea"></param>
         /// <returns></returns>
-        public int SetKaisoSiji(string cdKaisya, decimal idVehicle, string siji, string orgParkingArea, string dstParkingArea)
+        public int SetKaisoSiji(string cdKaisya, decimal idVehicle, 
+                                string siji, string orgParkingArea, string dstParkingArea, DateTime nowTime)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -71,9 +72,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 // 回送指示
                 if (siji == L3Constant.DB.KB_KAISOST.SIJI_DOING)
                 {
-                    cmd.Add(":DT_KSIJI", new DateTime());        // 
-                    cmd.Add(":CD_ORGPAREA", orgParkingArea);        // 回送元駐車エリアコード
-                    cmd.Add(":CD_DSTPAREA", dstParkingArea);        // 回送先駐車エリアコード
+                    cmd.Add(":DT_KSIJI", nowTime);               // 
+                    cmd.Add(":CD_ORGPAREA", orgParkingArea);     // 回送元駐車エリアコード
+                    cmd.Add(":CD_DSTPAREA", dstParkingArea);     // 回送先駐車エリアコード
                 }
                 // 回送取消
                 else
@@ -95,7 +96,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         /// <param name="strchipKbn">チップ区分</param>
         /// <param name="chipNo">チップNo</param>
         /// <returns></returns>
-        public int SetKaisoSijiHistory(string cdKaisya, string cdTenpo, decimal idVehicle, decimal? rtt, string siji, string orgParkingArea, string dstParkingArea)
+        public int SetKaisoSijiHistory(string cdKaisya, string cdTenpo, decimal idVehicle, decimal? rtt, 
+                                       string siji, string orgParkingArea, string dstParkingArea, DateTime nowTime)
         {
             using (DbCommand cmd = this.Connection.CreateCommand())
             {
@@ -138,17 +140,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
                 // パラメータ設定
                 cmd.Add(":CD_KAISYA", cdKaisya);                 // 会社コード
-                cmd.Add(":CD_TENPO", cdTenpo);                   // 店舗コード
+                cmd.Add(":CD_TENPO", GetNullOrValue(cdTenpo));   // 店舗コード
                 cmd.Add(":CD_VCL", idVehicle);                   // 車両ＩＤ
-                if (rtt == null)　　　　　　　　　　　　　　　　// 来店通知ＩＤ
-                {
-                    cmd.Add(":CD_RTT", DBNull.Value);           
-                }
-                else 
-                {
-                    cmd.Add(":CD_RTT", rtt);
-                }
-                cmd.Add(":KB_KSSIJI", siji);                    　// 指示or取消
+                cmd.Add(":CD_RTT", GetNullOrValue(rtt));
+                cmd.Add(":KB_KSSIJI", siji);                     // 指示or取消
                 cmd.Add(":CD_SKSISYA", UserId);
                 cmd.Add(":CD_KSNSYA", UserId);
                 cmd.Add(":CD_SKSIKINO", ProgramId);
@@ -157,7 +152,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 // 回送指示
                 if (siji == L3Constant.DB.KB_KSSIJI.SIJI_REGIST)
                 {
-                    cmd.Add(":DT_KSSIJI", new DateTime());        // 
+                    cmd.Add(":DT_KSSIJI", nowTime);               // 
                     cmd.Add(":CD_KSMOTOPA", orgParkingArea);      // 回送元駐車エリアコード
                     cmd.Add(":CD_KSSAKIPA", dstParkingArea);      // 回送先駐車エリアコード
                 }

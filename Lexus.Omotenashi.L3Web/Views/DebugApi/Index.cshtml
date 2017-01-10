@@ -15,7 +15,7 @@
         $(function () {
 
             $("#AC9L30601_1").on('click', function () {  // 回送指示
-                var obj ={ kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30601_1_vcl').val(), rtt: $('#AC9L30601_1_rtt').val(), siji: $('#AC9L30601_1_siji').val(), org: $('#AC9L30601_1_org').val(), dst: $('#AC9L30601_1_dst').val() }
+                var obj = { aKaisya: $('#kaisya').val(), aTenpo: $('#tenpo').val(), vcl: $('#AC9L30601_1_vcl').val(), aRtt: $('#AC9L30601_1_rtt').val(), aSiji: $('#AC9L30601_1_siji').val(), aOrg: $('#AC9L30601_1_org').val(), aDst: $('#AC9L30601_1_dst').val() }
                 post('DebugApi/AC9L30601_1', obj);
             });
             $("#AC9L30601_2").on('click', function () {  // 回送応対
@@ -71,16 +71,16 @@
         <div style="font-size: 18pt; padding-top: 10px;margin-left:10px;height:42px;">
             <div style="display: inline-block;">会社コード</div>
             <div style="display: inline-block; margin-left: 25px;">
-                <input type="text" style="font-size: 18pt; height: 28px; width: 80px;" id="kaisya" value="" /></div>
+                <input type="text" style="font-size: 18pt; height: 28px; width: 80px;" id="kaisya" value="01" /></div>
             <div style="display: inline-block; margin-left: 55px;">店舗コード</div>
             <div style="display: inline-block; margin-left: 25px;">
-                <input type="text" style="font-size: 18pt; height: 28px; width: 80px;" id="tenpo" value="" /></div>
+                <input type="text" style="font-size: 18pt; height: 28px; width: 80px;" id="tenpo" value="77 " /></div>
         </div>
         
         <div class="tr"> <!-- 回送指示 -->
             <div class="mTitle">回送指示/取消   </div><div id="AC9L30601_1" class="mbtn"><div></div>送信</div>
-            <div class="mItemTitle">車両ＩＤ    </div><div><input type="text" class="mItemValue" id="AC9L30601_1_vcl" value="" /></div>
-            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="AC9L30601_1_rtt" value="" /></div>
+            <div class="mItemTitle">車両ＩＤ    </div><div><input type="text" class="mItemValue" id="AC9L30601_1_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="AC9L30601_1_rtt" style="width:120px;" value="" /></div>
             <div class="mItemTitle">指示区分</div>
             <div><select class="ddp" id="AC9L30601_1_siji" >
                     <option value="0">0:回送指示 登録</option>
@@ -89,20 +89,20 @@
                 </select></div>
             <div class="mItemTitle">回送元      </div><div><input type="text" class="mItemValue" id="AC9L30601_1_org" value="" /></div>
             <div class="mItemTitle">回送先      </div><div><input type="text" class="mItemValue" id="AC9L30601_1_dst" value="" /></div>
-            <div style="width:420px"></div>
+            <div style="width:320px"></div>
         </div>
   
         <div class="tr"> <!-- 回送応対 -->
             <div class="mTitle">回送応答/取消   </div><div id="AC9L30601_2" class="mbtn"><div></div>送信</div>
-            <div class="mItemTitle">車両ＩＤ    </div><div><input type="text" class="mItemValue" id="AC9L30601_2_vcl" value="" /></div>
-            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="AC9L30601_2_rtt" value="" /></div>
+            <div class="mItemTitle">車両ＩＤ    </div><div><input type="text" class="mItemValue" id="AC9L30601_2_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="AC9L30601_2_rtt" style="width:120px;" value="" /></div>
             <div class="mItemTitle">指示区分</div>
             <div><select class="ddp" id="AC9L30601_2_siji" >
                     <option value="2">2:回送応対 登録</option>
                     <option value="3">3:回送応対 取消</option>
                 </select></div>
             <div class="mItemTitle">応対社員    </div><div><input type="text" class="mItemValue" id="AC9L30601_2_syain" value="" /></div>
-            <div style="width:625px"></div>
+            <div style="width:525px"></div>
         </div>
     </div>
 
