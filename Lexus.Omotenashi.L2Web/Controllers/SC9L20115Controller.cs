@@ -533,7 +533,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     l0SvcCon.ReservationsCustomer.Visit(SyaryoId, KokyakuId, RaitenTutiId);
 
                     // AC9L30312_来店者情報登録APIの呼び出し
-                    l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
+                    // TODO: APIの拡張に伴い、コメントアウト
+                    //l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
 
                     // トランザクション終了[コミット]
                     this.Context.Success();

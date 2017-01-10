@@ -467,6 +467,204 @@ namespace Lexus.Omotenashi.L0DbAccess
                 }
             }
         }
+
+        /// <summary>
+        /// 初期ステータス登録　駐車エリアコード取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        public int IsPAreaCd(string kaisyaCd, decimal vehicleId)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" --車両ステータステーブル　駐車エリアコード取得 ");
+            sb.AppendLine(" SELECT                                      ");
+            sb.AppendLine("   CD_PAREA                                  ");
+            sb.AppendLine(" FROM                                        ");
+            sb.AppendLine("   TVWL306T                                  ");
+            sb.AppendLine(" WHERE                                       ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL                   ");
+            sb.AppendLine("   AND DD_DELIVERY IS NULL                   ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vehicleId);
+
+                using (DataTable dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    // レコードが存在しない場合
+                    if (dt.Rows.Count == 0)
+                        return 0;
+
+                    // レコードが存在し、レコード内の駐車エリアコードがNullの場合
+                    if (dt.Rows[0][0] == DBNull.Value)
+                        return 1;
+
+                    // レコードが存在し、レコード内の駐車エリアコードがNullでない場合
+                    return 2;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 初期ステータス登録　車両ステータステーブル登録
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="pAreaCd"></param>
+        /// <returns></returns>
+        public int CreateVehicle(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, string pAreaCd)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録　車両ステータス追加(AC9L30312) ");
+            sb.AppendLine(" INSERT INTO TVWL306T                              ");
+            sb.AppendLine("   (                                               ");
+            sb.AppendLine("     CD_KAISYA,                                    ");
+            sb.AppendLine("     CD_VCL,                                       ");
+            sb.AppendLine("     CD_TENPO,                                     ");
+            sb.AppendLine("     CD_RTT,                                       ");
+            sb.AppendLine("     CD_PAREA,                                     ");
+            sb.AppendLine("     KB_KAISOST,                                   ");
+            sb.AppendLine("     CD_STTSWORK,                                  ");
+            sb.AppendLine("     DD_DELIVERY,                                  ");
+            sb.AppendLine("     DT_KSIJI,                                     ");
+            sb.AppendLine("     CD_ORGPAREA,                                  ");
+            sb.AppendLine("     CD_DSTPAREA,                                  ");
+            sb.AppendLine("     CD_KASYAIN,                                   ");
+            sb.AppendLine("     DT_SAKUSEI,                                   ");
+            sb.AppendLine("     DT_KOSIN,                                     ");
+            sb.AppendLine("     CD_SKSISYA,                                   ");
+            sb.AppendLine("     CD_KSNSYA,                                    ");
+            sb.AppendLine("     CD_SKSIKINO,                                  ");
+            sb.AppendLine("     CD_KSNKINO                                    ");
+            sb.AppendLine("   )                                               ");
+            sb.AppendLine(" VALUES                                            ");
+            sb.AppendLine("   (                                               ");
+            sb.AppendLine("     :CD_KAISYA,                                   ");
+            sb.AppendLine("     :CD_VCL,                                      ");
+            sb.AppendLine("     :CD_TENPO,                                    ");
+            sb.AppendLine("     :CD_RTT,                                      ");
+            sb.AppendLine("     :CD_PAREA,                                    ");
+            sb.AppendLine("     :KB_KAISOST,                                  ");
+            sb.AppendLine("     :CD_STTSWORK,                                 ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     SYSTIMESTAMP,                                 ");
+            sb.AppendLine("     SYSTIMESTAMP,                                 ");
+            sb.AppendLine("     :USER_ID,                                     ");
+            sb.AppendLine("     :USER_ID,                                     ");
+            sb.AppendLine("     :PROGRAM_ID,                                  ");
+            sb.AppendLine("     :PROGRAM_ID                                   ");
+            sb.AppendLine("   )                                               ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd);
+                cmd.Add(":CD_VCL", vehicleId);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":CD_PAREA", pAreaCd);
+                cmd.Add(":CD_STTSWORK", L3Constant.DB.CD_STTSWORK.WAIT);
+                cmd.Add(":KB_KAISOST", L3Constant.DB.KB_KAISOST.NONE);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 初期ステータス登録　車両ステータステーブルを初期値で更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="pAreaCd"></param>
+        /// <returns></returns>
+        public int UpdateVehicleData(string kaisyaCd, decimal rttCd, decimal vehicleId, string pAreaCd)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録　車両ステータス更新(AC9L30312) ");
+            sb.AppendLine(" UPDATE                                             ");
+            sb.AppendLine("   TVWL306T                                         ");
+            sb.AppendLine(" SET                                                ");
+            sb.AppendLine("   CD_RTT      = :CD_RTT,                           ");
+            sb.AppendLine("   CD_PAREA    = :CD_PAREA,                         ");
+            sb.AppendLine("   KB_KAISOST  = :KB_KAISOST,                       ");
+            sb.AppendLine("   CD_STTSWORK = :CD_STTSWORK,                      ");
+            sb.AppendLine("   DD_DELIVERY = NULL,                              ");
+            sb.AppendLine("   DT_KSIJI    = NULL,                              ");
+            sb.AppendLine("   CD_KASYAIN  = NULL,                              ");
+            sb.AppendLine("   CD_ORGPAREA = NULL,                              ");
+            sb.AppendLine("   CD_DSTPAREA = NULL,                              ");
+            sb.AppendLine("   DT_KOSIN    = SYSTIMESTAMP,                      ");
+            sb.AppendLine("   CD_KSNSYA   = :USER_ID,                          ");
+            sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                        ");
+            sb.AppendLine(" WHERE                                              ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                       ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL                          ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vehicleId);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":CD_PAREA", pAreaCd);
+                cmd.Add(":CD_STTSWORK", L3Constant.DB.CD_STTSWORK.WAIT);
+                cmd.Add(":KB_KAISOST", L3Constant.DB.KB_KAISOST.NONE);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
+
+        /// <summary>
+        /// 初期ステータス登録　車両ステータステーブルの来店通知IDを更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        public int UpdateVehicleCdRtt(string kaisyaCd, decimal rttCd, decimal vehicleId)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- 初期ステータス登録　車両ステータス更新(来店通知IDのみ)(AC9L30312) ");
+            sb.AppendLine(" UPDATE                                                            ");
+            sb.AppendLine("   TVWL306T                                                        ");
+            sb.AppendLine(" SET                                                               ");
+            sb.AppendLine("   CD_RTT      = :CD_RTT,                                          ");
+            sb.AppendLine("   DT_KOSIN    = SYSTIMESTAMP,                                     ");
+            sb.AppendLine("   CD_KSNSYA   = :USER_ID,                                         ");
+            sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                                       ");
+            sb.AppendLine(" WHERE                                                             ");
+            sb.AppendLine("       CD_KAISYA = :CD_KAISYA                                      ");
+            sb.AppendLine("   AND CD_VCL    = :CD_VCL                                         ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_VCL", vehicleId);
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":USER_ID", UserId);
+                cmd.Add(":PROGRAM_ID", ProgramId);
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
         #endregion
     }
 }

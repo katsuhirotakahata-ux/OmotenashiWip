@@ -108,5 +108,43 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="cstmrd"></param>
         /// <returns></returns>
         int CountCustomer(string kaisyaCd, string tenpoCd, decimal cstmrd);
+
+        /// <summary>
+        /// 初期ステータス登録　駐車エリアコード取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        int IsPAreaCd(string kaisyaCd, decimal vehicleId);
+
+        /// <summary>
+        /// 初期ステータス登録　車両情報登録
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="pAreaCd"></param>
+        /// <returns></returns>
+        int CreateVehicle(string kaisyaCd, string tenpoCd, decimal rttCd, decimal vehicleId, string pAreaCd);
+
+        /// <summary>
+        /// 初期ステータス登録　車両情報更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="pAreaCd"></param>
+        /// <returns></returns>
+        int UpdateVehicleData(string kaisyaCd, decimal rttCd, decimal vehicleId, string pAreaCd);
+
+        /// <summary>
+        /// 初期ステータス登録　車両ステータスの来店通知ID更新
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <returns></returns>
+        int UpdateVehicleCdRtt(string kaisyaCd, decimal rttCd, decimal vehicleId);
     }
 }

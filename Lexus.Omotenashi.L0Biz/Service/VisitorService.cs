@@ -51,7 +51,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="arg">受付情報データクラス</param>
         /// <param name="txn">トランザクション</param>
         /// <returns>終了コード</returns>
-        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd)
+        public int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal vehicleId, string pAreaCd)
         {
             Log.Trace(string.Format("SetInitStatus Begin. kaisyaCd:{0}, tenpoCd:{1}, rttCd:{2}, CstmrCd:{3}"
                                    , kaisyaCd, tenpoCd, rttCd, cstmrCd));
@@ -63,6 +63,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (String.IsNullOrEmpty(tenpoCd))
                 throw new ArgumentException("Argment Err (tenpoCd)");
+
+            if (String.IsNullOrEmpty(pAreaCd))
+                throw new ArgumentException("Argment Err (pAreaCd)");
 
             //初期店内エリアCDを取得
             string tareaCd = null;
@@ -96,13 +99,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             //同伴者ステータステーブルに未登録の顧客IDを取得
             var setCstmr = GetCustomersList(rttCd);
 
-            if(setCstmr.Count != 0){
-                for(int i = 0 ;i < setCstmr.Count ;i++){
+            if (setCstmr.Count != 0)
+            {
+                for (int i = 0; i < setCstmr.Count; i++)
+                {
                     //未登録の顧客IDを同伴者テーブルに追加
                     CreateCustomer(kaisyaCd, tenpoCd, setCstmr[i].cstmrCd);
                 }
             }
-           
+
             //初期店内エリアCDが取得できた場合呈茶指示登録APIを呼び出す
             if (tareaCd != null)
             {
@@ -113,6 +118,29 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 ret = ServiceContext.TeicyaService.SetSiji(kaisyaCd, tenpoCd, new ServingInstructInfo[] { sevInfo });
             }
+
+            // 車両ステータステーブルに当該車両IDのレコードが存在するか確認する
+            int result = DbContext.VisitorRepository.IsPAreaCd(kaisyaCd, vehicleId);
+
+            // レコードが存在しない場合は、レコードを作成する
+            if (result == 0)
+            {
+                // 車両ステータステーブル登録
+                DbContext.VisitorRepository.CreateVehicle(kaisyaCd, tenpoCd, rttCd, vehicleId, pAreaCd);
+            }
+            // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLである場合、内容を初期値に更新する
+            else if (result == 1)
+            {
+                // 車両ステータステーブルを初期値で更新
+                DbContext.VisitorRepository.UpdateVehicleData(kaisyaCd, rttCd, vehicleId, pAreaCd);
+            }
+            // レコードが存在し、かつ車両ステータス．駐車エリアコードがNULLでない場合、来店通知IDを更新する
+            else
+            {
+                // 車両ステータステーブルの来店通知IDを更新
+                DbContext.VisitorRepository.UpdateVehicleCdRtt(kaisyaCd, rttCd, vehicleId);
+            }
+
             Log.Trace(string.Format("SetInitStatus End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return ret;
 

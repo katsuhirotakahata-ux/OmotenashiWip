@@ -22,6 +22,14 @@
                 var obj = { valueType: $('#valueType').val(), kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30601_2_vcl').val(), rtt: $('#AC9L30601_2_rtt').val(), siji: $('#AC9L30601_2_siji').val(), syain: $('#AC9L30601_2_syain').val() }
                 post('DebugApi/AC9L30601_1', obj);
             });
+            $("#AC9L30312").on('click', function () {  // ステータス初期登録
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30312_vcl').val(), rtt: $('#AC9L30312_rtt').val(), cstmr: $('#AC9L30312_cstmr').val(), parea: $('#AC9L30312_parea').val() }
+                post('DebugApi/AC9L30312', obj);
+            });
+            $("#AC9L30408").on('click', function () {  // エリア空き情報取得
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val() }
+                post('DebugApi/AC9L30408', obj);
+            });
 
             function post(controller, data) {
 
@@ -110,6 +118,21 @@
                 </select></div>
             <div class="mItemTitle">応対社員    </div><div><input type="text" class="mItemValue" id="AC9L30601_2_syain" value="" /></div>
             <div style="width:525px"></div>
+        </div>
+
+        <div class="tr"> <!-- ステータス初期登録 -->
+            <div class="mTitle">ステータス初期登録   </div><div id="AC9L30312" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="AC9L30312_rtt" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">顧客ＩＤ    </div><div><input type="text" class="mItemValue" id="AC9L30312_cstmr" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">車両ＩＤ　　</div><div><input type="text" class="mItemValue" id="AC9L30312_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle" style="width:180px">駐車エリアコード</div><div><input type="text" class="mItemValue" id="AC9L30312_parea" value="" /></div>
+            <div style="width:500px"></div>
+
+        </div>
+
+        <div class="tr"> <!-- エリア空き情報取得 -->
+            <div class="mTitle">エリア空き情報取得   </div><div id="AC9L30408" class="mbtn"><div></div>送信</div>
+            <div style="width:1510px"></div>
         </div>
     </div>
 

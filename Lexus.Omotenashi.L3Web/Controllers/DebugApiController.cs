@@ -114,7 +114,78 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion
 
+        #region ステータス初期登録
+        /// <summary>
+        /// ステータス初期登録
+        /// </summary>
+        public ActionResult AC9L30312(string kaisya, string tenpo, decimal vcl, decimal rtt, decimal cstmr, string parea)
+        {
+            //this.Model = this.UserInfo;
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, kaisya, tenpo));
 
+            L0ServiceContext l0Service = new L0ServiceContext("AC9L30312", this.Context);
+
+            try
+            {
+                this.Context.Start();
+
+                // ステータス初期登録
+                var ret = l0Service.VisitorService.SetInitStatus(kaisya, tenpo, rtt, cstmr, vcl, parea);
+
+                this.Context.Success();
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, kaisya, tenpo));
+                return Json(ret, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                this.Context.Abort();
+
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
+            }
+        }
+        #endregion
+
+        #region エリア空き情報取得
+        /// <summary>
+        /// エリア空き情報取得API
+        /// </summary>
+        public ActionResult AC9L30408(string kaisya, string tenpo)
+        {
+            var ck = new CommonKey()
+            {
+                KaisyaCd = kaisya,
+                TenpoCd = tenpo
+            };
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            var ret = new List<ParkingInfo>();
+            try
+            {
+                // 更新処理
+                ret = Context.parkingArea.Get(ck);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Json(ret, JsonRequestBehavior.AllowGet);
+        }
+        #endregion
 
 
 
@@ -269,38 +340,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
             }
             return View(this.Model);
-        }
-
-        /// <summary>
-        /// ステータス初期登録
-        /// </summary>
-        public ActionResult SetInitStatus()
-        {
-            this.Model = this.UserInfo;
-
-            try
-            {
-                this.Context.Start();
-                L0ServiceContext a = new L0ServiceContext("AC9L30312", this.Context);
-
-                CommonKey ck = new CommonKey();
-                ck.KaisyaCd = "L3";
-                ck.TenpoCd = "301";
-
-                var rttCd = 13031201;
-                var cstmrCd = 13031201;
-
-                // ステータス初期登録
-                var ret = a.VisitorService.SetInitStatus(ck.KaisyaCd, ck.TenpoCd, rttCd, cstmrCd);
-                this.Context.Success();
-                return Json(ret, JsonRequestBehavior.AllowGet);
-            }
-            catch (Exception ex)
-            {
-                this.Context.Abort();
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                return Json(ex.Message, JsonRequestBehavior.AllowGet);
-            }
         }
 
         /// <summary>
