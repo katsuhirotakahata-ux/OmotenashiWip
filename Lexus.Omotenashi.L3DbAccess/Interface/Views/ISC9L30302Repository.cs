@@ -141,5 +141,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="syainCd"></param>
         /// <returns></returns>
         string GetLayoutId(string kaisyaCd, string tenpoCd, string syainCd);
+
+        /// <summary>
+        /// 応対中客をカウント
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        int CountOutaiVisitor(string kaisyaCd, string tenpoCd, string syainCd);
     }
 }
