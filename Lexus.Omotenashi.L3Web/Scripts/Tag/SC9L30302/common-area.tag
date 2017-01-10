@@ -223,7 +223,10 @@
         <!-- 上スクロールボタン -->
         <div class="L30302-scroll-up"
              disable="{!isScroll}"
-             onclick="{_onClickUp}">
+             onclick="{_onClickUp}"
+             onmousedown="{_onMouseDownUp}"
+             onmouseup="{_onMouseUpUp}"
+             onmouseleave="{_onMouseLeaveUp}">
             <img class="L30302-scroll-image L30302-scroll-image-up" show="{isScroll}"
                  src="image/UpArrow1.png"></img>
         </div>
@@ -243,7 +246,10 @@
         <!-- 下スクロール -->
         <div class="L30302-scroll-down"
              disable="{!isScroll}"
-             onclick="{_onClickDown}">
+             onclick="{_onClickDown}"
+             onmousedown="{_onMouseDownDown}"
+             onmouseup="{_onMouseUpDown}"
+             onmouseleave="{_onMouseLeaveDown}">
             <img class="L30302-scroll-image L30302-scroll-image-down" show="{isScroll}"
                  src="image/UpArrow1.png"></img>
         </div>
@@ -654,16 +660,29 @@
          e.preventDefault();
      }
 
+     self.scrollUpTimer = null;
+     self.scrollDownTimer = null;
      /**
       * 上スクロールボタンクリック
       */
      self._onClickUp = function(e) {
          self._scrollUp();
+     };
+     self._onMouseDownUp = function(e) {
+         self.scrollUpTimer = setInterval(function() {
+            self._scrollUp();
+         }, 250);
      }
+     self._onMouseUpUp = function(e) {
+         clearInterval(self.scrollUpTimer);
+     };
+     self._onMouseLeaveUp = function(e) {
+         clearInterval(self.scrollUpTimer);
+     };
 
      self._scrollUp = function() {
          var cur = $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop();
-         $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur - 20);
+         $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur - 60);
          /*
          self.scrollIndex--;
          if (self.scrollIndex < 0)
@@ -678,10 +697,21 @@
      self._onClickDown = function(e) {
          self._scrollDown();
      };
+     self._onMouseDownDown = function(e) {
+         self.scrollDownTimer = setInterval(function() {
+             self._scrollDown();
+         }, 250);
+     };
+     self._onMouseUpDown = function(e) {
+         clearInterval(self.scrollDownTimer);
+     };
+     self._onMouseLeaveDown = function(e) {
+         clearInterval(self.scrollDownTimer);
+     };
 
      self._scrollDown = function() {
          var cur = $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop();
-         $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur + 20);
+         $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur + 60);
          /*
          self.scrollIndex++;
          if (self.scrollIndex > self.lastIndex) {
