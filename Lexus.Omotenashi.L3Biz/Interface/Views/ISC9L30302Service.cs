@@ -99,7 +99,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        IEnumerable<string> GetAreaCode(CommonKey ck, int rttId);
+        IEnumerable<string> GetAreaCode(CommonKey ck, int rttId, bool includeOut);
         /// <summary>
         /// TODOステータス設定
         /// </summary>

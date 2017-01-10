@@ -39,6 +39,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
                 throw new ArgumentException("");
             }
         }
+
+        public override int GetHashCode()
+        {
+            return base.GetHashCode();
+        }
     }
 
     public interface ISC9L30302Repository
@@ -120,8 +125,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="tenpoCd"></param>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
+        /// <param name="includeOut">退店済を結果に含めるかのフラグ</param>
         /// <returns></returns>
-        IEnumerable<string> GetAreaCode(string kaisyaCd, string tenpoCd, int rttId);
+        IEnumerable<string> GetAreaCode(string kaisyaCd, string tenpoCd, int rttId, bool includeOut);
         /// <summary>
         /// 呈茶不要区分をチップ単位で取得する
         /// </summary>

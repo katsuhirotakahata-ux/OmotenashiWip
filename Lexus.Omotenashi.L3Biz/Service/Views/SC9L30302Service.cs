@@ -907,11 +907,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="rttId"></param>
         /// <param name="chipNo"></param>
+        /// <param name="includeOut"></param>
         /// <returns></returns>
-        public IEnumerable<string> GetAreaCode(CommonKey ck, int rttId)
+        public IEnumerable<string> GetAreaCode(CommonKey ck, int rttId, bool includeOut)
         {
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAreaCode"));
-            return DbContext.SC9L30302.GetAreaCode(ck.KaisyaCd, ck.TenpoCd, rttId);
+            return DbContext.SC9L30302.GetAreaCode(ck.KaisyaCd, ck.TenpoCd, rttId, includeOut);
         }
 
         /// <summary>

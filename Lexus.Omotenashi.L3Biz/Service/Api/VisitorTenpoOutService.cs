@@ -134,7 +134,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             visitor.CdRtt = registOutside.RttCd;
 
             int count = 0;
-            decimal customerID = 0M;
 
             // 対象チップの区分取得
             SqlTraceLog(LogDiv.SQL_START, "GetChipKbn");
