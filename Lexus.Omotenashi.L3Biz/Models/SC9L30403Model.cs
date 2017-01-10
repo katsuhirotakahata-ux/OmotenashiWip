@@ -29,7 +29,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 駐車場名称
         /// </summary>
-        [Column("MJ_PANAME")]
+        [Column("MJ_PANAMEP")]
         public string MjPaname { get; set; }
 
         /// <summary>

@@ -52,6 +52,7 @@
         ondragenter="{onDrag}"
         ondragend="{onDragEnd}"
         ondragleave="{onDragLeave}"
+        onclick="{onClick}"
         style="width: {opts.width}; height: {opts.height};">
         <div class="L30402-row">
             <span class="L30402-font-normal L30402-atom">{carModel}</span>
@@ -83,6 +84,7 @@
         var data = self.app.areas[opts.areacd].carList.find(function(item, index, array) {
             return item.carId == self.carId;
         });
+        self.rttId = data.rttId;
         self.carModel = data.carModel;
         self.carColor = data.carColor;
         self.carNo = data.carNo;
@@ -131,6 +133,12 @@
         };
 
         self.onDragLeave = function(e) {
-        }
+        };
+
+        self.onClick = function(e) {
+            self.app.ev.trigger('DetailPopup', {
+                rttId: self.rttId
+            });
+        };
     </script>
 </car-chip>

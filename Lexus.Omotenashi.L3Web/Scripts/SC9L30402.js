@@ -9,7 +9,7 @@
 //
 
 /**
- *グローバル変数
+ * グローバル変数
  */
 
 // 画面処理
@@ -24,7 +24,23 @@ var L30402Model;
 
     L30402 = {
         MIXIN: 'App',
-        FUNC_ID: 'SC9L30402'
+        FUNC_ID: 'SC9L30402',
+        POPUP: 'popupFrame',
+
+        /**
+         * 車両検索結果一覧から呼び出される
+         */
+        sendSelectedViechleInfo: function (vehicleId) {
+        },
+
+        /**
+         * 子ウインドウからクローズに呼び出される処理
+         * @param {bool} updated - 更新フラグ
+         */
+        closePopup: function (updated) {
+            L3Common.closePopup(L30402.POPUP);
+            gPushQueue.StartMonitor();
+        }
     };
 
     L30402Model = {
@@ -48,7 +64,22 @@ var L30402Model;
             /**
              * 固定表示用の駐車場エリアコード
              */
-            FixedAreaCode: ''
+            FixedAreaCode: '',
+
+            Screen: {
+                /**
+                 * 詳細画面
+                 */
+                Detail: '',
+                /**
+                 * 駐車不可台数設定
+                 */
+                Setting: '',
+                /**
+                 * 車両検索
+                 */
+                Search: '',
+            }
         },
 
         API: {
@@ -91,7 +122,10 @@ var L30402Model;
             d.promise();
             self.updateAreaList()
             .done(function () {
-                self.updateAreaData();
+                var areas = [L30402Model.Setting.FixedAreaCode];
+                areas.push($('#L30402-select-area-tag').attr('area'));
+
+                self.updateAreaData(areas);
             })
             .done(function () {
                 var p = self.updateKaisoList();
@@ -105,9 +139,9 @@ var L30402Model;
 
         /**
          * エリアデータ更新
+         * @param {Array.<string>} areaCd - エリアコード配列
          */
-        self.updateAreaData = function (areaCd) {
-            var areas = [L30402Model.Setting.FixedAreaCode];
+        self.updateAreaData = function (areas) {
             var p = L3Common.post(L30402Model.API.GetAreaData, areas);
             p.done(function (res) {
                 for(var key in res) {
@@ -126,6 +160,10 @@ var L30402Model;
         self.updateAreaList = function() {
             var p = L3Common.post(L30402Model.API.GetAreaInfo);
             p.done(function (res) {
+                var selArea = $('#L30402-select-area-tag');
+                if (selArea.attr('area') == '') {
+                    selArea.attr('area', res[0].areaCd);
+                }
                 $.each(res, function (index, item) {
                     self.app.areas[item.areaCd] = item;
                 });
@@ -149,13 +187,60 @@ var L30402Model;
         /*
          * 駐車不可台数設定画面表示
          */
-        self.popupSetting = function() {
+        self.popupSetting = function () {
+            gPushQueue.StopMonitor();
+            var url = L30402Model.Setting.Screen.Setting;
+            L3Common.openPopup({
+                id: L30402.POPUP,
+                size: [917, 630],
+                posi: ['10', '33'],
+                src: url,
+                zidx: 999
+            });
+        };
+
+        /**
+         * 車両検索ポップアップ
+         */
+        self.popupSearch = function () {
+            gPushQueue.StopMonitor();
+            var url = L30402Model.Setting.Screen.Search;
+            L3Common.openPopup({
+                id: L30402.POPUP,
+                size: [917, 630],
+                posi: ['10', '33'],
+                src: url,
+                zidx: 999
+            });
         };
 
         /**
          * 動作選択ダイアログ表示
          */
         self.popupOperationSelect = function() {
+        };
+
+        /**
+         * お客様詳細ポップアップ
+         * @param {string} cdKaisya - 会社コード
+         * @param {string} cdTenpo - 店舗コード
+         * @param {string} cdRtt - 来店通知ID
+         * @param {string} chipNo - チップNo
+         */
+        self.popupVisitorDetail = function (cdKaisya, cdTenpo, cdRtt, chipNo) {
+            gPushQueue.StopMonitor();
+            var url = L30402Model.Setting.Screen.Detail +
+                '?cdKaisya=' + encodeURIComponent(cdKaisya) +
+                '&cdTenpo=' + encodeURIComponent(cdTenpo) +
+                '&cdRtt=' + encodeURIComponent(cdRtt) +
+                '&chipNo=' + encodeURIComponent(chipNo);
+            L3Common.openPopup({
+                id: L30402.POPUP,
+                size: [1080, 1920],
+                posi: ['0', '0'],
+                src: url,
+                zidx: 999
+            });
         };
     };
 })();
@@ -279,6 +364,9 @@ var app = {
  */
 var statuses = [ '待', '預', '外', '納' ];
 
+/**
+ * ページ読み込み完了時処理
+ */
 $(function () {
     app.ev = riot.observable();
 
@@ -305,5 +393,24 @@ $(function () {
         ///////////////////
         riot.mixin(L30402.MIXIN, app);
         riot.mount('*');
+    });
+
+    app.ev.on('ClickArea', function (e) {
+        $('#L30402-select-area-tag').attr('area', e.parea);
+        biz.updateAreaData([e.parea]);
+    });
+
+    app.ev.on('DetailPopup', function (arg) {
+        biz.popupVisitorDetail(L30402Model.Setting.CdKaisya, L30402Model.Setting.CdTenpo, arg.rttId, 1);
+    });
+
+    app.ev.on('SettingPopup', function () {
+        biz.popupSetting();
+    });
+
+    app.ev.on('SearchPopup', function () {
+    });
+
+    app.ev.on('BackToDetail', function () {
     });
 });

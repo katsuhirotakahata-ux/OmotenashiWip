@@ -38,12 +38,13 @@
 
     <div class="L3-Drop-Shadow L30402-area-chip"
          ondrageneter="{onDrag}" ondragover="{onDrag}" ondragleave="{onDrag}"
-         ondrop="{onDrop}">
+         ondrop="{onDrop}"
+         onclick="{onClick}">
         <div class="L30402-flex-center" style="width: 80%;">
             <span class="L30402-font-large">{areaName}</span>
         </div>
         <span>|</span>
-        <div class="L30402-flex-center L30402-capacity L30402-capacity-normal" style="width: 20%;">
+        <div class="L30402-flex-center L30402-capacity {capacityClass}" style="width: 20%;">
             <span>{rest}</span>
         </div>
     </div>
@@ -55,6 +56,18 @@
         self.areaName = area.areaName;
         self.rest = area.rest;
 
+        switch(area.vacant) {
+            case '2':
+                self.capacityClass = 'L30402-capacity-normal';
+                break;
+            case '1':
+                self.capacityClass = 'L30402-capacity-warning';
+                break;
+            case '0':
+                self.capacityClass = 'L30402-capacity-over';
+                break;
+        }
+
         self.onDrag = function(e) {
             if (e.preventDefault)
                 e.preventDefault();
@@ -64,6 +77,12 @@
             var str = e.dataTransfer.getData('text');
             var data = JSON.parse(str);
             console.log(data);
+        };
+
+        self.onClick = function(e) {
+            self.app.ev.trigger('ClickArea', {
+                parea: self.opts.area
+            });
         };
     </script>
 </area-chip>

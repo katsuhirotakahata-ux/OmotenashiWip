@@ -57,7 +57,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         public string PcName { get; set; }
 
         /// <summary>
-        /// 駐車場名称(AppkeWatch表示名称)
+        /// 駐車場名称(AppleWatch表示名称)
         /// </summary>
         [Column("MJ_PANAMEA")]
         public string AppName { get; set; }

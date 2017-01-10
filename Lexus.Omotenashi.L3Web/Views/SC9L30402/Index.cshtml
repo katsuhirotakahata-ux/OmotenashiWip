@@ -29,6 +29,9 @@
         L30402Model.API.GetAreaInfo = '@Url.Action("GetAreaInfo")';
         L30402Model.API.GetAreaData = '@Url.Action("GetAreaData")';
         L30402Model.API.GetKaisoList = '@Url.Action("GetKaisoList")';
+
+        L30402Model.Setting.Screen.Detail = '@Url.Action("Index", "SC9L30303")';    // お客様詳細画面
+        L30402Model.Setting.Screen.Setting = '@Url.Action("Index", "SC9L30403")';    // 駐車不可台数設定画面
     </script>
 }
 
@@ -37,18 +40,18 @@
         <div class="L30402-head-left">
             <!-- 検索 -->
             <div class="L30402-row">
-                <input style="height: 48px; width: 300px;" type="text">
-                <div class="L30402-search-btn">&#128269;</div>
+                <input style="height: 48px; width: 300px; font-size: 28px;" type="text">
+                <div class="L30402-search-btn" onclick="app.ev.trigger('SearchPopup')">&#128269;</div>
             </div>
         </div>
         <div class="L30402-head-right">
             <!-- 戻る -->
-            <div class="L30402-head-btn">
+            <div class="L30402-head-btn" onclick="app.ev.trigger('BackToDetail')">
                 <span class="L30402-font-small">戻る</span>
                 <span class="L30402-font-large" style="align-self: center; font-size: 36px;">↩</span>
             </div>
             <!-- 設定 -->
-            <div class="L30402-head-btn">
+            <div class="L30402-head-btn" onclick="app.ev.trigger('SettingPopup')">
                 <span class="L30402-font-small" style="align-self: flex-start;">設定</span>
                 <span class="L30402-font-large" style="align-self: center; font-size: 36px;">&#x26ed;</span>
             </div>
@@ -68,25 +71,11 @@
         </div>
         <!-- 選択エリア -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 29.5%;">
-            <!-- タイトル -->
-            <div class="L3-Drop-Shadow L30402-area-title">
-                <span id="L30402-select-area-title">2F</span>
-            </div>
-            <!-- -->
-            <div class="L30402-list-container">
-                <car-chip-list area="01" width="652"></car-chip-list>
-            </div>
+            <car-chip-list id="L30402-select-area-tag" area="" width="652"></car-chip-list>
         </div>
         <!-- 固定エリア -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 18.5%;">
-            <!-- タイトル -->
-            <div class="L3-Drop-Shadow L30402-area-title">
-                <span>1F</span>
-            </div>
-            <!-- -->
-            <div class="L30402-list-container">
-                <car-chip-list area="@ViewBag.FixedAreaCode" width="440"></car-chip-list>
-            </div>
+            <car-chip-list area="@ViewBag.FixedAreaCode" width="440"></car-chip-list>
         </div>
         <!-- 回送車 -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 15%;">

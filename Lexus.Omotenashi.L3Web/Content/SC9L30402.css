@@ -40,6 +40,7 @@
     background-color: silver;
     border-radius: 5px;
     color: gold;
+    cursor: pointer;
     display: flex;
     flex-direction: column;
     margin: 5px;
@@ -48,10 +49,11 @@
 
 .L30402-search-btn {
     align-items: center;
-    display: flex;
     background-color: royalblue;
     border-radius: 5px;
     color: white;
+    cursor: pointer;
+    display: flex;
     flex-direction: column;
     height: 48px;
     justify-content: center;

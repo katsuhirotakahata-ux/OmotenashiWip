@@ -26,6 +26,27 @@ namespace Lexus.Omotenashi.Common.Constant
         #region API定数
         public static class API_CONST
         {
+            /// <summary>
+            /// 駐車エリアコード有無区分
+            /// </summary>
+            public static class KB_ISPAREA
+            {
+                /// <summary>
+                /// 0:レコード無し
+                /// </summary>
+                public const int NO_RECORD = 0;
+
+                /// <summary>
+                /// 1:レコード有り、駐車エリアコード無し
+                /// </summary>
+                public const int RECORD_ONLY = 1;
+
+                /// <summary>
+                /// 2:レコード有り、駐車エリアコード有り
+                /// </summary>
+                public const int RECORD = 2;
+
+            }
         }
         #endregion
 

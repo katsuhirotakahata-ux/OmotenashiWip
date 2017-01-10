@@ -21,18 +21,26 @@
     }
     </style>
 
-    <div class="L30402-scroll-btn-parent">
-        <div class="L30402-scroll-btn">
-        </div>
+    <!-- タイトル -->
+    <div class="L3-Drop-Shadow L30402-area-title">
+        <span id="L30402-select-area-title">
+        {(L3Common.isNullOrEmpty(areaName) || areaName == '') ? '------' : areaName}
+        </span>
     </div>
-    <div class="L30402-car-chip-list" ondrop="{onDrop}" ondragenter="{onDrag}" ondragover="{onDrag}"
-         ondragleave="{onDrag}" style="width: {width}px;">
-        <div class="L30402-car-chip-list-scroll" style="width: {width + 17}px;">
-            <car-chip each="{car in cars}" areacd="{parent.area}" carid="{car.carId}" width="196px" height="auto"></car-chip>
+    <div class="L30402-list-container">
+        <div class="L30402-scroll-btn-parent">
+            <div class="L30402-scroll-btn">
+            </div>
         </div>
-    </div>
-    <div class="L30402-scroll-btn-parent">
-        <div class="L30402-scroll-btn">
+        <div class="L30402-car-chip-list" ondrop="{onDrop}" ondragenter="{onDrag}" ondragover="{onDrag}"
+             ondragleave="{onDrag}" style="width: {width}px;">
+            <div class="L30402-car-chip-list-scroll" style="width: {width + 17}px;">
+                <car-chip each="{car in cars}" areacd="{parent.area}" carid="{car.carId}" width="196px" height="auto"></car-chip>
+            </div>
+        </div>
+        <div class="L30402-scroll-btn-parent">
+            <div class="L30402-scroll-btn">
+            </div>
         </div>
     </div>
 
@@ -42,6 +50,7 @@
         self.area = opts.area;
         self.width = parseInt(opts.width);
         self.height = opts.height;
+        self.areaName = self.app.areas[self.area].areaName;
 
         self.cars = self.app.areas[self.area].carList;
 
@@ -57,6 +66,10 @@
         };
 
         self.app.ev.on('UpdateCarList', function(arg) {
+            self.update();
+            self.area = opts.area;
+            self.areaName = self.app.areas[self.area].areaName;
+            self.cars = self.app.areas[self.area].carList;
             self.update();
         });
     </script>

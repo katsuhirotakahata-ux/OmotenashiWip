@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 @"-- 駐車不可台数設定(SC9L30403)
                 SELECT
                   CD_PAREA,
-                  MJ_PANAME,
+                  MJ_PANAMEP,
                   NU_CAPACITY,
                   NU_DISABLE
                 FROM

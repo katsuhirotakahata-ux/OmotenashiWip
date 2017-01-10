@@ -493,20 +493,21 @@ namespace Lexus.Omotenashi.L0DbAccess
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_VCL", vehicleId);
 
+                // 取得結果に応じて、返り値を返す
                 using (DataTable dt = new DataTable())
                 {
                     Fill(dt, cmd);
 
                     // レコードが存在しない場合
                     if (dt.Rows.Count == 0)
-                        return 0;
+                        return L3Constant.API_CONST.KB_ISPAREA.NO_RECORD;
 
                     // レコードが存在し、レコード内の駐車エリアコードがNullの場合
                     if (dt.Rows[0][0] == DBNull.Value)
-                        return 1;
+                        return L3Constant.API_CONST.KB_ISPAREA.RECORD_ONLY;
 
                     // レコードが存在し、レコード内の駐車エリアコードがNullでない場合
-                    return 2;
+                    return L3Constant.API_CONST.KB_ISPAREA.RECORD;
                 }
             }
         }

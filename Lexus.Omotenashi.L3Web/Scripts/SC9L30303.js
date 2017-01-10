@@ -267,6 +267,10 @@ var L30303Const;
             if (parent.L30305 != null) {
                 setTimeout(function () { parent.L30305.closePopup(bool) }, 10);
             }
+
+            if (parent.L30402 != null) {
+                parent.L30402.closePopup(bool);
+            }
         },
 
         /*

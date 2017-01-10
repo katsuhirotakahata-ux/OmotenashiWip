@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -28,6 +30,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
     public class SC9L30402Service :  BaseService<L3ServiceContext, L3DbAccessContext>, ISC9L30402Service
     {
         /// <summary>
+        /// 機能ID
+        /// </summary>
+        private readonly string FUNC_ID = "SC9L30402";
+
+        /// <summary>
         /// ステータス文字
         /// </summary>
         private readonly string[] statuses = new[] { "待", "預", "外", "納" };
@@ -48,10 +55,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public IEnumerable<SC9L30402Model.AreaInfo> GetAreaInfo(CommonKey ck)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var pi = ServiceContext.parkingArea.Get(ck); 
             foreach (var row in DbContext.SC9L30402.GetAreaInfo(ck.KaisyaCd, ck.TenpoCd))
             {
-                var availabe = ServiceContext.parkingArea.Get(ck);
-                var res = new SC9L30402Model.AreaInfo(row.AreaName, row.PAreaCd, availabe.Count);
+                var item = pi.Single(i => i.CdArea == row.PAreaCd);
+                var res = new SC9L30402Model.AreaInfo(row.AreaName, row.PAreaCd, item.EmptyCount);
+                res.vacant = item.VacantKb;
                 res.order = row.DispOrder;
                 yield return res;
             }
@@ -64,40 +75,36 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public IDictionary<string, IList<SC9L30402Model.CarInfo>> GetAreaData(CommonKey ck, IList<string> areaCds)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
             var dict = new Dictionary<string, IList<SC9L30402Model.CarInfo>>();
 
-            foreach (var i in Enumerable.Range(0, 20))
+            var res = DbContext.SC9L30402.GetAreaData(ck.KaisyaCd, areaCds);
+
+            foreach (var row in res)
             {
                 var ci = new SC9L30402Model.CarInfo();
 
-                ci.carId = i;
-                ci.firstName = "名前";
-                ci.lastName = "苗字";
-                ci.carModel = "LS";
-                ci.carColor = "黒";
-                ci.carNo = "02" + i.ToString().PadLeft(2, '0');
-                ci.purpose = "洗車";
-                ci.status = statuses[i % statuses.Count()];
-                ci.workStatusCode = i % 5;
-                ci.date = "12/14";
-                ci.time = "10:" + i.ToString().PadLeft(2, '0');
-                ci.orderDate = "12/14";
-                ci.orderTime = "10:" + i.ToString().PadLeft(2, '0');
-                ci.redirectTime = "12:" + i.ToString().PadLeft(2, '0');
-                ci.staffName = "スタッフ" + i + "姓";
+                ci.carId = row.VehicleId;
+                ci.rttId = row.CdRtt;
+                ci.firstName = row.CustomerMei;
+                ci.lastName = row.CustomerSei;
+                ci.carModel = row.CarModel ?? "--";
+                ci.carColor = row.CarColor ?? "--";
+                ci.carNo = row.CarNumber ?? "----";
+                ci.purpose = row.Purpose ?? "--";
+                ci.status = statuses[0 % statuses.Count()];
+                ci.workStatusCode = row.WorkStatus;
+                ci.date = row.ReturnDate == null ? "----/--" : row.ReturnDate.Insert(6, "/").Insert(4, "/");
+                ci.time = row.ReturnTime == null ? "--:--" : row.ReturnTime.Insert(2, ":");
+                ci.orderDate = row.KaisoSijiDate.ToString("yyyy/MM");
+                ci.orderTime = row.KaisoSijiDate.ToString("HH:mm");
+                ci.redirectTime = "12:" + 0.ToString().PadLeft(2, '0');
+                ci.staffName = row.KaisoSyain;
 
-                if (i < 5)
-                {
-                    if (!dict.ContainsKey("01"))
-                        dict["01"] = new List<SC9L30402Model.CarInfo>();
-                    dict["01"].Add(ci);
-                }
-                else
-                {
-                    if (!dict.ContainsKey("02"))
-                        dict["02"] = new List<SC9L30402Model.CarInfo>();
-                    dict["02"].Add(ci);
-                }
+                if (!dict.ContainsKey(row.PAreaCd))
+                    dict[row.PAreaCd] = new List<SC9L30402Model.CarInfo>();
+                dict[row.PAreaCd].Add(ci);
             }
 
             return dict;
@@ -108,27 +115,29 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         /// <param name="ck"></param>
         /// <returns></returns>
-        public IEnumerable<SC9L30402Model.CarInfo> GetKaisoList(CommonKey ck)
+        public IEnumerable<SC9L30402Model.RedirectInfo> GetKaisoList(CommonKey ck)
         {
-            foreach (var i in Enumerable.Range(0, 16))
-            {
-                var ci = new SC9L30402Model.CarInfo();
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-                ci.carId = i;
-                ci.firstName = "名前";
-                ci.lastName = "苗字";
-                ci.carModel = "LS";
-                ci.carColor = "黒";
-                ci.carNo = "02" + i.ToString().PadLeft(2, '0');
-                ci.purpose = "洗車";
-                ci.status = statuses[i % statuses.Count()];
-                ci.workStatusCode = i % 5;
+            var res = DbContext.SC9L30402.GetKaisoList(ck.KaisyaCd);
+
+            foreach (var i in res)
+            {
+                var ci = new SC9L30402Model.RedirectInfo();
+
+                ci.carId = i.VehicleId;
+                ci.firstName = i.CustomerMei;
+                ci.lastName = i.CustomerSei;
+                ci.carModel = i.CarModel;
+                ci.carColor = i.CarColor;
+                ci.carNo = i.CarNumber;
+                ci.purpose = i.Purpose ?? " ";
                 ci.date = "12/14";
-                ci.time = "10:" + i.ToString().PadLeft(2, '0');
-                ci.orderDate = "12/14";
-                ci.orderTime = "10:" + i.ToString().PadLeft(2, '0');
-                ci.redirectTime = "12:" + i.ToString().PadLeft(2, '0');
-                ci.staffName = "スタッフ" + i + "姓";
+                ci.time = "10:00";
+                ci.orderDate = i.KaisoSijiDate.ToString("yyyy/MM");
+                ci.orderTime = i.KaisoSijiDate.ToString("HH:mm");
+                ci.redirectTime = "12:00";
+                ci.staffName = i.KaisoSyain;
 
                 yield return ci;
             }
