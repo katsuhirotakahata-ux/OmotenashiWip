@@ -102,15 +102,21 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       ON
                         L225T.MJ_UMOKUTEKI = L103M.MJ_MOKUP
                       LEFT JOIN
-                        TVWL012T L012T
+                        (SELECT
+                           CD_CSTMR,
+                           CD_KOTEI,
+                           MJ_RYUUI
+                         FROM
+                           TVWL012T
+                         WHERE
+                           TVWL012T.CD_KOTEI = :kotei) L012T
                       ON
                         L010T.CD_CSTMR = L012T.CD_CSTMR
                       WHERE
                              L010T.CD_KAISYA = :kaisyaCd
                         AND (L225T.CD_TENPO  = :tenpoCd OR L225T.CD_TENPO IS NULL)
                         AND (L225T.CD_RTT    = :rttId   OR L225T.CD_RTT IS NULL)
-                        AND  L010T.CD_CSTMR  = :cstmrCd
-                        AND (L012T.CD_KOTEI  = :kotei   OR L012T.CD_KOTEI IS NULL)";
+                        AND  L010T.CD_CSTMR  = :cstmrCd";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
@@ -131,7 +137,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.CarName = dt.Rows[0]["MJ_SYASYU"].ToString();
                     result.Color = dt.Rows[0]["MJ_COLOR"].ToString();
                     result.Purpose = dt.Rows[0]["MJ_MOKUA"].ToString();
-                    result.Note = dt.AsEnumerable().Select(r => r["MJ_RYUUI"].ToString()).Aggregate((a, b) => a + b);
+                    result.Note = string.Join(",", dt.AsEnumerable().Select(r => r["MJ_RYUUI"].ToString()));
                 }
 
                 return result;
