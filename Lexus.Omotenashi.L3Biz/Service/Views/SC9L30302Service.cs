@@ -972,17 +972,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetAllVisitors"));
             var allVisitors = this.DbContext.SC9L30302.GetAllVisitors(ck.KaisyaCd, ck.TenpoCd);
 
-            var visitors = GetVisitorInfo(ck, allVisitors.Select(row => new ChipKey(row.CdRtt, row.NoRchip))).ToList();
-            foreach (SC9L30302Repository.Visitor_DTO row in allVisitors)
+            // 来店者が存在する場合はエリアに紐づける
+            if (allVisitors.Count() > 0)
             {
-                var tarea = row.CdTArea;
-                if (dict.ContainsKey(tarea)) {
-                    dict[tarea].visitors.Add(visitors.First(v => v.id == row.CdRtt && v.chipNo == row.NoRchip));
+                var visitors = GetVisitorInfo(ck, allVisitors.Select(row => new ChipKey(row.CdRtt, row.NoRchip))).ToList();
+                foreach (SC9L30302Repository.Visitor_DTO row in allVisitors)
+                {
+                    var tarea = row.CdTArea;
+                    if (dict.ContainsKey(tarea))
+                    {
+                        dict[tarea].visitors.Add(visitors.First(v => v.id == row.CdRtt && v.chipNo == row.NoRchip));
+                    }
                 }
-            }
-            foreach (var kv in dict)
-            {
-                dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderByDescending(v => v.teaServing));
+                foreach (var kv in dict)
+                {
+                    dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderByDescending(v => v.teaServing));
+                }
             }
             return dict.Values;
         }
