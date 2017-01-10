@@ -375,6 +375,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.KJ_KYAYOBI2,
                         L225T.MJ_SYASYU,
                         L225T.MJ_COLOR,
+                        L225T.MJ_RTMOKUTEKI,    -- 来店通知来店目的名称
                         L225T.CD_UMOKUTEKI,
                         L225T.MJ_UMOKUTEKI,
                         L225T.CD_TODOID,

@@ -805,7 +805,7 @@ var closePopUpTeicyaJisseki;
             self.log.info('9999', 'START: GetAllData()');
             var p = self._get(L30302Model.Setting.Action.GetAllData);
             p.done(function (data) {
-            self.log.info('9999', 'DONE: GetAllData()');
+                self.log.info('9999', 'DONE: GetAllData()');
                 // 取得した店内エリア情報を画面用クラスに詰め替え
                 $.each(data, function (i, area) {
                     area.isLoading = true;
@@ -822,6 +822,8 @@ var closePopUpTeicyaJisseki;
                         area.isLoading = false;
                         app.ev.trigger(L30302.EVENT.UPDATE_AREA, area.areaCd);
                     }
+                });
+                q.always(function () {
                 });
             });
             return p;
