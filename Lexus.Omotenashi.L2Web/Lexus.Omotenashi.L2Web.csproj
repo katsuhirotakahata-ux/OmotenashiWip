@@ -153,6 +153,7 @@
     <Compile Include="Controllers\SC9L20124Controller.cs" />
     <Compile Include="Controllers\SC9L20125Controller.cs" />
     <Compile Include="Controllers\SC9L20145Controller.cs" />
+    <Compile Include="Controllers\SC9L20138Controller.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -276,6 +277,7 @@
     <Content Include="Content\Management.css" />
     <Content Include="Content\SC9L20124.css" />
     <Content Include="Content\SC9L20125.css" />
+    <Content Include="Content\SC9L20138.css" />
     <Content Include="Content\SC9L20145.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
@@ -455,8 +457,10 @@
     <Content Include="Scripts\SC9L20116.js" />
     <Content Include="Scripts\SC9L20121.js" />
     <Content Include="Scripts\SC9L20124.js" />
+    <Content Include="Scripts\SC9L20138.js" />
     <Content Include="Scripts\SC9L20145.js" />
     <Content Include="Sound\003.mp3" />
+    <None Include="Views\SC9L20138\Index.cshtml" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
@@ -505,6 +509,7 @@
     <Content Include="Views\SC9L20145\_Detail.cshtml">
       <SubType>Code</SubType>
     </Content>
+    <Content Include="Views\SC9L20138\_Detail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
