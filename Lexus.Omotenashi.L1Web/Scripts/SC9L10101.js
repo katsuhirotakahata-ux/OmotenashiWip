@@ -140,7 +140,7 @@ SC9L10101.setReservationList = function(data) {
     }
     chip.append('<div class="chip-notice"><div class="chip-consideration">' + caution + '</div><div class="chip-vip">' + toku + '</div><div class="chip-eCare">' + eCare + '</div></div>');
     var todo = '';
-    if (item.CdTodoid) {
+    if (item.KbTodo != '0') {
       todo = '<img src="' + SC9L10101.todoImg + '" style="height:80%"/>';
     }
     var cake = '';

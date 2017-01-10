@@ -202,10 +202,10 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string CdRtt { get; set; }
 
         /// <summary>
-        /// ToDoID
+        /// ToDoフラグ
         /// </summary>
-        [Column("CD_TODOID")]
-        public string CdTodoid { get; set; }
+        [Column("KB_TODO")]
+        public string KbTodo { get; set; }
 
         /// <summary>
         /// 誕生日フラグ
