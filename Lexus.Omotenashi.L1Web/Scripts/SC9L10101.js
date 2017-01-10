@@ -127,7 +127,7 @@ SC9L10101.setReservationList = function(data) {
     }
     chip.append('<div class="chip-responsible"><div class="chip-tenpo-name">' + (item.KjHantenpo || '') + '</div><div class="chip-sc">' + scName + '</div><div class="chip-service">' + serviceName + '</div></div>');
     var caution = '';
-    if (item.CdRyui) {
+    if (item.KbRyui != '0') {
       caution = '<img src="' + SC9L10101.cautionImg + '" style="height:80%"/>';
     }
     var toku = '';

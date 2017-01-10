@@ -166,10 +166,10 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string KjMeka { get; set; }
 
         /// <summary>
-        /// 留意事項
+        /// 留意事項フラグ
         /// </summary>
-        [Column("CD_RYUI")]
-        public string CdRyui { get; set; }
+        [Column("KB_RYUI")]
+        public string KbRyui { get; set; }
 
         /// <summary>
         /// VIPフラグ
