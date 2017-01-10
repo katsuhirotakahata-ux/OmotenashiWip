@@ -55,19 +55,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 回送指示
         /// </summary>
         /// <returns></returns>
-        public ActionResult AC9L30601_1(string aKaisya, string aTenpo, decimal vcl, decimal? aRtt, string aSiji, string aOrg, string aDst)
+        public ActionResult AC9L30601_1(string valueType, string aKaisya, string aTenpo, decimal vcl, decimal? aRtt, string aSiji, string aOrg, string aDst)
         {
             this.Model = this.UserInfo;
             try
             {
                 this.Context.Start();
 
-                string kaisya = IsString(aKaisya, false);
-                string tenpo = IsString(aTenpo, false);
+                bool stringType = false;
+                if (valueType == "1")
+                    stringType = true;
+
+                string kaisya = IsString(aKaisya, stringType);
+                string tenpo = IsString(aTenpo, stringType);
                 decimal? rtt = aRtt;
-                string siji = IsString(aSiji, false);
-                string org = IsString(aOrg, false);
-                string dst = IsString(aDst, false);
+                string siji = IsString(aSiji, stringType);
+                string org = IsString(aOrg, stringType);
+                string dst = IsString(aDst, stringType);
 
                 //L0ServiceContext L0 = new L0ServiceContext(this.Context.ProgramId, this.Context);
                 CommonKey cmnkey = new CommonKey();
@@ -82,7 +86,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 kSiji.prevParkingArea = org;
                 kSiji.nextParkingArea = dst;
                 this.Context.kaiso.SetKaisoSiji(cmnkey, kSiji);
-
                 this.Context.Success();
                 return Json("OK", JsonRequestBehavior.AllowGet);
             }

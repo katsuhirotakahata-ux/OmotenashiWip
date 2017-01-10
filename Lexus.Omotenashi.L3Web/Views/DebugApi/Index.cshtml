@@ -15,11 +15,11 @@
         $(function () {
 
             $("#AC9L30601_1").on('click', function () {  // 回送指示
-                var obj = { aKaisya: $('#kaisya').val(), aTenpo: $('#tenpo').val(), vcl: $('#AC9L30601_1_vcl').val(), aRtt: $('#AC9L30601_1_rtt').val(), aSiji: $('#AC9L30601_1_siji').val(), aOrg: $('#AC9L30601_1_org').val(), aDst: $('#AC9L30601_1_dst').val() }
+                var obj = { valueType: $('#valueType').val(), aKaisya: $('#kaisya').val(), aTenpo: $('#tenpo').val(), vcl: $('#AC9L30601_1_vcl').val(), aRtt: $('#AC9L30601_1_rtt').val(), aSiji: $('#AC9L30601_1_siji').val(), aOrg: $('#AC9L30601_1_org').val(), aDst: $('#AC9L30601_1_dst').val() }
                 post('DebugApi/AC9L30601_1', obj);
             });
             $("#AC9L30601_2").on('click', function () {  // 回送応対
-                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30601_2_vcl').val(), rtt: $('#AC9L30601_2_rtt').val(), siji: $('#AC9L30601_2_siji').val(), syain: $('#AC9L30601_2_syain').val()}
+                var obj = { valueType: $('#valueType').val(), kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30601_2_vcl').val(), rtt: $('#AC9L30601_2_rtt').val(), siji: $('#AC9L30601_2_siji').val(), syain: $('#AC9L30601_2_syain').val() }
                 post('DebugApi/AC9L30601_1', obj);
             });
 
@@ -75,6 +75,12 @@
             <div style="display: inline-block; margin-left: 55px;">店舗コード</div>
             <div style="display: inline-block; margin-left: 25px;">
                 <input type="text" style="font-size: 18pt; height: 28px; width: 80px;" id="tenpo" value="77 " /></div>
+            <div style="display: inline-block; margin-left: 55px;">パラメータType</div>
+            <div style="display: inline-block; margin-left: 25px;">
+                <select class="ddp" id="valueType" >
+                    <option value="0">0:null</option>
+                    <option value="1">1:String.Empty</option>
+                </select></div>
         </div>
         
         <div class="tr"> <!-- 回送指示 -->
@@ -85,7 +91,8 @@
             <div><select class="ddp" id="AC9L30601_1_siji" >
                     <option value="0">0:回送指示 登録</option>
                     <option value="1">1:回送指示 取消</option>
-                    <option value="2">2:Error</option>
+                    <option value="2">2:Value Error</option>
+                    <option value="">null:パラメータエラー</option>
                 </select></div>
             <div class="mItemTitle">回送元      </div><div><input type="text" class="mItemValue" id="AC9L30601_1_org" value="" /></div>
             <div class="mItemTitle">回送先      </div><div><input type="text" class="mItemValue" id="AC9L30601_1_dst" value="" /></div>

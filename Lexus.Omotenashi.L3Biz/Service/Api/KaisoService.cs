@@ -124,8 +124,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 入力チェック
             if (Util.IsNullOrEmpty(ck.KaisyaCd))
                 throw new ArgumentException("Argment Err (" + FUNC_ID + " KaisyaCd)");
-            if (Siji == null)
-                throw new ArgumentException("Argment Err (" + FUNC_ID + " KaisoSiji)");
             if (Util.IsNullOrEmpty(Siji.operationKb))
                 throw new ArgumentException("Argment Err (" + FUNC_ID + " operationKb)");
 
@@ -150,6 +148,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     strSiji = L3Constant.DB.KB_KAISOST.NONE;
                     strSijiHistory = L3Constant.DB.KB_KSSIJI.SIJI_CANCEL;
                     break;
+                default:                      // 処理パターン無し：パラメータエラー
+                    throw new ArgumentException("Argment Err (" + FUNC_ID + " operationKb："+ Siji.operationKb + ")");
             }
 
             DateTime nowTime = DateTime.Now;
