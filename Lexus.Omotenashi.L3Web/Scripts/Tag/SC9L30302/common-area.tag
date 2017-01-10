@@ -490,7 +490,10 @@
                      }
                      else {
                          setTimeout(function () {
-                             visitor.teaServing = '1';
+                             if (visitor.teaServing != '1') {
+                                visitor.teaServing = '1';
+                                self.refresh();
+                             }
                          }, nt.getTime() - now.getTime());
                      }
                  }
