@@ -150,5 +150,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="syainCd"></param>
         /// <returns></returns>
         int CountOutaiVisitor(string kaisyaCd, string tenpoCd, string syainCd);
+
+        /// <summary>
+        /// 来店に紐づけられた応対社員コードを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        string GetOutaiSyainCode(string kaisyaCd, string tenpoCd, decimal rttId);
     }
 }
