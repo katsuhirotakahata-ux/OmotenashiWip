@@ -27,6 +27,6 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// 回送車リスト取得
         /// </summary>
         /// <returns></returns>
-        IEnumerable<SC9L30402Model.CarInfo> GetKaisoList(CommonKey ck);
+        IEnumerable<SC9L30402Model.RedirectInfo> GetKaisoList(CommonKey ck);
     }
 }

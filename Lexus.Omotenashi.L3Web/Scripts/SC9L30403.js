@@ -246,4 +246,10 @@ $(function () {
     $('[id*=L30403-Minus-]').on('click', function () {
         L30403.onbtnMinus(this);
     });
+
+    // タイトルバーの閉じるボタン
+    $('#L3_btnPopUpClose').on('click', function () {
+        // ポップアップを閉じる
+        parent.L30402.closePopup(false);
+    });
 });

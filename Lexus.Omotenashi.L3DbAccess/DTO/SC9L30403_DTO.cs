@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// 駐車場名称
         /// </summary>
-        [Column("MJ_PANAME")]
+        [Column("MJ_PANAMEP")]
         public string MjPaname { get; set; }
 
         /// <summary>

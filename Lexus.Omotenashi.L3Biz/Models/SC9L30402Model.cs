@@ -30,6 +30,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public int order { get; set; }
             /// <summary>
+            /// 空き台数区分
+            /// </summary>
+            public string vacant { get; set; }
+            /// <summary>
             /// 車両IDリスト
             /// </summary>
             public IList<string> carList { get; set; }
@@ -57,31 +61,35 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <summary>
             /// 車両ID
             /// </summary>
-            public int carId {get; set;}
+            public decimal carId { get; set; }
+            /// <summary>
+            /// 来店通知ID
+            /// </summary>
+            public decimal rttId { get; set; }
             /// <summary>
             /// 車名
             /// </summary>
-            public string carModel {get; set;}
+            public string carModel { get; set; }
             /// <summary>
             /// 車色
             /// </summary>
-            public string carColor {get; set;}
+            public string carColor { get; set; }
             /// <summary>
             /// 整理番号
             /// </summary>
-            public string carNo {get; set;}
+            public string carNo { get; set; }
             /// <summary>
             /// お客様名
             /// </summary>
-            public string firstName {get; set;}
+            public string firstName { get; set; }
             /// <summary>
             /// お客様姓
             /// </summary>
-            public string lastName {get; set;}
+            public string lastName { get; set; }
             /// <summary>
             /// 引渡予定日
             /// </summary>
-            public string date  { get; set; }
+            public string date { get; set; }
             /// <summary>
             /// 引渡予定時間
             /// </summary>
@@ -89,15 +97,15 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <summary>
             /// 目的
             /// </summary>
-            public string purpose  { get; set; }
+            public string purpose { get; set; }
             /// <summary>
             /// 作業状態
             /// </summary>
-            public string status  { get; set; }
+            public string status { get; set; }
             /// <summary>
             /// 作業状態コード
             /// </summary>
-            public int workStatusCode  { get; set; }
+            public string workStatusCode { get; set; }
             /// <summary>
             /// 回送指示日
             /// </summary>
@@ -127,6 +135,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public class RedirectInfo {
             /// <summary>
+            /// 車両ID
+            /// </summary>
+            public decimal carId { get; set; }
+            /// <summary>
             /// 車名
             /// </summary>
             public string carModel { get; set; }
@@ -139,9 +151,49 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string carNo { get; set; }
             /// <summary>
-            /// お客様氏名
+            /// お客様名
             /// </summary>
-            public string name { get; set; }
+            public string firstName { get; set; }
+            /// <summary>
+            /// お客様姓
+            /// </summary>
+            public string lastName { get; set; }
+            /// <summary>
+            /// 引渡予定日
+            /// </summary>
+            public string date { get; set; }
+            /// <summary>
+            /// 引渡予定時間
+            /// </summary>
+            public string time { get; set; }
+            /// <summary>
+            /// 目的
+            /// </summary>
+            public string purpose { get; set; }
+            /// <summary>
+            /// 作業状態
+            /// </summary>
+            public string status { get; set; }
+            /// <summary>
+            /// 作業状態コード
+            /// </summary>
+            public string workStatusCode { get; set; }
+            /// <summary>
+            /// 回送指示日
+            /// </summary>
+            public string orderDate { get; set; }
+            /// <summary>
+            /// 回送指示時間
+            /// </summary>
+            public string orderTime { get; set; }
+            /// <summary>
+            /// 回送時間
+            /// </summary>
+            public string redirectTime { get; set; }
+            /// <summary>
+            /// 回送者
+            /// </summary>
+            public string staffName { get; set; }
         };
     }
 }
