@@ -437,9 +437,9 @@
                     {
                         <div class="visResistArea">
                             <div>登録時間</div>
-                            <input type="text" class="visitResistTxt" readonly="readonly" value="@Model.GetDisplayValueOfTime(item.DtUketsike)" />
+                            <input type="text" class="visitResistTxt Ellipsis" readonly="readonly" value="@Model.GetDisplayValueOfTime(item.DtUketsike)" />
                             <div>登録者</div>
-                            <input type="text" class="visitResistTxt" readonly="readonly" value="@item.kjUkesya" />
+                            <input type="text" class="visitResistTxt Ellipsis" readonly="readonly" value="@item.kjUkesya" />
                         </div>
                         <div class="visDeleteArea">
                             <input type="button" class="deleteCancel" value="削除取消" />
@@ -449,9 +449,9 @@
                     {
                         <div class="visResistArea">
                             <div>登録時間</div>
-                            <input type="text" class="visitResistTxt" readonly="readonly" value="@Model.GetDisplayValueOfTime(item.DtHttr)" />
+                            <input type="text" class="visitResistTxt Ellipsis" readonly="readonly" value="@Model.GetDisplayValueOfTime(item.DtHttr)" />
                             <div>登録者</div>
-                            <input type="text" class="visitResistTxt" readonly="readonly" value="@item.KjHttrmei" />
+                            <input type="text" class="visitResistTxt Ellipsis" readonly="readonly" value="@item.KjHttrmei" />
                         </div>
                         <div class="visDeleteArea">
                             <input type="button" class="hitutiCancel" value="非通知解除" />
@@ -463,9 +463,9 @@
                     <!-- 店内エリア/退店エリア -->
                     <div class="visWaitingArea">
                         <div>来店時間</div>
-                        <input type="text" class="visitWaitingTxt" readonly="readonly" value="@Model.GetDisplayValueOfTime(item.DtUketsike)" />
+                        <input type="text" class="visitWaitingTxt Ellipsis" readonly="readonly" value="@Model.GetDisplayValueOfTime(item.DtUketsike)" />
                         <div>受付者</div>
-                        <input type="text" class="visitWaitingTxt" readonly="readonly" value="@item.kjUkesya" />
+                        <input type="text" class="visitWaitingTxt Ellipsis" readonly="readonly" value="@item.kjUkesya" />
                     </div>
                     <div class="visBottonArea visBottonAreaStore">
                         <input type="button" class="detailBtn" value="詳　細" />
