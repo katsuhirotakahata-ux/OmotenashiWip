@@ -1,17 +1,16 @@
-﻿using System;
-using System.Data;
+﻿using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
-using Lexus.Omotenashi.L3Biz.DTO;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3DbAccess
 {
     public partial class L3DbAccessContext : BaseDbAccessContext
     {
         private ISC9L30406Repository _SC9L30406 = null;
-        public ISC9L30406Repository ISC9L30406
+        public ISC9L30406Repository SC9L30406
         {
             get { return _SC9L30406 ?? (_SC9L30406 = new SC9L30406Repository(this)); }
         }
@@ -92,6 +91,86 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
             this.Fill(dt, command);
             return dt;
+        }
+
+        /// <summary>
+        /// 動作選択画面: 車両情報取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <returns></returns>
+        public SC9L30406_DTO GetVehicleInfo(string kaisyaCd, decimal vclCd)
+        {
+            DbCommand cmd = Connection.CreateCommand();
+            cmd.CommandText =
+                @"-- 動作選択画面: 車両情報取得(SC9L30406)
+                SELECT
+                  L306T.KB_KAISOST,
+                  L306T.CD_RTT,
+                  L225T.KJ_RIKUSIM,
+                  L225T.KB_NOSYASYU,
+                  L225T.CD_NOGYOTAI,
+                  L225T.NO_NOSEIRI,
+                  L225T.MJ_SYASYU,
+                  L225T.MJ_COLOR,
+                  L225T.KB_ONAJI,
+                  L225T.KN_OKYAKUSE,
+                  L225T.KN_OKYAKUME,
+                  L225T.KN_SIYOSEI,
+                  L225T.KN_SIYOMEI
+                FROM
+                  TVWL306T L306T
+                LEFT JOIN TVWL225T L225T
+                       ON L306T.CD_RTT = L225T.CD_RTT
+                WHERE
+                      L306T.CD_KAISYA = :CD_KAISYA
+                  AND L306T.CD_VCL    = :CD_VCL";
+            
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_VCL", vclCd);
+
+            var dt = new DataTable();
+            Fill(dt, cmd);
+
+            var dto = new SC9L30406_DTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+
+            return dto;
+        }
+
+        /// <summary>
+        /// 動作選択画面: 駐車場名称(PC表示名称)取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="pAreaCd">駐車エリアコード</param>
+        /// <returns></returns>
+        public string GetPanamep(string kaisyaCd, string tenpoCd, string pAreaCd)
+        {
+            DbCommand cmd = Connection.CreateCommand();
+            cmd.CommandText =
+                @"-- 動作選択画面: 駐車場名称(PC表示名称)取得(SC9L30406)
+                SELECT
+                  MJ_PANAMEP
+                FROM
+                  TVWL306M
+                WHERE
+                      CD_KAISYA = :CD_KAISYA
+                  AND CD_TENPO  = :CD_TENPO
+                  AND CD_PAREA  = :CD_PAREA";
+
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_PAREA", pAreaCd);
+
+            var dt = new DataTable();
+            Fill(dt, cmd);
+
+            if (dt.Rows.Count > 0)
+            {
+                return dt.Rows[0][0].ToString();
+            }
+            return null;
         }
         #endregion
     }
