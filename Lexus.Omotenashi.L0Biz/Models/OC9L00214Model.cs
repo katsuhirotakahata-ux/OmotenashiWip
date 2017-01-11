@@ -25,7 +25,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public void SetRepositoryDto(OC9L00214DTO para)
         {
-            this.mjMokuteki = para.mjMokuteki;
+            if (para.mjMokuteki != null) 
+            {
+                // 来店通知来店目的名称には目的が複数ある場合は'/'区切りで登録されているため先頭を表示する
+                string[] wMokuteki = para.mjMokuteki.Split('/');
+                if (wMokuteki.Length > 0)
+                    this.mjMokuteki = wMokuteki[0];
+            }
+
             this.mjNyusyukko = para.mjNyusyukko;
             this.DtDelivery = para.ddModori;
             this.TmDelivery = para.tmModori;
