@@ -167,8 +167,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// 顔通知ID
         /// </summary>
-        [Column("CD_KAOTUTI")]
-        public decimal CdKaotuti { get; set; }
+        //[Column("CD_KAOTUTI")]
+        //public decimal CdKaotuti { get; set; }
 
         /// <summary>
         /// 顧客ID
@@ -179,8 +179,8 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// 続柄区分
         /// </summary>
-        [Column("KB_ZOKUGARA")]
-        public string KbZokugara { get; set; }
+        //[Column("KB_ZOKUGARA")]
+        //public string KbZokugara { get; set; }
 
         /// <summary>
         /// 顔画像(S)パス
