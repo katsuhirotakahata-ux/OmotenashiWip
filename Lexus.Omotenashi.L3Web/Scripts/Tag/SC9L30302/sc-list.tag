@@ -104,6 +104,8 @@
       * ドラッグエンターイベント
       */
      self._onDragEnter = function(e) {
+         e.preventUpdate = true;
+
          if (e.dataTransfer.effectAllowed == 'move')
              e.preventDefault();
          else
@@ -114,6 +116,8 @@
       * ドロップイベント
       */
      self._onDrop = function(e) {
+         e.preventUpdate = true;
+
          if (e.dataTransfer.effectAllowed == 'move') {
              var text = e.dataTransfer.getData('text');
              var data = JSON.parse(text);

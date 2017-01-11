@@ -729,12 +729,15 @@ var closePopUpTeicyaJisseki;
                         });
                     q.done(function (res) {
                         if (res instanceof Array) {
-                            self.findChip(rttId, chipNo).companionImages = res;
-                            app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
-                                {
-                                    rttId: rttId,
-                                    chipNo: chipNo
-                                });
+                            var chip = self.findChip(rttId, chipNo);
+                            if (chip != null) {
+                                chip.companionImages = res;
+                                app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
+                                    {
+                                        rttId: rttId,
+                                        chipNo: chipNo
+                                    });
+                            }
                         }
                     });
                 });
@@ -762,12 +765,15 @@ var closePopUpTeicyaJisseki;
                                 });
                             q.done(function (res) {
                                 if (res instanceof Array) {
-                                    self.findChip(rttId, chipNo).companionImages = res;
-                                    app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
-                                        {
-                                            rttId: rttId,
-                                            chipNo: chipNo
-                                        });
+                                    var chip = self.findChip(rttId, chipNo);
+                                    if (chip != null) {
+                                        chip.companionImages = res;
+                                        app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
+                                            {
+                                                rttId: rttId,
+                                                chipNo: chipNo
+                                            });
+                                    }
                                 }
                             });
                         });
@@ -967,7 +973,7 @@ var closePopUpTeicyaJisseki;
                 var r = area.visitors.find(function (visitor) {
                     return visitor.id == rttId && visitor.chipNo == chipNo;
                 });
-                if (r != undefined)
+                if (!L3Common.isNullOrEmpty(r))
                     return r;
             }
             return null;
@@ -1485,7 +1491,7 @@ $(function () {
     app.ev.on('CombineVisitor', function (data) {
         var dlg = $('#L30302-confirm-dialog').dialog({
             resizable: false,
-            height: "auto",
+            height: 'auto',
             width: 400,
             modal: true,
             buttons: {
@@ -1509,7 +1515,7 @@ $(function () {
                         biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
                     });
 
-                    $(this).dialog("close");
+                    $(this).dialog('close');
                 },
                 'いいえ': function () {
                     // お客様位置登録API実行
@@ -1524,7 +1530,7 @@ $(function () {
                     m.fail(function (jqXHR, textStatus, errorThrown) {
                         biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
                     });
-                    $(this).dialog("close");
+                    $(this).dialog('close');
                 }
             }
         });

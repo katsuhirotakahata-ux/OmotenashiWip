@@ -121,6 +121,8 @@
       * ドラッグ開始イベント
       */
      self._onDragStart = function(e) {
+         e.preventUpdate = true;
+
          self.app.setDragging(true);
          e.dataTransfer.effectAllowed = 'link';
          var data = {
@@ -136,6 +138,8 @@
       * ドラッグ終了イベント
       */
      self._onDragEnd = function(e) {
+         e.preventUpdate = true;
+
          self.app.setDragging(false);
          self.app.ev.trigger('UpdateAll', null);
      };
@@ -144,6 +148,8 @@
       * ドラッグエンターイベントハンドラ
       */
      self._onDragEnter = function(e) {
+         e.preventUpdate = true;
+
          if (e.dataTransfer.effectAllowed == 'move')
              e.preventDefault();
          else
@@ -154,6 +160,8 @@
       * クリックイベントハンドラ
       */
      self._onClick = function(e) {
+         e.preventUpdate = true;
+
          var data = {
              scId: self.id,
              name: self.name
