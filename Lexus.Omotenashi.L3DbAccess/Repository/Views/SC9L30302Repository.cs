@@ -861,7 +861,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 cmd.CommandText =
                     @"-- お客様行先管理画面
                       SELECT
-                        L224V.CD_VLAYOUT
+                        NVL(L224V.CD_VLAYOUT, '0')
                       FROM
                         TVWL224V L224V
                       WHERE
