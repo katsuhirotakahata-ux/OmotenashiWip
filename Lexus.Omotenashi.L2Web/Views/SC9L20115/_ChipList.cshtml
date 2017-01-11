@@ -286,11 +286,11 @@
                                 // 戻り予定日
                                 if (string.IsNullOrWhiteSpace(item.DdUmodori))
                                 {
-                                    <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdHkyotei)"/>
+                                    <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdHkyotei, true)"/>
                                 }
                                 else
                                 {
-                                    <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdUmodori)"/>
+                                    <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdUmodori, true)"/>
                                 }
 
                                 // 戻り予定時間
@@ -368,11 +368,11 @@
                                 // 戻り予定日
                                 if (string.IsNullOrWhiteSpace(item.DdUmodori))
                                 {
-                                    <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdHkyotei)"/>
+                                    <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdHkyotei, true)"/>
                                 }
                                 else
                                 {
-                                    <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdUmodori)"/>
+                                    <input type="text" class="visitTimeTxt hkYoteiDate hkYoteiDateActive" value="@Model.GetHikitoriDate(item.DdUmodori, true)"/>
                                 }
 
                                 // 戻り予定時間
@@ -402,7 +402,7 @@
                                 <div class="btn-waitoutsite" data-matiazukbn="1">待ち</div>
                                 <div class="btn-waitoutsite active" data-matiazukbn="2">外出</div>
                             }
-                            <input type="text" class="visitTimeTxt hkYoteiDate" readonly="readonly" value="@Model.GetHikitoriDate(item.DdUmodori)"/>
+                            <input type="text" class="visitTimeTxt hkYoteiDate" readonly="readonly" value="@Model.GetHikitoriDate(item.DdUmodori, false)"/>
                             <input type="text" class="visitTimeTxt hkYoteiTime" readonly="readonly" value="@Model.GetHikitoriTime(item.TmUmodori)" />
                         }
                     </div>
