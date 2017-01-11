@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             dto.CdKaisya = CdKaisya;
             dto.CdTenpo = CdTenpo;
             dto.DtYoyaku = DtYoyaku ?? string.Empty;
-            dto.TmYotei = TmYotei ?? "0000";
+            dto.TmYotei = string.IsNullOrEmpty(TmYotei) ? "0000" : TmYotei;
             dto.CdMokuteki = CdMokuteki ?? string.Empty;
             dto.MjMokup = MjMokuP ?? string.Empty;
             dto.CdNyushukko = CdNyusyukko ?? string.Empty;
@@ -87,6 +87,21 @@ namespace Lexus.Omotenashi.L0Biz.Models
             dto.CdCstmr = (CdCstmr == 0) ? string.Empty : CdCstmr.ToString();
             dto.CdRtt = (CdRtt == 0) ? string.Empty : CdRtt.ToString();
             return dto;
+        }
+
+        /// <summary>
+        /// 予約情報Modelを取得します。
+        /// </summary>
+        /// <returns></returns>
+        public ReservationModel GetReservationModel()
+        {
+            ReservationModel model = new ReservationModel();
+            model.CdYoyaku = (CdYoyaku == 0) ? string.Empty : CdYoyaku.ToString();
+            model.MjMokup = MjMokuP ?? string.Empty;
+            model.CdMokuteki = CdMokuteki ?? string.Empty;
+            model.DtYoyaku = DtYoyaku ?? string.Empty;
+            model.TmYotei = string.IsNullOrEmpty(TmYotei) ? "0000" : TmYotei;
+            return model;
         }
 
         /// <summary>

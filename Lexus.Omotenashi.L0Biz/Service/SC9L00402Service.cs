@@ -447,21 +447,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             };
 
             // 予約情報の取得
-            // 登録NO業態コード(半角カナ変換)
-            string NoGyotaiCdReg = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
-                        Microsoft.VisualBasic.VbStrConv.Katakana |
-                        Microsoft.VisualBasic.VbStrConv.Narrow,
-                        0x411);
-            // 登録NO整理番号(左0埋め)
-            string NoSeiriNoReg = noSeiriNo.PadLeft(4, '0');
-            List<TVWL101TDTO> reservationEntityList = new List<TVWL101TDTO>();
-            List<ReservationModel> resInfoList;
-            // ※予定リスト取得はナンバー情報がかけていると日付けのみ検索するのでチェック
+            List<ReservationModel> resInfoList = null;
             if (!string.IsNullOrWhiteSpace(rikusimKj)
                 && !string.IsNullOrWhiteSpace(noSyasyuKb)
-                && !string.IsNullOrWhiteSpace(NoGyotaiCdReg)
-                && !string.IsNullOrWhiteSpace(NoSeiriNoReg))
+                && !string.IsNullOrWhiteSpace(noGyotaiCd)
+                && !string.IsNullOrWhiteSpace(noSeiriNo))
             {
+                // 登録番号が全て存在する場合、登録番号で予約を検索
+
+                // 登録NO業態コード(半角カナ変換)
+                string NoGyotaiCdReg = Microsoft.VisualBasic.Strings.StrConv(noGyotaiCd,
+                            Microsoft.VisualBasic.VbStrConv.Katakana |
+                            Microsoft.VisualBasic.VbStrConv.Narrow,
+                            0x411);
+                // 登録NO整理番号(左0埋め)
+                string NoSeiriNoReg = noSeiriNo.PadLeft(4, '0');
 
                 resInfoList = this.ServiceContext.Reservation.GetReservationList(
                         kaisyaCd,
@@ -471,9 +471,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         noSyasyuKb,
                         NoGyotaiCdReg,
                         NoSeiriNoReg);
+            }
+            else if ((OutCdVcl != null && OutCdVcl != 0) && (OutCdCstmr != null && OutCdCstmr != 0))
+            {
+                // 顧客ID・車両IDが存在する場合は、顧客ID・車両IDにて予約を検索
+                resInfoList = this.ServiceContext.Reservation.GetReservationList(
+                            kaisyaCd,
+                            tenpoCd,
+                            DateTime.Now.Date.ToString("yyyyMMdd"),
+                            (decimal)OutCdVcl,
+                            (decimal)OutCdCstmr);
+            }
 
+            List<TVWL101TDTO> reservationEntityList = new List<TVWL101TDTO>();
+            if (resInfoList != null && resInfoList.Any())
+            {
                 // TODO:顧客ID/車両IDで検索できるAPIへ変更すること（暫定：予約来店済みの場合も取得できるので、未来店のものに絞る）
-                foreach (ReservationModel item in resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null) )
+                foreach (ReservationModel item in resInfoList.Where(model => model.CdStatus == "01" || model.CdStatus == null))
                 {
                     // 予定リストテーブルEntityを生成
                     reservationEntityList.Add(new TVWL101TDTO()
@@ -523,8 +537,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         TmHkyotei = item.TmHkyotei
                     });
                 }
+                
             }
-
 
             var resultCode = "0";
             try
