@@ -267,7 +267,7 @@ OC9L00213.setModel = function (data) {
             url: OC9L00213.controllerPath + '/CopyFaceChip',
             data: visitorInfo,
             success: function (data) {
-                alert("コピーチップを作成しました。");
+                $("#OCPL00213-Info-Message").dialog("open");
                 dfd.resolve();
             },
             error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -275,7 +275,25 @@ OC9L00213.setModel = function (data) {
                 dfd.reject('同伴者分割に失敗: ' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
             }
         });
+
         return dfd.promise();
+    });
+
+    // チップ分割時のInformationMessageダイアログ
+    $("#OCPL00213-Info-Message").dialog({
+        modal: true,
+        title: "Information",
+        autoOpen: false,
+        resizable: false,
+        draggable: false,
+        closeText:"",
+        width: 600,
+        height: 300,
+        buttons: {
+        　"OK": function () {
+          　$(this).dialog("close");
+          }
+        }
     });
 }
 
