@@ -560,6 +560,12 @@ SC9L10101.openGraphDialog = function() {
  * グラフ画面を閉じます。
  */
 SC9L10101.closeGraphDialog = function() {
+  // iFrame削除前にbodyのテキストボックスにフォーカスを移す
+  var dummyText = $('<input type="text" />');
+  $('body').append(dummyText);
+  dummyText.focus();
+  dummyText.remove();
+
   $('#' + SC9L10101.graphDialogId).hide();
 
   setTimeout(function() {
@@ -619,6 +625,12 @@ SC9L10101.openDetailsDialog = function(parameter, mode) {
  * 予約詳細画面を登録して閉じます。
  */
 SC9L10101.registDetailsDialog = function() {
+  // iFrame削除前にbodyのテキストボックスにフォーカスを移す
+  var dummyText = $('<input type="text" />');
+  $('body').append(dummyText);
+  dummyText.focus();
+  dummyText.remove();
+
   $('#' + SC9L10101.detailsDialogId).hide();
 
   setTimeout(function() {
@@ -636,6 +648,12 @@ SC9L10101.registDetailsDialog = function() {
  * @param {number} cstmrCd - 顧客ID
  */
 SC9L10101.cancelDetailsDialog = function(vclCd, cstmrCd) {
+  // iFrame削除前にbodyのテキストボックスにフォーカスを移す
+  var dummyText = $('<input type="text" />');
+  $('body').append(dummyText);
+  dummyText.focus();
+  dummyText.remove();
+
   $('#' + SC9L10101.detailsDialogId).hide();
 
   setTimeout(function() {
