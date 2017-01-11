@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// 車両ID
         /// </summary>
-        [Column("VehicleId")]
+        [Column("CD_VCL")]
         public decimal VehicleId { get; set; }
 
         /// <summary>
@@ -96,14 +96,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //データ取得
             try
             {
-                List<VehiclePosiInfoT_DTO> list = new List<VehiclePosiInfoT_DTO>();
+                List<VehiclePosiInfoT_DTO> dtoList = new List<VehiclePosiInfoT_DTO>();
 
                 Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetVehiclePosiInfo"));
-                list = this.DbContext.vehiclePosiInfo.GetVehicleArea(ck.KaisyaCd, ck.TenpoCd, vehicleId);
+                dtoList = this.DbContext.vehiclePosiInfo.GetVehicleArea(ck.KaisyaCd, ck.TenpoCd, vehicleId);
                 Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetVehiclePosiInfo"));
-               
 
-
+                List<VehiclePosiInfo> list = new List<VehiclePosiInfo>();
+                DbUtil.SetDTOListValueFromDTOList<VehiclePosiInfo, VehiclePosiInfoT_DTO>(list, dtoList);
 
                 return list;
 
@@ -111,7 +111,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             catch (Exception ex)
             {
                 Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, UserId, ReturnCode.ERR_SEQUENCE, ex));
-                throw new ArgumentException("Argment Err (" + FUNC_ID + ":GetVehiclePosiInfo CommonKey)");
+                throw new ArgumentException("Argment Err (" + FUNC_ID + ":GetVehiclePosiInfo)");
             }
         }
 

@@ -1,4 +1,5 @@
-﻿using Lexus.Omotenashi.L3Biz.Service;
+﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Biz.Interface.Api
@@ -13,9 +14,9 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Api
         /// 車両位置情報取得
         /// </summary>
         /// <param name="ck">共通キークラス</param>
-        /// <param name="vehicleInfo">車両情報クラス</param>
+        /// <param name="vehicleId">車両情報クラス</param>
         /// <returns>車両位置情報クラス</returns>
-        VehiclePosiInfo[] GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleInfo);
+        List<VehiclePosiInfo> GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleId);
 
     }
 }
