@@ -139,6 +139,44 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             return ret;
         }
+
+        /// <summary>
+        /// 来店客リストよりメインとなる顧客IDを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>メイン顧客の顧客ID</returns>
+        public decimal GetRaitenKyakuMeinKyakuId(decimal raitenTutiId)
+        {
+            decimal mainCstid = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T1.CD_CSTMR ");
+                sql.AppendLine("   FROM TVWL227T T1  ");
+                sql.AppendLine("  INNER JOIN TVWL226T T2  ");
+                sql.AppendLine("     ON T1.CD_KAOTUTI = T2.CD_KAOTUTI  ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+                sql.AppendLine("  ORDER BY  ");
+                sql.AppendLine("        T1.CD_RTT  ");
+                sql.AppendLine("      , T1.KB_ZOKUGARA  ");
+                sql.AppendLine("      , T1.DT_SAKUSEI  "); 
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", raitenTutiId);
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    mainCstid = (decimal)dt.Rows[0]["CD_CSTMR"];
+                }
+            }
+            return mainCstid;
+        }
         #endregion
 
         #region 非公開メソッド
