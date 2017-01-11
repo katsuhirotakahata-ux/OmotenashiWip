@@ -170,7 +170,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     CD_TAREA,");
             sb.AppendLine("     CD_TABLENO,");
             sb.AppendLine("     :KB_TSIJI,");
-            sb.AppendLine("     NULL,");
+            sb.AppendLine("     DT_NTEICYA,");
             sb.AppendLine("     :KB_DELETE,");
             sb.AppendLine("     SYSTIMESTAMP,");
             sb.AppendLine("     SYSTIMESTAMP,");

@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L225T.DD_UMODORI,
                     L225T.TM_UMODORI,
                     L225T.MJ_SYASYU,
-                    L011T.NO_NOSEIRI,
+                    L225T.NO_NOSEIRI,
                     L225T.MJ_RTMOKUTEKI,
                     L225T.CD_UMOKUTEKI,
                     L225T.MJ_UMOKUTEKI,
@@ -85,8 +85,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                          ON L310T.CD_KAISYA = L225T.CD_KAISYA
                         AND L310T.CD_TENPO  = L225T.CD_TENPO
                         AND L310T.CD_RTT    = L225T.CD_RTT
-                  LEFT JOIN TVWL011T L011T
-                         ON L225T.CD_VCL    = L011T.CD_VCL
                   WHERE
                         L310T.CD_KAISYA = :CD_KAISYA
                     AND L310T.CD_TENPO  = :CD_TENPO
@@ -121,9 +119,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 @"-- 退店客リスト画面(SC9L30305)
                   SELECT 
                     L310T.CD_RTT,
-                    L227T.CD_KAOTUTI,
                     L227T.CD_CSTMR,
-                    L227T.KB_ZOKUGARA,
                     L226T.MJ_SKAOIMG
                   FROM  
                     TVWL310T L310T
@@ -136,7 +132,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     AND L310T.CD_TENPO       = :CD_TENPO
                     AND L310T.KB_DELETE      = :KB_DELETE
                     AND L310T.DD_TAITEN      >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
-                    AND L310T.DD_TAITEN      <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')";
+                    AND L310T.DD_TAITEN      <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
+                    AND L226T.MJ_SKAOIMG     IS NOT NULL
+                  GROUP BY L310T.CD_RTT , L227T.CD_CSTMR ,L226T.MJ_SKAOIMG ";
 
             cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
             cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));

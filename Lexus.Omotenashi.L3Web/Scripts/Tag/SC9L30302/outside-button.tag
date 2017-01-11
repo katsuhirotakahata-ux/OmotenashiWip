@@ -52,11 +52,15 @@
      self.app = riot.mixin('App')
 
      self._onClick = function(e) {
+         e.preventUpdate = true;
+         
          // 退店客リスト画面に遷移
          self.app.ev.trigger('SC9L30305');
      }
 
      self._onDragEnter = function(e) {
+         e.preventUpdate = true;
+         
          if (e.dataTransfer.effectAllowed == 'move')
              e.preventDefault()
          else
@@ -64,6 +68,8 @@
      }
 
      self._onDrop = function(e) {
+         e.preventUpdate = true;
+         
          var text = e.dataTransfer.getData('text')
          var data = JSON.parse(text)
          self.app.ev.trigger('RegistOutside', data)

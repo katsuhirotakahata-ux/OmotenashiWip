@@ -496,6 +496,8 @@
       * ドラッグ開始イベントハンドラ
       */
      self._onDragStart = function(e) {
+         e.preventUpdate = true;
+
          self.app.setDragging(true);
          // 有効とする操作を指定
          e.dataTransfer.effectAllowed = 'move'
@@ -520,14 +522,17 @@
       * ドラッグ終了イベントハンドラ
       */
      self._onDragEnd = function(e) {
+         e.preventUpdate = true;
+
          self.app.setDragging(false);
-         self.app.ev.trigger('UpdateAll');
      }
 
      /**
       * ドラッグエンターイベントハンドラ
       */
      self._onDragEnter = function(e) {
+         e.preventUpdate = true;
+
          if (e.dataTransfer.effectAllowed == 'link') {
              e.stopPropagation();
              e.preventDefault();
@@ -544,6 +549,8 @@
       * ドロップイベントハンドラ
       */
      self._onDrop = function(e) {
+         e.preventUpdate = true;
+
          // データ取得
          var text = e.dataTransfer.getData('text');
          // テキスト形式のデータをパース
@@ -567,6 +574,8 @@
       * クリックイベントハンドラ
       */
      self._onclick = function(e) {
+         e.preventUpdate = true;
+
          var arg = {
              rttId: self.id,
              chipNo: self.no
@@ -579,6 +588,8 @@
       * ステータス表示クリックイベントハンドラ
       */
      self._onStatusClick = function(e) {
+         e.preventUpdate = true;
+
          var todo = '0';
          if (self.isIncomplete) {
             todo = '1';

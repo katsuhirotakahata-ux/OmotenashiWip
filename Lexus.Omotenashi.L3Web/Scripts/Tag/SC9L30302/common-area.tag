@@ -298,10 +298,6 @@
       */
      self.lastIndex = 0;
      /**
-      * スクロール位置
-      */
-     self.scrollIndex = 0;
-     /**
       * 席情報
       */
      self.seatStatus = '';
@@ -339,36 +335,6 @@
              case '2':
                  return parseInt(self.area.max) - parseInt(self.area.count);
          }
-     }
-
-     /**
-      * スクロール時の最終インデックスを取得
-      * @param {Array.<ScrollRow>} rows - 表示行単位データ
-      * @param {number} rowNum - 表示行数
-      * @return {number}
-      */
-     self.getLastIndex = function(rows, rowNum) {
-         // 高さを集計
-         var sum = function(array) {
-             return array.reduce(function(p, c) {
-                 return p + c.height;
-             }, 0);
-         };
-
-         var result = 0;
-         var dup = [].concat(rows);
-         dup.some(function(elm, index, array) {
-             var rest = array.slice(index + 1);
-             var restSum = sum(rest);
-             if (rowNum >= restSum + elm.height) {
-                 // 残りの要素が表示範囲内に収まる場合
-                 result = index;
-                 return true;
-             }
-             else
-                 return false;
-         });
-         return result;
      }
 
      /**
@@ -526,10 +492,6 @@
          self.rows = self.initScrollIndex(self.visitors);
          // スクロールが必要か判定
          self.isScroll = self.getScroll(self.rows, self.rowNums);
-         // 最終スクロールインデックスを取得
-         self.lastIndex = self.getLastIndex(self.rows, self.rowNums);
-         // 表示対象データを抽出
-         self.chips = self.getDisplayChip(self.scrollIndex, self.rows, self.rowNums);
          // エリア内の警告数
          self.alertCount = self.countAlert();
          // 空き席情報更新
@@ -587,12 +549,6 @@
      // 各チップのサイズ(%)
      self.visitorWidth = 310 * self.area.columnSpan;
 
-     // 店内エリアのみお客様位置チップを表示
-     if (self.area.category == self.category)
-         self.area.isStoreArea = true;
-     else
-         self.area.isStoreArea = false;
-
      // 再描画
      self.refresh();
 
@@ -604,6 +560,8 @@
       * ドロップイベント
       */
      self._onDrop = function(eventArg) {
+         eventArg.preventUpdate = true;
+
          if (self.isLoading) {
              eventArg.dataTransfer.dropEffect = 'none';
              return;
@@ -642,6 +600,8 @@
       * ドラッグへの対応
       */
      self._onDragEnter = function(e) {
+         e.preventUpdate = true;
+
          if (e.dataTransfer.effectAllowed == 'move') {
              e.dataTransfer.dropEffect = 'move';
              e.preventDefault();
@@ -656,10 +616,14 @@
          }
      }
 
+     self.on('update', function() {
+     });
+
      /**
       * ドラッグ領域から外れた
       */
      self._onDragLeave = function(e) {
+         e.preventUpdate = true;
          e.preventDefault();
      }
 
@@ -669,65 +633,62 @@
       * 上スクロールボタンクリック
       */
      self._onClickUp = function(e) {
+         e.preventUpdate = true;
          self._scrollUp();
      };
      self._onMouseDownUp = function(e) {
+         e.preventUpdate = true;
          self.scrollUpTimer = setInterval(function() {
             self._scrollUp();
          }, 250);
      }
      self._onMouseUpUp = function(e) {
+         e.preventUpdate = true;
          clearInterval(self.scrollUpTimer);
      };
      self._onMouseLeaveUp = function(e) {
+         e.preventUpdate = true;
          clearInterval(self.scrollUpTimer);
      };
 
      self._scrollUp = function() {
          var cur = $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop();
          $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur - 60);
-         /*
-         self.scrollIndex--;
-         if (self.scrollIndex < 0)
-             self.scrollIndex = 0;
-         self.refresh();
-         */
      }
 
      /**
       * 下スクロールボタンクリック
       */
      self._onClickDown = function(e) {
+         e.preventUpdate = true;
          self._scrollDown();
      };
      self._onMouseDownDown = function(e) {
+         e.preventUpdate = true;
          self.scrollDownTimer = setInterval(function() {
              self._scrollDown();
          }, 250);
      };
      self._onMouseUpDown = function(e) {
+         e.preventUpdate = true;
          clearInterval(self.scrollDownTimer);
      };
      self._onMouseLeaveDown = function(e) {
+         e.preventUpdate = true;
          clearInterval(self.scrollDownTimer);
      };
 
      self._scrollDown = function() {
          var cur = $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop();
          $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur + 60);
-         /*
-         self.scrollIndex++;
-         if (self.scrollIndex > self.lastIndex) {
-             self.scrollIndex = self.lastIndex;
-         }
-         self.refresh();
-         */
      }
 
      /**
       * 空き情報領域クリック
       */
      self._onClickCount = function(e) {
+         e.preventUpdate = true;
+
          var data = {
              areaCd: self.areaCd,
              kbManseki : self.area.kbManseki == '0' ? '1' : '0'
@@ -740,6 +701,8 @@
       * カメラアイコンクリック
       */
      self._onClickCamera = function(e) {
+         e.preventUpdate = true;
+
          var data = {
              areaCd: self.areaCd
          };
@@ -752,9 +715,7 @@
      self.app.ev.on('UpdateArea', function(updateAreaCd) {
          if (updateAreaCd == self.areaCd) {
              self.area = self.app.areas[self.areaCd];
-             self.visitors = self.app.areas[self.areaCd].visitors;
-             self.scrollIndex = 0;
-             self.isLoading = self.app.areas[self.areaCd].isLoading;
+             self.isLoading = self.area.isLoading;
              self.refresh();
          }
      });
