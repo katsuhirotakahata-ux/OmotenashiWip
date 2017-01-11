@@ -488,11 +488,14 @@
                      if (nt.getTime() < now.getTime()) {
                          visitor.teaServing = '1';
                      }
-                     //else {
-                     //    setTimeout(function () {
-                     //        visitor.teaServing = '1';
-                     //    }, nt.getTime() - now.getTime());
-                     //}
+                     else {
+                         setTimeout(function () {
+                             if (visitor.teaServing != '1') {
+                                visitor.teaServing = '1';
+                                self.refresh();
+                             }
+                         }, nt.getTime() - now.getTime());
+                     }
                  }
             }
          });

@@ -805,7 +805,7 @@ var closePopUpTeicyaJisseki;
             self.log.info('9999', 'START: GetAllData()');
             var p = self._get(L30302Model.Setting.Action.GetAllData);
             p.done(function (data) {
-            self.log.info('9999', 'DONE: GetAllData()');
+                self.log.info('9999', 'DONE: GetAllData()');
                 // 取得した店内エリア情報を画面用クラスに詰め替え
                 $.each(data, function (i, area) {
                     area.isLoading = true;
@@ -822,6 +822,8 @@ var closePopUpTeicyaJisseki;
                         area.isLoading = false;
                         app.ev.trigger(L30302.EVENT.UPDATE_AREA, area.areaCd);
                     }
+                });
+                q.always(function () {
                 });
             });
             return p;
@@ -1007,10 +1009,11 @@ var closePopUpTeicyaJisseki;
          * @param {number} chipNo - チップNo
          * @return {jQuery.Deferred}
          */
-        self.getAreaCodeFromServer = function (rttId) {
+        self.getAreaCodeFromServer = function (rttId, includeOut) {
             var deferred = self.post(L30302Model.Setting.Action.GetAreaCode,
                 {
-                    rttId: rttId
+                    rttId: rttId,
+                    includeOut: includeOut
                 });
             return deferred;
         };
@@ -1119,11 +1122,19 @@ $(function () {
     app.faceCameraImagePrefix = L30302Model.Setting.FaceCameraImagePathBase // 顔画像パス基準位置
     app.isTakaoka = L30302Model.Setting.IsTakaoka;
     // 画面自動更新
-    setTimeout(function () {
+    var interval = L30302Model.Setting.AutoRefreshInterval * 1000 * 60;
+    var reload = function () {
         biz.updateAll().done(function (d) {
             biz.getSchedule()
         });
-    }, L30302Model.Setting.AutoRefreshInterval * 1000 * 60);
+    };
+    var reloadLoop = function () {
+        reload();
+        setTimeout(reloadLoop, interval);
+    };
+    setTimeout(function () {
+        reloadLoop();
+    }, interval);
     // ビジネス処理クラス生成
     biz = new L30302Biz(app);
 
@@ -1154,6 +1165,21 @@ $(function () {
                         });
                     }
                     break;
+                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:        // 退店通知
+                    // 来店通知IDからエリアを探索し更新
+                    if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
+                        var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
+                        var d = biz.getAreaCodeFromServer(rttCd, true);
+                        d.done(function (response) {
+                            response.forEach(function (areaCd) {
+                                var p = biz.updateArea(areaCd);
+                                p.done(function () {
+                                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
+                                });
+                            });
+                        });
+                    }
+                    break;
                 case L30302.NOTIFY_ID.ids.VISITOR_SET_SC_VISITOR:           // 担当者通知
                 case L30302.NOTIFY_ID.ids.VISITOR_TODO:                     // TODO通知
                 case L30302.NOTIFY_ID.ids.BEFORE_COMPLETE_TASK:             // 作業完了直前通知
@@ -1166,7 +1192,6 @@ $(function () {
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_TABLE:              // テーブルNo変更通知
                 case L30302.NOTIFY_ID.ids.VISITOR_CHIP_COPY_VISITOR:        // チップコピー通知
                 case L30302.NOTIFY_ID.ids.TEICYA_VISITOR:                   // 呈茶通知
-                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:        // 退店通知
                 case L30302.NOTIFY_ID.ids.NOSYA_REGISTER_CUSTOMER:          // 納車通知
                 case L30302.NOTIFY_ID.ids.NOSYA_CANCEL_CUSTOMER:            // 納車キャンセル通知
                 case L30302.NOTIFY_ID.ids.VISITOR_NOT_NOTIFY:               // 非通知設定
@@ -1174,7 +1199,7 @@ $(function () {
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
-                        var d = biz.getAreaCodeFromServer(rttCd);
+                        var d = biz.getAreaCodeFromServer(rttCd, false);
                         d.done(function (response) {
                             response.forEach(function (areaCd) {
                                 var p = biz.updateArea(areaCd);
