@@ -59,8 +59,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string dbaccess = "GetCustomerDetailsWorkStatus";
             SqlTraceLog(LogDiv.SQL_START, dbaccess);
             OC9L00214DTO rData = this.DbContext.OC9L00214.GetCustomerDetailsWorkStatus(CdKaisya, CdTenpo, rttId);
-            SqlTraceLog(LogDiv.SQL_END, dbaccess);
-
             ret.SetRepositoryDto(rData);
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));

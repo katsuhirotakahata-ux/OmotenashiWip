@@ -36,7 +36,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("   -- 作業状況取得(OC9L00214) ");
-            sb.AppendLine("   SELECT L225T.MJ_UMOKUTEKI    -- 来店目的 ");
+            sb.AppendLine("   SELECT NVL(L225T.MJ_UMOKUTEKI, L225T.MJ_RTMOKUTEKI) AS MJ_UMOKUTEKI -- 来店目的 ");
             sb.AppendLine("        , L105M.MJ_NYUSYUKKO    -- 入出庫区分 ");
             sb.AppendLine("        , L224V.KJ_SYAINMEI     -- 応対SC - 社員名 ");
             sb.AppendLine("        , L225T.DD_UMODORI      -- 引渡し日 ");
