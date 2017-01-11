@@ -6,6 +6,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System.Configuration;
+using System.Collections.Generic;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -452,17 +453,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (reservation.CdRtt > 0)
             {
+                var list = new List<ReservationModel>();
                 foreach (var reserve in reservation.ReserveList)
                 {
                     if (reserve.Checked)
                     {
                         ServiceContext.ReservationsCustomer.Visit(reserve.CdYoyaku, reservation.CdRtt);
+                        if (reserve.KbLYoyaku != LYOYAKU_MOKUTEKI_ONLY)
+                        {
+                            list.Add(reserve.GetReservationModel());
+                        }
                     }
                     else if (reserve.CdRtt != 0)
                     {
                         ServiceContext.ReservationsCustomer.VisitCancel(reserve.CdYoyaku);
                     }
                 }
+
+                if (list.Count > 0)
+                {
+                    // 来店通知の予約情報を更新
+                    ServiceContext.NotifyVisitInfomationService.UpdateYotei(
+                        reservation.CdRtt, list);
+                }
+
                 if (reservation.ReserveList.Count == 1 &&
                     reservation.ReserveList[0].KbLYoyaku == LYOYAKU_MOKUTEKI_ONLY)
                 {

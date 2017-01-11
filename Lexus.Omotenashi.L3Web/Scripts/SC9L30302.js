@@ -1124,13 +1124,21 @@ $(function () {
     // 画面自動更新
     var interval = L30302Model.Setting.AutoRefreshInterval * 1000 * 60;
     var reload = function () {
-        biz.updateAll().done(function (d) {
+        var d = new $.Deferred();
+        d.promise();
+        
+        $.when(
+            biz.updateAll(),
             biz.getSchedule()
+        ).done(function () {
+            d.resolve();
         });
+        return d;
     };
     var reloadLoop = function () {
-        reload();
-        setTimeout(reloadLoop, interval);
+        reload().done(function () {
+            setTimeout(reloadLoop, interval);
+        });
     };
     setTimeout(function () {
         reloadLoop();
@@ -1283,14 +1291,15 @@ $(function () {
 
 
     // 初回全エリア更新処理実行
-    biz.updateAll().done(function (d) {
+    $.when(
+        biz.updateAll()
+    ).done(function () {
         ///////////////////
         /// 初期化
         ///////////////////
         riot.mixin(L30302.MIXIN, app);
         riot.mount('*');
-
-        var p = biz.getSchedule();
+        biz.getSchedule();
     });
 
     /**

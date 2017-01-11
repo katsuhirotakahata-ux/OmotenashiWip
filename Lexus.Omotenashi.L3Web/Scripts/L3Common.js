@@ -353,12 +353,14 @@ L3Common = {
      */
     closePopup: function (id) {
         $('#' + id + '_popup').fadeOut('fast');
-        setTimeout(function(){
+        setTimeout(function () {
+            $('body').append('<div style="position:absolute;top:9000px;"><input id="work-text" style="height:1px;width:1px;font-size:1pt;" type="text" /></div>');
+            $('#work-text').focus();
+            $('#work-text').remove("");
             $('#' + id + '_panel').remove("");
             $('#' + id + '_popup').remove("");
         }, 200);
     },
-
     
     /**
      * Ajax の通信で発生したエラーメッセージを取得します。

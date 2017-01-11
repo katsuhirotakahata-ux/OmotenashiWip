@@ -127,7 +127,7 @@ SC9L10101.setReservationList = function(data) {
     }
     chip.append('<div class="chip-responsible"><div class="chip-tenpo-name">' + (item.KjHantenpo || '') + '</div><div class="chip-sc">' + scName + '</div><div class="chip-service">' + serviceName + '</div></div>');
     var caution = '';
-    if (item.CdRyui) {
+    if (item.KbRyui != '0') {
       caution = '<img src="' + SC9L10101.cautionImg + '" style="height:80%"/>';
     }
     var toku = '';
@@ -140,7 +140,7 @@ SC9L10101.setReservationList = function(data) {
     }
     chip.append('<div class="chip-notice"><div class="chip-consideration">' + caution + '</div><div class="chip-vip">' + toku + '</div><div class="chip-eCare">' + eCare + '</div></div>');
     var todo = '';
-    if (item.CdTodoid) {
+    if (item.KbTodo != '0') {
       todo = '<img src="' + SC9L10101.todoImg + '" style="height:80%"/>';
     }
     var cake = '';
@@ -560,6 +560,12 @@ SC9L10101.openGraphDialog = function() {
  * グラフ画面を閉じます。
  */
 SC9L10101.closeGraphDialog = function() {
+  // iFrame削除前にbodyのテキストボックスにフォーカスを移す
+  var dummyText = $('<input type="text" />');
+  $('body').append(dummyText);
+  dummyText.focus();
+  dummyText.remove();
+
   $('#' + SC9L10101.graphDialogId).hide();
 
   setTimeout(function() {
@@ -619,6 +625,12 @@ SC9L10101.openDetailsDialog = function(parameter, mode) {
  * 予約詳細画面を登録して閉じます。
  */
 SC9L10101.registDetailsDialog = function() {
+  // iFrame削除前にbodyのテキストボックスにフォーカスを移す
+  var dummyText = $('<input type="text" />');
+  $('body').append(dummyText);
+  dummyText.focus();
+  dummyText.remove();
+
   $('#' + SC9L10101.detailsDialogId).hide();
 
   setTimeout(function() {
@@ -636,6 +648,12 @@ SC9L10101.registDetailsDialog = function() {
  * @param {number} cstmrCd - 顧客ID
  */
 SC9L10101.cancelDetailsDialog = function(vclCd, cstmrCd) {
+  // iFrame削除前にbodyのテキストボックスにフォーカスを移す
+  var dummyText = $('<input type="text" />');
+  $('body').append(dummyText);
+  dummyText.focus();
+  dummyText.remove();
+
   $('#' + SC9L10101.detailsDialogId).hide();
 
   setTimeout(function() {
