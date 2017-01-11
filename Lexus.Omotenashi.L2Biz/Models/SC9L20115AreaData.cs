@@ -147,18 +147,26 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         /// <param name="target">引取予定日時</param>
         /// <returns>加工後の引取予定日時</returns>
-        public string GetHikitoriDate(string target)
+        public string GetHikitoriDate(string target, bool isRiatenArea)
         {
+            // 設定値がない場合の表示値
+            string defaultHikitoriDate = string.Empty;
+            if (isRiatenArea)
+            {
+                // 来店エリアの場合
+                defaultHikitoriDate = GetDisplayValueOfDay(DateTime.Now);
+            }
+
             if (string.IsNullOrWhiteSpace(target))
             {
-                return GetDisplayValueOfDay(DateTime.Now);
+                return defaultHikitoriDate;
             }
 
             DateTime mDate;
             if (!DateTime.TryParseExact(target, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out mDate)) 
             {
                 // 正しい形式に変換できなかった場合
-                return GetDisplayValueOfDay(DateTime.Now);
+                return defaultHikitoriDate;
             }
 
             return GetDisplayValueOfDay(mDate);

@@ -520,12 +520,24 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.Context);
 
+                string ddModori = string.Empty;
+                if (mDate != DateTime.MinValue)
+                {
+                    ddModori = mDate.ToString("yyyyMMdd");
+                }
+
+                string tmModori = string.Empty;
+                if (mTime != DateTime.MinValue)
+                {
+                    tmModori = mTime.ToString("HHmm");
+                }
+                
                 // トランザクション開始
                 this.Context.Start();
 
                 // 受付完了処理
                 resultCode = this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
-                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, mDate.ToString("yyyyMMdd"), mTime.ToString("HHmm"), UserInfo.CdSyain);
+                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori, UserInfo.CdSyain);
 
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
@@ -599,12 +611,24 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     DateTime.TryParseExact(ModoriDate, "MM/dd", null, System.Globalization.DateTimeStyles.None, out mDate);
                     DateTime.TryParseExact(ModoriTime, "HH:mm", null, System.Globalization.DateTimeStyles.None, out mTime);
 
+                    string ddModori = string.Empty;
+                    if (mDate != DateTime.MinValue)
+                    {
+                        ddModori = mDate.ToString("yyyyMMdd");
+                    }
+
+                    string tmModori = string.Empty;
+                    if (mTime != DateTime.MinValue)
+                    {
+                        tmModori = mTime.ToString("HHmm");
+                    }
+
                     // トランザクション開始
                     this.Context.Start();
 
                     // 受付完了処理
                     resultCode = this.Context.ReceptionService.ReceptionTemporarilyRegister(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId
-                            , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, mDate.ToString("yyyyMMdd"), mTime.ToString("HHmm"));
+                            , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori);
 
                     if (ReceptionService.ResultCode.Success.Equals(resultCode))
                     {
