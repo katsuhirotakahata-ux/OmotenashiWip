@@ -30,10 +30,10 @@
         <div id="L30406-Vehicle" rttCd="@Model.CdRtt">
             <div class="L30406-VehicleInfo">@Model.MjSyasyu @Model.MjColor</div>
             <div class="L30406-VehicleInfo">@Model.KjRikusim @Model.KbNosyasyu @Model.CdNogyotai @Model.NoNoseiri</div>
-            <div class="L30406-VehicleInfo">@Model.KnOkyakuse　@Model.KnOkyakume @(!Model.KbOnaji.Equals(Model.KbOnajiSame) ? " 様" : "")</div>
-            @if (Model.KbOnaji.Equals(Model.KbOnajiSame))
+            <div class="L30406-VehicleInfo">@Model.KnOkyakuse　@Model.KnOkyakume @(!Model.KbOnaji.Equals(Model.KbOnajiNotSame) ? " 様" : "")</div>
+            @if (Model.KbOnaji.Equals(Model.KbOnajiNotSame))
             {
-                <div class="L30406-VehicleInfo" id="L30406-Siyosya">使用者：@Model.KnSiyosei　@Model.KnSiyomei 様</div>
+                <div class="L30406-VehicleInfo">使用者：@Model.KnSiyosei　@Model.KnSiyomei 様</div>
         }
             <div class="L30406-VehicleInfo">移動元：@Model.PrevPAName</div>
             <div class="L30406-VehicleInfo">移動先：@Model.NextPAName</div>

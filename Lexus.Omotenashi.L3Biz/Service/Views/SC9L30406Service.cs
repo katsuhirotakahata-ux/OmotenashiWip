@@ -103,7 +103,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             model.KbKaisostNone = L3Constant.DB.KB_KAISOST.NONE;
 
             // お客様同一フラグ：同じ
-            model.KbOnajiSame = L2Constant.TVWL225TConst.KB_ONAJI.Same;
+            model.KbOnajiNotSame = L2Constant.TVWL225TConst.KB_ONAJI.NotSame;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return model;

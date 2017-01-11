@@ -2,25 +2,14 @@
  * @fileOverview 動作選択設定(SC9L30406).
  */
 
-body {
-    width: 500px;
-}
-
-.L30406-Popup {
-    height: 500px;
-}
-
 .L30406-FieldFrame {
     font-size: 100%;
+    height: 392px;
     margin: 6% 8%;
 }
 
 .L30406-VehicleInfo {
     margin: 5% 0;
-}
-
-#L30406-Siyosya {
-    font-size: 90%;
 }
 
 .L30406-btnField {

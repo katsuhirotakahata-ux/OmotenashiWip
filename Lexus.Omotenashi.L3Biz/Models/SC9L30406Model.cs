@@ -101,8 +101,8 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string KbKaisostNone { get; set; }
 
         /// <summary>
-        /// お客様名同一フラグ：同じ
+        /// お客様名同一フラグ：違う
         /// </summary>
-        public string KbOnajiSame { get; set; }
+        public string KbOnajiNotSame { get; set; }
     }
 }
