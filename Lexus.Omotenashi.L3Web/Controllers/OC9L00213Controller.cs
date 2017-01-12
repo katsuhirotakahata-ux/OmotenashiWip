@@ -64,7 +64,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="TenpoCode">店舗コード</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns>来店者情報</returns>
-        public OC9L00213Model GetModel(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, string CustomerId, string ChipNo, string TAreaCd, ControllerContext cc)
+        public OC9L00213Model GetModel(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, string CustomerId, string ChipNo, string TAreaCd)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. KaisyaCode:{0}, TenpoCode:{1}, RaitenTutiId:{2}, CustomerId:{3}, ChipNo:{4}, TAreaCd:{5}", KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo, TAreaCd));

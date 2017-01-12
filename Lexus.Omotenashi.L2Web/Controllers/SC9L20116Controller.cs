@@ -183,8 +183,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 () => { model.OC9L00209 = OC9L00209.GetModel(kaisyaCd, tenpoCd, yoyakuId, rttCd); },
                 () => { model.OC9L00210 = OC9L00210.GetModel(kaisyaCd, tenpoCd, todoId); },
                 () => { model.OC9L00211 = OC9L00211.GetModel(kaisyaCd, tenpoCd, vclCd, cstmrCd, DateTime.Now); },
-                () => { OC9L00212Data = OC9L00212.GetModel(kaisyaCd, tenpoCd, rttCd, mokutekiCode, mokutekiName, matiGaisyutuKbn, modoriDate, modoriTime, ControllerContext); },
-                () => { OC9L00213Data = OC9L00213.GetModel(kaisyaCd, tenpoCd, rttCd, null, null, null, ControllerContext); }
+                () => { OC9L00212Data = OC9L00212.GetModel(kaisyaCd, tenpoCd, rttCd, mokutekiCode, mokutekiName, matiGaisyutuKbn, modoriDate, modoriTime); },
+                () => { OC9L00213Data = OC9L00213.GetModel(kaisyaCd, tenpoCd, rttCd, null, null, null); }
             );
 
             ViewData["OC9L00212Model"] = OC9L00212Data;

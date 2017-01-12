@@ -88,7 +88,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine("  , T1.KB_UMATIGAISYUTU");
                 sb.AppendLine("  , TO_CHAR(TO_DATE(T1.DD_UMODORI,'YYYYMMDD'),'MM/DD') AS DD_UMODORI");
                 sb.AppendLine("  , TO_CHAR(TO_DATE(T1.TM_UMODORI,'HH24MI'),'HH24:MI') AS TM_UMODORI");
-                sb.AppendLine("  , T1.MJ_SNTAGYME");
+                sb.AppendLine("  , T1.MJ_SNTAGYME AS MJ_USNTAGYME");
                 sb.AppendLine("FROM");
                 sb.AppendLine("  TVWL225T T1");
                 sb.AppendLine("  LEFT JOIN TVWL101T T2");

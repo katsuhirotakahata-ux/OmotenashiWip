@@ -63,7 +63,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="RaitenMokutekiCode">来店目的コード</param>
         /// <returns>来店者情報</returns>
         public OC9L00212Model GetModel(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, decimal RaitenMokutekiCode,
-            string RaitenMokutekiName, string MatiGaisyutuKbn, string ModoriDate, string ModoriTime, ControllerContext cc)
+            string RaitenMokutekiName, string MatiGaisyutuKbn, string ModoriDate, string ModoriTime)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. KaisyaCode:{0}, TenpoCode:{1}, RaitenTutiId:{2}, RaitenMokutekiCode:{3}", KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode));
