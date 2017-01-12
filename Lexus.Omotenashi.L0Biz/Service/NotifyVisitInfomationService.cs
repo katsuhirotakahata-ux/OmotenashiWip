@@ -292,7 +292,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //引数.Yotei　を　来店目的コード、予約日時の昇順でソートする
-            var sortYotei = Yotei.OrderBy(t => t.CdMokuteki).ThenBy(t => t.DtYoyaku);
+            var sortYotei = Yotei.OrderBy(t => t.CdMokuteki).ThenBy(t => t.DtYoyaku).ThenBy(t => t.TmYotei);
 
             string yoyakuCd = string.Empty; 
             string yoyakuFg = string.Empty; 

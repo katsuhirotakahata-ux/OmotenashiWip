@@ -183,9 +183,17 @@
                         <!-- 予約ありの場合 -->
                         resvContents = item.MjRtmokuteki;
                         resvState = item.MjKatudo;
-                        loanerTitle = "代車";
-                        loanerName = Model.GetDisplayValue(item.MjDaisha);
-                        //loanerRegName = Model.GetDisplayValueOfSeiriNo(item.NoDnoseiri);
+
+                        if (string.IsNullOrWhiteSpace(item.MjDaisha))
+                        {
+                            loanerTitle = "";
+                            loanerName = "";
+                        }
+                        else
+                        {
+                            loanerTitle = "代車";
+                            loanerName = Model.GetDisplayValue(item.MjDaisha);
+                        }
                     }
                         
                         <li>
