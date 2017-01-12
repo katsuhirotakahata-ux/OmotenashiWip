@@ -72,8 +72,11 @@ OC9L00213.DelFace = [];
 /**
  * 来店者情報を読み込みます。
  * @param {string} KaisyaCode - 会社コード
- * @param {string} TenpoCode - 会社コード
+ * @param {string} TenpoCode - 店舗コード
  * @param {number} RaitenTutiId - 来店通知ID
+ * @param {number} CustomerId - 顧客ID
+ * @param {string} ChipNo - チップ番号
+ * @param {string} TAreaCd - 店内エリアコード
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
 OC9L00213.load = function (KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo, TAreaCd) {
@@ -106,6 +109,27 @@ OC9L00213.load = function (KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, Chip
     });
     return dfd.promise();
 }
+
+/**
+ * 来店者情報を設定します。
+ * @param {object} data - 来店者情報
+ * @param {string} KaisyaCode - 会社コード
+ * @param {string} TenpoCode - 店舗コード
+ * @param {number} RaitenTutiId - 来店通知ID
+ * @param {number} CustomerId - 顧客ID
+ * @param {string} ChipNo - チップ番号
+ * @param {string} TAreaCd - 店内エリアコード
+ */
+OC9L00213.setData = function (data, KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo, TAreaCd) {
+    OC9L00213.KaisyaCode = KaisyaCode;
+    OC9L00213.TenpoCode = TenpoCode;
+    OC9L00213.RaitenTutiId = RaitenTutiId;
+    OC9L00213.CustomerId = CustomerId;
+    OC9L00213.ChipNo = ChipNo;
+    OC9L00213.TAreaCd = TAreaCd;
+
+    OC9L00213.setModel(data);
+};
 
 /**
  * 来店者情報を保存します。
