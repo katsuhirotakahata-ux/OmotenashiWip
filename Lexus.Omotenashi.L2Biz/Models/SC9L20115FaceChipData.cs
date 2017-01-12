@@ -71,5 +71,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("KB_ZOKUGARA")]
         public string KbZokugara { get; set; }
+
+        /// <summary>
+        /// グループID
+        /// </summary>
+        [Column("CD_GROUP")]
+        public string GroupCd { get; set; }
     }
 }

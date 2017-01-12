@@ -14,41 +14,46 @@
 	<!-- Script -->
 	<script type="text/javascript" src="~/Scripts/jquery-2.2.4.min.js"></script>
 	<script type="text/javascript" src="~/Scripts/Common.js"></script>
-	<script type="text/javascript" src="~/Scripts/SC9L00402.js"></script>
+	<script type="text/javascript" src="~/Scripts/SC9L00402.js?201701261956"></script>
 	
 </head>
 <body>
 	@Html.HiddenFor(model => model.displayMode)
+	@Html.HiddenFor(model => model.RaitenTutiId)
     @Html.HiddenFor(model => model.flgToho)
     @Html.HiddenFor(model => model.MSG20123013)
     @Html.HiddenFor(model => model.MSG20123014)
     
     <!-- Loading -->
     <div id="SC9L00402_Loading" class="divLoadingIcon">
-        <img id="imgLoadingIcon" src="@Url.Content("~/Image/LoadingIcon.png")">
+        <img id="imgLoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")">
     </div>
     <!-- End Loading -->
 
     <!-- MainArea -->
     <div class="popupMain">
-        <div class="closebtn">ⓧ</div>
+        <div class="closebtn"></div>
         <div class="popupHeader">顧客車両情報検索</div>
         <!-- ContentsArea -->
         <div class="popupContentsArea">
             <div class="popupInputArea">
-                @if (!string.IsNullOrEmpty(Model.displayMode))
+                @if (!string.IsNullOrEmpty(Model.displayMode) && Model.displayMode != "0")
                 {
+                    if (Model.displayMode == "2")
+                    {
                     <ul class="inputRow">
-                        <li>
-                            <div class="inputTitle"></div>
-                        </li>
+                    </ul>
+                    }
+                    else
+                    {
+                    <ul class="inputRow">
                         <li>
                             <div class="popupButton">徒歩</div>
                         </li>
                         <li>
                             <label for="visitPurposeSel">来店入口</label>
                             <select id="visitPurposeSel" class="visitPurposeSel" size="1">
-                                @if (Model.ItemList!=null)
+                                @if (Model.ItemList != null)
                                 {
                                     foreach (var item in Model.ItemList)
                                     {
@@ -58,15 +63,16 @@
                             </select>
                         </li>
                     </ul>
+                    }
                     <ul class="inputRow">
                         <li>
                             <div class="inputTitle">ナンバー</div>
                         </li>
                         <li>
-                            <input id="rikusimKj" class="regnumTxt" type="text" value="">
-                            <input id="noSyasyuKb" class="regnumTxt" maxlength="3" type="text" value="">
-                            <input id="noGyotaiCd" class="regnumTxt" maxlength="1" type="text" value="">
-                            <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
+                            <input id="rikusimKj" class="regnumTxt" type="text" value="@Model.KjRikusim">
+                            <input id="noSyasyuKb" class="regnumTxt" maxlength="3" type="text" value="@Model.KbNosyasyu">
+                            <input id="noGyotaiCd" class="regnumTxt" maxlength="1" type="text" value="@Model.CdNogyotai">
+                            <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="@Model.NoNoseiri">
                         </li>
                     </ul>
                 }
@@ -79,7 +85,7 @@
                             <div class="inputTitle">ナンバー</div>
                         </li>
                         <li>
-                            <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="">
+                            <input id="noSeiriNo" class="regnumTxt" maxlength="4" type="text" value="@Model.NoNoseiri">
                         </li>
                     </ul>
                 }

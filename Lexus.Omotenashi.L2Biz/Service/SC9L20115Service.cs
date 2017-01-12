@@ -106,6 +106,16 @@ namespace Lexus.Omotenashi.L2Biz.Service
             ret.VisitChipList = GetRaitenInfoList(kaisyaCd, tenpoCd, areaType, searchType, searchValue, cameraCd);
             ret.RaitenMokutekiList = GetRaitenmokutekiList(kaisyaCd, tenpoCd);
 
+            //設定値マスタ取得APIを使用して「ナンバー読取り失敗時文字列」を取得する
+            L0ServiceContext ServiceContext = new L0ServiceContext(this.ProgramId);
+            var setting = ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L02", "0006");
+            var str = "?";
+            if (setting != null)
+            {
+                str = setting.SettingValue;
+            }
+            ret.ReadingFailureStr = str;
+
             return ret;
         }
 
@@ -134,8 +144,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="timeType">取得時間</param>
+        /// <param name="cameraList">取得除外顔カメラコード</param>
         /// <returns></returns>
-        public SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType)
+        public SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType, string[] cameraList)
         {
             // TODO:値設定は仮
             DateTime nowDate = DateTime.Now;
@@ -152,7 +163,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 edDate = new DateTime(nowDate.Year, nowDate.Month, nowDate.Day, 23, 59, 59);
             }
 
-            DataTable dt = this.DbContext.SC9L20115Repository.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd, stDate, edDate);
+            DataTable dt = this.DbContext.SC9L20115Repository.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd, stDate, edDate, cameraList);
 
             List<SC9L20115FaceChipData> list = new List<SC9L20115FaceChipData>();
             if (dt.Rows.Count > 0)
@@ -298,6 +309,43 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 else
                 {
                     item.IsSelect = true; 
+                }
+            }
+
+            return list;
+        }
+
+        /// <summary>
+        /// 顔カメラ情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cameraList">選択中カメラリスト</param>
+        /// <returns>ゲートカメラ情報</returns>
+        public List<SC9L20115GateCameraData> GetFaceCameraList(string kaisyaCd, string tenpoCd, string[] cameraList)
+        {
+            List<SC9L20115GateCameraData> list = new List<SC9L20115GateCameraData>();
+
+            // ゲートカメラ情報を取得
+            DataTable dt = this.DbContext.SC9L20115Repository.GetFaceCameraInfoList(kaisyaCd, tenpoCd);
+            if (dt.Rows.Count > 0)
+            {
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            }
+
+            foreach (var item in list)
+            {
+                if (cameraList == null || cameraList.Length == 0)
+                {
+                    item.IsSelect = true;
+                }
+                else if (cameraList.Contains(item.CdGcamera))
+                {
+                    item.IsSelect = false;
+                }
+                else
+                {
+                    item.IsSelect = true;
                 }
             }
 

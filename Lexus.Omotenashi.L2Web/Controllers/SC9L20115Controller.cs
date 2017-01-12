@@ -184,6 +184,31 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.ModoriTimeInterval = setModoriTime.SettingValue.Trim();
                 }
 
+                // 顔カメラ設定画面表示フラグを取得する
+                SettingMasterModel setFace = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L02", "0004");
+
+                if (setFace == null || string.IsNullOrWhiteSpace(setFace.SettingValue))
+                {
+                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02,CD_SETTING=0004]", MethodBase.GetCurrentMethod().Name));
+                    this.Model.isDispKCSetting = "0";
+                }
+                else
+                {
+                    this.Model.isDispKCSetting = set.SettingValue.Trim();
+                }
+
+                // 設定値マスタ取得APIを使用して「洗車待ち時間取得間隔」を取得する
+                SettingMasterModel setDelay = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L02", "0005");
+
+                if (setDelay == null || string.IsNullOrWhiteSpace(setDelay.SettingValue))
+                {
+                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02,CD_SETTING=0005]", MethodBase.GetCurrentMethod().Name));
+                    this.Model.DelayTime = "300";
+                }
+                else
+                {
+                    this.Model.DelayTime = set.SettingValue.Trim();
+                }
                 this.Model.MSG20115009 = Message[Msg.MSG20115009];
                 this.Model.MSG20115011 = Message[Msg.MSG20115011];
                 this.Model.MSG20115012 = Message[Msg.MSG20115012];
@@ -272,8 +297,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// 顔認識エリアのリロード処理
         /// </summary>
         /// <param name="timeType">取得時間</param>
+        /// <param name="cameraList">取得除外顔カメラコード</param>
         /// <returns></returns>
-        public ActionResult ReloadFaceArea(string timeType)
+        public ActionResult ReloadFaceArea(string timeType, string[] cameraList)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -285,7 +311,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
             try
             {
-                this.Model.FaceAreaData = this.Context.SC9L20115Service.GetFaceAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, timeType);
+                this.Model.FaceAreaData = this.Context.SC9L20115Service.GetFaceAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, timeType, cameraList);
             }
             catch (Exception e)
             {
@@ -1039,6 +1065,39 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
             Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
             return PartialView("_GateCameraSetting", this.Model);
+        }
+
+        /// <summary>
+        /// 顔カメラ情報取得
+        /// </summary>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="CameraCode">カメラコード</param>
+        /// <returns></returns>
+        public ActionResult GetFaceCameraInfo(string[] cameraList)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:cameraList=[{0}])", cameraList == null ? "" : string.Join(",", cameraList));
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+
+            try
+            {
+                this.Model.FaceCameraList = this.Context.SC9L20115Service.GetFaceCameraList(UserInfo.CdKaisya, UserInfo.CdSyozoTen, cameraList);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e.Message);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return PartialView("_FaceCameraSetting", this.Model);
         }
 
         /// <summary>

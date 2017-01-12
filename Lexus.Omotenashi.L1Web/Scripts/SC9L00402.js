@@ -86,6 +86,7 @@ $(function () {
         var flgToho = $("#flgToho").val();
         var visitPurposeSel = $("#visitPurposeSel").val();
         var mode = $("#displayMode").val();
+        var NotifyVisitID = $("#NotifyVisitID").val();
 
         $.ajax({
             type: "POST",
@@ -102,7 +103,8 @@ $(function () {
                 NoTel: NoTel,
                 flgToho: flgToho,
                 visitPurposeSel: visitPurposeSel,
-                mode: mode
+                mode: mode,
+                NotifyVisitID: NotifyVisitID
             },
             success: function (data) {
                 // ローディングアイコン非表示
@@ -144,9 +146,11 @@ function BindRowCliceEvent() {
         var CdDcstmr = $("#item_CdDcstmr", this).val();
         var CdCstmr = $("#item_CdCstmr", this).val();
         var CdVcl = $("#item_CdVcl", this).val();
+        var KbDb = $("#item_KbDb", this).val();
         var flgToho = $("#flgToho").val();
         var visitPurposeSel = $("#visitPurposeSel").val();
         var mode = $("#displayMode").val();
+        var NotifyVisitID = $("#NotifyVisitID").val();
 
         $.ajax({
             type: "POST",
@@ -164,9 +168,11 @@ function BindRowCliceEvent() {
                 CdDcstmr: CdDcstmr,
                 CdCstmr: CdCstmr,
                 CdVcl: CdVcl,
+                KbDb: KbDb,
                 flgToho: flgToho,
                 visitPurposeSel: visitPurposeSel,
-                mode: mode
+                mode: mode,
+                NotifyVisitID: NotifyVisitID
             },
             success: function (data) {
                 // ローディングアイコン非表示

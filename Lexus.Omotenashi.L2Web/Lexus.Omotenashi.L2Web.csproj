@@ -547,6 +547,7 @@
     <Content Include="Scripts\SC9L20124.js" />
     <Content Include="Scripts\SC9L20145.js" />
     <Content Include="Sound\003.mp3" />
+    <Content Include="Views\SC9L20115\_FaceCameraSetting.cshtml" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />

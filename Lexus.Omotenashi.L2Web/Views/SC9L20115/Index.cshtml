@@ -56,6 +56,7 @@
         SC9L20115.ACTIONS.DELETE_VISITCHIP = '@Url.Action("DeleteVisitChip")';
         SC9L20115.ACTIONS.FACECHIP_DELETE = '@Url.Action("FaceChipDelete")';
         SC9L20115.ACTIONS.GET_GATECAMERAINFO = '@Url.Action("GetGateCameraInfo")';
+        SC9L20115.ACTIONS.GET_FACECAMERAINFO = '@Url.Action("GetFaceCameraInfo")';
         SC9L20115.ACTIONS.HITUTICANCEL_VISITCHIP = '@Url.Action("HitutiCancelVisitChip")';
         SC9L20115.ACTIONS.RECEPTION_COMPLETION = '@Url.Action("ReceptionCompletion")';
         SC9L20115.ACTIONS.RELOAD_ANDON_AREA = '@Url.Action("ReloadAndonArea")';
@@ -74,6 +75,7 @@
     </script>
 }
     @Html.HiddenFor(model => model.MSG20115009)
+    @Html.HiddenFor(model => model.DelayTime)
     @Html.HiddenFor(model => model.ModoriTimeInterval)
     @Html.HiddenFor(model => model.MSG20115011)
     @Html.HiddenFor(model => model.MSG20115012)
@@ -141,6 +143,10 @@
                                 <option value="02" selected="selected">午後</option>
                             }
                         </select>
+                        @if (Model.isDispKCSetting == "1")
+                        {
+                            <div id="FaceCameraSettingBtn" class="notificationSetting2" style="z-index: 499;"></div>
+                            }
                     </div>
                     <div id="faceListLoading" class="SC9L20115_Loading">
                         <img class="SC9L20115_LoadingIcon" src="@Url.Content("~/Image/Common/LoadingIcon.png")" style="left:38%;">
@@ -208,6 +214,11 @@
             @Html.Partial("_GateCameraSetting", Model)
         </div>
         <!-- End Setting Pop -->
+        <!-- Setting Pop2 -->
+        <div id="FaceCameraSetting" class="settingpopup2" style="display: none;">
+            @Html.Partial("_FaceCameraSetting", Model)
+        </div>
+        <!-- End Setting Pop2 -->
 
     </div>
     <!-- End MainArea -->

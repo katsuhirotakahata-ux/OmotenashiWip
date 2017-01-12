@@ -21,6 +21,13 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         DataTable GetGkameraInfoList(string kaisyaCd, string tenpoCd);
 
         /// <summary>
+        /// 顔カメラ情報を取得
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>ゲートカメラ情報</returns>
+        DataTable GetFaceCameraInfoList(string kaisyaCd, string tenpoCd);
+
+        /// <summary>
         /// 来店通知情報を取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -44,8 +51,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="stData">開始日時</param>
         /// <param name="edDate">終了日時</param>
+        /// <param name="cameraList">取得除外顔カメラコード</param>
         /// <returns>未紐づけ顔情報リスト</returns>
-        DataTable GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, DateTime stData, DateTime edDate);
+        DataTable GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, DateTime stData, DateTime edDate, string[] cameraList);
 
         /// <summary>
         /// 紐づけ済顔情報リストを取得

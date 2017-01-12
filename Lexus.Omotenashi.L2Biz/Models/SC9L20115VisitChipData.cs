@@ -372,6 +372,12 @@ namespace Lexus.Omotenashi.L2Biz.Models
         [Column("NO_WASH")]
         public string NoWash { get; set; }
 
+        /// <summary>
+        /// 類似予約有無フラグ
+        /// </summary>
+        [Column("FG_RUIJIYOYAKU")]
+        public string FgRuijiyoyaku { get; set; }
+
         #endregion
     }
 }

@@ -38,8 +38,9 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="timeType">取得時間</param>
+        /// <param name="cameraList">取得除外顔カメラコード</param>
         /// <returns></returns>
-        SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType);
+        SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType, string[] cameraList);
 
         /// <summary>
         /// 顔画像情報の削除処理
@@ -80,6 +81,15 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="cameraList">選択中カメラリスト</param>
         /// <returns></returns>
         List<SC9L20115GateCameraData> GetGateCameraList(string kaisyaCd, string tenpoCd, string[] cameraList);
+
+        /// <summary>
+        /// 顔カメラ情報を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="cameraList">選択中カメラリスト</param>
+        /// <returns>ゲートカメラ情報</returns>
+        List<SC9L20115GateCameraData> GetFaceCameraList(string kaisyaCd, string tenpoCd, string[] cameraList);
 
         /// <summary>
         /// 来店通知チップの検索処理

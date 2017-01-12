@@ -381,6 +381,23 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public static readonly string AppleWatch = "2";
             }
+
+            /// <summary>
+            /// 類似予約有無フラグ
+            /// </summary>
+            public static class FG_RUIJIYOYAKU
+            {
+                /// <summary>
+                /// 類似予約無
+                /// </summary>
+                public static readonly string Nothing = "0";
+
+                /// <summary>
+                /// 類似予約有
+                /// </summary>
+                public static readonly string Have = "1";
+            }
+  
         }
 
         #endregion
