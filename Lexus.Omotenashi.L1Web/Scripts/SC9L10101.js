@@ -300,6 +300,7 @@ $(function() {
             $('#katudo').hide();
             $('#tanto').hide();
             $('#service').hide();
+            $('.reservation-chip').show();
         } else if (optionText == '1') {
             $('#okyaku').hide();
             $('#kensaku').hide();
@@ -308,7 +309,7 @@ $(function() {
             $('#katudo').hide();
             $('#tanto').hide();
             $('#service').hide();
-            $('.sabFilter').val('01');
+            $('#status').val('01').change();
         } else if (optionText == '2') {
             $('#okyaku').hide();
             $('#kensaku').hide();
@@ -317,7 +318,7 @@ $(function() {
             $('#katudo').hide();
             $('#tanto').hide();
             $('#service').hide();
-            $('.sabFilter').val('すべて');
+            $('#mokuteki').val('すべて').change();
         } else if (optionText == '3') {
             $('#okyaku').hide();
             $('#kensaku').hide();
@@ -326,7 +327,7 @@ $(function() {
             $('#katudo').show();
             $('#tanto').hide();
             $('#service').hide();
-            $('.sabFilter').val('すべて');
+            $('#katudo').val('すべて').change();
         } else if (optionText == '4') {
             $('#okyaku').hide();
             $('#kensaku').hide();
@@ -335,7 +336,7 @@ $(function() {
             $('#katudo').hide();
             $('#tanto').show();
             $('#service').hide();
-            $('.sabFilter').val('すべて');
+            $('#tanto').val('すべて').change();
         } else if (optionText == '5') {
             $('#okyaku').hide();
             $('#kensaku').hide();
@@ -344,9 +345,8 @@ $(function() {
             $('#katudo').hide();
             $('#tanto').hide();
             $('#service').show();
-            $('.sabFilter').val('すべて');
+            $('#service').val('すべて').change();
         }
-        $('.reservation-chip').show();
     });
     // 表示切り替え機能
     $('.sabFilter').change(function() {
