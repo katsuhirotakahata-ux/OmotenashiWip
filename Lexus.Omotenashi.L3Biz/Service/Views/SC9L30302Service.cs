@@ -91,6 +91,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public string seatAvailableCategory { get; set; }
         /// <summary>
+        /// 読み込み中フラグ
+        /// </summary>
+        public bool isLoading { get; set; }
+        /// <summary>
         /// エリア内の来店者リスト
         /// </summary>
         public IList<Visitor> visitors { get; set; }
@@ -1034,69 +1038,78 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="dict"></param>
         private void FormatDisplayLayout(IDictionary<string, Area> dict)
         {
-            foreach (var key in dict.Keys.Where(k => dict[k].category != L3Constant.DB.KB_TAREA.RAITEN && dict[k].category != L3Constant.DB.KB_TAREA.TENPO_OUT))
+            foreach (var key in dict.Keys)
             {
-                // 以下のレイアウトを前提とする
-                // [ 0,  1,  2,  3]
-                // [ 4,  5,  6,  7]
-                // [ 8,  9, 10, 11]
-                var width = 4;
-                var height = 3;
-                List<List<bool>> map = new List<List<bool>>();
-                foreach (var i in Enumerable.Range(0, height))
+                if (dict[key].category != L3Constant.DB.KB_TAREA.RAITEN && dict[key].category != L3Constant.DB.KB_TAREA.TENPO_OUT)
                 {
-                    var row = new List<bool>();
-                    foreach (var j in Enumerable.Range(0, width))
+                    // 以下のレイアウトを前提とする
+                    // [ 0,  1,  2,  3]
+                    // [ 4,  5,  6,  7]
+                    // [ 8,  9, 10, 11]
+                    var width = 4;
+                    var height = 3;
+                    List<List<bool>> map = new List<List<bool>>();
+                    foreach (var i in Enumerable.Range(0, height))
                     {
-                        row.Add(false);
-                    }
-                    map.Add(row);
-                }
-
-                dict[key].dispAreaNo.OrderBy(i => i);
-                var nums = dict[key].dispAreaNo;    // エリアの使用区画リストを取得
-                // 使用セルをマーク
-                foreach (var i in nums)
-                {
-                    map[i / width][i % width] = true;
-                }
-
-                // 行内の使用セル数をカウント
-                var countUse = new Func<List<List<bool>>, int>(a =>
-                {
-                    var max = 1;
-                    foreach (var row in a)
-                    {
-                        var count = row.Count(b => b);
-                        if (count > max)
+                        var row = new List<bool>();
+                        foreach (var j in Enumerable.Range(0, width))
                         {
-                            max = count;
+                            row.Add(false);
                         }
+                        map.Add(row);
                     }
-                    return max;
-                });
 
-                // 縦横切替
-                var pivot = new Func<List<List<bool>>, List<List<bool>>>(a =>
-                {
-                    var result = new List<List<bool>>();
-                    foreach (var i in Enumerable.Range(0, width))
+                    dict[key].dispAreaNo.OrderBy(i => i);
+                    var nums = dict[key].dispAreaNo;    // エリアの使用区画リストを取得
+                    // 使用セルをマーク
+                    foreach (var i in nums)
                     {
-                        var newRow = new List<bool>();
-                        foreach (var j in Enumerable.Range(0, height))
-                        {
-                            newRow.Add(a[j][i]);
-                        }
-                        result.Add(newRow);
+                        map[i / width][i % width] = true;
                     }
-                    return result;
-                });
 
-                var columnSpan = countUse(map);
-                var rowSpan = countUse(pivot(map));
+                    // 行内の使用セル数をカウント
+                    var countUse = new Func<List<List<bool>>, int>(a =>
+                    {
+                        var max = 1;
+                        foreach (var row in a)
+                        {
+                            var count = row.Count(b => b);
+                            if (count > max)
+                            {
+                                max = count;
+                            }
+                        }
+                        return max;
+                    });
 
-                dict[key].rowSpan = rowSpan;
-                dict[key].columnSpan = columnSpan;
+                    // 縦横切替
+                    var pivot = new Func<List<List<bool>>, List<List<bool>>>(a =>
+                    {
+                        var result = new List<List<bool>>();
+                        foreach (var i in Enumerable.Range(0, width))
+                        {
+                            var newRow = new List<bool>();
+                            foreach (var j in Enumerable.Range(0, height))
+                            {
+                                newRow.Add(a[j][i]);
+                            }
+                            result.Add(newRow);
+                        }
+                        return result;
+                    });
+
+                    var columnSpan = countUse(map);
+                    var rowSpan = countUse(pivot(map));
+
+                    dict[key].rowSpan = rowSpan;
+                    dict[key].columnSpan = columnSpan;
+                }
+                else
+                {
+                    // 来店と外出は固定サイズ
+                    dict[key].rowSpan = 3;
+                    dict[key].columnSpan = 1;
+                }
             }
         }
 

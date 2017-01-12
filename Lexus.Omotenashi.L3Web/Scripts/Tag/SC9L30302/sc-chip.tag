@@ -1,6 +1,6 @@
 ﻿<sc-chip>
     <!-- SC社員チップ -->
-    <style scoped>
+    <style>
      scope {
          display: block;
      }
@@ -141,7 +141,6 @@
          e.preventUpdate = true;
 
          self.app.setDragging(false);
-         self.app.ev.trigger('UpdateAll', null);
      };
 
      /**

@@ -330,7 +330,7 @@
              // 高岳での洗車・外出の場合は戻り時間を納期として利用する
              targetDate = self.visitor.outsideDate;
          }
-         
+
          if (L3Common.isNullOrEmpty(targetDate)) {
              // 引き渡し予定時間が空の場合は通常表示
              self.isDelayWarning = false;
@@ -369,13 +369,18 @@
          self.visitor = self.app.getVisitorInfo(self.id, self.no);
          self.isLoading = self.visitor.isLoading;
 
+         // 受付時間
          self.inTime = L3Common.formatDate(
-             new Date(parseInt(self.visitor.entryDate.replace("/Date(", "").replace(")/",""), 10)),
-             'hh:mm');
+             L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
+
+         // 退店予定時間
          if (!L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
              self.outTime = L3Common.formatDate(
-                 new Date(parseInt(self.visitor.outsideDate.replace("/Date(", "").replace(")/",""), 10)),
-                 'hh:mm');
+                 L3Common.toDateFromCSStr(self.visitor.outsideDate), 'hh:mm');
+         }
+         else if (!L3Common.isNullOrEmpty(self.visitor.hkDate)) {
+             self.outTime = L3Common.formatDate(
+                 L3Common.toDateFromCSStr(self.visitor.hkDate), 'hh:mm');
          } else {
              self.outTime = '--:--';
          }
@@ -402,7 +407,6 @@
                  window.clearInterval(self.statusColorTimer);
              }
              self.statusColorTimer = window.setInterval(function() {
-                 //self.statusColor = self.getStatusColor(self.visitor.statusCode);
                  self.statusColor = self.getStatusColor(self.visitor.purposeCode);
                  self.update();
              }, 1000);
