@@ -1354,9 +1354,11 @@ $(function () {
             biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.rttId);
         });
 
-        // 退店時にはスタッフ紐づけを解除する
+        // メインチップ退店時にはスタッフ紐づけを解除する
         var chip = biz.findChip(data.rttId, data.chipNo);
-        var promise = biz.unbindStaff(data.rttId, chip.scId);
+        if (chip.chipType == '1') {
+            var promise = biz.unbindStaff(data.rttId, chip.scId);
+        }
     });
 
     /**

@@ -216,7 +216,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// 次回呈茶日時
         /// </summary>
-        public DateTime nextTeicyaDate { get; set; }
+        public DateTime? nextTeicyaDate { get; set; }
         /// <summary>
         /// 特記事項
         /// </summary>
