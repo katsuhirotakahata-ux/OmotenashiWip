@@ -124,7 +124,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 KaisoAnswerInfo kSiji = new KaisoAnswerInfo();
                 kSiji.vclId = vcl;
-                kSiji.rttId = rtt;
+                kSiji.rttCd = rtt;
                 kSiji.operationKb = siji;
                 kSiji.syainCd = syain;
 
