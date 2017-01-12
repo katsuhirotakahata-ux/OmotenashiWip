@@ -281,7 +281,7 @@
     height: 100%;
 }
 
-.visitChip input[readonly="readonly"] {
+.visitorInfoList input[readonly="readonly"] {
     background-color: #4c4c4c;
     border:none;
     color:#ffffff;
