@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace Lexus.Omotenashi.L0Biz.Models
 {
     /// <summary>
-    /// 顧客詳細のToDo担当者を扱うクラス
+    /// 顧客詳細の作業状況を扱うクラス
     /// </summary>
     public class OC9L00214Model
     {

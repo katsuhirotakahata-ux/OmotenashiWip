@@ -16,5 +16,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public CustomerDetailsCautionListModel OC9L00211;
         public string OC9L00212;
         public string OC9L00213;
+        public OC9L00214Model OC9L00214;
+        public OC9L00215Model OC9L00215;
     }
 }
