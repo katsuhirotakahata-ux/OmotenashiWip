@@ -88,16 +88,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.ErrMsg2 = Message[Msg.MSG30302003]; // SC社員紐づけAPI失敗時のエラーメッセージ
             ViewBag.ErrMsg3 = Message[Msg.MSG30302004]; // SC社員紐づけ解除API失敗時のエラーメッセージ
             ViewBag.ErrMsg4 = Message[Msg.MSG30302005]; // 満席状態登録API失敗時のエラーメッセージ
+            ViewBag.ErrMsg5 = Message[Msg.MSG30302006] ?? "自動リロードに失敗しました。ページを再読み込みします。"; // 自動再読み込み失敗時のエラーメッセージ
 
             Model = new SC9L30302Model();
-            /*
-            var areas = GetAllDataRaw();
-            this.Model.Areas = new Dictionary<string, Area>();
-            foreach (var area in areas)
-            {
-                this.Model.Areas[area.areaCd] = area;
-            }
-            */
 
             ViewBag.CdKaisya = UserInfo.CdKaisya;
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');

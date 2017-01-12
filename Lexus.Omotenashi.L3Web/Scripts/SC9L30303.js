@@ -137,7 +137,7 @@ var L30303Const;
         
         // 画面の読み取り専用設定
         _setReadOnly: function () {
-            OC9L00206.setReadOnly(true);
+            //OC9L00206.setReadOnly(true);
             OC9L00207.setReadOnly(true);
         },
 

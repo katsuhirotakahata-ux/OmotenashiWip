@@ -373,8 +373,16 @@ L3Common = {
         if (XMLHttpRequest.statusText) {
             return XMLHttpRequest.statusText;
         }
-    }
+    },
 
+    /**
+     * C#のDateTimeをシリアライズした文字列からJavaScriptのDateオブジェクトを生成する
+     * @param {string} str - シリアライズ文字列
+     * @return {Date} 引数と対応する日時オブジェクト
+     */
+    toDateFromCSStr: function (str) {
+        return new Date(parseInt(str.replace('/Date(', '').replace(')/',''), 10));
+    }
 };
 
 /**
@@ -509,6 +517,10 @@ var L3Log = function (funcId, userId) {
             idx = parseInt(stridx);  /* ｷｬｽﾄ */
             if (idx <= this.logMaxCount) {
                 idx = idx + 1;
+            }
+            else {
+                // サイクル
+                idx = 1;
             }
         }
 

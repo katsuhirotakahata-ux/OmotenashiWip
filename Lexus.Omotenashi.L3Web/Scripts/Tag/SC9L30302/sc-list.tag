@@ -1,6 +1,6 @@
 <sc-list>
     <!-- SCエリア -->
-    <style scoped>
+    <style>
      :scope {
          display: flex;
          height: 754px

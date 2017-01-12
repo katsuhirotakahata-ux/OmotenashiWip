@@ -755,6 +755,7 @@ var closePopUpTeicyaJisseki;
                     $.each(response, function (i, elm) {
                         app.areas[elm.areaCd].visitors = elm.visitors;
                         var area = app.areas[elm.areaCd];
+                        area.isLoading = false;
                         $.each(area.visitors, function (i, v) {
                             var rttId = v.id;
                             var chipNo = v.chipNo;
@@ -821,15 +822,13 @@ var closePopUpTeicyaJisseki;
                 self.log.info('9999', 'START: updateAllArea');
                 // 全チップ情報を取得
                 var q = self.updateAllArea();
-                q.done(function () {
+                q.always(function () {
                     self.log.info('9999', 'DONE: updateAllArea');
                     for (var key in app.areas) {
                         var area = app.areas[key];
                         area.isLoading = false;
                         app.ev.trigger(L30302.EVENT.UPDATE_AREA, area.areaCd);
                     }
-                });
-                q.always(function () {
                 });
             });
             return p;
@@ -855,6 +854,7 @@ var closePopUpTeicyaJisseki;
          * 退店登録
          * @param {number} rttId - 来店通知ID
          * @param {number} aChipNo - チップNo
+         * @param {number} cstmr - 顧客ID
          */
         self.registOutside = function (rttId, aChipNo, cstmr) {
             var p = self.post(L30302Model.Setting.Action.RegistOutside,
@@ -1127,28 +1127,37 @@ $(function () {
     app.pathPrefix = L30302Model.Setting.PathPrefix;            // 共通パスPrefix
     app.faceCameraImagePrefix = L30302Model.Setting.FaceCameraImagePathBase // 顔画像パス基準位置
     app.isTakaoka = L30302Model.Setting.IsTakaoka;
+
     // 画面自動更新
     var interval = L30302Model.Setting.AutoRefreshInterval * 1000 * 60;
     var reload = function () {
         var d = new $.Deferred();
         d.promise();
-        
+
         $.when(
             biz.updateAll(),
             biz.getSchedule()
         ).done(function () {
             d.resolve();
+        }).fail(function () {
+            d.reject();
         });
         return d;
     };
     var reloadLoop = function () {
-        reload().done(function () {
+        var p = reload();
+        p.done(function () {
             setTimeout(reloadLoop, interval);
+        });
+        p.fail(function () {
+            var result = alert(L30302Model.Setting.ErrMsg[5]);
+            location.reload();
         });
     };
     setTimeout(function () {
         reloadLoop();
     }, interval);
+
     // ビジネス処理クラス生成
     biz = new L30302Biz(app);
 
@@ -1228,7 +1237,7 @@ $(function () {
                     // 来店通知IDから移動先エリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
-                        var d = biz.getAreaCodeFromServer(rttCd);
+                        var d = biz.getAreaCodeFromServer(rttCd, false);
                         d.done(function (response) {
                             // 移動先
                             var befArea = "";
