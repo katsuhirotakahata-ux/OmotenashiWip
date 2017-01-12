@@ -312,7 +312,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 decimal cstId = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId
                     , string.Empty, string.Empty, string.Empty, string.Empty);
 
-                if (DropChipArea == "2")
+                if (DropChipArea == "2" || DropChipArea == "1")
                 {
                     // AC9L30312_来店者情報登録APIの呼び出し
                     l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, new decimal[] { cstId });
@@ -323,7 +323,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション終了[コミット]
                 this.Context.Success();
 
-                if (string.Equals(DropChipArea, "2"))
+                if (DropChipArea == "2" || DropChipArea == "1")
                 {
                     // Push通知
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssign);

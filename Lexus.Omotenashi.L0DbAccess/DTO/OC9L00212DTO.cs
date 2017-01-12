@@ -37,7 +37,7 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         [Column("TM_UMODORI")]
         public string modoriTm { get; set; }
         // 受付時その他ご用命(MJ_SNTAGYME)
-        [Column("MJ_SNTAGYME")]
+        [Column("MJ_USNTAGYME")]
         public string sntagymeMj { get; set; }
 
         //来店通知．受付ステータス

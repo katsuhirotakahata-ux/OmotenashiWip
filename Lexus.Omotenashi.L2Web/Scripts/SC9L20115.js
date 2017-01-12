@@ -90,7 +90,7 @@ $(function () {
         tutiSetting['2150'] = "0,1,1,1,1,1";
         tutiSetting['2160'] = "0,1,0,0,0,0";
         tutiSetting['2170'] = "0,0,1,0,0,1";
-        tutiSetting['2180'] = "1,0,1,1,0,0";
+        tutiSetting['2180'] = "1,1,1,1,1,0";
         tutiSetting['2190'] = "0,0,1,0,0,1";
         tutiSetting['2200'] = "0,0,1,0,0,0";
         tutiSetting['2210'] = "0,0,1,0,0,0";
@@ -338,6 +338,14 @@ $(function () {
         $(this).addClass("active");
         var idx = $(this).data("idx");
         $("[data-detail='" + idx + "']").show();
+
+        // カメラ設定ボタンの表示切替
+        if (idx == 1) {
+            $("#CameraSettingBtn").show();
+        }
+        else {
+            $("#CameraSettingBtn").hide();
+        }
 
         // 非同期更新処理
         ReloadChipArea(idx + '', "");
@@ -776,9 +784,12 @@ function OpenReceptionDetail(targetChip)
 function ReloadChipArea(areaType, cameraCode, isDispLoading) {
 
     var updateTag = null;
+    var gkList = [];
     switch (areaType) {
         case '1':
             updateTag = $("#VisitListArea");
+            // ゲートカメラ情報取得
+            gkList = GetDispGateCameraInfo();
             break;
         case '2':
             updateTag = $("#StoreListArea");
@@ -790,9 +801,6 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
             updateTag = $("#DeleteListArea");
             break;
     }
-
-    // ゲートカメラ情報取得
-    var gkList = GetDispGateCameraInfo();
 
     // 来店タブを更新する場合は、表示対象のゲートカメラかどうかチェックする
     if (IsNotDisplayed(gkList, cameraCode)) {
@@ -974,16 +982,15 @@ function PushReload(tutiId, cameraCode) {
     var selectTub = $(".tabHeader.active").data("idx") + "";
 
     // 「来店」タブ更新
+    var gkList = GetDispGateCameraInfo();
     if (setList[2] == "1" && selectTub == "1") {
         ReloadChipArea("1", cameraCode, true);
-        if (tutiId == "2100") {
+        if (tutiId == "2100" && !IsNotDisplayed(gkList, cameraCode)) {
             audio.play();
         }
     }
     else if (setList[2] == "1" && selectTub != "1") {
-        
-        if (tutiId == "2100")
-        {
+        if (tutiId == "2100" && !IsNotDisplayed(gkList, cameraCode)) {
             audio.play()
             $("#VisitListAreaTab").addClass("newNotified");
         }
