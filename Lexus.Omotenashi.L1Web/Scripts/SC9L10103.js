@@ -6,6 +6,11 @@ SC9L10103 = function() {
 };
 
 /**
+ * 来店予定詳細画面を管理するコントローラへのパス
+ */
+SC9L10103.controllerPath = 'SC9L10103';
+
+/**
  * 車両ID
  */
 SC9L10103.vclCd = 0;
@@ -25,7 +30,7 @@ SC9L10103.cstmrCd = 0;
  * @param {number} yoyakuId - 予約ID
  * @param {string} yoyakuDate - 予約日
  */
-SC9L10103.load = function loadCustomerDetailsSample(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, yoyakuId, yoyakuDate) {
+SC9L10103.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, yoyakuId, yoyakuDate) {
   SC9L10103.vclCd = vclCd;
   SC9L10103.cstmrCd = cstmrCd;
 
@@ -47,6 +52,56 @@ SC9L10103.load = function loadCustomerDetailsSample(kaisyaCd, tenpoCd, vclCd, cs
     // エラーが発生
     alert(msg);
     SC9L10103.hideLoading();
+  });
+};
+
+/**
+ * データを一括で読み込みます。
+ * @param {string} kaisyaCd - 会社コード
+ * @param {string} tenpoCd - 店舗コード
+ * @param {number} vclCd - 車両ID
+ * @param {number} cstmrCd - 顧客ID
+ * @param {number} todoId - ToDoリストID
+ * @param {number} yoyakuId - 予約ID
+ * @param {string} yoyakuDate - 予約日
+ */
+SC9L10103.loadAll = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, yoyakuId, yoyakuDate) {
+  SC9L10103.vclCd = vclCd;
+  SC9L10103.cstmrCd = cstmrCd;
+
+  $('#common-details').fadeIn('fast');
+  SC9L10103.showLoading();
+
+  // 一括で読み込み
+  $.ajax({
+    type: 'POST',
+    url: SC9L10103.controllerPath + '/LoadAll',
+    data: {
+      'kaisyaCd': kaisyaCd,
+      'tenpoCd': tenpoCd,
+      'vclCd': vclCd,
+      'cstmrCd': cstmrCd,
+      'todoId': todoId,
+      'rttCd': 0,
+      'yoyakuId': yoyakuId,
+      'yoyakuDate': yoyakuDate
+    },
+    success: function(data) {
+      // 全データの読み込みが完了
+      OC9L00206.setData(data.OC9L00206, kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
+      OC9L00207.setData(data.OC9L00207, kaisyaCd, vclCd, cstmrCd);
+      OC9L00208.setData(data.OC9L00208, kaisyaCd, vclCd, cstmrCd);
+      OC9L00209.setData(data.OC9L00209, kaisyaCd, tenpoCd, yoyakuId, 0);
+      OC9L00210.setData(data.OC9L00210, kaisyaCd, tenpoCd, todoId, yoyakuId, 0);
+      OC9L00211.setData(data.OC9L00211, kaisyaCd, tenpoCd, vclCd, cstmrCd, yoyakuDate);
+      SC9L10103.hideLoading();
+    },
+    error: function(XMLHttpRequest, textStatus, errorThrown) {
+      // エラーが発生
+      console.error(XMLHttpRequest);
+      alertt('読み込みに失敗: ' + OC9L00206.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      SC9L10103.hideLoading();
+    }
   });
 };
 
@@ -85,6 +140,7 @@ SC9L10103.CLOSE_MODE_CANCEL = 2;
 
 /**
  * 来店予定詳細画面を閉じます。
+ * @param {string} mode - 登録とキャンセルのどちらで閉じたかを示すフラグ
  */
 SC9L10103.close = function(mode) {
   $('#common-details').fadeOut('fast');

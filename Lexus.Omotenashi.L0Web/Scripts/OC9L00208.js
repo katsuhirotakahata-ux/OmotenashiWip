@@ -76,6 +76,21 @@ OC9L00208.load = function(kaisyaCd, vclCd, cstmrCd) {
 }
 
 /**
+ * eケア情報を設定します。
+ * @param {object} data - eケア情報
+ * @param {string} kaisyaCd - 会社コード
+ * @param {number} vclCd - 車両ID
+ * @param {number} cstmrCd - 顧客ID
+ */
+OC9L00208.setData = function(data, kaisyaCd, vclCd, cstmrCd) {
+  OC9L00208.kaisyaCd = kaisyaCd;
+  OC9L00208.vclCd = vclCd;
+  OC9L00208.cstmrCd = cstmrCd;
+
+  OC9L00208.setECare(data);
+}
+
+/**
  * 選択されたリストの行であることを示すクラス名
  * @const {string}
  */
