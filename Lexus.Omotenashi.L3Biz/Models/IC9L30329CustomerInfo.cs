@@ -110,7 +110,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// ドリンク名
         /// </summary>
-        [Column("MJ_DNAME")]
+        [Column("MJ_DNAMEA")]
         public string DrinkName { get; set; }
     }
 }

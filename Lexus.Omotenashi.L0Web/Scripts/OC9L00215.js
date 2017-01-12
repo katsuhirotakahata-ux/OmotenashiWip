@@ -205,9 +205,21 @@ OC9L00215.SetCallbackIsMargeChip = function (func) {
     OC9L00215.CallbackIsMargeChip = func;
 }
 
+
 /**
  * 初期描画
  */
+OC9L00215.setData = function (data, cdKaisya, cdTenpo, cstmrId, rttId, chipNo) {
+
+    /* Load時のパラメータ保持 */
+    OC9L00215.cdKaisya = cdKaisya;
+    OC9L00215.cdTenpo = cdTenpo;
+    OC9L00215.rttId = rttId;
+    OC9L00215.chipNo = chipNo;
+
+    OC9L00215._setModel(data);
+}
+
 OC9L00215._setModel = function (data) {
 
     // テーブル情報を保持する

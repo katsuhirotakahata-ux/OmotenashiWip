@@ -36,7 +36,7 @@ OC9L00214.load = function (cdKaisya, cdTenpo, rttId) {
             'rttId': rttId,
         },
         success: function (data) {
-            OC9L00214.setModel(data);
+            OC9L00214._setModel(data);
             dfd.resolve();
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
@@ -47,7 +47,12 @@ OC9L00214.load = function (cdKaisya, cdTenpo, rttId) {
     return dfd.promise();
 }
 
-OC9L00214.setModel = function (data) {
+OC9L00214.setData = function (data, cdKaisya, cdTenpo, rttId) {
+
+    OC9L00214._setModel(data);
+}
+
+OC9L00214._setModel = function (data) {
 
     // データ表示
     OC9L00214.SetText("OC9L00214_Request" , data.mjMokuteki);               /* 来店目的     */

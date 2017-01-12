@@ -52,6 +52,26 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
+        /// 来店者メモ情報の初期描画データを読み込みます。
+        /// </summary>
+        /// <param name="KaisyaCode">会社コード</param>
+        /// <param name="TenpoCode">店舗コード</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>来店者情報</returns>
+        public OC9L00215Model GetModel(string cdKaisya, string cdTenpo, decimal cstmrId, decimal rttId, decimal chipNo)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rrtId:{2}", cdKaisya, cdTenpo, rttId));
+
+            L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
+            OC9L00215Model model = l0Context.OC9L00215Service.GetVisitorChipInfo(cdKaisya, cdTenpo, cstmrId, rttId, chipNo);
+            model.errMsg = new string[] { l0Context.GetMessage.GetMessage(Msg.MSG00215001, cdKaisya, cdTenpo) };
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return model;
+        }
+
+        /// <summary>
         /// 来店者メモ情報を読み込みます。
         /// </summary>
         /// <param name="KaisyaCode">会社コード</param>
