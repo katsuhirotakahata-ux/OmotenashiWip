@@ -45,6 +45,28 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
+        /// 留意事項を取得します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="date">対象日</param>
+        /// <returns>留意事項</returns>
+        public CustomerDetailsCautionListModel GetModel(string kaisyaCd, string tenpoCd, decimal? vclCd, decimal? cstmrCd, DateTime date)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}", kaisyaCd, vclCd, cstmrCd));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00211", this.Context);
+            var cautionList = l0Context.CustomerDetailsService.LoadCustomerDetailsCautionList(kaisyaCd, tenpoCd, vclCd, cstmrCd, date);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return cautionList;
+        }
+
+        /// <summary>
         /// 留意事項を保存します。
         /// </summary>
         /// <param name="ecare">留意事項</param>

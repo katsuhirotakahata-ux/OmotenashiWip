@@ -41,6 +41,25 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         }
 
         /// <summary>
+        /// eケア情報を取得します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns>eケア情報</returns>
+        public CustomerDetailsECareListModel GetModel(string kaisyaCd, decimal vclCd, decimal cstmrCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}", kaisyaCd, vclCd, cstmrCd));
+
+            var ecare = this.Context.CustomerDetailsService.LoadCustomerDetailsECare(kaisyaCd, vclCd, cstmrCd);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return ecare;
+        }
+
+        /// <summary>
         /// eケア情報を保存します。
         /// </summary>
         /// <param name="ecare">eケア情報</param>

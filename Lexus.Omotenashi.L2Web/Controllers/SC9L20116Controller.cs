@@ -145,7 +145,18 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.SC9L20116Service.UpdateNotifyVisitInfo(notifyVisitId, DateTime.Now, L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete, UserInfo.CdSyain);
 
                     //AC9L30312_来店者情報登録APIの呼び出し
-                    l0ServiceContent.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, cstmrCd);
+                    // 来店客リストよりメインとなる顧客の顧客IDを取得する
+                    decimal mainCstId = this.Context.ReceptionService.GetRaitenKyakuMeinKyakuId(notifyVisitId);
+                    if (mainCstId == 0)
+                    {
+                        // 取得できない場合は、名義人の顧客IDを指定
+                        l0ServiceContent.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, cstmrCd);
+                    }
+                    else
+                    {
+                        // 取得できる場合は、メインとなる顧客の顧客IDを指定
+                        l0ServiceContent.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, mainCstId);
+                    }
                 }
                 else
                 {

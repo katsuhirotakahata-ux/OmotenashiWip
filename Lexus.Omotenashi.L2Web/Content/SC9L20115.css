@@ -531,6 +531,12 @@ visitNotifyList */
     line-height: 55px;
 }
 
+.picStuffName{
+    width: 135px;
+    height: 55px;
+    line-height: 55px;
+}
+
 .storeName{
     width: 250px;
     height: 55px;

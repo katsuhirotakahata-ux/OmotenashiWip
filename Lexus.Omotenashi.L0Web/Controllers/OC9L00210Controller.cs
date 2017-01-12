@@ -42,6 +42,25 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         }
 
         /// <summary>
+        /// ToDoリストを取得します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="todoId">ToDoリストID</param>
+        /// <returns>ToDoリスト</returns>
+        public CustomerDetailsTodoListModel GetModel(string kaisyaCd, string cdTenpo, decimal? todoId)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd{1}, todoId:{2}", kaisyaCd, cdTenpo, todoId));
+
+            var todoList = this.Context.CustomerDetailsService.LoadCustomerDetailsTodoList(kaisyaCd, cdTenpo, todoId);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return todoList;
+        }
+
+        /// <summary>
         /// ToDoリストを保存します。
         /// </summary>
         /// <param name="ecare">ToDoリスト</param>

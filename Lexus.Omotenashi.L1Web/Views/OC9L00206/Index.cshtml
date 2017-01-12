@@ -39,7 +39,8 @@
     $('.common-details-open').click(function() {
       $('#common-details').fadeIn('fast');
       /* 引数: 会社コード, 店舗コード, 車両ID, 顧客ID, ToDoリストID, 来店通知ID, 予約ID, 予約日 */
-      loadCustomerDetailsSample('02', '108', 24, 24, 3, 0, 1071, '2016/09/06');
+      //loadCustomerDetailsSample('02', '108', 24, 24, 3, 0, 1071, '2016/09/06');
+      loadAllCustomerDetailsSample('02', '108', 24, 24, 3, 0, 1071, '2016/09/06');
     });
 
     /**
@@ -75,6 +76,39 @@
     .fail(function(msg) {
       // エラーが発生
       alert(msg);
+    });
+  }
+
+  /**
+   * 顧客情報詳細部品のデータを一括で読み込むサンプル関数です
+   */
+  function loadAllCustomerDetailsSample(kaisyaCd, tenpoCd, vclCd, cstmrCd, todoId, rttCd, yoyakuId, yoyakuDate) {
+    $.ajax({
+      type: 'POST',
+      url: OC9L00206.controllerPath + '/LoadAll',
+      data: {
+        'kaisyaCd': kaisyaCd,
+        'tenpoCd': tenpoCd,
+        'vclCd': vclCd,
+        'cstmrCd': cstmrCd,
+        'todoId': todoId,
+        'rttCd': rttCd,
+        'yoyakuId': yoyakuId,
+        'yoyakuDate': yoyakuDate
+      },
+      success: function(data) {
+        OC9L00206.setData(data.OC9L00206, kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
+        OC9L00207.setData(data.OC9L00207, kaisyaCd, vclCd, cstmrCd);
+        OC9L00208.setData(data.OC9L00208, kaisyaCd, vclCd, cstmrCd);
+        OC9L00209.setData(data.OC9L00209, kaisyaCd, tenpoCd, yoyakuId, rttCd);
+        OC9L00210.setData(data.OC9L00210, kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd);
+        OC9L00211.setData(data.OC9L00211, kaisyaCd, tenpoCd, vclCd, cstmrCd, yoyakuDate);
+
+      },
+      error: function(XMLHttpRequest, textStatus, errorThrown) {
+        console.error(XMLHttpRequest);
+        alertt('読み込みに失敗: ' + OC9L00206.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+      }
     });
   }
 
