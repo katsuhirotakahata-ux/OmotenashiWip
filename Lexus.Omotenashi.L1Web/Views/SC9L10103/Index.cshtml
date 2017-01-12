@@ -40,8 +40,9 @@
     OC9L00209.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00209")');
     OC9L00210.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00210")');
     OC9L00211.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/OC9L00211")');
+    SC9L10103.controllerPath = '@Url.Content("~/SC9L10103")'
 
-    SC9L10103.load('@Model.CdKaisya', '@Model.CdTenpo', @Model.CdVcl, @Model.CdCstmr, @Model.CdTodoId, @Model.CdYoyaku, '@Model.DtYoyaku');
+    SC9L10103.loadAll('@Model.CdKaisya', '@Model.CdTenpo', '@Model.CdVcl', '@Model.CdCstmr', '@Model.CdTodoId', '@Model.CdYoyaku', '@Model.DtYoyaku');
   });
 </script>
 </head>

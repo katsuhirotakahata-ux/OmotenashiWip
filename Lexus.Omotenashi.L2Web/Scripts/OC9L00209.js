@@ -94,6 +94,23 @@ OC9L00209.load = function(kaisyaCd, tenpoCd, yoyakuId, rttCd) {
 };
 
 /**
+ * 予約情報を設定します。
+ * @param {object} data - 予約情報
+ * @param {string} kaisyaCd - 会社コード
+ * @param {string} tenpoCd - 店舗コード
+ * @param {number} yoyakuId - 予約ID
+ * @param {number} rttCd - 来店通知ID
+ */
+OC9L00209.setData = function(data, kaisyaCd, tenpoCd, yoyakuId, rttCd) {
+  OC9L00209.kaisyaCd = kaisyaCd;
+  OC9L00209.tenpoCd = tenpoCd;
+  OC9L00209.yoyakuId = yoyakuId;
+  OC9L00209.rttCd = rttCd;
+
+  OC9L00209.setReservation(data);
+};
+
+/**
  * 予約情報を保存します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */

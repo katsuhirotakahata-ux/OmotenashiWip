@@ -53,5 +53,12 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <returns></returns>
         string ReceptionTemporarilyRegister(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string raitenMokutekiCd, string raitenMokutekiName
             , string matiazukariKbn, string modoriDate, string modoriTime);
+
+        /// <summary>
+        /// 来店客リストよりメインとなる顧客IDを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>メイン顧客の顧客ID</returns>
+        decimal GetRaitenKyakuMeinKyakuId(decimal raitenTutiId);
     }
 }

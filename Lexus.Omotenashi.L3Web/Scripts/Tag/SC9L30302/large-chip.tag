@@ -1,6 +1,6 @@
 ﻿<large-chip>
     <!-- 呈茶指示お客様チップ -->
-    <style scoped>
+    <style>
      :scope {
          box-sizing: border-box;
          display: block;

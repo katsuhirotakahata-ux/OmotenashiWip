@@ -1,6 +1,6 @@
 <store-area>
     <!-- 店内エリア -->
-    <style scoped>
+    <style>
      :scope {
          box-sizing: border-box;
          display: block;
@@ -119,7 +119,7 @@
                  else {
                      self.third.push(area);
                  }
-             } 
+             }
          }
          var comp = function(a, b) {
              return a.dispAreaNo[0] - b.dispAreaNo[0];
@@ -131,10 +131,5 @@
      }
 
      self.setData();
-
-     self.app.ev.on('UpdateAll', function(data) {
-         self.setData();
-         self.update();
-     })
     </script>
 </store-area>

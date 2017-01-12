@@ -173,13 +173,15 @@ $(function () {
             },
             function (cstId, vclId) {
                 $('#overlay').hide();
-                // 来店エリア更新
-                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+                // エリア更新
+                ReloadAll();
             },
             function () {
                 $('#overlay').hide();
-                // 来店エリア更新
-                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+                // エリア更新
+                ReloadAll();
             });
     });
 
@@ -859,6 +861,19 @@ function ReloadFaceArea(isDispLoading) {
     });
 }
 
+// 全エリアのリロード処理
+function ReloadAll()
+{
+    // 来店エリア更新
+    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+    // 顔画像エリア更新
+    ReloadFaceArea(false);
+
+    // アンドンエリアの更新
+    ReloadAndonArea();
+}
+
 // cookieに保持している表示対象のゲートカメラ情報を取得する
 function GetDispGateCameraInfo() {
 
@@ -1056,8 +1071,8 @@ function SC9L20124ClosePopUp() {
     // iFrameを非表示
     CommonColsePopUp($("#POPUP_SC9L20124"));
 
-    // 来店エリア更新
-    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+    // エリア更新
+    ReloadAll();
 }
 
 // SC9L20115 受付詳細画面クローズ
@@ -1066,8 +1081,8 @@ function SC9L20116ClosePopUp() {
     // iFrameを非表示
     CommonColsePopUp($("#POPUP_SC9L20116"));
 
-    // 来店エリア更新
-    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+    // エリア更新
+    ReloadAll();
 }
 
 // SC9L20145_非通知設定管理(顔認証)画面クローズ
@@ -1076,8 +1091,8 @@ function SC9L20145ClosePopUp() {
     // iFrameを非表示
     CommonColsePopUp($("#POPUP_SC9L20145"));
 
-    // 顔画像エリア更新
-    ReloadFaceArea(false);
+    // エリア更新
+    ReloadAll();
 }
 
 function CommonColsePopUp(iframe) {

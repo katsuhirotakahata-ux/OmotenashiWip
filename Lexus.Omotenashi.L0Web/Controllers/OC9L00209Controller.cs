@@ -42,6 +42,26 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         }
 
         /// <summary>
+        /// 予約情報を取得します。
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuId">予約ID</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns>予約情報</returns>
+        public CustomerDetailsReservationListModel GetModel(string kaisyaCd, string tenpoCd, decimal? yoyakuId, decimal? rttCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, yoyakuId:{2}, rttCd:{3}", kaisyaCd, tenpoCd, yoyakuId, rttCd));
+
+            var reservation = this.Context.CustomerDetailsService.LoadCustomerDetailsReservation(kaisyaCd, tenpoCd, yoyakuId, rttCd);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return reservation;
+        }
+
+        /// <summary>
         /// 予約情報を保存します。
         /// </summary>
         /// <returns>正常終了時は"OK"</returns>
