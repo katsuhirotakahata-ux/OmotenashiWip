@@ -203,6 +203,49 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// コピーチップを統合する際に、同一店内エリアにいる来店者のテーブル番号を取得する 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        public string GetVistorSameTAreaTableInfo(string kaisyaCd, string tenpoCd, decimal rttCd, string areaCd)
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine(" -- コピーチップ:統合 (AC9L30322)");
+            sb.AppendLine("SELECT CD_TABLENO              ");
+            sb.AppendLine("  FROM TVWL310T L310T          ");
+            sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA  ");
+            sb.AppendLine("   AND CD_TENPO  = :CD_TENPO   ");
+            sb.AppendLine("   AND CD_RTT    = :CD_RTT     ");
+            sb.AppendLine("   AND CD_TAREA  = :CD_TAREA   ");
+            sb.AppendLine("   AND CD_TABLENO IS NOT NULL  ");
+            sb.AppendLine("   AND DD_TAITEN  IS NULL      ");
+            sb.AppendLine("   AND KB_DELETE = :KB_DELETE  ");
+            sb.AppendLine(" ORDER BY CD_TABLENO ASC       ");
+
+            using (DbCommand cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText = sb.ToString();
+                cmd.Add(":CD_KAISYA", kaisyaCd);
+                cmd.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
+                cmd.Add(":CD_RTT", rttCd);
+                cmd.Add(":CD_TAREA", areaCd);
+                cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
+
+                DataTable tbl = new DataTable();
+                this.Fill(tbl, cmd);
+
+                string ret = null;
+                if (tbl.Rows.Count > 0) 
+                    ret = tbl.Rows[0][0].ToString();
+
+                return ret;
+            }
+        }
+
+        /// <summary>
         /// コピーチップを統合する
         /// </summary>
         /// <param name="kaisyaCd"></param>

@@ -51,6 +51,16 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int SetChipDataCopy(string kaisyaCd, string tenpoCd, decimal cstmrCd, decimal rttCd, decimal orgChipNo, decimal destChipNo);
 
         /// <summary>
+        /// コピーチップを統合する際に、同一店内エリアにいる来店者のテーブル番号を取得する 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="areaCd"></param>
+        /// <returns></returns>
+        string GetVistorSameTAreaTableInfo(string kaisyaCd, string tenpoCd, decimal rttCd, string areaCd);
+
+        /// <summary>
         /// コピーチップを統合する
         /// </summary>
         /// <param name="kaisyaCd"></param>
