@@ -28,7 +28,8 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="kaoImageLPath">顔画像(L)パス</param>
         /// <param name="zyotaiKb">状態区分</param>
         /// <param name="cameraCd">カメラコード</param>
-        void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string kaoImageSSPath, string zyotaiKb, string cameraCd);
+        /// <param name="GroupId">グループID</param>
+        void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string kaoImageSSPath, string zyotaiKb, string cameraCd, decimal GroupId);
 
         /// <summary>
         /// 顔通知履歴の顔通知ID用にシーケンスを取得

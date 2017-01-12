@@ -42,7 +42,8 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// <param name="kaoImageLPath">顔画像(L)パス</param>
         /// <param name="zyotaiKb">状態区分</param>
         /// <param name="cameraCd">カメラコード</param>
-        public void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string kaoImageSSPath, string zyotaiKb, string cameraCd)
+        /// <param name="GroupId">グループID</param>
+        public void SaveKaoTuti(decimal kaotutiCd, string kaisyaCd, string tenpoCd, DateTime tutiDt, decimal kaoTourokuId, string kaoImageSPath, string kaoImageLPath, string kaoImageSSPath, string zyotaiKb, string cameraCd, decimal GroupId)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -68,6 +69,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , CD_KCAMERA");
             sql.AppendLine("  , MJ_SSKAOIMG");
             sql.AppendLine("  , KB_SAKUJYO");
+            sql.AppendLine("  , CD_GROUP");
             sql.AppendLine(")");
             sql.AppendLine("VALUES (");
             sql.AppendLine("  :CD_KAOTUTI");
@@ -87,6 +89,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , :CD_KCAMERA");
             sql.AppendLine("  , :MJ_SSKAOIMG");
             sql.AppendLine("  , :KB_SAKUJYO");
+            sql.AppendLine("  , :CD_GROUP");
             sql.AppendLine(")");
 
             command.CommandText = sql.ToString();
@@ -107,6 +110,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);
             command.Add(":CD_KSNKINO", this.ProgramId);
+            command.Add(":CD_GROUP", GroupId);
 
             this.ExecuteNonQuery(command);
 
