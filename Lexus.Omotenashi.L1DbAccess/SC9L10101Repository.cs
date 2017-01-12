@@ -82,6 +82,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.CD_VCL");
                 sql.AppendLine("     , TVWL101T.CD_CSTMR");
                 sql.AppendLine("     , TVWL101T.CD_RTT");
+                sql.AppendLine("     , TVWL101T.CD_TODOID");
                 sql.AppendLine("     , (");
                 sql.AppendLine("SELECT COUNT(*)");
                 sql.AppendLine("  FROM TVWL014T");
