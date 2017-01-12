@@ -30,6 +30,11 @@
          background: -ms-linear-gradient(top, #5b5b5b, #7f7f7f, #5b5b5b);
          background: -webkit-linear-gradient(top, #5b5b5b, #7f7f7f, #5b5b5b);
      }
+     .L30302-sc-color-reaction {
+         background: linear-gradient(top, #3a5a24, #548135, #3a5a24);
+         background: -ms-linear-gradient(top, #3a5a24, #548135, #3a5a24);
+         background: -webkit-linear-gradient(top, #3a5a24, #548135, #3a5a24);
+     }
      .L30302-sc-name {
          align-items: center;
          display: flex;
@@ -108,7 +113,7 @@
              self.status = '休暇';
              break;
          case '5':
-             self.backColor = 'L30302-sc-color-work';
+             self.backColor = 'L30302-sc-color-reaction';
              self.status = '応対中';
              break;
          default:
