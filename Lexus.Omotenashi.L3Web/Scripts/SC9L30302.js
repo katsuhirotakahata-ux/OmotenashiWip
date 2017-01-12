@@ -854,6 +854,7 @@ var closePopUpTeicyaJisseki;
          * 退店登録
          * @param {number} rttId - 来店通知ID
          * @param {number} aChipNo - チップNo
+         * @param {number} cstmr - 顧客ID
          */
         self.registOutside = function (rttId, aChipNo, cstmr) {
             var p = self.post(L30302Model.Setting.Action.RegistOutside,
@@ -1236,7 +1237,7 @@ $(function () {
                     // 来店通知IDから移動先エリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
-                        var d = biz.getAreaCodeFromServer(rttCd);
+                        var d = biz.getAreaCodeFromServer(rttCd, false);
                         d.done(function (response) {
                             // 移動先
                             var befArea = "";
