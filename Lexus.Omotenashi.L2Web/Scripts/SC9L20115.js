@@ -339,6 +339,14 @@ $(function () {
         var idx = $(this).data("idx");
         $("[data-detail='" + idx + "']").show();
 
+        // カメラ設定ボタンの表示切替
+        if (idx == 1) {
+            $("#CameraSettingBtn").show();
+        }
+        else {
+            $("#CameraSettingBtn").hide();
+        }
+
         // 非同期更新処理
         ReloadChipArea(idx + '', "");
     });
@@ -776,9 +784,12 @@ function OpenReceptionDetail(targetChip)
 function ReloadChipArea(areaType, cameraCode, isDispLoading) {
 
     var updateTag = null;
+    var gkList = [];
     switch (areaType) {
         case '1':
             updateTag = $("#VisitListArea");
+            // ゲートカメラ情報取得
+            gkList = GetDispGateCameraInfo();
             break;
         case '2':
             updateTag = $("#StoreListArea");
@@ -790,9 +801,6 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
             updateTag = $("#DeleteListArea");
             break;
     }
-
-    // ゲートカメラ情報取得
-    var gkList = GetDispGateCameraInfo();
 
     // 来店タブを更新する場合は、表示対象のゲートカメラかどうかチェックする
     if (IsNotDisplayed(gkList, cameraCode)) {
