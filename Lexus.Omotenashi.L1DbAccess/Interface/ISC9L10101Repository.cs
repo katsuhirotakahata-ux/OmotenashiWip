@@ -26,5 +26,6 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         int DeleteTVWL011T(string kaisyaCd, decimal vclCd, decimal cstmrCd);
         int DeleteTVWL013T(decimal vclCd, decimal cstmrCd);
         int DeleteTVWL010T(string kaisyaCd, decimal cstmrCd);
+        string GetLatestUpdateDate(string kaisyaCd, string tenpoCd, string yoyakuDt);
     }
 }

@@ -416,17 +416,9 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="CdVcl"></param>
         /// <param name="CdCstmr"></param>
         /// <returns></returns>
-        public int GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr)
+        public DataTable GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr)
         {
-            DataTable dt = this.DbContext.IC9L20101Repository.GetRaitenStatusInfo(kaisyaCd, tenpoCd, CdVcl, CdCstmr);
-            if (dt != null && dt.Rows.Count != 0)
-            {
-                return int.Parse(dt.Rows[0][0].ToString());
-            }
-            else
-            {
-                return -1;
-            }
+            return this.DbContext.IC9L20101Repository.GetRaitenStatusInfo(kaisyaCd, tenpoCd, CdVcl, CdCstmr);
         }
 
         /// <summary>
@@ -440,7 +432,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
             L0DbAccessContext l0DbCon = new L0DbAccessContext(this.ProgramId);
 
             DataTable dtOmtns = l0DbCon.SC9L00402.GetCarAndCostomerInfoListForOmtns(
-                        kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr);
+                        kaisyaCd, null, null, null, null, null, null, null, null, null, CdDcstmr,null);
 
             if (dtOmtns == null && dtOmtns.Rows.Count == 0)
             {

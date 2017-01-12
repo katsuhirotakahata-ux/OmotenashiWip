@@ -18,8 +18,10 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <param name="cstmrCd"></param>
+        /// <param name="vehicleId"></param>
+        /// <param name="pAreaCd"></param>
         /// <returns></returns>
-        int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd);
+        int SetInitStatus(string kaisyaCd, string tenpoCd, decimal rttCd, decimal cstmrCd, decimal vehicleId, string pAreaCd);
 
         /// <summary>
         /// 来店者単位でデータを削除する

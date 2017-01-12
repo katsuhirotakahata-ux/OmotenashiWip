@@ -23,6 +23,23 @@ var L30405Const;
     L30405 = {
 
         /**
+         * 車種名の表示編集
+         */
+        load: function () {
+            var tr = $('[id*=L30405-tr-]');
+            $(tr).each(function (index, val) {
+                // 車種取得
+                var fullName = $('#L30405-tr-' + index).children('#L30405-SyasyuColumn').text();
+
+                // 表示内容を加工する
+                fullName = $.trim(fullName.slice(0, 10)) + '(' + $('#L30405-tr-' + index).children('#L30405-SyasyuColumn').attr('color') + ')';
+
+                // 編集した車種を表示する
+                $('#L30405-tr-' + index).children('#L30405-SyasyuColumn').text(fullName);
+            });
+        },
+
+        /**
          * 車両情報選択
          */
         selectedViechleInfo: function (e) {
@@ -63,6 +80,9 @@ var L30405Const;
 })();
 
 $(function () {
+
+    // 画面読み込み時
+    L30405.load();
 
     // 閉じるボタン
     $('#L30405-Close').on('click', function () {

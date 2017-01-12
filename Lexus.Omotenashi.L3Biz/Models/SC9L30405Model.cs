@@ -58,6 +58,12 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string MjSyasyu { get; set; }
 
         /// <summary>
+        /// カラー名称
+        /// </summary>
+        [Column("MJ_COLOR")]
+        public string MjColor { get; set; }
+
+        /// <summary>
         /// お客さま名漢字
         /// </summary>
         [Column("KJ_OKYAKUM")]

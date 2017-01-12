@@ -52,8 +52,8 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         //来店予定リスト．引渡時間
         [Column("TM_HKYOTEI")]
         public string tmHkyotei { get; set; }
-        //来店予定リスト．SMBメモ
-        [Column("MJ_SMBMEM")]
-        public string mjSmbmem { get; set; }
+        //来店予定リスト．SMBその他ご用命
+        [Column("MJ_SNTAGYME")]
+        public string mjSntagyme { get; set; }
     }
 }

@@ -1,0 +1,146 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Interface.Views;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3Biz.Service.Views;
+using Lexus.Omotenashi.L3DbAccess;
+
+namespace Lexus.Omotenashi.L3Biz.Service
+{
+    public partial class L3ServiceContext : BaseServiceContext
+    {
+        private ISC9L30402Service _SC9L30402 = null;
+
+        public ISC9L30402Service SC9L30402
+        {
+            get { return _SC9L30402 ?? (_SC9L30402 = new SC9L30402Service((L3ServiceContext)this)); }
+        }
+    }
+}
+
+namespace Lexus.Omotenashi.L3Biz.Service.Views
+{
+    public class SC9L30402Service :  BaseService<L3ServiceContext, L3DbAccessContext>, ISC9L30402Service
+    {
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private readonly string FUNC_ID = "SC9L30402";
+
+        /// <summary>
+        /// ステータス文字
+        /// </summary>
+        private readonly string[] statuses = new[] { "待", "預", "外", "納" };
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        /// <param name="context"></param>
+        public SC9L30402Service(L3ServiceContext context)
+            : base(context)
+        {
+        }
+
+        /// <summary>
+        /// エリア情報取得
+        /// </summary>
+        /// <param name="areaCds"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30402Model.AreaInfo> GetAreaInfo(CommonKey ck)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var pi = ServiceContext.parkingArea.Get(ck); 
+            foreach (var row in DbContext.SC9L30402.GetAreaInfo(ck.KaisyaCd, ck.TenpoCd))
+            {
+                var item = pi.Single(i => i.CdArea == row.PAreaCd);
+                var res = new SC9L30402Model.AreaInfo(row.AreaName, row.PAreaCd, item.EmptyCount);
+                res.vacant = item.VacantKb;
+                res.order = row.DispOrder;
+                yield return res;
+            }
+        }
+
+        /// <summary>
+        /// エリアに紐づく車両データを取得
+        /// </summary>
+        /// <param name="areaCds"></param>
+        /// <returns></returns>
+        public IDictionary<string, IList<SC9L30402Model.CarInfo>> GetAreaData(CommonKey ck, IList<string> areaCds)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var dict = new Dictionary<string, IList<SC9L30402Model.CarInfo>>();
+
+            var res = DbContext.SC9L30402.GetAreaData(ck.KaisyaCd, areaCds);
+
+            foreach (var row in res)
+            {
+                var ci = new SC9L30402Model.CarInfo();
+
+                ci.carId = row.VehicleId;
+                ci.rttId = row.CdRtt;
+                ci.firstName = row.CustomerMei;
+                ci.lastName = row.CustomerSei;
+                ci.carModel = row.CarModel ?? "--";
+                ci.carColor = row.CarColor ?? "--";
+                ci.carNo = row.CarNumber ?? "----";
+                ci.purpose = row.Purpose ?? "--";
+                ci.status = statuses[0 % statuses.Count()];
+                ci.workStatusCode = row.WorkStatus;
+                ci.date = row.ReturnDate == null ? "----/--" : row.ReturnDate.Insert(6, "/").Insert(4, "/");
+                ci.time = row.ReturnTime == null ? "--:--" : row.ReturnTime.Insert(2, ":");
+                ci.orderDate = row.KaisoSijiDate.ToString("yyyy/MM");
+                ci.orderTime = row.KaisoSijiDate.ToString("HH:mm");
+                ci.redirectTime = "12:" + 0.ToString().PadLeft(2, '0');
+                ci.staffName = row.KaisoSyain;
+
+                if (!dict.ContainsKey(row.PAreaCd))
+                    dict[row.PAreaCd] = new List<SC9L30402Model.CarInfo>();
+                dict[row.PAreaCd].Add(ci);
+            }
+
+            return dict;
+        }
+
+        /// <summary>
+        /// 回送車リスト取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30402Model.RedirectInfo> GetKaisoList(CommonKey ck)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var res = DbContext.SC9L30402.GetKaisoList(ck.KaisyaCd);
+
+            foreach (var i in res)
+            {
+                var ci = new SC9L30402Model.RedirectInfo();
+
+                ci.carId = i.VehicleId;
+                ci.firstName = i.CustomerMei;
+                ci.lastName = i.CustomerSei;
+                ci.carModel = i.CarModel;
+                ci.carColor = i.CarColor;
+                ci.carNo = i.CarNumber;
+                ci.purpose = i.Purpose ?? " ";
+                ci.date = "12/14";
+                ci.time = "10:00";
+                ci.orderDate = i.KaisoSijiDate.ToString("yyyy/MM");
+                ci.orderTime = i.KaisoSijiDate.ToString("HH:mm");
+                ci.redirectTime = "12:00";
+                ci.staffName = i.KaisoSyain;
+
+                yield return ci;
+            }
+        }
+    }
+}

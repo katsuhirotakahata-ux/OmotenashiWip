@@ -22,80 +22,6 @@ namespace Lexus.Omotenashi.L1DbAccess
         #endregion
 
         /// <summary>
-        /// おもてなし_顧客基本を基幹顧客IDで取得します。
-        /// </summary>
-        /// <param name="cdDcstmr">基幹顧客ID</param>
-        /// <returns>TVWL010TDTO</returns>
-        public TVWL010TDTO GetCustomer(string cdDcstmr)
-        {
-            string sql =
-                "SELECT CD_CSTMR, CD_DCSTMR, CD_KAISYA, "
-              + "KN_OKYAKUSE, KN_OKYAKUME, KJ_OKYAKUM, "
-              + "CD_STAFFTEN, CD_STAFF, NO_TEL, NO_KEITAI, KB_SEX, "
-              + "KJ_KYYOBIT1, KJ_KYAYOBI1, KJ_KYYOBIT2, KJ_KYAYOBI2, "
-              + "CD_KAOTOROKU, MJ_SKAOIMG, MJ_LKAOIMG, "
-              + "MJ_RTMEMO "
-              + "FROM TVWL010T "
-              + "WHERE CD_DCSTMR = :CD_DCSTMR ";
-
-            DbCommand command = this.Connection.CreateCommand();
-            command.CommandText = sql;
-            command.Add(":CD_DCSTMR", cdDcstmr);
-
-            var dt = new DataTable();
-            this.Fill(dt, command);
-            if (dt.Rows.Count != 1)
-            {
-                return null;
-            }
-
-            var dto = new TVWL010TDTO();
-            CommonUtil.SetDTOValueFromDataTable(dto, dt);
-            return dto;
-        }
-
-        public List<TVWL011TDTO> GetVclList(string cdnorikusi, string kbnosyasyu, string cdnogyotai, string nonoseiri)
-        {
-            string sql =
-                " SELECT CD_VCL "
-              + "      , CD_CSTMR "
-              + "      , CD_KAISYA "
-              + "      , CD_NORIKUSI "
-              + "      , KJ_RIKUSIM "
-              + "      , KB_NOSYASYU "
-              + "      , CD_NOGYOTAI "
-              + "      , CD_NOGYOTAID "
-              + "      , NO_NOSEIRI "
-              + "      , MJ_SYAMEI "
-              + "      , MJ_COLOR "
-              + "      , DD_SYOTORO "
-              + "      , CD_HANKAISY "
-              + "      , CD_HANTENPO "
-              + "      , MJ_FRAMEKAT "
-              + "      , NO_FRAME "
-              + "   FROM TVWL011T "
-              + "  WHERE CD_NORIKUSI = :CD_NORIKUSI "
-              + "    AND KB_NOSYASYU = :KB_NOSYASYU "
-              + "    AND CD_NOGYOTAI = :CD_NOGYOTAI "
-              + "    AND NO_NOSEIRI  = :NO_NOSEIRI ";
-
-            DbCommand command = this.Connection.CreateCommand();
-            command.CommandText = sql;
-            command.Add(":CD_NORIKUSI", cdnorikusi);
-            command.Add(":KB_NOSYASYU", kbnosyasyu);
-            command.Add(":CD_NOGYOTAI", cdnogyotai);
-            command.Add(":NO_NOSEIRI", nonoseiri);
-
-            var dt = new DataTable();
-            this.Fill(dt, command);
-
-            var list = new List<TVWL011TDTO>();
-            CommonUtil.SetDTOListValueFromDataTable(list, dt);
-            return list;
-
-        }
-
-        /// <summary>
         /// 各DBから予約情報を抽出する。
         /// </summary>
         /// <param name="CD_Kaisya">会社コード</param>
@@ -261,8 +187,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,MJ_FRAMEKAT,NO_FRAME,MAX(DT_WNGHASEI) DT_WNGHASEI FROM TVWL901T GROUP BY CD_KAISYA,MJ_FRAMEKAT,NO_FRAME) ECARE ON ECARE.CD_KAISYA=SF.CD_KAISYA AND ECARE.MJ_FRAMEKAT=SR22.MJ_FRAMEKAT AND ECARE.NO_FRAME = SR22.NO_FRAME");
 
             sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo AND S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
-            sb.AppendLine(" AND ((S.DT_NYUUKOYT >= TO_DATE(:DD_NowDate || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
-            sb.AppendLine(" OR (S.DT_SYUKOYT >= TO_DATE(:DD_NowDate || '00:00:00','YYYY/MM/DD HH24:MI:SS'))))");
+            sb.AppendLine(" AND ((S.DT_NYUUKOYT >= TO_DATE(:DD_NowDate1 || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" OR (S.DT_SYUKOYT >= TO_DATE(:DD_NowDate2 || '00:00:00','YYYY/MM/DD HH24:MI:SS'))))");
             sb.AppendLine(" AND ((NYKR.DT_KOSIN=(SELECT MAX(DT_KOSIN) FROM TBAZ032M@ai21j XXX WHERE XXX.CD_KAISYA=S.CD_KAISYA AND XXX.CD_OKYAKU=S.CD_OKYAKU AND XXX.CD_NORIKUSI=S.CD_NORIKUSI AND XXX.KB_NOSYASYU=S.KB_NOSYASYU AND XXX.CD_NOGYOTAI=S.CD_NOGYOTAI AND XXX.NO_NOSEIRI=S.NO_NOSEIRI)) or NYKR.DT_KOSIN IS NULL)");
             sb.AppendLine(" AND ((JYM.DT_KOSIN=(SELECT MAX(DT_KOSIN) FROM TBTEC00G@ai21j YYY WHERE YYY.CD_KAISYA=S.CD_KAISYA AND YYY.CD_OKYAKU=S.CD_OKYAKU)) or JYM.DT_KOSIN IS NULL)");
             sb.AppendLine(" AND S.MJ_SAKUJYO='0' AND S.KB_NOUSYA <> '9' AND S.KB_CANCEL='0' AND (S.KB_NOUSYA <> '4' or (S.KB_NOUSYA='4' AND (R.CD_KATUMOKU='13' or R.CD_KATUMOKU IS NULL)))");
@@ -272,9 +198,10 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.CommandText = sb.ToString();
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
-            command.Add(":DD_NowDate", DD_CurrentDate);
             command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
             command.Add(":DD_LastupdateTo", DD_LastupdateTo);
+            command.Add(":DD_NowDate1", DD_CurrentDate);
+            command.Add(":DD_NowDate2", DD_CurrentDate);
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);
@@ -329,6 +256,33 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
             return lstFamilyBirthday;
             
+        }
+
+
+        /// <summary>
+        /// コード区分DBから指定された区分IDの情報を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="idList">区分IDリスト</param>
+        /// <returns>コード区分リスト</returns>
+        public List<CodeKubunDTO> GetCodeKubunListDB(string cdKaisya, string idList)
+        {
+            string sql =
+                  "SELECT MJ_KUBUNID, CD_KUBUN, MJ_KUBUNMEI, MJ_KUBUNNAI FROM TBV0231M@ai21j "
+                + " WHERE CD_KAISYA = :CD_KAISYA "
+                + " AND MJ_BLOCKID = '02' "
+                + " AND MJ_KUBUNID IN(" + idList + ") "
+                + " ORDER BY MJ_KUBUNID,CD_KUBUN";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            var list = new List<CodeKubunDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<CodeKubunDTO>(list, dt);
+            return list;
         }
 
         #endregion

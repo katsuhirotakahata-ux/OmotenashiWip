@@ -134,7 +134,7 @@ Common.commitTime = function(text) {
 
   if ($(text).val() != s) {
     var cp = text.selectionStart;
-    $(text).val(s);
+    $(text).val(s).change();
     text.setSelectionRange(cp, cp);
   }
 };
@@ -239,7 +239,7 @@ Common.convertHankakuKana = function(text, maxLength) {
 
   if ($(text).val() != han) {
     var cp = text.selectionStart;
-    $(text).val(han);
+    $(text).val(han).change();
     text.setSelectionRange(cp, cp);
   }
 };

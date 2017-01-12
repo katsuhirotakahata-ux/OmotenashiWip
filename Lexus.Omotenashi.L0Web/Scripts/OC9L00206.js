@@ -125,8 +125,19 @@ OC9L00206.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd) {
  */
 OC9L00206.commit = function() {
   var dfd = new jQuery.Deferred();
+  var data = OC9L00206.getPerson();
+  if (!data.holder.seiKana) {
+    dfd.reject('お客様名のカナ姓を入力してください。');
+    return dfd.promise();
+  }
+  if (((data.user.cstmrCd != 0 && data.user.cstmrCd != data.holder.cstmrCd) ||
+    data.user.meiKana ||
+    data.user.name) &&
+    !data.user.seiKana) {
+    dfd.reject('使用者のカナ姓を入力してください。');
+    return dfd.promise();
+  }
   if (OC9L00206.changed) {
-    var data = OC9L00206.getPerson();
     var result = $.ajax({
       type: 'POST',
       url: OC9L00206.controllerPath + '/Commit',
@@ -196,6 +207,16 @@ OC9L00206.setReadOnly = function(readOnly) {
     $('#OC9L00206-user-name-input').show();
     $('.OC9L00206-user-edit').hide();
 
+    if (OC9L00206.cstmrCd == OC9L00206.userCstmrCd && !OC9L00206.person.holder.dcstmrCd) {
+      //基幹顧客でなく名義人・利用者が同一の場合は利用者は初期状態では編集不可
+      $('#OC9L00206-user-kana').show();
+      $('#OC9L00206-user-sei-kana-input').hide();
+      $('#OC9L00206-user-mei-kana-input').hide();
+      $('#OC9L00206-user-name').show();
+      $('#OC9L00206-user-name-input').hide();
+      $('.OC9L00206-user-edit').show();
+    }
+
     $('#OC9L00206-staff').hide();
     $('#OC9L00206-staff-select').show();
 
@@ -250,6 +271,14 @@ OC9L00206.setPerson = function(data) {
   $('#OC9L00206-user-mei-kana-input').val(OC9L00206.getText(data.user.meiKana));
   $('#OC9L00206-user-name').text(OC9L00206.getText(data.user.name));
   $('#OC9L00206-user-name-input').val(OC9L00206.getText(data.user.name));
+
+  if (OC9L00206.cstmrCd == OC9L00206.userCstmrCd && !data.holder.dcstmrCd) {
+    $('#OC9L00206-user-kana').text('');
+    $('#OC9L00206-user-sei-kana-input').val('');
+    $('#OC9L00206-user-mei-kana-input').val('');
+    $('#OC9L00206-user-name').text('');
+    $('#OC9L00206-user-name-input').val('');
+  }
 
   if (data.kaoImgPath) {
     $('#OC9L00206-kao-img').attr('src', data.kaoImgPath);

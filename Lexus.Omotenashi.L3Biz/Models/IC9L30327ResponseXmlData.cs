@@ -251,7 +251,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <summary>
             /// outCustomerInfoタグ用のプロパティ
             /// </summary>
-            [System.Xml.Serialization.XmlElementAttribute(ElementName = "outCustomerInfo", IsNullable = false)]
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CustomerInfo", IsNullable = false)]
             public List<CustomerInfo> CustomerInfo
             {
                 get { return outCustomerInfo; }
@@ -311,7 +311,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// CdNotifyVisitタグ用のプロパティ
             /// </summary>
             [System.Xml.Serialization.XmlElementAttribute(ElementName = "CdNotifyVisit", IsNullable = false)]
-            public string NotifyVisit
+            public string CdNotifyVisit
             {
                 get { return outCdNotifyVisit; }
                 set { outCdNotifyVisit = value; }

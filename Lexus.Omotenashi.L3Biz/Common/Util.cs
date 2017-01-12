@@ -31,6 +31,15 @@ namespace Lexus.Omotenashi.L3Biz.Common
             }
             return (target == string.Empty);
         }
-        
+
+        /// <summary>
+        /// stringのnull値を文字列に変換
+        /// </summary>
+        /// <param name="str"></param>
+        /// <returns></returns>
+        public static string GetStringNullOrValue(string str)
+        {
+            return (str == null ? "null" : str);
+        }
     }
 }

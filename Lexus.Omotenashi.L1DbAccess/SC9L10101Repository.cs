@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -54,6 +54,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.KJ_RIKUSIM");
                 sql.AppendLine("     , TVWL101T.KB_NOSYASYU");
                 sql.AppendLine("     , TVWL101T.CD_NOGYOTAI");
+                sql.AppendLine("     , TVWL101T.CD_NOGYOTAID");
                 sql.AppendLine("     , TVWL101T.NO_NOSEIRI");
                 sql.AppendLine("     , TVWL101T.MJ_SYAMEI");
                 sql.AppendLine("     , TVWL101T.KJ_COLOR");
@@ -68,13 +69,24 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.KJ_TANTO");
                 sql.AppendLine("     , TVWL222M.KJ_SYAINMEI");
                 sql.AppendLine("     , TVWL101T.KJ_MEKA");
-                sql.AppendLine("     , TVWL012T.CD_RYUI");
+                sql.AppendLine("     , (");
+                sql.AppendLine("SELECT COUNT(*)");
+                sql.AppendLine("  FROM TVWL012T");
+                sql.AppendLine(" WHERE TVWL012T.CD_KAISYA = TVWL101T.CD_KAISYA");
+                sql.AppendLine("   AND TVWL012T.CD_TENPO = TVWL101T.CD_TENPO");
+                sql.AppendLine("   AND TVWL012T.CD_VCL = TVWL101T.CD_VCL");
+                sql.AppendLine("   AND TVWL012T.CD_CSTMR = TVWL101T.CD_CSTMR)");
+                sql.AppendLine("    AS KB_RYUI");
                 sql.AppendLine("     , TVWL101T.KB_EXTVIP");
                 sql.AppendLine("     , TVWL101T.KB_EXTECARE");
                 sql.AppendLine("     , TVWL101T.CD_VCL");
                 sql.AppendLine("     , TVWL101T.CD_CSTMR");
                 sql.AppendLine("     , TVWL101T.CD_RTT");
-                sql.AppendLine("     , TVWL014T.CD_TODOID");
+                sql.AppendLine("     , (");
+                sql.AppendLine("SELECT COUNT(*)");
+                sql.AppendLine("  FROM TVWL014T");
+                sql.AppendLine(" WHERE TVWL014T.CD_TODOID = TVWL101T.CD_TODOID)");
+                sql.AppendLine("    AS KB_TODO");
                 sql.AppendLine("     , TVWL101T.KB_EXTBIRTH");
                 sql.AppendLine("     , TVWL101T.CD_STATUS");
                 sql.AppendLine("     , TVWL101T.DD_SYKNMANR");
@@ -108,13 +120,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("    ON TVWL223M.CD_KAISYA = TVWL222M.CD_KAISYA");
                 sql.AppendLine("   AND TVWL223M.CD_TENPO = TVWL222M.CD_TENPO");
                 sql.AppendLine("   AND TVWL223M.CD_PEASYAIN = TVWL222M.CD_SYAIN");
-                sql.AppendLine("  LEFT JOIN TVWL012T");
-                sql.AppendLine("    ON TVWL012T.CD_KAISYA = TVWL101T.CD_KAISYA");
-                sql.AppendLine("   AND TVWL012T.CD_TENPO = TVWL101T.CD_TENPO");
-                sql.AppendLine("   AND TVWL012T.CD_VCL = TVWL101T.CD_VCL");
-                sql.AppendLine("   AND TVWL012T.CD_CSTMR = TVWL101T.CD_CSTMR");
-                sql.AppendLine("  LEFT JOIN TVWL014T");
-                sql.AppendLine("    ON TVWL014T.CD_TODOID = TVWL101T.CD_TODOID");
                 sql.AppendLine(" WHERE TVWL101T.CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND TVWL101T.CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU");
@@ -203,6 +208,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("  FROM TVWL221M");
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("   AND MJ_SIYO = '1'");
                 sql.AppendLine(" ORDER BY CD_MOKUTEKI");
 
                 command.CommandText = sql.ToString();
@@ -459,6 +465,45 @@ namespace Lexus.Omotenashi.L1DbAccess
                 ret = this.ExecuteNonQuery(command);
             }
             return ret;
+        }
+
+        /// <summary>
+        /// 最新更新日時を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <returns>最新更新日時</returns>
+        public string GetLatestUpdateDate(string kaisyaCd, string tenpoCd, string yoyakuDt)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT MAX(DT_KOSIN)");
+                sql.AppendLine("  FROM TVWL101T");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("   AND DT_YOYAKU = :DT_YOYAKU");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+                command.Add(":DT_YOYAKU", yoyakuDt.Replace("/", ""));
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            if (dt.Rows.Count > 0 && !dt.Rows[0].IsNull(0))
+            {
+                return dt.Rows[0].Field<DateTime>(0).ToString("s");
+            }
+
+            return string.Empty;
         }
 
         #endregion

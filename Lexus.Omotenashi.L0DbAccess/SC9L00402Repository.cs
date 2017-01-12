@@ -620,7 +620,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="noGyotaiCd">登録NO業態コード</param>
         /// <param name="noSeiriNo">登録NO整理番号</param>
         /// <returns>車両情報</returns>
-        public DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr)
+        public DataTable GetCarAndCostomerInfoListForOmtns(string kaisyaCd, string tenpoCd, string rikusimKj, string noSyasyuKb, string noGyotaiCd, string noSeiriNo, string KnOkyakuse, string KnOkyakume, string KjOkyakum, string NoTel, string CdDcstmr, string CdCstmr)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -672,7 +672,11 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("          AND T1.CD_DCSTMR = :CD_DCSTMR");
                 command.Add(":CD_DCSTMR", CdDcstmr);
             }
-
+            if (!string.IsNullOrEmpty(CdCstmr))
+            {
+                sql.AppendLine("          AND T1.CD_CSTMR = :CD_CSTMR");
+                command.Add(":CD_CSTMR", CdCstmr);
+            }
 
             command.CommandText = sql.ToString();
 

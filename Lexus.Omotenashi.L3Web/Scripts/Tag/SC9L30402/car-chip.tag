@@ -1,4 +1,4 @@
-﻿<car-chip>
+<car-chip>
     <style>
         .L30402-car-chip {
             background-color: black;
@@ -6,7 +6,7 @@
             color: white;
             margin: 10px;
             padding: 5px;
-            width: 192px;
+            width: auto;
         }
 
         .L30402-status {
@@ -26,7 +26,7 @@
         }
 
         .L30402-car-chip-status-complete {
-            background-color: lightgray;
+            background-color: dimgray;
         }
 
         .L30402-car-chip-status-warning {
@@ -47,35 +47,98 @@
         }
     </style>
 
-    <div>
-        <div each="{chips}" class="L30402-car-chip">
-            <div class="L30402-row">
-                <span class="L30402-font-normal L30402-atom">{carModel}</span>
-                <span class="L30402-font-normal L30402-atom">{carColor}</span>
-                <span class="L30402-font-large L30402-atom">{carNo}</span>
+    <div class="L3-Drop-Shadow L30402-car-chip"
+        draggable="true" ondragstart="{onDragStart}"
+        ondragenter="{onDrag}"
+        ondragend="{onDragEnd}"
+        ondragleave="{onDragLeave}"
+        onclick="{onClick}"
+        style="width: {opts.width}; height: {opts.height};">
+        <div class="L30402-row">
+            <span class="L30402-font-normal L30402-atom">{carModel}</span>
+            <span class="L30402-font-normal L30402-atom">{carColor}</span>
+            <span class="L30402-font-large L30402-atom">{carNo}</span>
+        </div>
+        <div class="L30402-row">
+            <span class="L30402-font-large L30402-atom">{lastName}</span>
+            <span class="L30402-font-large L30402-atom">様</span>
+        </div>
+        <div class="L30402-row">
+            <span class="L30402-font-small L30402-atom">{date}</span>
+            <span class="L30402-font-small L30402-atom">{time}</span>
+        </div>
+        <div class="L30402-row">
+            <div class="L30402-status {getStatusColorClass(workStatusCode)}">
+                <span class="L30402-font-normal">{purpose}</span>
             </div>
-            <div class="L30402-row">
-                <span class="L30402-font-large L30402-atom">{name}</span>
-                <span class="L30402-font-large L30402-atom">様</span>
-            </div>
-            <div class="L30402-row">
-                <span class="L30402-font-small L30402-atom">{date}</span>
-                <span class="L30402-font-small L30402-atom">{time}</span>
-            </div>
-            <div class="L30402-row">
-                <div class="L30402-status {statusColorClass}">
-                    <span class="L30402-font-normal">{purpose}</span>
-                </div>
-                <div class="L30402-flex-center L30402-circle">
-                    <span class="L30402-font-large">{status}</span>
-                </div>
+            <div class="L30402-flex-center L30402-circle">
+                <span class="L30402-font-large">{status}</span>
             </div>
         </div>
     </div>
 
     <script>
+        var self = this;
         self.app = riot.mixin('App');
-        self.area = opts.area;
-        self.chips = app.areas[area].carList;
+        self.carId = opts.carid;
+        var data = self.app.areas[opts.areacd].carList.find(function(item, index, array) {
+            return item.carId == self.carId;
+        });
+        self.rttId = data.rttId;
+        self.carModel = data.carModel;
+        self.carColor = data.carColor;
+        self.carNo = data.carNo;
+        self.lastName = data.lastName;
+        self.firstName = data.firstName;
+        self.date = data.date;
+        self.time = data.time;
+        self.purpose = data.purpose;
+        self.status = data.status;
+        self.workStatusCode = data.workStatusCode;
+
+        self.getStatusColorClass = function(code) {
+            switch(code) {
+                case 0:
+                    return 'L30402-car-chip-status-normal';
+                case 1:
+                    return 'L30402-car-chip-status-wait';
+                case 2:
+                    return 'L30402-car-chip-status-warning';
+                case 3:
+                    return 'L30402-car-chip-status-alert';
+                case 4:
+                    return 'L30402-car-chip-status-complete';
+                default:
+                    return 'L30402-car-chip-status-normal';
+            }
+        };
+
+        self.onDragStart = function(e) {
+            e.target.style.opacity = '0.4';
+
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.dropEffect = 'move';
+            var data = {
+                carId: self.carId
+            }
+            e.dataTransfer.setData('text', JSON.stringify(data));
+        };
+
+        self.onDrag = function(e) {
+            return false;
+        };
+        
+        self.onDragEnd = function(e) {
+            e.target.style.opacity = '1.0';
+        };
+
+        self.onDragLeave = function(e) {
+        };
+
+        self.onClick = function(e) {
+            self.app.ev.trigger('DetailPopup', {
+                rttId: self.rttId
+            });
+        };
     </script>
 </car-chip>

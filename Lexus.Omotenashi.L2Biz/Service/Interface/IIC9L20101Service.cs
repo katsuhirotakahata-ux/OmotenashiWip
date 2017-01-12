@@ -104,7 +104,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="CdVcl"></param>
         /// <param name="CdCstmr"></param>
         /// <returns></returns>
-        int GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr);
+        DataTable GetRaitenStatusInfo(string kaisyaCd, string tenpoCd, decimal CdVcl, decimal CdCstmr);
 
         /// <summary>
         /// 来店通知情報の登録

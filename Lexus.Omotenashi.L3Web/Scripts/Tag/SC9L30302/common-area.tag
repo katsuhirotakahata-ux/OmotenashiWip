@@ -149,6 +149,7 @@
          margin: 0;
          overflow-y: scroll;
          padding: 0;
+         position: relative;
      }
      /* お客様チップ + お客様位置チップ */
      .L30302-visitor {
@@ -186,16 +187,20 @@
          ondrop="{_onDrop}" ondragenter="{_onDragEnter}"
          ondragover="{_onDragEnter}" ondragleave="{_onDragLeave}"
          style="max-height: {maxHeight}px;">
+        <!-- Loading -->
+        <div class="L30302-divLoadingIcon" if="{isLoading}">
+            <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png" />
+        </div>
         <!-- タイトル -->
         <div class="L30302-block L30302-title-area L3-Drop-Shadow {titleColor}">
             <!-- カメラアイコン -->
-            <div class="L30302-camera L3-Drop-Shadow" if="{area.cameraCd != ''}"
+            <div class="L30302-camera L3-Drop-Shadow" show="{area.cameraCd != ''}"
                  onclick="{_onClickCamera}">
-                <img class="L30302-camera-img L3-Size-Max" src="{app.pathPrefix}/image/Camera1.png">
+                <img class="L30302-camera-img L3-Size-Max" src="{app.pathPrefix}/image/Camera1.png" />
             </div>
             <!-- バッジ -->
-            <div if="{alertCount > 0}" style="float: left; height: auto; width:48px; position: relative;">
-                <img style="height: 32px; width: 32px;" src="/L3/image/sc9l30302/Info1.png"/>
+            <div show="{alertCount > 0}" style="float: left; height: auto; width:48px; position: relative;">
+                <img style="height: 32px; width: 32px;" src="image/sc9l30302/Info1.png"/>
                 <div class="L3-Drop-Shadow L30302-icons">
                     <span>{alertCount}</span>
                 </div>
@@ -203,41 +208,36 @@
             <!-- エリア名称 -->
             <div class="L30302-title">{name}</div>
             <!-- 空き情報 -->
-            <div if="{area.kbManseki == '1'}" class="L3-Drop-Shadow L30302-count L30302-manseki"
+            <div show="{area.kbManseki == '1'}" class="L3-Drop-Shadow L30302-count L30302-manseki"
                  onclick="{_onClickCount}">
                 {seatStatus}
             </div>
-            <div if="{area.kbManseki == '0' && (area.seatAvailableCategory == '1' || area.seatAvailableCategory == '2')}"
+            <div show="{area.kbManseki == '0' && (area.seatAvailableCategory != '0')}"
                  class="L30302-count L3-Drop-Shadow" onclick="{_onClickCount}">
                 <!-- 空き席数のみの表示 -->
-                <span if="{area.seatAvailableCategory == '1'}">
+                <span if="{area.seatAvailableCategory != '0'}">
                     {seatStatus}
                 </span>
-                <!-- テーブル種別毎の空き席数の表示 -->
-                <div if="{area.seatAvailableCategory == '2'}"
-                     style="display: flex; flex-direction: column; padding: 0; margin: 0; width: auto; justify-content: space-around; height: 24px;">
-                    <span each="{line in seatStatus.split('\n').slice(0, -1)}"
-                          style="font-size: {30 / seatStatus.split('\n').length}px; flex: 0 0 auto;">
-                        {line}
-                    </span>
-                </div>
             </div>
         </div>
         <!-- 上スクロールボタン -->
         <div class="L30302-scroll-up"
              disable="{!isScroll}"
-             onclick="{_onClickUp}">
-            <img class="L30302-scroll-image L30302-scroll-image-up" if="{isScroll}"
-                 src="/L3/image/UpArrow1.png"></img>
+             onclick="{_onClickUp}"
+             onmousedown="{_onMouseDownUp}"
+             onmouseup="{_onMouseUpUp}"
+             onmouseleave="{_onMouseLeaveUp}">
+            <img class="L30302-scroll-image L30302-scroll-image-up" show="{isScroll}"
+                 src="image/UpArrow1.png" draggable="false" />
         </div>
         <!-- お客様チップ表示エリア -->
         <div class="L30302-block L30302-chip-area" style="width: {visitorWidth}px;">
             <div id="L30302-chip-scroll-{area.areaCd}" class="L30302-block L30302-chip-area-inner" style="width: {visitorWidth + 17}px;">
                 <div class="L30302-block L30302-visitor" each="{visitors}">
-                    <div if="{teaRequire == '1' || teaServing == '0' || area.category == '02'|| area.category == '03'}">
+                    <div if="{teaRequire == '1' || teaServing == '0' || parent.area.category == '02'|| parent.area.category == '03'}">
                         <chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></chip>
                     </div>
-                    <div if="{teaRequire == '0' && teaServing == '1' && area.category != '02' && area.category != '03'}">
+                    <div if="{teaRequire == '0' && teaServing == '1' && parent.area.category != '02' && parent.area.category != '03'}">
                         <large-chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></large-chip>
                     </div>
                 </div>
@@ -246,9 +246,12 @@
         <!-- 下スクロール -->
         <div class="L30302-scroll-down"
              disable="{!isScroll}"
-             onclick="{_onClickDown}">
-            <img class="L30302-scroll-image L30302-scroll-image-down" if="{isScroll}"
-                 src="/L3/image/UpArrow1.png"></img>
+             onclick="{_onClickDown}"
+             onmousedown="{_onMouseDownDown}"
+             onmouseup="{_onMouseUpDown}"
+             onmouseleave="{_onMouseLeaveDown}">
+            <img class="L30302-scroll-image L30302-scroll-image-down" show="{isScroll}"
+                 src="image/UpArrow1.png" draggable="false" />
         </div>
     </div>
 
@@ -333,14 +336,8 @@
              case '0':
                  return '';
              case '1':
-                 return self.area.max - self.area.count;
              case '2':
-                 var result = '';
-                 for (var key in self.area.tableSeatInfo) {
-                     var ti = self.area.tableSeatInfo[key];
-                     result += key + ' x ' + ti + '\n';
-                 }
-                 return result;
+                 return parseInt(self.area.max) - parseInt(self.area.count);
          }
      }
 
@@ -491,11 +488,14 @@
                      if (nt.getTime() < now.getTime()) {
                          visitor.teaServing = '1';
                      }
-                     //else {
-                     //    setTimeout(function () {
-                     //        visitor.teaServing = '1';
-                     //    }, nt.getTime() - now.getTime());
-                     //}
+                     else {
+                         setTimeout(function () {
+                             if (visitor.teaServing != '1') {
+                                visitor.teaServing = '1';
+                                self.refresh();
+                             }
+                         }, nt.getTime() - now.getTime());
+                     }
                  }
             }
          });
@@ -541,13 +541,14 @@
      ///
 
      // optsからメンバー変数に値を格納
-     if (opts.tarea === undefined)
+     if (L3Common.isNullOrEmpty(opts.tarea) || opts.tarea == '')
         return;
      self.areaCd = opts.tarea;
      self.category = opts.category;   // 店内エリア区分:店内エリアのコード値
      self.area = self.app.areas[self.areaCd];
      self.name = self.area.name;
      self.maxHeight = 490 * self.area.rowSpan + (self.area.rowSpan - 1) * 10;
+     self.isLoading = self.area.isLoading;
 
      // タイトル背景色設定
      switch(self.area.category) {
@@ -603,6 +604,11 @@
       * ドロップイベント
       */
      self._onDrop = function(eventArg) {
+         if (self.isLoading) {
+             eventArg.dataTransfer.dropEffect = 'none';
+             return;
+         }
+
          var data = JSON.parse(eventArg.dataTransfer.getData('text'));
          if ('rttId' in data) {
              var result = self.visitors.find(function(elm) {
@@ -657,16 +663,29 @@
          e.preventDefault();
      }
 
+     self.scrollUpTimer = null;
+     self.scrollDownTimer = null;
      /**
       * 上スクロールボタンクリック
       */
      self._onClickUp = function(e) {
          self._scrollUp();
+     };
+     self._onMouseDownUp = function(e) {
+         self.scrollUpTimer = setInterval(function() {
+            self._scrollUp();
+         }, 250);
      }
+     self._onMouseUpUp = function(e) {
+         clearInterval(self.scrollUpTimer);
+     };
+     self._onMouseLeaveUp = function(e) {
+         clearInterval(self.scrollUpTimer);
+     };
 
      self._scrollUp = function() {
          var cur = $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop();
-         $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur - 20);
+         $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur - 60);
          /*
          self.scrollIndex--;
          if (self.scrollIndex < 0)
@@ -681,10 +700,21 @@
      self._onClickDown = function(e) {
          self._scrollDown();
      };
+     self._onMouseDownDown = function(e) {
+         self.scrollDownTimer = setInterval(function() {
+             self._scrollDown();
+         }, 250);
+     };
+     self._onMouseUpDown = function(e) {
+         clearInterval(self.scrollDownTimer);
+     };
+     self._onMouseLeaveDown = function(e) {
+         clearInterval(self.scrollDownTimer);
+     };
 
      self._scrollDown = function() {
          var cur = $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop();
-         $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur + 20);
+         $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop(cur + 60);
          /*
          self.scrollIndex++;
          if (self.scrollIndex > self.lastIndex) {
@@ -724,6 +754,7 @@
              self.area = self.app.areas[self.areaCd];
              self.visitors = self.app.areas[self.areaCd].visitors;
              self.scrollIndex = 0;
+             self.isLoading = self.app.areas[self.areaCd].isLoading;
              self.refresh();
          }
      });

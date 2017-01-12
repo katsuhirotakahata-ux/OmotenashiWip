@@ -404,6 +404,74 @@ namespace Lexus.Omotenashi.L0DbAccess
             return ret;
         }
 
+
+        /// <summary>
+        /// 来店通知テーブルの留意事項有無フラグを更新する
+        /// 指定された顧客IDの来店中の来店通知テーブルを更新対象とする。
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="FgRyuui">留意事項有無フラグ</param>
+        /// <returns>処理結果コード</returns>
+        public int UpdateRyuuiInfo(string CdKaisya, string CdTenpo, decimal CdCstmr, string FgRyuui)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine("MERGE");
+                    sql.AppendLine("INTO TVWL225T T1");
+                    sql.AppendLine("  USING (");
+                    sql.AppendLine("    SELECT");
+                    sql.AppendLine("      TVWL225T.*");
+                    sql.AppendLine("    FROM");
+                    sql.AppendLine("      TVWL225T");
+                    sql.AppendLine("      INNER JOIN TVWL310T");
+                    sql.AppendLine("        ON TVWL225T.CD_KAISYA = TVWL310T.CD_KAISYA");
+                    sql.AppendLine("        AND TVWL225T.CD_TENPO = TVWL310T.CD_TENPO");
+                    sql.AppendLine("        AND TVWL225T.CD_RTT = TVWL310T.CD_RTT");
+                    sql.AppendLine("        AND TVWL310T.KB_RCHIP = '1'");
+                    sql.AppendLine("        AND TVWL310T.DD_TAITEN IS NULL");
+                    sql.AppendLine("    WHERE");
+                    sql.AppendLine("      TVWL225T.CD_CSTMR = :CD_CSTMR");
+                    sql.AppendLine("      AND TVWL225T.CD_KAISYA = :CD_KAISYA");
+                    sql.AppendLine("      AND TVWL225T.CD_TENPO = :CD_TENPO");
+                    sql.AppendLine("      AND TVWL225T.DT_KENTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
+                    sql.AppendLine("  ) T2");
+                    sql.AppendLine("    ON (T1.CD_RTT = T2.CD_RTT) WHEN MATCHED THEN UPDATE");
+                    sql.AppendLine("SET");
+                    sql.AppendLine("  FG_RYUUI = :FG_RYUUI");
+                    sql.AppendLine("  , DT_KOSIN = SYSDATE");
+                    sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
+                    sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+    
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":CD_CSTMR", CdCstmr);
+                    command.Add(":CD_KAISYA", CdKaisya);
+                    command.Add(":CD_TENPO", CdTenpo);
+                    command.Add(":DT_KAOTUTI1", DateTime.Today);
+                    command.Add(":DT_KAOTUTI2", DateTime.Today.AddDays(1).AddSeconds(-1));
+                    command.Add(":FG_RYUUI", FgRyuui ?? "");
+                    command.Add(":CD_KSNSYA", this.UserId);
+                    command.Add(":CD_KSNKINO", this.ProgramId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL225T Update Error", ex);
+            }
+
+            return ret;
+        }
+
         #endregion
     }
 }

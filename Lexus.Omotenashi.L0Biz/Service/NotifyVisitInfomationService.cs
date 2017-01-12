@@ -142,7 +142,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // お客様名同一フラグ
-            if (Siyosha == null || Kokyaku.CdCstmr != Siyosha.CdCstmr)
+            if (Siyosha == null || Kokyaku.CdCstmr == Siyosha.CdCstmr)
             {
                 dto.KbOnaji = "1";
             }
@@ -316,6 +316,35 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // テーブル更新
             this.DbContext.NotifyVisitInfomation.UpdateYoteiInfo(NotifyVisitID, yoyakuCd, yoyakuFg, rtmokutekiMj, mokutekiCd, mokutekiMj);
+
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店通知テーブルの留意事項有無フラグを更新する
+        /// </summary>
+        /// <param name="CdKaisya">会社コード</param>
+        /// <param name="CdTenpo">店舗コード</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <param name="FgRyuui">留意事項有無フラグ※留意事項有りの場合は1、以外は0</param>
+        /// <returns>処理結果コード</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
+        public string UpdateRyuui(string CdKaisya, string CdTenpo, decimal CdCstmr, string FgRyuui)
+        {
+            // 顧客ID
+            if (CdCstmr == 0)
+            {
+                throw new ArgumentException("Invalid value of argument [CdCstmr]");
+            }
+            // 留意事項有無フラグ
+            if (string.IsNullOrEmpty(FgRyuui))
+            {
+                throw new ArgumentException("Invalid value of argument [FgRyuui]");
+            }
+
+            // 対象の来店通知を検索する、取得した来店通知を更新する
+            this.DbContext.NotifyVisitInfomation.UpdateRyuuiInfo(CdKaisya, CdTenpo, CdCstmr, FgRyuui);
 
             return ResultCode.Success;
         }

@@ -13,6 +13,12 @@ namespace Lexus.Omotenashi.L0DbAccess
 {
     class GetReservationListRepository : BaseRepository, IGetReservationListRepository
     {
+
+        /// <summary>
+        /// ステータスコード：来店予定
+        /// </summary>
+        private const string STATUS_RAITENYOTEI = "01";
+
         #region コンストラクタ
         public GetReservationListRepository(BaseDbAccessContext context)
             : base(context)
@@ -44,6 +50,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",KJ_RIKUSIM");
                 sb.AppendLine(",KB_NOSYASYU");
                 sb.AppendLine(",CD_NOGYOTAI");
+                sb.AppendLine(",CD_NOGYOTAID");
                 sb.AppendLine(",NO_NOSEIRI");
                 sb.AppendLine(",MJ_SYAMEI");
                 sb.AppendLine(",KJ_COLOR");
@@ -77,6 +84,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",KB_EXTECARE");
                 sb.AppendLine(",KB_EXTVIP");
                 sb.AppendLine(",KB_LYOYAKU");
+                sb.AppendLine(",MJ_SNTAGYME");
                 sb.AppendLine(" FROM TVWL101T");
                 sb.AppendLine(" WHERE");
                 sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
@@ -86,6 +94,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND KB_NOSYASYU = :KB_NOSYASYU");
                 sb.AppendLine(" AND CD_NOGYOTAI = :CD_NOGYOTAI");
                 sb.AppendLine(" AND NO_NOSEIRI = :NO_NOSEIRI");
+                sb.AppendLine(" AND CD_STATUS = :CD_STATUS");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
@@ -93,8 +102,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":DT_YOYAKU", yoyakuDt);
                 command.Add(":KJ_RIKUSIM", rikusiMe);
                 command.Add(":KB_NOSYASYU", syasyuKb);
-                command.Add(":CD_NOGYOTAI", gyotaiCd);
+                command.Add(":CD_NOGYOTAI", gyotaiCd.PadRight(3));
                 command.Add(":NO_NOSEIRI", seiriNo);
+                command.Add(":CD_STATUS", STATUS_RAITENYOTEI);
             }
             else
             {
@@ -113,6 +123,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",KJ_RIKUSIM");
                 sb.AppendLine(",KB_NOSYASYU");
                 sb.AppendLine(",CD_NOGYOTAI");
+                sb.AppendLine(",CD_NOGYOTAID");
                 sb.AppendLine(",NO_NOSEIRI");
                 sb.AppendLine(",MJ_SYAMEI");
                 sb.AppendLine(",KJ_COLOR");
@@ -146,17 +157,98 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",KB_EXTECARE");
                 sb.AppendLine(",KB_EXTVIP");
                 sb.AppendLine(",KB_LYOYAKU");
+                sb.AppendLine(",MJ_SNTAGYME");
                 sb.AppendLine(" FROM TVWL101T");
                 sb.AppendLine(" WHERE");
                 sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
-                sb.AppendLine(" and CD_TENPO = :CD_TENPO");
-                sb.AppendLine(" and DT_YOYAKU = :DT_YOYAKU");
+                sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
+                sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
+                sb.AppendLine(" AND CD_STATUS = :CD_STATUS");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd);
                 command.Add(":DT_YOYAKU", yoyakuDt);
+                command.Add(":CD_STATUS", STATUS_RAITENYOTEI);
             }
+            this.Fill(dt, command);
+            List<ReservationDTO> list = new List<ReservationDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<ReservationDTO>(list, dt);
+            return list;
+        }
+
+        public List<ReservationDTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd)
+        {
+            StringBuilder sb = new StringBuilder();
+            DataTable dt = new DataTable();
+            DbCommand command = this.Connection.CreateCommand();
+
+            sb.AppendLine("SELECT");
+            sb.AppendLine(" CD_KAISYA");
+            sb.AppendLine(",CD_TENPO");
+            sb.AppendLine(",CD_OKYAKU");
+            sb.AppendLine(",DT_YOYAKU");
+            sb.AppendLine(",CD_YOYAKU");
+            sb.AppendLine(",TM_YOTEI");
+            sb.AppendLine(",KN_OKYAKUSE");
+            sb.AppendLine(",KN_OKYAKUME");
+            sb.AppendLine(",KJ_OKYAKUM1");
+            sb.AppendLine(",KJ_OKYAKUM2");
+            sb.AppendLine(",KJ_RIKUSIM");
+            sb.AppendLine(",KB_NOSYASYU");
+            sb.AppendLine(",CD_NOGYOTAI");
+            sb.AppendLine(",CD_NOGYOTAID");
+            sb.AppendLine(",NO_NOSEIRI");
+            sb.AppendLine(",MJ_SYAMEI");
+            sb.AppendLine(",KJ_COLOR");
+            sb.AppendLine(",CD_COLOR");
+            sb.AppendLine(",KJ_SYARYOPOINT");
+            sb.AppendLine(",CD_MOKUTEKI");
+            sb.AppendLine(",MJ_MOKUA");
+            sb.AppendLine(",MJ_MOKUP");
+            sb.AppendLine(",CD_NYUSYUKKO");
+            sb.AppendLine(",MJ_DAISYAME");
+            sb.AppendLine(",KJ_HANTENPO");
+            sb.AppendLine(",KJ_BUNRUI");
+            sb.AppendLine(",KJ_TANTO");
+            sb.AppendLine(",KJ_MEKA");
+            sb.AppendLine(",DD_SYKNMANR");
+            sb.AppendLine(",DD_SYODOTOR");
+            sb.AppendLine(",NU_SOUKOUKM");
+            sb.AppendLine(",MJ_ZYUYOMEM");
+            sb.AppendLine(",MJ_SMBMEM");
+            sb.AppendLine(",MJ_SIYOSYA");
+            sb.AppendLine(",CD_STATUS");
+            sb.AppendLine(",CD_VCL");
+            sb.AppendLine(",CD_CSTMR");
+            sb.AppendLine(",CD_RTT");
+            sb.AppendLine(",CD_TODOID");
+            sb.AppendLine(",CD_TNTSC");
+            sb.AppendLine(",NO_TEL");
+            sb.AppendLine(",DD_HKYOTEI");
+            sb.AppendLine(",TM_HKYOTEI");
+            sb.AppendLine(",KB_EXTBIRTH");
+            sb.AppendLine(",KB_EXTECARE");
+            sb.AppendLine(",KB_EXTVIP");
+            sb.AppendLine(",KB_LYOYAKU");
+            sb.AppendLine(",MJ_SNTAGYME");
+            sb.AppendLine(" FROM TVWL101T");
+            sb.AppendLine(" WHERE");
+            sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
+            sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
+            sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
+            sb.AppendLine(" AND CD_VCL = :CD_VCL");
+            sb.AppendLine(" AND CD_CSTMR = :CD_CSTMR");
+            sb.AppendLine(" AND CD_STATUS = :CD_STATUS");
+
+            command.CommandText = sb.ToString();
+            command.Add(":CD_KAISYA", kaisyaCd);
+            command.Add(":CD_TENPO", tenpoCd);
+            command.Add(":DT_YOYAKU", yoyakuDt);
+            command.Add(":CD_VCL", vclCd);
+            command.Add(":CD_CSTMR", cstmrCd);
+            command.Add(":CD_STATUS", STATUS_RAITENYOTEI);
+
             this.Fill(dt, command);
             List<ReservationDTO> list = new List<ReservationDTO>();
             CommonUtil.SetDTOListValueFromDataTable<ReservationDTO>(list, dt);

@@ -70,6 +70,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L225T.TM_UMODORI,
                     L225T.MJ_SYASYU,
                     L011T.NO_NOSEIRI,
+                    L225T.MJ_RTMOKUTEKI,
                     L225T.CD_UMOKUTEKI,
                     L225T.MJ_UMOKUTEKI,
                     L310T.CD_TABLENO,

@@ -70,8 +70,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             TVWL226TDTO kaoTutiHisInfo = GetTVWL226T(kaoTutiId);
 
             // 来店_客リストの存在有無
-                    if (ExistVisitFaceInfo(raitenTutiId))
-                    {
+            if (ExistVisitFaceInfo(raitenTutiId))
+            {
                 // 来店_客リストに既に存在する場合
                 // 紐づけ対象の顔情報が過去に登録された情報か判断
                 if (kaoTutiHisInfo.CdKaotoroku == 0)
@@ -79,27 +79,27 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // 未登録の場合
                     // 顧客IDを新規採番し、続柄「その他」として来店客リストを作成
                     InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other, 0);
-                    }
-                    else
-                    {
-                    // 登録済みの場合
-                    // 登録されている顧客情報を元に、続柄「その他」として来店客リストを作成する
-                    InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, string.Empty, string.Empty, string.Empty, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
-                    }
                 }
                 else
                 {
+                    // 登録済みの場合
+                    // 登録されている顧客情報を元に、続柄「その他」として来店客リストを作成する
+                    InsertTVWL227TFromOmotenashiCustomer(raitenTutiId, kaoTutiId, string.Empty, string.Empty, string.Empty, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other);
+                }
+            }
+            else
+            {
                 // 来店_客リストに既に存在しない場合
                 // 来店通知IDから顧客情報(ご本人)を取得
                 TVWL010TDTO pCstInfo = GetPrincipalCustomerInfo(raitenTutiId);
 
                 // ご本人が既に顔認証登録済みか判断
                 if (pCstInfo.CdKaotoroku != null && pCstInfo.CdKaotoroku != 0)
-            {
+                {
                     // 顔認証登録済みの場合
                     // 紐づけ対象の顔情報が過去に登録された情報か判断
                     if (kaoTutiHisInfo.CdKaotoroku == 0)
-                {
+                    {
                         // 未登録の場合
                         // 顧客IDを新規採番し、続柄「その他」として来店客リストを作成
                         InsertTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, L2Constant.TVWL227TConst.KB_ZOKUGARA.Other, 0);
@@ -297,14 +297,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                 else
                 {
                     // 引数の情報で来店客リストを更新
-            UpdateTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
+                    UpdateTVWL227T(raitenTutiId, kaoTutiId, okyakuSeiKana, okyakuMeiKana, okyakuMeiKanji, zokugaraKbn);
                 }
 
-            // おもてなし顧客基本を作成/更新
-            InsertOrUpdateOmotenashiCustomer(kaisyaCd, raitenTutiId, kaoTutiId);
+                // おもてなし顧客基本を作成/更新
+                InsertOrUpdateOmotenashiCustomer(kaisyaCd, raitenTutiId, kaoTutiId);
 
-            // 顧客関連性を作成/更新
-            InsertOrUpdateCustomerRelationship(raitenTutiId, kaoTutiId);
+                // 顧客関連性を作成/更新
+                InsertOrUpdateCustomerRelationship(raitenTutiId, kaoTutiId);
             }
 
             if (befVisCstListInfo == null)
@@ -933,7 +933,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // お客様カナ姓の指定有無
                     if (string.IsNullOrWhiteSpace(okyakuSeiKana))
                     {
-                    sql.AppendLine("      , T2.KN_OKYAKUSE ");
+                        sql.AppendLine("      , T2.KN_OKYAKUSE ");
 
                     }
                     else
@@ -945,7 +945,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // お客様カナ名の指定有無
                     if (string.IsNullOrWhiteSpace(okyakuMeiKana))
                     {
-                    sql.AppendLine("      , T2.KN_OKYAKUME ");
+                        sql.AppendLine("      , T2.KN_OKYAKUME ");
                     }
                     else
                     {
@@ -956,7 +956,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // お客さま名漢字の指定有無
                     if (string.IsNullOrWhiteSpace(okyakuMeiKanj))
                     {
-                    sql.AppendLine("      , T2.KJ_OKYAKUM ");
+                        sql.AppendLine("      , T2.KJ_OKYAKUM ");
                     }
                     else
                     {
@@ -1393,7 +1393,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return cdCstmr;
         }
-        
+
         /// <summary>
         /// 来店通知IDよりご本人の顧客情報を取得
         /// </summary>

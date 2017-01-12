@@ -1,16 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;                      // DataTable
 using System.Data.Common;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;           // WebServiceException
 using Lexus.Omotenashi.L0Biz.Service;
-using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L0Biz.Util;      // WebServiceUtil
+using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;    // IC9L30326AreaInfoData
-using Lexus.Omotenashi.Common.DbUtil;   // CommonUtil
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
@@ -187,6 +188,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 Message = msg
             };
 
+            //AppleWatch用にPathを取得
+            string strFacePath = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW];
+
             // CustomerList値の設定
             createRespDetail.CustomerList = new IC9L30327ResponseXmlData.CustomerList();
             createRespDetail.CustomerList.Count = "0";
@@ -195,6 +199,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 string.IsNullOrEmpty(xmlData.Detail.Index))
             {
                 createRespDetail.CustomerList.Index = "0";
+            }
+            else if (!string.IsNullOrEmpty(xmlData.Detail.Index))
+            {
+                createRespDetail.CustomerList.Index = xmlData.Detail.Index;
             }
             else
             {
@@ -213,17 +221,17 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     {
                         createRespDetail.CustomerList.CustomerInfo.Add(new IC9L30327ResponseXmlData.CustomerInfo()
                         {
-                            NotifyVisit = info.CdRtt,
-                            CustomerId = info.CdCstmr,
-                            Okyakusei = info.KnOkyakuse,
-                            Okyakumei = info.KnOkyakume,
-                            ImageUrl = info.ImageUrl,
-                            RyuuiFlag = info.RyuuiFlag
+                            CdNotifyVisit = info.CdRtt != null ? info.CdRtt: "",
+                            CustomerId = info.CdCstmr != null ? info.CdCstmr : "",
+                            Okyakusei = info.KnOkyakuse != null ? info.KnOkyakuse : "",
+                            Okyakumei = info.KnOkyakume != null ? info.KnOkyakume : "",
+                            ImageUrl = info.ImageUrl != null ? System.IO.Path.Combine(strFacePath,  info.ImageUrl.Replace(@"\","/")) : "",
+                            RyuuiFlag = info.RyuuiFlag != null ? info.RyuuiFlag : ""
                         });
                     }
                 }
             }
-
+            
             //Header,Detailにセットした値をResponseに反映
             createResponse.Head = createRespHead;
             createResponse.Detail = createRespDetail;

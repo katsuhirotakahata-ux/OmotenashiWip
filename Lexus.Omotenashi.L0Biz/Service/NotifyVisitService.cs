@@ -244,10 +244,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         Parameter["SYASYU"] = vehicleEntity.MjSyamei;
                         // 車色
                         Parameter["IRO"] = vehicleEntity.MjColor;
-                        // 留意事項
+                        // 留意事項 ※お出迎え時のみ取得
                         Parameter["RYUI"] = this.DbContext.NotifyVisitRepository.GetFgRyuui(
                             notifyEntity.CdKaisya, notifyEntity.CdTenpo,
-                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr);
+                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr , new string[]{"1"});
                     }
                     //購入店舗名
                     if (!string.IsNullOrEmpty(notifyEntity.MjKonyutenpo) && notifyEntity.CdTenpo != vehicleEntity.CdHantenpo)
@@ -777,7 +777,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
 
                 //留意事項有無フラグ
-                notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(notifyEntity.CdKaisya,notifyEntity.CdTenpo, carVclCd, carCstmr);
+                notifyEntity.FgRyuui = this.DbContext.NotifyVisitRepository.GetFgRyuui(notifyEntity.CdKaisya,notifyEntity.CdTenpo, carVclCd, carCstmr,null);
                 if (string.IsNullOrEmpty(notifyEntity.FgRyuui))
                 {
                     notifyEntity.FgRyuui = L2Constant.TVWL225TConst.FG_RYUUI.Off;
@@ -807,8 +807,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.KjKyayobi2 = customerEntity.KjKyayobi2;
                 notifyEntity.KjKyyobit2 = customerEntity.KjKyyobit2;
                 notifyEntity.CdUkest = L2Constant.TVWL225TConst.CD_UKEST.Untreated;
-                notifyEntity.FgSraiten = info.FgSraiten;
-                notifyEntity.DtZraiten = info.DtZraiten;
+                //notifyEntity.FgSraiten = info.FgSraiten;
+                //notifyEntity.DtZraiten = info.DtZraiten;
                 notifyEntity.DtSakusei = DateTime.Now;
                 notifyEntity.DtKosin = DateTime.Now;
                 notifyEntity.CdSksisya = ProgramId;

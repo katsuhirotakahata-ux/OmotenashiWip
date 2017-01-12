@@ -245,6 +245,14 @@ L3Common = {
 
             format = format.replace(/mm/g, ('0' + date.getMinutes()).slice(-2));
             format = format.replace(/m/g, date.getMinutes());
+
+            format = format.replace(/ss/g, ('0' + date.getSeconds()).slice(-2));
+            format = format.replace(/s/g, date.getSeconds());
+
+            format = format.replace(/fff/g, ('0' + date.getMilliseconds()).slice(-3));
+            format = format.replace(/ff/g, ('0' + date.getMilliseconds()).slice(-2));
+            format = format.replace(/f/g, date.getMilliseconds());
+
         }
         return format;
     },
@@ -345,12 +353,14 @@ L3Common = {
      */
     closePopup: function (id) {
         $('#' + id + '_popup').fadeOut('fast');
-        setTimeout(function(){
+        setTimeout(function () {
+            $('body').append('<div style="position:absolute;top:9000px;"><input id="work-text" style="height:1px;width:1px;font-size:1pt;" type="text" /></div>');
+            $('#work-text').focus();
+            $('#work-text').remove("");
             $('#' + id + '_panel').remove("");
             $('#' + id + '_popup').remove("");
         }, 200);
     },
-
     
     /**
      * Ajax の通信で発生したエラーメッセージを取得します。
@@ -453,6 +463,9 @@ L3Const = {
 var L3Log = function (funcId, userId) {
     this.funcId = funcId;
     this.userId = userId;
+    this.logMaxCount = 300;
+    this.logOutPutLevel = 0;
+    this.logLevel = ['INFO', 'WARNING', 'ERROR'];
 
     /**
      * エラーログ出力
@@ -460,8 +473,7 @@ var L3Log = function (funcId, userId) {
      * @param {string} msg
      */
     this.error = function (code, msg, params) {
-        var key = this.funcId + '-ERROR';
-        this._output(key, code, msg, params);
+        this._output(2, code, msg, params);
     };
 
     /**
@@ -470,8 +482,7 @@ var L3Log = function (funcId, userId) {
      * @param {string} msg
      */
     this.warning = function (code, msg, params) {
-        var key = this.funcId + '-WARNING';
-        this._output(key, code, msg, params);
+        this._output(1, code, msg, params);
     };
 
     /**
@@ -480,8 +491,7 @@ var L3Log = function (funcId, userId) {
      * @param {string} msg
      */
     this.info = function (code, msg, params) {
-        var key = this.funcId + '-INFO';
-        this._output(key, code, msg, params);
+        this._output(0, code, msg, params);
     };
 
     /**
@@ -490,27 +500,48 @@ var L3Log = function (funcId, userId) {
      * @param {string} code
      * @param {string} msg
      */
-    this._output = function (key, code, msg, params) {
-        var old = '';
-        if (window.sessionStorage.getItem(key)) {
-            old = window.sessionStorage.getItem(key);
-            if (old.split('\n').length > 8) {
-                var idx = old.indexOf('\n');
-                if (idx >= 0) {
-                    old = old.substring(idx + 1);
-                }
+    this._output = function (lev, code, msg, params) {
+
+        // LogのIndex
+        var idx = 1;
+        var stridx = window.localStorage.getItem("omotenashiIndex");
+        if (stridx != null) {
+            idx = parseInt(stridx);  /* ｷｬｽﾄ */
+            if (idx <= this.logMaxCount) {
+                idx = idx + 1;
             }
-            old += '\n';
         }
-        var str = (new Date()).toISOString() + ' -- ' + code + ':' + msg;
+
+        var now = new Date();
+        var logStr = L3Common.formatDate(now, 'yyyy/MM/dd hh:mm:ss.fff');
+
+        var logStr = logStr + ',' + this.logLevel[lev] + ',' + code + ',' + this.funcId + ',' + msg;
         if (!L3Common.isNullOrEmpty(params)) {
-            var paramString = ' ';
+            var paramString = ' param:{';
             for (var k in params) {
-                    paramString += k + ': ' + params[k] + ', ';
+                    paramString += k + ':' + params[k] + ',';
             }
-            str += paramString;
+            logStr += paramString + "}";
         }
-        window.sessionStorage.setItem(key, old + str);
+        
+        // log出力
+        window.localStorage.setItem('omotenashiIndex', idx);
+        window.localStorage.setItem('omotenashi' + L3Common.formatNumber(idx, 3), logStr);
+    };
+
+
+    /**
+     * ログをクリアする
+     * @param {string} key
+     * @param {string} code
+     * @param {string} msg
+     */
+    this._clear = function () {
+        // log出力
+        window.localStorage.setItem('omotenashiIndex', 0);
+        for (var i = 0; i < this.logMaxCount; i++) {
+            window.localStorage.removeItem('omotenashi' + L3Common.formatNumber(i, 3));
+        }
     };
 }
 

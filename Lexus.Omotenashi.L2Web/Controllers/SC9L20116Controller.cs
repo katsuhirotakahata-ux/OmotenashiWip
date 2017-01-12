@@ -145,7 +145,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Context.SC9L20116Service.UpdateNotifyVisitInfo(notifyVisitId, DateTime.Now, L2Constant.TVWL225TConst.CD_UKEST.ReceptionComplete, UserInfo.CdSyain);
 
                     //AC9L30312_来店者情報登録APIの呼び出し
-                    l0ServiceContent.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, cstmrCd);
+                    // TODO: APIの拡張に伴い、コメントアウト
+                    //l0ServiceContent.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, notifyVisitId, cstmrCd);
                 }
                 else
                 {

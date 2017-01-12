@@ -65,12 +65,30 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     var date = visitor.DdUmodori;
                     var time = visitor.TmUmodori;
                     DateTime dateTime = DateTime.MaxValue;
-                    DateTime.TryParseExact(date + time, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.AssumeLocal, out dateTime);
-                    data.TmUmodori = dateTime;
+                    if (DateTime.TryParseExact(date + time, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.AssumeLocal, out dateTime))
+                    {
+                        data.TmUmodori = dateTime;
+                    }
+                    else
+                    {
+                        data.TmUmodori = null;
+                    }
                     data.MJSyasyu = visitor.MjSyasyu;
                     data.NoNoseiri = visitor.NoNoseiri;
                     data.CdUmokuteki = visitor.CdUmokuteki;
-                    data.MjMokuteki = visitor.MjRtmokuteki;
+                    if (!string.IsNullOrEmpty(visitor.MjUmokuteki))
+                    {
+                        data.MjMokuteki = visitor.MjUmokuteki;
+                    }
+                    else if (!string.IsNullOrEmpty(visitor.MjRtmokuteki))
+                    {
+                        // 受付来店目的が存在しない場合は来店通知来店目的を表示する
+                        data.MjMokuteki = visitor.MjRtmokuteki.Split('/')[0];
+                    }
+                    else
+                    {
+                        data.MjMokuteki = string.Empty;
+                    }
                     data.CdTableNo = visitor.CdTableNo;
                     data.KjTanscmei = visitor.KjTanscmei;
                     data.FgTakubetu = visitor.FgTokubetu;
@@ -167,7 +185,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 引渡予定時間
         /// </summary>
-        public DateTime TmUmodori { get; set; }
+        public DateTime? TmUmodori { get; set; }
 
         /// <summary>
         /// 車種

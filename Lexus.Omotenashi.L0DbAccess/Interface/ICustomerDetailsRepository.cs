@@ -16,17 +16,22 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         string GetHanbaiTenpoName(decimal cdVcl, decimal cdCstmr);
         List<StaffDTO> GetStaffPairList(string cdKaisya, string cdTenpo);
 
+        CustomerDetailsCarDTO GetCustomerDetailsCar(decimal cdVcl, decimal cdCstmr);
+
+        DateTime GetLastEnterTheShedDate(decimal cdVcl, decimal cdCstmr);
+        List<ECareDTO> GetECareList(string cdKaisya, decimal cdVcl, decimal cdCstmr, DateTime date);
+
         List<MokutekiDTO> GetMokutekiList(string cdKaisya, string cdTenpo);
         Dictionary<string, string> GetNyusyukkoMaster(string cdKaisya, string cdTenpo);
         ReservationDTO GetReservation(decimal cdYoyaku);
         List<ReservationDTO> GetReservationList(decimal cdRtt);
+        string GetRaitenUkestCd(decimal cdRtt);
         ReservationDTO GetRaitenMokuteki(decimal cdRtt);
         decimal GetYoyakuId();
         void CreateReservation(ReservationDTO reserve, decimal cdUserCstmr);
         void UpdateReservation(ReservationDTO reserve);
 
         List<StaffDTO> GetStaffList(string cdKaisya, string cdTenpo);
-        List<ECareDTO> GetECareList(string cdKaisya, decimal cdVcl, decimal cdCstmr, string date);
         List<TodoDTO> GetTodoList(decimal cdTodoId);
         decimal GetTodoId();
         void DeleteTodoList(decimal cdTodoId);
@@ -34,8 +39,6 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         void UpdateTodoList(TodoDTO todo);
         void UpdateReservationListTodoId(decimal cdYoyaku, decimal? cdTodoId);
         void UpdateRaitenTsuchiListTodoId(decimal cdRtt, decimal? cdTodoId);
-
-        CustomerDetailsCarDTO GetCustomerDetailsCar(decimal cdVcl, decimal cdCstmr);
 
         List<CautionDTO> GetCautionList(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr);
         string GetZyuyoMemo(string cdKaisya, decimal cdCstmr);

@@ -60,7 +60,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                   CD_NOGYOTAI,
                   NO_NOSEIRI,
                   KJ_OKYAKUM,
-                  MJ_SYASYU
+                  MJ_SYASYU,
+                  MJ_COLOR
                 FROM
                   TVWL225T
                 WHERE

@@ -229,6 +229,11 @@ namespace Lexus.Omotenashi.L0DbAccess
 
                     command.Add(":CD_HANKAISY", dto.CdHankaisy ?? string.Empty);
                     command.Add(":CD_HANTENPO", dto.CdHantenpo ?? string.Empty);
+
+                    if (!string.IsNullOrEmpty(dto.NoFrame))
+                    {
+                        dto.NoFrame = dto.NoFrame.PadLeft(9, ' ');
+                    }
                     command.Add(":MJ_FRAMEKAT", dto.MjFramekat ?? string.Empty);
                     command.Add(":NO_FRAME", dto.NoFrame ?? string.Empty);
                     command.Add(":CD_KSNSYA", this.UserId);

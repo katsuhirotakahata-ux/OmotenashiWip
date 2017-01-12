@@ -9,6 +9,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 
@@ -289,38 +290,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// ステータス初期登録
-        /// </summary>
-        public ActionResult SetInitStatus()
-        {
-            this.Model = this.UserInfo;
-
-            try
-            {
-                this.Context.Start();
-                L0ServiceContext a = new L0ServiceContext("AC9L30312", this.Context);
-
-                CommonKey ck = new CommonKey();
-                ck.KaisyaCd = "L3";
-                ck.TenpoCd = "301";
-
-                var rttCd = 13031201;
-                var cstmrCd = 13031201;
-
-                // ステータス初期登録
-                var ret = a.VisitorService.SetInitStatus(ck.KaisyaCd, ck.TenpoCd, rttCd, cstmrCd);
-                this.Context.Success();
-                return Json(ret, JsonRequestBehavior.AllowGet);
-            }
-            catch (Exception ex)
-            {
-                this.Context.Abort();
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                return Json(ex.Message, JsonRequestBehavior.AllowGet);
-            }
-        }
-
-        /// <summary>
         /// 退店登録
         /// </summary>
         /// <returns></returns>
@@ -401,7 +370,44 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         }
 
+        /// <summary>
+        /// エリア空き情報取得API
+        /// </summary>
+        [HttpGet]
+        public ActionResult TenpoAreaService()
+        {
+            var ck = new CommonKey()
+            {
+                KaisyaCd = UserInfo.CdKaisya,
+                TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
+            };
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
+            var ret = new List<ParkingInfo>();
+            try
+            {
+                // 更新処理
+                ret = Context.parkingArea.Get(ck);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Json(ret, JsonRequestBehavior.AllowGet);
+        }
     }
 
 

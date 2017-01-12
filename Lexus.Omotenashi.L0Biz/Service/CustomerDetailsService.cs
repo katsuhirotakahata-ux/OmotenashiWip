@@ -6,6 +6,7 @@ using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System.Configuration;
+using System.Collections.Generic;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -153,7 +154,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 更新
                 if (holder.CdCstmr == user.CdCstmr)
                 {
-                    if (IsSameName(holder, user))
+                    // 更新前は名義人と利用者が同一
+                    if (IsSameName(holder, user) || IsEmptyName(user))
                     {
                         user = null;
                     }
@@ -162,6 +164,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // 利用者の名前が名義人から変更されたので、顧客IDを採番して新規登録
                         user.CdCstmr = 0;
                     }
+                }
+                else
+                {
+                    // 更新前は名義人と利用者が別
+                    // ※ 利用者の削除は考慮していないので、名義人と同一名を入力してもそのままとする
                 }
             }
 
@@ -322,8 +329,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             var data = new CustomerDetailsECareListModel();
 
-            // 半月前の日付を取得
-            string date = DateTime.Now.AddMonths(-6).ToString("yyyyMMdd");
+            // 半年前まはた最新入庫日のどちらか新しい日付を取得
+            DateTime date = DateTime.Now.AddMonths(-6);
+            DateTime lastDate = DbContext.CustomerDetails.GetLastEnterTheShedDate(cdVcl, cdCstmr);
+            if (date < lastDate)
+            {
+                date = lastDate;
+            }
             var eCareList = DbContext.CustomerDetails.GetECareList(cdKaisya, cdVcl, cdCstmr, date);
             foreach (var eCareDto in eCareList)
             {
@@ -367,7 +379,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             var nyusyukkoMaster = DbContext.CustomerDetails.GetNyusyukkoMaster(cdKaisya, cdTenpo);
 
-            if (cdYoyaku.HasValue && cdYoyaku != 0)
+            if (cdYoyaku.HasValue && cdYoyaku != 0 &&
+                !(cdRtt.HasValue && cdRtt != 0))
             {
                 // 指定された予約IDの予約情報読み込み
                 data.CdYoyaku = cdYoyaku.Value;
@@ -381,10 +394,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 // 来店通知IDに紐づく予約情報読み込み
                 data.CdRtt = cdRtt.Value;
+                var ukestCd = DbContext.CustomerDetails.GetRaitenUkestCd(cdRtt.Value);
                 var list = DbContext.CustomerDetails.GetReservationList(cdRtt.Value);
                 foreach (var dto in list)
                 {
-                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster));
+                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster, ukestCd));
                 }
                 if (list.Count == 0)
                 {
@@ -439,13 +453,30 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             if (reservation.CdRtt > 0)
             {
+                var list = new List<ReservationModel>();
                 foreach (var reserve in reservation.ReserveList)
                 {
                     if (reserve.Checked)
                     {
                         ServiceContext.ReservationsCustomer.Visit(reserve.CdYoyaku, reservation.CdRtt);
+                        if (reserve.KbLYoyaku != LYOYAKU_MOKUTEKI_ONLY)
+                        {
+                            list.Add(reserve.GetReservationModel());
+                        }
+                    }
+                    else if (reserve.CdRtt != 0)
+                    {
+                        ServiceContext.ReservationsCustomer.VisitCancel(reserve.CdYoyaku);
                     }
                 }
+
+                if (list.Count > 0)
+                {
+                    // 来店通知の予約情報を更新
+                    ServiceContext.NotifyVisitInfomationService.UpdateYotei(
+                        reservation.CdRtt, list);
+                }
+
                 if (reservation.ReserveList.Count == 1 &&
                     reservation.ReserveList[0].KbLYoyaku == LYOYAKU_MOKUTEKI_ONLY)
                 {
@@ -470,8 +501,92 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
             reserve.CdYoyaku = DbContext.CustomerDetails.GetYoyakuId();
             ReservationDTO dto = reserve.GetReservationDTO();
+
+            // 誕生日フラグの設定
+            dto.KbExtbirth = "0";
+            var yoyakuDate = DateTime.Parse(string.Format("{0}/{1}/{2}",
+                dto.DtYoyaku.Substring(0, 4), dto.DtYoyaku.Substring(4, 2), dto.DtYoyaku.Substring(6, 2)));
+            var cstmr = this.DbContext.CustomerDetails.GetCustomer(reserve.CdCstmr);
+            if (cstmr != null && !string.IsNullOrWhiteSpace(cstmr.CdDcstmr))
+            {
+                var birth = this.DbContext.CustomerDetails.GetCustomerBirthday(cstmr.CdKaisya, cstmr.CdDcstmr);
+                if (birth != null && IsBirthdayWithinOneWeek(birth, yoyakuDate))
+                {
+                    dto.KbExtbirth = "1";
+                }
+                else
+                {
+                    var list = this.DbContext.CustomerDetails.GetCustomerFamilyBirthday(cstmr.CdKaisya, cstmr.CdDcstmr, true);
+                    foreach (var fbirth in list)
+                    {
+                        if (IsBirthdayWithinOneWeek(fbirth, yoyakuDate))
+                        {
+                            dto.KbExtbirth = "1";
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // eケアフラグの設定
+            DateTime date = yoyakuDate.AddMonths(-6);
+            DateTime lastDate = DbContext.CustomerDetails.GetLastEnterTheShedDate(reserve.CdVcl, reserve.CdCstmr);
+            if (date < lastDate)
+            {
+                date = lastDate;
+            }
+            var eCareList = DbContext.CustomerDetails.GetECareList(reserve.CdKaisya, reserve.CdVcl, reserve.CdCstmr, date);
+            if (eCareList.Count == 0)
+            {
+                dto.KbExtecare = "0";
+            }
+            else
+            {
+                dto.KbExtecare = "1";
+            }
+
+            // ○特フラグの設定
+            if (string.IsNullOrEmpty(cstmr.KjKyayobi1) && string.IsNullOrEmpty(cstmr.KjKyayobi2))
+            {
+                dto.KbExtvip = "0";
+            }
+            else
+            {
+                dto.KbExtvip = "1";
+            }
+
             DbContext.CustomerDetails.CreateReservation(dto, reserve.CdUserCstmr);
             
+        }
+
+        /// <summary>
+        /// 誕生日が予約日から一週間以内か判定します。
+        /// </summary>
+        /// <param name="birthday"></param>
+        /// <param name="yoyaku"></param>
+        /// <returns></returns>
+        private bool IsBirthdayWithinOneWeek(FamilyBirthdayDTO birthday, DateTime yoyaku)
+        {
+            DateTime date;
+            if (DateTime.TryParse(FormatBirthday(birthday), out date))
+            {
+                DateTime check = new DateTime(yoyaku.Year, date.Month, date.Day);
+                if (yoyaku.Month == 1 && check.Month == 12)
+                {
+                    check = check.AddYears(-1);
+                }
+                else if (yoyaku.Month == 12 && check.Month == 1)
+                {
+                    check = check.AddYears(1);
+                }
+                DateTime begin = yoyaku.AddDays(-7);
+                DateTime end = yoyaku.AddDays(7);
+                if (begin <= check && check <= end)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>
@@ -531,7 +646,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 }
                 if (todoList.CdRtt.HasValue && todoList.CdRtt != 0)
                 {
-                    this.DbContext.CustomerDetails.UpdateRaitenTsuchiListTodoId(todoList.CdRtt.Value, null);
+                    this.DbContext.CustomerDetails.UpdateRaitenTsuchiListTodoId(todoList.CdRtt.Value, 0);
                 }
             }
             else
@@ -623,13 +738,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cautionList"></param>
         public void CommitCustomerDetailsCautionList(CustomerDetailsCautionListModel cautionList)
         {
+            var exists = "0";
             foreach (string kotei in CustomerDetailsCautionProc.All)
             {
-                // 全店舗共通の留意事項
-                // ※現時点では画面で店舗選択が無いので、店舗は null(DTO上はstring.Empty) で登録
+                // 店舗個別の留意事項
+                // ※現時点では画面で全店舗・個別店舗の選択が無いので、全データに店舗コードを設定して登録
                 CautionDTO dto = new CautionDTO();
                 dto.CdKaisya = cautionList.CdKaisya;
-                dto.CdTenpo = string.Empty;
+                dto.CdTenpo = cautionList.CdTenpo;
                 dto.CdVcl = cautionList.CdVcl;
                 dto.CdCstmr = cautionList.CdCstmr;
                 dto.CdKotei = kotei;
@@ -644,7 +760,20 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 else
                 {
                     DbContext.CustomerDetails.UpdateCautionList(dto);
+                    exists = "1";
                 }
+
+                // 全店舗共通の留意事項
+                // ※現時点では対応しない
+                // 　読み込み時に店舗コードnullでも店舗コードを設定して登録するので
+                // 　データの整合性を取る(重複データを作成させない)ため店舗コードnullのデータを削除する
+                dto.CdTenpo = string.Empty;
+                DbContext.CustomerDetails.DeleteCautionList(dto);
+            }
+            if (cautionList.CdCstmr != 0)
+            {
+                ServiceContext.NotifyVisitInfomationService.UpdateRyuui(
+                    cautionList.CdKaisya, cautionList.CdTenpo, cautionList.CdCstmr, exists);
             }
         }
     }

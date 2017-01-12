@@ -166,7 +166,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         {
             var context = new L0ServiceContext("AC9L10102");
             List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "", "339", "ﾛ", "0324");
-            Assert.AreEqual(9, models.Count);
+            Assert.AreEqual(8, models.Count);
         }
 
         [TestMethod]
@@ -174,7 +174,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         {
             var context = new L0ServiceContext("AC9L10102");
             List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", null, "339", "ﾛ", "0324");
-            Assert.AreEqual(9, models.Count);
+            Assert.AreEqual(8, models.Count);
         }
 
         [TestMethod]
@@ -222,7 +222,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         {
             var context = new L0ServiceContext("AC9L10102");
             List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "", "0324");
-            Assert.AreEqual(9, models.Count);
+            Assert.AreEqual(8, models.Count);
         }
 
         [TestMethod]
@@ -230,7 +230,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         {
             var context = new L0ServiceContext("AC9L10102");
             List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", null, "0324");
-            Assert.AreEqual(9, models.Count);
+            Assert.AreEqual(8, models.Count);
         }
 
         [TestMethod]
@@ -270,7 +270,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         {
             var context = new L0ServiceContext("AC9L10102");
             List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "ﾛ", "");
-            Assert.AreEqual(9, models.Count);
+            Assert.AreEqual(8, models.Count);
         }
 
         [TestMethod]
@@ -278,7 +278,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
         {
             var context = new L0ServiceContext("AC9L10102");
             List<ReservationModel> models = context.Reservation.GetReservationList("02", "108", "20161204", "名古屋", "339", "ﾛ", null);
-            Assert.AreEqual(9, models.Count);
+            Assert.AreEqual(8, models.Count);
         }
 
         [TestMethod]
@@ -313,13 +313,13 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.AreEqual("ＸＸＸＸ", model.KjOkyakum1);
             Assert.AreEqual("名古屋", model.KjRikusim);
             Assert.AreEqual("339", model.KbNosyasyu);
-            Assert.AreEqual("ﾛ", model.CdNogyotai);
+            Assert.AreEqual("ﾛ  ", model.CdNogyotai);
             Assert.AreEqual("0324", model.NoNoseiri);
             Assert.AreEqual("ISHV", model.MjSyamei);
             Assert.AreEqual("銀", model.KjColor);
             Assert.AreEqual("1J7 ", model.CdColor);
-            Assert.AreEqual("一般", model.MjMokua);
-            Assert.AreEqual("一般", model.MjMokup);
+            Assert.AreEqual("預ｼｽﾃﾑ", model.MjMokua);
+            Assert.AreEqual("預ｼｽﾃﾑ", model.MjMokup);
             Assert.AreEqual("10", model.CdNyushukko);
             Assert.AreEqual("0", model.KbExtbirth);
             Assert.AreEqual("0", model.KbExtecare);
@@ -352,6 +352,41 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             Assert.AreEqual("10", model.CdNyushukko);
             Assert.AreEqual("0", model.KbExtbirth);
             Assert.AreEqual("0", model.KbExtecare);
+        }
+
+        [TestMethod]
+        public void GetReservationListUnitTest033()
+        {
+            string kaisyaCd = "02";
+            string tenpoCd = "108";
+            string yoyakuDt = "20161221";
+            decimal vclCd = 978;
+            decimal cstmrCd = 1198;
+
+            var context = new L0ServiceContext("AC9L10102");
+            List<ReservationModel> models = context.Reservation.GetReservationList(kaisyaCd, tenpoCd, yoyakuDt, vclCd, cstmrCd);
+            Assert.AreEqual(1, models.Count);
+            ReservationModel model = models[0];
+            Assert.AreEqual("02", model.CdKaisya);
+            Assert.AreEqual("108", model.CdTenpo);
+            Assert.AreEqual("20161221", model.DtYoyaku);
+            Assert.AreEqual("0000", model.TmYotei);
+            Assert.AreEqual("XXX", model.KnOkyakuse);
+            Assert.AreEqual("XXXX", model.KnOkyakume);
+            Assert.AreEqual("ＸＸＸＸＸ", model.KjOkyakum1);
+            Assert.AreEqual("名古屋", model.KjRikusim);
+            Assert.AreEqual("350", model.KbNosyasyu);
+            Assert.AreEqual("ｻ  ", model.CdNogyotai);
+            Assert.AreEqual("0326", model.NoNoseiri);
+            Assert.AreEqual("NXHV", model.MjSyamei);
+            Assert.AreEqual("銀", model.KjColor);
+            Assert.AreEqual("1J7 ", model.CdColor);
+            Assert.AreEqual("預ｼｽﾃﾑ", model.MjMokua);
+            Assert.AreEqual("預ｼｽﾃﾑ", model.MjMokup);
+            Assert.AreEqual("10", model.CdNyushukko);
+            Assert.AreEqual("0", model.KbExtbirth);
+            Assert.AreEqual("0", model.KbExtecare);
+            Assert.AreEqual("0", model.KbExtvip);
         }
     }
 }
