@@ -1,181 +1,49 @@
 ﻿@*動作選択画面(SC9L30406)*@
 
-@using Lexus.Omotenashi.L3Biz.Models;
+@model Lexus.Omotenashi.L3Biz.Models.SC9L30406Model
+@{
+    ViewBag.Title = "動作選択";
+    ViewBag.PopupSize = 2;
+    Layout = "~/Views/Shared/_PopupLayout.cshtml";
+}
 
 @section css {
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30406.css")" />
 }
 
 @section scripts {
-    <script src="@Url.Content("~/Scripts/l3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30406.js")"></script>
-<!--
-<script>
-$(function() {
-    $('#btnMove').on('click', function () {
-
-        // ポップアップを閉じる
-        parent.closePopup();
-       
-        //Omotenashi.post('@Url.Action("RegistParkingAreaService", "SC9L30406")',
-       @* L3Common.post('@Url.Action("RegistParkingAreaService", "SC9L30406")',
-                       {
-                           cdKaisya: '@Model.CKey.KaisyaCd',
-                           cdTenpo: '@Model.CKey.TenpoCd',
-                           cdRtt: '@Model.CdRtt',
-                           prevParkingArea: '@Model.SearchResult.CD_PREV_PARKINGAREA',
-                           nextParkingArea: '@Model.SearchResult.CD_NEXT_PARKINGAREA',
-                           tanmatuID: '@Model.CKey.TanmatuID'
-                       },
-                       function (aData, aTextStatus, aJqXHR) {
-                           var a = aData;
-                           console.log(aData)
-
-                       },
-                       function (aJqXHR, aTextStatus, aErrorThrown) {
-                       },
-                       function (aJqXHR, aSettings) {
-                       },
-                       function (dataOrJqXHR, textStatus, jqXHROrErrorThrown) {
-
-                           console.log(result);
-
-                           // 処理結果を親画面へ渡す
-                           parent.gReceiveData = result;
-                           // ポップアップを閉じる
-                           parent.closePopup();
-                       }
-                   );
-        *@
-        return
-
-@*        function test(){
-            return $.ajax({
-
-                // リクエストメソッド(GET,POST,PUT,DELETEなど)
-                type: 'POST',
-                // リクエストURL
-                url: '@Url.Action("RegistParkingAreaService", "SC9L30406")',
-                // タイムアウト(ミリ秒)
-                timeout: 100000,
-                    // キャッシュするかどうか
-                cache: true,
-                    // サーバに送信するデータ(name: value)
-                data: {
-                    cdKaisya: '@Model.CKey.KaisyaCd',
-                    cdTenpo: '@Model.CKey.TenpoCd',
-                    cdRtt: '@Model.CdRtt',
-                    prevParkingArea: '@Model.SearchResult.CD_PREV_PARKINGAREA',
-                    nextParkingArea: '@Model.SearchResult.CD_NEXT_PARKINGAREA',
-                    tanmatuID: '@Model.CKey.TanmatuID'
-                },
-                // レスポンスを受け取る際のMIMEタイプ(html,json,jsonp,text,xml,script)
-                // レスポンスが適切なContentTypeを返していれば自動判別します。
-                dataType: "json",
-                //contentType: "application/json; charset=utf-8",
-                success: function (d) {
-                    console.log(d)
-                }
-            })
-        }
-
-        test()
-            /*.done(function (result, textStatus, xhr) {
-            console.log(result);
-
-        }).fail(function (result) {
-            console.log(result);
-
-        }).always(function (result) {
-
-            console.log(result);
-
-            // 処理結果を親画面へ渡す
-            parent.gReceiveData = result;
-            // ポップアップを閉じる
-            parent.closePopup();
-        });
-        *@
-    });       
-    
-
-    $('#btnSiji').on('click', function () {
-
-        // ポップアップを閉じる
-        parent.closePopup();
-
-        @*
-        function test(){
-            return $.ajax({
-
-                // リクエストメソッド(GET,POST,PUT,DELETEなど)
-                type: 'POST',
-                // リクエストURL
-                url: '@Url.Action("UpdateKaisoInfo", "SC9L30406")',
-                // タイムアウト(ミリ秒)
-                timeout: 100000,
-                // キャッシュするかどうか
-                cache: true,
-                // サーバに送信するデータ(name: value)
-                data: {
-                    kaisyaCd: '@Model.CKey.KaisyaCd',
-                    tenpoCd: '@Model.CKey.TenpoCd',
-                    terminalID: '@Model.CKey.TanmatuID',
-                    rttCd: '@Model.CdRtt',
-                    operationKb: '@Model.OperationKb',
-                    prevParkingArea: '@Model.SearchResult.CD_PREV_PARKINGAREA',
-                    nextParkingArea: '@Model.SearchResult.CD_NEXT_PARKINGAREA'
-                },
-                // レスポンスを受け取る際のMIMEタイプ(html,json,jsonp,text,xml,script)
-                // レスポンスが適切なContentTypeを返していれば自動判別します。
-                dataType: 'text'
-            })
-        }
-
-        test().done(function(result) {
-
-
-        }).fail(function (result) {
-            
-
-        }).always(function (result) {
-
-            console.log(result);
-
-            // 処理結果を親画面へ渡す
-            parent.gReceiveData = result;
-            // ポップアップを閉じる
-            parent.closePopup();
-        });
-        *@
-    });       
-
-
-});
-
-</script>    
--->
+    <script type="text/javascript">
+        L30406Model.Setting.Action.RegisterKaisoSiji = '@Url.Action("RegisterKaisoSiji")';
+        L30406Model.Setting.Action.RegisterMovingParea = '@Url.Action("RegisterMovingParea")';
+    </script>
 }
 
-<div class="L3-Popup L30406-Popup">
+<!-- Loading -->
+<div id="L30406-divLoadingIcon">
+    <img id="L30406-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
+</div>
 
-    <header class="L3-Popup-Head">
-        <p class="L30406-Title">動作選択</p>
-    </header>
+<div class="L30406-Popup">
 
-    <div class="L30406-Syaryo-Data">
-        <p>LS 赤</p>
-        <p>名古屋 303 ほ 7894</p>
-        <p>豊田　太郎　様</p>
-        <p>移動元：待機場</p>
-        <p>移動先：洗浄場</p>
-    </div>
+    <div class="L30406-FieldFrame">
+        <div id="L30406-Vehicle" rttCd="@Model.CdRtt">
+            <div class="L30406-VehicleInfo">@Model.MjSyasyu @Model.MjColor</div>
+            <div class="L30406-VehicleInfo">@Model.KjRikusim @Model.KbNosyasyu @Model.CdNogyotai @Model.NoNoseiri</div>
+            <div class="L30406-VehicleInfo">@Model.KnOkyakuse　@Model.KnOkyakume @(!Model.KbOnaji.Equals(Model.KbOnajiNotSame) ? " 様" : "")</div>
+            @if (Model.KbOnaji.Equals(Model.KbOnajiNotSame))
+            {
+                <div class="L30406-VehicleInfo">使用者：@Model.KnSiyosei　@Model.KnSiyomei 様</div>
+        }
+            <div class="L30406-VehicleInfo">移動元：@Model.PrevPAName</div>
+            <div class="L30406-VehicleInfo">移動先：@Model.NextPAName</div>
+        </div>
 
-    <div id="buttonArea">
-        <input id="btnMove" class="L3-btn L30406-btn" type="button" value="車両移動" />
-        <input id="btnSiji" class="L3-btn L30406-btn" type="button" value="回送指示" /> <br />
-        <input id="btnCancel" class="L3-btn L30406-btn" type="button" value="キャンセル" />
+        <div class="L30406-btnField">
+            <input id="L30406-btnMove" class="L3-btnShadow L30406-btnFrame" type="button" value="車両移動" />
+            <input id="L30406-btnKaiso" class="L3-btn@(Model.KbKaisost.Equals(Model.KbKaisostNone) ? "Shadow" : "-Disable") L30406-btnFrame" type="button" value="回送指示" @(Model.KbKaisost.Equals(Model.KbKaisostNone) ? "" : "disabled")/>
+        </div>
+
     </div>
 
 </div>

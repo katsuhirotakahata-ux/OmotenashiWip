@@ -1,21 +1,14 @@
-﻿using Lexus.Omotenashi.Common.MVCUtil;
+﻿using System;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
-using Lexus.Omotenashi.L3DbAccess.Common;
-
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.Common;
-
-
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -69,273 +62,121 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
         #region メソッド
 
+        #region 画面情報取得
+
         /// <summary>
-        /// 顧客・車両No情報を取得
+        /// 画面描画情報取得
         /// </summary>
-        /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
-        /// <param name="cdRtt">来客通知ID</param>
-        /// <param name="prevParkingArea">移動元駐車場コード</param>
-        /// <param name="nextParkingArea">移動先駐車場コード</param>
-        /// <param name="tanmatuID">端末コード</param>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="prevPArea">移動元駐車エリアコード</param>
+        /// <param name="nextPArea">移動先駐車エリアコード</param>
         /// <returns></returns>
-        public SC9L30406Model GetViewInfo(string kaisyaCd, string tenpoCd, decimal vclCd, string prevParkingArea, string nextParkingArea)
+        public SC9L30406Model GetViewInfo(string kaisyaCd, string tenpoCd, decimal vclCd, string prevPArea, string nextPArea)
         {
-            return null;
-            //Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, tanmatuID));
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            //// 入力チェック
-            //if (Util.IsNullOrEmpty(cdKaisya, true) ||
-            //    Util.IsNullOrEmpty(cdTenpo, true) ||
-            //    Util.IsNullOrEmpty(tanmatuID, true) ||
-            //    Util.IsNullOrEmpty(cdRtt, true) ||
-            //    Util.IsNullOrEmpty(prevParkingArea, true) ||
-            //    Util.IsNullOrEmpty(nextParkingArea, true))
-            //{
-            //    Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, tanmatuID, ReturnCode.ERR_ARG, cdRtt));
-            //    return new SC9L30406Model()
-            //    {
-            //        Result = ReturnCode.ERR_ARG
-            //        //SearchResult = new SC9L30406SearchResult()
-            //    };
-            //}
+            // 入力チェック
+            IsParameter(kaisyaCd, tenpoCd, prevPArea, nextPArea);
 
-            //var ret = new SC9L30406Model();
-            //try
-            //{
-            //    // 顧客・車両Noを検索
-            //    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, tanmatuID, FUNC_ID + "-GetViewInfo"));
-            //    DataTable dt = this.DbContext.ISC9L30406.GetViewInfo(cdKaisya, cdTenpo, cdRtt, prevParkingArea, nextParkingArea, tanmatuID);
-            //    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, tanmatuID, FUNC_ID + "-GetViewInfo"));
+            // 車両情報取得
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetVehicleInfo"));
+            SC9L30406_DTO dto =  DbContext.SC9L30406.GetVehicleInfo(kaisyaCd, vclCd);
 
-            //    // DataTableから詰め替える
-            //    var ResultData = new SC9L30406SearchResult();
-            //    if (dt.Rows.Count >= 1)
-            //    {
-            //        CommonUtil.SetDTOValueFromDataTable(ResultData, dt);
-            //    }
-            //    else
-            //    {
-            //        ret.Result = ReturnCode.ERR_NOT_EXISTS;
-            //        return ret;
-            //    }
+            var model = new SC9L30406Model();
 
-            //    var ckey = new CommonKey();
-            //    ckey.KaisyaCd = cdKaisya;
-            //    ckey.TenpoCd = cdTenpo;
-            //    //ResultData.CD_PREV_PARKINGAREA = prevParkingArea;
-            //    //ResultData.CD_NEXT_PARKINGAREA = nextParkingArea;
-            //    ret.CKey = ckey;
-            //    ret.CdRtt = int.Parse(cdRtt);
-            //    ret.SearchResult = ResultData;
-            //    ret.Result = ReturnCode.SUCCESS;
+            // 移動元駐車場名称取得
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetPanamep-prevPArea"));
+            string prevPAName = DbContext.SC9L30406.GetPanamep(kaisyaCd, tenpoCd, prevPArea);
+            model.PrevPAName = prevPAName;
 
+            // 移動先駐車場名称取得
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetPanamep-nextPArea"));
+            string nextPAName = DbContext.SC9L30406.GetPanamep(kaisyaCd, tenpoCd, nextPArea);
 
-            //}
-            //catch (Exception ex)
-            //{
-            //    Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, tanmatuID, ReturnCode.ERR_SEQUENCE, ex));
-            //    return new SC9L30406Model()
-            //    {
-            //        Result = ReturnCode.ERR_SEQUENCE,
-            //        SearchResult = new SC9L30406SearchResult()
-            //    };
-            //}
+            // 取得データの詰め替え
+            DbUtil.SetDTOValueFromDTO<SC9L30406Model, SC9L30406_DTO>(model, dto);
+            model.NextPAName = nextPAName;
 
-            //Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, tanmatuID));
-            //return ret;
+            // 回送ステータス区分：指示無し
+            model.KbKaisostNone = L3Constant.DB.KB_KAISOST.NONE;
+
+            // お客様同一フラグ：同じ
+            model.KbOnajiNotSame = L2Constant.TVWL225TConst.KB_ONAJI.NotSame;
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return model;
         }
 
+        private void IsParameter(string kaisyaCd, string tenpoCd, string prevPArea, string nextPArea)
+        {
+            // 会社コード
+            if (string.IsNullOrEmpty(kaisyaCd))
+            {
+                throw new ArgumentException("Argment Err (SC9L30406:IsParameter kaisyaCd)");
+            }
+            // 店舗コード
+            if (string.IsNullOrEmpty(tenpoCd))
+            {
+                throw new ArgumentException("Argment Err (SC9L30406:IsParameter tenpoCd)");
+            }
+            // 移動元駐車エリアコード
+            if (string.IsNullOrEmpty(prevPArea))
+            {
+                throw new ArgumentException("Argment Err (SC9L30406:IsParameter prevPArea)");
+            }
+            // 移動先駐車エリアコード
+            if (string.IsNullOrEmpty(nextPArea))
+            {
+                throw new ArgumentException("Argment Err (SC9L30406:IsParameter nextPArea)");
+            }
+        }
 
+        #endregion
 
-        ///// <summary>
-        ///// 車両移動登録
-        ///// </summary>
-        ///// <param name="commonKey">共通キー</param>
-        ///// <param name="kaisoCar">回送指示車両情報</param>
-        ///// <returns></returns>
-        //public int VehicleMove(string cdKaisya, string cdTenpo, string cdRtt, string idoumoto, string idousaki, string tanmatuID)
-        //{
-        //    DBMode dbMode = DBMode.DB_INSERT;
+        #region 回送指示登録
+        /// <summary>
+        /// 回送指示登録APIの呼び出し
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="arg">回送指示クラス</param>
+        /// <returns></returns>
+        public int RegisterKaisoSiji(CommonKey ck, KaisoSijiInfo arg)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            var ret = ServiceContext.kaiso.SetKaisoSiji(ck, arg);
+            if (ret == ReturnCode.SUCCESS)
+            {
+                // Push Notification
+            }
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
 
-        //    // DB更新
-        //    DbTransaction txn = null;
-        //    // 現在時刻の取得
-        //    DateTime dtNow = DateTime.Now;
+        #endregion
 
-        //    Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, tanmatuID));
+        #region 車両移動登録
 
-        //    // NULLチェック
-        //    if (Util.IsNullOrEmpty(cdKaisya) ||
-        //        Util.IsNullOrEmpty(cdTenpo) ||
-        //        Util.IsNullOrEmpty(cdRtt) ||
-        //        Util.IsNullOrEmpty(idoumoto) ||
-        //        Util.IsNullOrEmpty(idousaki) ||
-        //        Util.IsNullOrEmpty(tanmatuID))
-        //    {
-        //        //Log.Error(
-        //        //    LogUtil.CreateArgErrMsg(
-        //        //    FUNC_ID,
-        //        //    tanmatuID,
-        //        //    ReturnCode.ERR_ARG,
-        //        //    commonKey,
-        //        //    kaisoCar));
-        //        return ReturnCode.ERR_ARG;
-        //    }
-
-        //    try
-        //    {
-        //        //DB接続
-        //        DbContext.Connection.Open();
-
-        //        var user = "TestUser";    // TODO: ユーザー名取得元未定のため暫定値
-
-        //        //車両ステータス情報の取得 (TVWL306T)
-        //        Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, tanmatuID, FUNC_ID + "-VehicleMove"));
-        //        DataTable dt = this.DbContext.ISC9L30406ResultList.GetViewInfo(cdKaisya, cdTenpo, cdRtt, tanmatuID);
-        //        Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, tanmatuID, FUNC_ID + "-VehicleMove"));
-
-        //        // DataTableから詰め替える
-        //        var ResultSyaryoStatus = new SyaryoStatusDTO(FUNC_ID, user);
-        //        if (dt.Rows.Count >= 1)
-        //        {
-        //            Util.SetDTOValueFromDataTable(ResultSyaryoStatus, dt);
-
-        //            //データありの場合は更新
-        //            dbMode = DBMode.DB_UPDATE;
-        //            ResultSyaryoStatus.CdParkingArea = idousaki;
-        //            ResultSyaryoStatus.CdKsnsya = user;
-        //            ResultSyaryoStatus.CdKsnkino = FUNC_ID;
-        //        }
-        //        else
-        //        { 
-        //            //データなしの場合は登録
-        //            dbMode = DBMode.DB_INSERT;
-        //            ResultSyaryoStatus.CdKaisya = cdKaisya;
-        //            ResultSyaryoStatus.CdTenpo = cdTenpo;
-        //            ResultSyaryoStatus.CdRtt = int.Parse(cdRtt);
-        //            ResultSyaryoStatus.CdParkingArea = idousaki;
-        //            ResultSyaryoStatus.CdSttsWork = ""; //todo:要確認
-        //            ResultSyaryoStatus.KbSttsKaiso = DBConst.KaisoStatus.SIJINASHI;
-        //            ResultSyaryoStatus.KbZaiten = DBConst.VehicleZaitenKbn.ZAITEN;  //todo:要確認
-        //            ResultSyaryoStatus.CdPaNousya = ""; //todo:要確認
-        //            ResultSyaryoStatus.CdTanmatu = tanmatuID;
-        //            ResultSyaryoStatus.DtSakusei = dtNow;
-        //            ResultSyaryoStatus.DtKosin = dtNow;
-        //            ResultSyaryoStatus.CdSksisya = user;
-        //            ResultSyaryoStatus.CdKsnsya = user;
-        //            ResultSyaryoStatus.CdSksikino = FUNC_ID;
-        //            ResultSyaryoStatus.CdKsnkino = FUNC_ID;
-        //        }
-
-
-        //        //トランザクション開始
-        //        txn = DbContext.Connection.BeginTransaction();
-
-        //        //車両ステータスの更新/登録
-        //        LogUtil.SqlTraceTimeStart(FUNC_ID, tanmatuID, ResultSyaryoStatus.TableName + (dbMode == DBMode.DB_INSERT ? "-Insert":"-UpDate"));
-        //        if (dbMode == DBMode.DB_UPDATE)
-        //        {
-        //            DbContext.Update<SyaryoStatusDTO>(ResultSyaryoStatus, false, txn);
-        //        }
-        //        else if (dbMode == DBMode.DB_INSERT)
-        //        {
-        //            DbContext.Insert<SyaryoStatusDTO>(ResultSyaryoStatus, false, txn);
-        //        }
-        //        LogUtil.SqlTraceTimeEnd(FUNC_ID, tanmatuID, ResultSyaryoStatus.TableName + (dbMode == DBMode.DB_INSERT ? "-Insert" : "-UpDate"));
-
-        //        //車両移動履歴の最大シーケンス番号取得
-        //        Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, tanmatuID, FUNC_ID + "-VehicleMove"));
-        //        int MaxSyaroIdo = this.DbContext.ISC9L30406ResultList.GetMaxSeqNo(cdKaisya, cdTenpo, cdRtt, txn) + 1;
-        //        Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, tanmatuID, FUNC_ID + "-VehicleMove"));
-
-        //        //車両移動履歴情報をセット
-        //        var ResultSyaroIdo = new SyaryoIdoRirekiDTO(FUNC_ID, user);
-        //        ResultSyaroIdo.CdKaisya = cdKaisya;
-        //        ResultSyaroIdo.CdTenpo = cdTenpo;
-        //        ResultSyaroIdo.CdRtt = int.Parse(cdRtt);
-        //        ResultSyaroIdo.NoIdouSeq = MaxSyaroIdo;
-        //        ResultSyaroIdo.CdParkingArea = idousaki;    //移動後の駐車エリア
-        //        ResultSyaroIdo.DtNyujyo = DateTime.Now;
-        //        ResultSyaroIdo.CdTanmatu = tanmatuID;
-        //        ResultSyaroIdo.DtSakusei = dtNow;
-        //        ResultSyaroIdo.DtKosin = dtNow;
-        //        ResultSyaroIdo.CdSksisya = user;
-        //        ResultSyaroIdo.CdKsnsya = user;
-        //        ResultSyaroIdo.CdSksikino = FUNC_ID;
-        //        ResultSyaroIdo.CdKsnkino = FUNC_ID;
-
-        //        // 車両移動履歴テーブルへ登録
-        //        LogUtil.SqlTraceTimeStart(FUNC_ID, tanmatuID, ResultSyaroIdo.TableName + "-Insert");
-        //        var count = DbContext.Insert<SyaryoIdoRirekiDTO>(ResultSyaroIdo, false, txn);
-        //        LogUtil.SqlTraceTimeEnd(FUNC_ID, tanmatuID, ResultSyaroIdo.TableName + "-Insert");
-
-        //        //コミット
-        //        txn.Commit();
-
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Log.Error(LogUtil.CreateDbErrMsg(FUNC_ID, tanmatuID, ex));
-        //        if (txn != null)
-        //            txn.Rollback();
-        //        return ReturnCode.ERR_DB_UPDATE;
-        //    }
-
-        //    Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, tanmatuID));
-        //    return ReturnCode.SUCCESS;
-        //}
-
-        ///// <summary>
-        ///// 車両移動
-        ///// </summary>
-        ///// <param name="cdKaisya"></param>
-        ///// <param name="cdTenpo"></param>
-        ///// <param name="cdRtt"></param>
-        ///// <param name="idoumoto"></param>
-        ///// <param name="idousaki"></param>
-        ///// <param name="tanmatuID"></param>
-        ///// <returns></returns>
-        //public int MoveVehicle(string cdKaisya, string cdTenpo, string cdRtt, string idoumoto, string idousaki, string tanmatuID)
-        //{ 
-        //    Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, tanmatuID));
-
-        //    // 入力チェック
-        //    if (Util.IsNullOrEmpty(cdRtt, true))
-        //    {
-        //        Log.Error(LogUtil.CreateArgErrMsg(FUNC_ID, tanmatuID, cdRtt));
-        //        return ReturnCode.ERR_VALUE;
-        //    }
-
-        //    var ret = new SC9L30406Model();
-        //    try
-        //    {
-        //        // 顧客・車両Noを検索
-        //        Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, tanmatuID, FUNC_ID + "-GetViewInfo"));
-
-        //        DataTable dt = this.DbContext.ISC9L30406ResultList.GetViewInfo(cdKaisya, cdTenpo, cdRtt, tanmatuID);
-
-        //        Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, tanmatuID, FUNC_ID + "-GetViewInfo"));
-
-        //        // DataTableから詰め替える
-        //        var ResultData = new SC9L30406SearchResult();
-        //        if (dt.Rows.Count >= 1)
-        //        {
-        //            Util.SetDTOValueFromDataTable(ResultData, dt);
-        //        }
-        //        ret.SearchResult = ResultData;
-        //        ret.Result = (int)RetCode.SUCCESS;
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, tanmatuID, (int)RetCode.ERR_SEQUENCE, ex));
-        //        return ReturnCode.ERR_SEQUENCE;
-        //    }
-
-        //    Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, tanmatuID));
-        //    return ReturnCode.SUCCESS;
-        // }
-
+        // TODO: ここで駐車場エリア登録API呼び出し
+        /// <summary>
+        /// 駐車場エリア登録APIの呼び出し
+        /// </summary>
+        /// <param name="ck">共通キークラス</param>
+        /// <param name="arg">駐車場エリアクラス</param>
+        /// <returns></returns>
+        public int RegisterPArea(CommonKey ck, object arg)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            var ret = 0;
+            if (ret == ReturnCode.SUCCESS)
+            {
+                // Push Notification
+            }
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
+        }
+        #endregion
 
         #endregion
     }

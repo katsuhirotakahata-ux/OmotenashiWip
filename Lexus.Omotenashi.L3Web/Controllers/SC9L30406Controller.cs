@@ -1,5 +1,9 @@
-﻿using Lexus.Omotenashi.L3Biz.Models;
+﻿using System;
 using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
@@ -11,6 +15,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// 機能ID
         /// </summary>
         private const string FUNC_ID = "SC9L30406";
+
+        /// <summary>
+        /// 回送指示登録APIの回送指示区分：回送指示
+        /// </summary>
+        private const string KAISO_SIJI = "0";
         #endregion
 
         #region コンストラクタ
@@ -42,6 +51,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         //
         // GET: /SC9L30406/
 
+        #region 画面描画
         /// <summary>
         /// 動作選択表示
         /// </summary>
@@ -52,78 +62,154 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         [HttpGet]
         public ActionResult Index(decimal vclCd, string prevPArea, string nextPArea)
         {
-            //顧客・車両Noの取得
             CommonKey ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
-            Model = this.Context.SC9L30406.GetViewInfo(ck.KaisyaCd, ck.TenpoCd, vclCd, prevPArea, nextPArea);
+            try
+            {
+                Model = this.Context.SC9L30406.GetViewInfo(ck.KaisyaCd, ck.TenpoCd, vclCd, prevPArea, nextPArea);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return View(Model);
         }
+        #endregion
 
-
+        #region 車両移動登録
         /// <summary>
-        /// 車両移動選択
+        /// 車両移動登録
         /// </summary>
-        /// <param name="cdKaisya"></param>
-        /// <param name="cdTenpo"></param>
-        /// <param name="cdRtt"></param>
-        /// <param name="idoumoto"></param>
-        /// <param name="idousaki"></param>
-        /// <param name="tanmatuID"></param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="nextPareaCd">移動先駐車エリアコード</param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistParkingAreaService(string cdKaisya, string cdTenpo, string cdRtt, string prevParkingArea, string nextParkingArea, string tanmatuID)
+        public ActionResult RegisterMovingParea(decimal vclCd, string nextPareaCd)
         {
-            //CommonKey ck = new CommonKey();
-            //ck.KaisyaCd = cdKaisya;
-            //ck.TenpoCd = cdTenpo;
+            CommonKey ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
-            //ParkingAreaInfo arg = new ParkingAreaInfo();
-            //arg.RttCd = int.Parse(cdRtt);
-            //arg.ReadTime = DateTime.Now;
-            //arg.PrevParkingArea = prevParkingArea;
-            //arg.NextParkingArea = nextParkingArea;
+            var ret = 0;
+            try
+            {
+                // TODO: 駐車場エリア登録API未実装
+                //// トランザクション処理の開始
+                //Context.Start();
 
-            //API呼び出し
-            var ret = 0;// _serviceContext.vehicleAreaSetPosi.Set(ck, arg);
+                //var pAreaInfo = new ParkingAreaInfo
+                //{
+                //    vclCd = vclCd,
+                //    nextParkingArea = nextPareaCd
+                //};
+                //// 駐車場エリア登録APIの実行
+                //ret = Context.SC9L30406.RegisterPArea(ck, pAreaInfo);
 
-            //return Json(new { Result = ret }, JsonRequestBehavior.AllowGet);
+                //// トランザクション処理の完了
+                //Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                Context.Abort();
+                ret = ReturnCode.ERR_ARG;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                Context.Abort();
+                ret = ReturnCode.ERR_DB_UPDATE_L306T;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                ret = ReturnCode.ERR_SEQUENCE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Json(ret);
         }
+        #endregion
 
-
+        #region 回送指示登録
         /// <summary>
-        /// 回送指示選択
+        /// 回送指示登録
         /// </summary>
-        /// <param name="kaisyaCd"></param>
-        /// <param name="tenpoCd"></param>
-        /// <param name="terminalID"></param>
-        /// <param name="rttCd"></param>
-        /// <param name="operationKb"></param>
-        /// <param name="prevParkingArea"></param>
-        /// <param name="nextParkingArea"></param>
-        /// <returns></returns>
-        public ActionResult UpdateKaisoInfo(string kaisyaCd, string tenpoCd, string terminalID, string rttCd, string operationKb, string prevParkingArea, string nextParkingArea)
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <param name="prevPareaCd">移動元駐車エリアコード</param>
+        /// <param name="nextPareaCd">移動先駐車エリアコード</param>
+        /// <returns>処理結果</returns>
+        [HttpPost]
+        public ActionResult RegisterKaisoSiji(decimal vclCd, decimal rttCd, string prevPareaCd, string nextPareaCd)
         {
-            //var func = new Func<string, int>(s =>
-            //{
-            //    int result = 0;
-            //    Int32.TryParse(s, out result);
-            //    return result;
-            //});
-            //var kaisoCar = new DeliveredInstructCar();
-            //kaisoCar.RttCd = func(rttCd);
-            //kaisoCar.OperationKb = operationKb;
-            //kaisoCar.PrevParkingArea = prevParkingArea;
-            //kaisoCar.NextParkingArea = nextParkingArea;
+            CommonKey ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
-            //var commonKey = new CommonKey();
-            //commonKey.KaisyaCd = kaisyaCd;
-            //commonKey.TenpoCd = tenpoCd;
-            //var ret = _serviceContext.kaisoSiji.Set(commonKey, kaisoCar);
-            ////return Json(ret);
-            //return Content(ret.ToString(), "text/plain");
-            return null;
+            var ret = 0;
+            try
+            {
+                // トランザクション処理の開始
+                Context.Start();
+
+                var siji = new KaisoSijiInfo
+                {
+                    vclId = vclCd,
+                    rttId = rttCd,
+                    operationKb = KAISO_SIJI,
+                    prevParkingArea = prevPareaCd,
+                    nextParkingArea = nextPareaCd
+                };
+                // 回送指示登録APIの実行
+                ret = Context.SC9L30406.RegisterKaisoSiji(ck, siji);
+
+                // トランザクション処理の完了
+                Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                Context.Abort();
+                ret = ReturnCode.ERR_ARG;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                Context.Abort();
+                ret = ReturnCode.ERR_DB_UPDATE_L306T;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                ret = ReturnCode.ERR_SEQUENCE;
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Json(ret);
         }
+        #endregion
+
         #endregion
     }
 }
