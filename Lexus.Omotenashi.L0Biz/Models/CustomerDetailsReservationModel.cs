@@ -101,6 +101,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             model.CdMokuteki = CdMokuteki ?? string.Empty;
             model.DtYoyaku = DtYoyaku ?? string.Empty;
             model.TmYotei = string.IsNullOrEmpty(TmYotei) ? "0000" : TmYotei;
+            model.MjZyuyomem = MjZyuyoMem ?? string.Empty;
             return model;
         }
 
