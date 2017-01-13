@@ -39,8 +39,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   SELECT NVL(L225T.MJ_UMOKUTEKI, L225T.MJ_RTMOKUTEKI) AS MJ_UMOKUTEKI -- 来店目的 ");
             sb.AppendLine("        , L105M.MJ_NYUSYUKKO    -- 入出庫区分 ");
             sb.AppendLine("        , L224V.KJ_SYAINMEI     -- 応対SC - 社員名 ");
-            sb.AppendLine("        , L225T.DD_UMODORI      -- 引渡し日 ");
-            sb.AppendLine("        , L225T.TM_UMODORI      -- 引渡し時間 ");
+            sb.AppendLine("        , NVL(L225T.DD_UMODORI,L101T.DD_HKYOTEI) AS DD_UMODORI -- 引渡し日 ");
+            sb.AppendLine("        , NVL(L225T.TM_UMODORI,L101T.TM_HKYOTEI) AS TM_UMODORI -- 引渡し時間 ");
             sb.AppendLine("        , L101T.MJ_DAISYAME     -- 代車車名 ");
             sb.AppendLine("        , ''                    -- 代車登録ＮＯ陸支名称 ");
             sb.AppendLine("        , ''                    -- 代車登録ＮＯ車種区分 ");

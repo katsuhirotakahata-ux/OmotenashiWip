@@ -1189,6 +1189,7 @@ $(function () {
                     }
                     break;
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:        // 退店通知
+                case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:                 // 来店通知
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
@@ -1211,7 +1212,6 @@ $(function () {
                 //case L30302.NOTIFY_ID.ids.SAGYO_UPDATE_CUSTOMER:          // 作業状況通知
                 case L30302.NOTIFY_ID.ids.FACE_PHOTO_BIND:                  // 顔写真紐づけ通知
                 case L30302.NOTIFY_ID.ids.DELIVERY_TIME_CHANGE:             // 引渡時間変更通知
-                case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:                 // 来店通知
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_TABLE:              // テーブルNo変更通知
                 case L30302.NOTIFY_ID.ids.VISITOR_CHIP_COPY_VISITOR:        // チップコピー通知
                 case L30302.NOTIFY_ID.ids.TEICYA_VISITOR:                   // 呈茶通知
@@ -1354,9 +1354,11 @@ $(function () {
             biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.rttId);
         });
 
-        // 退店時にはスタッフ紐づけを解除する
+        // メインチップ退店時にはスタッフ紐づけを解除する
         var chip = biz.findChip(data.rttId, data.chipNo);
-        var promise = biz.unbindStaff(data.rttId, chip.scId);
+        if (chip.chipType == '1') {
+            var promise = biz.unbindStaff(data.rttId, chip.scId);
+        }
     });
 
     /**

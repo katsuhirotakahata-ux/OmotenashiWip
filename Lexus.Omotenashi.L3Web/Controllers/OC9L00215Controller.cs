@@ -31,6 +31,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return View();
         }
 
+        private static string GetStringNullOrValue(string str)
+        {
+            return (str == null ? "<null>" : str);
+        }
+
         /// <summary>
         /// 来店者メモ情報の初期描画データを読み込みます。
         /// </summary>
@@ -153,8 +158,14 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 L0ServiceContext l0Context = new L0ServiceContext(FuncId, this.Context);
 
                 ////店内エリア登録の更新が必要
-                if (wrtData.IsAreaChange)
+                if (wrtData.IsAreaChange) 
+                {
                     l0Context.TenpoAreaService.SetTenpoAreaInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, wrtData.chipNo, wrtData.cdTArea, wrtData.cdTableNo);
+                    Log.Info("funcid:" + GetStringNullOrValue(FuncId) + ","  + 
+                             "userid:" + GetStringNullOrValue(UserInfo.CdSyain) + "@" + GetStringNullOrValue(UserInfo.CdSyozoTen) +                   
+                             ",Visitor Move prevTArea[" + wrtData.prevCdTArea + "," +  GetStringNullOrValue(wrtData.prevCdTableNo) + "] " + 
+                                        "-> nextTArea[" + wrtData.cdTArea + "," +  GetStringNullOrValue(wrtData.cdTableNo) + "]");
+                }
 
                 if (wrtData.chipMerge)
                 {

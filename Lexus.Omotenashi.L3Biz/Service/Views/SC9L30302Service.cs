@@ -216,7 +216,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <summary>
         /// 次回呈茶日時
         /// </summary>
-        public DateTime nextTeicyaDate { get; set; }
+        public DateTime? nextTeicyaDate { get; set; }
         /// <summary>
         /// 特記事項
         /// </summary>
@@ -696,6 +696,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             if (ret == ReturnCode.SUCCESS)
             {
                 ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.CstmrCd, ro.ExistKbn);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "TenpoOut parms[rtt:" + ro.RttCd + " chipNo:" + ro.ChipNo + " cstmr:" + ro.CstmrCd + "]"));
                 Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return ReturnCode.SUCCESS;
             }
@@ -713,12 +714,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
             var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
             if (ret == ReturnCode.SUCCESS)
             {
                 // 人エリア移動通知
                 ServiceContext.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, ck, va.RttCd, va.ChipNo, prevTAreaCd, va.TAreaCd);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "Visitor Move prevTArea[" + prevTAreaCd + "] -> nextTArea[" + va.TAreaCd + "]"));
                 Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return ReturnCode.SUCCESS;
             }

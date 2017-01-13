@@ -557,6 +557,22 @@ var L3Log = function (funcId, userId) {
     };
 }
 
+/**
+ * ログを時系列順にコンソール出力する
+ */
+var dumpLog = function () {
+    var offset = parseInt(window.localStorage.getItem('omotenashiIndex'));
+    var max = 300;
+    for (var i = 1; i < max; i++) {
+        var index = i + offset;
+        if (index > max) {
+            index = index - max;
+        }
+        var str = localStorage.getItem('omotenashi' + L3Common.formatNumber(index, 3));
+        console.log(str);
+    }
+};
+
 // IEではArray.find()関数が使用できないため以下で実装
 if (!Array.prototype.find) {
     Array.prototype.find = function (predicate) {

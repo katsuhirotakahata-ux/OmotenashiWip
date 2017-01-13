@@ -58,7 +58,7 @@
          right: 0;
          text-align: center;
          width: 100%;
-         z-index: 250;
+         z-index: 98;
      }
      .L30302-blinking {
          animation: blink 1.0s ease-in-out infinite alternate;
