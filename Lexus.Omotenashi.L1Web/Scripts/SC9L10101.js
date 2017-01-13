@@ -25,6 +25,8 @@ SC9L10101.katudoFilter = new Array();
 SC9L10101.tantoFilter = new Array();
 SC9L10101.serviceFilter = new Array();
 
+SC9L10101.kensakuFlag = 0;
+
 SC9L10101.load = function(date) {
   $('#divLoadingIcon').show();
   $.ajax({
@@ -247,12 +249,17 @@ SC9L10101.setFilter = function(data) {
       $('#service').val('すべて');
     }
   }
-  // 現在の状態でチップにフィルターをかけます
-  $('.sabFilter').each(function() {
-    if ($(this).css('display') != 'none') {
-      $(this).change();
-    }
-  });
+  // 検索ボタンを押していた場合、検索を実行します
+  if (SC9L10101.kensakuFlag == 1) {
+    $('#kensaku').click();
+  } else {
+    // 現在の状態でチップにフィルターをかけます
+    $('.sabFilter').each(function() {
+      if ($(this).css('display') != 'none') {
+        $(this).change();
+      }
+    });
+  }
 }
 
 SC9L10101.smbWindow;
@@ -280,6 +287,7 @@ SC9L10101.smbCheck = function () {
 
 //
 function dateSubmit() {
+    SC9L10101.kensakuFlag = 0;
     SC9L10101.load($('#SC9L10101-datepicker').val());
 }
 //
@@ -302,6 +310,7 @@ $(function() {
             $('#service').hide();
             $('.reservation-chip').show();
         } else if (optionText == '1') {
+            SC9L10101.kensakuFlag = 0;
             $('#okyaku').hide();
             $('#kensaku').hide();
             $('#status').show();
@@ -311,6 +320,7 @@ $(function() {
             $('#service').hide();
             $('#status').val('01').change();
         } else if (optionText == '2') {
+            SC9L10101.kensakuFlag = 0;
             $('#okyaku').hide();
             $('#kensaku').hide();
             $('#status').hide();
@@ -320,6 +330,7 @@ $(function() {
             $('#service').hide();
             $('#mokuteki').val('すべて').change();
         } else if (optionText == '3') {
+            SC9L10101.kensakuFlag = 0;
             $('#okyaku').hide();
             $('#kensaku').hide();
             $('#status').hide();
@@ -329,6 +340,7 @@ $(function() {
             $('#service').hide();
             $('#katudo').val('すべて').change();
         } else if (optionText == '4') {
+            SC9L10101.kensakuFlag = 0;
             $('#okyaku').hide();
             $('#kensaku').hide();
             $('#status').hide();
@@ -338,6 +350,7 @@ $(function() {
             $('#service').hide();
             $('#tanto').val('すべて').change();
         } else if (optionText == '5') {
+            SC9L10101.kensakuFlag = 0;
             $('#okyaku').hide();
             $('#kensaku').hide();
             $('#status').hide();
@@ -398,6 +411,7 @@ $(function() {
     });
     // 名前検索機能
     $('#kensaku').click(function() {
+        SC9L10101.kensakuFlag = 1;
         var name = $('#okyaku').val().replace(/\s+/g, '');
         name = changeKatakana(name);
         name = changeHankaku(name);
