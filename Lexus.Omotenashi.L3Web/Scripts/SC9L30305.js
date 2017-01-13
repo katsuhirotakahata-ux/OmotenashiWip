@@ -197,192 +197,192 @@ var app = {
         /** 来店者情報
         * @classdesc 来店者情報
         */
-         Visitor: function () {
-             /**
-              * 来店通知ID
-              * @type {number}
-              */
-             this.id = null;
-             /**
-             * チップNo
+        Visitor: function () {
+            /**
+             * 来店通知ID
              * @type {number}
              */
-             this.chipNo = 0;
-             /**
-              * チップ区分(1:親/2:子)
-              * @type {number}
-              */
-             this.chipType = 0;
-             /**
-              * 顧客ID
-              * @type {number}
-              */
-             this.cstmrId = 0;
-             /*
-              * お客様名同一フラグ(0:別/1:同一)
-              * @type {string}
-              */
-             this.same = '1';
-             /**
-             * お客様カナ姓
+            this.id = null;
+            /**
+            * チップNo
+            * @type {number}
+            */
+            this.chipNo = 0;
+            /**
+             * チップ区分(1:親/2:子)
+             * @type {number}
+             */
+            this.chipType = 0;
+            /**
+             * 顧客ID
+             * @type {number}
+             */
+            this.cstmrId = 0;
+            /*
+             * お客様名同一フラグ(0:別/1:同一)
              * @type {string}
              */
-             this.kanaSei = '';
-             /**
-              * お客様カナ名
-              * @type {string}
-              */
-             this.kanaMei = '';
-             /**
-              * 使用者カナ姓
-              * @type {string}
-              */
-             this.userSei = '';
-             /**
-              * 使用者カナ名
-              * @type {string}
-              */
-             this.userMei = '';
-             /**
-              * 来店時間
-              * @type {string}
-              */
-             this.entryDate = '';
-             /**
-              * 退店予定時間
-              * @type {string}
-              */
-             this.outsideDate = '';
-             /**
-              * 車両
-              * @type {string}
-              */
-             this.vehicle = '';
-             /**
-              * 色
-              * @type {string}
-              */
-             this.color = '';
-             /**
-              * 整理番号
-              * @type {string}
-              */
-             this.number = '0000';
-             /**
-              * 同伴者
-              * @type {string}
-              */
-             this.companion = '';
-             /**
-              * 来店目的コード
-              * @type {string}
-              */
-             this.purposeCode = '';
-             /**
-              * 来店目的/入庫区分
-              * @type {string}
-              */
-             this.purpose = '';
-             /**
-              * 作業ステータスコード
-              * @type {string}
-              */
-             this.statusCode = '';
-             /**
-              * テーブルNo
-              * @type {number}
-              */
-             this.tableNo = null;
-             /**
-              * 応対SC社員コード
-              * @type {string}
-              */
-             this.scId = '';
-             /**
-              * 応対SC社員名
-              * @type {string}
-              */
-             this.scName = '';
-             /**
-              * 来店者写真へのパス
-              * @type {string}
-              */
-             this.facePix = '';
-             /**
-              * 呈茶指示(0:指示なし/1:指示あり)
-              * @type {number}
-              */
-             this.teaServing = 0;
-             /**
-              * 呈茶不要区分
-              * @type {number}
-              */
-             this.teaRequire = 1;
-             /**
-              * 最終呈茶実績日時
-              * @type {string}
-              */
-             this.lastTeicyaDate = '';
-             /** 納車時駐車エリアコード [直前の駐車エリアコード]
+            this.same = '1';
+            /**
+            * お客様カナ姓
+            * @type {string}
+            */
+            this.kanaSei = '';
+            /**
+             * お客様カナ名
              * @type {string}
              */
-             this.panousya = '';
-             /**
-             * 特記事項有無フラグ
+            this.kanaMei = '';
+            /**
+             * 使用者カナ姓
              * @type {string}
              */
-             this.reportsFlag = '';
-             /**
-              * 特記事項
-              * @type {string}
-              */
-             this.reports = '';
-             /**
-             * 留意事項有無フラグ
+            this.userSei = '';
+            /**
+             * 使用者カナ名
              * @type {string}
              */
-             this.notesFlag = '';
-             /**
-              * 留意事項
-              * @type {string}
-              */
-             this.notes = '';
-             /**
-              * TODO ID (NULL:TODOなし/その他:TODO ID)
-              * @type {number}
-              */
-             this.todo = null;
-             /**
-              * メモ
-              * @type {string}
-              */
-             this.memo = '';
-             /**
-              * 誕生日フラグ
-              * @type {string}
-              */
-             this.birthdayFlag = '';
-             /**
-              * 新規フラグ
-              * @type {string}
-              */
-             this.newFlag = '';
-             /**
-              * 退店フラグ
-              * @type {bool}
-              */
-             this.isTaiten = false;
-             /**
-             * 同伴者画像リスト;
-             * @type{Array.<string>}
+            this.userMei = '';
+            /**
+             * 来店時間
+             * @type {string}
              */
-             this.companionImages = [];
+            this.entryDate = '';
+            /**
+             * 退店予定時間
+             * @type {string}
+             */
+            this.outsideDate = '';
+            /**
+             * 車両
+             * @type {string}
+             */
+            this.vehicle = '';
+            /**
+             * 色
+             * @type {string}
+             */
+            this.color = '';
+            /**
+             * 整理番号
+             * @type {string}
+             */
+            this.number = '0000';
+            /**
+             * 同伴者
+             * @type {string}
+             */
+            this.companion = '';
+            /**
+             * 来店目的コード
+             * @type {string}
+             */
+            this.purposeCode = '';
+            /**
+             * 来店目的/入庫区分
+             * @type {string}
+             */
+            this.purpose = '';
+            /**
+             * 作業ステータスコード
+             * @type {string}
+             */
+            this.statusCode = '';
+            /**
+             * テーブルNo
+             * @type {number}
+             */
+            this.tableNo = null;
+            /**
+             * 応対SC社員コード
+             * @type {string}
+             */
+            this.scId = '';
+            /**
+             * 応対SC社員名
+             * @type {string}
+             */
+            this.scName = '';
+            /**
+             * 来店者写真へのパス
+             * @type {string}
+             */
+            this.facePix = '';
+            /**
+             * 呈茶指示(0:指示なし/1:指示あり)
+             * @type {number}
+             */
+            this.teaServing = 0;
+            /**
+             * 呈茶不要区分
+             * @type {number}
+             */
+            this.teaRequire = 1;
+            /**
+             * 最終呈茶実績日時
+             * @type {string}
+             */
+            this.lastTeicyaDate = '';
+            /** 納車時駐車エリアコード [直前の駐車エリアコード]
+            * @type {string}
+            */
+            this.panousya = '';
+            /**
+            * 特記事項有無フラグ
+            * @type {string}
+            */
+            this.reportsFlag = '';
+            /**
+             * 特記事項
+             * @type {string}
+             */
+            this.reports = '';
+            /**
+            * 留意事項有無フラグ
+            * @type {string}
+            */
+            this.notesFlag = '';
+            /**
+             * 留意事項
+             * @type {string}
+             */
+            this.notes = '';
+            /**
+             * TODO ID (NULL:TODOなし/その他:TODO ID)
+             * @type {number}
+             */
+            this.todo = null;
+            /**
+             * メモ
+             * @type {string}
+             */
+            this.memo = '';
+            /**
+             * 誕生日フラグ
+             * @type {string}
+             */
+            this.birthdayFlag = '';
+            /**
+             * 新規フラグ
+             * @type {string}
+             */
+            this.newFlag = '';
+            /**
+             * 退店フラグ
+             * @type {bool}
+             */
+            this.isTaiten = false;
+            /**
+            * 同伴者画像リスト;
+            * @type{Array.<string>}
+            */
+            this.companionImages = [];
         },
 
         /** PUSH通知No情報
          * @type {string, string}
          */
-         NofityNo: {},
+        NofityNo: {},
 
     }
 
@@ -429,7 +429,7 @@ var app = {
                             visitor.hkDate = customer.HkDate;
 
                             visitor.facePix = customer.MjSkaoimg;
-                            
+
                             visitor.reportsFlag = customer.FgTakubetu;
                             visitor.notesFlag = customer.KbRyuui;
                             visitor.todo = customer.CdTodoId;
@@ -448,8 +448,8 @@ var app = {
                         riot.mount('*')
                     }
                 })
-            },           
-  
+        },
+
 
         //------------------------------
         //ドロップ処理
@@ -592,7 +592,7 @@ $(function () {
     /// 初期化
     ///////////////////
     $(document).ready(function (e) {
- 
+
 
         //------------------------------
         //戻る
@@ -626,7 +626,7 @@ $(function () {
 
             L30305Biz.onDropCustomer(e.originalEvent);
         });
-        
+
     })
 
     /**

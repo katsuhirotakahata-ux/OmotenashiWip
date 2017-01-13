@@ -161,7 +161,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// 引渡時間
         /// </summary>
-        [Column("DD_HKYOTEI")]
+        [Column("TM_HKYOTEI")]
         public string TmHkyotei { get; set; }
     }
 
