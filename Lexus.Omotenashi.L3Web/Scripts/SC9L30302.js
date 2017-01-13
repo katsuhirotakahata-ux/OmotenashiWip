@@ -1189,6 +1189,7 @@ $(function () {
                     }
                     break;
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:        // 退店通知
+                case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:                 // 来店通知
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
@@ -1211,7 +1212,6 @@ $(function () {
                 //case L30302.NOTIFY_ID.ids.SAGYO_UPDATE_CUSTOMER:          // 作業状況通知
                 case L30302.NOTIFY_ID.ids.FACE_PHOTO_BIND:                  // 顔写真紐づけ通知
                 case L30302.NOTIFY_ID.ids.DELIVERY_TIME_CHANGE:             // 引渡時間変更通知
-                case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:                 // 来店通知
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_TABLE:              // テーブルNo変更通知
                 case L30302.NOTIFY_ID.ids.VISITOR_CHIP_COPY_VISITOR:        // チップコピー通知
                 case L30302.NOTIFY_ID.ids.TEICYA_VISITOR:                   // 呈茶通知
