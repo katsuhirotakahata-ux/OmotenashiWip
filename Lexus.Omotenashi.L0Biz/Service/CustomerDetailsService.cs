@@ -53,6 +53,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         data.KaoImgPath = facePicPath + holder.MjSkaoimg.Replace('\\', '/');
                     }
 
+                    if (!string.IsNullOrEmpty(holder.CdStaff))
+                    {
+                        var dto = this.DbContext.CustomerDetails.GetStaffPair(cdKaisya, holder.CdStafften, holder.CdStaff);
+                        if (dto != null)
+                        {
+                            data.Staff = new CustomerDetailsPersonStaffModel(dto);
+                        }
+                    }
+
                     // 家族情報取得
                     if (!string.IsNullOrWhiteSpace(holder.CdDcstmr))
                     {

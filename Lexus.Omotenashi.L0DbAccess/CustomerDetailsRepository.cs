@@ -239,6 +239,46 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 指定された会社コード、店舗コード、社員コードの担当者情報を取得します。
+        /// </summary>
+        /// <param name="cdKaisya">会社コード</param>
+        /// <param name="cdTenpo">店舗コード</param>
+        /// <param name="cdSyain">社員コード</param>
+        /// <returns>担当者情報</returns>
+        public StaffDTO GetStaffPair(string cdKaisya, string cdTenpo, string cdSyain)
+        {
+            string sql =
+                "SELECT t1.CD_KAISYA CD_KAISYA, t1.CD_TENPO CD_SYOZOTEN, "
+              + " t1.CD_SYAIN CD_SYAIN, t1.KJ_SYAINMEI KJ_SYAINMEI, "
+              + " t2.CD_SYAIN CD_PEASYAIN, t2.KJ_SYAINMEI KJ_PEASYAINMEI "
+              + "FROM TVWL224V t1 "
+              + "LEFT JOIN TVWL224V t2 "
+              + "   ON t2.CD_KAISYA = t1.CD_KAISYA "
+              + "  AND t2.CD_SYAIN = t1.CD_PEASYAIN "
+              + "WHERE t1.CD_KAISYA = :CD_KAISYA "
+              + "  AND t1.CD_TENPO = :CD_TENPO "
+              + "  AND t1.CD_SYAIN = :CD_SYAIN "
+              + "  AND (t1.DD_TAISYOKU IS NULL OR t1.DD_TAISYOKU > SYSDATE) ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
+            command.Add(":CD_TENPO", cdTenpo.PadRight(3));
+            command.Add(":CD_SYAIN", cdSyain.PadRight(6));
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+            if (dt.Rows.Count != 1)
+            {
+                return null;
+            }
+
+            var dto = new StaffDTO();
+            CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            return dto;
+        }
+
+        /// <summary>
         /// 指定された会社コード、店舗コードの担当者リストを取得します。
         /// 店舗コードが未指定の場合は、全店舗の担当者リストを取得します。
         /// </summary>

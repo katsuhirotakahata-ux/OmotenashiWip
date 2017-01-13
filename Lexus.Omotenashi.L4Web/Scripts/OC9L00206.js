@@ -233,8 +233,14 @@ OC9L00206.setReadOnly = function(readOnly) {
       $('.OC9L00206-user-edit').show();
     }
 
-    $('#OC9L00206-staff').hide();
-    $('#OC9L00206-staff-select').show();
+    if (OC9L00206.person && OC9L00206.person.staff && OC9L00206.person.staff.tenpoCd != OC9L00206.tenpoCd) {
+      // 他店舗の担当者の場合は変更不可
+      $('#OC9L00206-staff').show();
+      $('#OC9L00206-staff-select').hide();
+    } else {
+      $('#OC9L00206-staff').hide();
+      $('#OC9L00206-staff-select').show();
+    }
 
     if (OC9L00206.person && !OC9L00206.person.holder.dcstmrCd) {
       // 基幹顧客でない場合にのみ名義人・電話番号を編集可能
@@ -316,6 +322,14 @@ OC9L00206.setPerson = function(data) {
     staffSelect.append($(option));
   }
   OC9L00206.updatePairStaff();
+  if (data.staff) {
+    $('#OC9L00206-staff').text(data.staff.staffName);
+    if (data.staff.pairStaffName) {
+      OC9L00206.showPairStaff(data.staff.pairStaffName);
+    } else {
+      OC9L00206.hidePairStaff();
+    }
+  }
 
   $('#OC9L00206-tel-no').text(OC9L00206.getText(data.holder.telNo));
   $('#OC9L00206-tel-no-input').val(OC9L00206.getText(data.holder.telNo));
@@ -389,7 +403,15 @@ OC9L00206.getPerson = function() {
   data.user.meiKana = $('#OC9L00206-user-mei-kana-input').val();
   data.user.name = $('#OC9L00206-user-name-input').val();
 
-  data.holder.staffCd = $('#OC9L00206-staff-select').val();
+  if (OC9L00206.person && OC9L00206.person.staff && OC9L00206.person.staff.tenpoCd != OC9L00206.tenpoCd) {
+    // 他店舗の担当者の場合は変更不可
+  } else {
+    data.holder.staffCd = $('#OC9L00206-staff-select').val();
+    if (data.holder.staffCd) {
+      data.holder.staffTenpoCd = OC9L00206.tenpoCd;
+    }
+  }
+
   data.holder.telNo = $('#OC9L00206-tel-no-input').val();
   data.holder.keitaiNo = $('#OC9L00206-keitai-no-input').val();
 

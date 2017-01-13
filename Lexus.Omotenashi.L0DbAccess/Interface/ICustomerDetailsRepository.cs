@@ -15,6 +15,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         decimal GetUserCstmrCd(decimal cdVcl, decimal cdCstmr);
         string GetHanbaiTenpoName(decimal cdVcl, decimal cdCstmr);
         List<StaffDTO> GetStaffPairList(string cdKaisya, string cdTenpo);
+        StaffDTO GetStaffPair(string cdKaisya, string cdTenpo, string cdSyain);
 
         CustomerDetailsCarDTO GetCustomerDetailsCar(decimal cdVcl, decimal cdCstmr);
 
