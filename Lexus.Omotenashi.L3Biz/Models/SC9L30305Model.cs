@@ -96,7 +96,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.CdTodoId = visitor.CdTodoId;
                     data.FgTanjyobi = visitor.FgTanjyobi;
                     if (!string.IsNullOrEmpty(visitor.DdHkyotei) && !string.IsNullOrEmpty(visitor.TmHkyotei) &&
-                        DateTime.TryParseExact(date + time, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out dateTime)) {
+                        DateTime.TryParseExact(visitor.DdHkyotei + visitor.TmHkyotei, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out dateTime)) {
                         data.HkDate = dateTime;
                     }
 
