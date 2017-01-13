@@ -952,6 +952,9 @@ function ReloadFaceArea(isDispLoading) {
     }).always(function (data) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
     });
+
+    //グループ顔ポップアップ閉じる
+    $(".FacePopup").remove();
 }
 
 // 全エリアのリロード処理
