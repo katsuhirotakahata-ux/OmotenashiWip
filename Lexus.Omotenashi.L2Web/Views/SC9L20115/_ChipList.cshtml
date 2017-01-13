@@ -77,8 +77,9 @@
                         }
 
                         <!-- お出迎え状況 -->
-                        @if (Model.dispAreaType != "4")
+                        @if (Model.dispAreaType != "4" && L2Constant.TVWL225TConst.FG_TOHO.CarIn.Equals(item.FgToho))
                         {
+                            <!-- 削除・非通知エリア以外で徒歩来店以外の場合表示 -->
                             if (L2Constant.TVWL225TConst.CD_UKEST.Untreated.Equals(item.CdUkest))
                             {
                                 <div id="hurryUp">Hurry Up !!</div>
@@ -290,7 +291,7 @@
                                     <div class="btn-waitoutsite mokutekiTub" data-matiazukbn="1">待ち</div>
                                     <div class="btn-waitoutsite mokutekiTub active" data-matiazukbn="2">外出</div>
                                 }
-                                
+
                                 // 戻り予定日
                                 if (string.IsNullOrWhiteSpace(item.DdUmodori))
                                 {

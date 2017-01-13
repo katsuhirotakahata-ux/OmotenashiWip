@@ -50,6 +50,6 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// </summary>
         /// <param name="raintenTutiId">来店通知ID</param>
         /// <returns>処理結果</returns>
-        int UpdateRaitenTuti(decimal raintenTutiId);
+        int UpdateRaitenTuti(decimal raintenTutiId, string uketukeStatus);
     }
 }

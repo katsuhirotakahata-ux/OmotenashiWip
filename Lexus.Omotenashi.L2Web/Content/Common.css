@@ -29,7 +29,7 @@ html {
     -webkit-touch-callout: none; /* Disable Android and iOS callouts*/
 }
 
-html,body {
+/*html,body {
 	scrollbar-base-color:#000;
 	scrollbar-face-color:#4a4a4a;
 	scrollbar-track-color:#303030;
@@ -38,7 +38,7 @@ html,body {
 	scrollbar-shadow-color:#767676;
 	scrollbar-3dlight-color:#767676;
 	scrollbar-darkshadow-color:#1c1c1c;
-}
+}*/
 
 article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section {
   display: block;

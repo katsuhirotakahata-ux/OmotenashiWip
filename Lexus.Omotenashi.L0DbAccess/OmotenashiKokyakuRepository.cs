@@ -375,12 +375,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("   FROM TVWL013T T1 ");
                     sql.AppendLine("  WHERE T1.CD_VCL = :CD_VCL ");
                     sql.AppendLine("    AND T1.CD_CSTMR = :CD_CSTMR ");
+                    sql.AppendLine("    AND T1.KB_ZOKUGARA = :KB_ZOKUGARA ");
 
                     command.CommandText = sql.ToString();
 
                     // パラメータ構築
                     command.Add(":CD_VCL", cdVcl);
                     command.Add(":CD_CSTMR", cdCstmr);
+                    command.Add(":KB_ZOKUGARA", L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal);
 
                     ret = this.ExecuteNonQuery(command);
                 }

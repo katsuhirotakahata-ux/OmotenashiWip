@@ -128,6 +128,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     ), ");
                 sql.AppendLine("     TAITENINFO AS ( ");
                 sql.AppendLine("         SELECT T1.CD_RTT ");
+                sql.AppendLine("              , T2.DD_TAITEN ");
                 sql.AppendLine("              , MIN(CASE WHEN T2.DD_TAITEN IS NULL THEN 0 ELSE 1 END) AS FG_ALLTAITEN  ");
                 sql.AppendLine("           FROM RAITEN T1 ");
                 sql.AppendLine("          LEFT JOIN TVWL310T T2 ");
@@ -135,7 +136,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("           AND T2.CD_TENPO = T1.CD_TENPO ");
                 sql.AppendLine("           AND T2.CD_RTT = T1.CD_RTT ");
                 sql.AppendLine("           AND T2.KB_RCHIP = '1' ");
-                sql.AppendLine("         GROUP BY T1.CD_RTT    ");
+                sql.AppendLine("         GROUP BY T1.CD_RTT ");
+                sql.AppendLine("                , T2.DD_TAITEN ");
                 sql.AppendLine("     ) ");
                 sql.AppendLine(" SELECT T1.CD_RTT ");
                 sql.AppendLine("      , T1.CD_CSTMR ");
@@ -224,25 +226,26 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("  INNER JOIN TAITENINFO T8 ");
                 sql.AppendLine("     ON T1.CD_RTT = T8.CD_RTT ");
 
-                // 受付ステータス
+                // エリア毎の個別
                 switch (areaType)
                 {
                     case "2":
                         // 店内
                         sql.AppendLine("            WHERE T8.FG_ALLTAITEN = '0' ");
+                        sql.AppendLine("  ORDER BY T1.DT_UKETSIKE DESC ");
                         break;
 
                     case "3":
                         // 退店
                         sql.AppendLine("            WHERE T8.FG_ALLTAITEN = '1' ");
+                        sql.AppendLine("  ORDER BY T8.DD_TAITEN DESC ");
                         break;
 
                     default:
+                        sql.AppendLine("  ORDER BY T1.DT_KENTI  ");
+                        sql.AppendLine("         , T1.CD_RTT "); 
                         break;
                 }
-
-                sql.AppendLine("  ORDER BY T1.DT_KENTI  ");
-                sql.AppendLine("         , T1.CD_RTT "); 
 
                 command.CommandText = sql.ToString();
 
@@ -513,13 +516,12 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店通知チップ削除取消処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="UketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns>更新結果</returns>
-        public int DeleteCancelVisitChip(decimal RaitenTutiId)
+        public int DeleteCancelVisitChip(decimal RaitenTutiId, string UketukeStatus)
         {
             //　受付ステータス更新
-            int ret = UpdateUketukeStatus(RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Untreated);
-
-            return ret;
+            return UpdateUketukeStatus(RaitenTutiId, UketukeStatus);
         }
         
         /// <summary>
@@ -603,13 +605,14 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <param name="HtSyaryoId">非通知車両ID</param>
+        /// <param name="UketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns>更新結果</returns>
-        public int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId)
+        public int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId, string UketukeStatus)
         {
             int ret;
 
             // 受付ステータス更新
-            ret = UpdateUketukeStatus(RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+            ret = UpdateUketukeStatus(RaitenTutiId, UketukeStatus);
 
             // 非通知車両を削除
             ret = DeleteHitutiSyaryo(HtSyaryoId);
@@ -1013,6 +1016,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             return ret;
         }
+
         #endregion
     }
 }
