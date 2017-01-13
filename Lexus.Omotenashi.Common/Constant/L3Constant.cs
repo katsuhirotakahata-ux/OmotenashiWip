@@ -290,6 +290,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 削除フラグ 1：削除
                 /// </summary>
                 public const string DELETE = "1";
+
+                /// <summary>
+                /// 削除フラグ 2：削除(結合時)
+                /// </summary>
+                public const string DELETE_MERGE = "2";
             }
             #endregion
 
