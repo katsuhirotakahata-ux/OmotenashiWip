@@ -324,6 +324,36 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
+        /// 顔認識エリアのリロード処理
+        /// </summary>
+        /// <param name="timeType">取得時間</param>
+        /// <param name="cameraList">取得除外顔カメラコード</param>
+        /// <returns></returns>
+        public ActionResult GroupFaceArea(string timeType, string[] cameraList, string groupCd)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            var watch = Stopwatch.StartNew();
+            Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
+            try
+            {
+                this.Model.FaceAreaData = this.Context.SC9L20115Service.GetFaceAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, timeType, cameraList, groupCd);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return PartialView("_FacePopup", this.Model);
+        }
+
+        /// <summary>
         /// 顔画像ドラッグ＆ドロップ時の更新処理を実施
         /// </summary>
         /// <param name="KaoTutiId">顔通知ID</param>

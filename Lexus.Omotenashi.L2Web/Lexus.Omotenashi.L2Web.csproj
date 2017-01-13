@@ -368,6 +368,7 @@
     <Content Include="Content\Site.css" />
     <Content Include="Image\animeicn-1.png" />
     <Content Include="Image\button_blue.png" />
+    <Content Include="Image\Common\Facebook.png" />
     <Content Include="Image\Common\FaceCancel.png" />
     <Content Include="Image\Common\Answering.png" />
     <Content Include="Image\Common\arrow_left.png" />
@@ -377,6 +378,7 @@
     <Content Include="Image\Common\Complete.png" />
     <Content Include="Image\Common\FaceDel.png" />
     <Content Include="Image\Common\FaceNoImage.jpg" />
+    <Content Include="Image\Common\FaceReset.png" />
     <Content Include="Image\Common\HurryUp.png" />
     <Content Include="Image\Common\InfoIconBirthdayL.png" />
     <Content Include="Image\Common\InfoIconTodoL.png" />
@@ -548,6 +550,7 @@
     <Content Include="Scripts\SC9L20145.js" />
     <Content Include="Sound\003.mp3" />
     <Content Include="Views\SC9L20115\_FaceCameraSetting.cshtml" />
+    <Content Include="Views\SC9L20115\_FacePopup.cshtml" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />

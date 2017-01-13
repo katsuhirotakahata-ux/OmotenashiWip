@@ -146,7 +146,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <param name="timeType">取得時間</param>
         /// <param name="cameraList">取得除外顔カメラコード</param>
         /// <returns></returns>
-        public SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType, string[] cameraList)
+        public SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType, string[] cameraList, string groupCd = null)
         {
             // TODO:値設定は仮
             DateTime nowDate = DateTime.Now;
@@ -169,6 +169,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
             if (dt.Rows.Count > 0)
             {
                 CommonUtil.SetDTOListValueFromDataTable(list, dt);
+                if (groupCd != null)
+                {
+                    list = list.Where(t => t.GroupCd == groupCd).ToList();
+                }
             }
 
             SC9L20115FaceAreaData data = new SC9L20115FaceAreaData();

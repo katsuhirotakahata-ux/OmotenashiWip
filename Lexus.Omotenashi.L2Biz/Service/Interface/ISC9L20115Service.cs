@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="timeType">取得時間</param>
         /// <param name="cameraList">取得除外顔カメラコード</param>
         /// <returns></returns>
-        SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType, string[] cameraList);
+        SC9L20115FaceAreaData GetFaceAreaData(string kaisyaCd, string tenpoCd, string timeType, string[] cameraList, string groupCd = null);
 
         /// <summary>
         /// 顔画像情報の削除処理
