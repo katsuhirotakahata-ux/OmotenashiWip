@@ -344,7 +344,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         {
             using (var cmd = Connection.CreateCommand())
             {
-                var chipKeysStr = string.Join(",", chipKeys.Select(key => String.Format("({0}, {1})", key.CdRtt, key.ChipNo)));
                 cmd.CommandText =
                     @"-- お客様行先管理画面(SC9L30302)
                       SELECT

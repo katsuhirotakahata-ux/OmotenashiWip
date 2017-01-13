@@ -718,6 +718,9 @@ var closePopUpTeicyaJisseki;
                     areaCd: areaCd
                 });
             p.done(function (response) {
+                if (response === '9300')
+                    return;
+
                 app.areas[areaCd] = response;
                 $.each(app.areas[areaCd].visitors, function (i, v) {
                     var rttId = v.id;
@@ -988,9 +991,11 @@ var closePopUpTeicyaJisseki;
             var result = [];
             for (var areaCd in app.areas) {
                 var area = app.areas[areaCd];
-                result = result.concat(area.visitors.filter(function (visitor) {
-                    return visitor.id == rttId;
-                }));
+                if (area instanceof Object) {
+                    result = result.concat(area.visitors.filter(function (visitor) {
+                        return visitor.id == rttId;
+                    }));
+                }
             }
             return result;
         };
@@ -1170,6 +1175,32 @@ $(function () {
         };
     }
 
+    // 来店通知IDに紐づく店内エリアを更新する
+    var updateAreaWithRtt = function (rttCd, includeOut) {
+        // サーバーから現在チップが存在するエリアを取得
+        var d = biz.getAreaCodeFromServer(rttCd, includeOut);
+        // ローカルデータ上で該当IDが存在するエリアを抽出
+        var localChips = biz.findChips(rttCd);
+        var areas = [];
+        if (localChips != null) {
+            $.each(localChips, function (index, val) {
+                var areaCd = biz.findChipArea(val.id, val.chipNo);
+                areas.push(areaCd);
+            });
+        }
+        d.done(function (response) {
+            var list = areas.concat(response).filter(function (x, i, self) {
+                return self.indexOf(x) === i;
+            });
+            $.each(list, function (index, areaCd) {
+                var p = biz.updateArea(areaCd);
+                p.done(function () {
+                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
+                });
+            });
+        });
+    };
+
     gPushQueue.pushIntervalTimer = 10;
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
@@ -1193,15 +1224,7 @@ $(function () {
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
-                        var d = biz.getAreaCodeFromServer(rttCd, true);
-                        d.done(function (response) {
-                            response.forEach(function (areaCd) {
-                                var p = biz.updateArea(areaCd);
-                                p.done(function () {
-                                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                                });
-                            });
-                        });
+                        updateAreaWithRtt(rttCd, true);
                     }
                     break;
                 case L30302.NOTIFY_ID.ids.VISITOR_SET_SC_VISITOR:           // 担当者通知
@@ -1222,15 +1245,7 @@ $(function () {
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
-                        var d = biz.getAreaCodeFromServer(rttCd, false);
-                        d.done(function (response) {
-                            response.forEach(function (areaCd) {
-                                var p = biz.updateArea(areaCd);
-                                p.done(function () {
-                                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                                });
-                            });
-                        });
+                        updateAreaWithRtt(rttCd, false);
                     }
                     break;
                 case L30302.NOTIFY_ID.ids.VISITOR_RECEPTION:                // 来店受付通知

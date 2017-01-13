@@ -43,8 +43,8 @@
     }
 
     .L30305-parentvisitor{
-        width: 310px;
         margin: 5px;
+        width: 310px;
     }
 
     /* スクロールボタン */
@@ -54,17 +54,17 @@
         color: white;
         display: inline-block;
         float: none;
-        padding: 0;
         height: 24px;
+        padding: 0;
         text-align: center;
         width: 100%;
     }
 
     .L30305-scroll-down
     {
-        position: absolute;
         bottom: 0;
         left: 0;
+        position: absolute;
     }
 
     /* スクロールボタンの画像 */
@@ -98,7 +98,7 @@
             <div id="L30305-visitor-scroll" class="L30305-visitor-scroll">
                 <div class="L30305-visitor" each="{visitors}">
                     <div class="L30305-parentvisitor">
-                        <chip rttId="{id}" chipno="{chipNo}" areaCd="TAITEN"></chip>
+                        <chip rttId="{id}" chipno="{chipNo}" areaCd="TAITEN" />
                     </div>
                 </div>
             </div>
@@ -125,8 +125,6 @@
     var refresh = function() {
         self.areaCd = opts.category;
         self.visitors = self.app.areas['TAITEN'].visitors;
-        self.count = self.app.areas['TAITEN'].visitors.length;
-        self.chips = self.getDisplayChip();
         self.update();
     }
 
@@ -152,7 +150,7 @@
 
     /**
      * 表示対象チップの開始インデックスを取得
-     * @return {Array.<Visitor>
+     * @return {Array.<Visitor>}
      */
     self.getDisplayChip = function() {
         // 表示するチップを抽出
@@ -172,7 +170,6 @@
 
     self.start = 0;
     self.lastIndex = self.getLastIndex();
-    self.chips = self.getDisplayChip();
 
     // 1回のスクロールで移動する量
     self.scrollAmount = 80;
