@@ -1007,6 +1007,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
 
             WebRequest req = System.Net.WebRequest.Create(CdMailSetting.Rows[0]["MJ_SETTING2"].ToString());
+            req.Proxy = new WebProxy(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString());
             req.Method = "POST";
             req.ContentType = "application/json; charset=UTF-8";
             req.Headers.Set("Authorization", "Bearer " + accessToken);
