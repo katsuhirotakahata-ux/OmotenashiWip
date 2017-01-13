@@ -795,16 +795,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       SELECT
                         L310T.CD_RTT,
                         L310T.NO_RCHIP,
-                        T1.CNT,
-                        T1.CNT2
+                        T1.CNT
                       FROM
                         TVWL310T L310T
                       LEFT JOIN
                         (SELECT
                            L227T.CD_RTT AS RT,
-                           COUNT(l227T.CD_CSTMR) AS CNT,
-                           COUNT(CASE WHEN NVL(KB_THUYO, '1') = :necessary THEN 1
-                                 ELSE NULL END) CNT2
+                           COUNT(CASE WHEN NVL(L301T.KB_THUYO, '1') = :necessary
+                                 THEN 1 ELSE NULL END) AS CNT
                          FROM
                            TVWL227T L227T
                          LEFT JOIN
@@ -832,7 +830,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             var result = new ConcurrentDictionary<ChipKey, bool>();
             foreach(DataRow row in dt.AsEnumerable())
             {
-                result[new ChipKey((decimal)row["CD_RTT"], (decimal)row["NO_RCHIP"])] = row["CNT"] != row["CNT2"];
+                result[new ChipKey((decimal)row["CD_RTT"], (decimal)row["NO_RCHIP"])] =
+                    row["CNT"] != DBNull.Value ? (decimal)row["CNT"] == 0 : false;
             }
             return result;
         }

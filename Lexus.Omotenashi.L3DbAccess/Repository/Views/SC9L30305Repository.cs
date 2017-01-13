@@ -94,7 +94,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     AND L310T.CD_TENPO  = :CD_TENPO
                     AND L310T.KB_DELETE = :KB_DELETE
                     AND L310T.DD_TAITEN >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
-                    AND L310T.DD_TAITEN <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')";
+                    AND L310T.DD_TAITEN <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
+                  ORDER BY L310T.DD_TAITEN DESC";
 
             cmd.Parameters.Add(new OracleParameter(":CD_KAISYA", kaisyaCd));
             cmd.Parameters.Add(new OracleParameter(":CD_TENPO", tenpoCd));

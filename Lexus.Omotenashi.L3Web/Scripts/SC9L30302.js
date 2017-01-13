@@ -1383,6 +1383,10 @@ $(function () {
      * @event {MoveVisitor}
      */
     app.ev.on(L30302.API.MOVE_VISITOR, function (data) {
+        // 同一エリアへの移動はしない
+        if (data.prev == data.next)
+            return;
+
         // お客様位置登録API実行
         var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
         m.done(function (returnCode) {
@@ -1546,6 +1550,12 @@ $(function () {
                     $(this).dialog('close');
                 },
                 'いいえ': function () {
+                    // 同一エリアへの移動はしない
+                    if (data.next == data.prev) {
+                        $(this).dialog('close');
+                        return;
+                    }
+
                     // お客様位置登録API実行
                     var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
                     m.done(function (returnCode) {

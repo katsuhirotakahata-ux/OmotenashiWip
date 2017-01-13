@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
 
         public override int GetHashCode()
         {
-            return base.GetHashCode();
+            return (CdRtt.GetHashCode() + ChipNo.GetHashCode()).GetHashCode();
         }
     }
 
