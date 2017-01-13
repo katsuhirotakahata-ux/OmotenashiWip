@@ -816,6 +816,8 @@ var closePopUpTeicyaJisseki;
             var p = self._get(L30302Model.Setting.Action.GetAllData);
             p.done(function (data) {
                 self.log.info('9999', 'DONE: GetAllData()');
+                if (data === '9300')
+                    return;
                 // 取得した店内エリア情報を画面用クラスに詰め替え
                 $.each(data, function (i, area) {
                     area.isLoading = true;

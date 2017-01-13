@@ -343,7 +343,13 @@ OC9L00209.setMokutekiOnly = function(reserve) {
   $('#OC9L00209-yoyaku-row').hide();
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
-  $('#OC9L00209-memo-row').hide();
+
+  if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_CARWASH) {
+    $('#OC9L00209-memo-row').hide();
+  } else {
+    $('#OC9L00209-memo-row').show();
+    $('#OC9L00209-memo').val(reserve.memo || '');
+  }
 };
 
 /**
@@ -568,8 +574,6 @@ OC9L00209.changedMokuteki = function() {
   if (OC9L00209.selectedReserve &&
     OC9L00209.selectedReserve.lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
     $('#OC9L00209-nyusyukko-select').hide();
-    $('#OC9L00209-nyusyukko-input').hide();
-    $('#OC9L00209-memo-row').hide();
   }
 };
 
@@ -642,6 +646,7 @@ OC9L00209.updateReservationItem = function() {
       } else {
         reserve.mokutekiNamePc = OC9L00209.getMokutekiName(reserve.mokutekiCd);
       }
+      reserve.memo = $('#OC9L00209-memo').val();
     }
 
     if (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI) {
@@ -652,7 +657,6 @@ OC9L00209.updateReservationItem = function() {
       } else {
         reserve.nyusyukkoCd = '';
       }
-      reserve.memo = $('#OC9L00209-memo').val();
     }
   }
 };

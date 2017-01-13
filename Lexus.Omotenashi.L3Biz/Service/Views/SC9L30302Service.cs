@@ -419,6 +419,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 {
                     visitor.teaServing = L3Constant.DB.KB_TSIJI.DOING;
                 }
+                else
+                {
+                    visitor.teaServing = L3Constant.DB.KB_TSIJI.NONE;
+                }
                 
                 visitor.cstmrId = (decimal)wrapper(row, SC9L30302Repository.CD_CSTMR, 0m);                                      // 顧客ID
                 visitor.same = wrapper(row, SC9L30302Repository.KB_ONAJI, "1").ToString();                                      // お客様名同一フラグ

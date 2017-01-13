@@ -530,7 +530,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public ReservationDTO GetRaitenMokuteki(decimal cdRtt)
         {
             string sql =
-                "SELECT CD_UMOKUTEKI CD_MOKUTEKI, MJ_UMOKUTEKI MJ_MOKUP "
+                "SELECT CD_UMOKUTEKI CD_MOKUTEKI, MJ_UMOKUTEKI MJ_MOKUP, MJ_MEM MJ_ZYUYOMEM "
               + "FROM TVWL225T "
               + "WHERE CD_RTT = :CD_RTT ";
 
@@ -641,8 +641,8 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "t101.MJ_MOKUP, "
               + "t101.CD_NYUSYUKKO, "
               + "RTRIM(TRIM(m201.KJ_TENTANMS), '　'), "
-              + "RTRIM(TRIM(v224.KJ_SYAINMEI), '　'), "
-              + "RTRIM(TRIM(p224.KJ_SYAINMEI), '　'), "
+              + "SUBSTR(v224.KJ_SYAINMEI,0 ,INSTR(TO_MULTI_BYTE(v224.KJ_SYAINMEI), '　')), "
+              + "SUBSTR(p224.KJ_SYAINMEI,0 ,INSTR(TO_MULTI_BYTE(p224.KJ_SYAINMEI), '　')), "
               + "t101.MJ_ZYUYOMEM, "
               + "SUBSTRB(u010.KJ_OKYAKUM, 1, 60), "
               + "t101.CD_STATUS, "
