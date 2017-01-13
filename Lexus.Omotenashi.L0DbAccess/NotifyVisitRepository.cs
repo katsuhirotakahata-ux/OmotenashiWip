@@ -898,6 +898,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("          ,T1.MJ_SETTING3 ");
             sb.AppendLine("          ,T1.MJ_SETTING4 ");
             sb.AppendLine("          ,T1.MJ_SETTING5 ");
+            sb.AppendLine("          ,T1.MJ_SETTING6 ");
             sb.AppendLine("      FROM ");
             sb.AppendLine("           TVWL005M T1 ");
             sb.AppendLine("     WHERE ");
