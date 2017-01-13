@@ -145,14 +145,11 @@ OC9L00206.setData = function(data, kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd) {
 OC9L00206.commit = function() {
   var dfd = new jQuery.Deferred();
   var data = OC9L00206.getPerson();
-  if (!data.holder.seiKana) {
+  if ((data.holder.meiKana || data.holder.name) && !data.holder.seiKana) {
     dfd.reject('お客様名のカナ姓を入力してください。');
     return dfd.promise();
   }
-  if (((data.user.cstmrCd != 0 && data.user.cstmrCd != data.holder.cstmrCd) ||
-    data.user.meiKana ||
-    data.user.name) &&
-    !data.user.seiKana) {
+  if ((data.user.meiKana || data.user.name) && !data.user.seiKana) {
     dfd.reject('使用者のカナ姓を入力してください。');
     return dfd.promise();
   }
