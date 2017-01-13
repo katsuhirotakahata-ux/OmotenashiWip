@@ -715,6 +715,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, uketukeStaus))
                 {
                     // 更新可能な場合
+                    // 削除対象の来店チップに紐づく顔写真の解除処理
+                    l0Context.FaceAuthenticationService.AllUnLinkFacePicFromVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+
                     // 来店通知チップ削除処理
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 
