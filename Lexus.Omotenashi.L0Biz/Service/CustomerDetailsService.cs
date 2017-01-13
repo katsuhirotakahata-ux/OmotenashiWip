@@ -96,6 +96,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         if (user != null)
                         {
                             data.User = new CustomerDetailsPersonInfoModel(user);
+                            if (!string.IsNullOrWhiteSpace(user.MjSkaoimg))
+                            {
+                                string facePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+                                data.KaoImgPath = facePicPath + user.MjSkaoimg.Replace('\\', '/');
+                            }
                         }
                     }
 
