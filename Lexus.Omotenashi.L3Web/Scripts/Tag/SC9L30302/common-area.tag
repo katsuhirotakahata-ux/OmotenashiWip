@@ -576,11 +576,6 @@ self._onDrop = function(eventArg) {
 
     var data = JSON.parse(eventArg.dataTransfer.getData('text'));
 
-    if ('areaCd' in data && data.areaCd == self.areaCd) {
-        // 同一エリアへのD&D時には何もしない
-        return;
-    }
-
     if ('rttId' in data) {
         var result = self.visitors.find(function(elm) {
             // 自分自身と統合しないようにするため、チップNoは不一致のものを検索
