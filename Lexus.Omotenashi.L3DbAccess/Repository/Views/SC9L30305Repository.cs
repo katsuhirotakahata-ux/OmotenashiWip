@@ -78,13 +78,17 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L225T.FG_TOKUBETU,
                     L225T.FG_RYUUI,
                     L225T.CD_TODOID,
-                    L225T.FG_TANJYOBI 
+                    L225T.FG_TANJYOBI,
+                    L101T.DD_HKYOTEI,
+                    L101T.TM_HKYOTEI
                   FROM
                     TVWL310T L310T
                   LEFT JOIN TVWL225T L225T
                          ON L310T.CD_KAISYA = L225T.CD_KAISYA
                         AND L310T.CD_TENPO  = L225T.CD_TENPO
                         AND L310T.CD_RTT    = L225T.CD_RTT
+                  LEFT JOIN TVWL101T L101T
+                         ON L101T.CD_YOYAKU = L225T.CD_YOYAKU
                   WHERE
                         L310T.CD_KAISYA = :CD_KAISYA
                     AND L310T.CD_TENPO  = :CD_TENPO

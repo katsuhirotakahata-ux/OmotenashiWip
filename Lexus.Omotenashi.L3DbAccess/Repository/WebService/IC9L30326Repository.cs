@@ -99,7 +99,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("                  L310T.CD_KAISYA   = :CD_KAISYA ");
                 sql.AppendLine("              AND L310T.CD_TENPO    = :CD_TENPO ");
                 sql.AppendLine("              AND L310T.KB_DELETE   = :KB_DELETE ");
-                sql.AppendLine("                AND L310T.DD_TAITEN IS NULL ");
+                sql.AppendLine("              AND L310T.DD_TAITEN IS NULL ");
+                sql.AppendLine("              GROUP BY L310T.CD_KAISYA, L310T.CD_TENPO, L310T.CD_TAREA, L310T.CD_TABLENO");
                 sql.AppendLine("  ) T2 ");
                 sql.AppendLine("  ON ");
                 sql.AppendLine("      T1.CD_KAISYA  = T2.CD_KAISYA ");
