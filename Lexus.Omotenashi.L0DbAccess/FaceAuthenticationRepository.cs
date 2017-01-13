@@ -608,12 +608,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // 続柄変更無し
                     type = UpdateType.UpdateNotChange;
                 }
-                else if (L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(zokugaraKbn))
+                else if (!L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(befZokugara) &&
+                    L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(zokugaraKbn))
                 {
                     // その他続柄から本人へ変更
                     type = UpdateType.UpdateOtherToPrincipal;
                 }
-                else if (L2Constant.TVWL227TConst.KB_ZOKUGARA.Other.Equals(zokugaraKbn))
+                else if (L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(befZokugara) && 
+                    !L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(zokugaraKbn))
                 {
                     // 本人からその他続柄へ変更
                     type = UpdateType.UpdatePrincipalToOther;
