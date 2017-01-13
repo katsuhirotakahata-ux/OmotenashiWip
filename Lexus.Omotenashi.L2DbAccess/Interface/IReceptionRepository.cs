@@ -43,5 +43,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns>メイン顧客の顧客ID</returns>
         decimal GetRaitenKyakuMeinKyakuId(decimal raitenTutiId);
+        
+        /// <summary>
+        /// 来店通知情報を取得
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        TVWL225TDTO GetRaitenTutiData(decimal raitenTutiId);
     }
 }

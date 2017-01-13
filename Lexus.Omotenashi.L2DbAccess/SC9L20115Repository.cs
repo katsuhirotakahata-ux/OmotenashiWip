@@ -513,13 +513,12 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// 来店通知チップ削除取消処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="UketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns>更新結果</returns>
-        public int DeleteCancelVisitChip(decimal RaitenTutiId)
+        public int DeleteCancelVisitChip(decimal RaitenTutiId, string UketukeStatus)
         {
             //　受付ステータス更新
-            int ret = UpdateUketukeStatus(RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Untreated);
-
-            return ret;
+            return UpdateUketukeStatus(RaitenTutiId, UketukeStatus);
         }
         
         /// <summary>
@@ -603,13 +602,14 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <param name="HtSyaryoId">非通知車両ID</param>
+        /// <param name="UketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns>更新結果</returns>
-        public int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId)
+        public int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId, string UketukeStatus)
         {
             int ret;
 
             // 受付ステータス更新
-            ret = UpdateUketukeStatus(RaitenTutiId, L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+            ret = UpdateUketukeStatus(RaitenTutiId, UketukeStatus);
 
             // 非通知車両を削除
             ret = DeleteHitutiSyaryo(HtSyaryoId);
@@ -1013,6 +1013,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             return ret;
         }
+
         #endregion
     }
 }

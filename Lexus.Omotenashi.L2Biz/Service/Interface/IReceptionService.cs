@@ -60,5 +60,12 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <returns>メイン顧客の顧客ID</returns>
         decimal GetRaitenKyakuMeinKyakuId(decimal raitenTutiId);
+
+        /// <summary>
+        /// 戻り先の受付ｽﾃｰﾀｽを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
+        string GetUndoUketukeStatus(decimal raitenTutiId);
     }
 }
