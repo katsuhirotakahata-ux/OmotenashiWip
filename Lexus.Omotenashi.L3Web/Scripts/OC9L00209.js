@@ -343,7 +343,13 @@ OC9L00209.setMokutekiOnly = function(reserve) {
   $('#OC9L00209-yoyaku-row').hide();
   $('#OC9L00209-delivery-row').hide();
   $('#OC9L00209-daisya-row').hide();
-  $('#OC9L00209-memo-row').hide();
+
+  if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_CARWASH) {
+    $('#OC9L00209-memo-row').hide();
+  } else {
+    $('#OC9L00209-memo-row').show();
+    $('#OC9L00209-memo').val(reserve.memo || '');
+  }
 };
 
 /**
@@ -569,7 +575,6 @@ OC9L00209.changedMokuteki = function() {
     OC9L00209.selectedReserve.lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
     $('#OC9L00209-nyusyukko-select').hide();
     $('#OC9L00209-nyusyukko-input').hide();
-    $('#OC9L00209-memo-row').hide();
   }
 };
 
