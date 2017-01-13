@@ -43,16 +43,18 @@ function setHeaderMenuZIndex(zIndex) {
 }
 
 $(function() {
-  $('#header-menu li').hover(function() {
+  $('#header-menu li').click(function() {
+    if ($('#header-menu-overlay')[0]) {
+      return;
+    }
+    var overlay = $('<div id="header-menu-overlay"></div>');
+    overlay.click(function() {
+      $('#header-menu li').children('ul').hide();
+      $(this).hide();
+      $(this).remove();
+    });
+    $('body').append(overlay);
     $(this).children('ul').show();
-  }, function() {
-    $(this).children('ul').hide();
-  });
-
-  $('#header-setting li').hover(function() {
-    $(this).children('ul').show();
-  }, function() {
-    $(this).children('ul').hide();
   });
 
   // 日時表示の実行
