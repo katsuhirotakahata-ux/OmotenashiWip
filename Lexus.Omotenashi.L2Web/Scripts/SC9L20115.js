@@ -674,6 +674,7 @@ function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cam
         // 顔エリア更新
         ReloadFaceArea(false);
     }).fail(function (data) {
+        ShowMessage(data.Message);
 
     }).always(function (data) {
 

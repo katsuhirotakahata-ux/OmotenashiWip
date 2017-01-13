@@ -346,6 +346,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     resultCode = appEx.Message;
                     message = Message[Msg.MSG20115001];
                 }
+                else
+                {
+                    Log.Error(appEx.Message);
+                    Log.Error(appEx.StackTrace);
+                    resultCode = "9999";
+                    message = Message[Msg.MSG20115002];
+                }
             }
             catch (Exception e)
             {
