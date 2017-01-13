@@ -375,12 +375,27 @@
 
         // 退店予定時間
         if (!L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
-            self.outTime = L3Common.formatDate(
-                L3Common.toDateFromCSStr(self.visitor.outsideDate), 'hh:mm');
-        }
-        else if (!L3Common.isNullOrEmpty(self.visitor.hkDate)) {
-            self.outTime = L3Common.formatDate(
-                L3Common.toDateFromCSStr(self.visitor.hkDate), 'hh:mm');
+        
+            var cnvDate = L3Common.toDateFromCSStr(self.visitor.outsideDate);
+            var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
+            var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
+            
+            if (dispTime > today){
+              self.outTime = L3Common.formatDate( cnvDate, 'MM/dd');
+            } else {
+              self.outTime = L3Common.formatDate( cnvDate, 'hh:mm');
+            }
+        } else if (!L3Common.isNullOrEmpty(self.visitor.hkDate)) {
+        
+            var cnvDate = L3Common.toDateFromCSStr(self.visitor.hkDate);
+            var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
+            var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
+            
+            if (dispTime > today){
+              self.outTime = L3Common.formatDate( cnvDate, 'MM/dd');
+            } else {
+              self.outTime = L3Common.formatDate( cnvDate, 'hh:mm');
+            }
         } else {
             self.outTime = '--:--';
         }
