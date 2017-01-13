@@ -65,8 +65,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="mokutekiCd">来店目的コード</param>
         /// <param name="mokutekiMj">来店目的名称</param>
+        /// <param name="MjMem">メモ</param>
         /// <returns>処理結果</returns>
-        int UpdateMokutekiInfo(decimal rttCd, string mokutekiCd, string mokutekiMj);
+        int UpdateMokutekiInfo(decimal rttCd, string mokutekiCd, string mokutekiMj, string MjMem);
 
         /// <summary>
         /// 来店目的情報に関連する部分を更新する

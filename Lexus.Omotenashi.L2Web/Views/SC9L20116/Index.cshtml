@@ -77,11 +77,11 @@
                 },
                 success: function(data) {
                     // 全データの読み込みが完了
-                    OC9L00206.setData(data.OC9L00206, kaisyaCd, tenpoCd, vclCd, cstmrCd, 0);
+                    OC9L00206.setData(data.OC9L00206, kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
                     OC9L00207.setData(data.OC9L00207, kaisyaCd, vclCd, cstmrCd);
                     OC9L00208.setData(data.OC9L00208, kaisyaCd, vclCd, cstmrCd);
-                    OC9L00209.setData(data.OC9L00209, kaisyaCd, tenpoCd, yoyakuId, 0);
-                    OC9L00210.setData(data.OC9L00210, kaisyaCd, tenpoCd, todoId, yoyakuId, 0);
+                    OC9L00209.setData(data.OC9L00209, kaisyaCd, tenpoCd, yoyakuId, rttCd);
+                    OC9L00210.setData(data.OC9L00210, kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd);
                     OC9L00211.setData(data.OC9L00211, kaisyaCd, tenpoCd, vclCd, cstmrCd, null);
                     OC9L00212.setData(data.OC9L00212, kaisyaCd, tenpoCd, rttCd, mokutekiCode, mokutekiName, matiGaisyutuKbn, modoriDate, modoriTime);
                     OC9L00213.setData(data.OC9L00213, kaisyaCd, tenpoCd, rttCd, null, null, null);

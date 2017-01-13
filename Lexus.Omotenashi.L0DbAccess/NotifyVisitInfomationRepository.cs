@@ -309,8 +309,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="mokutekiCd">来店目的コード</param>
         /// <param name="mokutekiMj">来店目的名称</param>
+        /// <param name="MjMem">メモ</param>
         /// <returns>処理結果</returns>
-        public int UpdateMokutekiInfo(decimal rttCd, string mokutekiCd, string mokutekiMj)
+        public int UpdateMokutekiInfo(decimal rttCd, string mokutekiCd, string mokutekiMj, string MjMem)
         {
             int ret = 0;
             try
@@ -323,6 +324,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("SET");
                     sql.AppendLine("  CD_UMOKUTEKI = :CD_UMOKUTEKI");
                     sql.AppendLine("  , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
+                    sql.AppendLine("  , MJ_MEM = :MJ_MEM");
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
@@ -335,6 +337,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_RTT", rttCd);
                     command.Add(":CD_UMOKUTEKI", mokutekiCd ?? "");
                     command.Add(":MJ_UMOKUTEKI", mokutekiMj ?? "");
+                    command.Add(":MJ_MEM", MjMem ?? "");
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
 

@@ -88,12 +88,10 @@ SC9L00402.Hide = function () {
     frame.hide();
 
     // 削除する前にフォーカスをセットする
-    var inputList = $('input:visible');
-
-    if (inputList.length > 0)
-    {
-        $('input:visible').eq(0).focus();
-    }
+    var dummyText = $('<input type="text" />');
+    $('body').append(dummyText);
+    dummyText.focus();
+    dummyText.remove();
 
     setTimeout(function () {
         frame.remove();
