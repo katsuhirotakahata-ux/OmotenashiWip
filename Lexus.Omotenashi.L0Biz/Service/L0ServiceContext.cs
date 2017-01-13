@@ -35,6 +35,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private INotifyVisitInfomationService _NotifyVisitInfomationService;
         private ISC9L00402Service _SC9L00402Service;
         private INotifyVisitService _NotifyVisitService;
+        private IParkingAreaService _parkingAreaService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -211,6 +212,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IOC9L00215Service OC9L00215Service
         {
             get { return _OC9L00215Service ?? (_OC9L00215Service = new OC9L00215Service(this)); }
+        }
+
+        /// <summary>
+        /// 車両のエリア空き情報取得サービスを取得する
+        /// </summary>
+        public IParkingAreaService ParkingAreaService
+        {
+            get { return _parkingAreaService ?? (_parkingAreaService = new ParkingAreaService(this)); }
         }
 
         #endregion

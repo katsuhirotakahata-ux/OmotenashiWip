@@ -78,6 +78,7 @@
     <Compile Include="Models\OC9L00216Model.cs" />
     <Compile Include="Models\OmotenashiKokyakuModel.cs" />
     <Compile Include="Models\OmotenashiSyaryoModel.cs" />
+    <Compile Include="Models\ParkingAreaModel.cs" />
     <Compile Include="Models\ReservationModel.cs" />
     <Compile Include="Models\SC9L00402Detail.cs" />
     <Compile Include="Models\SC9L00402Model.cs" />
@@ -106,6 +107,7 @@
     <Compile Include="Service\Interface\IOC9L00214Service.cs" />
     <Compile Include="Service\Interface\IOC9L00215Service.cs" />
     <Compile Include="Service\Interface\IOC9L00216Service.cs" />
+    <Compile Include="Service\Interface\IParkingAreaService.cs" />
     <Compile Include="Service\Interface\IReservationsCustomerService.cs" />
     <Compile Include="Service\Interface\ISC9L00402Service.cs" />
     <Compile Include="Service\Interface\ITeicyaService.cs" />
@@ -123,6 +125,7 @@
     <Compile Include="Service\OC9L00214Service.cs" />
     <Compile Include="Service\OC9L00215Service.cs" />
     <Compile Include="Service\OC9L00216Service.cs" />
+    <Compile Include="Service\ParkingAreaService.cs" />
     <Compile Include="Service\ReservationsCustomerService.cs" />
     <Compile Include="Service\SC9L00402Service.cs" />
     <Compile Include="Service\TeicyaService.cs" />
