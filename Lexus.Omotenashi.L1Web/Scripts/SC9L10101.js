@@ -298,6 +298,7 @@ function csv() {
 $(function() {
     // フィルター切り替え機能
     $('#main').change(function() {
+        $(this).blur();
         var optionText = $('#main option:selected').val();
         if (optionText == '0') {
             $('#okyaku').val('');
@@ -363,6 +364,7 @@ $(function() {
     });
     // 表示切り替え機能
     $('.sabFilter').change(function() {
+        $(this).blur();
         var optionText = $('#' + this.id + ' option:selected').val();
         if (optionText == 'すべて') {
             $('.reservation-chip').show();
@@ -725,6 +727,36 @@ SC9L10101.getLatestUpdateDate = function (yoyakuDt) {
  * 来店予定リストDBが更新された時に画面を更新します
  */
 SC9L10101.checkLatestUpdateDate = function() {
+  // ローディングアイコンが表示されていたら更新処理を行わない
+  if ($('#divLoadingIcon').is(':visible')) {
+    return;
+  }
+  // カレンダーが表示されていたら更新処理を行わない
+  if ($('#ui-datepicker-div').is(':visible')) {
+    return;
+  }
+  // フィルターを選択中の時は更新処理を行わない
+  if ($('#main').is(':focus')) {
+    return;
+  } else if ($('.sabFilter').is(':focus')) {
+    return;
+  }
+  // お客様名検索を入力中の時は更新処理を行わない
+  if ($('#okyaku').is(':focus')) {
+    return;
+  }
+  // 顧客車両検索画面が表示されていたら更新処理を行わない
+  if ($('#POPUP_SC9L00402').is(':visible')) {
+    return;
+  }
+  // グラフが表示されていたら更新処理を行わない
+  if ($('#' + SC9L10101.graphDialogId).is(':visible')) {
+    return;
+  }
+  // 予約詳細画面が表示されていたら更新処理を行わない
+  if ($('#' + SC9L10101.detailsDialogId).is(':visible')) {
+    return;
+  }
   SC9L10101.getLatestUpdateDate(SC9L10101.yoyakuDt);
   if (SC9L10101.LatestUpdateDate > SC9L10101.kosinDt) {
     SC9L10101.load(SC9L10101.yoyakuDt);
