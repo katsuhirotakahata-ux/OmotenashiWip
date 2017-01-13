@@ -26,6 +26,7 @@ SC9L10101.tantoFilter = new Array();
 SC9L10101.serviceFilter = new Array();
 
 SC9L10101.load = function(date) {
+  $('#divLoadingIcon').show();
   $.ajax({
     type: 'POST',
     url: SC9L10101.controllerPath + '/Load',
@@ -279,7 +280,6 @@ SC9L10101.smbCheck = function () {
 
 //
 function dateSubmit() {
-    $('#divLoadingIcon').show();
     SC9L10101.load($('#SC9L10101-datepicker').val());
 }
 //
@@ -427,7 +427,6 @@ $(function() {
     });
     // 画面読み込み時に実行
     $(document).ready(function() {
-      $('#divLoadingIcon').show();
       SC9L10101.load($('#SC9L10101-datepicker').val());
       setInterval(SC9L10101.checkLatestUpdateDate, 1000);
     });
@@ -638,7 +637,6 @@ SC9L10101.registDetailsDialog = function() {
   }, 1000);
 
   // 画面のデータを更新します
-  $('#divLoadingIcon').show();
   SC9L10101.load(SC9L10101.yoyakuDt);
 };
 
