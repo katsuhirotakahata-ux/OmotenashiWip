@@ -145,6 +145,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // 退店取消
                 ret = this.Context.SC9L30305.RegistOutside(ck, outsideInfo);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, "TenpoOut Cancel parms[rtt:" + id + " chipNo:" + chipNo + " cstmr:" + cstmrId + "]"));
 
                 // コミット
                 this.Context.Success();
@@ -152,19 +153,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (ArgumentException ex)
             {
                 ret = ReturnCode.ERR_ARG;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
             catch (ApplicationException ex)
             {
                 ret = ReturnCode.ERR_DB_UPDATE;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
             catch (Exception ex)
             {
                 ret = ReturnCode.ERR_SEQUENCE;
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}", FUNC_ID, Context.UserId, ex.Message, ex.StackTrace));
                 this.Context.Abort();
             }
 

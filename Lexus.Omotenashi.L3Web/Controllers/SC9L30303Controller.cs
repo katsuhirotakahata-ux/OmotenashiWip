@@ -219,6 +219,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 cmnKey.KaisyaCd = cdKaisya;
                 cmnKey.TenpoCd = cdTenpo;
                 L3ServiceContext l3ServiceContent = new L3ServiceContext(FUNC_ID);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserInfo.CdSyain, "Visitor Move prevTArea[" + befTArea + "] -> nextTArea[" + aftTArea + "]"));
                 l3ServiceContent.L3PushNotify.SendNotifyVisitorDetailUpDate(FUNC_ID, cmnKey, rttId, befTArea, aftTArea);
             }
             catch (Exception ex)

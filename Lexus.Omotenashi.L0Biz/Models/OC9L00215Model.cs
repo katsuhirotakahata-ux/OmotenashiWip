@@ -156,6 +156,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string cdTableNo { get; set; }
 
         /// <summary>
+        /// 変更前の店内エリアコード
+        /// </summary>
+        public string prevCdTArea { get; set; }
+
+        /// <summary>
+        /// 変更前のテーブルNo
+        /// </summary>
+        public string prevCdTableNo { get; set; }
+        /// <summary>
         /// 呈茶指示区分
         /// </summary>
         public string kbTeicya { get; set; }

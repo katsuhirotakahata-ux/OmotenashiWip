@@ -542,6 +542,8 @@ OC9L00215._getModel = function () {
             IsAreaChange: false,
             cdTArea: null,
             cdTableNo: null,
+            prevCdTArea: null,
+            prevCdTableNo: null,
             kbTeicya: "0"
         },
         visitorMemo: []
@@ -550,6 +552,9 @@ OC9L00215._getModel = function () {
     // テーブル情報セット
     ret.wrtData.cdTArea = $('#OC9L00215_ddArea option:selected').val();
     ret.wrtData.cdTableNo = $('#OC9L00215_ddTable option:selected').val();
+
+    ret.wrtData.prevCdTArea = OC9L00215.InitCdTArea;
+    ret.wrtData.prevCdTableNo = OC9L00215.InitNoTable;
 
     if ((ret.wrtData.cdTArea != OC9L00215.InitCdTArea) || (ret.wrtData.cdTableNo != OC9L00215.InitNoTable)) {
         ret.wrtData.IsAreaChange = true;
