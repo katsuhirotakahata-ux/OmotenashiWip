@@ -151,6 +151,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("FG_TANJYOBI")]
         public string FgTanjyobi { get; set; }
+
+        /// <summary>
+        /// 引渡年月日
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string DdHkyotei { get; set; }
+
+        /// <summary>
+        /// 引渡時間
+        /// </summary>
+        [Column("DD_HKYOTEI")]
+        public string TmHkyotei { get; set; }
     }
 
     /// <summary>

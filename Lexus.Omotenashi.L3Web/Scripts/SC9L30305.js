@@ -426,6 +426,7 @@ var app = {
                             visitor.tableNo = customer.CdTableNo;
                             visitor.scName = customer.KjTanscmei;
                             visitor.isTaiten = true;
+                            visitor.hkDate = customer.HkDate;
 
                             visitor.facePix = customer.MjSkaoimg;
                             
