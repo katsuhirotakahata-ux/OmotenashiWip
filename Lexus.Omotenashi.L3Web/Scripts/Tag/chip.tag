@@ -70,6 +70,14 @@
          0% {opacity:0;}
          100% {opacity:1;}
      }
+     .L30302-cancel-blinking {
+         animation: cancel 0s ;
+         -moz-animation: cancel 0s ;
+         -webkit-animation: cancel 0s ;
+     }
+     @keyframes cancel {
+         0% {opacity:1;}
+     }
      /* 情報 */
      .L30302-info {
          box-sizing: border-box;
@@ -185,6 +193,7 @@
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
          ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}"
+         onmousedown="{onMouseDown}"
          style="position: relative;">
         <!-- Loading -->
         <div class="L30302-divLoadingIcon" show="{isLoading}">
@@ -215,27 +224,29 @@
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
                     <div class="L30302-row">
-                        <div style="display: flex; flex: 1 0 auto; flex-direction: column; justify-content: space-between;">
-                            <!-- 氏名 -->
-                            <div class="L30302-row {rowFontSize}" show="{visitor.newFlag != '1'}">
-                                {visitor.kanaSei} {visitor.kanaMei}
+                        <div style="align-content: center; display: flex; flex: 1 0 auto; flex-direction: row; justify-content: space-between;" if="{visitor.newFlag != '1'}">
+                            <div style="display: flex; flex-direction: column;">
+                                <!-- 氏名 -->
+                                <div class="L30302-row {rowFontSize}">
+                                    {visitor.kanaSei} {visitor.kanaMei}
+                                </div>
+                                <!-- 使用者名 -->
+                                <div class="L30302-row {rowFontSize}" show="{visitor.same != '1'}">
+                                    {visitor.userSei} {visitor.userMei}
+                                </div>
                             </div>
-                            <!-- 使用者名 -->
-                            <div class="L30302-row {rowFontSize}"
-                                 show="{visitor.newFlag != '1' && visitor.same != '1'}">
-                                {visitor.userSei} {visitor.userMei}
-                            </div>
+                            <div style="flex: 0 0 auto; align-self: center;"> 様</div>
                         </div>
-                        <div show="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}">
+                        <div if="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}"
+                             style="width: 100%;">
                             新規お客様
                         </div>
-                        <div style="flex: 0 0 auto;" show="{visitor.newFlag != '1'}"> 様</div>
                     </div>
                     <div class="L30302-row {rowFontSize}">
-                        <span style="overflow: hidden; width: 40%; text-align: left;">
+                        <span style="overflow: hidden; width: 36%; text-align: left;">
                             {visitor.vehicle}
                         </span>
-                        <span style="overflow: hidden; width: 18%; text-align: center;">
+                        <span style="overflow: hidden; width: 22%; text-align: center;">
                             {visitor.number}
                         </span>
                         <span style="overflow: hidden; width: 42%; text-align: right;">
@@ -515,15 +526,22 @@
 
     /// イベントハンドラ
 
+    self.onMouseDown = function(e) {
+        e.preventUpdate = true;
+
+        if (self.visitor.isAlert && e.buttons > 0) {
+            e.currentTarget.classList.remove('L30302-blinking')
+            e.currentTarget.classList.add('L30302-cancel-blinking')
+            self.update();
+        }
+    };
+
     /**
      * ドラッグ開始イベントハンドラ
      */
     self._onDragStart = function(e) {
+        console.log('onDragStart');
         e.preventUpdate = true;
-
-        if (self.visitor.isAlert) {
-            e.currentTarget.setAttribute('opacity', 0);
-        }
 
         self.app.setDragging(true);
         // 有効とする操作を指定
@@ -550,6 +568,11 @@
      */
     self._onDragEnd = function(e) {
         e.preventUpdate = true;
+
+        if (self.visitor.isAlert) {
+            e.currentTarget.classList.remove('L30302-cancel-blinking')
+            e.currentTarget.classList.add('L30302-blinking')
+        }
 
         self.app.setDragging(false);
     }

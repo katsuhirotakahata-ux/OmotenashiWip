@@ -442,7 +442,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     visitor.outsideDate = dateTime;
                 else
                     visitor.outsideDate = null;
-                visitor.vehicle = wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString();                         // 車種
+
+                // 車種
+                visitor.vehicle = Util.GetShortenVehicleModelName(
+                    wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString());
+
                 visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();                            // 色
                 visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();                         // 整理番号
                 visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード

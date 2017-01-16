@@ -483,14 +483,25 @@ self.refresh = function() {
         }
         else
         {
-            if (a.entryDate > b.entryDate) {
+            // メインチップを先頭に並び替え
+            if (a.chipType == '1' && b.chipType == '2') {
                 return -1;
             }
-            else if (a.entryDate < b.entryDate) {
+            else if (a.chipType == '2' && b.chipType == '1') {
                 return 1;
             }
             else {
-                return 0;
+                // 受付日時で並び替え
+                if (a.entryDate > b.entryDate) {
+                    return -1;
+                }
+                else if (a.entryDate < b.entryDate) {
+                    return 1;
+                }
+                else {
+                    // チップ番号で並び替え
+                    return a.chipNo - b.chipNO;
+                }
             }
         }
     };

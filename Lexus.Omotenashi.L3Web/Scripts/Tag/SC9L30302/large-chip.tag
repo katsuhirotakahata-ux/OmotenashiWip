@@ -82,7 +82,7 @@
      }
      .L30302-company-name {
          flex: 0 0 auto;
-         margin: 0px 4px 0px 4px;
+         font-size: 28px;
      }
      .L30302-blinking {
          animation: blink 1.0s ease-in-out infinite alternate;
@@ -99,14 +99,14 @@
          display: flex;
          flex: 0 0 auto;
          flex-wrap: nowrap;
-         height: 100%;
+         height: auto;
          margin: 0 5px 0 5px;
          overflow: hidden;
          vertical-align: bottom;
          width: 100%;
      }
      .L30302-name-normal {
-         font-size: 18px;
+         font-size: 28px;
      }
      .L30302-name-large {
          font-size: 36px;
@@ -165,7 +165,7 @@
     .L30302-main-info {
         display: flex;
         flex-direction: column;
-        flex: 0 0 auto;
+        flex: 1 0 auto;
         height: 100%;
         justify-content: space-between;
     }
@@ -200,25 +200,25 @@
             <div class="L30302-main-info">
                 <div class="L30302-name-area">
                     <!-- 名前 -->
-                    <div show="{visitor.newFlag == '1'}">
+                    <div if="{visitor.newFlag == '1'}">
                         <span class="L30302-name L30302-name-large">
                             新規お客様
                         </span>
                     </div>
-                    <div show="{visitor.newFlag != '1'}">
-                        <div style="display: flex; flex-direction: row; justify-content: space-between;">
+                    <div if="{visitor.newFlag != '1'}">
+                        <div style="align-content: center; display: flex; flex-direction: row; justify-content: space-between;">
                             <div style="flex: 0 0 auto; display: flex; flex-direction: column;">
                                 <div class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
                                     {visitor.kanaSei}
                                 </div>
-                            <div show="{visitor.same != '1'}" class="L30302-company-name">
-                                {visitor.userSei}
+                                <div if="{visitor.same != '1'}" class="L30302-company-name">
+                                    {visitor.userSei}
+                                </div>
                             </div>
-                          </div>
-                          <div class="{visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}"
-                               style="flex: 0 0 auto;">
-                            様
-                          </div>
+                            <div class="L30302-name-large"
+                                 style="align-self: center; display: flex; flex: 0 0 auto; height: auto; justify-content: center;">
+                                様
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -237,7 +237,7 @@
             <span class="L30302-memo">{visitor.reports}</span>
         </div>
         <!-- 注意事項 -->
-        <div class="L30302-row" show="{visitor.notesFlag == '1'}">
+        <div class="L30302-row" show="{visitor.notesFlag == '1' && visitor.notes != ''}">
             <img src="image/sc9l30302/Warning1.png" draggable="false"
                  class="L30302-icon L30302-vip" />
             <span class="L30302-memo">{visitor.notes}</span>
