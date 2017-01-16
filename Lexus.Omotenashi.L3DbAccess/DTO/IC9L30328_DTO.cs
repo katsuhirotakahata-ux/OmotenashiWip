@@ -89,7 +89,7 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         /// <summary>
         /// 商談メモ
         /// </summary>
-        [Column("MJ_ZYUYOMEM")]
+        [Column("SYODAN_MEMO")]
         public string SDMemo { get; set; }
 
         /// <summary>

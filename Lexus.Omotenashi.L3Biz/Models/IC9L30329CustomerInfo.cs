@@ -87,7 +87,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// <summary>
         /// 商談メモ
         /// </summary>
-        [Column("MJ_ZYUYOMEM")]
+        [Column("SYODAN_MEMO")]
         public string SDMemo { get; set; }
 
         /// <summary>
