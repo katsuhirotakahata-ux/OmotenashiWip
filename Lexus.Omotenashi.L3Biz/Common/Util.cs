@@ -26,6 +26,14 @@ namespace Lexus.Omotenashi.L3Biz.Common
         }
 
         /// <summary>
+        /// stringのnull値を文字列に変換
+        /// </summary>
+        public static string GetStringNullOrValue(string str)
+        {
+            return (str == null ? "null" : str);
+        }
+
+        /// <summary>
         /// 短縮形車名の正規表現
         /// </summary>
         private static Regex vnPattern = new Regex("^[a-zA-Z]+");

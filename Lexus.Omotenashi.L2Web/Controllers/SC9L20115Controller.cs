@@ -557,12 +557,14 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     if (mainCstId == 0)
                     {
                         // 取得できない場合は、名義人の顧客IDを指定
-                        l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
+                        // TODO: APIの拡張に伴い、コメントアウト
+                        //l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
                     }
                     else
                     {
                         // 取得できる場合は、メインとなる顧客の顧客IDを指定
-                        l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId);
+                        // TODO: APIの拡張に伴い、コメントアウト
+                        //l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId);
                     }
 
                     // トランザクション終了[コミット]
