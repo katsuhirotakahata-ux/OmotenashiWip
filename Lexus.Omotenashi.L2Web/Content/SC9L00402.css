@@ -1,0 +1,351 @@
+﻿@charset "utf-8";
+/*=======================================================
+common */
+
+html, body, div, span, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+abbr, address, cite, code, del, dfn, em, img, ins, kbd, q, samp,
+small, strong, sub, sup, var, b, i,
+dl, dt, dd, ol, ul, li, fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section, summary,
+time, mark, audio, video {
+    margin:0;
+    padding:0;
+    border:0;
+    outline:0;
+    font-size:100%;
+    vertical-align:baseline;
+    background:transparent;
+}
+
+html, img {
+    overflow:hidden;
+    -ms-touch-action: manipulation; 
+    -moz-user-select: none; /* Firefox */
+    -ms-user-select: none; /* Internet Explorer */
+    -khtml-user-select: none; /* KHTML browsers (e.g. Konqueror) */
+    -webkit-user-select: none; /* Chrome, Safari, and Opera */
+    -webkit-touch-callout: none; /* Disable Android and iOS callouts*/
+}
+
+html, body {
+	scrollbar-base-color:#000;
+	scrollbar-face-color:#4a4a4a;
+	scrollbar-track-color:#303030;
+	scrollbar-arrow-color:#c2c2c2;
+	scrollbar-highlight-color:#767676;
+	scrollbar-shadow-color:#767676;
+	scrollbar-3dlight-color:#767676;
+	scrollbar-darkshadow-color:#1c1c1c;
+}
+
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section { 
+    display:block;
+}
+
+ul {
+    list-style:none;
+}
+
+*, *::after, *::before {
+    -webkit-box-sizing: border-box;
+       -moz-box-sizing: border-box;
+         -o-box-sizing: border-box;
+        -ms-box-sizing: border-box;
+            box-sizing: border-box;
+}
+
+body {
+	font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	font-size:25px;
+	color: #ffffff;
+}
+
+.Ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/*=======================================================
+popupMain */
+
+.popupMain{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-width: 300px;
+    min-height: 180px;
+    background-color: #4c4c4c;
+    border-radius: 20px;
+    box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    border-style: solid;
+    border-width: 5px;
+    border-color: #a6a6a6;
+    display: -webkit-box; /* Safari */
+    display: -ms-flexbox;
+    -webkit-box-orient: vertical; /* Safari */
+    flex-direction:     column;
+}
+
+/*=======================================================
+popupHeader */
+.popupHeader{
+    height: 50px; 
+    line-height: 50px; 
+    max-height: 50px;
+    text-align: center; 
+    overflow: hidden;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    text-shadow: 2px 2px 0px #696969;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #1f1f1f), color-stop(0.52, #454545), color-stop(0.00, #1f1f1f));
+    background: -webkit-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background: -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+}
+
+/*=======================================================
+popupContentsArea */
+.popupContentsArea{
+    width: 100%;
+    height: 420px;
+    text-align: center;
+    -webkit-box-flex: 2;
+    -ms-flex: 2;
+    
+    display: -webkit-box; /* Safari */
+    display: -ms-flexbox;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+#FeatureInputPop{
+    position: absolute;
+    width: 1070px;
+    height: 640px;
+    top: 50%;
+    left: 50%;
+    margin: -320px 0 0 -535px;
+    z-index: 600;
+    border-radius: 20px;
+}
+
+#CompanionPop {
+    position: absolute;
+    width: 1090px;
+    height: 400px;
+    top: 50%;
+    left: 50%;
+    margin: -200px 0 0 -545px;
+    z-index: 600;
+    border-radius: 20px;
+}
+
+
+#SC9L00402_Loading {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: none;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+    border-radius: 20px;
+}
+
+#imgLoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 48%; top: 45%; width: 75px; height: 75px; position: absolute;
+}
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
+}
+
+/* 以下画面固有 */
+
+.popupInputArea{
+    width: 100%;
+    height: 100%;
+    padding-left: 28px;
+    padding-right: 28px;
+    margin-top: 8px;
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex-direction: column; /* Safari */
+    -ms-flex-direction:     column;
+}
+
+.inputRow{
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-align-items: center;
+    -ms-align-items:     center;
+    align-items:         center;
+    min-height: 80px;
+}
+
+.inputRow li:first-child{
+    width: 128px;
+    text-align: left;
+}
+
+.popupButton{
+    width: 200px;
+    height: 60px;
+    line-height: 60px;
+    text-align: center; 
+    box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    background-color: #d0cece;
+    color: #7f6000;
+    border-radius: 10px;
+    margin-right: 28px;
+}
+
+.popupButton2{
+    position: absolute;
+    float: right;
+    right: 100px;
+    width: 250px;
+    height: 60px;
+    line-height: 60px;
+    text-align: center; 
+    color: #ffffff;
+    box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    background-color: #2a538d;
+    border-radius: 10px;    
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #001ca8), color-stop(0.00, #2476ff));
+    background: -webkit-linear-gradient(#2476ff, #001ca8);
+    background: -ms-linear-gradient(#2476ff, #001ca8);
+    background: linear-gradient(#2476ff, #001ca8);
+}
+
+.closebtn{
+    position: absolute;
+    float: right;
+    color: #AAAAAA;
+    right: 15px;
+    top: 5px;
+    font-size: 30px;
+}
+
+#searchCstVcl{
+    top: 168px;
+}
+
+#createVcl{
+    top: 388px;
+}
+
+.regnumTxt{
+    width: 180px;
+    height: 60px;
+    font-size: 38px;
+    vertical-align: top;
+}
+
+.cstinfoTxt{
+    width: 580px;
+    height: 60px;
+    font-size: 38px;
+}
+
+.cstinfoTxt2{
+    width: 285px;
+    height: 60px;
+    font-size: 38px;
+}
+
+.active{
+    background-color: rgb(255, 217, 102);
+}
+
+.visitPurposeSel{
+    width: 200px;
+    height: 65px;
+    font-size:25px;
+	color:#7f6000;
+}
+
+select::-ms-expand {
+	display: none;
+}
+
+.searchResultRow {
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex-direction: column; /* Safari */
+    -ms-flex-direction:     column;
+    padding-right: 25px;
+    padding-top: 15px;
+    height: 320px;
+}
+
+.searchResultDetail {
+    -ms-overflow-style: -ms-autohiding-scrollbar;
+    overflow-y: auto;
+    height: 350px;
+}
+
+    .searchResultDetail::-webkit-scrollbar {
+        padding-right:17px;
+    }
+
+.resultTblHead{
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.resultTblHead tr th{
+    height: 60px;
+    background-color: #262626;
+    border: 2px solid #000000;
+    vertical-align: middle;
+    
+}
+
+.resultTblDetail{
+    width: 100%;
+    height: 60px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    display: none;
+    font-size: 20px;
+}
+
+.resultTblDetail tr{
+    height: 60px;
+    background-color: #dcdcdc;
+    color: #000000;
+}
+
+.resultTblDetail tr:nth-child(even){
+    background-color: #d6dce5;
+}
+
+.resultTblDetail tr:hover {
+  background-color: #FFCC99;    /* マウスオーバー時の行の背景色 */
+}
+
+
+.resultTblDetail tr td{
+    border: 2px solid #000000;
+    vertical-align: middle;
+}
+
+.resultTblDetail tr td:first-child,
+.resultTblHead tr th:first-child{
+    width: 250px;
+}

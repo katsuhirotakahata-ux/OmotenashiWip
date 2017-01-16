@@ -29,7 +29,7 @@ html, img {
     -webkit-touch-callout: none; /* Disable Android and iOS callouts*/
 }
 
-html, body {
+/*html, body {
 	scrollbar-base-color:#000;
 	scrollbar-face-color:#4a4a4a;
 	scrollbar-track-color:#303030;
@@ -39,7 +39,7 @@ html, body {
 	scrollbar-3dlight-color:#767676;
 	scrollbar-darkshadow-color:#1c1c1c;
     background-color: #000;
-}
+}*/
 
 article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section { 
     display:block;
@@ -246,7 +246,7 @@ common */
    TODO:メニューが下に隠れてしまうので、対応 
         部品側で対応してもらえたら消す
  */
-#header-menu li ul {
+/*#header-menu li ul {
     z-index:2500;
 
 }
@@ -254,4 +254,4 @@ common */
 #header-setting li ul {
     z-index:2500;
 
-}
+}*/

@@ -402,9 +402,12 @@ relationClick = function (e) {
             $('#kanamei', '.original').val($("#vmodel_SihosyaKanaMei").val());
             $('#kanzime', '.original').val($("#vmodel_SihosyaKanjiMei").val());
         } else {
-            $('#kanasei', $(this).closest('.visitorInfo')).val("");
-            $('#kanamei', $(this).closest('.visitorInfo')).val("");
-            $('#kanzime', $(this).closest('.visitorInfo')).val("");
+            if($(this).closest('.visitorInfo').hasClass('original'))
+            {
+                $('#kanasei', $(this).closest('.visitorInfo')).val("");
+                $('#kanamei', $(this).closest('.visitorInfo')).val("");
+                $('#kanzime', $(this).closest('.visitorInfo')).val("");
+            }
 
             $(this).closest('.visitorInfo').removeClass('original');
             $(this).closest('.visitorInfo').find("input").attr('readonly', false);
