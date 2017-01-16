@@ -703,7 +703,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             if (ret == ReturnCode.SUCCESS)
             {
-                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.CstmrCd, ro.ExistKbn);
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
                 Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "TenpoOut parms[rtt:" + ro.RttCd + " chipNo:" + ro.ChipNo + " cstmr:" + ro.CstmrCd + "]"));
                 Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return ReturnCode.SUCCESS;
