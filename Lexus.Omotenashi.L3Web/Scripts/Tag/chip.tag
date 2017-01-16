@@ -98,7 +98,7 @@
          justify-content: center;
          margin: 0 5px 0 5px;
          padding: 4px;
-         width: 62%;
+         width: 85%;
      }
      /* ステータス表示ラベル */
      .L30302-status-label {
@@ -174,7 +174,6 @@
      }
      .L30302-info-icon-img {
          display: flex;
-         height: 26px;
          margin: 0;
          padding: 0;
          width: 100%;
@@ -521,6 +520,10 @@
      */
     self._onDragStart = function(e) {
         e.preventUpdate = true;
+
+        if (self.visitor.isAlert) {
+            e.currentTarget.setAttribute('opacity', 0);
+        }
 
         self.app.setDragging(true);
         // 有効とする操作を指定
