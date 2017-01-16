@@ -161,6 +161,8 @@ OC9L00215.GetSameTenpoAreaChipCnt = function () {
 
             if (data > 0) {
                 var dlg = $('#OC9L00215-confirm-dialog').dialog({
+                    dialogClass: 'OC9L00215-dialog-frame',
+                    title: 'Confirm',
                     resizable: false,
                     height: "auto",
                     width: 400,

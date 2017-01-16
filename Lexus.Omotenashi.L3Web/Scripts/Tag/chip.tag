@@ -48,6 +48,7 @@
          flex: 0 1 auto;
          height: 100%;
          width: auto;
+         max-width: 96px;
      }
      .L30302-staff-name {
          background: rgba(0, 64, 128, 0.5);
@@ -68,6 +69,14 @@
      @keyframes blink{
          0% {opacity:0;}
          100% {opacity:1;}
+     }
+     .L30302-cancel-blinking {
+         animation: cancel 0s ;
+         -moz-animation: cancel 0s ;
+         -webkit-animation: cancel 0s ;
+     }
+     @keyframes cancel {
+         0% {opacity:1;}
      }
      /* 情報 */
      .L30302-info {
@@ -97,7 +106,7 @@
          justify-content: center;
          margin: 0 5px 0 5px;
          padding: 4px;
-         width: 60%;
+         width: 85%;
      }
      /* ステータス表示ラベル */
      .L30302-status-label {
@@ -140,6 +149,7 @@
      .L30302-row {
          align-items: center;
          display: flex;
+         flex: 1 0 auto;
          flex-direction: row;
          justify-content: space-between;
          margin: 1px;
@@ -159,7 +169,7 @@
          align-content: center;
          display: flex;
          height: 100%;
-         width: 32%;
+         width: 30%;
      }
      .L30302-info-icon {
          align-items: center;
@@ -172,7 +182,6 @@
      }
      .L30302-info-icon-img {
          display: flex;
-         height: 26px;
          margin: 0;
          padding: 0;
          width: 100%;
@@ -184,6 +193,7 @@
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
          ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}"
+         onmousedown="{onMouseDown}"
          style="position: relative;">
         <!-- Loading -->
         <div class="L30302-divLoadingIcon" show="{isLoading}">
@@ -194,7 +204,8 @@
             <!-- 写真 -->
             <div class="L30302-face L30302-face-size">
                     <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
-                         style="width: auto; height: 100%;" draggable="false"/>
+                        style="width: auto; height: 100%;" draggable="false"
+                        onload="{onLoadImg}"/>
             </div>
             <div show="{visitor.scId != ''}" class="L30302-staff-name">
                 <p style="margin: 5px;">{visitor.scName}</p>
@@ -212,27 +223,30 @@
                 </div>
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
-
-                    <!-- 氏名 -->
-                    <div class="L30302-row {rowFontSize}">
-                        <div show="{visitor.newFlag != '1'}">
-                            {visitor.kanaSei} {visitor.kanaMei}
+                    <div class="L30302-row">
+                        <div style="align-content: center; display: flex; flex: 1 0 auto; flex-direction: row; justify-content: space-between;" if="{visitor.newFlag != '1'}">
+                            <div style="display: flex; flex-direction: column;">
+                                <!-- 氏名 -->
+                                <div class="L30302-row {rowFontSize}">
+                                    {visitor.kanaSei} {visitor.kanaMei}
+                                </div>
+                                <!-- 使用者名 -->
+                                <div class="L30302-row {rowFontSize}" show="{visitor.same != '1'}">
+                                    {visitor.userSei} {visitor.userMei}
+                                </div>
+                            </div>
+                            <div style="flex: 0 0 auto; align-self: center;"> 様</div>
                         </div>
-                        <div show="{visitor.newFlag != '1'}"> 様</div>
-                        <div show="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}">
+                        <div if="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}"
+                             style="width: 100%;">
                             新規お客様
                         </div>
                     </div>
-                    <!-- 使用者名 -->
-                    <div class="L30302-row {rowFontSize}"
-                         show="{visitor.newFlag != '1' && visitor.same != '1'}">
-                      {visitor.userSei} {visitor.userMei}
-                    </div>
                     <div class="L30302-row {rowFontSize}">
-                        <span style="overflow: hidden; width: 40%; text-align: left;">
+                        <span style="overflow: hidden; width: 36%; text-align: left;">
                             {visitor.vehicle}
                         </span>
-                        <span style="overflow: hidden; width: 18%; text-align: center;">
+                        <span style="overflow: hidden; width: 22%; text-align: center;">
                             {visitor.number}
                         </span>
                         <span style="overflow: hidden; width: 42%; text-align: right;">
@@ -508,13 +522,25 @@
     self.id = opts.rttid;       // 来店通知ID
     self.no = opts.chipno;      // チップNo
     self.areaCd = opts.areacd;  // エリアコード
+    self.visitor = self.app.getVisitorInfo(self.id, self.no);
 
     /// イベントハンドラ
+
+    self.onMouseDown = function(e) {
+        e.preventUpdate = true;
+
+        if (self.visitor.isAlert && e.buttons > 0) {
+            e.currentTarget.classList.remove('L30302-blinking')
+            e.currentTarget.classList.add('L30302-cancel-blinking')
+            self.update();
+        }
+    };
 
     /**
      * ドラッグ開始イベントハンドラ
      */
     self._onDragStart = function(e) {
+        console.log('onDragStart');
         e.preventUpdate = true;
 
         self.app.setDragging(true);
@@ -542,6 +568,11 @@
      */
     self._onDragEnd = function(e) {
         e.preventUpdate = true;
+
+        if (self.visitor.isAlert) {
+            e.currentTarget.classList.remove('L30302-cancel-blinking')
+            e.currentTarget.classList.add('L30302-blinking')
+        }
 
         self.app.setDragging(false);
     }
@@ -623,6 +654,12 @@
         return false;
     }
 
+    self.onLoadImg = function(e) {
+        // 画像サイズが正常に設定されない問題を解決するため
+        // 画像読み込み後に表示を更新する
+        self.refresh();
+    }
+
     /**
      * チップ更新
      */
@@ -635,6 +672,5 @@
     ///
 
     self.updateAlertStatus();
-    self.refresh();
     </script>
 </chip>

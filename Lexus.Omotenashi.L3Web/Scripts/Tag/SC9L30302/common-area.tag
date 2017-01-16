@@ -473,6 +473,29 @@ self.refresh = function() {
         }
     });
 
+    var comp0 = function (a, b) {
+        // メインチップを先頭に並び替え
+        if (a.chipType == '1' && b.chipType == '2') {
+            return -1;
+        }
+        else if (a.chipType == '2' && b.chipType == '1') {
+            return 1;
+        }
+        else {
+            // 受付日時で並び替え
+            if (a.entryDate > b.entryDate) {
+                return -1;
+            }
+            else if (a.entryDate < b.entryDate) {
+                return 1;
+            }
+            else {
+                // チップ番号で並び替え
+                return a.chipNo - b.chipNO;
+            }
+        }
+    };
+
     // 呈茶指示のあるものを先頭に並び替え
     var comp = function (a, b) {
         if (a.teaServing > b.teaServing) {
@@ -481,17 +504,20 @@ self.refresh = function() {
         else if (a.teaServing < b.teaServing) {
             return 1;
         }
-        else
-        {
-            if (a.entryDate > b.entryDate) {
+        else if (a.teaServing == '1' && b.teaServing == '1') {
+            if (a.nextTeicyaDate < b.nextTeicyaDate) {
                 return -1;
             }
-            else if (a.entryDate < b.entryDate) {
+            else if (a.nextTeicyaDate > b.nextTeicyaDate) {
                 return 1;
             }
             else {
-                return 0;
+                return comp0(a, b);
             }
+        }
+        else
+        {
+            return comp0(a, b);
         }
     };
     self.visitors.sort(comp);
