@@ -125,3 +125,57 @@
     position: absolute;
 }
 
+/* コピーチップ統合部分(暫定版) */
+
+#L30302-confirm-dialog {
+    color: white;
+    text-align:center;
+}
+
+.ui-dialog {
+    background: rgba(114,114,114,1);
+    background: -moz-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
+    background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(114,114,114,1)), color-stop(100%, rgba(64,64,64,1)));
+    background: -webkit-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
+    background: -o-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
+    background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
+    background: linear-gradient(to bottom, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#727272', endColorstr='#404040', GradientType=0 );
+}
+
+.ui-dialog-titlebar,
+.ui-dialog-buttonpane {
+    background: rgba(0,0,0,0);
+    border: none;
+}
+
+.ui-button,
+.ui-button:focus,
+.ui-button:hover {
+    color: white;
+    background: -webkit-gradient(radial, center top, 0, center top, 100, from(rgba(159,189,224,1)), to(rgba(0,121,196,1)));
+    background: -webkit-radial-gradient(center top, ellipse cover, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
+    background: -moz-radial-gradient(center top, ellipse cover, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
+    background: -o-radial-gradient(center top, ellipse cover, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
+    background: radial-gradient(farthest-side ellipse at center top, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
+}
+
+.ui-button:hover {
+    color: #f99;
+    cursor:pointer;
+}
+
+.ui-dialog-titlebar button {
+    overflow: hidden;
+    text-indent: 100%;
+    white-space: nowrap;
+}
+
+.ui-dialog-buttonset button {
+    width: 80px;
+    height: 50px;
+}
+
+.ui-helper-clearfix button {
+    color: white;
+}
