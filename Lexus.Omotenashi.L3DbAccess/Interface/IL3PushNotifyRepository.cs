@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="rttId"></param>
         /// <param name="cstmrId"></param>
         /// <returns></returns>
-        SendOffInfo_DTO GetSendOffCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId);
+        SendOffInfo_DTO GetSendOffCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal noChip, decimal cstmrId);
         /// <summary>
         /// チップの区分を取得
         /// </summary>
