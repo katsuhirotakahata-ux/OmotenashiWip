@@ -110,6 +110,36 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             return dt;
         }
+
+        /// <summary>
+        /// 予約情報を取得する
+        /// </summary>
+        /// <param name="yoyakuId">予約ID</param>
+        /// <returns>予約情報</returns>
+        public DataTable GetYoyakuInfo(decimal yoyakuId)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine("  *");
+            sql.AppendLine("FROM");
+            sql.AppendLine("  TVWL101T");
+            sql.AppendLine("WHERE");
+            sql.AppendLine("  CD_YOYAKU = :CD_YOYAKU");
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_YOYAKU", yoyakuId);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+        
         #endregion
     }
 }

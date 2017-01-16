@@ -151,6 +151,18 @@ namespace Lexus.Omotenashi.L2DbAccess.DTO
         public string KjTutimoku { get; set; }
 
         /// <summary>
+        /// —ˆ“X–Ú“I–¼Ì(AppleWatch)
+        /// </summary>
+        [Column("MJ_MOKUA")]
+        public string KjMokua { get; set; }
+
+        /// <summary>
+        /// —ˆ“X–Ú“I–¼Ì(PC)
+        /// </summary>
+        [Column("MJ_MOKUP")]
+        public string KjMokup { get; set; }
+
+        /// <summary>
         /// “üoŒÉ‹æ•ª
         /// </summary>
         [Column("CD_NYUSYUKKO")]

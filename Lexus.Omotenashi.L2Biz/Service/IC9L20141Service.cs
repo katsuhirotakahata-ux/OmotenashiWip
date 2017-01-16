@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L0Biz.Service;
@@ -289,7 +290,28 @@ namespace Lexus.Omotenashi.L2Biz.Service
             var ret = 0;
             try
             {
-                ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), xmlData.Detail.CdRaitenMokuteki, xmlData.Detail.MjRaitenMokuteki, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
+                string cdMokuteki = xmlData.Detail.CdRaitenMokuteki;
+                string mjMokuteki = xmlData.Detail.MjRaitenMokuteki;
+
+                // 来店目的コード、来店目的名称が指定されていない場合
+                if (string.IsNullOrWhiteSpace(cdMokuteki) && string.IsNullOrWhiteSpace(mjMokuteki))
+                {
+                    // 来店通知情報を取得
+                    TVWL225TDTO dto = GetNotifyVisitInfo(xmlData.Detail.CdNotifyVisit);
+                    if (L2Constant.TVWL225TConst.FG_YOTEI.On.Equals(dto.FgYotei))
+                    {
+                        // 予約有の場合は、予約から来店目的コード、来店目的名称を取得
+                        DataTable yoyakuDt = this.DbContext.IC9L20141Repository.GetYoyakuInfo(dto.CdYoyaku);
+                        if (yoyakuDt.Rows.Count > 0)
+                        {
+                            TVWL101TDTO yoyakuDto = new TVWL101TDTO();
+                            CommonUtil.SetDTOValueFromDataTable(yoyakuDto, yoyakuDt);
+                            cdMokuteki = yoyakuDto.CdMokuteki;
+                            mjMokuteki = yoyakuDto.KjMokup;
+                        }
+                    }
+                }
+                ret = this.DbContext.IC9L20141Repository.UpdateIC9L20141(decimal.Parse(xmlData.Detail.CdNotifyVisit), cdMokuteki, mjMokuteki, xmlData.Detail.KbGaisyutu, xmlData.Detail.DdModori, xmlData.Detail.TmModori);
             }
             catch (Exception)
             {
