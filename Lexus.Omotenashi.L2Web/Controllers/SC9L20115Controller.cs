@@ -346,6 +346,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     resultCode = appEx.Message;
                     message = Message[Msg.MSG20115001];
                 }
+                else
+                {
+                    Log.Error(appEx.Message);
+                    Log.Error(appEx.StackTrace);
+                    resultCode = "9999";
+                    message = Message[Msg.MSG20115002];
+                }
             }
             catch (Exception e)
             {
@@ -708,6 +715,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, uketukeStaus))
                 {
                     // 更新可能な場合
+                    // 削除対象の来店チップに紐づく顔写真の解除処理
+                    l0Context.FaceAuthenticationService.AllUnLinkFacePicFromVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+
                     // 来店通知チップ削除処理
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 

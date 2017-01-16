@@ -442,7 +442,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     visitor.outsideDate = dateTime;
                 else
                     visitor.outsideDate = null;
-                visitor.vehicle = wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString();                         // 車種
+
+                // 車種
+                visitor.vehicle = Util.GetShortenVehicleModelName(
+                    wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString());
+
                 visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();                            // 色
                 visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();                         // 整理番号
                 visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード
@@ -699,7 +703,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             if (ret == ReturnCode.SUCCESS)
             {
-                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.CstmrCd, ro.ExistKbn);
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
                 Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "TenpoOut parms[rtt:" + ro.RttCd + " chipNo:" + ro.ChipNo + " cstmr:" + ro.CstmrCd + "]"));
                 Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return ReturnCode.SUCCESS;

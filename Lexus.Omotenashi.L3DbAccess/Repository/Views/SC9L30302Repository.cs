@@ -360,7 +360,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L301T.KB_THUYO,
                         
                         L225T.CD_RTT,
-                        L225T.DT_UKETSIKE,
+                        L225T.DT_KENTI AS DT_UKETSIKE,
                         L225T.NO_NOSEIRI,
                         L225T.CD_CSTMR,
                         L225T.KB_ONAJI,     -- お客様名同一フラグ

@@ -288,7 +288,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             Parameter[pName[1]] = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, planInfo.CdNyusyukko);
                             Parameter[pName[2]] = planInfo.TmYotei;
                             Parameter[pName[3]] = planInfo.TmHkyotei;
-                            Parameter[pName[4]] = planInfo.MjZyuyomem;
+                            Parameter[pName[4]] = planInfo.MjSntagyme;
                             Parameter[pName[5]] = planInfo.MjDaisyame;
 
                             i++;
@@ -860,7 +860,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #region Ｇメール送信メソッド
 
-        private static string PostForm(string url, Dictionary<string, string> paramDic)
+        private static string PostForm(string url, Dictionary<string, string> paramDic, DataTable CdMailSetting)
         {
             string postData = "";
             foreach (string key in paramDic.Keys)
@@ -875,6 +875,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             byte[] postDataBytes = System.Text.Encoding.ASCII.GetBytes(postData);
 
             WebRequest req = System.Net.WebRequest.Create(url);
+            if (!string.IsNullOrWhiteSpace(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString()))
+            {
+                req.Proxy = new WebProxy(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString());
+            }
             req.Method = "POST";
             req.ContentType = "application/x-www-form-urlencoded";
             req.ContentLength = postDataBytes.Length;
@@ -893,7 +897,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
 
-        private static string GetAccessToken(string ClientId, string ClientSecret, string RefreshToken, string RefreshUrl)
+        private static string GetAccessToken(string ClientId, string ClientSecret, string RefreshToken, string RefreshUrl, DataTable CdMailSetting)
         {
             var paramDic = new Dictionary<string, string>();
 
@@ -902,7 +906,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             paramDic.Add("refresh_token", RefreshToken);
             paramDic.Add("grant_type", "refresh_token");
 
-            string json = PostForm(RefreshUrl, paramDic);
+            string json = PostForm(RefreshUrl, paramDic, CdMailSetting);
 
             Console.WriteLine(json);
 
@@ -950,7 +954,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string accessToken = GetAccessToken(CdMailSetting.Rows[0]["MJ_SETTING3"].ToString()
                                                , CdMailSetting.Rows[0]["MJ_SETTING4"].ToString()
                                                , CdMailSetting.Rows[0]["MJ_SETTING5"].ToString()
-                                               , CdMailSetting.Rows[0]["MJ_SETTING1"].ToString());
+                                               , CdMailSetting.Rows[0]["MJ_SETTING1"].ToString()
+                                               , CdMailSetting);
             string boundary = null;
             string contentType;
             if (attachment.Length == 0)
@@ -1007,7 +1012,10 @@ namespace Lexus.Omotenashi.L0Biz.Service
             byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
 
             WebRequest req = System.Net.WebRequest.Create(CdMailSetting.Rows[0]["MJ_SETTING2"].ToString());
-            req.Method = "POST";
+            if (!string.IsNullOrWhiteSpace(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString()))
+            {
+                req.Proxy = new WebProxy(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString());
+            }
             req.ContentType = "application/json; charset=UTF-8";
             req.Headers.Set("Authorization", "Bearer " + accessToken);
             req.ContentLength = jsonBytes.Length;

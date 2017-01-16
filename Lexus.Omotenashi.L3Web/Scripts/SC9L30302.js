@@ -1177,7 +1177,32 @@ $(function () {
         };
     }
 
-    // 来店通知IDに紐づく店内エリアを更新する
+    /**
+     * エリア更新
+     * @param {string} areaCd - 更新対象エリアコード
+     */
+    var updateArea = function (areaCd) {
+        var p = biz.updateArea(areaCd);
+        p.done(function () {
+            app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
+        });
+    };
+
+    /**
+     * エリア更新(複数)
+     * @param {Array.<string>} areas - 更新対象エリアコードリスト
+     */
+    var updateAreas = function (areas) {
+        $.each(areas, function (index, areaCd) {
+            updateArea(areaCd);
+        });
+    };
+
+    /*
+     * 来店通知IDに紐づく店内エリアを更新する
+     * @param {number} rttCd - 更新対象来店通知ID
+     * @param {bool} includeOut - 退店済チップを検索キーに含めるかのフラグ
+     */
     var updateAreaWithRtt = function (rttCd, includeOut) {
         // サーバーから現在チップが存在するエリアを取得
         var d = biz.getAreaCodeFromServer(rttCd, includeOut);
@@ -1215,10 +1240,7 @@ $(function () {
                 case L30302.NOTIFY_ID.ids.TENPO_AREA_FULL_VISITOR:          // 満席通知
                     var area = L30302.NOTIFY_ID.props.tAreaCd;
                     if (area in elm.para) {
-                        var p = biz.updateArea(elm.para[area]);
-                        p.done(function () {
-                            app.ev.trigger(L30302.EVENT.UPDATE_AREA, elm.para[area]);
-                        });
+                        updateArea(elm.para[area]);
                     }
                     break;
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:        // 退店通知
@@ -1254,27 +1276,12 @@ $(function () {
                     // 来店通知IDから移動先エリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
-                        var d = biz.getAreaCodeFromServer(rttCd, false);
-                        d.done(function (response) {
-                            // 移動先
-                            var befArea = "";
-                            response.forEach(function (areaCd) {
-                                befArea = areaCd;
-                                var p = biz.updateArea(areaCd);
-                                p.done(function () {
-                                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                                });
-                            });
-                            for (var areaCd in app.areas) {
-                                if ((app.areas[areaCd].category == "02") && befArea != areaCd) {
-                                    var p = biz.updateArea(areaCd);
-                                    p.done(function () {
-                                        app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                                    });
-                                }
+                        updateAreaWithRtt(rttCd, false);
+                        for (var areaCd in app.areas) {
+                            if (app.areas[areaCd].category == "02") {
+                                updateArea(areaCd);
                             }
-
-                        });
+                        }
                     }
 
                     break;
@@ -1282,17 +1289,11 @@ $(function () {
                     // 移動元・移動先の2エリアを更新
                     var prev = L30302.NOTIFY_ID.props.movePrevTenpoArea;
                     if (prev in elm.para) {
-                        var p = biz.updateArea(elm.para[prev]);
-                        p.done(function () {
-                            app.ev.trigger(L30302.EVENT.UPDATE_AREA, elm.para[prev]);
-                        });
+                        updateArea(elm.para[prev]);
                     }
                     var next = L30302.NOTIFY_ID.props.moveNextTenpoArea;
                     if (next in elm.para) {
-                        var q = biz.updateArea(elm.para[next]);
-                        q.done(function () {
-                            app.ev.trigger(L30302.EVENT.UPDATE_AREA, elm.para[next]);
-                        });
+                        updateArea(elm.para[next]);
                     }
                     break;
                 default:
@@ -1522,6 +1523,8 @@ $(function () {
      */
     app.ev.on('CombineVisitor', function (data) {
         var dlg = $('#L30302-confirm-dialog').dialog({
+            dialogClass: 'L30302-dialog-frame',
+            title: 'Confirm',
             resizable: false,
             height: 'auto',
             width: 400,

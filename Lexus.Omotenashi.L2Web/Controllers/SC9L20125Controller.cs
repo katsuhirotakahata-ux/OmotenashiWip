@@ -139,8 +139,11 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 if (visData != null)
                 {
+                    // 戻し先の受付ｽﾃｰﾀｽを取得する
+                    string uketukeStatus = this.Context.ReceptionService.GetUndoUketukeStatus(visData.CdRtt);
+
                     // 来店通知情報を更新
-                    this.Context.SC9L20125Service.UpdateRaitenTuti(visData.CdRtt);
+                    this.Context.SC9L20125Service.UpdateRaitenTuti(visData.CdRtt, uketukeStatus);
 
                     // AC9L30323_お客様チップAPIの呼び出し
                     l0Context.VisitorChipService.SetVisitorChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "2", visData.CdRtt, visData.CdCstmr);

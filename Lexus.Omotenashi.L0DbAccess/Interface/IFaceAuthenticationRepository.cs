@@ -76,5 +76,12 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="raitenTutiId">来店通知ID</param>
         /// <param name="KaoTutiId">顔通知ID</param>
         bool ExistRaitenKyakuList(decimal raitenTutiId, decimal KaoTutiId);
+        
+        /// <summary>
+        /// 来店客リストを取得
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        DataTable GetRaitenKyakuList(decimal raitenTutiId);
     }
 }

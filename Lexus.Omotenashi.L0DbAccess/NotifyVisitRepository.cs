@@ -560,14 +560,14 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   TVWL224V ");
             sb.AppendLine(" WHERE");
             sb.AppendLine("   CD_KAISYA = :CD_KAISYA ");
-            sb.AppendLine("  AND CD_TENPO = :CD_TENPO ");
+            //sb.AppendLine("  AND CD_TENPO = :CD_TENPO ");
             sb.AppendLine("  AND CD_SYAIN = :CD_SYAIN ");
 
             command.CommandText = sb.ToString();
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
-            command.Add(":CD_TENPO", tenpoCd);
+            //command.Add(":CD_TENPO", tenpoCd);
             command.Add(":CD_SYAIN", ChangeNulltoDBNull(CdStaff));
 
             // 実行
@@ -603,16 +603,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  INNER JOIN TVWL224V T2");
             sb.AppendLine("    ON T1.CD_PEASYAIN = T2.CD_SYAIN");
             sb.AppendLine("    AND T1.CD_KAISYA = T2.CD_KAISYA");
-            sb.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO");
+            //sb.AppendLine("    AND T1.CD_TENPO = T2.CD_TENPO");
             sb.AppendLine("WHERE T1.CD_SYAIN = :CD_SYAIN");
             sb.AppendLine("    AND T1.CD_KAISYA = :CD_KAISYA");
-            sb.AppendLine("    AND T1.CD_TENPO = :CD_TENPO");
+            //sb.AppendLine("    AND T1.CD_TENPO = :CD_TENPO");
 
             command.CommandText = sb.ToString();
 
             // パラメータ構築
             command.Add(":CD_KAISYA", kaisyaCd);
-            command.Add(":CD_TENPO", tenpoCd);
+            //command.Add(":CD_TENPO", tenpoCd);
             command.Add(":CD_SYAIN", ChangeNulltoDBNull(CdStaff));
 
             // 実行
@@ -898,6 +898,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("          ,T1.MJ_SETTING3 ");
             sb.AppendLine("          ,T1.MJ_SETTING4 ");
             sb.AppendLine("          ,T1.MJ_SETTING5 ");
+            sb.AppendLine("          ,T1.MJ_SETTING6 ");
             sb.AppendLine("      FROM ");
             sb.AppendLine("           TVWL005M T1 ");
             sb.AppendLine("     WHERE ");
