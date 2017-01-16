@@ -229,7 +229,7 @@ namespace Lexus.Omotenashi.L2DbAccess
         /// </summary>
         /// <param name="raintenTutiId">来店通知ID</param>
         /// <returns>処理結果</returns>
-        public int UpdateRaitenTuti(decimal raintenTutiId)
+        public int UpdateRaitenTuti(decimal raintenTutiId, string uketukeStatus)
         {
             int ret = 0;
 
@@ -248,7 +248,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
-                command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.Untreated);
+                command.Add(":CD_UKEST", uketukeStatus);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":CD_RTT", raintenTutiId);

@@ -113,6 +113,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション開始
                 this.Context.Start();
 
+                // 非通知対象の来店チップに紐づく顔写真の解除処理
+                l0ServiceContent.FaceAuthenticationService.AllUnLinkFacePicFromVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, rttCd);
+
                 // 非通知車両情報を登録
                 int result = this.Context.SC9L20124Service.CreateNonNotificationInfo(regNoRikusi, regNoSyasyu, regNoGyotai,  regNoSeiri,  nonNotifyType,  nonNotifyMemo,  rttCd
                                             , UserInfo.CdKaisya, UserInfo.CdSyozoTen, UserInfo.KjSyainMei);

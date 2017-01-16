@@ -72,7 +72,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                     sb.AppendLine("  and DT_KAOTUTI BETWEEN :DT_KAOTUTI1 AND :DT_KAOTUTI2");
                     sb.AppendLine("  AND KB_ZYOUTAI = '" + L2Constant.TVWL226TConst.KB_ZYOUTAI.Delete + "'");
                     sb.AppendLine("ORDER BY");
-                    sb.AppendLine("  CD_KAOTUTI desc");
+                    sb.AppendLine("  DT_KOSIN desc");
 
                     // パラメータ構築
                     command.Add(":CD_KAISYA", kaisyaCd);

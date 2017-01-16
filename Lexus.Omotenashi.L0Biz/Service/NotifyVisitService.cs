@@ -288,7 +288,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             Parameter[pName[1]] = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, planInfo.CdNyusyukko);
                             Parameter[pName[2]] = planInfo.TmYotei;
                             Parameter[pName[3]] = planInfo.TmHkyotei;
-                            Parameter[pName[4]] = planInfo.MjZyuyomem;
+                            Parameter[pName[4]] = planInfo.MjSntagyme;
                             Parameter[pName[5]] = planInfo.MjDaisyame;
 
                             i++;
@@ -1007,6 +1007,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
 
             WebRequest req = System.Net.WebRequest.Create(CdMailSetting.Rows[0]["MJ_SETTING2"].ToString());
+            req.Proxy = new WebProxy(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString());
             req.Method = "POST";
             req.ContentType = "application/json; charset=UTF-8";
             req.Headers.Set("Authorization", "Bearer " + accessToken);

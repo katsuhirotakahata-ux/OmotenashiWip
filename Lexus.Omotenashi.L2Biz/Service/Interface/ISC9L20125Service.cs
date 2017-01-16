@@ -47,7 +47,7 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// </summary>
         /// <param name="raintenTutiId">来店通知ID</param>
         /// <returns>処理結果</returns>
-        int UpdateRaitenTuti(decimal raintenTutiId);
+        int UpdateRaitenTuti(decimal raintenTutiId, string uketukeStatus);
 
         /// <summary>
         /// Push通知処理を実施します。

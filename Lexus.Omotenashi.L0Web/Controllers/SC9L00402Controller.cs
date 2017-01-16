@@ -67,7 +67,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.MSG20123013 = Message[Msg.MSG20123013];
                 this.Model.MSG20123014 = Message[Msg.MSG20123014];
 
-                this.Model.ItemList = this.Context.SC9L00402Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
+                L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00402", this.Context);
+                this.Model.ItemList = l0SvcContext.SC9L00402Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return View(this.Model);
@@ -94,7 +95,8 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     , rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
-                Model.Detail = this.Context.SC9L00402Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel);
+                L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00402", this.Context);
+                Model.Detail = l0SvcContext.SC9L00402Service.SearchDetail(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel);
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 
@@ -122,14 +124,17 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     , rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr, flgToho, visitPurposeSel, mode);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
+                L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00402", this.Context);
+
                 // 新規の場合のみ入力値のチェック処理を実施する
-                if (flgToho == "0")
+                // 来店通知作成時かつ徒歩でない場合のみチェックする
+                if (mode == "1" && flgToho == "0")
                 {
                     // 車番エンジン認識陸支名称
                     //陸支コードDB存在チェック
                     if (!string.IsNullOrEmpty(rikusimKj))
                     {
-                        int rikushCount = this.Context.NotifyVisitService.CheckRikush(rikusimKj);
+                        int rikushCount = l0SvcContext.NotifyVisitService.CheckRikush(rikusimKj);
 
                         if (rikushCount < 1)
                         {
@@ -194,6 +199,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                         return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123007] + "\"" + "})";
                     }
                 }
+                else
+                {
+                    // 共通モードの場合は、カナ姓を必須とする
+                    if (string.IsNullOrWhiteSpace(mode) || mode == "0")
+                    {
+                        return "({" + "\"ResultCode\":" + "\"9999\"" + ",\"Message\":\"" + Message[Msg.MSG20123015] + "\"" + "})";
+                    }
+                }
 
                 //カナ氏名（名）
                 if (!string.IsNullOrEmpty(KnOkyakume))
@@ -241,7 +254,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 decimal? OutCdVcl = null;
                 decimal? OutCdCstmr = null;
 
-                var ResultCode = this.Context.SC9L00402Service.CreateVclAndCustFromNew(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr, flgToho, visitPurposeSel, mode, ref OutCdVcl, ref OutCdCstmr);
+                var ResultCode = l0SvcContext.SC9L00402Service.CreateVclAndCustFromNew(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr, flgToho, visitPurposeSel, mode, ref OutCdVcl, ref OutCdCstmr);
 
                 if (ResultCode != "0")
                 {
@@ -273,11 +286,13 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                     , rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr, flgToho, visitPurposeSel, mode);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
+                L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00402", this.Context);
+
                 //登録したの車両番号と顧客番号
                 decimal? OutCdVcl = null;
                 decimal? OutCdCstmr = null;
 
-                var ResultCode = this.Context.SC9L00402Service.CreateNewCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr, CdCstmr, CdVcl, flgToho, visitPurposeSel, mode, ref OutCdVcl, ref OutCdCstmr);
+                var ResultCode = l0SvcContext.SC9L00402Service.CreateNewCustomer(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), UserInfo.CdSyain + "@" + UserInfo.CdDealer, rikusimKj, noSyasyuKb, noGyotaiCd, noSeiriNo, KnOkyakuse, KnOkyakume, KjOkyakum, NoTel, CdDcstmr, CdCstmr, CdVcl, flgToho, visitPurposeSel, mode, ref OutCdVcl, ref OutCdCstmr);
 
                 string ret = "";
                 if (ResultCode != "0")
