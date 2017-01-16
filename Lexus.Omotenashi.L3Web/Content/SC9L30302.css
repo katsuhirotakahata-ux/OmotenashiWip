@@ -132,50 +132,62 @@
     text-align:center;
 }
 
-.ui-dialog {
+.L30302-dialog-frame {
+    border: solid 2px white;
     background: rgba(114,114,114,1);
-    background: -moz-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
-    background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(114,114,114,1)), color-stop(100%, rgba(64,64,64,1)));
-    background: -webkit-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
-    background: -o-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
     background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
     background: linear-gradient(to bottom, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 100%);
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#727272', endColorstr='#404040', GradientType=0 );
 }
 
-.ui-dialog-titlebar,
-.ui-dialog-buttonpane {
+.L30302-dialog-frame .ui-dialog-titlebar {
+    border: none;
+    color: white;
+
+    background: rgba(114,114,114,1);
+    background: -ms-linear-gradient(top, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
+    background: linear-gradient(to bottom, rgba(114,114,114,1) 0%, rgba(64,64,64,1) 9%, rgba(64,64,64,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#727272', endColorstr='#404040', GradientType=0 );
+}
+
+.L30302-dialog-frame .ui-dialog-content {
+    margin-top: 20px;
+}
+
+
+.L30302-dialog-frame .ui-dialog-buttonpane {
     background: rgba(0,0,0,0);
     border: none;
 }
 
-.ui-button,
-.ui-button:focus,
-.ui-button:hover {
+.L30302-dialog-frame .ui-dialog-buttonset .ui-button,
+.L30302-dialog-frame .ui-dialog-buttonset .ui-button:hover {
+    border: solid 1px rgba(0,121,196,1);
     color: white;
-    background: -webkit-gradient(radial, center top, 0, center top, 100, from(rgba(159,189,224,1)), to(rgba(0,121,196,1)));
-    background: -webkit-radial-gradient(center top, ellipse cover, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
-    background: -moz-radial-gradient(center top, ellipse cover, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
-    background: -o-radial-gradient(center top, ellipse cover, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
     background: radial-gradient(farthest-side ellipse at center top, rgba(159,189,224,1) 0, rgba(0,121,196,1) 100%);
+    font-size: 15px;
+    width: 100px;
+    height: 45px;
+
 }
 
-.ui-button:hover {
+.L30302-dialog-frame .ui-dialog-buttonset .ui-button:hover,
+.L30302-dialog-frame .ui-dialog-buttonset .ui-button:active {
     color: #f99;
     cursor:pointer;
 }
 
-.ui-dialog-titlebar button {
+.L30302-dialog-frame .ui-dialog-titlebar-close {
     overflow: hidden;
     text-indent: 100%;
     white-space: nowrap;
+    background: rgba(64,64,64,1);
+    border: 2px solid #fff;
+    border-radius: 25px;
+    width: 28px;
+    height: 28px;
 }
 
-.ui-dialog-buttonset button {
-    width: 80px;
-    height: 50px;
-}
-
-.ui-helper-clearfix button {
-    color: white;
+.L30302-dialog-frame .ui-button .ui-icon {
+    background-image: url("themes/base/images/ui-icons_ffffff_256x240.png");
 }

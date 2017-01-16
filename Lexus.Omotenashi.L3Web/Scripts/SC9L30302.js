@@ -1523,6 +1523,8 @@ $(function () {
      */
     app.ev.on('CombineVisitor', function (data) {
         var dlg = $('#L30302-confirm-dialog').dialog({
+            dialogClass: 'L30302-dialog-frame',
+            title: 'Confirm',
             resizable: false,
             height: 'auto',
             width: 400,
