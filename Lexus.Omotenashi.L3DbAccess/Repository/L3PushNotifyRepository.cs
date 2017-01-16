@@ -115,18 +115,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 　　　　　　　　　　　      TVWL012T L012T
 　　　　　　　　　　　      ON L225T.CD_CSTMR = L012T.CD_CSTMR
 　　　　　　　　　　　      AND L012T.CD_KAISYA = :kaisyaCd
-　　　　　　　　　　　　　  AND L012T.CD_KOTEI = :kotei
+　　　　　　　　　　　　　  AND L012T.CD_KOTEI IN (:HIKIWATASHI , :KYOTSU)
 　　　　　　　　　　　   WHERE 
 　　　　　　　　　　　      L310T.CD_KAISYA    = :kaisyaCd
 　　　　　　　　　　　      AND L310T.CD_TENPO = :tenpoCd
 　　　　　　　　　　　      AND L310T.CD_RTT   = :rttId
-　　　　　　　　　　　      AND L310T.NO_RCHIP = :noChip　　　　　　　　　　　
+　　　　　　　　　　　      AND L310T.NO_RCHIP = :noChip　　　　　
+                         ORDER BY CD_KOTEI ASC, CD_RYUI ASC　　　　　　
 　　　　　　　　　　　";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
                 cmd.Parameters.Add(new OracleParameter(":noChip", noChip));
-                cmd.Parameters.Add(new OracleParameter(":kotei", L0Constant.TVWL012TConst.CD_KOTEI.HIKIWATASHI));
+                cmd.Parameters.Add(new OracleParameter(":HIKIWATASHI", L0Constant.TVWL012TConst.CD_KOTEI.HIKIWATASHI));
+                cmd.Parameters.Add(new OracleParameter(":KYOTSU", L0Constant.TVWL012TConst.CD_KOTEI.KYOTSU));
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
@@ -142,9 +144,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.CarName = dt.Rows[0]["MJ_SYASYU"].ToString();
                     result.Color = dt.Rows[0]["MJ_COLOR"].ToString();
                     result.Purpose = dt.Rows[0]["MJ_MOKUA"].ToString();
-                    result.Note = string.Join(",", dt.AsEnumerable()
-                        .Where(r => r["MJ_RYUUI"] != DBNull.Value)
-                        .Select(r => r["MJ_RYUUI"].ToString()));
+                    for (int i = 0; i < dt.Rows.Count; i++) {
+                        if (i != 0) 
+                            result.Note += ",";
+
+                        result.Note += dt.Rows[i]["MJ_RYUUI"];
+                    }
                     result.ImageUrl = dt.Rows[0]["MJ_LKAOIMG"].ToString();
                 }
 
