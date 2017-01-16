@@ -47,5 +47,26 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             return Json(car);
         }
+
+        /// <summary>
+        /// 作業状況を読み込みます。
+        /// </summary>
+        /// <param name="KaisyaCode">会社コード</param>
+        /// <param name="TenpoCode">店舗コード</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>来店者情報</returns>
+        public OC9L00214Model GetModel(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. kaisyaCd:{0}, tenpoCd:{1}, rrtId:{2}", kaisyaCd, tenpoCd, rttId));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00214", this.Context);
+            OC9L00214Model model = l0Context.OC9L00214Service.GetWorkStatus(kaisyaCd, tenpoCd, rttId);
+
+            Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+
+            return model;
+        }
+
     }
 }

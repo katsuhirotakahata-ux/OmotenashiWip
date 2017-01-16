@@ -140,6 +140,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("                AND L310T.KB_DELETE   = :KB_DELETE");
             sb.AppendLine("                AND L310T.DD_TAITEN IS NULL");
+            sb.AppendLine("              GROUP BY L310T.CD_KAISYA, L310T.CD_TENPO, L310T.CD_TAREA, L310T.CD_TABLENO");
             sb.AppendLine("  ) T2");
             sb.AppendLine("  ON");
             sb.AppendLine("      T1.CD_KAISYA  = T2.CD_KAISYA");
@@ -234,6 +235,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             if (tAreaCd != null && tAreaCd.Length > 0)
                 sb.AppendLine("            AND L310T.CD_TAREA    IN (" + cdTareaText + ")");
 
+            sb.AppendLine("              GROUP BY L310T.CD_KAISYA, L310T.CD_TENPO, L310T.CD_TAREA, L310T.CD_TABLENO");
             sb.AppendLine("  ) T2");
             sb.AppendLine("   ON T1.CD_KAISYA  = T2.CD_KAISYA");
             sb.AppendLine("  AND T1.CD_TENPO   = T2.CD_TENPO");

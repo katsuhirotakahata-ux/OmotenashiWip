@@ -84,14 +84,14 @@ $(function () {
         // 通知ID毎の各エリアのリロード有無を設定
         tutiSetting['2100'] = "0,0,1,0,0,0";
         tutiSetting['2110'] = "0,0,1,0,0,0";
-        tutiSetting['2120'] = "0,0,1,0,0,1";
+        tutiSetting['2120'] = "0,1,1,0,0,1";
         tutiSetting['2130'] = "0,0,1,0,0,1";
         tutiSetting['2140'] = "1,0,1,1,0,0";
         tutiSetting['2150'] = "0,1,1,1,1,1";
         tutiSetting['2160'] = "0,1,0,0,0,0";
         tutiSetting['2170'] = "0,0,1,0,0,1";
-        tutiSetting['2180'] = "1,0,1,1,0,0";
-        tutiSetting['2190'] = "0,0,1,0,0,1";
+        tutiSetting['2180'] = "1,1,1,1,1,0";
+        tutiSetting['2190'] = "0,1,1,0,0,1";
         tutiSetting['2200'] = "0,0,1,0,0,0";
         tutiSetting['2210'] = "0,0,1,0,0,0";
         tutiSetting['2220'] = "0,1,0,0,0,0";
@@ -173,13 +173,15 @@ $(function () {
             },
             function (cstId, vclId) {
                 $('#overlay').hide();
-                // 来店エリア更新
-                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+                // エリア更新
+                ReloadAll();
             },
             function () {
                 $('#overlay').hide();
-                // 来店エリア更新
-                ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+                // エリア更新
+                ReloadAll();
             });
     });
 
@@ -337,6 +339,14 @@ $(function () {
         var idx = $(this).data("idx");
         $("[data-detail='" + idx + "']").show();
 
+        // カメラ設定ボタンの表示切替
+        if (idx == 1) {
+            $("#CameraSettingBtn").show();
+        }
+        else {
+            $("#CameraSettingBtn").hide();
+        }
+
         // 非同期更新処理
         ReloadChipArea(idx + '', "");
     });
@@ -476,9 +486,11 @@ $(function () {
             // 来店エリア更新
             ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
 
+            // 顔画像エリア更新
+            ReloadFaceArea(false);
+
         }).fail(function (data) {
-
-
+            ShowMessage(data.Message);
         }).always(function (data) {
 
 
@@ -533,7 +545,7 @@ $(function () {
             ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
 
         }).fail(function (data) {
-
+            ShowMessage(data.Message);
 
         }).always(function (data) {
 
@@ -570,7 +582,7 @@ $(function () {
             ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
 
         }).fail(function (data) {
-
+            ShowMessage(data.Message);
         }).always(function (data) {
 
         });
@@ -664,6 +676,7 @@ function FaceDragVisitChip(kaoTutiId, raitenTutiId, kokyakuId, useKokyakuId, cam
         // 顔エリア更新
         ReloadFaceArea(false);
     }).fail(function (data) {
+        ShowMessage(data.Message);
 
     }).always(function (data) {
 
@@ -774,9 +787,12 @@ function OpenReceptionDetail(targetChip)
 function ReloadChipArea(areaType, cameraCode, isDispLoading) {
 
     var updateTag = null;
+    var gkList = [];
     switch (areaType) {
         case '1':
             updateTag = $("#VisitListArea");
+            // ゲートカメラ情報取得
+            gkList = GetDispGateCameraInfo();
             break;
         case '2':
             updateTag = $("#StoreListArea");
@@ -788,9 +804,6 @@ function ReloadChipArea(areaType, cameraCode, isDispLoading) {
             updateTag = $("#DeleteListArea");
             break;
     }
-
-    // ゲートカメラ情報取得
-    var gkList = GetDispGateCameraInfo();
 
     // 来店タブを更新する場合は、表示対象のゲートカメラかどうかチェックする
     if (IsNotDisplayed(gkList, cameraCode)) {
@@ -857,6 +870,19 @@ function ReloadFaceArea(isDispLoading) {
     }).always(function (data) {
         CloseLoadingIcon(SC9L20115.CONST.LOAD_TYPE_FACE);
     });
+}
+
+// 全エリアのリロード処理
+function ReloadAll()
+{
+    // 来店エリア更新
+    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+
+    // 顔画像エリア更新
+    ReloadFaceArea(false);
+
+    // アンドンエリアの更新
+    ReloadAndonArea();
 }
 
 // cookieに保持している表示対象のゲートカメラ情報を取得する
@@ -959,16 +985,15 @@ function PushReload(tutiId, cameraCode) {
     var selectTub = $(".tabHeader.active").data("idx") + "";
 
     // 「来店」タブ更新
+    var gkList = GetDispGateCameraInfo();
     if (setList[2] == "1" && selectTub == "1") {
         ReloadChipArea("1", cameraCode, true);
-        if (tutiId == "2100") {
+        if (tutiId == "2100" && !IsNotDisplayed(gkList, cameraCode)) {
             audio.play();
         }
     }
     else if (setList[2] == "1" && selectTub != "1") {
-        
-        if (tutiId == "2100")
-        {
+        if (tutiId == "2100" && !IsNotDisplayed(gkList, cameraCode)) {
             audio.play()
             $("#VisitListAreaTab").addClass("newNotified");
         }
@@ -1052,39 +1077,47 @@ function ShowMessage(message) {
 /////////////////////////////////////////////////////////////////////////
 // SC9L20124 非通知追加確認画面クローズ
 function SC9L20124ClosePopUp() {
-    $("#POPUP_SC9L20124").hide();
-    $('#overlay').hide();
 
-    setTimeout(function () {
-        $("#POPUP_SC9L20124").remove();
-    }, 1000);
+    // iFrameを非表示
+    CommonColsePopUp($("#POPUP_SC9L20124"));
 
-    // 来店エリア更新
-    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+    // エリア更新
+    ReloadAll();
 }
 
 // SC9L20115 受付詳細画面クローズ
 function SC9L20116ClosePopUp() {
-    $("#POPUP_SC9L20116").hide();
-    $('#overlay').hide();
 
-    setTimeout(function () {
-        $("#POPUP_SC9L20116").remove();
-    }, 1000);
+    // iFrameを非表示
+    CommonColsePopUp($("#POPUP_SC9L20116"));
 
-    // 来店エリア更新
-    ReloadChipArea($(".tabHeader.active").data("idx") + "", "", false);
+    // エリア更新
+    ReloadAll();
 }
 
 // SC9L20145_非通知設定管理(顔認証)画面クローズ
 function SC9L20145ClosePopUp() {
-    $("#POPUP_SC9L20145").hide();
+
+    // iFrameを非表示
+    CommonColsePopUp($("#POPUP_SC9L20145"));
+
+    // エリア更新
+    ReloadAll();
+}
+
+function CommonColsePopUp(iframe) {
+
+    // iFrameを非表示
+    iframe.hide();
+
+    // オーバーレイ非表示
     $('#overlay').hide();
 
-    setTimeout(function () {
-        $("#POPUP_SC9L20145").remove();
-    }, 1000);
+    // iFrameを削除する前にフォーカスを移動
+    $('#SeachText').focus();
 
-    // 顔画像エリア更新
-    ReloadFaceArea(false);
+    // iFrameを削除
+    setTimeout(function () {
+        iframe.remove();
+    }, 1000);
 }

@@ -15,7 +15,7 @@
     <AssemblyName>Lexus.Omotenashi.L2Web</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <MvcBuildViews>false</MvcBuildViews>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -147,6 +147,7 @@
     <Compile Include="Controllers\OC9L00212Controller.cs" />
     <Compile Include="Controllers\OC9L00213Controller.cs" />
     <Compile Include="Controllers\SC9L00401Controller.cs" />
+    <Compile Include="Controllers\SC9L00402Controller.cs" />
     <Compile Include="Controllers\SC9L20115Controller.cs" />
     <Compile Include="Controllers\SC9L20116Controller.cs" />
     <Compile Include="Controllers\SC9L20121Controller.cs" />
@@ -195,6 +196,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00401.css">
       <Link>Content\SC9L00401.css</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Content\SC9L00402.css">
+      <Link>Content\SC9L00402.css</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\HeaderMenu.html">
       <Link>HeaderMenu.html</Link>
@@ -261,6 +265,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00401.js">
       <Link>Scripts\SC9L00401.js</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00402.js">
+      <Link>Scripts\SC9L00402.js</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Scripts\SC9L00402PopUp.js">
       <Link>Scripts\SC9L00402PopUp.js</Link>
@@ -440,6 +447,12 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00402\Index.cshtml">
+      <Link>Views\SC9L00402\Index.cshtml</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Views\SC9L00402\_Detail.cshtml">
+      <Link>Views\SC9L00402\_Detail.cshtml</Link>
+    </Content>
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Scripts\jquery-2.2.4.js" />
     <Content Include="Scripts\jquery-2.2.4.min.js" />
@@ -550,7 +563,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>51498</DevelopmentServerPort>
+          <DevelopmentServerPort>65151</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>
           </IISUrl>

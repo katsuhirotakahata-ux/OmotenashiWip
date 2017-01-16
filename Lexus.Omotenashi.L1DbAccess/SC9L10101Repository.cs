@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -82,6 +82,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("     , TVWL101T.CD_VCL");
                 sql.AppendLine("     , TVWL101T.CD_CSTMR");
                 sql.AppendLine("     , TVWL101T.CD_RTT");
+                sql.AppendLine("     , TVWL101T.CD_TODOID");
                 sql.AppendLine("     , (");
                 sql.AppendLine("SELECT COUNT(*)");
                 sql.AppendLine("  FROM TVWL014T");
@@ -123,6 +124,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" WHERE TVWL101T.CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND TVWL101T.CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND TVWL101T.DT_YOYAKU = :DT_YOYAKU");
+                sql.AppendLine("   AND TVWL101T.MJ_MOKUP IS NOT NULL");
                 sql.AppendLine("   AND (TVWL101T.CD_NYUSYUKKO IS NULL");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '10'");
                 sql.AppendLine("    OR TVWL101T.CD_NYUSYUKKO = '12'");
@@ -487,6 +489,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND DT_YOYAKU = :DT_YOYAKU");
+                sql.AppendLine("   AND MJ_MOKUP IS NOT NULL");
 
                 command.CommandText = sql.ToString();
 

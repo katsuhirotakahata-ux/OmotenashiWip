@@ -189,6 +189,19 @@ namespace Lexus.Omotenashi.L0Biz.Service
             SqlTraceLog(LogDiv.SQL_START, "DelMargeChip");
             if (DbContext.VisitorChipRepository.ContainsMainChip(kaisyaCd, tenpoCd, rttCd, areaCd))
             {
+                // メインチップが合流してきたら、移送先にテーブルを占有しているチップのテーブル情報を引き継ぐ
+                // メインチップの番号をを取得する
+                decimal mainChipNo = this.DbContext.VisitorChipRepository.GetMainChipNo(kaisyaCd, tenpoCd, rttCd);
+                if (mainChipNo == chipNo)
+                {
+                    // テーブル番号を取得する
+                    string noTable = this.DbContext.VisitorChipRepository.GetVistorSameTAreaTableInfo(kaisyaCd, tenpoCd, rttCd, areaCd);
+                    if (noTable != null)
+                    {
+                        this.ServiceContext.TenpoAreaService.SetTenpoAreaInfo(kaisyaCd, tenpoCd, rttCd, chipNo, areaCd, noTable);
+                    }
+                }
+
                 // ドラッグ先にメインチップが存在する場合、ドラッグ先の子チップはすべて削除する
                 int cnt = DbContext.VisitorChipRepository.SetChipDataMerge(kaisyaCd, tenpoCd, areaCd, rttCd, null);
             }

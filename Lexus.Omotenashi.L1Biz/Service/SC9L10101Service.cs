@@ -309,7 +309,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             new CsvItem(){Column = "SiyosyaKjOkyakum", Name="使用者名漢字"},
             new CsvItem(){Column = "KjRikusim", Name="登録NO陸支名称"},
             new CsvItem(){Column = "KbNosyasyu", Name="登録NO車種区分"},
-            new CsvItem(){Column = "CdNogyotai", Name="登録NO業態コード"},
+            new CsvItem(){Column = "CdNogyotaid", Name="登録NO業態コード"},
             new CsvItem(){Column = "NoNoseiri", Name="登録NO整理番号"},
             new CsvItem(){Column = "MjSyamei", Name="車名"},
             new CsvItem(){Column = "KjColor", Name="カラー"},

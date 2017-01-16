@@ -484,7 +484,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     // 写真URL
                     if (!string.IsNullOrEmpty(dto.ImageUrl))
                         param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
-                    param["RYUI"] = dto.Note;                   // 留意事項
+                    // 留意事項
+                    if (!string.IsNullOrEmpty(dto.Note))
+                        param["RYUI"] = dto.Note;
                     wPush = SendNotify(pushId, funcId, cmnKey, param);
                     if (wPush.Result == PushNotify.ERR)
                         ret.SetErrId(pushId);
@@ -685,7 +687,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 // 通知送信
                 var context = new L0ServiceContext(funcId);
                 context.GeneralPurposeNotification.Notify(cmnKey.KaisyaCd, cmnKey.TenpoCd, ((int)pushId).ToString(), param);
-                //Log.Info(LogUtil.CreateCommonMsg(funcId, UserId, "Push Notify Send Complete (Id:" + pushId.ToString() + ")"));
+
+                string strparam = "";
+                foreach (var key in param.Keys)
+                    strparam += string.Format("[{0}:{1}]", key, param[key]);
+                Log.Info(LogUtil.CreateCommonMsg(funcId, UserId, " Push Notify Send Complete (ID:" + ((int)pushId).ToString() + " param:" + strparam + ")"));
             }
             catch (ArgumentException ex)
             {

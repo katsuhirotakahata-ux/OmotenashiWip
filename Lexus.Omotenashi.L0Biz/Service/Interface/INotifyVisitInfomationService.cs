@@ -57,10 +57,11 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <param name="UMokuteki">受付時来店目的名称</param>
         /// <param name="CdUMokuteki">来店目的コード</param>
+        /// <param name="MjMem">メモ</param>
         /// <returns>処理結果コード</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
-        string UpdateMokuteki(decimal NotifyVisitID, string UMokuteki, string CdUMokuteki);
+        string UpdateMokuteki(decimal NotifyVisitID, string UMokuteki, string CdUMokuteki, string MjMem = "");
 
         /// <summary>
         /// 来店通知テーブルの来店目的情報に関連する部分を更新する

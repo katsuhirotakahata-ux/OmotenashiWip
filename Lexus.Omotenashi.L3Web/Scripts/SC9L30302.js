@@ -718,6 +718,9 @@ var closePopUpTeicyaJisseki;
                     areaCd: areaCd
                 });
             p.done(function (response) {
+                if (response === '9300')
+                    return;
+
                 app.areas[areaCd] = response;
                 $.each(app.areas[areaCd].visitors, function (i, v) {
                     var rttId = v.id;
@@ -729,12 +732,15 @@ var closePopUpTeicyaJisseki;
                         });
                     q.done(function (res) {
                         if (res instanceof Array) {
-                            self.findChip(rttId, chipNo).companionImages = res;
-                            app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
-                                {
-                                    rttId: rttId,
-                                    chipNo: chipNo
-                                });
+                            var chip = self.findChip(rttId, chipNo);
+                            if (chip != null) {
+                                chip.companionImages = res;
+                                app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
+                                    {
+                                        rttId: rttId,
+                                        chipNo: chipNo
+                                    });
+                            }
                         }
                     });
                 });
@@ -752,6 +758,7 @@ var closePopUpTeicyaJisseki;
                     $.each(response, function (i, elm) {
                         app.areas[elm.areaCd].visitors = elm.visitors;
                         var area = app.areas[elm.areaCd];
+                        area.isLoading = false;
                         $.each(area.visitors, function (i, v) {
                             var rttId = v.id;
                             var chipNo = v.chipNo;
@@ -762,12 +769,15 @@ var closePopUpTeicyaJisseki;
                                 });
                             q.done(function (res) {
                                 if (res instanceof Array) {
-                                    self.findChip(rttId, chipNo).companionImages = res;
-                                    app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
-                                        {
-                                            rttId: rttId,
-                                            chipNo: chipNo
-                                        });
+                                    var chip = self.findChip(rttId, chipNo);
+                                    if (chip != null) {
+                                        chip.companionImages = res;
+                                        app.ev.trigger(L30302.EVENT.UPDATE_CHIP,
+                                            {
+                                                rttId: rttId,
+                                                chipNo: chipNo
+                                            });
+                                    }
                                 }
                             });
                         });
@@ -806,6 +816,8 @@ var closePopUpTeicyaJisseki;
             var p = self._get(L30302Model.Setting.Action.GetAllData);
             p.done(function (data) {
                 self.log.info('9999', 'DONE: GetAllData()');
+                if (data === '9300')
+                    return;
                 // 取得した店内エリア情報を画面用クラスに詰め替え
                 $.each(data, function (i, area) {
                     area.isLoading = true;
@@ -815,15 +827,13 @@ var closePopUpTeicyaJisseki;
                 self.log.info('9999', 'START: updateAllArea');
                 // 全チップ情報を取得
                 var q = self.updateAllArea();
-                q.done(function () {
+                q.always(function () {
                     self.log.info('9999', 'DONE: updateAllArea');
                     for (var key in app.areas) {
                         var area = app.areas[key];
                         area.isLoading = false;
                         app.ev.trigger(L30302.EVENT.UPDATE_AREA, area.areaCd);
                     }
-                });
-                q.always(function () {
                 });
             });
             return p;
@@ -849,6 +859,7 @@ var closePopUpTeicyaJisseki;
          * 退店登録
          * @param {number} rttId - 来店通知ID
          * @param {number} aChipNo - チップNo
+         * @param {number} cstmr - 顧客ID
          */
         self.registOutside = function (rttId, aChipNo, cstmr) {
             var p = self.post(L30302Model.Setting.Action.RegistOutside,
@@ -967,7 +978,7 @@ var closePopUpTeicyaJisseki;
                 var r = area.visitors.find(function (visitor) {
                     return visitor.id == rttId && visitor.chipNo == chipNo;
                 });
-                if (r != undefined)
+                if (!L3Common.isNullOrEmpty(r))
                     return r;
             }
             return null;
@@ -982,9 +993,11 @@ var closePopUpTeicyaJisseki;
             var result = [];
             for (var areaCd in app.areas) {
                 var area = app.areas[areaCd];
-                result = result.concat(area.visitors.filter(function (visitor) {
-                    return visitor.id == rttId;
-                }));
+                if (area instanceof Object) {
+                    result = result.concat(area.visitors.filter(function (visitor) {
+                        return visitor.id == rttId;
+                    }));
+                }
             }
             return result;
         };
@@ -1121,28 +1134,37 @@ $(function () {
     app.pathPrefix = L30302Model.Setting.PathPrefix;            // 共通パスPrefix
     app.faceCameraImagePrefix = L30302Model.Setting.FaceCameraImagePathBase // 顔画像パス基準位置
     app.isTakaoka = L30302Model.Setting.IsTakaoka;
+
     // 画面自動更新
     var interval = L30302Model.Setting.AutoRefreshInterval * 1000 * 60;
     var reload = function () {
         var d = new $.Deferred();
         d.promise();
-        
+
         $.when(
             biz.updateAll(),
             biz.getSchedule()
         ).done(function () {
             d.resolve();
+        }).fail(function () {
+            d.reject();
         });
         return d;
     };
     var reloadLoop = function () {
-        reload().done(function () {
+        var p = reload();
+        p.done(function () {
             setTimeout(reloadLoop, interval);
+        });
+        p.fail(function () {
+            var result = alert(L30302Model.Setting.ErrMsg[5]);
+            location.reload();
         });
     };
     setTimeout(function () {
         reloadLoop();
     }, interval);
+
     // ビジネス処理クラス生成
     biz = new L30302Biz(app);
 
@@ -1154,6 +1176,57 @@ $(function () {
             return L30302.FUNC_ID + '@' + L30302Model.Setting.CdKaisya + L30302Model.Setting.CdTenpo;
         };
     }
+
+    /**
+     * エリア更新
+     * @param {string} areaCd - 更新対象エリアコード
+     */
+    var updateArea = function (areaCd) {
+        var p = biz.updateArea(areaCd);
+        p.done(function () {
+            app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
+        });
+    };
+
+    /**
+     * エリア更新(複数)
+     * @param {Array.<string>} areas - 更新対象エリアコードリスト
+     */
+    var updateAreas = function (areas) {
+        $.each(areas, function (index, areaCd) {
+            updateArea(areaCd);
+        });
+    };
+
+    /*
+     * 来店通知IDに紐づく店内エリアを更新する
+     * @param {number} rttCd - 更新対象来店通知ID
+     * @param {bool} includeOut - 退店済チップを検索キーに含めるかのフラグ
+     */
+    var updateAreaWithRtt = function (rttCd, includeOut) {
+        // サーバーから現在チップが存在するエリアを取得
+        var d = biz.getAreaCodeFromServer(rttCd, includeOut);
+        // ローカルデータ上で該当IDが存在するエリアを抽出
+        var localChips = biz.findChips(rttCd);
+        var areas = [];
+        if (localChips != null) {
+            $.each(localChips, function (index, val) {
+                var areaCd = biz.findChipArea(val.id, val.chipNo);
+                areas.push(areaCd);
+            });
+        }
+        d.done(function (response) {
+            var list = areas.concat(response).filter(function (x, i, self) {
+                return self.indexOf(x) === i;
+            });
+            $.each(list, function (index, areaCd) {
+                var p = biz.updateArea(areaCd);
+                p.done(function () {
+                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
+                });
+            });
+        });
+    };
 
     gPushQueue.pushIntervalTimer = 10;
     // メッセージキューコールバックを設定
@@ -1167,25 +1240,15 @@ $(function () {
                 case L30302.NOTIFY_ID.ids.TENPO_AREA_FULL_VISITOR:          // 満席通知
                     var area = L30302.NOTIFY_ID.props.tAreaCd;
                     if (area in elm.para) {
-                        var p = biz.updateArea(elm.para[area]);
-                        p.done(function () {
-                            app.ev.trigger(L30302.EVENT.UPDATE_AREA, elm.para[area]);
-                        });
+                        updateArea(elm.para[area]);
                     }
                     break;
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:        // 退店通知
+                case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:                 // 来店通知
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
-                        var d = biz.getAreaCodeFromServer(rttCd, true);
-                        d.done(function (response) {
-                            response.forEach(function (areaCd) {
-                                var p = biz.updateArea(areaCd);
-                                p.done(function () {
-                                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                                });
-                            });
-                        });
+                        updateAreaWithRtt(rttCd, true);
                     }
                     break;
                 case L30302.NOTIFY_ID.ids.VISITOR_SET_SC_VISITOR:           // 担当者通知
@@ -1196,7 +1259,6 @@ $(function () {
                 //case L30302.NOTIFY_ID.ids.SAGYO_UPDATE_CUSTOMER:          // 作業状況通知
                 case L30302.NOTIFY_ID.ids.FACE_PHOTO_BIND:                  // 顔写真紐づけ通知
                 case L30302.NOTIFY_ID.ids.DELIVERY_TIME_CHANGE:             // 引渡時間変更通知
-                case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:                 // 来店通知
                 case L30302.NOTIFY_ID.ids.VISITOR_TENPO_TABLE:              // テーブルNo変更通知
                 case L30302.NOTIFY_ID.ids.VISITOR_CHIP_COPY_VISITOR:        // チップコピー通知
                 case L30302.NOTIFY_ID.ids.TEICYA_VISITOR:                   // 呈茶通知
@@ -1207,42 +1269,19 @@ $(function () {
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
-                        var d = biz.getAreaCodeFromServer(rttCd, false);
-                        d.done(function (response) {
-                            response.forEach(function (areaCd) {
-                                var p = biz.updateArea(areaCd);
-                                p.done(function () {
-                                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                                });
-                            });
-                        });
+                        updateAreaWithRtt(rttCd, false);
                     }
                     break;
                 case L30302.NOTIFY_ID.ids.VISITOR_RECEPTION:                // 来店受付通知
                     // 来店通知IDから移動先エリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
-                        var d = biz.getAreaCodeFromServer(rttCd);
-                        d.done(function (response) {
-                            // 移動先
-                            var befArea = "";
-                            response.forEach(function (areaCd) {
-                                befArea = areaCd;
-                                var p = biz.updateArea(areaCd);
-                                p.done(function () {
-                                    app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                                });
-                            });
-                            for (var areaCd in app.areas) {
-                                if ((app.areas[areaCd].category == "02") && befArea != areaCd) {
-                                    var p = biz.updateArea(areaCd);
-                                    p.done(function () {
-                                        app.ev.trigger(L30302.EVENT.UPDATE_AREA, areaCd);
-                                    });
-                                }
+                        updateAreaWithRtt(rttCd, false);
+                        for (var areaCd in app.areas) {
+                            if (app.areas[areaCd].category == "02") {
+                                updateArea(areaCd);
                             }
-
-                        });
+                        }
                     }
 
                     break;
@@ -1250,17 +1289,11 @@ $(function () {
                     // 移動元・移動先の2エリアを更新
                     var prev = L30302.NOTIFY_ID.props.movePrevTenpoArea;
                     if (prev in elm.para) {
-                        var p = biz.updateArea(elm.para[prev]);
-                        p.done(function () {
-                            app.ev.trigger(L30302.EVENT.UPDATE_AREA, elm.para[prev]);
-                        });
+                        updateArea(elm.para[prev]);
                     }
                     var next = L30302.NOTIFY_ID.props.moveNextTenpoArea;
                     if (next in elm.para) {
-                        var q = biz.updateArea(elm.para[next]);
-                        q.done(function () {
-                            app.ev.trigger(L30302.EVENT.UPDATE_AREA, elm.para[next]);
-                        });
+                        updateArea(elm.para[next]);
                     }
                     break;
                 default:
@@ -1339,9 +1372,11 @@ $(function () {
             biz.log.error(textStatus, L30302Model.Setting.ErrMsg[0] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data.rttId);
         });
 
-        // 退店時にはスタッフ紐づけを解除する
+        // メインチップ退店時にはスタッフ紐づけを解除する
         var chip = biz.findChip(data.rttId, data.chipNo);
-        var promise = biz.unbindStaff(data.rttId, chip.scId);
+        if (chip.chipType == '1') {
+            var promise = biz.unbindStaff(data.rttId, chip.scId);
+        }
     });
 
     /**
@@ -1349,6 +1384,10 @@ $(function () {
      * @event {MoveVisitor}
      */
     app.ev.on(L30302.API.MOVE_VISITOR, function (data) {
+        // 同一エリアへの移動はしない
+        if (data.prev == data.next)
+            return;
+
         // お客様位置登録API実行
         var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
         m.done(function (returnCode) {
@@ -1484,8 +1523,10 @@ $(function () {
      */
     app.ev.on('CombineVisitor', function (data) {
         var dlg = $('#L30302-confirm-dialog').dialog({
+            dialogClass: 'L30302-dialog-frame',
+            title: 'Confirm',
             resizable: false,
-            height: "auto",
+            height: 'auto',
             width: 400,
             modal: true,
             buttons: {
@@ -1509,9 +1550,15 @@ $(function () {
                         biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
                     });
 
-                    $(this).dialog("close");
+                    $(this).dialog('close');
                 },
                 'いいえ': function () {
+                    // 同一エリアへの移動はしない
+                    if (data.next == data.prev) {
+                        $(this).dialog('close');
+                        return;
+                    }
+
                     // お客様位置登録API実行
                     var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
                     m.done(function (returnCode) {
@@ -1524,7 +1571,7 @@ $(function () {
                     m.fail(function (jqXHR, textStatus, errorThrown) {
                         biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
                     });
-                    $(this).dialog("close");
+                    $(this).dialog('close');
                 }
             }
         });

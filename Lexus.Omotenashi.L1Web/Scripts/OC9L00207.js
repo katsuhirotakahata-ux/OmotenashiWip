@@ -110,6 +110,21 @@ OC9L00207.load = function(kaisyaCd, vclCd, cstmrCd) {
 };
 
 /**
+ * 車両情報を設定します。
+ * @param {object} data - 車両情報
+ * @param {string} kaisyaCd - 会社コード
+ * @param {number} vclCd - 車両ID
+ * @param {number} cstmrCd - 顧客ID
+ */
+OC9L00207.setData = function(data, kaisyaCd, vclCd, cstmrCd) {
+  OC9L00207.kaisyaCd = kaisyaCd;
+  OC9L00207.vclCd = vclCd;
+  OC9L00207.cstmrCd = cstmrCd;
+
+  OC9L00207.setCar(data);
+};
+
+/**
  * 車両情報を保存します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */

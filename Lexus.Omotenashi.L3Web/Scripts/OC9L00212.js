@@ -101,6 +101,27 @@ OC9L00212.load = function(KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCod
 }
 
 /**
+ * 受付情報を設定します。
+ * @param {object} data - 受付情報
+ * @param {string} KaisyaCode - 会社コード
+ * @param {string} TenpoCode - 会社コード
+ * @param {number} RaitenTutiId - 来店通知ID
+ * @param {number} RaitenMokutekiCode - 来店目的コード
+ */
+OC9L00212.setData = function (data, KaisyaCode, TenpoCode, RaitenTutiId, RaitenMokutekiCode, RaitenMokutekiName, MatiGaisyutuKbn, ModoriDate, ModoriTime) {
+    OC9L00212.KaisyaCode = KaisyaCode;
+    OC9L00212.TenpoCode = TenpoCode;
+    OC9L00212.RaitenTutiId = RaitenTutiId;
+    OC9L00212.RaitenMokutekiCode = RaitenMokutekiCode;
+    OC9L00212.RaitenMokutekiName = RaitenMokutekiName;
+    OC9L00212.MatiGaisyutuKbn = MatiGaisyutuKbn;
+    OC9L00212.ModoriDate = ModoriDate;
+    OC9L00212.ModoriTime = ModoriTime;
+
+    OC9L00212.setModel(data);
+};
+
+/**
  * 受付情報を保存します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */

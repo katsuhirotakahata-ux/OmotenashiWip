@@ -253,7 +253,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
                 sql.AppendLine("-- 呈茶実績情報取得(IC9L30329)");
                 sql.AppendLine("SELECT L303T.DT_TEICYA, ");
-                sql.AppendLine("       L303M.MJ_DNAME ");
+                sql.AppendLine("       L303M.MJ_DNAMEA ");
                 sql.AppendLine("  FROM TVWL303T L303T ");
                 sql.AppendLine("  LEFT JOIN TVWL303M L303M                -- 呈茶ドリンクマスタ ");
                 sql.AppendLine("    ON L303T.CD_KAISYA = L303M.CD_KAISYA ");

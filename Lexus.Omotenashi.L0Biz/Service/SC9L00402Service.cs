@@ -206,7 +206,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     FgToho = flgToho ?? "0",
                     FgSraiten = "0",
                     DtZraiten = null,
-                    TutiIds = new string[] { "2110" }
+                    TutiIds = new string[] { "2110", "4200" }
                 });
             }
             catch (Exception)
@@ -534,7 +534,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         CdTntsc = item.CdTntsc,
                         NoTel = item.NoTel,
                         DdHkyotei = item.DdHkyotei,
-                        TmHkyotei = item.TmHkyotei
+                        TmHkyotei = item.TmHkyotei,
+                        MjSntagyme = item.MjSntagyme
                     });
                 }
                 
@@ -552,7 +553,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     FgToho = flgToho ?? "0",
                     FgSraiten = "0",
                     DtZraiten = null,
-                    TutiIds = new string[] { "2110" }
+                    TutiIds = new string[] { "2110", "4200" }
                 });
             }
             catch (Exception)
