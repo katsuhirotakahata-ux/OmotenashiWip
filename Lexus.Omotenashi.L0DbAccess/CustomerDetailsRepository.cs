@@ -639,7 +639,6 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "CD_NYUSYUKKO, "
               + "KJ_HANTENPO, "
               + "KJ_TANTO, "
-              + "KJ_MEKA, "
               + "MJ_ZYUYOMEM, "
               + "MJ_SIYOSYA, "
               + "CD_STATUS, "
@@ -682,7 +681,6 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "t101.CD_NYUSYUKKO, "
               + "RTRIM(TRIM(m201.KJ_TENTANMS), '　'), "
               + "SUBSTR(v224.KJ_SYAINMEI,0 ,INSTR(TO_MULTI_BYTE(v224.KJ_SYAINMEI), '　')), "
-              + "SUBSTR(p224.KJ_SYAINMEI,0 ,INSTR(TO_MULTI_BYTE(p224.KJ_SYAINMEI), '　')), "
               + "t101.MJ_ZYUYOMEM, "
               + "SUBSTRB(u010.KJ_OKYAKUM, 1, 60), "
               + "t101.CD_STATUS, "
@@ -738,11 +736,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "LEFT JOIN TVWL224V v224 "
               + "ON v224.CD_KAISYA = t101.CD_KAISYA "
               + "AND v224.CD_TENPO = t010.CD_STAFFTEN "
-              + "AND v224.CD_SYAIN = t010.CD_STAFF "
-              + "LEFT JOIN TVWL224V p224 "
-              + "ON p224.CD_KAISYA = v224.CD_KAISYA "
-              + "AND p224.CD_TENPO = v224.CD_TENPO "
-              + "AND p224.CD_SYAIN = v224.CD_PEASYAIN ";
+              + "AND v224.CD_SYAIN = t010.CD_STAFF ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
