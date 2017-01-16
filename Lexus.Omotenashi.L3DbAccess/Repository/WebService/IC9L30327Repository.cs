@@ -73,7 +73,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                     SELECT
                         ROWNUM ROW_ID, 
                     	L310T.CD_RTT,
-                        CASE WHEN L227T.CD_CSTMR IS NULL THEN L225T.CD_CSTMR ELSE L227T.CD_CSTMR END CD_CSTMR,
+                        --CASE WHEN L227T.CD_CSTMR IS NULL THEN L225T.CD_CSTMR ELSE L227T.CD_CSTMR END CD_CSTMR,
+                        L310T.CD_CSTMR,
                         CASE WHEN L225T.FG_NEW =:FG_NEW THEN '新規お客様' ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUSE ELSE L225T.KN_SIYOSEI END END SEI,
                         CASE WHEN L225T.FG_NEW =:FG_NEW THEN ''           ELSE CASE WHEN L225T.KB_ONAJI =:KB_ONAJI THEN L225T.KN_OKYAKUME ELSE L225T.KN_SIYOMEI END END MEI,
                     	NVL(L226T.MJ_SKAOIMG, '') MJ_SKAOIMG,
@@ -87,7 +88,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                             L310T.CD_KAISYA =:CD_KAISYA 
                         AND L310T.CD_TENPO  =:CD_TENPO 
                         AND L310T.DD_TAITEN IS NULL 
-                        AND L310T.KB_RCHIP  =:KB_RCHIP  
+                        --AND L310T.KB_RCHIP  =:KB_RCHIP  
                         AND L310T.CD_TAREA  =:CD_TAREA 
                         AND L310T.KB_DELETE =:KB_DELETE 
                     ORDER BY 
@@ -105,7 +106,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 }
                 cmd.Add(":CD_KAISYA", kaisyaCd);
                 cmd.Add(":CD_TENPO", tenpoCd);
-                cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
+                //cmd.Add(":KB_RCHIP", L3Constant.DB.KB_RCHIP.PARENT);
                 cmd.Add(":CD_TAREA", areaCd);
                 cmd.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);
                 cmd.Add(":KB_ONAJI", L2Constant.TVWL225TConst.KB_ONAJI.Same);
