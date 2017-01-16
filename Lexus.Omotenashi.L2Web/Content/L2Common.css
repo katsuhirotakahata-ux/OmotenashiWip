@@ -246,7 +246,7 @@ common */
    TODO:メニューが下に隠れてしまうので、対応 
         部品側で対応してもらえたら消す
  */
-#header-menu li ul {
+/*#header-menu li ul {
     z-index:2500;
 
 }
@@ -254,4 +254,4 @@ common */
 #header-setting li ul {
     z-index:2500;
 
-}
+}*/
