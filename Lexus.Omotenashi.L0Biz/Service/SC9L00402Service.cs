@@ -534,7 +534,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         CdTntsc = item.CdTntsc,
                         NoTel = item.NoTel,
                         DdHkyotei = item.DdHkyotei,
-                        TmHkyotei = item.TmHkyotei
+                        TmHkyotei = item.TmHkyotei,
+                        MjSntagyme = item.MjSntagyme
                     });
                 }
                 

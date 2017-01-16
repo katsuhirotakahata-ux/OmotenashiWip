@@ -288,7 +288,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             Parameter[pName[1]] = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, planInfo.CdNyusyukko);
                             Parameter[pName[2]] = planInfo.TmYotei;
                             Parameter[pName[3]] = planInfo.TmHkyotei;
-                            Parameter[pName[4]] = planInfo.MjZyuyomem;
+                            Parameter[pName[4]] = planInfo.MjSntagyme;
                             Parameter[pName[5]] = planInfo.MjDaisyame;
 
                             i++;

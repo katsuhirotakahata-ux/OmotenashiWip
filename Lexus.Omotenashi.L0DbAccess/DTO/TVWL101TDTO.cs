@@ -265,6 +265,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string MjSmbmem { get; set; }
 
         /// <summary>
+        /// SMB‚»‚Ì‘¼‚²—p–½
+        /// </summary>
+        [Column("MJ_SNTAGYME")]
+        public string MjSntagyme { get; set; }
+
+        /// <summary>
         /// Žg—pŽÒ–¼
         /// </summary>
         [Column("MJ_SIYOSYA")]
