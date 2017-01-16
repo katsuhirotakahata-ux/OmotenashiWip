@@ -1016,6 +1016,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 req.Proxy = new WebProxy(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString());
             }
+            req.Method = "POST";
             req.ContentType = "application/json; charset=UTF-8";
             req.Headers.Set("Authorization", "Bearer " + accessToken);
             req.ContentLength = jsonBytes.Length;
