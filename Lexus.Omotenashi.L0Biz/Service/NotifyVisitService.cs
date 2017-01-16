@@ -249,7 +249,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // 留意事項 ※お出迎え時のみ取得
                         Parameter["RYUI"] = this.DbContext.NotifyVisitRepository.GetFgRyuui(
                             notifyEntity.CdKaisya, notifyEntity.CdTenpo,
-                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr , new string[]{"1"});
+                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr, new string[] { "1", "5" });
                     }
                     //購入店舗名
                     if (!string.IsNullOrEmpty(notifyEntity.MjKonyutenpo) && notifyEntity.CdTenpo != vehicleEntity.CdHantenpo)
