@@ -51,6 +51,7 @@
          flex: 0 0 auto;
          height: 100%;
          width: auto;
+         max-width: 96px;
      }
      /* 呈茶指示アイコン */
      .L30302-tea-serving {
@@ -80,6 +81,7 @@
          width: auto;
      }
      .L30302-company-name {
+         flex: 0 0 auto;
          margin: 0px 4px 0px 4px;
      }
      .L30302-blinking {
@@ -95,6 +97,7 @@
      .L30302-name {
          align-self: center;
          display: flex;
+         flex: 0 0 auto;
          flex-wrap: nowrap;
          height: 100%;
          margin: 0 5px 0 5px;
@@ -159,20 +162,18 @@
          margin: 0;
          width: 100%;
      }
-     .L30302-main-info {
+    .L30302-main-info {
         display: flex;
         flex-direction: column;
         flex: 0 0 auto;
         height: 100%;
         justify-content: space-between;
-     }
-     .L30302-name-area {
-        display: flex;
-        flex-direction: column;
+    }
+    .L30302-name-area {
         height: 100%;
-        justify-content: space-between;
         overflow: hidden;
-     }
+        width: 100%;
+    }
     </style>
 
     <div class="L3-Drop-Shadow L3-Chip-Size-Large L30302-large-chip {chipColor}"
@@ -185,7 +186,8 @@
                 <!-- 写真 -->
                 <div class="L30302-face L30302-face-size">
                     <img class="L30302-face-size" draggable="false"
-                         src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"/>
+                         src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
+                         onload="{onLoadImg}"/>
                 </div>
                 <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size"
                      show="{visitor.teaServing == 1}">
@@ -204,12 +206,20 @@
                         </span>
                     </div>
                     <div show="{visitor.newFlag != '1'}">
-                      <span class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
-                        <span style="width: auto; overflow: hidden;">{visitor.kanaSei} 様</span>
-                      </span>
-                      <span show="{visitor.same != '1'}" class="L30302-company-name">
-                        {visitor.userSei}
-                      </span>
+                        <div style="display: flex; flex-direction: row; justify-content: space-between;">
+                            <div style="flex: 0 0 auto; display: flex; flex-direction: column;">
+                                <div class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
+                                    {visitor.kanaSei}
+                                </div>
+                            <div show="{visitor.same != '1'}" class="L30302-company-name">
+                                {visitor.userSei}
+                            </div>
+                          </div>
+                          <div class="{visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}"
+                               style="flex: 0 0 auto;">
+                            様
+                          </div>
+                        </div>
                     </div>
                 </div>
                 <!-- 同伴者写真 -->
@@ -392,6 +402,10 @@
          };
          // 呈茶実績登録ポップアップ
          self.app.ev.trigger('TeicyaPopup', arg);
+     }
+
+     self.onLoadImg = function(e) {
+         self.refresh();
      }
 
      /**

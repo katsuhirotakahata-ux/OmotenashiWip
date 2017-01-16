@@ -48,6 +48,7 @@
          flex: 0 1 auto;
          height: 100%;
          width: auto;
+         max-width: 96px;
      }
      .L30302-staff-name {
          background: rgba(0, 64, 128, 0.5);
@@ -97,7 +98,7 @@
          justify-content: center;
          margin: 0 5px 0 5px;
          padding: 4px;
-         width: 60%;
+         width: 62%;
      }
      /* ステータス表示ラベル */
      .L30302-status-label {
@@ -140,6 +141,7 @@
      .L30302-row {
          align-items: center;
          display: flex;
+         flex: 1 0 auto;
          flex-direction: row;
          justify-content: space-between;
          margin: 1px;
@@ -159,7 +161,7 @@
          align-content: center;
          display: flex;
          height: 100%;
-         width: 32%;
+         width: 30%;
      }
      .L30302-info-icon {
          align-items: center;
@@ -194,7 +196,8 @@
             <!-- 写真 -->
             <div class="L30302-face L30302-face-size">
                     <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
-                         style="width: auto; height: 100%;" draggable="false"/>
+                        style="width: auto; height: 100%;" draggable="false"
+                        onload="{onLoadImg}"/>
             </div>
             <div show="{visitor.scId != ''}" class="L30302-staff-name">
                 <p style="margin: 5px;">{visitor.scName}</p>
@@ -212,21 +215,22 @@
                 </div>
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
-
-                    <!-- 氏名 -->
-                    <div class="L30302-row {rowFontSize}">
-                        <div show="{visitor.newFlag != '1'}">
-                            {visitor.kanaSei} {visitor.kanaMei}
+                    <div class="L30302-row">
+                        <div style="display: flex; flex: 1 0 auto; flex-direction: column; justify-content: space-between;">
+                            <!-- 氏名 -->
+                            <div class="L30302-row {rowFontSize}" show="{visitor.newFlag != '1'}">
+                                {visitor.kanaSei} {visitor.kanaMei}
+                            </div>
+                            <!-- 使用者名 -->
+                            <div class="L30302-row {rowFontSize}"
+                                 show="{visitor.newFlag != '1' && visitor.same != '1'}">
+                                {visitor.userSei} {visitor.userMei}
+                            </div>
                         </div>
-                        <div show="{visitor.newFlag != '1'}"> 様</div>
                         <div show="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}">
                             新規お客様
                         </div>
-                    </div>
-                    <!-- 使用者名 -->
-                    <div class="L30302-row {rowFontSize}"
-                         show="{visitor.newFlag != '1' && visitor.same != '1'}">
-                      {visitor.userSei} {visitor.userMei}
+                        <div style="flex: 0 0 auto;" show="{visitor.newFlag != '1'}"> 様</div>
                     </div>
                     <div class="L30302-row {rowFontSize}">
                         <span style="overflow: hidden; width: 40%; text-align: left;">
@@ -508,6 +512,7 @@
     self.id = opts.rttid;       // 来店通知ID
     self.no = opts.chipno;      // チップNo
     self.areaCd = opts.areacd;  // エリアコード
+    self.visitor = self.app.getVisitorInfo(self.id, self.no);
 
     /// イベントハンドラ
 
@@ -623,6 +628,12 @@
         return false;
     }
 
+    self.onLoadImg = function(e) {
+        // 画像サイズが正常に設定されない問題を解決するため
+        // 画像読み込み後に表示を更新する
+        self.refresh();
+    }
+
     /**
      * チップ更新
      */
@@ -635,6 +646,5 @@
     ///
 
     self.updateAlertStatus();
-    self.refresh();
     </script>
 </chip>
