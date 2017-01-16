@@ -107,6 +107,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         public string MSG20115009 { get; set; }
 
         /// <summary>
+        /// 「もしかして選択」未選択時のエラーメッセージ
+        /// </summary>
+        public string MSG20115010 { get; set; }
+
+        /// <summary>
         /// 洗車予約を行ったいる際に、削除・非通知に操作をした場合の確認メッセージ
         /// </summary>
         public string MSG20115011 { get; set; }

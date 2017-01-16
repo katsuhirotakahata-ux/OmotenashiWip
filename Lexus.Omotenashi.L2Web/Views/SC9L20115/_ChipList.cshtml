@@ -122,6 +122,7 @@
                         }
                         else
                         {
+                            @Html.HiddenFor(model => item.FgRuijiyoyaku);
                             string cstName1 = Model.GetOkyakuMei1(item);
                             string cstName2 = Model.GetOkyakuMei2(item);
                             if (!L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have.Equals(item.FgRuijiyoyaku)){

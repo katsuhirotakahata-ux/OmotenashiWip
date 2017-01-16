@@ -210,6 +210,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.DelayTime = set.SettingValue.Trim();
                 }
                 this.Model.MSG20115009 = Message[Msg.MSG20115009];
+                this.Model.MSG20115010 = Message[Msg.MSG20115010];
                 this.Model.MSG20115011 = Message[Msg.MSG20115011];
                 this.Model.MSG20115012 = Message[Msg.MSG20115012];
 
@@ -601,8 +602,8 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             var watch = Stopwatch.StartNew();
             try
             {
-                string param = string.Format("(param:RaitenTutiId=[{0}],KokyakuId=[{1}],SyaryoId=[{2}],CameraCode=[{3}],RaitenMokutekiCd=[{4}],RaitenMokutekiCd=[{5}],MatiAzukariKbn=[{6}],ModoriDate=[{7}],ModoriTime=[{8}])"
-                    , RaitenTutiId, KokyakuId, SyaryoId, CameraCode, RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ModoriDate, ModoriTime);
+                string param = string.Format("(param:RaitenTutiId=[{0}],KokyakuId=[{1}],SyaryoId=[{2}],CameraCode=[{3}],RaitenMokutekiCd=[{4}],RaitenMokutekiCd=[{5}],MatiAzukariKbn=[{6}],ModoriDate=[{7}],ModoriTime=[{8}],YoyakuCd=[{9}])"
+                    , RaitenTutiId, KokyakuId, SyaryoId, CameraCode, RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ModoriDate, ModoriTime, YoyakuCd);
                 Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
 
                 // 引渡し希望日時をDateTime型へ変換

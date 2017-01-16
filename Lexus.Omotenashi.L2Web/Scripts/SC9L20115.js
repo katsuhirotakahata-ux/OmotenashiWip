@@ -26,7 +26,9 @@ SC9L20115 = {
         LOAD_TYPE_VISIT: "2",
 
         // ローディングアイコン種別：顔画像エリア
-        LOAD_TYPE_FACE: "3"
+        LOAD_TYPE_FACE: "3",
+
+        FG_RUIJIYOYAKU_Have:""
     },
     ACTIONS : {
         // 受付詳細を開く際の排他制御
@@ -404,6 +406,12 @@ $(function () {
             return;
         }
 
+        if ($("#item_FgRuijiyoyaku", targetChip).val() != SC9L20115.CONST.FG_RUIJIYOYAKU_Have) {
+            if ($("input[name='cstNameRdo']", targetChip).val() == "") {
+                alert($("#MSG20115010").val());
+            }
+        }
+
         OpenLoadingIcon(SC9L20115.CONST.LOAD_TYPE_VISIT);
         isOperation = true;
 
@@ -420,7 +428,8 @@ $(function () {
             ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
             ModoriTime: $(targetChip).find(".hkYoteiTime").val(),
             RaitenMokutekiKbn: $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki"),
-            YoteiFlg: $(targetChip).find("#YoyokuFlg").val()
+            YoteiFlg: $(targetChip).find("#YoyokuFlg").val(),
+            YoyakuCd: $(targetChip).find("input[type='radio']:checked").data("YoyakuCd")
         };
 
         L2Common.executePost(
