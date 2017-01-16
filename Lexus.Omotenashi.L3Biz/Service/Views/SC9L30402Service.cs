@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
@@ -57,7 +58,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            var pi = ServiceContext.parkingArea.Get(ck); 
+            var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            var pi = l0Context.ParkingAreaService.Get(ck.KaisyaCd, ck.TenpoCd);
             foreach (var row in DbContext.SC9L30402.GetAreaInfo(ck.KaisyaCd, ck.TenpoCd))
             {
                 var item = pi.Single(i => i.CdArea == row.PAreaCd);
