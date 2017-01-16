@@ -237,6 +237,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Parameter["SYABAN"] = notifyEntity.NoNoseiri;
                     // 0埋め
                     Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+                    //再来店フラグ
+                    Parameter["FGSAI"] = notifyEntity.FgSraiten;
 
                     if (vehicleEntity != null)
                     {
@@ -389,7 +391,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             {
                                 StringFormatKey2Value(ref body, "KJ_SIYOM", string.Empty);
                             }
-                            StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+
+                            if (string.IsNullOrWhiteSpace(notifyEntity.MjRtmokuteki))
+                            {
+                                StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", "予約無し");
+                            }
+                            else
+                            {
+                                StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+                            }
                             StringFormatKey2Value(ref body, "MJ_KATUDO", mjKatudo);
                             StringFormatKey2Value(ref body, "MJ_SYASYU", notifyEntity.MjSyasyu);
                             StringFormatKey2Value(ref body, "MJ_COLOR", notifyEntity.MjColor);
