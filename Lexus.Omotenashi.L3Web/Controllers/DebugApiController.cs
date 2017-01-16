@@ -238,7 +238,57 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion
 
+        #region 駐車場エリア登録API
+        public ActionResult AC9L30401(string kaisya, string tenpo, decimal vcl, string nextPArea)
+        {
+            var ck = new CommonKey()
+            {
+                KaisyaCd = kaisya,
+                TenpoCd = tenpo
+            };
+            var arg = new ParkingAreaInfo()
+            {
+                VclCd = vcl,
+                NextParkingArea = nextPArea
+            };
 
+            var ret = 0;
+
+            try
+            {
+
+                // トランザクション処理の開始
+                Context.Start();
+
+                // 更新処理
+                ret = Context.parkingArea.SetParkingArea(ck, arg);
+
+                // コミット
+                Context.Success();
+            }
+            catch (ArgumentException ex)
+            {
+                Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Json(ret, JsonRequestBehavior.AllowGet);
+        }
+        #endregion
 
 
 

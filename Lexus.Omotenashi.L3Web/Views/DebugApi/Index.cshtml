@@ -30,6 +30,10 @@
                 var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val() }
                 post('DebugApi/AC9L30408', obj);
             });
+            $("#AC9L30401").on('click', function () {  // エリア空き情報取得
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30401_vcl').val(), nextPArea: $('#AC9L30401_parea').val() }
+                post('DebugApi/AC9L30401', obj);
+            });
 
             function post(controller, data) {
 
@@ -133,6 +137,14 @@
         <div class="tr"> <!-- エリア空き情報取得 -->
             <div class="mTitle">エリア空き情報取得   </div><div id="AC9L30408" class="mbtn"><div></div>送信</div>
             <div style="width:1510px"></div>
+        </div>
+
+        <div class="tr"> <!-- 駐車場エリア登録 -->
+            <div class="mTitle">駐車場エリア登録   </div><div id="AC9L30401" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ＩＤ　　</div><div><input type="text" class="mItemValue" id="AC9L30401_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle" style="width:180px">駐車エリアコード</div><div><input type="text" class="mItemValue" id="AC9L30401_parea" value="" /></div>
+            <div style="width:500px"></div>
+
         </div>
     </div>
 
