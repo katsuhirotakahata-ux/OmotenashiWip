@@ -180,5 +180,31 @@ namespace Lexus.Omotenashi.L0Biz.Models
         [Column("CD_VCL")]
         public decimal? CdVcl { get; set; }
 
+        /// <summary>
+        /// 表示用のお客様名名称を取得
+        /// </summary>
+        /// <returns></returns>
+        public string GetCustNameForDisplay()
+        {
+            // お客様漢字名が存在する場合
+            if (!string.IsNullOrWhiteSpace(KjOkyakum))
+            {
+                return KjOkyakum;
+            }
+
+            // お客様カナ姓名ともに存在する場合
+            if (!string.IsNullOrWhiteSpace(KnOkyakuse) && !string.IsNullOrWhiteSpace(KnOkyakume))
+            {
+                return KnOkyakuse + " " + KnOkyakume;
+            }
+
+            // お客様カナ姓のみ存在する場合
+            if (!string.IsNullOrWhiteSpace(KnOkyakuse) && string.IsNullOrWhiteSpace(KnOkyakume))
+            {
+                return KnOkyakuse;
+            }
+
+            return KnOkyakume;
+        }
     }
 }
