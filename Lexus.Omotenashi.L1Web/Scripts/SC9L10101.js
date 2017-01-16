@@ -50,6 +50,9 @@ SC9L10101.load = function(date) {
       SC9L10101.katudoFilter = data.katudoFilter;
       SC9L10101.tantoFilter = data.tantoFilter;
       SC9L10101.serviceFilter = data.serviceFilter;
+      if (data.KbService == '0') {
+        $('[id=main] option[value=5]').remove();
+      }
     },
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
@@ -125,7 +128,7 @@ SC9L10101.setReservationList = function(data) {
       scName += '</div>';
     }
     var serviceName = '';
-    if (item.KjMeka) {
+    if (data.KbService == '1' && item.KjMeka) {
       serviceName = '<div class="chip-service-title">ｻｰﾋﾞｽ：</div><div class="chip-service-name">' + item.KjMeka + '</div>';
     }
     chip.append('<div class="chip-responsible"><div class="chip-tenpo-name">' + (item.KjHantenpo || '') + '</div><div class="chip-sc">' + scName + '</div><div class="chip-service">' + serviceName + '</div></div>');

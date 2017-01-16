@@ -509,6 +509,44 @@ namespace Lexus.Omotenashi.L1DbAccess
             return string.Empty;
         }
 
+        /// <summary>
+        /// サービス表示区分を取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <returns>サービス表示区分</returns>
+        public string GetServiceKb(string kaisyaCd, string tenpoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine("SELECT TRIM(MJ_SETVALUE)");
+                sql.AppendLine("  FROM TVWL003M");
+                sql.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA");
+                sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
+                sql.AppendLine("   AND CD_GMBLOCK = 'L01'");
+                sql.AppendLine("   AND CD_SETTING = '0001'");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+
+                // 実行
+                this.Fill(dt, command);
+            }
+            if (dt.Rows.Count > 0 && !dt.Rows[0].IsNull(0))
+            {
+                return dt.Rows[0].Field<string>(0);
+            }
+
+            return string.Empty;
+        }
+
         #endregion
     }
 }
