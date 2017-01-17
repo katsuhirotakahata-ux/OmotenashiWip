@@ -249,13 +249,13 @@
                         </div>
                     </div>
                     <div class="L30302-row {rowFontSize}">
-                        <span style="overflow: hidden; width: 36%; text-align: left;">
+                        <span style="overflow: hidden; width: 30%; text-align: left;">
                             {visitor.vehicle}
                         </span>
                         <span style="overflow: hidden; width: 22%; text-align: center;">
                             {visitor.number}
                         </span>
-                        <span style="overflow: hidden; width: 42%; text-align: right;">
+                        <span style="overflow: hidden; width: 48%; text-align: right;">
                             テーブル：{visitor.tableNo}
                         </span>
                     </div>
