@@ -1,4 +1,5 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
 using System;
@@ -36,7 +37,9 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("   -- 作業状況取得(OC9L00214) ");
-            sb.AppendLine("   SELECT NVL(L225T.MJ_UMOKUTEKI, L225T.MJ_RTMOKUTEKI) AS MJ_UMOKUTEKI -- 来店目的 ");
+            sb.AppendLine("   SELECT CASE WHEN L225T.CD_UKEST = :RECEPTION_COMPLETE AND L225T.MJ_UMOKUTEKI IS NOT NULL THEN L225T.MJ_UMOKUTEKI ");
+            sb.AppendLine("               ELSE L225T.MJ_RTMOKUTEKI");
+            sb.AppendLine("               END  AS MJ_UMOKUTEKI -- 来店目的 ");
             sb.AppendLine("        , L105M.MJ_NYUSYUKKO    -- 入出庫区分        ");
             sb.AppendLine("        , L224V.KJ_SYAINMEI     -- 応対SC - 社員名   ");
             sb.AppendLine("        , CASE WHEN L225T.DD_UMODORI IS NOT NULL AND L225T.TM_UMODORI IS NOT NULL THEN L225T.DD_UMODORI  ");
@@ -71,6 +74,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KAISYA", cdKaisya);
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_RTT", cdRtt);
+            command.Add(":RECEPTION_COMPLETE", L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE);
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);

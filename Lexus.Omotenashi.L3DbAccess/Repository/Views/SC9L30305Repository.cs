@@ -70,6 +70,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L225T.TM_UMODORI,
                     L225T.MJ_SYASYU,
                     L225T.NO_NOSEIRI,
+                    L225T.CD_UKEST AS UKETUKE_ST,         -- 受付ステータス
                     L225T.MJ_RTMOKUTEKI,
                     L225T.CD_UMOKUTEKI,
                     L225T.MJ_UMOKUTEKI,

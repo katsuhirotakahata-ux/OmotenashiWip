@@ -451,7 +451,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();                         // 整理番号
                 visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード
                 visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();                           // 来店目的コード
-                if (row["MJ_UMOKUTEKI"] == DBNull.Value)
+                if (row["MJ_UMOKUTEKI"] == DBNull.Value || wrapper(row, "UKETUKE_ST", string.Empty).ToString() != L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
                 {
                     visitor.purpose = row["MJ_RTMOKUTEKI"].ToString().Split('/')[0];
                 }
