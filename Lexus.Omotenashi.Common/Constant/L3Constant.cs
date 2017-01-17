@@ -140,6 +140,18 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string OTHER = "99";
             }
+
+            /// <summary>
+            /// 受付ステータス
+            /// </summary>
+            public static class CD_UKEST
+            {
+                /// <summary>
+                /// 受付完了
+                /// </summary>
+                public static readonly string RECEPTION_COMPLETE = "30";
+            }
+
         }
 
         public static class DB {

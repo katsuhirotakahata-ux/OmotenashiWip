@@ -99,6 +99,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string NoNoseiri { get; set; }
 
         /// <summary>
+        /// 受付ステータス
+        /// </summary>
+        [Column("UKETUKE_ST")]
+        public string UketukeStatus { get; set; }
+
+        /// <summary>
         /// 来店通知来店目的
         /// </summary>
         [Column("MJ_RTMOKUTEKI")]
