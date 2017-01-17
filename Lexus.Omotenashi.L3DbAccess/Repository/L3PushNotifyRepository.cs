@@ -95,7 +95,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 　　　　　　　　　　　      L225T.MJ_SYASYU,
 　　　　　　　　　　　      L225T.MJ_COLOR,
 　　　　　　　　　　　      L225T.NO_NOSEIRI,
-　　　　　　　　　　　      L012T.MJ_RYUUI   
+                            CASE WHEN L012T1.MJ_RYUUI IS NOT NULL AND L012T2.MJ_RYUUI IS NOT NULL THEN concat(L012T1.MJ_RYUUI,concat(',',L012T2.MJ_RYUUI))  
+                                 WHEN L012T1.MJ_RYUUI IS NOT NULL THEN L012T1.MJ_RYUUI
+                                 ELSE L012T2.MJ_RYUUI
+                                 END MJ_RYUUI   
 　　　　　　　　　　　   FROM 
 　　　　　　　　　　　      TVWL310T L310T
 　　　　　　　　　　　   LEFT JOIN 
@@ -112,16 +115,20 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 　　　　　　　　　　　      TVWL103M L103M
 　　　　　　　　　　　      ON L225T.MJ_UMOKUTEKI = L103M.MJ_MOKUP
 　　　　　　　　　　　   LEFT JOIN
-　　　　　　　　　　　      TVWL012T L012T
-　　　　　　　　　　　      ON L225T.CD_CSTMR = L012T.CD_CSTMR
-　　　　　　　　　　　      AND L012T.CD_KAISYA = :kaisyaCd
-　　　　　　　　　　　　　  AND L012T.CD_KOTEI IN (:HIKIWATASHI , :KYOTSU)
+　　　　　　　　　　　      TVWL012T L012T1
+　　　　　　　　　　　      ON L225T.CD_CSTMR = L012T1.CD_CSTMR
+　　　　　　　　　　　      AND L012T1.CD_KAISYA = :kaisyaCd
+　　　　　　　　　　　　　  AND L012T1.CD_KOTEI = :HIKIWATASHI
+　　　　　　　　　　　   LEFT JOIN
+　　　　　　　　　　　      TVWL012T L012T2
+　　　　　　　　　　　      ON L225T.CD_CSTMR = L012T2.CD_CSTMR
+　　　　　　　　　　　      AND L012T2.CD_KAISYA = :kaisyaCd
+　　　　　　　　　　　　　  AND L012T2.CD_KOTEI = :KYOTSU
 　　　　　　　　　　　   WHERE 
 　　　　　　　　　　　      L310T.CD_KAISYA    = :kaisyaCd
 　　　　　　　　　　　      AND L310T.CD_TENPO = :tenpoCd
 　　　　　　　　　　　      AND L310T.CD_RTT   = :rttId
 　　　　　　　　　　　      AND L310T.NO_RCHIP = :noChip　　　　　
-                         ORDER BY CD_KOTEI ASC, CD_RYUI ASC　　　　　　
 　　　　　　　　　　　";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
@@ -144,12 +151,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.CarName = dt.Rows[0]["MJ_SYASYU"].ToString();
                     result.Color = dt.Rows[0]["MJ_COLOR"].ToString();
                     result.Purpose = dt.Rows[0]["MJ_MOKUA"].ToString();
-                    for (int i = 0; i < dt.Rows.Count; i++) {
-                        if (i != 0) 
-                            result.Note += ",";
-
-                        result.Note += dt.Rows[i]["MJ_RYUUI"];
-                    }
+                    result.Note = dt.Rows[0]["MJ_RYUUI"].ToString();
                     result.ImageUrl = dt.Rows[0]["MJ_LKAOIMG"].ToString();
                 }
 

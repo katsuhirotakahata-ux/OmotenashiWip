@@ -37,6 +37,9 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// <returns></returns>
         public static string GetShortenVehicleModelName(string longName)
         {
+            if (string.IsNullOrEmpty(longName))
+                return longName;
+
             var match = vnPattern.Match(longName);
             if (match.Success)
             {
