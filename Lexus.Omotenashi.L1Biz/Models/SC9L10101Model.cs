@@ -86,5 +86,10 @@ namespace Lexus.Omotenashi.L1Biz.Models
         /// データ更新日時
         /// </summary>
         public DateTime DtKosin { get; set; }
+
+        /// <summary>
+        /// サービス表示区分
+        /// </summary>
+        public string KbService { get; set; }
     }
 }
