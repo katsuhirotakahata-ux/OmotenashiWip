@@ -530,7 +530,8 @@
     self.onMouseDown = function(e) {
         e.preventUpdate = true;
 
-        if (self.visitor.isAlert && e.buttons > 0) {
+        if (self.visitor.isAlert &&
+            (e.buttons == 1 || e.buttons == 2)) {
             e.currentTarget.classList.remove('L30302-blinking')
             e.currentTarget.classList.add('L30302-cancel-blinking')
             self.update();
@@ -541,7 +542,6 @@
      * ドラッグ開始イベントハンドラ
      */
     self._onDragStart = function(e) {
-        console.log('onDragStart');
         e.preventUpdate = true;
 
         self.app.setDragging(true);
