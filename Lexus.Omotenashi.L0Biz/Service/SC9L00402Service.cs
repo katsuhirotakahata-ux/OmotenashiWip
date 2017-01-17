@@ -132,7 +132,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         0x411);
 
             // 登録NO整理番号(左0埋め)
-            string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
+            string keyNoSeiriNo;
+            if (string.IsNullOrWhiteSpace(noSeiriNo))
+            {
+                keyNoSeiriNo = string.Empty;
+            }
+            else
+            {
+                keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
+            }
 
             carEntity = new TVWL011TDTO()
             {
