@@ -57,24 +57,42 @@
             
             window.parent.OpenLoadingIcon("1");
 
-            // 並列に読み込み
-            $.when(
-                OC9L00206.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd),
-                OC9L00207.load(kaisyaCd, vclCd, cstmrCd),
-                OC9L00208.load(kaisyaCd, vclCd, cstmrCd),
-                OC9L00209.load(kaisyaCd, tenpoCd, yoyakuId, rttCd),
-                OC9L00210.load(kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd),
-                OC9L00211.load(kaisyaCd, tenpoCd, vclCd, cstmrCd, null),
-                OC9L00212.load(kaisyaCd, tenpoCd, rttCd, mokutekiCode, mokutekiName, matiGaisyutuKbn, modoriDate, modoriTime),
-                OC9L00213.load(kaisyaCd, tenpoCd, rttCd , null))
-            .done(function () {
-                // 全データの読み込みが完了
-                window.parent.CloseLoadingIcon("1");
-            })
-            .fail(function (msg) {
-                // エラーが発生
-                alert(msg);
-                window.parent.CloseLoadingIcon("1");
+            // 一括で読み込み
+            $.ajax({
+                type: 'POST',
+                url: '../SC9L20116/LoadAll',
+                data: {
+                    'kaisyaCd': kaisyaCd,
+                    'tenpoCd': tenpoCd,
+                    'vclCd': vclCd,
+                    'cstmrCd': cstmrCd,
+                    'todoId': todoId,
+                    'rttCd': rttCd,
+                    'yoyakuId': yoyakuId,
+                    'mokutekiCode': mokutekiCode,
+                    'mokutekiName': mokutekiName,
+                    'matiGaisyutuKbn': matiGaisyutuKbn,
+                    'modoriDate': modoriDate,
+                    'modoriTime': modoriTime
+                },
+                success: function(data) {
+                    // 全データの読み込みが完了
+                    OC9L00206.setData(data.OC9L00206, kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
+                    OC9L00207.setData(data.OC9L00207, kaisyaCd, vclCd, cstmrCd);
+                    OC9L00208.setData(data.OC9L00208, kaisyaCd, vclCd, cstmrCd);
+                    OC9L00209.setData(data.OC9L00209, kaisyaCd, tenpoCd, yoyakuId, rttCd);
+                    OC9L00210.setData(data.OC9L00210, kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd);
+                    OC9L00211.setData(data.OC9L00211, kaisyaCd, tenpoCd, vclCd, cstmrCd, null);
+                    OC9L00212.setData(data.OC9L00212, kaisyaCd, tenpoCd, rttCd, mokutekiCode, mokutekiName, matiGaisyutuKbn, modoriDate, modoriTime);
+                    OC9L00213.setData(data.OC9L00213, kaisyaCd, tenpoCd, rttCd, null, null, null);
+                    window.parent.CloseLoadingIcon("1");
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    // エラーが発生
+                    console.error(XMLHttpRequest);
+                    alert('読み込みに失敗: ' + OC9L00206.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
+                    window.parent.CloseLoadingIcon("1");
+                }
             });
         }
 
@@ -241,7 +259,7 @@
                 </div>
                 <div class="popupChip bookChip2">
                     <!-- 受付情報　 -->
-                     @Html.Partial("_OC9L00212")
+                    @Html.Partial("_OC9L00212")
                  </div>
                <!-- End popupChip -->
             </div>

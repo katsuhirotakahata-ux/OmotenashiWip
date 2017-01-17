@@ -1,117 +1,61 @@
-﻿using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.Common.MVCUtil;
-using Lexus.Omotenashi.Common.DbUtil.Attribute;
-using Lexus.Omotenashi.L3Biz.Common;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
-using Lexus.Omotenashi.L3Biz.Service.Api;
-using Lexus.Omotenashi.L3DbAccess;
 using System;
-using System.Collections.Generic;
+using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Interface.Api;
+using Lexus.Omotenashi.L3Biz.Service.Api;
+using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
-
     #region サービスコンテキスト
     public partial class L3ServiceContext : BaseServiceContext
     {
         private IParkingAreaService _parkingArea = null;
-
         public IParkingAreaService parkingArea
         {
-            get { return _parkingArea ?? (_parkingArea = new ParkingAreaService((L3ServiceContext)this)); }
+            get { return _parkingArea ?? (_parkingArea = new ParkingAreaService(this)); }
         }
+    }
+    #endregion
+
+    #region 引数クラス
+    /// <summary>
+    /// 駐車場エリアクラス
+    /// </summary>
+    public class ParkingAreaInfo
+    {
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal VclCd { get; set; }
+
+        /// <summary>
+        /// 移動先駐車エリアコード
+        /// </summary>
+        public string NextParkingArea { get; set; }
+
     }
     #endregion
 }
 
 namespace Lexus.Omotenashi.L3Biz.Service.Api
 {
-    #region 引数クラス
-
-    #endregion
-
-    #region 戻り値クラス
-
-    /// <summary>
-    /// 駐車場空き情報クラス
-    /// </summary>
-    public class ParkingInfo
-    {
-        /// <summary>
-        /// 駐車エリアコード
-        /// </summary>
-        [Column("CD_PAREA")]
-        public string CdArea { get; set; }
-
-        /// <summary>
-        /// 駐車場区分
-        /// </summary>
-        [Column("KB_PAREA")]
-        public string KbArea { get; set; }
-
-        /// <summary>
-        /// 駐車場名称(PC表示名称)
-        /// </summary>
-        [Column("MJ_PANAMEP")]
-        public string PcName { get; set; }
-
-        /// <summary>
-        /// 駐車場名称(AppleWatch表示名称)
-        /// </summary>
-        [Column("MJ_PANAMEA")]
-        public string AppName { get; set; }
-
-        /// <summary>
-        /// 駐車可能台数表示区分
-        /// </summary>
-        [Column("KB_DISPCAPA")]
-        public string DispKb { get; set; }
-
-        /// <summary>
-        /// 駐車可能台数
-        /// </summary>
-        [Column("NU_CAPACITY")]
-        public int MaxCount { get; set; }
-
-        /// <summary>
-        /// 駐車台数
-        /// </summary>
-        [Column("CNT")]
-        public int Count { get; set; }
-
-        /// <summary>
-        /// 駐車空き台数
-        /// </summary>
-        [Column("NU_EMPTY")]
-        public int EmptyCount { get; set; }
-
-        /// <summary>
-        /// 駐車場空き区分
-        /// </summary>
-        [Column("KB_EMPTY")]
-        public string VacantKb { get; set; }
-
-        /// <summary>
-        /// コンストラクタ
-        /// </summary>
-        public ParkingInfo()
-        {
-        }
-    }
-
-    #endregion
-
-    /// <summary>
-    /// エリア空き情報取得
-    /// </summary>
     public class ParkingAreaService : BaseService<L3ServiceContext, L3DbAccessContext>, IParkingAreaService
     {
+        #region 定数
         /// <summary>
         /// 機能ID
         /// </summary>
-        private readonly string FUNC_ID = "AC9L30408";
+        private readonly string FUNC_ID = "AC9L30401";
+        #endregion
 
+        #region 変数
+        #endregion
+
+        #region コンストラクタ
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -120,53 +64,64 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             : base(context)
         {
         }
+        #endregion
 
         #region メソッド
         /// <summary>
-        /// 駐車エリアマスタと現在の各エリアの登録実績から空き状況を返却する。
+        /// 駐車場エリア登録
         /// </summary>
         /// <param name="ck">共通キークラス</param>
-        /// <returns>駐車場空き情報クラス</returns>
-        public List<ParkingInfo> Get(CommonKey ck)
+        /// <param name="arg">駐車場エリアクラス</param>
+        /// <returns>処理結果</returns>
+        public int SetParkingArea(CommonKey ck, ParkingAreaInfo arg)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
             // 入力チェック
-            IsParameter(ck);
+            IsParameter(ck, arg);
 
-            // 登録されている駐車エリアの情報と駐車エリアの使用状況を取得する
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetParkingArea"));
-            List<AC9L30408_DTO> dtoList = this.DbContext.parkingArea.GetParkingArea(ck.KaisyaCd, ck.TenpoCd);
+            // 車両IDに紐づく更新情報を取得
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, "-GetVehicleInfo"));
+            AC9L30401_DTO vehicleInfo = DbContext.parkingArea.GetVehicleInfo(ck.KaisyaCd, arg.VclCd, arg.NextParkingArea);
 
-            var list = new List<ParkingInfo>();
-            DbUtil.SetDTOListValueFromDTOList<ParkingInfo, AC9L30408_DTO>(list, dtoList);
-
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-            return list;
+            return ReturnCode.SUCCESS;
         }
 
+        #region プライベートメソッド
         /// <summary>
         /// 入力チェック
         /// </summary>
         /// <param name="ck">共通キークラス</param>
-        private void IsParameter(CommonKey ck)
+        /// <param name="arg">駐車場エリアクラス</param>
+        private void IsParameter(CommonKey ck, ParkingAreaInfo arg)
         {
             // CommonKey
             if (ck == null)
             {
-                throw new ArgumentException("Argment Err (" + FUNC_ID + ":Set CommonKey)");
+                throw new ArgumentException("Argment Err (" + FUNC_ID + ":IsParameter CommonKey)");
             }
             // 会社コード
-            if (Util.IsNullOrEmpty(ck.KaisyaCd, true))
+            if (string.IsNullOrEmpty(ck.KaisyaCd))
             {
-                throw new ArgumentException("Argment Err (" + FUNC_ID + ":Set KaisyaCd)");
+                throw new ArgumentException("Argment Err (" + FUNC_ID + ":IsParameter KaisyaCd)");
             }
             // 店舗コード
-            if (Util.IsNullOrEmpty(ck.TenpoCd, true))
+            if (string.IsNullOrEmpty(ck.TenpoCd))
             {
-                throw new ArgumentException("Argment Err (" + FUNC_ID + ":Set TenpoCd)");
+                throw new ArgumentException("Argment Err (" + FUNC_ID + ":IsParameter TenpoCd)");
             }
+            // 駐車場エリアクラス
+            if (arg == null)
+            {
+                throw new ArgumentException("Argment Err (" + FUNC_ID + ":IsParameter ParkingAreaInfo)");
+            }
+            //
+            if (string.IsNullOrEmpty(arg.NextParkingArea))
+            {
+                throw new ArgumentException("Argment Err (" + FUNC_ID + ":IsParameter NextParkingArea)");
+            }
+
         }
+        #endregion
+
         #endregion
     }
 }

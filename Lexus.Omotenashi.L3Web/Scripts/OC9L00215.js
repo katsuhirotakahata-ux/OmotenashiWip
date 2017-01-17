@@ -161,6 +161,8 @@ OC9L00215.GetSameTenpoAreaChipCnt = function () {
 
             if (data > 0) {
                 var dlg = $('#OC9L00215-confirm-dialog').dialog({
+                    dialogClass: 'OC9L00215-dialog-frame',
+                    title: 'Confirm',
                     resizable: false,
                     height: "auto",
                     width: 400,
@@ -205,9 +207,21 @@ OC9L00215.SetCallbackIsMargeChip = function (func) {
     OC9L00215.CallbackIsMargeChip = func;
 }
 
+
 /**
  * 初期描画
  */
+OC9L00215.setData = function (data, cdKaisya, cdTenpo, cstmrId, rttId, chipNo) {
+
+    /* Load時のパラメータ保持 */
+    OC9L00215.cdKaisya = cdKaisya;
+    OC9L00215.cdTenpo = cdTenpo;
+    OC9L00215.rttId = rttId;
+    OC9L00215.chipNo = chipNo;
+
+    OC9L00215._setModel(data);
+}
+
 OC9L00215._setModel = function (data) {
 
     // テーブル情報を保持する
@@ -530,6 +544,8 @@ OC9L00215._getModel = function () {
             IsAreaChange: false,
             cdTArea: null,
             cdTableNo: null,
+            prevCdTArea: null,
+            prevCdTableNo: null,
             kbTeicya: "0"
         },
         visitorMemo: []
@@ -538,6 +554,9 @@ OC9L00215._getModel = function () {
     // テーブル情報セット
     ret.wrtData.cdTArea = $('#OC9L00215_ddArea option:selected').val();
     ret.wrtData.cdTableNo = $('#OC9L00215_ddTable option:selected').val();
+
+    ret.wrtData.prevCdTArea = OC9L00215.InitCdTArea;
+    ret.wrtData.prevCdTableNo = OC9L00215.InitNoTable;
 
     if ((ret.wrtData.cdTArea != OC9L00215.InitCdTArea) || (ret.wrtData.cdTableNo != OC9L00215.InitNoTable)) {
         ret.wrtData.IsAreaChange = true;

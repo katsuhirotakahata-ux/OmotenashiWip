@@ -170,6 +170,47 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return ResultCode.Success;
         }
+
+
+        /// <summary>
+        /// 来店客リストよりメインとなる顧客IDを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>メイン顧客の顧客ID</returns>
+        public decimal GetRaitenKyakuMeinKyakuId(decimal raitenTutiId)
+        {
+            return this.DbContext.ReceptionRepository.GetRaitenKyakuMeinKyakuId(raitenTutiId);
+        }
+
+        /// <summary>
+        /// 戻り先の受付ｽﾃｰﾀｽを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>戻り先の受付ｽﾃｰﾀｽ</returns>
+        public string GetUndoUketukeStatus(decimal raitenTutiId)
+        {
+            TVWL225TDTO dto = this.DbContext.ReceptionRepository.GetRaitenTutiData(raitenTutiId);
+
+            // 「お出迎えスタッフコード」「受付時来店目的コード」が共に設定されている場合、受付ｽﾃｰﾀｽ「20：ウォッチ受付済」を返却
+            if (!string.IsNullOrWhiteSpace(dto.CdWelst) && !string.IsNullOrWhiteSpace(dto.CdUmokuteki))
+            {
+                return L2Constant.TVWL225TConst.CD_UKEST.WatchReceptioComplete;
+            }
+
+            //「お出迎えスタッフコード」のみ設定されている場合、受付ｽﾃｰﾀｽ「10：お出迎え中」を返却
+            if (!string.IsNullOrWhiteSpace(dto.CdWelst) && string.IsNullOrWhiteSpace(dto.CdUmokuteki))
+            {
+                return L2Constant.TVWL225TConst.CD_UKEST.Welcome;
+            }
+
+            //「受付時来店目的コード」のみ設定されている場合、受付ｽﾃｰﾀｽ「00：未処理」を返却
+            if (string.IsNullOrWhiteSpace(dto.CdWelst) && !string.IsNullOrWhiteSpace(dto.CdUmokuteki))
+            {
+                return L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+            }
+
+            return L2Constant.TVWL225TConst.CD_UKEST.Untreated;
+        }
         #endregion
     }
 }

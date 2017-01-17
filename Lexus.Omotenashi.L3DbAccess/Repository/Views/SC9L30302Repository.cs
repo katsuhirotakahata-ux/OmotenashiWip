@@ -344,7 +344,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         {
             using (var cmd = Connection.CreateCommand())
             {
-                var chipKeysStr = string.Join(",", chipKeys.Select(key => String.Format("({0}, {1})", key.CdRtt, key.ChipNo)));
                 cmd.CommandText =
                     @"-- お客様行先管理画面(SC9L30302)
                       SELECT
@@ -361,7 +360,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L301T.KB_THUYO,
                         
                         L225T.CD_RTT,
-                        L225T.DT_UKETSIKE,
+                        L225T.DT_KENTI AS DT_UKETSIKE,
                         L225T.NO_NOSEIRI,
                         L225T.CD_CSTMR,
                         L225T.KB_ONAJI,     -- お客様名同一フラグ
@@ -413,8 +412,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         --L010T.MJ_SKAOIMG,
                         L010T.MJ_RTMEMO,
 
-                        T1.DD_HKYOTEI,   -- 引渡年月日
-                        T1.TM_HKYOTEI    -- 引渡時間
+                        L101T.DD_HKYOTEI,   -- 引渡年月日
+                        L101T.TM_HKYOTEI    -- 引渡時間
                       FROM
                         (SELECT
                            TVWL310T.CD_KAISYA,
@@ -470,21 +469,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       ON
                         L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
                       LEFT JOIN
-                        (SELECT
-                           L101T.CD_CSTMR,
-                           L101T.DD_HKYOTEI,
-                           L101T.TM_HKYOTEI
-                         FROM
-                           TVWL101T L101T
-                         WHERE
-                               L101T.DT_YOYAKU = :yoyakuDt) T1
+                        TVWL101T L101T
                       ON
-                        L310T.CD_CSTMR = T1.CD_CSTMR";
+                        L225T.CD_YOYAKU = L101T.CD_YOYAKU";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":kbDelete", L3Constant.DB.KB_DELETE.NO_DELETE));
-                cmd.Parameters.Add(new OracleParameter(":yoyakuDt", DateTime.Now.ToString("yyyyMMdd")));
                 cmd.Parameters.Add(new OracleParameter(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN)));
 
                 var dt = new DataTable();
@@ -804,16 +795,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       SELECT
                         L310T.CD_RTT,
                         L310T.NO_RCHIP,
-                        T1.CNT,
-                        T1.CNT2
+                        T1.CNT
                       FROM
                         TVWL310T L310T
                       LEFT JOIN
                         (SELECT
                            L227T.CD_RTT AS RT,
-                           COUNT(l227T.CD_CSTMR) AS CNT,
-                           COUNT(CASE WHEN NVL(KB_THUYO, '1') = :necessary THEN 1
-                                 ELSE NULL END) CNT2
+                           COUNT(CASE WHEN NVL(L301T.KB_THUYO, '1') = :necessary
+                                 THEN 1 ELSE NULL END) AS CNT
                          FROM
                            TVWL227T L227T
                          LEFT JOIN
@@ -841,7 +830,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             var result = new ConcurrentDictionary<ChipKey, bool>();
             foreach(DataRow row in dt.AsEnumerable())
             {
-                result[new ChipKey((decimal)row["CD_RTT"], (decimal)row["NO_RCHIP"])] = row["CNT"] != row["CNT2"];
+                result[new ChipKey((decimal)row["CD_RTT"], (decimal)row["NO_RCHIP"])] =
+                    row["CNT"] != DBNull.Value ? (decimal)row["CNT"] == 0 : false;
             }
             return result;
         }

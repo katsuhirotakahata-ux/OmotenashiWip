@@ -102,6 +102,27 @@ OC9L00211.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, yoyakuDate, tabName
 };
 
 /**
+ * 留意事項を設定します。
+ * @param {object} data - 留意事項情報
+ * @param {string} kaisyaCd - 会社コード
+ * @param {string} tenpoCd - 店舗コード
+ * @param {number} vclCd - 車両ID
+ * @param {number} cstmrCd - 顧客ID
+ * @param {string} yoyakuDate - ストール予約メモを取得する日付(未指定の場合は当日)
+ * @param {string} tabName - 初期状態で表示するタブ名
+ */
+OC9L00211.setData = function(data, kaisyaCd, tenpoCd, vclCd, cstmrCd, yoyakuDate, tabName) {
+  OC9L00211.kaisyaCd = kaisyaCd;
+  OC9L00211.tenpoCd = tenpoCd;
+  OC9L00211.vclCd = vclCd;
+  OC9L00211.cstmrCd = cstmrCd;
+  OC9L00211.setYoyakuDate(yoyakuDate);
+  OC9L00211.activeTab(tabName);
+
+  OC9L00211.setCautionList(data);
+};
+
+/**
  * 留意事項を保存します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */

@@ -1,11 +1,4 @@
-﻿using Lexus.Omotenashi.Common.DbUtil.Attribute;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Text.RegularExpressions;
 
 namespace Lexus.Omotenashi.L3Biz.Common
 {
@@ -35,11 +28,32 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// <summary>
         /// stringのnull値を文字列に変換
         /// </summary>
-        /// <param name="str"></param>
-        /// <returns></returns>
         public static string GetStringNullOrValue(string str)
         {
             return (str == null ? "null" : str);
+        }
+
+        /// <summary>
+        /// 短縮形車名の正規表現
+        /// </summary>
+        private static Regex vnPattern = new Regex("^[a-zA-Z]+");
+
+        /// <summary>
+        /// 車名から短縮形を取得
+        /// </summary>
+        /// <param name="longName"></param>
+        /// <returns></returns>
+        public static string GetShortenVehicleModelName(string longName)
+        {
+            var match = vnPattern.Match(longName);
+            if (match.Success)
+            {
+                return match.Value;
+            }
+            else
+            {
+                return longName;
+            }
         }
     }
 }

@@ -243,10 +243,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="NotifyVisitID">来店通知ID</param>
         /// <param name="UMokuteki">受付時来店目的名称</param>
         /// <param name="CdUMokuteki">来店目的コード</param>
+        /// <param name="MjMem">メモ</param>
         /// <returns>処理結果コード</returns>
         /// <exception cref="ArgumentException">引数エラーの場合に送出する</exception>
         /// <exception cref="ApplicationException">DB更新エラーの場合に送出する</exception>
-        public string UpdateMokuteki(decimal NotifyVisitID, string UMokuteki, string CdUMokuteki)
+        public string UpdateMokuteki(decimal NotifyVisitID, string UMokuteki, string CdUMokuteki, string MjMem = "")
         {
             // 来店通知ID
             if (NotifyVisitID == 0)
@@ -265,7 +266,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             // 来店通知の目的情報を更新
-            this.DbContext.NotifyVisitInfomation.UpdateMokutekiInfo(NotifyVisitID, CdUMokuteki, UMokuteki);
+            this.DbContext.NotifyVisitInfomation.UpdateMokutekiInfo(NotifyVisitID, CdUMokuteki, UMokuteki, MjMem);
 
             return ResultCode.Success;
         }
@@ -292,7 +293,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             //引数.Yotei　を　来店目的コード、予約日時の昇順でソートする
-            var sortYotei = Yotei.OrderBy(t => t.CdMokuteki).ThenBy(t => t.DtYoyaku);
+            var sortYotei = Yotei.OrderBy(t => t.CdMokuteki).ThenBy(t => t.DtYoyaku).ThenBy(t => t.TmYotei);
 
             string yoyakuCd = string.Empty; 
             string yoyakuFg = string.Empty; 

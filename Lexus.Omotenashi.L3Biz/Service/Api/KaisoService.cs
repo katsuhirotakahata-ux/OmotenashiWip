@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <summary>
         /// 来店通知ＩＤ
         /// </summary>
-        public decimal? rttId { get; set; }
+        public decimal? rttCd { get; set; }
 
         /// <summary>
         /// 回送指示区分
@@ -240,7 +240,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Set Begin. kaisyaCd:{0}, tenpoCd:{1}, vclId:{2}, rttCd:{3}, operationKb:{4}, syainCd:{5}"
-                                              , ck.KaisyaCd, ck.TenpoCd, Siji.vclId, Siji.rttId, Siji.operationKb, Siji.syainCd));
+                                              , ck.KaisyaCd, ck.TenpoCd, Siji.vclId, Siji.rttCd, Siji.operationKb, Siji.syainCd));
 
             // 入力チェック
             if (Util.IsNullOrEmpty(ck.KaisyaCd))　　　         // 会社コード
@@ -307,7 +307,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             KhDto.CdKaisya = ck.KaisyaCd;                  // 会社コード
             KhDto.CdTenpo = ck.TenpoCd;                    // 店舗コード
             KhDto.CdVehicle = Siji.vclId;                  // 車両ＩＤ
-            KhDto.CdRtt = Siji.rttId;                      // 来店通知ＩＤ
+            KhDto.CdRtt = Siji.rttCd;                      // 来店通知ＩＤ
             KhDto.KbKaisoSiji = strSijiHistory;            // 指示区分
             KhDto.CdKaisoOrgParking = dto.cdOrgParking;    // 回送元駐車場エリアコード
             KhDto.CdKaisoDstParking = dto.cdDstParking;    // 回送先駐車場エリアコード

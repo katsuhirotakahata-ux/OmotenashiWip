@@ -370,44 +370,44 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         }
 
-        /// <summary>
-        /// エリア空き情報取得API
-        /// </summary>
-        [HttpGet]
-        public ActionResult TenpoAreaService()
-        {
-            var ck = new CommonKey()
-            {
-                KaisyaCd = UserInfo.CdKaisya,
-                TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
-            };
-            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+        ///// <summary>
+        ///// エリア空き情報取得API
+        ///// </summary>
+        //[HttpGet]
+        //public ActionResult TenpoAreaService()
+        //{
+        //    var ck = new CommonKey()
+        //    {
+        //        KaisyaCd = UserInfo.CdKaisya,
+        //        TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ')
+        //    };
+        //    Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
-            var ret = new List<ParkingInfo>();
-            try
-            {
-                // 更新処理
-                ret = Context.parkingArea.Get(ck);
-            }
-            catch (ArgumentException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (ApplicationException ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
-            catch (Exception ex)
-            {
-                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
-                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
-            }
+        //    var ret = new List<ParkingInfo>();
+        //    try
+        //    {
+        //        // 更新処理
+        //        ret = Context.parkingArea.Get(ck);
+        //    }
+        //    catch (ArgumentException ex)
+        //    {
+        //        Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+        //            , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+        //    }
+        //    catch (ApplicationException ex)
+        //    {
+        //        Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+        //            , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+        //            , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+        //    }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
-            return Json(ret, JsonRequestBehavior.AllowGet);
-        }
+        //    Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+        //    return Json(ret, JsonRequestBehavior.AllowGet);
+        //}
     }
 
 

@@ -1,6 +1,6 @@
 ﻿@using Lexus.Omotenashi.L0Biz.Models
 @{
-    var vmodel = (OC9L00213Model)ViewData["person"];
+    var vmodel = (OC9L00213Model)ViewData["OC9L00213Model"];
     if (vmodel == null)
     {
         vmodel = new OC9L00213Model();
@@ -106,7 +106,7 @@
                         </ul>
                         <ul class="inputRow">
                             <li class="visitorImg">
-                                <img class="faceImg" src="@item.lkaoimgMj" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
+                                <img class="faceImg" src="@Url.Content(@item.lkaoimgMj)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/>
                             </li>
                         </ul>
                     </div>
@@ -238,6 +238,9 @@
     <!-- 同伴者追加 -->
     @Html.Partial("_OC9L00213_FaceAddList", vmodel)
 </div>
+
+<div id="OCPL00213-Info-Message" style="display:none;">コピーチップを作成しました。</div>
+
 <script type="text/javascript">
     $(function () {
         // 半角カナの入力制御

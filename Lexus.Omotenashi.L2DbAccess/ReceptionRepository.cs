@@ -139,6 +139,75 @@ namespace Lexus.Omotenashi.L2DbAccess
             }
             return ret;
         }
+
+        /// <summary>
+        /// 来店客リストよりメインとなる顧客IDを取得する
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>メイン顧客の顧客ID</returns>
+        public decimal GetRaitenKyakuMeinKyakuId(decimal raitenTutiId)
+        {
+            decimal mainCstid = 0;
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT T1.CD_CSTMR ");
+                sql.AppendLine("   FROM TVWL227T T1  ");
+                sql.AppendLine("  INNER JOIN TVWL226T T2  ");
+                sql.AppendLine("     ON T1.CD_KAOTUTI = T2.CD_KAOTUTI  ");
+                sql.AppendLine("  WHERE T1.CD_RTT = :CD_RTT ");
+                sql.AppendLine("  ORDER BY  ");
+                sql.AppendLine("        T1.CD_RTT  ");
+                sql.AppendLine("      , T1.KB_ZOKUGARA  ");
+                sql.AppendLine("      , T1.DT_SAKUSEI  "); 
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", raitenTutiId);
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+
+                if (dt.Rows.Count > 0)
+                {
+                    mainCstid = (decimal)dt.Rows[0]["CD_CSTMR"];
+                }
+            }
+            return mainCstid;
+        }
+
+        /// <summary>
+        /// 来店通知情報を取得
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public TVWL225TDTO GetRaitenTutiData(decimal raitenTutiId)
+        {
+            TVWL225TDTO dto = new TVWL225TDTO();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL225T ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", raitenTutiId);
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, command);
+                CommonUtil.SetDTOValueFromDataTable(dto, dt);
+            }
+
+            return dto;
+        }
+        
         #endregion
 
         #region 非公開メソッド
@@ -163,8 +232,19 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , CD_UMOKUTEKI = :CD_MOKUTEKI ");
                 sql.AppendLine("      , MJ_UMOKUTEKI = :MJ_MOKUTEKI ");
                 sql.AppendLine("      , KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
-                sql.AppendLine("      , DD_UMODORI = :DD_MODORI ");
-                sql.AppendLine("      , TM_UMODORI = :TM_MODORI "); 
+
+                if (!string.IsNullOrEmpty(dto.ModoriDate))
+                {
+                    sql.AppendLine("      , DD_UMODORI = :DD_MODORI ");
+                    command.Add(":DD_MODORI", dto.ModoriDate);
+                }
+
+                if (!string.IsNullOrEmpty(dto.ModoriTime))
+                {
+                    sql.AppendLine("      , TM_UMODORI = :TM_MODORI "); 
+                    command.Add(":TM_MODORI", dto.ModoriTime);
+                }
+
                 sql.AppendLine("      , DT_KOSIN = SYSDATE "); 
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA "); 
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -178,8 +258,6 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":CD_MOKUTEKI", dto.RaitenMokutekiCd);
                 command.Add(":MJ_MOKUTEKI", dto.RaitenMokutekiName);
                 command.Add(":KB_UMATIGAISYUTU", dto.MatiazukariKbn);
-                command.Add(":DD_MODORI", dto.ModoriDate);
-                command.Add(":TM_MODORI", dto.ModoriTime);
                 command.Add(":CD_KSNSYA", this.UserId);
                 command.Add(":CD_KSNKINO", this.ProgramId);
                 command.Add(":CD_RTT", dto.RaitenTutiId);

@@ -210,8 +210,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>更新結果</returns>
         public int DeleteCancelVisitChip(decimal RaitenTutiId)
         {
+            string uketukeStatus = this.ServiceContext.ReceptionService.GetUndoUketukeStatus(RaitenTutiId);
+
             // 更新処理
-            return this.DbContext.SC9L20115Repository.DeleteCancelVisitChip(RaitenTutiId);
+            return this.DbContext.SC9L20115Repository.DeleteCancelVisitChip(RaitenTutiId, uketukeStatus);
         }
 
         /// <summary>
@@ -338,8 +340,10 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// <returns>更新結果</returns>
         public int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId)
         {
+            string uketukeStatus = this.ServiceContext.ReceptionService.GetUndoUketukeStatus(RaitenTutiId);
+
             // 更新処理
-            return this.DbContext.SC9L20115Repository.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId);
+            return this.DbContext.SC9L20115Repository.HitutiCancelVisitChip(RaitenTutiId, HtSyaryoId, uketukeStatus);
         }
         
         /// <summary>

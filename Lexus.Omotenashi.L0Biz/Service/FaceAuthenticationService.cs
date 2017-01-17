@@ -7,6 +7,7 @@ using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
@@ -182,6 +183,45 @@ namespace Lexus.Omotenashi.L0Biz.Service
             
             // 顔情報紐づけ解除処理
             this.DbContext.FaceAuthenticationRepository.UnLinkFacePicFromVisitChip(kaisyaCd, tenpoCd, raitenTutiId, kaoTutiId);
+
+            Log.Info(" 来店チップに紐づく顔画像の紐づけ解除処理 終了");
+            return ResultCode.Success;
+        }
+
+        /// <summary>
+        /// 来店チップに紐づく全ての顔画像の紐づけ解除処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>処理結果</returns>
+        /// <exception cref="ArgumentException">引数エラーの場合に送出する。</exception>
+        /// <exception cref="ApplicationException">DB更新エラーの場合に送出する。</exception>
+        public string AllUnLinkFacePicFromVisitChip(string kaisyaCd, string tenpoCd, decimal raitenTutiId)
+        {
+            // ログパラメータ作成
+            string param =
+                string.Format("(param:kaisyaCd=[{0}], tenpoCd=[{1}], raitenTutiId=[{2}])",
+                kaisyaCd, tenpoCd, raitenTutiId);
+
+            Log.Info(" 来店チップに紐づく顔画像の紐づけ解除処理 開始" + param);
+
+            // 来店客リストを取得
+            DataTable dt = this.DbContext.FaceAuthenticationRepository.GetRaitenKyakuList(raitenTutiId);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                return ResultCode.Success;
+            }
+
+            List<TVWL227TDTO> dto = new List<TVWL227TDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+
+            foreach (TVWL227TDTO item in dto)
+            {
+                // 顔情報紐づけ解除処理
+                this.DbContext.FaceAuthenticationRepository.UnLinkFacePicFromVisitChip(kaisyaCd, tenpoCd, raitenTutiId, item.CdKaotuti);
+            }
 
             Log.Info(" 来店チップに紐づく顔画像の紐づけ解除処理 終了");
             return ResultCode.Success;

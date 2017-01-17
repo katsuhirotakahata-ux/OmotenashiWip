@@ -48,6 +48,7 @@
          flex: 0 1 auto;
          height: 100%;
          width: auto;
+         max-width: 96px;
      }
      .L30302-staff-name {
          background: rgba(0, 64, 128, 0.5);
@@ -58,7 +59,7 @@
          right: 0;
          text-align: center;
          width: 100%;
-         z-index: 250;
+         z-index: 98;
      }
      .L30302-blinking {
          animation: blink 1.0s ease-in-out infinite alternate;
@@ -68,6 +69,14 @@
      @keyframes blink{
          0% {opacity:0;}
          100% {opacity:1;}
+     }
+     .L30302-cancel-blinking {
+         animation: cancel 0s ;
+         -moz-animation: cancel 0s ;
+         -webkit-animation: cancel 0s ;
+     }
+     @keyframes cancel {
+         0% {opacity:1;}
      }
      /* 情報 */
      .L30302-info {
@@ -97,7 +106,7 @@
          justify-content: center;
          margin: 0 5px 0 5px;
          padding: 4px;
-         width: 60%;
+         width: 85%;
      }
      /* ステータス表示ラベル */
      .L30302-status-label {
@@ -140,6 +149,7 @@
      .L30302-row {
          align-items: center;
          display: flex;
+         flex: 1 0 auto;
          flex-direction: row;
          justify-content: space-between;
          margin: 1px;
@@ -159,7 +169,7 @@
          align-content: center;
          display: flex;
          height: 100%;
-         width: 32%;
+         width: 30%;
      }
      .L30302-info-icon {
          align-items: center;
@@ -172,7 +182,6 @@
      }
      .L30302-info-icon-img {
          display: flex;
-         height: 26px;
          margin: 0;
          padding: 0;
          width: 100%;
@@ -184,6 +193,7 @@
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
          ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}"
+         onmousedown="{onMouseDown}"
          style="position: relative;">
         <!-- Loading -->
         <div class="L30302-divLoadingIcon" show="{isLoading}">
@@ -194,7 +204,8 @@
             <!-- 写真 -->
             <div class="L30302-face L30302-face-size">
                     <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
-                         style="width: auto; height: 100%;" draggable="false"/>
+                        style="width: auto; height: 100%;" draggable="false"
+                        onload="{onLoadImg}"/>
             </div>
             <div show="{visitor.scId != ''}" class="L30302-staff-name">
                 <p style="margin: 5px;">{visitor.scName}</p>
@@ -212,27 +223,30 @@
                 </div>
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
-
-                    <!-- 氏名 -->
-                    <div class="L30302-row {rowFontSize}">
-                        <div show="{visitor.newFlag != '1'}">
-                            {visitor.kanaSei} {visitor.kanaMei}
+                    <div class="L30302-row">
+                        <div style="align-content: center; display: flex; flex: 1 0 auto; flex-direction: row; justify-content: space-between;" if="{visitor.newFlag != '1'}">
+                            <div style="display: flex; flex-direction: column;">
+                                <!-- 氏名 -->
+                                <div class="L30302-row {rowFontSize}">
+                                    {visitor.kanaSei} {visitor.kanaMei}
+                                </div>
+                                <!-- 使用者名 -->
+                                <div class="L30302-row {rowFontSize}" show="{visitor.same != '1'}">
+                                    {visitor.userSei} {visitor.userMei}
+                                </div>
+                            </div>
+                            <div style="flex: 0 0 auto; align-self: center;"> 様</div>
                         </div>
-                        <div show="{visitor.newFlag != '1'}"> 様</div>
-                        <div show="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}">
+                        <div if="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}"
+                             style="width: 100%;">
                             新規お客様
                         </div>
                     </div>
-                    <!-- 使用者名 -->
-                    <div class="L30302-row {rowFontSize}"
-                         show="{visitor.newFlag != '1' && visitor.same != '1'}">
-                      {visitor.userSei} {visitor.userMei}
-                    </div>
                     <div class="L30302-row {rowFontSize}">
-                        <span style="overflow: hidden; width: 40%; text-align: left;">
+                        <span style="overflow: hidden; width: 36%; text-align: left;">
                             {visitor.vehicle}
                         </span>
-                        <span style="overflow: hidden; width: 18%; text-align: center;">
+                        <span style="overflow: hidden; width: 22%; text-align: center;">
                             {visitor.number}
                         </span>
                         <span style="overflow: hidden; width: 42%; text-align: right;">
@@ -281,330 +295,382 @@
     </div>
 
     <script>
-     var self = this;
-     self.app = riot.mixin('App');
+    var self = this;
+    self.app = riot.mixin('App');
 
-     /// 内部処理
+    /// 内部処理
 
-     /**
-      * ステータスコードに対応するステータス背景色を取得
-      * @param {string} code - ステータス区分
-      */
-     self.getStatusColor = function(code) {
-         if (!L3Common.isNullOrEmpty(self.visitor.isTaiten) && self.visitor.isTaiten) {
-            return 'L30302-status-complete';
-         }
-         self.updateAlertStatus();
-
-         if (code == '30') {
-             // 来店目的が商談の場合
-             if (self.app.areas[self.areaCd].category == '04') {
-                 return 'L30302-status-normal';
-             }
-             else {
-                 return 'L30302-status-wait';
-             }
-         }
-         else {
-             if (self.isIncomplete) {
-                 // 遅延
-                 return 'L30302-status-delay';
-             }
-             else if (self.isDelayWarning) {
-                 // 警告
-                 return 'L30302-status-warning';
-             }
-             else {
-                 // 正常
-                 return 'L30302-status-wait';
-             }
-         }
-     };
-
-     /**
-      * TODO警告状態更新
-      */
-     self.updateAlertStatus = function() {
-         var targetDate = self.visitor.hkDate;
-         if (app.isTakaoka && self.visitor.statusCode == '20' && self.area.category == '03') {
-             // 高岳での洗車・外出の場合は戻り時間を納期として利用する
-             targetDate = self.visitor.outsideDate;
-         }
-         
-         if (L3Common.isNullOrEmpty(targetDate)) {
-             // 引き渡し予定時間が空の場合は通常表示
-             self.isDelayWarning = false;
-             self.isIncomplete = false;
-             self.visitor.isAlert = false;
-             return;
-         }
-
-         var now = new Date();
-         var deadline = new Date(parseInt(targetDate.replace("/Date(", "").replace(")/",""), 10));
-
-         if (now.getTime() >= deadline.getTime()) {
-             // 遅延
-             self.isDelayWarning = false;
-             self.isIncomplete = true;
-             self.visitor.isAlert = self.visitor.isConfirmComplete == '0';
-         }
-         else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
-             // 警告
-             self.isDelayWarning = true;
-             self.isIncomplete = false;
-             self.visitor.isAlert = self.visitor.isConfirmDelay == '0';
-         }
-         else {
-             // 正常
-             self.isDelayWarning = false;
-             self.isIncomplete = false;
-             self.visitor.isAlert = false;
-         }
-     };
-
-     /**
-      * 更新
-      */
-     self.refresh = function() {
-         self.visitor = self.app.getVisitorInfo(self.id, self.no);
-         self.isLoading = self.visitor.isLoading;
-
-         self.inTime = L3Common.formatDate(
-             new Date(parseInt(self.visitor.entryDate.replace("/Date(", "").replace(")/",""), 10)),
-             'hh:mm');
-         if (!L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
-             self.outTime = L3Common.formatDate(
-                 new Date(parseInt(self.visitor.outsideDate.replace("/Date(", "").replace(")/",""), 10)),
-                 'hh:mm');
-         } else {
-             self.outTime = '--:--';
-         }
-
-         if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
-            self.rowFontSize = 'L30302-name-display-normal'
-         }
-         else {
-            self.rowFontSize = 'L30302-name-display-small'
-         }
-
-         if (self.visitor.chipType == '1') {
-             self.chipColor = 'L3-Chip-Color-Normal';
-         }
-         else if (self.visitor.chipType == '2') {
-             self.chipColor = 'L3-Chip-Color-Child';
-         }
-
-         // 作業ステータス設定
-         if (!L3Common.isNullOrEmpty(self.visitor.statusCode)) {
-             //self.statusColor = self.getStatusColor(self.visitor.statusCode);
-             self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-             if (self.statusColorTimer != undefined) {
-                 window.clearInterval(self.statusColorTimer);
-             }
-             self.statusColorTimer = window.setInterval(function() {
-                 //self.statusColor = self.getStatusColor(self.visitor.statusCode);
-                 self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-                 self.update();
-             }, 1000);
-         }
-         else {
-             self.statusColor = 'L30302-status-complete';
-         }
-
-         if (L3Common.isNullOrEmpty(self.visitor.purpose)) {
-            self.visitor.purpose = ' ';
-         }
-
-         self.update();
-     };
-
-     ///
-
-     /// プロパティ
-
-     /**
-      * 来店通知ID
-      * @type {number}
-      */
-     self.id = 0;
-     /**
-      * チップNo
-      * @type {number}
-      */
-     self.no = 1;
-     /**
-      * 店内エリアコード
-      * @type {string}
-      */
-     self.areaCd = '';
-     /**
-      * ステータス背景色クラス名
-      * @type {string}
-      */
-     self.statusColor = '';
-     /**
-      * 来店者情報
-      * @type {Visitor}
-      */
-     self.visitor = {};
-     /**
-      * ステータス背景色変更タイマーID
-      * @type {number}
-      */
-     self.statusColorTimer = undefined;
-     /**
-      * 自動呈茶指示タイマーID
-      * @type {number}
-      */
-     self.teaServingTimer = undefined;
-     /**
-      * 遅延警告フラグ
-      * @type {bool}
-      */
-     self.isDelayWarning = false;
-     /**
-      * 遅延フラグ
-      * @type {bool}
-      */
-     self.isIncomplete = false;
-     /**
-      * チップ背景色クラス名
-      * @type {string}
-      */
-     self.chipColor = '';
-     /**
-      * 受付時間表示
-      * @type {string}
-      */
-     self.inTime = '';
-     /**
-      * 引き渡し予定時間表示
-      * @type {string}
-      */
-     self.outTime = '';
-
-     ///
-
-     // プロパティ設定
-     self.id = opts.rttid;       // 来店通知ID
-     self.no = opts.chipno;      // チップNo
-     self.areaCd = opts.areacd;  // エリアコード
-
-     /// イベントハンドラ
-
-     /**
-      * ドラッグ開始イベントハンドラ
-      */
-     self._onDragStart = function(e) {
-         self.app.setDragging(true);
-         // 有効とする操作を指定
-         e.dataTransfer.effectAllowed = 'move'
-         var data = {
-             type: 'visitor',
-             areaCd: self.areaCd,
-             rttId: self.id,
-             chipNo: self.visitor.chipNo,
-             chipType: self.visitor.chipType,
-             cstmr: self.visitor.cstmrId
-         }
-         // IEだと"text/plain"を指定すると例外が発生する
-         //e.dataTransfer.setData("text/plain", JSON.stringify(data));
-         e.dataTransfer.setData('text', JSON.stringify(data));
-         e.stopPropagation();
-         //e.preventDefault();
-
-         return true;
-     }
-
-     /**
-      * ドラッグ終了イベントハンドラ
-      */
-     self._onDragEnd = function(e) {
-         self.app.setDragging(false);
-         self.app.ev.trigger('UpdateAll');
-     }
-
-     /**
-      * ドラッグエンターイベントハンドラ
-      */
-     self._onDragEnter = function(e) {
-         if (e.dataTransfer.effectAllowed == 'link') {
-             e.stopPropagation();
-             e.preventDefault();
-         }
-         else if (e.dataTransfer.effectAllowed == 'move') {
-             return false;
-         }
-         else {
-             return true;
-         }
-     }
-
-     /**
-      * ドロップイベントハンドラ
-      */
-     self._onDrop = function(e) {
-         // データ取得
-         var text = e.dataTransfer.getData('text');
-         // テキスト形式のデータをパース
-         var data = JSON.parse(text);
-
-         // SCチップからのドロップを判定
-         if ('scId' in data) {
-             var arg = {
-                 rttId: self.id,
-                 scId: data.scId,
-                 scName: data.scName
-             };
-             self.app.ev.trigger('BindStaff', arg);
-         }
-
-         // イベント処理を終了し親の要素に処理を渡さない
-         return false;
-     };
-
-     /**
-      * クリックイベントハンドラ
-      */
-     self._onclick = function(e) {
-         var arg = {
-             rttId: self.id,
-             chipNo: self.no
-         }
-         // お客様詳細ポップアップ
-         self.app.ev.trigger('PopupVisitorDetail', arg);
-     }
-
-     /**
-      * ステータス表示クリックイベントハンドラ
-      */
-     self._onStatusClick = function(e) {
-         var todo = '0';
-         if (self.isIncomplete) {
-            todo = '1';
-         }
-         self.app.ev.trigger('SetTodoStatus',
-         {
-                 rttId: self.id,
-                 category: todo
-         });
-         e.preventDefault();
-         e.stopPropagation();
-         return false;
-     }
-
-     /**
-      * チップ更新
-      */
-     self.app.ev.on('UpdateChip', function(arg) {
-         if (self.id == arg.rttId && self.no == arg.chipNo) {
-             self.refresh();
+    /**
+     * ステータスコードに対応するステータス背景色を取得
+     * @param {string} code - ステータス区分
+     */
+    self.getStatusColor = function(code) {
+        if (!L3Common.isNullOrEmpty(self.visitor.isTaiten) && self.visitor.isTaiten) {
+           return 'L30302-status-complete';
         }
-     })
+        self.updateAlertStatus();
 
-     ///
+        if (code == '30') {
+            // 来店目的が商談の場合
+            if (self.app.areas[self.areaCd].category == '04') {
+                return 'L30302-status-normal';
+            }
+            else {
+                return 'L30302-status-wait';
+            }
+        }
+        else {
+            if (self.isIncomplete) {
+                // 遅延
+                return 'L30302-status-delay';
+            }
+            else if (self.isDelayWarning) {
+                // 警告
+                return 'L30302-status-warning';
+            }
+            else {
+                // 正常
+                return 'L30302-status-wait';
+            }
+        }
+    };
 
-     self.updateAlertStatus();
-     self.refresh();
+    /**
+     * TODO警告状態更新
+     */
+    self.updateAlertStatus = function() {
+        var targetDate = self.visitor.hkDate;
+        if (app.isTakaoka && self.visitor.statusCode == '20' && self.area.category == '03') {
+            // 高岳での洗車・外出の場合は戻り時間を納期として利用する
+            targetDate = self.visitor.outsideDate;
+        }
+
+        if (L3Common.isNullOrEmpty(targetDate)) {
+            // 引き渡し予定時間が空の場合は通常表示
+            self.isDelayWarning = false;
+            self.isIncomplete = false;
+            self.visitor.isAlert = false;
+            return;
+        }
+
+        var now = new Date();
+        var deadline = L3Common.toDateFromCSStr(targetDate);
+
+        if (now.getTime() >= deadline.getTime()) {
+            // 遅延
+            self.isDelayWarning = false;
+            self.isIncomplete = true;
+            self.visitor.isAlert = self.visitor.isConfirmComplete == '0';
+        }
+        else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
+            // 警告
+            self.isDelayWarning = true;
+            self.isIncomplete = false;
+            self.visitor.isAlert = self.visitor.isConfirmDelay == '0';
+        }
+        else {
+            // 正常
+            self.isDelayWarning = false;
+            self.isIncomplete = false;
+            self.visitor.isAlert = false;
+        }
+    };
+
+    /**
+     * 更新
+     */
+    self.refresh = function() {
+        self.visitor = self.app.getVisitorInfo(self.id, self.no);
+        self.isLoading = self.visitor.isLoading;
+
+        // 受付時間
+        self.inTime = L3Common.formatDate(
+            L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
+
+        // 退店予定時間
+        if (!L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
+        
+            var cnvDate = L3Common.toDateFromCSStr(self.visitor.outsideDate);
+            var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
+            var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
+            
+            if (dispTime > today){
+              self.outTime = L3Common.formatDate( cnvDate, 'MM/dd');
+            } else {
+              self.outTime = L3Common.formatDate( cnvDate, 'hh:mm');
+            }
+        } else if (!L3Common.isNullOrEmpty(self.visitor.hkDate)) {
+        
+            var cnvDate = L3Common.toDateFromCSStr(self.visitor.hkDate);
+            var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
+            var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
+            
+            if (dispTime > today){
+              self.outTime = L3Common.formatDate( cnvDate, 'MM/dd');
+            } else {
+              self.outTime = L3Common.formatDate( cnvDate, 'hh:mm');
+            }
+        } else {
+            self.outTime = '--:--';
+        }
+
+        if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
+           self.rowFontSize = 'L30302-name-display-normal'
+        }
+        else {
+           self.rowFontSize = 'L30302-name-display-small'
+        }
+
+        // チップ背景色
+        if (self.visitor.chipType == '1') {
+            self.chipColor = 'L3-Chip-Color-Normal';
+        }
+        else if (self.visitor.chipType == '2') {
+            self.chipColor = 'L3-Chip-Color-Child';
+        }
+
+        // 作業ステータス設定
+        if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
+            self.statusColor = self.getStatusColor(self.visitor.purposeCode);
+            if (self.statusColorTimer != undefined) {
+                window.clearInterval(self.statusColorTimer);
+            }
+            self.statusColorTimer = window.setInterval(function() {
+                self.statusColor = self.getStatusColor(self.visitor.purposeCode);
+                self.update();
+            }, 1000);
+        }
+        else {
+            self.statusColor = 'L30302-status-complete';
+        }
+
+        if (L3Common.isNullOrEmpty(self.visitor.purpose)) {
+           self.visitor.purpose = ' ';
+        }
+
+        self.update();
+    };
+
+    ///
+
+    /// プロパティ
+
+    /**
+     * 来店通知ID
+     * @type {number}
+     */
+    self.id = 0;
+    /**
+     * チップNo
+     * @type {number}
+     */
+    self.no = 1;
+    /**
+     * 店内エリアコード
+     * @type {string}
+     */
+    self.areaCd = '';
+    /**
+     * ステータス背景色クラス名
+     * @type {string}
+     */
+    self.statusColor = '';
+    /**
+     * 来店者情報
+     * @type {Visitor}
+     */
+    self.visitor = {};
+    /**
+     * ステータス背景色変更タイマーID
+     * @type {number}
+     */
+    self.statusColorTimer = undefined;
+    /**
+     * 自動呈茶指示タイマーID
+     * @type {number}
+     */
+    self.teaServingTimer = undefined;
+    /**
+     * 遅延警告フラグ
+     * @type {bool}
+     */
+    self.isDelayWarning = false;
+    /**
+     * 遅延フラグ
+     * @type {bool}
+     */
+    self.isIncomplete = false;
+    /**
+     * チップ背景色クラス名
+     * @type {string}
+     */
+    self.chipColor = '';
+    /**
+     * 受付時間表示
+     * @type {string}
+     */
+    self.inTime = '';
+    /**
+     * 引き渡し予定時間表示
+     * @type {string}
+     */
+    self.outTime = '';
+
+    ///
+
+    // プロパティ設定
+    self.id = opts.rttid;       // 来店通知ID
+    self.no = opts.chipno;      // チップNo
+    self.areaCd = opts.areacd;  // エリアコード
+    self.visitor = self.app.getVisitorInfo(self.id, self.no);
+
+    /// イベントハンドラ
+
+    self.onMouseDown = function(e) {
+        e.preventUpdate = true;
+
+        if (self.visitor.isAlert && e.buttons > 0) {
+            e.currentTarget.classList.remove('L30302-blinking')
+            e.currentTarget.classList.add('L30302-cancel-blinking')
+            self.update();
+        }
+    };
+
+    /**
+     * ドラッグ開始イベントハンドラ
+     */
+    self._onDragStart = function(e) {
+        console.log('onDragStart');
+        e.preventUpdate = true;
+
+        self.app.setDragging(true);
+        // 有効とする操作を指定
+        e.dataTransfer.effectAllowed = 'move'
+        var data = {
+            type: 'visitor',
+            areaCd: self.areaCd,
+            rttId: self.id,
+            chipNo: self.visitor.chipNo,
+            chipType: self.visitor.chipType,
+            cstmr: self.visitor.cstmrId
+        }
+        // IEだと"text/plain"を指定すると例外が発生する
+        //e.dataTransfer.setData("text/plain", JSON.stringify(data));
+        e.dataTransfer.setData('text', JSON.stringify(data));
+        e.stopPropagation();
+        //e.preventDefault();
+
+        return true;
+    }
+
+    /**
+     * ドラッグ終了イベントハンドラ
+     */
+    self._onDragEnd = function(e) {
+        e.preventUpdate = true;
+
+        if (self.visitor.isAlert) {
+            e.currentTarget.classList.remove('L30302-cancel-blinking')
+            e.currentTarget.classList.add('L30302-blinking')
+        }
+
+        self.app.setDragging(false);
+    }
+
+    /**
+     * ドラッグエンターイベントハンドラ
+     */
+    self._onDragEnter = function(e) {
+        e.preventUpdate = true;
+
+        if (e.dataTransfer.effectAllowed == 'link') {
+            e.stopPropagation();
+            e.preventDefault();
+        }
+        else if (e.dataTransfer.effectAllowed == 'move') {
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+
+    /**
+     * ドロップイベントハンドラ
+     */
+    self._onDrop = function(e) {
+        e.preventUpdate = true;
+
+        // データ取得
+        var text = e.dataTransfer.getData('text');
+        // テキスト形式のデータをパース
+        var data = JSON.parse(text);
+
+        // SCチップからのドロップを判定
+        if ('scId' in data) {
+            var arg = {
+                rttId: self.id,
+                scId: data.scId,
+                scName: data.scName
+            };
+            self.app.ev.trigger('BindStaff', arg);
+        }
+
+        // イベント処理を終了し親の要素に処理を渡さない
+        return false;
+    };
+
+    /**
+     * クリックイベントハンドラ
+     */
+    self._onclick = function(e) {
+        e.preventUpdate = true;
+
+        var arg = {
+            rttId: self.id,
+            chipNo: self.no
+        }
+        // お客様詳細ポップアップ
+        self.app.ev.trigger('PopupVisitorDetail', arg);
+    }
+
+    /**
+     * ステータス表示クリックイベントハンドラ
+     */
+    self._onStatusClick = function(e) {
+        e.preventUpdate = true;
+
+        var todo = '0';
+        if (self.isIncomplete) {
+           todo = '1';
+        }
+        self.app.ev.trigger('SetTodoStatus',
+        {
+                rttId: self.id,
+                category: todo
+        });
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+    }
+
+    self.onLoadImg = function(e) {
+        // 画像サイズが正常に設定されない問題を解決するため
+        // 画像読み込み後に表示を更新する
+        self.refresh();
+    }
+
+    /**
+     * チップ更新
+     */
+    self.app.ev.on('UpdateChip', function(arg) {
+        if (self.id == arg.rttId && self.no == arg.chipNo) {
+            self.refresh();
+       }
+    })
+
+    ///
+
+    self.updateAlertStatus();
     </script>
 </chip>

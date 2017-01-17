@@ -137,10 +137,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             [Column("KN_SIYOMEI")]
             public string UserMei { get; set; }
             /// <summary>
-            /// 来店目的
+            /// 来店通知来店目的
+            /// </summary>
+            [Column("MJ_RTMOKUTEKI")]
+            public string Rtmokuteki { get; set; }
+            /// <summary>
+            /// 受付来店目的
             /// </summary>
             [Column("MJ_UMOKUTEKI")]
-            public string Purpose { get; set; }
+            public string Umokuteki { get; set; }
             /// <summary>
             /// 戻り予定日
             /// </summary>
@@ -314,7 +319,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.KN_SIYOMEI,
                         L225T.DD_UMODORI,
                         L225T.TM_UMODORI,
-                        L225T.MJ_UMOKUTEKI
+                        L225T.MJ_UMOKUTEKI,
+                        L225T.MJ_RTMOKUTEKI
                       FROM
                         TVWL306T L306T
                       LEFT JOIN

@@ -105,10 +105,11 @@ namespace Lexus.Omotenashi.L2Biz.Service
         /// 来店通知情報を更新する
         /// </summary>
         /// <param name="raintenTutiId">来店通知ID</param>
+        /// <param name="UketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns>処理結果</returns>
-        public int UpdateRaitenTuti(decimal raintenTutiId)
+        public int UpdateRaitenTuti(decimal raintenTutiId, string uketukeStatus)
         {
-            return this.DbContext.SC9L20125Repository.UpdateRaitenTuti(raintenTutiId);
+            return this.DbContext.SC9L20125Repository.UpdateRaitenTuti(raintenTutiId, uketukeStatus);
         }
 
         /// <summary>

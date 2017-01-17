@@ -339,8 +339,31 @@ namespace Lexus.Omotenashi.L0DbAccess
             // 来店_客リストを削除
             DeleteTVWL227T(raitenTutiId, kaoTutiId);
 
+            // 顔通知履歴を取得
+            TVWL226TDTO dto = GetTVWL226T(kaoTutiId);
+
+            string kbZyotai = string.Empty;
+            if(dto.CdKaotoroku == 0)
+            {
+                kbZyotai = L2Constant.TVWL226TConst.KB_ZYOUTAI.New;
+            }
+            else
+            {
+                // 顔登録IDが存在する場合は、紐づくおもてなし顧客の有無を判断
+                DataTable omtenashiCstDt = GetOmotenashiKokyaku(dto.CdKaotoroku);
+                if (omtenashiCstDt == null || omtenashiCstDt.Rows.Count == 0)
+                {
+                    kbZyotai = L2Constant.TVWL226TConst.KB_ZYOUTAI.New;
+                }
+                else
+                {
+                    kbZyotai = L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered;
+                }
+
+            }
+
             // 顔通知履歴を更新
-            UpdateTVWL226T(kaoTutiId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+            UpdateTVWL226T(kaoTutiId, kbZyotai);
 
             return 0;
         }
@@ -462,6 +485,34 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return ret;
         }
+
+        /// <summary>
+        /// 来店客リストを取得
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns></returns>
+        public DataTable GetRaitenKyakuList(decimal raitenTutiId)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+                sql.AppendLine(" SELECT * ");
+                sql.AppendLine("   FROM TVWL227T ");
+                sql.AppendLine("  WHERE CD_RTT = :CD_RTT ");
+
+                command.CommandText = sql.ToString();
+
+                // パラメータ構築
+                command.Add(":CD_RTT", raitenTutiId);
+
+                this.Fill(dt, command);
+            }
+            return dt;
+        }
+
         #endregion
 
         #region 非公開関数
@@ -608,12 +659,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                     // 続柄変更無し
                     type = UpdateType.UpdateNotChange;
                 }
-                else if (L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(zokugaraKbn))
+                else if (!L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(befZokugara) &&
+                    L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(zokugaraKbn))
                 {
                     // その他続柄から本人へ変更
                     type = UpdateType.UpdateOtherToPrincipal;
                 }
-                else if (L2Constant.TVWL227TConst.KB_ZOKUGARA.Other.Equals(zokugaraKbn))
+                else if (L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(befZokugara) && 
+                    !L2Constant.TVWL227TConst.KB_ZOKUGARA.Principal.Equals(zokugaraKbn))
                 {
                     // 本人からその他続柄へ変更
                     type = UpdateType.UpdatePrincipalToOther;
@@ -1706,6 +1759,36 @@ namespace Lexus.Omotenashi.L0DbAccess
                 throw new ApplicationException("TVWL013T Delete Error", ex);
             }
             return ret;
+        }
+
+        /// <summary>
+        /// おもてなし顧客を取得
+        /// </summary>
+        /// <param name="CdKaotouroku">顔登録ID</param>
+        /// <returns>おもてなし顧客情報</returns>
+        private DataTable GetOmotenashiKokyaku(decimal CdKaotouroku)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine(" SELECT * ");
+                sb.AppendLine("   FROM TVWL010T ");
+                sb.AppendLine("  WHERE CD_KAOTOROKU = :CD_KAOTOROKU ");
+
+                // パラメータ構築
+                command.Add(":CD_KAOTOROKU", CdKaotouroku);
+
+                command.CommandText = sb.ToString();
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
         }
         #endregion
     }

@@ -78,8 +78,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// 来店通知チップ削除取消処理
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <param name="UketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns>更新結果</returns>
-        int DeleteCancelVisitChip(decimal RaitenTutiId);
+        int DeleteCancelVisitChip(decimal RaitenTutiId, string UketukeStatus);
 
         /// <summary>
         /// 来店通知チップの検索処理
@@ -96,8 +97,9 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// </summary>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <param name="HtSyaryoId">非通知車両ID</param>
+        /// <param name="UketukeStatus">受付ｽﾃｰﾀｽ</param>
         /// <returns>更新結果</returns>
-        int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId);
+        int HitutiCancelVisitChip(decimal RaitenTutiId, decimal HtSyaryoId, string UketukeStatus);
 
         /// <summary>
         /// 顔通知履歴のステータスチェック処理

@@ -312,7 +312,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 decimal cstId = l0Context.FaceAuthenticationService.LinkFacePicToVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KaoTutiId
                     , string.Empty, string.Empty, string.Empty, string.Empty);
 
-                if (DropChipArea == "2")
+                if (DropChipArea == "2" || DropChipArea == "1")
                 {
                     // AC9L30312_来店者情報登録APIの呼び出し
                     l0Context.VisitorService.CreateVisitor(UserInfo.CdKaisya, UserInfo.CdSyozoTen, new decimal[] { cstId });
@@ -323,7 +323,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 // トランザクション終了[コミット]
                 this.Context.Success();
 
-                if (string.Equals(DropChipArea, "2"))
+                if (DropChipArea == "2" || DropChipArea == "1")
                 {
                     // Push通知
                     this.Context.SC9L20115Service.ExecutPush(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, CameraCode.TrimEnd(), TitiId.FacePictureAssign);
@@ -345,6 +345,13 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                     resultCode = appEx.Message;
                     message = Message[Msg.MSG20115001];
+                }
+                else
+                {
+                    Log.Error(appEx.Message);
+                    Log.Error(appEx.StackTrace);
+                    resultCode = "9999";
+                    message = Message[Msg.MSG20115002];
                 }
             }
             catch (Exception e)
@@ -520,12 +527,24 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 L0ServiceContext l0SvcCon = new L0ServiceContext(FUNC_ID, this.Context);
 
+                string ddModori = string.Empty;
+                if (mDate != DateTime.MinValue)
+                {
+                    ddModori = mDate.ToString("yyyyMMdd");
+                }
+
+                string tmModori = string.Empty;
+                if (mTime != DateTime.MinValue)
+                {
+                    tmModori = mTime.ToString("HHmm");
+                }
+                
                 // トランザクション開始
                 this.Context.Start();
 
                 // 受付完了処理
                 resultCode = this.Context.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
-                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, mDate.ToString("yyyyMMdd"), mTime.ToString("HHmm"), UserInfo.CdSyain);
+                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori, UserInfo.CdSyain);
 
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
@@ -533,8 +552,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     l0SvcCon.ReservationsCustomer.Visit(SyaryoId, KokyakuId, RaitenTutiId);
 
                     // AC9L30312_来店者情報登録APIの呼び出し
-                    // TODO: APIの拡張に伴い、コメントアウト
-                    //l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
+                    // 来店客リストよりメインとなる顧客の顧客IDを取得する
+                    decimal mainCstId = this.Context.ReceptionService.GetRaitenKyakuMeinKyakuId(RaitenTutiId);
+                    if (mainCstId == 0)
+                    {
+                        // 取得できない場合は、名義人の顧客IDを指定
+                        // TODO: APIの拡張に伴い、コメントアウト
+                        //l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, KokyakuId);
+                    }
+                    else
+                    {
+                        // 取得できる場合は、メインとなる顧客の顧客IDを指定
+                        // TODO: APIの拡張に伴い、コメントアウト
+                        //l0SvcCon.VisitorService.SetInitStatus(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, mainCstId);
+                    }
 
                     // トランザクション終了[コミット]
                     this.Context.Success();
@@ -600,12 +631,24 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     DateTime.TryParseExact(ModoriDate, "MM/dd", null, System.Globalization.DateTimeStyles.None, out mDate);
                     DateTime.TryParseExact(ModoriTime, "HH:mm", null, System.Globalization.DateTimeStyles.None, out mTime);
 
+                    string ddModori = string.Empty;
+                    if (mDate != DateTime.MinValue)
+                    {
+                        ddModori = mDate.ToString("yyyyMMdd");
+                    }
+
+                    string tmModori = string.Empty;
+                    if (mTime != DateTime.MinValue)
+                    {
+                        tmModori = mTime.ToString("HHmm");
+                    }
+
                     // トランザクション開始
                     this.Context.Start();
 
                     // 受付完了処理
                     resultCode = this.Context.ReceptionService.ReceptionTemporarilyRegister(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId
-                            , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, mDate.ToString("yyyyMMdd"), mTime.ToString("HHmm"));
+                            , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori);
 
                     if (ReceptionService.ResultCode.Success.Equals(resultCode))
                     {
@@ -674,6 +717,9 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 if (this.Context.ReceptionService.ReceptionStatusCheck(RaitenTutiId, uketukeStaus))
                 {
                     // 更新可能な場合
+                    // 削除対象の来店チップに紐づく顔写真の解除処理
+                    l0Context.FaceAuthenticationService.AllUnLinkFacePicFromVisitChip(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId);
+
                     // 来店通知チップ削除処理
                     this.Context.SC9L20115Service.DeleteVisitChip(RaitenTutiId);
 

@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Diagnostics;
 using System.Reflection;
+using System.IO;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
@@ -49,11 +50,32 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             person.ChipNo = ChipNo;
             person.TAreaCd = TAreaCd;
             person.MSG00213001 = Message[Msg.MSG00213001];
-            @ViewData["person"] = person;
+            @ViewData["OC9L00213Model"] = person;
 
             Log.Trace(string.Format("End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
 
             return PartialView("_OC9L00213");
+        }
+
+        /// <summary>
+        /// 来店者情報を読み込みます。
+        /// </summary>
+        /// <param name="KaisyaCode">会社コード</param>
+        /// <param name="TenpoCode">店舗コード</param>
+        /// <param name="RaitenTutiId">来店通知ID</param>
+        /// <returns>来店者情報</returns>
+        public OC9L00213Model GetModel(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, string CustomerId, string ChipNo, string TAreaCd)
+        {
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("Begin. KaisyaCode:{0}, TenpoCode:{1}, RaitenTutiId:{2}, CustomerId:{3}, ChipNo:{4}, TAreaCd:{5}", KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo, TAreaCd));
+
+            L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+            OC9L00213Model person = l0Context.OC9L00213.Load(KaisyaCode, TenpoCode, RaitenTutiId);
+
+            person.ChipNo = ChipNo;
+            person.TAreaCd = TAreaCd;
+            person.MSG00213001 = l0Context.GetMessage.GetMessage(Msg.MSG00213001, KaisyaCode, TenpoCode);
+            return person;
         }
 
         /// <summary>

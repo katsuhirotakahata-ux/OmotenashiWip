@@ -13,9 +13,13 @@
         }
 
         .L30402-capacity {
+            align-items: center;
+            display: flex;
+            justify-content: center;
             border-radius: 5px;
             flex: 0 0 auto;
-            margin: 5px;
+            margin: 8px;
+            height: 85%;
         }
 
         .L30402-capacity-normal {
@@ -34,6 +38,12 @@
             display: flex;
             flex-direction: column;
         }
+        .L30402-vborder {
+            border-color: white;
+            border-left-width: 1px;
+            border-style: solid;
+            height: 90%;
+        }
     </style>
 
     <div class="L3-Drop-Shadow L30402-area-chip"
@@ -43,15 +53,16 @@
         <div class="L30402-flex-center" style="width: 80%;">
             <span class="L30402-font-large">{areaName}</span>
         </div>
-        <span>|</span>
+        <div class="L30402-vborder"></div>
         <div class="L30402-flex-center L30402-capacity {capacityClass}" style="width: 20%;">
-            <span>{rest}</span>
+            <span style="flex: 0 0 auto;">{rest}</span>
         </div>
     </div>
 
     <script>
         var self = this;
         self.app = riot.mixin('App');
+        self.areaCd = opts.area;
         var area = app.areas[opts.area];
         self.areaName = area.areaName;
         self.rest = area.rest;
@@ -76,7 +87,8 @@
         self.onDrop = function(e) {
             var str = e.dataTransfer.getData('text');
             var data = JSON.parse(str);
-            console.log(data);
+            data.toAreaCd = self.areaCd;
+            self.app.ev.trigger('SelectAction', data);
         };
 
         self.onClick = function(e) {

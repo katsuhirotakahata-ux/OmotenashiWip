@@ -79,6 +79,10 @@ var L30402Model;
                  * 車両検索
                  */
                 Search: '',
+                /**
+                 * 動作選択
+                 */
+                Select: ''
             }
         },
 
@@ -204,6 +208,7 @@ var L30402Model;
          */
         self.popupSearch = function () {
             gPushQueue.StopMonitor();
+            // TODO: 車両検索
             var url = L30402Model.Setting.Screen.Search;
             L3Common.openPopup({
                 id: L30402.POPUP,
@@ -216,8 +221,24 @@ var L30402Model;
 
         /**
          * 動作選択ダイアログ表示
+         * @param {string} vclId - 車両ID
+         * @param {string} prev - 移動元駐車場エリアコード
+         * @param {string} next - 移動先駐車場エリアコード
          */
-        self.popupOperationSelect = function() {
+        self.popupOperationSelect = function(vclId, prev, next) {
+            gPushQueue.StopMonitor();
+            // TODO: 動作選択
+            var url = L30402Model.Setting.Screen.Select +
+                '?vclCd=' + vclId +
+                '&prevPArea=' + prev +
+                '&nextPArea=' + next;
+            L3Common.openPopup({
+                id: L30402.POPUP,
+                size: [500, 506],
+                posi: ['25', '35'],
+                src: url,
+                zidx: 999
+            });
         };
 
         /**
@@ -404,13 +425,29 @@ $(function () {
         biz.popupVisitorDetail(L30402Model.Setting.CdKaisya, L30402Model.Setting.CdTenpo, arg.rttId, 1);
     });
 
+    /**
+     * 駐車不可台数
+     */
     app.ev.on('SettingPopup', function () {
         biz.popupSetting();
     });
 
+    /**
+     * 車両検索
+     */
     app.ev.on('SearchPopup', function () {
     });
 
+    /**
+     * 戻る
+     */
     app.ev.on('BackToDetail', function () {
+    });
+
+    /**
+     * 動作選択
+     */
+    app.ev.on('SelectAction', function (arg) {
+        biz.popupOperationSelect(arg.carId, arg.fromAreaCd, arg.toAreaCd);
     });
 });

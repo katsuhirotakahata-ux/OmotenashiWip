@@ -1,11 +1,11 @@
 ﻿using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
-namespace Lexus.Omotenashi.L3DbAccess.DTO
+namespace Lexus.Omotenashi.L0DbAccess.DTO
 {
     /// <summary>
     /// エリア空き情報取得APIのDTO
     /// </summary>
-    public class AC9L30408_DTO
+    public class ParkingArea_DTO
     {
         /// <summary>
         /// 駐車エリアコード

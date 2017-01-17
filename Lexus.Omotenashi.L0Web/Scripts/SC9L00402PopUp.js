@@ -87,6 +87,12 @@ SC9L00402.Cancel = function () {
 SC9L00402.Hide = function () {
     frame.hide();
 
+    // 削除する前にフォーカスをセットする
+    var dummyText = $('<input type="text" />');
+    $('body').append(dummyText);
+    dummyText.focus();
+    dummyText.remove();
+
     setTimeout(function () {
         frame.remove();
     }, 500);

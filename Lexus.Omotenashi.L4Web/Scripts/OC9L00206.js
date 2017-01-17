@@ -120,6 +120,25 @@ OC9L00206.load = function(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd) {
 };
 
 /**
+ * お客様情報を設定します。
+ * @param {object} data - お客様情報
+ * @param {string} kaisyaCd - 会社コード
+ * @param {string} tenpoCd - 店舗コード
+ * @param {number} vclCd - 車両ID
+ * @param {number} cstmrCd - 顧客ID
+ * @param {number} rttCd - 来店通知ID
+ */
+OC9L00206.setData = function(data, kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd) {
+  OC9L00206.kaisyaCd = kaisyaCd;
+  OC9L00206.tenpoCd = tenpoCd;
+  OC9L00206.vclCd = vclCd;
+  OC9L00206.cstmrCd = cstmrCd;
+  OC9L00206.rttCd = rttCd;
+
+  OC9L00206.setPerson(data);
+};
+
+/**
  * お客様情報を保存します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */

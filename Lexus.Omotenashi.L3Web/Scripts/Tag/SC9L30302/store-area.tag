@@ -1,6 +1,6 @@
 <store-area>
     <!-- 店内エリア -->
-    <style scoped>
+    <style>
      :scope {
          box-sizing: border-box;
          display: block;
@@ -60,23 +60,23 @@
         <table class="L30302-table" style="width: 1280px; height: {height * 3}px;">
             <tbody class="L30302-tbody">
                 <tr class="L30302-tr" style="height: {height}px;">
-                    <td class="L30302-td" each="{first}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
-                        <common-area category="01" tarea="{areaCd}"
-                                     style="width: {parent.width * columnSpan}px; height: {maxHeight}px;">
+                    <td class="L30302-td" each="{item in first}" rowSpan="{item.rowSpan}" colSpan="{item.columnSpan}">
+                        <common-area category="01" tarea="{item.areaCd}"
+                                     style="width: {parent.width * item.columnSpan}px; height: {item.maxHeight}px;">
                         </common-area>
                     </td>
                 </tr>
                 <tr class="L30302-tr" style="height: {height}px;">
-                    <td class="L30302-td" each="{second}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
-                        <common-area category="01" tarea="{areaCd}"
-                                     style="width: {parent.width * columnSpan}px; height: {maxHeight}px;">
+                    <td class="L30302-td" each="{item in second}" rowSpan="{item.rowSpan}" colSpan="{item.columnSpan}">
+                        <common-area category="01" tarea="{item.areaCd}"
+                                     style="width: {parent.width * item.columnSpan}px; height: {item.maxHeight}px;">
                         </common-area>
                     </td>
                 </tr>
                 <tr class="L30302-tr" style="height: {height}px;">
-                    <td class="L30302-td" each="{third}" rowSpan="{rowSpan}" colSpan="{columnSpan}">
-                        <common-area category="01" tarea="{areaCd}"
-                                     style="width: {parent.width * columnSpan}px; height: {maxHeight}px;">
+                    <td class="L30302-td" each="{item in third}" rowSpan="{item.rowSpan}" colSpan="{item.columnSpan}">
+                        <common-area category="01" tarea="{item.areaCd}"
+                                     style="width: {parent.width * item.columnSpan}px; height: {item.maxHeight}px;">
                         </common-area>
                     </td>
                 </tr>
@@ -119,7 +119,7 @@
                  else {
                      self.third.push(area);
                  }
-             } 
+             }
          }
          var comp = function(a, b) {
              return a.dispAreaNo[0] - b.dispAreaNo[0];
@@ -131,11 +131,5 @@
      }
 
      self.setData();
-     self.update();
-
-     self.app.ev.on('UpdateAll', function(data) {
-         self.setData();
-         self.update();
-     })
     </script>
 </store-area>

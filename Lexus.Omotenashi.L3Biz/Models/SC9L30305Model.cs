@@ -95,6 +95,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     data.KbRyuui = visitor.FgRyuui;
                     data.CdTodoId = visitor.CdTodoId;
                     data.FgTanjyobi = visitor.FgTanjyobi;
+                    if (!string.IsNullOrEmpty(visitor.DdHkyotei) && !string.IsNullOrEmpty(visitor.TmHkyotei) &&
+                        DateTime.TryParseExact(visitor.DdHkyotei + visitor.TmHkyotei, "yyyyMMddHHmm", new CultureInfo("ja-JP"), DateTimeStyles.None, out dateTime)) {
+                        data.HkDate = dateTime;
+                    }
 
                     List<string> imgList = new List<string>();
                     foreach (var vDTO in visitorImgDTO)
@@ -241,6 +245,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 来店者顔写真
         /// </summary>
         public string MjSkaoimg { get; set; }
+
+        /// <summary>
+        /// 引渡日時
+        /// </summary>
+        public DateTime? HkDate { get; set; }
 
         /// <summary>
         /// 同伴者顔写真リスト

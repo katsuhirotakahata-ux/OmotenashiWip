@@ -105,6 +105,27 @@ OC9L00210.load = function(kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd, tabName) {
 };
 
 /**
+ * ToDoリストを設定します。
+ * @param {object} data - ToDoリスト情報
+ * @param {string} kaisyaCd - 会社コード
+ * @param {string} tenpoCd - 店舗コード
+ * @param {number} todoId - ToDoリストID (無い場合は null)
+ * @param {number} yoyakuId - 予約ID (来店予定と紐付ける情報)
+ * @param {number} rttCd - 来店通知ID (来店通知と紐付ける情報)
+ * @param {string} tabName - 初期状態で表示するタブ名
+ */
+OC9L00210.setData = function(data, kaisyaCd, tenpoCd, todoId, yoyakuId, rttCd, tabName) {
+  OC9L00210.kaisyaCd = kaisyaCd;
+  OC9L00210.tenpoCd = tenpoCd;
+  OC9L00210.todoId = todoId;
+  OC9L00210.yoyakuId = yoyakuId;
+  OC9L00210.rttCd = rttCd;
+  OC9L00210.activeTab(tabName);
+
+  OC9L00210.setTodoList(data);
+};
+
+/**
  * ToDoリストを保存します。
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */

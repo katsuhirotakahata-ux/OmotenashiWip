@@ -30,5 +30,12 @@ namespace Lexus.Omotenashi.L2DbAccess.Interface
         /// <param name="notifyVisitId">来店通知ID</param>
         /// <returns>来店通知情報</returns>
         DataTable GetNotifyVisitInfo(string notifyVisitId);
+        
+        /// <summary>
+        /// 予約情報を取得する
+        /// </summary>
+        /// <param name="yoyakuId">予約ID</param>
+        /// <returns>予約情報</returns>
+        DataTable GetYoyakuInfo(decimal yoyakuId);
     }
 }

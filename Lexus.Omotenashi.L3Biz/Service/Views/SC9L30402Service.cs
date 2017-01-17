@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Models;
@@ -57,7 +58,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            var pi = ServiceContext.parkingArea.Get(ck); 
+            var l0Context = new L0ServiceContext(FUNC_ID, ServiceContext);
+            var pi = l0Context.ParkingAreaService.Get(ck.KaisyaCd, ck.TenpoCd);
             foreach (var row in DbContext.SC9L30402.GetAreaInfo(ck.KaisyaCd, ck.TenpoCd))
             {
                 var item = pi.Single(i => i.CdArea == row.PAreaCd);
@@ -89,10 +91,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 ci.rttId = row.CdRtt;
                 ci.firstName = row.CustomerMei;
                 ci.lastName = row.CustomerSei;
-                ci.carModel = row.CarModel ?? "--";
+                ci.carModel = Util.GetShortenVehicleModelName(row.CarModel) ?? "--";
                 ci.carColor = row.CarColor ?? "--";
                 ci.carNo = row.CarNumber ?? "----";
-                ci.purpose = row.Purpose ?? "--";
+                if (!string.IsNullOrEmpty(row.Umokuteki))
+                {
+                    ci.purpose = row.Umokuteki;
+                }
+                else if (!string.IsNullOrEmpty(row.Rtmokuteki))
+                {
+                    ci.purpose = row.Rtmokuteki.Split('/')[0];
+                }
+                else
+                {
+                    ci.purpose = "--";
+                }
                 ci.status = statuses[0 % statuses.Count()];
                 ci.workStatusCode = row.WorkStatus;
                 ci.date = row.ReturnDate == null ? "----/--" : row.ReturnDate.Insert(6, "/").Insert(4, "/");
@@ -128,7 +141,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 ci.carId = i.VehicleId;
                 ci.firstName = i.CustomerMei;
                 ci.lastName = i.CustomerSei;
-                ci.carModel = i.CarModel;
+                ci.carModel = Util.GetShortenVehicleModelName(i.CarModel);
                 ci.carColor = i.CarColor;
                 ci.carNo = i.CarNumber;
                 ci.purpose = i.Purpose ?? " ";

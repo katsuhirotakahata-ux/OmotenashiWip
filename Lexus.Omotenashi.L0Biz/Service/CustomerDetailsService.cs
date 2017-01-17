@@ -96,6 +96,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         if (user != null)
                         {
                             data.User = new CustomerDetailsPersonInfoModel(user);
+                            if (!string.IsNullOrWhiteSpace(user.MjSkaoimg))
+                            {
+                                string facePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+                                data.KaoImgPath = facePicPath + user.MjSkaoimg.Replace('\\', '/');
+                            }
                         }
                     }
 
@@ -411,6 +416,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         reserve.Checked = false;
                         reserve.CdMokuteki = dto.CdMokuteki;
                         reserve.MjMokuP = dto.MjMokup;
+                        reserve.MjZyuyoMem = dto.MjZyuyomem;
                         data.ReserveList.Add(reserve);
                     }
                 }
@@ -484,7 +490,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     ServiceContext.NotifyVisitInfomationService.UpdateMokuteki(
                         reservation.CdRtt,
                         reservation.ReserveList[0].MjMokuP,
-                        reservation.ReserveList[0].CdMokuteki);
+                        reservation.ReserveList[0].CdMokuteki,
+                        reservation.ReserveList[0].MjZyuyoMem);
                 }
             }
         }

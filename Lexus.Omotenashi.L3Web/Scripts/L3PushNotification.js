@@ -13,10 +13,14 @@
  */
 
 var gPushQueue;                   // mqueue処理
+var log = new L3Log('PushNotification', 'PushNotification');
 
 // Push通知基盤からの受信処理
 function ReceiveXML(aXmlDocument) {
     try {
+        // 受信XMLをログ出力
+        log.info('PUSH', 'ReceiveXML', { xml: aXmlDocument });
+
         // jQueryオブジェクトに変換
         var a = aXmlDocument.trim();
         var xml = $.parseXML(a);
