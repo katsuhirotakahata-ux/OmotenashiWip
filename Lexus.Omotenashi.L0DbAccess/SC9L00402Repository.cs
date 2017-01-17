@@ -695,8 +695,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd"></param>
+        /// <param name="cameraList">除外カメラコードリスト</param>
         /// <returns></returns>
-        public DataTable GetGetoCameraMaster(string kaisyaCd, string tenpoCd)
+        public DataTable GetGetoCameraMaster(string kaisyaCd, string tenpoCd, string[] cameraList)
         {
             DbCommand command = this.Connection.CreateCommand();
 
@@ -710,6 +711,29 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  FROM TVWL201M ");
             sb.AppendLine(" WHERE CD_KAISYA = :CD_KAISYA ");
             sb.AppendLine("   AND CD_TENPO = :CD_TENPO ");
+
+            // 取得除外カメラコード
+            if (cameraList != null && cameraList.Count() != 0)
+            {
+                sb.Append("   AND CD_GETO NOT IN (");
+                for (int i = 0; i < cameraList.Length; i++)
+                {
+                    if (string.IsNullOrEmpty(cameraList[i]))
+                    {
+                        continue;
+                    }
+
+                    if (i == 0)
+                    {
+                        sb.Append("'" + cameraList[i] + "'");
+                    }
+                    else
+                    {
+                        sb.Append(", '" + cameraList[i] + "'");
+                    }
+                }
+                sb.AppendLine(")");
+            }
             sb.AppendLine(" GROUP BY CD_GETO ");
             sb.AppendLine("        , MJ_GCAMERANM ");
             sb.AppendLine("        , CD_PAREA ");
