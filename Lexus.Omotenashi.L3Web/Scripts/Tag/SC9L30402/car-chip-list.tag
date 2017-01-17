@@ -24,7 +24,7 @@
     <!-- タイトル -->
     <div class="L3-Drop-Shadow L30402-area-title">
         <span id="L30402-select-area-title">
-        {(L3Common.isNullOrEmpty(areaName) || areaName == '') ? '------' : areaName}
+            {(L3Common.isNullOrEmpty(areaName) || areaName == '') ? '------' : areaName}
         </span>
     </div>
     <div class="L30402-list-container">
@@ -59,13 +59,21 @@
                 e.preventDefault();
         };
 
+        /**
+         * ドロップ処理
+         */
         self.onDrop = function(e) {
             var str = e.dataTransfer.getData('text');
             var data = JSON.parse(str);
-            data.toAreaCd = self.area;
-            self.app.ev.trigger('SelectAction', data);
+            if (self.area != data.fromAreaCd) {
+                data.toAreaCd = self.area;
+                self.app.ev.trigger('SelectAction', data);
+            }
         };
 
+        /**
+         * リスト更新イベントハンドラ
+         */
         self.app.ev.on('UpdateCarList', function(arg) {
             self.update();
             self.area = opts.area;

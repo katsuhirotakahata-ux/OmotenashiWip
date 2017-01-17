@@ -50,7 +50,8 @@
 .L30402-search-btn {
     align-items: center;
     background-color: royalblue;
-    border-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
     color: white;
     cursor: pointer;
     display: flex;

@@ -59,6 +59,7 @@
     <Compile Include="DTO\SC9L30305_DTO.cs" />
     <Compile Include="DTO\SC9L30313_DTO.cs" />
     <Compile Include="DTO\SC9L30328_DTO.cs" />
+    <Compile Include="DTO\SC9L30402_DTO.cs" />
     <Compile Include="DTO\SC9L30403_DTO.cs" />
     <Compile Include="DTO\SC9L30405_DTO.cs" />
     <Compile Include="DTO\SC9L30406_DTO.cs" />
@@ -82,6 +83,7 @@
     <Compile Include="Interface\Api\IKaisoRepository.cs" />
     <Compile Include="Interface\IL3BaseRepository.cs" />
     <Compile Include="Interface\IL3PushNotifyRepository.cs" />
+    <Compile Include="Interface\IL3VehicleRepository.cs" />
     <Compile Include="Interface\IVisitorRepository.cs" />
     <Compile Include="Interface\Views\ISC9L30302Repository.cs" />
     <Compile Include="Interface\Views\ISC9L30303Repository.cs" />
@@ -105,6 +107,7 @@
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
     <Compile Include="Repository\Api\KaisoRepository.cs" />
+    <Compile Include="Repository\L3VehicleRepository.cs" />
     <Compile Include="Repository\Views\SC9L30402Repository.cs" />
     <Compile Include="Repository\Views\SC9L30403Repository.cs" />
     <Compile Include="Repository\Views\SC9L30405Repository.cs" />
