@@ -1088,7 +1088,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             }
             sql = sql + ") "
               + "  AND CD_VCL = :CD_VCL "
-              + "  AND CD_CSTMR = :CD_CSTMR ";
+              + "  AND CD_CSTMR = :CD_CSTMR "
+              + "ORDER BY CD_KOTEI ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
