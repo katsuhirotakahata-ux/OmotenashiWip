@@ -183,16 +183,16 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 case strNobiki:
                     update.DtYoyaku = dto.HDATE;
                     update.TmYotei = dto.HTIME;
-                    update.DdHkyotei = dto.NDATE;
-                    update.TmHkyotei = dto.NTIME;
+                    update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                    update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                     break;
 
                 // 納車
                 case strNousya:
                     update.DtYoyaku = dto.DDYOTEI;
                     update.TmYotei = dto.TMYOTEI;
-                    update.DdHkyotei = dto.NDATE;
-                    update.TmHkyotei = dto.NTIME;
+                    update.DdHkyotei = dto.DTSYUKOYT.ToString("yyyyMMdd");
+                    update.TmHkyotei = dto.DTSYUKOYT.ToString("HHmm");
                     break;
 
                 // 引取
