@@ -426,11 +426,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 退店登録時のプッシュ通知送信
         /// </summary>
-        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, decimal rtt, decimal cstmrId, string kbTaiten)
+        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten)
         {
             PushNotify.ID pushId;
             PushResult wPush;
             PushResult ret = new PushResult();
+
+            // 退店以外は処理しない
+            if (kbTaiten != "1")
+                return ret;
 
             // 駐車エリア管理へ通知送信
             pushId = PushNotify.ID.VISITOR_TENPO_OUT_PARKING;
@@ -450,58 +454,36 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
-            bool Send = true;
-            if (kbTaiten == "1")
-            {
-                var allOut = false;
-                var kb = DbContext.L3PushNotify.GetChipType(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, cstmrId);
-                if (kb == L3Constant.DB.KB_RCHIP.PARENT)
-                {
-                    allOut = true;
-                }
-                else if (DbContext.L3PushNotify.CountCustomer(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt) == 1)
-                {
-                    allOut = true;
-                }
+            // 全ての人が退店したら、通知を送信する必要がある
+            // メインチップもしくは、最後のコピーチップ
+            var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, noChip, cstmrId);
+            pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
+            var param = GetCommonParameter(cmnKey);
+            param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
+            param["OKYAKUSEI"] = dto.okyakuSei;         // お客様姓
+            param["OKYAKUMEI"] = dto.okyakuMei;         // お客様名
+            param["SHIYOUSYASEI"] = dto.siyoSei;        // 使用者姓
+            param["SHIYOUSYAMEI"] = dto.siyoMei;        // 使用者名
+            param["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 通知時間
+            param["MOKUTEKI"] = dto.Purpose;            // 目的
+            param["SYASYU"] = dto.CarName;              // 車名
+            param["IRO"] = dto.Color;                   // 車色
+            param["SYABAN"] = dto.Number;               // 整理番号
+            // 写真URL
+            if (!string.IsNullOrEmpty(dto.ImageUrl))
+                param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
+            // 留意事項
+            if (!string.IsNullOrEmpty(dto.Note))
+                param["RYUI"] = dto.Note;
+                wPush = SendNotify(pushId, funcId, cmnKey, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
 
-                if(allOut)
-                {
-                    // 全ての人が退店したら、通知を送信する必要がある
-                    // メインチップもしくは、最後のコピーチップ
-                    var dto = DbContext.L3PushNotify.GetSendOffCustomerInfo(cmnKey.KaisyaCd, cmnKey.TenpoCd, rtt, cstmrId);
-                    pushId = PushNotify.ID.VISITOR_TENPO_OUT_SEND_OFF;
-                    var param = GetCommonParameter(cmnKey);
-                    param["CUSTOMERID"] = cstmrId.ToString();   // 顧客ID
-                    param["OKYAKUSEI"] = dto.okyakuSei;         // お客様姓
-                    param["OKYAKUMEI"] = dto.okyakuMei;         // お客様名
-                    param["SHIYOUSYASEI"] = dto.siyoSei;        // 使用者姓
-                    param["SHIYOUSYAMEI"] = dto.siyoMei;        // 使用者名
-                    param["JIKOKU"] = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");    // 通知時間
-                    param["MOKUTEKI"] = dto.Purpose;            // 目的
-                    param["SYASYU"] = dto.CarName;              // 車名
-                    param["IRO"] = dto.Color;                   // 車色
-                    param["SYABAN"] = dto.Number;               // 整理番号
-                    // 写真URL
-                    if (!string.IsNullOrEmpty(dto.ImageUrl))
-                        param["IMAGEURL"] = ConfigurationManager.AppSettings[PgConst.AppSettings.FACE_CAMERA_IMAGE_PATH_BASE_AW] + dto.ImageUrl;
-                    // 留意事項
-                    if (!string.IsNullOrEmpty(dto.Note))
-                        param["RYUI"] = dto.Note;
-                    wPush = SendNotify(pushId, funcId, cmnKey, param);
-                    if (wPush.Result == PushNotify.ERR)
-                        ret.SetErrId(pushId);
-                }
-            }
-
-            // 来店表示へ通知送信
-            if (Send)
-            {
-                // 来店受付管理画面へ通知送信
-                pushId = PushNotify.ID.RAITEN_VISITOR_DETAL;
-                wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
-                if (wPush.Result == PushNotify.ERR)
-                    ret.SetErrId(pushId);
-            }
+            // 来店受付管理画面へ通知送信
+            pushId = PushNotify.ID.RAITEN_VISITOR_DETAL;
+            wPush = SendNotifyL2Common(pushId, funcId, cmnKey, rtt);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
 
             return ret;
         }
