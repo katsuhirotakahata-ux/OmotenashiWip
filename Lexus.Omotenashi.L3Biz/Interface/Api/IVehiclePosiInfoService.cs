@@ -16,7 +16,8 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Api
         /// <param name="ck">共通キークラス</param>
         /// <param name="vehicleId">車両情報クラス</param>
         /// <returns>車両位置情報クラス</returns>
-        List<VehiclePosiInfo> GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleId);
+        //List<VehiclePosiInfo> GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleId);
+        Dictionary<decimal, string> GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleId);
 
     }
 }

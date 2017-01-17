@@ -86,7 +86,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="ck">共通キークラス</param>
         /// <param name="vehicleId">車両ID</param>
         /// <returns>車両位置情報クラス</returns>
-        public List<VehiclePosiInfo> GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleId)
+        //public List<VehiclePosiInfo> GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleId)
+        public Dictionary<decimal, string> GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleId)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -102,10 +103,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 dtoList = this.DbContext.vehiclePosiInfo.GetVehicleArea(ck.KaisyaCd, ck.TenpoCd, vehicleId);
                 Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetVehiclePosiInfo"));
 
-                List<VehiclePosiInfo> list = new List<VehiclePosiInfo>();
-                DbUtil.SetDTOListValueFromDTOList<VehiclePosiInfo, VehiclePosiInfoT_DTO>(list, dtoList);
+                //dictonary
+                Dictionary<decimal, string> resultList = new Dictionary<decimal, string>();
+                foreach (decimal tmp in vehicleId)
+                {
+                    resultList.Add(tmp, string.Empty);
+                }
 
-                return list;
+
+                foreach (VehiclePosiInfoT_DTO tmp_DTO in dtoList)
+                {
+                    resultList[tmp_DTO.CdVcl] = tmp_DTO.CdPArea;
+                }
+                
+                //List<VehiclePosiInfo> list = new List<VehiclePosiInfo>();
+                //DbUtil.SetDTOListValueFromDTOList<VehiclePosiInfo, VehiclePosiInfoT_DTO>(list, dtoList);
+                //return list;
+                return resultList;         
 
             }
             catch (Exception ex)

@@ -34,6 +34,10 @@
                 var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30401_vcl').val(), nextPArea: $('#AC9L30401_parea').val() }
                 post('DebugApi/AC9L30401', obj);
             });
+            $("#AC9L30409").on('click', function () {  // 車両位置情報
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl1: $('#AC9L30409_vcl1').val(), vcl2: $('#AC9L30409_vcl2').val(), vcl3: $('#AC9L30409_vcl3').val() }
+                post('DebugApi/AC9L30409', obj);
+            });
 
             function post(controller, data) {
 
@@ -143,9 +147,18 @@
             <div class="mTitle">駐車場エリア登録   </div><div id="AC9L30401" class="mbtn"><div></div>送信</div>
             <div class="mItemTitle">車両ＩＤ　　</div><div><input type="text" class="mItemValue" id="AC9L30401_vcl" style="width:120px;" value="" /></div>
             <div class="mItemTitle" style="width:180px">駐車エリアコード</div><div><input type="text" class="mItemValue" id="AC9L30401_parea" value="" /></div>
-            <div style="width:500px"></div>
+            <div style="width:1000px"></div>
 
         </div>
+
+        <div class="tr"> <!-- 車両位置情報 -->
+            <div class="mTitle">車両位置情報   </div><div id="AC9L30409" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ＩＤ1 </div><div><input type="text" class="mItemValue" id="AC9L30409_vcl1" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">車両ＩＤ2 </div><div><input type="text" class="mItemValue" id="AC9L30409_vcl2" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">車両ＩＤ3 </div><div><input type="text" class="mItemValue" id="AC9L30409_vcl3" style="width:120px;" value="" /></div>
+            <div style="width:750px"></div>
+        </div>
+
     </div>
 
   <style type="text/css">
