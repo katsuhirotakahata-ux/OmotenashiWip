@@ -342,8 +342,9 @@ self.getScrollDown = function() {
         self.rows = self.initScrollIndex(self.visitors);
         return self.getScroll(self.rows, self.rowNums);
     }
-    else 
+    else {
         return elm.get(0).scrollHeight != elm.get(0).clientHeight + elm.scrollTop();
+    }
 };
 
 /**
@@ -522,22 +523,25 @@ self.refresh = function() {
     });
 
     var comp0 = function (a, b) {
-        // メインチップを先頭に並び替え
-        if (a.chipType == '1' && b.chipType == '2') {
+        var aDate = L3Common.toDateFromCSStr(a.entryDate);
+        var bDate = L3Common.toDateFromCSStr(b.entryDate);
+        // 受付日時で並び替え
+        if (aDate.getTime() > bDate.getTime()) {
             return -1;
         }
-        else if (a.chipType == '2' && b.chipType == '1') {
+        else if (aDate.getTime() < bDate.getTime()) {
             return 1;
         }
         else {
-            // 受付日時で並び替え
-            if (a.entryDate > b.entryDate) {
+            // メインチップを先頭に並び替え
+            if (a.chipType == '1' && b.chipType == '2') {
                 return -1;
             }
-            else if (a.entryDate < b.entryDate) {
+            else if (a.chipType == '2' && b.chipType == '1') {
                 return 1;
             }
             else {
+
                 // チップ番号で並び替え
                 return a.chipNo - b.chipNO;
             }
@@ -553,10 +557,12 @@ self.refresh = function() {
             return 1;
         }
         else if (a.teaServing == '1' && b.teaServing == '1') {
-            if (a.nextTeicyaDate < b.nextTeicyaDate) {
+            var aDate = L3Common.toDateFromCSStr(a.nextTeicyaDate);
+            var bDate = L3Common.toDateFromCSStr(b.nextTeicyaDate);
+            if (aDate.getTime() < bDate.getTime()) {
                 return -1;
             }
-            else if (a.nextTeicyaDate > b.nextTeicyaDate) {
+            else if (aDate.getTime() > bDate.getTime()) {
                 return 1;
             }
             else {
