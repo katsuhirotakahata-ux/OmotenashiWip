@@ -68,8 +68,12 @@
          -webkit-animation: blink 1.0s ease-in-out infinite alternate;
      }
      @keyframes blink{
-         0% {opacity:0;}
-         100% {opacity:1;}
+         0% {
+             opacity: 1;
+             }
+         100% {
+             opacity: 0;
+             }
      }
      .L30302-cancel-blinking {
          animation: cancel 0s ;
@@ -152,6 +156,7 @@
          display: flex;
          flex: 1 0 auto;
          flex-direction: row;
+         height: auto;
          justify-content: space-between;
          margin: 1px;
          padding: 0;
@@ -159,12 +164,12 @@
      .L30302-name-display-normal {
          font-size: 14px;
          padding: 0;
-         height: 33%;
+         /*height: 33%;*/
      }
      .L30302-name-display-small {
          font-size: 12px;
          padding: 0;
-         height: 25%;
+         /*height: 25%;*/
      }
      .L30302-info-icon-area {
          align-content: center;
@@ -527,13 +532,17 @@
 
     /// イベントハンドラ
 
+    /**
+     */
     self.onMouseDown = function(e) {
         e.preventUpdate = true;
 
         if (self.visitor.isAlert &&
             (e.buttons == 1 || e.buttons == 2)) {
-            e.currentTarget.classList.remove('L30302-blinking')
             e.currentTarget.classList.add('L30302-cancel-blinking')
+            self.update();
+
+            e.currentTarget.classList.remove('L30302-cancel-blinking')
             self.update();
         }
     };
@@ -569,11 +578,6 @@
      */
     self._onDragEnd = function(e) {
         e.preventUpdate = true;
-
-        if (self.visitor.isAlert) {
-            e.currentTarget.classList.remove('L30302-cancel-blinking')
-            e.currentTarget.classList.add('L30302-blinking')
-        }
 
         self.app.setDragging(false);
     }
