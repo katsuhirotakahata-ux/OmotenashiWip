@@ -650,6 +650,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="todoList">ToDoリスト</param>
         public void CommitCustomerDetailsTodoList(CustomerDetailsTodoListModel todoList)
         {
+            for (var i = todoList.TodoList.Count - 1; i >= 0; i--)
+            {
+                if (string.IsNullOrWhiteSpace(todoList.TodoList[i].MjNaiyo))
+                {
+                    todoList.TodoList.RemoveAt(i);
+                }
+            }
             if (todoList.TodoList.Count == 0)
             {
                 if (todoList.CdTodoId.HasValue && todoList.CdTodoId != 0)
