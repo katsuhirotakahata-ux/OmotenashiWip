@@ -36,13 +36,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// 
+        /// <param name="cameraList">除外カメラコードリスト</param>
         /// <returns></returns>
-        public List<SC9L00402SelectItems> GetInitData(string kaisyaCd, string tenpoCd)
+        public List<SC9L00402SelectItems> GetInitData(string kaisyaCd, string tenpoCd, string[] cameraList)
         {
             List<SC9L00402SelectItems> dto = new List<SC9L00402SelectItems>();
 
-            DataTable dt = this.DbContext.SC9L00402.GetGetoCameraMaster(kaisyaCd, tenpoCd);
+            DataTable dt = this.DbContext.SC9L00402.GetGetoCameraMaster(kaisyaCd, tenpoCd, cameraList);
             CommonUtil.SetDTOListValueFromDataTable(dto, dt);
 
             return dto;
@@ -132,7 +132,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         0x411);
 
             // 登録NO整理番号(左0埋め)
-            string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
+            string keyNoSeiriNo;
+            if (string.IsNullOrWhiteSpace(noSeiriNo))
+            {
+                keyNoSeiriNo = string.Empty;
+            }
+            else
+            {
+                keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
+            }
 
             carEntity = new TVWL011TDTO()
             {
