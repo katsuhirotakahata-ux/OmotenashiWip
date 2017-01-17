@@ -91,10 +91,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 ci.rttId = row.CdRtt;
                 ci.firstName = row.CustomerMei;
                 ci.lastName = row.CustomerSei;
-                ci.carModel = row.CarModel ?? "--";
+                ci.carModel = Util.GetShortenVehicleModelName(row.CarModel) ?? "--";
                 ci.carColor = row.CarColor ?? "--";
                 ci.carNo = row.CarNumber ?? "----";
-                ci.purpose = row.Purpose ?? "--";
+                if (!string.IsNullOrEmpty(row.Umokuteki))
+                {
+                    ci.purpose = row.Umokuteki;
+                }
+                else if (!string.IsNullOrEmpty(row.Rtmokuteki))
+                {
+                    ci.purpose = row.Rtmokuteki.Split('/')[0];
+                }
+                else
+                {
+                    ci.purpose = "--";
+                }
                 ci.status = statuses[0 % statuses.Count()];
                 ci.workStatusCode = row.WorkStatus;
                 ci.date = row.ReturnDate == null ? "----/--" : row.ReturnDate.Insert(6, "/").Insert(4, "/");
@@ -130,7 +141,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 ci.carId = i.VehicleId;
                 ci.firstName = i.CustomerMei;
                 ci.lastName = i.CustomerSei;
-                ci.carModel = i.CarModel;
+                ci.carModel = Util.GetShortenVehicleModelName(i.CarModel);
                 ci.carColor = i.CarColor;
                 ci.carNo = i.CarNumber;
                 ci.purpose = i.Purpose ?? " ";

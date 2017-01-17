@@ -62,7 +62,8 @@
         self.onDrop = function(e) {
             var str = e.dataTransfer.getData('text');
             var data = JSON.parse(str);
-            console.log(data);
+            data.toAreaCd = self.area;
+            self.app.ev.trigger('SelectAction', data);
         };
 
         self.app.ev.on('UpdateCarList', function(arg) {

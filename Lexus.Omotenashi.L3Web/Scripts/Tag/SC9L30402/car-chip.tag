@@ -119,7 +119,14 @@
             e.dataTransfer.effectAllowed = 'move';
             e.dataTransfer.dropEffect = 'move';
             var data = {
-                carId: self.carId
+                carId: self.carId,
+                carModel: self.carModel,
+                carColor: self.carColor,
+                carNumber: self.carNo,
+                lastName: self.lastName,
+                firstName: self.firstName,
+                fromAreaCd: opts.areacd,
+                fromAreaName: self.app.areas[opts.areacd].areaName
             }
             e.dataTransfer.setData('text', JSON.stringify(data));
         };
