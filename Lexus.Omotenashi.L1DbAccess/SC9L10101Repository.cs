@@ -490,6 +490,12 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("   AND CD_TENPO = :CD_TENPO");
                 sql.AppendLine("   AND DT_YOYAKU = :DT_YOYAKU");
                 sql.AppendLine("   AND MJ_MOKUP IS NOT NULL");
+                sql.AppendLine("   AND (CD_NYUSYUKKO IS NULL");
+                sql.AppendLine("    OR CD_NYUSYUKKO = '10'");
+                sql.AppendLine("    OR CD_NYUSYUKKO = '12'");
+                sql.AppendLine("    OR CD_NYUSYUKKO = '14'");
+                sql.AppendLine("    OR CD_NYUSYUKKO = '23'");
+                sql.AppendLine("    OR CD_NYUSYUKKO = '24')");
 
                 command.CommandText = sql.ToString();
 
