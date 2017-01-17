@@ -641,7 +641,8 @@ OC9L00209.updateReservationItem = function() {
     if (reserve.lYoyakuFlag == OC9L00209.LYOYAKU_OMOTENASHI ||
       reserve.lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
       reserve.mokutekiCd = $('#OC9L00209-mokuteki-select').val();
-      if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER) {
+      if (reserve.mokutekiCd == OC9L00209.MOKUTEKI_CD_OTHER &&
+        $('#OC9L00209-nyusyukko-input').val()) {
         reserve.mokutekiNamePc = $('#OC9L00209-nyusyukko-input').val();
       } else {
         reserve.mokutekiNamePc = OC9L00209.getMokutekiName(reserve.mokutekiCd);
