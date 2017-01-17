@@ -762,6 +762,13 @@ $(function() {
   });
 
   /**
+   * 画像読み込み失敗時にNoImage画像を表示
+   */
+  $('#OC9L00206-kao-img').error(function() {
+    $(this).attr('src', $('#OC9L00206-no-img').val());
+  });
+
+  /**
    * 使用者を編集可能にします。
    */
   $('.OC9L00206-user-edit').click(function() {
