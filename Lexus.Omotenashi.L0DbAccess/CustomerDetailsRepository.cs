@@ -239,16 +239,15 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 指定された会社コード、店舗コード、社員コードの担当者情報を取得します。
+        /// 指定された会社コード、社員コードの担当者情報を取得します。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdSyain">社員コード</param>
         /// <returns>担当者情報</returns>
-        public StaffDTO GetStaffPair(string cdKaisya, string cdTenpo, string cdSyain)
+        public StaffDTO GetStaffPair(string cdKaisya, string cdSyain)
         {
             string sql =
-                "SELECT t1.CD_KAISYA CD_KAISYA, t1.CD_TENPO CD_SYOZOTEN, "
+                "SELECT DISTINCT t1.CD_KAISYA CD_KAISYA, t1.CD_TENPO CD_SYOZOTEN, "
               + " t1.CD_SYAIN CD_SYAIN, t1.KJ_SYAINMEI KJ_SYAINMEI, "
               + " t2.CD_SYAIN CD_PEASYAIN, t2.KJ_SYAINMEI KJ_PEASYAINMEI "
               + "FROM TVWL224V t1 "
@@ -256,14 +255,12 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "   ON t2.CD_KAISYA = t1.CD_KAISYA "
               + "  AND t2.CD_SYAIN = t1.CD_PEASYAIN "
               + "WHERE t1.CD_KAISYA = :CD_KAISYA "
-              + "  AND t1.CD_TENPO = :CD_TENPO "
               + "  AND t1.CD_SYAIN = :CD_SYAIN "
               + "  AND (t1.DD_TAISYOKU IS NULL OR t1.DD_TAISYOKU > SYSDATE) ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
             command.Add(":CD_KAISYA", cdKaisya.PadRight(2));
-            command.Add(":CD_TENPO", cdTenpo.PadRight(3));
             command.Add(":CD_SYAIN", cdSyain.PadRight(6));
 
             var dt = new DataTable();
@@ -699,7 +696,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "t101.CD_SKSIKINO, "
               + "t101.CD_SKSIKINO "
               + "FROM  "
-              + "(SELECT "
+              + "(SELECT DISTINCT "
               + ":CD_YOYAKU CD_YOYAKU, "
               + ":CD_KAISYA CD_KAISYA, "
               + ":CD_TENPO CD_TENPO, "
@@ -735,7 +732,6 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "AND m201.CD_TENPO = t011.CD_HANTENPO "
               + "LEFT JOIN TVWL224V v224 "
               + "ON v224.CD_KAISYA = t101.CD_KAISYA "
-              + "AND v224.CD_TENPO = t010.CD_STAFFTEN "
               + "AND v224.CD_SYAIN = t010.CD_STAFF ";
 
             DbCommand command = this.Connection.CreateCommand();

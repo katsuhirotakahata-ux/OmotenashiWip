@@ -55,7 +55,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     if (!string.IsNullOrEmpty(holder.CdStaff))
                     {
-                        var dto = this.DbContext.CustomerDetails.GetStaffPair(cdKaisya, holder.CdStafften, holder.CdStaff);
+                        var dto = this.DbContext.CustomerDetails.GetStaffPair(cdKaisya, holder.CdStaff);
                         if (dto != null)
                         {
                             data.Staff = new CustomerDetailsPersonStaffModel(dto);
