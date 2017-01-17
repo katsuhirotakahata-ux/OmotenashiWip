@@ -71,6 +71,7 @@
     </Compile>
     <Compile Include="DTO\TVWL226TDTO.cs" />
     <Compile Include="DTO\TVWL227TDTO.cs" />
+    <Compile Include="DTO\VehicleWashWaitTimeDTO.cs" />
     <Compile Include="DTO\VisitorCustomerInfoDTO.cs" />
     <Compile Include="DummyLoginRepository.cs" />
     <Compile Include="FaceAuthenticationRepository.cs" />
@@ -98,6 +99,7 @@
     <Compile Include="Interface\ISC9L00402Repository.cs" />
     <Compile Include="Interface\ITeicyaRepository.cs" />
     <Compile Include="Interface\ITenpoAreaRepository.cs" />
+    <Compile Include="Interface\IVehicleWashWaitTimeRepository.cs" />
     <Compile Include="Interface\IVisitorChipRepository.cs" />
     <Compile Include="Interface\IVisitorRepository.cs" />
     <Compile Include="Interface\IOmotenashiKokyakuRepository.cs" />
@@ -118,6 +120,7 @@
     <Compile Include="SC9L00402Repository.cs" />
     <Compile Include="TeicyaRepository.cs" />
     <Compile Include="TenpoAreaRepository.cs" />
+    <Compile Include="VehicleWashWaitTimeRepository.cs" />
     <Compile Include="VisitorChipRepository.cs" />
     <Compile Include="VisitorRepository.cs" />
   </ItemGroup>
