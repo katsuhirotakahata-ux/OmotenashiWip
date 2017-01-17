@@ -285,4 +285,7 @@
     background-color: #4c4c4c;
     border:none;
     color:#ffffff;
+    -ms-user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
 }
