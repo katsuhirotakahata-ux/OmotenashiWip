@@ -26,11 +26,18 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// <param name="tdo">担当者DTO</param>
         public CustomerDetailsPersonStaffModel(StaffDTO dto)
         {
+            CdTenpo = dto.CdSyozoten;
             CdSyain = dto.CdSyain;
             KjSyainMei = dto.KjSyainmei;
             CdPeaSyain = dto.CdPeaSyain;
             KjPeaSyainMei = dto.KjPeaSyainmei;
         }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        [JsonProperty(PropertyName = "tenpoCd")]
+        public string CdTenpo { get; set; }
 
         /// <summary>
         /// 担当者コード
