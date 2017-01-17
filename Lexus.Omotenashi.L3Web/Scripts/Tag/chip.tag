@@ -48,7 +48,8 @@
          flex: 0 1 auto;
          height: 100%;
          width: auto;
-         max-width: 96px;
+         overflow: hidden;
+         max-width: 89px;
      }
      .L30302-staff-name {
          background: rgba(0, 64, 128, 0.5);
