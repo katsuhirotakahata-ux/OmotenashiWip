@@ -579,6 +579,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 command.Add(":KB_NOSYASYU", ChangeNulltoDBNull(dto.KbNosyasyu));
                 command.Add(":CD_NOGYOTAI", ChangeNulltoDBNull(dto.CdNogyotai));
                 command.Add(":CD_NOGYOTAID", ChangeNulltoDBNull(dto.CdNogyotaid));
+                command.Add(":NO_NOSEIRI", ChangeNulltoDBNull(dto.NoNoseiri));
                 command.Add(":MJ_SYAMEI", ChangeNulltoDBNull(dto.MjSyamei));
                 command.Add(":MJ_COLOR", ChangeNulltoDBNull(dto.MjColor));
                 command.Add(":DD_SYOTORO", ChangeNulltoDBNull(dto.DdSyotoro));

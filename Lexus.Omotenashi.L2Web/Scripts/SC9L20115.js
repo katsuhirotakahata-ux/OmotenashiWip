@@ -406,9 +406,10 @@ $(function () {
             return;
         }
 
-        if ($("#item_FgRuijiyoyaku", targetChip).val() != SC9L20115.CONST.FG_RUIJIYOYAKU_Have) {
-            if ($("input[name='cstNameRdo']", targetChip).val() == "") {
+        if ($("#item_FgRuijiyoyaku", targetChip).val() == SC9L20115.CONST.FG_RUIJIYOYAKU_Have) {
+            if ($("input[name='cstNameRdo']:checked", targetChip).length == 0) {
                 alert($("#MSG20115010").val());
+                return;
             }
         }
 
@@ -429,6 +430,7 @@ $(function () {
             ModoriTime: $(targetChip).find(".hkYoteiTime").val(),
             RaitenMokutekiKbn: $(targetChip).find(".visitPurposeSel option:selected").data("kbmokuteki"),
             YoteiFlg: $(targetChip).find("#YoyokuFlg").val(),
+            FgRuijiyoyaku: $(targetChip).find("#FgRuijiyoyaku").val(),
             YoyakuCd: $(targetChip).find("input[type='radio']:checked").data("YoyakuCd")
         };
 
@@ -471,7 +473,9 @@ $(function () {
             RaitenMokutekiName: $(targetChip).find(".visitPurposeSel option:selected").text(),
             MatiAzukariKbn: $(targetChip).find(".mokutekiTub.active").data("matiazukbn"),
             ModoriDate: $(targetChip).find(".hkYoteiDate").val(),
-            ModoriTime: $(targetChip).find(".hkYoteiTime").val()
+            ModoriTime: $(targetChip).find(".hkYoteiTime").val(),
+            FgRuijiyoyaku: $(targetChip).find("#FgRuijiyoyaku").val(),
+            YoyakuCd: $("input[name='cstNameRdo']:checked", targetChip).data("yoyakucd")
         };
 
         L2Common.executePost(

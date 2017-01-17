@@ -75,6 +75,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="modoriDate">引渡し希望日</param>
         /// <param name="modoriTime">引渡し希望時</param>
         /// <param name="uketukeId">受付ユーザーID</param>
+        /// <param name="FgRuijiyoyaku">類似予約有無フラグ</param>
+        /// <param name="YoyakuCd">来店チップ上で選択された顧客情報に紐づく予約ID</param>
         /// <param name="workEndDate">作業終了年月日</param>
         /// <param name="workEndTime">作業終了時間</param>
         /// <returns>
@@ -82,7 +84,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// 排他エラー時："7000"
         /// </returns>
         public string ReceptionCompletion(string kaisyaCd, string tenpoCd, decimal raitenTutiId, decimal syaryoId, decimal useKokyakuId
-            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId
+            , string raitenMokutekiCd, string raitenMokutekiName, string matiazukariKbn, string modoriDate, string modoriTime, string uketukeId, string FgRuijiyoyaku, string YoyakuCd
             , string workEndDate, string workEndTime)
         {
             // 排他チェック
@@ -94,6 +96,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 return ResultCode.ExclusiveError;
             }
+
+            //顧客確定処理
+            KokyakuKakunin(kaisyaCd, tenpoCd, raitenTutiId, FgRuijiyoyaku, YoyakuCd);
 
             ReceptionCompletionDTO dto = new ReceptionCompletionDTO()
             {
@@ -530,6 +535,51 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             // 来店目的情報を引き継ぐ
             this.ReceptionTemporarilyRegister(rttData.CdKaisya, rttData.CdTenpo, cdRtt, rttData.CdUmokuteki, rttData.MjUmokuteki, rttData.KbUmatigaisyutu, rttData.DdUmodori, rttData.TmUmodori);
+        }
+
+        /// <summary>
+        /// 顧客確定処理
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="FgRuijiyoyaku">類似予約有無フラグ</param>
+        /// <param name="YoyakuCd">来店チップ上で選択された顧客情報に紐づく予約ID</param>
+        /// <returns>
+        /// 正常終了："0"
+        /// </returns>
+        public string KokyakuKakunin(string kaisyaCd, string tenpoCd, decimal raitenTutiId, string FgRuijiyoyaku, string YoyakuCd)
+        {
+            if (FgRuijiyoyaku == L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have)
+            {
+                //予約情報の取得
+                var yoyaku = this.DbContext.ReceptionRepository.GetYoyakuData(YoyakuCd);
+
+                //車両情報の取得
+                var syaryo = this.DbContext.ReceptionRepository.GetSyaryoData(raitenTutiId);
+
+                //車両情報の更新
+                var ret = this.DbContext.ReceptionRepository.UpdateSyaryoData(new TVWL011TDTO()
+                {
+                    CdNorikusi = syaryo.CdNorikusi,
+                    KjRikusim = syaryo.KjRikusim,
+                    KbNosyasyu = syaryo.KbNosyasyu,
+                    CdNogyotai = syaryo.CdNogyotai,
+                    CdNogyotaid = syaryo.CdNogyotaid,
+                    NoNoseiri = syaryo.NoNoseiri,
+                    MjSyamei = syaryo.MjSyamei,
+                    MjColor = syaryo.MjColor,
+                    DdSyotoro = syaryo.DdSyotoro,
+                    CdHankaisy = syaryo.CdHankaisy,
+                    CdHantenpo = syaryo.CdHantenpo,
+                    MjFramekat = syaryo.MjFramekat,
+                    NoFrame = syaryo.NoFrame
+                }, yoyaku.CdVcl, yoyaku.CdCstmr);
+
+                //来店通知の更新
+                ret = this.DbContext.ReceptionRepository.UpdateRaitenTuti(raitenTutiId, yoyaku.CdVcl, yoyaku.CdCstmr);
+            }
+            return ResultCode.Success;
         }
 
         #endregion

@@ -588,7 +588,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="YoteiFlg">予約有無フラグ</param>
         /// <returns></returns>
         public ActionResult ReceptionCompletion(decimal RaitenTutiId, decimal KokyakuId, decimal SyaryoId, string CameraCode
-            , string RaitenMokutekiCd, string RaitenMokutekiName, string MatiAzukariKbn, string ModoriDate, string ModoriTime
+            , string RaitenMokutekiCd, string RaitenMokutekiName, string MatiAzukariKbn, string ModoriDate, string ModoriTime, string FgRuijiyoyaku, string YoyakuCd
             , string RaitenMokutekiKbn, string YoteiFlg)
         {
             if (!Request.IsAjaxRequest())
@@ -631,7 +631,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
 
                 // 受付完了処理
                 resultCode = l0SvcCon.ReceptionService.ReceptionCompletion(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, SyaryoId, KokyakuId
-                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori, UserInfo.CdSyain, string.Empty, string.Empty);
+                        , RaitenMokutekiCd, RaitenMokutekiName, MatiAzukariKbn, ddModori, tmModori, UserInfo.CdSyain, FgRuijiyoyaku, YoyakuCd, string.Empty, string.Empty);
 
                 if (ReceptionService.ResultCode.Success.Equals(resultCode))
                 {
@@ -727,7 +727,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns></returns>
         public ActionResult CanOpenDetails(string areaCode, decimal RaitenTutiId, string RaitenMokutekiCd, string RaitenMokutekiName
-            , string MatiAzukariKbn, string ModoriDate, string ModoriTime)
+            , string MatiAzukariKbn, string ModoriDate, string ModoriTime, string FgRuijiyoyaku, string YoyakuCd)
         {
             if (!Request.IsAjaxRequest())
             {
@@ -779,7 +779,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     if (ReceptionService.ResultCode.Success.Equals(resultCode))
                     {
                         // トランザクション終了[コミット]
-                        this.Context.Success();
+                        //this.Context.Success();
                     }
                     else
                     {
@@ -790,6 +790,26 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                         Log.Info(string.Format("{0} End. Exclusion Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                         resultCode = "7000";
                         message = Message[Msg.MSG20115001];
+                    }
+
+                    if (FgRuijiyoyaku == L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have)
+                    {
+                        if (string.IsNullOrEmpty(YoyakuCd))
+                        {
+                            // トランザクション終了[ロールバック]
+                            this.Context.Abort();
+                            
+                            // 入力チェックエラー
+                            Log.Info(string.Format("{0} End. Required Error elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+                            resultCode = "1001";
+                            message = Message[Msg.MSG20115010];
+                        }
+                        else
+                        {
+                            l0SvcCon.ReceptionService.KokyakuKakunin(UserInfo.CdKaisya, UserInfo.CdSyozoTen, RaitenTutiId, FgRuijiyoyaku, YoyakuCd);
+                            // トランザクション終了[コミット]
+                            this.Context.Success();
+                        }
                     }
                 }
             }
