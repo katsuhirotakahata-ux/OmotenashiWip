@@ -339,8 +339,31 @@ namespace Lexus.Omotenashi.L0DbAccess
             // 来店_客リストを削除
             DeleteTVWL227T(raitenTutiId, kaoTutiId);
 
+            // 顔通知履歴を取得
+            TVWL226TDTO dto = GetTVWL226T(kaoTutiId);
+
+            string kbZyotai = string.Empty;
+            if(dto.CdKaotoroku == 0)
+            {
+                kbZyotai = L2Constant.TVWL226TConst.KB_ZYOUTAI.New;
+            }
+            else
+            {
+                // 顔登録IDが存在する場合は、紐づくおもてなし顧客の有無を判断
+                DataTable omtenashiCstDt = GetOmotenashiKokyaku(dto.CdKaotoroku);
+                if (omtenashiCstDt == null || omtenashiCstDt.Rows.Count == 0)
+                {
+                    kbZyotai = L2Constant.TVWL226TConst.KB_ZYOUTAI.New;
+                }
+                else
+                {
+                    kbZyotai = L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered;
+                }
+
+            }
+
             // 顔通知履歴を更新
-            UpdateTVWL226T(kaoTutiId, L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+            UpdateTVWL226T(kaoTutiId, kbZyotai);
 
             return 0;
         }
@@ -1736,6 +1759,36 @@ namespace Lexus.Omotenashi.L0DbAccess
                 throw new ApplicationException("TVWL013T Delete Error", ex);
             }
             return ret;
+        }
+
+        /// <summary>
+        /// おもてなし顧客を取得
+        /// </summary>
+        /// <param name="CdKaotouroku">顔登録ID</param>
+        /// <returns>おもてなし顧客情報</returns>
+        private DataTable GetOmotenashiKokyaku(decimal CdKaotouroku)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine(" SELECT * ");
+                sb.AppendLine("   FROM TVWL010T ");
+                sb.AppendLine("  WHERE CD_KAOTOROKU = :CD_KAOTOROKU ");
+
+                // パラメータ構築
+                command.Add(":CD_KAOTOROKU", CdKaotouroku);
+
+                command.CommandText = sb.ToString();
+
+                // 実行
+                this.Fill(dt, command);
+            }
+
+            return dt;
         }
         #endregion
     }

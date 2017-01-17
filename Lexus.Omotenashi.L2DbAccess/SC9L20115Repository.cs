@@ -331,6 +331,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_1 ");
                 sql.AppendLine("    AND T1.DT_KAOTUTI BETWEEN :DT_KAOTUTI_ST AND :DT_KAOTUTI_ED ");
+                sql.AppendLine("    AND T1.KB_SAKUJYO = :KB_SAKUJYO ");
                 sql.AppendLine(" UNION ALL ");
                 sql.AppendLine(" SELECT T1.CD_KAOTUTI ");
                 sql.AppendLine("      , T1.CD_KAOTOROKU ");
@@ -362,6 +363,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_4 ");
                 sql.AppendLine("    AND T1.DT_KAOTUTI BETWEEN :DT_KAOTUTI_ST AND :DT_KAOTUTI_ED ");
+                sql.AppendLine("    AND T1.KB_SAKUJYO = :KB_SAKUJYO ");
                 sql.AppendLine(" ) T5 ");
                 sql.AppendLine("  WHERE NOT EXISTS (  ");
                 sql.AppendLine("        SELECT *  ");
@@ -380,6 +382,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":KB_ZYOUTAI_4", L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
                 command.Add(":DT_KAOTUTI_ST", stData);
                 command.Add(":DT_KAOTUTI_ED", edDate);
+                command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
 
                 // 実行
                 this.Fill(dt, command);

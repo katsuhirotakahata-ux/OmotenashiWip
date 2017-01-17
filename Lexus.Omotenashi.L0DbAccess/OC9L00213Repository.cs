@@ -100,6 +100,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_0 ");
                 sql.AppendLine("    AND TO_CHAR(T1.DT_KAOTUTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                sql.AppendLine("    AND T1.KB_SAKUJYO = :KB_SAKUJYO ");
                 sql.AppendLine(" UNION ALL ");
                 sql.AppendLine(" SELECT T1.CD_KAOTUTI ");
                 sql.AppendLine("      , T1.MJ_SKAOIMG ");
@@ -116,6 +117,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_4 ");
                 sql.AppendLine("    AND TO_CHAR(T1.DT_KAOTUTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd') ");
+                sql.AppendLine("    AND T1.KB_SAKUJYO = :KB_SAKUJYO ");
                 sql.AppendLine(" ) T5 ");
                 sql.AppendLine("  WHERE NOT EXISTS (  ");
                 sql.AppendLine("        SELECT *  ");
@@ -138,8 +140,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 // パラメータ構築
                 command.Add(":CD_KAISYA", kaisyaCd);
                 command.Add(":CD_TENPO", tenpoCd.PadRight(3, ' '));
-                command.Add(":KB_ZYOUTAI_0", "0");
-                command.Add(":KB_ZYOUTAI_4", "4");
+                command.Add(":KB_ZYOUTAI_0", L2Constant.TVWL226TConst.KB_ZYOUTAI.New);
+                command.Add(":KB_ZYOUTAI_4", L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
+                command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
 
                 // 実行
                 this.Fill(dt, command);
