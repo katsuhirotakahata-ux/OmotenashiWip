@@ -34,6 +34,82 @@ namespace Lexus.Omotenashi.L3Biz.Common
         }
 
         /// <summary>
+        /// 0000(時間)を----に変換する
+        /// </summary>
+        /// <param name="str">対象文字列</param>
+        /// <param name="isTrim">対象文字列をトリムしてからチェックするかどうか</param>
+        /// <returns>Null、空文字の場合：true／それ以外：false</returns>
+        public static string cnvTime0000(string strTime, bool Delimiter = false)
+        {
+            if (strTime == null)
+                return string.Empty;
+
+            if (strTime.Length != 4)
+                return strTime;
+
+            string val = strTime.Replace("0000", "----");
+
+            if (Delimiter == true)
+                val = strTime.Substring(0, 2) + ":" + strTime.Substring(2, 2);
+
+            return val;
+        }
+
+        /// <summary>
+        /// DBの時間(string)で登録している項目を表示用に変換する
+        /// </summary>
+        /// <param name="time"></param>
+        /// <returns></returns>
+        public static string CnvDBTimeToString(string strTime)
+        {
+            string cnvStr = strTime;
+
+            if (strTime == null)
+                return cnvStr;
+
+            if (strTime.Length != 4)
+                return cnvStr;
+
+            int work = 0;
+            if (int.TryParse(strTime, out work) == false)
+                return cnvStr;
+
+            // hh:ss
+            return strTime.Substring(0, 2) + ":" + strTime.Substring(2, 2);
+        }
+
+        /// <summary>
+        /// DBの日付(string)で登録している項目を表示用に変換する
+        /// </summary>
+        /// <param name="time"></param>
+        /// <returns></returns>
+        public static string CnvDBDateToString(string strDate, string Delimiter = "/", bool isZero = true)
+        {
+            string cnvStr = strDate;
+
+            if (strDate == null)
+                return cnvStr;
+
+            int work = 0;
+            if (int.TryParse(strDate, out work) == false)
+                return cnvStr;
+
+            switch (strDate.Length)
+            {
+                case 4:
+                    // MM/dd
+                    cnvStr = strDate.Substring(0, 2) + Delimiter + strDate.Substring(2, 2);
+                    break;
+                case 8:
+                    // yyyy/MM/dd
+                    cnvStr = strDate.Substring(0, 4) + Delimiter + strDate.Substring(4, 2) + Delimiter + strDate.Substring(6, 2);
+                    break;
+            }
+
+            return cnvStr;
+        }
+
+        /// <summary>
         /// 短縮形車名の正規表現
         /// </summary>
         private static Regex vnPattern = new Regex("^[a-zA-Z]+");
