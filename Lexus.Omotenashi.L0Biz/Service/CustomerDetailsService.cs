@@ -670,6 +670,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="todoList">ToDoリスト</param>
         public void CommitCustomerDetailsTodoList(CustomerDetailsTodoListModel todoList)
         {
+            if (todoList.CdYoyaku.HasValue && todoList.CdYoyaku != 0 &&
+                todoList.CdRtt.HasValue && todoList.CdRtt != 0)
+            {
+                if (!DbContext.CustomerDetails.IsConnected(todoList.CdYoyaku.Value, todoList.CdRtt.Value))
+                {
+                    // 予約と来店通知の関連付けが解除されたので、ここでは来店通知に対する更新を行わない
+                    todoList.CdRtt = 0;
+                }
+            }
+
             for (var i = todoList.TodoList.Count - 1; i >= 0; i--)
             {
                 if (string.IsNullOrWhiteSpace(todoList.TodoList[i].MjNaiyo))
