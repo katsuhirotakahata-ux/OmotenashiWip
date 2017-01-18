@@ -67,21 +67,18 @@
          -moz-animation: blink 1.0s ease-in-out infinite alternate;
          -webkit-animation: blink 1.0s ease-in-out infinite alternate;
      }
-     @keyframes blink{
-         0% {
-             opacity: 1;
-             }
-         100% {
-             opacity: 0;
-             }
+     /* 点滅アニメーションをリセット */
+     .reset {
+         animation: none;
+     }
+     @keyframes blink {
+         0% { opacity: 1; }
+         100% { opacity: 0; }
      }
      .L30302-cancel-blinking {
          animation: cancel 0s ;
          -moz-animation: cancel 0s ;
          -webkit-animation: cancel 0s ;
-     }
-     @keyframes cancel {
-         0% {opacity:1;}
      }
      /* 情報 */
      .L30302-info {
@@ -199,7 +196,6 @@
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
          ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}"
-         onmousedown="{onMouseDown}"
          style="position: relative;">
         <!-- Loading -->
         <div class="L30302-divLoadingIcon" show="{isLoading}">
@@ -533,25 +529,15 @@
     /// イベントハンドラ
 
     /**
-     */
-    self.onMouseDown = function(e) {
-        e.preventUpdate = true;
-
-        if (self.visitor.isAlert &&
-            (e.buttons == 1 || e.buttons == 2)) {
-            e.currentTarget.classList.add('L30302-cancel-blinking')
-            self.update();
-
-            e.currentTarget.classList.remove('L30302-cancel-blinking')
-            self.update();
-        }
-    };
-
-    /**
      * ドラッグ開始イベントハンドラ
      */
     self._onDragStart = function(e) {
-        e.preventUpdate = true;
+        //e.preventUpdate = true;
+
+        if (self.visitor.isAlert) {
+            e.currentTarget.classList.add('reset');
+        }
+        e.currentTarget.style.opacity = '0.5';
 
         self.app.setDragging(true);
         // 有効とする操作を指定
@@ -577,7 +563,12 @@
      * ドラッグ終了イベントハンドラ
      */
     self._onDragEnd = function(e) {
-        e.preventUpdate = true;
+        //e.preventUpdate = true;
+
+        e.currentTarget.style.opacity = '1';
+        if (self.visitor.isAlert) {
+            e.currentTarget.classList.remove('reset');
+        }
 
         self.app.setDragging(false);
     }
