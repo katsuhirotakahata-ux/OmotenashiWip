@@ -346,7 +346,7 @@
      self._onDragEnd = function(e) {
          e.preventUpdate = true;
 
-         e.currentTarget.style.opacity = '0.5';
+         e.currentTarget.style.opacity = '1';
 
          self.app.setDragging(false);
      }
