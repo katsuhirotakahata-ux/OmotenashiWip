@@ -29,6 +29,7 @@
         L30402Model.API.GetAreaInfo = '@Url.Action("GetAreaInfo")';
         L30402Model.API.GetAreaData = '@Url.Action("GetAreaData")';
         L30402Model.API.GetKaisoList = '@Url.Action("GetKaisoList")';
+        L30402Model.API.SearchVehicle = '@Url.Action("SearchVehicle")';
 
         L30402Model.Setting.Screen.Detail = '@Url.Action("Index", "SC9L30303")';    // お客様詳細画面
         L30402Model.Setting.Screen.Setting = '@Url.Action("Index", "SC9L30403")';    // 駐車不可台数設定画面
@@ -41,8 +42,8 @@
         <div class="L30402-head-left">
             <!-- 検索 -->
             <div class="L30402-row">
-                <input style="height: 48px; width: 300px; font-size: 28px;" type="text">
-                <div class="L30402-search-btn" onclick="app.ev.trigger('SearchPopup')">&#128269;</div>
+                <input id="L30402-search-input" style="height: 48px; width: 300px; font-size: 28px;" type="text">
+                <div class="L30402-search-btn" onclick="app.ev.trigger('SearchVehicle')">&#128269;</div>
             </div>
         </div>
         <div class="L30402-head-right">

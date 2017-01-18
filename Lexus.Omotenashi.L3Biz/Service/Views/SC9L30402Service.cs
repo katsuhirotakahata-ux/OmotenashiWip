@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Service;
@@ -106,9 +107,35 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 {
                     ci.purpose = "--";
                 }
-                ci.status = statuses[0 % statuses.Count()];
+
+                // ステータス
+                if (row.ReturnDate == DateTime.Now.ToString("yyyyMMdd"))
+                {
+                    // 引渡が当日
+                    if (string.IsNullOrEmpty(row.TAreaKb))
+                    {
+                        // 店内にお客様が居ない
+                        ci.status = "納";
+                    }
+                    else if (row.TAreaKb == L3Constant.DB.KB_TAREA.TENPO_OUT)
+                    {
+                        // 外出中
+                        ci.status = "外";
+                    }
+                    else
+                    {
+                        // 待ち
+                        ci.status = "待";
+                    }
+                }
+                else if (Int32.Parse(row.ReturnDate) > Int32.Parse(DateTime.Now.ToString("yyyyMMdd")))
+                {
+                    // 引渡が翌日以降
+                    ci.status = "預";
+                }
+
                 ci.workStatusCode = row.WorkStatus;
-                ci.date = row.ReturnDate == null ? "----/--" : row.ReturnDate.Insert(6, "/").Insert(4, "/");
+                ci.date = row.ReturnDate == null ? "----/--/--" : row.ReturnDate.Insert(6, "/").Insert(4, "/");
                 ci.time = row.ReturnTime == null ? "--:--" : row.ReturnTime.Insert(2, ":");
                 ci.orderDate = row.KaisoSijiDate.ToString("yyyy/MM");
                 ci.orderTime = row.KaisoSijiDate.ToString("HH:mm");
@@ -154,6 +181,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
                 yield return ci;
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="noSeiri"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30402Model.CarInfo> SearchVehicle(CommonKey ck, string noSeiri)
+        {
+            return ServiceContext.L3VehicleService.SearchVehicle(ck, noSeiri);
         }
     }
 }

@@ -71,57 +71,71 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
         /// </summary>
         /// <param name="cstmrId"></param>
         /// <returns></returns>
-        public SendOffInfo_DTO GetSendOffCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId)
+        public SendOffInfo_DTO GetSendOffCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal noChip, decimal cstmrId)
         {
             using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
-                    @"-- 顧客情報取得
-                      SELECT
-                        L010T.KN_OKYAKUME,
-                        L010T.KN_OKYAKUSE,
-                        L225T.KN_SIYOMEI,
-                        L225T.KN_SIYOSEI,
-                        L225T.NO_NOSEIRI,
-                        L225T.MJ_SYASYU,
-                        L225T.MJ_COLOR,
-                        L103M.MJ_MOKUA,
-                        L012T.MJ_RYUUI
-                      FROM
-                        TVWL010T L010T
-                      LEFT JOIN
-                        TVWL225T L225T
-                      ON
-                        L010T.CD_CSTMR = L225T.CD_CSTMR
-                      LEFT JOIN
-                        TVWL227T L227T
-                      ON
-                        L225T.CD_RTT = L227T.CD_RTT
-                      LEFT JOIN
-                        TVWL103M L103M
-                      ON
-                        L225T.MJ_UMOKUTEKI = L103M.MJ_MOKUP
-                      LEFT JOIN
-                        (SELECT
-                           CD_CSTMR,
-                           CD_KOTEI,
-                           MJ_RYUUI
-                         FROM
-                           TVWL012T
-                         WHERE
-                           TVWL012T.CD_KOTEI = :kotei) L012T
-                      ON
-                        L010T.CD_CSTMR = L012T.CD_CSTMR
-                      WHERE
-                             L010T.CD_KAISYA = :kaisyaCd
-                        AND (L225T.CD_TENPO  = :tenpoCd OR L225T.CD_TENPO IS NULL)
-                        AND (L225T.CD_RTT    = :rttId   OR L225T.CD_RTT IS NULL)
-                        AND  L010T.CD_CSTMR  = :cstmrCd";
+                    @"-- 退店通知情報取得
+　　　　　　　　　　　   SELECT 
+　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  THEN '新規お客様'
+　　　　　　　　　　　           ELSE L225T.KN_OKYAKUSE 
+　　　　　　　　　　　           END KN_OKYAKUSE,
+　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  
+　　　　　　　　　　　           THEN NULL
+　　　　　　　　　　　           ELSE L225T.KN_OKYAKUME END KN_OKYAKUME,
+　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  THEN NULL
+　　　　　　　　　　　           ELSE L225T.KN_SIYOSEI  
+　　　　　　　　　　　           END KN_SIYOSEI,
+　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  THEN NULL
+　　　　　　　　　　　           ELSE L225T.KN_SIYOMEI 
+　　　　　　　　　　　           END KN_SIYOMEI,
+　　　　　　　　　　　      L226T.MJ_LKAOIMG,
+　　　　　　　　　　　      L103M.MJ_MOKUA,
+　　　　　　　　　　　      L225T.MJ_SYASYU,
+　　　　　　　　　　　      L225T.MJ_COLOR,
+　　　　　　　　　　　      L225T.NO_NOSEIRI,
+                            CASE WHEN L012T1.MJ_RYUUI IS NOT NULL AND L012T2.MJ_RYUUI IS NOT NULL THEN concat(L012T1.MJ_RYUUI,concat(',',L012T2.MJ_RYUUI))  
+                                 WHEN L012T1.MJ_RYUUI IS NOT NULL THEN L012T1.MJ_RYUUI
+                                 ELSE L012T2.MJ_RYUUI
+                                 END MJ_RYUUI   
+　　　　　　　　　　　   FROM 
+　　　　　　　　　　　      TVWL310T L310T
+　　　　　　　　　　　   LEFT JOIN 
+　　　　　　　　　　　      TVWL225T L225T
+　　　　　　　　　　　      ON L310T.CD_RTT  = L225T.CD_RTT
+　　　　　　　　　　　   LEFT JOIN
+　　　　　　　　　　　      TVWL227T L227T
+　　　　　　　　　　　      ON L310T.CD_RTT   = L227T.CD_RTT
+　　　　　　　　　　　     AND L310T.CD_CSTMR = L227T.CD_CSTMR
+　　　　　　　　　　　   LEFT JOIN
+　　　　　　　　　　　      TVWL226T L226T
+　　　　　　　　　　　      ON L227T.CD_KAOTUTI = L226T.CD_KAOTUTI
+　　　　　　　　　　　   LEFT JOIN
+　　　　　　　　　　　      TVWL103M L103M
+　　　　　　　　　　　      ON L225T.MJ_UMOKUTEKI = L103M.MJ_MOKUP
+　　　　　　　　　　　   LEFT JOIN
+　　　　　　　　　　　      TVWL012T L012T1
+　　　　　　　　　　　      ON L225T.CD_CSTMR = L012T1.CD_CSTMR
+　　　　　　　　　　　      AND L012T1.CD_KAISYA = :kaisyaCd
+　　　　　　　　　　　　　  AND L012T1.CD_KOTEI = :HIKIWATASHI
+　　　　　　　　　　　   LEFT JOIN
+　　　　　　　　　　　      TVWL012T L012T2
+　　　　　　　　　　　      ON L225T.CD_CSTMR = L012T2.CD_CSTMR
+　　　　　　　　　　　      AND L012T2.CD_KAISYA = :kaisyaCd
+　　　　　　　　　　　　　  AND L012T2.CD_KOTEI = :KYOTSU
+　　　　　　　　　　　   WHERE 
+　　　　　　　　　　　      L310T.CD_KAISYA    = :kaisyaCd
+　　　　　　　　　　　      AND L310T.CD_TENPO = :tenpoCd
+　　　　　　　　　　　      AND L310T.CD_RTT   = :rttId
+　　　　　　　　　　　      AND L310T.NO_RCHIP = :noChip　　　　　
+　　　　　　　　　　　";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));
-                cmd.Parameters.Add(new OracleParameter(":cstmrCd", cstmrId));
-                cmd.Parameters.Add(new OracleParameter(":kotei", L0Constant.TVWL012TConst.CD_KOTEI.HIKIWATASHI));
+                cmd.Parameters.Add(new OracleParameter(":noChip", noChip));
+                cmd.Parameters.Add(new OracleParameter(":HIKIWATASHI", L0Constant.TVWL012TConst.CD_KOTEI.HIKIWATASHI));
+                cmd.Parameters.Add(new OracleParameter(":KYOTSU", L0Constant.TVWL012TConst.CD_KOTEI.KYOTSU));
 
                 var dt = new DataTable();
                 Fill(dt, cmd);
@@ -137,9 +151,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                     result.CarName = dt.Rows[0]["MJ_SYASYU"].ToString();
                     result.Color = dt.Rows[0]["MJ_COLOR"].ToString();
                     result.Purpose = dt.Rows[0]["MJ_MOKUA"].ToString();
-                    result.Note = string.Join(",", dt.AsEnumerable()
-                        .Where(r => r["MJ_RYUUI"] != DBNull.Value)
-                        .Select(r => r["MJ_RYUUI"].ToString()));
+                    result.Note = dt.Rows[0]["MJ_RYUUI"].ToString();
+                    result.ImageUrl = dt.Rows[0]["MJ_LKAOIMG"].ToString();
                 }
 
                 return result;

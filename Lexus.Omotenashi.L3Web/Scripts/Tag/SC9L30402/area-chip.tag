@@ -87,8 +87,10 @@
         self.onDrop = function(e) {
             var str = e.dataTransfer.getData('text');
             var data = JSON.parse(str);
-            data.toAreaCd = self.areaCd;
-            self.app.ev.trigger('SelectAction', data);
+            if (self.areaCd != data.fromAreaCd) {
+                data.toAreaCd = self.areaCd;
+                self.app.ev.trigger('SelectAction', data);
+            }
         };
 
         self.onClick = function(e) {

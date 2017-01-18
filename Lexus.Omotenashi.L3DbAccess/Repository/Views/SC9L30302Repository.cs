@@ -374,7 +374,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.KJ_KYAYOBI2,
                         L225T.MJ_SYASYU,
                         L225T.MJ_COLOR,
-                        L225T.MJ_RTMOKUTEKI,    -- 来店通知来店目的名称
+                        L225T.CD_UKEST AS UKETUKE_ST,         -- 受付ステータス
+                        L225T.MJ_RTMOKUTEKI,                  -- 来店通知来店目的名称
                         L225T.CD_UMOKUTEKI,
                         L225T.MJ_UMOKUTEKI,
                         L225T.CD_TODOID,
@@ -779,7 +780,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         }
 
         /// <summary>
-        /// 
+        /// 呈茶が必要な来店者か確認する (顔の紐づけなし：名義人のみ、顔紐づけあり：来店者リストから呈茶が必要な人数を算出する)
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
@@ -791,17 +792,32 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             using(var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
-                    @"-- お客様行先管理画面
+                    @"-- お客様行先管理画面(呈茶チェック)
                       SELECT
-                        L310T.CD_RTT,
-                        L310T.NO_RCHIP,
-                        T1.CNT
+                         L310T.CD_RTT,
+                         L310T.NO_RCHIP,
+                         CASE WHEN T1.CNT IS NOT NULL THEN T1.CNT
+                              WHEN L301T.KB_THUYO = :necessary THEN 1
+                         ELSE 0
+                         END AS CNT
                       FROM
                         TVWL310T L310T
+                      LEFT JOIN 
+                        TVWL225T L225T
+                      ON 
+                        L310T.CD_RTT = L225T.CD_RTT
+                      LEFT JOIN 
+                        TVWL301T L301T      -- 名義人の呈茶情報
+                      ON 
+                        L310T.CD_KAISYA       = L301T.CD_KAISYA
+                        AND L310T.CD_TENPO    = L301T.CD_TENPO
+                        AND L225T.CD_CSTMR    = L301T.CD_CSTMR
+                        AND L301T.DD_RAITEN   = :NOW_DATE
+                      
                       LEFT JOIN
                         (SELECT
                            L227T.CD_RTT AS RT,
-                           COUNT(CASE WHEN NVL(L301T.KB_THUYO, '1') = :necessary
+                           COUNT(CASE WHEN NVL(L301T.KB_THUYO, :necessary) = '0'
                                  THEN 1 ELSE NULL END) AS CNT
                          FROM
                            TVWL227T L227T

@@ -222,17 +222,18 @@
         </div>
         <!-- 上スクロールボタン -->
         <div class="L30302-scroll-up"
-            disable="{!isScroll}"
+            disable="{!isScrollUp}"
             onclick="{_onClickUp}"
             onmousedown="{_onMouseDownUp}"
             onmouseup="{_onMouseUpUp}"
             onmouseleave="{_onMouseLeaveUp}">
-            <img class="L30302-scroll-image L30302-scroll-image-up" show="{isScroll}"
+            <img class="L30302-scroll-image L30302-scroll-image-up" show="{isScrollUp}"
                 src="image/UpArrow1.png" draggable="false" />
         </div>
         <!-- お客様チップ表示エリア -->
         <div class="L30302-block L30302-chip-area" style="width: {visitorWidth}px;">
-            <div id="L30302-chip-scroll-{area.areaCd}" class="L30302-block L30302-chip-area-inner" style="width: {visitorWidth + 17}px;">
+            <div id="L30302-chip-scroll-{area.areaCd}" class="L30302-block L30302-chip-area-inner" style="width: {visitorWidth + 17}px;"
+                 onscroll="{onScroll}">
                 <div class="L30302-block L30302-visitor" each="{visitors}">
                     <div if="{teaRequire == '1' || teaServing == '0' || area.category == '02' || area.category == '03'}">
                         <chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></chip>
@@ -245,12 +246,12 @@
         </div>
         <!-- 下スクロール -->
         <div class="L30302-scroll-down"
-            disable="{!isScroll}"
+            disable="{!isScrollDown}"
             onclick="{_onClickDown}"
             onmousedown="{_onMouseDownDown}"
             onmouseup="{_onMouseUpDown}"
             onmouseleave="{_onMouseLeaveDown}">
-            <img class="L30302-scroll-image L30302-scroll-image-down" show="{isScroll}"
+            <img class="L30302-scroll-image L30302-scroll-image-down" show="{isScrollDown}"
                 src="image/UpArrow1.png" draggable="false" />
         </div>
     </div>
@@ -291,7 +292,8 @@ self.rowNums = 2;
  * スクロールボタン表示フラグ
  * @type {bool}
  */
-self.isScroll = false;
+self.isScrollUp = false;
+self.isScrollDown = false;
 /**
  * スクロール最終位置
  * @type {number}
@@ -318,6 +320,32 @@ self.getScroll = function(rows, rowNum) {
         return p + c.height;
     }, 0);
 }
+
+/**
+ * 上スクロールボタンの表示判定
+ */
+self.getScrollUp = function() {
+    var cur = $('#L30302-chip-scroll-' + self.area.areaCd).scrollTop();
+    if (cur == null)
+        return false;
+    else 
+        return cur != 0;
+};
+
+/**
+ * 下スクロールボタンの表示判定
+ */
+self.getScrollDown = function() {
+    var elm = $('#L30302-chip-scroll-' + self.area.areaCd);
+    if (elm == null || elm.get(0) == null) {
+        self.visitors = self.area.visitors;
+        self.rows = self.initScrollIndex(self.visitors);
+        return self.getScroll(self.rows, self.rowNums);
+    }
+    else {
+        return elm.get(0).scrollHeight != elm.get(0).clientHeight + elm.scrollTop();
+    }
+};
 
 /**
  * 席情報表示内容を取得
@@ -444,6 +472,27 @@ self.initScrollIndex = function(visitors) {
 };
 
 /**
+ */
+self.updateScroll = function() {
+    var updateFlg = false;
+    var newUp = self.getScrollUp();
+    if (self.isScrollUp != newUp)
+    {
+        updateFlg = true;
+        self.isScrollUp = newUp;
+    }
+    var newDown = self.getScrollDown();
+    if (self.isScrollDown != newDown)
+    {
+        updateFlg = true;
+        self.isScrollDown = newDown;
+    }
+    if (updateFlg) {
+        self.update();
+    }
+};
+
+/**
  * データ更新・再描画
  */
 self.refresh = function() {
@@ -474,22 +523,25 @@ self.refresh = function() {
     });
 
     var comp0 = function (a, b) {
-        // メインチップを先頭に並び替え
-        if (a.chipType == '1' && b.chipType == '2') {
+        var aDate = L3Common.toDateFromCSStr(a.entryDate);
+        var bDate = L3Common.toDateFromCSStr(b.entryDate);
+        // 受付日時で並び替え
+        if (aDate.getTime() > bDate.getTime()) {
             return -1;
         }
-        else if (a.chipType == '2' && b.chipType == '1') {
+        else if (aDate.getTime() < bDate.getTime()) {
             return 1;
         }
         else {
-            // 受付日時で並び替え
-            if (a.entryDate > b.entryDate) {
+            // メインチップを先頭に並び替え
+            if (a.chipType == '1' && b.chipType == '2') {
                 return -1;
             }
-            else if (a.entryDate < b.entryDate) {
+            else if (a.chipType == '2' && b.chipType == '1') {
                 return 1;
             }
             else {
+
                 // チップ番号で並び替え
                 return a.chipNo - b.chipNO;
             }
@@ -505,10 +557,12 @@ self.refresh = function() {
             return 1;
         }
         else if (a.teaServing == '1' && b.teaServing == '1') {
-            if (a.nextTeicyaDate < b.nextTeicyaDate) {
+            var aDate = L3Common.toDateFromCSStr(a.nextTeicyaDate);
+            var bDate = L3Common.toDateFromCSStr(b.nextTeicyaDate);
+            if (aDate.getTime() < bDate.getTime()) {
                 return -1;
             }
-            else if (a.nextTeicyaDate > b.nextTeicyaDate) {
+            else if (aDate.getTime() > bDate.getTime()) {
                 return 1;
             }
             else {
@@ -523,12 +577,12 @@ self.refresh = function() {
     self.visitors.sort(comp);
     // 行単位にデータを整理(呈茶指示フラグが変更される可能性がある為毎回実行する)
     self.rows = self.initScrollIndex(self.visitors);
-    // スクロールが必要か判定
-    self.isScroll = self.getScroll(self.rows, self.rowNums);
     // エリア内の警告数
     self.alertCount = self.countAlert();
     // 空き席情報更新
     self.seatStatus = self.getSeatStatus();
+    // スクロール
+    self.updateScroll();
     // 再描画
     self.update();
 };
@@ -581,6 +635,9 @@ else {
 
 // 各チップのサイズ(%)
 self.visitorWidth = 310 * self.area.columnSpan;
+// スクロールボタン表示
+self.isScrollUp = self.getScrollUp();
+self.isScrollDown = self.getScrollDown();
 
 // 再描画
 self.refresh();
@@ -588,6 +645,14 @@ self.refresh();
 /**
  * イベントハンドラ
  */
+
+self.onScroll = function(e) {
+    self.updateScroll();
+};
+
+this.on('updated', function(e) {
+    self.updateScroll();
+});
 
 /**
  * ドロップイベント
@@ -756,6 +821,7 @@ self.app.ev.on('UpdateAlert', function() {
     self.alertCount = self.countAlert();
     self.update();
 });
+
 ///
     </script>
 </common-area>

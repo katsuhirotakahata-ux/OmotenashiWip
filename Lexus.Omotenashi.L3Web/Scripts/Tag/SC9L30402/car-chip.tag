@@ -13,6 +13,7 @@
             border-radius: 5px;
             display: flex;
             flex: 1 0 auto;
+            height: 100%;
             justify-content: center;
             margin: 5px;
         }
@@ -72,7 +73,7 @@
                 <span class="L30402-font-normal">{purpose}</span>
             </div>
             <div class="L30402-flex-center L30402-circle">
-                <span class="L30402-font-large">{status}</span>
+                <span show="{!L3Common.isNullOrEmpty(status)}" class="L30402-font-large">{status}</span>
             </div>
         </div>
     </div>

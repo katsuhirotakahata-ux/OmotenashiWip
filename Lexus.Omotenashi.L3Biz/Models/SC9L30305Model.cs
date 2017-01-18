@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Models
@@ -73,10 +75,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
                     {
                         data.TmUmodori = null;
                     }
-                    data.MJSyasyu = visitor.MjSyasyu;
+                    data.MJSyasyu = Util.GetShortenVehicleModelName(visitor.MjSyasyu);
                     data.NoNoseiri = visitor.NoNoseiri;
                     data.CdUmokuteki = visitor.CdUmokuteki;
-                    if (!string.IsNullOrEmpty(visitor.MjUmokuteki))
+                    if (!string.IsNullOrEmpty(visitor.MjUmokuteki) && visitor.UketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
                     {
                         data.MjMokuteki = visitor.MjUmokuteki;
                     }

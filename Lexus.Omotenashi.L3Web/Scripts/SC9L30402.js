@@ -87,18 +87,22 @@ var L30402Model;
         },
 
         API: {
-            /*
+            /**
              * エリア情報取得
              */
             GetAreaInfo: '',
-            /*
+            /**
              * エリアデータ取得
              */
             GetAreaData: '',
-            /*
+            /**
              * 回送車情報取得
              */
             GetKaisoList: '',
+            /**
+             * 車両検索
+             */
+            SearchVehicle: ''
         }
     };
 
@@ -227,7 +231,6 @@ var L30402Model;
          */
         self.popupOperationSelect = function(vclId, prev, next) {
             gPushQueue.StopMonitor();
-            // TODO: 動作選択
             var url = L30402Model.Setting.Screen.Select +
                 '?vclCd=' + vclId +
                 '&prevPArea=' + prev +
@@ -261,6 +264,16 @@ var L30402Model;
                 posi: ['0', '0'],
                 src: url,
                 zidx: 999
+            });
+        };
+
+        self.searchVehicle = function (noSeiri) {
+            var p = L3Common.post(L30402Model.API.SearchVehicle, 
+                {
+                    noSeiri: noSeiri
+                });
+            p.done(function(response) {
+                console.log(response);
             });
         };
     };
@@ -392,7 +405,8 @@ $(function () {
     app.ev = riot.observable();
 
     // 画面自動更新
-    setTimeout(function () {
+    setInterval(function () {
+        biz.updateAll();
     }, L30402Model.Setting.AutoRefreshInterval * 1000 * 60);
 
     // ビジネス処理クラス生成
@@ -416,6 +430,14 @@ $(function () {
         riot.mount('*');
     });
 
+    /**
+     */
+    $('#L30402-search-input').on('keydown', function(e) {
+        if(e.keyCode == 13){
+            app.ev.trigger('SearchVehicle');
+        }
+    });
+
     app.ev.on('ClickArea', function (e) {
         $('#L30402-select-area-tag').attr('area', e.parea);
         biz.updateAreaData([e.parea]);
@@ -435,7 +457,8 @@ $(function () {
     /**
      * 車両検索
      */
-    app.ev.on('SearchPopup', function () {
+    app.ev.on('SearchVehicle', function () {
+        biz.searchVehicle($('L30402-search-input').val());
     });
 
     /**

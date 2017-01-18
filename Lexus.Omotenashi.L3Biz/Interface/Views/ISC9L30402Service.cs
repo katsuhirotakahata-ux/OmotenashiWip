@@ -28,5 +28,13 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// </summary>
         /// <returns></returns>
         IEnumerable<SC9L30402Model.RedirectInfo> GetKaisoList(CommonKey ck);
+
+        /// <summary>
+        /// 車両検索
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="noSeiri"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30402Model.CarInfo> SearchVehicle(CommonKey ck, string noSeiri);
     }
 }

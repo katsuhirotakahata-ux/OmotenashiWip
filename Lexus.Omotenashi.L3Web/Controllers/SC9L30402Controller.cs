@@ -60,5 +60,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             var ck = CreateCommonKey();
             return Json(Context.SC9L30402.GetKaisoList(ck));
         }
+
+        [HttpPost]
+        public ActionResult SearchVehicle(string noSeiri)
+        {
+            var ck = CreateCommonKey();
+
+            var res = Context.SC9L30402.SearchVehicle(ck, noSeiri);
+
+            return Json(res);
+        }
     }
 }

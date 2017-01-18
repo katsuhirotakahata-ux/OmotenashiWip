@@ -68,6 +68,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string KaoImgPath { get; set; }
 
         /// <summary>
+        /// 担当者
+        /// </summary>
+        [JsonProperty(PropertyName = "staff")]
+        public CustomerDetailsPersonStaffModel Staff;
+
+        /// <summary>
         /// 担当者リスト
         /// </summary>
         [JsonProperty(PropertyName = "staffList")]
