@@ -237,6 +237,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Parameter["SYABAN"] = notifyEntity.NoNoseiri;
                     // 0埋め
                     Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+                    //再来店フラグ
+                    Parameter["FGSAI"] = notifyEntity.FgSraiten;
 
                     if (vehicleEntity != null)
                     {
@@ -247,7 +249,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // 留意事項 ※お出迎え時のみ取得
                         Parameter["RYUI"] = this.DbContext.NotifyVisitRepository.GetFgRyuui(
                             notifyEntity.CdKaisya, notifyEntity.CdTenpo,
-                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr , new string[]{"1"});
+                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr, new string[] { "1", "5" });
                     }
                     //購入店舗名
                     if (!string.IsNullOrEmpty(notifyEntity.MjKonyutenpo) && notifyEntity.CdTenpo != vehicleEntity.CdHantenpo)
@@ -389,7 +391,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             {
                                 StringFormatKey2Value(ref body, "KJ_SIYOM", string.Empty);
                             }
-                            StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+
+                            if (string.IsNullOrWhiteSpace(notifyEntity.MjRtmokuteki))
+                            {
+                                StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", "予約無し");
+                            }
+                            else
+                            {
+                                StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+                            }
                             StringFormatKey2Value(ref body, "MJ_KATUDO", mjKatudo);
                             StringFormatKey2Value(ref body, "MJ_SYASYU", notifyEntity.MjSyasyu);
                             StringFormatKey2Value(ref body, "MJ_COLOR", notifyEntity.MjColor);
@@ -1016,6 +1026,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 req.Proxy = new WebProxy(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString());
             }
+            req.Method = "POST";
             req.ContentType = "application/json; charset=UTF-8";
             req.Headers.Set("Authorization", "Bearer " + accessToken);
             req.ContentLength = jsonBytes.Length;

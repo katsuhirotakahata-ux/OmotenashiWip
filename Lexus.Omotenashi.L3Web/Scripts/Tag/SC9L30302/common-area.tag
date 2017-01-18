@@ -110,6 +110,7 @@
         background: #808080;
         border-radius: 5px;
         color: white;
+        cursor: pointer;
         display: inline-block;
         float: right;
         font-size: 18px;

@@ -99,6 +99,9 @@ $(function () {
         tutiSetting['2240'] = "0,0,0,1,1,0";
         tutiSetting['2250'] = "0,0,0,1,1,0";
         tutiSetting['2260'] = "0,0,1,0,0,1";
+        tutiSetting['2270'] = "0,1,0,0,0,0";
+        tutiSetting['2280'] = "0,1,0,0,0,0";
+        tutiSetting['2290'] = "0,1,0,0,0,0";
 
         // TODO : STEP5の為、コメントアウト
         // 洗車待ち時間取得

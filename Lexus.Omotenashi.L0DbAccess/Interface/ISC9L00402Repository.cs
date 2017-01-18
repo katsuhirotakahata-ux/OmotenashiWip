@@ -66,8 +66,9 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd"></param>
+        /// <param name="cameraList">除外カメラコードリスト</param>
         /// <returns></returns>
-        DataTable GetGetoCameraMaster(string kaisyaCd, string tenpoCd);
+        DataTable GetGetoCameraMaster(string kaisyaCd, string tenpoCd, string[] cameraList);
 
         /// <summary>
         /// 顧客車両情報を取得

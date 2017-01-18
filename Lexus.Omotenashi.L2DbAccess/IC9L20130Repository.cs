@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.Interface;
 using System.Data;
@@ -66,6 +67,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , CD_KSNKINO");
             sql.AppendLine("  , CD_KCAMERA");
             sql.AppendLine("  , MJ_SSKAOIMG");
+            sql.AppendLine("  , KB_SAKUJYO");
             sql.AppendLine(")");
             sql.AppendLine("VALUES (");
             sql.AppendLine("  :CD_KAOTUTI");
@@ -84,6 +86,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             sql.AppendLine("  , :CD_KSNKINO");
             sql.AppendLine("  , :CD_KCAMERA");
             sql.AppendLine("  , :MJ_SSKAOIMG");
+            sql.AppendLine("  , :KB_SAKUJYO");
             sql.AppendLine(")");
 
             command.CommandText = sql.ToString();
@@ -99,6 +102,7 @@ namespace Lexus.Omotenashi.L2DbAccess
             command.Add(":KB_ZYOUTAI", zyotaiKb);
             command.Add(":CD_KCAMERA", cameraCd);
             command.Add(":MJ_SSKAOIMG", kaoImageSSPath);
+            command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
             command.Add(":CD_SKSISYA", this.UserId);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_SKSIKINO", this.ProgramId);

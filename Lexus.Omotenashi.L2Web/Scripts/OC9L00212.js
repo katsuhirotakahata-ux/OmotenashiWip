@@ -178,11 +178,23 @@ OC9L00212.setModel = function (data) {
 
     $("#InputAssistance li").click(function () {
         $("#sntagymeMj").val($("#sntagymeMj").val() + $(this).data("value") + "\n");
+
+        // 追加した場合は、スクロールを最下部へ
+        var psconsole = $("#sntagymeMj");
+        psconsole.scrollTop(
+            psconsole[0].scrollHeight - psconsole.height()
+        );
     });
 
     $("#sntagymeMj").bind('input propertychange', function (e) {
         OC9L00212.maxLengthCheck(this, 1024);
     });
+
+    // 既にその他ご用命が存在する場合は、あらかじめ改行しておく。
+    if ($("#sntagymeMj").val() != "") {
+        $("#sntagymeMj").val($("#sntagymeMj").val() + "\n");
+    }
+
 }
 
 /**
