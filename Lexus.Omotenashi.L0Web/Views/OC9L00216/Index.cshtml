@@ -60,15 +60,18 @@
         <!-- 本体 -->
         <div class="OC9L00216-Popup">
             <div class="OC9L00216-Body">
-                <div style="padding-top: 6px; height:45px">
+                <div style="padding-top: 6px; height:40px">
                 </div>
                 <div class="OC9L00216-Tag-TableNo">
                     <div class="OC9L00216-Tag-TArea">
-                        テーブルNo.／ブースNo.　　　　　　　　　　@Model.MjTaname
+                        @Model.MjTaname
                     </div>
                 </div>
 
-                <div class="OC9L00216-TableNo-Select2">
+                    <div class="OC9L00216-Tag-TArea2">
+                        @( @Model.CdTableNoData.Length <= 0 ? "" : "テーブルNo." )
+                    </div>
+                <div class="OC9L00216-TableNo-Select2" style="@( @Model.CdTableNoData.Length <= 0 ? "display: none;" : "" )">
                     <div class="OC9L00216-TableNo-Arrow-Before">▲</div>
                     @if (Model.CdTableNoData != null)
                     {
