@@ -318,6 +318,8 @@
      self._onDragStart = function(e) {
          e.preventUpdate = true;
 
+         e.currentTarget.style.opacity = '0.5';
+
          self.app.setDragging(true);
          // 有効とする操作を指定
          e.dataTransfer.effectAllowed = 'move'
@@ -343,6 +345,8 @@
       */
      self._onDragEnd = function(e) {
          e.preventUpdate = true;
+
+         e.currentTarget.style.opacity = '0.5';
 
          self.app.setDragging(false);
      }
