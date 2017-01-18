@@ -221,6 +221,8 @@
         background: linear-gradient(#2476ff, #001ca8);
         float: right;
         margin-top: 20px;
+        height: 38px;
+        font-size: 100%;
     }
 
     .popupAddCompanion .FaceAuthenticationArea {

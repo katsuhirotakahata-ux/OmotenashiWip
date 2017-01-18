@@ -390,6 +390,7 @@ relationClick = function (e) {
         if ($(this).index() == 0) {
             $('.inputRowBoxArea li:last', '.original').click();
             $('input', '.original').attr('readonly', false);
+            $('input', '.original').attr('disabled', false);
             $('#kanasei', '.original').val("");
             $('#kanamei', '.original').val("");
             $('#kanzime', '.original').val("");
@@ -397,6 +398,7 @@ relationClick = function (e) {
             $('.original').removeClass('original');
             $(this).closest('.visitorInfo').addClass('original');
             $('input', '.original').attr('readonly', true);
+            $('input', '.original').attr('disabled', true);
 
             var kanaSei = $("#vmodel_SihosyaKanaSei").val();
             if (kanaSei.length > 14) {
@@ -426,6 +428,7 @@ relationClick = function (e) {
 
             $(this).closest('.visitorInfo').removeClass('original');
             $(this).closest('.visitorInfo').find("input").attr('readonly', false);
+            $(this).closest('.visitorInfo').find("input").attr('disabled', false);
         }
         $(this).addClass('activebtn');
         $(this).siblings('.inputRowBox1').removeClass('activebtn');
