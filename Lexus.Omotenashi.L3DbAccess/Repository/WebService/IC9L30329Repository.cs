@@ -81,18 +81,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      CASE WHEN L012T.MJ_RYUUI IS NOT NULL AND L012T2.MJ_RYUUI IS NOT NULL THEN   concat(L012T.MJ_RYUUI,concat(',',L012T2.MJ_RYUUI))  ");
                 sql.AppendLine("        WHEN L012T.MJ_RYUUI IS NOT NULL THEN L012T.MJ_RYUUI");
                 sql.AppendLine("        ELSE L012T2.MJ_RYUUI");
-                sql.AppendLine("        END MJ_RYUUI ");
-                sql.AppendLine("  FROM TVWL310T L310T                           ");
+                sql.AppendLine("        END MJ_RYUUI, ");
+                sql.AppendLine("	    L225T.CD_CSTMR AS VCL_CUSTOMR,");
+                sql.AppendLine("	    L225T.CD_VCL   AS CD_VCL");
+                sql.AppendLine("  FROM TVWL310T L310T                            ");
                 sql.AppendLine("  INNER JOIN TVWL301T L301T                -- 来店者/同伴者ステータス ");
                 sql.AppendLine("     ON L310T.CD_KAISYA   = L301T.CD_KAISYA ");
                 sql.AppendLine("    AND L310T.CD_TENPO    = L301T.CD_TENPO ");
                 sql.AppendLine("    AND L310T.CD_CSTMR    = L301T.CD_CSTMR ");
                 sql.AppendLine("    AND L301T.DD_RAITEN   = :NOW_DATE ");
-                sql.AppendLine("    AND L310T.CD_KAISYA   = :CD_KAISYA ");
-                sql.AppendLine("    AND L310T.CD_TENPO    = :CD_TENPO ");
-                sql.AppendLine("    AND L310T.CD_RTT      = :CD_RTT ");
-                sql.AppendLine("    AND L310T.CD_CSTMR    = :CD_CSTMR ");
-                sql.AppendLine("    AND L310T.KB_DELETE   = :KB_DELETE ");
                 sql.AppendLine("  INNER JOIN TVWL225T L225T                   -- 来店通知 ");
                 sql.AppendLine("     ON L225T.CD_RTT      = L310T.CD_RTT ");
                 sql.AppendLine("  INNER JOIN TVWL227T L227T                           -- 来店_客リスト ");
@@ -108,23 +105,24 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    AND L301T.CD_DRINK    = L303M.CD_DRINK ");
                 sql.AppendLine("   LEFT JOIN TVWL010T L010T                -- 顧客詳細 ");
                 sql.AppendLine("     ON L310T.CD_CSTMR    = L010T.CD_CSTMR ");
-                sql.AppendLine("   LEFT JOIN TVWL012T L012T                -- 留意事項 ");
+
+                sql.AppendLine("   LEFT JOIN TVWL012T L012T                -- 留意事項(店内) ");
                 sql.AppendLine("     ON L225T.CD_KAISYA   = L012T.CD_KAISYA ");
                 sql.AppendLine("    AND L225T.CD_TENPO    = L012T.CD_TENPO ");
                 sql.AppendLine("    AND L225T.CD_CSTMR    = L012T.CD_CSTMR ");
                 sql.AppendLine("    AND L012T.CD_KOTEI    = :TENNAI ");
-
-                sql.AppendLine("   LEFT JOIN TVWL012T L012T2                -- 留意事項 ");
+                sql.AppendLine("   LEFT JOIN TVWL012T L012T2               -- 留意事項(共通) ");
                 sql.AppendLine("     ON L225T.CD_KAISYA   = L012T2.CD_KAISYA ");
                 sql.AppendLine("    AND L225T.CD_TENPO    = L012T2.CD_TENPO ");
                 sql.AppendLine("    AND L225T.CD_CSTMR    = L012T2.CD_CSTMR ");
-                sql.AppendLine("    AND L012T2.CD_KOTEI    = :KYOTSU ");
+                sql.AppendLine("    AND L012T2.CD_KOTEI   = :KYOTSU ");
 
-                sql.AppendLine("   LEFT JOIN TVWL101T L101T                -- 来店予定リスト");
-                sql.AppendLine("     ON L225T.CD_YOYAKU   = L101T.CD_YOYAKU ");
+                sql.AppendLine("  WHERE L310T.CD_KAISYA   = :CD_KAISYA   ");
+                sql.AppendLine("    AND L310T.CD_TENPO    = :CD_TENPO    ");
+                sql.AppendLine("    AND L310T.CD_RTT      = :CD_RTT      ");
+                sql.AppendLine("    AND L310T.CD_CSTMR    = :CD_CSTMR    ");
+                sql.AppendLine("    AND L310T.KB_DELETE   = :KB_DELETE   ");
 
-                sql.AppendLine(" ");
-                
                 command.CommandText = sql.ToString();
 
                 // パラメータ構築
@@ -182,18 +180,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      CASE WHEN L012T.MJ_RYUUI IS NOT NULL AND L012T2.MJ_RYUUI IS NOT NULL THEN   concat(L012T.MJ_RYUUI,concat(',',L012T2.MJ_RYUUI))  ");
                 sql.AppendLine("        WHEN L012T.MJ_RYUUI IS NOT NULL THEN L012T.MJ_RYUUI");
                 sql.AppendLine("        ELSE L012T2.MJ_RYUUI");
-                sql.AppendLine("        END MJ_RYUUI ");
+                sql.AppendLine("        END MJ_RYUUI, ");
+                sql.AppendLine("	  L225T.CD_CSTMR AS VCL_CUSTOMR,");
+                sql.AppendLine("	  L225T.CD_VCL   AS CD_VCL");
                 sql.AppendLine(" FROM TVWL310T L310T ");
                 sql.AppendLine(" INNER JOIN TVWL301T L301T                -- 来店者/同伴者ステータス  ");
                 sql.AppendLine("    ON L310T.CD_KAISYA   = L301T.CD_KAISYA  ");
                 sql.AppendLine("   AND L310T.CD_TENPO    = L301T.CD_TENPO  ");
                 sql.AppendLine("   AND L310T.CD_CSTMR    = L301T.CD_CSTMR  ");
-                sql.AppendLine("   AND L310T.CD_KAISYA   = :CD_KAISYA ");
-                sql.AppendLine("   AND L310T.CD_TENPO    = :CD_TENPO ");
-                sql.AppendLine("   AND L310T.CD_RTT      = :CD_RTT ");
-                sql.AppendLine("   AND L310T.CD_CSTMR    = :CD_CSTMR ");
                 sql.AppendLine("   AND L301T.DD_RAITEN   = :NOW_DATE ");
-                sql.AppendLine("   AND L310T.KB_DELETE   = :KB_DELETE ");
                 sql.AppendLine("  LEFT JOIN TVWL303M L303M                -- 呈茶ドリンクマスタ  ");
                 sql.AppendLine("    ON L301T.CD_KAISYA   = L303M.CD_KAISYA  ");
                 sql.AppendLine("   AND L301T.CD_TENPO    = L303M.CD_TENPO  ");
@@ -212,9 +207,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("   AND L225T.CD_TENPO    = L012T2.CD_TENPO  ");
                 sql.AppendLine("   AND L225T.CD_CSTMR    = L012T2.CD_CSTMR  ");
                 sql.AppendLine("   AND L012T2.CD_KOTEI   = :KYOTSU ");
-                sql.AppendLine("  LEFT JOIN TVWL101T L101T                -- 来店予定リスト ");
-                sql.AppendLine("    ON L225T.CD_YOYAKU   = L101T.CD_YOYAKU ");
 
+                sql.AppendLine("  WHERE L310T.CD_KAISYA   = :CD_KAISYA   ");
+                sql.AppendLine("    AND L310T.CD_TENPO    = :CD_TENPO    ");
+                sql.AppendLine("    AND L310T.CD_RTT      = :CD_RTT      ");
+                sql.AppendLine("    AND L310T.CD_CSTMR    = :CD_CSTMR    ");
+                sql.AppendLine("    AND L310T.KB_DELETE   = :KB_DELETE   ");
 
 
                 command.CommandText = sql.ToString();
@@ -240,9 +238,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
             return custmerInfo;
         }
-
-        
-        
         
         /// <summary>
         /// 呈茶実績情報を取得する
@@ -298,6 +293,42 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
 
             return drinkInfoDataList;
         }
+
+        /// <summary>
+        /// 入出庫区分のリストを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public List<IC9L30329NyusyukkoDataDTO> GetNyusyukkoNameInfo(string kaisyaCd, string tenpoCd)
+        {
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                // SQL構築
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("-- 入出庫区分のリスト取得(IC9L30329)");
+                sql.AppendLine(" SELECT CD_NYUSYUKKO ");
+                sql.AppendLine("      , MJ_NYUSYUKKO ");
+                sql.AppendLine("   FROM TVWL105M ");
+                sql.AppendLine("  WHERE CD_KAISYA = :CD_KAISYA ");
+                sql.AppendLine("    AND CD_TENPO  = :CD_TENPO ");
+                command.CommandText = sql.ToString();
+
+                command.Add(":CD_KAISYA", kaisyaCd);
+                command.Add(":CD_TENPO", tenpoCd);
+
+                this.Fill(dt, command);
+            }
+
+            List<IC9L30329NyusyukkoDataDTO> List = new List<IC9L30329NyusyukkoDataDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(List, dt);
+
+            return List;
+        }
+
 
         #endregion
     }
