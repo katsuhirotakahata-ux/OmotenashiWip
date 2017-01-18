@@ -247,7 +247,7 @@
             <span class="L30302-memo">{visitor.reports}</span>
         </div>
         <!-- 注意事項 -->
-        <div class="L30302-row" show="{visitor.notesFlag == '1' && visitor.notes != ''}">
+        <div class="L30302-row" show="{visitor.notesFlag == '1' && visitor.notes != null}">
             <img src="image/sc9l30302/Warning1.png" draggable="false"
                  class="L30302-icon L30302-vip" />
             <span class="L30302-memo">{visitor.notes}</span>
