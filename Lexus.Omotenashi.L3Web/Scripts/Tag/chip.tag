@@ -276,7 +276,9 @@
                             {visitor.number}
                         </span>
                         <span style="overflow: hidden; width: 48%; text-align: right;">
-                            テーブル：{visitor.tableNo}
+                            <div if="{showTable}">
+                                テーブル：{visitor.tableNo}
+                            </div>
                         </span>
                     </div>
                     <div class="L30302-row {rowFontSize}">
@@ -406,6 +408,7 @@
      * 更新
      */
     self.refresh = function() {
+        self.showTable = self.app.areas[self.areaCd].seatAvailableCategory != '0';
         self.visitor = self.app.getVisitorInfo(self.id, self.no);
         self.isLoading = self.visitor.isLoading;
 
@@ -692,5 +695,6 @@
     ///
 
     self.updateAlertStatus();
+    self.refresh();
     </script>
 </chip>
