@@ -95,6 +95,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 抽出件数をログ出力
             Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
 
+            // 設定値マスタからサービス担当表示区分を取得
+            bool displayServiceShain = IsDisplayServiceShain(strKaisya, strTenpo);
+
             // 設定値マスタから顧客予備区分情報を取得
             var yobiList = GetYobiKubunList(strKaisya, strTenpo);
 
@@ -106,7 +109,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 項目編集してDBに書き込む
             foreach (GetReservationBatchDTO dto in Getlist)
             {
-                EditDetails(strCurrentDate, GetLastest, dto, yobiList, codeKubunList);
+                EditDetails(strCurrentDate, GetLastest, dto, yobiList, codeKubunList, displayServiceShain);
             }
 
             Console.WriteLine("GetReservationBatch. count:{0} ", Getlist.Count);
@@ -134,8 +137,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <param name="dto">GetReservationBatchDTO</param>
         /// <param name="yobiList">顧客予備区分リスト</param>
         /// <param name="codeKubunList">コード区分リスト</param>
-        private void EditDetails(string strCurrentDate, LastestUpdateDTO GetLastest, GetReservationBatchDTO dto, List<YobiKubun> yobiList
-            , List<CodeKubunDTO> codeKubunList)
+        /// <param name="displayServiceShain">サービス担当をセットするかどうか</param>
+        private void EditDetails(string strCurrentDate, LastestUpdateDTO GetLastest, GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList, bool displayServiceShain)
         {
             ReservationDTO update = new ReservationDTO();
 
@@ -303,30 +306,34 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 担当サービス
             // エンジニア単位
             update.StallKjSyainmei = string.Empty;
-            if (!string.IsNullOrEmpty(dto.STALLKJSYAINMEI))
+            //担当SCの表示は店ごとに異なるため設定値マスタに従う
+            if (displayServiceShain)
             {
-                surnameLength = dto.STALLKJSYAINMEI.IndexOf("　");
-                if (surnameLength > 0)
+                if (!string.IsNullOrEmpty(dto.STALLKJSYAINMEI))
                 {
-                    update.StallKjSyainmei = dto.STALLKJSYAINMEI.Substring(0, surnameLength);
+                    surnameLength = dto.STALLKJSYAINMEI.IndexOf("　");
+                    if (surnameLength > 0)
+                    {
+                        update.StallKjSyainmei = dto.STALLKJSYAINMEI.Substring(0, surnameLength);
+                    }
+                    else
+                    {
+                        update.StallKjSyainmei = dto.STALLKJSYAINMEI;
+                    }
                 }
-                else
-                {
-                    update.StallKjSyainmei = dto.STALLKJSYAINMEI;
-                }
-            }
 
-            // ストール単位
-            else if (!string.IsNullOrEmpty(dto.STALLSYAINM))
-            {
-                surnameLength = dto.STALLSYAINM.IndexOf("　");
-                if (surnameLength > 0)
+                // ストール単位
+                else if (!string.IsNullOrEmpty(dto.STALLSYAINM))
                 {
-                    update.StallKjSyainmei = dto.STALLSYAINM.Substring(0, surnameLength);
-                }
-                else
-                {
-                    update.StallKjSyainmei = dto.STALLSYAINM;
+                    surnameLength = dto.STALLSYAINM.IndexOf("　");
+                    if (surnameLength > 0)
+                    {
+                        update.StallKjSyainmei = dto.STALLSYAINM.Substring(0, surnameLength);
+                    }
+                    else
+                    {
+                        update.StallKjSyainmei = dto.STALLSYAINM;
+                    }
                 }
             }
 
@@ -870,6 +877,28 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             return list;
+        }
+
+        /// <summary>
+        /// 設定値マスタからサービス担当を表示するかどうかの設定を取得
+        /// </summary>
+        /// <param name="strKaisya">会社コード</param>
+        /// <param name="strTenpo">店舗コード</param>
+        /// <returns>bool</returns>
+        private bool IsDisplayServiceShain(string strKaisya, string strTenpo)
+        {
+            var l0Context = new L0ServiceContext(strProgramId);
+            var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
+            
+            var column1 = settingManager.GetSettingMaster(strKaisya, strTenpo, "L01", "0001");
+            if (column1.SettingValue.Trim() == "1")
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         /// <summary>
