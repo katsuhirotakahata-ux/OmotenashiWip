@@ -459,11 +459,18 @@ visitNotifyList */
     line-height: 50px;
 }
 
-.cstName > span:first-child{
+.cstNameS{
+    width: 300px;
+    height: 50px;
+    line-height: 50px;
+    display: -ms-flexbox;
+}
+
+.cstNameS > span:first-child{
     font-size: 13px;
 }
 
-.cstName > span:nth-of-type(2){
+.cstNameS > span:nth-of-type(2){
     width: 190px;
     font-size: 19px;
 }
