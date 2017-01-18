@@ -211,7 +211,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
                 {
-                    planInfoListTarget = info.PlanInfoList.FindAll(t => t.CdNyusyukko != "11" && t.CdNyusyukko != "13");
+                    planInfoListTarget = info.PlanInfoList.FindAll(t =>
+                           t.CdNyusyukko == "10"
+                        || t.CdNyusyukko == "12"
+                        || t.CdNyusyukko == "14"
+                        || t.CdNyusyukko == "23"
+                        || t.CdNyusyukko == "24");
                 }
 
                 if (info.PlanInfoList == null || info.PlanInfoList.Count == 0      //予約無し
