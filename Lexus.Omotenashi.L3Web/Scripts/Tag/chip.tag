@@ -94,10 +94,6 @@
          position: relative;
          width: 100%;
      }
-     /* 氏名 */
-     .L30302-name {
-         margin: 4px;
-     }
      /* ステータス表示 */
      .L30302-status {
          align-items: center;
@@ -107,12 +103,13 @@
          float:left;
          justify-content: center;
          margin: 0 5px 0 5px;
+         overflow: hidden;
          padding: 4px;
          width: 85%;
      }
      /* ステータス表示ラベル */
      .L30302-status-label {
-         display: flex;
+         flex: 0 0 100%;
          margin: 0;
          text-align: center;
          vertical-align: middle;
@@ -151,7 +148,7 @@
      .L30302-row {
          align-items: center;
          display: flex;
-         flex: 1 0 auto;
+         flex: 1 1 auto;
          flex-direction: row;
          height: auto;
          justify-content: space-between;
@@ -189,6 +186,33 @@
          padding: 0;
          width: 100%;
      }
+    .L30302-info-name {
+        align-items: center;
+        display: flex;
+        flex: 1 1 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        overflow: hidden;
+        width: 100%;
+    }
+    .L30302-info-name-str {
+        display: flex;
+        flex: 1 1 100%;
+        flex-direction: column;
+        overflow: hidden;
+        width: 100%;
+    }
+    .L30302-info-name-post {
+        flex: 0 0 auto;
+        align-self: flex-end;
+        justify-content: center;
+    }
+    .L30302-omit-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        width: 100%;
+    }
     </style>
 
     <div class="L3-Drop-Shadow L3-Visitor L3-Chip-Size-Normal {chipColor} {visitor.isAlert ? 'L30302-blinking' : ''}"
@@ -226,18 +250,18 @@
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
                     <div class="L30302-row">
-                        <div style="align-content: center; display: flex; flex: 1 0 auto; flex-direction: row; justify-content: space-between;" if="{visitor.newFlag != '1'}">
-                            <div style="display: flex; flex-direction: column;">
+                        <div class="L30302-info-name" if="{visitor.newFlag != '1'}">
+                            <div class="L30302-info-name-str">
                                 <!-- 氏名 -->
-                                <div class="L30302-row {rowFontSize}">
+                                <div class="L30302-omit-text {rowFontSize}">
                                     {visitor.kanaSei} {visitor.kanaMei}
                                 </div>
                                 <!-- 使用者名 -->
-                                <div class="L30302-row {rowFontSize}" show="{visitor.same != '1'}">
+                                <div class="L30302-omit-text {rowFontSize}" if="{visitor.same != '1'}">
                                     {visitor.userSei} {visitor.userMei}
                                 </div>
                             </div>
-                            <div style="flex: 0 0 auto; align-self: center;"> 様</div>
+                            <div class="L30302-info-name-post"> 様</div>
                         </div>
                         <div if="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}"
                              style="width: 100%;">
@@ -266,7 +290,7 @@
                 <!-- ステータス -->
                 <div class="L3-Drop-Shadow L30302-status {statusColor}"
                       onclick="{_onStatusClick}">
-                    <p class="L30302-status-label">{visitor.purpose}</p>
+                    <p class="L30302-status-label L30302-omit-text">{visitor.purpose}</p>
                 </div>
                 <!-- 情報アイコンエリア -->
                 <div class="L30302-info-icon-area"
