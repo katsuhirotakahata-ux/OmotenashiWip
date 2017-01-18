@@ -298,8 +298,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
             string yoyakuCd = string.Empty; 
             string yoyakuFg = string.Empty; 
             string rtmokutekiMj = string.Empty; 
-            string mokutekiCd = string.Empty; 
+            string mokutekiCd = string.Empty;
             string mokutekiMj = string.Empty;
+            string todoId = string.Empty;
             bool isFirst = true;
             foreach (var item in sortYotei)
             {
@@ -308,6 +309,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     yoyakuCd = item.CdYoyaku;
                     mokutekiCd = item.CdMokuteki;
                     mokutekiMj = item.MjMokup;
+                    todoId = item.CdTodoid;
                     isFirst = false;
                 }
                 rtmokutekiMj = rtmokutekiMj + "/" + item.MjMokup;
@@ -316,7 +318,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             yoyakuFg = Yotei.Count > 1 ? "1" : "0";
 
             // テーブル更新
-            this.DbContext.NotifyVisitInfomation.UpdateYoteiInfo(NotifyVisitID, yoyakuCd, yoyakuFg, rtmokutekiMj, mokutekiCd, mokutekiMj);
+            this.DbContext.NotifyVisitInfomation.UpdateYoteiInfo(NotifyVisitID, yoyakuCd, yoyakuFg, rtmokutekiMj, mokutekiCd, mokutekiMj, todoId);
 
             return ResultCode.Success;
         }

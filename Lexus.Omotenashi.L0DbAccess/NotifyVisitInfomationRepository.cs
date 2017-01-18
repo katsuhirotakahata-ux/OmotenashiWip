@@ -361,8 +361,9 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="rtmokutekiMj">来店通知来店目的名称</param>
         /// <param name="mokutekiCd">来店目的コード</param>
         /// <param name="mokutekiMj">来店目的名称</param>
+        /// <param name="todoId">TODOID</param>
         /// <returns>処理結果</returns>
-        public int UpdateYoteiInfo(decimal rttCd, string yoyakuCd, string yoyakuFg, string rtmokutekiMj, string mokutekiCd, string mokutekiMj)
+        public int UpdateYoteiInfo(decimal rttCd, string yoyakuCd, string yoyakuFg, string rtmokutekiMj, string mokutekiCd, string mokutekiMj, string todoId)
         {
             int ret = 0;
             try
@@ -378,6 +379,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("  , MJ_RTMOKUTEKI = :MJ_RTMOKUTEKI");
                     sql.AppendLine("  , CD_UMOKUTEKI = :CD_UMOKUTEKI");
                     sql.AppendLine("  , MJ_UMOKUTEKI = :MJ_UMOKUTEKI");
+                    sql.AppendLine("  , CD_TODOID = :CD_TODOID");
                     sql.AppendLine("  , DT_KOSIN = SYSDATE");
                     sql.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
                     sql.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
@@ -393,6 +395,14 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":MJ_RTMOKUTEKI", rtmokutekiMj ?? "");
                     command.Add(":CD_UMOKUTEKI", mokutekiCd ?? "");
                     command.Add(":MJ_UMOKUTEKI", mokutekiMj ?? "");
+                    if (string.IsNullOrWhiteSpace(todoId))
+                    {
+                        command.Add(":CD_TODOID", 0);
+                    }
+                    else
+                    {
+                        command.Add(":CD_TODOID", todoId);
+                    }
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
 
