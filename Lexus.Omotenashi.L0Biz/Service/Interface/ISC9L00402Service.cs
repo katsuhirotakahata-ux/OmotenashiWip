@@ -17,9 +17,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
-        /// <param name="tuutiDt">通知日</param>
+        /// <param name="cameraList">除外カメラコードリスト</param>
         /// <returns></returns>
-        List<SC9L00402SelectItems> GetInitData(string kaisyaCd, string tenpoCd);
+        List<SC9L00402SelectItems> GetInitData(string kaisyaCd, string tenpoCd, string[] cameraList);
 
         /// <summary>
         /// 明細部データを取得
