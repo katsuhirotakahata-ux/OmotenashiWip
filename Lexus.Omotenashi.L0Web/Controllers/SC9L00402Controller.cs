@@ -67,8 +67,15 @@ namespace Lexus.Omotenashi.L0Web.Controllers
                 this.Model.MSG20123013 = Message[Msg.MSG20123013];
                 this.Model.MSG20123014 = Message[Msg.MSG20123014];
 
+                string parmaCamaraList = Request.Params["CameraList"];
+                string[] jamaraList = null;
+                if (!string.IsNullOrWhiteSpace(parmaCamaraList))
+                {
+                    jamaraList = parmaCamaraList.Split(',');
+                }
+
                 L0ServiceContext l0SvcContext = new L0ServiceContext("SC9L00402", this.Context);
-                this.Model.ItemList = l0SvcContext.SC9L00402Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '));
+                this.Model.ItemList = l0SvcContext.SC9L00402Service.GetInitData(UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), jamaraList);
 
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
                 return View(this.Model);

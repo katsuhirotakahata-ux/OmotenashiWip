@@ -53,41 +53,77 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 faceImgSaveFlg = l0ServiceContext.SettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, "L02", "0003").SettingValue;
             }
             catch (Exception e) {
+                Log.Error(e.Message);
                 throw new Exception("顔認証画像保存フラグが取得できません");
             }
 
             //削除対象データの取得
             DataTable dt = this.DbContext.BC9L20140Repository.GetDelFaceImgs(kaisyaCd, tenpoCd, jyogaiJikan, faceImgSaveFlg);
 
-            if (dt.Rows.Count > 0) {
+            if (dt.Rows.Count > 0)
+            {
+                Log.Info(string.Format("対象{0}件",dt.Rows.Count));
+                string path = string.Empty;
                 foreach (DataRow item in dt.Rows)
                 {
                     try
                     {
-                        File.Delete(facePicturePath + item["MJ_SKAOIMG"].ToString());
-                    }
-                    catch {
-                        Log.Error(string.Format("File({0})を削除失敗しました", item["MJ_SKAOIMG"].ToString()));
-                    }
-                    try
-                    {
-                        File.Delete(facePicturePath + item["MJ_LKAOIMG"].ToString());
-                    }
-                    catch
-                    {
-                        Log.Error(string.Format("File({0})を削除失敗しました", item["MJ_LKAOIMG"].ToString()));
-                    }
-                    try
-                    {
-                        File.Delete(facePicturePath + item["MJ_SSKAOIMG"].ToString());
+                        path = facePicturePath + item["MJ_SKAOIMG"].ToString();
+                        if (File.Exists(path))
+                        {
+                            File.Delete(path);
+                            Log.Info("Delete File (S): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                        }
+                        else
+                        {
+                            Log.Info("Not Exists File (S): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                        }
                     }
                     catch
                     {
-                        Log.Error(string.Format("File({0})を削除失敗しました", item["MJ_SSKAOIMG"].ToString()));
+                        Log.Error(string.Format("File({0})を削除失敗しました", path));
+                    }
+                    try
+                    {
+                        path = facePicturePath + item["MJ_LKAOIMG"].ToString();
+                        if (File.Exists(path))
+                        {
+                            File.Delete(path);
+                            Log.Info("Delete File (L): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                        }
+                        else
+                        {
+                            Log.Info("Not Exists File (L): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                        }
+                    }
+                    catch
+                    {
+                        Log.Error(string.Format("File({0})を削除失敗しました", path));
+                    }
+                    try
+                    {
+                        path = facePicturePath + item["MJ_SSKAOIMG"].ToString();
+                        if (File.Exists(path))
+                        {
+                            File.Delete(path);
+                            Log.Info("Delete File (SS): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                        }
+                        else
+                        {
+                            Log.Info("Not Exists File (SS): CD_KAOTUTI=" + item["CD_KAOTUTI"].ToString());
+                        }
+                    }
+                    catch
+                    {
+                        Log.Error(string.Format("File({0})を削除失敗しました", path));
                     }
 
                     int ret = this.DbContext.BC9L20140Repository.UpdateFaceNotifyHistory(decimal.Parse(item["CD_KAOTUTI"].ToString()));
                 }
+            }
+            else
+            {
+                Log.Info("対象なし");
             }
         }
         #endregion

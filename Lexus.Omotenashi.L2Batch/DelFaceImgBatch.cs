@@ -61,7 +61,7 @@ namespace Lexus.Omotenashi.L2Batch
             }
             catch (Exception e) {
                 Log.Error(e.Message);
-                Log.Info(string.Format("DelFaceImgBatchEnd. "));
+                Log.Info(string.Format("DelFaceImgBatchBadEnd. "));
             }
         }
     }

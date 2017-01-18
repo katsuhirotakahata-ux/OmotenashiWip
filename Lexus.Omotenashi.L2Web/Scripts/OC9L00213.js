@@ -390,6 +390,7 @@ relationClick = function (e) {
         if ($(this).index() == 0) {
             $('.inputRowBoxArea li:last', '.original').click();
             $('input', '.original').attr('readonly', false);
+            $('input', '.original').attr('disabled', false);
             $('#kanasei', '.original').val("");
             $('#kanamei', '.original').val("");
             $('#kanzime', '.original').val("");
@@ -397,10 +398,26 @@ relationClick = function (e) {
             $('.original').removeClass('original');
             $(this).closest('.visitorInfo').addClass('original');
             $('input', '.original').attr('readonly', true);
+            $('input', '.original').attr('disabled', true);
 
-            $('#kanasei', '.original').val($("#vmodel_SihosyaKanaSei").val());
-            $('#kanamei', '.original').val($("#vmodel_SihosyaKanaMei").val());
-            $('#kanzime', '.original').val($("#vmodel_SihosyaKanjiMei").val());
+            var kanaSei = $("#vmodel_SihosyaKanaSei").val();
+            if (kanaSei.length > 14) {
+                kanaSei = kanaSei.substr(0,12) + "...";
+            }
+
+            var kanaMei = $("#vmodel_SihosyaKanaMei").val();
+            if (kanaMei.length > 14) {
+                kanaMei = kanaMei.substr(0, 12) + "...";
+            }
+
+            var kanzime = $("#vmodel_SihosyaKanjiMei").val();
+            if (kanzime.length > 14) {
+                kanzime = kanzime.substr(0, 13) + "...";
+            }
+
+            $('#kanasei', '.original').val(kanaSei);
+            $('#kanamei', '.original').val(kanaMei);
+            $('#kanzime', '.original').val(kanzime);
         } else {
             if($(this).closest('.visitorInfo').hasClass('original'))
             {
@@ -411,6 +428,7 @@ relationClick = function (e) {
 
             $(this).closest('.visitorInfo').removeClass('original');
             $(this).closest('.visitorInfo').find("input").attr('readonly', false);
+            $(this).closest('.visitorInfo').find("input").attr('disabled', false);
         }
         $(this).addClass('activebtn');
         $(this).siblings('.inputRowBox1').removeClass('activebtn');
