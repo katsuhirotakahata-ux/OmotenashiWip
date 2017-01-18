@@ -36,6 +36,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private ISC9L00402Service _SC9L00402Service;
         private INotifyVisitService _NotifyVisitService;
         private IParkingAreaService _parkingAreaService;
+        private IVehicleWashWaitTimeService _vehicleWashWaitTimeService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -220,6 +221,12 @@ namespace Lexus.Omotenashi.L0Biz.Service
         public IParkingAreaService ParkingAreaService
         {
             get { return _parkingAreaService ?? (_parkingAreaService = new ParkingAreaService(this)); }
+        }
+
+
+        public IVehicleWashWaitTimeService VehicleWashWaitTimeService
+        {
+            get { return _vehicleWashWaitTimeService ?? (_vehicleWashWaitTimeService = new VehicleWashWaitTimeService(this)); }
         }
 
         #endregion

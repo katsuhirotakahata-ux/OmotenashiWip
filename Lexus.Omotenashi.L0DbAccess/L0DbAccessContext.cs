@@ -36,6 +36,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         private ISC9L00402Repository _SC9L00402Repository;
         private INotifyVisitRepository _NotifyVisitRepository;
         private IParkingAreaRepository _ParkingAreaRepository;
+        private IVehicleWashWaitTimeRepository _VehicleWashWaitTimeRepository;
         #endregion
 
         #region コンストラクタ
@@ -146,6 +147,10 @@ namespace Lexus.Omotenashi.L0DbAccess
         public IParkingAreaRepository ParkingArea
         {
             get { return _ParkingAreaRepository ?? (_ParkingAreaRepository = new ParkingAreaRepository(this)); }
+        }
+        public IVehicleWashWaitTimeRepository VehicleWashWaitTime
+        {
+            get { return _VehicleWashWaitTimeRepository ?? (_VehicleWashWaitTimeRepository = new VehicleWashWaitTimeRepository(this)); }
         }
         #endregion
     }

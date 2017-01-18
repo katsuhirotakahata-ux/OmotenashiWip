@@ -290,7 +290,77 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
         #endregion
 
+        #region 洗車待ち時間取得API(洗車待ち時間取得)
 
+        public ActionResult AC9L30503_1(string kaisya, string tenpo)
+        {
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, kaisya, tenpo));
+
+            var l0Service = new L0ServiceContext("TEST");
+
+            var ret = new VehicleWashWaitTimeModel.VehicleWashWaitTimeInfo();
+            try
+            {
+                // 取得処理
+                ret = l0Service.VehicleWashWaitTimeService.GetVehicleWashWaitTime(kaisya, tenpo);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, kaisya, tenpo));
+            return Json(ret, JsonRequestBehavior.AllowGet);
+        }
+
+        #endregion
+
+        #region 洗車待ち時間取得API(外出中リスト取得)
+
+        public ActionResult AC9L30503_2(string kaisya, string tenpo)
+        {
+            Log.Trace(LogUtil.CreateCommonStartMsg(Context.UserId, kaisya, tenpo));
+
+            var l0Service = new L0ServiceContext("TEST");
+
+            var ret = new List<VehicleWashWaitTimeModel.OutTenpoList>();
+            try
+            {
+                // 取得処理
+                ret = l0Service.VehicleWashWaitTimeService.GetOutTenpoList(kaisya, tenpo);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, kaisya, tenpo));
+            return Json(ret, JsonRequestBehavior.AllowGet);
+        }
+
+        #endregion
 
 
 
