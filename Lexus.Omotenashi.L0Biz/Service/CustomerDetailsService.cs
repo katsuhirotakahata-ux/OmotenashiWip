@@ -373,6 +373,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string LYOYAKU_MOKUTEKI_ONLY = "M";
 
         /// <summary>
+        /// 商品車整備の入出庫区分
+        /// </summary>
+        private const string NYUSYUKKO_SYOHINSYASEIBI = "15";
+
+        /// <summary>
+        /// 引渡納車の入出庫区分
+        /// </summary>
+        private const string NYUSYUKKO_HIKITORINOSYA = "21";
+
+        /// <summary>
+        /// 納車の入出庫区分
+        /// </summary>
+        private const string NYUSYUKKO_NOSYA = "22";
+
+        /// <summary>
         /// 予約情報を読み込みます。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -412,9 +427,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 var list = DbContext.CustomerDetails.GetReservationList(cdRtt.Value);
                 foreach (var dto in list)
                 {
-                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster, ukestCd));
+                    if (dto.CdNyushukko != NYUSYUKKO_SYOHINSYASEIBI &&
+                        dto.CdNyushukko != NYUSYUKKO_HIKITORINOSYA &&
+                        dto.CdNyushukko != NYUSYUKKO_NOSYA)
+                    {
+                        data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster, ukestCd));
+                    }
                 }
-                if (list.Count == 0)
+                if (data.ReserveList.Count == 0)
                 {
                     // 予約の無い来店通知の来店目的入力用
                     var dto = DbContext.CustomerDetails.GetRaitenMokuteki(cdRtt.Value);
