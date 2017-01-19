@@ -741,6 +741,7 @@ var closePopUpTeicyaJisseki;
                                         chipNo: chipNo
                                     });
                             }
+                            chip = null;
                         }
                     });
                 });
@@ -778,9 +779,11 @@ var closePopUpTeicyaJisseki;
                                                 chipNo: chipNo
                                             });
                                     }
+                                    chip = null;
                                 }
                             });
                         });
+                        area = null;
                     });
                 }
             });
@@ -1228,7 +1231,7 @@ $(function () {
         });
     };
 
-    gPushQueue.pushIntervalTimer = 10;
+    gPushQueue.pushIntervalTimer = 100;
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
         pushData.forEach(function (elm) {
@@ -1598,9 +1601,4 @@ $(function () {
     app.ev.on('AreaDetailPopup', function(data) {
         biz.popupAreaDetail(data.areaCd);
     });
-
-
-    window.onerror = function (msg, url, line) {
-        biz.log.error('OTHER', 'URL:' + url + ', MSG:' + msg);
-    };
 });

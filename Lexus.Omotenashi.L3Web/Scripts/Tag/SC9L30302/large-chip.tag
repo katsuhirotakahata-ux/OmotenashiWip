@@ -60,6 +60,7 @@
          position: absolute;
          top: 0px;
          z-index: 99;
+         backface-visibility: hidden;
      }
      /* 紐づけスタッフ名 */
      .L30302-staff-name {
