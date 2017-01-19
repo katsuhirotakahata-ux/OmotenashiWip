@@ -610,24 +610,24 @@ self.isLoading = self.area.isLoading;
 // タイトル背景色設定
 switch(self.area.category) {
     case '01':
-    // 汎用エリア
-    self.backColor = 'L30302-back-gray';
-    self.titleColor = 'L30302-title-color-black';
-    break;
+        // 汎用エリア
+        self.backColor = 'L30302-back-gray';
+        self.titleColor = 'L30302-title-color-black';
+        break;
     case '02':
-    // 受付済
-    self.backColor = 'L30302-back-black';
-    self.titleColor = 'L30302-title-color-green';
-    break;
+        // 受付済
+        self.backColor = 'L30302-back-black';
+        self.titleColor = 'L30302-title-color-green';
+        break;
     case '03':
-    // 外出中
-    self.backColor = 'L30302-back-gray';
-    self.titleColor = 'L30302-title-color-black';
-    break;
+        // 外出中
+        self.backColor = 'L30302-back-gray';
+        self.titleColor = 'L30302-title-color-black';
+        break;
     default:
-    // その他
-    self.backColor = 'L30302-back-gray';
-    self.titleColor = 'L30302-title-color-black';
+        // その他
+        self.backColor = 'L30302-back-gray';
+        self.titleColor = 'L30302-title-color-black';
     break;
 }
 
@@ -702,7 +702,10 @@ self._onDrop = function(eventArg) {
         else {
             self.app.ev.trigger('MoveVisitor', arg);
         }
+        arg = null;
+        result = null;
     }
+    data = null;
 }
 
 /**
@@ -801,6 +804,7 @@ self._onClickCount = function(e) {
     };
     self.app.ev.trigger('AreaDetailPopup', data);
     self.update();
+    var data = null;
 };
 
 /**
@@ -813,6 +817,7 @@ self._onClickCamera = function(e) {
         areaCd: self.areaCd
     };
     self.app.ev.on('CameraPopup', data);
+    var data = null;
 };
 
 /**
