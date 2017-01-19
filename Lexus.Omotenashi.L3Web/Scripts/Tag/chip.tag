@@ -5,6 +5,7 @@
          box-sizing: border-box;
          display: block;
          overflow: hidden;
+         backface-visibility: hidden;
      }
      .L30302-avatar {
          display: flex;
@@ -72,13 +73,8 @@
          animation: none;
      }
      @keyframes blink {
-         0% { opacity: 1; }
-         100% { opacity: 0; }
-     }
-     .L30302-cancel-blinking {
-         animation: cancel 0s ;
-         -moz-animation: cancel 0s ;
-         -webkit-animation: cancel 0s ;
+         from { opacity: 1; }
+         to { opacity: 0; }
      }
      /* 情報 */
      .L30302-info {
@@ -219,8 +215,7 @@
          draggable="true"
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
-         ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}"
-         style="position: relative;">
+         ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}">
         <!-- Loading -->
         <div class="L30302-divLoadingIcon" show="{isLoading}">
             <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png">
