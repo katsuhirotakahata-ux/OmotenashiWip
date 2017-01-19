@@ -80,7 +80,6 @@ OC9L00216.Load = function (CdTarea, CdTableNo, initTableNo, KbTsiji) {
 
         /* 処理中パネル非表示 */
         //OC9L00216._LoadComplete();
-
     }, 10);
 
     return false;
@@ -97,14 +96,14 @@ OC9L00216._ClosePopup = function (bool) {
 
 // 処理中パネル非表示
 OC9L00216._Loading = function () {
-    $("#OC9L00216-divLoadingIcon").show();
+    //$("#OC9L00216-divLoadingIcon").show();
 
     $("#OC9L00216-divLoadingIcon").css("visibility", "visible");
 },
         
 // 処理中パネル非表示
 OC9L00216._LoadComplete = function () {
-    $("#OC9L00216-divLoadingIcon").hide();
+    //$("#OC9L00216-divLoadingIcon").hide();
 
     $("#OC9L00216-divLoadingIcon").css("visibility", "hidden");
 },
