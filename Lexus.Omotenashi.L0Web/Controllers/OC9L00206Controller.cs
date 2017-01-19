@@ -38,14 +38,15 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
+        /// <param name="date">対象日</param>
         /// <returns>顧客情報</returns>
         [HttpPost]
-        public ActionResult Load(string kaisyaCd, string tenpoCd, decimal? vclCd, decimal? cstmrCd, decimal? rttCd)
+        public ActionResult Load(string kaisyaCd, string tenpoCd, decimal? vclCd, decimal? cstmrCd, decimal? rttCd, DateTime? date = null)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", kaisyaCd, vclCd, cstmrCd, rttCd));
 
-            var person = this.Context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
+            var person = this.Context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd, date);
             if (!string.IsNullOrEmpty(person.KaoImgPath))
             {
                 person.KaoImgPath = Url.Content(person.KaoImgPath);
@@ -66,13 +67,14 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="rttCd">来店通知ID</param>
         /// <param name="url"></param>
+        /// <param name="date">対象日</param>
         /// <returns>顧客情報</returns>
-        public CustomerDetailsPersonModel GetModel(string kaisyaCd, string tenpoCd, decimal? vclCd, decimal? cstmrCd, decimal? rttCd, UrlHelper url)
+        public CustomerDetailsPersonModel GetModel(string kaisyaCd, string tenpoCd, decimal? vclCd, decimal? cstmrCd, decimal? rttCd, UrlHelper url, DateTime? date = null)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. kaisyaCd:{0}, vclCd:{1}, cstmrCd:{2}, rttCd{3}", kaisyaCd, vclCd, cstmrCd, rttCd));
 
-            var person = this.Context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd);
+            var person = this.Context.CustomerDetailsService.LoadCustomerDetailsPerson(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd, date);
             if (!string.IsNullOrEmpty(person.KaoImgPath))
             {
                 person.KaoImgPath = url.Content(person.KaoImgPath);

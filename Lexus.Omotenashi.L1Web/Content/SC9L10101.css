@@ -278,6 +278,10 @@
     height:45px;
 }
 
+.chip-parameter {
+  display: none;
+}
+
 /* グラフ固有スタイル */
 .graph-dialog-popup {
   display: none;

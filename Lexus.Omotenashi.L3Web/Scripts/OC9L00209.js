@@ -121,6 +121,9 @@ OC9L00209.commit = function() {
     if (!OC9L00209.isChecked(data)) {
       dfd.reject('関連付ける予約にチェックを入れてください。');
       return dfd.promise();
+    } else if (!OC9L00209.isMokuteki(data)) {
+      dfd.reject('来店目的を入力してください。');
+      return dfd.promise();
     }
     var result = $.ajax({
       type: 'POST',
@@ -679,6 +682,20 @@ OC9L00209.isChecked = function(data) {
     }
   }
   return false;
+};
+
+/** 
+ * 来店目的が入力されているか判定します。
+ * @param {object} data - 予約情報
+ * @return {boolean} 1件でも未入力があればfalse。
+ */
+OC9L00209.isMokuteki = function (data) {
+  for (var i = 0; i < data.reserveList.length; i++) {
+    if (!data.reserveList[i].mokutekiNamePc) {
+      return false;
+    }
+  }
+  return true;
 };
 
 /**

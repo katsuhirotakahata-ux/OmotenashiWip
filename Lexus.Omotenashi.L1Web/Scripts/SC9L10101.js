@@ -160,9 +160,9 @@ SC9L10101.setReservationList = function(data) {
       '&CdTodoId=' + (item.CdTodoid || 0) +
       '&CdYoyaku=' + (item.CdYoyaku || 0) +
       '&DtYoyaku=' + (data.DtYoyaku || '');
-    chip.append('<span class="parameter" css="display: none;">' + parameter + '</span>');
+    chip.append('<div class="chip-parameter">' + parameter + '</div>');
     chip.click(function() {
-      var para = $(this).find('.parameter').text();
+      var para = $(this).find('.chip-parameter').text();
       SC9L10101.openDetailsDialog(para, SC9L10101.DETAILS_DIALOG_SELECT);
     });
   }

@@ -26,7 +26,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdCstmr"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public CustomerDetailsPersonModel LoadCustomerDetailsPerson(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, decimal? rttCd)
+        public CustomerDetailsPersonModel LoadCustomerDetailsPerson(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, decimal? rttCd, DateTime? date = null)
         {
             var data = new CustomerDetailsPersonModel();
             data.CdKaisya = cdKaisya;
@@ -36,6 +36,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             data.User.CdStaffTen = cdTenpo;
             data.CdVcl = cdVcl.HasValue ? cdVcl.Value : 0;
             data.CdRtt = rttCd.HasValue ? rttCd.Value : 0;
+
+            if (date == null)
+            {
+                date = DateTime.Now;
+            }
 
             if (cdCstmr.HasValue && cdCstmr != 0)
             {
@@ -115,6 +120,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     // 販売店舗取得
                     data.KjHanTenpoMei = this.DbContext.CustomerDetails.GetHanbaiTenpoName(cdVcl.Value, cdCstmr.Value);
+
+                    // 担当サービス取得
+                    data.Service = this.DbContext.CustomerDetails.GetServiceName(cdVcl.Value, cdCstmr.Value, date.Value);
                 }
             }
 
