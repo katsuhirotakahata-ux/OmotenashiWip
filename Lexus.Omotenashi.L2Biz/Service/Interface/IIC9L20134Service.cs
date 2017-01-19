@@ -33,6 +33,13 @@ namespace Lexus.Omotenashi.L2Biz.Service.Interface
         /// <param name="notifyVisitId">来店通知ID</param>
         /// <returns>来店通知情報</returns>
         TVWL225TDTO GetNotifyVisitInfo(string notifyVisitId);
+        
+        /// <summary>
+        /// 応対中かどうか判定する
+        /// </summary>
+        /// <param name="welcomeStaffCode">お出迎えスタッフコード</param>
+        /// <returns>応対中かどうか</returns>
+        bool IsWelcoming(string welcomeStaffCode);
 
         /// <summary>
         /// ResponseXMLの生成

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data;
 using System.Data.Common;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.L2DbAccess.DTO;
 using Lexus.Omotenashi.L2DbAccess.Interface;
 
@@ -114,6 +115,37 @@ namespace Lexus.Omotenashi.L2DbAccess
 
             // パラメータ構築
             command.Add(":CD_RTT", notifyVisitId);
+
+            // 実行
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+
+            return dt;
+        }
+        
+        /// <summary>
+        /// 応対中の来店通知情報を取得する
+        /// </summary>
+        /// <param name="welcomeStaffCode">お出迎えスタッフコード</param>
+        /// <returns>来店通知情報</returns>
+        public DataTable GetOutaichuRaitenTutiData(string welcomeStaffCode)
+        {
+            DbCommand command = this.Connection.CreateCommand();
+
+            // SQL構築
+            StringBuilder sql = new StringBuilder();
+            sql.AppendLine("SELECT");
+            sql.AppendLine("  *");
+            sql.AppendLine("FROM");
+            sql.AppendLine("  TVWL225T");
+            sql.AppendLine("WHERE CD_WELST = :CD_WELST");
+            sql.AppendLine("  AND CD_UKEST = :CD_UKEST");
+            sql.AppendLine("  AND TO_CHAR(DT_KENTI,'yyyymmdd') = TO_CHAR(SYSDATE,'yyyymmdd')");
+            command.CommandText = sql.ToString();
+
+            // パラメータ構築
+            command.Add(":CD_WELST", welcomeStaffCode);
+            command.Add(":CD_UKEST", L2Constant.TVWL225TConst.CD_UKEST.Welcome);
 
             // 実行
             DataTable dt = new DataTable();
