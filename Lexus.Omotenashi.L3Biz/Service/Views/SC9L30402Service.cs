@@ -128,7 +128,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                         ci.status = "待";
                     }
                 }
-                else if (Int32.Parse(row.ReturnDate) > Int32.Parse(DateTime.Now.ToString("yyyyMMdd")))
+                else if (!string.IsNullOrEmpty(row.ReturnDate) && Int32.Parse(row.ReturnDate) > Int32.Parse(DateTime.Now.ToString("yyyyMMdd")))
                 {
                     // 引渡が翌日以降
                     ci.status = "預";
@@ -178,6 +178,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 ci.orderTime = i.KaisoSijiDate.ToString("HH:mm");
                 ci.redirectTime = "12:00";
                 ci.staffName = i.KaisoSyain;
+                ci.status = i.KaisoStatus;
 
                 yield return ci;
             }

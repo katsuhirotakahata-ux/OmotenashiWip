@@ -1,6 +1,6 @@
 <redirect-chip>
     <style>
-    .L30402-redirect-chip {
+    :scope .L30402-redirect-chip {
         border-radius: 5px;
         background-color: black;
         color: white;
@@ -9,6 +9,7 @@
         margin: 10px;
         height: 90px;
         justify-content: center;
+        width: 353px;
     }
     </style>
 
@@ -19,6 +20,9 @@
             <span class="L30402-atom L30402-font-normal">{carNo}</span>
             <span class="L30402-atom L30402-font-large">{lastName + ' ' + firstName}</span>
             <span class="L30402-atom L30402-font-normal">様</span>
+            <div style="flex: 1 0 auto; text-align: right;" if="{status == '2'}">
+            ☑
+            </div>
         </div>
         <div class="L30402-row">
             <span class="L30402-atom L30402-font-small">引渡</span>
@@ -49,5 +53,6 @@
         self.orderDate = data.orderDate;
         self.orderTime = data.orderTime;
         self.staffName = data.staffName;
+        self.status = data.status;
     </script>
 </redirect-chip>

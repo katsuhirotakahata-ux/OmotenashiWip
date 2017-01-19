@@ -1,49 +1,52 @@
 <area-chip>
     <style>
-        .L30402-area-chip {
-            align-items: center;
-            border-radius: 5px;
-            background-color: black;
-            color: white;
-            display: flex;
-            flex: 0 0 auto;
-            flex-direction: row;
-            margin: 10px;
-            height: 62px;
-        }
+    :scope {
+        margin: 8px;
+        width: 356px;
+    }
+    .L30402-area-chip {
+        align-items: center;
+        border-radius: 5px;
+        background-color: black;
+        color: white;
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: row;
+        height: 62px;
+    }
 
-        .L30402-capacity {
-            align-items: center;
-            display: flex;
-            justify-content: center;
-            border-radius: 5px;
-            flex: 0 0 auto;
-            margin: 8px;
-            height: 85%;
-        }
+    .L30402-capacity {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        border-radius: 5px;
+        flex: 0 0 auto;
+        margin: 8px;
+        height: 85%;
+    }
 
-        .L30402-capacity-normal {
-            background-color: gray;
-        }
+    .L30402-capacity-normal {
+        background-color: gray;
+    }
 
-        .L30402-capacity-warning {
-            background-color: gold;
-        }
+    .L30402-capacity-warning {
+        background-color: gold;
+    }
 
-        .L30402-capacity-over {
-            background-color: red;
-        }
+    .L30402-capacity-over {
+        background-color: red;
+    }
 
-        .L30402-redirect-list {
-            display: flex;
-            flex-direction: column;
-        }
-        .L30402-vborder {
-            border-color: white;
-            border-left-width: 1px;
-            border-style: solid;
-            height: 90%;
-        }
+    .L30402-redirect-list {
+        display: flex;
+        flex-direction: column;
+    }
+    .L30402-vborder {
+        border-color: white;
+        border-left-width: 1px;
+        border-style: solid;
+        height: 90%;
+    }
     </style>
 
     <div class="L3-Drop-Shadow L30402-area-chip"

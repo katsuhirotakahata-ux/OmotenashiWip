@@ -110,7 +110,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.DD_UMODORI,
                         L225T.TM_UMODORI,
                         L225T.MJ_UMOKUTEKI,
-                        L225T.MJ_RTMOKUTEKI
+                        L225T.MJ_RTMOKUTEKI,
+
+                        L101T.CD_NYUSYUKKO
                       FROM
                         TVWL306T L306T
                       LEFT JOIN
@@ -127,6 +129,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL301M L301M
                       ON
                         L301M.CD_TAREA = L310T.CD_TAREA
+                      LEFT JOIN
+                        TVWL101T L101T
+                      ON
+                        L101T.CD_YOYAKU = L225T.CD_YOYAKU
                       WHERE
                             L306T.CD_KAISYA = :kaisya
                         AND L306T.CD_PAREA  IN ( " + string.Join(", ", parea.Select(s => "'" + s + "'")) + " )";

@@ -149,6 +149,13 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
             public string ReturnTime { get; set; }
 
             #endregion
+            #region TVWL101T
+            /// <summary>
+            /// 入出庫区分コード
+            /// </summary>
+            [Column("CD_NYUSYUKKO")]
+            public string NyusyukkoCode { get; set; }
+            #endregion
         }
 
         public class KaisoData
