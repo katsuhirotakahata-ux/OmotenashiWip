@@ -294,22 +294,22 @@
                       style="display: flex; width: 70%;">
                     <!-- 特記事項 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
+                        <img if="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
+                        <img if="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
+                        <img if="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
+                        <img if="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                 </div>
@@ -397,6 +397,7 @@
             self.isIncomplete = false;
             self.visitor.isAlert = false;
         }
+        deadline = null;
     };
 
     /**
@@ -419,10 +420,13 @@
             var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
             
             if (dispTime > today){
-              self.outTime = L3Common.formatDate( cnvDate, 'MM/dd');
+              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
             } else {
-              self.outTime = L3Common.formatDate( cnvDate, 'hh:mm');
+              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
             }
+            cnvData = null;
+            dispTime = null;
+            today = null;
         } else if (!L3Common.isNullOrEmpty(self.visitor.hkDate)) {
         
             var cnvDate = L3Common.toDateFromCSStr(self.visitor.hkDate);
@@ -430,10 +434,13 @@
             var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
             
             if (dispTime > today){
-              self.outTime = L3Common.formatDate( cnvDate, 'MM/dd');
+              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
             } else {
-              self.outTime = L3Common.formatDate( cnvDate, 'hh:mm');
+              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
             }
+            cnvData = null;
+            dispTime = null;
+            today = null;
         } else {
             self.outTime = '--:--';
         }
@@ -456,12 +463,16 @@
         // 作業ステータス設定
         if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
             self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-            if (self.statusColorTimer != undefined) {
+            if (self.statusColorTimer != undefined || self.statusColorTimer != null) {
                 window.clearInterval(self.statusColorTimer);
             }
             self.statusColorTimer = window.setInterval(function() {
-                self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-                self.update();
+                var newStatus = self.getStatusColor(self.visitor.purposeCode);
+                if (newStatus != self.statusColor) {
+                    self.statusColor = newStatus;
+                    self.update();
+                }
+                newStatus = null;
             }, 1000);
         }
         else {
@@ -577,6 +588,7 @@
         e.dataTransfer.setData('text', JSON.stringify(data));
         e.stopPropagation();
         //e.preventDefault();
+        data = null;
 
         return true;
     }
@@ -632,7 +644,10 @@
                 scName: data.scName
             };
             self.app.ev.trigger('BindStaff', arg);
+            arg = null;
         }
+        text = null;
+        data = null;
 
         // イベント処理を終了し親の要素に処理を渡さない
         return false;
@@ -650,6 +665,7 @@
         }
         // お客様詳細ポップアップ
         self.app.ev.trigger('PopupVisitorDetail', arg);
+        arg = null;
     }
 
     /**
