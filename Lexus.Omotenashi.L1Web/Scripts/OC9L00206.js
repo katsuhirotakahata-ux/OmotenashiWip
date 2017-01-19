@@ -316,19 +316,20 @@ OC9L00206.setPerson = function(data) {
     var option = '<option value="' + data.staffList[i].staffCd + '"';
     if (data.staffList[i].staffCd == data.holder.staffCd) {
       option = option + ' selected';
-      $('#OC9L00206-staff').text(data.staffList[i].staffName);
+      $('#OC9L00206-staff').text(OC9L00206.getDispStaffName(data.staffList[i].staffName, data.staffList[i].pairStaffName));
     }
-    option = option + '>' + data.staffList[i].staffName + '</option>';
+    option = option + '>' + OC9L00206.getDispStaffName(data.staffList[i].staffName, data.staffList[i].pairStaffName) + '</option>';
     staffSelect.append($(option));
   }
-  OC9L00206.updatePairStaff();
   if (data.staff) {
-    $('#OC9L00206-staff').text(data.staff.staffName);
-    if (data.staff.pairStaffName) {
-      OC9L00206.showPairStaff(data.staff.pairStaffName);
-    } else {
-      OC9L00206.hidePairStaff();
-    }
+    $('#OC9L00206-staff').text(OC9L00206.getDispStaffName(data.staff.staffName, data.staff.pairStaffName));
+  }
+  if (data.service) {
+    $('#OC9L00206-service-head').text('サービス');
+    $('#OC9L00206-service-name').text(data.service);
+  } else {
+    $('#OC9L00206-service-head').text('');
+    $('#OC9L00206-service-name').text('');
   }
 
   $('#OC9L00206-tel-no').text(OC9L00206.getText(data.holder.telNo));
@@ -475,40 +476,31 @@ OC9L00206.changeValue = function() {
 };
 
 /**
- * 担当者に対応するペア担当者に表示を更新します。
+ * 表示用の担当者名を取得します。
  */
-OC9L00206.updatePairStaff = function() {
-  var staffCd = $('#OC9L00206-staff-select').val();
-  if (staffCd) {
-    for (var i = 0; i < OC9L00206.staffList.length; i++) {
-      if (OC9L00206.staffList[i].staffCd == staffCd) {
-        if (OC9L00206.staffList[i].pairStaffName) {
-          OC9L00206.showPairStaff(OC9L00206.staffList[i].pairStaffName);
-        } else {
-          OC9L00206.hidePairStaff();
-        }
-        return;
-      }
+OC9L00206.getDispStaffName = function(staffName, pairStaffName) {
+  if (pairStaffName) {
+    return staffName + ' (' + OC9L00206.getLastName(pairStaffName) + ')';
+  } else {
+    return staffName;
+  }
+};
+
+/**
+ * 苗字を取得します。
+ */
+OC9L00206.getLastName = function(name) {
+  if (name) {
+    var i = name.indexOf(' ');
+    if (i > 0) {
+      return name.substr(0, i);
+    }
+    i = name.indexOf('　');
+    if (i > 0) {
+      return name.substr(0, i);
     }
   }
-  OC9L00206.hidePairStaff();
-};
-
-/**
- * ペア担当者を表示します。
- * @param {string} pairStaffName - ペア担当者名
- */
-OC9L00206.showPairStaff = function(pairStaffName) {
-  $('#OC9L00206-pair-staff-head').text('サービス');
-  $('#OC9L00206-pair-staff-name').text(pairStaffName);
-};
-
-/**
- * ペア担当者を非表示にします。
- */
-OC9L00206.hidePairStaff = function() {
-  $('#OC9L00206-pair-staff-head').text('');
-  $('#OC9L00206-pair-staff-name').text('');
+  return name;
 };
 
 /**
@@ -781,10 +773,9 @@ $(function() {
   });
 
   /**
-   * 担当者に対応するペア担当者に表示を更新します。
+   * 担当者を変更
    */
   $('#OC9L00206-staff-select').change(function() {
-    OC9L00206.updatePairStaff();
     OC9L00206.changeValue();
   });
 

@@ -197,6 +197,40 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 担当サービスの名前を取得します。
+        /// </summary>
+        /// <param name="cdVcl">車両ID</param>
+        /// <param name="cdCstmr">顧客ID</param>
+        /// <param name="date">対象日</param>
+        /// <returns>担当サービスの名前</returns>
+        public string GetServiceName(decimal cdVcl, decimal cdCstmr, DateTime date)
+        {
+            string sql =
+                "SELECT KJ_MEKA "
+              + "FROM TVWL101T "
+              + "WHERE DT_YOYAKU = :DT_YOYAKU "
+              + "  AND CD_VCL = :CD_VCL "
+              + "  AND CD_CSTMR = :CD_CSTMR "
+              + "  AND KJ_MEKA IS NOT NULL ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":DT_YOYAKU", date.ToString("yyyyMMdd"));
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            if (dt.Rows.Count > 0)
+            {
+                return dt.Rows[0].Field<string>(0);
+            }
+
+            return string.Empty;
+        }
+
+        /// <summary>
         /// 指定された会社コード、店舗コードの担当者リストを取得します。
         /// 店舗コードが未指定の場合は、全店舗の担当者リストを取得します。
         /// </summary>
