@@ -383,6 +383,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 || model.CdNyushukko == "14"
                                 || model.CdNyushukko == "23"
                                 || model.CdNyushukko == "24"
+                                || string.IsNullOrWhiteSpace(model.CdNyushukko) //ｻｰﾋﾞｽ以外は空
                                 )
                             );
 

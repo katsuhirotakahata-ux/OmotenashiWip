@@ -216,7 +216,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         || t.CdNyusyukko == "12"
                         || t.CdNyusyukko == "14"
                         || t.CdNyusyukko == "23"
-                        || t.CdNyusyukko == "24");
+                        || t.CdNyusyukko == "24"
+                        || string.IsNullOrWhiteSpace(t.CdNyusyukko));
                 }
 
                 if (info.PlanInfoList == null || info.PlanInfoList.Count == 0      //予約無し

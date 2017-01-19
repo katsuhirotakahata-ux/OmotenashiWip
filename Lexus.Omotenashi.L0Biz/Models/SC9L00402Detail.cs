@@ -156,7 +156,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
                     || model.CdNyushukko == "12"
                     || model.CdNyushukko == "14"
                     || model.CdNyushukko == "23"
-                    || model.CdNyushukko == "24")
+                    || model.CdNyushukko == "24"
+                    || string.IsNullOrWhiteSpace(model.CdNyushukko))
                     ) != 0)
                 {
                     str = "有";
