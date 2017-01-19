@@ -14,6 +14,11 @@ namespace Lexus.Omotenashi.L0DbAccess
     class GetReservationListRepository : BaseRepository, IGetReservationListRepository
     {
         /// <summary>
+        /// ステータスコード：来店予定
+        /// </summary>
+        private const string STATUS_RAITENYOTEI = "01";
+
+        /// <summary>
         /// 入出庫区分：入庫：引取納車
         /// </summary>
         private const string NYUSYUKKO_I_HIKITORINOUSYA = "11";
@@ -47,7 +52,7 @@ namespace Lexus.Omotenashi.L0DbAccess
 
         #region メソッド
         /// <summary>
-        /// 来店予定リストを取得
+        /// 予定リストを取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
@@ -56,7 +61,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="syasyuKb">登録ＮＯ車種区分</param>
         /// <param name="gyotaiCd">登録ＮＯ業態コード</param>
         /// <param name="seiriNo">登録ＮＯ整理番号</param>
-        /// <returns>来店予定リスト</returns>
+        /// <returns>予定リスト</returns>
         public List<ReservationDTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo)
         {
             StringBuilder sb = new StringBuilder();
@@ -223,14 +228,14 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
-        /// 来店予定リストを取得
+        /// 予定リストを取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyakuDt">予約年月日</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
-        /// <returns>来店予定リスト</returns>
+        /// <returns>予定リスト</returns>
         public List<ReservationDTO> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd)
         {
             StringBuilder sb = new StringBuilder();
@@ -324,17 +329,22 @@ namespace Lexus.Omotenashi.L0DbAccess
             return RemoveList(list, mode);
         }
 
-
         /// <summary>
-        /// 来店予定リストから不要な分を削除します
+        /// 予定リストから不要な分を削除します
         /// </summary>
-        /// <param name="list">来店予定リスト</param>
+        /// <param name="list">予定リスト</param>
         /// <param name="mode">PC：0, Watch：1</param>
         /// <returns>来店予定リスト</returns>
         private List<ReservationDTO> RemoveList(List<ReservationDTO> list, decimal mode)
         {
                 foreach (ReservationDTO dto in list)
                 {
+                    // 来店予定以外を削除
+                    if (dto.CdStatus != STATUS_RAITENYOTEI)
+                    {
+                        list.Remove(dto);
+                        continue;
+                    }
                     // Watchの削除処理
                     if (mode == 1)
                     {
