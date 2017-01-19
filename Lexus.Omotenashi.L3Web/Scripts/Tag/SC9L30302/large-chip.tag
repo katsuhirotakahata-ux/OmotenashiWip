@@ -201,7 +201,7 @@
                 <!-- 写真 -->
                 <div class="L30302-face L30302-face-size">
                     <img class="L30302-face-size" draggable="false"
-                         src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
+                         src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/common/FaceNoImage.jpg' : app.faceCameraImagePrefix + visitor.facePix}"
                          onload="{onLoadImg}"/>
                 </div>
                 <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size"

@@ -592,7 +592,7 @@ var closePopUpTeicyaJisseki;
                 '&chipNo=' + encodeURIComponent(chipNo);
             L3Common.openPopup({
                 id: L30302.POPUP,
-                size: [760, 650],
+                size: [780, 650],
                 posi: ['16', '32'],
                 src: url,
                 zidx: 999
