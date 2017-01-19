@@ -445,7 +445,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         reserve.Checked = false;
                         reserve.CdMokuteki = dto.CdMokuteki;
                         reserve.MjMokuP = dto.MjMokup;
-                        reserve.MjZyuyoMem = dto.MjZyuyomem;
+                        reserve.MjMem = dto.MjMem;
                         data.ReserveList.Add(reserve);
                     }
                 }
@@ -520,7 +520,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         reservation.CdRtt,
                         reservation.ReserveList[0].MjMokuP,
                         reservation.ReserveList[0].CdMokuteki,
-                        reservation.ReserveList[0].MjZyuyoMem);
+                        reservation.ReserveList[0].MjMem);
                 }
             }
         }

@@ -438,7 +438,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     KjMeka = item.KjMeka,
                                     DdSyknmanr = item.DdSyknmanr,
                                     DdSyodotor = item.DdSyodotor,
-                                    MjZyuyomem = item.MjZyuyomem,
+                                    MjMem = item.MjMem,
                                     MjSiyosya = item.MjSiyosya,
                                     CdStatus = item.CdStatus,
                                     CdVcl = string.IsNullOrWhiteSpace(item.CdVcl) ? 0 : decimal.Parse(item.CdVcl),

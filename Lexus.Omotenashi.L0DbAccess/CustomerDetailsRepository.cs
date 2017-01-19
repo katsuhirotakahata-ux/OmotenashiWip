@@ -470,7 +470,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 "SELECT t101.CD_YOYAKU, t101.CD_SMBYOYAKU, "
               + "  t101.CD_KAISYA, t101.CD_TENPO, "
               + "  t101.CD_MOKUTEKI, t101.MJ_MOKUP, t101.CD_NYUSYUKKO, "
-              + "  t101.MJ_DAISYAME, t101.MJ_ZYUYOMEM, CD_STATUS, "
+              + "  t101.MJ_DAISYAME, t101.MJ_MEM, CD_STATUS, "
               + "  t101.CD_VCL, t101.CD_CSTMR, "
               + "  t101.DT_YOYAKU, t101.TM_YOTEI, "
               + "  t101.DD_HKYOTEI, t101.TM_HKYOTEI, "
@@ -505,7 +505,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 "SELECT t101.CD_YOYAKU, t101.CD_SMBYOYAKU, "
               + "  t101.CD_KAISYA, t101.CD_TENPO, "
               + "  t101.CD_MOKUTEKI, t101.MJ_MOKUP, t101.CD_NYUSYUKKO, "
-              + "  t101.MJ_DAISYAME, t101.MJ_ZYUYOMEM, CD_STATUS, "
+              + "  t101.MJ_DAISYAME, t101.MJ_MEM, CD_STATUS, "
               + "  t101.CD_VCL, t101.CD_CSTMR, "
               + "  t101.CD_RTT, t101.CD_TODOID, "
               + "  t101.DT_YOYAKU, t101.TM_YOTEI, "
@@ -567,7 +567,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         public ReservationDTO GetRaitenMokuteki(decimal cdRtt)
         {
             string sql =
-                "SELECT CD_UMOKUTEKI CD_MOKUTEKI, MJ_UMOKUTEKI MJ_MOKUP, MJ_MEM MJ_ZYUYOMEM "
+                "SELECT CD_UMOKUTEKI CD_MOKUTEKI, MJ_UMOKUTEKI MJ_MOKUP, MJ_MEM "
               + "FROM TVWL225T "
               + "WHERE CD_RTT = :CD_RTT ";
 
@@ -636,7 +636,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "CD_NYUSYUKKO, "
               + "KJ_HANTENPO, "
               + "KJ_TANTO, "
-              + "MJ_ZYUYOMEM, "
+              + "MJ_MEM, "
               + "MJ_SIYOSYA, "
               + "CD_STATUS, "
               + "CD_VCL, "
@@ -678,7 +678,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "t101.CD_NYUSYUKKO, "
               + "RTRIM(TRIM(m201.KJ_TENTANMS), '　'), "
               + "SUBSTR(v224.KJ_SYAINMEI,0 ,INSTR(TO_MULTI_BYTE(v224.KJ_SYAINMEI), '　')), "
-              + "t101.MJ_ZYUYOMEM, "
+              + "t101.MJ_MEM, "
               + "SUBSTRB(u010.KJ_OKYAKUM, 1, 60), "
               + "t101.CD_STATUS, "
               + "t101.CD_VCL, "
@@ -705,7 +705,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + ":CD_MOKUTEKI CD_MOKUTEKI, "
               + ":MJ_MOKUP MJ_MOKUP, "
               + ":CD_NYUSYUKKO CD_NYUSYUKKO, "
-              + ":MJ_ZYUYOMEM MJ_ZYUYOMEM, "
+              + ":MJ_MEM MJ_MEM, "
               + ":CD_STATUS CD_STATUS, "
               + ":CD_VCL CD_VCL, "
               + ":CD_CSTMR CD_CSTMR, "
@@ -744,7 +744,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_MOKUTEKI", reserve.CdMokuteki);
             command.Add(":MJ_MOKUP", reserve.MjMokup);
             command.Add(":CD_NYUSYUKKO", reserve.CdNyushukko);
-            command.Add(":MJ_ZYUYOMEM", reserve.MjZyuyomem);
+            command.Add(":MJ_MEM", reserve.MjMem);
             command.Add(":CD_STATUS", "01");
             command.Add(":CD_VCL", reserve.CdVcl);
             command.Add(":CD_CSTMR", reserve.CdCstmr);
@@ -772,7 +772,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  MJ_MOKUA = :MJ_MOKUA, "
               + "  MJ_MOKUP = :MJ_MOKUP, "
               + "  CD_NYUSYUKKO = :CD_NYUSYUKKO, "
-              + "  MJ_ZYUYOMEM = :MJ_ZYUYOMEM, "
+              + "  MJ_MEM = :MJ_MEM, "
               + "  DT_KOSIN = SYSDATE, "
               + "  CD_KSNSYA = :CD_KSNSYA, "
               + "  CD_KSNKINO = :CD_KSNKINO "
@@ -786,7 +786,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":MJ_MOKUA", reserve.MjMokup);
             command.Add(":MJ_MOKUP", reserve.MjMokup);
             command.Add(":CD_NYUSYUKKO", reserve.CdNyushukko);
-            command.Add(":MJ_ZYUYOMEM", reserve.MjZyuyomem);
+            command.Add(":MJ_MEM", reserve.MjMem);
             command.Add(":CD_KSNSYA", this.UserId);
             command.Add(":CD_KSNKINO", this.ProgramId);
             command.Add(":CD_YOYAKU", reserve.CdYoyaku);
