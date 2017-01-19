@@ -174,12 +174,8 @@ $(function() {
   /**
    * 登録ボタン
    */
-  $('.common-details-regist').click(function() {
-    if (!$('#OC9L00209-mokuteki-select').is(':visible') || $('#OC9L00209-mokuteki-select').val()) {
-      SC9L10103.commit();
-    } else {
-      alert('来店目的を入力してください。');
-    }
+  $('.common-details-regist').click(function () {
+    SC9L10103.commit();
   });
 
   /**
