@@ -174,8 +174,12 @@ $(function() {
   /**
    * 登録ボタン
    */
-  $('.common-details-regist').click(function () {
-    SC9L10103.commit();
+  $('.common-details-regist').click(function() {
+    if (SC9L10103.checkDate()) {
+      alert(SC9L10103.checkDate());
+    } else {
+      SC9L10103.commit();
+    }
   });
 
   /**
@@ -185,3 +189,25 @@ $(function() {
     SC9L10103.close(SC9L10103.CLOSE_MODE_CANCEL);
   });
 });
+
+
+/**
+ * 変更した来店予定日時が過去の日時か判定します。
+ * @return {string} エラーメッセージを返します
+ */
+SC9L10103.checkDate = function() {
+  if (!OC9L00209.changed ||
+    !$('#OC9L00209-yoyaku-time-input').is(':visible')) {
+    return;
+  }
+  var today = new Date();
+  var date = today.getFullYear() + ('0' + (today.getMonth() + 1)).slice(-2) + ('0' + today.getDate()).slice(-2);
+  var time = today.getHours().toString().slice(-2) + today.getMinutes().toString().slice(-2);
+  var yoyakuDate = OC9L00209.toYYYYMMDD($('#OC9L00209-yoyaku-date-input').val());
+  var yoyakuTime = OC9L00209.toHHMM($('#OC9L00209-yoyaku-time-input').val());
+  if (yoyakuDate < date ||
+    yoyakuTime && yoyakuTime != '0000' &&
+    yoyakuDate + yoyakuTime < date + time) {
+    return '過去の日時は登録できません。';
+  }
+}
