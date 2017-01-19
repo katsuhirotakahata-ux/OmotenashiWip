@@ -229,8 +229,8 @@
         <div class="L30302-avatar">
             <!-- 写真 -->
             <div class="L30302-face L30302-face-size">
-                    <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
-                        style="width: auto; height: 100%;" draggable="false"
+                    <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/common/FaceNoImage.jpg' : app.faceCameraImagePrefix + visitor.facePix}"
+                        style="width: 100%; height: 100%;" draggable="false"
                         onload="{onLoadImg}"/>
             </div>
             <div show="{visitor.scId != ''}" class="L30302-staff-name">
