@@ -118,6 +118,10 @@ OC9L00209.commit = function() {
   var dfd = new jQuery.Deferred();
   if (OC9L00209.changed || OC9L00209.rttCd > 0) {
     var data = OC9L00209.getReservation();
+    if (!OC9L00209.isChecked(data)) {
+      dfd.reject('関連付ける予約にチェックを入れてください。');
+      return dfd.promise();
+    }
     var result = $.ajax({
       type: 'POST',
       url: OC9L00209.controllerPath + '/Commit',
@@ -660,6 +664,21 @@ OC9L00209.updateReservationItem = function() {
       }
     }
   }
+};
+
+/** 
+ * 予約情報がチェックされているか判定します。
+ * @param {object} data - 予約情報
+ * @return {boolean} 1件でもチェックされていればture。
+ */
+OC9L00209.isChecked = function(data) {
+  for (var i = 0; i < data.reserveList.length; i++) {
+    if (data.reserveList[i].checked ||
+      data.reserveList[i].lYoyakuFlag == OC9L00209.LYOYAKU_MOKUTEKI_ONLY) {
+      return true;
+    }
+  }
+  return false;
 };
 
 /**

@@ -507,7 +507,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "  t101.CD_MOKUTEKI, t101.MJ_MOKUP, t101.CD_NYUSYUKKO, "
               + "  t101.MJ_DAISYAME, t101.MJ_ZYUYOMEM, CD_STATUS, "
               + "  t101.CD_VCL, t101.CD_CSTMR, "
-              + "  t101.CD_RTT, "
+              + "  t101.CD_RTT, t101.CD_TODOID, "
               + "  t101.DT_YOYAKU, t101.TM_YOTEI, "
               + "  t101.DD_HKYOTEI, t101.TM_HKYOTEI, "
               + "  t101.KB_LYOYAKU "
@@ -818,6 +818,31 @@ namespace Lexus.Omotenashi.L0DbAccess
             var list = new List<TodoDTO>();
             CommonUtil.SetDTOListValueFromDataTable(list, dt);
             return list;
+        }
+
+        /// <summary>
+        /// 予約と来店通知が関連づいているか判定します。
+        /// </summary>
+        /// <param name="cdYoyaku"></param>
+        /// <param name="cdRtt"></param>
+        /// <returns></returns>
+        public bool IsConnected(decimal cdYoyaku, decimal cdRtt)
+        {
+            string sql =
+                "SELECT CD_YOYAKU "
+              + "FROM TVWL101T "
+              + "WHERE CD_YOYAKU = :CD_YOYAKU "
+              + "  AND CD_RTT = :CD_RTT ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":CD_YOYAKU", cdYoyaku);
+            command.Add(":CD_RTT", cdRtt);
+
+            var dt = new DataTable();
+            this.Fill(dt, command);
+
+            return (dt.Rows.Count > 0);
         }
 
         /// <summary>
