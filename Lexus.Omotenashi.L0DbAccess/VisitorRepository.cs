@@ -539,6 +539,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     CD_ORGPAREA,                                  ");
             sb.AppendLine("     CD_DSTPAREA,                                  ");
             sb.AppendLine("     CD_KASYAIN,                                   ");
+            sb.AppendLine("     DD_LASTWASH,                                  ");
+            sb.AppendLine("     KB_SMBRENKEI,                                 ");
+            sb.AppendLine("     DD_SERVCEND,                                  ");
             sb.AppendLine("     DT_SAKUSEI,                                   ");
             sb.AppendLine("     DT_KOSIN,                                     ");
             sb.AppendLine("     CD_SKSISYA,                                   ");
@@ -559,6 +562,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("     NULL,                                         ");
             sb.AppendLine("     NULL,                                         ");
             sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     NULL,                                         ");
+            sb.AppendLine("     0,                                            ");
             sb.AppendLine("     NULL,                                         ");
             sb.AppendLine("     SYSTIMESTAMP,                                 ");
             sb.AppendLine("     SYSTIMESTAMP,                                 ");
@@ -609,6 +615,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   CD_KASYAIN  = NULL,                              ");
             sb.AppendLine("   CD_ORGPAREA = NULL,                              ");
             sb.AppendLine("   CD_DSTPAREA = NULL,                              ");
+            sb.AppendLine("   DD_LASTWASH = NULL,                              ");
+            sb.AppendLine("   KB_SMBRENKEI= 0,                                 ");
+            sb.AppendLine("   DD_SERVCEND = NULL,                              ");
             sb.AppendLine("   DT_KOSIN    = SYSTIMESTAMP,                      ");
             sb.AppendLine("   CD_KSNSYA   = :USER_ID,                          ");
             sb.AppendLine("   CD_KSNKINO  = :PROGRAM_ID                        ");
