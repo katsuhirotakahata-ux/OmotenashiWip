@@ -168,14 +168,14 @@ OC9L00215.GetSameTenpoAreaChipCnt = function () {
                     width: 400,
                     modal: true,
                     buttons: {
-                        'はい': function () {
-                            if ($.isFunction(OC9L00215.CallbackIsMargeChip)) {
-                                OC9L00215.CallbackIsMargeChip(true);
-                            }
-                        },
                         'いいえ': function () {
                             if ($.isFunction(OC9L00215.CallbackIsMargeChip)) {
                                 OC9L00215.CallbackIsMargeChip(false);
+                            }
+                        },
+                        'はい': function () {
+                            if ($.isFunction(OC9L00215.CallbackIsMargeChip)) {
+                                OC9L00215.CallbackIsMargeChip(true);
                             }
                         }
                     }
