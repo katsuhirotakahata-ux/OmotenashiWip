@@ -471,7 +471,7 @@ $(function() {
                '&CdCstmr=' + (cstId || 0) +
                '&CdTodoId=0' +
                '&CdYoyaku=0' +
-               '&DtYoyaku=' + (SC9L10101.load($('#SC9L10101-datepicker').val()) || '');
+               '&DtYoyaku=' + ($('#SC9L10101-datepicker').val() || '');
             SC9L10101.openDetailsDialog(parameter, SC9L10101.DETAILS_DIALOG_NEW);
           },
           function() {
