@@ -95,7 +95,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",TO_CHAR(SR22.DD_SYODOTOR,'YYYY/MM/DD') DD_SYODOTOR");           //車両基本DB.初度登録年月日
             sb.AppendLine(",TO_CHAR(SR22.DD_SYKNMANR,'YYYY/MM/DD') DD_SYKNMANR");           //車両基本DB.車検満了日
             sb.AppendLine(",SD.MJ_SNTAGYME");                                               //ストール予約詳細DB.その他ご用命
-            sb.AppendLine(",REPLACE(JYM.MJ_ZYUYOMEM,CHR(10),' ') MJ_ZYUYOMEM");             //重要メモ.重要メモ
             sb.AppendLine(",NYKR.NU_SOUKOUKM");                                             //入庫暦DB.走行キロ
             sb.AppendLine(",TM.KJ_TENPOMEI");                                               //共通店舗DB.店舗名
             sb.AppendLine(",KTD.CD_STAFFTEN");                                              //顧客担当DB.スタッフ店舗コード
@@ -105,7 +104,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S.CD_TENPO");                                                   //ストール予約DB.店舗コード
             sb.AppendLine(",S.NO_YOYAKUID");                                                //ストール予約DB.予約ID
             sb.AppendLine(",S.CD_OKYAKU");                                                  //ストール予約DB.お客様コード
-            sb.AppendLine(",S.MJ_YOYKMEMO");                                                //ストール予約DB.予約時メモ
             sb.AppendLine(",SR.CD_YOYKMSAI");                                               //ストール予約明細ＤＢ.予約明細コード
             sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN");                                      //エンジニア計画ＤＢ.ストール社員コード
             sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM");                                //社員DB.ストール社員名
@@ -178,7 +176,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SY4 ON SY4.CD_KAISYA=EP3.CD_KAISYA AND SY4.CD_SYAIN=EP3.CD_SYAIN");
             sb.AppendLine(" LEFT JOIN TBSA011G@ai21j SSW ON SSW.CD_KAISYA=SR.CD_KAISYA and SSW.CD_TENPO=SR.CD_TENPO AND SSW.NO_STALL=SR.NO_STALL AND TO_CHAR(SSW.DT_SAGYO, 'YYYY/MM/DD') = TO_CHAR(SR.DT_SIYOST ,'YYYY/MM/DD')");
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYNS ON SYNS.CD_KAISYA=SSW.CD_KAISYA AND SYNS.CD_SYAIN=SSW.CD_SYAIN");
-            sb.AppendLine(" LEFT JOIN TBTEC00G@ai21j JYM ON JYM.CD_KAISYA=S.CD_KAISYA AND JYM.CD_OKYAKU=S.CD_OKYAKU");
             sb.AppendLine(" LEFT JOIN TBV0213M@ai21j RKD ON RKD.CD_KAISYA=S.CD_KAISYA AND RKD.CD_RIKUSI=S.CD_NORIKUSI");
             sb.AppendLine(" LEFT JOIN TBAZ000M@ai21j KM ON KM.CD_KAISYA=S.CD_KAISYA AND KM.CD_OKYAKU=S.CD_OKYAKU");
             sb.AppendLine(" LEFT JOIN TBAZ001M@ai21j KF ON KF.CD_KAISYA=S.CD_KAISYA AND KF.CD_OKYAKU=S.CD_OKYAKU");
@@ -193,7 +190,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" OR S.DT_SYUKOYT >= TO_DATE(:DD_NowDate2 || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine(" OR EP.DT_KOSIN >= TO_DATE(:DD_NowDate1 || '00:00:00','YYYY/MM/DD HH24:MI:SS') ) ");   //エンジニア計画DBの洗替分を取込
             sb.AppendLine(" AND ((NYKR.DT_KOSIN=(SELECT MAX(DT_KOSIN) FROM TBAZ032M@ai21j XXX WHERE XXX.CD_KAISYA=S.CD_KAISYA AND XXX.CD_OKYAKU=S.CD_OKYAKU AND XXX.CD_NORIKUSI=S.CD_NORIKUSI AND XXX.KB_NOSYASYU=S.KB_NOSYASYU AND XXX.CD_NOGYOTAI=S.CD_NOGYOTAI AND XXX.NO_NOSEIRI=S.NO_NOSEIRI)) or NYKR.DT_KOSIN IS NULL)");
-            sb.AppendLine(" AND ((JYM.DT_KOSIN=(SELECT MAX(DT_KOSIN) FROM TBTEC00G@ai21j YYY WHERE YYY.CD_KAISYA=S.CD_KAISYA AND YYY.CD_OKYAKU=S.CD_OKYAKU)) or JYM.DT_KOSIN IS NULL)");
             sb.AppendLine(" AND S.MJ_SAKUJYO='0' AND S.KB_NOUSYA <> '9' AND S.KB_CANCEL='0' AND (S.KB_NOUSYA <> '4' or (S.KB_NOUSYA='4' AND (R.CD_KATUMOKU='13' or R.CD_KATUMOKU IS NULL)))");
             sb.AppendLine(" AND SR.CD_YOYKMSAI IS NOT NULL");
             sb.AppendLine(" ORDER BY S.DT_KOSIN");

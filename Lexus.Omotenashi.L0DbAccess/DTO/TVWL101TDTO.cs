@@ -253,16 +253,10 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public decimal NuSoukoukm { get; set; }
 
         /// <summary>
-        /// d—vƒƒ‚
+        /// ƒƒ‚
         /// </summary>
-        [Column("MJ_ZYUYOMEM")]
-        public string MjZyuyomem { get; set; }
-
-        /// <summary>
-        /// SMBƒƒ‚
-        /// </summary>
-        [Column("MJ_SMBMEM")]
-        public string MjSmbmem { get; set; }
+        [Column("MJ_MEM")]
+        public string MjMem { get; set; }
 
         /// <summary>
         /// SMB‚»‚Ì‘¼‚²—p–½

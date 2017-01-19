@@ -345,12 +345,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 走行キロ
             update.NuSokoukm = dto.NUSOUKOUKM ?? string.Empty;
 
-            // 重要メモ
-            update.MjZyuyomem = dto.MJZYUYOMEM ?? string.Empty;
-
-            // SMBメモ
-            update.MjSmbmem = dto.MJYOYKMEMO ?? string.Empty;
-
             // 活動コード
             update.CdNyushukko = string.Empty;
             if (!string.IsNullOrEmpty(dto.KBNOUSYA))

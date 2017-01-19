@@ -68,8 +68,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",DD_SYKNMANR");
                 sb.AppendLine(",DD_SYODOTOR");
                 sb.AppendLine(",NU_SOUKOUKM");
-                sb.AppendLine(",MJ_ZYUYOMEM");
-                sb.AppendLine(",MJ_SMBMEM");
+                sb.AppendLine(",MJ_MEM");
                 sb.AppendLine(",MJ_SIYOSYA");
                 sb.AppendLine(",CD_STATUS");
                 sb.AppendLine(",CD_VCL");
@@ -142,8 +141,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(",DD_SYKNMANR");
                 sb.AppendLine(",DD_SYODOTOR");
                 sb.AppendLine(",NU_SOUKOUKM");
-                sb.AppendLine(",MJ_ZYUYOMEM");
-                sb.AppendLine(",MJ_SMBMEM");
+                sb.AppendLine(",MJ_MEM");
                 sb.AppendLine(",MJ_SIYOSYA");
                 sb.AppendLine(",CD_STATUS");
                 sb.AppendLine(",CD_VCL");
@@ -217,8 +215,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(",DD_SYKNMANR");
             sb.AppendLine(",DD_SYODOTOR");
             sb.AppendLine(",NU_SOUKOUKM");
-            sb.AppendLine(",MJ_ZYUYOMEM");
-            sb.AppendLine(",MJ_SMBMEM");
+            sb.AppendLine(",MJ_MEM");
             sb.AppendLine(",MJ_SIYOSYA");
             sb.AppendLine(",CD_STATUS");
             sb.AppendLine(",CD_VCL");

@@ -42,7 +42,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
                 MjNyusyukko = nyusyukkoDict[CdNyusyukko];
             }
             MjDaisyame = dto.MjDaisyame;
-            MjZyuyoMem = dto.MjZyuyomem;
+            MjMem = dto.MjMem;
             CdStatus = dto.CdStatus;
             if (!string.IsNullOrEmpty(dto.CdVcl))
             {
@@ -55,6 +55,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
             if (!string.IsNullOrEmpty(dto.CdRtt))
             {
                 CdRtt = decimal.Parse(dto.CdRtt);
+            }
+            if (!string.IsNullOrEmpty(dto.CdTodoid))
+            {
+                CdTodoId = decimal.Parse(dto.CdTodoid);
             }
             DdHkYotei = dto.DdHkyotei;
             TmHkYotei = dto.TmHkyotei;
@@ -82,10 +86,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
             dto.CdMokuteki = CdMokuteki ?? string.Empty;
             dto.MjMokup = MjMokuP ?? string.Empty;
             dto.CdNyushukko = CdNyusyukko ?? string.Empty;
-            dto.MjZyuyomem = MjZyuyoMem ?? string.Empty;
+            dto.MjMem = MjMem ?? string.Empty;
             dto.CdVcl = (CdVcl == 0) ? string.Empty : CdVcl.ToString();
             dto.CdCstmr = (CdCstmr == 0) ? string.Empty : CdCstmr.ToString();
             dto.CdRtt = (CdRtt == 0) ? string.Empty : CdRtt.ToString();
+            dto.CdTodoid = (CdTodoId == 0) ? string.Empty : CdTodoId.ToString();
             return dto;
         }
 
@@ -101,7 +106,8 @@ namespace Lexus.Omotenashi.L0Biz.Models
             model.CdMokuteki = CdMokuteki ?? string.Empty;
             model.DtYoyaku = DtYoyaku ?? string.Empty;
             model.TmYotei = string.IsNullOrEmpty(TmYotei) ? "0000" : TmYotei;
-            model.MjZyuyomem = MjZyuyoMem ?? string.Empty;
+            model.MjMem = MjMem ?? string.Empty;
+            model.CdTodoid = CdTodoId.ToString();
             return model;
         }
 
@@ -172,10 +178,10 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string MjDaisyame { get; set; }
 
         /// <summary>
-        /// 重要メモ
+        /// メモ
         /// </summary>
         [JsonProperty(PropertyName = "memo")]
-        public string MjZyuyoMem { get; set; }
+        public string MjMem { get; set; }
 
         /// <summary>
         /// ステータスコード
@@ -206,6 +212,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [JsonProperty(PropertyName = "userCstmrCd")]
         public decimal CdUserCstmr { get; set; }
+
+        /// <summary>
+        /// ToDoID
+        /// </summary>
+        [JsonProperty(PropertyName = "todoId")]
+        public decimal CdTodoId { get; set; }
 
         /// <summary>
         /// 引渡年月日
