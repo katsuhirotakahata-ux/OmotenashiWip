@@ -32,9 +32,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>カラム名：回送ステータス区分</summary>
         public const string KB_KAISOST = "KB_KAISOST";
 
-        /// <summary>カラム名：日跨ぎフラグ</summary> 
-        public const string KB_ADUKARI = "KB_ADUKARI";
-
         /// <summary>カラム名：納車日</summary>
         public const string DD_DELIVERY = "DD_DELIVERY";
 
@@ -49,6 +46,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
 
         /// <summary>カラム名：回送応対社員コード</summary>
         public const string CD_KASYAIN = "CD_KASYAIN";
+
+        /// <summary>カラム名：洗車場最終入場日時</summary>
+        public const string DD_LASTWASH = "DD_LASTWASH";
+
+        /// <summary>カラム名：サービス作業終了日時</summary>
+        public const string DD_SERVCEND = "DD_SERVCEND";
         #endregion
 
         #region コンストラクタ
@@ -104,12 +107,6 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string KbKaisoSt { get; set; }
 
         /// <summary>
-        /// 日跨ぎフラグ
-        /// </summary>
-        [Column(KB_ADUKARI)]
-        public string KbAdukari { get; set; }
-
-        /// <summary>
         /// 納車日
         /// </summary>
         [Column(DD_DELIVERY)]
@@ -139,6 +136,17 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column(CD_KASYAIN)]
         public string CdKaSyain { get; set; }
 
+        /// <summary>
+        /// 洗車場最終入場日時
+        /// </summary>
+        [Column(DD_LASTWASH)]
+        public DateTime DdLastwash { get; set; }
+
+        /// <summary>
+        /// サービス作業終了日時
+        /// </summary>
+        [Column(DD_SERVCEND)]
+        public DateTime DdServcend { get; set; }
         #endregion
     }
 }
