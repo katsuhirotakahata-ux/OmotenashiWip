@@ -400,24 +400,9 @@ relationClick = function (e) {
             $('input', '.original').attr('readonly', true);
             $('input', '.original').attr('disabled', true);
 
-            var kanaSei = $("#vmodel_SihosyaKanaSei").val();
-            if (kanaSei.length > 14) {
-                kanaSei = kanaSei.substr(0,12) + "...";
-            }
-
-            var kanaMei = $("#vmodel_SihosyaKanaMei").val();
-            if (kanaMei.length > 14) {
-                kanaMei = kanaMei.substr(0, 12) + "...";
-            }
-
-            var kanzime = $("#vmodel_SihosyaKanjiMei").val();
-            if (kanzime.length > 14) {
-                kanzime = kanzime.substr(0, 13) + "...";
-            }
-
-            $('#kanasei', '.original').val(kanaSei);
-            $('#kanamei', '.original').val(kanaMei);
-            $('#kanzime', '.original').val(kanzime);
+            $('#kanasei', '.original').val($("#vmodel_SihosyaKanaSei").val());
+            $('#kanamei', '.original').val($("#vmodel_SihosyaKanaMei").val());
+            $('#kanzime', '.original').val($("#vmodel_SihosyaKanjiMei").val());
         } else {
             if($(this).closest('.visitorInfo').hasClass('original'))
             {
