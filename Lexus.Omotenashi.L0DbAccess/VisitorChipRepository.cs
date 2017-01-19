@@ -268,6 +268,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND CD_TAREA   = :CD_TAREA");
             sb.AppendLine("   AND CD_RTT     = :CD_RTT");
             sb.AppendLine("   AND KB_RCHIP   = :KB_RCHIP");
+            sb.AppendLine("   AND DD_TAITEN IS NULL ");
             if (chipNo.HasValue)
                 sb.AppendLine("   AND NO_RCHIP   = :NO_RCHIP");
             
