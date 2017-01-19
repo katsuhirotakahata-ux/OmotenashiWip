@@ -265,7 +265,7 @@ body {
   top: 0px;
   width: 651px;
   height: 761px;
-  display: block;
+  display: none;
   position: absolute;
   z-index: 100;
   opacity: 0.6;
