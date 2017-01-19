@@ -134,15 +134,13 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" WHERE ");
             sb.AppendLine("       L225T.CD_KAISYA        = :CD_KAISYA ");
             sb.AppendLine("   AND L225T.CD_TENPO         = :CD_TENPO ");
-            //sb.AppendLine("   AND L306T.CD_KAISYA        = :CD_KAISYA ");
             sb.AppendLine("   AND L225T.KB_UMATIGAISYUTU = :KB_UMATIGAISYUTU ");
             sb.AppendLine("   AND L225T.DD_UMODORI       = TO_CHAR(SYSDATE, 'YYYYMMDD') ");
             sb.AppendLine("   AND (L225T.TM_UMODORI       > TO_CHAR(SYSTIMESTAMP, 'HH24MI') ");
             sb.AppendLine("       OR  L225T.TM_UMODORI    IS NULL) ");
             sb.AppendLine("   AND L306T.CD_STTSWORK      = :CD_STTSWORK ");
             sb.AppendLine("   AND L306T.DD_DELIVERY      IS NULL ");
-            sb.AppendLine("   AND (L306M.KB_PAREA        = :KB_PAREA_PARKING ");
-            sb.AppendLine("   OR  L306M.KB_PAREA         = :KB_PAREA_STOLE) ");
+            sb.AppendLine("   AND L306M.KB_PAREA        = :KB_PAREA_PARKING ");
             sb.AppendLine(" GROUP BY ");
             sb.AppendLine("   L225T.TM_UMODORI ");
             sb.AppendLine(" ORDER BY ");
@@ -156,7 +154,6 @@ namespace Lexus.Omotenashi.L0DbAccess
             cmd.Add(":KB_UMATIGAISYUTU", L2Constant.TVWL225TConst.KB_UMATIGAISYUTU.GoOut);
             cmd.Add(":CD_STTSWORK", L3Constant.DB.CD_STTSWORK.WAIT);
             cmd.Add(":KB_PAREA_PARKING", L3Constant.DB.KB_PAREA.PARKING);
-            cmd.Add(":KB_PAREA_STOLE", L3Constant.DB.KB_PAREA.STOLE);
 
             var dt = new DataTable();
             Fill(dt, cmd);
