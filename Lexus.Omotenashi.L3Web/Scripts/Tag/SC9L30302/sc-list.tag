@@ -8,7 +8,6 @@
      .L30302-sc-area {
          background-color: #b3b3b3;
          border-radius: 5px;
-         box-shadow:0px 2px 6px 1px #0f0f0f;
          box-sizing: border-box;
          height: auto;
          margin: 8px 8px 0 10px;
@@ -50,7 +49,7 @@
      }
     </style>
 
-    <div class="L30302-sc-area" ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}" ondrop="{_onDrop}">
+    <div class="L30302-sc-area L3-Drop-Shadow" ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}" ondrop="{_onDrop}">
         <!-- Loading -->
         <div class="L30302-divLoadingIcon" show="{isLoading}">
             <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png" />
