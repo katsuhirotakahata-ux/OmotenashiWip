@@ -296,7 +296,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             Parameter[pName[1]] = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, planInfo.CdNyusyukko);
                             Parameter[pName[2]] = (string.IsNullOrWhiteSpace(planInfo.TmYotei) || planInfo.TmYotei.Equals("0000")) ? "----" : planInfo.TmYotei;
                             Parameter[pName[3]] = (string.IsNullOrWhiteSpace(planInfo.TmHkyotei) || planInfo.TmHkyotei.Equals("0000")) ? "----" : planInfo.TmHkyotei;
-                            Parameter[pName[4]] = planInfo.MjSntagyme;
+                            Parameter[pName[4]] = planInfo.MjMem + planInfo.MjSntagyme; // 商談メモまたはSMBその他ご用命を渡す（入力は排他なので単純に結合）
                             Parameter[pName[5]] = planInfo.MjDaisyame;
 
                             i++;
