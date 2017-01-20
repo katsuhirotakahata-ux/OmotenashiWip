@@ -75,5 +75,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// ActionFlg(actionFlg)
         /// </summary>
         public int actionFlg { get; set; }
+
+        /// <summary>
+        /// 検知日時
+        /// </summary>
+        public DateTime kentiDt { get; set; }
+
+        /// <summary>
+        /// 顧客メモ
+        /// </summary>
+        public string kokyakuMemo { get; set; }
     }
 }

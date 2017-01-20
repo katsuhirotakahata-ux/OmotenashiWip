@@ -112,6 +112,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 visitor.skaoimgMj = FacePicPath + dto.skaoimgMj;
                 visitor.lkaoimgMj = FacePicPath + dto.lkaoimgMj;
                 visitor.ukestCd = dto.ukestCd;
+                visitor.kentiDt = dto.kentiDt;
+                visitor.kokyakuMemo = dto.kokyakuMemo;
                 model.visitorList.Add(visitor);
             }
 

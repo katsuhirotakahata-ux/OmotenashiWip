@@ -68,5 +68,17 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_UKEST")]
         public int ukestCd { get; set; }
+
+        /// <summary>
+        /// 検知日時
+        /// </summary>
+        [Column("DT_KENTI")]
+        public DateTime kentiDt { get; set; }
+
+        /// <summary>
+        /// 顧客メモ
+        /// </summary>
+        [Column("MJ_RTMEMO")]
+        public string kokyakuMemo { get; set; }
     }
 }

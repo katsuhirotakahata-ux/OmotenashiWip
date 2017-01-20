@@ -133,6 +133,38 @@
                                 <img class="faceImg" src="@Url.Content(@item.lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/>
                             </li>
                         </ul>
+                        @if (vmodel.DisplayType == "1")
+                        {
+                        <style>
+                            .visitorImg {
+                                position: absolute;
+                                float: left;
+                                left: 400px;
+                                top: 160px;
+                                width: 180px;
+                                height: 229px;
+                                border: 5px solid #AAAAAA;
+                                border-radius: 10px;
+                            }
+                        </style>
+                        <ul class="inputRow spaceArea">
+                        </ul>
+                        <ul class="inputRow">
+                            <!--<div class="visitorChip visitorImg001"></div>-->
+                            <li class="inputRowCol5 inputRowlabel">初回来店</li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="">@item.kentiDt</li>
+                        </ul>
+                        <ul class="inputRow spaceArea">
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="inputRowCol5 inputRowlabel">来店者メモ</li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="CstmrMemoInfo">@item.kokyakuMemo</li>
+                        </ul>
+                        }
                     </div>
                 }
                 else
@@ -233,6 +265,38 @@
                                 <img class="faceImg" src="@Url.Content(@item.lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/>
                             </li>
                         </ul>
+                        @if (vmodel.DisplayType == "1")
+                        {
+                        <style>
+                            .visitorImg {
+                                position: absolute;
+                                float: left;
+                                left: 400px;
+                                top: 160px;
+                                width: 180px;
+                                height: 229px;
+                                border: 5px solid #AAAAAA;
+                                border-radius: 10px;
+                            }
+                        </style>
+                        <ul class="inputRow spaceArea">
+                        </ul>
+                        <ul class="inputRow">
+                            <!--<div class="visitorChip visitorImg001"></div>-->
+                            <li class="inputRowCol5 inputRowlabel">初回来店</li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="">@item.kentiDt</li>
+                        </ul>
+                        <ul class="inputRow spaceArea">
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="inputRowCol5 inputRowlabel">来店者メモ</li>
+                        </ul>
+                        <ul class="inputRow">
+                            <li class="CstmrMemoInfo">@item.kokyakuMemo</li>
+                        </ul>
+                        }
                     </div>
                 }
             }
@@ -272,38 +336,7 @@
                     <img class="faceImg" src="@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")" />
                 </li>
             </ul>
-            @if (vmodel.DisplayType == "1")
-            {
-            <style>
-                .visitorImg {
-                    position: absolute;
-                    float: left;
-                    left: 400px;
-                    top: 160px;
-                    width: 180px;
-                    height: 229px;
-                    border: 5px solid #AAAAAA;
-                    border-radius: 10px;
-                }
-            </style>
-            <ul class="inputRow spaceArea">
-            </ul>
-            <ul class="inputRow">
-                <!--<div class="visitorChip visitorImg001"></div>-->
-                <li class="inputRowCol5 inputRowlabel">初回来店</li>
-            </ul>
-            <ul class="inputRow">
-                <li class="">2016/12/12 15:00</li>
-            </ul>
-            <ul class="inputRow spaceArea">
-            </ul>
-            <ul class="inputRow">
-                <li class="inputRowCol5 inputRowlabel">来店者メモ</li>
-            </ul>
-            <ul class="inputRow">
-                <li class="CstmrMemoInfo">来店者メモ</li>
-            </ul>
-            }
+            
         </div>
     </div>
 </div>
