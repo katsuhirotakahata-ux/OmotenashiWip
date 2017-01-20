@@ -46,6 +46,7 @@
      * ドラッグイベントハンドラ
      */
     self.onDrag = function(e) {
+        e.preventUpdate = true;
         if (e.preventDefault) 
             e.preventDefault();
     };
@@ -65,18 +66,57 @@
     /**
      * リスト更新イベントハンドラ
      */
-    self.app.ev.on('UpdateCarList', function(arg) {
-        if (!self.fix) {
+    self.onUpdateCarList = function(arg) {
+        self.cars = self.app.areas[self.area].carList;
+        self.update();
+    };
+    self.app.ev.on('UpdateCarList', self.onUpdateCarList);
+
+    /**
+     */
+    self.onFocusCar = function(arg) {
+        var upd = function(vclId) {
+            self.one('updated', function() {
+                self.app.ev.trigger('FocusCarInner', arg.carId);
+            });
+            self.update();
+        };
+
+        if (!self.fix && self.area != arg.parea) {
+            self.area = arg.parea;
+            self.areaName = self.app.areas[self.area].areaName;
+            self.cars = self.app.areas[self.area].carList;
+
+            self.one('updated', function() {
+                upd(arg.carId);
+            });
+            self.update();
+        }
+        else {
+            upd(arg.carId);
+        }
+    };
+    self.app.ev.on('FocusCar', self.onFocusCar);
+
+    /**
+     * 選択エリア変更イベント
+     */
+    self.onChangeCarList = function(arg) {
+        if (self.area != arg) {
             self.area = arg;
             self.areaName = self.app.areas[self.area].areaName;
             self.cars = self.app.areas[self.area].carList;
             self.update();
         }
-    });
+    };
+    if (!self.fix) {
+        self.app.ev.on('ChangeCarList', self.onChangeCarList);
+    }
 
     self.on('unmount', function(e) {
-        self.app.ev.off('onListDrop');
-        self.app.ev.off('UpdateCarList');
+        self.app.ev.off('UpdateCarList', self.onUpdateCarList);
+        self.app.ev.off('FocusCar', self.onFocusCar);
+        self.app.ev.off('ChangeCarList', self.onChangeCarList);
     });
     </script>
 </car-chip-list>

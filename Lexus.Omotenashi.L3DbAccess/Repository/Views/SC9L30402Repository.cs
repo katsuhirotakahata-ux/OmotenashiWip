@@ -181,7 +181,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.KN_SIYOMEI,
                         L225T.MJ_UMOKUTEKI,
                         L225T.DD_UMODORI,
-                        L225T.TM_UMODORI
+                        L225T.TM_UMODORI,
+                        L225T.KB_ONAJI
                       FROM
                         TVWL306T L306T
                       LEFT JOIN

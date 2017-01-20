@@ -91,8 +91,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
                 ci.carId = row.VehicleId;
                 ci.rttId = row.CdRtt;
+                ci.isSameCustomer = row.IsSameCustomer ?? "1";
                 ci.firstName = row.CustomerMei;
                 ci.lastName = row.CustomerSei;
+                ci.userFirstName = row.UserMei;
+                ci.userLastName = row.UserSei;
                 ci.carModel = Util.GetShortenVehicleModelName(row.CarModel) ?? "--";
                 ci.carColor = row.CarColor ?? "--";
                 ci.carNo = row.CarNumber ?? "----";

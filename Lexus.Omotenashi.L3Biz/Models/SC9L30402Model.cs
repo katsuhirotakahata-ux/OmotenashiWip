@@ -63,6 +63,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public decimal carId { get; set; }
             /// <summary>
+            /// 駐車場エリアコード
+            /// </summary>
+            public string parea { get; set; }
+            /// <summary>
             /// 来店通知ID
             /// </summary>
             public decimal rttId { get; set; }
@@ -79,6 +83,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string carNo { get; set; }
             /// <summary>
+            /// 使用者名同一フラグ
+            /// </summary>
+            public string isSameCustomer { get; set; }
+            /// <summary>
             /// お客様名
             /// </summary>
             public string firstName { get; set; }
@@ -86,6 +94,14 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// お客様姓
             /// </summary>
             public string lastName { get; set; }
+            /// <summary>
+            /// 使用者名
+            /// </summary>
+            public string userFirstName { get; set; }
+            /// <summary>
+            /// 使用者姓
+            /// </summary>
+            public string userLastName { get; set; }
             /// <summary>
             /// 引渡予定日時
             /// </summary>

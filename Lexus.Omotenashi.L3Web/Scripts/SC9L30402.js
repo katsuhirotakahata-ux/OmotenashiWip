@@ -272,8 +272,18 @@ var L30402Model;
                 {
                     noSeiri: noSeiri
                 });
-            p.done(function(response) {
-                console.log(response);
+            p.done(function (response) {
+                if (response != null) {
+                    if (response.length == 1) {
+                        self.app.ev.trigger('FocusCar', response[0]);
+                    }
+                    else if (response.length > 1) {
+                        console.log(response);
+                    }
+                    else {
+                        alert('該当車両が見つかりませんでした。');
+                    }
+                }
             });
         };
     };
@@ -440,6 +450,7 @@ $(function () {
 
     app.ev.on('ClickArea', function (e) {
         $('#L30402-select-area-tag').attr('area', e.parea);
+        app.ev.trigger('ChangeCarList', e.parea);
         biz.updateAreaData([e.parea]);
     });
 
@@ -458,7 +469,7 @@ $(function () {
      * 車両検索
      */
     app.ev.on('SearchVehicle', function () {
-        biz.searchVehicle($('L30402-search-input').val());
+        biz.searchVehicle($('#L30402-search-input').val());
     });
 
     /**

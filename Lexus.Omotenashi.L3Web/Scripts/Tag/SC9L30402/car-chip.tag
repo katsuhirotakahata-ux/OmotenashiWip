@@ -55,6 +55,16 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
+
+    .L30402-focus {
+        animation: blink 1.0s ease-in-out 4 alternate;
+        -moz-animation: blink 1.0s ease-in-out 4 alternate;
+        -webkit-animation: blink 1.0s ease-in-out 4 alternate;
+    }
+    @keyframes blink {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
     </style>
 
     <div class="L3-Drop-Shadow L30402-car-chip"
@@ -69,9 +79,16 @@
             <span class="L30402-font-normal L30402-atom">{carColor}</span>
             <span class="L30402-font-large L30402-atom">{carNo}</span>
         </div>
-        <div class="L30402-row">
+        <div if="{isSameCustomer == '1'}" class="L30402-row">
             <span class="L30402-font-large L30402-atom">{lastName}</span>
             <span class="L30402-font-large L30402-atom">様</span>
+        </div>
+        <div if="{isSameCustomer == '0'}" class="L30402-row">
+            <span class="L30402-font-normal L30402-atom">{lastName}</span>
+        </div>
+        <div if="{isSameCustomer == '0'}" class="L30402-row">
+            <span class="L30402-font-normal L30402-atom">{lastName}</span>
+            <span class="L30402-font-normal L30402-atom">様</span>
         </div>
         <div class="L30402-row">
             <span class="L30402-font-small L30402-atom">{date}</span>
@@ -103,8 +120,11 @@
         self.carModel = data.carModel;
         self.carColor = data.carColor;
         self.carNo = data.carNo;
+        self.isSameCustomer = data.isSameCustomer;
         self.lastName = data.lastName;
         self.firstName = data.firstName;
+        self.userFirstName = data.userFirstName
+        self.userLastName = data.userLastName
         if (L3Common.isNullOrEmpty(data.returnDate)) {
             self.date = '----/--/--';
             self.time = '--:--';
@@ -170,7 +190,20 @@
             });
         };
 
+        self.onFocusCarInner =  function(vclId) {
+            if (self.carId == vclId) {
+                $(self.root).find('div.L30402-car-chip').addClass('L30402-focus')
+                self.update();
+                setTimeout(function() {
+                    $(self.root).find('div.L30402-car-chip').removeClass('L30402-focus')
+                }, 4000);
+            }
+        };
+        self.app.ev.on('FocusCarInner', self.onFocusCarInner);
+
         self.on('unmount', function() {
+            self.app.ev.off('FocusCarInner', self.onFocusCarInner);
+
             delete self.onDragStart;
             delete self.onDragLeave;
             delete self.onDrag;
@@ -179,6 +212,7 @@
             delete self.getStatusColorClass;
             delete self.date;
             delete self.time;
+            delete self.onFocusCarInner;
         });
     </script>
 </car-chip>

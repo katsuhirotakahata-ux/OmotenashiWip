@@ -108,6 +108,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
             [Column("NO_NOSEIRI")]
             public string CarNumber { get; set; }
             /// <summary>
+            /// 使用者名同一フラグ
+            /// </summary>
+            [Column("KB_ONAJI")]
+            public string IsSameCustomer { get; set; }
+            /// <summary>
             /// お客様姓
             /// </summary>
             [Column("KN_OKYAKUSE")]

@@ -76,7 +76,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                         L306T.CD_RTT = L225T.CD_RTT
                       WHERE
                             L306T.CD_KAISYA = :kaisya
-                        AND L306T.CD_VCL LIKE :seiriNo";
+                        AND L225T.NO_NOSEIRI LIKE :seiriNo";
                 cmd.Parameters.Add(new OracleParameter(":kaisya", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":seiriNo", "%" + noSeiri + "%"));
 
