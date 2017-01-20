@@ -60,6 +60,7 @@
          position: absolute;
          top: 0px;
          z-index: 99;
+         backface-visibility: hidden;
      }
      /* 紐づけスタッフ名 */
      .L30302-staff-name {
@@ -201,7 +202,7 @@
                 <!-- 写真 -->
                 <div class="L30302-face L30302-face-size">
                     <img class="L30302-face-size" draggable="false"
-                         src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
+                         src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/common/FaceNoImage.jpg' : app.faceCameraImagePrefix + visitor.facePix}"
                          onload="{onLoadImg}"/>
                 </div>
                 <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size"
@@ -422,16 +423,26 @@
          self.refresh();
      }
 
-     /**
-      * チップ更新
-      */
-     self.app.ev.on('UpdateChip', function(arg) {
-         if (self.id == arg.rttId && self.no == arg.chipNo)
-             self.refresh();
-     })
+    /**
+     * チップ更新
+     */
+    self.app.ev.on('UpdateChip', function(arg) {
+        if (self.id == arg.rttId && self.no == arg.chipNo)
+            self.refresh();
+    })
 
-     self._dummy = function(e) {
-         e.stopPropagation();
-     }
+    self.on('unmount', function() {
+        self.app.ev.off('UpdateChip');
+
+        delete self._onDragStart;
+        delete self._onDragEnter;
+        delete self._onDragEnd;
+        delete self._onDrop;
+        delete self._onclick; 
+        delete self.onLoadImg;
+
+        delete self.refresh;
+        delete self.app;
+    });
     </script>
 </large-chip>

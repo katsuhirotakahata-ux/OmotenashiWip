@@ -121,7 +121,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             {
                 string str = "-";
                 L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L00402");
-                List<ReservationModel> resInfoList;
+                List<ReservationModel> resInfoList = new List<ReservationModel>();
                 if (!string.IsNullOrEmpty(KjRikusim) && !string.IsNullOrEmpty(KbNosyasyu) && !string.IsNullOrEmpty(CdNogyotai) && !string.IsNullOrEmpty(NoNoseiri))
                 {
                     // 登録番号が全て存在する場合は、登録番号で検索
@@ -134,12 +134,6 @@ namespace Lexus.Omotenashi.L0Biz.Models
                             KbNosyasyu.Trim(),
                             CdNogyotai.Trim(),
                             NoNoseiri.Trim());
-
-                    // 予約来店済みの場合も取得できるので、未来店のものに絞る
-                    if (resInfoList.Count(model => model.CdStatus == "01" || model.CdStatus == null ) != 0)
-                    {
-                        str = "有";
-                    }
                 }
                 else if ((CdVcl != null && CdVcl != 0) && (CdCstmr != null && CdCstmr != 0))
                 {
@@ -152,12 +146,23 @@ namespace Lexus.Omotenashi.L0Biz.Models
                             (decimal)CdVcl,
                             (decimal)CdCstmr);
 
-                    // 予約来店済みの場合も取得できるので、未来店のものに絞る
-                    if (resInfoList.Count(model => model.CdStatus == "01" || model.CdStatus == null) != 0)
-                    {
-                        str = "有";
-                    }
                 }
+
+                // 予約来店済みの場合も取得できるので、未来店のものに絞る
+                // また予定リスト非表示の予約も取得できるので表示対象のみに絞る
+                if (resInfoList.Count(model => (model.CdStatus == "01" || model.CdStatus == null) &&
+                    (
+                       model.CdNyushukko == "10"
+                    || model.CdNyushukko == "12"
+                    || model.CdNyushukko == "14"
+                    || model.CdNyushukko == "23"
+                    || model.CdNyushukko == "24"
+                    || string.IsNullOrWhiteSpace(model.CdNyushukko))
+                    ) != 0)
+                {
+                    str = "有";
+                }
+
                 return str;
             }
         }

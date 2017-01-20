@@ -26,7 +26,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cdCstmr"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public CustomerDetailsPersonModel LoadCustomerDetailsPerson(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, decimal? rttCd)
+        public CustomerDetailsPersonModel LoadCustomerDetailsPerson(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, decimal? rttCd, DateTime? date = null)
         {
             var data = new CustomerDetailsPersonModel();
             data.CdKaisya = cdKaisya;
@@ -36,6 +36,11 @@ namespace Lexus.Omotenashi.L0Biz.Service
             data.User.CdStaffTen = cdTenpo;
             data.CdVcl = cdVcl.HasValue ? cdVcl.Value : 0;
             data.CdRtt = rttCd.HasValue ? rttCd.Value : 0;
+
+            if (date == null)
+            {
+                date = DateTime.Now;
+            }
 
             if (cdCstmr.HasValue && cdCstmr != 0)
             {
@@ -115,6 +120,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                     // 販売店舗取得
                     data.KjHanTenpoMei = this.DbContext.CustomerDetails.GetHanbaiTenpoName(cdVcl.Value, cdCstmr.Value);
+
+                    // 担当サービス取得
+                    data.Service = this.DbContext.CustomerDetails.GetServiceName(cdVcl.Value, cdCstmr.Value, date.Value);
                 }
             }
 
@@ -373,6 +381,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private const string LYOYAKU_MOKUTEKI_ONLY = "M";
 
         /// <summary>
+        /// 商品車整備の入出庫区分
+        /// </summary>
+        private const string NYUSYUKKO_SYOHINSYASEIBI = "15";
+
+        /// <summary>
+        /// 引渡納車の入出庫区分
+        /// </summary>
+        private const string NYUSYUKKO_HIKITORINOSYA = "21";
+
+        /// <summary>
+        /// 納車の入出庫区分
+        /// </summary>
+        private const string NYUSYUKKO_NOSYA = "22";
+
+        /// <summary>
         /// 予約情報を読み込みます。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
@@ -412,9 +435,14 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 var list = DbContext.CustomerDetails.GetReservationList(cdRtt.Value);
                 foreach (var dto in list)
                 {
-                    data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster, ukestCd));
+                    if (dto.CdNyushukko != NYUSYUKKO_SYOHINSYASEIBI &&
+                        dto.CdNyushukko != NYUSYUKKO_HIKITORINOSYA &&
+                        dto.CdNyushukko != NYUSYUKKO_NOSYA)
+                    {
+                        data.ReserveList.Add(new CustomerDetailsReservationModel(dto, nyusyukkoMaster, ukestCd));
+                    }
                 }
-                if (list.Count == 0)
+                if (data.ReserveList.Count == 0)
                 {
                     // 予約の無い来店通知の来店目的入力用
                     var dto = DbContext.CustomerDetails.GetRaitenMokuteki(cdRtt.Value);
@@ -425,7 +453,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         reserve.Checked = false;
                         reserve.CdMokuteki = dto.CdMokuteki;
                         reserve.MjMokuP = dto.MjMokup;
-                        reserve.MjZyuyoMem = dto.MjZyuyomem;
+                        reserve.MjMem = dto.MjMem;
                         data.ReserveList.Add(reserve);
                     }
                 }
@@ -500,7 +528,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         reservation.CdRtt,
                         reservation.ReserveList[0].MjMokuP,
                         reservation.ReserveList[0].CdMokuteki,
-                        reservation.ReserveList[0].MjZyuyoMem);
+                        reservation.ReserveList[0].MjMem);
                 }
             }
         }
@@ -650,6 +678,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="todoList">ToDoリスト</param>
         public void CommitCustomerDetailsTodoList(CustomerDetailsTodoListModel todoList)
         {
+            if (todoList.CdYoyaku.HasValue && todoList.CdYoyaku != 0 &&
+                todoList.CdRtt.HasValue && todoList.CdRtt != 0)
+            {
+                if (!DbContext.CustomerDetails.IsConnected(todoList.CdYoyaku.Value, todoList.CdRtt.Value))
+                {
+                    // 予約と来店通知の関連付けが解除されたので、ここでは来店通知に対する更新を行わない
+                    todoList.CdRtt = 0;
+                }
+            }
+
             for (var i = todoList.TodoList.Count - 1; i >= 0; i--)
             {
                 if (string.IsNullOrWhiteSpace(todoList.TodoList[i].MjNaiyo))

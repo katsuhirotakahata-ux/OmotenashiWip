@@ -179,9 +179,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string NuSokoukm { get; set; }
 
         /// <summary>
-        /// 重要メモ
+        /// メモ
         /// </summary>
-        public string MjZyuyomem { get; set; }
+        public string MjMem { get; set; }
 
         /// <summary>
         /// 使用者

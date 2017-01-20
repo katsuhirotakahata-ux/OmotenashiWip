@@ -223,6 +223,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\close.png">
       <Link>Image\close.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\Common\FaceNoImage.jpg">
+      <Link>Image\Common\FaceNoImage.jpg</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\e_care.png">
       <Link>Image\e_care.png</Link>
     </Content>
@@ -555,7 +558,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>65139</DevelopmentServerPort>
+          <DevelopmentServerPort>53447</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:54388/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

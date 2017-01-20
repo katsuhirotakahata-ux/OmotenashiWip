@@ -34,6 +34,11 @@ OC9L00207.vclCd = 0;
 OC9L00207.cstmrCd = 0;
 
 /**
+ * 対象データの来店通知ID
+ */
+OC9L00207.rttCd = 0;
+
+/**
  * 対象データの利用者ID
  */
 OC9L00207.riyousyaCd = 0;
@@ -83,12 +88,14 @@ OC9L00207.changed = false;
  * @param {string} kaisyaCd - 会社コード
  * @param {number} vclCd - 車両ID
  * @param {number} cstmrCd - 顧客ID
+ * @param {number} rttCd - 来店通知ID
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00207.load = function(kaisyaCd, vclCd, cstmrCd) {
+OC9L00207.load = function(kaisyaCd, vclCd, cstmrCd, rttCd) {
   OC9L00207.kaisyaCd = kaisyaCd;
   OC9L00207.vclCd = vclCd;
   OC9L00207.cstmrCd = cstmrCd;
+  OC9L00207.rttCd = rttCd;
   var dfd = new jQuery.Deferred();
   $.ajax({
     type: 'POST',
@@ -115,11 +122,13 @@ OC9L00207.load = function(kaisyaCd, vclCd, cstmrCd) {
  * @param {string} kaisyaCd - 会社コード
  * @param {number} vclCd - 車両ID
  * @param {number} cstmrCd - 顧客ID
+ * @param {number} rttCd - 来店通知ID
  */
-OC9L00207.setData = function(data, kaisyaCd, vclCd, cstmrCd) {
+OC9L00207.setData = function(data, kaisyaCd, vclCd, cstmrCd, rttCd) {
   OC9L00207.kaisyaCd = kaisyaCd;
   OC9L00207.vclCd = vclCd;
   OC9L00207.cstmrCd = cstmrCd;
+  OC9L00207.rttCd = rttCd;
 
   OC9L00207.setCar(data);
 };

@@ -130,6 +130,15 @@
          self.storeCategory = opts.category;
      }
 
+     self.on('unmount', function() {
+         delete self.setData;
+         delete self.recept;
+         delete self.outgoing;
+         delete self.first;
+         delete self.second;
+         delete self.third;
+     });
+
      self.setData();
     </script>
 </store-area>

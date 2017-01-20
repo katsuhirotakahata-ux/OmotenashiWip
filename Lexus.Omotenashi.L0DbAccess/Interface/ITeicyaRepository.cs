@@ -37,6 +37,18 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <returns></returns>
         int InsertTeicyaSiji(string kaisyaCd, string tenpoCd, decimal rttCd, decimal chipNo, string instructKbn, DateTime now);
 
+        /// <summary>
+        /// 来店客リストの呈茶不要を取消
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="tsiji"></param>
+        /// <param name="now"></param>
+        /// <returns></returns>
+        int UpdateTeicyaHuyoCancel(string kaisyaCd, string tenpoCd, decimal rttCd, DateTime now);
+
         #endregion
 
 

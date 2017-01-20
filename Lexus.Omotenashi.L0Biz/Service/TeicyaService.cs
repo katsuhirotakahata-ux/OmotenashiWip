@@ -114,9 +114,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
         #endregion
 
-
         #region メソッド
-
 
         #region 呈茶指示登録 メソッド
         /// <summary>
@@ -126,7 +124,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd"></param>
         /// <param name="sevInfo"></param>
         /// <returns></returns>
-        public int SetSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo)
+        public int SetSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo, bool TeicyaHuyoClear = false)
         {
             int err = (int)ErrCode.OK;
             var watch = Stopwatch.StartNew();
@@ -165,12 +163,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
                                                         + " sevinfo.rttCd:"       + sevInfo[i].rttCd.ToString()
                                                         + " sevinfo.chipNo:"      + sevInfo[i].chipNo.ToString()
                                                         + " sevinfo.instructKbn:" + sevInfo[i].instructKbn);
+
+                // 呈茶不要解除
+                if (TeicyaHuyoClear == true) 
+                {
+                    if (this.DbContext.TeicyaRepository.UpdateTeicyaHuyoCancel(kaisyaCd, tenpoCd, sevInfo[i].rttCd, now) == 0)
+                        //登録0件の場合はError
+                        throw new ApplicationException("DB Insert Err (SC9L30310 UpdateTeicyaHuyoCancel "
+                                                            + " kaisyaCd:" + kaisyaCd
+                                                            + " tenpoCd:" + tenpoCd
+                                                            + " sevinfo.rttCd:" + sevInfo[i].rttCd.ToString());
+                }
+
             }
 
             Log.Trace(string.Format("Set TeicyaSijiService End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
             return err;
         }
-
 
         /// <summary>
         /// 呈茶指示情報を更新する
@@ -453,7 +462,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
         #endregion
 
-
         #region "ログ出力"
         /// <summary>
         /// Sqlログ出力
@@ -463,7 +471,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void SqlTraceLog(LogDiv logdiv, string sqlName)
         {
             // 共通メッセージ
-            string msg = "機能ID:" + (this.ProgramId == null ? "<null>" : this.ProgramId) + ", ユーザID:" + UserId;
+            string msg = "funcid:" + (this.ProgramId == null ? "<null>" : this.ProgramId) + ", userid:" + UserId;
             switch (logdiv)
             {
                 case LogDiv.SQL_START:
@@ -485,8 +493,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private void ExceptionErrLog(int errCode, string sqlName, Exception ex)
         {
             // 例外発生時のログ
-            string msg = String.Format("{0},ErrCode={1}:シーケンスチェックエラー,例外=[{2},{3},{4}]",
-                                       (this.ProgramId == null ? "機能ID:<null>" : this.ProgramId) + ", ユーザID:" + UserId,
+            string msg = String.Format("{0},ErrCode={1}:Sequence Error Exception=[{2},{3},{4}]",
+                                       (this.ProgramId == null ? "funcid:<null>" : this.ProgramId) + ",userid:" + UserId,
                                         errCode.ToString("D4"),
                                         ex.GetType().ToString(),
                                         ex.Message,

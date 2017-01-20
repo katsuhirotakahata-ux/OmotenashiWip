@@ -211,7 +211,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                 if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
                 {
-                    planInfoListTarget = info.PlanInfoList.FindAll(t => t.CdNyusyukko != "11" && t.CdNyusyukko != "13");
+                    planInfoListTarget = info.PlanInfoList.FindAll(t =>
+                           t.CdNyusyukko == "10"
+                        || t.CdNyusyukko == "12"
+                        || t.CdNyusyukko == "14"
+                        || t.CdNyusyukko == "23"
+                        || t.CdNyusyukko == "24"
+                        || string.IsNullOrWhiteSpace(t.CdNyusyukko));
                 }
 
                 if (info.PlanInfoList == null || info.PlanInfoList.Count == 0      //予約無し
@@ -288,9 +294,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                             Parameter[pName[0]] = planInfo.KjTutimoku;
                             Parameter[pName[1]] = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, planInfo.CdNyusyukko);
-                            Parameter[pName[2]] = planInfo.TmYotei;
-                            Parameter[pName[3]] = planInfo.TmHkyotei;
-                            Parameter[pName[4]] = planInfo.MjSntagyme;
+                            Parameter[pName[2]] = (string.IsNullOrWhiteSpace(planInfo.TmYotei) || planInfo.TmYotei.Equals("0000")) ? "----" : planInfo.TmYotei;
+                            Parameter[pName[3]] = (string.IsNullOrWhiteSpace(planInfo.TmHkyotei) || planInfo.TmHkyotei.Equals("0000")) ? "----" : planInfo.TmHkyotei;
+                            Parameter[pName[4]] = planInfo.MjMem + planInfo.MjSntagyme; // 商談メモまたはSMBその他ご用命を渡す（入力は排他なので単純に結合）
                             Parameter[pName[5]] = planInfo.MjDaisyame;
 
                             i++;

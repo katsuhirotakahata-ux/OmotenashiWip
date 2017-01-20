@@ -159,16 +159,6 @@ namespace Lexus.Omotenashi.L1Biz.Models
         public string NuSokoukm { get; set; }
 
         /// <summary>
-        /// 重要メモ
-        /// </summary>
-        public string MjZyuyomem { get; set; }
-
-        /// <summary>
-        /// SMBメモ
-        /// </summary>
-        public string MjSmbmem { get; set; }
-
-        /// <summary>
         /// 作成日
         /// </summary>
         public string Dtsakusei { get; set; }

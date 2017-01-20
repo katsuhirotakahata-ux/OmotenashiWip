@@ -208,16 +208,10 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string NuSokoukm { get; set; }
 
         /// <summary>
-        /// 重要メモ
+        /// メモ
         /// </summary>
-        [Column("MJ_ZYUYOMEM")]
-        public string MjZyuyomem { get; set; }
-
-        /// <summary>
-        /// SMBメモ
-        /// </summary>
-        [Column("MJ_SMBMEM")]
-        public string MjSmbmem { get; set; }
+        [Column("MJ_MEM")]
+        public string MjMem { get; set; }
 
         /// <summary>
         /// 使用者
