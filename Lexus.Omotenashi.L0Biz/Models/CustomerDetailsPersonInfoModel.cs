@@ -45,6 +45,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             CdKaotoroku = dto.CdKaotoroku; ;
             MjSKaoImg = dto.MjSkaoimg;
             MjLkaoImg = dto.MjLkaoimg;
+            MjSSKaoImg = dto.MjSSkaoimg;
             MjRtmemo = dto.MjRtmemo;
         }
 
@@ -73,6 +74,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             okm.CdKaotoroku = CdKaotoroku.HasValue ? CdKaotoroku.Value : 0;
             okm.MjSkaoimg = MjSKaoImg;
             okm.MjLkaoimg = MjLkaoImg;
+            okm.MjSSkaoimg = MjSSKaoImg;
             okm.MjRtmemo = MjRtmemo;
             return okm;
         }
@@ -90,6 +92,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             okm.KjOkyakum = KjOkyakuM;
             okm.CdKaotoroku = CdKaotoroku.HasValue ? CdKaotoroku.Value : 0;
             okm.MjSkaoimg = MjSKaoImg;
+            okm.MjSSkaoimg = MjSSKaoImg;
             okm.MjLkaoimg = MjLkaoImg;
             return okm;
         }
@@ -201,6 +204,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [JsonProperty(PropertyName = "kaoImgLPath")]
         public string MjLkaoImg { get; set; }
+
+        /// <summary>
+        /// 顔画像(SS)パス
+        /// </summary>
+        [JsonProperty(PropertyName = "kaoImgSSPath")]
+        public string MjSSKaoImg { get; set; }
 
         /// <summary>
         /// 来店者メモ
