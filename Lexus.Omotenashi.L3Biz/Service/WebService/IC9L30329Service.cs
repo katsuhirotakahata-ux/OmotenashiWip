@@ -148,7 +148,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             // 予約情報を取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetReservationList"));
-            customer.Reservation = L0Service.Reservation.GetReservationList(kaisyaCd, tenpoCd, DateTime.Now.ToString("yyyyMMdd"), customerDTO.cdVcl, customerDTO.vclCustomr);
+            customer.Reservation = L0Service.Reservation.GetReservationListForInsideManagement(kaisyaCd, tenpoCd, DateTime.Now.ToString("yyyyMMdd"), customerDTO.cdVcl, customerDTO.vclCustomr);
 
             // 入出庫区分名称
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetNyusyukkoNameInfo"));
