@@ -374,23 +374,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 NoRikush,
                                 NoSyasyu,
                                 keyNoGyotaiCd,
-                                keyNoSeiriNo);
+                                keyNoSeiriNo,
+                                0                   // PC用
+                                );
                         reservationEntityList = new List<TVWL101TDTO>();
 
                         Log.Info("来店予定情報取得 終了　Count：" + resInfoListAll.Count);
 
-                        var resInfoList = resInfoListAll.Where(model => (model.CdStatus == "01" || model.CdStatus == null)
-                            &&    (
-                                   model.CdNyushukko == "10"
-                                || model.CdNyushukko == "11"    // 車両通知時は引取も取得する
-                                || model.CdNyushukko == "12"
-                                || model.CdNyushukko == "13"    // 車両通知時は引取も取得する
-                                || model.CdNyushukko == "14"
-                                || model.CdNyushukko == "23"
-                                || model.CdNyushukko == "24"
-                                || string.IsNullOrWhiteSpace(model.CdNyushukko) //ｻｰﾋﾞｽ以外は空
-                                )
-                            );
+                        // 来店予定ステータスが未来店のみに絞る
+                        var resInfoList = resInfoListAll.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
 
                         if (resInfoList.Count() > 0)
                         {
