@@ -394,6 +394,7 @@ OC9L00206.getPerson = function() {
   data.kaisyaCd = OC9L00206.kaisyaCd;
   data.vclCd = OC9L00206.vclCd;
   data.rttCd = OC9L00206.rttCd;
+  data.yoyakuDate = OC9L00206.getDateText(OC9L00206.yoyakuDate);
   data.holder.cstmrCd = OC9L00206.cstmrCd;
 
   data.holder.seiKana = $('#OC9L00206-holder-sei-kana-input').val();
@@ -466,6 +467,15 @@ OC9L00206.getText = function(str) {
   } else {
     return '';
   }
+};
+
+/**
+ * 日付の文字列を取得します。
+ * @param {Date} date - 対象日付
+ * @return {string} yyyy/mm/dd にフォーマットされた文字列
+ */
+OC9L00206.getDateText = function(date) {
+  return date.getFullYear() + '/' + ('0' + (date.getMonth() + 1)).slice(-2) + '/' + ('0' + date.getDate()).slice(-2);
 };
 
 /**

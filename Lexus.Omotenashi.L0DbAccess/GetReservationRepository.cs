@@ -99,6 +99,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND CD_NOGYOTAI = :CD_NOGYOTAI");
                 sb.AppendLine(" AND NO_NOSEIRI = :NO_NOSEIRI");
                 sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
+                sb.AppendLine(" ORDER BY");
+                sb.AppendLine(" CD_MOKUTEKI");
+                sb.AppendLine(",TM_YOTEI");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
@@ -166,6 +169,9 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
                 sb.AppendLine(" AND DT_YOYAKU = :DT_YOYAKU");
                 sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
+                sb.AppendLine(" ORDER BY");
+                sb.AppendLine(" CD_MOKUTEKI");
+                sb.AppendLine(",TM_YOTEI");
 
                 command.CommandText = sb.ToString();
                 command.Add(":CD_KAISYA", kaisyaCd);
@@ -249,6 +255,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine(" AND CD_VCL = :CD_VCL");
             sb.AppendLine(" AND CD_CSTMR = :CD_CSTMR");
             sb.AppendLine(" AND MJ_MOKUP IS NOT NULL");
+            sb.AppendLine(" ORDER BY");
+            sb.AppendLine(" CD_MOKUTEKI");
+            sb.AppendLine(",TM_YOTEI");
 
             command.CommandText = sb.ToString();
             command.Add(":CD_KAISYA", kaisyaCd);

@@ -600,6 +600,10 @@ OC9L00209.setCustmerYoyakuDate = function(yoyaku) {
     typeof OC9L00206.setYoyakuDate == 'function') {
     OC9L00206.setYoyakuDate(yoyaku);
   }
+  if (typeof OC9L00207 == 'function' &&
+    typeof OC9L00207.setYoyakuDate == 'function') {
+    OC9L00207.setYoyakuDate(yoyaku);
+  }
 };
 
 /**
