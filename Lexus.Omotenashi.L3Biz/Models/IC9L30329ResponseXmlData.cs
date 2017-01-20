@@ -462,6 +462,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 get { return outDaisya; }
                 set { outDaisya = value; }
             }
+
+            /// <summary>
+            /// ステータスコード
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd", IsNullable = false)]
+            private string outStatusCd;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd", IsNullable = false)]
+            public string StatusCd
+            {
+                get { return outStatusCd; }
+                set { outStatusCd = value; }
+            }
             #endregion
 
             #region 活動目的2
@@ -542,6 +555,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 set { outDaisya2 = value; }
             }
 
+            /// <summary>
+            /// ステータスコード2
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd2", IsNullable = false)]
+            private string outStatusCd2;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd2", IsNullable = false)]
+            public string StatusCd2
+            {
+                get { return outStatusCd2; }
+                set { outStatusCd2 = value; }
+            }
             #endregion
 
             #region 活動目的3
@@ -623,6 +648,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 set { outDaisya3 = value; }
             }
 
+            /// <summary>
+            /// ステータスコード3
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd3", IsNullable = false)]
+            private string outStatusCd3;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd3", IsNullable = false)]
+            public string StatusCd3
+            {
+                get { return outStatusCd3; }
+                set { outStatusCd3 = value; }
+            }
             #endregion
 
             #region 活動目的4
@@ -704,6 +741,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 set { outDaisya4 = value; }
             }
 
+            /// <summary>
+            /// ステータスコード4
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd4", IsNullable = false)]
+            private string outStatusCd4;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd4", IsNullable = false)]
+            public string StatusCd4
+            {
+                get { return outStatusCd4; }
+                set { outStatusCd4 = value; }
+            }
 
             #endregion
 
@@ -786,6 +835,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 set { outDaisya5 = value; }
             }
 
+            /// <summary>
+            /// ステータスコード5
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd5", IsNullable = false)]
+            private string outStatusCd5;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd5", IsNullable = false)]
+            public string StatusCd5
+            {
+                get { return outStatusCd5; }
+                set { outStatusCd5 = value; }
+            }
             #endregion
 
             #region 活動目的6
@@ -867,7 +928,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 set { outDaisya6 = value; }
             }
 
-
+            /// <summary>
+            /// ステータスコード6
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd6", IsNullable = false)]
+            private string outStatusCd6;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd6", IsNullable = false)]
+            public string StatusCd6
+            {
+                get { return outStatusCd6; }
+                set { outStatusCd6 = value; }
+            }
             #endregion
 
             #region 活動目的7
@@ -949,6 +1021,18 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 set { outDaisya7 = value; }
             }
 
+            /// <summary>
+            /// ステータスコード7
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd7", IsNullable = false)]
+            private string outStatusCd7;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd7", IsNullable = false)]
+            public string StatusCd7
+            {
+                get { return outStatusCd7; }
+                set { outStatusCd7 = value; }
+            }
             #endregion
 
             #region 活動目的8
@@ -1029,6 +1113,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 get { return outDaisya8; }
                 set { outDaisya8 = value; }
             }
+
+            /// <summary>
+            /// ステータスコード8
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd8", IsNullable = false)]
+            private string outStatusCd8;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd8", IsNullable = false)]
+            public string StatusCd8
+            {
+                get { return outStatusCd8; }
+                set { outStatusCd8 = value; }
+            }
             #endregion
 
             #region 活動目的9
@@ -1108,6 +1205,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outDaisya9; }
                 set { outDaisya9 = value; }
+            }
+            
+            /// <summary>
+            /// ステータスコード9
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd9", IsNullable = false)]
+            private string outStatusCd9;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "StatusCd9", IsNullable = false)]
+            public string StatusCd9
+            {
+                get { return outStatusCd9; }
+                set { outStatusCd9 = value; }
             }
             #endregion
 

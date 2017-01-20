@@ -79,6 +79,11 @@ OC9L00207.frameKatasiki = '';
 OC9L00207.frameNo = '';
 
 /**
+ * 予約日
+ */
+OC9L00207.yoyakuDate = new Date();
+
+/**
  * データが更新されたか管理するフラグ
  */
 OC9L00207.changed = false;
@@ -283,6 +288,14 @@ OC9L00207.setReadOnly = function(readOnly) {
 };
 
 /**
+ * 予約日を設定します。
+ * @param {string} yoyaku - 予約日
+ */
+OC9L00207.setYoyakuDate = function(yoyaku) {
+  OC9L00207.yoyakuDate = new Date(yoyaku);
+};
+
+/**
  * 画面から車両情報を取得する
  * @return {Object} 車両情報オブジェクト
  */
@@ -291,6 +304,8 @@ OC9L00207.getCar = function() {
   var data = new Object();
   data.vclCd = OC9L00207.vclCd;
   data.cstmrCd = OC9L00207.cstmrCd;
+  data.rttCd = OC9L00207.rttCd;
+  data.yoyakuDate = OC9L00207.getDateText(OC9L00207.yoyakuDate);
   data.riyousyaCd = OC9L00207.riyousyaCd;
   data.kaisyaCd = OC9L00207.kaisyaCd;
   data.rikusiCd = OC9L00207.rikusiCd;
@@ -315,6 +330,15 @@ OC9L00207.getCar = function() {
  */
 OC9L00207.changeValue = function() {
   OC9L00207.changed = true;
+};
+
+/**
+ * 日付の文字列を取得します。
+ * @param {Date} date - 対象日付
+ * @return {string} yyyy/mm/dd にフォーマットされた文字列
+ */
+OC9L00207.getDateText = function(date) {
+  return date.getFullYear() + '/' + ('0' + (date.getMonth() + 1)).slice(-2) + '/' + ('0' + date.getDate()).slice(-2);
 };
 
 /**
