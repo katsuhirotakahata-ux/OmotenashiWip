@@ -294,3 +294,15 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+.spaceArea {
+    height:20px;
+}
+
+.CstmrMemoInfo{
+    width: 98%;
+    height: 300px;
+    color: #000000;
+    background-color:#ffffff;
+    font-size: 22px;
+}

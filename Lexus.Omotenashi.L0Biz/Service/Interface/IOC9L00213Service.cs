@@ -19,6 +19,14 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         OC9L00213Model Load(string kaisyaCd, string tenpoCd, decimal rttCd);
 
         /// <summary>
+        /// 読込
+        /// </summary>
+        /// <param name="vclCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        OC9L00213Model Load(decimal vclCd, decimal cstmrCd);
+
+        /// <summary>
         /// 未紐づけ顔画像情報取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>

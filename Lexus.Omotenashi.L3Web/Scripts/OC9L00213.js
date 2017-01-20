@@ -43,6 +43,14 @@ OC9L00213.ChipNo = 0;
  * 移動先店内エリアコード
  */
 OC9L00213.TAreaCd = "";
+/**
+ * 車両ID
+ */
+OC9L00213.SyaryoId = 0;
+/**
+ * 表示タイプ
+ */
+OC9L00213.DisplayType = "";
 
 /**
  * コールバック関数
@@ -77,15 +85,19 @@ OC9L00213.DelFace = [];
  * @param {number} CustomerId - 顧客ID
  * @param {string} ChipNo - チップ番号
  * @param {string} TAreaCd - 店内エリアコード
+ * @param {number} SyaryoId - 車両ID
+ * @param {string} DisplayType - 表示タイプ
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
-OC9L00213.load = function (KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo, TAreaCd) {
+OC9L00213.load = function (KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo, TAreaCd, SyaryoId, DisplayType) {
     OC9L00213.KaisyaCode = KaisyaCode;
     OC9L00213.TenpoCode = TenpoCode;
     OC9L00213.RaitenTutiId = RaitenTutiId;
     OC9L00213.CustomerId = CustomerId;
     OC9L00213.ChipNo = ChipNo;
     OC9L00213.TAreaCd = TAreaCd;
+    OC9L00213.SyaryoId = SyaryoId;
+    OC9L00213.DisplayType = DisplayType;
     var dfd = jQuery.Deferred();
     $.ajax({
         type: 'POST',
@@ -96,7 +108,9 @@ OC9L00213.load = function (KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, Chip
             'RaitenTutiId': RaitenTutiId,
             'CustomerId': CustomerId,
             'ChipNo': ChipNo,
-            'TAreaCd': TAreaCd
+            'TAreaCd': TAreaCd,
+            'SyaryoId': SyaryoId,
+            'DisplayType': DisplayType
         },
         success: function (data) {
             OC9L00213.setModel(data);
@@ -136,6 +150,10 @@ OC9L00213.setData = function (data, KaisyaCode, TenpoCode, RaitenTutiId, Custome
  * @return {Object} jQuery.Deferred の promise オブジェクト
  */
 OC9L00213.commit = function () {
+    if ($("#vmodel_DisplayType").val() == "1") {
+        return false;
+    }
+
     var dfd = jQuery.Deferred();
     var data = OC9L00213.getModel();
     var result = $.ajax({
@@ -385,6 +403,9 @@ facechipClick = function (e) {
 }
 
 relationClick = function (e) {
+    if ($("#vmodel_DisplayType").val() == "1") {
+        return false;
+    }
     if (!$(this).hasClass('activebtn')) {
         //本人の場合
         if ($(this).index() == 0) {

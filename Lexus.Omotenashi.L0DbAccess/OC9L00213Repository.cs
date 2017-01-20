@@ -75,6 +75,63 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 関係者情報を取得
+        /// </summary>
+        /// <param name="vclCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        public List<OC9L00213DTO> GetOC9L00213_Kanren(decimal vclCd, decimal cstmrCd)
+        {
+
+            List<OC9L00213DTO> list = new List<OC9L00213DTO>();
+            DataTable dt = new DataTable();
+
+            using (DbCommand command = this.Connection.CreateCommand())
+            {
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("SELECT");
+                sb.AppendLine("  T3.* ,T6.DT_KENTI,T6.KB_ZOKUGARA");
+                sb.AppendLine("FROM");
+                sb.AppendLine("  TVWL011T T1");
+                sb.AppendLine("  INNER JOIN TVWL013T T2");
+                sb.AppendLine("    ON T1.CD_VCL = T2.CD_VCL");
+                sb.AppendLine("    AND T1.CD_CSTMR = T2.CD_CSTMR");
+                sb.AppendLine("  INNER JOIN TVWL010T T3");
+                sb.AppendLine("    ON T2.CD_KANRENCSTMR = T3.CD_CSTMR");
+                sb.AppendLine("  INNER JOIN (");
+                sb.AppendLine("    SELECT");
+                sb.AppendLine("      T5.CD_CSTMR");
+                sb.AppendLine("      , Max(T4.DT_KENTI) AS DT_KENTI");
+                sb.AppendLine("      , T5.KB_ZOKUGARA");
+                sb.AppendLine("    FROM");
+                sb.AppendLine("      TAKADEV.TVWL225T T4");
+                sb.AppendLine("      INNER JOIN TAKADEV.TVWL227T T5");
+                sb.AppendLine("        ON T5.CD_RTT = T4.CD_RTT");
+                sb.AppendLine("    group BY");
+                sb.AppendLine("      T5.CD_CSTMR");
+                sb.AppendLine("      , T5.KB_ZOKUGARA");
+                sb.AppendLine("  ) T6");
+                sb.AppendLine("    ON T2.CD_KANRENCSTMR = T6.CD_CSTMR");
+                sb.AppendLine("WHERE");
+                sb.AppendLine("  T1.CD_VCL = :CD_VCL");
+                sb.AppendLine("  AND T1.CD_CSTMR = :CD_CSTMR");
+                sb.AppendLine("ORDER BY");
+                sb.AppendLine("  T6.KB_ZOKUGARA");
+
+                command.CommandText = sb.ToString();
+                command.Add(":CD_VCL", vclCd);
+                command.Add(":CD_CSTMR", cstmrCd);
+
+                this.Fill(dt, command);
+
+                CommonUtil.SetDTOListValueFromDataTable(list, dt);
+            }
+
+            return list;
+        }
+
+        /// <summary>
         /// 未紐づけ顔情報リストを取得
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>

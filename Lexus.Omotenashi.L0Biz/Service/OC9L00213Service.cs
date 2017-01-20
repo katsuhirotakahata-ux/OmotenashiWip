@@ -85,6 +85,40 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 読込
+        /// </summary>
+        /// <param name="vclCd"></param>
+        /// <param name="cstmrCd"></param>
+        /// <returns></returns>
+        public OC9L00213Model Load(decimal vclCd, decimal cstmrCd)
+        {
+            OC9L00213Model model = new OC9L00213Model();
+
+            // 顔画像パス構築
+            string FacePicPath = ConfigurationManager.AppSettings["FacePicturePath"];
+
+            List<OC9L00213DTO> list = this.DbContext.OC9L00213.GetOC9L00213_Kanren(vclCd, cstmrCd);
+            model.visitorList = new List<OC9L00213VisitorModel>();
+            foreach (OC9L00213DTO dto in list)
+            {
+                OC9L00213VisitorModel visitor = new OC9L00213VisitorModel();
+                visitor.rttCd = dto.rttCd;
+                visitor.kaotutiCd = dto.kaotutiCd;
+                visitor.cstmrCd = dto.cstmrCd;
+                visitor.okyakuseKn = dto.okyakuseKn;
+                visitor.okyakumeKn = dto.okyakumeKn;
+                visitor.okyakumKj = dto.okyakumKj;
+                visitor.zokugaraKb = dto.zokugaraKb;
+                visitor.skaoimgMj = FacePicPath + dto.skaoimgMj;
+                visitor.lkaoimgMj = FacePicPath + dto.lkaoimgMj;
+                visitor.ukestCd = dto.ukestCd;
+                model.visitorList.Add(visitor);
+            }
+
+            return model;
+        }
+
+        /// <summary>
         /// 未紐づけ顔画像情報取得
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>

@@ -42,6 +42,7 @@
 @Html.HiddenFor(model => vmodel.SihosyaKanjiMei)
 @Html.HiddenFor(model => vmodel.BefRaitenCastIdList)
 @Html.HiddenFor(model => vmodel.RaitenTutiId)
+@Html.HiddenFor(model => vmodel.DisplayType)
 
 <div class="popupChipHeader">来店者情報</div>
 <!-- ContentsArea -->
@@ -54,10 +55,27 @@
                 {
                     for (var i = 0; i < vmodel.visitorList.Count; i++)
                     {
-                        if(i < 4){
-                            <span class="faceChip" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@Url.Content(@vmodel.visitorList[i].skaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/></span>
-                        }else{
-                            <span class="faceChip hidden" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@Url.Content(@vmodel.visitorList[i].skaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/></span>
+                        if (i < 4)
+                        {
+                            if (vmodel.DisplayType == "1")
+                            {
+                                <span class="faceChip" id="@vmodel.visitorList[i].cstmrCd"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@Url.Content(@vmodel.visitorList[i].skaoimgMj)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
+                            }
+                            else
+                            {
+                                <span class="faceChip" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@Url.Content(@vmodel.visitorList[i].skaoimgMj)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
+                            }
+                        }
+                        else
+                        {
+                            if (vmodel.DisplayType == "1")
+                            { 
+                                <span class="faceChip hidden" id="@vmodel.visitorList[i].cstmrCd"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@Url.Content(@vmodel.visitorList[i].skaoimgMj)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
+                            }
+                            else
+                            {
+                                <span class="faceChip hidden" id="@vmodel.visitorList[i].cstmrCd"><input type="button" class="delFacebtn" value="×"><img id="@vmodel.visitorList[i].kaotutiCd" class="faceImg" src="@Url.Content(@vmodel.visitorList[i].skaoimgMj)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
+                            }
                         }
                     }
 
@@ -67,8 +85,11 @@
             <div class="faceListRightArrow"></div>
          </div>
         <div class="facebtn">
-            <ul class="faceAdd"></ul>
-            @if (!string.IsNullOrEmpty(vmodel.ChipNo))
+            @if (vmodel.DisplayType != "1")
+            {
+                <ul class="faceAdd"></ul>
+            }
+            @if (!string.IsNullOrEmpty(vmodel.ChipNo) && vmodel.DisplayType != "1")
             {
                <ul class="faceSplit"></ul>
             }
@@ -79,7 +100,8 @@
         {
             foreach (var item in vmodel.visitorList)
             {
-                if (item.zokugaraKb == 0) { 
+                if (item.zokugaraKb == 0)
+                { 
                     <div class="visitorInfo original hidden">
                         <div class="visitorInfo1">
                             <ul class="inputRow">
@@ -112,24 +134,43 @@
                             </li>
                         </ul>
                     </div>
-                }else{
+                }
+                else
+                {
                     <div class="visitorInfo hidden">
                         <div class="visitorInfo1">
                             <ul class="inputRow">
                                 <li class="inputRowCol4 inputRowlabel">お名前</li>
                             </ul>
-                            <ul class="inputRow">
-                                <li class="inputRowCol4 inputRowlabel">カナ</li>
-                                <li>
-                                    <input type="text" class="inputRowText1" id="kanasei" value="@item.okyakuseKn"/></li>
-                                <li>
-                                    <input type="text" class="inputRowText1" id="kanamei" value="@item.okyakumeKn"/></li>
-                            </ul>
-                            <ul class="inputRow">
-                                <li class="inputRowCol4 inputRowlabel">漢字</li>
-                                <li>
-                                    <input type="text" class="inputRowText2" id="kanzime" value="@item.okyakumKj" maxlength="60"/></li>
-                            </ul>
+                            @if (vmodel.DisplayType=="1")
+                            {
+                                <ul class="inputRow">
+                                    <li class="inputRowCol4 inputRowlabel">カナ</li>
+                                    <li>
+                                        <input type="text" class="inputRowText1" id="kanasei" readonly="readonly" value="@item.okyakuseKn"/></li>
+                                    <li>
+                                        <input type="text" class="inputRowText1" id="kanamei" readonly="readonly" value="@item.okyakumeKn"/></li>
+                                </ul>
+                                <ul class="inputRow">
+                                    <li class="inputRowCol4 inputRowlabel">漢字</li>
+                                    <li>
+                                        <input type="text" class="inputRowText2" id="kanzime" readonly="readonly" value="@item.okyakumKj" maxlength="60"/></li>
+                                </ul>
+                            }else{
+                                <ul class="inputRow">
+                                    <li class="inputRowCol4 inputRowlabel">カナ</li>
+                                    <li>
+                                        <input type="text" class="inputRowText1" id="kanasei" value="@item.okyakuseKn"/></li>
+                                    <li>
+                                        <input type="text" class="inputRowText1" id="kanamei" value="@item.okyakumeKn"/></li>
+                                </ul>
+                                <ul class="inputRow">
+                                    <li class="inputRowCol4 inputRowlabel">漢字</li>
+                                    <li>
+                                        <input type="text" class="inputRowText2" id="kanzime" value="@item.okyakumKj" maxlength="60"/></li>
+                                </ul>
+                            }
+
                         </div>
                         <ul class="inputRow">
                             <li class="inputRowCol5 inputRowlabel">使用者とのご関係</li>
@@ -195,7 +236,7 @@
                     </div>
                 }
             }
-         }
+        }
          <div class="visitorinitInfo hidden">
             <div class="visitorInfo1">
                 <ul class="inputRow">
@@ -231,6 +272,38 @@
                     <img class="faceImg" src="@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")" />
                 </li>
             </ul>
+            @if (vmodel.DisplayType == "1")
+            {
+            <style>
+                .visitorImg {
+                    position: absolute;
+                    float: left;
+                    left: 400px;
+                    top: 160px;
+                    width: 180px;
+                    height: 229px;
+                    border: 5px solid #AAAAAA;
+                    border-radius: 10px;
+                }
+            </style>
+            <ul class="inputRow spaceArea">
+            </ul>
+            <ul class="inputRow">
+                <!--<div class="visitorChip visitorImg001"></div>-->
+                <li class="inputRowCol5 inputRowlabel">初回来店</li>
+            </ul>
+            <ul class="inputRow">
+                <li class="">2016/12/12 15:00</li>
+            </ul>
+            <ul class="inputRow spaceArea">
+            </ul>
+            <ul class="inputRow">
+                <li class="inputRowCol5 inputRowlabel">来店者メモ</li>
+            </ul>
+            <ul class="inputRow">
+                <li class="CstmrMemoInfo">来店者メモ</li>
+            </ul>
+            }
         </div>
     </div>
 </div>
