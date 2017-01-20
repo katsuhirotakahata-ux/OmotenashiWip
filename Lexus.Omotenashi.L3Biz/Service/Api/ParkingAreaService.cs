@@ -261,6 +261,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
             else
             {
+                // 移動先が洗車場の場合、「洗車中」を返す
+                if (dto.nextKbParea == L3Constant.DB.KB_PAREA.WORK)
+                {
+                    return L3Constant.DB.CD_STTSWORK.WASH;
+                }
                 return L3Constant.DB.CD_STTSWORK.COMPLETE;
             }
         }
