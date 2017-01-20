@@ -319,15 +319,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
-        /// 店内管理リストを取得
+        /// 予定リストを取得(店内管理用)
         /// </summary>
         /// <param name="kaisyaCd">会社コード</param>
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="yoyakuDt">予約年月日</param>
         /// <param name="vclCd">車両ID</param>
         /// <param name="cstmrCd">顧客ID</param>
-        /// <returns>店内管理リスト</returns>
-        public List<ReservationModel> GetForInsideManagementList(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd)
+        /// <returns>予定リスト(店内管理用)</returns>
+        public List<ReservationModel> GetReservationListForInsideManagement(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd)
         {
             List<ReservationModel> list = GetReservationList(kaisyaCd, tenpoCd, yoyakuDt, vclCd, cstmrCd);
             List<ReservationModel> returnList = new List<ReservationModel>();
