@@ -823,21 +823,23 @@ self._onClickCamera = function(e) {
 /**
  * エリア単位更新
  */
-self.app.ev.on('UpdateArea', function(updateAreaCd) {
+self.onUpdateArea = function(updateAreaCd) {
     if (updateAreaCd == self.areaCd) {
         self.area = self.app.areas[self.areaCd];
         self.isLoading = self.area.isLoading;
         self.refresh();
     }
-});
+};
+self.app.ev.on('UpdateArea', self.onUpdateArea);
 
 /**
  * 警告バッチ更新
  */
-self.app.ev.on('UpdateAlert', function() {
+self.onUpdateAlert = function() {
     self.alertCount = self.countAlert();
     self.update();
-});
+};
+self.app.ev.on('UpdateAlert', self.onUpdateAlert);
 
 self.on('unmount', function () {
     delete self._onDragEnter;
@@ -851,8 +853,8 @@ self.on('unmount', function () {
 
     
     self.off('updated');
-    self.app.ev.off('UpdateArea');
-    self.app.ev.off('UpdateAlert');
+    self.app.ev.off('UpdateArea', self.onUpdateArea);
+    self.app.ev.off('UpdateAlert', self.onUpdateAlert);
 
     delete self.visitorWidth;
     delete self.isScrollUp;
