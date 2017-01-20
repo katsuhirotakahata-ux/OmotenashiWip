@@ -184,6 +184,16 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店通知の顧客情報を更新
             this.DbContext.NotifyVisitInfomation.UpdateCustomerInfo(dto, isSiyosya);
 
+            // 来店客リストのご本人情報を更新
+            if (isSiyosya)
+            {
+                this.DbContext.NotifyVisitInfomation.UpdateVisitCustomerList(dto, Siyosha.CdCstmr);
+            }
+            else
+            {
+                this.DbContext.NotifyVisitInfomation.UpdateVisitCustomerList(dto, Kokyaku.CdCstmr);
+            }
+
             return ResultCode.Success;
         }
 

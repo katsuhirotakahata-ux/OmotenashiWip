@@ -36,6 +36,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         int UpdateCustomerInfo(TVWL225TDTO dto, bool fgSiyosya);
 
         /// <summary>
+        /// 来店_客リストテーブルの顧客情報に関連する部分を更新
+        /// </summary>
+        /// <param name="dto">来店通知DTO</param>
+        /// <param name="csutomerId">顧客ID</param>
+        /// <returns>処理結果</returns>
+        int UpdateVisitCustomerList(TVWL225TDTO dto, decimal csutomerId);
+
+        /// <summary>
         /// 来店通知テーブルの車両情報に関連する部分
         /// </summary>
         /// <param name="dto">来店通知DTO</param>

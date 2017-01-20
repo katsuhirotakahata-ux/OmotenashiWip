@@ -179,6 +179,49 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             return ret;
         }
+        
+        /// <summary>
+        /// 来店_客リストテーブルの顧客情報に関連する部分を更新
+        /// </summary>
+        /// <param name="dto">来店通知DTO</param>
+        /// <param name="csutomerId">顧客ID</param>
+        /// <returns>処理結果</returns>
+        public int UpdateVisitCustomerList(TVWL225TDTO dto, decimal csutomerId)
+        {
+            int ret = 0;
+            try
+            {
+                using (DbCommand command = this.Connection.CreateCommand())
+                {
+                    // SQL構築
+                    StringBuilder sql = new StringBuilder();
+                    sql.AppendLine(" UPDATE TVWL227T "); 
+                    sql.AppendLine("    SET KN_OKYAKUSE = :KN_OKYAKUSE "); 
+                    sql.AppendLine("      , KN_OKYAKUME = :KN_OKYAKUME "); 
+                    sql.AppendLine("      , KJ_OKYAKUM = :KJ_OKYAKUM "); 
+                    sql.AppendLine("  WHERE CD_RTT = :CD_RTT "); 
+                    sql.AppendLine("    AND CD_CSTMR = :CD_CSTMR "); 
+
+                    command.CommandText = sql.ToString();
+
+                    // パラメータ構築
+                    command.Add(":KN_OKYAKUSE", dto.KnOkyakuse ?? string.Empty);
+                    command.Add(":KN_OKYAKUME", dto.KnOkyakume ?? string.Empty);
+                    command.Add(":KJ_OKYAKUM", dto.KjOkyakum ?? string.Empty);
+                    command.Add(":CD_RTT", dto.CdRtt);
+                    command.Add(":CD_CSTMR", csutomerId);
+
+                    ret = this.ExecuteNonQuery(command);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("TVWL227T Update Error", ex);
+            }
+
+            return ret;
+        }
+
 
         /// <summary>
         /// 来店通知テーブルの車両情報に関連する部分
