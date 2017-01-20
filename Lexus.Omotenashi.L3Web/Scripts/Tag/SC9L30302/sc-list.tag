@@ -131,5 +131,14 @@
          self.isLoading = loading;
          self.refresh();
      });
+
+    self.on('unmount', function() {
+        self.app.ev.off('UpdateSchedule');
+
+        delete self._onDragEnter;
+        delete self._onDrop
+        delete self.refresh;
+        delete self.list; 
+    });
     </script>
 </sc-list>

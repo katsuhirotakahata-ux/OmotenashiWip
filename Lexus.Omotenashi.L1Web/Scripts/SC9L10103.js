@@ -202,7 +202,7 @@ SC9L10103.checkDate = function() {
   }
   var today = new Date();
   var date = today.getFullYear() + ('0' + (today.getMonth() + 1)).slice(-2) + ('0' + today.getDate()).slice(-2);
-  var time = today.getHours().toString().slice(-2) + today.getMinutes().toString().slice(-2);
+  var time = ('0' + today.getHours()).slice(-2) + ('0' + today.getMinutes()).slice(-2);
   var yoyakuDate = OC9L00209.toYYYYMMDD($('#OC9L00209-yoyaku-date-input').val());
   var yoyakuTime = OC9L00209.toHHMM($('#OC9L00209-yoyaku-time-input').val());
   if (yoyakuDate < date ||

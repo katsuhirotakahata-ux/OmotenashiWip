@@ -216,10 +216,6 @@
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
          ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}">
-        <!-- Loading -->
-        <div class="L30302-divLoadingIcon" show="{isLoading}">
-            <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png">
-        </div>
         <!-- 左 -->
         <div class="L30302-avatar">
             <!-- 写真 -->
@@ -701,7 +697,41 @@
         if (self.id == arg.rttId && self.no == arg.chipNo) {
             self.refresh();
        }
-    })
+    });
+
+    self.on('unmount', function() {
+        self.app.ev.off('UpdateChip');
+        if (self.statusColorTimer != null)
+            window.clearInterval(self.statusColorTimer);
+
+        self.id = null;
+        self.no = null;
+        self.areaCd = null;
+        self.statusColor = null;
+        self.visitor = null;
+        self.statusColorTimer = null;
+        self.teaServingTimer = null;
+        self.isDelayWarning = null;
+        self.isIncomplete = null;
+        self.chipColor = null;
+        self.inTime = null;
+        self.outTime = null;
+
+        delete self.getStatusColor;
+        delete self.updateAlertStatus;
+        delete self.refresh;
+
+        delete self._onDragStart;
+        delete self._onDragEnter
+        delete self._onDragEnd
+        delete self._onDrop;
+        delete self._onclick;
+        delete self._onStatusClick;
+        delete self.onLoadImg;
+
+        delete self.statusColorTimer;
+        delete self.app;
+    });
 
     ///
 

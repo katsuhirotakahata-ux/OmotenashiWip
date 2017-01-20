@@ -658,7 +658,7 @@ self.onScroll = function(e) {
     self.updateScroll();
 };
 
-this.on('updated', function(e) {
+self.on('updated', function(e) {
     self.updateScroll();
 });
 
@@ -837,6 +837,30 @@ self.app.ev.on('UpdateArea', function(updateAreaCd) {
 self.app.ev.on('UpdateAlert', function() {
     self.alertCount = self.countAlert();
     self.update();
+});
+
+self.on('unmount', function () {
+    delete self._onDragEnter;
+    delete self._onDragLeave;
+    delete self._onClickDown;
+    delete self._onClickCamera;
+    delete self._onClickCount;
+    delete self._scrollUp;
+    delete self._scrollDown;
+    delete self.refresh;
+
+    
+    self.off('updated');
+    self.app.ev.off('UpdateArea');
+    self.app.ev.off('UpdateAlert');
+
+    delete self.visitorWidth;
+    delete self.isScrollUp;
+    delete self.isScrollDown;
+    delete self.maxHeight;
+    delete self.nextTimer;
+    delete self.scrollUpTimer; 
+    delete self.scrollDownTimer; 
 });
 
 ///

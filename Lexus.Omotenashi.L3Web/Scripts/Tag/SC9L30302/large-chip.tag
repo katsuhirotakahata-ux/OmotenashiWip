@@ -423,16 +423,26 @@
          self.refresh();
      }
 
-     /**
-      * チップ更新
-      */
-     self.app.ev.on('UpdateChip', function(arg) {
-         if (self.id == arg.rttId && self.no == arg.chipNo)
-             self.refresh();
-     })
+    /**
+     * チップ更新
+     */
+    self.app.ev.on('UpdateChip', function(arg) {
+        if (self.id == arg.rttId && self.no == arg.chipNo)
+            self.refresh();
+    })
 
-     self._dummy = function(e) {
-         e.stopPropagation();
-     }
+    self.on('unmount', function() {
+        self.app.ev.off('UpdateChip');
+
+        delete self._onDragStart;
+        delete self._onDragEnter;
+        delete self._onDragEnd;
+        delete self._onDrop;
+        delete self._onclick; 
+        delete self.onLoadImg;
+
+        delete self.refresh;
+        delete self.app;
+    });
     </script>
 </large-chip>

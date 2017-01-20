@@ -173,6 +173,15 @@
          self.app.ev.trigger('StaffPopup', data);
      };
 
+     self.on('unmount', function() {
+        delete self._onDragStart;
+        delete self._onDragEnter;
+        delete self._onDragEnd;
+        delete self._onClick;
+        delete self.backColor;
+        delete self.status;
+     });
+
      self.update();
     </script>
 </sc-chip>
