@@ -485,7 +485,7 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
  */
 OC9L00213.getModel = function () {
     var actionFlg = 0;
-    var data = { visitorList: new Array(0) };
+    var data = { visitorList: new Array(0), BefRaitenCastIdList: $("#vmodel_BefRaitenCastIdList").val(), RaitenTutiId: $("#vmodel_RaitenTutiId").val() };
     $('.visitorInfo').each(function (index, element) {
         var zokugaraKb = $('.inputRowBoxArea .activebtn', element).index();
         if (zokugaraKb > 4) { zokugaraKb = 9 };
