@@ -21,14 +21,11 @@ function ReceiveXML(aXmlDocument) {
         // 受信XMLをログ出力
         log.info('PUSH', 'ReceiveXML', { xml: aXmlDocument });
 
-        // jQueryオブジェクトに変換
-        var a = aXmlDocument.trim();
-        var xml = $.parseXML(a);
-
         // Mqueueに追加
-        gPushQueue._Push(xml);
+        gPushQueue._Push($.parseXML(aXmlDocument.trim()));
     }
     catch (e) {
+        log.error('PUSH', 'ErrorXml', { xml: aXmlDocument });
         return;
     }
 }
@@ -36,14 +33,6 @@ function ReceiveXML(aXmlDocument) {
 (function () {
     "use strict";
     gPushQueue = {
-
-        // 定数
-        ACTION: {
-            REFRESH_ALL: 0,
-            REFRESH_AREA: 1,
-            REFRESH_TIP_VEHICLE: 2,
-            REFRESH_TIP_PERSON: 3,
-        },
 
         // 変数
         isPopflg: true,                              // メッセージキュー取得可
@@ -87,8 +76,9 @@ function ReceiveXML(aXmlDocument) {
         _Main: function () {
 
             // 監視を終了したら止める
-            if (gPushQueue.isPopflg == false)
+            if (gPushQueue.isPopflg == false) {
                 return;
+            }
 
             // 画面側にコールバックする
             gPushQueue._Get();
@@ -96,38 +86,41 @@ function ReceiveXML(aXmlDocument) {
 
         // POP
         _Pop: function () {
-            var obj = null;
             if (gPushQueue.que.length > 0) {
                 // 先頭要素を取得/削除
-                obj = gPushQueue.que[0];
+                var obj = gPushQueue.que[0];
                 gPushQueue.que.shift();
+                return obj;
+            } else {
+                return null;
             }
-            return obj;
         },
 
         // Mqueからデータが取得できるかを確認する
         _IsPop: function () {
-            var ret = true;
-            if (gPushQueue.isPopflg == false) 
-                ret = false;
+            if (gPushQueue.isPopflg == false) {
+                return false;
+            }
 
-            if (gPushQueue.que.length == 0) 
-                ret = false;
+            if (gPushQueue.que.length == 0) {
+                return false;
+            }
 
-            return ret;
+            return true;
         },
 
         // Mqueからデータが取得できるかを確認する
         _IsPopCombine: function () {
-            var ret = true;
-            if (gPushQueue.que.length == 0)
-                ret = false;
+            if (gPushQueue.que.length == 0) {
+                return false;
+            }
 
-            return ret;
+            return true;
         },
 
         // PUSH
         _Push: function (aXml) {
+
 
             // Mqueue登録obj
             var obj = {
@@ -139,14 +132,14 @@ function ReceiveXML(aXmlDocument) {
             obj.id = parseInt($(aXml).find('Request Destination TutiID').text()); // 通知ID取得
             $(aXml).find('Request Parameters item').each(function (index, elm) {
                 // パラメータ取得
-                var key = $(elm).find('key').text();
-                var val = $(elm).find('value').text();
-                obj.para[key] = val;
+                obj.para[$(elm).find('key').text()] = $(elm).find('value').text();
             });
 
             // 通知受信許可IDチェック
-            if (gPushQueue._IsPush(obj.id) == false)
+            if (gPushQueue._IsPush(obj.id) == false) {
+                obj = null;
                 return;
+            }
 
             // Queueにpush
             gPushQueue.que.push(obj);
@@ -158,19 +151,19 @@ function ReceiveXML(aXmlDocument) {
         // Mqueに登録可能な通知IDか確認する
         _IsPush: function (pushID) {
 
-            var ret = true;
-            if (($.inArray(pushID, gPushQueue.ableId) < 0))
-                ret = false;
+            if (($.inArray(pushID, gPushQueue.ableId) < 0)) {
+                return false;
+            }
 
-            return ret;
+            return true;
         },
 
         // getMqueue
         _Get: function () {
-            var ret = null;
+
             // mqueueが取得可能か確認
             if (gPushQueue._IsPop() == false)
-                return ret
+                return null
 
             // mqueueがあるので画面側の関数をコールバックする
             if (gPushQueue.popCallBack != null) {
