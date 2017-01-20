@@ -587,6 +587,24 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
+            #region SMB連携区分
+            /// <summary>
+            /// SMB連携区分
+            /// </summary>
+            public static class KB_SMBRENKEI
+            {
+                /// <summary>
+                /// 0: SMB連携区分:関係なし
+                /// </summary>
+                public const string NOTHING = "0";
+
+                /// <summary>
+                /// 1: SMB連携区分:関係あり
+                /// </summary>
+                public const string RELATING = "1";
+            }
+            #endregion
+
             #region 業務ブロックコード
             /// <summary>
             /// 業務ブロックコード
