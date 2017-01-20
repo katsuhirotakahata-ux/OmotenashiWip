@@ -426,13 +426,14 @@
     /**
      * チップ更新
      */
-    self.app.ev.on('UpdateChip', function(arg) {
+    self.onUpdateChip = function(arg) {
         if (self.id == arg.rttId && self.no == arg.chipNo)
             self.refresh();
-    })
+    };
+    self.app.ev.on('UpdateChip', self.onUpdateChip);
 
     self.on('unmount', function() {
-        self.app.ev.off('UpdateChip');
+        self.app.ev.off('UpdateChip', self.onUpdateChip);
 
         delete self._onDragStart;
         delete self._onDragEnter;
