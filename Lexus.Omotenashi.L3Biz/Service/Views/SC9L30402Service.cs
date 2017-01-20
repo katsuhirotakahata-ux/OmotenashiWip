@@ -176,7 +176,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             var res = DbContext.SC9L30402.GetKaisoList(ck.KaisyaCd);
 
-            foreach (var i in res)
+            return res.Select(i =>
             {
                 var ci = new SC9L30402Model.RedirectInfo();
 
@@ -195,8 +195,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 ci.staffName = i.KaisoSyain;
                 ci.status = i.KaisoStatus;
 
-                yield return ci;
-            }
+                // 引渡予定日時
+                DateTime dt = DateTime.MaxValue;
+                if (DateTime.TryParseExact(i.ReturnDate + i.ReturnTime,
+                    "yyyyMMddHHmm",
+                    new CultureInfo("ja-JP"),
+                    DateTimeStyles.None,
+                    out dt))
+                {
+                    ci.returnDate = dt;
+                }
+                else
+                {
+                    ci.returnDate = null;
+                }
+
+                return ci;
+            });
         }
 
         /// <summary>

@@ -175,6 +175,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string workStatusCode { get; set; }
             /// <summary>
+            /// 引渡予定時間
+            /// </summary>
+            public DateTime? returnDate { get; set; }
+            /// <summary>
             /// 回送指示日
             /// </summary>
             public string orderDate { get; set; }

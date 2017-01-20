@@ -236,6 +236,16 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
             /// </summary>
             [Column("MJ_UMOKUTEKI")]
             public string Purpose { get; set; }
+            /// <summary>
+            /// 戻り予定日
+            /// </summary>
+            [Column("DD_UMODORI")]
+            public string ReturnDate { get; set; }
+            /// <summary>
+            /// 戻り予定時間
+            /// </summary>
+            [Column("TM_UMODORI")]
+            public string ReturnTime { get; set; }
             #endregion
         }
     }

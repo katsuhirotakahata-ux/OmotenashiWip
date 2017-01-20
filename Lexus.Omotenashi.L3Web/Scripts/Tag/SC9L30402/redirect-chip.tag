@@ -49,18 +49,30 @@
         self.carNo = data.carNo;
         self.lastName = data.lastName;
         self.firstName = data.firstName;
-        self.date = data.date;
-        self.time = data.redirectTime;
+        if (L3Common.isNullOrEmpty(data.returnDate)) {
+            self.date = '----/--/--';
+            self.time = '--:--';
+        }
+        else {
+            var rtDate = L3Common.toDateFromCSStr(data.returnDate);
+            self.date = L3Common.formatDate(rtDate, "yyyy/MM/dd");
+            self.time = L3Common.formatDate(rtDate, "hh:mm");
+        }
         self.orderDate = data.orderDate;
         self.orderTime = data.orderTime;
         self.staffName = data.staffName;
         self.status = data.status;
 
         self.onClick = function(e) {
+            self.app.ev.trigger('KaisoSiji', {
+                vclId: self.carId
+            });
         };
 
         self.on('unmount', function() {
             delete self.onClick;
+            delete self.date;
+            delete self.time;
         });
     </script>
 </redirect-chip>
