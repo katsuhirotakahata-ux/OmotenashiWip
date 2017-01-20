@@ -158,7 +158,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             return list;
         }
 
-
         /// <summary>
         /// 来店予定リストを取得
         /// </summary>
@@ -316,6 +315,47 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     continue;
                 }
             }
+            return returnList;
+        }
+
+        /// <summary>
+        /// 店内管理リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns>店内管理リスト</returns>
+        public List<ReservationModel> GetForInsideManagementList(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd)
+        {
+            List<ReservationModel> list = GetReservationList(kaisyaCd, tenpoCd, yoyakuDt, vclCd, cstmrCd);
+            List<ReservationModel> returnList = new List<ReservationModel>();
+            List<ReservationModel> rearList = new List<ReservationModel>();
+            foreach (ReservationModel model in list)
+            {
+                // 不要な入出庫区分の予定を省く
+                if (model.CdNyushukko == NYUSYUKKO_I_HIKITORINOUSYA ||
+                    model.CdNyushukko == NYUSYUKKO_I_HIKITORI ||
+                    model.CdNyushukko == NYUSYUKKO_I_SYOUHINSYASEIBI ||
+                    model.CdNyushukko == NYUSYUKKO_O_HIKITORINOUSYA ||
+                    model.CdNyushukko == NYUSYUKKO_O_NOUSYA)
+                {
+                    continue;
+                }
+                // 来店予定とそれ以外を分ける
+                if (model.CdStatus == STATUS_RAITENYOTEI)
+                {
+                    returnList.Add(model);
+                    continue;
+                }
+                else
+                {
+                    rearList.Add(model);
+                    continue;
+                }
+            }
+            returnList.AddRange(rearList);
             return returnList;
         }
         #endregion
