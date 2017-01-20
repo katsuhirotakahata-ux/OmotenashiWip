@@ -7,6 +7,7 @@ using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using System.Configuration;
 using System.Collections.Generic;
+using System.Text;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -311,6 +312,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="car">車両情報クラス</param>
         public void CommitCustomerDetailsCar(CustomerDetailsCarModel car)
         {
+            CheckCustomerDetailsCar(car);
 
             OmotenashiSyaryoModel Syaryo = new OmotenashiSyaryoModel();
             Syaryo.CdVcl = car.CdVcl;
@@ -355,6 +357,28 @@ namespace Lexus.Omotenashi.L0Biz.Service
             if (car.CdRtt != 0)
             {
                 this.ServiceContext.NotifyVisitInfomationService.UpdateVcl(car.CdRtt, Syaryo);
+            }
+        }
+
+        /// <summary>
+        /// 入力された車両情報のチェックを行う。
+        /// </summary>
+        /// <param name="car"></param>
+        private void CheckCustomerDetailsCar(CustomerDetailsCarModel car)
+        {
+            if (Encoding.GetEncoding("Shift_JIS").GetByteCount(car.KjRikusiM) > 8)
+            {
+                throw new ArgumentException("陸支名は全角4文字以内で入力してください");
+            }
+
+            if (Encoding.GetEncoding("Shift_JIS").GetByteCount(car.CdNoGyotaiD) > 3)
+            {
+                throw new ArgumentException("業態コードは3バイト以内で入力してください");
+            }
+
+            if (Encoding.GetEncoding("Shift_JIS").GetByteCount(car.MjSyamei) > 20)
+            {
+                throw new ArgumentException("車名は全角10文字、半角20文字以内で入力してください");
             }
         }
 
