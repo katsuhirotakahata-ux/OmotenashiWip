@@ -453,7 +453,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             string yoyakuDt = "20161221";
             decimal vclCd = 978;
             decimal cstmrCd = 1198;
-            decimal mode = 0;
+            int mode = 0;
             var context = new L0ServiceContext("AC9L10102");
             List<ReservationModel> models = context.Reservation.GetReservationList(kaisyaCd, tenpoCd, yoyakuDt, vclCd, cstmrCd, mode);
             Assert.AreEqual(1, models.Count);
@@ -488,7 +488,7 @@ namespace Lexus.Omotenashi.L0Biz.UnitTest.Service
             string yoyakuDt = "20161221";
             decimal vclCd = 978;
             decimal cstmrCd = 1198;
-            decimal mode = 1;
+            int mode = 1;
             var context = new L0ServiceContext("AC9L10102");
             List<ReservationModel> models = context.Reservation.GetReservationList(kaisyaCd, tenpoCd, yoyakuDt, vclCd, cstmrCd, mode);
             Assert.AreEqual(1, models.Count);

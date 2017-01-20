@@ -171,7 +171,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="seiriNo">登録ＮＯ整理番号</param>
         /// <param name="mode">PC：0, Watch：1</param>
         /// <returns>来店予定リスト</returns>
-        public List<ReservationModel> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo, decimal mode)
+        public List<ReservationModel> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo, int mode)
         {
             List<ReservationModel> list = GetReservationList(kaisyaCd, tenpoCd, yoyakuDt, rikusiMe, syasyuKb, gyotaiCd, seiriNo);
 
@@ -273,7 +273,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="cstmrCd">顧客ID</param>
         /// <param name="mode">PC：0, Watch：1</param>
         /// <returns>来店予定リスト</returns>
-        public List<ReservationModel> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd, decimal mode)
+        public List<ReservationModel> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd, int mode)
         {
             List<ReservationModel> list = GetReservationList(kaisyaCd, tenpoCd, yoyakuDt, vclCd, cstmrCd);
 
