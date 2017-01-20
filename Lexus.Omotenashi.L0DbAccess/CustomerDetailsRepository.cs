@@ -829,6 +829,107 @@ namespace Lexus.Omotenashi.L0DbAccess
         }
 
         /// <summary>
+        /// 予約の顧客情報を更新します。
+        /// </summary>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdCstmr"></param>
+        /// <param name="date"></param>
+        public void UpdateReservationPerson(decimal cdVcl, decimal cdCstmr, DateTime date)
+        {
+            string sql =
+                "UPDATE TVWL101T upt SET ( "
+              + "KN_OKYAKUSE, "
+              + "KN_OKYAKUME, "
+              + "KJ_OKYAKUM1, "
+              + "MJ_SIYOSYA, "
+              + "KJ_TANTO, "
+              + "CD_TNTSC, "
+              + "NO_TEL "
+              + ") = ( "
+              + "SELECT DISTINCT "
+              + "t010.KN_OKYAKUSE, "
+              + "t010.KN_OKYAKUME, "
+              + "SUBSTRB(t010.KJ_OKYAKUM, 1, 60), "
+              + "SUBSTRB(u010.KJ_OKYAKUM, 1, 60), "
+              + "SUBSTR(v224.KJ_SYAINMEI,0 ,INSTR(TO_MULTI_BYTE(v224.KJ_SYAINMEI), '　')), "
+              + "t010.CD_STAFF, "
+              + "t010.NO_TEL "
+              + "FROM TVWL101T t101 "
+              + "LEFT JOIN TVWL010T t010 "
+              + "ON t010.CD_CSTMR = t101.CD_CSTMR "
+              + "LEFT JOIN TVWL013T t013 "
+              + "ON t013.CD_VCL = t101.CD_VCL "
+              + "AND t013.CD_CSTMR = t101.CD_CSTMR "
+              + "AND t013.CD_KANRENCSTMR <> t101.CD_CSTMR "
+              + "AND t013.KB_ZOKUGARA = '0' "
+              + "LEFT JOIN TVWL010T u010 "
+              + "ON u010.CD_CSTMR = t013.CD_KANRENCSTMR "
+              + "LEFT JOIN TVWL224V v224 "
+              + "ON v224.CD_KAISYA = t101.CD_KAISYA "
+              + "AND v224.CD_SYAIN = t010.CD_STAFF "
+              + "WHERE t101.DT_YOYAKU = upt.DT_YOYAKU "
+              + "AND t101.CD_VCL = upt.CD_VCL "
+              + "AND t101.CD_CSTMR = upt.CD_CSTMR "
+              + ") "
+              + "WHERE upt.DT_YOYAKU = :DT_YOYAKU "
+              + "AND upt.CD_VCL = :CD_VCL "
+              + "AND upt.CD_CSTMR = :CD_CSTMR ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":DT_YOYAKU", date.ToString("yyyyMMdd"));
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
+        /// 予約の車両情報を更新します。
+        /// </summary>
+        /// <param name="cdVcl"></param>
+        /// <param name="cdCstmr"></param>
+        /// <param name="date"></param>
+        public void UpdateReservationCar(decimal cdVcl, decimal cdCstmr, DateTime date)
+        {
+            string sql =
+                "UPDATE TVWL101T upt SET ( "
+              + "CD_NORIKUSI, "
+              + "KJ_RIKUSIM, "
+              + "KB_NOSYASYU, "
+              + "CD_NOGYOTAI, "
+              + "CD_NOGYOTAID, "
+              + "NO_NOSEIRI, "
+              + "MJ_SYAMEI, "
+              + "CD_COLOR "
+              + ") = ( "
+              + "SELECT "
+              + "t011.CD_NORIKUSI, "
+              + "t011.KJ_RIKUSIM, "
+              + "t011.KB_NOSYASYU, "
+              + "t011.CD_NOGYOTAI, "
+              + "t011.CD_NOGYOTAID, "
+              + "t011.NO_NOSEIRI, "
+              + "t011.MJ_SYAMEI, "
+              + "t011.MJ_COLOR "
+              + "FROM TVWL011T t011 "
+              + "WHERE t011.CD_VCL = upt.CD_VCL "
+              + "AND t011.CD_CSTMR = upt.CD_CSTMR "
+              + ") "
+              + "WHERE upt.DT_YOYAKU = :DT_YOYAKU "
+              + "AND upt.CD_VCL = :CD_VCL "
+              + "AND upt.CD_CSTMR = :CD_CSTMR ";
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sql;
+            command.Add(":DT_YOYAKU", date.ToString("yyyyMMdd"));
+            command.Add(":CD_VCL", cdVcl);
+            command.Add(":CD_CSTMR", cdCstmr);
+
+            this.ExecuteNonQuery(command);
+        }
+
+        /// <summary>
         /// ToDoリストを取得します。
         /// </summary>
         /// <param name="cdTodoId">ToDoリストID</param>
