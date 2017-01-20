@@ -30,6 +30,14 @@
         flex-wrap: wrap;
         height: 100%;
         overflow-y: scroll;
+        scrollbar-face-color: lightgray;
+        scrollbar-arrow-color:lightgray;
+        scrollbar-track-color:lightgray;
+        scrollbar-highlight-color:lightgray;
+        scrollbar-shadow-color:lightgray;
+        scrollbar-3dlight-color:lightgray;
+        scrollbar-darkshadow-color:lightgray;
+        filter:chroma(color=lightgray); /* ここが肝心なところ */
     }
     :scope .L30402-scroll-btn-parent {
         align-items: center;
@@ -54,6 +62,8 @@
         -webkit-transform: rotate(180deg);
         transform: rotate(180deg);
     }
+    #news {
+    }
     </style>
 
     <!-- タイトル -->
@@ -72,7 +82,7 @@
                  show="{isScrollUp}"
                  src="Image/UpArrow1.png"/>
         </div>
-        <div class="L30402-chip-list" style="width: {width}px;">
+        <div class="L30402-chip-list" style="width: {width}px;" onscroll="{onScrollParent}">
             <div class="L30402-chip-list-scroll" style="width: {width + 17}px;"
                  onscroll="{onScroll}">
                 <yield from="chip" />
@@ -130,6 +140,10 @@
     self.onScroll = function(e) {
         if (!self.updateScroll())
             e.preventUpdate = true;
+    };
+
+    self.onScrollParent = function(e) {
+        e.currentTarget.scrollLeft = 0;
     };
 
     self._scrollUpTimer = null;

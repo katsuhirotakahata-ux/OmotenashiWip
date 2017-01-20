@@ -29,18 +29,18 @@
     else
         self.fix = false;
 
-    var comp = function(a, b) {
-        var aDate = new Date(9999, 12, 31);
+    self._comp = function(a, b) {
+        var aDate = new Date(1, 1, 1);
         if (!L3Common.isNullOrEmpty(a.returnDate))
             aDate = L3Common.toDateFromCSStr(a.returnDate);
 
-        var bDate = new Date(9999, 12, 31);
+        var bDate = new Date(1, 1, 1);
         if (!L3Common.isNullOrEmpty(b.returnDate))
             bDate = L3Common.toDateFromCSStr(b.returnDate);
 
-        return aDate.getTime() - bDate.getTime();
+        return bDate.getTime() - aDate.getTime();
     };
-    self.cars = self.app.areas[self.area].carList.sort(comp);
+    self.cars = self.app.areas[self.area].carList.sort(self._comp);
 
     /**
      * ドラッグイベントハンドラ
@@ -57,6 +57,9 @@
     self.onDrop = function(e) {
         var str = e.dataTransfer.getData('text');
         var data = JSON.parse(str);
+        console.log('onDrop');
+        console.log(self.area);
+        console.log(data.fromAreaCd);
         if (self.area != data.fromAreaCd) {
             data.toAreaCd = self.area;
             self.app.ev.trigger('SelectAction', data);
@@ -67,7 +70,7 @@
      * リスト更新イベントハンドラ
      */
     self.onUpdateCarList = function(arg) {
-        self.cars = self.app.areas[self.area].carList;
+        self.cars = self.app.areas[self.area].carList.sort(self._comp);
         self.update();
     };
     self.app.ev.on('UpdateCarList', self.onUpdateCarList);
@@ -85,7 +88,7 @@
         if (!self.fix && self.area != arg.parea) {
             self.area = arg.parea;
             self.areaName = self.app.areas[self.area].areaName;
-            self.cars = self.app.areas[self.area].carList;
+            self.cars = self.app.areas[self.area].carList.sort(self._comp);
 
             self.one('updated', function() {
                 upd(arg.carId);
@@ -105,7 +108,7 @@
         if (self.area != arg) {
             self.area = arg;
             self.areaName = self.app.areas[self.area].areaName;
-            self.cars = self.app.areas[self.area].carList;
+            self.cars = self.app.areas[self.area].carList.sort(self._comp);
             self.update();
         }
     };

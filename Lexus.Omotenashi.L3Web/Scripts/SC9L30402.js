@@ -30,7 +30,15 @@ var L30402Model;
         /**
          * 車両検索結果一覧から呼び出される
          */
-        sendSelectedViechleInfo: function (vehicleId) {
+        sendSelectedViechleInfo: function (cdParea, vehicleId) {
+            var p = biz.updateAreaData([cdParea]);
+            p.done(function () {
+                biz.app.ev.trigger('FocusCar', {
+                    parea: cdParea,
+                    carId: vehicleId
+                });
+            });
+            this.closePopup();
         },
 
         /**
@@ -210,14 +218,15 @@ var L30402Model;
         /**
          * 車両検索ポップアップ
          */
-        self.popupSearch = function () {
+        self.popupSearch = function (seiriNo) {
             gPushQueue.StopMonitor();
             // TODO: 車両検索
-            var url = L30402Model.Setting.Screen.Search;
+            var url = L30402Model.Setting.Screen.Search +
+                '?NoNoseiri=' + seiriNo;
             L3Common.openPopup({
                 id: L30402.POPUP,
-                size: [917, 630],
-                posi: ['10', '33'],
+                size: [490, 1400],
+                posi: ['27', '13'],
                 src: url,
                 zidx: 999
             });
@@ -267,6 +276,10 @@ var L30402Model;
             });
         };
 
+        /**
+         * 車両検索
+         * @param {string} noSeiri - 車両No
+         */
         self.searchVehicle = function (noSeiri) {
             var p = L3Common.post(L30402Model.API.SearchVehicle, 
                 {
@@ -278,7 +291,7 @@ var L30402Model;
                         self.app.ev.trigger('FocusCar', response[0]);
                     }
                     else if (response.length > 1) {
-                        console.log(response);
+                        biz.popupSearch(noSeiri);
                     }
                     else {
                         alert('該当車両が見つかりませんでした。');
@@ -450,8 +463,10 @@ $(function () {
 
     app.ev.on('ClickArea', function (e) {
         $('#L30402-select-area-tag').attr('area', e.parea);
-        app.ev.trigger('ChangeCarList', e.parea);
-        biz.updateAreaData([e.parea]);
+        var p = biz.updateAreaData([e.parea]);
+        p.done(function(resp) {
+            app.ev.trigger('ChangeCarList', e.parea);
+        });
     });
 
     app.ev.on('DetailPopup', function (arg) {

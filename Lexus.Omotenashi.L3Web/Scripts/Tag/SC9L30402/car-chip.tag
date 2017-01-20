@@ -193,6 +193,7 @@
         self.onFocusCarInner =  function(vclId) {
             if (self.carId == vclId) {
                 $(self.root).find('div.L30402-car-chip').addClass('L30402-focus')
+                self.root.scrollIntoView()
                 self.update();
                 setTimeout(function() {
                     $(self.root).find('div.L30402-car-chip').removeClass('L30402-focus')

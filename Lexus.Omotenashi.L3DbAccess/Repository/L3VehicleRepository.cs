@@ -60,6 +60,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                         L225T.MJ_SYASYU,
                         L225T.MJ_COLOR,
                         L225T.NO_NOSEIRI,
+                        L225T.KJ_OKYAKUM,
                         L225T.KN_OKYAKUSE,
                         L225T.KN_OKYAKUME,
                         L225T.KN_SIYOSEI,
@@ -67,6 +68,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                         L225T.DD_UMODORI,
                         L225T.TM_UMODORI,
                         L225T.MJ_UMOKUTEKI,
+                        L225T.KJ_RIKUSIM,
+                        L225T.KB_NOSYASYU,
+                        L225T.CD_NOGYOTAI,
                         L225T.MJ_RTMOKUTEKI
                       FROM
                         TVWL306T L306T
