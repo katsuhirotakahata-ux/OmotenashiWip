@@ -78,6 +78,23 @@ namespace Lexus.Omotenashi.L0Biz.Models
         }
 
         /// <summary>
+        /// 新規利用者用のおもてなし_顧客基本を取得
+        /// </summary>
+        /// <returns></returns>
+        public OmotenashiKokyakuModel GetNewUserOmotenashiKokyakuModel()
+        {
+            var okm = new OmotenashiKokyakuModel();
+            okm.CdKaisya = CdKaisya;
+            okm.KnOkyakuse = KnOkyakuSe;
+            okm.KnOkyakume = KnOkyakuMe;
+            okm.KjOkyakum = KjOkyakuM;
+            okm.CdKaotoroku = CdKaotoroku.HasValue ? CdKaotoroku.Value : 0;
+            okm.MjSkaoimg = MjSKaoImg;
+            okm.MjLkaoimg = MjLkaoImg;
+            return okm;
+        }
+
+        /// <summary>
         /// 顧客ID
         /// </summary>
         [JsonProperty(PropertyName = "cstmrCd")]
