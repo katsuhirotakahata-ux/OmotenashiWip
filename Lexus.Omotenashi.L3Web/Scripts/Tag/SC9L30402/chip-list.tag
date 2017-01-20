@@ -72,8 +72,7 @@
                  show="{isScrollUp}"
                  src="Image/UpArrow1.png"/>
         </div>
-        <div class="L30402-chip-list" ondrop="{onDrop}" ondragenter="{onDrag}" ondragover="{onDrag}"
-             ondragleave="{onDrag}" style="width: {width}px;">
+        <div class="L30402-chip-list" style="width: {width}px;">
             <div class="L30402-chip-list-scroll" style="width: {width + 17}px;"
                  onscroll="{onScroll}">
                 <yield from="chip" />
@@ -126,26 +125,11 @@
     }
 
     /**
-     * ドラッグイベントハンドラ
-     */
-    self.onDrag = function(e) {
-        if (e.preventDefault) 
-            e.preventDefault();
-    };
-
-    /**
      * スクロールイベントハンドラ
      */
     self.onScroll = function(e) {
         if (!self.updateScroll())
             e.preventUpdate = true;
-    };
-
-    /**
-     * ドロップ処理
-     */
-    self.onDrop = function(e) {
-        self.app.ev.trigger('onListDrop', e);
     };
 
     self._scrollUpTimer = null;
@@ -216,9 +200,16 @@
         if (self.updateScroll())
             self.update();
     });
+
     self.on('mount', function(e) {
         if (self.updateScroll())
             self.update();
+    });
+
+    self.on('unmount', function(e) {
+        self.off('mount');
+        self.off('update');
+        self.off('updated');
     });
 
     self.updateScroll();

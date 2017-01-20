@@ -5,7 +5,9 @@
     }
     </style>
 
-    <chip-list area="{area}" width="{width}">
+    <chip-list area="{area}" width="{width}"
+        ondrop="{onDrop}" ondragenter="{onDrag}" ondragover="{onDrag}"
+        ondragleave="{onDrag}">
         <yield to="title">
             {parent.areaName}
         </yield>
@@ -27,19 +29,38 @@
     else
         self.fix = false;
 
-    self.cars = self.app.areas[self.area].carList;
+    var comp = function(a, b) {
+        var aDate = new Date(9999, 12, 31);
+        if (!L3Common.isNullOrEmpty(a.returnDate))
+            aDate = L3Common.toDateFromCSStr(a.returnDate);
+
+        var bDate = new Date(9999, 12, 31);
+        if (!L3Common.isNullOrEmpty(b.returnDate))
+            bDate = L3Common.toDateFromCSStr(b.returnDate);
+
+        return aDate.getTime() - bDate.getTime();
+    };
+    self.cars = self.app.areas[self.area].carList.sort(comp);
+
+    /**
+     * ドラッグイベントハンドラ
+     */
+    self.onDrag = function(e) {
+        if (e.preventDefault) 
+            e.preventDefault();
+    };
 
     /**
      * ドロップ処理
      */
-    self.app.ev.on('onListDrop', function(e) {
+    self.onDrop = function(e) {
         var str = e.dataTransfer.getData('text');
         var data = JSON.parse(str);
         if (self.area != data.fromAreaCd) {
             data.toAreaCd = self.area;
             self.app.ev.trigger('SelectAction', data);
         }
-    });
+    };
 
     /**
      * リスト更新イベントハンドラ
@@ -51,6 +72,11 @@
             self.cars = self.app.areas[self.area].carList;
             self.update();
         }
+    });
+
+    self.on('unmount', function(e) {
+        self.app.ev.off('onListDrop');
+        self.app.ev.off('UpdateCarList');
     });
     </script>
 </car-chip-list>

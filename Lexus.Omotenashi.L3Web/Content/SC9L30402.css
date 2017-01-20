@@ -92,7 +92,7 @@
 }
 
 .L30402-row {
-    align-items: flex-end;
+    align-items: center;
     display: flex;
     flex-direction: row;
     margin: 5px;

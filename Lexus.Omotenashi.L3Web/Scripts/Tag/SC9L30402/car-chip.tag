@@ -16,6 +16,9 @@
             height: 100%;
             justify-content: center;
             margin: 5px;
+            width: 75%;
+            overflow: hidden;
+            padding: 4px;
         }
 
         .L30402-car-chip-status-wait {
@@ -45,6 +48,12 @@
             border-style: solid;
             height: 32px;
             width: 32px;
+            padding: 4px;
+        }
+        .L30402-text-omit {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
     </style>
 
@@ -70,7 +79,7 @@
         </div>
         <div class="L30402-row">
             <div class="L30402-status {getStatusColorClass(workStatusCode)}">
-                <span class="L30402-font-normal">{purpose}</span>
+                <span class="L30402-font-normal L30402-text-omit">{purpose}</span>
             </div>
             <div class="L30402-flex-center L30402-circle">
                 <span show="{!L3Common.isNullOrEmpty(status)}" class="L30402-font-large">{status}</span>
@@ -96,8 +105,15 @@
         self.carNo = data.carNo;
         self.lastName = data.lastName;
         self.firstName = data.firstName;
-        self.date = data.date;
-        self.time = data.time;
+        if (L3Common.isNullOrEmpty(data.returnDate)) {
+            self.date = '----/--/--';
+            self.time = '--:--';
+        }
+        else {
+            var rtDate = L3Common.toDateFromCSStr(data.returnDate);
+            self.date = L3Common.formatDate(rtDate, "yyyy/MM/dd");
+            self.time = L3Common.formatDate(rtDate, "hh:mm");
+        }
         self.purpose = data.purpose;
         self.status = data.status;
         self.workStatusCode = data.workStatusCode;
@@ -153,5 +169,16 @@
                 rttId: self.rttId
             });
         };
+
+        self.on('unmount', function() {
+            delete self.onDragStart;
+            delete self.onDragLeave;
+            delete self.onDrag;
+            delete self.onDragEnd;
+            delete self.onClick;
+            delete self.getStatusColorClass;
+            delete self.date;
+            delete self.time;
+        });
     </script>
 </car-chip>

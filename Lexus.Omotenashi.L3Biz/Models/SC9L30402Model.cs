@@ -87,13 +87,9 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string lastName { get; set; }
             /// <summary>
-            /// 引渡予定日
+            /// 引渡予定日時
             /// </summary>
-            public string date { get; set; }
-            /// <summary>
-            /// 引渡予定時間
-            /// </summary>
-            public string time { get; set; }
+            public DateTime? returnDate { get; set; }
             /// <summary>
             /// 目的
             /// </summary>

@@ -13,7 +13,8 @@
     }
     </style>
 
-    <div class="L3-Drop-Shadow L30402-redirect-chip">
+    <div class="L3-Drop-Shadow L30402-redirect-chip"
+         onclick="{onClick}">
         <div class="L30402-row">
             <span class="L30402-atom L30402-font-normal">{carModel}</span>
             <span class="L30402-atom L30402-font-normal">{carColor}</span>
@@ -54,5 +55,12 @@
         self.orderTime = data.orderTime;
         self.staffName = data.staffName;
         self.status = data.status;
+
+        self.onClick = function(e) {
+        };
+
+        self.on('unmount', function() {
+            delete self.onClick;
+        });
     </script>
 </redirect-chip>

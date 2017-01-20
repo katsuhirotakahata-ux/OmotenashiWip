@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -108,6 +109,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     ci.purpose = "--";
                 }
 
+                // 引渡予定日時
+                DateTime dt = DateTime.MaxValue;
+                if (DateTime.TryParseExact(row.ReturnDate + row.ReturnTime,
+                    "yyyyMMddHHmm",
+                    new CultureInfo("ja-JP"),
+                    DateTimeStyles.None,
+                    out dt))
+                {
+                    ci.returnDate = dt;
+                }
+                else
+                {
+                    ci.returnDate = null;
+                }
+
                 // ステータス
                 if (row.ReturnDate == DateTime.Now.ToString("yyyyMMdd"))
                 {
@@ -133,10 +149,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     // 引渡が翌日以降
                     ci.status = "預";
                 }
-
+                // 作業状況
                 ci.workStatusCode = row.WorkStatus;
-                ci.date = row.ReturnDate == null ? "----/--/--" : row.ReturnDate.Insert(6, "/").Insert(4, "/");
-                ci.time = row.ReturnTime == null ? "--:--" : row.ReturnTime.Insert(2, ":");
+
                 ci.orderDate = row.KaisoSijiDate.ToString("yyyy/MM");
                 ci.orderTime = row.KaisoSijiDate.ToString("HH:mm");
                 ci.redirectTime = "12:" + 0.ToString().PadLeft(2, '0');
