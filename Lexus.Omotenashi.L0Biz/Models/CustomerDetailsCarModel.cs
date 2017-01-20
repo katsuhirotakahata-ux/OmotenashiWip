@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using System;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
@@ -31,6 +32,18 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [JsonProperty(PropertyName = "riyousyaCd")]
         public decimal CdRiyousya { get; set; }
+
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [JsonProperty(PropertyName = "rttCd")]
+        public decimal CdRtt { get; set; }
+
+        /// <summary>
+        /// 予約年月日
+        /// </summary>
+        [JsonProperty(PropertyName = "yoyakuDate")]
+        public DateTime DtYoyaku;
 
         /// <summary>
         /// 会社コード

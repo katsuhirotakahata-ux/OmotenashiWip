@@ -195,6 +195,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             }
 
             ServiceContext.OmotenashiKokyakuService.CreateUpdate(holder, user);
+
+            if (person.CdVcl != 0)
+            {
+                // 予約の顧客情報を更新
+                DbContext.CustomerDetails.UpdateReservationPerson(person.CdVcl, holder.CdCstmr, person.DtYoyaku);
+            }
+
             if (person.CdRtt != 0)
             {
                 // 来店通知の顧客情報を更新
@@ -338,6 +345,17 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 顧客関連性
             this.ServiceContext.OmotenashiKokyakuService.CreateUpdateRelation(Syaryo.CdVcl, Syaryo.CdCstmr, car.CdRiyousya);
 
+            // 予約の車両情報を更新
+            if (car.CdVcl != 0 && car.CdCstmr != 0)
+            {
+                this.DbContext.CustomerDetails.UpdateReservationCar(car.CdVcl, car.CdCstmr, car.DtYoyaku);
+            }
+
+            // 来店通知の車両情報を更新
+            if (car.CdRtt != 0)
+            {
+                this.ServiceContext.NotifyVisitInfomationService.UpdateVcl(car.CdRtt, Syaryo);
+            }
         }
 
         /// <summary>

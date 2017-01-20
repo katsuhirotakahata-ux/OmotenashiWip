@@ -32,6 +32,8 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         decimal GetYoyakuId();
         void CreateReservation(ReservationDTO reserve, decimal cdUserCstmr);
         void UpdateReservation(ReservationDTO reserve);
+        void UpdateReservationPerson(decimal cdVcl, decimal cdCstmr, DateTime date);
+        void UpdateReservationCar(decimal cdVcl, decimal cdCstmr, DateTime date);
 
         List<StaffDTO> GetStaffList(string cdKaisya, string cdTenpo);
         List<TodoDTO> GetTodoList(decimal cdTodoId);
