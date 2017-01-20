@@ -107,19 +107,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // TODO: 駐車場エリア登録API未実装
-                //// トランザクション処理の開始
-                //Context.Start();
+                // トランザクション処理の開始
+                Context.Start();
 
-                //var pAreaInfo = new ParkingAreaInfo
-                //{
-                //    vclCd = vclCd,
-                //    nextParkingArea = nextPareaCd
-                //};
-                //// 駐車場エリア登録APIの実行
-                //ret = Context.SC9L30406.RegisterPArea(ck, pAreaInfo);
+                var pAreaInfo = new ParkingAreaInfo
+                {
+                    VclCd = vclCd,
+                    NextParkingArea = nextPareaCd
+                };
+                // 駐車場エリア登録APIの実行
+                ret = Context.SC9L30406.RegisterPArea(ck, pAreaInfo);
 
-                //// トランザクション処理の完了
-                //Context.Success();
+                // トランザクション処理の完了
+                Context.Success();
             }
             catch (ArgumentException ex)
             {

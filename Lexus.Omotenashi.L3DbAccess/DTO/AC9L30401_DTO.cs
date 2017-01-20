@@ -4,7 +4,7 @@ using Lexus.Omotenashi.Common.DbUtil.Attribute;
 namespace Lexus.Omotenashi.L3DbAccess.DTO
 {
     /// <summary>
-    /// 駐車エリア登録DTO
+    /// 車両情報DTO
     /// </summary>
     public class AC9L30401_DTO
     {
@@ -57,6 +57,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public string kbParea { get; set; }
 
         /// <summary>
+        /// 移動先の駐車場区分
+        /// </summary>
+        [Column("NEXT_KB_PAREA")]
+        public string nextKbParea { get; set; }
+
+        /// <summary>
         /// 洗車場最終入場日時
         /// </summary>
         [Column("DD_LASTWASH")]
@@ -67,5 +73,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// </summary>
         [Column("DD_SERVCEND")]
         public DateTime ddServcend { get; set; }
+
+        /// <summary>
+        /// SMB連携区分
+        /// </summary>
+        [Column("KB_SMBRENKEI")]
+        public string kbSmbrenkei { get; set; }
     }
 }

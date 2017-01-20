@@ -165,10 +165,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck">共通キークラス</param>
         /// <param name="arg">駐車場エリアクラス</param>
         /// <returns></returns>
-        public int RegisterPArea(CommonKey ck, object arg)
+        public int RegisterPArea(CommonKey ck, ParkingAreaInfo arg)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-            var ret = 0;
+            var ret = ServiceContext.parkingArea.SetParkingArea(ck, arg);
             if (ret == ReturnCode.SUCCESS)
             {
                 // Push Notification

@@ -252,7 +252,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 NextParkingArea = nextPArea
             };
 
-            var ret = 0;
+            var ret = ReturnCode.SUCCESS;
 
             try
             {
@@ -269,18 +269,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             catch (ArgumentException ex)
             {
                 Context.Abort();
+                ret = ReturnCode.ERR_ARG;
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
             catch (ApplicationException ex)
             {
                 Context.Abort();
+                ret = ReturnCode.ERR_DB_UPDATE;
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
             catch (Exception ex)
             {
                 Context.Abort();
+                ret = ReturnCode.ERR_SEQUENCE;
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
