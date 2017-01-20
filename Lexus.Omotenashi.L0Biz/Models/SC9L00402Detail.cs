@@ -133,7 +133,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
                             KjRikusim.Trim(),
                             KbNosyasyu.Trim(),
                             CdNogyotai.Trim(),
-                            NoNoseiri.Trim());
+                            NoNoseiri.Trim(),
+                            0                       // PC用で取得
+                            );
                 }
                 else if ((CdVcl != null && CdVcl != 0) && (CdCstmr != null && CdCstmr != 0))
                 {
@@ -144,21 +146,14 @@ namespace Lexus.Omotenashi.L0Biz.Models
                             CdTenpo,
                             DateTime.Now.Date.ToString("yyyyMMdd"),
                             (decimal)CdVcl,
-                            (decimal)CdCstmr);
+                            (decimal)CdCstmr,
+                            0                       // PC用で取得   
+                            );
 
                 }
 
                 // 予約来店済みの場合も取得できるので、未来店のものに絞る
-                // また予定リスト非表示の予約も取得できるので表示対象のみに絞る
-                if (resInfoList.Count(model => (model.CdStatus == "01" || model.CdStatus == null) &&
-                    (
-                       model.CdNyushukko == "10"
-                    || model.CdNyushukko == "12"
-                    || model.CdNyushukko == "14"
-                    || model.CdNyushukko == "23"
-                    || model.CdNyushukko == "24"
-                    || string.IsNullOrWhiteSpace(model.CdNyushukko))
-                    ) != 0)
+                if (resInfoList.Count(model => (model.CdStatus == "01" || model.CdStatus == null)) != 0)
                 {
                     str = "有";
                 }

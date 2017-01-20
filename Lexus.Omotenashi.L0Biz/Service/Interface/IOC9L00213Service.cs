@@ -50,5 +50,12 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="rttCd">来店通知ID</param>
         /// <returns></returns>
         List<decimal> GetRaitenKyakuList(decimal rttCd);
+        
+        /// <summary>
+        /// 親画面への返却用情報を取得を取得
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        List<object> GetRetrunValue(decimal rttCd);
     }
 }

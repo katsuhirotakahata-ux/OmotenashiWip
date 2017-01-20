@@ -184,6 +184,27 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 来店通知の顧客情報を更新
             this.DbContext.NotifyVisitInfomation.UpdateCustomerInfo(dto, isSiyosya);
 
+            // 来店客リストのご本人情報を更新
+            // 来店客リスト(ご本人情報)を取得
+            TVWL227TDTO principalData = this.DbContext.NotifyVisitInfomation.GetPrincipalVisitCustomerList(dto.CdRtt);
+            if (principalData != null)
+            {
+                // 来店客リスト(ご本人情報)を削除
+                this.DbContext.NotifyVisitInfomation.DeleteTVWL227T(principalData.CdRtt, principalData.CdKaotuti);
+
+                // 顔情報を引き継いで来店客情報を再作成
+                if (isSiyosya)
+                {
+                    // 使用者が存在する場合は使用者の顧客IDにて作成
+                    this.DbContext.NotifyVisitInfomation.InsertTVWL227T(principalData, dto, Siyosha.CdCstmr, isSiyosya);
+                }
+                else
+                {
+                    // 使用者が存在しない場合は名義人の顧客IDにて作成
+                    this.DbContext.NotifyVisitInfomation.InsertTVWL227T(principalData, dto, Kokyaku.CdCstmr, isSiyosya);
+                }
+            }
+
             return ResultCode.Success;
         }
 

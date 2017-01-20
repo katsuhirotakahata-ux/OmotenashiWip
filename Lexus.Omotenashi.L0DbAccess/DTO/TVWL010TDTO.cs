@@ -161,5 +161,11 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("CD_KSNKINO")]
         public string CdKsnkino { get; set; }
+
+        /// <summary>
+        /// 顔画像(SS)パス
+        /// </summary>
+        [Column("MJ_SSKAOIMG")]
+        public string MjSSkaoimg { get; set; }
     }
 }

@@ -51,7 +51,15 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 使用者の漢字氏名
         /// </summary>
         public string SihosyaKanjiMei { get; set; }
+
+        /// <summary>
+        /// 変更前の来店客リストの顧客ID
+        /// </summary>
+        public string BefRaitenCastIdList { get; set; }
+
+        /// <summary>
+        /// 変更前の来店客リストの顧客ID
+        /// </summary>
+        public decimal RaitenTutiId { get; set; }
     }
-
-
 }
