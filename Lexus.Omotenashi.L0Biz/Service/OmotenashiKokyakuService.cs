@@ -185,6 +185,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.CdKaotoroku = Kokyaku.CdKaotoroku;
                 dto.MjSkaoimg = Kokyaku.MjSkaoimg;
                 dto.MjLkaoimg = Kokyaku.MjLkaoimg;
+                dto.MjSSkaoimg = Kokyaku.MjSSkaoimg;
 
                 // おもてなし顧客基本を新規作成
                 this.DbContext.OmotenashiKokyaku.InsertTVWL010T(dto);
@@ -194,6 +195,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 dto.CdKaotoroku = null;
                 dto.MjSkaoimg = null;
                 dto.MjLkaoimg = null;
+                dto.MjSSkaoimg = null;
                 this.DbContext.OmotenashiKokyaku.ClearFaceInfoOfNominee(dto);
             }
             else
