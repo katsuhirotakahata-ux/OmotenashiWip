@@ -452,6 +452,22 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 foreach (var item in chipList)
                 {
                     item.MjVclpicnm = carPicturePath + item.MjVclpicnm;
+
+                    //※ 類似予約有無フラグ＝１：類似予約有の場合のみ実施	
+                    //    類似予約リストを取得する TODO:仮実装、APIソース待ち
+                    if (item.FgRuijiyoyaku == L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have)
+                    {
+                        L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
+                        var resListPc = l0ServiceContext.Reservation.GetReservationList(
+                                    kaisyaCd,
+                                    tenpoCd,
+                                    DateTime.Now.Date.ToString("yyyyMMdd"),
+                                    item.KjRikusim,
+                                    item.KbNosyasyu,
+                                    item.CdNogyotai,
+                                    item.NoNoseiri);
+                        item.ReservationList = resListPc;
+                    }
                 }
             }
 

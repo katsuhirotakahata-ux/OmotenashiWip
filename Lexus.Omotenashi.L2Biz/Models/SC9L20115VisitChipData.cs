@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L2Biz.Models
 {
@@ -377,6 +378,11 @@ namespace Lexus.Omotenashi.L2Biz.Models
         /// </summary>
         [Column("FG_RUIJIYOYAKU")]
         public string FgRuijiyoyaku { get; set; }
+
+        /// <summary>
+        /// 類似予約リスト
+        /// </summary>
+        public List<ReservationModel> ReservationList { get; set; }
 
         #endregion
     }
