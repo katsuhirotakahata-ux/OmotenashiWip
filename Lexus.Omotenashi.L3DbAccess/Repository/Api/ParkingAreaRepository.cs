@@ -140,8 +140,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             }
 
             // 来店目的が「サービス」か「洗車」の場合
-            if (purpose == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE ||
-                purpose == L3Constant.DB_L2.CD_MOKUTEKI.WASH)
+            if ((purpose == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE ||
+                purpose == L3Constant.DB_L2.CD_MOKUTEKI.WASH) &&
+                dto.CdSttsWork != null)
             {
                 sb.AppendLine("L306T.CD_STTSWORK = :CD_STTSWORK, -- 作業ステータス");
                 cmd.Add(":CD_STTSWORK", dto.CdSttsWork);
