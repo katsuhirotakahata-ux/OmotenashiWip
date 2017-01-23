@@ -48,10 +48,13 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public const string CD_KASYAIN = "CD_KASYAIN";
 
         /// <summary>カラム名：洗車場最終入場日時</summary>
-        public const string DD_LASTWASH = "DD_LASTWASH";
+        public const string DT_LASTWASH = "DT_LASTWASH";
 
         /// <summary>カラム名：サービス作業終了日時</summary>
-        public const string DD_SERVCEND = "DD_SERVCEND";
+        public const string DT_SERVCEND = "DT_SERVCEND";
+
+        /// <summary>カラム名：SMB関連区分</summary>
+        public const string KB_SMBLINK = "KB_SMBLINK";
         #endregion
 
         #region コンストラクタ
@@ -139,14 +142,20 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// 洗車場最終入場日時
         /// </summary>
-        [Column(DD_LASTWASH)]
-        public DateTime DdLastwash { get; set; }
+        [Column(DT_LASTWASH)]
+        public DateTime DtLastwash { get; set; }
 
         /// <summary>
         /// サービス作業終了日時
         /// </summary>
-        [Column(DD_SERVCEND)]
-        public DateTime DdServcend { get; set; }
+        [Column(DT_SERVCEND)]
+        public DateTime DtServcend { get; set; }
+
+        /// <summary>
+        /// SMB連携区分
+        /// </summary>
+        [Column(KB_SMBLINK)]
+        public string KbSmbLink { get; set; }
         #endregion
     }
 }

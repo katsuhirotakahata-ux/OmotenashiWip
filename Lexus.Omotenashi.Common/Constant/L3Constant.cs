@@ -591,15 +591,15 @@ namespace Lexus.Omotenashi.Common.Constant
             /// <summary>
             /// SMB連携区分
             /// </summary>
-            public static class KB_SMBRENKEI
+            public static class KB_SMBLINK
             {
                 /// <summary>
-                /// 0: SMB連携区分:関係なし
+                /// SMBとの連携状態　0：連携無し
                 /// </summary>
                 public const string NOTHING = "0";
 
                 /// <summary>
-                /// 1: SMB連携区分:関係あり
+                /// SMBとの連携状態　1：連携有り
                 /// </summary>
                 public const string RELATING = "1";
             }
