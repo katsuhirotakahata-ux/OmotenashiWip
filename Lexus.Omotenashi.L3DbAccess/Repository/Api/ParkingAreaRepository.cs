@@ -23,6 +23,9 @@ namespace Lexus.Omotenashi.L3DbAccess
 
 namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 {
+    /// <summary>
+    /// 駐車場エリア登録API
+    /// </summary>
     public class ParkingAreaRepository : L3BaseRepository, IParkingAreaRepository
     {
         #region コンストラクタ
@@ -119,11 +122,11 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
             sb.AppendLine("  L306T.CD_DSTPAREA = NULL,        -- 回送先駐車エリアコード");
             sb.AppendLine("  L306T.CD_KASYAIN  = NULL,        -- 回送社員コード");
 
-            // 来店目的が「サービス」かつ、移動元が「ストール」かつ、作業ステータスが「完了 以外」かつ、SMB関連区分が「0:関連無し」場合
+            // 来店目的が「サービス」かつ、移動元が「ストール」かつ、作業ステータスが「完了 以外」かつ、SMBとの連携状態　0：連携無しの場合
             if (purpose == L3Constant.DB_L2.CD_MOKUTEKI.SERVICE &&
                 currentPAreaKb == L3Constant.DB.KB_PAREA.STOLE &&
                 currentSttsWork != L3Constant.DB.CD_STTSWORK.COMPLETE &&
-                smbKb == L3Constant.DB.KB_SMBRENKEI.NOTHING)
+                smbKb == L3Constant.DB.KB_SMBLINK.NOTHING)
             {
                 sb.AppendLine("  L306T.DT_SERVCEND = SYSTIMESTAMP,-- 整備終了日時");
             }
@@ -165,7 +168,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         }
 
         /// <summary>
-        /// 車両移動履歴テーブルにカラム挿入
+        /// 車両移動履歴テーブルに当該データを挿入
         /// </summary>
         /// <param name="dto">車両移動履歴DTO</param>
         public void InsertParkingMoveHistory(VehicleMoveHistoryT_DTO dto)
@@ -214,7 +217,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
         }
 
         /// <summary>
-        /// 回送指示履歴テーブルにカラム挿入
+        /// 回送指示履歴テーブルに当該データを挿入
         /// </summary>
         /// <param name="dto">回送指示履歴DTO</param>
         public void InsertKaisoMoveHistory(KaisoHistoryT_DTO dto)
