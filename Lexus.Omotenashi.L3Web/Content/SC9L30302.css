@@ -1,6 +1,7 @@
 ﻿body {
     -ms-user-select: none;
-    background-color: #808080;
+    /*background-color: #808080;*/
+    background: url("/Image/background.png");
     height: 100%;
     margin: 0;
     padding: 0;

@@ -386,6 +386,17 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Views\Shared\_OC9L00213_FaceAddList.cshtml">
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
+    <Content Include="Image\background.png" />
+    <Content Include="Image\cake2.png" />
+    <Content Include="Image\Info1.png" />
+    <Content Include="Image\Info2.png" />
+    <Content Include="Image\Memo2.png" />
+    <Content Include="Image\SC9L30302\Taiten.png" />
+    <Content Include="Image\SC9L30302\Teicya1.png" />
+    <Content Include="Image\SC9L30305\back2.png" />
+    <Content Include="Image\SC9L30305\walk1.png" />
+    <Content Include="Image\todo2.png" />
+    <Content Include="Image\toku2.png" />
     <Content Include="WebService\WebServices.asmx" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\Camera1.png" />
