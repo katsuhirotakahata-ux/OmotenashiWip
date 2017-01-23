@@ -26,6 +26,8 @@
         L30402Model.Setting.CdKaisya = '@ViewBag.CdKaisya';
         L30402Model.Setting.CdTenpo = '@ViewBag.CdTenpo';
         L30402Model.Setting.FixedAreaCode = '@ViewBag.FixedAreaCode';
+        L30402Model.Setting.RttId = '@ViewBag.RttID';
+        L30402Model.Setting.ChipNo = '@ViewBag.ChipNo';
 
         L30402Model.API.GetAreaInfo = '@Url.Action("GetAreaInfo")';
         L30402Model.API.GetAreaData = '@Url.Action("GetAreaData")';
@@ -38,6 +40,7 @@
         L30402Model.Setting.Screen.Search = '@Url.Action("Index", "SC9L30405")';    // 車両検索結果
         L30402Model.Setting.Screen.Select = '@Url.Action("Index", "SC9L30406")';    // 動作選択
         L30402Model.Setting.Screen.Order = '@Url.Action("Index", "SC9L30407")';     // TODO: 回送指示
+        L30402Model.Setting.Screen.Visitor = '@Url.Action("Index", "SC9L30302")';     // お客様行先管理
     </script>
 }
 
@@ -52,7 +55,7 @@
         </div>
         <div class="L30402-head-right">
             <!-- 戻る -->
-            <div class="L30402-head-btn" onclick="app.ev.trigger('BackToDetail')">
+            <div class="L30402-head-btn" onclick="app.ev.trigger('BackToDetail')" style="display: @ViewBag.Detail;">
                 <span class="L30402-font-small">戻る</span>
                 <span class="L30402-font-large" style="align-self: center; font-size: 36px;">↩</span>
             </div>

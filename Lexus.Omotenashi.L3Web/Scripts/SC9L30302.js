@@ -222,6 +222,18 @@ var closePopUpTeicyaJisseki;
              * @type {bool}
              */
             IsTakaoka: false,
+            /**
+             * 詳細表示フラグ
+             */
+            Detail: false,
+            /**
+             * 詳細表示対象来店通知ID
+             */
+            RttId: '',
+            /**
+             * 詳細表示対象チップNo
+             */
+            ChipNo: 1,
 
             /**
              * エラーメッセージ
@@ -1324,6 +1336,16 @@ $(function () {
         // PUSH通知キュー監視開始
         gPushQueue.StartMonitor();
     });
+
+    /**
+     * 詳細表示フラグが有効な場合はポップアップを表示
+     */
+    if (L30302Model.Setting.Detail) {
+        biz.popupVisitorDetail(L30302Model.Setting.CdKaisya,
+            L30302Model.Setting.CdTenpo,
+            L30302Model.Setting.RttId,
+            L30302Model.Setting.ChipNo);
+    }
 
 
     // 初回全エリア更新処理実行

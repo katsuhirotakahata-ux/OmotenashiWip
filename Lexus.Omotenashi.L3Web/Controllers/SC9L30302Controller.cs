@@ -82,6 +82,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.BaseUrl = "http://" + Request.Url.Authority +
                 Request.ApplicationPath.TrimEnd('/');
 
+            // クエリパラメータ
+            if (Request.Params.HasKeys() && Request.Params.AllKeys.Contains("Detail"))
+            {
+                // 詳細表示
+                ViewBag.Detail = true;
+                ViewBag.RttId = Request.Params["RttId"];
+                ViewBag.ChipNo = Request.Params["ChipNo"];
+            }
+            else
+            {
+                ViewBag.Detail = false;
+            }
+
             // エラーメッセージ
             ViewBag.ErrMsg0 = Message[Msg.MSG30302001]; // 退店登録API失敗時のエラーメッセージ
             ViewBag.ErrMsg1 = Message[Msg.MSG30302002]; // エリア移動失敗時のエラーメッセージ

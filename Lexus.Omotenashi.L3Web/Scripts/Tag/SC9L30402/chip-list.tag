@@ -20,7 +20,7 @@
 
     :scope .L30402-chip-list {
         flex: 1 1 100%;
-        overflow: hidden;
+        overflow-x: hidden;
     }
 
     :scope .L30402-chip-list-scroll {
@@ -31,13 +31,14 @@
         height: 100%;
         overflow-y: scroll;
         scrollbar-face-color: lightgray;
-        scrollbar-arrow-color:lightgray;
-        scrollbar-track-color:lightgray;
-        scrollbar-highlight-color:lightgray;
-        scrollbar-shadow-color:lightgray;
-        scrollbar-3dlight-color:lightgray;
-        scrollbar-darkshadow-color:lightgray;
-        filter:chroma(color=lightgray); /* ここが肝心なところ */
+        scrollbar-arrow-color: lightgray;
+        scrollbar-track-color: lightgray;
+        scrollbar-highlight-color: lightgray;
+        scrollbar-shadow-color: lightgray;
+        scrollbar-3dlight-color: lightgray;
+        scrollbar-darkshadow-color: lightgray;
+        filter:chroma(color=lightgray);
+        filter:progid:DXImageTransform.Microsoft.Chroma(Color=lightgray)
     }
     :scope .L30402-scroll-btn-parent {
         align-items: center;
@@ -143,7 +144,10 @@
     };
 
     self.onScrollParent = function(e) {
+        e.preventUpdate = true;
+        e.preventDefault();
         e.currentTarget.scrollLeft = 0;
+        return true;
     };
 
     self._scrollUpTimer = null;

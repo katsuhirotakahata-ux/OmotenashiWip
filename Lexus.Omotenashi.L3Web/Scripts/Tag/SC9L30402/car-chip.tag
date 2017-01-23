@@ -195,7 +195,8 @@
         self.onFocusCarInner =  function(vclId) {
             if (self.carId == vclId) {
                 $(self.root).find('div.L30402-car-chip').addClass('L30402-focus')
-                self.root.scrollIntoView()
+                var offset = self.root.offsetTop;
+                self.root.parentElement.scrollTop = offset;
                 self.update();
                 setTimeout(function() {
                     $(self.root).find('div.L30402-car-chip').removeClass('L30402-focus')

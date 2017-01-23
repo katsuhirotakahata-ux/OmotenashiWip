@@ -56,8 +56,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                   L306M.KB_PAREA,     -- 駐車場区分
                   L306M_NEXT.KB_PAREA NEXT_KB_PAREA,-- 移動先の駐車場区分
                   L306T.CD_RTT,       -- 来店通知ID
-                  L306T.DD_LASTWASH,  -- 洗車場最終入場日時
-                  L306T.DD_SERVCEND,  -- サービス作業終了日時
+                  L306T.DT_LASTWASH,  -- 洗車場最終入場日時
+                  L306T.DT_SERVCEND,  -- サービス作業終了日時
                   L306T.KB_KAISOST,   -- 回送ステータス区分
                   L306T.CD_ORGPAREA,  -- 回送元駐車エリアコード
                   L306T.CD_DSTPAREA,  -- 回送先駐車エリアコード
@@ -125,7 +125,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 currentSttsWork != L3Constant.DB.CD_STTSWORK.COMPLETE &&
                 smbKb == L3Constant.DB.KB_SMBRENKEI.NOTHING)
             {
-                sb.AppendLine("  L306T.DD_SERVCEND = SYSTIMESTAMP,-- 整備終了日時");
+                sb.AppendLine("  L306T.DT_SERVCEND = SYSTIMESTAMP,-- 整備終了日時");
             }
 
             // 来店目的が「サービス」かつ、移動先が「洗車場」かつ、作業ステータスが「完了 以外」場合
@@ -133,7 +133,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 nextPAreaKb == L3Constant.DB.KB_PAREA.WORK &&
                 currentSttsWork != L3Constant.DB.CD_STTSWORK.COMPLETE)
             {
-                sb.AppendLine("  L306T.DD_LASTWASH = SYSTIMESTAMP,-- 洗車場最終入場日時");
+                sb.AppendLine("  L306T.DT_LASTWASH = SYSTIMESTAMP,-- 洗車場最終入場日時");
             }
 
             // 来店目的が「サービス」か「洗車」の場合

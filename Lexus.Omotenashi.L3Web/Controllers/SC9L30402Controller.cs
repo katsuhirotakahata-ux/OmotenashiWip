@@ -30,6 +30,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
             ViewBag.FixedAreaCode = "02";   // TODO: 固定エリアの表示対象駐車場エリアコード取得
 
+            // クエリパラメータ
+            if (Request.Params.HasKeys() && Request.Params.AllKeys.Contains("Detail"))
+            {
+                // 詳細表示
+                ViewBag.Detail = "inherit";
+                ViewBag.RttId = Request.Params["RttId"];
+                ViewBag.ChipNo = Request.Params["ChipNo"];
+            }
+            else
+            {
+                ViewBag.Detail = "none";
+            }
 
             return View();
         }

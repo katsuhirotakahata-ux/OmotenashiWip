@@ -62,6 +62,14 @@ var L30402Model;
              */
             CdTenpo: '',
             /**
+             * 遷移元来店通知ID
+             */
+            RttId: 0,
+            /**
+             * 遷移元チップNo
+             */
+            ChipNo: 1,
+            /**
              * PUSH通知ログインユーザー名
              */
             PushUser: '',
@@ -555,6 +563,10 @@ $(function () {
      * 戻る
      */
     app.ev.on('BackToDetail', function () {
+        location.href = L30402Model.Setting.Screen.Visitor +
+            '?Detail=true' +
+            '&RttId=' + encodeURIComponent(L30402Model.Setting.RttId) +
+            '&ChipNo=' + encodeURIComponent(L30402Model.Setting.ChipNo);
     });
 
     /**
