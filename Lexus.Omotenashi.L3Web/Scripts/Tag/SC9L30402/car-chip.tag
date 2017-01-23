@@ -1,66 +1,68 @@
 <car-chip>
     <style>
-        .L30402-car-chip {
-            background-color: black;
-            border-radius: 5px;
-            color: white;
-            margin: 10px;
-            padding: 5px;
-            width: auto;
-        }
+    .L30402-car-chip {
+        background-color: black;
+        border-radius: 5px;
+        color: white;
+        margin: 10px;
+        padding: 5px;
+        width: auto;
+    }
 
-        .L30402-status {
-            border-radius: 5px;
-            display: flex;
-            flex: 1 0 auto;
-            height: 100%;
-            justify-content: center;
-            margin: 5px;
-            width: 75%;
-            overflow: hidden;
-            padding: 4px;
-        }
+    .L30402-status {
+        border-radius: 5px;
+        display: flex;
+        flex: 1 0 auto;
+        height: 100%;
+        justify-content: center;
+        margin: 5px;
+        width: 75%;
+        overflow: hidden;
+        padding: 4px;
+    }
 
-        .L30402-car-chip-status-wait {
-            background-color: royalblue;
-        }
+    .L30402-car-chip-status-wait {
+        background-color: royalblue;
+    }
 
-        .L30402-car-chip-status-normal {
-            background-color: green;
-        }
+    .L30402-car-chip-status-normal {
+        background-color: green;
+    }
 
-        .L30402-car-chip-status-complete {
-            background-color: dimgray;
-        }
+    .L30402-car-chip-status-complete {
+        background-color: dimgray;
+    }
 
-        .L30402-car-chip-status-warning {
-            background-color: gold;
-        }
+    .L30402-car-chip-status-warning {
+        background-color: gold;
+    }
 
-        .L30402-car-chip-status-alert {
-            background-color: red;
-        }
+    .L30402-car-chip-status-alert {
+        background-color: red;
+    }
 
-        .L30402-circle {
-            border-radius: 50%;
-            border-color: white;
-            border-width: 1px;
-            border-style: solid;
-            height: 32px;
-            width: 32px;
-            padding: 4px;
-        }
-        .L30402-text-omit {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
+    .L30402-circle {
+        border-radius: 50%;
+        border-color: white;
+        border-width: 1px;
+        border-style: solid;
+        height: 32px;
+        width: 32px;
+        padding: 4px;
+    }
+
+    .L30402-text-omit {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
 
     .L30402-focus {
         animation: blink 1.0s ease-in-out 4 alternate;
         -moz-animation: blink 1.0s ease-in-out 4 alternate;
         -webkit-animation: blink 1.0s ease-in-out 4 alternate;
     }
+
     @keyframes blink {
         from { opacity: 1; }
         to { opacity: 0; }
@@ -99,7 +101,7 @@
                 <span class="L30402-font-normal L30402-text-omit">{purpose}</span>
             </div>
             <div class="L30402-flex-center L30402-circle">
-                <span show="{!L3Common.isNullOrEmpty(status)}" class="L30402-font-large">{status}</span>
+                <div show="{!L3Common.isNullOrEmpty(status)}" class="L30402-font-large">{status}</div>
             </div>
         </div>
     </div>
@@ -202,7 +204,7 @@
         };
         self.app.ev.on('FocusCarInner', self.onFocusCarInner);
 
-        self.on('unmount', function() {
+        self.one('unmount', function() {
             self.app.ev.off('FocusCarInner', self.onFocusCarInner);
 
             delete self.onDragStart;
@@ -211,9 +213,22 @@
             delete self.onDragEnd;
             delete self.onClick;
             delete self.getStatusColorClass;
+
+            delete self.rttId;
+            delete self.carModel;
+            delete self.carColor;
+            delete self.carNo;
+            delete self.isSameCustomer;
+            delete self.lastName;
+            delete self.firstName;
+            delete self.userFirstName;
+            delete self.userLastName;
+
             delete self.date;
             delete self.time;
             delete self.onFocusCarInner;
+            delete self.areaCd;
+            delete self.app;
         });
     </script>
 </car-chip>

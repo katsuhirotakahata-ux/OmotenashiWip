@@ -248,6 +248,7 @@ var L30402Model;
                 src: url,
                 zidx: 999
             });
+            $('#L30402-search-input').blur();
         };
 
         /**
@@ -299,6 +300,9 @@ var L30402Model;
          * @param {string} noSeiri - 車両No
          */
         self.searchVehicle = function (noSeiri) {
+            if (typeof(noSeiri) === 'undefined' || noSeiri === null || noSeiri === '')
+                return;
+
             var p = L3Common.post(L30402Model.API.SearchVehicle, 
                 {
                     noSeiri: noSeiri

@@ -131,16 +131,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 if (row.ReturnDate == DateTime.Now.ToString("yyyyMMdd"))
                 {
                     // 引渡が当日
-                    if (row.MokutekiCode == "10" &&
-                        (row.NyusyukkoCode == "21" || row.NyusyukkoCode == "22"))
-                    {
-                        // 店内にお客様が居ない
-                        ci.status = "納";
-                    }
-                    else if (row.TAreaKb == L3Constant.DB.KB_TAREA.TENPO_OUT)
+                    if (row.TAreaKb == L3Constant.DB.KB_TAREA.TENPO_OUT)
                     {
                         // 外出中
                         ci.status = "外";
+                    }
+                    else if (row.MokutekiCode == "10" &&
+                        (row.NyusyukkoCode == "21" || row.NyusyukkoCode == "22"))
+                    {
+                        // 目的がサービスで入出庫区分が納車
+                        ci.status = "納";
                     }
                     else
                     {
@@ -153,6 +153,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     // 引渡が翌日以降
                     ci.status = "預";
                 }
+                else
+                {
+                    ci.status = "！";
+                }
+
                 // 作業状況
                 ci.workStatusCode = row.WorkStatus;
 

@@ -55,11 +55,9 @@
      * ドロップ処理
      */
     self.onDrop = function(e) {
+        e.preventUpdate = true;
         var str = e.dataTransfer.getData('text');
         var data = JSON.parse(str);
-        console.log('onDrop');
-        console.log(self.area);
-        console.log(data.fromAreaCd);
         if (self.area != data.fromAreaCd) {
             data.toAreaCd = self.area;
             self.app.ev.trigger('SelectAction', data);
@@ -120,7 +118,22 @@
     self.on('unmount', function(e) {
         self.app.ev.off('UpdateCarList', self.onUpdateCarList);
         self.app.ev.off('FocusCar', self.onFocusCar);
-        self.app.ev.off('ChangeCarList', self.onChangeCarList);
+        if (self.fix) {
+            self.app.ev.off('ChangeCarList', self.onChangeCarList);
+        }
+
+        delete self.onDrag;
+        delete self.onDrop;
+        delete self.onUpdateCarList;
+        delete self.onChangeCarList;
+        delete self.onFocusCar;
+
+        delete self.area;
+        delete self.areaName;
+        delete self.cars;
+        delete self._comp;
+        delete self.fix;
+        delete self.app;
     });
     </script>
 </car-chip-list>

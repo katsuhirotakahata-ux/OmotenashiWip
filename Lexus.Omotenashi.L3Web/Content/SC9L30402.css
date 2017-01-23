@@ -117,6 +117,7 @@
 .L30402-flex-center {
     display: flex;
     justify-content: center;
+    align-items: center;
 }
 
 .L30402-list-container {
@@ -131,4 +132,11 @@
 }
 
 .L30402-scroll-btn {
+}
+
+#L30402-search-input:valid {
+}
+
+#L30402-search-input:invalid {
+    border-color: red;
 }

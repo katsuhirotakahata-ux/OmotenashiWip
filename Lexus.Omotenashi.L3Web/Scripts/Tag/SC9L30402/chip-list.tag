@@ -205,25 +205,37 @@
         clearInterval(self._scrollDownTimer);
     };
 
-    self.on('updated', function() {
+    self.onUpdated = function() {
+        if (self.updateScroll())
+            self.update();
+    };
+    self.on('updated', self.onUpdated);
+
+    self.onUpdate = function(e) {
+        if (self.updateScroll())
+            self.update();
+    };
+    self.on('update', self.onUpdate);
+
+    /**
+     * タグ更新
+     */
+    self.one('mount', function(e) {
         if (self.updateScroll())
             self.update();
     });
 
-    self.on('update', function(e) {
-        if (self.updateScroll())
-            self.update();
-    });
+    /**
+     */
+    self.one('unmount', function(e) {
+        self.off('update', self.onUpdate);
+        self.off('updated', self.onUpdated);
 
-    self.on('mount', function(e) {
-        if (self.updateScroll())
-            self.update();
-    });
+        delete self.onUpdated;
 
-    self.on('unmount', function(e) {
-        self.off('mount');
-        self.off('update');
-        self.off('updated');
+        delete self.width;
+        delete self.isScrollUp;
+        delete self.isScrollDown;
     });
 
     self.updateScroll();
