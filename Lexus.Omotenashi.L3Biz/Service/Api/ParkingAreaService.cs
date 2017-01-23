@@ -104,6 +104,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 回送指示履歴テーブルにカラム挿入
             InsertKaisoMoveHistory(ck, arg, vehicleInfo);
 
+            ServiceContext.L3PushNotify.SendNotifyVehiclePos(FUNC_ID, ck, arg.VclCd);
+
             return ReturnCode.SUCCESS;
         }
 

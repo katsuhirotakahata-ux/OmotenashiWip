@@ -112,6 +112,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.MJ_UMOKUTEKI,
                         L225T.MJ_RTMOKUTEKI,
 
+                        L101T.CD_MOKUTEKI,
                         L101T.CD_NYUSYUKKO
                       FROM
                         TVWL306T L306T
@@ -132,12 +133,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       LEFT JOIN
                         TVWL101T L101T
                       ON
-                        L101T.CD_YOYAKU = L225T.CD_YOYAKU
+                            L101T.CD_VCL     = L306T.CD_VCL
+                        AND L101T.DD_HKYOTEI = :today
                       WHERE
                             L306T.CD_KAISYA = :kaisya
                         AND L306T.CD_PAREA  IN ( " + string.Join(", ", parea.Select(s => "'" + s + "'")) + " )";
                 cmd.Parameters.Add(new OracleParameter(":kaisya", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":notDel", L3Constant.DB.KB_DELETE.NO_DELETE));
+                cmd.Parameters.Add(new OracleParameter(":today", DateTime.Now.ToString("yyyyMMdd")));
 
                 using (var dt = new DataTable())
                 {

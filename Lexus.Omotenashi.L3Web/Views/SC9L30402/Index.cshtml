@@ -31,6 +31,7 @@
         L30402Model.API.GetAreaData = '@Url.Action("GetAreaData")';
         L30402Model.API.GetKaisoList = '@Url.Action("GetKaisoList")';
         L30402Model.API.SearchVehicle = '@Url.Action("SearchVehicle")';
+        L30402Model.API.GetPushNotificationInfo = '@Url.Action("GetPushNotificationInfo")';
 
         L30402Model.Setting.Screen.Detail = '@Url.Action("Index", "SC9L30303")';    // お客様詳細画面
         L30402Model.Setting.Screen.Setting = '@Url.Action("Index", "SC9L30403")';    // 駐車不可台数設定画面
@@ -69,7 +70,7 @@
         </div>
         <!-- 選択エリア -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 29.5%;">
-            <car-chip-list id="L30402-select-area-tag" area="01" width="652" fix="false"/>
+            <car-chip-list id="L30402-select-area-tag" area="" width="652" fix="false"/>
         </div>
         <!-- 固定エリア -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 18.5%;">

@@ -66,21 +66,25 @@
         var self = this;
         self.app = riot.mixin('App');
         self.areaCd = opts.area;
-        var area = app.areas[opts.area];
+        var area = self.app.areas[opts.area];
         self.areaName = area.areaName;
-        self.rest = area.rest;
 
-        switch(area.vacant) {
-            case '2':
-                self.capacityClass = 'L30402-capacity-normal';
-                break;
-            case '1':
-                self.capacityClass = 'L30402-capacity-warning';
-                break;
-            case '0':
-                self.capacityClass = 'L30402-capacity-over';
-                break;
-        }
+        self.refresh = function() {
+            var area = self.app.areas[opts.area];
+            self.rest = area.rest;
+
+            switch(area.vacant) {
+                case '2':
+                    self.capacityClass = 'L30402-capacity-normal';
+                    break;
+                case '1':
+                    self.capacityClass = 'L30402-capacity-warning';
+                    break;
+                case '0':
+                    self.capacityClass = 'L30402-capacity-over';
+                    break;
+            }
+        };
 
         self.onDrag = function(e) {
             if (e.preventDefault)
@@ -101,5 +105,11 @@
                 parea: self.opts.area
             });
         };
+
+        self.on('update', function() {
+            self.refresh();            
+        });
+
+        self.refresh();
     </script>
 </area-chip>

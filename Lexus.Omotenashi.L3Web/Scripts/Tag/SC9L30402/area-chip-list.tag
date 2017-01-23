@@ -30,6 +30,9 @@
         return self.app.areas[a].order - self.app.areas[b].order;
     });
 
+    /**
+     * 駐車エリア一覧更新
+     */
     self.app.ev.on('UpdateAreaList', function(arg) {
         self.update();
     });

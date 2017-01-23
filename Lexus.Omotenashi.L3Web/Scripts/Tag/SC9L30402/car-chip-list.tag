@@ -76,6 +76,7 @@
     self.app.ev.on('UpdateCarList', self.onUpdateCarList);
 
     /**
+     * 指定チップフォーカスイベントハンドラ
      */
     self.onFocusCar = function(arg) {
         var upd = function(vclId) {

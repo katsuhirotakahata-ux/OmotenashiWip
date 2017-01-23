@@ -129,6 +129,25 @@ var L30402Model;
         // アプリケーションデータ設定
         self.app = app;
 
+        /**
+         * Ajax[GET]通信をします
+         * @param {string} url - 取得URL
+         * @param {function} successCallback - 成功時コールバック
+         * @param {function} errorcallback - 失敗時コールバック
+         */
+        self._get = function (url) {
+            var promise = $.ajax({
+                url: url + '?_=' + (new Date()).getTime(),
+                contentType: 'application/json; charset=utf-8',
+                type: 'GET',
+                async: true
+            });
+            promise.always(function () {
+                self.log.info('0000', 'GET:' + url);
+            });
+            return promise;
+        };
+
         /*
          * 全データ更新
          */
@@ -220,7 +239,6 @@ var L30402Model;
          */
         self.popupSearch = function (seiriNo) {
             gPushQueue.StopMonitor();
-            // TODO: 車両検索
             var url = L30402Model.Setting.Screen.Search +
                 '?NoNoseiri=' + seiriNo;
             L3Common.openPopup({
@@ -288,7 +306,10 @@ var L30402Model;
             p.done(function (response) {
                 if (response != null) {
                     if (response.length == 1) {
-                        self.app.ev.trigger('FocusCar', response[0]);
+                        var p = biz.updateAreaData([response[0].parea]);
+                        p.done(function() {
+                            self.app.ev.trigger('FocusCar', response[0]);
+                        });
                     }
                     else if (response.length > 1) {
                         biz.popupSearch(noSeiri);
@@ -443,6 +464,45 @@ $(function () {
             return L30402.FUNC_ID + '@' + L30402Model.Setting.CdKaisya + L30402Model.Setting.CdTenpo;
         };
     }
+
+    // キュー監視間隔
+    gPushQueue.pushIntervalTimer = 100;
+    // メッセージキューコールバックを設定
+    gPushQueue.SetPopCallBack(function (pushData) {
+        pushData.forEach(function (elm) {
+            biz.log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para);
+            switch (elm.id) {
+                case L30402.NOTIFY_ID.ids.VISITOR_RECEPTION:            // 来店受付通知
+                case L30402.NOTIFY_ID.ids.VEHICLE_AREA_UPDATE:          // 車両エリア更新
+                case L30402.NOTIFY_ID.ids.VEHICLE_KAISO_ORDER:          // 回送指示
+                case L30402.NOTIFY_ID.ids.VEHICLE_DISABLE_AMOUNT_SET:   // 駐車不可台数設定
+                case L30402.NOTIFY_ID.ids.VEHICLE_WORK_STATUS:          // 作業状況更新
+                case L30402.NOTIFY_ID.ids.VEHICLE_DELIVERY:             // 納車
+                case L30402.NOTIFY_ID.ids.VISITOR_MODIFY_USER:          // 使用者変更通知
+                case L30402.NOTIFY_ID.ids.VISITOR_CANCEL_NOT_NOTIFY:    // 非通知設定
+                    // 全体更新
+                    var p = biz.updateAll();
+                    break;
+                default:
+                    // 全体更新
+                    var p = biz.updateAll();
+                    break;
+            }
+        });
+    });
+    var d = biz._get(L30402Model.API.GetPushNotificationInfo);
+    d.done(function (data, status, xhr) {
+        L30402.NOTIFY_ID = data;
+
+        // 監視対象IDを設定
+        var pushIds = [];   // IDリスト
+        for (var notify in L30402.NOTIFY_ID.ids) {
+            pushIds.push(L30402.NOTIFY_ID.ids[notify]);
+        }
+        gPushQueue.SetPushAbleId(pushIds);
+        // PUSH通知キュー監視開始
+        gPushQueue.StartMonitor();
+    });
 
     var p = biz.updateAll();
     p.done(function () {

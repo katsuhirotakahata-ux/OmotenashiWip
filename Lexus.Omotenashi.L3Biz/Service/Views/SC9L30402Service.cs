@@ -131,7 +131,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 if (row.ReturnDate == DateTime.Now.ToString("yyyyMMdd"))
                 {
                     // 引渡が当日
-                    if (string.IsNullOrEmpty(row.TAreaKb))
+                    if (row.MokutekiCode == "10" &&
+                        (row.NyusyukkoCode == "21" || row.NyusyukkoCode == "22"))
                     {
                         // 店内にお客様が居ない
                         ci.status = "納";

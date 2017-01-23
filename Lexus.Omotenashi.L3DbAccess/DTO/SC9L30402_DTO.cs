@@ -161,6 +161,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
             #endregion
             #region TVWL101T
             /// <summary>
+            /// 来店目的コード
+            /// </summary>
+            [Column("CD_NYUSYUKKO")]
+            public string MokutekiCode { get; set; }
+            /// <summary>
             /// 入出庫区分コード
             /// </summary>
             [Column("CD_NYUSYUKKO")]
