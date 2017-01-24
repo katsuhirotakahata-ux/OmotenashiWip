@@ -192,8 +192,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                         targetWorkStatusArray = new string[] { L3Constant.DB.CD_STTSWORK.WIPE };
                         break;
                     case L3Constant.DB.CD_STTSWORK.WIPE: // 拭上中
-                        specifiedKbPAreaArray = new string[] { L3Constant.DB.KB_PAREA.NOSYA };
-                        targetWorkStatusArray = new string[] { L3Constant.DB.CD_STTSWORK.WIPE };
+                        specifiedKbPAreaArray = new string[] { L3Constant.DB.KB_PAREA.PARKING, L3Constant.DB.KB_PAREA.WAIT, L3Constant.DB.KB_PAREA.WORK, L3Constant.DB.KB_PAREA.STOLE };
+                        targetWorkStatusArray = new string[] { L3Constant.DB.CD_STTSWORK.COMPLETE, L3Constant.DB.CD_STTSWORK.COMPLETE, L3Constant.DB.CD_STTSWORK.COMPLETE, L3Constant.DB.CD_STTSWORK.COMPLETE};
                         break;
                     default:
                         return null; // 変更なし
@@ -270,7 +270,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             //  2値がNullを含む場合や上記の条件を満たさない場合、「拭上中」を返す
             if (dto.dtLastwash == null ||
                 dto.dtServcend == null ||
-                dto.dtLastwash >= dto.dtServcend)
+                dto.dtLastwash < dto.dtServcend)
             {
                 return L3Constant.DB.CD_STTSWORK.WIPE;
             }
