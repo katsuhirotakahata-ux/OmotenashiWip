@@ -330,9 +330,18 @@ var L30402Model;
                 });
             p.done(function (response) {
                 if (response != null) {
+                    var deliveryArea = '11';
+                    for (var k in app.areas) {
+                        if (app.areas[k].areaKb == '03') {
+                            deliveryArea = k;
+                        }
+                    }
                     if (response.length == 1) {
+                        if (L3Common.isNullOrEmpty(response[0].parea)) {
+                            response[0].parea = deliveryArea;
+                        }
                         var p = biz.updateAreaData([response[0].parea]);
-                        p.done(function() {
+                        p.done(function () {
                             self.app.ev.trigger('FocusCar', response[0]);
                         });
                     }

@@ -94,6 +94,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             else
             {
                 ViewBag.Detail = false;
+                ViewBag.RttId = string.Empty;
+                ViewBag.ChipNo = string.Empty;
             }
 
             // エラーメッセージ

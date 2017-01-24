@@ -50,6 +50,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                   DT_KOSIN      = SYSTIMESTAMP,
                   CD_KSNSYA     = :CD_KSNSYA,
                   CD_KSNKINO    = :CD_KSNKINO,
+                  CD_PAREA      = NULL,
                   CD_PANOUSYA   =
                     (SELECT
                        CD_PAREA

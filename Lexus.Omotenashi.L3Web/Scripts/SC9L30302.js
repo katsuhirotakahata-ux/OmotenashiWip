@@ -1340,7 +1340,7 @@ $(function () {
     /**
      * 詳細表示フラグが有効な場合はポップアップを表示
      */
-    if (L30302Model.Setting.Detail) {
+    if (L30302Model.Setting.Detail == 'True') {
         biz.popupVisitorDetail(L30302Model.Setting.CdKaisya,
             L30302Model.Setting.CdTenpo,
             L30302Model.Setting.RttId,
