@@ -2,7 +2,7 @@
 /*=======================================================
 base */
 #ContentsArea{
-    background: url('../Image/SC9L20115/0985_background.png') no-repeat center;
+    background: url('../Image/SC9L20115/background.png') no-repeat center;
     width: 1920px;
     height: 1080px;
 }
@@ -83,7 +83,7 @@ andon */
 }
 
 .visitNotifyAndon{
-    background-image:url("../Image/SC9L20115/0011_来店数BOX.png"); 
+    background-image:url("../Image/SC9L20115/raitenCountBox.png"); 
     background-repeat: no-repeat;
     background-size: 653px 101px;
     position: fixed;
@@ -219,7 +219,7 @@ andon */
 }
 
 #MngBtnAdd{
-  background-image: url("../Image/SC9L20115/0044_追加.png");
+  background-image: url("../Image/SC9L20115/add.png");
   position: fixed;
   left: 1442px;
   top: 121px;
@@ -228,7 +228,7 @@ andon */
 }
 
 #MngBtnCarWash{
-  background-image: url("../Image/SC9L20115/0050_洗車待ち時間.png");
+  background-image: url("../Image/SC9L20115/waitTime.png");
   position: fixed;
   left: 1576px;
   top: 121px;
@@ -237,7 +237,7 @@ andon */
 }
 
 #MngBtnNofSet{
-  background-image: url("../Image/SC9L20115/0057_非通知設定.png");
+  background-image: url("../Image/SC9L20115/noNotifySetting.png");
   position: fixed;
   left: 1732px;
   top: 121px;
@@ -361,7 +361,7 @@ visitNotifyList */
     top: 253px;
     width: 48px;
     height: 48px;
-    background: url("../Image/SC9L20115/0405_printer.png") no-repeat center;
+    background: url("../Image/SC9L20115/printer.png") no-repeat center;
     cursor:pointer;
 }
 
@@ -371,7 +371,7 @@ visitNotifyList */
     top: 254px;
     width: 47px;
     height: 47px;
-    background: url("../Image/SC9L20115/0409_setting.png") no-repeat center;
+    background: url("../Image/SC9L20115/setting.png") no-repeat center;
     cursor:pointer;
 }
 
@@ -1077,7 +1077,8 @@ andon */
 }
 
 .faceChipNonNotifyBtn{
-    background-image: url("../Image/SC9L20115/0392_非通知ボタン.png");
+    background-image: url("../Image/SC9L20115/noNotifyBtn.png");
+    background-size:102% 102%;
     position: fixed;
     left: 118px;
     top: 945px;
@@ -1086,12 +1087,13 @@ andon */
     border-style: solid;
     border-width: 1px;
     border-color: rgb(15, 15, 15);
-    border-radius: 3px;
+    border-radius: 5px;
     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 
 .faceChipNonNotifyListBtn{
-    background-image: url("../Image/SC9L20115/0409_setting.png");
+    background-image: url("../Image/SC9L20115/setting.png");
+    background-size:102% 102%;
     position: fixed;
     left: 298px;
     top: 945px;
@@ -1100,7 +1102,7 @@ andon */
     border-style: solid;
     border-width: 1px;
     border-color: rgb(15, 15, 15);
-    border-radius: 3px;
+    border-radius: 5px;
     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 
@@ -1133,7 +1135,7 @@ andon */
     top: -12px;
     width: 26px;
     height: 26px;
-    background-image:url("../Image/SC9L20115/0386_FaceDel.png");
+    background-image:url("../Image/SC9L20115/faceDel.png");
 }
 
 .faceChipBookImg{
