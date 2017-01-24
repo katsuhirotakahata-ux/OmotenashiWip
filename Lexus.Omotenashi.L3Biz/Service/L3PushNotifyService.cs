@@ -390,6 +390,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
         }
 
+        #region 人管理に関係するPush通知
+
         /// <summary>
         /// 応対SC紐づけ通知
         /// </summary>
@@ -649,6 +651,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
         #endregion
 
+        #endregion
+
+        #region 車管理に関係するPush通知
+
         /// <summary>
         /// 車両エリア更新
         /// </summary>
@@ -663,6 +669,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             param[PushNotify.VCL_ID] = vclId.ToString();
             return SendNotify(pushId, funcId, ck, param);
         }
+
+        #endregion
 
         /// <summary>
         /// 共通通知処理
