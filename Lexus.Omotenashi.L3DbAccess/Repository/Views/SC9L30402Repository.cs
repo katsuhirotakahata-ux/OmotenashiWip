@@ -52,6 +52,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       SELECT
                         MJ_PANAMEP,
                         CD_PAREA,
+                        KB_PAREA,
                         KB_DISPCAPA,
                         NU_CAPACITY,
                         NU_DISABLE,
@@ -136,8 +137,87 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             L101T.CD_VCL     = L306T.CD_VCL
                         AND L101T.DD_HKYOTEI = :today
                       WHERE
-                            L306T.CD_KAISYA = :kaisya
-                        AND L306T.CD_PAREA  IN ( " + string.Join(", ", parea.Select(s => "'" + s + "'")) + " )";
+                            L306T.CD_KAISYA   = :kaisya
+                        AND L306T.DT_DELIVERY IS NULL
+                        AND L306T.CD_PAREA    IN ( " + string.Join(", ", parea.Select(s => "'" + s + "'")) + " )";
+                cmd.Parameters.Add(new OracleParameter(":kaisya", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":notDel", L3Constant.DB.KB_DELETE.NO_DELETE));
+                cmd.Parameters.Add(new OracleParameter(":today", DateTime.Now.ToString("yyyyMMdd")));
+
+                using (var dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    foreach (var row in dt.AsEnumerable())
+                    {
+                        var dto = new SC9L30402_DTO.VehicleData();
+                        CommonUtil.SetDTOValueFromDataTable(dto, row);
+                        yield return dto;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 納車済車両情報取得
+        /// </summary>
+        /// <returns></returns>
+        public IEnumerable<SC9L30402_DTO.VehicleData> GetDeliveredData(string kaisyaCd)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 駐車場エリア情報取得
+                      SELECT
+                        L306T.CD_VCL,
+                        L306T.CD_RTT,
+                        L306T.CD_PAREA,
+                        L306T.CD_STTSWORK,
+                        L306T.KB_KAISOST,
+                        L306T.DT_KSIJI,
+                        L306T.CD_KASYAIN,
+
+                        L301M.KB_TAREA,
+
+                        L225T.MJ_SYASYU,
+                        L225T.MJ_COLOR,
+                        L225T.NO_NOSEIRI,
+                        L225T.KN_OKYAKUSE,
+                        L225T.KN_OKYAKUME,
+                        L225T.KN_SIYOSEI,
+                        L225T.KN_SIYOMEI,
+                        L225T.DD_UMODORI,
+                        L225T.TM_UMODORI,
+                        L225T.MJ_UMOKUTEKI,
+                        L225T.MJ_RTMOKUTEKI,
+
+                        L101T.CD_MOKUTEKI,
+                        L101T.CD_NYUSYUKKO
+                      FROM
+                        TVWL306T L306T
+                      LEFT JOIN
+                        TVWL225T L225T
+                      ON
+                        L306T.CD_RTT = L225T.CD_RTT
+                      LEFT JOIN
+                        TVWL310T L310T
+                      ON
+                            L310T.CD_RTT    = L306T.CD_RTT
+                        AND L310T.KB_DELETE = :notDel
+                        AND L310T.DD_TAITEN IS NULL
+                      LEFT JOIN
+                        TVWL301M L301M
+                      ON
+                        L301M.CD_TAREA = L310T.CD_TAREA
+                      LEFT JOIN
+                        TVWL101T L101T
+                      ON
+                            L101T.CD_VCL     = L306T.CD_VCL
+                        AND L101T.DD_HKYOTEI = :today
+                      WHERE
+                            L306T.CD_KAISYA   = :kaisya
+                        AND L306T.DT_DELIVERY >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                        AND L306T.DT_DELIVERY <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')";
                 cmd.Parameters.Add(new OracleParameter(":kaisya", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":notDel", L3Constant.DB.KB_DELETE.NO_DELETE));
                 cmd.Parameters.Add(new OracleParameter(":today", DateTime.Now.ToString("yyyyMMdd")));

@@ -66,9 +66,53 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 var item = pi.Single(i => i.CdArea == row.PAreaCd);
                 var res = new SC9L30402Model.AreaInfo(row.AreaName, row.PAreaCd, item.EmptyCount);
-                res.vacant = item.VacantKb;
+                res.areaKb = row.PAreaKb;
+                res.dispCapa = row.DispCapa;
                 res.order = row.DispOrder;
+                res.vacant = item.VacantKb;
+                
                 yield return res;
+            }
+        }
+
+        /// <summary>
+        /// ステータス
+        /// </summary>
+        /// <param name="returnDate"></param>
+        /// <param name="kbTArea"></param>
+        /// <returns></returns>
+        private string GetDeliveryStateString(string returnDate, string kbTArea, string mokutekiCode, string inOutCode)
+        {
+            var fmt = "yyyyMMdd";
+            
+            if (returnDate == DateTime.Now.ToString(fmt))
+            {
+                // 引渡が当日
+                if (kbTArea == L3Constant.DB.KB_TAREA.TENPO_OUT)
+                {
+                    // 外出中
+                    return PgConst.Vehicle.StatusString.OUTSIDE;
+                }
+                else if (mokutekiCode == "10" &&
+                    (inOutCode == "21" || inOutCode == "22"))
+                {
+                    // 目的がサービスで入出庫区分が納車
+                    return PgConst.Vehicle.StatusString.DELIVERY;
+                }
+                else
+                {
+                    // 待ち
+                    return PgConst.Vehicle.StatusString.WAIT;
+                }
+            }
+            else if (!string.IsNullOrEmpty(returnDate) && Int32.Parse(returnDate) > Int32.Parse(DateTime.Now.ToString(fmt)))
+            {
+                // 引渡が翌日以降
+                return PgConst.Vehicle.StatusString.KEEP;
+            }
+            else
+            {
+                return PgConst.Vehicle.StatusString.NONE;
             }
         }
 
@@ -127,36 +171,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     ci.returnDate = null;
                 }
 
-                // ステータス
-                if (row.ReturnDate == DateTime.Now.ToString("yyyyMMdd"))
-                {
-                    // 引渡が当日
-                    if (row.TAreaKb == L3Constant.DB.KB_TAREA.TENPO_OUT)
-                    {
-                        // 外出中
-                        ci.status = "外";
-                    }
-                    else if (row.MokutekiCode == "10" &&
-                        (row.NyusyukkoCode == "21" || row.NyusyukkoCode == "22"))
-                    {
-                        // 目的がサービスで入出庫区分が納車
-                        ci.status = "納";
-                    }
-                    else
-                    {
-                        // 待ち
-                        ci.status = "待";
-                    }
-                }
-                else if (!string.IsNullOrEmpty(row.ReturnDate) && Int32.Parse(row.ReturnDate) > Int32.Parse(DateTime.Now.ToString("yyyyMMdd")))
-                {
-                    // 引渡が翌日以降
-                    ci.status = "預";
-                }
-                else
-                {
-                    ci.status = "！";
-                }
+                ci.status = GetDeliveryStateString(row.ReturnDate, row.TAreaKb, row.MokutekiCode, row.NyusyukkoCode);
 
                 // 作業状況
                 ci.workStatusCode = row.WorkStatus;
@@ -172,6 +187,75 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
 
             return dict;
+        }
+
+        /// <summary>
+        /// 納車済車両リスト取得
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="areaCds"></param>
+        /// <returns></returns>
+        public IEnumerable<SC9L30402Model.CarInfo> GetDeliveredData(CommonKey ck)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var dict = new Dictionary<string, IList<SC9L30402Model.CarInfo>>();
+
+            var res = DbContext.SC9L30402.GetDeliveredData(ck.KaisyaCd);
+            return res.Select(row =>
+            {
+                var ci = new SC9L30402Model.CarInfo();
+
+                ci.carId = row.VehicleId;
+                ci.rttId = row.CdRtt;
+                ci.isSameCustomer = row.IsSameCustomer ?? "1";
+                ci.firstName = row.CustomerMei;
+                ci.lastName = row.CustomerSei;
+                ci.userFirstName = row.UserMei;
+                ci.userLastName = row.UserSei;
+                ci.carModel = Util.GetShortenVehicleModelName(row.CarModel) ?? "--";
+                ci.carColor = row.CarColor ?? "--";
+                ci.carNo = row.CarNumber ?? "----";
+                if (!string.IsNullOrEmpty(row.Umokuteki))
+                {
+                    ci.purpose = row.Umokuteki;
+                }
+                else if (!string.IsNullOrEmpty(row.Rtmokuteki))
+                {
+                    ci.purpose = row.Rtmokuteki.Split('/')[0];
+                }
+                else
+                {
+                    ci.purpose = "--";
+                }
+
+                // 引渡予定日時
+                DateTime dt = DateTime.MaxValue;
+                if (DateTime.TryParseExact(row.ReturnDate + row.ReturnTime,
+                    "yyyyMMddHHmm",
+                    new CultureInfo("ja-JP"),
+                    DateTimeStyles.None,
+                    out dt))
+                {
+                    ci.returnDate = dt;
+                }
+                else
+                {
+                    ci.returnDate = null;
+                }
+
+                ci.status = GetDeliveryStateString(row.ReturnDate, row.TAreaKb, row.MokutekiCode, row.NyusyukkoCode);
+
+                // 作業状況
+                ci.workStatusCode = row.WorkStatus;
+
+                ci.orderDate = row.KaisoSijiDate.ToString("yyyy/MM");
+                ci.orderTime = row.KaisoSijiDate.ToString("HH:mm");
+                ci.redirectTime = "12:" + 0.ToString().PadLeft(2, '0');
+                ci.staffName = row.KaisoSyain;
+
+                return ci;
+            });
         }
 
         /// <summary>

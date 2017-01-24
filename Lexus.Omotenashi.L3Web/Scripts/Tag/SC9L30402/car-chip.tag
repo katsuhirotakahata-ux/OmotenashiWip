@@ -170,6 +170,7 @@
                 lastName: self.lastName,
                 firstName: self.firstName,
                 fromAreaCd: self.areaCd,
+                fromAreaKb: self.app.areas[self.areaCd].areaKb,
                 fromAreaName: self.app.areas[self.areaCd].areaName
             }
             e.dataTransfer.setData('text', JSON.stringify(data));
@@ -194,16 +195,25 @@
 
         self.onFocusCarInner =  function(vclId) {
             if (self.carId == vclId) {
-                $(self.root).find('div.L30402-car-chip').addClass('L30402-focus')
-                var offset = self.root.offsetTop;
-                self.root.parentElement.scrollTop = offset;
+                var elm = $(self.root).find('div.L30402-car-chip');
+                elm.addClass('L30402-focus')
+/*
+                // 要素の位置
+                var pos = elm.position().top;
+                // 最大値
+                var rest = self.root.parentElement.scrollHeight - self.root.parentElement.clientHeight;
+                // スクロール先が最大値を超えないように調整
+                var m = Math.min(pos, rest);
+                $(self.root.parentElement).animate({scrollTop: m});
+*/
+                elm.get(0).scrollIntoView();
                 self.update();
                 setTimeout(function() {
-                    $(self.root).find('div.L30402-car-chip').removeClass('L30402-focus')
+                    elm.removeClass('L30402-focus')
                 }, 4000);
             }
         };
-        self.app.ev.on('FocusCarInner', self.onFocusCarInner);
+        self.parent.parent.ev.on('FocusCarInner', self.onFocusCarInner);
 
         self.one('unmount', function() {
             self.app.ev.off('FocusCarInner', self.onFocusCarInner);

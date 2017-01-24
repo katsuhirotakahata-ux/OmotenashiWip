@@ -7,6 +7,7 @@ using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
@@ -76,6 +77,15 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         [HttpPost]
+        public ActionResult GetDeliveredData()
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            return Json(Context.SC9L30402.GetDeliveredData(ck));
+        }
+
+        [HttpPost]
         public ActionResult GetKaisoList()
         {
             var ck = CreateCommonKey();
@@ -91,6 +101,40 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
             var res = Context.SC9L30402.SearchVehicle(ck, noSeiri);
+
+            return Json(res);
+        }
+
+        /// <summary>
+        /// 納車登録
+        /// </summary>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult Delivery(string vclId)
+        {
+            var ck = CreateCommonKey();
+            var rd = new RegistDeliveredCar();
+            rd.VclCd = decimal.Parse(vclId);
+            rd.ZaitenKbn = "1";
+            var res = Context.vehicleDelivery.Set(ck, rd);
+
+            return Json(res);
+        }
+
+        /// <summary>
+        /// 納車キャンセル
+        /// </summary>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult CancelDelivery(string vclId)
+        {
+            var ck = CreateCommonKey();
+            var rd = new RegistDeliveredCar();
+            rd.VclCd = decimal.Parse(vclId);
+            rd.ZaitenKbn = "0";
+            var res = Context.vehicleDelivery.Set(ck, rd);
 
             return Json(res);
         }

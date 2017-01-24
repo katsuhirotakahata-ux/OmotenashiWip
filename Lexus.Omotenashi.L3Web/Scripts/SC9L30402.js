@@ -194,6 +194,19 @@ var L30402Model;
                     self.app.ev.trigger('UpdateCarList', item);
                 });
             });
+
+            for (var i = 0; i < areas.length; i++) {
+                var key = areas[i];
+                if (app.areas[key].areaKb == '03') {
+                    var q = L3Common.post(L30402Model.API.GetDeliveredData);
+                    q.done(function (res) {
+                        app.areas[key].carList = res;
+                        self.app.ev.trigger('UpdateCarList', key);
+                    });
+                    return $.when(p, q);
+                }
+            }
+            
             return p;
         };
 
@@ -332,6 +345,18 @@ var L30402Model;
                 }
             });
         };
+
+        self.delivery = function(arg) {
+            var p = L3Common.post(L30402Model.API.Delivery, {
+                vclId: arg.carId
+            });
+        };
+
+        self.cancelDelivery = function (arg) {
+            var p = L3Common.post(L30402Model.API.CancelDelivery, {
+                vclId: arg.carId
+            });
+        };
     };
 })();
 
@@ -445,14 +470,15 @@ var RedirectInfo = function() {
  * アプリケーションデータ格納オブジェクト
  */
 var app = {
-    areas: { },
-    redirects: []
+    /**
+     * 駐車場
+     */
+    areas: {},
+    /**
+     * 回送車
+     */
+    redirects: [],
 };
-
-/**
- * ステータス文字
- */
-var statuses = [ '待', '預', '外', '納' ];
 
 /**
  * ページ読み込み完了時処理
@@ -574,5 +600,19 @@ $(function () {
      */
     app.ev.on('SelectAction', function (arg) {
         biz.popupOperationSelect(arg.carId, arg.fromAreaCd, arg.toAreaCd);
+    });
+
+    /**
+     * 納車
+     */
+    app.ev.on('Delivery', function (arg) {
+        biz.delivery(arg);
+    });
+
+    /**
+     * 納車キャンセル
+     */
+    app.ev.on('CancelDelivery', function (arg) {
+        biz.cancelDelivery(arg);
     });
 });

@@ -12,7 +12,7 @@
         display: flex;
         flex: 0 0 auto;
         flex-direction: row;
-        height: 62px;
+        height: 58px;
     }
 
     .L30402-capacity {
@@ -68,21 +68,29 @@
         self.areaCd = opts.area;
         var area = self.app.areas[opts.area];
         self.areaName = area.areaName;
+        self.areaKb = area.areaKb;
+        self.dispCapa = area.dispCapa;
 
         self.refresh = function() {
             var area = self.app.areas[opts.area];
-            self.rest = area.rest;
+            if (self.dispCapa == '0') {
+                self.rest = area.rest;
 
-            switch(area.vacant) {
-                case '2':
-                    self.capacityClass = 'L30402-capacity-normal';
-                    break;
-                case '1':
-                    self.capacityClass = 'L30402-capacity-warning';
-                    break;
-                case '0':
-                    self.capacityClass = 'L30402-capacity-over';
-                    break;
+                switch(area.vacant) {
+                    case '2':
+                        self.capacityClass = 'L30402-capacity-normal';
+                        break;
+                    case '1':
+                        self.capacityClass = 'L30402-capacity-warning';
+                        break;
+                    case '0':
+                        self.capacityClass = 'L30402-capacity-over';
+                        break;
+                }
+            }
+            else {
+                self.rest = '∞';
+                self.capacityClass = 'L30402-capacity-normal';
             }
         };
 
@@ -96,7 +104,15 @@
             var data = JSON.parse(str);
             if (self.areaCd != data.fromAreaCd) {
                 data.toAreaCd = self.areaCd;
-                self.app.ev.trigger('SelectAction', data);
+                if (self.areaKb == '03') {
+                    self.app.ev.trigger('Delivery', data);
+                }
+                else if (data.fromAreaKb == '03') {
+                    self.app.ev.trigger('CancelDelivery', data);
+                }
+                else {
+                    self.app.ev.trigger('SelectAction', data);
+                }
             }
         };
 

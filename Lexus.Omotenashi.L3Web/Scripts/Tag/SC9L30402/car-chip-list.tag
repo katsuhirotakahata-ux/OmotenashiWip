@@ -22,6 +22,7 @@
     self.area = opts.area;
     self.width = opts.width;
     self.areaName = self.app.areas[self.area].areaName;
+    self.ev = riot.observable();    // 子要素へのイベント通知用observable
     if (opts.fix == 'true')
         self.fix = true;
     else if (opts.fix == 'false')
@@ -60,7 +61,15 @@
         var data = JSON.parse(str);
         if (self.area != data.fromAreaCd) {
             data.toAreaCd = self.area;
-            self.app.ev.trigger('SelectAction', data);
+            if (self.areaKb == '03') {
+                self.app.ev.trigger('Delivery', data);
+            }
+            else if (data.fromAreaKb == '03') {
+                self.app.ev.trigger('CancelDelivery', data);
+            }
+            else {
+                self.app.ev.trigger('SelectAction', data);
+            }
         }
     };
 
@@ -79,7 +88,23 @@
     self.onFocusCar = function(arg) {
         var upd = function(vclId) {
             self.one('updated', function() {
-                self.app.ev.trigger('FocusCarInner', arg.carId);
+                self.ev.trigger('FocusCarInner', arg.carId);
+                /*
+                var elm = $(self.root).find("car-chip[carid='" + vclId + "'] div.L30402-car-chip");
+                elm.addClass('L30402-focus');
+
+                var scrollPanel = $(self.root).find('div.L30402-chip-list-scroll');
+                var rest = scrollPanel.get(0).scrollHeight - scrollPanel.get(0).clientHeight;
+
+                var pos = Math.max(0, elm.position().top);
+
+                var m = Math.min(pos, rest);
+                scrollPanel.animate({ scrollTop: m });
+
+                setTimeout(function() {
+                    elm.removeClass('L30402-focus');
+                }, 4000);
+                */
             });
             self.update();
         };

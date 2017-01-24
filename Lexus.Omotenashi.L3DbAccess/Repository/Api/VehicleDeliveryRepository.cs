@@ -46,7 +46,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 UPDATE
                   TVWL306T
                 SET
-                  DD_DELIVERY   = SYSDATE,
+                  DT_DELIVERY   = SYSDATE,
                   DT_KOSIN      = SYSTIMESTAMP,
                   CD_KSNSYA     = :CD_KSNSYA,
                   CD_KSNKINO    = :CD_KSNKINO
@@ -79,7 +79,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                 UPDATE
                   TVWL306T
                 SET
-                  DD_DELIVERY   = null,
+                  DT_DELIVERY   = null,
                   DT_KOSIN      = SYSTIMESTAMP,
                   CD_KSNSYA     = :CD_KSNSYA,
                   CD_KSNKINO    = :CD_KSNKINO

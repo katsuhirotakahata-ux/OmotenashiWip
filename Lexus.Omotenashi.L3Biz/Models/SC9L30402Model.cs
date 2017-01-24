@@ -22,6 +22,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string areaCd { get; set; }
             /// <summary>
+            /// エリア区分
+            /// </summary>
+            public string areaKb { get; set; }
+            /// <summary>
             /// 空き台数
             /// </summary>
             public int rest { get; set; }
@@ -29,6 +33,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 表示順
             /// </summary>
             public int order { get; set; }
+            /// <summary>
+            /// キャパシティ表示区分
+            /// </summary>
+            public string dispCapa { get; set; }
             /// <summary>
             /// 空き台数区分
             /// </summary>

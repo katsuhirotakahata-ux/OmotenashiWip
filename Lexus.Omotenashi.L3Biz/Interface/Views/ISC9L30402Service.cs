@@ -24,6 +24,13 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         IDictionary<string, IList<SC9L30402Model.CarInfo>> GetAreaData(CommonKey ck, IList<string> areaCds);
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30402Model.CarInfo> GetDeliveredData(CommonKey ck);
+
+        /// <summary>
         /// 回送車リスト取得
         /// </summary>
         /// <returns></returns>

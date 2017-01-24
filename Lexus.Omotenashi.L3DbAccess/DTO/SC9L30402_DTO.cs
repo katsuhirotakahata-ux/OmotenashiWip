@@ -22,6 +22,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
             [Column("CD_PAREA")]
             public string PAreaCd { get; set; }
             /// <summary>
+            /// エリア区分
+            /// </summary>
+            [Column("KB_PAREA")]
+            public string PAreaKb { get; set; }
+            /// <summary>
             /// キャパシティ表示区分
             /// </summary>
             [Column("KB_DISPCAPA")]
