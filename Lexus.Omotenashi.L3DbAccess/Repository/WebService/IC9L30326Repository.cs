@@ -101,6 +101,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("              AND L310T.CD_TENPO    = :CD_TENPO ");
                 sql.AppendLine("              AND L310T.KB_DELETE   = :KB_DELETE ");
                 sql.AppendLine("              AND L310T.DD_TAITEN IS NULL ");
+                sql.AppendLine("              AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')");
+                sql.AppendLine("              AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')");
                 sql.AppendLine("              GROUP BY L310T.CD_KAISYA, L310T.CD_TENPO, L310T.CD_TAREA, L310T.CD_TABLENO");
                 sql.AppendLine("  ) T2 ");
                 sql.AppendLine("  ON ");
