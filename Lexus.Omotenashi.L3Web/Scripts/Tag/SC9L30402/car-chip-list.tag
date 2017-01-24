@@ -132,6 +132,7 @@
         if (self.area != arg) {
             self.area = arg;
             self.areaName = self.app.areas[self.area].areaName;
+            self.areaKb = self.app.areas[self.area].areaKb;
             self.cars = self.app.areas[self.area].carList.sort(self._comp);
             self.update();
         }

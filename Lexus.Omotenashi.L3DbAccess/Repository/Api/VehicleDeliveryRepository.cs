@@ -49,7 +49,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                   DT_DELIVERY   = SYSDATE,
                   DT_KOSIN      = SYSTIMESTAMP,
                   CD_KSNSYA     = :CD_KSNSYA,
-                  CD_KSNKINO    = :CD_KSNKINO
+                  CD_KSNKINO    = :CD_KSNKINO,
+                  CD_PANOUSYA   =
+                    (SELECT
+                       CD_PAREA
+                     FROM
+                       TVWL306T
+                     WHERE
+                           CD_KAISYA = :CD_KAISYA
+                       AND CD_VCL    = :CD_VCL)
                 WHERE
                       CD_KAISYA = :CD_KAISYA
                   AND CD_VCL    = :CD_VCL";
@@ -82,8 +90,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                   DT_DELIVERY   = null,
                   DT_KOSIN      = SYSTIMESTAMP,
                   CD_KSNSYA     = :CD_KSNSYA,
-                  CD_KSNKINO    = :CD_KSNKINO" +
-            (string.IsNullOrEmpty(dto.CdPArea) ? string.Empty : ", CD_PAREA = :CD_PAREA") +
+                  CD_KSNKINO    = :CD_KSNKINO,
+                  CD_PANOUSYA   = NULL," +
+            (string.IsNullOrEmpty(dto.CdPArea) ? "(SELECT CD_PANOUSYA FROM TVWL306T WHERE CD_KAISYA = :CD_KAISYA AND CD_VCL = :CD_VCL)" : "CD_PAREA = :CD_PAREA") +
              @" WHERE
                       CD_KAISYA = :CD_KAISYA
                   AND CD_VCL    = :CD_VCL";
