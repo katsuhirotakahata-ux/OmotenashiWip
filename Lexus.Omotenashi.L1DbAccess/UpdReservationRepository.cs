@@ -327,7 +327,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         }
 
         /// <summary>
-        /// 渡された引数をおもてなし「来店予定リストＤＢ」に更新します。
+        /// 
         /// </summary>
         /// <param name="dto">更新対象のリスト</param>
         /// <returns></returns>
@@ -373,7 +373,170 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 例外発生時はRollback
                         tx.Rollback();
                         // 例外処理のメッセージをログ出力
-                        //Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.CdSmbyoyaku));
+                        Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.CdSmbyoyaku));
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dto">更新対象のリスト</param>
+        /// <returns></returns>
+        public void UpdateReservationTanto(GetReservationBatchDTO dto)
+        {
+            try
+            {
+                this.Connection.Open();
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
+                        StringBuilder sb = new StringBuilder();
+                        DateTime strNow = DateTime.Now;
+
+                        // 
+                        // 
+                        sb.AppendLine("  UPDATE TVWL101T SET");
+                        sb.AppendLine("  TVWL101T.CD_STAFFTEN = :CD_STAFFTEN");
+                        sb.AppendLine(" ,TVWL101T.CD_STAFF = :CD_STAFF");
+                        sb.AppendLine(" ,TVWL101T.MJ_STAFFTEN = :MJ_STAFFTEN");
+                        sb.AppendLine(" ,TVWL101T.DT_KOSIN = :DT_KOSIN");
+                        sb.AppendLine(" ,TVWL101T.CD_KSNKINO = :CD_KSNKINO");
+                        sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
+                        command.CommandText = sb.ToString();
+
+                        //パラメータ構築
+                        command.Add(":CD_STAFFTEN", dto.CDSTAFF);
+                        command.Add(":CD_STAFF", dto.CDSTAFF);
+                        command.Add(":MJ_STAFFTEN", dto.MJSTAFFTEN);
+                        command.Add(":DT_KOSIN", strNow);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
+                        command.Add(":CD_YOYAKU", dto.NOYOYAKUID);
+
+                        // SQL発行
+                        int ret = this.ExecuteNonQuery(command);
+                        tx.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        // 例外処理のメッセージをログ出力
+                        Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.NOYOYAKUID));
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dto">更新対象のリスト</param>
+        /// <returns></returns>
+        public void UpdateReservationMeka(GetReservationBatchDTO dto)
+        {
+            try
+            {
+                this.Connection.Open();
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
+                        StringBuilder sb = new StringBuilder();
+                        DateTime strNow = DateTime.Now;
+
+                        // 
+                        // 
+                        sb.AppendLine("  UPDATE TVWL101T SET");
+                        sb.AppendLine("  TVWL101T.STALL_SYAIN = :STALL_SYAIN");
+                        sb.AppendLine(" ,TVWL101T.STALL_SYAINM = :STALL_SYAINM");
+                        sb.AppendLine(" ,TVWL101T.DT_KOSIN = :DT_KOSIN");
+                        sb.AppendLine(" ,TVWL101T.CD_KSNKINO = :CD_KSNKINO");
+                        sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
+                        command.CommandText = sb.ToString();
+
+                        //パラメータ構築
+                        command.Add(":STALL_SYAIN", dto.STALLSYAIN);
+                        command.Add(":STALL_SYAINM", dto.STALLSYAINM);
+                        command.Add(":DT_KOSIN", strNow);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
+                        command.Add(":CD_YOYAKU", dto.NOYOYAKUID);
+
+                        // SQL発行
+                        int ret = this.ExecuteNonQuery(command);
+                        tx.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        // 例外処理のメッセージをログ出力
+                        Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.NOYOYAKUID));
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dto">更新対象のリスト</param>
+        /// <returns></returns>
+        public void DeleteReservation(GetReservationBatchDTO dto)
+        {
+            try
+            {
+                this.Connection.Open();
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
+                        StringBuilder sb = new StringBuilder();
+                        DateTime strNow = DateTime.Now;
+
+                        // 
+                        // 
+                        sb.AppendLine("  DELETE FROM TVWL101T");
+                        sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
+                        command.CommandText = sb.ToString();
+
+                        //パラメータ構築
+                        command.Add(":STALL_SYAIN", dto.NOYOYAKUID);
+
+                        // SQL発行
+                        int ret = this.ExecuteNonQuery(command);
+                        tx.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        // 例外処理のメッセージをログ出力
+                        Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.NOYOYAKUID));
                         throw;
                     }
                 }
