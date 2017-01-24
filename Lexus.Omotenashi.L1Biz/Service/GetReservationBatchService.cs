@@ -107,18 +107,19 @@ namespace Lexus.Omotenashi.L1Biz.Service
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
 
             // 項目編集してDBに書き込む
-            foreach (GetReservationBatchDTO dto in Getlist)
+            var writeTargetList = Getlist.Where(a => a.CDSRCSYS == 1 || a.CDSRCSYS == 2 || a.CDSRCSYS == 3).ToList();
+            foreach (GetReservationBatchDTO dto in writeTargetList)
             {
                 EditDetails(strCurrentDate, GetLastest, dto, yobiList, codeKubunList, displayServiceShain);
             }
 
-            Console.WriteLine("GetReservationBatch. count:{0} ", Getlist.Count);
-            Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
+            Console.WriteLine("GetReservationBatch. count:{0} ", writeTargetList.Count);
+            Log.Info(string.Format("GetReservationBatch. count:{0} ", writeTargetList.Count));
 
-            if (Getlist.Count > 0)
+            if (writeTargetList.Count > 0)
             {
                 // SMB予約の更新日時を採取
-                GetLastest.DtLastUpdatefrom = Getlist.Max(a => a.DTKOSIN);
+                GetLastest.DtLastUpdatefrom = writeTargetList.Max(a => a.DTKOSIN);
 
                 // 最新更新日マスタを更新
                 this.DbContext.UpdLastestUpdate.UpdLastestUpdate(GetLastest);
@@ -126,6 +127,23 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 // 最新更新日をコンソール、ログ出力
                 Console.WriteLine("LastUpdate write:{0} ", GetLastest.DtLastUpdatefrom);
                 Log.Info(string.Format("LastUpdate write:{0} ", GetLastest.DtLastUpdatefrom));
+            }
+
+            var tantoList = Getlist.Where(a => a.CDSRCSYS == 4).ToList();
+            foreach (var dto in tantoList)
+            {
+                this.DbContext.Updreservation.UpdateReservationTanto(dto);
+            }
+
+            var mekaList = Getlist.Where(a => a.CDSRCSYS == 5).ToList();
+            foreach (var dto in mekaList)
+            {
+                this.DbContext.Updreservation.UpdateReservationMeka(dto);
+            }
+            var delList = Getlist.Where(a => a.CDSRCSYS == 6).ToList();
+            foreach (var dto in delList)
+            {
+                this.DbContext.Updreservation.DeleteReservation(dto);
             }
         }
 
