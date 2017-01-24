@@ -69,6 +69,9 @@
     <Compile Include="Interface\Views\ISC9L30328Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30327Service.cs" />
     <Compile Include="Interface\WebService\IIC9L30329Service.cs" />
+    <Compile Include="Interface\WebService\IIC9L30414Service.cs" />
+    <Compile Include="Models\IC9L30414RequestXmlData.cs" />
+    <Compile Include="Models\IC9L30414ResponseXmlData.cs" />
     <Compile Include="Models\SC9L30405Model.cs" />
     <Compile Include="Models\DummyLoginTestModel.cs" />
     <Compile Include="Models\IC9L30326AreaInfoData.cs" />
@@ -115,6 +118,7 @@
     <Compile Include="Service\Views\SC9L30328Service.cs" />
     <Compile Include="Service\WebService\IC9L30327Service.cs" />
     <Compile Include="Service\WebService\IC9L30329Service.cs" />
+    <Compile Include="Service\WebService\IC9L30414Service.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">

@@ -70,7 +70,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("       L225T.CD_KAISYA    = :CD_KAISYA ");
             sb.AppendLine("   AND L225T.CD_TENPO     = :CD_TENPO ");
             sb.AppendLine("   AND L306T.CD_STTSWORK <> :CD_STTSWORK_FINISH ");
-            sb.AppendLine("   AND L306T.DD_DELIVERY IS NULL ");
+            sb.AppendLine("   AND L306T.DT_DELIVERY IS NULL ");
             sb.AppendLine("   AND L306M.KB_PAREA    <> :KB_PAREA_NOSYA ");
 
             DbCommand cmd = Connection.CreateCommand();
@@ -139,7 +139,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND (L225T.TM_UMODORI       > TO_CHAR(SYSTIMESTAMP, 'HH24MI') ");
             sb.AppendLine("       OR  L225T.TM_UMODORI    IS NULL) ");
             sb.AppendLine("   AND L306T.CD_STTSWORK      = :CD_STTSWORK ");
-            sb.AppendLine("   AND L306T.DD_DELIVERY      IS NULL ");
+            sb.AppendLine("   AND L306T.DT_DELIVERY      IS NULL ");
             sb.AppendLine("   AND L306M.KB_PAREA        = :KB_PAREA_PARKING ");
             sb.AppendLine(" GROUP BY ");
             sb.AppendLine("   L225T.TM_UMODORI ");
