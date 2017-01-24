@@ -140,6 +140,8 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             sb.AppendLine("                AND L310T.KB_DELETE   = :KB_DELETE");
             sb.AppendLine("                AND L310T.DD_TAITEN IS NULL");
+            sb.AppendLine("                AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')");
+            sb.AppendLine("                AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')");
             sb.AppendLine("              GROUP BY L310T.CD_KAISYA, L310T.CD_TENPO, L310T.CD_TAREA, L310T.CD_TABLENO");
             sb.AppendLine("  ) T2");
             sb.AppendLine("  ON");
@@ -232,6 +234,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                AND L310T.CD_TENPO    = :CD_TENPO");
             sb.AppendLine("                AND L310T.KB_DELETE   = :KB_DELETE");
             sb.AppendLine("                AND L310T.DD_TAITEN IS NULL");
+            sb.AppendLine("                AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')");
+            sb.AppendLine("                AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')");
             if (tAreaCd != null && tAreaCd.Length > 0)
                 sb.AppendLine("            AND L310T.CD_TAREA    IN (" + cdTareaText + ")");
 
