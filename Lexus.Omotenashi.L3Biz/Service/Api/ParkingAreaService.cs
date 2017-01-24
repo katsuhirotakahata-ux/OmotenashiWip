@@ -112,9 +112,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 InsertKaisoMoveHistory(ck, arg, vehicleInfo);
             }
 
-            // PUSH通知
-            ServiceContext.L3PushNotify.SendNotifyVehiclePos(FUNC_ID, ck, arg.VclCd);
-
             return ReturnCode.SUCCESS;
         }
 
