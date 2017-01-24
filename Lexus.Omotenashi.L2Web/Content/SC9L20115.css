@@ -103,27 +103,24 @@ andon */
     display: flex;
 }
 
-.andonHeader li{
-    height: 50px; 
+.andonHeader li:not(:first-child){
     font-size: 20px;
-    /*flex: 1;*/
-    width:120px
 }
 
 .andonTitle{
     height: 50px; 
     line-height: 50px;
     text-align: center;
-    width:160px;
+    width:185px;
 }
 
 .andonTitleSub{
-    width: 100px;
-    height: 30px; 
-    line-height: 30px;
+    width: 112px;
+    height: 33px; 
+    line-height: 33px;
     text-align: center;
-    margin-top: 20px;
-    margin-left:55px;
+    margin-top: 14px;
+    margin-right:5px;
 }
 
 .andonBody{
@@ -137,16 +134,21 @@ andon */
     height: 50px; 
     font-size: 40px;
     font-weight: bold;
-    display: -webkit-flex; /* Safari */
-    display: -ms-flexbox;
-    flex: 1;
 }
 
 .andonVal{
-    height: 50px; 
-    line-height: 50px;
+    height: 45px; 
+    line-height: 45px;
     text-align: center;
-    flex: 1;
+}
+
+.andonVal:not(.andonColLine){
+    width:185px;
+}
+
+.andonBody .andonColLine {
+    width:112px;
+    margin-right:5px;
 }
 
 .andonValErr{
@@ -245,17 +247,19 @@ andon */
   height: 74px;
 }
 
+    #MngBtnNofSet .MngChipTitle {
+        word-break:break-all;
+        line-height:37px;
+    }
+
 .MngChipTitle{
     color: rgb(255, 255, 255);
-    line-height: 0.109;
+    line-height:74px;
     text-align: center;
     text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.004);
-    left: -36px;
-    top: 35px;
-    font-size: 20px;
-    position: absolute;
-    width: 170px;
-    height: 30px;
+    font-size: 22px;
+    width: 87px;
+    height: inherit;
 }
 
 .MngChip {
@@ -554,7 +558,7 @@ visitNotifyList */
 .cstKana{
     width: 300px;
     height: 33px;
-    line-height: 35px;
+    line-height: 33px;
 }
 
 .cstNameSel{
@@ -579,31 +583,37 @@ visitNotifyList */
 
 .cstName{
     width: 300px;
-    height: 35px;
-    line-height: 40px;
-    display: -webkit-flex; /* Safari */
+    height: 33px;
+    line-height: 33px;
+}
+
+.cstNameS{
+    width: 300px;
+    height: 33px;
+    line-height: 33px;
     display: -ms-flexbox;
 }
 
-.cstName > span:first-child{
+.cstNameS > span:first-child{
     font-size: 13px;
+    width: 70px;
 }
 
-.cstName > span:nth-of-type(2){
-    width: 120px;
+.cstNameS > span:nth-of-type(2){
+    width: 190px;
     font-size: 19px;
 }
 
 .cstKeisyo{
     width: 35px;
     height: 35px;
-    line-height: 40px;
+    line-height: 35px;
 }
 
 .regNum{
     width: 200px;
     height: 35px;
-    line-height: 40px;
+    line-height: 35px;
 }
 
 .regNumSeiri{
@@ -652,6 +662,12 @@ visitNotifyList */
 
 .picScName{
     width: 210px;
+    height: 55px;
+    line-height: 55px;
+}
+
+.picStuffName{
+    width: 135px;
     height: 55px;
     line-height: 55px;
 }
@@ -851,6 +867,7 @@ visitNotifyList */
         width: 68px;
         height: 30px;
         text-align: center;
+        font-size:11px;
     }
 
 .visDeleteArea {
@@ -1006,6 +1023,17 @@ andon */
     box-shadow: 0px 2px 0px 0px rgba(255, 255, 255, 0.6),inset 0px 2px 3px 0px rgba(0, 0, 0, 0.4);
 }
 
+.faceList{
+    height: 610px;
+    overflow-x:hidden;
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-align-items:     center;
+    align-items:         center;
+}
+
 .faceList::-webkit-scrollbar{
     width:auto;
     height:auto;
@@ -1106,14 +1134,11 @@ andon */
     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 
-.faceList{
-    height: 610px;
-    overflow-x:hidden;
-}
-
 .faceChip {
+    position:relative;
     border-style: solid;
     border-width: 3px;
+    float: left;
     border-color: rgb(0, 0, 0);
     border-radius: 3px;
     background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
@@ -1122,21 +1147,28 @@ andon */
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
     margin-left: 20px;
     margin-top: 16px;
-    width: 223px;
     height: 97px;
     display: -ms-flexbox;
     font-size: 18px;
-    z-index: 1000;
+    z-index:51;
+}
+
+.faceChipImg{
+    width: 99px;
+    min-width: 99px;
+    height: 97px;
 }
 
 .faceChipDelImg{
-    position: relative;
-    left: 205px;
-    top: -12px;
-    width: 26px;
-    height: 26px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 25px;
+    height: 25px;
     background-image:url("../Image/SC9L20115/faceDel.png");
+    z-index: 500;
 }
+
 
 .faceChipBookImg{
     position: absolute;
@@ -1168,12 +1200,27 @@ andon */
 }
 
     .faceChip > div img {
-        position: relative;
-        left: -16px;
-        top: 3px;
+        margin-top:3px;
+        margin-left:7px;
         width: 85px;
         height: 85px;
     }
+
+        .faceChip > div ul {
+            width: 120px;
+            height: 130px;
+            padding-left: 5px;
+            display: -webkit-flex;
+            display: -ms-flexbox;
+            -webkit-flex-direction: column;
+            flex-direction: column;
+        }
+
+            .faceChip > div ul li {
+                display: -webkit-flex;
+                display: -ms-flexbox;
+            }
+
 
 
 
@@ -1387,3 +1434,108 @@ popupContentsArea */
 .settingWord{
     line-height:60px;
 }
+
+/*=======================================================
+LoadingIcon */
+.SC9L20115_Loading{
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 5000;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+}
+.SC9L20115_LoadingIcon {
+	animation:LoadingAnimation 2s linear infinite; left: 50%; top: 50%; width: 75px; height: 75px; position: absolute;
+}
+@keyframes LoadingAnimation {
+	0%{	transform:rotate(0deg);}
+	100%{transform:rotate(360deg);}
+}
+
+#visitListLoading {
+    position:absolute;
+    top:50px;
+    width:1610px;
+    height:775px;
+}
+
+#faceListLoading {
+    position:absolute;
+    width:275px;
+    height:692px;
+}
+
+
+
+.siyomei {
+    display:none;
+}
+
+.faceChipOverlay {
+    position: absolute;
+    width: 99px;
+    height: 97px;
+    cursor:pointer;
+}
+
+.faceChipSimei, .faceChipZokugara {
+    width:110px;
+}
+
+.dropTargetVisitChip {
+   	z-index:39; 
+	-webkit-transform: rotate(0deg) scale(1.010) skew(0deg) translate(0px);
+	-ms-transform: rotate(0deg) scale(1.010) skew(0deg) translate(0px);
+	transform: rotate(0deg) scale(1.010) skew(0deg) translate(0px);
+	-webkit-box-shadow:0px 3px 6px #000;
+}
+
+ #POPUP_SC9L20124 {
+    position:absolute;
+    z-index:501;
+    width:770px;
+    height:500px;  
+    top: 50%;  /*上端を中央に*/
+    left: 50%;  /*左端を中央に*/
+    margin: -250px 0 0 -385px;  /*縦横の半分をネガティブマージンでずらす*/
+    border-radius: 20px;
+    display:none;
+ }
+ 
+ #POPUP_SC9L20116 {
+    position:absolute;
+    z-index:501;
+    width:1860px;
+    height:1020px;  
+    top: 50%;  /*上端を中央に*/
+    left: 50%;  /*左端を中央に*/
+    margin: -550px 0 0 -930px;  /*縦横の半分をネガティブマージンでずらす*/
+    border-radius: 20px;
+    display:none;
+ }
+
+  #POPUP_SC9L20145 {
+    position:absolute;
+    z-index:501;
+    width: 990px;
+    height: 785px;
+    top: 50%;
+    left: 50%;
+    margin: -390px 0 0 -490px;
+    border-radius: 20px;
+    display:none;
+ }
+
+    .visIconBottonArea .visIconBotton.stopDisabled {
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #bababa), color-stop(0.00, #474747));
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), -webkit-linear-gradient(#bababa, #474747);
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), -ms-linear-gradient(#bababa, #474747);
+        background-image: url("../Image/SC9L20115/ChipIcon02.png"), linear-gradient(#bababa, #474747);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size:cover;
+    }
