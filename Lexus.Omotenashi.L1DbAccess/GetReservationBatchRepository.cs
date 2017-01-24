@@ -186,9 +186,9 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,MJ_FRAMEKAT,NO_FRAME,MAX(DT_WNGHASEI) DT_WNGHASEI FROM TVWL901T GROUP BY CD_KAISYA,MJ_FRAMEKAT,NO_FRAME) ECARE ON ECARE.CD_KAISYA=SF.CD_KAISYA AND ECARE.MJ_FRAMEKAT=SR22.MJ_FRAMEKAT AND ECARE.NO_FRAME = SR22.NO_FRAME");
 
             sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
-            sb.AppendLine(" AND (S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
-            sb.AppendLine("  OR EP.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");       //エンジニア計画DBの洗替分を取込
-            sb.AppendLine("  OR KTD.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ) ");    //顧客担当DBの洗替分を取込
+            sb.AppendLine(" AND (S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom1,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo1,'YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine("  OR EP.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom2,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo2,'YYYY/MM/DD HH24:MI:SS') ");       //エンジニア計画DBの洗替分を取込
+            sb.AppendLine("  OR KTD.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom3,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo3,'YYYY/MM/DD HH24:MI:SS') ) ");    //顧客担当DBの洗替分を取込
             sb.AppendLine(" AND (S.DT_NYUUKOYT >= TO_DATE(:DD_NowDate1 || '00:00:00','YYYY/MM/DD HH24:MI:SS') ");
             sb.AppendLine(" OR S.DT_SYUKOYT >= TO_DATE(:DD_NowDate2 || '00:00:00','YYYY/MM/DD HH24:MI:SS') ) ");
             sb.AppendLine(" AND ((NYKR.DT_KOSIN=(SELECT MAX(DT_KOSIN) FROM TBAZ032M@ai21j XXX WHERE XXX.CD_KAISYA=S.CD_KAISYA AND XXX.CD_OKYAKU=S.CD_OKYAKU AND XXX.CD_NORIKUSI=S.CD_NORIKUSI AND XXX.KB_NOSYASYU=S.KB_NOSYASYU AND XXX.CD_NOGYOTAI=S.CD_NOGYOTAI AND XXX.NO_NOSEIRI=S.NO_NOSEIRI)) or NYKR.DT_KOSIN IS NULL)");
@@ -199,8 +199,12 @@ namespace Lexus.Omotenashi.L1DbAccess
             command.CommandText = sb.ToString();
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
-            command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
-            command.Add(":DD_LastupdateTo", DD_LastupdateTo);
+            command.Add(":DD_LastupdateFrom1", DD_LastupdateFrom);
+            command.Add(":DD_LastupdateTo1", DD_LastupdateTo);
+            command.Add(":DD_LastupdateFrom2", DD_LastupdateFrom);
+            command.Add(":DD_LastupdateTo2", DD_LastupdateTo);
+            command.Add(":DD_LastupdateFrom3", DD_LastupdateFrom);
+            command.Add(":DD_LastupdateTo3", DD_LastupdateTo);
             command.Add(":DD_NowDate1", DD_CurrentDate);
             command.Add(":DD_NowDate2", DD_CurrentDate);
 
