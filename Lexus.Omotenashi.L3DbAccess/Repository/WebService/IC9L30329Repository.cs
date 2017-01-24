@@ -121,7 +121,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    AND L310T.CD_TENPO    = :CD_TENPO    ");
                 sql.AppendLine("    AND L310T.CD_RTT      = :CD_RTT      ");
                 sql.AppendLine("    AND L310T.CD_CSTMR    = :CD_CSTMR    ");
-                sql.AppendLine("    AND L310T.KB_DELETE   = :KB_DELETE   ");
+                //sql.AppendLine("    AND L310T.KB_DELETE   = :KB_DELETE   ");
 
                 command.CommandText = sql.ToString();
 
@@ -133,7 +133,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":TENNAI", L0Constant.TVWL012TConst.CD_KOTEI.TENNAI);
                 command.Add(":KYOTSU", L0Constant.TVWL012TConst.CD_KOTEI.KYOTSU);//2017-01-16 add
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
-                command.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);   //2017-01-16 add
+                //command.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);   //2017-01-16 add
                 // 実行
                 this.Fill(dt, command);
             }
@@ -212,7 +212,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    AND L310T.CD_TENPO    = :CD_TENPO    ");
                 sql.AppendLine("    AND L310T.CD_RTT      = :CD_RTT      ");
                 sql.AppendLine("    AND L310T.CD_CSTMR    = :CD_CSTMR    ");
-                sql.AppendLine("    AND L310T.KB_DELETE   = :KB_DELETE   ");
+                //sql.AppendLine("    AND L310T.KB_DELETE   = :KB_DELETE   ");
 
 
                 command.CommandText = sql.ToString();
@@ -225,7 +225,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 command.Add(":TENNAI", L0Constant.TVWL012TConst.CD_KOTEI.TENNAI);
                 command.Add(":KYOTSU", L0Constant.TVWL012TConst.CD_KOTEI.KYOTSU);//2017-01-16 add
                 command.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
-                command.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);   //2017-01-16 add
+                //command.Add(":KB_DELETE", L3Constant.DB.KB_DELETE.NO_DELETE);   //2017-01-16 add
                 
 
                 // 実行
