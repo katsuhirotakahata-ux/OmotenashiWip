@@ -293,7 +293,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 CstmrInfo.Katudo = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
                 CstmrInfo.Yotei = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
                 CstmrInfo.Hikyotei = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem = cnvNullToString(reservationList[idx].MjSntagyme);
+                CstmrInfo.Mem = cnvNullToString(reservationList[idx].MjMem);
                 CstmrInfo.Daisya = cnvNullToString(reservationList[idx].MjDaisyame);
                 CstmrInfo.StatusCd = cnvNullToString(reservationList[idx].CdStatus);
             }
@@ -306,7 +306,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 CstmrInfo.Katudo2 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
                 CstmrInfo.Yotei2 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
                 CstmrInfo.Hikyotei2 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem2 = cnvNullToString(reservationList[idx].MjSntagyme);
+                CstmrInfo.Mem2 = cnvNullToString(reservationList[idx].MjMem);
                 CstmrInfo.Daisya2 = cnvNullToString(reservationList[idx].MjDaisyame);
                 CstmrInfo.StatusCd2 = cnvNullToString(reservationList[idx].CdStatus);
             }
@@ -319,7 +319,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 CstmrInfo.Katudo3 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
                 CstmrInfo.Yotei3 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
                 CstmrInfo.Hikyotei3 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem3 = cnvNullToString(reservationList[idx].MjSntagyme);
+                CstmrInfo.Mem3 = cnvNullToString(reservationList[idx].MjMem);
                 CstmrInfo.Daisya3 = cnvNullToString(reservationList[idx].MjDaisyame);
                 CstmrInfo.StatusCd3 = cnvNullToString(reservationList[idx].CdStatus);
             }
@@ -332,7 +332,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 CstmrInfo.Katudo4 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
                 CstmrInfo.Yotei4 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
                 CstmrInfo.Hikyotei4 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem4 = cnvNullToString(reservationList[idx].MjSntagyme);
+                CstmrInfo.Mem4 = cnvNullToString(reservationList[idx].MjMem);
                 CstmrInfo.Daisya4 = cnvNullToString(reservationList[idx].MjDaisyame);
                 CstmrInfo.StatusCd4 = cnvNullToString(reservationList[idx].CdStatus);
             }
@@ -345,7 +345,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 CstmrInfo.Katudo5 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
                 CstmrInfo.Yotei5 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
                 CstmrInfo.Hikyotei5 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem5 = cnvNullToString(reservationList[idx].MjSntagyme);
+                CstmrInfo.Mem5 = cnvNullToString(reservationList[idx].MjMem);
                 CstmrInfo.Daisya5 = cnvNullToString(reservationList[idx].MjDaisyame);
                 CstmrInfo.StatusCd5 = cnvNullToString(reservationList[idx].CdStatus);
             }
@@ -358,7 +358,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 CstmrInfo.Katudo6 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
                 CstmrInfo.Yotei6 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
                 CstmrInfo.Hikyotei6 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem6 = cnvNullToString(reservationList[idx].MjSntagyme);
+                CstmrInfo.Mem6 = cnvNullToString(reservationList[idx].MjMem);
                 CstmrInfo.Daisya6 = cnvNullToString(reservationList[idx].MjDaisyame);
                 CstmrInfo.StatusCd6 = cnvNullToString(reservationList[idx].CdStatus);
             }
@@ -371,7 +371,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 CstmrInfo.Katudo7 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
                 CstmrInfo.Yotei7 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
                 CstmrInfo.Hikyotei7 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem7 = cnvNullToString(reservationList[idx].MjSntagyme);
+                CstmrInfo.Mem7 = cnvNullToString(reservationList[idx].MjMem);
                 CstmrInfo.Daisya7 = cnvNullToString(reservationList[idx].MjDaisyame);
                 CstmrInfo.StatusCd7 = cnvNullToString(reservationList[idx].CdStatus);
             }
@@ -384,7 +384,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 CstmrInfo.Katudo8 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
                 CstmrInfo.Yotei8 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
                 CstmrInfo.Hikyotei8 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem8 = cnvNullToString(reservationList[idx].MjSntagyme);
+                CstmrInfo.Mem8 = cnvNullToString(reservationList[idx].MjMem);
                 CstmrInfo.Daisya8 = cnvNullToString(reservationList[idx].MjDaisyame);
                 CstmrInfo.StatusCd8 = cnvNullToString(reservationList[idx].CdStatus);
             }
@@ -397,7 +397,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 CstmrInfo.Katudo9 = cnvNullToString(GetKatudoMokuteki(reservationList[idx].CdNyushukko, NyusyukkoList));
                 CstmrInfo.Yotei9 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmYotei));
                 CstmrInfo.Hikyotei9 = Util.cnvTime0000(cnvNullToString(reservationList[idx].TmHkyotei));
-                CstmrInfo.Mem9 = cnvNullToString(reservationList[idx].MjSntagyme);
+                CstmrInfo.Mem9 = cnvNullToString(reservationList[idx].MjMem);
                 CstmrInfo.Daisya9 = cnvNullToString(reservationList[idx].MjDaisyame);
                 CstmrInfo.StatusCd9 = cnvNullToString(reservationList[idx].CdStatus);
             }

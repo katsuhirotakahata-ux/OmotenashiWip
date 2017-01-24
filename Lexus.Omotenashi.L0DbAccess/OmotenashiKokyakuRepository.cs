@@ -104,6 +104,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , CD_KSNSYA ");
                     sql.AppendLine("      , CD_SKSIKINO ");
                     sql.AppendLine("      , CD_KSNKINO ");
+                    sql.AppendLine("      , MJ_SSKAOIMG ");
                     sql.AppendLine(" ) ");
                     sql.AppendLine(" VALUES ( ");
                     sql.AppendLine("        :CD_CSTMR ");
@@ -131,6 +132,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("      , :CD_KSNSYA ");
                     sql.AppendLine("      , :CD_SKSIKINO ");
                     sql.AppendLine("      , :CD_KSNKINO ");
+                    sql.AppendLine("      , :MJ_SSKAOIMG ");
                     sql.AppendLine(" ) ");
 
                     command.CommandText = sql.ToString();
@@ -159,6 +161,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_SKSIKINO", this.ProgramId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
+                    command.Add(":MJ_SSKAOIMG", dto.MjSSkaoimg ?? string.Empty);
 
                     ret = this.ExecuteNonQuery(command);
                 }
@@ -265,6 +268,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     sql.AppendLine("    SET CD_KAOTOROKU = :CD_KAOTOROKU ");
                     sql.AppendLine("      , MJ_SKAOIMG = :MJ_SKAOIMG ");
                     sql.AppendLine("      , MJ_LKAOIMG = :MJ_LKAOIMG ");
+                    sql.AppendLine("      , MJ_SSKAOIMG = :MJ_SSKAOIMG ");
                     sql.AppendLine("      , DT_KOSIN = SYSDATE ");
                     sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                     sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
@@ -276,6 +280,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                     command.Add(":CD_KAOTOROKU", DBNull.Value);
                     command.Add(":MJ_SKAOIMG", DBNull.Value);
                     command.Add(":MJ_LKAOIMG", DBNull.Value);
+                    command.Add(":MJ_SSKAOIMG", DBNull.Value);
                     command.Add(":CD_KSNSYA", this.UserId);
                     command.Add(":CD_KSNKINO", this.ProgramId);
                     command.Add(":CD_CSTMR", dto.CdCstmr);

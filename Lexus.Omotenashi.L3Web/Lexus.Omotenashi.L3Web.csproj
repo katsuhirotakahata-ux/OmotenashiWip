@@ -214,6 +214,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\HeaderMenu.html">
       <Link>HeaderMenu.html</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\background1.png">
+      <Link>Image\background1.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\cake.png">
       <Link>Image\cake.png</Link>
     </Content>

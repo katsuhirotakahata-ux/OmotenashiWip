@@ -263,8 +263,10 @@ OC9L00206.setReadOnly = function(readOnly) {
  * @param {string} yoyaku - 予約日
  */
 OC9L00206.setYoyakuDate = function(yoyaku) {
-  OC9L00206.yoyakuDate = new Date(yoyaku);
-  OC9L00206.updateBirthdayMark();
+  if (yoyaku) {
+    OC9L00206.yoyakuDate = new Date(yoyaku);
+    OC9L00206.updateBirthdayMark();
+  }
 };
 
 /**

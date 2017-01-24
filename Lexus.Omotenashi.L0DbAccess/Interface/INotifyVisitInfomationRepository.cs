@@ -34,6 +34,31 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         /// <param name="fgSiyosya">使用者情報有無</param>
         /// <returns>処理結果</returns>
         int UpdateCustomerInfo(TVWL225TDTO dto, bool fgSiyosya);
+        
+        /// <summary>
+        /// 来店客リストを作成する
+        /// </summary>
+        /// <param name="raitenKyakuDto">来店客リストDTO</param>
+        /// <param name="raitenTutiDto">来店通知DTO</param>
+        /// <param name="csutomerId">顧客ID</param>
+        /// <param name="fgSiyosya">使用者情報有無</param>
+        /// <returns></returns>
+        int InsertTVWL227T(TVWL227TDTO raitenKyakuDto, TVWL225TDTO raitenTutiDto, decimal csutomerId, bool fgSiyosya);
+        
+        /// <summary>
+        /// 来店_客リスト(ご本人)を取得
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <returns>来店_客リストDTO</returns>
+        TVWL227TDTO GetPrincipalVisitCustomerList(decimal raitenTutiId);
+        
+        /// <summary>
+        /// 来店_客リストを削除
+        /// </summary>
+        /// <param name="raitenTutiId">来店通知ID</param>
+        /// <param name="kaoTutiId">顔通知ID</param>
+        /// <returns></returns>
+        int DeleteTVWL227T(decimal raitenTutiId, decimal kaoTutiId);
 
         /// <summary>
         /// 来店通知テーブルの車両情報に関連する部分

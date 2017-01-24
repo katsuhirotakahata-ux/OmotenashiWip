@@ -166,5 +166,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             return ret;
         }
+
+        /// <summary>
+        /// 親画面への返却用情報を取得を取得
+        /// </summary>
+        /// <param name="rttCd">来店通知ID</param>
+        /// <returns></returns>
+        public List<object> GetRetrunValue(decimal rttCd)
+        {
+            List<object> ret = new List<object>();
+
+            // 来店客リストを取得
+            DataTable dt = this.DbContext.OC9L00213.GetRaitenKyakuList(rttCd);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                return ret;
+            }
+
+            List<TVWL227TDTO> dto = new List<TVWL227TDTO>();
+            CommonUtil.SetDTOListValueFromDataTable(dto, dt);
+
+            foreach (var item in dto)
+            {
+                ret.Add(new { KaoTutiId = item.CdKaotuti, CstmrId = item.CdCstmr });
+            }
+
+            return ret;
+        }
     }
 }

@@ -40,7 +40,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "KN_OKYAKUSE, KN_OKYAKUME, KJ_OKYAKUM, "
               + "CD_STAFFTEN, CD_STAFF, NO_TEL, NO_KEITAI, KB_SEX, "
               + "KJ_KYYOBIT1, KJ_KYAYOBI1, KJ_KYYOBIT2, KJ_KYAYOBI2, "
-              + "CD_KAOTOROKU, MJ_SKAOIMG, MJ_LKAOIMG, "
+              + "CD_KAOTOROKU, MJ_SKAOIMG, MJ_LKAOIMG, MJ_SSKAOIMG, "
               + "MJ_RTMEMO "
               + "FROM TVWL010T "
               + "WHERE CD_CSTMR = :CD_CSTMR ";

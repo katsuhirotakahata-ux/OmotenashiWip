@@ -122,12 +122,6 @@ namespace Lexus.Omotenashi.L2Biz.Models
                 return string.Empty;
             }
 
-            // 姓名に同一値が設定されている場合は、片方のみ返却
-            if (string.Equals(sei, mei))
-            {
-                return sei;
-            }
-
             return sei + " " + mei;
         }
 

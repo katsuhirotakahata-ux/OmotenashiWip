@@ -185,7 +185,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     else
                     {
                         // 利用者の名前が名義人から変更されたので、顧客IDを採番して新規登録
-                        user.CdCstmr = 0;
+                        user = person.User.GetNewUserOmotenashiKokyakuModel();
                     }
                 }
                 else

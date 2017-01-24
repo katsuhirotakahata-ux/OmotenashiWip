@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Diagnostics;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
@@ -253,7 +254,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return await Task.Run(() =>
             {
                 var ck = CreateCommonKey();
-                Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+                var watch = Stopwatch.StartNew();
+                Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, areaCd));
 
                 try
                 {
@@ -270,7 +273,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                             ret.max = seat.EmptyTable + seat.UsingTable;
                         }
                     }
-                    Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+                    Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, areaCd, "elapsed:" + watch.Elapsed.ToString("s'.'ffff")));
+                    
                     return Json(ret);
                 }
                 catch (ArgumentException ex)

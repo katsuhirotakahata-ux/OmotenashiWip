@@ -227,6 +227,7 @@
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="HeaderMenu.html" />
+    <Content Include="Image\background1.png" />
     <Content Include="Image\cake.png" />
     <Content Include="Image\caution.png" />
     <Content Include="Image\close.png" />
@@ -360,7 +361,7 @@
         <WebProjectProperties>
           <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>52432</DevelopmentServerPort>
+          <DevelopmentServerPort>56954</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
           <IISUrl>http://localhost:62347/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
