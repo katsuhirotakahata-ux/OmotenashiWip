@@ -31,6 +31,9 @@ var L30402Model;
          * 車両検索結果一覧から呼び出される
          */
         sendSelectedViechleInfo: function (cdParea, vehicleId) {
+            if (L3Common.isNullOrEmpty(cdParea)) {
+                cdParea = biz.getDeliveredArea();
+            }
             var p = biz.updateAreaData([cdParea]);
             p.done(function () {
                 biz.app.ev.trigger('FocusCar', {
@@ -195,13 +198,13 @@ var L30402Model;
                 });
             });
 
+            var dl = biz.getDeliveredArea();
             for (var i = 0; i < areas.length; i++) {
-                var key = areas[i];
-                if (app.areas[key].areaKb == '03') {
+                if (dl == areas[i]) {
                     var q = L3Common.post(L30402Model.API.GetDeliveredData);
                     q.done(function (res) {
-                        app.areas[key].carList = res;
-                        self.app.ev.trigger('UpdateCarList', key);
+                        app.areas[dl].carList = res;
+                        self.app.ev.trigger('UpdateCarList', dl);
                     });
                     return $.when(p, q);
                 }
@@ -330,12 +333,7 @@ var L30402Model;
                 });
             p.done(function (response) {
                 if (response != null) {
-                    var deliveryArea = '11';
-                    for (var k in app.areas) {
-                        if (app.areas[k].areaKb == '03') {
-                            deliveryArea = k;
-                        }
-                    }
+                    var deliveryArea = biz.getDeliveredArea();
                     if (response.length == 1) {
                         if (L3Common.isNullOrEmpty(response[0].parea)) {
                             response[0].parea = deliveryArea;
@@ -432,6 +430,17 @@ var L30402Model;
                     'はい': wrap(yes)
                 }
             });
+        };
+
+        /**
+         * 納車エリアコード取得
+         */
+        self.getDeliveredArea = function () {
+            for (var k in app.areas) {
+                if (app.areas[k].areaKb == '03') {
+                    return k;
+                }
+            }
         };
     };
 })();
