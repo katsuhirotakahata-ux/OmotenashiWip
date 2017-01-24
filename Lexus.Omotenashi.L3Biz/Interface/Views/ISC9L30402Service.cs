@@ -43,5 +43,14 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="noSeiri"></param>
         /// <returns></returns>
         IEnumerable<SC9L30402Model.CarInfo> SearchVehicle(CommonKey ck, string noSeiri);
+
+        /// <summary>
+        /// 退店/退店キャンセル
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="kbn"></param>
+        /// <returns></returns>
+        int EnterExit(CommonKey ck, decimal rttId, string kbn);
     }
 }

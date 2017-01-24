@@ -17,5 +17,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         IEnumerable<SC9L30402_DTO.VehicleData> GetDeliveredData(string kaisyaCd);
         
         IEnumerable<SC9L30402_DTO.KaisoData> GetKaisoList(string kaisyaCd);
+
+        decimal GetCustomerId(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo);
     }
 }

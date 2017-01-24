@@ -82,8 +82,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                   DT_DELIVERY   = null,
                   DT_KOSIN      = SYSTIMESTAMP,
                   CD_KSNSYA     = :CD_KSNSYA,
-                  CD_KSNKINO    = :CD_KSNKINO
-                WHERE
+                  CD_KSNKINO    = :CD_KSNKINO" +
+            (string.IsNullOrEmpty(dto.CdPArea) ? string.Empty : ", CD_PAREA = :CD_PAREA") +
+             @" WHERE
                       CD_KAISYA = :CD_KAISYA
                   AND CD_VCL    = :CD_VCL";
 
@@ -92,6 +93,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
 
             cmd.Add(":CD_KAISYA", dto.CdKaisya);
             cmd.Add(":CD_VCL", dto.CdVcl);
+            if (!string.IsNullOrEmpty(dto.CdPArea))
+            {
+                cmd.Add(":CD_PAREA", dto.CdPArea);
+            }
 
             int count = ExecuteNonQuery(cmd);
 

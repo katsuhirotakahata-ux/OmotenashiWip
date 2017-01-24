@@ -135,10 +135,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string orderTime { get; set; }
             /// <summary>
-            /// 回送時間
-            /// </summary>
-            public string redirectTime { get; set; }
-            /// <summary>
             /// 回送者
             /// </summary>
             public string staffName  { get; set; }
@@ -179,14 +175,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string lastName { get; set; }
             /// <summary>
-            /// 引渡予定日
-            /// </summary>
-            public string date { get; set; }
-            /// <summary>
-            /// 引渡予定時間
-            /// </summary>
-            public string time { get; set; }
-            /// <summary>
             /// 目的
             /// </summary>
             public string purpose { get; set; }
@@ -210,10 +198,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 回送指示時間
             /// </summary>
             public string orderTime { get; set; }
-            /// <summary>
-            /// 回送時間
-            /// </summary>
-            public string redirectTime { get; set; }
             /// <summary>
             /// 回送者
             /// </summary>

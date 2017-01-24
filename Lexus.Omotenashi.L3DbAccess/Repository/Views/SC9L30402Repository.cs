@@ -292,5 +292,45 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 }
             }
         }
+
+        /// <summary>
+        /// 顧客ID取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
+        /// <returns></returns>
+        public decimal GetCustomerId(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 回送車情報取得
+                      SELECT
+                        L310T.CD_CSTMR
+                      FROM
+                        TVWL310T L310T
+                      WHERE
+                            L310T.CD_KAISYA = :kaisya
+                        AND L310T.CD_TENPO  = :tenpo
+                        AND L310T.CD_RTT    = :rtt
+                        AND L310T.NO_RCHIP  = :chipNo";
+                cmd.Parameters.Add(new OracleParameter(":kaisya", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpo", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":rtt", rttId));
+                cmd.Parameters.Add(new OracleParameter(":chipNo", chipNo));
+
+                using (var dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    if (dt.Rows.Count > 0)
+                        return (decimal)dt.Rows[0][0];
+                    else
+                        return 0;
+                }
+            }
+        }
     }
 }

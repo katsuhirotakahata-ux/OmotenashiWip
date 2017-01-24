@@ -4,6 +4,7 @@
 }
 
 @section css {
+    @Styles.Render("~/Content/themes/base/css")
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30402.css")" />
 }
 
@@ -37,6 +38,8 @@
         L30402Model.API.GetPushNotificationInfo = '@Url.Action("GetPushNotificationInfo")';
         L30402Model.API.Delivery = '@Url.Action("Delivery")';
         L30402Model.API.CancelDelivery = '@Url.Action("CancelDelivery")';
+        L30402Model.API.Enter = '@Url.Action("Enter")';
+        L30402Model.API.Exit = '@Url.Action("Exit")';
 
         L30402Model.Setting.Screen.Detail = '@Url.Action("Index", "SC9L30303")';    // お客様詳細画面
         L30402Model.Setting.Screen.Setting = '@Url.Action("Index", "SC9L30403")';   // 駐車不可台数設定画面

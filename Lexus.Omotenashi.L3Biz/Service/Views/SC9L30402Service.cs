@@ -178,7 +178,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
                 ci.orderDate = row.KaisoSijiDate.ToString("yyyy/MM");
                 ci.orderTime = row.KaisoSijiDate.ToString("HH:mm");
-                ci.redirectTime = "12:" + 0.ToString().PadLeft(2, '0');
                 ci.staffName = row.KaisoSyain;
 
                 if (!dict.ContainsKey(row.PAreaCd))
@@ -251,7 +250,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
                 ci.orderDate = row.KaisoSijiDate.ToString("yyyy/MM");
                 ci.orderTime = row.KaisoSijiDate.ToString("HH:mm");
-                ci.redirectTime = "12:" + 0.ToString().PadLeft(2, '0');
                 ci.staffName = row.KaisoSyain;
 
                 return ci;
@@ -280,11 +278,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 ci.carColor = i.CarColor;
                 ci.carNo = i.CarNumber;
                 ci.purpose = i.Purpose ?? " ";
-                ci.date = "12/14";
-                ci.time = "10:00";
                 ci.orderDate = i.KaisoSijiDate.ToString("yyyy/MM");
                 ci.orderTime = i.KaisoSijiDate.ToString("HH:mm");
-                ci.redirectTime = "12:00";
                 ci.staffName = i.KaisoSyain;
                 ci.status = i.KaisoStatus;
 
@@ -316,6 +311,36 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         public IEnumerable<SC9L30402Model.CarInfo> SearchVehicle(CommonKey ck, string noSeiri)
         {
             return ServiceContext.L3VehicleService.SearchVehicle(ck, noSeiri);
+        }
+
+        /// <summary>
+        /// 退店/退店キャンセル
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public int EnterExit(CommonKey ck, decimal rttId, string kbn)
+        {
+            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            var ro = new RegistOutside();
+            ro.RttCd = rttId;
+            ro.ChipNo = 1;
+            ro.ExistKbn = kbn;
+            ro.CstmrCd = DbContext.SC9L30402.GetCustomerId(ck.KaisyaCd, ck.TenpoCd, ro.RttCd, ro.ChipNo);
+
+            var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
+
+            if (ret == ReturnCode.SUCCESS)
+            {
+                ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
+                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "TenpoOut parms[rtt:" + ro.RttCd + " chipNo:" + ro.ChipNo + " cstmr:" + ro.CstmrCd + "]"));
+                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+                return ReturnCode.SUCCESS;
+            }
+
+            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
+            return ret;
         }
     }
 }

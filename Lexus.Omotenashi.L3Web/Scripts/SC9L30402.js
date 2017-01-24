@@ -347,14 +347,81 @@ var L30402Model;
         };
 
         self.delivery = function(arg) {
-            var p = L3Common.post(L30402Model.API.Delivery, {
-                vclId: arg.carId
-            });
+            self.openDialog(
+                'お客様退店選択',
+                '車両に紐づくお客様が在店中です。<br>お客様の退店も行いますか？',
+                function() {
+                    // 退店
+                    var p = L3Common.post(L30402Model.API.Exit, {
+                        rttId: arg.rttId
+                    });
+                    
+                    // 納車
+                    var q = L3Common.post(L30402Model.API.Delivery, {
+                        vclId: arg.carId
+                    });
+                },
+                function() {
+                    // 納車のみ
+                    var p = L3Common.post(L30402Model.API.Delivery, {
+                        vclId: arg.carId
+                    });
+                });
         };
 
         self.cancelDelivery = function (arg) {
-            var p = L3Common.post(L30402Model.API.CancelDelivery, {
-                vclId: arg.carId
+            self.openDialog(
+                'お客様退店取消選択',
+                '車両に紐づくお客様が退店中です。<br>お客様の退店取り消しも行いますか？',
+                function () {
+                    // 退店キャンセル
+                    var p = L3Common.post(L30402Model.API.Enter, {
+                        rttId: arg.rttId
+                    });
+
+                    // 納車キャンセル
+                    var q = L3Common.post(L30402Model.API.CancelDelivery, {
+                        vclId: arg.carId,
+                        pareaCd: arg.toAreaCd
+                    });
+                },
+                function () {
+                    // 納車キャンセルのみ
+                    var p = L3Common.post(L30402Model.API.CancelDelivery, {
+                        vclId: arg.carId,
+                        pareaCd: arg.toAreaCd
+                    });
+                });
+        };
+
+        /**
+         * ダイアログ表示
+         * @param {string} title
+         * @param {string} msg
+         * @param {function} yes - はいボタンの処理
+         * @param {function} no - いいえボタンの処理
+         */
+        self.openDialog = function (title, msg, yes, no) {
+            var dlgId = 'L30402-confirm-dialog'
+            $('html body').append("<div id='" + dlgId + "'><p>" + msg + "</p></div>");
+            var wrap = function(f) {
+                return function() {
+                    f();
+                    $(this).dialog('close');
+                    $('#' + dlgId).remove();
+                };
+            };
+            var dlg = $('#' + dlgId).dialog({
+                dialogClass: 'L30402-dialog-frame',
+                title: title,
+                resizable: false,
+                height: 'auto',
+                width: 480,
+                modal: true,
+                buttons: {
+                    'いいえ': wrap(no),
+                    'はい': wrap(yes)
+                }
             });
         };
     };

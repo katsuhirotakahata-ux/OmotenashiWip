@@ -110,14 +110,10 @@
         var self = this;
         self.app = riot.mixin('App');
         self.carId = opts.carid;
-        for (var k in self.app.areas) {
-            var data = self.app.areas[k].carList.find(function(item, index, array) {
-                self.areaCd = k;
-                return item.carId == self.carId;
-            });
-            if (data != null)
-                break;
-        }
+        self.areaCd = self.parent.parent.area;
+        var data = self.app.areas[self.areaCd].carList.find(function(item, index, array) {
+            return item.carId == self.carId;
+        });
         self.rttId = data.rttId;
         self.carModel = data.carModel;
         self.carColor = data.carColor;
@@ -164,6 +160,7 @@
             e.dataTransfer.dropEffect = 'move';
             var data = {
                 carId: self.carId,
+                rttId: self.rttId,
                 carModel: self.carModel,
                 carColor: self.carColor,
                 carNumber: self.carNo,

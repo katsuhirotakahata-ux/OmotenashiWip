@@ -15,6 +15,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
     public class SC9L30402Controller : BaseController<SC9L30402Model>
     {
         /// <summary>
+        /// 機能ID
+        /// </summary>
+        private string FUNC_ID { get { return "SC9L30402"; } }
+
+        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30402Controller()
@@ -114,12 +119,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Delivery(string vclId)
         {
             var ck = CreateCommonKey();
-            var rd = new RegistDeliveredCar();
-            rd.VclCd = decimal.Parse(vclId);
-            rd.ZaitenKbn = "1";
-            var res = Context.vehicleDelivery.Set(ck, rd);
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Wrapper(() =>
+            {
+                var rd = new RegistDeliveredCar();
+                rd.VclCd = decimal.Parse(vclId);
+                rd.ZaitenKbn = "0";
+                var res = Context.vehicleDelivery.Set(ck, rd);
 
-            return Json(res);
+                return Json(res);
+            });
         }
 
         /// <summary>
@@ -128,15 +137,40 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="vclId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult CancelDelivery(string vclId)
+        public ActionResult CancelDelivery(string vclId, string pareaCd)
         {
             var ck = CreateCommonKey();
-            var rd = new RegistDeliveredCar();
-            rd.VclCd = decimal.Parse(vclId);
-            rd.ZaitenKbn = "0";
-            var res = Context.vehicleDelivery.Set(ck, rd);
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Wrapper(() =>
+            {
+                var rd = new RegistDeliveredCar();
+                rd.VclCd = decimal.Parse(vclId);
+                rd.ZaitenKbn = "1";
+                rd.PAreaCd = pareaCd;
+                var res = Context.vehicleDelivery.Set(ck, rd);
 
-            return Json(res);
+                return Json(res);
+            });
+        }
+
+        public ActionResult Enter(string rttId)
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Wrapper(() =>
+            {
+                return Json(Context.SC9L30402.EnterExit(ck, decimal.Parse(rttId), "0"));
+            });
+        }
+
+        public ActionResult Exit(string rttId)
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Wrapper(() =>
+            {
+                return Json(Context.SC9L30402.EnterExit(ck, decimal.Parse(rttId), "1"));
+            });
         }
 
         /// <summary>
@@ -191,6 +225,47 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
                 return Json(new { ids = idDict, props = propDict }, JsonRequestBehavior.AllowGet);
             });
+        }
+
+        /// <summary>
+        /// トランザクション処理ラッパー
+        /// </summary>
+        /// <param name="action"></param>
+        /// <returns></returns>
+        private ActionResult Wrapper(Func<ActionResult> action)
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, action.Method.Name));
+
+            try
+            {
+                Context.Start();
+
+                var ret = action();
+
+                Context.Success();
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, action.Method.Name));
+                return ret;
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
     }
 }
