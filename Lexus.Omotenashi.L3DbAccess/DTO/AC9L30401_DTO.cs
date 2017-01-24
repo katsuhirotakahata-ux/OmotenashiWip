@@ -65,19 +65,19 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         /// <summary>
         /// 洗車場最終入場日時
         /// </summary>
-        [Column("DD_LASTWASH")]
-        public DateTime ddLastwash { get; set; }
+        [Column("DT_LASTWASH")]
+        public DateTime dtLastwash { get; set; }
 
         /// <summary>
         /// サービス作業終了日時
         /// </summary>
-        [Column("DD_SERVCEND")]
-        public DateTime ddServcend { get; set; }
+        [Column("DT_SERVCEND")]
+        public DateTime dtServcend { get; set; }
 
         /// <summary>
         /// SMB連携区分
         /// </summary>
-        [Column("KB_SMBRENKEI")]
-        public string kbSmbrenkei { get; set; }
+        [Column("KB_SMBLINK")]
+        public string kbSmbLink { get; set; }
     }
 }

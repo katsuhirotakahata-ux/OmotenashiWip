@@ -177,7 +177,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         {
             string[] specifiedKbPAreaArray = null;  // 作業ステータス更新対象の駐車場区分配列
             string[] targetWorkStatusArray = null;  // 変更後の作業ステータス配列
-            string excludedKbParea = null;          // 更新対象から除外する駐車場区分
 
             if (vehicleInfo.cdUmokuteki == L3Constant.DB_L2.CD_MOKUTEKI.WASH) // 来店目的が「洗車」の場合
             {
@@ -191,7 +190,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     case L3Constant.DB.CD_STTSWORK.WASH: // 洗車中
                         specifiedKbPAreaArray = new string[] { L3Constant.DB.KB_PAREA.WIPING };
                         targetWorkStatusArray = new string[] { L3Constant.DB.CD_STTSWORK.WIPE };
-                        excludedKbParea = L3Constant.DB.KB_PAREA.WORK;
                         break;
                     case L3Constant.DB.CD_STTSWORK.WIPE: // 拭上中
                         specifiedKbPAreaArray = new string[] { L3Constant.DB.KB_PAREA.NOSYA };
@@ -230,7 +228,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 return null; // 変更なし
             }
             // 移動後の作業ステータスを判定
-            return ChangeWorkStatus(vehicleInfo, specifiedKbPAreaArray, targetWorkStatusArray, excludedKbParea);
+            return ChangeWorkStatus(vehicleInfo, specifiedKbPAreaArray, targetWorkStatusArray);
         }
 
         /// <summary>
@@ -240,18 +238,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="specifiedkbPareaArray">指定した駐車場区分配列</param>
         /// <param name="notTargetWorkStatus">指定外の作業ステータス</param>
         /// <param name="targetWorkstatusArray">指定した作業ステータス配列</param>
-        /// <param name="targetWorkstatusArray">更新対象から除外する駐車場区分</param>
         /// <returns>判定後の作業ステータス</returns>
-        private string ChangeWorkStatus(AC9L30401_DTO dto, string[] specifiedkbPareaArray, string[] targetWorkstatusArray, string excludedKbParea)
+        private string ChangeWorkStatus(AC9L30401_DTO dto, string[] specifiedkbPareaArray, string[] targetWorkstatusArray)
         {
             for (int i = 0; i < specifiedkbPareaArray.Length; i++)
             {
-                // 更新対象から除外する駐車場区分と一致した場合、Nullを返す
-                if (dto.nextKbParea == excludedKbParea)
-                {
-                    return null; // 変更なし
-                }
-
                 // 移動先の駐車場区分が指定された駐車場区分と一致する場合、対応する作業ステータスを返す
                 if (dto.nextKbParea == specifiedkbPareaArray[i])
                 {
@@ -277,9 +268,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // 「洗車場最終入場日時」が「整備終了日時」よりも後の場合、「完了」を返す
             //  2値がNullを含む場合や上記の条件を満たさない場合、「拭上中」を返す
-            if (dto.ddLastwash == null ||
-                dto.ddServcend == null ||
-                dto.ddLastwash >= dto.ddServcend)
+            if (dto.dtLastwash == null ||
+                dto.dtServcend == null ||
+                dto.dtLastwash >= dto.dtServcend)
             {
                 return L3Constant.DB.CD_STTSWORK.WIPE;
             }
@@ -315,7 +306,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             updateData.CdSttsWork = ConfigureWorkStatus(vehicleInfo); // 作業ステータス
             updateData.KbKaisoSt = L3Constant.DB.KB_KAISOST.NONE;
 
-            return DbContext.parkingArea.UpdatePargkingArea(updateData, vehicleInfo.cdSttswork, vehicleInfo.cdUmokuteki, vehicleInfo.kbSmbrenkei, vehicleInfo.kbParea, vehicleInfo.nextKbParea);
+            return DbContext.parkingArea.UpdatePargkingArea(updateData, vehicleInfo.cdSttswork, vehicleInfo.cdUmokuteki, vehicleInfo.kbSmbLink, vehicleInfo.kbParea, vehicleInfo.nextKbParea);
         }
 
 

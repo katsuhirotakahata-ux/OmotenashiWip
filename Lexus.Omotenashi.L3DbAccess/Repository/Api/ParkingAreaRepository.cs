@@ -65,7 +65,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                   L306T.CD_ORGPAREA,  -- 回送元駐車エリアコード
                   L306T.CD_DSTPAREA,  -- 回送先駐車エリアコード
                   L306T.CD_KASYAIN,   -- 回送応対社員コード
-                  L306T.KB_SMBRENKEI  -- SMB関連区分
+                  L306T.KB_SMBLINK    -- SMB関連区分
                 FROM
                   TVWL306T L306T
                 INNER JOIN TVWL306M L306M -- 現在の駐車場区分取得
