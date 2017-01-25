@@ -431,14 +431,14 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
             try
             {
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
                 // トランザクション処理の開始
                 l3ServiceContext.Start();
 
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
-
-                // サービスコンテキスト
-                l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
                 // 文字列を読み込む
                 xmlData = Util.ReadXml<IC9L30605RequestXmlData>(paraXml);

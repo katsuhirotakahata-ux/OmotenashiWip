@@ -31,6 +31,29 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// 機能ID
         /// </summary>
         private readonly string FUNC_ID = "IC9L30414";
+
+        /// <summary>
+        /// 入力XML共通の属性項目ごとのエラーコード
+        /// </summary>
+        public static class ItemID
+        {
+            /// <summary>
+            /// 送信日付
+            /// </summary>
+            public static readonly string TransmissionDate = "001";
+
+            /// <summary>
+            /// 会社コード
+            /// </summary>
+            public static readonly string KaisyaCode = "002";
+
+            /// <summary>
+            /// 店舗コード
+            /// </summary>
+            public static readonly string TenpoCode = "003";
+
+        }
+
         #endregion
 
         #region コンストラクタ
@@ -57,20 +80,20 @@ namespace Lexus.Omotenashi.L3Biz.Service
             }
 
             // 送信日付
-            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, PgConst.XmlItemID.TransmissionDate,
+            WebServiceUtil.CheckItemValue(xmlData.Head.TransmissionDate, ItemID.TransmissionDate,
                 WebServiceUtil.ItemType.MANDATORY, PgConst.XmlItemSize.TransmissionDate, WebServiceUtil.ValueType.DATETIME);
 
             if (xmlData.Detail == null)
             {
-                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + PgConst.XmlItemID.KaisyaCode, 
+                throw new WebServiceException(WebServiceUtil.ErrorType.Necessary + ItemID.KaisyaCode, 
                     WebServiceUtil.ErrorTypeMessage.Necessary);
             }
             // 会社コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, PgConst.XmlItemID.KaisyaCode,
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdKaisya, ItemID.KaisyaCode,
                 WebServiceUtil.ItemType.MANDATORY, PgConst.XmlItemSize.KaisyaCode, WebServiceUtil.ValueType.OTHER);
 
             // 店舗コード
-            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, PgConst.XmlItemID.TenpoCode,
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdTenpo, ItemID.TenpoCode,
                 WebServiceUtil.ItemType.MANDATORY, PgConst.XmlItemSize.TenpoCode, WebServiceUtil.ValueType.OTHER);
         }
 

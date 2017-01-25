@@ -101,47 +101,5 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             public static readonly int VehicleCode = 10;
         }
-
-        /// <summary>
-        /// 入力XML共通の属性項目ごとのエラーコード
-        /// </summary>
-        public static class XmlItemID
-        {
-            /// <summary>
-            /// 送信日付
-            /// </summary>
-            public static readonly string TransmissionDate = "001";
-
-            /// <summary>
-            /// 会社コード
-            /// </summary>
-            public static readonly string KaisyaCode = "002";
-
-            /// <summary>
-            /// 店舗コード
-            /// </summary>
-            public static readonly string TenpoCode = "003";
-
-            /// <summary>
-            /// 来店通知ID
-            /// </summary>
-            public static readonly string NotifyVisitCode = "004";
-
-            /// <summary>
-            /// 車両ID
-            /// </summary>
-            public static readonly string VehicleCode = "005";
-
-            /// <summary>
-            /// お出迎えスタッフコード
-            /// </summary>
-            public static readonly string WelcomeStaffCode = "006";
-
-            /// <summary>
-            /// 回送応対区分
-            /// </summary>
-            public static readonly string OperationKbn = "007";
-
-        }
     }
 }
