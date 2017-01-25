@@ -391,6 +391,24 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <returns></returns>
         public void UpdateReservationTanto(GetReservationBatchDTO dto)
         {
+            // 担当ＳＣ
+            int surnameLength = 0;
+            var CdTntsc = string.Empty;
+            var KjTanto = string.Empty;
+            if (!string.IsNullOrEmpty(dto.KJSYAINMEI))
+            {
+                CdTntsc = dto.CDSTAFF;
+                surnameLength = dto.KJSYAINMEI.IndexOf("　");
+                if (surnameLength > 0)
+                {
+                    KjTanto = dto.KJSYAINMEI.Substring(0, surnameLength);
+                }
+                else
+                {
+                    KjTanto = dto.KJSYAINMEI;
+                }
+            }
+
             try
             {
                 this.Connection.Open();
@@ -406,22 +424,23 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 
                         // 
                         sb.AppendLine("  UPDATE TVWL101T SET");
-                        sb.AppendLine("  TVWL101T.CD_TNTSC = :CD_STAFF");
-                        sb.AppendLine(" ,TVWL101T.KJ_TANTO = :MJ_STAFFTEN");
+                        sb.AppendLine("  TVWL101T.CD_TNTSC = :CD_TNTSC");
+                        sb.AppendLine(" ,TVWL101T.KJ_TANTO = :KJ_TANTO");
                         sb.AppendLine(" ,TVWL101T.DT_KOSIN = :DT_KOSIN");
                         sb.AppendLine(" ,TVWL101T.CD_KSNKINO = :CD_KSNKINO");
                         sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
-                        command.Add(":CD_STAFF", dto.CDSTAFF);
-                        command.Add(":MJ_STAFFTEN", dto.MJSTAFFTEN);
+                        command.Add(":CD_TNTSC", CdTntsc);
+                        command.Add(":KJ_TANTO", KjTanto);
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_KSNKINO", this.ProgramId);
                         command.Add(":CD_YOYAKU", dto.NOYOYAKUID);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
+
                         tx.Commit();
                     }
                     catch (Exception ex)
@@ -440,7 +459,6 @@ namespace Lexus.Omotenashi.L1DbAccess
             }
         }
 
-
         /// <summary>
         /// 当日メカの変更
         /// </summary>
@@ -448,6 +466,39 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <returns></returns>
         public void UpdateReservationMeka(GetReservationBatchDTO dto)
         {
+            int surnameLength = 0;
+            // 担当サービス
+            // エンジニア単位
+            var StallKjSyainmei = string.Empty;
+            //担当SCの表示は店ごとに異なるため設定値マスタに従う
+            if (!string.IsNullOrEmpty(dto.STALLKJSYAINMEI))
+            {
+                surnameLength = dto.STALLKJSYAINMEI.IndexOf("　");
+                if (surnameLength > 0)
+                {
+                    StallKjSyainmei = dto.STALLKJSYAINMEI.Substring(0, surnameLength);
+                }
+                else
+                {
+                    StallKjSyainmei = dto.STALLKJSYAINMEI;
+                }
+            }
+
+            // ストール単位
+            else if (!string.IsNullOrEmpty(dto.STALLSYAINM))
+            {
+                surnameLength = dto.STALLSYAINM.IndexOf("　");
+                if (surnameLength > 0)
+                {
+                    StallKjSyainmei = dto.STALLSYAINM.Substring(0, surnameLength);
+                }
+                else
+                {
+                    StallKjSyainmei = dto.STALLSYAINM;
+                }
+
+            }
+
             try
             {
                 this.Connection.Open();
@@ -470,7 +521,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
-                        command.Add(":STALL_SYAINM", dto.STALLSYAINM);
+                        command.Add(":STALL_SYAINM", StallKjSyainmei);
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_KSNKINO", this.ProgramId);
                         command.Add(":CD_YOYAKU", dto.NOYOYAKUID);
