@@ -29,22 +29,64 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="DD_NowDate">処理当日</param>
         /// <param name="CD_Kaisya">最新更新日自</param>
         /// <param name="CD_Kaisya">最新更新日至</param>
-        /// <returns>検索した他シスＤＢのリスト</returns>
-        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        /// <returns>各システムから取得した予約データのリスト</returns>
+        public List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lstUpdateLatest, string noaConnection)
         {
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving data...", DateTime.Now);
-            //var lstSmb = new List<GetReservationBatchDTO>();
-            var lstSmb = GetReservationBatchFromSmb(CD_Kaisya, CD_Tenpo, DD_CurrentDate, DD_LastupdateFrom, DD_LastupdateTo);
-            var lstIcropj = GetReservationBatchFromICj(CD_Kaisya, CD_Tenpo, DD_CurrentDate, DD_LastupdateFrom, DD_LastupdateTo);
-            var lstNoa = getReservationBatchFromNoa(CD_Kaisya, CD_Tenpo, DD_CurrentDate, DD_LastupdateFrom, DD_LastupdateTo);
+            var lstResult = new List<GetReservationBatchDTO>();
 
-            var lstTanto = GetReservationBatchCheckTanto(CD_Kaisya, CD_Tenpo, DD_CurrentDate, DD_LastupdateFrom, DD_LastupdateTo);
-            var lstMeka = GetReservationBatchCheckMeka(CD_Kaisya, CD_Tenpo, DD_CurrentDate, DD_LastupdateFrom, DD_LastupdateTo);
-            var lstDeleted = GetReservationBatchCheckDeleted(CD_Kaisya, CD_Tenpo, DD_CurrentDate, DD_LastupdateFrom, DD_LastupdateTo);
+            //SMBストール予約DBから取得
+            LastestUpdateDTO smbLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 1).First();
+            var lstSmb = GetReservationBatchFromSmb(CD_Kaisya, CD_Tenpo, DD_CurrentDate, smbLastUpdate.DtLastUpdatefrom, smbLastUpdate.DtLastUpdateto);
+            if (lstSmb != null)
+            {
+                lstResult = lstResult.Union(lstSmb).ToList();
+            }
+
+            //ICJ来店予定DBから取得
+            LastestUpdateDTO icjLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 2).First();
+            var lstIcropj = GetReservationBatchFromICj(CD_Kaisya, CD_Tenpo, DD_CurrentDate, icjLastUpdate.DtLastUpdatefrom, icjLastUpdate.DtLastUpdateto);
+            if (lstIcropj != null)
+            {
+                lstResult = lstResult.Union(lstIcropj).ToList();
+            }
+
+            //NOAへの接続文字列が設定されている場合、NOA.NA_T_JIKAI_KTDテーブルから取得
+            if (!string.IsNullOrEmpty(noaConnection))
+            {
+                LastestUpdateDTO noaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 3).First();
+                var lstNoa = getReservationBatchFromNoa(CD_Kaisya, CD_Tenpo, DD_CurrentDate, noaLastUpdate.DtLastUpdatefrom, noaLastUpdate.DtLastUpdateto);
+                if (lstNoa != null)
+                {
+                    lstResult = lstResult.Union(lstNoa).ToList();
+                }
+            }
+
+            //
+            LastestUpdateDTO tantoLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 4).First();
+            var lstTanto = GetReservationBatchCheckTanto(CD_Kaisya, CD_Tenpo, DD_CurrentDate, tantoLastUpdate.DtLastUpdatefrom, tantoLastUpdate.DtLastUpdateto);
+            if (lstTanto != null)
+            {
+                lstResult = lstResult.Union(lstTanto).ToList();
+            }
+
+            LastestUpdateDTO mekaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 5).First();
+            var lstMeka = GetReservationBatchCheckMeka(CD_Kaisya, CD_Tenpo, DD_CurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
+            if (lstMeka!= null)
+            {
+                lstResult = lstResult.Union(lstMeka).ToList();
+            }
+
+            LastestUpdateDTO deleteLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 6).First();
+            var lstDeleted = GetReservationBatchCheckDeleted(CD_Kaisya, CD_Tenpo, DD_CurrentDate, deleteLastUpdate.DtLastUpdatefrom, deleteLastUpdate.DtLastUpdateto);
+            if (lstDeleted != null)
+            {
+                lstResult = lstResult.Union(lstDeleted).ToList();
+            }
 
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving completed.", DateTime.Now);
 
-            return lstSmb.Union(lstIcropj).Union(lstNoa).Union(lstTanto).Union(lstMeka).Union(lstDeleted).ToList();
+            return lstResult;
         }
 
         #region SMB取得メソッド
@@ -408,6 +450,15 @@ namespace Lexus.Omotenashi.L1DbAccess
         #endregion
 
 
+        /// <summary>
+        /// 担当SCの変更検出
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_CurrentDate">処理当日</param>
+        /// <param name="DD_LastupdateFrom">最新更新日自</param>
+        /// <param name="DD_LastupdateTo">最新更新日至</param>
+        /// <returns></returns>
         private List<GetReservationBatchDTO> GetReservationBatchCheckTanto(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             StringBuilder sb = new StringBuilder();
@@ -449,6 +500,15 @@ namespace Lexus.Omotenashi.L1DbAccess
             return list;
         }
 
+        /// <summary>
+        /// 当日メカの変更検出
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_CurrentDate">処理当日</param>
+        /// <param name="DD_LastupdateFrom">最新更新日自</param>
+        /// <param name="DD_LastupdateTo">最新更新日至</param>
+        /// <returns></returns>
         private List<GetReservationBatchDTO> GetReservationBatchCheckMeka(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             StringBuilder sb = new StringBuilder();
@@ -458,7 +518,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S.CD_YOYAKU NO_YOYAKUID");                                      //来店予定DB.予約ID
             sb.AppendLine(",S.DT_YOYAKU DD_YOTEI");                                         //来店予定DB.来店日付
             sb.AppendLine(",S.CD_OKYAKU");                                                  //来店予定DB.お客様コード
-            sb.AppendLine(",SR.NO_SYOHIN");                                                  //来店予定DB.
+            sb.AppendLine(",SR.NO_SYOHIN");                                                 //来店予定DB.
 
             sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN");                                      //エンジニア計画ＤＢ.ストール社員コード
             sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM");                                //社員DB.ストール社員名
@@ -491,6 +551,16 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             return list;
         }
+
+        /// <summary>
+        /// ストール予約DBの削除フラグより来店予定DBから削除対象を検出
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_CurrentDate">処理当日</param>
+        /// <param name="DD_LastupdateFrom">最新更新日自</param>
+        /// <param name="DD_LastupdateTo">最新更新日至</param>
+        /// <returns></returns>
         private List<GetReservationBatchDTO> GetReservationBatchCheckDeleted(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             StringBuilder sb = new StringBuilder();
