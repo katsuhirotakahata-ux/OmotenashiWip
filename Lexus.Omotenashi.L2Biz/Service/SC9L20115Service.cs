@@ -457,6 +457,13 @@ namespace Lexus.Omotenashi.L2Biz.Service
                     //    類似予約リストを取得する TODO:仮実装、APIソース待ち
                     if (item.FgRuijiyoyaku == L2Constant.TVWL225TConst.FG_RUIJIYOYAKU.Have)
                     {
+                        // 登録NO業態コード(半角カナ変換)
+                        string NoGyotaiCdReg = Microsoft.VisualBasic.Strings.StrConv(item.CdNogyotai,
+                                    Microsoft.VisualBasic.VbStrConv.Katakana |
+                                    Microsoft.VisualBasic.VbStrConv.Narrow,
+                                    0x411);
+                        // 登録NO整理番号(左0埋め)
+                        string NoSeiriNoReg = item.NoNoseiri.PadLeft(4, '0');
                         L0ServiceContext l0ServiceContext = new L0ServiceContext(ProgramId);
                         var resListPc = l0ServiceContext.Reservation.GetReservationList(
                                     kaisyaCd,
@@ -464,8 +471,8 @@ namespace Lexus.Omotenashi.L2Biz.Service
                                     DateTime.Now.Date.ToString("yyyyMMdd"),
                                     item.KjRikusim,
                                     item.KbNosyasyu,
-                                    item.CdNogyotai,
-                                    item.NoNoseiri);
+                                    NoGyotaiCdReg,
+                                    NoSeiriNoReg);
                         item.ReservationList = resListPc;
                     }
                 }

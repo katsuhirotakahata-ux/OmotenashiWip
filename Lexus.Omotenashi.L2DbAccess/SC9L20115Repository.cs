@@ -244,7 +244,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , T6.MJ_HTMEMO ");
                 sql.AppendLine("      , T6.DT_HTTR ");
                 sql.AppendLine("      , T6.KJ_HTTRMEI ");
-                //sql.AppendLine("      , '1' AS FG_RUIJIYOYAKU ");
+                sql.AppendLine("      , T1.FG_RUIJIYOYAKU ");
                 sql.AppendLine("      , CASE WHEN T1.CD_UKEST = '40' THEN T1.DT_UKETSIKE ");
                 sql.AppendLine("             WHEN T1.CD_UKEST = '50' THEN T6.DT_HTTR ");
                 sql.AppendLine("             WHEN T1.CD_UKEST = '30' AND T8.FG_ALLTAITEN = '0' THEN T1.DT_UKETSIKE ");

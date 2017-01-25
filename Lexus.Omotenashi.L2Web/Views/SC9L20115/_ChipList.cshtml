@@ -156,8 +156,19 @@
                             else
                             {
                             <li>
-                                <div class="cstNameS">
-                                    (<span>使用者：</span><span class="Ellipsis">@cstName2</span>)
+                                <div class="cstNameSel">
+                                    @foreach (var resItem in item.ReservationList)
+                                    {
+                                    <div class="cstNameItem">
+                                        <input type="radio" name="cstNameRdo" value="@resItem.CdYoyaku" data-yoyakucd="@resItem.CdYoyaku"/>@resItem.KnOkyakuse @resItem.KnOkyakume
+                                    </div>
+                                    }
+@*                                    <div class="cstNameItem">
+                                        <input type="radio" name="cstNameRdo" value="1" data-yoyakucd="100001"/>新規お客様
+                                    </div>
+                                    <div class="cstNameItem">
+                                        <input type="radio" name="cstNameRdo" value="2" data-yoyakucd="100002"/>ｽｽﾞｷ ﾀﾛｳ
+                                    </div>*@
                                 </div>
                                 <div class="cstNameSama">様</div>
                             </li>

@@ -98,6 +98,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , MJ_SNTAGYME");
             sb.AppendLine("  , FG_SRAITEN");
             sb.AppendLine("  , DT_ZRAITEN");
+            sb.AppendLine("  , FG_RUIJIYOYAKU");
             sb.AppendLine("  , DT_SAKUSEI");
             sb.AppendLine("  , DT_KOSIN");
             sb.AppendLine("  , CD_SKSISYA");
@@ -162,6 +163,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :MJ_SNTAGYME");
             sb.AppendLine("  , :FG_SRAITEN");
             sb.AppendLine("  , :DT_ZRAITEN");
+            sb.AppendLine("  , :FG_RUIJIYOYAKU");
             sb.AppendLine("  , SYSDATE");
             sb.AppendLine("  , SYSDATE");
             sb.AppendLine("  , :CD_SKSISYA");
@@ -229,6 +231,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":MJ_SNTAGYME", ChangeNulltoDBNull(dto.MjSntagyme));// 受付時その他ご用命
             command.Add(":FG_SRAITEN", ChangeNulltoDBNull(dto.FgSraiten));// 再来店フラグ
             command.Add(":DT_ZRAITEN", ChangeNulltoDBNull(dto.DtZraiten));// 前回来店日時
+            command.Add(":FG_RUIJIYOYAKU", ChangeNulltoDBNull(dto.FgRuijiyoyaku));// 類似予約有無フラグ
             command.Add(":DD_SGYOED", ChangeNulltoDBNull(dto.DdSgyoed));// 作業終了年月日
             command.Add(":TM_SGYOED", ChangeNulltoDBNull(dto.TmSgyoed));// 作業終了時間
             command.Add(":CD_UMOKUTEKI", ChangeNulltoDBNull(dto.CdUmokuteki));// 受付時来店目的コード

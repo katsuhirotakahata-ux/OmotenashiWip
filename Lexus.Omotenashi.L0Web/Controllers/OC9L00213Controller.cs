@@ -69,7 +69,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
         /// <param name="TenpoCode">店舗コード</param>
         /// <param name="RaitenTutiId">来店通知ID</param>
         /// <returns>来店者情報</returns>
-        public OC9L00213Model GetModel(string KaisyaCode, string TenpoCode, decimal RaitenTutiId, decimal? CustomerId, string ChipNo, string TAreaCd, decimal? SyaryoId, string DisplayType)
+        public OC9L00213Model GetModel(string KaisyaCode, string TenpoCode, decimal? RaitenTutiId, decimal? CustomerId, string ChipNo, string TAreaCd, decimal? SyaryoId, string DisplayType)
         {
             var watch = Stopwatch.StartNew();
             Log.Trace(string.Format("Begin. KaisyaCode:{0}, TenpoCode:{1}, RaitenTutiId:{2}, CustomerId:{3}, ChipNo:{4}, TAreaCd:{5}", KaisyaCode, TenpoCode, RaitenTutiId, CustomerId, ChipNo, TAreaCd));
@@ -82,7 +82,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             }
             else
             {
-                person = l0Context.OC9L00213.Load(KaisyaCode, TenpoCode, RaitenTutiId);
+                person = l0Context.OC9L00213.Load(KaisyaCode, TenpoCode, (decimal)RaitenTutiId);
             }
 
             person.ChipNo = ChipNo;
