@@ -129,17 +129,24 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 Log.Info(string.Format("LastUpdate write:{0} ", GetLastest.DtLastUpdatefrom));
             }
 
+            //担当者名の洗替
             var tantoList = Getlist.Where(a => a.CDSRCSYS == 4).ToList();
             foreach (var dto in tantoList)
             {
                 this.DbContext.Updreservation.UpdateReservationTanto(dto);
             }
 
-            var mekaList = Getlist.Where(a => a.CDSRCSYS == 5).ToList();
-            foreach (var dto in mekaList)
+            //当日メカの洗替
+            if (displayServiceShain)
             {
-                this.DbContext.Updreservation.UpdateReservationMeka(dto);
+                var mekaList = Getlist.Where(a => a.CDSRCSYS == 5).ToList();
+                foreach (var dto in mekaList)
+                {
+                    this.DbContext.Updreservation.UpdateReservationMeka(dto);
+                }
             }
+
+            //削除フラグから削除
             var delList = Getlist.Where(a => a.CDSRCSYS == 6).ToList();
             foreach (var dto in delList)
             {

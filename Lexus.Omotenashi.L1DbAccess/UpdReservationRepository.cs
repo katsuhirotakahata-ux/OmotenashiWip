@@ -406,18 +406,18 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 
                         // 
                         sb.AppendLine("  UPDATE TVWL101T SET");
-                        sb.AppendLine("  TVWL101T.CD_STAFFTEN = :CD_STAFFTEN");
-                        sb.AppendLine(" ,TVWL101T.CD_STAFF = :CD_STAFF");
-                        sb.AppendLine(" ,TVWL101T.MJ_STAFFTEN = :MJ_STAFFTEN");
+                        sb.AppendLine("  TVWL101T.CD_TNTSC = :CD_STAFF");
+                        sb.AppendLine(" ,TVWL101T.KJ_TANTO = :MJ_STAFFTEN");
+                        //sb.AppendLine("  TVWL101T.CD_STAFFTEN = :CD_STAFFTEN");
                         sb.AppendLine(" ,TVWL101T.DT_KOSIN = :DT_KOSIN");
                         sb.AppendLine(" ,TVWL101T.CD_KSNKINO = :CD_KSNKINO");
                         sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
-                        command.Add(":CD_STAFFTEN", dto.CDSTAFF);
                         command.Add(":CD_STAFF", dto.CDSTAFF);
                         command.Add(":MJ_STAFFTEN", dto.MJSTAFFTEN);
+                        //command.Add(":CD_STAFFTEN", dto.CDSTAFF);
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_KSNKINO", this.ProgramId);
                         command.Add(":CD_YOYAKU", dto.NOYOYAKUID);
@@ -465,16 +465,16 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 
                         // 
                         sb.AppendLine("  UPDATE TVWL101T SET");
-                        sb.AppendLine("  TVWL101T.STALL_SYAIN = :STALL_SYAIN");
-                        sb.AppendLine(" ,TVWL101T.STALL_SYAINM = :STALL_SYAINM");
+                        sb.AppendLine("  TVWL101T.KJ_MEKA = :STALL_SYAINM");
+                        //sb.AppendLine(" ,TVWL101T.STALL_SYAIN = :STALL_SYAIN");
                         sb.AppendLine(" ,TVWL101T.DT_KOSIN = :DT_KOSIN");
                         sb.AppendLine(" ,TVWL101T.CD_KSNKINO = :CD_KSNKINO");
                         sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
-                        command.Add(":STALL_SYAIN", dto.STALLSYAIN);
                         command.Add(":STALL_SYAINM", dto.STALLSYAINM);
+                        //command.Add(":STALL_SYAIN", dto.STALLSYAIN);
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_KSNKINO", this.ProgramId);
                         command.Add(":CD_YOYAKU", dto.NOYOYAKUID);
@@ -525,7 +525,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
-                        command.Add(":STALL_SYAIN", dto.NOYOYAKUID);
+                        command.Add(":CD_YOYAKU", dto.NOYOYAKUID);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
