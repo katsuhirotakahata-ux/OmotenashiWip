@@ -52,5 +52,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="kbn"></param>
         /// <returns></returns>
         int EnterExit(CommonKey ck, decimal rttId, string kbn);
+
+        int GetVisitorPosition(CommonKey ck, decimal rttId);
     }
 }

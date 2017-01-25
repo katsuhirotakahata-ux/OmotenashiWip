@@ -101,6 +101,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
 
                         L301M.KB_TAREA,
 
+                        L310T.DD_TAITEN,
+
                         L225T.MJ_SYASYU,
                         L225T.MJ_COLOR,
                         L225T.NO_NOSEIRI,
@@ -126,7 +128,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       ON
                             L310T.CD_RTT    = L306T.CD_RTT
                         AND L310T.KB_DELETE = :notDel
-                        AND L310T.DD_TAITEN IS NULL
                       LEFT JOIN
                         TVWL301M L301M
                       ON
@@ -329,6 +330,45 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         return (decimal)dt.Rows[0][0];
                     else
                         return 0;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public int GetVisitorPosition(string kaisyaCd, string tenpoCd, decimal rttId)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 在店情報取得
+                      SELECT
+                        L310T.DD_TAITEN
+                      FROM
+                        TVWL310T L310T
+                      WHERE
+                            L310T.CD_KAISYA = :kaisya
+                        AND L310T.CD_TENPO  = :tenpo
+                        AND L310T.CD_RTT    = :rtt
+                        AND L310T.KB_RCHIP  = :chip";
+                cmd.Parameters.Add(new OracleParameter(":kaisya", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpo", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":rtt", rttId));
+                cmd.Parameters.Add(new OracleParameter(":chip", L3Constant.DB.KB_RCHIP.PARENT));
+
+                using (var dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    if (dt.Rows.Count > 0)
+                        return dt.Rows[0][0] == DBNull.Value ? 1 : 0;
+                    else
+                        return -1;
                 }
             }
         }

@@ -29,6 +29,7 @@
         flex-direction: row;
         flex-wrap: wrap;
         height: 100%;
+        justify-content: flex-start;
         overflow-y: scroll;
         scrollbar-face-color: lightgray;
         scrollbar-arrow-color: lightgray;

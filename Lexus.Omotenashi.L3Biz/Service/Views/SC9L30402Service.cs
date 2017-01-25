@@ -38,11 +38,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         private readonly string FUNC_ID = "SC9L30402";
 
         /// <summary>
-        /// ステータス文字
-        /// </summary>
-        private readonly string[] statuses = new[] { "待", "預", "外", "納" };
-
-        /// <summary>
         /// コンストラクタ
         /// </summary>
         /// <param name="context"></param>
@@ -81,38 +76,59 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="returnDate"></param>
         /// <param name="kbTArea"></param>
         /// <returns></returns>
-        private string GetDeliveryStateString(string returnDate, string kbTArea, string mokutekiCode, string inOutCode)
+        private string GetDeliveryStateString(string returnDate, string kbTArea, DateTime? ddTaiten, string mokutekiCode, string inOutCode)
         {
-            var fmt = "yyyyMMdd";
-            
-            if (returnDate == DateTime.Now.ToString(fmt))
+            var now = DateTime.Now;
+
+            // 引渡が翌日以降
+            var isFuture = new Func<bool>(() =>
             {
-                // 引渡が当日
-                if (kbTArea == L3Constant.DB.KB_TAREA.TENPO_OUT)
+                if (string.IsNullOrEmpty(returnDate))
                 {
-                    // 外出中
-                    return PgConst.Vehicle.StatusString.OUTSIDE;
-                }
-                else if (mokutekiCode == "10" &&
-                    (inOutCode == "21" || inOutCode == "22"))
-                {
-                    // 目的がサービスで入出庫区分が納車
-                    return PgConst.Vehicle.StatusString.DELIVERY;
+                    return false;
                 }
                 else
                 {
-                    // 待ち
-                    return PgConst.Vehicle.StatusString.WAIT;
+                    return Int32.Parse(returnDate) >= now.Year * 10000 + now.Month * 100 + now.Day;
                 }
-            }
-            else if (!string.IsNullOrEmpty(returnDate) && Int32.Parse(returnDate) > Int32.Parse(DateTime.Now.ToString(fmt)))
+            });
+
+            // 店外か
+            var isOutside = new Func<bool>(() =>
             {
-                // 引渡が翌日以降
+                return kbTArea == L3Constant.DB.KB_TAREA.TENPO_OUT ||
+                       ddTaiten != null;
+            });
+
+            // 目的がサービスで入出庫区分が納車
+            var isDelivery = new Func<bool>(() =>
+            {
+                return mokutekiCode == "10" &&
+                    (inOutCode == "21" || inOutCode == "22");
+            });
+
+            
+            if (isFuture())
+            {
                 return PgConst.Vehicle.StatusString.KEEP;
             }
             else
             {
-                return PgConst.Vehicle.StatusString.NONE;
+                if (isDelivery())
+                {
+                    return PgConst.Vehicle.StatusString.DELIVERY;
+                }
+                else
+                {
+                    if (isOutside())
+                    {
+                        return PgConst.Vehicle.StatusString.OUTSIDE;
+                    }
+                    else
+                    {
+                        return PgConst.Vehicle.StatusString.WAIT;
+                    }
+                }
             }
         }
 
@@ -171,7 +187,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     ci.returnDate = null;
                 }
 
-                ci.status = GetDeliveryStateString(row.ReturnDate, row.TAreaKb, row.MokutekiCode, row.NyusyukkoCode);
+                ci.status = GetDeliveryStateString(row.ReturnDate, row.TAreaKb, row.DdTaiten, row.MokutekiCode, row.NyusyukkoCode);
 
                 // 作業状況
                 ci.workStatusCode = row.WorkStatus;
@@ -243,7 +259,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     ci.returnDate = null;
                 }
 
-                ci.status = GetDeliveryStateString(row.ReturnDate, row.TAreaKb, row.MokutekiCode, row.NyusyukkoCode);
+                ci.status = GetDeliveryStateString(row.ReturnDate, row.TAreaKb, null, row.MokutekiCode, row.NyusyukkoCode);
 
                 // 作業状況
                 ci.workStatusCode = row.WorkStatus;
@@ -274,12 +290,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 ci.carId = i.VehicleId;
                 ci.firstName = i.CustomerMei;
                 ci.lastName = i.CustomerSei;
-                ci.carModel = Util.GetShortenVehicleModelName(i.CarModel);
-                ci.carColor = i.CarColor;
-                ci.carNo = i.CarNumber;
+                ci.carModel = Util.GetShortenVehicleModelName(i.CarModel) ?? "--";
+                ci.carColor = i.CarColor ?? "--";
+                ci.carNo = i.CarNumber ?? "----";
                 ci.purpose = i.Purpose ?? " ";
                 ci.orderDate = i.KaisoSijiDate.ToString("yyyy/MM");
                 ci.orderTime = i.KaisoSijiDate.ToString("HH:mm");
+                ci.orderDateTime = i.KaisoSijiDate;
                 ci.staffName = i.KaisoSyain;
                 ci.status = i.KaisoStatus;
 
@@ -341,6 +358,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public int GetVisitorPosition(CommonKey ck, decimal rttId)
+        {
+            return DbContext.SC9L30402.GetVisitorPosition(ck.KaisyaCd, ck.TenpoCd, rttId);
         }
     }
 }

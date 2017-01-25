@@ -153,6 +153,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             });
         }
 
+        [HttpPost]
         public ActionResult Enter(string rttId)
         {
             var ck = CreateCommonKey();
@@ -163,6 +164,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             });
         }
 
+        [HttpPost]
         public ActionResult Exit(string rttId)
         {
             var ck = CreateCommonKey();
@@ -171,6 +173,20 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 return Json(Context.SC9L30402.EnterExit(ck, decimal.Parse(rttId), "1"));
             });
+        }
+
+        /// <summary>
+        /// お客様の在店状態を取得
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetVisitorPosition(string rttId)
+        {
+            var ck = CreateCommonKey();
+            var rtt = decimal.Parse(rttId);
+            var result = Context.SC9L30402.GetVisitorPosition(ck, rtt); 
+            return Json(result);
         }
 
         /// <summary>

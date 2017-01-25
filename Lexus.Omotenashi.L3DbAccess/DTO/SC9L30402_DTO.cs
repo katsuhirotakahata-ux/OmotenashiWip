@@ -88,6 +88,14 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
             public string KaisoSyain { get; set; }
             #endregion
 
+            #region TVWL310T
+            /// <summary>
+            /// 退店日時
+            /// </summary>
+            [Column("DD_TAITEN")]
+            public DateTime? DdTaiten { get; set; }
+            #endregion
+
             #region TVWL301M
             /// <summary>
             /// 店内エリア区分

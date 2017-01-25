@@ -320,6 +320,25 @@ var L30402Model;
         };
 
         /**
+         * 回送車情報ダイアログ表示
+         * @param {string} vclId - 車両ID
+         */
+        self.popupDeliveryInfo = function(cdKaisya, cdTenpo, vclId) {
+            gPushQueue.StopMonitor();
+            var url = L30402Model.Setting.Screen.Order +
+                '?cdKaisya=' + encodeURIComponent(cdKaisya) +
+                '&cdTenpo=' + encodeURIComponent(cdTenpo) +
+                '&vclId=' + encodeURIComponent(vclId);
+            L3Common.openPopup({
+                id: L30402.POPUP,
+                size: [404, 506],
+                posi: ['27', '35'],
+                src: url,
+                zidx: 999
+            });
+        };
+
+        /**
          * 車両検索
          * @param {string} noSeiri - 車両No
          */
@@ -354,80 +373,74 @@ var L30402Model;
         };
 
         self.delivery = function(arg) {
-            self.openDialog(
-                'お客様退店選択',
-                '車両に紐づくお客様が在店中です。<br>お客様の退店も行いますか？',
-                function() {
-                    // 退店
-                    var p = L3Common.post(L30402Model.API.Exit, {
-                        rttId: arg.rttId
-                    });
-                    
-                    // 納車
-                    var q = L3Common.post(L30402Model.API.Delivery, {
-                        vclId: arg.carId
-                    });
-                },
-                function() {
-                    // 納車のみ
+            var a = L3Common.post(L30402Model.API.GetVisitorPosition, {
+                rttId: arg.rttId
+            });
+            a.done(function (res) {
+                if (res == 1) {
+                    L3Common.openDialog(
+                        'お客様退店選択',
+                        '車両に紐づくお客様が在店中です。<br>お客様の退店も行いますか？',
+                        function () {
+                            // 退店
+                            var p = L3Common.post(L30402Model.API.Exit, {
+                                rttId: arg.rttId
+                            });
+
+                            // 納車
+                            var q = L3Common.post(L30402Model.API.Delivery, {
+                                vclId: arg.carId
+                            });
+                        },
+                        function () {
+                            // 納車のみ
+                            var p = L3Common.post(L30402Model.API.Delivery, {
+                                vclId: arg.carId
+                            });
+                        });
+                }
+                else {
                     var p = L3Common.post(L30402Model.API.Delivery, {
                         vclId: arg.carId
                     });
-                });
+                }
+            });
         };
 
         self.cancelDelivery = function (arg) {
-            self.openDialog(
-                'お客様退店取消選択',
-                '車両に紐づくお客様が退店中です。<br>お客様の退店取り消しも行いますか？',
-                function () {
-                    // 退店キャンセル
-                    var p = L3Common.post(L30402Model.API.Enter, {
-                        rttId: arg.rttId
-                    });
+            var a = L3Common.post(L30402Model.API.GetVisitorPosition, {
+                rttId: arg.rttId
+            });
+            a.done(function (res) {
+                if (res == 0) {
+                    L3Common.openDialog(
+                        'お客様退店取消選択',
+                        '車両に紐づくお客様が退店中です。<br>お客様の退店取り消しも行いますか？',
+                        function () {
+                            // 退店キャンセル
+                            var p = L3Common.post(L30402Model.API.Enter, {
+                                rttId: arg.rttId
+                            });
 
-                    // 納車キャンセル
-                    var q = L3Common.post(L30402Model.API.CancelDelivery, {
-                        vclId: arg.carId,
-                        pareaCd: arg.toAreaCd
-                    });
-                },
-                function () {
-                    // 納車キャンセルのみ
+                            // 納車キャンセル
+                            var q = L3Common.post(L30402Model.API.CancelDelivery, {
+                                vclId: arg.carId,
+                                pareaCd: arg.toAreaCd
+                            });
+                        },
+                        function () {
+                            // 納車キャンセルのみ
+                            var p = L3Common.post(L30402Model.API.CancelDelivery, {
+                                vclId: arg.carId,
+                                pareaCd: arg.toAreaCd
+                            });
+                        });
+                }
+                else {
                     var p = L3Common.post(L30402Model.API.CancelDelivery, {
                         vclId: arg.carId,
                         pareaCd: arg.toAreaCd
                     });
-                });
-        };
-
-        /**
-         * ダイアログ表示
-         * @param {string} title
-         * @param {string} msg
-         * @param {function} yes - はいボタンの処理
-         * @param {function} no - いいえボタンの処理
-         */
-        self.openDialog = function (title, msg, yes, no) {
-            var dlgId = 'L30402-confirm-dialog'
-            $('html body').append("<div id='" + dlgId + "'><p>" + msg + "</p></div>");
-            var wrap = function(f) {
-                return function() {
-                    f();
-                    $(this).dialog('close');
-                    $('#' + dlgId).remove();
-                };
-            };
-            var dlg = $('#' + dlgId).dialog({
-                dialogClass: 'L30402-dialog-frame',
-                title: title,
-                resizable: false,
-                height: 'auto',
-                width: 480,
-                modal: true,
-                buttons: {
-                    'いいえ': wrap(no),
-                    'はい': wrap(yes)
                 }
             });
         };
@@ -563,6 +576,10 @@ var app = {
      * 回送車
      */
     redirects: [],
+    /**
+     * 回送指示警告時間(分)
+     */
+    warningTime: 1
 };
 
 /**
@@ -684,7 +701,12 @@ $(function () {
      * 動作選択
      */
     app.ev.on('SelectAction', function (arg) {
-        biz.popupOperationSelect(arg.carId, arg.fromAreaCd, arg.toAreaCd);
+        if ('carId' in arg && 'fromAreaCd' in arg && 'toAreaCd' in arg &&
+            !L3Common.isNullOrEmpty(arg.carId) &&
+            !L3Common.isNullOrEmpty(arg.fromAreaCd) &&
+            !L3Common.isNullOrEmpty(arg.toAreaCd)) {
+            biz.popupOperationSelect(arg.carId, arg.fromAreaCd, arg.toAreaCd);
+        }
     });
 
     /**
@@ -699,5 +721,9 @@ $(function () {
      */
     app.ev.on('CancelDelivery', function (arg) {
         biz.cancelDelivery(arg);
+    });
+
+    app.ev.on('PopupDeliveryInfo', function (arg) {
+        biz.popupDeliveryInfo(L30402Model.Setting.CdKaisya, L30402Model.Setting.CdTenpo, arg.vclId);
     });
 });

@@ -4,18 +4,23 @@
         background-color: black;
         border-radius: 5px;
         color: white;
+        display: flex;
+        flex-direction: column;
+        height: 180px;
+        justify-content: space-between;
         margin: 10px;
         padding: 5px;
         width: auto;
     }
 
     .L30402-status {
+        align-items: center;
         border-radius: 5px;
         display: flex;
         flex: 1 0 auto;
         height: 100%;
         justify-content: center;
-        margin: 5px;
+        margin: 4px;
         width: 75%;
         overflow: hidden;
         padding: 4px;
@@ -47,8 +52,9 @@
         border-width: 1px;
         border-style: solid;
         height: 32px;
-        width: 32px;
+        margin: 4px;
         padding: 4px;
+        width: 32px;
     }
 
     .L30402-text-omit {
@@ -58,12 +64,36 @@
     }
 
     .L30402-focus {
-        animation: blink 1.0s ease-in-out 4 alternate;
-        -moz-animation: blink 1.0s ease-in-out 4 alternate;
-        -webkit-animation: blink 1.0s ease-in-out 4 alternate;
+        animation: focus 0.8s ease-in-out 4 alternate;
+        -moz-animation: focus 0.8s ease-in-out 4 alternate;
+        -webkit-animation: focus 0.8s ease-in-out 4 alternate;
     }
 
-    @keyframes blink {
+    .L30402-column {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .L30402-row {
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .L30402-row-inner {
+        display: flex;
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .L30402-font-very-large {
+        font-size: 39px;
+    }
+
+    @keyframes focus {
         from { opacity: 1; }
         to { opacity: 0.2; }
     }
@@ -75,22 +105,26 @@
         ondragend="{onDragEnd}"
         ondragleave="{onDragLeave}"
         onclick="{onClick}"
-        style="width: {opts.width}; height: {opts.height};">
-        <div class="L30402-row">
-            <span class="L30402-font-normal L30402-atom">{carModel}</span>
-            <span class="L30402-font-normal L30402-atom">{carColor}</span>
+        style="width: {opts.width};">
+        <div class="L30402-row" style="align-items: flex-end;">
+            <span class="L30402-font-small L30402-atom">{carModel}</span>
+            <span class="L30402-font-small L30402-atom">{carColor}</span>
             <span class="L30402-font-large L30402-atom">{carNo}</span>
         </div>
+        <!-- 名義人同一 -->
         <div if="{isSameCustomer == '1'}" class="L30402-row">
-            <span class="L30402-font-large L30402-atom">{lastName}</span>
+            <span class="L30402-font-large L30402-atom L30402-text-omit">{lastName}</span>
             <span class="L30402-font-large L30402-atom">様</span>
         </div>
-        <div if="{isSameCustomer == '0'}" class="L30402-row">
-            <span class="L30402-font-normal L30402-atom">{lastName}</span>
-        </div>
-        <div if="{isSameCustomer == '0'}" class="L30402-row">
-            <span class="L30402-font-normal L30402-atom">{lastName}</span>
-            <span class="L30402-font-normal L30402-atom">様</span>
+        <!-- 名義人と使用者名を表示 -->
+        <div if="{isSameCustomer == '0'}" class="L30402-column">
+            <div class="L30402-row-inner">
+                <span class="L30402-font-normal L30402-atom L30402-text-omit">{lastName}</span>
+            </div>
+            <div class="L30402-row-inner">
+                <span class="L30402-font-normal L30402-atom L30402-text-omit">{userLastName}</span>
+                <span class="L30402-font-normal L30402-atom">様</span>
+            </div>
         </div>
         <div class="L30402-row">
             <span class="L30402-font-small L30402-atom">{date}</span>

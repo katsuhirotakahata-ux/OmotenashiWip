@@ -80,6 +80,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository
                         L306T.CD_RTT = L225T.CD_RTT
                       WHERE
                             L306T.CD_KAISYA = :kaisya
+                        AND ((    L306T.DT_DELIVERY >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                              AND L306T.DT_DELIVERY <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD'))
+                             OR L306T.DT_DELIVERY IS NULL)
                         AND L225T.NO_NOSEIRI LIKE :seiriNo";
                 cmd.Parameters.Add(new OracleParameter(":kaisya", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":seiriNo", "%" + noSeiri + "%"));

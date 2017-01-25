@@ -199,6 +199,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string orderTime { get; set; }
             /// <summary>
+            /// 回送指示日時
+            /// </summary>
+            public DateTime orderDateTime { get; set; }
+            /// <summary>
             /// 回送者
             /// </summary>
             public string staffName { get; set; }
