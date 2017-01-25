@@ -25,12 +25,13 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// SMBの最新更新日を抽出します。
         /// </summary>
         /// <returns>最新更新日</returns>
-        public LastestUpdateDTO GetLastestUpdate(string CD_Kaisya, string CD_Tenpo)
+        public List<LastestUpdateDTO> GetLastestUpdate(string CD_Kaisya, string CD_Tenpo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
             sb.AppendLine(" CD_KAISYA");
             sb.AppendLine(",CD_TENPO");
+            sb.AppendLine(",CD_SRCSYS");
             sb.AppendLine(",DT_LASTUPDATE_FROM");
             sb.AppendLine(",DT_LASTUPDATE_TO");
             sb.AppendLine(" FROM TVWL102T ");
@@ -48,8 +49,8 @@ namespace Lexus.Omotenashi.L1DbAccess
             {
                 return null;
             }
-            LastestUpdateDTO lastestupdate = new LastestUpdateDTO();
-            CommonUtil.SetDTOValueFromDataTable(lastestupdate, dt);
+            var lastestupdate = new List<LastestUpdateDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<LastestUpdateDTO>(lastestupdate, dt);
             return lastestupdate;
         }
         #endregion

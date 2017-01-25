@@ -49,6 +49,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         sb.AppendLine(" WHERE");
                         sb.AppendLine(" CD_KAISYA = :CD_KAISYA");
                         sb.AppendLine(" AND CD_TENPO = :CD_TENPO");
+                        sb.AppendLine(" AND CD_SRCSYS = :CD_SRCSYS");
                         command.CommandText = sb.ToString();
 
                         // パラメータ構築
@@ -57,6 +58,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":CD_KSNKINO", strProgramId);
                         command.Add(":CD_KAISYA", dto.CdKaisya);
                         command.Add(":CD_TENPO", dto.CdTenpo);
+                        command.Add(":CD_SRCSYS", dto.CdSrcsys);
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
                         tx.Commit();

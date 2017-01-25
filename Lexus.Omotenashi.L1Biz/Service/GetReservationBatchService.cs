@@ -71,10 +71,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         public void GetReservationBatch(string strKaisya, string strTenpo, string strCurrentDate = null)
         {
+            string noaConnection = string.Empty; //temporarily
+
             // 最新更新日を取得
-            var GetLastest = this.DbContext.LastestUpdate.GetLastestUpdate(strKaisya, strTenpo);
-            string strLastestDatefrom = GetLastest.DtLastUpdatefrom;
-            string strLastestDateto = GetLastest.DtLastUpdateto;
+            var lstUpdateLatest = this.DbContext.LastestUpdate.GetLastestUpdate(strKaisya, strTenpo);
+            string strLastestDatefrom = lstUpdateLatest.Where(s => s.CdSrcsys == 1).First().DtLastUpdatefrom;
+            string strLastestDateto = lstUpdateLatest.Where(s => s.CdSrcsys == 1).First().DtLastUpdateto;
 
             // 設定ファイルに処理日指定が無い場合、処理当日を設定
             if (string.IsNullOrEmpty(strCurrentDate))
@@ -88,12 +90,25 @@ namespace Lexus.Omotenashi.L1Biz.Service
             Log.Info(string.Format("TargetRange:{0} ~ {1}, CurrentDate:{2}", strLastestDatefrom, strLastestDateto, strCurrentDate));
 
             // SMB、ai21、i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
-            var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
+            var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strCurrentDate, lstUpdateLatest, noaConnection);
 
             // 抽出件数をコンソール出力
             Console.WriteLine("GetReservationBatch. count:{0} ", Getlist.Count);
+            Console.WriteLine("  from SMB count:{0} ", Getlist.Where(a=>a.CDSRCSYS == 1).Count());
+            Console.WriteLine("  from ICJ count:{0} ", Getlist.Where(a => a.CDSRCSYS == 2).Count());
+            Console.WriteLine("  from NOA count:{0} ", Getlist.Where(a => a.CDSRCSYS == 3).Count());
+            Console.WriteLine("  tanto modified. count:{0} ", Getlist.Where(a => a.CDSRCSYS == 4).Count());
+            Console.WriteLine("  meka modified. count:{0} ", Getlist.Where(a => a.CDSRCSYS == 5).Count());
+            Console.WriteLine("  deleted(stall resrv.) count:{0} ", Getlist.Where(a => a.CDSRCSYS == 6).Count());
+
             // 抽出件数をログ出力
             Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
+            Log.Info(string.Format("  from SMB count:{0} ", Getlist.Where(a => a.CDSRCSYS == 1).Count()));
+            Log.Info(string.Format("  from ICJ count:{0} ", Getlist.Where(a => a.CDSRCSYS == 2).Count()));
+            Log.Info(string.Format("  from NOA count:{0} ", Getlist.Where(a => a.CDSRCSYS == 3).Count()));
+            Log.Info(string.Format("  tanto modified. count:{0} ", Getlist.Where(a => a.CDSRCSYS == 4).Count()));
+            Log.Info(string.Format("  meka modified. count:{0} ", Getlist.Where(a => a.CDSRCSYS == 5).Count()));
+            Log.Info(string.Format("  deleted(stall resrv.) count:{0} ", Getlist.Where(a => a.CDSRCSYS == 6).Count()));
 
             // 設定値マスタからサービス担当表示区分を取得
             bool displayServiceShain = IsDisplayServiceShain(strKaisya, strTenpo);
@@ -110,24 +125,11 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var writeTargetList = Getlist.Where(a => a.CDSRCSYS == 1 || a.CDSRCSYS == 2 || a.CDSRCSYS == 3).ToList();
             foreach (GetReservationBatchDTO dto in writeTargetList)
             {
-                EditDetails(strCurrentDate, GetLastest, dto, yobiList, codeKubunList, displayServiceShain);
+                EditDetails(strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain);
             }
 
-            Console.WriteLine("GetReservationBatch. count:{0} ", writeTargetList.Count);
-            Log.Info(string.Format("GetReservationBatch. count:{0} ", writeTargetList.Count));
-
-            if (writeTargetList.Count > 0)
-            {
-                // SMB予約の更新日時を採取
-                GetLastest.DtLastUpdatefrom = writeTargetList.Max(a => a.DTKOSIN);
-
-                // 最新更新日マスタを更新
-                this.DbContext.UpdLastestUpdate.UpdLastestUpdate(GetLastest);
-
-                // 最新更新日をコンソール、ログ出力
-                Console.WriteLine("LastUpdate write:{0} ", GetLastest.DtLastUpdatefrom);
-                Log.Info(string.Format("LastUpdate write:{0} ", GetLastest.DtLastUpdatefrom));
-            }
+            Console.WriteLine("GetReservationBatch. write count:{0} ", writeTargetList.Count);
+            Log.Info(string.Format("GetReservationBatch. write count:{0} ", writeTargetList.Count));
 
             //担当者名の洗替
             var tantoList = Getlist.Where(a => a.CDSRCSYS == 4).ToList();
@@ -152,18 +154,39 @@ namespace Lexus.Omotenashi.L1Biz.Service
             {
                 this.DbContext.Updreservation.DeleteReservation(dto);
             }
+
+
+            //最新更新日を保存
+            for (int i = 1; i <= 5; i++)
+            {
+                // S更新日時を採取
+                var sysList = Getlist.Where(s => s.CDSRCSYS == i);
+                if (sysList.Any())
+                {
+                    var sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == i).First();
+
+                    // SMB予約の更新日時を採取
+                    sysLatest.DtLastUpdatefrom = sysList.Max(a => a.DTKOSIN);
+
+                    // 最新更新日マスタを更新
+                    this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
+
+                    // 最新更新日をコンソール、ログ出力
+                    Console.WriteLine("LastUpdate write:{1}:{0} ", sysLatest.DtLastUpdatefrom, i);
+                    Log.Info(string.Format("LastUpdate write:{1}:{0} ", sysLatest.DtLastUpdatefrom, i));
+                }
+            }
         }
 
         /// <summary>
         /// 項目の編集・移送
         /// </summary>
         /// <param name="strCurrentDate">処理日時</param>
-        /// <param name="GetLastest">最新更新日</param>
         /// <param name="dto">GetReservationBatchDTO</param>
         /// <param name="yobiList">顧客予備区分リスト</param>
         /// <param name="codeKubunList">コード区分リスト</param>
         /// <param name="displayServiceShain">サービス担当をセットするかどうか</param>
-        private void EditDetails(string strCurrentDate, LastestUpdateDTO GetLastest, GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList, bool displayServiceShain)
+        private void EditDetails(string strCurrentDate, GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList, bool displayServiceShain)
         {
             ReservationDTO update = new ReservationDTO();
 
