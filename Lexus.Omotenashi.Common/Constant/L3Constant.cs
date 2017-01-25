@@ -464,27 +464,27 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// <summary>
                 /// 作業ステータスCD 01：待ち
                 /// </summary>
-                public const string WAIT = "01";
+                public const string WAIT = "11";
 
                 /// <summary>
                 /// 作業ステータスCD 02：洗車中
                 /// </summary>
-                public const string WASH = "02";
+                public const string WASHING = "21";
 
                 /// <summary>
                 /// 作業ステータスCD 03：拭上中
                 /// </summary>
-                public const string WIPE = "03";
+                public const string WIPING = "22";
 
                 /// <summary>
                 /// 作業ステータスCD 04：整備中
                 /// </summary>
-                public const string MAINTENANCE = "04";
+                public const string MAINTENANCE = "23";
 
                 /// <summary>
                 /// 作業ステータスCD 10：完了
                 /// </summary>
-                public const string COMPLETE = "10";
+                public const string COMPLETE = "31";
             }
             #endregion
 

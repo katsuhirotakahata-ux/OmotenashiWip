@@ -1,9 +1,12 @@
 ﻿using System.Text.RegularExpressions;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L3Biz.Common
 {
     public static class Util
     {
+
+        #region "共通"
         /// <summary>
         /// Null、空文字チェック
         /// </summary>
@@ -32,6 +35,7 @@ namespace Lexus.Omotenashi.L3Biz.Common
         {
             return (str == null ? "null" : str);
         }
+        #endregion
 
         /// <summary>
         /// 短縮形車名の正規表現
@@ -58,5 +62,75 @@ namespace Lexus.Omotenashi.L3Biz.Common
                 return longName;
             }
         }
+
+        #region 作業ステータス取得api
+        public enum WorkStatus 
+        {
+            Error = -1,
+            Wait = 11,
+            Washing = 21,
+            Wiping = 22,
+            Maintenance = 23,
+            Complete = 31
+        }
+
+        /// <summary>
+        /// 各画面に表示する作業ステータスを名称変換
+        /// </summary>
+        /// <param name="cdWorkStatus"></param>
+        /// <returns></returns>
+        public static string GetWorkStatusName(string cdWorkStatus) 
+        {
+            string name = "";
+            switch(cdWorkStatus)
+            {
+                case L3Constant.DB.CD_STTSWORK.WAIT:
+                    name = "待ち";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WASHING:
+                    name = "洗車中";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WIPING:
+                    name = "拭上中";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE:
+                    name = "整備中";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.COMPLETE:
+                    name = "完了";
+                    break;
+            }
+            return name;
+        }
+
+        /// <summary>
+        /// 各画面に表示する作業ステータスをプログラムIdxにする
+        /// </summary>
+        /// <param name="cdWorkStatus"></param>
+        /// <returns></returns>
+        public static WorkStatus GetWorkStatusIdx(string cdWorkStatus)
+        {
+            WorkStatus idx = WorkStatus.Error;
+            switch (cdWorkStatus)
+            {
+                case L3Constant.DB.CD_STTSWORK.WAIT:
+                    idx = WorkStatus.Wait;
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WASHING:
+                    idx = WorkStatus.Washing;
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WIPING:
+                    idx = WorkStatus.Wiping;
+                    break;
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE:
+                    idx = WorkStatus.Maintenance;
+                    break;
+                case L3Constant.DB.CD_STTSWORK.COMPLETE:
+                    idx =  WorkStatus.Complete;
+                    break;
+            }
+            return idx;
+        }
+        #endregion
     }
 }
