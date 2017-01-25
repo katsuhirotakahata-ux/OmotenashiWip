@@ -142,6 +142,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var tantoList = Getlist.Where(a => a.CDSRCSYS == 4).ToList();
             foreach (var dto in tantoList)
             {
+                CreateKokyaku(dto, yobiList, codeKubunList);
                 this.DbContext.Updreservation.UpdateReservationTanto(dto);
             }
 
@@ -162,10 +163,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 var sysList = Getlist.Where(s => s.CDSRCSYS == i);
                 if (sysList.Any())
                 {
-                    var sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == i).First();
+                    LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == i).First();
 
                     // SMB予約の更新日時を採取
-                    sysLatest.DtLastUpdatefrom = sysList.Max(a => a.DTKOSIN);
+                    sysLatest.DtLastUpdatefrom = sysList.Max(a => a.DTKOSIN) ?? DateTime.Now.ToString();
 
                     // 最新更新日マスタを更新
                     this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
@@ -796,7 +797,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
             {
-                CdCstmr = 0,
+                CdCstmr = dto.CDCSTMR ?? 0,
                 CdDcstmr = dto.CDOKYAKU,
                 CdKaisya = dto.CdKaisya,
 
