@@ -325,6 +325,65 @@ namespace Lexus.Omotenashi.L1DbAccess
                 this.Connection.Close();
             }
         }
+
+        /// <summary>
+        /// 渡された引数をおもてなし「来店予定リストＤＢ」に更新します。
+        /// </summary>
+        /// <param name="dto">更新対象のリスト</param>
+        /// <returns></returns>
+        public void UpdateReservationFlags(ReservationDTO dto)
+        {
+            try
+            {
+                this.Connection.Open();
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
+                        StringBuilder sb = new StringBuilder();
+                        DateTime strNow = DateTime.Now;
+
+                        // 
+                        // 
+                        sb.AppendLine("  UPDATE TVWL101T SET");
+                        sb.AppendLine("  TVWL101T.KB_EXTBIRTH = :KB_EXTBIRTH");
+                        sb.AppendLine(" ,TVWL101T.KB_EXTECARE = :KB_EXTECARE");
+                        sb.AppendLine(" ,TVWL101T.KB_EXTVIP = :KB_EXTVIP");
+                        sb.AppendLine(" ,TVWL101T.DT_KOSIN = :DT_KOSIN");
+                        sb.AppendLine(" ,TVWL101T.CD_KSNKINO = :CD_KSNKINO");
+                        sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
+                        command.CommandText = sb.ToString();
+
+                        //パラメータ構築
+                        command.Add(":CD_YOYAKU", dto.CdYoyaku);
+                        command.Add(":KB_EXTBIRTH", dto.KbExtbirth);
+                        command.Add(":KB_EXTECARE", dto.KbExtecare);
+                        command.Add(":KB_EXTVIP", dto.KbExtvip);
+                        command.Add(":DT_KOSIN", strNow);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
+
+                        // SQL発行
+                        int ret = this.ExecuteNonQuery(command);
+                        tx.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        // 例外処理のメッセージをログ出力
+                        //Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.CdSmbyoyaku));
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+        }
+
         #endregion
     }
 }

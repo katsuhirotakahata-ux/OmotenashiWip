@@ -125,7 +125,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
                 // 最新更新日をコンソール、ログ出力
                 Console.WriteLine("LastUpdate write:{0} ", GetLastest.DtLastUpdatefrom);
-                Log.Info(string.Format("GetReservationBatch. count:{0} ", GetLastest.DtLastUpdatefrom));
+                Log.Info(string.Format("LastUpdate write:{0} ", GetLastest.DtLastUpdatefrom));
             }
         }
 

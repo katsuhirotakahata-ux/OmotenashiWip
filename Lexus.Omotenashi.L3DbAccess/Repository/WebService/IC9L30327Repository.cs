@@ -88,6 +88,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                             L310T.CD_KAISYA =:CD_KAISYA 
                         AND L310T.CD_TENPO  =:CD_TENPO 
                         AND L310T.DD_TAITEN IS NULL 
+                        AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                        AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
                         --AND L310T.KB_RCHIP  =:KB_RCHIP  
                         AND L310T.CD_TAREA  =:CD_TAREA 
                         AND L310T.KB_DELETE =:KB_DELETE 
