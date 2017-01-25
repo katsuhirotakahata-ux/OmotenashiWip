@@ -44,7 +44,7 @@ namespace Lexus.Omotenashi.L1DbAccess
 
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving completed.", DateTime.Now);
 
-            return lstSmb.Union(lstIcropj).Union(lstNoa).Union(lstTanto).Union(lstMeka).ToList();
+            return lstSmb.Union(lstIcropj).Union(lstNoa).Union(lstTanto).Union(lstMeka).Union(lstDeleted).ToList();
         }
 
         #region SMB取得メソッド
