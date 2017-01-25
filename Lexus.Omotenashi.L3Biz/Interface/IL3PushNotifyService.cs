@@ -105,5 +105,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="vclId">車両ID</param>
         /// <returns></returns>
         PushResult SendNotifyVehiclePos(string funcId, CommonKey ck, decimal vclId);
+        /// <summary>
+        /// 回送応対通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoAnswerWatch(string funcId, CommonKey ck, decimal vclId, string syainCd);
     }
 }

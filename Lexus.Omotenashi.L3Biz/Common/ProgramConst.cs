@@ -80,6 +80,26 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 店舗コード
             /// </summary>
             public static readonly int TenpoCode = 3;
+
+            /// <summary>
+            /// 来店通知ID
+            /// </summary>
+            public static readonly int NotifyVisitCode = 10;
+
+            /// <summary>
+            /// 回送応対区分
+            /// </summary>
+            public static readonly int OperationKbn = 1;
+
+            /// <summary>
+            /// お出迎えスタッフコード
+            /// </summary>
+            public static readonly int WelcomeStaffCode = 6;
+
+            /// <summary>
+            /// 車両ID
+            /// </summary>
+            public static readonly int VehicleCode = 10;
         }
 
         /// <summary>
@@ -101,6 +121,27 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 店舗コード
             /// </summary>
             public static readonly string TenpoCode = "003";
+
+            /// <summary>
+            /// 来店通知ID
+            /// </summary>
+            public static readonly string NotifyVisitCode = "004";
+
+            /// <summary>
+            /// 車両ID
+            /// </summary>
+            public static readonly string VehicleCode = "005";
+
+            /// <summary>
+            /// お出迎えスタッフコード
+            /// </summary>
+            public static readonly string WelcomeStaffCode = "006";
+
+            /// <summary>
+            /// 回送応対区分
+            /// </summary>
+            public static readonly string OperationKbn = "007";
+
         }
     }
 }

@@ -1,5 +1,9 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
+using System.IO;
+using System.Text.RegularExpressions;
+using System.Xml.Serialization;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Util;
 
 namespace Lexus.Omotenashi.L3Biz.Common
 {
@@ -204,5 +208,38 @@ namespace Lexus.Omotenashi.L3Biz.Common
             return idx;
         }
         #endregion
+
+        #region XML
+        /// <summary>
+        /// 文字列からXML形式へ読み込む
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="paraXml"></param>
+        public static T ReadXml<T>(string paraXml)
+        {
+            using (var reader = new StringReader(paraXml))
+            {
+                var inXml = new XmlSerializer(typeof(T));
+                T xmlData = (T)inXml.Deserialize(reader);
+                return xmlData;
+            }
+        }
+
+        /// <summary>
+        /// XML形式から文字列へ書き出す
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="xmlData"></param>
+        public static string WriteXml<T>(T xmlData)
+        {
+            using (var writer = new StringWriter())
+            {
+                var outXml = new XmlSerializer(typeof(T));
+                outXml.Serialize(writer, xmlData);
+                return writer.ToString();
+            }
+        }
+        #endregion
+
     }
 }

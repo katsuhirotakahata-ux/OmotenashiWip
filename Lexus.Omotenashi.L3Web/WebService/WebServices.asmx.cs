@@ -17,6 +17,7 @@ using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L3Biz.Common;
 
 namespace Lexus.Omotenashi.L3Web.WebService
 {
@@ -356,11 +357,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
                 // 文字列を読み込む
-                using (StringReader reader = new StringReader(paraXml))
-                {
-                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L30414RequestXmlData));
-                    xmlData = (IC9L30414RequestXmlData)inXml.Deserialize(reader);
-                }
+                xmlData = Util.ReadXml<IC9L30414RequestXmlData>(paraXml);
 
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30414Service.CheckXmlData(xmlData);
@@ -402,16 +399,92 @@ namespace Lexus.Omotenashi.L3Web.WebService
             // ResponseXML生成
             resData = l3ServiceContext.IC9L30414Service.CreateResponseXml(resultCode, message, dispKbn, waitTime, rcvTime);
 
-            // XMLの形式へ書き出す
-            using (StringWriter writer = new StringWriter())
-            {
-                XmlSerializer outXml = new XmlSerializer(typeof(IC9L30414ResponseXmlData));
-                outXml.Serialize(writer, resData);
-                // エビデンス出力
-                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
-            }
+
+           // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, Util.WriteXml<IC9L30414ResponseXmlData>(resData));
 
             Log.Trace("洗車空き時間取得 終了");
+
+            return resData;
+        }
+
+        #endregion
+
+        #region 回送応対登録サービスIF
+
+        /// <summary>
+        /// 回送応対登録サービスIF
+        /// </summary>
+        /// <param name="paraXml"></param>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L30605ResponseXmlData IC9L30605(string paraXml)
+        {
+            Log.Trace("回送応対登録 開始");
+
+            const string FUNC_ID = "IC9L30605";
+            DateTime rcvTime = DateTime.Now;                // 受信時間
+            IC9L30605RequestXmlData xmlData = null;         // RequestXML
+            IC9L30605ResponseXmlData resData = null;        // ResponseXML
+            string resultCode = WebServiceUtil.Succeed;     // 終了コード
+            string message = "";                            // Message
+
+            try
+            {
+                // トランザクション処理の開始
+                l3ServiceContext.Start();
+
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+
+                // サービスコンテキスト
+                l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
+                // 文字列を読み込む
+                xmlData = Util.ReadXml<IC9L30605RequestXmlData>(paraXml);
+
+                // リクエストデータの項目チェックを実施
+                l3ServiceContext.IC9L30605Service.CheckXmlData(xmlData);
+
+                // 回送応答登録API実行、結果を終了コードへ格納
+                resultCode = l3ServiceContext.IC9L30605Service.SetKaisoAnswer(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, 
+                    xmlData.Detail.CdVehicle, xmlData.Detail.CdNotifyVisit, xmlData.Detail.KbnOperation, xmlData.Detail.CdStaff).ToString();
+
+                // コミット
+                l3ServiceContext.Success();
+            }
+            catch (WebServiceException wex)     // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+                // トランザクション処理の中断
+                l3ServiceContext.Abort();
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+                // トランザクション処理の中断
+                l3ServiceContext.Abort();
+            }
+            catch (Exception e)                 // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+                // トランザクション処理の中断
+                l3ServiceContext.Abort();
+            }
+
+            // ResponseXML生成
+            resData = l3ServiceContext.IC9L30605Service.CreateResponseXml(resultCode, message, rcvTime);
+
+            // エビデンス出力
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, Util.WriteXml<IC9L30605ResponseXmlData>(resData));
+
+            Log.Trace("回送応対登録 終了");
 
             return resData;
         }

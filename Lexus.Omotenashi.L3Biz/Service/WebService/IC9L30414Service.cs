@@ -100,7 +100,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             // L0サービスコンテキスト
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetVehicleWashWaitTime"));
+
+            // 洗車待ち時間取得API実行
             return l0context.VehicleWashWaitTimeService.GetVehicleWashWaitTime(kaisyaCd, tenpoCd);
         }
 
