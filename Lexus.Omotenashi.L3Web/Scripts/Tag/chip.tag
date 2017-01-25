@@ -64,17 +64,17 @@
          z-index: 98;
      }
      .L30302-blinking {
-         animation: blink 1.0s ease-in-out infinite alternate;
-         -moz-animation: blink 1.0s ease-in-out infinite alternate;
+         animation: blink-chip 1.0s ease-in-out infinite alternate;
+         -moz-animation: blink-chip 1.0s ease-in-out infinite alternate;
          -webkit-animation: blink 1.0s ease-in-out infinite alternate;
      }
      /* 点滅アニメーションをリセット */
      .reset {
          animation: none;
      }
-     @keyframes blink {
+     @keyframes blink-chip {
          from { opacity: 1; }
-         to { opacity: 0; }
+         to { opacity: 0.3; }
      }
      /* 情報 */
      .L30302-info {
