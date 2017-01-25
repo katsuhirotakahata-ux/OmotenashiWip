@@ -164,13 +164,9 @@ namespace Lexus.Omotenashi.L3Biz.Common
                     name = "待ち";
                     break;
                 case L3Constant.DB.CD_STTSWORK.WASH:
-                    name = "洗車中";
-                    break;
                 case L3Constant.DB.CD_STTSWORK.WIPE:
-                    name = "拭上中";
-                    break;
                 case L3Constant.DB.CD_STTSWORK.MAINTENANCE:
-                    name = "整備中";
+                    name = "作業中";
                     break;
                 case L3Constant.DB.CD_STTSWORK.COMPLETE:
                     name = "完了";

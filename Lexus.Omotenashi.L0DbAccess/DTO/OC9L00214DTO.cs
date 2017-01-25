@@ -61,6 +61,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         public string kjSyainmei { get; set; }
 
         /// <summary>
+        /// 作業状況
+        /// </summary>
+        [Column("CD_STTSWORK")]
+        public string cdWorkStatus { get; set; }
+
+        /// <summary>
         /// 引渡日
         /// </summary>
         [Column("DD_UMODORI")]
