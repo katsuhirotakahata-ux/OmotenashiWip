@@ -116,20 +116,20 @@ common */
 }
 
 .sectionHeader{
-    text-align: center; 
-    color: #ffffff; 
-    overflow: hidden; 
-    font-size: 25px; 
-    font-family: "LexusRodinPro";
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    color: #ffffff;
+    overflow: hidden;
+    font-size: 25px;
     margin-bottom: 0px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
     text-shadow: 2px 2px 0px #696969;
-    position: fixed;
-    left: 65px;
-    top: 108px;
-    width: 1791px;
-    height: 49px;
-    z-index: 7;
-    background: url('../Images/SC9L20125/0161-0162.png');
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #1f1f1f), color-stop(0.52, #454545), color-stop(0.00, #1f1f1f));
+    background: -webkit-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background: -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
+    background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
 }
 
 .tabHeader {
@@ -145,7 +145,7 @@ common */
 }
 
     .tabHeader.seach {
-        background: url("../Images/SC9L20115/seach.png") no-repeat center;
+        background: url("../Image/SC9L20115/seach.png") no-repeat center;
         background-size:100% 100%;
         color:rgb(255,255,255);
 
@@ -225,7 +225,7 @@ common */
 }
 
 .tabHeader.newNotified {
-    background: url("../Images/SC9L20115/newNotified.png") no-repeat center;
+    background: url("../Image/SC9L20115/newNotified.png") no-repeat center;
     background-size:100% 100%;
     color:rgb(255,255,255);
     /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #9f0000), color-stop(0.51, #ea4945), color-stop(0.00, #9f0000));

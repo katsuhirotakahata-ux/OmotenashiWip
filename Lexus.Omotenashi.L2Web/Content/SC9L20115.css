@@ -6,10 +6,15 @@ select::-ms-expand {
 
 /*=======================================================
 base */
+.header {
+    z-index: 100;
+}
+
 #ContentsArea{
     background: url('../Image/SC9L20115/background.png') no-repeat center;
     width: 1920px;
     height: 1080px;
+    top:-60px;
 }
 
 
@@ -175,7 +180,8 @@ andon */
     height: 44px;
     background: url("../Image/SC9L20115/dropdown.png") no-repeat;
     background-size:100% 100%;
-    color:white;
+    color:#ffffff;
+    padding:2px 77px 2px 2px;
 }
 
 .seachTxt {
@@ -791,6 +797,7 @@ visitNotifyList */
     margin-bottom:15px;
     background: url("../Image/SC9L20115/dropdown.png") no-repeat;
     background-size:100% 100%;
+    padding:2px 48px 2px 2px;
 }
 
 .visitPurposeSel:disabled {
@@ -1013,7 +1020,7 @@ andon */
     position: fixed;
     left: 103px;
     top: 258px;
-    width: 271px;
+    width: 272px;
     height: 44px;
     font-size: 30px;
     text-align: center;
@@ -1021,6 +1028,7 @@ andon */
     color: rgb(0, 0, 0);
     background: url("../Image/SC9L20115/dropdown.png") no-repeat;
     background-size:100% 100%;
+    padding:4px 87px 4px 4px;
 }
 
 .faceList{
