@@ -120,6 +120,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 台当たり拭上時間
             /// </summary>
             public const string CAR_WIPE_TIME = "0010";
+
+            /// <summary>
+            /// 洗車待ち時間表示有無
+            /// </summary>
+            public const string VIEWED_WAITTIME_WATCH = "0011";
         }
 
 
@@ -140,6 +145,22 @@ namespace Lexus.Omotenashi.Common.Constant
 
                 /// <summary>
                 /// 必要
+                /// </summary>
+                public const string ACT = "1";
+            }
+
+            /// <summary>
+            /// 洗車待ち時間表示有無
+            /// </summary>
+            public static class ID_0011
+            {
+                /// <summary>
+                /// 0:表示無
+                /// </summary>
+                public const string NONE = "0";
+
+                /// <summary>
+                /// 1:表示有
                 /// </summary>
                 public const string ACT = "1";
             }

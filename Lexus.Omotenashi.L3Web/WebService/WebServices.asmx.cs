@@ -16,6 +16,7 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L3Web.WebService
 {
@@ -325,6 +326,8 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
         #region 車管理データ取得API群
 
+        #region 洗車空き時間取得サービスIF
+
         /// <summary>
         /// 洗車空き時間取得サービス
         /// </summary>
@@ -340,9 +343,9 @@ namespace Lexus.Omotenashi.L3Web.WebService
             IC9L30414RequestXmlData xmlData = null;         // RequestXML
             IC9L30414ResponseXmlData resData = null;        // ResponseXML
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
-            string message = string.Empty;                  // Message
-            string dispKbn = string.Empty;
-            string waitTime = string.Empty;
+            string message = "";                            // Message
+            string dispKbn = "";                            // 洗車待ち時間表示有無
+            string waitTime = "";                           // 洗車待ち時間
 
             try
             {
@@ -352,6 +355,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 // サービスコンテキスト
                 l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
+                // 文字列を読み込む
                 using (StringReader reader = new StringReader(paraXml))
                 {
                     XmlSerializer inXml = new XmlSerializer(typeof(IC9L30414RequestXmlData));
@@ -362,14 +366,17 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 l3ServiceContext.IC9L30414Service.CheckXmlData(xmlData);
 
                 // 洗車待ち時間表示有無を取得
-                dispKbn = "1";// l3ServiceContext.IC9L30414Service.GetSettingMasterWashWaitTime(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
+                dispKbn = l3ServiceContext.IC9L30414Service.GetSettingMasterWashWaitTime(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
                 
                 // 表示有無が有りの場合
-                if (dispKbn == "1")
+                if (dispKbn == L3Constant.MJ_SETVALUE.ID_0011.ACT)
                 {
                     // 洗車待ち時間取得API
                     var info = l3ServiceContext.IC9L30414Service.GetVehicleWashWaitTime(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
-                    waitTime = info.WaitTime.ToString();
+                    if (info != null)
+                    {
+                        waitTime = info.WaitTime.ToString();
+                    }
                 }
 
             }
@@ -395,6 +402,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             // ResponseXML生成
             resData = l3ServiceContext.IC9L30414Service.CreateResponseXml(resultCode, message, dispKbn, waitTime, rcvTime);
 
+            // XMLの形式へ書き出す
             using (StringWriter writer = new StringWriter())
             {
                 XmlSerializer outXml = new XmlSerializer(typeof(IC9L30414ResponseXmlData));
@@ -407,6 +415,8 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
             return resData;
         }
+
+        #endregion
 
         #endregion
 

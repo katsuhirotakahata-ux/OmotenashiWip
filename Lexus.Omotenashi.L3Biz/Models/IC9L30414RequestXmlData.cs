@@ -3,6 +3,9 @@ using System.Xml.Serialization;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
+    /// <summary>
+    /// IC9L30414 洗車待ち時間取得
+    /// </summary>
     [XmlRoot("Request")]
     public class IC9L30414RequestXmlData
     {
