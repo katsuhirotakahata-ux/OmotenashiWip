@@ -16,11 +16,45 @@ namespace Lexus.Omotenashi.L0Biz.Service
 {
     public class GetReservationListService : BaseService<L0ServiceContext, L0DbAccessContext>, IGetReservationListService
     {
-        // 店舗コードの項目長定義
+        /// <summary>
+        /// 店舗コードの項目長定義
+        /// </summary>
         const int tenpoItemLength = 3;
-        
-        // 車種区分項目長定義
+
+        /// <summary>
+        /// 車種区分項目長定義
+        /// </summary>
         const int syasyuItemLength = 3;
+
+        /// <summary>
+        /// ステータスコード：来店予定
+        /// </summary>
+        private const string STATUS_RAITENYOTEI = "01";
+
+        /// <summary>
+        /// 入出庫区分：入庫：引取納車
+        /// </summary>
+        private const string NYUSYUKKO_I_HIKITORINOUSYA = "11";
+
+        /// <summary>
+        /// 入出庫区分：入庫：引取
+        /// </summary>
+        private const string NYUSYUKKO_I_HIKITORI = "13";
+
+        /// <summary>
+        /// 入出庫区分：入庫：商品車整備
+        /// </summary>
+        private const string NYUSYUKKO_I_SYOUHINSYASEIBI = "15";
+
+        /// <summary>
+        /// 入出庫区分：引渡：引取納車
+        /// </summary>
+        private const string NYUSYUKKO_O_HIKITORINOUSYA = "21";
+
+        /// <summary>
+        /// 入出庫区分：引渡：納車
+        /// </summary>
+        private const string NYUSYUKKO_O_NOUSYA = "22";
 
         #region コンストラクタ
         public GetReservationListService(L0ServiceContext serviceContext)
@@ -104,7 +138,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     DdSyknmanr = dto.DdSyknmanr,
                     DdSyodotor = dto.DdSyodotor,
                     NuSokoukm = dto.NuSokoukm,
-                    MjZyuyomem = dto.MjZyuyomem,
+                    MjMem = dto.MjMem,
                     MjSiyosya = dto.MjSiyosya,
                     CdStatus = dto.CdStatus,
                     CdVcl = dto.CdVcl,
@@ -122,6 +156,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 list.Add(reservationModel);
             }
             return list;
+        }
+
+        /// <summary>
+        /// 来店予定リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="rikusiMe">登録ＮＯ陸支名称</param>
+        /// <param name="syasyuKb">登録ＮＯ車種区分</param>
+        /// <param name="gyotaiCd">登録ＮＯ業態コード</param>
+        /// <param name="seiriNo">登録ＮＯ整理番号</param>
+        /// <param name="mode">PC：0, Watch：1</param>
+        /// <returns>来店予定リスト</returns>
+        public List<ReservationModel> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, string rikusiMe, string syasyuKb, string gyotaiCd, string seiriNo, int mode)
+        {
+            List<ReservationModel> list = GetReservationList(kaisyaCd, tenpoCd, yoyakuDt, rikusiMe, syasyuKb, gyotaiCd, seiriNo);
+
+            return RemoveList(list, mode);
         }
 
         /// <sammary>
@@ -189,7 +242,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     DdSyknmanr = dto.DdSyknmanr,
                     DdSyodotor = dto.DdSyodotor,
                     NuSokoukm = dto.NuSokoukm,
-                    MjZyuyomem = dto.MjZyuyomem,
+                    MjMem = dto.MjMem,
                     MjSiyosya = dto.MjSiyosya,
                     CdStatus = dto.CdStatus,
                     CdVcl = dto.CdVcl,
@@ -207,6 +260,103 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 list.Add(reservationModel);
             }
             return list;
+        }
+
+        /// <summary>
+        /// 来店予定リストを取得
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <param name="mode">PC：0, Watch：1</param>
+        /// <returns>来店予定リスト</returns>
+        public List<ReservationModel> GetReservationList(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd, int mode)
+        {
+            List<ReservationModel> list = GetReservationList(kaisyaCd, tenpoCd, yoyakuDt, vclCd, cstmrCd);
+
+            return RemoveList(list, mode);
+        }
+
+        /// <summary>
+        /// 予定リストから不要な分を削除します
+        /// </summary>
+        /// <param name="list">予定リスト</param>
+        /// <param name="mode">PC：0, Watch：1</param>
+        /// <returns>来店予定リスト</returns>
+        private List<ReservationModel> RemoveList(List<ReservationModel> list, decimal mode)
+        {
+            List<ReservationModel> returnList = new List<ReservationModel>(list);
+            foreach (ReservationModel model in list)
+            {
+                // 来店予定以外を削除
+                if (model.CdStatus != STATUS_RAITENYOTEI)
+                {
+                    returnList.Remove(model);
+                    continue;
+                }
+                // Watchの削除処理
+                if (mode == 1)
+                {
+                    if (model.CdNyushukko == NYUSYUKKO_I_HIKITORINOUSYA ||
+                        model.CdNyushukko == NYUSYUKKO_I_HIKITORI)
+                    {
+                        returnList.Remove(model);
+                        continue;
+                    }
+                }
+                // 共通の削除処理
+                if (model.CdNyushukko == NYUSYUKKO_I_SYOUHINSYASEIBI ||
+                    model.CdNyushukko == NYUSYUKKO_O_HIKITORINOUSYA ||
+                    model.CdNyushukko == NYUSYUKKO_O_NOUSYA)
+                {
+                    returnList.Remove(model);
+                    continue;
+                }
+            }
+            return returnList;
+        }
+
+        /// <summary>
+        /// 予定リストを取得(店内管理用)
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="yoyakuDt">予約年月日</param>
+        /// <param name="vclCd">車両ID</param>
+        /// <param name="cstmrCd">顧客ID</param>
+        /// <returns>予定リスト(店内管理用)</returns>
+        public List<ReservationModel> GetReservationListForInsideManagement(string kaisyaCd, string tenpoCd, string yoyakuDt, decimal vclCd, decimal cstmrCd)
+        {
+            List<ReservationModel> list = GetReservationList(kaisyaCd, tenpoCd, yoyakuDt, vclCd, cstmrCd);
+            List<ReservationModel> returnList = new List<ReservationModel>();
+            List<ReservationModel> rearList = new List<ReservationModel>();
+            foreach (ReservationModel model in list)
+            {
+                // 不要な入出庫区分の予定を省く
+                if (model.CdNyushukko == NYUSYUKKO_I_HIKITORINOUSYA ||
+                    model.CdNyushukko == NYUSYUKKO_I_HIKITORI ||
+                    model.CdNyushukko == NYUSYUKKO_I_SYOUHINSYASEIBI ||
+                    model.CdNyushukko == NYUSYUKKO_O_HIKITORINOUSYA ||
+                    model.CdNyushukko == NYUSYUKKO_O_NOUSYA)
+                {
+                    continue;
+                }
+                // 来店予定とそれ以外を分ける
+                if (model.CdStatus == STATUS_RAITENYOTEI)
+                {
+                    returnList.Add(model);
+                    continue;
+                }
+                else
+                {
+                    rearList.Add(model);
+                    continue;
+                }
+            }
+            returnList.AddRange(rearList);
+            return returnList;
         }
         #endregion
     }

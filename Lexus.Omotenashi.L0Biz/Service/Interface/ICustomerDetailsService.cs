@@ -5,7 +5,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 {
     public interface ICustomerDetailsService
     {
-        CustomerDetailsPersonModel LoadCustomerDetailsPerson(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, decimal? rttCd);
+        CustomerDetailsPersonModel LoadCustomerDetailsPerson(string cdKaisya, string cdTenpo, decimal? cdVcl, decimal? cdCstmr, decimal? rttCd, DateTime? date = null);
 
         void CommitCustomerDetailsPerson(CustomerDetailsPersonModel person);
 

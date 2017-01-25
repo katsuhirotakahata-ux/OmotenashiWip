@@ -93,6 +93,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public string SDMemo { get; set; }
 
         /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal cdVcl { get; set; }
+
+        /// <summary>
+        /// 車両の名義人の顧客ID
+        /// </summary>
+        [Column("VCL_CUSTOMR")]
+        public decimal vclCustomr { get; set; }
+
+        /// <summary>
         /// 呈茶実績
         /// </summary>
         public List<IC9L30329DrinkInfoDataDTO> DrinkInfoDataList { get; set; }
@@ -115,4 +127,23 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         [Column("MJ_DNAMEA")]
         public string DrinkName { get; set; }
     }
+
+    /// <summary>
+    /// 入出庫区分のリストを保持するデータクラス
+    /// </summary>
+    public class IC9L30329NyusyukkoDataDTO
+    {
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string cdNyusyukko { get; set; }
+
+        /// <summary>
+        /// 入出庫区分名称
+        /// </summary>
+        [Column("MJ_NYUSYUKKO")]
+        public string mjNyusyukko { get; set; }
+    }
+
 }

@@ -5,6 +5,7 @@
          box-sizing: border-box;
          display: block;
          overflow: hidden;
+         backface-visibility: hidden;
      }
      .L30302-avatar {
          display: flex;
@@ -72,13 +73,8 @@
          animation: none;
      }
      @keyframes blink {
-         0% { opacity: 1; }
-         100% { opacity: 0; }
-     }
-     .L30302-cancel-blinking {
-         animation: cancel 0s ;
-         -moz-animation: cancel 0s ;
-         -webkit-animation: cancel 0s ;
+         from { opacity: 1; }
+         to { opacity: 0; }
      }
      /* 情報 */
      .L30302-info {
@@ -219,18 +215,13 @@
          draggable="true"
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
-         ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}"
-         style="position: relative;">
-        <!-- Loading -->
-        <div class="L30302-divLoadingIcon" show="{isLoading}">
-            <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png">
-        </div>
+         ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}">
         <!-- 左 -->
         <div class="L30302-avatar">
             <!-- 写真 -->
             <div class="L30302-face L30302-face-size">
-                    <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
-                        style="width: auto; height: 100%;" draggable="false"
+                    <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/common/FaceNoImage.jpg' : app.faceCameraImagePrefix + visitor.facePix}"
+                        style="width: 100%; height: 100%;" draggable="false"
                         onload="{onLoadImg}"/>
             </div>
             <div show="{visitor.scId != ''}" class="L30302-staff-name">
@@ -276,7 +267,9 @@
                             {visitor.number}
                         </span>
                         <span style="overflow: hidden; width: 48%; text-align: right;">
-                            テーブル：{visitor.tableNo}
+                            <div if="{showTable}">
+                                テーブル：{visitor.tableNo}
+                            </div>
                         </span>
                     </div>
                     <div class="L30302-row {rowFontSize}">
@@ -297,22 +290,22 @@
                       style="display: flex; width: 70%;">
                     <!-- 特記事項 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
+                        <img if="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
+                        <img if="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
+                        <img if="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
+                        <img if="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                 </div>
@@ -400,12 +393,14 @@
             self.isIncomplete = false;
             self.visitor.isAlert = false;
         }
+        deadline = null;
     };
 
     /**
      * 更新
      */
     self.refresh = function() {
+        self.showTable = self.app.areas[self.areaCd].seatAvailableCategory != '0';
         self.visitor = self.app.getVisitorInfo(self.id, self.no);
         self.isLoading = self.visitor.isLoading;
 
@@ -421,10 +416,13 @@
             var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
             
             if (dispTime > today){
-              self.outTime = L3Common.formatDate( cnvDate, 'MM/dd');
+              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
             } else {
-              self.outTime = L3Common.formatDate( cnvDate, 'hh:mm');
+              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
             }
+            cnvData = null;
+            dispTime = null;
+            today = null;
         } else if (!L3Common.isNullOrEmpty(self.visitor.hkDate)) {
         
             var cnvDate = L3Common.toDateFromCSStr(self.visitor.hkDate);
@@ -432,10 +430,13 @@
             var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
             
             if (dispTime > today){
-              self.outTime = L3Common.formatDate( cnvDate, 'MM/dd');
+              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
             } else {
-              self.outTime = L3Common.formatDate( cnvDate, 'hh:mm');
+              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
             }
+            cnvData = null;
+            dispTime = null;
+            today = null;
         } else {
             self.outTime = '--:--';
         }
@@ -458,12 +459,16 @@
         // 作業ステータス設定
         if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
             self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-            if (self.statusColorTimer != undefined) {
+            if (self.statusColorTimer != undefined || self.statusColorTimer != null) {
                 window.clearInterval(self.statusColorTimer);
             }
             self.statusColorTimer = window.setInterval(function() {
-                self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-                self.update();
+                var newStatus = self.getStatusColor(self.visitor.purposeCode);
+                if (newStatus != self.statusColor) {
+                    self.statusColor = newStatus;
+                    self.update();
+                }
+                newStatus = null;
             }, 1000);
         }
         else {
@@ -579,6 +584,7 @@
         e.dataTransfer.setData('text', JSON.stringify(data));
         e.stopPropagation();
         //e.preventDefault();
+        data = null;
 
         return true;
     }
@@ -634,7 +640,10 @@
                 scName: data.scName
             };
             self.app.ev.trigger('BindStaff', arg);
+            arg = null;
         }
+        text = null;
+        data = null;
 
         // イベント処理を終了し親の要素に処理を渡さない
         return false;
@@ -652,6 +661,7 @@
         }
         // お客様詳細ポップアップ
         self.app.ev.trigger('PopupVisitorDetail', arg);
+        arg = null;
     }
 
     /**
@@ -683,14 +693,50 @@
     /**
      * チップ更新
      */
-    self.app.ev.on('UpdateChip', function(arg) {
+    self.onUpdateChip = function(arg) {
         if (self.id == arg.rttId && self.no == arg.chipNo) {
             self.refresh();
        }
-    })
+    };
+    self.app.ev.on('UpdateChip', self.onUpdateChip);
+
+    self.on('unmount', function() {
+        self.app.ev.off('UpdateChip', self.onUpdateChip);
+        if (self.statusColorTimer != null)
+            window.clearInterval(self.statusColorTimer);
+
+        self.id = null;
+        self.no = null;
+        self.areaCd = null;
+        self.statusColor = null;
+        self.visitor = null;
+        self.statusColorTimer = null;
+        self.teaServingTimer = null;
+        self.isDelayWarning = null;
+        self.isIncomplete = null;
+        self.chipColor = null;
+        self.inTime = null;
+        self.outTime = null;
+
+        delete self.getStatusColor;
+        delete self.updateAlertStatus;
+        delete self.refresh;
+
+        delete self._onDragStart;
+        delete self._onDragEnter
+        delete self._onDragEnd
+        delete self._onDrop;
+        delete self._onclick;
+        delete self._onStatusClick;
+        delete self.onLoadImg;
+
+        delete self.statusColorTimer;
+        delete self.app;
+    });
 
     ///
 
     self.updateAlertStatus();
+    self.refresh();
     </script>
 </chip>

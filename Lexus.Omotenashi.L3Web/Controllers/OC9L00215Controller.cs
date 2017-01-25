@@ -180,7 +180,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     Siji.instructKbn = L3Constant.DB.KB_TSIJIOPR.REGIST;
                     Siji.rttCd = wrtData.rttId;
                     Siji.chipNo = wrtData.chipNo;
-                    l0Context.TeicyaService.SetSiji(wrtData.cdKaisya, wrtData.cdTenpo, new ServingInstructInfo[] { Siji });
+                    l0Context.TeicyaService.SetSiji(wrtData.cdKaisya, wrtData.cdTenpo, new ServingInstructInfo[] { Siji }, true);
                 }
 
                 // 来店者メモ情報を保存

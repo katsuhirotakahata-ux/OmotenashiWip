@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
@@ -68,6 +69,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 Model = this.Context.SC9L30406.GetViewInfo(ck.KaisyaCd, ck.TenpoCd, vclCd, prevPArea, nextPArea);
+
+                // エラーメッセージを表示
+                SetErrMsg();
             }
             catch (ArgumentException ex)
             {
@@ -107,19 +111,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             try
             {
                 // TODO: 駐車場エリア登録API未実装
-                //// トランザクション処理の開始
-                //Context.Start();
+                // トランザクション処理の開始
+                Context.Start();
 
-                //var pAreaInfo = new ParkingAreaInfo
-                //{
-                //    vclCd = vclCd,
-                //    nextParkingArea = nextPareaCd
-                //};
-                //// 駐車場エリア登録APIの実行
-                //ret = Context.SC9L30406.RegisterPArea(ck, pAreaInfo);
+                var pAreaInfo = new ParkingAreaInfo
+                {
+                    VclCd = vclCd,
+                    NextParkingArea = nextPareaCd
+                };
+                // 駐車場エリア登録APIの実行
+                ret = Context.SC9L30406.RegisterPArea(ck, pAreaInfo);
 
-                //// トランザクション処理の完了
-                //Context.Success();
+                // トランザクション処理の完了
+                Context.Success();
             }
             catch (ArgumentException ex)
             {
@@ -207,6 +211,18 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
             Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Json(ret);
+        }
+        #endregion
+
+        #region 共通メッセージ取得
+
+        /// <summary>
+        /// 指定のメッセージを複数取得
+        /// </summary>
+        private void SetErrMsg()
+        {
+            ViewBag.errMsg1 = Message[Msg.MSG30406001];    // 車両移動失敗
+            ViewBag.errMsg2 = Message[Msg.MSG30406002];    // 回送指示失敗
         }
         #endregion
 

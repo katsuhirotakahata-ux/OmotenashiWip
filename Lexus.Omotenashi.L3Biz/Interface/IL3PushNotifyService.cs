@@ -97,6 +97,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="aftTArea"></param>
         /// <returns></returns>
         PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea);
-
+        /// <summary>
+        /// 車両エリア更新
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId">車両ID</param>
+        /// <returns></returns>
+        PushResult SendNotifyVehiclePos(string funcId, CommonKey ck, decimal vclId);
     }
 }

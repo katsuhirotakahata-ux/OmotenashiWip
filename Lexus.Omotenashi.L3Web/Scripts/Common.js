@@ -220,6 +220,7 @@ Common.convertHankakuKana = function(text, maxLength) {
 
   // 全角カナを半角カナに変換
   var han = '';
+  var plus = 0;
   for (var i = 0; i < s.length; i++) {
     var c = s.charAt(i);
     var pos = Common.zenKana.indexOf(c, 0);
@@ -227,6 +228,7 @@ Common.convertHankakuKana = function(text, maxLength) {
       han += c;
     } else {
       han += Common.hanKana[pos];
+      plus += Common.hanKana[pos].length - 1;
     }
   }
 
@@ -238,7 +240,7 @@ Common.convertHankakuKana = function(text, maxLength) {
   }
 
   if ($(text).val() != han) {
-    var cp = text.selectionStart;
+    var cp = text.selectionStart + plus;
     $(text).val(han).change();
     text.setSelectionRange(cp, cp);
   }

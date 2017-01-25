@@ -215,9 +215,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("   LEFT JOIN TVWL228T T6 ");
                 sql.AppendLine("     ON T6.CD_KAISYA = T1.CD_KAISYA ");
                 sql.AppendLine("    AND T6.CD_TENPO = T1.CD_TENPO ");
-                sql.AppendLine("    AND T6.KJ_RIKUSIM = T1.KJ_RIKUSIM ");
-                sql.AppendLine("    AND T6.KB_NOSYASYU = T1.KB_NOSYASYU ");
-                sql.AppendLine("    AND T6.CD_NOGYOTAI = T1.CD_NOGYOTAI ");
+                sql.AppendLine("    AND NVL(T6.KJ_RIKUSIM, 'N') = NVL(T1.KJ_RIKUSIM, 'N') ");
+                sql.AppendLine("    AND NVL(T6.KB_NOSYASYU, 'N') = NVL(T1.KB_NOSYASYU, 'N') ");
+                sql.AppendLine("    AND NVL(T6.CD_NOGYOTAI, 'N') = NVL(T1.CD_NOGYOTAI, 'N') ");
                 sql.AppendLine("    AND T6.NO_NOSEIRI = T1.NO_NOSEIRI ");
                 sql.AppendLine("   LEFT JOIN TVWL202M T7 ");
                 sql.AppendLine("     ON T6.CD_KAISYA = T7.CD_KAISYA ");

@@ -105,6 +105,21 @@ namespace Lexus.Omotenashi.Common.Constant
             /// SCスタッフの役職区分コード
             /// </summary>
             public const string SC_STAFF_KB = "0007";
+
+            /// <summary>
+            /// 洗車機台数
+            /// </summary>
+            public const string CAR_WASH_COUNT = "0008";
+
+            /// <summary>
+            /// 台当たり洗車待ち時間
+            /// </summary>
+            public const string CAR_WASH_TIME = "0009";
+
+            /// <summary>
+            /// 台当たり拭上時間
+            /// </summary>
+            public const string CAR_WIPE_TIME = "0010";
         }
 
 
@@ -273,19 +288,29 @@ namespace Lexus.Omotenashi.Common.Constant
                 public const string PARKING = "01";
 
                 /// <summary>
-                /// 駐車場区分 02：洗車場
+                /// 駐車場区分 02：ストール
                 /// </summary>
-                public const string WORK = "02";
+                public const string STOLE = "02";
 
                 /// <summary>
-                /// 駐車場区分 03：拭上場
+                /// 駐車場区分 03：退店/納車
                 /// </summary>
-                public const string WIPING = "03";
+                public const string NOSYA = "03";
 
                 /// <summary>
-                /// 駐車場区分 04：ストール
+                /// 駐車場区分 04：洗車/整備待ち
                 /// </summary>
-                public const string STOLE = "04";
+                public const string WAIT = "04";
+
+                /// <summary>
+                /// 駐車場区分 05：洗車場
+                /// </summary>
+                public const string WORK = "05";
+
+                /// <summary>
+                /// 駐車場区分 06：拭上場
+                /// </summary>
+                public const string WIPING = "06";
 
             }
             #endregion
@@ -462,27 +487,27 @@ namespace Lexus.Omotenashi.Common.Constant
             public static class CD_STTSWORK
             {
                 /// <summary>
-                /// 作業ステータスCD 01：待ち
+                /// 作業ステータスCD 11：待ち
                 /// </summary>
                 public const string WAIT = "11";
 
                 /// <summary>
-                /// 作業ステータスCD 02：洗車中
+                /// 作業ステータスCD 21：洗車中
                 /// </summary>
-                public const string WASHING = "21";
+                public const string WASH = "21";
 
                 /// <summary>
-                /// 作業ステータスCD 03：拭上中
+                /// 作業ステータスCD 22：拭上中
                 /// </summary>
-                public const string WIPING = "22";
+                public const string WIPE = "22";
 
                 /// <summary>
-                /// 作業ステータスCD 04：整備中
+                /// 作業ステータスCD 23：整備中
                 /// </summary>
                 public const string MAINTENANCE = "23";
 
                 /// <summary>
-                /// 作業ステータスCD 10：完了
+                /// 作業ステータスCD 31：完了
                 /// </summary>
                 public const string COMPLETE = "31";
             }
@@ -559,6 +584,24 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 回送指示区分 5：回送完了
                 /// </summary>
                 public const string COMPLETE = "5";
+            }
+            #endregion
+
+            #region SMB連携区分
+            /// <summary>
+            /// SMB連携区分
+            /// </summary>
+            public static class KB_SMBLINK
+            {
+                /// <summary>
+                /// SMBとの連携状態　0：連携無し
+                /// </summary>
+                public const string NOTHING = "0";
+
+                /// <summary>
+                /// SMBとの連携状態　1：連携有り
+                /// </summary>
+                public const string RELATING = "1";
             }
             #endregion
 

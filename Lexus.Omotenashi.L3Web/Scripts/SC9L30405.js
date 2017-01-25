@@ -44,21 +44,7 @@ var L30405Const;
          */
         selectedViechleInfo: function (e) {
             // 選択された行の車両IDを渡す
-            parent.L30402.sendSelectedViechleInfo($(e).attr('cdvcl'));
-        },
-
-        /**
-         * マウスが乗った処理
-         */
-        mouseEnter: function (e) {
-            $(e.children).addClass('L30405-TableFocus');
-        },
-
-        /**
-         * マウスが離れた処理
-         */
-        mouseLeace: function (e) {
-            $(e.children).removeClass('L30405-TableFocus');
+            parent.L30402.sendSelectedViechleInfo($(e).attr('cdparea'), $(e).attr('cdvcl'));
         },
     },
 
@@ -98,12 +84,5 @@ $(function () {
     // 車両情報選択 ボタン
     $('[id*=L30405-tr-]').on('click', function () {
         L30405.selectedViechleInfo(this);
-    });
-
-    // マウスオーバー処理
-    $('[id*=L30405-tr-]').hover(function () {
-        L30405.mouseEnter(this);
-    }, function () {
-        L30405.mouseLeace(this);
     });
 });

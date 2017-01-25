@@ -478,17 +478,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         rikusimKj,
                         noSyasyuKb,
                         NoGyotaiCdReg,
-                        NoSeiriNoReg);
+                        NoSeiriNoReg,
+                        0           // PC用
+                        );
             }
             else if ((OutCdVcl != null && OutCdVcl != 0) && (OutCdCstmr != null && OutCdCstmr != 0))
             {
-                // 顧客ID・車両IDが存在する場合は、顧客ID・車両IDにて予約を検索
+                // 顧客ID・車両IDが存在する場合は、顧客ID・車両IDで予約を検索
                 resInfoList = this.ServiceContext.Reservation.GetReservationList(
                             kaisyaCd,
                             tenpoCd,
                             DateTime.Now.Date.ToString("yyyyMMdd"),
                             (decimal)OutCdVcl,
-                            (decimal)OutCdCstmr);
+                            (decimal)OutCdCstmr,
+                            0           // PC用
+                );
             }
 
             List<TVWL101TDTO> reservationEntityList = new List<TVWL101TDTO>();
@@ -533,7 +537,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         KjMeka = item.KjMeka,
                         DdSyknmanr = item.DdSyknmanr,
                         DdSyodotor = item.DdSyodotor,
-                        MjZyuyomem = item.MjZyuyomem,
+                        MjMem = item.MjMem,
                         MjSiyosya = item.MjSiyosya,
                         CdStatus = item.CdStatus,
                         CdVcl = string.IsNullOrWhiteSpace(item.CdVcl) ? 0 : decimal.Parse(item.CdVcl),

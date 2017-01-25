@@ -32,6 +32,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="ck">共通キークラス</param>
         /// <param name="arg">駐車場エリアクラス</param>
         /// <returns></returns>
-        int RegisterPArea(CommonKey ck, object arg);
+        int RegisterPArea(CommonKey ck, ParkingAreaInfo arg);
     }
 }

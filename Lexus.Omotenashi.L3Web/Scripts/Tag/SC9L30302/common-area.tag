@@ -418,56 +418,58 @@ self.countAlert = function() {
 }
 
 /**
+ * チップの縦方向占有セル数を計算
+ */
+self._getHeight = function(visitor) {
+    //var now = new Date();
+    //var next = new Date(parseInt(visitor.nextTeicyaDate.replace('/Date(', '').replace(')/',''), 10));
+    if (self.area.category == '02' || self.area.category == '03') {
+        return 1;
+    }
+    else {
+        return visitor.teaServing == '1' &&
+            visitor.teaRequire == '0' ? 2 : 1;
+    }
+};
+
+self._toScrollRow = function(array) {
+    var obj = new ScrollRow();
+    obj.chips = array;
+    obj.height = self._getHeight(array[0]);
+    return obj;
+};
+
+/**
  * スクロール用インデックスを初期化
  * @param {Array.<Visitor>} visitors - 来店者情報リスト
  */
 self.initScrollIndex = function(visitors) {
-    // チップの縦方向占有セル数を計算
-    var getHeight = function(visitor) {
-        //var now = new Date();
-        //var next = new Date(parseInt(visitor.nextTeicyaDate.replace('/Date(', '').replace(')/',''), 10));
-        if (self.area.category == '02' || self.area.category == '03') {
-            return 1;
-        }
-        else {
-            return visitor.teaServing == '1' &&
-                    visitor.teaRequire == '0' ? 2 : 1;
-        }
-    };
-
-    var toScrollRow = function(array) {
-        var obj = new ScrollRow();
-        obj.chips = array;
-        obj.height = getHeight(array[0]);
-        return obj;
-    };
-
     var result = [];
     var row = [];
-    visitors.forEach(function (elm, index, array) {
+    $.each(visitors, function (elm, index, array) {
         // 挿入するチップの高さ
-        var h = getHeight(elm);
+        var h = self._getHeight(elm);
         // 現在の行の許容量を計算
         var maxChip = 0;
         if (row[0] != null) {
-            maxChip = getHeight(row[0]) * self.area.columnSpan;
+            maxChip = self._getHeight(row[0]) * self.area.columnSpan;
         }
         else {
             maxChip = h * self.area.columnSpan;
         }
         // 現在の使用セル数を取得
         var cells = row.reduce(function (p, t) {
-            return p + getHeight(t);
+            return p + self._getHeight(t);
         }, 0);
         // 現在の行に取り出したチップを入れれるか判定
         if (cells + h > maxChip) {
-            result.push(toScrollRow(row));
+            result.push(self._toScrollRow(row));
             row = [];
         }
         row.push(elm);
     });
     if (row.length > 0) {
-        result.push(toScrollRow(row));
+        result.push(self._toScrollRow(row));
     }
     return result;
 };
@@ -493,6 +495,62 @@ self.updateScroll = function() {
     }
 };
 
+self.nextTimer = null;
+
+self._comp0 = function (a, b) {
+    var aDate = L3Common.toDateFromCSStr(a.entryDate);
+    var bDate = L3Common.toDateFromCSStr(b.entryDate);
+    // 受付日時で並び替え
+    if (aDate.getTime() > bDate.getTime()) {
+        return -1;
+    }
+    else if (aDate.getTime() < bDate.getTime()) {
+        return 1;
+    }
+    else {
+        // メインチップを先頭に並び替え
+        if (a.chipType == '1' && b.chipType == '2') {
+            return -1;
+        }
+        else if (a.chipType == '2' && b.chipType == '1') {
+            return 1;
+        }
+        else {
+
+            // チップ番号で並び替え
+            return a.chipNo - b.chipNO;
+        }
+    }
+};
+
+// 呈茶指示のあるものを先頭に並び替え
+self._comp = function (a, b) {
+    if (a.teaServing > b.teaServing) {
+        return -1;
+    }
+    else if (a.teaServing < b.teaServing) {
+        return 1;
+    }
+    else if (a.teaServing == '1' && b.teaServing == '1') {
+        var aDate = L3Common.toDateFromCSStr(a.nextTeicyaDate);
+        var bDate = L3Common.toDateFromCSStr(b.nextTeicyaDate);
+        if (aDate.getTime() < bDate.getTime()) {
+            return -1;
+        }
+        else if (aDate.getTime() > bDate.getTime()) {
+            return 1;
+        }
+        else {
+            return self._comp0(a, b);
+        }
+    }
+    else
+    {
+        return self._comp0(a, b);
+    }
+};
+
+
 /**
  * データ更新・再描画
  */
@@ -511,10 +569,11 @@ self.refresh = function() {
                 if (nt.getTime() < now.getTime()) {
                     visitor.teaServing = '1';
                 }
-                else {
-                    setTimeout(function () {
+                else if (self.nextTimer == null) {
+                    self.nextTimer = setTimeout(function () {
                         if (visitor.teaServing != '1') {
                             visitor.teaServing = '1';
+                            self.nextTimer = null;
                             self.refresh();
                         }
                     }, nt.getTime() - now.getTime());
@@ -523,59 +582,7 @@ self.refresh = function() {
         }
     });
 
-    var comp0 = function (a, b) {
-        var aDate = L3Common.toDateFromCSStr(a.entryDate);
-        var bDate = L3Common.toDateFromCSStr(b.entryDate);
-        // 受付日時で並び替え
-        if (aDate.getTime() > bDate.getTime()) {
-            return -1;
-        }
-        else if (aDate.getTime() < bDate.getTime()) {
-            return 1;
-        }
-        else {
-            // メインチップを先頭に並び替え
-            if (a.chipType == '1' && b.chipType == '2') {
-                return -1;
-            }
-            else if (a.chipType == '2' && b.chipType == '1') {
-                return 1;
-            }
-            else {
-
-                // チップ番号で並び替え
-                return a.chipNo - b.chipNO;
-            }
-        }
-    };
-
-    // 呈茶指示のあるものを先頭に並び替え
-    var comp = function (a, b) {
-        if (a.teaServing > b.teaServing) {
-            return -1;
-        }
-        else if (a.teaServing < b.teaServing) {
-            return 1;
-        }
-        else if (a.teaServing == '1' && b.teaServing == '1') {
-            var aDate = L3Common.toDateFromCSStr(a.nextTeicyaDate);
-            var bDate = L3Common.toDateFromCSStr(b.nextTeicyaDate);
-            if (aDate.getTime() < bDate.getTime()) {
-                return -1;
-            }
-            else if (aDate.getTime() > bDate.getTime()) {
-                return 1;
-            }
-            else {
-                return comp0(a, b);
-            }
-        }
-        else
-        {
-            return comp0(a, b);
-        }
-    };
-    self.visitors.sort(comp);
+    self.visitors.sort(self._comp);
     // 行単位にデータを整理(呈茶指示フラグが変更される可能性がある為毎回実行する)
     self.rows = self.initScrollIndex(self.visitors);
     // エリア内の警告数
@@ -603,24 +610,24 @@ self.isLoading = self.area.isLoading;
 // タイトル背景色設定
 switch(self.area.category) {
     case '01':
-    // 汎用エリア
-    self.backColor = 'L30302-back-gray';
-    self.titleColor = 'L30302-title-color-black';
-    break;
+        // 汎用エリア
+        self.backColor = 'L30302-back-gray';
+        self.titleColor = 'L30302-title-color-black';
+        break;
     case '02':
-    // 受付済
-    self.backColor = 'L30302-back-black';
-    self.titleColor = 'L30302-title-color-green';
-    break;
+        // 受付済
+        self.backColor = 'L30302-back-black';
+        self.titleColor = 'L30302-title-color-green';
+        break;
     case '03':
-    // 外出中
-    self.backColor = 'L30302-back-gray';
-    self.titleColor = 'L30302-title-color-black';
-    break;
+        // 外出中
+        self.backColor = 'L30302-back-gray';
+        self.titleColor = 'L30302-title-color-black';
+        break;
     default:
-    // その他
-    self.backColor = 'L30302-back-gray';
-    self.titleColor = 'L30302-title-color-black';
+        // その他
+        self.backColor = 'L30302-back-gray';
+        self.titleColor = 'L30302-title-color-black';
     break;
 }
 
@@ -651,7 +658,7 @@ self.onScroll = function(e) {
     self.updateScroll();
 };
 
-this.on('updated', function(e) {
+self.on('updated', function(e) {
     self.updateScroll();
 });
 
@@ -669,10 +676,14 @@ self._onDrop = function(eventArg) {
     var data = JSON.parse(eventArg.dataTransfer.getData('text'));
 
     if ('rttId' in data) {
-        var result = self.visitors.find(function(elm) {
+        var result = null;
+        for (var i = 0; i < self.visitors.length; i++) {
             // 自分自身と統合しないようにするため、チップNoは不一致のものを検索
-            return elm.id == data.rttId && elm.chipNo != data.chipNo;
-        });
+            if (self.visitors[i].id == data.rttId &&
+                self.visitors[i].chipNo != data.chipNo) {
+                result = self.visitors[i];
+            }
+        }
 
         var arg = {
             id: data.rttId,
@@ -691,7 +702,10 @@ self._onDrop = function(eventArg) {
         else {
             self.app.ev.trigger('MoveVisitor', arg);
         }
+        arg = null;
+        result = null;
     }
+    data = null;
 }
 
 /**
@@ -790,6 +804,7 @@ self._onClickCount = function(e) {
     };
     self.app.ev.trigger('AreaDetailPopup', data);
     self.update();
+    var data = null;
 };
 
 /**
@@ -802,25 +817,52 @@ self._onClickCamera = function(e) {
         areaCd: self.areaCd
     };
     self.app.ev.on('CameraPopup', data);
+    var data = null;
 };
 
 /**
  * エリア単位更新
  */
-self.app.ev.on('UpdateArea', function(updateAreaCd) {
+self.onUpdateArea = function(updateAreaCd) {
     if (updateAreaCd == self.areaCd) {
         self.area = self.app.areas[self.areaCd];
         self.isLoading = self.area.isLoading;
         self.refresh();
     }
-});
+};
+self.app.ev.on('UpdateArea', self.onUpdateArea);
 
 /**
  * 警告バッチ更新
  */
-self.app.ev.on('UpdateAlert', function() {
+self.onUpdateAlert = function() {
     self.alertCount = self.countAlert();
     self.update();
+};
+self.app.ev.on('UpdateAlert', self.onUpdateAlert);
+
+self.on('unmount', function () {
+    delete self._onDragEnter;
+    delete self._onDragLeave;
+    delete self._onClickDown;
+    delete self._onClickCamera;
+    delete self._onClickCount;
+    delete self._scrollUp;
+    delete self._scrollDown;
+    delete self.refresh;
+
+    
+    self.off('updated');
+    self.app.ev.off('UpdateArea', self.onUpdateArea);
+    self.app.ev.off('UpdateAlert', self.onUpdateAlert);
+
+    delete self.visitorWidth;
+    delete self.isScrollUp;
+    delete self.isScrollDown;
+    delete self.maxHeight;
+    delete self.nextTimer;
+    delete self.scrollUpTimer; 
+    delete self.scrollDownTimer; 
 });
 
 ///

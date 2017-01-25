@@ -17,8 +17,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="sevInfo"></param>
+        /// <param name="TeicyaHuyoClear">呈茶指示と同時に呈茶不要を取消フラグ</param>
         /// <returns></returns>
-        int SetSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo);
+        int SetSiji(string kaisyaCd, string tenpoCd, ServingInstructInfo[] sevInfo, bool TeicyaHuyoClear = false);
 
         /// <summary>
         /// 呈茶実績登録

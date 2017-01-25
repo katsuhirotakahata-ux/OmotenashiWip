@@ -343,6 +343,7 @@ select::-ms-expand {
 .resultTblDetail tr td{
     border: 2px solid #000000;
     vertical-align: middle;
+    word-wrap:break-word;
 }
 
 .resultTblDetail tr td:first-child,

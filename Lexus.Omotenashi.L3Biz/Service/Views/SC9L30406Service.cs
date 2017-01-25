@@ -94,10 +94,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // 移動先駐車場名称取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetPanamep-nextPArea"));
             string nextPAName = DbContext.SC9L30406.GetPanamep(kaisyaCd, tenpoCd, nextPArea);
+            model.NextPAName = nextPAName;
 
             // 取得データの詰め替え
             DbUtil.SetDTOValueFromDTO<SC9L30406Model, SC9L30406_DTO>(model, dto);
-            model.NextPAName = nextPAName;
 
             // 回送ステータス区分：指示無し
             model.KbKaisostNone = L3Constant.DB.KB_KAISOST.NONE;
@@ -109,6 +109,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return model;
         }
 
+        /// <summary>
+        /// 入力チェック
+        /// </summary>
         private void IsParameter(string kaisyaCd, string tenpoCd, string prevPArea, string nextPArea)
         {
             // 会社コード
@@ -148,7 +151,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var ret = ServiceContext.kaiso.SetKaisoSiji(ck, arg);
             if (ret == ReturnCode.SUCCESS)
             {
-                // Push Notification
+                // PUSH通知
+                ServiceContext.L3PushNotify.SendNotifyVehiclePos(FUNC_ID, ck, arg.vclId);
             }
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
@@ -158,20 +162,20 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
         #region 車両移動登録
 
-        // TODO: ここで駐車場エリア登録API呼び出し
         /// <summary>
         /// 駐車場エリア登録APIの呼び出し
         /// </summary>
         /// <param name="ck">共通キークラス</param>
         /// <param name="arg">駐車場エリアクラス</param>
         /// <returns></returns>
-        public int RegisterPArea(CommonKey ck, object arg)
+        public int RegisterPArea(CommonKey ck, ParkingAreaInfo arg)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-            var ret = 0;
+            var ret = ServiceContext.parkingArea.SetParkingArea(ck, arg);
             if (ret == ReturnCode.SUCCESS)
             {
-                // Push Notification
+                // PUSH通知
+                ServiceContext.L3PushNotify.SendNotifyVehiclePos(FUNC_ID, ck, arg.VclCd);
             }
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;

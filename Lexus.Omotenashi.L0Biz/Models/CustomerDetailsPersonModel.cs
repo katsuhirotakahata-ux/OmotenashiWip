@@ -44,6 +44,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdRtt { get; set; }
 
         /// <summary>
+        /// 予約年月日
+        /// </summary>
+        [JsonProperty(PropertyName = "yoyakuDate")]
+        public DateTime DtYoyaku;
+
+        /// <summary>
         /// 名義人
         /// </summary>
         [JsonProperty(PropertyName = "holder")]
@@ -66,6 +72,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [JsonProperty(PropertyName = "kaoImgPath")]
         public string KaoImgPath { get; set; }
+
+        /// <summary>
+        /// 担当サービス
+        /// </summary>
+        [JsonProperty(PropertyName = "service")]
+        public string Service { get; set; }
 
         /// <summary>
         /// 担当者

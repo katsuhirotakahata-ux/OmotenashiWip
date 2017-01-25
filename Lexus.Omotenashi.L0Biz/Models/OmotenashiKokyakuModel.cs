@@ -121,6 +121,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public string MjLkaoimg { get; set; }
 
         /// <summary>
+        /// 顔画像(SS)パス
+        /// </summary>
+        [Column("MJ_SSKAOIMG")]
+        public string MjSSkaoimg { get; set; }
+
+        /// <summary>
         /// 来店者メモ
         /// </summary>
         [Column("MJ_RTMEMO")]

@@ -14,6 +14,7 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         List<FamilyBirthdayDTO> GetCustomerFamilyBirthday(string cdKaisya, string cdOkyaku, bool includeCustomer);
         decimal GetUserCstmrCd(decimal cdVcl, decimal cdCstmr);
         string GetHanbaiTenpoName(decimal cdVcl, decimal cdCstmr);
+        string GetServiceName(decimal cdVcl, decimal cdCstmr, DateTime date);
         List<StaffDTO> GetStaffPairList(string cdKaisya, string cdTenpo);
         StaffDTO GetStaffPair(string cdKaisya, string cdSyain);
 
@@ -31,10 +32,13 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         decimal GetYoyakuId();
         void CreateReservation(ReservationDTO reserve, decimal cdUserCstmr);
         void UpdateReservation(ReservationDTO reserve);
+        void UpdateReservationPerson(decimal cdVcl, decimal cdCstmr, DateTime date);
+        void UpdateReservationCar(decimal cdVcl, decimal cdCstmr, DateTime date);
 
         List<StaffDTO> GetStaffList(string cdKaisya, string cdTenpo);
         List<TodoDTO> GetTodoList(decimal cdTodoId);
         decimal GetTodoId();
+        bool IsConnected(decimal cdYoyaku, decimal cdRtt);
         void DeleteTodoList(decimal cdTodoId);
         void DeleteUnnecessaryTodoList(decimal cdTdodId, string cdKotei, string cdRnban);
         void UpdateTodoList(TodoDTO todo);

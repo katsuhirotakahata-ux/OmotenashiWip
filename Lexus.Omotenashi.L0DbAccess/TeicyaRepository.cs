@@ -130,6 +130,56 @@ namespace Lexus.Omotenashi.L0DbAccess
             return count;
         }
 
+        /// <summary>
+        /// 来店客リストの呈茶不要を取消
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <param name="chipNo"></param>
+        /// <param name="tsiji"></param>
+        /// <param name="now"></param>
+        /// <returns></returns>
+        public int UpdateTeicyaHuyoCancel(string kaisyaCd, string tenpoCd, decimal rttCd, DateTime now)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine(" -- 来店客リストの呈茶不要取消 (AC9L30310) ");
+            sb.AppendLine(" UPDATE TVWL301T                           ");
+            sb.AppendLine("   SET KB_THUYO   = :KB_THUYO    ");
+            sb.AppendLine("     , DT_KOSIN   = :DT_KOSIN    ");
+            sb.AppendLine("     , CD_KSNSYA  = :CD_KSNSYA   ");
+            sb.AppendLine("     , CD_KSNKINO = :CD_KSNKINO  ");
+            sb.AppendLine("  WHERE DD_RAITEN = :NOW_DATE    ");
+            sb.AppendLine("    AND CD_KAISYA = :CD_KAISYA   ");
+            sb.AppendLine("    AND CD_TENPO  = :CD_TENPO    ");
+            sb.AppendLine("    AND CD_CSTMR                                      ");
+            sb.AppendLine("        IN ( (SELECT CD_CSTMR                         ");
+            sb.AppendLine("                FROM TVWL227T L227T                   ");
+            sb.AppendLine("               WHERE L227T.CD_RTT = :CD_RTT )         ");
+            sb.AppendLine("              UNION (                                 ");
+            sb.AppendLine("              SELECT CD_CSTMR                         ");
+            sb.AppendLine("                FROM TVWL225T L225T                   ");
+            sb.AppendLine("               WHERE L225T.CD_RTT = :CD_RTT           ");
+            sb.AppendLine("                 AND (SELECT COUNT(1) AS CNT          ");
+            sb.AppendLine("                        FROM TVWL227T                 ");
+            sb.AppendLine("                       WHERE CD_RTT = :CD_RTT ) = 0)) ");
+
+            DbCommand cmd = this.Connection.CreateCommand();
+            cmd.CommandText = sb.ToString();
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_TENPO", tenpoCd);
+            cmd.Add(":CD_RTT", rttCd);
+            cmd.Add(":KB_THUYO", L3Constant.DB.KB_THUYO.NECESSARY);
+            cmd.Add(":NOW_DATE", DateTime.Now.ToString(L3Constant.Format.DD_RAITEN));
+
+            cmd.Add(":DT_KOSIN", now);
+            cmd.Add(":CD_KSNSYA", UserId);
+            cmd.Add(":CD_KSNKINO", ProgramId);
+
+            int count = this.ExecuteNonQuery(cmd);
+            return count;
+        }
+
         #endregion
 
         #region 呈茶実績登録　メソッド

@@ -22,6 +22,11 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
             [Column("CD_PAREA")]
             public string PAreaCd { get; set; }
             /// <summary>
+            /// エリア区分
+            /// </summary>
+            [Column("KB_PAREA")]
+            public string PAreaKb { get; set; }
+            /// <summary>
             /// キャパシティ表示区分
             /// </summary>
             [Column("KB_DISPCAPA")]
@@ -108,6 +113,16 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
             [Column("NO_NOSEIRI")]
             public string CarNumber { get; set; }
             /// <summary>
+            /// 使用者名同一フラグ
+            /// </summary>
+            [Column("KB_ONAJI")]
+            public string IsSameCustomer { get; set; }
+            /// <summary>
+            /// お客様名漢字
+            /// </summary>
+            [Column("KJ_OKYAKUM")]
+            public string KjOkyakum { get; set; }
+            /// <summary>
             /// お客様姓
             /// </summary>
             [Column("KN_OKYAKUSE")]
@@ -148,6 +163,18 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
             [Column("TM_UMODORI")]
             public string ReturnTime { get; set; }
 
+            #endregion
+            #region TVWL101T
+            /// <summary>
+            /// 来店目的コード
+            /// </summary>
+            [Column("CD_NYUSYUKKO")]
+            public string MokutekiCode { get; set; }
+            /// <summary>
+            /// 入出庫区分コード
+            /// </summary>
+            [Column("CD_NYUSYUKKO")]
+            public string NyusyukkoCode { get; set; }
             #endregion
         }
 
@@ -229,6 +256,16 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
             /// </summary>
             [Column("MJ_UMOKUTEKI")]
             public string Purpose { get; set; }
+            /// <summary>
+            /// 戻り予定日
+            /// </summary>
+            [Column("DD_UMODORI")]
+            public string ReturnDate { get; set; }
+            /// <summary>
+            /// 戻り予定時間
+            /// </summary>
+            [Column("TM_UMODORI")]
+            public string ReturnTime { get; set; }
             #endregion
         }
     }

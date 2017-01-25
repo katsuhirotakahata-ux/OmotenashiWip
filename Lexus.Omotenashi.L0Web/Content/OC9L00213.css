@@ -290,4 +290,7 @@
     -ms-user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }

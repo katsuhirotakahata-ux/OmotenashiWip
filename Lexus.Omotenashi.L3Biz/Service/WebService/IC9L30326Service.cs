@@ -161,8 +161,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
                         AreaKbn = info.KbnTarea,
                         AreaName = info.MjTAName,
                         DisplayOrder = info.NoDispodr.ToString(),
-                        Capacity = info.CapacityTable.ToString(),
-                        Space = info.EmptyTable.ToString(),
+                        Capacity = info.CapacityTable != null ? info.CapacityTable : "",
+                        Space = info.EmptyTable != null ? info.EmptyTable : "",
                         Manseki = info.KbnManseki
                     });
                 }

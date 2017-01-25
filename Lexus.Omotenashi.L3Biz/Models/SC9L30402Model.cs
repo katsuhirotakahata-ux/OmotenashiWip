@@ -22,6 +22,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string areaCd { get; set; }
             /// <summary>
+            /// エリア区分
+            /// </summary>
+            public string areaKb { get; set; }
+            /// <summary>
             /// 空き台数
             /// </summary>
             public int rest { get; set; }
@@ -29,6 +33,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 表示順
             /// </summary>
             public int order { get; set; }
+            /// <summary>
+            /// キャパシティ表示区分
+            /// </summary>
+            public string dispCapa { get; set; }
             /// <summary>
             /// 空き台数区分
             /// </summary>
@@ -63,6 +71,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public decimal carId { get; set; }
             /// <summary>
+            /// 駐車場エリアコード
+            /// </summary>
+            public string parea { get; set; }
+            /// <summary>
             /// 来店通知ID
             /// </summary>
             public decimal rttId { get; set; }
@@ -79,6 +91,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string carNo { get; set; }
             /// <summary>
+            /// 使用者名同一フラグ
+            /// </summary>
+            public string isSameCustomer { get; set; }
+            /// <summary>
             /// お客様名
             /// </summary>
             public string firstName { get; set; }
@@ -87,13 +103,17 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string lastName { get; set; }
             /// <summary>
-            /// 引渡予定日
+            /// 使用者名
             /// </summary>
-            public string date { get; set; }
+            public string userFirstName { get; set; }
             /// <summary>
-            /// 引渡予定時間
+            /// 使用者姓
             /// </summary>
-            public string time { get; set; }
+            public string userLastName { get; set; }
+            /// <summary>
+            /// 引渡予定日時
+            /// </summary>
+            public DateTime? returnDate { get; set; }
             /// <summary>
             /// 目的
             /// </summary>
@@ -114,10 +134,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 回送指示時間
             /// </summary>
             public string orderTime { get; set; }
-            /// <summary>
-            /// 回送時間
-            /// </summary>
-            public string redirectTime { get; set; }
             /// <summary>
             /// 回送者
             /// </summary>
@@ -159,14 +175,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string lastName { get; set; }
             /// <summary>
-            /// 引渡予定日
-            /// </summary>
-            public string date { get; set; }
-            /// <summary>
-            /// 引渡予定時間
-            /// </summary>
-            public string time { get; set; }
-            /// <summary>
             /// 目的
             /// </summary>
             public string purpose { get; set; }
@@ -179,6 +187,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string workStatusCode { get; set; }
             /// <summary>
+            /// 引渡予定時間
+            /// </summary>
+            public DateTime? returnDate { get; set; }
+            /// <summary>
             /// 回送指示日
             /// </summary>
             public string orderDate { get; set; }
@@ -186,10 +198,6 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 回送指示時間
             /// </summary>
             public string orderTime { get; set; }
-            /// <summary>
-            /// 回送時間
-            /// </summary>
-            public string redirectTime { get; set; }
             /// <summary>
             /// 回送者
             /// </summary>

@@ -33,7 +33,7 @@
                 {
                     if (Model.VichleSearch[i] != null)
                     {
-                        <tr id="L30405-tr-@i" cdvcl="@Model.VichleSearch[i].CdVcl">
+                        <tr id="L30405-tr-@i" cdparea="@Model.VichleSearch[i].CdPArea" cdvcl="@Model.VichleSearch[i].CdVcl">
                             <td class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even")" id="L30405-NumberColumn">@Model.VichleSearch[i].KjRikusim @Model.VichleSearch[i].KbNosyasyu @Model.VichleSearch[i].CdNogyotai @Model.VichleSearch[i].NoNoseiri</td>
                             <td class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even")" id="L30405-SyasyuColumn" color="@Model.VichleSearch[i].MjColor">@Model.VichleSearch[i].MjSyasyu</td>
                             <td class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even")" id="L30405-NameColumn">@Model.VichleSearch[i].KjOkyakum</td>

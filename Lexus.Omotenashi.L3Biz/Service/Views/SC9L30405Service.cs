@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L3Biz.Common;
@@ -81,11 +82,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             // 車輌検索一覧情報の取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViechleInfo"));
-            List<SC9L30405_DTO> dtoList = DbContext.SC9L30405.GetViechleInfo(ck.KaisyaCd, ck.TenpoCd, NoNoseiri);
+            IEnumerable<SC9L30402_DTO.VehicleData> dtoList = DbContext.L3VehicleRepository.SearchVehicle(ck.KaisyaCd, ck.TenpoCd, NoNoseiri);
 
             SC9L30405Model model = new SC9L30405Model();
             List<L30405_ViechleSerach> list = new List<L30405_ViechleSerach>();
-            DbUtil.SetDTOListValueFromDTOList<L30405_ViechleSerach, SC9L30405_DTO>(list, dtoList);
+            DbUtil.SetDTOListValueFromDTOList<L30405_ViechleSerach, SC9L30402_DTO.VehicleData>(list, dtoList.ToList());
             model.VichleSearch = list.ToArray();
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));

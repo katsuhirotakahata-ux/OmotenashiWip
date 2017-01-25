@@ -1,15 +1,24 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
     public class SC9L30402Controller : BaseController<SC9L30402Model>
     {
+        /// <summary>
+        /// 機能ID
+        /// </summary>
+        private string FUNC_ID { get { return "SC9L30402"; } }
+
         /// <summary>
         /// コンストラクタ
         /// </summary>
@@ -22,9 +31,23 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         // GET: /SC9L30402/
         public ActionResult Index()
         {
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' ')));
             ViewBag.CdKaisya = UserInfo.CdKaisya;
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
             ViewBag.FixedAreaCode = "02";   // TODO: 固定エリアの表示対象駐車場エリアコード取得
+
+            // クエリパラメータ
+            if (Request.Params.HasKeys() && Request.Params.AllKeys.Contains("Detail"))
+            {
+                // 詳細表示
+                ViewBag.Detail = "inherit";
+                ViewBag.RttId = Request.Params["RttId"];
+                ViewBag.ChipNo = Request.Params["ChipNo"];
+            }
+            else
+            {
+                ViewBag.Detail = "none";
+            }
 
             return View();
         }
@@ -44,6 +67,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult GetAreaInfo()
         {
             var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
             return Json(Context.SC9L30402.GetAreaInfo(ck));
         }
 
@@ -51,13 +76,26 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult GetAreaData(string[] areaCds)
         {
             var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
             return Json(Context.SC9L30402.GetAreaData(ck, areaCds));
+        }
+
+        [HttpPost]
+        public ActionResult GetDeliveredData()
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+            return Json(Context.SC9L30402.GetDeliveredData(ck));
         }
 
         [HttpPost]
         public ActionResult GetKaisoList()
         {
             var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
             return Json(Context.SC9L30402.GetKaisoList(ck));
         }
 
@@ -65,10 +103,169 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult SearchVehicle(string noSeiri)
         {
             var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
 
             var res = Context.SC9L30402.SearchVehicle(ck, noSeiri);
 
             return Json(res);
+        }
+
+        /// <summary>
+        /// 納車登録
+        /// </summary>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult Delivery(string vclId)
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Wrapper(() =>
+            {
+                var rd = new RegistDeliveredCar();
+                rd.VclCd = decimal.Parse(vclId);
+                rd.ZaitenKbn = "0";
+                var res = Context.vehicleDelivery.Set(ck, rd);
+
+                return Json(res);
+            });
+        }
+
+        /// <summary>
+        /// 納車キャンセル
+        /// </summary>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult CancelDelivery(string vclId, string pareaCd)
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Wrapper(() =>
+            {
+                var rd = new RegistDeliveredCar();
+                rd.VclCd = decimal.Parse(vclId);
+                rd.ZaitenKbn = "1";
+                rd.PAreaCd = pareaCd;
+                var res = Context.vehicleDelivery.Set(ck, rd);
+
+                return Json(res);
+            });
+        }
+
+        public ActionResult Enter(string rttId)
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Wrapper(() =>
+            {
+                return Json(Context.SC9L30402.EnterExit(ck, decimal.Parse(rttId), "0"));
+            });
+        }
+
+        public ActionResult Exit(string rttId)
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Wrapper(() =>
+            {
+                return Json(Context.SC9L30402.EnterExit(ck, decimal.Parse(rttId), "1"));
+            });
+        }
+
+        /// <summary>
+        /// PUSH通知情報取得
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<ActionResult> GetPushNotificationInfo()
+        {
+            return await Task.Run(() =>
+            {
+                var ck = CreateCommonKey();
+                Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+                var idDict = new Dictionary<string, int>();
+                var propDict = new Dictionary<string, string>();
+
+                var addId = new Action<PushNotify.ID>(aId =>
+                {
+                    idDict[aId.ToString()] = (int)aId;
+                });
+                // 通知ID:2030 来店受付通知
+                addId(PushNotify.ID.VISITOR_RECEPTION);
+                // 通知ID:3010 車両エリア更新
+                addId(PushNotify.ID.VEHICLE_AREA_UPDATE);
+                // 通知ID:3050 回送指示/指示キャンセル
+                addId(PushNotify.ID.VEHICLE_KAISO_ORDER);
+                // 通知ID:3140 駐車不可台数設定
+                addId(PushNotify.ID.VEHICLE_DISABLE_AMOUNT_SET);
+                // 通知ID:4040 作業状況
+                addId(PushNotify.ID.VEHICLE_WORK_STATUS);
+                // 通知ID:4090 納車
+                addId(PushNotify.ID.VEHICLE_DELIVERY);
+                // 通知ID:4210 使用者変更
+                addId(PushNotify.ID.VISITOR_MODIFY_USER);
+                // 通知ID:4230 非通知取り消し
+                addId(PushNotify.ID.VISITOR_CANCEL_NOT_NOTIFY);
+
+                var addProp = new Action<string>(name =>
+                {
+                    propDict[name] = name;
+                });
+                addProp(PushNotify.KAISYA_CD);
+                addProp(PushNotify.TENPO_CD);
+                addProp(PushNotify.RTT_CD);
+                addProp(PushNotify.SYAIN_CD);
+                addProp(PushNotify.PAREA_CD);
+                addProp(PushNotify.INSTRUCT_KBN);
+                addProp(PushNotify.WORK_STATUS);
+                addProp(PushNotify.WORK_DELAY_STATUS);
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+                return Json(new { ids = idDict, props = propDict }, JsonRequestBehavior.AllowGet);
+            });
+        }
+
+        /// <summary>
+        /// トランザクション処理ラッパー
+        /// </summary>
+        /// <param name="action"></param>
+        /// <returns></returns>
+        private ActionResult Wrapper(Func<ActionResult> action)
+        {
+            var ck = CreateCommonKey();
+            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, action.Method.Name));
+
+            try
+            {
+                Context.Start();
+
+                var ret = action();
+
+                Context.Success();
+
+                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, action.Method.Name));
+                return ret;
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
     }
 }

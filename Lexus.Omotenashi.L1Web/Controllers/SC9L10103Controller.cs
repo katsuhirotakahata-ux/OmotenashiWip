@@ -112,7 +112,7 @@ namespace Lexus.Omotenashi.L1Web.Controllers
 
             // 部品毎のデータを並行に取得
             Parallel.Invoke(
-                () => { model.OC9L00206 = OC9L00206.GetModel(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd, Url); },
+                () => { model.OC9L00206 = OC9L00206.GetModel(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd, Url, yoyakuDate); },
                 () => { model.OC9L00207 = OC9L00207.GetModel(vclCd, cstmrCd); },
                 () => { model.OC9L00208 = OC9L00208.GetModel(kaisyaCd, vclCd, cstmrCd); },
                 () => { model.OC9L00209 = OC9L00209.GetModel(kaisyaCd, tenpoCd, yoyakuId, rttCd); },

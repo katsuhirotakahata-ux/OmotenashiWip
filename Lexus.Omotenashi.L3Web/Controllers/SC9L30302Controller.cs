@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Diagnostics;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
@@ -81,6 +82,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             // アプリケーションパス
             ViewBag.BaseUrl = "http://" + Request.Url.Authority +
                 Request.ApplicationPath.TrimEnd('/');
+
+            // クエリパラメータ
+            if (Request.Params.HasKeys() && Request.Params.AllKeys.Contains("Detail"))
+            {
+                // 詳細表示
+                ViewBag.Detail = true;
+                ViewBag.RttId = Request.Params["RttId"];
+                ViewBag.ChipNo = Request.Params["ChipNo"];
+            }
+            else
+            {
+                ViewBag.Detail = false;
+                ViewBag.RttId = string.Empty;
+                ViewBag.ChipNo = string.Empty;
+            }
 
             // エラーメッセージ
             ViewBag.ErrMsg0 = Message[Msg.MSG30302001]; // 退店登録API失敗時のエラーメッセージ
@@ -240,7 +256,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return await Task.Run(() =>
             {
                 var ck = CreateCommonKey();
-                Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+
+                var watch = Stopwatch.StartNew();
+                Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, areaCd));
 
                 try
                 {
@@ -257,7 +275,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                             ret.max = seat.EmptyTable + seat.UsingTable;
                         }
                     }
-                    Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+                    Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, areaCd, "elapsed:" + watch.Elapsed.ToString("s'.'ffff")));
+                    
                     return Json(ret);
                 }
                 catch (ArgumentException ex)

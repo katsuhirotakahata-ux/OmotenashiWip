@@ -14,7 +14,6 @@ SC9L10101.cakeImg = '/Image/cake.png';
 
 SC9L10101.kaisyaCd = '';
 SC9L10101.tenpoCd = '';
-SC9L10101.yoyakuDt = '';
 SC9L10101.kosinDt = '';
 SC9L10101.LatestUpdateDate = '';
 SC9L10101.time = '';
@@ -38,10 +37,8 @@ SC9L10101.load = function(date) {
     success: function(data) {
       SC9L10101.kaisyaCd = data.CdKaisya;
       SC9L10101.tenpoCd = data.CdTenpo;
-      SC9L10101.yoyakuDt = data.DtYoyaku;
       SC9L10101.kosinDt = data.DtKosin;
       SC9L10101.LatestUpdateDate = data.DtKosin;
-      $('#SC9L10101-datepicker').val(data.DtYoyaku);
       SC9L10101.setReservationList(data);
       SC9L10101.reservationList = data.reservationList;
       SC9L10101.setFilter(data);
@@ -57,7 +54,7 @@ SC9L10101.load = function(date) {
     error: function(XMLHttpRequest, textStatus, errorThrown) {
       console.error(XMLHttpRequest);
       console.error('来店予定リストの読み込みに失敗: ' + SC9L10101.getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));
-      SC9L10101.load(date);
+      $('#divLoadingIcon').hide();
     }
   });
 };
@@ -163,9 +160,9 @@ SC9L10101.setReservationList = function(data) {
       '&CdTodoId=' + (item.CdTodoid || 0) +
       '&CdYoyaku=' + (item.CdYoyaku || 0) +
       '&DtYoyaku=' + (data.DtYoyaku || '');
-    chip.append('<span class="parameter" css="display: none;">' + parameter + '</span>');
+    chip.append('<div class="chip-parameter">' + parameter + '</div>');
     chip.click(function() {
-      var para = $(this).find('.parameter').text();
+      var para = $(this).find('.chip-parameter').text();
       SC9L10101.openDetailsDialog(para, SC9L10101.DETAILS_DIALOG_SELECT);
     });
   }
@@ -283,7 +280,7 @@ SC9L10101.openSmbWindow = function(smbUrl) {
 SC9L10101.smbCheck = function () {
   // SMB画面が閉じたら来店予定リストを読み込む
   if (SC9L10101.smbWindow.closed) {
-    SC9L10101.load(SC9L10101.yoyakuDt);
+    SC9L10101.load($('#SC9L10101-datepicker').val());
     clearInterval(SC9L10101.interval);
   }
 }
@@ -291,6 +288,13 @@ SC9L10101.smbCheck = function () {
 //
 function dateSubmit() {
     SC9L10101.kensakuFlag = 0;
+    SC9L10101.kosinDt = '';
+    $('#yotei-num').text('0');
+    $('#sensya-num').text('0');
+    $('#sabis-num').text('0');
+    $('#syodan-num').text('0');
+    $('#sonota-num').text('0');
+    $('#chip-list').find('div').remove();
     SC9L10101.load($('#SC9L10101-datepicker').val());
 }
 //
@@ -467,7 +471,7 @@ $(function() {
                '&CdCstmr=' + (cstId || 0) +
                '&CdTodoId=0' +
                '&CdYoyaku=0' +
-               '&DtYoyaku=' + (SC9L10101.yoyakuDt || '');
+               '&DtYoyaku=' + ($('#SC9L10101-datepicker').val() || '');
             SC9L10101.openDetailsDialog(parameter, SC9L10101.DETAILS_DIALOG_NEW);
           },
           function() {
@@ -656,7 +660,7 @@ SC9L10101.registDetailsDialog = function() {
   }, 1000);
 
   // 画面のデータを更新します
-  SC9L10101.load(SC9L10101.yoyakuDt);
+  SC9L10101.load($('#SC9L10101-datepicker').val());
 };
 
 /**
@@ -760,8 +764,8 @@ SC9L10101.checkLatestUpdateDate = function() {
   if ($('#' + SC9L10101.detailsDialogId).is(':visible')) {
     return;
   }
-  SC9L10101.getLatestUpdateDate(SC9L10101.yoyakuDt);
+  SC9L10101.getLatestUpdateDate($('#SC9L10101-datepicker').val());
   if (SC9L10101.LatestUpdateDate > SC9L10101.kosinDt) {
-    SC9L10101.load(SC9L10101.yoyakuDt);
+    SC9L10101.load($('#SC9L10101-datepicker').val());
   }
 }

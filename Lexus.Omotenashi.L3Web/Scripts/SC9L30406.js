@@ -37,7 +37,7 @@ var L30406Const;
             /**
              * エラーメッセージ 
              */
-            ErrMsg: '',
+            ErrMessage: [],
         },
     },
 
@@ -126,14 +126,14 @@ var L30406Const;
                     setTimeout(function () { parent.L30402.closePopup(false) }, 1);
                 }
                 else {
-                    alert(L30406Model.Setting.ErrMsg);
+                    alert(L30406Model.Setting.ErrMessage[1]);
                 }
 
                 /* 処理中パネル非表示 */
                 L30406._LoadComplete();
             });
             p.fail(function (response) {
-                alert(L30406Model.Setting.ErrMsg + response);
+                alert(L30406Model.Setting.ErrMessage[1] + response);
 
                 /* 処理中パネル非表示 */
                 L30406._LoadComplete();
@@ -153,14 +153,14 @@ var L30406Const;
                     setTimeout(function () { parent.L30402.closePopup(false) }, 1);
                 }
                 else {
-                    alert(L30406Model.Setting.ErrMsg);
+                    alert(L30406Model.Setting.ErrMessage[0]);
                 }
 
                 /* 処理中パネル非表示 */
                 L30406._LoadComplete();
             });
             p.fail(function (response) {
-                alert(L30406Model.Setting.ErrMsg + response);
+                alert(L30406Model.Setting.ErrMessage[0] + response);
 
                 /* 処理中パネル非表示 */
                 L30406._LoadComplete();

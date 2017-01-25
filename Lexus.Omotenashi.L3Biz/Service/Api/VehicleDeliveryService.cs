@@ -39,6 +39,10 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// </summary>
         public string ZaitenKbn { get; set; }
 
+        /// <summary>
+        /// 退店キャンセル先駐車場エリアコード
+        /// </summary>
+        public string PAreaCd { get; set; }
     }
     #endregion
 }
@@ -147,6 +151,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             var updateData = new VehicleStatusT_DTO(FUNC_ID, UserId);
             updateData.CdKaisya = ck.KaisyaCd;
             updateData.CdVcl = rd.VclCd;
+            updateData.CdPArea = rd.PAreaCd;
 
             int count = 0;
             // 車両在店区分が 0(納車済)の場合

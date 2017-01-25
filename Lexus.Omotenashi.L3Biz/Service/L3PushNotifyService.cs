@@ -60,6 +60,10 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VISITOR_NOT_NOTIFY = 4220,
             /// <summary>
+            /// 通知ID:4230  非通知取り消し
+            /// </summary>
+            VISITOR_CANCEL_NOT_NOTIFY = 4230,
+            /// <summary>
             /// 通知ID:4210  使用者変更
             /// </summary>
             VISITOR_MODIFY_USER = 4210,
@@ -179,6 +183,28 @@ namespace Lexus.Omotenashi.L3Biz.Common
             RAITEN_VISITOR_DETAL = 2150,
             #endregion
 
+            #region 車両
+            /// <summary>
+            /// 通知ID:3010  車両エリア更新
+            /// </summary>
+            VEHICLE_AREA_UPDATE = 3010,
+            /// <summary>
+            /// 通知ID:3050  回送指示/指示キャンセル
+            /// </summary>
+            VEHICLE_KAISO_ORDER = 3050,
+            /// <summary>
+            /// 通知ID:3140  駐車不可台数設定
+            /// </summary>
+            VEHICLE_DISABLE_AMOUNT_SET = 3140,
+            /// <summary>
+            /// 通知ID:4040  作業状況更新
+            /// </summary>
+            VEHICLE_WORK_STATUS = 4040,
+            /// <summary>
+            /// 通知ID:4090  納車
+            /// </summary>
+            VEHICLE_DELIVERY = 4090
+            #endregion
         }
         #endregion
 
@@ -307,6 +333,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// ゲートカメラコードID
         /// </summary>
         public const string GATE_CAMERA_CD = "cameraCd";
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public const string VCL_ID = "vclId";
         #endregion
     }
 }
@@ -358,6 +389,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             : base(context)
         {
         }
+
+        #region 人管理に関係するPush通知
 
         /// <summary>
         /// 応対SC紐づけ通知
@@ -616,6 +649,27 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             return ret;
         }
+        #endregion
+
+        #endregion
+
+        #region 車管理に関係するPush通知
+
+        /// <summary>
+        /// 車両エリア更新
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyVehiclePos(string funcId, CommonKey ck, decimal vclId)
+        {
+            var pushId = PushNotify.ID.VEHICLE_AREA_UPDATE;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.VCL_ID] = vclId.ToString();
+            return SendNotify(pushId, funcId, ck, param);
+        }
+
         #endregion
 
         /// <summary>

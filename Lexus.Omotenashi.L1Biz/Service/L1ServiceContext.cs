@@ -14,6 +14,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
     {
         #region 変数定義
         private IGetReservationBatchService _GetReservationBatchService;
+        private IReservationRefreshBatchService _ReservationRefreshBatchService;
         private ISC9L10101Service _SC9L10101Service;
         #endregion
 
@@ -31,6 +32,10 @@ namespace Lexus.Omotenashi.L1Biz.Service
         public IGetReservationBatchService GetReservationBatch
         {
             get { return _GetReservationBatchService ?? (_GetReservationBatchService = new GetReservationBatchService(this)); }
+        }
+        public IReservationRefreshBatchService ReservationRefreshBatch
+        {
+            get { return _ReservationRefreshBatchService ?? (_ReservationRefreshBatchService = new ReservationRefreshBatchService(this)); }
         }
         public ISC9L10101Service SC9L10101Service
         {

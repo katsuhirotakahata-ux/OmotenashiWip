@@ -121,7 +121,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             {
                 string str = "-";
                 L0ServiceContext l0ServiceContext = new L0ServiceContext("SC9L00402");
-                List<ReservationModel> resInfoList;
+                List<ReservationModel> resInfoList = new List<ReservationModel>();
                 if (!string.IsNullOrEmpty(KjRikusim) && !string.IsNullOrEmpty(KbNosyasyu) && !string.IsNullOrEmpty(CdNogyotai) && !string.IsNullOrEmpty(NoNoseiri))
                 {
                     // 登録番号が全て存在する場合は、登録番号で検索
@@ -133,13 +133,9 @@ namespace Lexus.Omotenashi.L0Biz.Models
                             KjRikusim.Trim(),
                             KbNosyasyu.Trim(),
                             CdNogyotai.Trim(),
-                            NoNoseiri.Trim());
-
-                    // 予約来店済みの場合も取得できるので、未来店のものに絞る
-                    if (resInfoList.Count(model => model.CdStatus == "01" || model.CdStatus == null ) != 0)
-                    {
-                        str = "有";
-                    }
+                            NoNoseiri.Trim(),
+                            0                       // PC用で取得
+                            );
                 }
                 else if ((CdVcl != null && CdVcl != 0) && (CdCstmr != null && CdCstmr != 0))
                 {
@@ -150,14 +146,18 @@ namespace Lexus.Omotenashi.L0Biz.Models
                             CdTenpo,
                             DateTime.Now.Date.ToString("yyyyMMdd"),
                             (decimal)CdVcl,
-                            (decimal)CdCstmr);
+                            (decimal)CdCstmr,
+                            0                       // PC用で取得   
+                            );
 
-                    // 予約来店済みの場合も取得できるので、未来店のものに絞る
-                    if (resInfoList.Count(model => model.CdStatus == "01" || model.CdStatus == null) != 0)
-                    {
-                        str = "有";
-                    }
                 }
+
+                // 予約来店済みの場合も取得できるので、未来店のものに絞る
+                if (resInfoList.Count(model => (model.CdStatus == "01" || model.CdStatus == null)) != 0)
+                {
+                    str = "有";
+                }
+
                 return str;
             }
         }
