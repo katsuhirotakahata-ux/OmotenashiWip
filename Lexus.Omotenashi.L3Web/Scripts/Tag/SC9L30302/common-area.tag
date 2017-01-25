@@ -100,7 +100,7 @@
         border-radius: 50%;
       <!--border-style: solid;
       border-width: 2px;-->
-      background:url("/Image/SC9L30302/● 注意 マーク.png");
+      background:url("/Image/SC9L30302/RedCircle1.png");
       <!--color: white;
       display: inline-block;-->
       font-size: 12px;
