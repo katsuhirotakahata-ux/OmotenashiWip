@@ -131,6 +131,13 @@ namespace Lexus.Omotenashi.L1Biz.Service
             Console.WriteLine("GetReservationBatch. write count:{0} ", writeTargetList.Count);
             Log.Info(string.Format("GetReservationBatch. write count:{0} ", writeTargetList.Count));
 
+            //削除フラグから削除
+            var delList = Getlist.Where(a => a.CDSRCSYS == 6).ToList();
+            foreach (var dto in delList)
+            {
+                this.DbContext.Updreservation.DeleteReservation(dto);
+            }
+
             //担当者名の洗替
             var tantoList = Getlist.Where(a => a.CDSRCSYS == 4).ToList();
             foreach (var dto in tantoList)
@@ -147,14 +154,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     this.DbContext.Updreservation.UpdateReservationMeka(dto);
                 }
             }
-
-            //削除フラグから削除
-            var delList = Getlist.Where(a => a.CDSRCSYS == 6).ToList();
-            foreach (var dto in delList)
-            {
-                this.DbContext.Updreservation.DeleteReservation(dto);
-            }
-
 
             //最新更新日を保存
             for (int i = 1; i <= 5; i++)
