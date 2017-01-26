@@ -211,6 +211,33 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\cake.png">
       <Link>Image\cake.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarButton.png">
+      <Link>Image\calendarButton.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarButton2.png">
+      <Link>Image\calendarButton2.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarDayButton.png">
+      <Link>Image\calendarDayButton.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarDayButton2.png">
+      <Link>Image\calendarDayButton2.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarDayButton3.png">
+      <Link>Image\calendarDayButton3.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarHeader.png">
+      <Link>Image\calendarHeader.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarNext.png">
+      <Link>Image\calendarNext.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarNextButton.png">
+      <Link>Image\calendarNextButton.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarNextButton2.png">
+      <Link>Image\calendarNextButton2.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\caution.png">
       <Link>Image\caution.png</Link>
     </Content>
