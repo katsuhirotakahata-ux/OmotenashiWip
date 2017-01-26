@@ -1,8 +1,12 @@
 ﻿using System;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Interface.WebService
 {
+    /// <summary>
+    /// 回送応対受信IF
+    /// </summary>
     public interface IIC9L30605Service
     {
         /// <summary>
@@ -24,6 +28,15 @@ namespace Lexus.Omotenashi.L3Biz.Interface.WebService
         /// <param name="syainCd">回送応対社員コード</param>
         /// <returns>API実行結果</returns>
         int SetKaisoAnswer(string kaisyaCd, string tenpoCd, string vclId, string rttCd, string opeKb, string syainCd);
+
+        /// <summary>
+        /// 駐車エリア登録API実行
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="vclId">車両ID</param>
+        /// <returns>API実行結果</returns>
+        int SetParkingArea(string kaisyaCd, string tenpoCd, string vclId);
 
         /// <summary>
         /// ResponseXMLの生成

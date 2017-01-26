@@ -1,23 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using System.Web.Services;
 using System.IO;                        //StringWriter
-using System.Xml;                       //XmlException
-using System.Xml.Linq;
 using System.Xml.Serialization;         //XmlSerializer
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;           //WebServiceException
 using Lexus.Omotenashi.L0Biz.Util;      //WebServiceUtil
-using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Models;
-using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.Common.Constant;
-using Lexus.Omotenashi.L3Biz.Common;
 
 namespace Lexus.Omotenashi.L3Web.WebService
 {
@@ -357,7 +349,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 l3ServiceContext = new L3ServiceContext(FUNC_ID);
 
                 // 文字列を読み込む
-                xmlData = Util.ReadXml<IC9L30414RequestXmlData>(paraXml);
+                xmlData = ReadXml<IC9L30414RequestXmlData>(paraXml);
 
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30414Service.CheckXmlData(xmlData);
@@ -401,7 +393,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
 
            // エビデンス出力
-            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, Util.WriteXml<IC9L30414ResponseXmlData>(resData));
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, WriteXml<IC9L30414ResponseXmlData>(resData));
 
             Log.Trace("洗車空き時間取得 終了");
 
@@ -410,17 +402,17 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
         #endregion
 
-        #region 回送応対登録サービスIF
+        #region 回送応対受信サービスIF
 
         /// <summary>
-        /// 回送応対登録サービスIF
+        /// 回送応対受信IF
         /// </summary>
         /// <param name="paraXml"></param>
         [WebMethod]
         [ValidateInput(false)]
         public IC9L30605ResponseXmlData IC9L30605(string paraXml)
         {
-            Log.Trace("回送応対登録 開始");
+            Log.Trace("回送応対受信 開始");
 
             const string FUNC_ID = "IC9L30605";
             DateTime rcvTime = DateTime.Now;                // 受信時間
@@ -429,26 +421,37 @@ namespace Lexus.Omotenashi.L3Web.WebService
             string resultCode = WebServiceUtil.Succeed;     // 終了コード
             string message = "";                            // Message
 
+            // サービスコンテキスト
+            l3ServiceContext = new L3ServiceContext(FUNC_ID);
+
             try
             {
-                // サービスコンテキスト
-                l3ServiceContext = new L3ServiceContext(FUNC_ID);
-
-                // トランザクション処理の開始
-                l3ServiceContext.Start();
 
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
 
                 // 文字列を読み込む
-                xmlData = Util.ReadXml<IC9L30605RequestXmlData>(paraXml);
+                xmlData = ReadXml<IC9L30605RequestXmlData>(paraXml);
 
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30605Service.CheckXmlData(xmlData);
 
-                // 回送応答登録API実行、結果を終了コードへ格納
-                resultCode = l3ServiceContext.IC9L30605Service.SetKaisoAnswer(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo, 
-                    xmlData.Detail.CdVehicle, xmlData.Detail.CdNotifyVisit, xmlData.Detail.KbnOperation, xmlData.Detail.CdStaff).ToString();
+                // トランザクション処理の開始
+                l3ServiceContext.Start();
+
+                // 回送応対区分が5:回送完了の場合
+                if (xmlData.Detail.KbnOperation == L3Constant.DB.KB_KSSIJI.COMPLETE)
+                {
+                    // 駐車エリア登録API実行、結果を終了コードへ格納
+                    resultCode = l3ServiceContext.IC9L30605Service.SetParkingArea(xmlData.Detail.CdKaisya, 
+                        xmlData.Detail.CdTenpo, xmlData.Detail.CdVehicle).ToString();
+                }
+                else
+                {
+                    // 回送応答登録API実行、結果を終了コードへ格納
+                    resultCode = l3ServiceContext.IC9L30605Service.SetKaisoAnswer(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo,
+                        xmlData.Detail.CdVehicle, xmlData.Detail.CdNotifyVisit, xmlData.Detail.KbnOperation, xmlData.Detail.CdStaff).ToString();
+                }
 
                 // コミット
                 l3ServiceContext.Success();
@@ -482,11 +485,49 @@ namespace Lexus.Omotenashi.L3Web.WebService
             resData = l3ServiceContext.IC9L30605Service.CreateResponseXml(resultCode, message, rcvTime);
 
             // エビデンス出力
-            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, Util.WriteXml<IC9L30605ResponseXmlData>(resData));
+            WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, WriteXml<IC9L30605ResponseXmlData>(resData));
 
-            Log.Trace("回送応対登録 終了");
+            Log.Trace("回送応対受信 終了");
 
             return resData;
+        }
+
+        #endregion
+
+        #endregion
+
+        #region Private Method
+
+        #region XML Controller
+
+        /// <summary>
+        /// 文字列からXML形式へ読み込む
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="paraXml"></param>
+        private static T ReadXml<T>(string paraXml)
+        {
+            using (var reader = new StringReader(paraXml))
+            {
+                var inXml = new XmlSerializer(typeof(T));
+                T xmlData = (T)inXml.Deserialize(reader);
+                return xmlData;
+            }
+        }
+
+        /// <summary>
+        /// XML形式から文字列へ書き出す
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="xmlData"></param>
+        private static string WriteXml<T>(T xmlData)
+        {
+            using (var writer = new StringWriter())
+            {
+                var outXml = new XmlSerializer(typeof(T));
+                outXml.Serialize(writer, xmlData);
+                return writer.ToString();
+            }
         }
 
         #endregion

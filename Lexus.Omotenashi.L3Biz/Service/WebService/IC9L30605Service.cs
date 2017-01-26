@@ -1,5 +1,6 @@
 ﻿using System;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;
 using Lexus.Omotenashi.L0Biz.Util;
 using Lexus.Omotenashi.L3Biz.Common;
@@ -7,6 +8,7 @@ using Lexus.Omotenashi.L3Biz.Interface.WebService;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3DbAccess;
+using Lexus.Omotenashi.L3DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L3Biz.Service
 {
@@ -21,6 +23,9 @@ namespace Lexus.Omotenashi.L3Biz.Service
     }
     #endregion
 
+    /// <summary>
+    /// 回送応対受信IF
+    /// </summary>
     public class IC9L30605Service : BaseService<L3ServiceContext, L3DbAccessContext>, IIC9L30605Service
     {
         #region 定数
@@ -28,6 +33,11 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// 機能ID
         /// </summary>
         private readonly string FUNC_ID = "IC9L30605";
+
+        /// <summary>
+        /// 排他チェックエラー
+        /// </summary>
+        private readonly int EXCLUSIVE_ERROR = 5001;
 
         /// <summary>
         /// 入力XML共通の属性項目ごとのエラーコード
@@ -165,6 +175,54 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 // Push通知
                 ServiceContext.L3PushNotify.SendNotifyKaisoAnswerWatch(FUNC_ID, ck, vcl, syainCd);
+            }
+            else
+            {
+                // TODO: 失敗時のエラー処理
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// 駐車エリア登録API実行
+        /// </summary>
+        /// <param name="kaisyaCd">会社コード</param>
+        /// <param name="tenpoCd">店舗コード</param>
+        /// <param name="vclId">車両ID</param>
+        /// <returns>API実行結果</returns>
+        public int SetParkingArea(string kaisyaCd, string tenpoCd, string vclId)
+        {
+            var vcl = decimal.Parse(vclId);
+
+            // 車両の回送情報取得
+            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetKaisoVehicleInfo"));
+            VehicleStatusT_DTO dto = DbContext.IC9L30605.GetKaisoVehicleInfo(kaisyaCd, vcl);
+
+            // 既に回送済みの場合
+            if (dto.CdKaSyain != null)
+            {
+                // 排他チェックエラー
+                return EXCLUSIVE_ERROR;
+            }
+            
+            // 共通キークラス
+            var ck = new CommonKey
+            {
+                KaisyaCd = kaisyaCd,
+                TenpoCd = tenpoCd
+            };
+
+            var arg = new ParkingAreaInfo
+            {
+                VclCd = vcl,
+                NextParkingArea = dto.CdDstPArea
+            };
+
+            int ret = ServiceContext.parkingArea.SetParkingArea(ck, arg);
+            if (ret == ReturnCode.SUCCESS)
+            {
+                // Push通知
+                // まだ決まっていない
             }
             else
             {
