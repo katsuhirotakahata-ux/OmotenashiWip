@@ -417,6 +417,8 @@
     <Content Include="Image\todo2.png" />
     <Content Include="Image\toku2.png" />
     <Content Include="WebService\WebServices.asmx" />
+    <None Include="Properties\PublishProfiles\hoshi.pubxml" />
+    <None Include="Properties\PublishProfiles\taka.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />
     <Content Include="Image\Camera1.png" />
     <Content Include="Image\cancel1.png" />
@@ -497,6 +499,12 @@
     <Content Include="Web_goguchi_taka.config">
       <SubType>Designer</SubType>
     </Content>
+    <None Include="Web.hoshi.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.taka.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
     <None Include="Web_goguchi_taka.Debug.config">
       <DependentUpon>Web_goguchi_taka.config</DependentUpon>
     </None>
