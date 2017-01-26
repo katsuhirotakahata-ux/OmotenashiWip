@@ -152,9 +152,9 @@ common */
         /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #cccc00), color-stop(0.52, #ffff33), color-stop(0.00, #999900));
         background: -webkit-linear-gradient(top, #cccc00 0%, #ffff33 52%, #999900 100%);
         background: -ms-linear-gradient(top, #cccc00 0%, #ffff33 52%, #999900 100%);
-        background: linear-gradient(to bottom, #cccc00 0%, #ffff33 52%, #999900 100%);
+        background: linear-gradient(to bottom, #cccc00 0%, #ffff33 52%, #999900 100%);*/
         -webkit-animation: hightlightAnimete 0.5s ease-in-out 5; 
-        animation: hightlightAnimete 0.5s ease-in-out 5;*/
+        animation: hightlightAnimete 0.5s ease-in-out 5;
         opacity: 1;
     }
     
@@ -167,25 +167,29 @@ common */
 
 @-webkit-keyframes hightlightAnimete {
     from {
-        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #999900), color-stop(0.52, #808000), color-stop(0.00, #666600));
-        background: -webkit-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);
+        /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #999900), color-stop(0.52, #808000), color-stop(0.00, #666600));
+        background: -webkit-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);*/
+        opacity: 1;
     }
 
     to {
-        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
-        background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+        /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
+        background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);*/
+        opacity: 0.5;
     }
 }
 
 @keyframes hightlightAnimete {
     from {
-        background: -ms-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);
-        background: linear-gradient(to bottom, #999900 0%, #808000 52%, #666600 100%);
+        /*background: -ms-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);
+        background: linear-gradient(to bottom, #999900 0%, #808000 52%, #666600 100%);*/
+        opacity: 1;
     }
 
     to {
-        background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
-        background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);
+        /*background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+        background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);*/
+        opacity: 0.5;
     }
 }
     
@@ -202,25 +206,29 @@ common */
     
 @-webkit-keyframes newNotifiedAnimete {
     from {
-        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #999900), color-stop(0.52, #808000), color-stop(0.00, #666600));
-        background: -webkit-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);
+        /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #999900), color-stop(0.52, #808000), color-stop(0.00, #666600));
+        background: -webkit-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);*/
+        opacity: 1;
     }
 
     to {
-        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
-        background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+        /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
+        background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);*/
+        opacity: 0.5;
     }
 }
 
 @keyframes newNotifiedAnimete {
     from {
-        background: -ms-linear-gradient(top, #9f0000 0%, #ea4945 52%, #9f0000 100%);
-        background: linear-gradient(to bottom, #9f0000 0%, #ea4945 52%, #9f0000 100%);
+        /*background: -ms-linear-gradient(top, #9f0000 0%, #ea4945 52%, #9f0000 100%);
+        background: linear-gradient(to bottom, #9f0000 0%, #ea4945 52%, #9f0000 100%);*/
+        opacity: 1;
     }
 
     to {
-        background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
-        background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);
+        /*background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+        background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);*/
+        opacity: 0.5;
     }
 }
 
@@ -230,12 +238,9 @@ common */
     color:rgb(255,255,255);
     /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #9f0000), color-stop(0.51, #ea4945), color-stop(0.00, #9f0000));
     background: -webkit-linear-gradient(top, #9f0000 0%, #ea4945 51%, #9f0000 100%);
-    background: -ms-linear-gradient(top, #9f0000 0%, #ea4945 51%, #9f0000 100%);*/
-    /*background: linear-gradient(to bottom, #9f0000 0%, #ea4945 51%, #9f0000 100%);*/
-    /*-webkit-animation: newNotifiedAnimete 0.5s ease-in-out 5;*/ 
-    /*animation: newNotifiedAnimete 0.5s ease-in-out 5;*/
-
+    background: -ms-linear-gradient(top, #9f0000 0%, #ea4945 51%, #9f0000 100%);
+    background: linear-gradient(to bottom, #9f0000 0%, #ea4945 51%, #9f0000 100%);*/
+    -webkit-animation: newNotifiedAnimete 0.5s ease-in-out 5; 
+    animation: newNotifiedAnimete 0.5s ease-in-out 5;
     opacity: 1;
-
-
 }
