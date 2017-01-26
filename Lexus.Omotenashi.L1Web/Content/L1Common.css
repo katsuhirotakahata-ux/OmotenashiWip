@@ -1,5 +1,7 @@
 ﻿body {
   background-color: #000;
+  background-image: url("/Image/background1.png");
+  background-repeat: no-repeat;
 }
 
 .header {
@@ -24,9 +26,8 @@
 }
 
 .main {
-  background-color: #595959;
   height: 1020px;
   position: absolute;
-  top: 60px;
+  top: 71px;
   width: 1920px;
 }

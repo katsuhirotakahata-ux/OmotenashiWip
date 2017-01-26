@@ -1,216 +1,290 @@
 ﻿#menu {
-    height: 90px;
-    margin-top: 5px;
-    margin-left: 9px;
-    margin-right: 9px;
-    margin-bottom: 5px;
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
-    background: -webkit-linear-gradient(#000, #303030);
-    background: -ms-linear-gradient(#000, #303030);
-    background: linear-gradient(#000, #303030);
+  width: 1790px;
+    height: 84px;
+    margin-top: 40px;
+  margin-left: 63px;
+    margin-bottom: 35px;
     border-radius: 8px 8px;
 }
 
 .calendar-control {
-    width:211px;
-    text-align:center;
+    width:110px;
     float:left;
 }
 .calendar-control input {
-    width:192px;
-    height:50px;
-    margin-top:20px;
-    font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-    font-size:inherit;
-    text-align:center;
-    border:solid 1px #000;
-    background-color:white;
-
+    background:none;
+    border:none;
+    background-image: url("/Image/calendar.png");
+  width: 110px;
+  height: 84px;
+  font-size: 18px;
+  color: rgb(255, 255, 255);
+  text-align: center;
 }
 
 .schedule-number-box {
-    width:585px;
-    border-left: 9px solid #595959;
-    border-right: 9px solid #595959;
-    height:90px;
+    margin-left: 30px;
+    width:494px;
+    height:84px;
     float:left;
-    background-color: #595959;
-    
+    background-image: url("/Image/scheduleBox.png");
 }
-.schedule-number-top {
-    height:44px;
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
-    background: -webkit-linear-gradient(#000, #303030);
-    background: -ms-linear-gradient(#000, #303030);
-    background: linear-gradient(#000, #303030);
-    font-size:20px;
-}
-.schedule-number-bottom {
-    height:44px;
-    background-color: #6a6a6a;
-    border-bottom: 1px solid #000000;
-    border-bottom-left-radius: 10px 10px;
-    border-bottom-right-radius: 10px 10px;
-}
-.schedule-number-total {
-    margin-top:5px;
+.schedule-total {
+    margin-top:8px;
     float:left;
-    width:144px;
-    height: 39px;
+    width:126px;
+    height: 66px;
     text-align:center;
-
+}
+.schedule-number {
+    margin-top:8px;
+    margin-left: 1px;
+    float:left;
+    width:90px;
+    height: 66px;
+    text-align:center;
+    background-image: url("/Image/scheduleNumber.png");
 }
 .schedule-number-name {
-    float:left;
-    width:105px;
-    border-left: 1px solid #c0c0c0;
+    margin-top: 5px;
+    font-size: 14px;
+    height: 14px;
     text-align:center;
-    height:44px;
-    border-top: 10px solid #000000;
-    background-color: #0070c0;
 }
-.schedule-number-num {
-    float:left;
-    width:105px;
-    border-left: 1px solid #c0c0c0;
-    text-align:center;
-    height:44px;
+#yotei-num {
+    font-size: 42px;
+    height: 42px;
+}
+#sensya-num {
+    padding-top: 5px;
+    font-size: 37px;
+    height: 42px;
+}
+#sabis-num {
+    padding-top: 5px;
+    font-size: 37px;
+    height: 42px;
+}
+#syodan-num {
+    padding-top: 5px;
+    font-size: 37px;
+    height: 42px;
+}
+#sonota-num {
+    padding-top: 5px;
+    font-size: 37px;
+    height: 42px;
 }
 
 .filter-box {
-    width:556px;
-    margin-left:67px;
-    height:90px;
+    padding-top: 16px;
+    width:504px;
+    margin-left:30px;
+    height:84px;
     float:left;
-    text-align:left;
 }
 .filter,
-.sabFilter,
-#okyaku{
-    width:230px;
-    height:50px;
-    margin-top:20px;
+.sabFilter{
+    float:left;
+    background: none;
+    border: none;
+    background-image: url("/Image/pullDown.png");
+    background-size: 100%;
+  width: 246px;
+  height: 51px;
+  padding-left: 10px;
     font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-    font-size:20px;
+    font-size:16px;
+}
+.filter::-ms-expand,
+.sabFilter::-ms-expand{
+	display: none;
+}
+.sabFilter {
+    float:left;
+    margin-left: 12px;
+}
+#okyaku {
+    float:left;
+    margin-left: 12px;
+    background: none;
+    border: none;
+    background-image: url("/Image/input.png");
+    background-size: 100%;
+    width: 172px;
+    height:51px;
+  padding-left: 10px;
+    font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+    font-size:16px;
 }
 #kensaku {
-    background-color:#07c;
-    border-radius:10px 10px;
-    border:1px solid #000;
-    color:white;
-    height:50px;
-    margin-top:20px;
-    font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-    font-size:20px;
+    margin-top: 3px;
+    margin-left: 2px;
+    float:left;
+    padding: 0px;
+    background: none;
+    border: none;
+    background-image: url("/Image/kensaku.png");
+    background-size: 100%;
+    width: 72px;
+    height:47px;
 }
 
 .button-box {
-    width:480px;
+    margin-left: 30px;
+    width:592px;
     height:90px;
     float:left;
     text-align:center;
 }
 .button {
-    max-width: 80px;
+    width: 135px;
     height: 80px;
     margin-top:5px;
 }
 
+#chip-list-border {
+  border-style: solid;
+  border-width: 2px;
+  border-color: rgb(255, 255, 255);
+  background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
+  opacity: 0.6;
+  margin-left: 63px;
+  top: 228px;
+  width: 1790px;
+  height: 785px;
+}
 #chip-list {
-    height:915px;
-    overflow-y:auto;
-    overflow-x:hidden;
+  background-color: rgb(30, 30, 30);
+  position: absolute;
+  margin-left: 37px;
+  margin-top: 37px;
+  width: 1720px;
+  height: 715px;
+  overflow-y: scroll;
 }
 .reservation-chip {
-    width:1881px;
-    height:145px;
-    margin-left:9px;
-    margin-right:9px;
-    margin-bottom:5px;
-    border-radius: 10px 10px;
-    overflow:hidden;
+  border-style: solid;
+  border-width: 3px;
+  border-radius: 3px;
+  margin-left: 26px;
+  margin-top: 22px;
+  width: 1653px;
+  height: 124px;
+  padding-top: 14.5px;
 }
 .schedule-chip {
-  background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
-  background: -webkit-linear-gradient(#000, #303030);
-  background: -ms-linear-gradient(#000, #303030);
-  background: linear-gradient(#000, #303030);
+  border-color: rgb(0, 0, 0);
+  background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 .already-chip {
-    background:linear-gradient(#aaa ,#666);
+  border-color: rgb(0, 0, 0);
+  background-image: -moz-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(200,200,200) 0%, rgb(150,150,150) 49%, rgb(100,100,100) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 .untreated-chip {
-    background:linear-gradient(#f00 ,#a00);
+  border-color: rgb(153, 51, 51);
+  background-image: -moz-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
+  background-image: -webkit-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
+  background-image: -ms-linear-gradient( -98.13deg, rgb(164,51,13) 0%, rgb(113,35,8) 49%, rgb(62,18,3) 100%);
+  box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
 }
 .chip-date {
+  border-style: solid;
+  border-right-width: 2px;
+  border-color: rgba(255, 255, 255, 0.302);
     float:left;
-    width:150px;
-    height:145px;
+    width:110px;
+    height:95px;
+    text-align: center;
 }
 .chip-time {
-    padding-top:15px;
-    height:50%;
-    font-size:30px;
-    text-align:center;
+  font-size: 21px;
+  color: rgb(255, 255, 255);
+  line-height: 0.959;
+  margin-top: 37px;
 }
 
 .chip-okyakusama {
+  border-style: solid;
+  border-right-width: 2px;
+  border-color: rgba(255, 255, 255, 0.302);
     float:left;
-    width:650px;
-}
-.chip-okyakusama-name {
+    width: 500px;
     height:95px;
-    font-size:35px;
-    overflow:hidden;
+    padding-left: 20px;
 }
-.chip-sama {
-    float:right;
-    margin-right:50px;
-    font-size:35px;
+.chip-meiginin-name {
+  font-size: 25px;
+  height: 35px;
 }
+.chip-siyosya-name {
+  font-size: 15px;
+}
+.chip-okyakusama-name{
+  color: rgb(255, 255, 255);
+  text-shadow: 0px 1px 1px rgba(74, 74, 74, 0.75);
+    height:65px;
+}
+
 .chip-okyakusama-numberPlate {
-    height:50px;
-    font-size:25px;
+    height:25px;
+    font-size:17px;
     float:left;
 }
 
 .car-number {
     font-family:"メイリオ", Meiryo, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
-    font-size:40px;
+    font-size:25px;
     font-weight:600;
 }
-.chip-car-syamei {
-    padding-top:15px;
-    width:175px;
-    height:50px;
-    font-size:25px;
+
+.chip-car {
+    padding-top: 8px;
+    width:105px;
     float:left;
 }
-.chip-car-color {
-    padding-top:15px;
-    width:100px;
-    height:50px;
-    font-size:25px;
+.chip-car-syamei {
+    padding-top: 8px;
+    width: 240px;
     float:left;
+}
+.chip-car-number {
+    float:left;
+    padding-top:8px;
+    width:150px
 }
 
 .chip-content {
-    width:550px;
+  border-style: solid;
+  border-right-width: 2px;
+  border-color: rgba(255, 255, 255, 0.302);
+    width:372px;
+    height:95px;
     float:left;
+    padding-left: 20px;
 }
 .chip-work {
-    height:55px;
+    font-size: 17px;
+    height:65px;
 }
 .chip-work div {
-    margin-top:15px;
     float:left;
 }
 .chip-loaner {
-    height:85px;
+    height:30px;
+    font-size: 17px;
 }
 .chip-title {
     margin-top:15px;
-    font-size:18px;
+    font-size:17px;
     float:left;
     height:85px;
 }
@@ -219,29 +293,32 @@
     float:left;
     height:85px;
 }
-.chip-responsible {
+.chip-responsible-title {
     float:left;
-    width:400px;
+    width:115px;
+    height:95px;
+    padding-left: 20px;
+}
+
+.chip-responsible {
+  border-style: solid;
+  border-right-width: 2px;
+  border-color: rgba(255, 255, 255, 0.302);
+    float:left;
+    width:240px;
+    height:95px;
 }
 .chip-tenpo-name {
-    margin-top:5px;
-    height:45px;
+    font-size: 17px;
+    height:47.5px;
     text-align:left;
 }
 .chip-sc {
-    height:45px;
-}
-.chip-sc-title {
-    text-align:right;
-    float:left;
-    width:100px;
-}
-.chip-sc-name {
-    text-align:left;
-    float:left;
+    height:28px;
+    font-size: 16px;
 }
 .chip-service {
-    height:35px;
+    font-size: 16px;
 }
 .chip-service-title {
     text-align:right;
@@ -253,29 +330,37 @@
     float:left;
 }
 .chip-notice {
+    margin-left: 20px;
     float:left;
-    width:60px;
-    padding-top:10px;
+    width:33px;
 }
+
 .chip-consideration {
-    height:45px;
+  width: 29px;
+  height: 29px;
+  margin-bottom: 4px;
 }
 .chip-vip {
-    height:45px;
+  width: 29px;
+  height: 29px;
+  margin-bottom: 4px;
 }
 .chip-eCare {
-    height:45px;
+  width: 29px;
+  height: 29px;
 }
 .chip-other {
     float:left;
-    width:60px;
-    padding-top:30px;
+    width:45.5px;
 }
 .chip-todo {
-    height:45px;
+  width: 45.5px;
+  height: 45.5px;
+  margin-bottom: 4px;
 }
 .chip-anniversary {
-    height:45px;
+  width: 45.5px;
+  height: 45.5px;
 }
 
 .chip-parameter {
