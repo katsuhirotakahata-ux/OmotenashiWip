@@ -241,7 +241,7 @@
             </div>
             <!-- バッジ -->
             <div show="{alertCount > 0}" style="float: left; height: auto; width:48px; position: relative;">
-                <img style="height: 32px; width: 32px;" src="Image/Info1.png"/>
+                <img style="height: 32px; width: 32px;" src="/Image/Info1.png"/>
                 <div class="L3-Drop-Shadow L30302-icons">
                     <span>{alertCount}</span>
                 </div>
