@@ -75,6 +75,6 @@
     </div>
 
     <div class="L30604-Button">
-        <input class="L3-btnShadow" id="L30604-KaisoCancel" type="button" value="回送キャンセル" />
+        <input class="@(Model.kaisoStatus == "2" ? "L3-btn-Disable" : "L3-btnShadow")" id="L30604-KaisoCancel" @(Model.kaisoStatus == "2" ? "disabled=true" : string.Empty) type="button" value="回送キャンセル" />
     </div>
 </div>
