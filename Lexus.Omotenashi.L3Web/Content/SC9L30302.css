@@ -1,6 +1,5 @@
 ﻿body {
     -ms-user-select: none;
-    background-color: #808080;
     height: 100%;
     margin: 0;
     padding: 0;
@@ -22,7 +21,7 @@
     box-sizing: border-box;
     display: block;
     font-size: 14px;
-    height: 1009px;
+    height: 1020px;
     margin: 0;
     overflow: hidden;
     padding: 0;

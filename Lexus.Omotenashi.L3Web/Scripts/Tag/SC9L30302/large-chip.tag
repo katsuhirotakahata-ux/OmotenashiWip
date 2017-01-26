@@ -83,7 +83,7 @@
      }
      .L30302-company-name {
          flex: 0 0 auto;
-         font-size: 28px;
+         font-size: 26px;
      }
      .L30302-blinking {
          animation: blink 1.0s ease-in-out infinite alternate;
@@ -106,10 +106,10 @@
          width: 100%;
      }
      .L30302-name-normal {
-         font-size: 28px;
+         font-size: 26px;
      }
      .L30302-name-large {
-         font-size: 36px;
+         font-size: 34px;
      }
      /* 情報表示内行 */
      .L30302-row {
@@ -133,6 +133,7 @@
      .L30302-memo {
          display: inline;
          vertical-align: top;
+         width:250px;
      }
      .L30302-vip {
      }
@@ -142,6 +143,7 @@
      }
      .L30302-memo-body {
          display: inline-block;
+         width:250px;
      }
      .L30302-check {
          background: transparent;
@@ -189,6 +191,8 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         width: 100%;
+        margin-top:-5px;
+        padding-left:5px;
     }
     </style>
 
@@ -207,7 +211,7 @@
                 </div>
                 <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size"
                      show="{visitor.teaServing == 1}">
-                    <img class="L30302-face-size" src="image/sc9l30302/Drink1.png" draggable="false"/>
+                    <img class="L30302-face-size" src="image/sc9l30302/Teicya1.png" draggable="false"/>
                 </div>
                 <div show="{visitor.scId != null && visitor.scId != ''}" class="L30302-staff-name">
                     <p style="margin: 5px;">{visitor.scName}</p>
@@ -243,19 +247,19 @@
         </div>
         <!-- 特記事項 -->
         <div class="L30302-row" show="{visitor.reportsFlag == '1'}">
-            <img src="{app.pathPrefix}/image/toku.png" draggable="false"
+            <img src="{app.pathPrefix}/image/infoIconToku.png" draggable="false"
                  class="L30302-icon L30302-warning" />
             <span class="L30302-memo">{visitor.reports}</span>
         </div>
         <!-- 注意事項 -->
         <div class="L30302-row" show="{visitor.notesFlag == '1' && visitor.notes != null}">
-            <img src="image/sc9l30302/Warning1.png" draggable="false"
+            <img src="{app.pathPrefix}/image/infoicon.png" draggable="false"
                  class="L30302-icon L30302-vip" />
             <span class="L30302-memo">{visitor.notes}</span>
         </div>
         <!-- メモ -->
         <div class="L30302-row" show="{visitor.memo != ''}">
-            <img src="image/Memo1.png" draggable="false" class="L30302-icon" />
+            <img src="image/Memo2.png" draggable="false" class="L30302-icon" style="width: 20px; height: 21px; margin-left: 5px;" />
             <div class="L30302-memo-body">
                 <span class="L30302-memo" each="{str in visitor.memo.split('\n')}">{str}<br>
                 </span>
