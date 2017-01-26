@@ -11,8 +11,8 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
     {
         void UpdReservation(ReservationDTO dto);
         void UpdateReservationFlags(ReservationDTO dto);
-        void UpdateReservationTanto(GetReservationBatchDTO dto);
-        void UpdateReservationMeka(GetReservationBatchDTO dto);
-        void DeleteReservation(GetReservationBatchDTO dto);
+        void UpdateReservationTBAZ006M(ReservationCheckTantoDTO dto);
+        void UpdateReservationTBSA012G(ReservationCheckMekaDTO dto);
+        void DeleteReservation(ReservationDTO dto);
     }
 }

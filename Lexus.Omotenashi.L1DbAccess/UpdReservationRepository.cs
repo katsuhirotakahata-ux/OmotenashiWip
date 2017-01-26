@@ -389,23 +389,23 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// </summary>
         /// <param name="dto">更新対象のリスト</param>
         /// <returns></returns>
-        public void UpdateReservationTanto(GetReservationBatchDTO dto)
+        public void UpdateReservationTBAZ006M(ReservationCheckTantoDTO dto)
         {
             // 担当ＳＣ
             int surnameLength = 0;
             var CdTntsc = string.Empty;
             var KjTanto = string.Empty;
-            if (!string.IsNullOrEmpty(dto.KJSYAINMEI))
+            if (!string.IsNullOrEmpty(dto.KJ_SYAINMEI_NEW))
             {
-                CdTntsc = dto.CDSTAFF;
-                surnameLength = dto.KJSYAINMEI.IndexOf("　");
+                CdTntsc = dto.CD_STAFF_NEW;
+                surnameLength = dto.KJ_SYAINMEI_NEW.IndexOf("　");
                 if (surnameLength > 0)
                 {
-                    KjTanto = dto.KJSYAINMEI.Substring(0, surnameLength);
+                    KjTanto = dto.KJ_SYAINMEI_NEW.Substring(0, surnameLength);
                 }
                 else
                 {
-                    KjTanto = dto.KJSYAINMEI;
+                    KjTanto = dto.KJ_SYAINMEI_NEW;
                 }
             }
 
@@ -436,7 +436,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":KJ_TANTO", KjTanto);
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_KSNKINO", this.ProgramId);
-                        command.Add(":CD_YOYAKU", dto.NOYOYAKUID);
+                        command.Add(":CD_YOYAKU", dto.CdYoyaku);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
@@ -448,7 +448,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 例外発生時はRollback
                         tx.Rollback();
                         // 例外処理のメッセージをログ出力
-                        Log.Error(string.Format("OracleErr. message{0},NOYOYAKUID:{1}", ex.Message, dto.NOYOYAKUID));
+                        Log.Error(string.Format("OracleErr. message{0},CdYoyaku:{1}", ex.Message, dto.CdYoyaku));
                         throw;
                     }
                 }
@@ -464,39 +464,38 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// </summary>
         /// <param name="dto">更新対象のリスト</param>
         /// <returns></returns>
-        public void UpdateReservationMeka(GetReservationBatchDTO dto)
+        public void UpdateReservationTBSA012G(ReservationCheckMekaDTO dto)
         {
             int surnameLength = 0;
             // 担当サービス
             // エンジニア単位
             var StallKjSyainmei = string.Empty;
             //担当SCの表示は店ごとに異なるため設定値マスタに従う
-            if (!string.IsNullOrEmpty(dto.STALLKJSYAINMEI))
+            if (!string.IsNullOrEmpty(dto.STALL_KJ_SYAINMEI_NEW))
             {
-                surnameLength = dto.STALLKJSYAINMEI.IndexOf("　");
+                surnameLength = dto.STALL_KJ_SYAINMEI_NEW.IndexOf("　");
                 if (surnameLength > 0)
                 {
-                    StallKjSyainmei = dto.STALLKJSYAINMEI.Substring(0, surnameLength);
+                    StallKjSyainmei = dto.STALL_KJ_SYAINMEI_NEW.Substring(0, surnameLength);
                 }
                 else
                 {
-                    StallKjSyainmei = dto.STALLKJSYAINMEI;
+                    StallKjSyainmei = dto.STALL_KJ_SYAINMEI_NEW;
                 }
             }
 
             // ストール単位
-            else if (!string.IsNullOrEmpty(dto.STALLSYAINM))
+            else if (!string.IsNullOrEmpty(dto.STALL_SYAINM_NEW))
             {
-                surnameLength = dto.STALLSYAINM.IndexOf("　");
+                surnameLength = dto.STALL_SYAINM_NEW.IndexOf("　");
                 if (surnameLength > 0)
                 {
-                    StallKjSyainmei = dto.STALLSYAINM.Substring(0, surnameLength);
+                    StallKjSyainmei = dto.STALL_SYAINM_NEW.Substring(0, surnameLength);
                 }
                 else
                 {
-                    StallKjSyainmei = dto.STALLSYAINM;
+                    StallKjSyainmei = dto.STALL_SYAINM_NEW;
                 }
-
             }
 
             try
@@ -524,7 +523,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.Add(":STALL_SYAINM", StallKjSyainmei);
                         command.Add(":DT_KOSIN", strNow);
                         command.Add(":CD_KSNKINO", this.ProgramId);
-                        command.Add(":CD_YOYAKU", dto.NOYOYAKUID);
+                        command.Add(":CD_YOYAKU", dto.CdYoyaku);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
@@ -535,7 +534,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 例外発生時はRollback
                         tx.Rollback();
                         // 例外処理のメッセージをログ出力
-                        Log.Error(string.Format("OracleErr. message{0},NOYOYAKUID:{1}", ex.Message, dto.NOYOYAKUID));
+                        Log.Error(string.Format("OracleErr. message{0},CdYoyaku:{1}", ex.Message, dto.CdYoyaku));
                         throw;
                     }
                 }
@@ -551,7 +550,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// </summary>
         /// <param name="dto">更新対象のリスト</param>
         /// <returns></returns>
-        public void DeleteReservation(GetReservationBatchDTO dto)
+        public void DeleteReservation(ReservationDTO dto)
         {
             try
             {
@@ -572,7 +571,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
-                        command.Add(":CD_YOYAKU", dto.NOYOYAKUID);
+                        command.Add(":CD_YOYAKU", dto.CdYoyaku);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
@@ -583,7 +582,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 例外発生時はRollback
                         tx.Rollback();
                         // 例外処理のメッセージをログ出力
-                        Log.Error(string.Format("OracleErr. message{0},NOYOYAKUID:{1}", ex.Message, dto.NOYOYAKUID));
+                        Log.Error(string.Format("OracleErr. message{0},CdYoyaku:{1}", ex.Message, dto.CdYoyaku));
                         throw;
                     }
                 }
