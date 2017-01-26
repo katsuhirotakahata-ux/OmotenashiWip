@@ -232,6 +232,21 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\e_care.png">
       <Link>Image\e_care.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoicon.png">
+      <Link>Image\infoicon.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconBirthday.png">
+      <Link>Image\infoIconBirthday.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconEcare.png">
+      <Link>Image\infoIconEcare.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconTodo.png">
+      <Link>Image\infoIconTodo.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconToku.png">
+      <Link>Image\infoIconToku.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\lexus_logo.png">
       <Link>Image\lexus_logo.png</Link>
     </Content>
