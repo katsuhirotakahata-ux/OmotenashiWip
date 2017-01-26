@@ -39,6 +39,7 @@
     bottom:13%;
     left:37%;
     width:30%;
+    top:75%;
      }
      .L30302-btn-icon {
          float: none;

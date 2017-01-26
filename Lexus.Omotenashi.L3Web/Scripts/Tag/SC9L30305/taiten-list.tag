@@ -28,7 +28,7 @@
         color: white;
         float: none;
         font-size: 24px;
-        padding: 12px;
+        padding: 8px;
         text-align: center;
         vertical-align: middle;
     }

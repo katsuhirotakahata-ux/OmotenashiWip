@@ -119,7 +119,7 @@
     /* エリア名称 */
     .L30302-title {
         float: none;
-        font-size: 22px;
+        font-size: 18px;
         left: 0;
         margin: auto;
       padding:3px; 
