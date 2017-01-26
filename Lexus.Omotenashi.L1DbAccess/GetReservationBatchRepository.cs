@@ -462,6 +462,7 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
+            #region TVWL101t columns
             sb.AppendLine(" S.CD_YOYAKU");
             sb.AppendLine(",S.CD_KAISYA");
             sb.AppendLine(",S.CD_TENPO");
@@ -469,58 +470,20 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S.DT_YOYAKU");
             sb.AppendLine(",S.CD_SMBYOYAKU");
             sb.AppendLine(",S.TM_YOTEI");
-            sb.AppendLine(",S.KN_OKYAKUSE");
-            sb.AppendLine(",S.KN_OKYAKUME");
-            sb.AppendLine(",S.KJ_OKYAKUM1");
-            sb.AppendLine(",S.KJ_OKYAKUM2");
-            sb.AppendLine(",S.CD_NORIKUSI");
-            sb.AppendLine(",S.KJ_RIKUSIM");
-            sb.AppendLine(",S.KB_NOSYASYU");
-            sb.AppendLine(",S.CD_NOGYOTAI");
-            sb.AppendLine(",S.CD_NOGYOTAID");
-            sb.AppendLine(",S.NO_NOSEIRI");
-            sb.AppendLine(",S.MJ_SYAMEI");
-            sb.AppendLine(",S.KJ_COLOR");
-            sb.AppendLine(",S.CD_COLOR");
-            sb.AppendLine(",S.KJ_SYARYOPOINT");
-            sb.AppendLine(",S.CD_MOKUTEKI");
-            sb.AppendLine(",S.MJ_MOKUA");
-            sb.AppendLine(",S.MJ_MOKUP");
-            sb.AppendLine(",S.CD_NYUSYUKKO");
-            sb.AppendLine(",S.MJ_DAISYAME");
-            sb.AppendLine(",S.KJ_BUNRUI");
-            sb.AppendLine(",S.KJ_HANTENPO");
-            sb.AppendLine(",S.KJ_TANTO");
-            sb.AppendLine(",S.KJ_MEKA");
-            sb.AppendLine(",S.DD_SYKNMANR");
-            sb.AppendLine(",S.DD_SYODOTOR");
-            sb.AppendLine(",S.NU_SOUKOUKM");
-            sb.AppendLine(",S.MJ_MEM");
-            sb.AppendLine(",S.MJ_SIYOSYA");
-            sb.AppendLine(",S.CD_STATUS");
-            sb.AppendLine(",S.CD_VCL");
+
             sb.AppendLine(",S.CD_CSTMR");
-            sb.AppendLine(",S.CD_RTT");
-            sb.AppendLine(",S.CD_TODOID");
-            sb.AppendLine(",S.CD_TNTSC");
-            sb.AppendLine(",S.NO_TEL");
-            sb.AppendLine(",S.DD_HKYOTEI");
-            sb.AppendLine(",S.TM_HKYOTEI");
-            sb.AppendLine(",S.KB_EXTBIRTH");
-            sb.AppendLine(",S.KB_EXTECARE");
-            sb.AppendLine(",S.KB_EXTVIP");
-            sb.AppendLine(",S.KB_LYOYAKU");
-            sb.AppendLine(",S.MJ_SNTAGYME");
+
             sb.AppendLine(",S.DT_SAKUSEI");
             sb.AppendLine(",S.DT_KOSIN");
             sb.AppendLine(",S.CD_SKSISYA");
             sb.AppendLine(",S.CD_KSNSYA");
             sb.AppendLine(",S.CD_SKSIKINO");
             sb.AppendLine(",S.CD_KSNKINO");
-
+            #endregion
             sb.AppendLine(",KTD.CD_STAFFTEN CD_STAFFTEN_NEW");                                              //顧客担当DB.スタッフ店舗コード
             sb.AppendLine(",KTD.CD_STAFF CD_STAFF_NEW");                                                 //顧客担当DB.スタッフコード
             sb.AppendLine(",SYND.KJ_SYAINMEI KJ_SYAINMEI_NEW");                                             //社員DB.社員名
+            sb.AppendLine(",KTD.DT_KOSIN DT_KOSIN_SMB");                                      //
 
             sb.AppendLine(" FROM TVWL101T S ");
             sb.AppendLine(" JOIN TBAZ006M@ai21j KTD ON KTD.CD_KAISYA=S.CD_KAISYA AND KTD.CD_OKYAKU=S.CD_OKYAKU AND (KTD.KB_TANTOBUN='1' OR KTD.KB_TANTOBUN IS NULL)");
@@ -559,6 +522,65 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
+            #region TVWL101t columns
+            sb.AppendLine(" S.CD_YOYAKU");
+            sb.AppendLine(",S.CD_KAISYA");
+            sb.AppendLine(",S.CD_TENPO");
+            sb.AppendLine(",S.CD_OKYAKU");
+            sb.AppendLine(",S.DT_YOYAKU");
+            sb.AppendLine(",S.CD_SMBYOYAKU");
+            sb.AppendLine(",S.TM_YOTEI");
+            sb.AppendLine(",S.DT_SAKUSEI");
+            sb.AppendLine(",S.DT_KOSIN");
+            sb.AppendLine(",S.CD_SKSISYA");
+            sb.AppendLine(",S.CD_KSNSYA");
+            sb.AppendLine(",S.CD_SKSIKINO");
+            sb.AppendLine(",S.CD_KSNKINO");
+            #endregion
+            sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN_NEW");                                      //エンジニア計画ＤＢ.ストール社員コード
+            sb.AppendLine(",SYND2.KJ_SYAINMEI STALL_SYAINM_NEW");                          //社員DB.ストール社員名(エンジニア単位）
+            sb.AppendLine(",EP.DT_KOSIN DT_KOSIN_SMB");                                      //
+
+            sb.AppendLine(" FROM TVWL101T S ");
+            sb.AppendLine(" JOIN TBSA005G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.CD_SMBYOYAKU AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
+            sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI,MIN(CD_SYAIN) CD_SYAIN, MAX(DT_KOSIN) DT_KOSIN FROM TBSA012G@ai21j GROUP BY CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI) EP ON EP.CD_KAISYA=SR.CD_KAISYA AND EP.CD_TENPO=SR.CD_TENPO AND EP.NO_YOYAKUID=SR.NO_YOYAKUID AND EP.CD_YOYKMSAI=SR.CD_YOYKMSAI");
+            sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND2 ON SYND2.CD_KAISYA=EP.CD_KAISYA AND SYND2.CD_SYAIN=EP.CD_SYAIN");
+
+            sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
+            sb.AppendLine(" AND S.DT_YOYAKU >= :DD_NowDate1 ");
+            sb.AppendLine(" AND EP.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
+
+            DbCommand command = this.Connection.CreateCommand();
+            command.CommandText = sb.ToString();
+            command.Add(":CD_Kaisya", CD_Kaisya);
+            command.Add(":CD_Tenpo", CD_Tenpo);
+            command.Add(":DD_NowDate1", DD_CurrentDate);
+            command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
+            command.Add(":DD_LastupdateTo", DD_LastupdateTo);
+
+            DataTable dt = new DataTable();
+            this.Fill(dt, command);
+            var list = new List<ReservationCheckMekaDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<ReservationCheckMekaDTO>(list, dt);
+
+            list.ForEach(a => a.NO_PRIO = 1);
+            return list;
+        }
+
+        /// <summary>
+        /// スタッフストール割当ＤＢの変更検出
+        /// </summary>
+        /// <param name="CD_Kaisya">会社コード</param>
+        /// <param name="CD_Tenpo">店舗コード</param>
+        /// <param name="DD_CurrentDate">処理当日</param>
+        /// <param name="DD_LastupdateFrom">最新更新日自</param>
+        /// <param name="DD_LastupdateTo">最新更新日至</param>
+        /// <returns></returns>
+        public List<ReservationCheckMekaDTO> GetReservationModifiedTBSA011G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("SELECT");
+            #region TVWL101t columns
             sb.AppendLine(" S.CD_YOYAKU");
             sb.AppendLine(",S.CD_KAISYA");
             sb.AppendLine(",S.CD_TENPO");
@@ -614,21 +636,19 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S.CD_KSNSYA");
             sb.AppendLine(",S.CD_SKSIKINO");
             sb.AppendLine(",S.CD_KSNKINO");
-
-            sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN_NEW");                                      //エンジニア計画ＤＢ.ストール社員コード
+            #endregion
             sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM_NEW");                                //社員DB.ストール社員名
-            sb.AppendLine(",SYND2.KJ_SYAINMEI STALL_KJ_SYAINMEI_NEW");                          //社員DB.ストール社員名(エンジニア単位）
+            sb.AppendLine(",SSW.CD_SYAIN STALL_SYAIN_NEW");                                      //.ストール社員コード
+            sb.AppendLine(",SSW.DT_KOSIN DT_KOSIN_SMB");                                      //.ストール社員コード
 
             sb.AppendLine(" FROM TVWL101T S ");
             sb.AppendLine(" JOIN TBSA005G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.CD_SMBYOYAKU AND SR.MJ_SAKUJYO='0' AND SR.NO_SAGYJUN='1' ");
-            sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI,MIN(CD_SYAIN) CD_SYAIN, MAX(DT_KOSIN) DT_KOSIN FROM TBSA012G@ai21j GROUP BY CD_KAISYA,CD_TENPO,NO_YOYAKUID,CD_YOYKMSAI) EP ON EP.CD_KAISYA=SR.CD_KAISYA AND EP.CD_TENPO=SR.CD_TENPO AND EP.NO_YOYAKUID=SR.NO_YOYAKUID AND EP.CD_YOYKMSAI=SR.CD_YOYKMSAI");
-            sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYND2 ON SYND2.CD_KAISYA=EP.CD_KAISYA AND SYND2.CD_SYAIN=EP.CD_SYAIN");
             sb.AppendLine(" LEFT JOIN TBSA011G@ai21j SSW ON SSW.CD_KAISYA=SR.CD_KAISYA and SSW.CD_TENPO=SR.CD_TENPO AND SSW.NO_STALL=SR.NO_STALL AND TO_CHAR(SSW.DT_SAGYO, 'YYYY/MM/DD') = TO_CHAR(SR.DT_SIYOST ,'YYYY/MM/DD')");
             sb.AppendLine(" LEFT JOIN TBV0214M@ai21j SYNS ON SYNS.CD_KAISYA=SSW.CD_KAISYA AND SYNS.CD_SYAIN=SSW.CD_SYAIN");
 
             sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
             sb.AppendLine(" AND S.DT_YOYAKU >= :DD_NowDate1 ");
-            sb.AppendLine(" AND EP.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" AND SSW.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();

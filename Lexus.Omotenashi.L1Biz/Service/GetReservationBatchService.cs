@@ -134,33 +134,49 @@ namespace Lexus.Omotenashi.L1Biz.Service
             Console.WriteLine("GetReservationBatch. write count:{0} ", writeTargetList.Count);
             Log.Info(string.Format("GetReservationBatch. write count:{0} ", writeTargetList.Count));
 
-            //顧客担当DBの洗替
+            //顧客担当DB変更による洗替
             LastestUpdateDTO tantoLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 4).First();
             var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
-            foreach (var dto in tantoList)
+            if (tantoList.Any())
             {
-                //おもてなし顧客マスタの担当者を更新
-                RefreshTVWL010T(dto);
+                foreach (var dto in tantoList)
+                {
+                    //おもてなし顧客マスタの担当者を更新
+                    RefreshTVWL010T(dto);
 
-                this.DbContext.Updreservation.UpdateReservationTBAZ006M(dto);
+                    this.DbContext.Updreservation.UpdateReservationTBAZ006M(dto);
+                }
+                Console.WriteLine("  tanto modified. count:{0} ", tantoList.Count());
+                Log.Info(string.Format("  tanto modified. count:{0} ", tantoList.Count()));
+                string maxDate = tantoList.Max(a => a.DT_KOSIN_SMB);
+                UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 4).First(), maxDate, "tanto");
             }
-            Console.WriteLine("  tanto modified. count:{0} ", tantoList.Count());
-            Log.Info(string.Format("  tanto modified. count:{0} ", tantoList.Count()));
 
-            //エンジニア計画DBによる洗替
             if (displayServiceShain)
             {
+                //当日メカ変更による洗替
                 LastestUpdateDTO mekaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 5).First();
-                var mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto); foreach (var dto in mekaList)
+                var tbsa012gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
+                var tbsa011gList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA011G(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
+                var mergedMekaList = tbsa012gList.Union(tbsa011gList).ToList();
+                if (mergedMekaList.Any())
                 {
-                    this.DbContext.Updreservation.UpdateReservationTBSA012G(dto);
+                    var mekaDic = mergedMekaList.ToLookup(a => a.CdYoyaku);
+                    foreach (var rec in mekaDic)
+                    {
+                        var list = mekaDic[rec.Key];
+                        var item = list.OrderBy(a => a.NO_PRIO).FirstOrDefault();   //エンジニア計画DBを優先(スタッフストール割当ＤＢは後)
+                        this.DbContext.Updreservation.UpdateReservationMeka(item);
+                    }
+                    Console.WriteLine("  meka modified. count:{0} ", mekaDic.Count());
+                    Log.Info(string.Format("  meka modified. count:{0} ", mekaDic.Count()));
+                    string maxDate = mergedMekaList.Max(a => a.DT_KOSIN_SMB);
+                    UpdateTheLatestDate(lstUpdateLatest.Where(s => s.CdSrcsys == 5).First(), maxDate, "meka");
                 }
-                Console.WriteLine("  meka modified. count:{0} ", mekaList.Count());
-                Log.Info(string.Format("  meka modified. count:{0} ", mekaList.Count()));
             }
 
             //最新更新日を保存
-            for (int i = 1; i <= 5; i++)
+            for (int i = 1; i <= 3; i++)
             {
                 // S更新日時を採取
                 var sysList = Getlist.Where(s => s.CDSRCSYS == i);
@@ -179,6 +195,19 @@ namespace Lexus.Omotenashi.L1Biz.Service
                     Log.Info(string.Format("LastUpdate write:{1}:{0} ", sysLatest.DtLastUpdatefrom, i));
                 }
             }
+        }
+
+        private void UpdateTheLatestDate(LastestUpdateDTO sysLatest, string maxDate, string title)
+        {
+            // SMB予約の更新日時を採取
+            sysLatest.DtLastUpdatefrom = maxDate;
+
+            // 最新更新日マスタを更新
+            this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
+
+            // 最新更新日をコンソール、ログ出力
+            Console.WriteLine("LastUpdate write:{1}:{0} ", sysLatest.DtLastUpdatefrom, title);
+            Log.Info(string.Format("LastUpdate write:{1}:{0} ", sysLatest.DtLastUpdatefrom, title));
         }
 
         /// <summary>
