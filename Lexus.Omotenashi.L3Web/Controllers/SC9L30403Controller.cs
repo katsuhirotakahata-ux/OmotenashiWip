@@ -109,6 +109,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 // コミット
                 Context.Success();
+
+                // 駐車不可台数設定通知
+                Context.L3PushNotify.SendNotifyParkingDisable(FUNC_ID, ck);
             }
             catch (ArgumentException ex)
             {

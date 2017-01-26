@@ -700,6 +700,26 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return SendNotify(pushId, funcId, ck, param);
         }
 
+        /// <summary>
+        /// 駐車不可台数設定通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyParkingDisable(string funcId, CommonKey ck)
+        {
+            var ret = new PushResult();
+
+            // 駐車不可台数設定
+            var pushId = PushNotify.ID.VEHICLE_DISABLE_AMOUNT_SET;
+            var param = new Dictionary<string, string>();
+            PushResult wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            return SendNotify(pushId, funcId, ck, param);
+        }
+
         #endregion
 
         /// <summary>
@@ -776,6 +796,5 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             }
             return ret;
         }
-
     }
 }

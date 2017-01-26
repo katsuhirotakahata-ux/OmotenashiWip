@@ -4,7 +4,7 @@
     }
 
     .L30402-car-chip {
-        background-color: black;
+        background-color: rgba(0, 0, 0, 0.7);
         border-radius: 5px;
         color: white;
         display: flex;

@@ -7,7 +7,7 @@
     .L30402-area-chip {
         align-items: center;
         border-radius: 5px;
-        background-color: black;
+        background-color: rgba(0, 0, 0, 0.7);
         color: white;
         display: flex;
         flex: 0 0 auto;
