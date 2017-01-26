@@ -229,7 +229,7 @@
 
         self.onUpdateChip = function(arg) {
         };
-        self.ev.on('UpdateChip', self.onUpdateChip);
+        self.app.ev.on('UpdateChip', self.onUpdateChip);
 
         self.one('unmount', function() {
             delete self.onDragStart;

@@ -184,6 +184,40 @@ var L30402Model;
         };
 
         /**
+         * 配列の内容を同期
+         * @param {Array.<Object>} src - 同期元配列
+         * @param {Array.<Object>} dst - 同期先配列
+         * @param {string} pk - 配列内の要素を一意に特定するプロパティ名
+         */
+        self._syncList = function(src, dst, pk) {
+            for (var i = 0; i < src.length; i++) {
+                var c = dst.find(function(elm, index, array) {
+                    return elm[pk] == src[i][pk];
+                });
+                if (c == null) {
+                    // 存在しないものを追加
+                    dst.push(src[i]);
+                }
+                else {
+                    // 存在するものは上書き
+                    for (var key in src[i]) {
+                        c[key] = src[i][key];
+                    }
+                }
+            }
+
+            for (var i = 0; i < dst.length; i++) {
+                var c = src.find(function(elm, index, array) {
+                    return elm[pk] == dst[i][pk];
+                });
+                // 削除を反映
+                if (c == null) {
+                    dst.splice(i, 1);
+                }
+            }
+        };
+
+        /**
          * エリアデータ更新
          * @param {Array.<string>} areaCd - エリアコード配列
          */
@@ -191,7 +225,9 @@ var L30402Model;
             var p = L3Common.post(L30402Model.API.GetAreaData, areas);
             p.done(function (res) {
                 for(var key in res) {
-                    app.areas[key].carList = res[key];
+                    var resList = res[key];
+                    var dstList = self.app.areas[key].carList;
+                    self._syncList(resList, dstList, 'carId');
                 }
                 $.each(areas, function (index, item) {
                     self.app.ev.trigger('UpdateCarList', item);
@@ -203,7 +239,7 @@ var L30402Model;
                 if (dl == areas[i]) {
                     var q = L3Common.post(L30402Model.API.GetDeliveredData);
                     q.done(function (res) {
-                        app.areas[dl].carList = res;
+                        self._syncList(res, app.areas[dl].carList, 'carId');
                         self.app.ev.trigger('UpdateCarList', dl);
                     });
                     return $.when(p, q);
@@ -224,8 +260,24 @@ var L30402Model;
                     selArea.attr('area', res[0].areaCd);
                 }
                 $.each(res, function (index, item) {
-                    self.app.areas[item.areaCd] = item;
+                    if (item.areaCd in self.app.areas) {
+                        for (var key in item) {
+                            self.app.areas[item.areaCd][key] = item[key];
+                        }
+                    }
+                    else {
+                        self.app.areas[item.areaCd] = item;
+                    }
                 });
+                // 削除されたエリアをローカルデータから削除
+                for (var key in self.app.areas) {
+                    var a = res.find(function(elm, index, array) {
+                        return elm.areaCd == key;
+                    });
+                    if (a == null) {
+                        delete self.app.areas[key];
+                    }
+                }
                 self.app.ev.trigger('UpdateAreaList');
             });
             return p;
@@ -237,7 +289,7 @@ var L30402Model;
         self.updateKaisoList = function() {
             var p = L3Common.post(L30402Model.API.GetKaisoList);
             p.done(function (res) {
-                self.app.redirects = res;
+                self._syncList(res, self.app.redirects, 'carId');
                 self.app.ev.trigger('UpdateRedirectList');
             });
             return p;
@@ -615,13 +667,16 @@ $(function () {
                 case L30402.NOTIFY_ID.ids.VISITOR_RECEPTION:            // 来店受付通知
                 case L30402.NOTIFY_ID.ids.VEHICLE_AREA_UPDATE:          // 車両エリア更新
                 case L30402.NOTIFY_ID.ids.VEHICLE_KAISO_ORDER:          // 回送指示
-                case L30402.NOTIFY_ID.ids.VEHICLE_DISABLE_AMOUNT_SET:   // 駐車不可台数設定
                 case L30402.NOTIFY_ID.ids.VEHICLE_WORK_STATUS:          // 作業状況更新
                 case L30402.NOTIFY_ID.ids.VEHICLE_DELIVERY:             // 納車
                 case L30402.NOTIFY_ID.ids.VISITOR_MODIFY_USER:          // 使用者変更通知
                 case L30402.NOTIFY_ID.ids.VISITOR_CANCEL_NOT_NOTIFY:    // 非通知設定
                     // 全体更新
                     var p = biz.updateAll();
+                    break;
+                case L30402.NOTIFY_ID.ids.VEHICLE_DISABLE_AMOUNT_SET:   // 駐車不可台数設定
+                    // 駐車場エリアリスト更新
+                    var p = biz.updateAreaList();
                     break;
                 default:
                     // 全体更新

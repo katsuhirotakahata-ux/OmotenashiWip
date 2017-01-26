@@ -5,6 +5,7 @@
         flex-direction: column;
         flex: 1;
         height: 100%;
+        background: rgba(255, 255, 255, 0.1);
     }
 
     :scope .L30402-area-title {
