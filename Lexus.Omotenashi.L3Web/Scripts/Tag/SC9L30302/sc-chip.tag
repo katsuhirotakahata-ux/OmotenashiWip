@@ -9,53 +9,81 @@
          align-items: center;
          display: flex;
          flex-direction: row;
-         height: 48px;
+         height: 60px;
          justify-content: flex-start;
-         margin: 10px 0 10px 0;
          overflow: hidden;
          width: auto;
      }
      .L30302-sc-color-work {
-         background: linear-gradient(top, #022263, #2F5597, #022263);
-         background: -ms-linear-gradient(top, #022263, #2F5597, #022263);
-         background: -webkit-linear-gradient(top, #022263, #2F5597, #022263);
+         border-style: solid;
+         border-width: 2px;
+         border-color: rgb(51, 51, 51);
+         border-radius: 3px;
+         background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -moz-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
+         background-image: -webkit-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
+         background-image: -ms-linear-gradient( -98.13deg, rgba(43,75,127,0.9) 0%, rgba(62,85,147,0.9) 49%, rgba(43,75,127,0.9) 100%);
      }
      .L30302-sc-color-outside {
-         background: linear-gradient(top, #826200, #bc8e00, #826200);
-         background: -ms-linear-gradient(top, #826200, #bc8e00, #826200);
-         background: -webkit-linear-gradient(top, #826200, #bc8e00, #826200);
-     }
+         border-style: solid;
+         border-width: 2px;
+         border-color: rgb(51, 51, 51);
+         border-radius: 3px;
+         background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -moz-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+         background-image: -webkit-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+         background-image: -ms-linear-gradient( -98.13deg, rgba(151,135,30,0.9) 0%, rgba(119,106,22,0.9) 49%, rgba(87,76,13,0.9) 100%);
+      }
      .L30302-sc-color-holiday {
-         background: linear-gradient(top, #5b5b5b, #7f7f7f, #5b5b5b);
-         background: -ms-linear-gradient(top, #5b5b5b, #7f7f7f, #5b5b5b);
-         background: -webkit-linear-gradient(top, #5b5b5b, #7f7f7f, #5b5b5b);
+         border-style: solid;
+         border-width: 2px;
+         border-color: rgb(51, 51, 51);
+         border-radius: 3px;
+         background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -moz-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
+         background-image: -webkit-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
+         background-image: -ms-linear-gradient( -98.13deg, rgba(100,100,100,0.9) 0%, rgba(75,75,75,0.9) 49%, rgba(50,50,50,0.9) 100%);
      }
      .L30302-sc-color-reaction {
-         background: linear-gradient(top, #3a5a24, #548135, #3a5a24);
-         background: -ms-linear-gradient(top, #3a5a24, #548135, #3a5a24);
-         background: -webkit-linear-gradient(top, #3a5a24, #548135, #3a5a24);
+         border-style: solid;
+         border-width: 2px;
+         border-color: rgb(51, 51, 51);
+         border-radius: 3px;
+         background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -moz-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
+         background-image: -webkit-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
+         background-image: -ms-linear-gradient( -98.13deg, rgba(26,132,26,0.9) 0%, rgba(19,111,19,0.9) 49%, rgba(12,89,12,0.9) 100%);
      }
      .L30302-sc-name {
-         align-items: center;
-         display: flex;
-         flex-direction: row;
-         height: 100%;
-         margin: 0 0 0 5px;
-         text-align: left;
-         vertical-align: middle;
-         width: 25%;
+      align-items: center;
+      display: flex;
+      flex-direction: row;
+      height: 100%;
+      margin: 0 0 0 15px;
+      text-align: left;
+      vertical-align: middle;
+      width: 35%;
      }
      .L30302-sc-status {
-         align-items: center;
-         border-left: white solid 1px;
-         display: flex;
-         flex-direction: row;
-         height: 100%;
-         margin: 0 5px 0 5px;
-         padding-left: 5px;
-         text-align: left;
-         vertical-align: middle;
-         width: 65%;
+      align-items: center;
+      border-left: rgba(255, 255, 255, 0.4) solid 1px;
+      display: flex;
+      flex-direction: row;
+      height: 100%;
+      margin: 0 5px 0 5px;
+      padding-left: 10%;
+      text-align: center;
+      vertical-align: middle;
+      width: 50%;
+      text-argin:center;
      }
     </style>
 
@@ -67,8 +95,8 @@
          ondragover="{_onDragEnter}">
         <div class="L30302-sc-name"><p>{name}</p></div>
         <div class="L30302-sc-status">
-            <p>{status} <br if="{isDisplayEnd}"/>
-                <span if="{isDisplayEnd}">{end}戻</span>
+            <p style="width:110px;">{status} <br if="{isDisplayEnd}"/>
+              <span if="{isDisplayEnd}">{end}戻</span>
             </p>
         </div>
     </div>
