@@ -4,6 +4,10 @@ select::-ms-expand {
 	display: none;
 }
 
+input[type='button']:not(.faceChipNonNotifyBtn),.MngChip,.btn-waitoutsite {
+    cursor:pointer;
+}
+
 /*=======================================================
 base */
 .header {
@@ -528,6 +532,7 @@ visitNotifyList */
 
 #answering{
     padding-left: 10px;
+    padding-right: 32px;
     background: url("../Image/SC9L20115/answering.png") no-repeat center;
     width: 192px;
     height: 41px;
@@ -544,6 +549,7 @@ visitNotifyList */
 
 #complete {
     padding-left: 10px;
+    padding-right: 32px;
     background: url("../Image/SC9L20115/Complete.png") no-repeat center;
     width: 192px;
     height: 41px;
