@@ -28,6 +28,7 @@
          margin: 0;
          position: relative;
          text-align: center;
+         cursor:pointer;
      }
      .L30302-btn-label {
          display: block;

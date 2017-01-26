@@ -100,19 +100,21 @@
         border-radius: 50%;
       <!--border-style: solid;
       border-width: 2px;-->
-      background:url("/Image/SC9L30302/RedCircle1.png");
+      <!--background:url("/Image/SC9L30302/RedCircle1.png");-->
       <!--color: white;
       display: inline-block;-->
       font-size: 12px;
-        height: 14px;
+        height: 19px;
         margin: 0 5px 0 5px;
-        padding: 0;
+        padding: 1px;
         top: -5px;
-        right: 0;
+        right: -6px;
         position: absolute;
         vertical-align: middle;
-        width: 14px;
+        width: 20px;
         z-index: 2;
+        background-color:#bf1512;
+        cursor:default;
     }
     /* エリア名称 */
     .L30302-title {
@@ -127,6 +129,7 @@
         width: auto;
         height: 100%;
         z-index: 1;
+        cursor:default;
     }
     /* 空き/キャパシティ */
     .L30302-count {

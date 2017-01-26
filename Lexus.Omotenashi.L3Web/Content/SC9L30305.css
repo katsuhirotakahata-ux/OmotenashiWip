@@ -2,9 +2,6 @@
  * @fileOverview 退店客リスト(SC9L30305).
  */
 
-body {
-    background: url("/Image/background.png");
-}
 #L30305-main-area {
     font-size: 14px;
 }
@@ -81,6 +78,7 @@ body {
     text-align: center;
     width: 108px;
     height: 108px;
+    cursor:pointer;
 }
 
 

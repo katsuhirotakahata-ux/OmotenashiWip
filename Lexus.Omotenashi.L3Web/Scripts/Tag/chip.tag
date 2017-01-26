@@ -160,6 +160,7 @@
          font-size: 14px;
          padding: 0;
          /*height: 33%;*/
+         padding-left:2px;
      }
      .L30302-name-display-small {
          font-size: 12px;
@@ -213,6 +214,7 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         width: 100%;
+        padding-left:2px;
     }
     </style>
 
@@ -300,7 +302,7 @@
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.notesFlag == '1'}" src="image/Info2.png"
+                        <img if="{visitor.notesFlag == '1'}" src="{app.pathPrefix}/image/Info2.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->

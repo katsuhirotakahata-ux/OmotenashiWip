@@ -5,7 +5,7 @@
 /* メイン画面 */
 .L3-Display {
     color: white;
-    font-family: 'Meiryo UI';
+    /*font-family: 'Meiryo UI';*/
     height: 1010px;
     overflow: hidden;
     width: 1920px;

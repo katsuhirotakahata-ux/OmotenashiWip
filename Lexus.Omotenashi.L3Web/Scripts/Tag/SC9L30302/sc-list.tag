@@ -38,6 +38,8 @@
         padding: 8px;
         text-align: center;
         vertical-align: middle;
+        cursor:default;
+        
     }
     .L30302-sc-title-text {
        margin: 0;
