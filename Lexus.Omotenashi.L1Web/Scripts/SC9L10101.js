@@ -6,17 +6,11 @@ SC9L10101 = function() {
  * 来店予定リストのパス
  */
 SC9L10101.controllerPath = '/SC9L10101';
-SC9L10101.cautionImg = '/Image/caution.png';
-SC9L10101.tokuImg = '/Image/toku.png';
-SC9L10101.eCareImg = '/Image/e_care.png';
-SC9L10101.todoImg = '/Image/todo.png';
-SC9L10101.cakeImg = '/Image/cake.png';
-// L1用のアイコン情報
-SC9L10101.L1CautionImg = '/Image/L1_caution.png';
-SC9L10101.L1TokuImg = '/Image/L1_toku.png';
-SC9L10101.L1ECareImg = '/Image/L1_e_care.png';
-SC9L10101.L1TodoImg = '/Image/L1_todo.png';
-SC9L10101.L1CakeImg = '/Image/L1_cake.png';
+SC9L10101.cautionImg = '/Image/infoicon.png';
+SC9L10101.tokuImg = '/Image/infoIconToku.png';
+SC9L10101.eCareImg = '/Image/infoIconEcare.png';
+SC9L10101.todoImg = '/Image/infoIconTodo.png';
+SC9L10101.cakeImg = '/Image/infoIconBirthday.png';
 
 SC9L10101.kaisyaCd = '';
 SC9L10101.tenpoCd = '';
@@ -147,29 +141,24 @@ SC9L10101.setReservationList = function(data) {
     chip.append('<div class="chip-responsible"><div class="chip-tenpo-name">' + (item.KjHantenpo || '') + '</div><div class="chip-sc">' + scName + '</div><div class="chip-service">' + serviceName + '</div></div>');
     var caution = '';
     if (item.KbRyui != '0') {
-      // caution = '<img src="' + SC9L10101.cautionImg + '" style="height:80%"/>';
-      caution = '<img src="' + SC9L10101.L1CautionImg + '" style="height:80%"/>';
+      caution = '<img src="' + SC9L10101.cautionImg + '" style="height:100%"/>';
     }
     var toku = '';
     if (item.KbExvip != null && item.KbExvip == 1) {
-      // toku = '<img src="' + SC9L10101.tokuImg + '" style="height:80%"/>';
-      toku = '<img src="' + SC9L10101.L1TokuImg + '" style="height:80%"/>';
+      toku = '<img src="' + SC9L10101.tokuImg + '" style="height:100%"/>';
     }
     var eCare = '';
     if (item.KbExtecare != null && item.KbExtecare == 1) {
-      // eCare = '<img src="' + SC9L10101.eCareImg + '" style="height:80%"/>';
-      eCare = '<img src="' + SC9L10101.L1ECareImg + '" style="height:80%"/>';
+      eCare = '<img src="' + SC9L10101.eCareImg + '" style="height:100%"/>';
     }
     chip.append('<div class="chip-notice"><div class="chip-consideration">' + caution + '</div><div class="chip-vip">' + toku + '</div><div class="chip-eCare">' + eCare + '</div></div>');
     var todo = '';
     if (item.KbTodo != '0') {
-      // todo = '<img src="' + SC9L10101.todoImg + '" style="height:80%"/>';
-      todo = '<img src="' + SC9L10101.L1TodoImg + '" style="height:80%"/>';
+      todo = '<img src="' + SC9L10101.todoImg + '" style="height:100%"/>';
     }
     var cake = '';
     if (item.KbExtbirth != null && item.KbExtbirth == 1) {
-      // cake = '<img src="' + SC9L10101.cakeImg + '" style="height:80%"/>';
-      cake = '<img src="' + SC9L10101.L1CakeImg + '" style="height:80%"/>';
+      cake = '<img src="' + SC9L10101.cakeImg + '" style="height:100%"/>';
     }
 
     chip.append('<div class="chip-other"><div class="chip-todo">' + todo + '</div><div class="chip-anniversary">' + cake + '</div></div>');
