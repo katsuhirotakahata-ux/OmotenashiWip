@@ -51,7 +51,7 @@
          flex: 0 0 auto;
          height: 100%;
          width: auto;
-         max-width: 96px;
+         width: 80px;
      }
      /* 呈茶指示アイコン */
      .L30302-tea-serving {
