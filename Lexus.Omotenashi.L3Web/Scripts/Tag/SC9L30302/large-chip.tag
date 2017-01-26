@@ -247,19 +247,19 @@
         </div>
         <!-- 特記事項 -->
         <div class="L30302-row" show="{visitor.reportsFlag == '1'}">
-            <img src="{app.pathPrefix}/image/toku2.png" draggable="false"
+            <img src="{app.pathPrefix}/image/infoIconToku.png" draggable="false"
                  class="L30302-icon L30302-warning" />
             <span class="L30302-memo">{visitor.reports}</span>
         </div>
         <!-- 注意事項 -->
         <div class="L30302-row" show="{visitor.notesFlag == '1' && visitor.notes != null}">
-            <img src="{app.pathPrefix}/image/Info2.png" draggable="false"
+            <img src="{app.pathPrefix}/image/infoicon.png" draggable="false"
                  class="L30302-icon L30302-vip" />
             <span class="L30302-memo">{visitor.notes}</span>
         </div>
         <!-- メモ -->
         <div class="L30302-row" show="{visitor.memo != ''}">
-            <img src="image/Memo2.png" draggable="false" class="L30302-icon" style="width: 20px; height: 21px; margin-left: 6px;" />
+            <img src="image/Memo2.png" draggable="false" class="L30302-icon" style="width: 20px; height: 21px; margin-left: 5px;" />
             <div class="L30302-memo-body">
                 <span class="L30302-memo" each="{str in visitor.memo.split('\n')}">{str}<br>
                 </span>

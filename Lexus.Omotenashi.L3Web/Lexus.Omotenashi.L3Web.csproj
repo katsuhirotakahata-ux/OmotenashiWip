@@ -406,6 +406,7 @@
     </Content>
     <Content Include="Image\background.png" />
     <Content Include="Image\cake2.png" />
+    <Content Include="Image\camera2.png" />
     <Content Include="Image\Info1.png" />
     <Content Include="Image\Info2.png" />
     <Content Include="Image\Memo2.png" />
