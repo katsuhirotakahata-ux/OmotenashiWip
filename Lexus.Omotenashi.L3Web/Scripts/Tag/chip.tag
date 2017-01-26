@@ -50,7 +50,7 @@
          height: 100%;
          width: auto;
          overflow: hidden;
-         max-width: 89px;
+         width: 80px;
      }
      .L30302-staff-name {
          background: rgba(0, 64, 128, 0.5);
@@ -115,30 +115,35 @@
          background: -ms-linear-gradient(right, #3a5a24, #548135, #3a5a24);
          background: -webkit-linear-gradient(right, #3a5a24, #548135, #3a5a24);
          background: linear-gradient(right, #3a5a24, #548135, #3a5a24);
+      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* ステータス遅延 */
      .L30302-status-delay {
          background: -ms-linear-gradient(right, #c20000, #fe0000, #c20000);
          background: -webkit-linear-gradient(right, #c20000, #fe0000, #c20000);
          background: linear-gradient(right, #c20000, #fe0000, #c20000);
+     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* ステータス警告 */
      .L30302-status-warning {
          background: -ms-linear-gradient(right, #876600, #c29405, #876600);
          background: -webkit-linear-gradient(right, #876600, #c29405, #876600);
          background: linear-gradient(right, #876600, #c29405, #876600);
+      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* ステータス待ち */
      .L30302-status-wait {
          background: -ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
          background: -webkit-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
          background: linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
+      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* ステータス完了 */
      .L30302-status-complete {
          background: -ms-linear-gradient(right, #808080, #a0a0a0, #808080);
          background: -webkit-linear-gradient(right, #808080, #a0a0a0, #808080);
          background: linear-gradient(right, #808080, #a0a0a0, #808080);
+      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* 情報表示内行 */
      .L30302-row {
@@ -155,6 +160,7 @@
          font-size: 14px;
          padding: 0;
          /*height: 33%;*/
+         padding-left:2px;
      }
      .L30302-name-display-small {
          font-size: 12px;
@@ -208,6 +214,7 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         width: 100%;
+        padding-left:2px;
     }
     </style>
 
@@ -290,22 +297,22 @@
                       style="display: flex; width: 70%;">
                     <!-- 特記事項 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
+                        <img if="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/infoIconToku.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
+                        <img if="{visitor.notesFlag == '1'}" src="{app.pathPrefix}/image/infoicon.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
+                        <img if="{visitor.todo != '0'}" src="{app.pathPrefix}/image/infoIconTodo.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
+                        <img if="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/infoIconBirthday.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                 </div>

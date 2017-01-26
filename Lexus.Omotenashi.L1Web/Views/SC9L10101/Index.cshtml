@@ -16,11 +16,11 @@
       SC9L00402.setControllerPath('@Url.Content(WebUtil.PathPrefix + "/SC9L00402")');
       SC9L10101.controllerPath = "@Url.Content("~/SC9L10101")";
       SC9L10101.detailsDialogPath = "@Url.Content("~/SC9L10103")";
-      SC9L10101.cautionImg = "@Url.Content(WebUtil.PathPrefix + "/Image/caution.png")";
-      SC9L10101.tokuImg = "@Url.Content(WebUtil.PathPrefix + "/Image/toku.png")";
-      SC9L10101.eCareImg = "@Url.Content(WebUtil.PathPrefix + "/Image/e_care.png")";
-      SC9L10101.todoImg = "@Url.Content(WebUtil.PathPrefix + "/Image/todo.png")";
-      SC9L10101.cakeImg = "@Url.Content(WebUtil.PathPrefix + "/Image/cake.png")";
+      SC9L10101.cautionImg = "@Url.Content(WebUtil.PathPrefix + "/Image/infoicon.png")";
+      SC9L10101.tokuImg = "@Url.Content(WebUtil.PathPrefix + "/Image/infoIconToku.png")";
+      SC9L10101.eCareImg = "@Url.Content(WebUtil.PathPrefix + "/Image/infoIconEcare.png")";
+      SC9L10101.todoImg = "@Url.Content(WebUtil.PathPrefix + "/Image/infoIconTodo.png")";
+      SC9L10101.cakeImg = "@Url.Content(WebUtil.PathPrefix + "/Image/infoIconBirthday.png")";
     });
   </script>
 }
@@ -41,23 +41,25 @@
             <input type="hidden" id="SC9L10101-datepicker" name="date" class="day-picker-noyear" value="" onchange="dateSubmit()"/>
         </div>
         <div class="schedule-number-box">
-            <div class="schedule-number-top">
-                <div class="schedule-number-total">来店予定</div>
-                <div style="float:right">
-                    <div class="schedule-number-name">洗車</div>
-                    <div class="schedule-number-name">ｻｰﾋﾞｽ</div>
-                    <div class="schedule-number-name">商談</div>
-                    <div class="schedule-number-name">その他</div>
-                </div>
+            <div class="schedule-total">
+                <div class="schedule-number-name">来店予定</div>
+                <div id="yotei-num">0</div>
             </div>
-            <div class="schedule-number-bottom">
-                <div style="float:right">
-                    <div id="yotei-num" class="schedule-number-total">0</div>
-                    <div id="sensya-num" class="schedule-number-num">0</div>
-                    <div id="sabis-num" class="schedule-number-num">0</div>
-                    <div id="syodan-num" class="schedule-number-num">0</div>
-                    <div id="sonota-num" class="schedule-number-num">0</div>
-                </div>
+            <div class="schedule-number">
+                <div class="schedule-number-name">洗車</div>
+                <div id="sensya-num">0</div>
+            </div>
+            <div class="schedule-number">
+                <div class="schedule-number-name">ｻｰﾋﾞｽ</div>
+                <div id="sabis-num">0</div>
+            </div>
+            <div class="schedule-number">
+                <div class="schedule-number-name">商談</div>
+                <div id="syodan-num">0</div>
+            </div>
+            <div class="schedule-number">
+                <div class="schedule-number-name">その他</div>
+                <div id="sonota-num">0</div>
             </div>
         </div>
         <div class="filter-box">
@@ -70,7 +72,7 @@
                 <option value="5">担当ｻｰﾋﾞｽ</option>
             </select>
             <input type="text" id="okyaku" style="display:none"/>
-            <input type="button" id="kensaku" value="検索" style="display:none"/>
+            <input type="button" id="kensaku" style="display:none"/>
             <select id="status" class="sabFilter">
             </select>
             <select id="mokuteki" class="sabFilter" style="display:none">
@@ -90,6 +92,8 @@
             <img src="~/Image/graph.png" class="button" id="graph-open"/>
         </div>
     </div>
-    <div id="chip-list">
+    <div id="chip-list-border">
+        <div id="chip-list">
+        </div>
     </div>
 </div>
