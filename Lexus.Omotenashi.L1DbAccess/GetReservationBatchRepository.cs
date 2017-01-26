@@ -61,28 +61,6 @@ namespace Lexus.Omotenashi.L1DbAccess
                 }
             }
 
-            //
-            //LastestUpdateDTO tantoLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 4).First();
-            //var lstTanto = GetReservationModifiedTBAZ006M(CD_Kaisya, CD_Tenpo, DD_CurrentDate, tantoLastUpdate.DtLastUpdatefrom, tantoLastUpdate.DtLastUpdateto);
-            //if (lstTanto != null)
-            //{
-            //    //lstResult = lstResult.Union(lstTanto).ToList();
-            //}
-
-            //LastestUpdateDTO mekaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 5).First();
-            //var lstMeka = GetReservationModifiedTBSA012G(CD_Kaisya, CD_Tenpo, DD_CurrentDate, mekaLastUpdate.DtLastUpdatefrom, mekaLastUpdate.DtLastUpdateto);
-            //if (lstMeka!= null)
-            //{
-            //    //lstResult = lstResult.Union(lstMeka).ToList();
-            //}
-
-            //LastestUpdateDTO deleteLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 6).First();
-            //var lstDeleted = GetReservationDeletedTBSA001G(CD_Kaisya, CD_Tenpo, DD_CurrentDate, deleteLastUpdate.DtLastUpdatefrom, deleteLastUpdate.DtLastUpdateto);
-            //if (lstDeleted != null)
-            //{
-            //    //lstResult = lstResult.Union(lstDeleted).ToList();
-            //}
-
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Retrieving completed.", DateTime.Now);
 
             return lstResult;
@@ -462,24 +440,15 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
-            #region TVWL101t columns
             sb.AppendLine(" S.CD_YOYAKU");
             sb.AppendLine(",S.CD_KAISYA");
             sb.AppendLine(",S.CD_TENPO");
-            sb.AppendLine(",S.CD_OKYAKU");
             sb.AppendLine(",S.DT_YOYAKU");
             sb.AppendLine(",S.CD_SMBYOYAKU");
-            sb.AppendLine(",S.TM_YOTEI");
 
             sb.AppendLine(",S.CD_CSTMR");
-
-            sb.AppendLine(",S.DT_SAKUSEI");
             sb.AppendLine(",S.DT_KOSIN");
-            sb.AppendLine(",S.CD_SKSISYA");
-            sb.AppendLine(",S.CD_KSNSYA");
-            sb.AppendLine(",S.CD_SKSIKINO");
-            sb.AppendLine(",S.CD_KSNKINO");
-            #endregion
+
             sb.AppendLine(",KTD.CD_STAFFTEN CD_STAFFTEN_NEW");                                              //顧客担当DB.スタッフ店舗コード
             sb.AppendLine(",KTD.CD_STAFF CD_STAFF_NEW");                                                 //顧客担当DB.スタッフコード
             sb.AppendLine(",SYND.KJ_SYAINMEI KJ_SYAINMEI_NEW");                                             //社員DB.社員名
@@ -522,21 +491,13 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
-            #region TVWL101t columns
             sb.AppendLine(" S.CD_YOYAKU");
             sb.AppendLine(",S.CD_KAISYA");
             sb.AppendLine(",S.CD_TENPO");
-            sb.AppendLine(",S.CD_OKYAKU");
             sb.AppendLine(",S.DT_YOYAKU");
             sb.AppendLine(",S.CD_SMBYOYAKU");
-            sb.AppendLine(",S.TM_YOTEI");
-            sb.AppendLine(",S.DT_SAKUSEI");
             sb.AppendLine(",S.DT_KOSIN");
-            sb.AppendLine(",S.CD_SKSISYA");
-            sb.AppendLine(",S.CD_KSNSYA");
-            sb.AppendLine(",S.CD_SKSIKINO");
-            sb.AppendLine(",S.CD_KSNKINO");
-            #endregion
+
             sb.AppendLine(",EP.CD_SYAIN STALL_SYAIN_NEW");                                      //エンジニア計画ＤＢ.ストール社員コード
             sb.AppendLine(",SYND2.KJ_SYAINMEI STALL_SYAINM_NEW");                          //社員DB.ストール社員名(エンジニア単位）
             sb.AppendLine(",EP.DT_KOSIN DT_KOSIN_SMB");                                      //
@@ -580,63 +541,13 @@ namespace Lexus.Omotenashi.L1DbAccess
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
-            #region TVWL101t columns
             sb.AppendLine(" S.CD_YOYAKU");
             sb.AppendLine(",S.CD_KAISYA");
             sb.AppendLine(",S.CD_TENPO");
-            sb.AppendLine(",S.CD_OKYAKU");
             sb.AppendLine(",S.DT_YOYAKU");
             sb.AppendLine(",S.CD_SMBYOYAKU");
-            sb.AppendLine(",S.TM_YOTEI");
-            sb.AppendLine(",S.KN_OKYAKUSE");
-            sb.AppendLine(",S.KN_OKYAKUME");
-            sb.AppendLine(",S.KJ_OKYAKUM1");
-            sb.AppendLine(",S.KJ_OKYAKUM2");
-            sb.AppendLine(",S.CD_NORIKUSI");
-            sb.AppendLine(",S.KJ_RIKUSIM");
-            sb.AppendLine(",S.KB_NOSYASYU");
-            sb.AppendLine(",S.CD_NOGYOTAI");
-            sb.AppendLine(",S.CD_NOGYOTAID");
-            sb.AppendLine(",S.NO_NOSEIRI");
-            sb.AppendLine(",S.MJ_SYAMEI");
-            sb.AppendLine(",S.KJ_COLOR");
-            sb.AppendLine(",S.CD_COLOR");
-            sb.AppendLine(",S.KJ_SYARYOPOINT");
-            sb.AppendLine(",S.CD_MOKUTEKI");
-            sb.AppendLine(",S.MJ_MOKUA");
-            sb.AppendLine(",S.MJ_MOKUP");
-            sb.AppendLine(",S.CD_NYUSYUKKO");
-            sb.AppendLine(",S.MJ_DAISYAME");
-            sb.AppendLine(",S.KJ_BUNRUI");
-            sb.AppendLine(",S.KJ_HANTENPO");
-            sb.AppendLine(",S.KJ_TANTO");
-            sb.AppendLine(",S.KJ_MEKA");
-            sb.AppendLine(",S.DD_SYKNMANR");
-            sb.AppendLine(",S.DD_SYODOTOR");
-            sb.AppendLine(",S.NU_SOUKOUKM");
-            sb.AppendLine(",S.MJ_MEM");
-            sb.AppendLine(",S.MJ_SIYOSYA");
-            sb.AppendLine(",S.CD_STATUS");
-            sb.AppendLine(",S.CD_VCL");
-            sb.AppendLine(",S.CD_CSTMR");
-            sb.AppendLine(",S.CD_RTT");
-            sb.AppendLine(",S.CD_TODOID");
-            sb.AppendLine(",S.CD_TNTSC");
-            sb.AppendLine(",S.NO_TEL");
-            sb.AppendLine(",S.DD_HKYOTEI");
-            sb.AppendLine(",S.TM_HKYOTEI");
-            sb.AppendLine(",S.KB_EXTBIRTH");
-            sb.AppendLine(",S.KB_EXTECARE");
-            sb.AppendLine(",S.KB_EXTVIP");
-            sb.AppendLine(",S.KB_LYOYAKU");
-            sb.AppendLine(",S.MJ_SNTAGYME");
-            sb.AppendLine(",S.DT_SAKUSEI");
             sb.AppendLine(",S.DT_KOSIN");
-            sb.AppendLine(",S.CD_SKSISYA");
-            sb.AppendLine(",S.CD_KSNSYA");
-            sb.AppendLine(",S.CD_SKSIKINO");
-            sb.AppendLine(",S.CD_KSNKINO");
-            #endregion
+
             sb.AppendLine(",SYNS.KJ_SYAINMEI STALL_SYAINM_NEW");                                //社員DB.ストール社員名
             sb.AppendLine(",SSW.CD_SYAIN STALL_SYAIN_NEW");                                      //.ストール社員コード
             sb.AppendLine(",SSW.DT_KOSIN DT_KOSIN_SMB");                                      //.ストール社員コード
@@ -682,58 +593,10 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(" S.CD_YOYAKU");
             sb.AppendLine(",S.CD_KAISYA");
             sb.AppendLine(",S.CD_TENPO");
-            sb.AppendLine(",S.CD_OKYAKU");
             sb.AppendLine(",S.DT_YOYAKU");
             sb.AppendLine(",S.CD_SMBYOYAKU");
             sb.AppendLine(",S.TM_YOTEI");
-            sb.AppendLine(",S.KN_OKYAKUSE");
-            sb.AppendLine(",S.KN_OKYAKUME");
-            sb.AppendLine(",S.KJ_OKYAKUM1");
-            sb.AppendLine(",S.KJ_OKYAKUM2");
-            sb.AppendLine(",S.CD_NORIKUSI");
-            sb.AppendLine(",S.KJ_RIKUSIM");
-            sb.AppendLine(",S.KB_NOSYASYU");
-            sb.AppendLine(",S.CD_NOGYOTAI");
-            sb.AppendLine(",S.CD_NOGYOTAID");
-            sb.AppendLine(",S.NO_NOSEIRI");
-            sb.AppendLine(",S.MJ_SYAMEI");
-            sb.AppendLine(",S.KJ_COLOR");
-            sb.AppendLine(",S.CD_COLOR");
-            sb.AppendLine(",S.KJ_SYARYOPOINT");
-            sb.AppendLine(",S.CD_MOKUTEKI");
-            sb.AppendLine(",S.MJ_MOKUA");
-            sb.AppendLine(",S.MJ_MOKUP");
-            sb.AppendLine(",S.CD_NYUSYUKKO");
-            sb.AppendLine(",S.MJ_DAISYAME");
-            sb.AppendLine(",S.KJ_BUNRUI");
-            sb.AppendLine(",S.KJ_HANTENPO");
-            sb.AppendLine(",S.KJ_TANTO");
-            sb.AppendLine(",S.KJ_MEKA");
-            sb.AppendLine(",S.DD_SYKNMANR");
-            sb.AppendLine(",S.DD_SYODOTOR");
-            sb.AppendLine(",S.NU_SOUKOUKM");
-            sb.AppendLine(",S.MJ_MEM");
-            sb.AppendLine(",S.MJ_SIYOSYA");
-            sb.AppendLine(",S.CD_STATUS");
-            sb.AppendLine(",S.CD_VCL");
-            sb.AppendLine(",S.CD_CSTMR");
-            sb.AppendLine(",S.CD_RTT");
-            sb.AppendLine(",S.CD_TODOID");
-            sb.AppendLine(",S.CD_TNTSC");
-            sb.AppendLine(",S.NO_TEL");
-            sb.AppendLine(",S.DD_HKYOTEI");
-            sb.AppendLine(",S.TM_HKYOTEI");
-            sb.AppendLine(",S.KB_EXTBIRTH");
-            sb.AppendLine(",S.KB_EXTECARE");
-            sb.AppendLine(",S.KB_EXTVIP");
-            sb.AppendLine(",S.KB_LYOYAKU");
-            sb.AppendLine(",S.MJ_SNTAGYME");
-            sb.AppendLine(",S.DT_SAKUSEI");
             sb.AppendLine(",S.DT_KOSIN");
-            sb.AppendLine(",S.CD_SKSISYA");
-            sb.AppendLine(",S.CD_KSNSYA");
-            sb.AppendLine(",S.CD_SKSIKINO");
-            sb.AppendLine(",S.CD_KSNKINO");
 
             sb.AppendLine(" FROM TVWL101T S ");
             sb.AppendLine(" JOIN TBSA001G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.CD_SMBYOYAKU ");
