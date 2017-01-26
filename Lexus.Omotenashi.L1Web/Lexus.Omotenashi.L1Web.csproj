@@ -373,6 +373,7 @@
     <Content Include="Image\calendar.png" />
     <Content Include="Image\data.png" />
     <Content Include="Image\graph.png" />
+    <Content Include="Image\graphHeader.png" />
     <Content Include="Image\input.png" />
     <Content Include="Image\kensaku.png" />
     <Content Include="Image\new.png" />
