@@ -5,6 +5,22 @@
 .header {
   position: relative;
   width: 1920px;
+  height: 71px;
+  background: #000000;
+  border-bottom-color:  #303030;
+  border-bottom-style: solid;
+  border-bottom-width: 25px;
+  box-shadow:  0px 5px 5px 0px rgba(35, 28, 26, 0.3);
+}
+.title {
+    font-family:  Nobel;
+    color:  rgb(255, 255, 255);
+    font-size:  24.01px;
+    font-weight:  400;
+    line-height:  14.352px;
+    text-align:  center;
+    text-shadow: none;
+    padding-top: 16px;
 }
 
 .main {
