@@ -574,6 +574,7 @@ namespace Lexus.Omotenashi.L1DbAccess
             var list = new List<ReservationCheckMekaDTO>();
             CommonUtil.SetDTOListValueFromDataTable<ReservationCheckMekaDTO>(list, dt);
 
+            list.ForEach(a => a.NO_PRIO = 2);
             return list;
         }
 
@@ -586,35 +587,32 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// <param name="DD_LastupdateFrom">最新更新日自</param>
         /// <param name="DD_LastupdateTo">最新更新日至</param>
         /// <returns></returns>
-        public List<ReservationDTO> GetReservationDeletedTBSA001G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
+        public List<ReservationDeleteCheckDTO> GetReservationDeletedTBSA001G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("SELECT");
-            sb.AppendLine(" S.CD_YOYAKU");
+            sb.AppendLine(" S.NO_YOYAKUID");
             sb.AppendLine(",S.CD_KAISYA");
             sb.AppendLine(",S.CD_TENPO");
-            sb.AppendLine(",S.DT_YOYAKU");
-            sb.AppendLine(",S.CD_SMBYOYAKU");
-            sb.AppendLine(",S.TM_YOTEI");
             sb.AppendLine(",S.DT_KOSIN");
 
-            sb.AppendLine(" FROM TVWL101T S ");
-            sb.AppendLine(" JOIN TBSA001G@ai21j SR ON SR.CD_KAISYA=S.CD_KAISYA AND SR.CD_TENPO=S.CD_TENPO AND SR.NO_YOYAKUID=S.CD_SMBYOYAKU ");
-
-            sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
-            sb.AppendLine(" AND S.DT_YOYAKU >= :DD_NowDate1 ");
-            sb.AppendLine(" AND SR.MJ_SAKUJYO='1' ");
+            sb.AppendLine(" FROM TBSA001G@ai21j S ");
+             
+            sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo ");
+            sb.AppendLine(" AND S.DT_KOSIN BETWEEN TO_DATE(:DD_LastupdateFrom,'YYYY/MM/DD HH24:MI:SS') AND TO_DATE(:DD_LastupdateTo,'YYYY/MM/DD HH24:MI:SS') ");
+            sb.AppendLine(" AND S.MJ_SAKUJYO='1' ");
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sb.ToString();
             command.Add(":CD_Kaisya", CD_Kaisya);
             command.Add(":CD_Tenpo", CD_Tenpo);
-            command.Add(":DD_NowDate1", DD_CurrentDate);
+            command.Add(":DD_LastupdateFrom", DD_LastupdateFrom);
+            command.Add(":DD_LastupdateTo", DD_LastupdateTo);
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);
-            var list = new List<Lexus.Omotenashi.L1DbAccess.DTO.ReservationDTO>();
-            CommonUtil.SetDTOListValueFromDataTable<ReservationDTO> (list, dt);
+            var list = new List<ReservationDeleteCheckDTO>();
+            CommonUtil.SetDTOListValueFromDataTable<ReservationDeleteCheckDTO> (list, dt);
 
             return list;
         }

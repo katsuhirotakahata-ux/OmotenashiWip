@@ -535,8 +535,16 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// </summary>
         /// <param name="dto">更新対象のリスト</param>
         /// <returns></returns>
-        public void DeleteReservation(ReservationDTO dto)
+        public void DeleteReservation(string kaisya, string tenpo, string smbyoyaku)
         {
+            if (string.IsNullOrEmpty(kaisya) || string.IsNullOrEmpty(tenpo) || string.IsNullOrEmpty(smbyoyaku))
+            {
+                return;
+            }
+
+            string yoyakuid1 = smbyoyaku.PadLeft(10, '0');
+            string yoyakuid2 = "9" + smbyoyaku.PadLeft(9, '0');
+            string inclause = "'" + yoyakuid1 + "','" + yoyakuid2 + "'";
             try
             {
                 this.Connection.Open();
@@ -552,11 +560,14 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 
                         // 
                         sb.AppendLine("  DELETE FROM TVWL101T");
-                        sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
+                        sb.AppendLine("  WHERE TVWL101T.CD_KAISYA = :CD_KAISYA ");
+                        sb.AppendLine("  AND TVWL101T.CD_TENPO = :CD_TENPO ");
+                        sb.AppendLine("  AND TVWL101T.CD_SMBYOYAKU IN (" + inclause +  ")");
                         command.CommandText = sb.ToString();
 
                         //パラメータ構築
-                        command.Add(":CD_YOYAKU", dto.CdYoyaku);
+                        command.Add(":CD_KAISYA", kaisya);
+                        command.Add(":CD_TENPO", tenpo);
 
                         // SQL発行
                         int ret = this.ExecuteNonQuery(command);
@@ -567,7 +578,7 @@ namespace Lexus.Omotenashi.L1DbAccess
                         // 例外発生時はRollback
                         tx.Rollback();
                         // 例外処理のメッセージをログ出力
-                        Log.Error(string.Format("OracleErr. message{0},CdYoyaku:{1}", ex.Message, dto.CdYoyaku));
+                        Log.Error(string.Format("OracleErr. message{0},SmbYoyaku:{1}", ex.Message, smbyoyaku));
                         throw;
                     }
                 }
