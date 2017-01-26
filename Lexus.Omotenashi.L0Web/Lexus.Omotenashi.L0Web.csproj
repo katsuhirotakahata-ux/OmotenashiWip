@@ -252,6 +252,7 @@
     <Content Include="Image\infoIconEcare.png" />
     <Content Include="Image\infoIconTodo.png" />
     <Content Include="Image\infoIconToku.png" />
+    <Content Include="Image\lexus_e-crb_logo.png" />
     <Content Include="Image\lexus_logo.png" />
     <Content Include="Image\LoadingIcon.png" />
     <Content Include="Image\log.png" />

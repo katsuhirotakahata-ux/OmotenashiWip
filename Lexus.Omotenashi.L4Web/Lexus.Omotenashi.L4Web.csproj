@@ -220,6 +220,9 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\e_care.png">
       <Link>Image\e_care.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\lexus_e-crb_logo.png">
+      <Link>Image\lexus_e-crb_logo.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\lexus_logo.png">
       <Link>Image\lexus_logo.png</Link>
     </Content>
