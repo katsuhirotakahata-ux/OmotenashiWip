@@ -466,7 +466,7 @@ function formatDateTime(dateTime) {
   var date = '';
   date += dateTime.getFullYear() + '年';
   date += ('0' + (dateTime.getMonth() + 1)).slice(-2) + '月';
-  date += ('0' + dateTime.getDate()).slice(-2) + '日　';
+  date += ('0' + dateTime.getDate()).slice(-2) + '日 ';
   date += ('0' + dateTime.getHours()).slice(-2) + ':';
   date += ('0' + dateTime.getMinutes()).slice(-2);
   return date;

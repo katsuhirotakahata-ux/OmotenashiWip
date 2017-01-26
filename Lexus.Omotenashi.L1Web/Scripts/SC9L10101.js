@@ -6,11 +6,11 @@ SC9L10101 = function() {
  * 来店予定リストのパス
  */
 SC9L10101.controllerPath = '/SC9L10101';
-SC9L10101.cautionImg = '/Image/infoicon.png';
-SC9L10101.tokuImg = '/Image/infoIconToku.png';
-SC9L10101.eCareImg = '/Image/infoIconEcare.png';
-SC9L10101.todoImg = '/Image/infoIconTodo.png';
-SC9L10101.cakeImg = '/Image/infoIconBirthday.png';
+SC9L10101.cautionImg = '/Image/caution.png';
+SC9L10101.tokuImg = '/Image/toku.png';
+SC9L10101.eCareImg = '/Image/e_care.png';
+SC9L10101.todoImg = '/Image/todo.png';
+SC9L10101.cakeImg = '/Image/cake.png';
 
 SC9L10101.kaisyaCd = '';
 SC9L10101.tenpoCd = '';
@@ -104,61 +104,51 @@ SC9L10101.setReservationList = function(data) {
         siyosyaName += item.SiyosyaKnOkyakume;
       }
       if (siyosyaName) {
-        meigiName += '</div><div class="chip-siyosya-name">(使用者：' + siyosyaName + ')';
+        meigiName += '</div><div style="font-size:30px">(使用者：' + siyosyaName + ')';
       }
     }
     if (meigiName) {
-      meigiName += '　様';
+      meigiName += '<div class="chip-sama">様</div>';
     }
-    chip.append('<div class="chip-okyakusama"><div class="chip-okyakusama-name"><div class="chip-meiginin-name">' + meigiName + '</div></div><div class="chip-okyakusama-numberPlate"><div class="chip-car-syamei">' + (item.MjSyamei || '') + '　' + (item.KjColor || '') + '</div><div class="chip-car-number">' + (item.KjRikusim || '') + ' ' + (item.KbNosyasyu || '') + ' ' + (item.CdNogyotaid || '') + '</div><div style="float:left;" class="car-number">' + (item.NoNoseiri || '') + '</div></div></div>');
+    chip.append('<div class="chip-okyakusama"><div class="chip-okyakusama-name"><div>' + meigiName + '</div></div><div class="chip-car-syamei">' + (item.MjSyamei || '') + '</div><div class="chip-car-color">' + (item.KjColor || '') + '</div><div class="chip-okyakusama-numberPlate"><div style="float:left;width:217px;margin-top:15px;">' + (item.KjRikusim || '') + ' ' + (item.KbNosyasyu || '') + ' ' + (item.CdNogyotaid || '') + '</div><samp class="car-number">' + (item.NoNoseiri || '') + '</samp></div></div>');
     var daisyaName = '';
     if (item.MjDaisyame) {
-      daisyaName = '代車　<samp class="car-number">' + item.MjDaisyame + '</samp>';
+      daisyaName = '<div class="chip-title">代車</div><div class="chip-daisya">　　' + item.MjDaisyame + '</div>';
     }
     chip.append('<div class="chip-content"><div class="chip-work"><div style="width:50%;">' + (item.MjMokup || '') + '</div><div>' + (item.MjNyusyukko || '') + '</div></div><div class="chip-loaner">' + daisyaName + '</div></div>');
-    var tenpoTitle = '';
-    var tenpoName = '';
-    if (item.KjHantenpo) {
-      tenpoTitle = '購入店舗';
-      tenpoName = item.KjHantenpo;
-    }
     var scName = '';
     if (item.KjTanto) {
-      scName += 'SC：' + item.KjTanto;
+      scName += '<div class="chip-sc-title">SC：</div><div class="chip-sc-name">' + item.KjTanto;
       if (item.KjSyainmei) {
         scName += '(' + item.KjSyainmei + ')';
       }
+      scName += '</div>';
     }
     var serviceName = '';
     if (data.KbService == '1' && item.KjMeka) {
-      serviceName = 'ｻｰﾋﾞｽ：' + item.KjMeka;
+      serviceName = '<div class="chip-service-title">ｻｰﾋﾞｽ：</div><div class="chip-service-name">' + item.KjMeka + '</div>';
     }
-    var tanto = '';
-    if (scName || serviceName) {
-      tanto = '担当';
-    }
-    chip.append('<div class="chip-responsible-title"><div class="chip-tenpo-name">' + tenpoTitle + '</div><div class="chip-sc">' + tanto + '</div></div>');
     chip.append('<div class="chip-responsible"><div class="chip-tenpo-name">' + (item.KjHantenpo || '') + '</div><div class="chip-sc">' + scName + '</div><div class="chip-service">' + serviceName + '</div></div>');
     var caution = '';
     if (item.KbRyui != '0') {
-      caution = '<img src="' + SC9L10101.cautionImg + '" style="height:100%"/>';
+      caution = '<img src="' + SC9L10101.cautionImg + '" style="height:80%"/>';
     }
     var toku = '';
     if (item.KbExvip != null && item.KbExvip == 1) {
-      toku = '<img src="' + SC9L10101.tokuImg + '" style="height:100%"/>';
+      toku = '<img src="' + SC9L10101.tokuImg + '" style="height:80%"/>';
     }
     var eCare = '';
     if (item.KbExtecare != null && item.KbExtecare == 1) {
-      eCare = '<img src="' + SC9L10101.eCareImg + '" style="height:100%"/>';
+      eCare = '<img src="' + SC9L10101.eCareImg + '" style="height:80%"/>';
     }
     chip.append('<div class="chip-notice"><div class="chip-consideration">' + caution + '</div><div class="chip-vip">' + toku + '</div><div class="chip-eCare">' + eCare + '</div></div>');
     var todo = '';
     if (item.KbTodo != '0') {
-      todo = '<img src="' + SC9L10101.todoImg + '" style="height:100%"/>';
+      todo = '<img src="' + SC9L10101.todoImg + '" style="height:80%"/>';
     }
     var cake = '';
     if (item.KbExtbirth != null && item.KbExtbirth == 1) {
-      cake = '<img src="' + SC9L10101.cakeImg + '" style="height:100%"/>';
+      cake = '<img src="' + SC9L10101.cakeImg + '" style="height:80%"/>';
     }
 
     chip.append('<div class="chip-other"><div class="chip-todo">' + todo + '</div><div class="chip-anniversary">' + cake + '</div></div>');

@@ -5,12 +5,7 @@
         display: block;
     }
     .L30305-area {
-      border-style: solid;
-      border-width: 2px;
-      border-color: rgba(255, 255, 255, 0.3);
-      background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
-      background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+        background-color: #676767;
         border-radius: 5px;
         float: left;
         height: 100%;
@@ -21,14 +16,11 @@
     }
 
     .L30305-title-area {
-      background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-      background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-      background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
         border-radius: 5px;
         color: white;
         float: none;
         font-size: 24px;
-        padding: 8px;
+        padding: 12px;
         text-align: center;
         vertical-align: middle;
     }
