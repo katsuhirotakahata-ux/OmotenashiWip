@@ -437,7 +437,8 @@ self.getDisplayChip = function(start, col, height) {
  */
 self.countAlert = function() {
     return self.area.visitors.reduce(function(p, c, index, array) {
-        if (c.teaServing == 1) {
+        // 来店,外出中は呈茶はカウントしない
+        if (c.teaServing == 1 && ( self.category != '02' && self.category !='03')) {
             return p + 1;
         }
         else if (!L3Common.isNullOrEmpty(c.hkDate)) {
