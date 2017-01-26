@@ -2,10 +2,10 @@
 /* 画面遷移メニュー固有スタイル */
 
 #header-logo {
-  height: 37px;
+  height: 25px;
   margin: 0;
   padding: 0;
-  width: 209px;
+  width:  129px;
 }
 
 #header-menu {
@@ -16,50 +16,54 @@
   #header-menu li {
     border: none;
     float: left;
-    height: 38px;
+    height: 34px;
     margin: 0;
     padding: 0;
     position: relative;
     width: 210px;
+    left: 65px;
+    text-align:left;
   }
 
   #header-menu li ul {
     background-color: none;
     border: none;
     display: none;
-    left: -1px;
+    left: -65px;
     list-style: none;
-    padding: 5px;
     position: absolute;
-    top: 36px;
-    width: 500px;
+    top: 31px;
+    width: 240px;
     z-index: 9000;
   }
 
   #header-menu li ul li {
-    border: solid 1px #999;
-    height: 60px;
-    margin: 2px;
+    height: 34px;
     padding: 0;
-    width: 500px;
+    width: 240px;
   }
 
   #header-menu li ul li a {
-    background-color: #00f;
-    color: #fff;
+    background-color: #f5f5f5;
+    color:  #000000;
+    font-size:  17px;
+    text-align:  left;
+    transform:  scaleX(1.0061);
     display: inline-block;
-    font-size: 1.3em;
     height: 100%;
     margin: 0;
     padding: 5px;
+    padding-left: 10px;
     text-decoration: none;
     width: 100%;
   }
+  #header-menu li ul li:nth-child(2n) a {
+    background-color: #ebebeb;
+  }
 
   #header-menu li ul li a:hover {
-    background-color: #66f;
-    color: #333;
-    text-decoration: underline;
+    background-color:  rgb(189, 220, 248);
+    text-decoration: none;
   }
 
 #header-setting-icon {
@@ -78,12 +82,15 @@
   #header-setting li {
     border: none;
     float: right;
-    height: 38px;
+    height: 34px;
     margin: 0;
-    padding: 10px 10px 0 0;
+    padding: 0;
     position: relative;
     text-align: right;
     width: 400px;
+    font-size:  13.99px;
+    top: 13px;
+    right: 65px;
   }
 
   #header-setting li ul {
@@ -92,9 +99,8 @@
     display: none;
     left: -100px;
     list-style: none;
-    padding: 5px;
     position: absolute;
-    top: 36px;
+    top: 31px;
     width: 500px;
     z-index: 9000;
   }
