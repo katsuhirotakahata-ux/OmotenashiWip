@@ -88,8 +88,8 @@
      var self = this;
      self.app = riot.mixin('App');
      self.width = 320;
-     self.height = 335.5;
-     self.leftHeight = 501;
+     self.height = 332;
+     self.leftHeight = 494;
 
      self.setData = function() {
          self.recept = {};      // 来店
