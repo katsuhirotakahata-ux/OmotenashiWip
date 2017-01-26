@@ -264,6 +264,7 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\infoIconToku.png">
       <Link>Image\infoIconToku.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\lexus_e-crb_logo.png">
       <Link>Image\lexus_e-crb_logo.png</Link>
     </Content>
