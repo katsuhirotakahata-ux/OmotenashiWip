@@ -123,5 +123,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="syainCd"></param>
         /// <returns></returns>
         PushResult SendNotifyParkingDisable(string funcId, CommonKey ck);
+        /// <summary>
+        /// 回送指示通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoOrder(string funcId, CommonKey ck);
     }
 }

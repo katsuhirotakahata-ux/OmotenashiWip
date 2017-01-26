@@ -720,6 +720,26 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             return SendNotify(pushId, funcId, ck, param);
         }
 
+        /// <summary>
+        /// 回送指示通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyKaisoOrder(string funcId, CommonKey ck)
+        {
+            var ret = new PushResult();
+
+            // 回送指示通知
+            var pushId = PushNotify.ID.VEHICLE_KAISO_ORDER;
+            var param = new Dictionary<string, string>();
+            PushResult wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            return SendNotify(pushId, funcId, ck, param);
+        }
+
         #endregion
 
         /// <summary>

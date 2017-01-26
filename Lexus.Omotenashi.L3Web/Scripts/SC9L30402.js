@@ -667,12 +667,19 @@ $(function () {
                 case L30402.NOTIFY_ID.ids.VISITOR_RECEPTION:            // 来店受付通知
                 case L30402.NOTIFY_ID.ids.VEHICLE_AREA_UPDATE:          // 車両エリア更新
                 case L30402.NOTIFY_ID.ids.VEHICLE_KAISO_ORDER:          // 回送指示
-                case L30402.NOTIFY_ID.ids.VEHICLE_WORK_STATUS:          // 作業状況更新
                 case L30402.NOTIFY_ID.ids.VEHICLE_DELIVERY:             // 納車
-                case L30402.NOTIFY_ID.ids.VISITOR_MODIFY_USER:          // 使用者変更通知
                 case L30402.NOTIFY_ID.ids.VISITOR_CANCEL_NOT_NOTIFY:    // 非通知設定
                     // 全体更新
                     var p = biz.updateAll();
+                    break;
+                case L30402.NOTIFY_ID.ids.VEHICLE_WORK_STATUS:          // 作業状況更新
+                case L30402.NOTIFY_ID.ids.VISITOR_MODIFY_USER:          // 使用者変更通知
+                    // 駐車場エリア更新
+                    var areas = [L30402Model.Setting.FixedAreaCode];
+                    areas.push($('#L30402-select-area-tag').attr('area'));
+                    biz.updateAreaData(areas);
+                    // 回送車リスト更新
+                    var p = biz.updateKaisoList();
                     break;
                 case L30402.NOTIFY_ID.ids.VEHICLE_DISABLE_AMOUNT_SET:   // 駐車不可台数設定
                     // 駐車場エリアリスト更新

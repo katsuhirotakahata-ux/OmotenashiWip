@@ -98,27 +98,27 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 回送指示区分
         /// </summary>
-        public class operationKb {
+        public class OperationKb {
 
             /// <summary>
             /// 回送指示
             /// </summary>
-            public const string Siji = "0";
+            public const string SIJI = "0";
 
             /// <summary>
             /// 回送指示取消
             /// </summary>
-            public const string SijiCancel = "1";
+            public const string SIJI_CANCEL = "1";
 
             /// <summary>
             /// 回送指示応対
             /// </summary>
-            public const string SijiAnswer = "2";
+            public const string SIJI_ANSWER = "2";
 
             /// <summary>
             /// 回送指示応対取消
             /// </summary>
-            public const string SijiAnswerCancel = "3";
+            public const string SIJI_ANSWER_CANCEL = "3";
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 throw new ArgumentException("Argment Err (" + FUNC_ID + " operationKb：" + Siji.operationKb + ")");
 
             // 回送指示時には回送駐車エリアコード
-            if (Siji.operationKb == operationKb.Siji)
+            if (Siji.operationKb == OperationKb.SIJI)
             {
                 if (Util.IsNullOrEmpty(Siji.prevParkingArea))
                     throw new ArgumentException("Argment Err (" + FUNC_ID + " prevParkingArea)");
@@ -179,11 +179,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             string strSijiHistory = "";
             switch (Siji.operationKb)
             { 
-                case operationKb.Siji:        // 回送指示
+                case OperationKb.SIJI:        // 回送指示
                     strSiji = L3Constant.DB.KB_KAISOST.SIJI_DOING;
                     strSijiHistory = L3Constant.DB.KB_KSSIJI.SIJI_REGIST;
                     break;
-                case operationKb.SijiCancel:  // 回送キャンセル
+                case OperationKb.SIJI_CANCEL:  // 回送キャンセル
                     strSiji = L3Constant.DB.KB_KAISOST.NONE;
                     strSijiHistory = L3Constant.DB.KB_KSSIJI.SIJI_CANCEL;
                     break;
@@ -219,8 +219,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             bool ret = true;
             switch (Siji)
             {
-                case operationKb.Siji:        // 回送指示登録
-                case operationKb.SijiCancel:  // 回送指示取消
+                case OperationKb.SIJI:        // 回送指示登録
+                case OperationKb.SIJI_CANCEL:  // 回送指示取消
                     break;
                 default:                      // 処理パターン無し：パラメータエラー
                     ret = false;
@@ -260,7 +260,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             string strSijiHistory = "";
             switch (Siji.operationKb)
             {
-                case operationKb.SijiAnswer:                // 回送応対登録
+                case OperationKb.SIJI_ANSWER:                // 回送応対登録
                     
                     // 指示無し
                     if (dto.dtKaisoSiji == null)
@@ -275,7 +275,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                     strSijiHistory = L3Constant.DB.KB_KSSIJI.ANSWER_REGIST;
 
                     break;
-                case operationKb.SijiAnswerCancel:          // 回送応対取消
+                case OperationKb.SIJI_ANSWER_CANCEL:          // 回送応対取消
 
                     // 応対なし
                     if (string.IsNullOrEmpty(dto.cdKaisoSyain))
@@ -329,8 +329,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             bool ret = true;
             switch (Siji)
             {
-                case operationKb.SijiAnswer:               // 回送応対登録
-                case operationKb.SijiAnswerCancel:         // 回送応対取消
+                case OperationKb.SIJI_ANSWER:               // 回送応対登録
+                case OperationKb.SIJI_ANSWER_CANCEL:         // 回送応対取消
                     break;
                 default:                                   // 処理パターン無し：パラメータエラー
                     ret = false;

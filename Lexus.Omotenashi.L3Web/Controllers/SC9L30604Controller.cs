@@ -5,10 +5,15 @@ using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Service;
+using Lexus.Omotenashi.L3Biz.Service.Api;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
+    /// <summary>
+    /// 回送車両情報画面コントローラー
+    /// </summary>
     public class SC9L30604Controller : BaseController<SC9L30604Model>
     {
         #region 定数
@@ -75,7 +80,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
 
         /// <summary>
-        /// 画面表示
+        /// 回送指示キャンセル実行
         /// </summary>
         /// <returns>View</returns>
         public ActionResult KaisoCancel(string kaisyaCd, string TenpoCd, string vclId, string orgAreaCd, string dstAreaCd, string syainCd)
@@ -84,6 +89,36 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(LogUtil.CreateCommonStartMsg("Commit (user:" + this.Context.UserId, 
                                                           " kaisya:" + kaisyaCd, " Tenpo:" + TenpoCd, 
                                                           " vclId:" + vclId, " orgArea:" + orgAreaCd, " dstArea:" + dstAreaCd, " syain:" + syainCd));
+            try {
+                Context.Start();
+                var ck = CreateCommonKey();
+                Context.kaiso.SetKaisoSiji(ck, new KaisoSijiInfo(){
+                    vclId = decimal.Parse(vclId),
+                    operationKb = KaisoService.OperationKb.SIJI_CANCEL
+                });
+                Context.Success();
+
+                // 回送指示通知
+                Context.L3PushNotify.SendNotifyKaisoOrder(FUNC_ID, ck);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                Context.Abort();
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
 
             Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, kaisyaCd, vclId));
             return Json(ret);
