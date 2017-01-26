@@ -11,7 +11,7 @@ input[type='button']:not(.faceChipNonNotifyBtn),.MngChip,.btn-waitoutsite {
 /*=======================================================
 base */
 .header {
-    z-index: 100;
+    z-index: 9000;
 }
 
 #ContentsArea{
@@ -1508,12 +1508,11 @@ LoadingIcon */
  #POPUP_SC9L20124 {
     position:absolute;
     z-index:501;
-    width:770px;
-    height:500px;  
+    width:501px;
+    height:362px;  
     top: 50%;  /*上端を中央に*/
     left: 50%;  /*左端を中央に*/
     margin: -250px 0 0 -385px;  /*縦横の半分をネガティブマージンでずらす*/
-    border-radius: 20px;
     display:none;
  }
  
