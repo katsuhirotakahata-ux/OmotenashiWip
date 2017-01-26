@@ -5,9 +5,8 @@
 /* メイン画面 */
 .L3-Display {
     color: white;
-    font-family: 'Meiryo UI';
-    background-color: #808080;
-    height: 1020px;
+    /*font-family: 'Meiryo UI';*/
+    height: 1025px;
     overflow: hidden;
     width: 1920px;
 }
@@ -415,15 +414,30 @@
 }
 
 .L3-Chip-Color-Normal {
-    background: linear-gradient(top, #000000, #303030, #000000);
-    background: -ms-linear-gradient(top, #000000, #303030, #000000);
-    background: -webkit-linear-gradient(top, #000000, #303030, #000000);
+    border-style: solid;
+    border-width: 3px;
+    border-color: rgba(60, 60, 60, 0.9);
+    border-radius: 3px;
+    background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+    background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+    background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+    background-image: -moz-linear-gradient( -98.13deg, rgb(0,0,0) 0%, rgb(0,0,0) 49%, rgb(0,0,0) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(0,0,0) 0%, rgb(0,0,0) 49%, rgb(0,0,0) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(0,0,0) 0%, rgb(0,0,0) 49%, rgb(0,0,0) 100%);
+
 }
 
 .L3-Chip-Color-Child {
-    background: -webkit-linear-gradient(top, #5a5a5a, #757070, #5a5a5a);
-    background: -ms-linear-gradient(top, #5a5a5a, #757070, #5a5a5a);
-    background: linear-gradient(top, #5a5a5a, #757070, #5a5a5a);
+    border-style: solid;
+    border-width: 3px;
+    border-color: rgba(102, 102, 102, 0.9);
+    border-radius: 3px;
+    background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+    background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+    background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
+    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
 }
 
 .L3-Chip-Size-Normal {
