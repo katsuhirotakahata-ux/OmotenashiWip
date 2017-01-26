@@ -13,5 +13,12 @@ namespace Lexus.Omotenashi.L1DbAccess.Interface
         List<GetReservationBatchDTO> GetReservationBatch(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, List<LastestUpdateDTO> lastupdates, string sqlConnection);
 
         List<CodeKubunDTO> GetCodeKubunListDB(string cdKaisya, string idList);
+
+        List<ReservationCheckTantoDTO> GetReservationModifiedTBAZ006M(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo);
+
+        List<ReservationCheckMekaDTO> GetReservationModifiedTBSA012G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo);
+
+        List<Lexus.Omotenashi.L1DbAccess.DTO.ReservationDTO> GetReservationDeletedTBSA001G(string CD_Kaisya, string CD_Tenpo, string DD_CurrentDate, string DD_LastupdateFrom, string DD_LastupdateTo);
+
     }
 }

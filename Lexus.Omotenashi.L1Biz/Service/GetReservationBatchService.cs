@@ -97,18 +97,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             Console.WriteLine("  from SMB count:{0} ", Getlist.Where(a=>a.CDSRCSYS == 1).Count());
             Console.WriteLine("  from ICJ count:{0} ", Getlist.Where(a => a.CDSRCSYS == 2).Count());
             Console.WriteLine("  from NOA count:{0} ", Getlist.Where(a => a.CDSRCSYS == 3).Count());
-            Console.WriteLine("  tanto modified. count:{0} ", Getlist.Where(a => a.CDSRCSYS == 4).Count());
-            Console.WriteLine("  meka modified. count:{0} ", Getlist.Where(a => a.CDSRCSYS == 5).Count());
-            Console.WriteLine("  deleted(stall resrv.) count:{0} ", Getlist.Where(a => a.CDSRCSYS == 6).Count());
 
             // 抽出件数をログ出力
             Log.Info(string.Format("GetReservationBatch. count:{0} ", Getlist.Count));
             Log.Info(string.Format("  from SMB count:{0} ", Getlist.Where(a => a.CDSRCSYS == 1).Count()));
             Log.Info(string.Format("  from ICJ count:{0} ", Getlist.Where(a => a.CDSRCSYS == 2).Count()));
             Log.Info(string.Format("  from NOA count:{0} ", Getlist.Where(a => a.CDSRCSYS == 3).Count()));
-            Log.Info(string.Format("  tanto modified. count:{0} ", Getlist.Where(a => a.CDSRCSYS == 4).Count()));
-            Log.Info(string.Format("  meka modified. count:{0} ", Getlist.Where(a => a.CDSRCSYS == 5).Count()));
-            Log.Info(string.Format("  deleted(stall resrv.) count:{0} ", Getlist.Where(a => a.CDSRCSYS == 6).Count()));
 
             // 設定値マスタからサービス担当表示区分を取得
             bool displayServiceShain = IsDisplayServiceShain(strKaisya, strTenpo);
@@ -121,39 +115,48 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
 
+            //ストール予約DBの削除フラグから削除
+            LastestUpdateDTO deleteLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 6).First();
+            var delList = this.DbContext.GetReservationBatch.GetReservationDeletedTBSA001G(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
+            foreach (var dto in delList)
+            {
+                this.DbContext.Updreservation.DeleteReservation(dto);
+            }
+            Console.WriteLine("  deleted(stall resrv.) count:{0} ", delList.Count());
+            Log.Info(string.Format("  deleted(stall resrv.) count:{0} ", delList.Count()));
+
             // 項目編集してDBに書き込む
             var writeTargetList = Getlist.Where(a => a.CDSRCSYS == 1 || a.CDSRCSYS == 2 || a.CDSRCSYS == 3).ToList();
             foreach (GetReservationBatchDTO dto in writeTargetList)
             {
                 EditDetails(strCurrentDate, dto, yobiList, codeKubunList, displayServiceShain);
             }
-
             Console.WriteLine("GetReservationBatch. write count:{0} ", writeTargetList.Count);
             Log.Info(string.Format("GetReservationBatch. write count:{0} ", writeTargetList.Count));
 
-            //削除フラグから削除
-            var delList = Getlist.Where(a => a.CDSRCSYS == 6).ToList();
-            foreach (var dto in delList)
-            {
-                this.DbContext.Updreservation.DeleteReservation(dto);
-            }
-
-            //担当者名の洗替
-            var tantoList = Getlist.Where(a => a.CDSRCSYS == 4).ToList();
+            //顧客担当DBの洗替
+            LastestUpdateDTO tantoLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 4).First();
+            var tantoList = this.DbContext.GetReservationBatch.GetReservationModifiedTBAZ006M(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
             foreach (var dto in tantoList)
             {
-                CreateKokyaku(dto, yobiList, codeKubunList);
-                this.DbContext.Updreservation.UpdateReservationTanto(dto);
-            }
+                //おもてなし顧客マスタの担当者を更新
+                RefreshTVWL010T(dto);
 
-            //当日メカの洗替
+                this.DbContext.Updreservation.UpdateReservationTBAZ006M(dto);
+            }
+            Console.WriteLine("  tanto modified. count:{0} ", tantoList.Count());
+            Log.Info(string.Format("  tanto modified. count:{0} ", tantoList.Count()));
+
+            //エンジニア計画DBによる洗替
             if (displayServiceShain)
             {
-                var mekaList = Getlist.Where(a => a.CDSRCSYS == 5).ToList();
-                foreach (var dto in mekaList)
+                LastestUpdateDTO mekaLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 5).First();
+                var mekaList = this.DbContext.GetReservationBatch.GetReservationModifiedTBSA012G(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto); foreach (var dto in mekaList)
                 {
-                    this.DbContext.Updreservation.UpdateReservationMeka(dto);
+                    this.DbContext.Updreservation.UpdateReservationTBSA012G(dto);
                 }
+                Console.WriteLine("  meka modified. count:{0} ", mekaList.Count());
+                Log.Info(string.Format("  meka modified. count:{0} ", mekaList.Count()));
             }
 
             //最新更新日を保存
@@ -965,6 +968,50 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             return this.DbContext.GetReservationBatch.GetCodeKubunListDB(strKaisya, idList);
+        }
+
+        /// <summary>
+        /// おもてなし顧客マスタの担当者を最新化
+        /// </summary>
+        /// <param name="dto"></param>
+        private void RefreshTVWL010T(ReservationCheckTantoDTO dto)
+        {
+            L0DbAccess.L0DbAccessContext l0db = new L0DbAccess.L0DbAccessContext(strProgramId);
+            var custDto = l0db.CustomerDetails.GetCustomer(decimal.Parse(dto.CdCstmr));
+            if (custDto == null)
+            {
+                //おもてなし顧客マスタに既存でなかったら更新しない
+                return;
+            }
+
+            OmotenashiKokyakuModel kokyakuModel = new OmotenashiKokyakuModel()
+            {
+                CdCstmr = custDto.CdCstmr ?? 0,
+                CdDcstmr = custDto.CdDcstmr,
+                CdKaisya = custDto.CdKaisya,
+                KnOkyakuse = custDto.KnOkyakuse,
+                KnOkyakume = custDto.KnOkyakume,
+                KjOkyakum = custDto.KjOkyakum,
+
+                //更新された担当者情報をセット
+                CdStafften = dto.CD_STAFFTEN_NEW,
+                CdStaff = dto.CD_STAFF_NEW,
+
+                NoTel = custDto.NoTel,
+                NoKeitai = custDto.NoKeitai,
+                KbSex = custDto.KbSex,
+                CdKaotoroku = custDto.CdKaotoroku ?? 0,
+                MjSkaoimg = custDto.MjSkaoimg,
+                MjLkaoimg = custDto.MjLkaoimg,
+                MjRtmemo = custDto.MjRtmemo,
+                KjKyayobi1 = custDto.KjKyayobi1,
+                KjKyayobi2 = custDto.KjKyayobi2,
+                KjKyyobit1 = custDto.KjKyyobit1,
+                KjKyyobit2 = custDto.KjKyyobit2,
+                MjSSkaoimg = custDto.MjSSkaoimg
+            };
+            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
         }
     }
 }
