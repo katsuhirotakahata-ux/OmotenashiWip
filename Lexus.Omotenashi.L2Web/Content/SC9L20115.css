@@ -465,7 +465,7 @@ visitNotifyList */
 
 .picArea {
     position: absolute;
-    width: 195px; 
+    width: 192px; 
     height: 110px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
@@ -503,7 +503,7 @@ visitNotifyList */
 
 .comebackAgain {
     position: absolute;
-    width: 195px;
+    width: 192px;
     height: 27px;
     line-height: 30px;
     display: -webkit-flex; /* Safari */
@@ -529,7 +529,7 @@ visitNotifyList */
 #answering{
     padding-left: 10px;
     background: url("../Image/SC9L20115/answering.png") no-repeat center;
-    width: 195px;
+    width: 192px;
     height: 41px;
 }
 
@@ -537,7 +537,7 @@ visitNotifyList */
     top : 78px;
     padding-left: 70px;
     background: url("../Image/SC9L20115/HurryUp.png") no-repeat center;
-    width: 195px;
+    width: 192px;
     height: 57px;
     line-height: 75px;
 }
@@ -545,7 +545,7 @@ visitNotifyList */
 #complete {
     padding-left: 10px;
     background: url("../Image/SC9L20115/Complete.png") no-repeat center;
-    width: 195px;
+    width: 192px;
     height: 41px;
 }
 
