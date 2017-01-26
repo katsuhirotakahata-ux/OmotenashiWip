@@ -89,6 +89,15 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 取得対象更新日、ログ出力
             Log.Info(string.Format("TargetRange:{0} ~ {1}, CurrentDate:{2}", strLastestDatefrom, strLastestDateto, strCurrentDate));
 
+            //ストール予約DBの削除フラグから削除
+            var delList = this.DbContext.GetReservationBatch.GetReservationDeletedTBSA001G(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
+            foreach (var dto in delList)
+            {
+                this.DbContext.Updreservation.DeleteReservation(dto.CdKaisya, dto.CdTenpo, dto.CdYoyaku);
+            }
+            //Console.WriteLine("  deleted(stall resrv.) count:{0} ", delList.Count());
+            //Log.Info(string.Format("  deleted(stall resrv.) count:{0} ", delList.Count()));
+
             // SMB、ai21、i-CROP-jを抽出（入庫出庫日が処理当日以降かつ、SMBの更新日が最新更新日自以降（最新更新日至まで）で検索）
             var Getlist = this.DbContext.GetReservationBatch.GetReservationBatch(strKaisya, strTenpo, strCurrentDate, lstUpdateLatest, noaConnection);
 
@@ -114,16 +123,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
             var codeKubunList = GetCodeKubunList(strKaisya, yobiList);
 
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
-
-            //ストール予約DBの削除フラグから削除
-            LastestUpdateDTO deleteLastUpdate = lstUpdateLatest.Where(a => a.CdSrcsys == 6).First();
-            var delList = this.DbContext.GetReservationBatch.GetReservationDeletedTBSA001G(strKaisya, strTenpo, strCurrentDate, strLastestDatefrom, strLastestDateto);
-            foreach (var dto in delList)
-            {
-                this.DbContext.Updreservation.DeleteReservation(dto);
-            }
-            Console.WriteLine("  deleted(stall resrv.) count:{0} ", delList.Count());
-            Log.Info(string.Format("  deleted(stall resrv.) count:{0} ", delList.Count()));
 
             // 項目編集してDBに書き込む
             var writeTargetList = Getlist.Where(a => a.CDSRCSYS == 1 || a.CDSRCSYS == 2 || a.CDSRCSYS == 3).ToList();
