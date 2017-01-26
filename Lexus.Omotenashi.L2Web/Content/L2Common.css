@@ -19,7 +19,7 @@ time, mark, audio, video {
     background:transparent;
 }
 
-html, img {
+html {
     overflow:hidden;
     -ms-touch-action: manipulation; 
     -moz-user-select: none; /* Firefox */
@@ -29,7 +29,7 @@ html, img {
     -webkit-touch-callout: none; /* Disable Android and iOS callouts*/
 }
 
-/*html, body {
+html, body {
 	scrollbar-base-color:#000;
 	scrollbar-face-color:#4a4a4a;
 	scrollbar-track-color:#303030;
@@ -38,8 +38,7 @@ html, img {
 	scrollbar-shadow-color:#767676;
 	scrollbar-3dlight-color:#767676;
 	scrollbar-darkshadow-color:#1c1c1c;
-    background-color: #000;
-}*/
+}
 
 article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section { 
     display:block;
@@ -114,10 +113,9 @@ common */
     background: -ms-linear-gradient(#dedede, #838383);
     background: linear-gradient(#dedede, #838383);
     border-radius:10px;*/
-    margin: 10px;
 }
 
-.sectionHeader {
+.sectionHeader{
     height: 50px;
     line-height: 50px;
     text-align: center;
@@ -135,65 +133,65 @@ common */
 }
 
 .tabHeader {
-    height: 50px;
-    line-height: 50px;
-    width: 23%;
+    width: 297px;
+    height: 71px;
+    line-height: 70px;
     float: left;
     text-align: center;
-    color: #ffffff;
-    overflow: hidden;
+    color: rgb(0, 0, 0);
     font-size: 25px;
-    margin-bottom: 0px;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    text-shadow: 2px 2px 0px #696969;
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
-    background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
-    background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
-    background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);
-    opacity: 0.7;
+    text-shadow: 0px 1px 1px rgba(200, 200, 200, 0.004);
     cursor:pointer;
 }
 
     .tabHeader.seach {
-        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #cccc00), color-stop(0.52, #ffff33), color-stop(0.00, #999900));
+        background: url("../Image/SC9L20115/seach.png") no-repeat center;
+        background-size:100% 100%;
+        color:rgb(255,255,255);
+
+        /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #cccc00), color-stop(0.52, #ffff33), color-stop(0.00, #999900));
         background: -webkit-linear-gradient(top, #cccc00 0%, #ffff33 52%, #999900 100%);
         background: -ms-linear-gradient(top, #cccc00 0%, #ffff33 52%, #999900 100%);
-        background: linear-gradient(to bottom, #cccc00 0%, #ffff33 52%, #999900 100%);
+        background: linear-gradient(to bottom, #cccc00 0%, #ffff33 52%, #999900 100%);*/
         -webkit-animation: hightlightAnimete 0.5s ease-in-out 5; 
         animation: hightlightAnimete 0.5s ease-in-out 5;
         opacity: 1;
     }
     
     .tabHeader.active {
-           background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #1f1f1f), color-stop(0.52, #454545), color-stop(0.00, #1f1f1f));
-           background: -webkit-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
-           background: -ms-linear-gradient(top, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
-           background: linear-gradient(to bottom, #1f1f1f 0%, #454545 52%, #1f1f1f 100%);
-           opacity: 1;
+        color: #ffffff;
+        background: url("../Image/SC9L20115/tabHeader.png") no-repeat center;
+        /*background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+        background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+        background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);*/
+        opacity: 1;
     }
 
 @-webkit-keyframes hightlightAnimete {
     from {
-        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #999900), color-stop(0.52, #808000), color-stop(0.00, #666600));
-        background: -webkit-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);
+        /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #999900), color-stop(0.52, #808000), color-stop(0.00, #666600));
+        background: -webkit-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);*/
+        opacity: 1;
     }
 
     to {
-        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
-        background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+        /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
+        background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);*/
+        opacity: 0.5;
     }
 }
 
 @keyframes hightlightAnimete {
     from {
-        background: -ms-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);
-        background: linear-gradient(to bottom, #999900 0%, #808000 52%, #666600 100%);
+        /*background: -ms-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);
+        background: linear-gradient(to bottom, #999900 0%, #808000 52%, #666600 100%);*/
+        opacity: 1;
     }
 
     to {
-        background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
-        background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);
+        /*background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+        background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);*/
+        opacity: 0.5;
     }
 }
     
@@ -207,51 +205,44 @@ common */
         -webkit-animation: activeAnimete 0.5s ease-in-out forwards; /* Chrome, Safari, Opera */
         animation: activeAnimete 0.5s ease-in-out forwards;
     }
-
+    
 @-webkit-keyframes newNotifiedAnimete {
     from {
-        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #999900), color-stop(0.52, #808000), color-stop(0.00, #666600));
-        background: -webkit-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);
+        /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #999900), color-stop(0.52, #808000), color-stop(0.00, #666600));
+        background: -webkit-linear-gradient(top, #999900 0%, #808000 52%, #666600 100%);*/
+        opacity: 1;
     }
+
     to {
-        background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
-        background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+        /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #404040), color-stop(0.52, #404040), color-stop(0.00, #595959));
+        background: -webkit-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);*/
+        opacity: 0.5;
     }
 }
 
 @keyframes newNotifiedAnimete {
     from {
-        background: -ms-linear-gradient(top, #9f0000 0%, #ea4945 52%, #9f0000 100%);
-        background: linear-gradient(to bottom, #9f0000 0%, #ea4945 52%, #9f0000 100%);
+        /*background: -ms-linear-gradient(top, #9f0000 0%, #ea4945 52%, #9f0000 100%);
+        background: linear-gradient(to bottom, #9f0000 0%, #ea4945 52%, #9f0000 100%);*/
+        opacity: 1;
     }
+
     to {
-        background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
-        background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);
+        /*background: -ms-linear-gradient(top, #404040 0%, #404040 52%, #595959 100%);
+        background: linear-gradient(to bottom, #404040 0%, #404040 52%, #595959 100%);*/
+        opacity: 0.5;
     }
 }
 
 .tabHeader.newNotified {
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #9f0000), color-stop(0.51, #ea4945), color-stop(0.00, #9f0000));
+    background: url("../Image/SC9L20115/newNotified.png") no-repeat center;
+    background-size:100% 100%;
+    color:rgb(255,255,255);
+    /*background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #9f0000), color-stop(0.51, #ea4945), color-stop(0.00, #9f0000));
     background: -webkit-linear-gradient(top, #9f0000 0%, #ea4945 51%, #9f0000 100%);
     background: -ms-linear-gradient(top, #9f0000 0%, #ea4945 51%, #9f0000 100%);
-    background: linear-gradient(to bottom, #9f0000 0%, #ea4945 51%, #9f0000 100%);
+    background: linear-gradient(to bottom, #9f0000 0%, #ea4945 51%, #9f0000 100%);*/
     -webkit-animation: newNotifiedAnimete 0.5s ease-in-out 5; 
     animation: newNotifiedAnimete 0.5s ease-in-out 5;
-
     opacity: 1;
 }
-
-
-/* 
-   TODO:メニューが下に隠れてしまうので、対応 
-        部品側で対応してもらえたら消す
- */
-/*#header-menu li ul {
-    z-index:2500;
-
-}
-
-#header-setting li ul {
-    z-index:2500;
-
-}*/

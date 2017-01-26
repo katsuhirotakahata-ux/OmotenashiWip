@@ -575,9 +575,9 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     if (dt != null)
                                     {
                                         var customer = new TVWL010TDTO();
-                                        var car = new TVWL011TDTO();
+                                        //var car = new TVWL011TDTO();
                                         CommonUtil.SetDTOValueFromDataTable(customer, dt);
-                                        CommonUtil.SetDTOValueFromDataTable(car, dt);
+                                        //CommonUtil.SetDTOValueFromDataTable(car, dt);
                                         if (customer.CdCstmr != null)
                                         {
                                             customerEntity.CdCstmr = customer.CdCstmr;
@@ -586,14 +586,14 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                         {
                                             customerEntity.CdCstmr = l0ServiceContext.NotifyVisitService.GetCstmrCd();
                                         }
-                                        if (car.CdVcl != null)
-                                        {
-                                            carEntity.CdVcl = car.CdVcl;
-                                        }
-                                        else
-                                        {
+                                        //if (car.CdVcl != null)
+                                        //{
+                                        //    carEntity.CdVcl = car.CdVcl;
+                                        //}
+                                        //else
+                                        //{
                                             carEntity.CdVcl = l0ServiceContext.NotifyVisitService.GetVclCd();
-                                        }
+                                        //}
                                     }
                                     else
                                     {
