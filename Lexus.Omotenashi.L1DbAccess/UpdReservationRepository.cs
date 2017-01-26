@@ -464,28 +464,13 @@ namespace Lexus.Omotenashi.L1DbAccess
         /// </summary>
         /// <param name="dto">更新対象のリスト</param>
         /// <returns></returns>
-        public void UpdateReservationTBSA012G(ReservationCheckMekaDTO dto)
+        public void UpdateReservationMeka(ReservationCheckMekaDTO dto)
         {
             int surnameLength = 0;
             // 担当サービス
             // エンジニア単位
             var StallKjSyainmei = string.Empty;
-            //担当SCの表示は店ごとに異なるため設定値マスタに従う
-            if (!string.IsNullOrEmpty(dto.STALL_KJ_SYAINMEI_NEW))
-            {
-                surnameLength = dto.STALL_KJ_SYAINMEI_NEW.IndexOf("　");
-                if (surnameLength > 0)
-                {
-                    StallKjSyainmei = dto.STALL_KJ_SYAINMEI_NEW.Substring(0, surnameLength);
-                }
-                else
-                {
-                    StallKjSyainmei = dto.STALL_KJ_SYAINMEI_NEW;
-                }
-            }
-
-            // ストール単位
-            else if (!string.IsNullOrEmpty(dto.STALL_SYAINM_NEW))
+            if (!string.IsNullOrEmpty(dto.STALL_SYAINM_NEW))
             {
                 surnameLength = dto.STALL_SYAINM_NEW.IndexOf("　");
                 if (surnameLength > 0)
