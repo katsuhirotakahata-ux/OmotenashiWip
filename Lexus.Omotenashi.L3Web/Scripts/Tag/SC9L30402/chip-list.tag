@@ -23,7 +23,7 @@
         overflow-x: hidden;
     }
 
-    :scope .L30402-chip-list-scroll {
+    .L30402-chip-list-scroll {
         align-content: flex-start;
         display: flex;
         flex-direction: row;
@@ -31,15 +31,7 @@
         height: 100%;
         justify-content: flex-start;
         overflow-y: scroll;
-        scrollbar-face-color: lightgray;
-        scrollbar-arrow-color: lightgray;
-        scrollbar-track-color: lightgray;
-        scrollbar-highlight-color: lightgray;
-        scrollbar-shadow-color: lightgray;
-        scrollbar-3dlight-color: lightgray;
-        scrollbar-darkshadow-color: lightgray;
-        filter:chroma(color=lightgray);
-        filter:progid:DXImageTransform.Microsoft.Chroma(Color=lightgray)
+        position: relative;
     }
     :scope .L30402-scroll-btn-parent {
         align-items: center;

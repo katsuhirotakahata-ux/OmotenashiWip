@@ -1,5 +1,8 @@
 <car-chip>
     <style>
+    :scope {
+    }
+
     .L30402-car-chip {
         background-color: black;
         border-radius: 5px;
@@ -224,31 +227,11 @@
             });
         };
 
-        self.onFocusCarInner =  function(vclId) {
-            if (self.carId == vclId) {
-                var elm = $(self.root).find('div.L30402-car-chip');
-                elm.addClass('L30402-focus')
-/*
-                // 要素の位置
-                var pos = elm.position().top;
-                // 最大値
-                var rest = self.root.parentElement.scrollHeight - self.root.parentElement.clientHeight;
-                // スクロール先が最大値を超えないように調整
-                var m = Math.min(pos, rest);
-                $(self.root.parentElement).animate({scrollTop: m});
-*/
-                elm.get(0).scrollIntoView();
-                self.update();
-                setTimeout(function() {
-                    elm.removeClass('L30402-focus')
-                }, 4000);
-            }
+        self.onUpdateChip = function(arg) {
         };
-        self.parent.parent.ev.on('FocusCarInner', self.onFocusCarInner);
+        self.ev.on('UpdateChip', self.onUpdateChip);
 
         self.one('unmount', function() {
-            self.app.ev.off('FocusCarInner', self.onFocusCarInner);
-
             delete self.onDragStart;
             delete self.onDragLeave;
             delete self.onDrag;

@@ -88,28 +88,29 @@
     self.onFocusCar = function(arg) {
         var upd = function(vclId) {
             self.one('updated', function() {
-                self.ev.trigger('FocusCarInner', arg.carId);
                 /*
-                var elm = $(self.root).find("car-chip[carid='" + vclId + "'] div.L30402-car-chip");
+                self.ev.trigger('FocusCarInner', arg.carId);
+                */
+                var elm = $(self.tags['chip-list'].root).find("car-chip[carid='" + vclId + "'] div.L30402-car-chip");
                 elm.addClass('L30402-focus');
 
-                var scrollPanel = $(self.root).find('div.L30402-chip-list-scroll');
+                var scrollPanel = $(self.tags['chip-list'].root).find('div.L30402-chip-list-scroll');
                 var rest = scrollPanel.get(0).scrollHeight - scrollPanel.get(0).clientHeight;
 
-                var pos = Math.max(0, elm.position().top);
+                var pos = elm.get(0).offsetTop;
 
                 var m = Math.min(pos, rest);
-                scrollPanel.animate({ scrollTop: m });
+                scrollPanel.scrollTop(m);
 
                 setTimeout(function() {
                     elm.removeClass('L30402-focus');
                 }, 4000);
-                */
             });
             self.update();
         };
 
         if (!self.fix && self.area != arg.parea) {
+            // 表示中エリアが異なる場合は先にエリア変更を行なう
             self.area = arg.parea;
             self.areaName = self.app.areas[self.area].areaName;
             self.cars = self.app.areas[self.area].carList.sort(self._comp);
@@ -119,7 +120,7 @@
             });
             self.update();
         }
-        else {
+        else if (self.area == arg.parea) {
             upd(arg.carId);
         }
     };
