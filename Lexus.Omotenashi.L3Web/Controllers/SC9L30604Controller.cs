@@ -96,10 +96,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     vclId = decimal.Parse(vclId),
                     operationKb = KaisoService.OperationKb.SIJI_CANCEL
                 });
-                Context.Success();
 
                 // 回送指示通知
-                Context.L3PushNotify.SendNotifyKaisoOrder(FUNC_ID, ck);
+                Context.L3PushNotify.SendNotifyKaisoOrderCancel(FUNC_ID, ck, decimal.Parse(vclId));
+
+                Context.Success();
             }
             catch (ArgumentException ex)
             {

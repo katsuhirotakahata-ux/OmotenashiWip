@@ -193,6 +193,10 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VEHICLE_KAISO_WATCH = 3040,
             /// <summary>
+            /// 通知ID:3040  回送キャンセル通知(Watch)
+            /// </summary>
+            VEHICLE_KAISO_CANCEL_WATCH = 3060,
+            /// <summary>
             /// 通知ID:3050  回送指示/指示キャンセル
             /// </summary>
             VEHICLE_KAISO_ORDER = 3050,
@@ -730,7 +734,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="funcId"></param>
         /// <param name="ck"></param>
         /// <returns></returns>
-        public PushResult SendNotifyKaisoOrder(string funcId, CommonKey ck)
+        public PushResult SendNotifyKaisoOrder(string funcId, CommonKey ck, decimal vclId)
         {
             var ret = new PushResult();
 
@@ -743,8 +747,58 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // 回送指示通知(対Watch)
             pushId = PushNotify.ID.VEHICLE_KAISO_WATCH;
+            var data = DbContext.L3PushNotify.GetKaisoInfo(ck.KaisyaCd, ck.TenpoCd, vclId);
             param = new Dictionary<string, string>();
-            // TODO: パラメータセット
+            param["KaisyaCD"] = ck.KaisyaCd;
+            param["TenpoCD"] = ck.TenpoCd;
+            param["VCLID"] = data.VclId.ToString();
+            param["RTTID"] = data.CdRtt.ToString();
+            param["JIKOKU"] = data.OrderDate.ToString("yyyy/MM/dd hh:mm:ss");
+            param["SEIRI"] = data.NoSeiri;
+            param["SYAMEI"] = data.VehicleName;
+            param["IRO"] = data.VehicleColor;
+            param["MOTO"] = data.PrevArea;
+            param["SAKI"] = data.DestArea;
+            param["RYUI"] = data.Note;
+            wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            return ret;
+        }
+
+        /// <summary>
+        /// 回送指示キャンセル通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyKaisoOrderCancel(string funcId, CommonKey ck, decimal vclId)
+        {
+            var ret = new PushResult();
+
+            // 回送指示通知
+            var pushId = PushNotify.ID.VEHICLE_KAISO_ORDER;
+            var param = new Dictionary<string, string>();
+            PushResult wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 回送指示通知(対Watch)
+            pushId = PushNotify.ID.VEHICLE_KAISO_CANCEL_WATCH;
+            var data = DbContext.L3PushNotify.GetKaisoInfo(ck.KaisyaCd, ck.TenpoCd, vclId);
+            param = new Dictionary<string, string>();
+            param["KaisyaCD"] = ck.KaisyaCd;
+            param["TenpoCD"] = ck.TenpoCd;
+            param["VCLID"] = data.VclId.ToString();
+            param["RTTID"] = data.CdRtt.ToString();
+            param["JIKOKU"] = data.OrderDate.ToString("yyyy/MM/dd hh:mm:ss");
+            param["SEIRI"] = data.NoSeiri;
+            param["SYAMEI"] = data.VehicleName;
+            param["IRO"] = data.VehicleColor;
+            param["MOTO"] = data.PrevArea;
+            param["SAKI"] = data.DestArea;
+            param["RYUI"] = data.Note;
             wPush = SendNotify(pushId, funcId, ck, param);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);

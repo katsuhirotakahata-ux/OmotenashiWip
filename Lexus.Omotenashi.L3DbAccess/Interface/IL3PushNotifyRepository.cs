@@ -55,8 +55,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         public string Note { get; set; }
     }
 
+    /// <summary>
+    /// 回送車両情報
+    /// </summary>
     public class KaisoInfo_DTO
     {
+        /// <summary>
+        /// 来店通知ID
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal CdRtt { get; set; }
         /// <summary>
         /// 回送指示時間
         /// </summary>
@@ -66,12 +74,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <summary>
         /// 登録No
         /// </summary>
+        [Column("NO_NOSEIRI")]
         public string NoSeiri { get; set; }
 
         /// <summary>
         /// 車名
         /// </summary>
-        [Column("MJ_MODEL")]
+        [Column("MJ_SYAMEI")]
         public string VehicleName { get; set; }
 
         /// <summary>
@@ -83,18 +92,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <summary>
         /// 車両位置
         /// </summary>
-        [Column("CD_ORGPAREA")]
+        [Column("ORG_PA_NAME")]
         public string PrevArea { get; set; }
 
         /// <summary>
         /// 回送先
         /// </summary>
-        [Column("CD_DSTPAREA")]
+        [Column("DST_PA_NAME")]
         public string DestArea { get; set; }
 
         /// <summary>
         /// 留意事項
         /// </summary>
+        [Column("MJ_RYUUI")]
         public string Note { get; set; }
 
         /// <summary>
@@ -104,7 +114,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         public decimal VclId { get; set; }
     }
 
-    #region シーケンス情報取得
+    #region 情報取得
     public interface IL3PushNotifyRepository
     {
         /// <summary>
@@ -135,6 +145,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="rttId"></param>
         /// <returns></returns>
         decimal CountCustomer(string kaisyaCd, string tenpoCd, decimal rttId);
+        /// <summary>
+        /// 回送通知情報を取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        KaisoInfo_DTO GetKaisoInfo(string kaisyaCd, string tenpoCd, decimal vclId);
     }
     #endregion
 }

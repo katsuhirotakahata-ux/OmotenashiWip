@@ -184,6 +184,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // 回送指示登録APIの実行
                 ret = Context.SC9L30406.RegisterKaisoSiji(ck, siji);
 
+                // 回送指示通知送信
+                Context.L3PushNotify.SendNotifyKaisoOrder(FUNC_ID, ck, vclCd);
+                
                 // トランザクション処理の完了
                 Context.Success();
             }
