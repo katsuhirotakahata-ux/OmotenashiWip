@@ -37,14 +37,30 @@
 }
 
 .L30402-head-btn {
+    align-items: center;
     background-color: silver;
     border-radius: 5px;
     color: gold;
     cursor: pointer;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     margin: 5px;
-    padding: 5px;
+    height: 80px;
+    width: 80px;
+    position: relative;
+}
+
+.L30402-head-btn-lbl {
+    font-size: 14px;
+    position: absolute;
+    left: 4px;
+    top: 4px;
+}
+
+.L30402-head-btn-img {
+    flex: 0 0 auto;
+    font-size: 48px;
 }
 
 .L30402-search-btn {

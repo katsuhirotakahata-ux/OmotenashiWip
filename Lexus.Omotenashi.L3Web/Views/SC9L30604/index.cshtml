@@ -65,10 +65,11 @@
         </div>
 
         <div class="L30604-row8">
-            回送車：@Model.ansSyainName
+            回送者：@Model.ansSyainName
             @{
-                if(Model.flgAnsSyain == "1"){
-                    <input id="L30604-checkImg" type="image" src="Image/check1.png"/>
+                if (Model.kaisoStatus == "2")
+                {
+                    <img id="L30604-checkImg" src="Image/check1.png"/>
                 }
             }
         </div>

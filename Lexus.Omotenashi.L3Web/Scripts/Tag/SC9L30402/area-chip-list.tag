@@ -7,7 +7,7 @@
 
     <chip-list width="{width}">
         <yield to="title">
-            駐車場
+            駐車エリア
         </yield>
         <yield to="chip">
             <area-chip each="{cd in parent.areas}" area="{cd}"></area-chip>

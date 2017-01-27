@@ -61,6 +61,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
     public class KaisoInfo_DTO
     {
         /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal VclId { get; set; }
+
+        /// <summary>
         /// 来店通知ID
         /// </summary>
         [Column("CD_RTT")]
@@ -70,6 +76,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// </summary>
         [Column("DT_KSIJI")]
         public DateTime OrderDate { get; set; }
+
+        /// <summary>
+        /// 陸支名称
+        /// </summary>
+        [Column("KJ_RIKUSIM")]
+        public string RikusiName { get; set; }
 
         /// <summary>
         /// 登録No
@@ -106,12 +118,6 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// </summary>
         [Column("MJ_RYUUI")]
         public string Note { get; set; }
-
-        /// <summary>
-        /// 車両ID
-        /// </summary>
-        [Column("CD_VCL")]
-        public decimal VclId { get; set; }
     }
 
     #region 情報取得

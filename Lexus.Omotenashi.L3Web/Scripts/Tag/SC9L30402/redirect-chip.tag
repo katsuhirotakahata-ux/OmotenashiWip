@@ -19,6 +19,7 @@
     :scope .L30402-row {
         overflow: hidden;
         width: auto;
+        height: 50%;
     }
     :scope .L30402-atom {
         flex: 1 1 auto;
@@ -32,14 +33,14 @@
 
     <div class="L3-Drop-Shadow L30402-redirect-chip {optionClass}"
          onclick="{onClick}">
-        <div class="L30402-row">
+        <div class="L30402-row" style="align-items: center;">
             <span class="L30402-atom L30402-font-normal">{carModel}</span>
             <span class="L30402-atom L30402-font-normal">{carColor}</span>
             <span class="L30402-atom L30402-font-normal">{carNo}</span>
             <span class="L30402-atom L30402-font-large">{lastName + ' ' + firstName}</span>
             <span class="L30402-atom L30402-font-normal">様</span>
-            <div style="flex: 1 0 auto; text-align: right;" if="{status == '2'}">
-            ☑
+            <div style="flex: 1 0 auto; text-align: right; height: 100%;" if="{status == '2'}">
+                <img src="Image/Check1.png" style="height: 100%; width: auto;" />
             </div>
         </div>
         <div class="L30402-row">
