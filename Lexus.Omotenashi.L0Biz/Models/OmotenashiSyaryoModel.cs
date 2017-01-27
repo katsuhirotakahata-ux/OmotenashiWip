@@ -107,5 +107,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [Column("NO_FRAME")]
         public string NoFrame { get; set; }
+
+        /// <summary>
+        /// データ取得先区分（0：おもてなし、1：基幹）
+        /// </summary>
+        [Column("KB_SYUTOKU")]
+        public string KbSyutoku { get; set; }
     }
 }
