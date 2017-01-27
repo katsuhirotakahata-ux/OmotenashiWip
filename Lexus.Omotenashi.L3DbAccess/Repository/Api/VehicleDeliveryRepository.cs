@@ -92,8 +92,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Api
                   DT_KOSIN      = SYSTIMESTAMP,
                   CD_KSNSYA     = :CD_KSNSYA,
                   CD_KSNKINO    = :CD_KSNKINO,
-                  CD_PANOUSYA   = NULL," +
-            (string.IsNullOrEmpty(dto.CdPArea) ? "(SELECT CD_PANOUSYA FROM TVWL306T WHERE CD_KAISYA = :CD_KAISYA AND CD_VCL = :CD_VCL)" : "CD_PAREA = :CD_PAREA") +
+                  CD_PANOUSYA   = NULL,
+                  CD_PAREA = " + (string.IsNullOrEmpty(dto.CdPArea) ? "(SELECT CD_PANOUSYA FROM TVWL306T WHERE CD_KAISYA = :CD_KAISYA AND CD_VCL = :CD_VCL)" : ":CD_PAREA") +
              @" WHERE
                       CD_KAISYA = :CD_KAISYA
                   AND CD_VCL    = :CD_VCL";
