@@ -209,5 +209,16 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 return (decimal)dt.Rows[0][0];
             }
         }
+
+        /// <summary>
+        /// 回送通知情報取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        //public string GetKaisoInfo(string kaisyaCd, string tenpoCd, decimal vclId)
+        //{
+        //}
     }
 }

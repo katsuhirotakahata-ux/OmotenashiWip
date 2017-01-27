@@ -4,6 +4,7 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
 {
@@ -52,6 +53,55 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// 留意事項
         /// </summary>
         public string Note { get; set; }
+    }
+
+    public class KaisoInfo_DTO
+    {
+        /// <summary>
+        /// 回送指示時間
+        /// </summary>
+        [Column("DT_KSIJI")]
+        public DateTime OrderDate { get; set; }
+
+        /// <summary>
+        /// 登録No
+        /// </summary>
+        public string NoSeiri { get; set; }
+
+        /// <summary>
+        /// 車名
+        /// </summary>
+        [Column("MJ_MODEL")]
+        public string VehicleName { get; set; }
+
+        /// <summary>
+        /// 車色
+        /// </summary>
+        [Column("MJ_COLOR")]
+        public string VehicleColor { get; set; }
+
+        /// <summary>
+        /// 車両位置
+        /// </summary>
+        [Column("CD_ORGPAREA")]
+        public string PrevArea { get; set; }
+
+        /// <summary>
+        /// 回送先
+        /// </summary>
+        [Column("CD_DSTPAREA")]
+        public string DestArea { get; set; }
+
+        /// <summary>
+        /// 留意事項
+        /// </summary>
+        public string Note { get; set; }
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal VclId { get; set; }
     }
 
     #region シーケンス情報取得

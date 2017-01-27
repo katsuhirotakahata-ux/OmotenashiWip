@@ -53,6 +53,28 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <returns></returns>
         int EnterExit(CommonKey ck, decimal rttId, string kbn);
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        int Delivery(CommonKey ck, decimal vclId);
+
+        /// <summary>
+        /// 納車キャンセル
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        int CancelDelivery(CommonKey ck, decimal vclId);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
         int GetVisitorPosition(CommonKey ck, decimal rttId);
     }
 }

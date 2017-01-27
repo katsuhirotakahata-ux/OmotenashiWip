@@ -122,10 +122,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Wrapper(() =>
             {
-                var rd = new RegistDeliveredCar();
-                rd.VclCd = decimal.Parse(vclId);
-                rd.ZaitenKbn = "0";
-                var res = Context.vehicleDelivery.Set(ck, rd);
+                var res = Context.SC9L30402.Delivery(ck, decimal.Parse(vclId));
 
                 return Json(res);
             });
@@ -137,17 +134,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="vclId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult CancelDelivery(string vclId, string pareaCd)
+        public ActionResult CancelDelivery(string vclId)
         {
             var ck = CreateCommonKey();
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Wrapper(() =>
             {
-                var rd = new RegistDeliveredCar();
-                rd.VclCd = decimal.Parse(vclId);
-                rd.ZaitenKbn = "1";
-                rd.PAreaCd = pareaCd;
-                var res = Context.vehicleDelivery.Set(ck, rd);
+                var res = Context.SC9L30402.CancelDelivery(ck, decimal.Parse(vclId));
 
                 return Json(res);
             });

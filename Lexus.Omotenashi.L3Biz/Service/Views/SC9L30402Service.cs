@@ -331,6 +331,42 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         }
 
         /// <summary>
+        /// 納車
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        public int Delivery(CommonKey ck, decimal vclId)
+        {
+            var rd = new RegistDeliveredCar();
+            rd.VclCd = vclId;
+            rd.ZaitenKbn = "0";
+            var res = ServiceContext.vehicleDelivery.Set(ck, rd);
+
+            ServiceContext.L3PushNotify.SendNotifyVehicleDelivery(FUNC_ID, ck, vclId);
+
+            return res;
+        }
+
+        /// <summary>
+        /// 納車キャンセル
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        public int CancelDelivery(CommonKey ck, decimal vclId)
+        {
+            var rd = new RegistDeliveredCar();
+            rd.VclCd = vclId;
+            rd.ZaitenKbn = "1";
+            var res = ServiceContext.vehicleDelivery.Set(ck, rd);
+
+            ServiceContext.L3PushNotify.SendNotifyVehicleDelivery(FUNC_ID, ck, vclId);
+
+            return res;
+        }
+
+        /// <summary>
         /// 退店/退店キャンセル
         /// </summary>
         /// <param name="ck"></param>
