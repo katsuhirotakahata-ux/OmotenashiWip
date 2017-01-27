@@ -372,6 +372,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , DT_KOSIN = :DT_KOSIN");
             sb.AppendLine("  , CD_KSNSYA = :CD_KSNSYA");
             sb.AppendLine("  , CD_KSNKINO = :CD_KSNKINO");
+            sb.AppendLine("  , KB_SYUTOKU = :KB_SYUTOKU");
             sb.AppendLine("WHEN NOT MATCHED THEN");
             sb.AppendLine("INSERT (");
             sb.AppendLine("  CD_VCL");
@@ -396,6 +397,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , CD_KSNSYA");
             sb.AppendLine("  , CD_SKSIKINO");
             sb.AppendLine("  , CD_KSNKINO");
+            sb.AppendLine("  , KB_SYUTOKU");
             sb.AppendLine(")");
             sb.AppendLine("VALUES (");
             sb.AppendLine("  :CD_VCL");
@@ -420,6 +422,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("  , :CD_KSNSYA");
             sb.AppendLine("  , :CD_SKSIKINO");
             sb.AppendLine("  , :CD_KSNKINO");
+            sb.AppendLine("  , :KB_SYUTOKU");
             sb.AppendLine(")");
 
             command.CommandText = sb.ToString();
@@ -452,6 +455,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_KSNSYA", ChangeNulltoDBNull(dto.CdKsnsya));        // データ更新ユーザーID 
             command.Add(":CD_SKSIKINO", ChangeNulltoDBNull(dto.CdSksikino));        // データ作成アプリＩＤ 
             command.Add(":CD_KSNKINO", ChangeNulltoDBNull(dto.CdKsnkino));        // データ更新アプリＩＤ 
+            command.Add(":KB_SYUTOKU", ChangeNulltoDBNull(dto.KbSyutoku));        // データ取得先区分
 
             return this.ExecuteNonQuery(command);
         }
