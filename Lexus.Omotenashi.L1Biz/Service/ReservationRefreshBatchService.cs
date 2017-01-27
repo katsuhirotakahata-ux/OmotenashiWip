@@ -58,18 +58,12 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 抽出件数をログ出力
             Log.Info(string.Format("ReservationRefresh. count:{0} ", yoyakuList.Count));
 
-            // 設定値マスタから顧客予備区分情報を取得
-            var yobiList = GetYobiKubunList(strKaisya, strTenpo);
-
-            // コード区分DBからコード区分情報を取得
-            var codeKubunList = GetCodeKubunList(strKaisya, yobiList);
-
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
 
             // 項目編集してDBに書き込む
             foreach (GetReservationBatchDTO dto in yoyakuList)
             {
-                EditDetails(strCurrentDate, dto, yobiList, codeKubunList);
+                EditDetails(dto);
             }
 
             Console.WriteLine("GetReservationBatch. count:{0} ", yoyakuList.Count);
@@ -79,11 +73,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <summary>
         /// 項目の編集・移送
         /// </summary>
-        /// <param name="strCurrentDate">処理日時</param>
         /// <param name="dto">GetReservationBatchDTO</param>
-        /// <param name="yobiList">顧客予備区分リスト</param>
-        /// <param name="codeKubunList">コード区分リスト</param>
-        private void EditDetails(string strCurrentDate, GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList)
+        private void EditDetails(GetReservationBatchDTO dto)
         {
             ReservationDTO update = new ReservationDTO();
 
@@ -110,21 +101,14 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.KbExtecare = "0";
             }
 
-            // 顧客予備区分10件のDictionaryを取得する
-            var dicYobi = dto.GetDicKbkyayobiVal();
-
-            // 顧客予備区分から○特フラグを設定する
-            update.KbExtvip = "0";
-            foreach (var item in yobiList)
+            if (string.IsNullOrWhiteSpace(dto.KBKYAYOBI1) &&
+                string.IsNullOrWhiteSpace(dto.KBKYAYOBI2))
             {
-                var key = item.Column;
-                if (!string.IsNullOrEmpty(key) &&
-                    dicYobi.ContainsKey(key) &&
-                    !string.IsNullOrEmpty(dicYobi[key]))
-                {
-                    update.KbExtvip = "1";
-                    break;
-                }
+                update.KbExtvip = "0";
+            }
+            else
+            {
+                update.KbExtvip = "1";
             }
 
             // おもてなし「来店予定リストＤＢ」更新呼び出し
@@ -237,77 +221,6 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 }
             }
             return false;
-        }
-
-        /// <summary>
-        /// 顧客予備区分設定情報
-        /// </summary>
-        private class YobiKubun
-        {
-            /// <summary>
-            /// カラム名
-            /// </summary>
-            public string Column { get; set; }
-
-            /// <summary>
-            /// 区分ID
-            /// </summary>
-            public string KubunId { get; set; }
-        }
-
-        /// <summary>
-        /// 設定値マスタから顧客予備区分2件取得
-        /// </summary>
-        /// <param name="strKaisya">会社コード</param>
-        /// <param name="strTenpo">店舗コード</param>
-        /// <returns>顧客予備区分設定情報リスト</returns>
-        private List<YobiKubun> GetYobiKubunList(string strKaisya, string strTenpo)
-        {
-            var l0Context = new L0ServiceContext(strProgramId);
-            var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
-            var list = new List<YobiKubun>();
-
-            var column1 = settingManager.GetSettingMaster(strKaisya, strTenpo, "L00", "0001");
-            var kbnId1 = settingManager.GetSettingMaster(strKaisya, strTenpo, "L00", "0002");
-            if (column1 != null && kbnId1 != null)
-            {
-                list.Add(new YobiKubun()
-                {
-                    Column = column1.SettingValue,
-                    KubunId = kbnId1.SettingValue
-                });
-            }
-
-            var column2 = settingManager.GetSettingMaster(strKaisya, strTenpo, "L00", "0003");
-            var kbnId2 = settingManager.GetSettingMaster(strKaisya, strTenpo, "L00", "0004");
-            if (column2 != null && kbnId2 != null)
-            {
-                list.Add(new YobiKubun()
-                {
-                    Column = column2.SettingValue,
-                    KubunId = kbnId2.SettingValue
-                });
-            }
-
-            return list;
-        }
-
-        /// <summary>
-        /// コード区分DB（TBV0231M)から取得
-        /// </summary>
-        /// <param name="strKaisya">会社コード</param>
-        private List<CodeKubunDTO> GetCodeKubunList(string strKaisya, List<YobiKubun> yobiList)
-        {
-            string idList = string.Join(",", yobiList
-                .Where(a => !string.IsNullOrEmpty(a.KubunId))
-                .Select(a => string.Format("'{0}'", a.KubunId)));
-
-            if (string.IsNullOrEmpty(idList))
-            {
-                return new List<CodeKubunDTO>();
-            }
-
-            return this.DbContext.GetReservationBatch.GetCodeKubunListDB(strKaisya, idList);
         }
     }
 }
