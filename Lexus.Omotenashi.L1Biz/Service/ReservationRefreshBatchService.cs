@@ -21,47 +21,8 @@ namespace Lexus.Omotenashi.L1Biz.Service
         // プログラムID定数
         const string strProgramId = "BC9L10104";
 
-        // 納車区分定数定義
-        const string strMati = "0";
-        const string strNobiki = "1";
-        const string strNousya = "2";
-        const string strHikitori = "3";
-        const string strAzukari = "4";
-
-        // 入庫、引渡定数定義
-        const string strNyuko = "1";
-        const string strHikiwatasi = "2";
-
-        // 来店目的コード編集用定数（10:サービス、20:洗車、99:その他）
-        const string strCarwash = "洗車";
-        const string strRaitenService = "10";
-        const string strRaitenCarwash = "20";
-        const string strRaitenOther = "99";
-
         // 店舗コードの項目長定義
         const int tenpoItemLength = 3;
-
-        // SMB予約IDの項目長定義
-        const int raitenIdItemLength = 10;
-
-        // 顧客分類編集用定義
-        const string strKubunSinsya = "1";
-        const string strKubunCPO = "2";
-        const string strSinsya = "新";
-        const string strCPO = "ＣＰＯ";
-
-        // 通知用来店目的編集用定義
-        const int svkategrLength = 2;
-
-        // 予約新規作成用予約ID定義
-        const string strNewRaitenId = "9";
-        const int newraitenIdItemLength = 9;
-
-        // ステータス編集用定義
-        const string strStatusRaitenyotei = "01";
-
-        // データ取得先区分定義
-        const string strKbSyutokuKikan = "1";
 
         #endregion
 
@@ -126,16 +87,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
         {
             ReservationDTO update = new ReservationDTO();
 
-            //// 会社、店舗
-            update.CdKaisya = dto.CdKaisya;
-            update.CdTenpo = dto.CDTENPO.PadRight(tenpoItemLength);
-
-            //// お客様コード
-            update.CdOkyaku = dto.CDOKYAKU ?? string.Empty;
-
-            //// SMB予約ID
-            //update.CdSmbyoyaku = dto.CDRAITENID.PadLeft(raitenIdItemLength, '0');
-
+            // おもてなし予約ID
             update.CdYoyaku = dto.NOYOYAKUID;
 
             // 本人と家族の生年月日から誕生日フラグを設定する
@@ -149,7 +101,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             // eケアフラグ
-            if (IsApplyEcare(dto, strCurrentDate))
+            if (IsApplyEcare(dto))
             {
                 update.KbExtecare = "1";
             }
@@ -273,128 +225,18 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         /// <param name="dto"></param>
         /// <returns></returns>
-        private bool IsApplyEcare(GetReservationBatchDTO dto, string strToday)
+        private bool IsApplyEcare(GetReservationBatchDTO dto)
         {
-            DateTime today = DateTime.Parse(string.Format("{0}/{1}/{2}", strToday.Substring(0, 4), strToday.Substring(4, 2), strToday.Substring(6, 2)));
-
-            //ワーニング日時が設定されていなかったらfalse
-            DateTime warningbi;
-            if (string.IsNullOrWhiteSpace(dto.DTWNGHASEI))
+            if (dto.CDVCL.HasValue && dto.CDCSTMR.HasValue)
             {
-                return false;
-            }
-            else
-            {
-                DateTime tempDt;
-                if (DateTime.TryParseExact(dto.DTWNGHASEI, "yyyy/M/d H:m:s",
-                    DateTimeFormatInfo.InvariantInfo, System.Globalization.DateTimeStyles.None, out tempDt))
+                L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+                var list = l0Context.ECareService.GetECareList(dto.CdKaisya, dto.CDTENPO, dto.CDVCL.Value, dto.CDCSTMR.Value);
+                if (list.Count > 0)
                 {
-                    warningbi = tempDt;
-                }
-                else
-                {
-                    //ワーニング日時を日付変換できなかったらfalse
-                    return false;
+                    return true;
                 }
             }
-
-            //最新入庫日と6ヶ月前の日時で新しい方を取得
-            DateTime saisinbi;
-            if (string.IsNullOrWhiteSpace(dto.DDSAISINNK))
-            {
-                //最新入庫日が無かったら6ヶ月前
-                saisinbi = DateTime.Today.AddMonths(-6);
-            }
-            else
-            {
-                DateTime tempDt;
-                if (DateTime.TryParse(dto.DDSAISINNK, out tempDt))
-                {
-                    if (tempDt >= today.AddMonths(-6))
-                    {
-                        //最新入庫日が6ヶ月前より新しかったら、最新日は入庫日
-                        saisinbi = tempDt;
-                    }
-                    else
-                    {
-                        saisinbi = today.AddMonths(-6);
-                    }
-                }
-                else
-                {
-                    saisinbi = today.AddMonths(-6);
-                }
-            }
-
-            //最新日よりワーニング日付が新しかったらtrue
-            if (saisinbi < warningbi)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
-        }
-
-        /// <summary>
-        /// 登録ＮＯ業態コードを表示用に変換する。
-        /// </summary>
-        /// <param name="gyoutaiCd"></param>
-        /// <returns></returns>
-        private string ConvertGyotaiCd(string gyoutaiCd)
-        {
-            return Strings.StrConv(gyoutaiCd, VbStrConv.Wide | VbStrConv.Hiragana, 0x411);
-        }
-
-        /// <summary>
-        /// フレームＮＯを先頭2文字空白+前方0埋め7桁に変換する。
-        /// </summary>
-        /// <param name="frameNo"></param>
-        /// <returns></returns>
-        private string ConvertFrameNo(string frameNo)
-        {
-            if (frameNo == null)
-            {
-                return string.Empty;
-            }
-            return "  " + frameNo.Trim().PadLeft(7, '0');
-        }
-
-        /// <summary>
-        /// OmotenashiSyaryoServiceでおもてなし_車両基本を作成してもらい、設定された車両IDをdto.CDVCLへ格納する
-        /// </summary>
-        /// <param name="dto"></param>
-        private void CreateSyaryo(GetReservationBatchDTO dto)
-        {
-            if (!dto.CDCSTMR.HasValue)
-            {
-                return;
-            }
-
-            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
-            OmotenashiSyaryoModel syaryoModel = new OmotenashiSyaryoModel()
-            {
-                CdVcl = 0,
-                CdCstmr = dto.CDCSTMR.Value,
-                CdKaisya = dto.CdKaisya ?? string.Empty,
-                CdNorikusi = dto.CDNORIKUSI ?? string.Empty,
-                KjRikusim = dto.KJRIKUSIM ?? string.Empty,
-                KbNosyasyu = dto.KBNOSYASYU ?? string.Empty,
-                CdNogyotai = dto.CDNOGYOTAI ?? string.Empty,
-                CdNogyotaid = ConvertGyotaiCd(dto.CDNOGYOTAI ?? string.Empty),
-                NoNoseiri = dto.NONOSEIRI ?? string.Empty,
-                MjSyamei = dto.MJSYAMEI ?? string.Empty,
-                MjColor = dto.CDCOLOR != null ? ChangeUtility.ChangeColorName(dto.CDCOLOR) : string.Empty,
-                DdSyotoro = dto.DDSYODOTOR != null ? (DateTime?)DateTime.Parse(dto.DDSYODOTOR): null,
-                CdHankaisy = dto.CDHANKAISY ?? string.Empty,
-                CdHantenpo = dto.CDHANTENPO ?? string.Empty,
-                MjFramekat = dto.MJFRAMEKAT ?? string.Empty,
-                NoFrame = ConvertFrameNo(dto.NOFRAME),
-                KbSyutoku = strKbSyutokuKikan,
-            };
-            l0Context.OmotenashiSyaryoService.CreateUpdate(syaryoModel);
-            dto.CDVCL = syaryoModel.CdVcl;
+            return false;
         }
 
         /// <summary>

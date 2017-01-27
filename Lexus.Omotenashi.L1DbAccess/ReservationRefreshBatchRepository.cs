@@ -54,17 +54,10 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",S.CD_YOYAKU NO_YOYAKUID");                                      //来店予定DB.予約ID
             sb.AppendLine(",S.DT_YOYAKU DD_YOTEI");                                         //来店予定DB.来店日付
             sb.AppendLine(",S.CD_OKYAKU");                                                  //来店予定DB.お客様コード
+            sb.AppendLine(",S.CD_VCL");                                                     //来店予定DB.車両ID
+            sb.AppendLine(",S.CD_CSTMR");                                                   //来店予定DB.顧客ID
             sb.AppendLine(",KF.DD_SEINEN");                                                 //顧客付加DB.生年月日
-            sb.AppendLine(",KF.KB_SEIBETU");                                                //顧客付加DB.性別
-            sb.AppendLine(",KF.NO_KEITAI");                                                 //顧客付加DB.携帯電話番号
             sb.AppendLine(",FF.DD_SEINEN2 FMLBTHCNT");                                      //家族DB.生年月日
-            sb.AppendLine(",SR22.MJ_FRAMEKAT");                                             //車両基本DB.フレーム型式
-            sb.AppendLine(",SR22.NO_FRAME");                                                //車両基本DB.フレームＮＯ
-            sb.AppendLine(",SF.CD_HANKAISY");                                               //車両付加DB.販売会社
-            sb.AppendLine(",SF.CD_HANTENPO");                                               //車両付加DB.販売店舗コード
-            sb.AppendLine(",SF.MJ_SIYOSYA");                                                //車両付加DB.使用者
-            sb.AppendLine(",SF.DD_SAISINNK");                                               //車両付加DB.最新入庫日
-            sb.AppendLine(",ECARE.DT_WNGHASEI");                                            //ｅケアＷＮＧＤＢ.WNG発生日時
             sb.AppendLine(",CY.KB_KYAYOBI1");                                               //顧客メモDB.顧客予備区分１
             sb.AppendLine(",CY.KB_KYAYOBI2");                                               //顧客メモDB.顧客予備区分２
             sb.AppendLine(",CY.KB_KYAYOBI3");                                               //顧客メモDB.顧客予備区分３
@@ -76,12 +69,9 @@ namespace Lexus.Omotenashi.L1DbAccess
             sb.AppendLine(",CY.KB_KYAYOBI9");                                               //顧客メモDB.顧客予備区分９
             sb.AppendLine(",CY.KB_KYAYOB10");                                               //顧客メモDB.顧客予備区分１0
             sb.AppendLine(" FROM TVWL101T S ");
-            sb.AppendLine(" LEFT JOIN TBAZ017M@ai21j SR22 ON SR22.CD_KAISYA=S.CD_KAISYA AND SR22.CD_NORIKUSI=S.CD_NORIKUSI AND SR22.KB_NOSYASYU=S.KB_NOSYASYU AND SR22.CD_NOGYOTAI=S.CD_NOGYOTAI AND SR22.NO_NOSEIRI=S.NO_NOSEIRI");
             sb.AppendLine(" LEFT JOIN TBAZ001M@ai21j KF ON KF.CD_KAISYA=S.CD_KAISYA AND KF.CD_OKYAKU=S.CD_OKYAKU");
             sb.AppendLine(" LEFT JOIN TBAZ015M@ai21j CY ON CY.CD_KAISYA=S.CD_KAISYA AND CY.CD_OKYAKU=S.CD_OKYAKU");
-            sb.AppendLine(" LEFT JOIN TBAZ018M@ai21j SF ON SF.CD_KAISYA=S.CD_KAISYA AND SF.CD_OKYAKU=S.CD_OKYAKU AND SF.CD_NORIKUSI=S.CD_NORIKUSI AND SF.KB_NOSYASYU=S.KB_NOSYASYU AND SF.CD_NOGYOTAI=S.CD_NOGYOTAI AND SF.NO_NOSEIRI=S.NO_NOSEIRI");
             sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,CD_OKYAKU,COUNT(DD_SEINEN) DD_SEINEN2 FROM TBAZ016M@ai21j GROUP BY CD_KAISYA,CD_OKYAKU) FF ON FF.CD_KAISYA=S.CD_KAISYA AND FF.CD_OKYAKU=S.CD_OKYAKU");
-            sb.AppendLine(" LEFT JOIN (SELECT CD_KAISYA,MJ_FRAMEKAT,NO_FRAME,MAX(DT_WNGHASEI) DT_WNGHASEI FROM TVWL901T GROUP BY CD_KAISYA,MJ_FRAMEKAT,NO_FRAME) ECARE ON ECARE.CD_KAISYA=S.CD_KAISYA AND ECARE.MJ_FRAMEKAT=SR22.MJ_FRAMEKAT AND ECARE.NO_FRAME = SR22.NO_FRAME");
 
             sb.AppendLine(" WHERE S.CD_KAISYA=:CD_Kaisya AND S.CD_TENPO=:CD_Tenpo");
             sb.AppendLine(" AND S.DT_YOYAKU >= :DD_NowDate1 ");
