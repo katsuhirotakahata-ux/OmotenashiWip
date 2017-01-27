@@ -60,6 +60,9 @@ namespace Lexus.Omotenashi.L1Biz.Service
         // ステータス編集用定義
         const string strStatusRaitenyotei = "01";
 
+        // データ取得先区分定義
+        const string strKbSyutokuKikan = "1";
+
         #endregion
 
         public GetReservationBatchService(L1ServiceContext serviceContext)
@@ -808,6 +811,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 CdHantenpo = dto.CDHANTENPO ?? string.Empty,
                 MjFramekat = dto.MJFRAMEKAT ?? string.Empty,
                 NoFrame = ConvertFrameNo(dto.NOFRAME),
+                KbSyutoku = strKbSyutokuKikan,
             };
             l0Context.OmotenashiSyaryoService.CreateUpdate(syaryoModel);
             dto.CDVCL = syaryoModel.CdVcl;
