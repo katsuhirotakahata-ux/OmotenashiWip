@@ -1,117 +1,199 @@
-.popupContentsArea{
+/*=======================================================
+popup */
+.popup{
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 470px;
+    background-color: #4c4c4c;
+    border-radius: 20px;
+    box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.5) 0px 4px 10px 2px;
     border-style: solid;
-    border-width: 2px;
-    border-color: rgb(255, 255, 255);
-    background-image: -moz-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-    background-image: -webkit-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-    background-image: -ms-linear-gradient( 90deg, rgb(95,95,95) 0%, rgb(152,152,152) 45%, rgb(208,208,208) 70%);
-    /*opacity: 0.451;
-    position: absolute;
-    left: 707px;
-    top: 277px;*/
-    width: 501px;
-    height: 350px;
+    border-width: 5px;
+    border-color: #a6a6a6;
+    
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex-direction: column; /* Safari */
+    flex-direction:         column;
+    z-index:51;
 }
 
+/*=======================================================
+popupHeader */
 .popupHeader{
-    background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-    background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-    background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-    width: 501px;
-    height: 50px;
-    text-align:center;
-    line-height:50px;
+    background: url("../Image/SC3AX0010/idg_gradient_title.png") repeat-x rgb(51, 51, 51); 
+    height: 53px; 
+    line-height: 53px; 
+    max-height: 53px;
+    text-align: center; 
+    color: #ffffff; 
+    overflow: hidden;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    -webkit-flex: 1;
+    -ms-flex: 1;
+}
+
+/*=======================================================
+popupContentsArea */
+.popupContentsArea{
+    width: 100%;
+    height: 500px;
+    text-align: center;
+    -webkit-flex: 2;
+    -ms-flex: 2;
+    
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    justify-content: center;
 }
 
 .popupInputArea{
-    border-style: solid;
-    border-width: 1px;
-    border-color: rgb(0, 0, 0);
-    border-radius: 3px;
-    background-image: -moz-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
-    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    /*position: absolute;
-    left: 730px;
-    top: 336px;*/
-    width: 455px;
-    height: 268px;
-    margin: 22px auto 22px auto;
+    width: 100%;
+    height: 100%;
+    
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex-direction: column; /* Safari */
+    -ms-flex-direction:     column;
 }
 
-.inputRow {
-    display: flex;
+.inputRow{
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
+    -webkit-flex: 1;
+    -ms-flex: 1;
+    -webkit-align-items: center;
+    -ms-align-items:     center;
+    align-items:         center;
+    min-height: 50px;
+}
+
+.inputRow li{
+    margin-left: 10px;
+    display: -webkit-flex; /* Safari */
+    display: -ms-flexbox;
 }
 
 .inputTitle{
-    width: 83px;
-    height: 45px;
+    width: 250px;
+    height: 50px;
     line-height: 50px;
-    font-size: 17px;
-    margin-left:22px;
+    text-align: left;
 }
 
 .inputLabel{
     width: 500px;
-    height: 50px;
-    margin-left: 22px;
-    font-size: 24px;
+    height: 60px;
+    margin-right: 5px;
+    font-size: 45px;
+    text-align: left;
 }
 
 .inputTxt{
-    border-style: solid;
-    border-width: 1px;
-    border-radius: 4px;
-    background-color:  rgba(255, 255, 255, 0.85);
-    width: 356px;
-    height: 34px;
-    margin-left: -25px;;
-    font-size: 18px;
-    margin-top:6px;
+    width: 741px;
+    height: 60px;
+    margin-right: 5px;
+    font-size: 45px;
+    text-align: left;
 }
 
-.popupFooterButton{
-    border-style: solid;
-    border-width: 1px;
-    border-color: rgb(0, 59, 79);
-    border-radius: 5px;
-    background: url('../Image/SC9L20115/button_blue.png') no-repeat;
-    background-size: 102% 102%;
-    box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    width: 201px;
-    height: 44px;
+.inputBtn{
+    width: 240px;
+    height: 60px;
+    line-height: 60px;
     text-align: center; 
     color: #ffffff;
-    line-height:44px;
-    font-size:21px;
+    box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    background-color: rgb(208, 206, 206);
+    color: rgb(184, 134, 11);
+    border-radius: 10px;
 }
 
-.popupFooter {
-    margin-left: 22px;
-    margin-top: 20px;
+.active{
+    background-color: #ffd966;
 }
 
-#popupOk{
-    margin-left: 12px;
-}
-
-#NonNotifyType{
-    background-image:url('../Image/SC9L20115/dropdown3.png');
-    background-size:100% 100%;
-    background-color:  rgba(255, 255, 255, 0.5);
-    width: 356px;
-    height:34px;
-    margin-left:-25px;
-    margin-top:6px;
+#NonNotifyType {
+    width: 741px;
+    height: 60px;
+    font-size: 45px;
+    position: absolute;
+    float: left;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding: 10px 58px 5px 10px;
+    background: transparent;
     border: none;
-    font-size:18px;
-    border-radius:  3px;
-    padding:2px 56px 2px 3px;
 }
 
 select::-ms-expand {
-	display: none;
+    display: none;
+}
+
+.NonNotifyType-txt {
+    font-size: 38px;
+    width: 683px;
+    padding: 5px;
+    background-color: #ffffff;
+}
+
+.NonNotifyType-btn {
+    font-size: 38px;
+    height: 58px;
+    width: 58px;
+    text-align: center;
+    color: #000000;
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #001ca8), color-stop(0.00, #2476ff));
+    background: -webkit-linear-gradient(#2476ff, #001ca8);
+    background: -ms-linear-gradient(#2476ff, #001ca8);
+    background: linear-gradient(#2476ff, #001ca8);
+}
+
+/*=======================================================
+popupFooter */
+.popupFooter{
+    width: 100%;
+    height: 50px;
+    max-height: 50px;
+    text-align: center;
+    text-shadow: 0px 0px 2px rgba(0,0,0,0.5);
+    margin: 10px 0px 10px 0px;
+    -webkit-flex: 1;
+    -ms-flex: 1;
+}
+
+.popupFooterBtnArea{
+    display: inline-block;
+}
+
+.popupFooterButton{
+    width: 358px;
+    height: 50px;
+    background-color: #2a538d;
+    box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -webkit-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    -moz-box-shadow:rgba(0, 0, 0, 0.2) 0px 4px 10px 2px;
+    border-radius: 10px;
+    float: left;
+    line-height: 50px;
+    text-align: center; 
+    color: #ffffff;
+    
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(1.00, #001ca8), color-stop(0.00, #2476ff));
+    background: -webkit-linear-gradient(#2476ff, #001ca8);
+    background: -ms-linear-gradient(#2476ff, #001ca8);
+    background: linear-gradient(#2476ff, #001ca8);
+}
+
+#popupOk{
+    margin-left: 25px;
 }
 
 #SC9L20124_Loading {
@@ -124,6 +206,7 @@ select::-ms-expand {
     opacity: 0.6;
     background-color: black;
     -webkit-tap-highlight-color: #000000;
+    border-radius: 20px;
 }
 .closebtn{
     position: absolute;
