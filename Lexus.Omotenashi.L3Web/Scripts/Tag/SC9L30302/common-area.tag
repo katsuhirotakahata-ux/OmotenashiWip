@@ -157,7 +157,7 @@
         position: relative;
         text-align: center;
         z-index: 2;
-      width:35px;
+      width:50px;
       height:30px;
     }
     /* 満席 */
@@ -280,7 +280,7 @@
                         <chip rttId="{id}" chipno="{chipNo}" idVehicle="{idVehicle}" areaCd="{parent.areaCd}"></chip>
                     </div>
                     <div if="{teaRequire == '0' && teaServing == '1' && parent.area.category != '02' && parent.area.category != '03'}">
-                        <large-chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></large-chip>
+                        <large-chip rttId="{id}" chipno="{chipNo}" idVehicle="{idVehicle}" areaCd="{parent.areaCd}"></large-chip>
                     </div>
                 </div>
             </div>
@@ -733,7 +733,8 @@ self._onDrop = function(eventArg) {
             prev: data.areaCd,
             next: self.areaCd,
             tsiji: (self.app.areas[data.areaCd].category == '02' || self.app.areas[data.areaCd].category == '03') &&
-                   (self.app.areas[self.areaCd].category != '02' && self.app.areas[self.areaCd].category != '03')
+                   (self.app.areas[self.areaCd].category != '02' && self.app.areas[self.areaCd].category != '03'),
+            idVehicle: data.idVehicle
         };
 
         if (!L3Common.isNullOrEmpty(result)) {

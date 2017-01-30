@@ -697,25 +697,44 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 return 10;
             }
         }
-
         /// <summary>
         /// 退店登録API呼び出し
         /// </summary>
         /// <param name="ck"></param>
         /// <param name="ro"></param>
         /// <returns></returns>
-        public int RegistOutside(CommonKey ck, RegistOutside ro)
+        public int RegistOutside(CommonKey ck, RegistOutside ro, RegistDeliveredCar ve, bool nousya)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
+            string param = string.Format("rtt:{0}, chipNo:{1}, cstmrId:{2}, idVehicle:{3}, delivery:{4}", ro.RttCd, ro.ChipNo, ro.CstmrCd, ve.VclCd, nousya);
 
+            // 退店登録
+            var ret = ServiceContext.visitorTenpoOut.Set(ck, ro);
+            if (ret != ReturnCode.SUCCESS)
+            {
+                throw new ApplicationException(string.Format("Set Visitor TenpoOut Err " + param));
+            }
+
+            // 納車登録
+            if (nousya == true && ve.VclCd != 0)
+            {
+                ret = ServiceContext.vehicleDelivery.Set(ck, ve);
+                if (ret != ReturnCode.SUCCESS)
+                    throw new ApplicationException(string.Format("Set Vehicle Delivery Err " + param));
+            }
+
+            // 通知送信
             if (ret == ReturnCode.SUCCESS)
             {
+                // 退店通知
                 ServiceContext.L3PushNotify.SendNotifyVisitorTenpoOut(FUNC_ID, ck, ro.RttCd, ro.ChipNo, ro.CstmrCd, ro.ExistKbn);
-                Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "TenpoOut parms[rtt:" + ro.RttCd + " chipNo:" + ro.ChipNo + " cstmr:" + ro.CstmrCd + "]"));
-                Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
-                return ReturnCode.SUCCESS;
+
+                // 納車通知
+                if (nousya == true) 
+                {
+                    ServiceContext.L3PushNotify.SendNotifyVehicleDelivery(FUNC_ID, ck, ve.VclCd);
+                }
             }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
@@ -728,14 +747,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="va"></param>
         /// <returns></returns>
-        public int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd)
+        public int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd, decimal? vehicle)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
             var ret = ServiceContext.VisitorAreaSetPosi.Set(ck, va);
             if (ret == ReturnCode.SUCCESS)
             {
                 // 人エリア移動通知
-                ServiceContext.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, ck, va.RttCd, va.ChipNo, prevTAreaCd, va.TAreaCd);
+                ServiceContext.L3PushNotify.SendNotifyVisitorPos(FUNC_ID, ck, va.RttCd, vehicle, va.ChipNo, prevTAreaCd, va.TAreaCd);
                 Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserId, "Visitor Move prevTArea[" + prevTAreaCd + "] -> nextTArea[" + va.TAreaCd + "]"));
                 Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
                 return ReturnCode.SUCCESS;

@@ -657,7 +657,7 @@ var closePopUpTeicyaJisseki;
          * @param {string} area - 移動先店内エリアCD
          * @return {Deferred}
          */
-        self.moveVisitor = function (aId, aChipNo, aPrev, aNext, aTsiji) {
+        self.moveVisitor = function (aId, aChipNo, aPrev, aNext, aTsiji, aIdVehicle) {
             // お客様位置登録API実行
             var p = self.post(L30302Model.Setting.Action.MoveVisitor,
                 {
@@ -665,7 +665,8 @@ var closePopUpTeicyaJisseki;
                     prev: aPrev,
                     next: aNext,
                     chipNo: aChipNo,
-                    tsiji: aTsiji
+                    tsiji: aTsiji,
+                    idVehicle: aIdVehicle
                 });
             return p;
         };
@@ -881,12 +882,14 @@ var closePopUpTeicyaJisseki;
          * @param {number} aChipNo - チップNo
          * @param {number} cstmr - 顧客ID
          */
-        self.registOutside = function (rttId, aChipNo, cstmr) {
+        self.registOutside = function (rttId, aChipNo, cstmr, vehicle, isNousya) {
             var p = self.post(L30302Model.Setting.Action.RegistOutside,
                 {
                     id: rttId,
                     chipNo: aChipNo,
-                    cstmrId: cstmr
+                    cstmrId: cstmr,
+                    idVehicle : vehicle, 
+                    nousya: isNousya
                 });
             return p;
         };
@@ -1254,45 +1257,45 @@ $(function () {
         pushData.forEach(function (elm) {
             biz.log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para);
             switch (elm.id) {
-                case L30302.NOTIFY_ID.ids.SC_SCHEDULE_SET_VISITOR:          // SC在店設定変更通知
+                case 4180:                                                  // SC在店設定変更通知：SC_SCHEDULE_SET_VISITOR
                     var p = biz.getSchedule();
                     break;
-                case L30302.NOTIFY_ID.ids.TENPO_AREA_FULL_VISITOR:          // 満席通知
+                case 4130:                                                  // 満席通知：TENPO_AREA_FULL_VISITOR
                     var area = L30302.NOTIFY_ID.props.tAreaCd;
                     if (area in elm.para) {
                         updateArea(elm.para[area]);
                     }
                     break;
-                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_OUT_VISITOR:        // 退店通知
-                case L30302.NOTIFY_ID.ids.VISITOR_INCOMING:                 // 来店通知
+                case 4120:        　　　　　　　　　　　　　　　　　　     // 退店通知：VISITOR_TENPO_OUT_VISITOR
+                case 4200:                                                  // 来店通知：VISITOR_INCOMING
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
                         updateAreaWithRtt(rttCd, true);
                     }
                     break;
-                case L30302.NOTIFY_ID.ids.VISITOR_SET_SC_VISITOR:           // 担当者通知
-                case L30302.NOTIFY_ID.ids.VISITOR_TODO:                     // TODO通知
-                case L30302.NOTIFY_ID.ids.BEFORE_COMPLETE_TASK:             // 作業完了直前通知
-                case L30302.NOTIFY_ID.ids.VISITOR_MODIFY_USER:              // 使用者変更通知
-                case L30302.NOTIFY_ID.ids.VISITOR_MODIFY_PERSON:            // 本人変更通知
+                case 4010:             　                                   // 担当者通知        ：VISITOR_SET_SC_VISITOR
+                case 4070:             　                                   // TODO通知          ：VISITOR_TODO
+                case 4060:             　                                   // 作業完了直前通知  ：BEFORE_COMPLETE_TASK
+                case 4210:                                                  // 使用者変更通知    ：VISITOR_MODIFY_USER
+                case 4240:                                                  // 本人変更通知      ：VISITOR_MODIFY_PERSON
                 //case L30302.NOTIFY_ID.ids.SAGYO_UPDATE_CUSTOMER:          // 作業状況通知
-                case L30302.NOTIFY_ID.ids.FACE_PHOTO_BIND:                  // 顔写真紐づけ通知
-                case L30302.NOTIFY_ID.ids.DELIVERY_TIME_CHANGE:             // 引渡時間変更通知
-                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_TABLE:              // テーブルNo変更通知
-                case L30302.NOTIFY_ID.ids.VISITOR_CHIP_COPY_VISITOR:        // チップコピー通知
-                case L30302.NOTIFY_ID.ids.TEICYA_VISITOR:                   // 呈茶通知
-                case L30302.NOTIFY_ID.ids.NOSYA_REGISTER_CUSTOMER:          // 納車通知
-                case L30302.NOTIFY_ID.ids.NOSYA_CANCEL_CUSTOMER:            // 納車キャンセル通知
-                case L30302.NOTIFY_ID.ids.VISITOR_NOT_NOTIFY:               // 非通知設定
-                case L30302.NOTIFY_ID.ids.VISTOR_INFO_CHANGE_VISITOR_DETAL: // 顧客詳細変更通知
+                case 4140:                                                  // 顔写真紐づけ通知  ：FACE_PHOTO_BIND
+                case 4080:          　　　　　　　　　　　　　　　　　　   // 引渡時間変更通知  ：DELIVERY_TIME_CHANGE
+                case 4160:                                                  // テーブルNo変更通知：VISITOR_TENPO_TABLE
+                case 4150:                                                  // チップコピー通知　：VISITOR_CHIP_COPY_VISITOR
+                case 4020:                                                  // 呈茶通知          ：TEICYA_VISITOR
+                case 4090:                                                  // 納車通知          ：VEHICLE_DELIVERY
+                //case L30302.NOTIFY_ID.ids.NOSYA_CANCEL_CUSTOMER:          // 納車キャンセル通知
+                case 4220:           　　　　　　　　　　　　　　　　　    // 非通知設定　　　　：VISITOR_NOT_NOTIFY
+                case 4250:                                                  // 顧客詳細変更通知　：VISTOR_INFO_CHANGE_VISITOR_DETAL
                     // 来店通知IDからエリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
                         updateAreaWithRtt(rttCd, false);
                     }
                     break;
-                case L30302.NOTIFY_ID.ids.VISITOR_RECEPTION:                // 来店受付通知
+                case 2030:                                                  // 来店受付通知：VISITOR_RECEPTION
                     // 来店通知IDから移動先エリアを探索し更新
                     if (L30302.NOTIFY_ID.props.rttCd in elm.para) {
                         var rttCd = elm.para[L30302.NOTIFY_ID.props.rttCd];
@@ -1303,9 +1306,8 @@ $(function () {
                             }
                         }
                     }
-
                     break;
-                case L30302.NOTIFY_ID.ids.VISITOR_TENPO_POSITION:       // 人エリア移動通知
+                case 4030:                                                   // 人エリア移動通知：VISITOR_TENPO_POSITION
                     // 移動元・移動先の2エリアを更新
                     var prev = L30302.NOTIFY_ID.props.movePrevTenpoArea;
                     if (prev in elm.para) {
@@ -1390,7 +1392,7 @@ $(function () {
      * @event {RegistOutside}
      */
     app.ev.on(L30302.API.REGIST_OUTSIDE, function (data) {
-        var p = biz.registOutside(data.rttId, data.chipNo, data.cstmr);
+        var p = biz.registOutside(data.rttId, data.chipNo, data.cstmr, data.idVehicle, data.nousya);
         p.done(function (returnCode) {
             if (returnCode == 0) {
             }
@@ -1419,7 +1421,7 @@ $(function () {
             return;
 
         // お客様位置登録API実行
-        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.idVehicle);
         m.done(function (returnCode) {
             if (returnCode == 0) {
             }
@@ -1568,7 +1570,7 @@ $(function () {
                     }
 
                     // お客様位置登録API実行
-                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.idVehicle);
                     m.done(function (returnCode) {
                         if (returnCode == 0) {
                         }
@@ -1585,7 +1587,7 @@ $(function () {
                     gPushQueue.StopMonitor();
 
                     // お客様位置登録API実行
-                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.idVehicle);
                     m.done(function (returnCode) {
                         if (returnCode == 0) {
                             var mp = biz.mergeChip(data.id, data.chipNo, data.next);

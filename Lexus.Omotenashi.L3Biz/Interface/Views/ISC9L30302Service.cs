@@ -52,14 +52,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="ck"></param>
         /// <param name="ro"></param>
         /// <returns></returns>
-        int RegistOutside(CommonKey ck, RegistOutside ro);
+        int RegistOutside(CommonKey ck, RegistOutside ro, RegistDeliveredCar veDelivery, bool nousya);
         /// <summary>
         /// 店内お客様位置登録
         /// </summary>
         /// <param name="ck"></param>
         /// <param name="va"></param>
         /// <returns></returns>
-        int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd);
+        int MoveVisitor(CommonKey ck, VisitorAreaInfo va, string prevTAreaCd, decimal? vehicle);
         /// <summary>
         /// 担当SC紐づけ情報登録
         /// </summary>

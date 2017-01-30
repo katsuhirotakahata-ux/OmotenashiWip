@@ -82,7 +82,17 @@
 
          var text = e.dataTransfer.getData('text')
          var data = JSON.parse(text)
-         self.app.ev.trigger('RegistOutside', data)
+         L3Common.openDialog("確認","車も納車？",
+                            function () {
+                                // 退店
+                                data.nousya = true;
+                                self.app.ev.trigger('RegistOutside', data)
+                            },
+                            function () {
+                                // 退店
+                                self.app.ev.trigger('RegistOutside', data)
+                            });
      }
+     
     </script>
 </outside-button>

@@ -166,7 +166,6 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VISITOR_TODO = 4070,
             #endregion
-
             
             #region お客様詳細画面
             /// <summary>
@@ -235,6 +234,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// 来店通知ID
         /// </summary>
         public const string RTT_CD = "rttCd";
+
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public const string ID_VEHICLE = "idVehicle";
 
         /// <summary>
         /// チップID
@@ -403,7 +407,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         }
 
         #region 人管理に関係するPush通知
-
         /// <summary>
         /// 応対SC紐づけ通知
         /// </summary>
@@ -471,7 +474,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 退店登録時のプッシュ通知送信
         /// </summary>
-        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten)
+        public PushResult SendNotifyVisitorTenpoOut(string funcId, CommonKey cmnKey, 
+                                                    decimal rtt, decimal noChip, decimal cstmrId, string kbTaiten)
         {
             PushNotify.ID pushId;
             PushResult wPush;
@@ -587,7 +591,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="cdTareaPrev">移動元店内エリアコード</param>
         /// <param name="cdTareaNext">移動先店内エリアコード</param>
         /// <returns></returns>
-        public PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext)
+        public PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal? idVehicle, decimal chipNo, string cdTareaPrev, string cdTareaNext)
         {
             if (Util.IsNullOrEmpty(cdTareaPrev) || Util.IsNullOrEmpty(cdTareaNext))
                 return new PushResult(PushNotify.PARA_ERR);
@@ -622,7 +626,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// お客様詳細画面の更新ボタン押下時
         /// </summary>
-        public PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea)
+        public PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea, decimal? idVehicle)
         {
             PushResult ret = new PushResult();
 
@@ -632,7 +636,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             // 人管理画面へ通知送信
             PushNotify.ID pushId = PushNotify.ID.VISTOR_INFO_CHANGE_VISITOR_DETAL;
-            PushResult wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt);
+            PushResult wPush = SendNotifyCommon(pushId, funcId, cmnKey, rtt, idVehicle);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);
 
@@ -833,12 +837,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <summary>
         /// 共通通知処理
         /// </summary>
-        private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonKey cmnKey, decimal? rtt = null)
+        private PushResult SendNotifyCommon(PushNotify.ID pushId, string funcId, CommonKey cmnKey, decimal? rtt = null, decimal? idVehicle = null)
         {
             // 送信パラメータ追加
             Dictionary<string, string> param= GetCommonParameter(cmnKey);
-            if (rtt != null)
+
+            // 来店通知ID
+            if (rtt != null)    
+            {
                 param[PushNotify.RTT_CD] = rtt.ToString();
+            }
+
+            // 車両ID
+            if (idVehicle != null) 
+            {
+                param[PushNotify.ID_VEHICLE] = idVehicle.ToString();
+            }
 
             // プッシュ通知送信
             return SendNotify(pushId,funcId,  cmnKey, param);

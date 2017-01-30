@@ -185,7 +185,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="cdRtt"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        public string CommitFinally(string cdKaisya, string cdTenpo, decimal rttId, string befTArea, string aftTArea)
+        public string CommitFinally(string cdKaisya, string cdTenpo, decimal rttId, string befTArea, string aftTArea, decimal idVehicle)
         {
             RetCode rc = RetCode.None;
 
@@ -195,7 +195,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 return "メインチップ顧客変更失敗";
 
             // 各画面に通知送信
-            rc = Notify(cdKaisya, cdTenpo, rttId, befTArea, aftTArea);
+            rc = Notify(cdKaisya, cdTenpo, rttId, befTArea, aftTArea, idVehicle);
             if (rc != RetCode.None)
                 return "通知失敗";
 
@@ -210,7 +210,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="cdRtt"></param>
         /// <param name="chipNo"></param>
         /// <returns></returns>
-        private RetCode Notify(string cdKaisya, string cdTenpo, decimal rttId, string befTArea, string aftTArea)
+        private RetCode Notify(string cdKaisya, string cdTenpo, decimal rttId, string befTArea, string aftTArea, decimal idVehicle)
         {
             RetCode ret = RetCode.None;
             try
@@ -220,7 +220,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 cmnKey.TenpoCd = cdTenpo;
                 L3ServiceContext l3ServiceContent = new L3ServiceContext(FUNC_ID);
                 Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, UserInfo.CdSyain, "Visitor Move prevTArea[" + befTArea + "] -> nextTArea[" + aftTArea + "]"));
-                l3ServiceContent.L3PushNotify.SendNotifyVisitorDetailUpDate(FUNC_ID, cmnKey, rttId, befTArea, aftTArea);
+                l3ServiceContent.L3PushNotify.SendNotifyVisitorDetailUpDate(FUNC_ID, cmnKey, rttId, befTArea, aftTArea, idVehicle);
             }
             catch (Exception ex)
             {

@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="cdTareaPrev"></param>
         /// <param name="cdTareaNext"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal chipNo, string cdTareaPrev, string cdTareaNext);
+        PushResult SendNotifyVisitorPos(string funcId, CommonKey ck, decimal rttId, decimal? idVehicle, decimal chipNo, string cdTareaPrev, string cdTareaNext);
         /// <summary>
         /// TODO通知
         /// </summary>
@@ -96,7 +96,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="befTArea"></param>
         /// <param name="aftTArea"></param>
         /// <returns></returns>
-        PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea);
+        PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea, decimal? idVehicle);
         /// <summary>
         /// 車両エリア更新
         /// </summary>

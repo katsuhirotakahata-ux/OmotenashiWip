@@ -348,7 +348,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="tsiji"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveVisitor(string id, string chipNo, string prev, string next, string tsiji)
+        public ActionResult MoveVisitor(string id, string chipNo, string prev, string next, string tsiji, decimal? idVehicle)
         {
             var func = new Func<ActionResult>(() =>
             {
@@ -359,7 +359,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.ChipNo = Int32.Parse(chipNo);
                 va.TAreaCd = next;
                 va.TSijiFlag = Boolean.Parse(tsiji);
-                var ret = Context.SC9L30302.MoveVisitor(ck, va, prev);
+                var ret = Context.SC9L30302.MoveVisitor(ck, va, prev, idVehicle);
 
                 return Json(ret);
             });
@@ -372,24 +372,39 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <param name="chipNo"></param>
+        /// <param name="cstmrId"></param>
+        /// <param name="idVehicle"></param>
+        /// <param name="delivery"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistOutside(string id, string chipNo, string cstmrId)
+        public ActionResult RegistOutside(string id, string chipNo, string cstmrId, string idVehicle, bool nousya)
         {
+            string param = string.Format("rtt:{0}, chipNo:{1}, cstmrId:{2}, idVehicle:{3}, delivery:{4}", id, chipNo, cstmrId, idVehicle, nousya);
+
             var func = new Func<ActionResult>(() =>
             {
+
                 var ck = CreateCommonKey();
 
+                // 退店
                 var outsideInfo = new RegistOutside();
                 outsideInfo.RttCd = Decimal.Parse(id);
                 outsideInfo.ChipNo = Decimal.Parse(chipNo);
                 outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
                 outsideInfo.ExistKbn = "1";
-                var ret = Context.SC9L30302.RegistOutside(ck, outsideInfo);
 
+                // 納車
+                RegistDeliveredCar veDelivery = new RegistDeliveredCar();
+                decimal idvehicle = 0;
+                decimal.TryParse(idVehicle, out idvehicle);
+                veDelivery.VclCd = idvehicle;
+                veDelivery.ZaitenKbn = L3Constant.DB.KB_VCZAITEN.DELIVERY;
+
+                var ret = Context.SC9L30302.RegistOutside(ck, outsideInfo, veDelivery, nousya);
+                
                 return Json(ret);
             });
-            return Wrapper(func);
+            return Wrapper(func, param);
         }
 
         /// <summary>
@@ -750,20 +765,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// </summary>
         /// <param name="action"></param>
         /// <returns></returns>
-        private ActionResult Wrapper(Func<ActionResult> action)
+        private ActionResult Wrapper(Func<ActionResult> action, string param = "")
         {
-            var ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, action.Method.Name));
-
             try
             {
+                var watch = Stopwatch.StartNew();
+                Log.Trace("Set Begin. " + string.Format("kaisya:{0}, tenpo{1}, user:{2}, {3}"
+                                                       , UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), this.Context.UserId, param));
+
                 Context.Start();
 
                 var ret = action();
 
                 Context.Success();
 
-                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, action.Method.Name));
+                Log.Trace(string.Format("Set End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
                 return ret;
             }
             catch (ArgumentException ex)

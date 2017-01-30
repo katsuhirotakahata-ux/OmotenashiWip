@@ -41,7 +41,7 @@ var L30303Const;
         Setting: {                       /* 設定           */
             cdKaisya: '',                /* 会社コード     */
             cdTenpo: '',                 /* 店舗コード     */
-            idVehicle: -1,               /* 車両ID         */
+            idVehicle: null,             /* 車両ID         */
             idCustomer: -1,              /* 顧客ID         */
             idCustomerChip: -1,          /* 顧客ID(チップ) */
             idRtt: -1,                   /* 来店通知ID     */
@@ -285,6 +285,7 @@ var L30303Const;
                     'rttId': L30303Model.Setting.idRtt,
                     'befTArea': L30303Model.commitAreaInfo.befTArea,
                     'aftTArea': L30303Model.commitAreaInfo.aftTArea,
+                    'idVehicle': L30303Model.params.idVehicle
                 },
                 success: function (data) {
                     dfd.resolve();
