@@ -232,11 +232,12 @@ andon */
 
 #MngBtnAdd{
   background-image: url("../Image/SC9L20115/add.png");
+  background-size:100% 100%;
   position: fixed;
-  left: 1480px;
-  top: 121px;
-  width: 125px;
-  height: 74px;
+  left: 1465px;
+  top: 102px;
+  width: 180px;
+  height: 106px;
 }
 
 #MngBtnCarWash{
@@ -250,26 +251,27 @@ andon */
 
 #MngBtnNofSet{
   background-image: url("../Image/SC9L20115/noNotifySetting.png");
+  background-size:100% 100%;
   position: fixed;
-  left: 1783px;
-  top: 121px;
-  width: 125px;
-  height: 74px;
+  left: 1680px;
+  top: 102px;
+  width: 180px;
+  height: 106px;
 }
 
     #MngBtnNofSet .MngChipTitle {
         word-break:break-all;
-        line-height:25px;
+        line-height:42px;
         margin-top:12px;
     }
 
 .MngChipTitle{
     color: rgb(255, 255, 255);
-    line-height:74px;
+    line-height:108px;
     text-align: center;
     text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.004);
-    font-size: 22px;
-    width: 87px;
+    font-size: 32px;
+    width: 125px;
     height: inherit;
 }
 
@@ -972,17 +974,14 @@ InformationIcon */
 }
 
 .infoIconInformation{
-    background-size: 100% 100%;
     background: url("../Image/SC9L20115/infoicon.png") no-repeat center;
 }
 
 .infoIconVip{
-    background-size: 100% 100%;
     background: url("../Image/SC9L20115/infoIconToku.png") no-repeat center;
 }
 
 .infoIconEcare{
-    background-size: 100% 100%;
     background: url("../Image/SC9L20115/infoIconEcare.png") no-repeat center;
 }
 
@@ -992,7 +991,6 @@ InformationIcon */
 
 .infoIconTodoLarge{
     background: url("../Image/SC9L20115/infoIconTodo.png") no-repeat center;
-    background-size: 100% 100%;
 }
 
 .infoIconBirthday{
@@ -1001,7 +999,6 @@ InformationIcon */
 
 .infoIconBirthdayLarge{
     background: url("../Image/SC9L20115/infoIconBirthday.png") no-repeat center;
-    background-size: 100% 100%;
 }
 
 
