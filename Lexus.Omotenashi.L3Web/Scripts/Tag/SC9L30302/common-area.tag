@@ -157,7 +157,7 @@
         position: relative;
         text-align: center;
         z-index: 2;
-      width:35px;
+      width:50px;
       height:30px;
     }
     /* 満席 */
