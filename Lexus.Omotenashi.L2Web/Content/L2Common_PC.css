@@ -2,13 +2,6 @@
 /*=======================================================
 header */
 .header{
-    width: 1920px;
-	height: 60px;
-    background: -webkit-gradient(linear, left top, left bottom, color-stop(0.00, #000), color-stop(1.00, #303030));
-    background: -webkit-linear-gradient(#000, #303030);
-    background: -ms-linear-gradient(#000, #303030);
-    background: linear-gradient(#000, #303030);
-	position:relative;
 }
 
 .headerLogo{
