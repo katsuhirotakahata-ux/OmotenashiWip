@@ -133,7 +133,7 @@ common */
 }
 
 .tabHeader {
-    width: 297px;
+    width: 350px;
     height: 71px;
     line-height: 70px;
     float: left;
@@ -161,6 +161,7 @@ common */
     .tabHeader.active {
         color: #ffffff;
         background: url("../Image/SC9L20115/tabHeader.png") no-repeat center;
+        background-size:100% 100%;
         /*background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
         background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
         background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);*/

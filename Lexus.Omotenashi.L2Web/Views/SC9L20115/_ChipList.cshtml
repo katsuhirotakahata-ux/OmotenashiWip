@@ -29,28 +29,28 @@
                                 {
                                     foreach (var faceItem in item.FaceImgList)
                                     {
-                                        <img src='@Url.Content(faceItem.MjSkaoimg)' style="width:96px; height:108px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
+                                        <img src='@Url.Content(faceItem.MjSkaoimg)' style="width:115px; height:130px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
                                     }
                                 }
                                 else if (item.FaceImgList.Count <= 5)
                                 {
-                                    <img src='@Url.Content(item.FaceImgList[0].MjSkaoimg)' style="width:96px; height:108px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
+                                    <img src='@Url.Content(item.FaceImgList[0].MjSkaoimg)' style="width:115px; height:130px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
                                     <div class="feceSub">
                                         @for (int i = 1; i < item.FaceImgList.Count; i++)
                                         {   
-                                            <img src='@Url.Content(item.FaceImgList[i].MjSkaoimg)' style="width:48px; height:54px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
+                                            <img src='@Url.Content(item.FaceImgList[i].MjSkaoimg)' style="width:58px; height:65px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
                                         }
                                     </div>
                                 }
                                 else
                                 {
-                                    <img src='@Url.Content(item.FaceImgList[0].MjSkaoimg)' style="width:96px; height:108px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
+                                    <img src='@Url.Content(item.FaceImgList[0].MjSkaoimg)' style="width:115px; height:130px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
                                     <div class="feceSub">
                                         @for (int i = 1; i < 4; i++)
                                         {   
-                                            <img src='@Url.Content(item.FaceImgList[i].MjSkaoimg)' style="width:48px; height:54px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
+                                            <img src='@Url.Content(item.FaceImgList[i].MjSkaoimg)' style="width:58px; height:65px;" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'>
                                         }
-                                        <img src="@Url.Content("~/Image/SC9L20115/FaceMore.png")" style="width:48px; height:54px;"/>
+                                        <img src="@Url.Content("~/Image/SC9L20115/FaceMore.png")" style="width:58px; height:65px;"/>
                                     </div>
                                 }
                             }
