@@ -331,13 +331,24 @@
      * @param {string} code - ステータス区分
      */
     self.getStatusColor = function(code) {
+    
+        // アラートステータスセット
+        self.updateAlertStatus();
+        
+    　　// 退店済
         if (!L3Common.isNullOrEmpty(self.visitor.isTaiten) && self.visitor.isTaiten) {
            return 'L30302-status-complete';
         }
-        self.updateAlertStatus();
+        
+        // サービス、商談、洗車以外は通常とする
+        if ((self.visitor.purposeCode != '10' && 
+             self.visitor.purposeCode != '20' && 
+             self.visitor.purposeCode != '30' )){
+             return 'L30302-status-wait';
+        }
 
+        // 来店目的が商談の場合
         if (code == '30') {
-            // 来店目的が商談の場合
             if (self.app.areas[self.areaCd].category == '04') {
                 return 'L30302-status-normal';
             }
@@ -346,6 +357,12 @@
             }
         }
         else {
+
+            // 作業完了
+            if (self.visitor.vehicleStatus == '31'){
+                return 'L30302-status-complete';
+            }
+                
             if (self.isIncomplete) {
                 // 遅延
                 return 'L30302-status-delay';
@@ -365,13 +382,24 @@
      * TODO警告状態更新
      */
     self.updateAlertStatus = function() {
-        var targetDate = self.visitor.hkDate;
-        if (app.isTakaoka && self.visitor.statusCode == '20' && self.area.category == '03') {
+    　　// 外出時間
+        var targetDate = self.visitor.outsideDate;
+        
+        // 外出がない時は、予約時間
+        if (L3Common.isNullOrEmpty(targetDate)){
+            targetDate = sself.visitor.hkDate;
+        }
+
+        if (app.isTakaoka && self.visitor.purposeCode == '20' && self.app.areas[self.areaCd].category == '03') {
             // 高岳での洗車・外出の場合は戻り時間を納期として利用する
             targetDate = self.visitor.outsideDate;
         }
 
-        if (L3Common.isNullOrEmpty(targetDate)) {
+        // 空以外 or サービスと洗車以外は通常表示
+        if ( L3Common.isNullOrEmpty(targetDate) || 
+            (self.visitor.purposeCode != '10' && self.visitor.purposeCode != '20' ) ||
+            (!L3Common.isNullOrEmpty(self.visitor.isTaiten) && self.visitor.isTaiten)) {
+            
             // 引き渡し予定時間が空の場合は通常表示
             self.isDelayWarning = false;
             self.isIncomplete = false;

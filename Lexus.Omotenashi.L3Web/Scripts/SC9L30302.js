@@ -309,6 +309,12 @@ var closePopUpTeicyaJisseki;
              * @type {decimal}
              */
             this.idVehicle = -1;
+
+            /**
+             * 車両ステータス
+             * @type {decimal}
+             */
+            this.vehicleStatus = '';
             /**
              * 車両
              * @type {string}

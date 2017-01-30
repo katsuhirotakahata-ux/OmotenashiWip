@@ -170,6 +170,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public decimal idVehicle { get; set; }
         /// <summary>
+        /// 車両ステータス
+        /// </summary>
+        public string vehicleStatus { get; set; }
+        /// <summary>
         /// 車両
         /// </summary>
         public string vehicle { get; set; }
@@ -452,6 +456,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                     visitor.outsideDate = null;
 
                 visitor.idVehicle = (decimal)wrapper(row, SC9L30302Repository.CD_VCL, 0m);                                      // 車両ID
+                visitor.vehicleStatus = wrapper(row, SC9L30302Repository.VEHICLE_ST, string.Empty).ToString();                  // 車両ステータス
                 visitor.vehicle = Util.GetShortenVehicleModelName(
                     wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString());                                      // 車種
 

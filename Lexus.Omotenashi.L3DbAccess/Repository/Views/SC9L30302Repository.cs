@@ -239,6 +239,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string DT_UKETSUKE = "DT_UKETSIKE";    // 受付日時 TODO: typo確認
         public const string NO_NOSEIRI = "NO_NOSEIRI";      // 整理番号
         public const string CD_VCL = "CD_VCL";              // 車両ID
+        public const string VEHICLE_ST = "VEHICLE_ST";      // 車両ステータス
         public const string MJ_SYASYU = "MJ_SYASYU";        // 車種
         public const string MJ_COLOR = "MJ_COLOR";          // 色
         public const string CD_MOKUTEKI = "CD_UMOKUTEKI";   // 来店目的コード
@@ -369,7 +370,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.DT_KENTI AS DT_UKETSIKE,
                         L225T.NO_NOSEIRI,
                         L225T.CD_CSTMR,
-                        L225T.KB_ONAJI,     -- お客様名同一フラグ
+                        L225T.KB_ONAJI,                       -- お客様名同一フラグ
                         L225T.KN_OKYAKUSE,
                         L225T.KN_OKYAKUME,
                         L225T.KN_SIYOSEI,
@@ -414,6 +415,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L307T.KB_YOTEI,
                         L307T.KB_KANRYO,
                         
+                        -- 車両ステータス
+                        L306T.CD_STTSWORK AS VEHICLE_ST ,       -- 作業状況
+
+                        -- 顧客情報
                         L010T.CD_CSTMR,
                         L010T.KB_SEX,
                         --L010T.MJ_SKAOIMG,
@@ -462,6 +467,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         TVWL225T L225T
                       ON
                         L310T.CD_RTT = L225T.CD_RTT
+                      LEFT JOIN
+                        TVWL306T L306T
+                      ON
+                            L310T.CD_KAISYA = L306T.CD_KAISYA
+                        AND L310T.CD_TENPO  = L306T.CD_TENPO
+                        AND L310T.CD_RTT    = L306T.CD_RTT
+                        AND L225T.CD_VCL    = L306T.CD_VCL
                       LEFT JOIN
                         TVWL224V L224V
                       ON
