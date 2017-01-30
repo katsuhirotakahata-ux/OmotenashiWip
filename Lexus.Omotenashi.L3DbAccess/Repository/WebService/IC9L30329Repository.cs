@@ -73,7 +73,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("        L225T.KJ_TANSCMEI KJ_TANSCMEI, ");
                 sql.AppendLine("        L225T.KJ_TANSCPMEI KJ_TANSCPMEI, ");
                 sql.AppendLine("        L225T.CD_UMOKUTEKI CD_UMOKUTEKI, ");
-                sql.AppendLine("        L226T.MJ_SKAOIMG MJ_SKAOIMG, ");
+                sql.AppendLine("        L226T.MJ_SSKAOIMG MJ_SKAOIMG, ");
                 sql.AppendLine("        L301T.DT_TJISSEKI DT_TJISSEKI, ");
                 sql.AppendLine("        L010T.MJ_RTMEMO MJ_RTMEMO, ");
                 sql.AppendLine("        L225T.MJ_MEM SYODAN_MEMO,");
