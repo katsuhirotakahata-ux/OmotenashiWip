@@ -277,7 +277,7 @@
                  onscroll="{onScroll}">
                 <div class="L30302-block L30302-visitor" each="{visitors}">
                     <div if="{teaRequire == '1' || teaServing == '0' || area.category == '02' || area.category == '03'}">
-                        <chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></chip>
+                        <chip rttId="{id}" chipno="{chipNo}" idVehicle="{idVehicle}" areaCd="{parent.areaCd}"></chip>
                     </div>
                     <div if="{teaRequire == '0' && teaServing == '1' && parent.area.category != '02' && parent.area.category != '03'}">
                         <large-chip rttId="{id}" chipno="{chipNo}" areaCd="{parent.areaCd}"></large-chip>

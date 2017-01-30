@@ -305,6 +305,11 @@ var closePopUpTeicyaJisseki;
              */
             this.outsideDate = null;
             /**
+             * 車両ID
+             * @type {decimal}
+             */
+            this.idVehicle = -1;
+            /**
              * 車両
              * @type {string}
              */

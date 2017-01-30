@@ -166,6 +166,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public DateTime? hkDate { get; set; }
         /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal idVehicle { get; set; }
+        /// <summary>
         /// 車両
         /// </summary>
         public string vehicle { get; set; }
@@ -443,9 +447,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 else
                     visitor.outsideDate = null;
 
-                // 車種
+                visitor.idVehicle = (decimal)wrapper(row, SC9L30302Repository.CD_VCL, 0m);                                      // 車両ID
                 visitor.vehicle = Util.GetShortenVehicleModelName(
-                    wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString());
+                    wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString());                                      // 車種
 
                 visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();                            // 色
                 visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();                         // 整理番号

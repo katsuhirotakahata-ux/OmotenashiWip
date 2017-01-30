@@ -106,7 +106,7 @@
             <div id="L30305-visitor-scroll" class="L30305-visitor-scroll">
                 <div class="L30305-visitor" each="{visitors}">
                     <div class="L30305-parentvisitor">
-                        <chip rttId="{id}" chipno="{chipNo}" areaCd="TAITEN" />
+                        <chip rttId="{id}" chipno="{chipNo}" idVehicle="{idVehicle}" areaCd="TAITEN" />
                     </div>
                 </div>
             </div>

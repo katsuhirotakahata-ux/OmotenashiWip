@@ -54,6 +54,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
                 {
                     TaitenCustomer data = new TaitenCustomer();
                     data.CdRtt = visitor.CdRtt;
+                    data.CdVehicle = visitor.cdVehicle;
                     data.NoRchip = visitor.NoRchip;
                     data.KbRchip = visitor.KbRchip;
                     data.CdCstmr = visitor.CdCstmr;
@@ -138,6 +139,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public decimal CdRtt { get; set; }
 
+        /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal CdVehicle { get; set; }
         /// <summary>
         /// チップNo
         /// </summary>

@@ -238,6 +238,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string CD_CSTMR = "CD_CSTMR";          // 顧客ID
         public const string DT_UKETSUKE = "DT_UKETSIKE";    // 受付日時 TODO: typo確認
         public const string NO_NOSEIRI = "NO_NOSEIRI";      // 整理番号
+        public const string CD_VCL = "CD_VCL";              // 車両ID
         public const string MJ_SYASYU = "MJ_SYASYU";        // 車種
         public const string MJ_COLOR = "MJ_COLOR";          // 色
         public const string CD_MOKUTEKI = "CD_UMOKUTEKI";   // 来店目的コード
@@ -363,6 +364,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L301T.KB_THUYO,
                         
                         L225T.CD_RTT,
+                        L225T.CD_VCL,                         -- 車両ID
                         L225T.DT_KENTI AS DT_UKETSIKE,
                         L225T.NO_NOSEIRI,
                         L225T.CD_CSTMR,
