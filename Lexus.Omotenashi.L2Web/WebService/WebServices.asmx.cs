@@ -554,6 +554,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
 
                                     customerEntity = new TVWL010TDTO();
                                     carEntity = new TVWL011TDTO();
+                                    carEntity.KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Kikan;
                                     if (dtAi21j != null)
                                     {
                                         // ai21Jのデータからおもてなしデータを作成する
@@ -657,6 +658,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     carEntity.CdNogyotaid = NoGyotai;
                                     carEntity.CdNogyotai = keyNoGyotaiCd;
                                     carEntity.NoNoseiri = keyNoSeiriNo;
+                                    carEntity.KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns;
 
                                     carEntity.DtSakusei = DateTime.Now;
                                     carEntity.DtKosin = DateTime.Now;
