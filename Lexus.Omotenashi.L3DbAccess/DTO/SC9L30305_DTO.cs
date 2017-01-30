@@ -15,6 +15,12 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         public decimal CdRtt { get; set; }
 
         /// <summary>
+        /// 車両ID
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal cdVehicle { get; set; }
+
+        /// <summary>
         /// チップNo
         /// </summary>
         [Column("NO_RCHIP")]

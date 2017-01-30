@@ -204,6 +204,11 @@ var app = {
              */
             this.id = null;
             /**
+             * 車両ID
+             * @type {number}
+             */
+            this.idVehicle = null;
+            /**
             * チップNo
             * @type {number}
             */
@@ -408,6 +413,7 @@ var app = {
                         response.TaitenCustomer.forEach(function (customer) {
                             var visitor = new L30305Model.Visitor();
                             visitor.id = customer.CdRtt;
+                            visitor.idVehicle = customer.CdVehicle;
                             visitor.chipNo = customer.NoRchip;
                             visitor.chipType = customer.KbRchip;
                             visitor.cstmrId = customer.CdCstmr;

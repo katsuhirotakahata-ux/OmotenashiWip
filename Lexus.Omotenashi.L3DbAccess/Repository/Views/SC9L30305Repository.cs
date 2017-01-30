@@ -59,6 +59,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     L310T.NO_RCHIP,
                     L310T.KB_RCHIP,
                     L310T.CD_CSTMR,
+                    L225T.CD_VCL,                         -- 車両ID
                     L225T.KB_ONAJI,
                     L225T.KN_OKYAKUSE,
                     L225T.KN_OKYAKUME,

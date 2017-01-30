@@ -166,6 +166,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public DateTime? hkDate { get; set; }
         /// <summary>
+        /// 車両ID
+        /// </summary>
+        public decimal idVehicle { get; set; }
+        /// <summary>
         /// 車両
         /// </summary>
         public string vehicle { get; set; }
@@ -177,6 +181,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 整理番号(4桁)
         /// </summary>
         public string number { get; set; }
+        /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        public string uketukeStatus { get; set; }
         /// <summary>
         /// 来店目的コード
         /// </summary>
@@ -443,15 +451,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 else
                     visitor.outsideDate = null;
 
-                // 車種
+                visitor.idVehicle = (decimal)wrapper(row, SC9L30302Repository.CD_VCL, 0m);                                      // 車両ID
                 visitor.vehicle = Util.GetShortenVehicleModelName(
-                    wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString());
+                    wrapper(row, SC9L30302Repository.MJ_SYASYU, string.Empty).ToString());                                      // 車種
 
                 visitor.color = wrapper(row, SC9L30302Repository.MJ_COLOR, string.Empty).ToString();                            // 色
                 visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();                         // 整理番号
                 visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード
                 visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();                           // 来店目的コード
-                if (row["MJ_UMOKUTEKI"] == DBNull.Value || wrapper(row, "UKETUKE_ST", string.Empty).ToString() != L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
+                visitor.uketukeStatus = wrapper(row, SC9L30302Repository.UKETUKE_ST, string.Empty).ToString();                  // 受付ステータス
+                if (row["MJ_UMOKUTEKI"] == DBNull.Value ||  wrapper(row, "UKETUKE_ST", string.Empty).ToString() != L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
                 {
                     visitor.purpose = row["MJ_RTMOKUTEKI"].ToString().Split('/')[0];
                 }
@@ -494,7 +503,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 }
                 else
                 {
-                    visitor.hkDate = visitor.outsideDate;
+                    visitor.hkDate = null;
                 }
 
                 // 留意事項取得
