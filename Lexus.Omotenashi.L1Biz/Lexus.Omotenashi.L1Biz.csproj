@@ -48,6 +48,8 @@
     <Compile Include="Models\SC9L10103Model.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\GetReservationBatchService.cs" />
+    <Compile Include="Service\ReservationRefreshBatchService.cs" />
+    <Compile Include="Service\Interface\IReservationRefreshBatchService.cs" />
     <Compile Include="Service\Interface\IGetReservationBatchService.cs" />
     <Compile Include="Service\Interface\ISC9L10101Service.cs" />
     <Compile Include="Service\L1ServiceContext.cs" />

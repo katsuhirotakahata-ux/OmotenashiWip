@@ -73,23 +73,25 @@
     }
     /* 情報アイコン */
     .L30302-icons {
-        border-color: white;
+      <!--border-color: white;-->
         border-radius: 50%;
-        border-style: solid;
-        border-width: 2px;
-        background-color: red;
-        color: white;
-        display: inline-block;
-        font-size: 8px;
-        height: 14px;
+      <!--border-style: solid;
+      border-width: 2px;-->
+      <!--background:url("/Image/SC9L30302/RedCircle1.png");-->
+      <!--color: white;
+      display: inline-block;-->
+      font-size: 12px;
+        height: 19px;
         margin: 0 5px 0 5px;
-        padding: 0;
+        padding: 1px;
         top: -5px;
-        right: 0;
+        right: -6px;
         position: absolute;
         vertical-align: middle;
-        width: 14px;
+        width: 20px;
         z-index: 2;
+        background-color:#bf1512;
+        cursor:default;
     }
     /* エリア名称 */
     .L30302-title {
@@ -397,7 +399,8 @@ self.getDisplayChip = function(start, col, height) {
  */
 self.countAlert = function() {
     return self.area.visitors.reduce(function(p, c, index, array) {
-        if (c.teaServing == 1) {
+
+        if (c.teaServing == 1 && ( self.category != '02' && self.category != '03')) {
             return p + 1;
         }
         else if (!L3Common.isNullOrEmpty(c.hkDate)) {

@@ -188,7 +188,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 cmd.CommandText =
                     @"-- チップ区分取得
                       SELECT
-                        COUNT(*)
+                        COUNT(1) AS CNT
                       FROM
                         TVWL310T L310T
                       WHERE
@@ -197,6 +197,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         AND L310T.CD_RTT    = :rttId
                         AND L310T.DD_TAITEN IS NULL
                         AND L310T.KB_DELETE = :noDelete";
+                        // AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                        // AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":rttId", rttId));

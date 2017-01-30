@@ -223,6 +223,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND CD_TABLENO IS NOT NULL  ");
             sb.AppendLine("   AND DD_TAITEN  IS NULL      ");
             sb.AppendLine("   AND KB_DELETE = :KB_DELETE  ");
+            //sb.AppendLine("   AND DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')");
+            //sb.AppendLine("   AND DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')");
             sb.AppendLine(" ORDER BY CD_TABLENO ASC       ");
 
             using (DbCommand cmd = Connection.CreateCommand())
@@ -269,6 +271,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("   AND CD_RTT     = :CD_RTT");
             sb.AppendLine("   AND KB_RCHIP   = :KB_RCHIP");
             sb.AppendLine("   AND DD_TAITEN IS NULL ");
+            //sb.AppendLine("   AND DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')");
+            //sb.AppendLine("   AND DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')");
             if (chipNo.HasValue)
                 sb.AppendLine("   AND NO_RCHIP   = :NO_RCHIP");
             

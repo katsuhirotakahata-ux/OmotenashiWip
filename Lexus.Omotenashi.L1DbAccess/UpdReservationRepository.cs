@@ -325,6 +325,270 @@ namespace Lexus.Omotenashi.L1DbAccess
                 this.Connection.Close();
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dto">更新対象のリスト</param>
+        /// <returns></returns>
+        public void UpdateReservationFlags(ReservationDTO dto)
+        {
+            try
+            {
+                this.Connection.Open();
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
+                        StringBuilder sb = new StringBuilder();
+                        DateTime strNow = DateTime.Now;
+
+                        // 
+                        // 
+                        sb.AppendLine("  UPDATE TVWL101T SET");
+                        sb.AppendLine("  TVWL101T.KB_EXTBIRTH = :KB_EXTBIRTH");
+                        sb.AppendLine(" ,TVWL101T.KB_EXTECARE = :KB_EXTECARE");
+                        sb.AppendLine(" ,TVWL101T.KB_EXTVIP = :KB_EXTVIP");
+                        sb.AppendLine(" ,TVWL101T.DT_KOSIN = :DT_KOSIN");
+                        sb.AppendLine(" ,TVWL101T.CD_KSNKINO = :CD_KSNKINO");
+                        sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
+                        command.CommandText = sb.ToString();
+
+                        //パラメータ構築
+                        command.Add(":CD_YOYAKU", dto.CdYoyaku);
+                        command.Add(":KB_EXTBIRTH", dto.KbExtbirth);
+                        command.Add(":KB_EXTECARE", dto.KbExtecare);
+                        command.Add(":KB_EXTVIP", dto.KbExtvip);
+                        command.Add(":DT_KOSIN", strNow);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
+
+                        // SQL発行
+                        int ret = this.ExecuteNonQuery(command);
+                        tx.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        // 例外処理のメッセージをログ出力
+                        Log.Error(string.Format("OracleErr. message{0},raitenid:{1}", ex.Message, dto.CdSmbyoyaku));
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+        }
+
+        /// <summary>
+        /// 担当者名の変更
+        /// </summary>
+        /// <param name="dto">更新対象のリスト</param>
+        /// <returns></returns>
+        public void UpdateReservationTBAZ006M(ReservationCheckTantoDTO dto)
+        {
+            // 担当ＳＣ
+            int surnameLength = 0;
+            var CdTntsc = string.Empty;
+            var KjTanto = string.Empty;
+            if (!string.IsNullOrEmpty(dto.KJ_SYAINMEI_NEW))
+            {
+                CdTntsc = dto.CD_STAFF_NEW;
+                surnameLength = dto.KJ_SYAINMEI_NEW.IndexOf("　");
+                if (surnameLength > 0)
+                {
+                    KjTanto = dto.KJ_SYAINMEI_NEW.Substring(0, surnameLength);
+                }
+                else
+                {
+                    KjTanto = dto.KJ_SYAINMEI_NEW;
+                }
+            }
+
+            try
+            {
+                this.Connection.Open();
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
+                        StringBuilder sb = new StringBuilder();
+                        DateTime strNow = DateTime.Now;
+
+                        // 
+                        // 
+                        sb.AppendLine("  UPDATE TVWL101T SET");
+                        sb.AppendLine("  TVWL101T.CD_TNTSC = :CD_TNTSC");
+                        sb.AppendLine(" ,TVWL101T.KJ_TANTO = :KJ_TANTO");
+                        sb.AppendLine(" ,TVWL101T.DT_KOSIN = :DT_KOSIN");
+                        sb.AppendLine(" ,TVWL101T.CD_KSNKINO = :CD_KSNKINO");
+                        sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
+                        command.CommandText = sb.ToString();
+
+                        //パラメータ構築
+                        command.Add(":CD_TNTSC", CdTntsc);
+                        command.Add(":KJ_TANTO", KjTanto);
+                        command.Add(":DT_KOSIN", strNow);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
+                        command.Add(":CD_YOYAKU", dto.CdYoyaku);
+
+                        // SQL発行
+                        int ret = this.ExecuteNonQuery(command);
+
+                        tx.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        // 例外処理のメッセージをログ出力
+                        Log.Error(string.Format("OracleErr. message{0},CdYoyaku:{1}", ex.Message, dto.CdYoyaku));
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+        }
+
+        /// <summary>
+        /// 当日メカの変更
+        /// </summary>
+        /// <param name="dto">更新対象のリスト</param>
+        /// <returns></returns>
+        public void UpdateReservationMeka(ReservationCheckMekaDTO dto)
+        {
+            int surnameLength = 0;
+            // 担当サービス
+            // エンジニア単位
+            var StallKjSyainmei = string.Empty;
+            if (!string.IsNullOrEmpty(dto.STALL_SYAINM_NEW))
+            {
+                surnameLength = dto.STALL_SYAINM_NEW.IndexOf("　");
+                if (surnameLength > 0)
+                {
+                    StallKjSyainmei = dto.STALL_SYAINM_NEW.Substring(0, surnameLength);
+                }
+                else
+                {
+                    StallKjSyainmei = dto.STALL_SYAINM_NEW;
+                }
+            }
+
+            try
+            {
+                this.Connection.Open();
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
+                        StringBuilder sb = new StringBuilder();
+                        DateTime strNow = DateTime.Now;
+
+                        // 
+                        // 
+                        sb.AppendLine("  UPDATE TVWL101T SET");
+                        sb.AppendLine("  TVWL101T.KJ_MEKA = :STALL_SYAINM");
+                        sb.AppendLine(" ,TVWL101T.DT_KOSIN = :DT_KOSIN");
+                        sb.AppendLine(" ,TVWL101T.CD_KSNKINO = :CD_KSNKINO");
+                        sb.AppendLine("  WHERE TVWL101T.CD_YOYAKU = :CD_YOYAKU ");
+                        command.CommandText = sb.ToString();
+
+                        //パラメータ構築
+                        command.Add(":STALL_SYAINM", StallKjSyainmei);
+                        command.Add(":DT_KOSIN", strNow);
+                        command.Add(":CD_KSNKINO", this.ProgramId);
+                        command.Add(":CD_YOYAKU", dto.CdYoyaku);
+
+                        // SQL発行
+                        int ret = this.ExecuteNonQuery(command);
+                        tx.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        // 例外処理のメッセージをログ出力
+                        Log.Error(string.Format("OracleErr. message{0},CdYoyaku:{1}", ex.Message, dto.CdYoyaku));
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+        }
+
+        /// <summary>
+        /// 来店予定DBから削除
+        /// </summary>
+        /// <param name="dto">更新対象のリスト</param>
+        /// <returns></returns>
+        public void DeleteReservation(string kaisya, string tenpo, string smbyoyaku)
+        {
+            if (string.IsNullOrEmpty(kaisya) || string.IsNullOrEmpty(tenpo) || string.IsNullOrEmpty(smbyoyaku))
+            {
+                return;
+            }
+
+            string yoyakuid1 = smbyoyaku.PadLeft(10, '0');
+            string yoyakuid2 = "9" + smbyoyaku.PadLeft(9, '0');
+            string inclause = "'" + yoyakuid1 + "','" + yoyakuid2 + "'";
+            try
+            {
+                this.Connection.Open();
+                using (var tx = this.Connection.BeginTransaction())
+                {
+                    try
+                    {
+                        DbCommand command = this.Connection.CreateCommand();
+                        command.Transaction = tx;
+                        StringBuilder sb = new StringBuilder();
+                        DateTime strNow = DateTime.Now;
+
+                        // 
+                        // 
+                        sb.AppendLine("  DELETE FROM TVWL101T");
+                        sb.AppendLine("  WHERE TVWL101T.CD_KAISYA = :CD_KAISYA ");
+                        sb.AppendLine("  AND TVWL101T.CD_TENPO = :CD_TENPO ");
+                        sb.AppendLine("  AND TVWL101T.CD_SMBYOYAKU IN (" + inclause +  ")");
+                        command.CommandText = sb.ToString();
+
+                        //パラメータ構築
+                        command.Add(":CD_KAISYA", kaisya);
+                        command.Add(":CD_TENPO", tenpo);
+
+                        // SQL発行
+                        int ret = this.ExecuteNonQuery(command);
+                        tx.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        // 例外発生時はRollback
+                        tx.Rollback();
+                        // 例外処理のメッセージをログ出力
+                        Log.Error(string.Format("OracleErr. message{0},SmbYoyaku:{1}", ex.Message, smbyoyaku));
+                        throw;
+                    }
+                }
+            }
+            finally
+            {
+                this.Connection.Close();
+            }
+        }
+
         #endregion
     }
 }

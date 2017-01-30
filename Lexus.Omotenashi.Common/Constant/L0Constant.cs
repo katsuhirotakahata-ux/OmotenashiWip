@@ -12,7 +12,7 @@ namespace Lexus.Omotenashi.Common.Constant
     public class L0Constant
     {
         #region おもてなし_顧客基本(TVWL010T) 定数値
-        
+
         /// <summary>
         /// おもてなし_顧客基本クラス
         /// </summary>
@@ -32,7 +32,7 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 女
                 /// </summary>
                 public static readonly string Female = "2";
-                
+
                 /// <summary>
                 /// その他法人
                 /// </summary>
@@ -42,6 +42,32 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// 未設定
                 /// </summary>
                 public static readonly string NotSet = "9";
+            }
+
+        }
+
+        #endregion
+        #region おもてなし_顧客基本(TVWL010T) 定数値
+
+        /// <summary>
+        /// おもてなし_車両基本クラス
+        /// </summary>
+        public static class TVWL011TConst
+        {
+            /// <summary>
+            /// データ取得先区分
+            /// </summary>
+            public static class KB_SYUTOKU
+            {
+                /// <summary>
+                /// 基幹
+                /// </summary>
+                public static readonly string Kikan = "1";
+
+                /// <summary>
+                /// おもてなし
+                /// </summary>
+                public static readonly string Omtns = "0";
             }
 
         }

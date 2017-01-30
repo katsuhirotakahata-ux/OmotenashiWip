@@ -64,17 +64,17 @@
          z-index: 98;
      }
      .L30302-blinking {
-         animation: blink 1.0s ease-in-out infinite alternate;
-         -moz-animation: blink 1.0s ease-in-out infinite alternate;
+         animation: blink-chip 1.0s ease-in-out infinite alternate;
+         -moz-animation: blink-chip 1.0s ease-in-out infinite alternate;
          -webkit-animation: blink 1.0s ease-in-out infinite alternate;
      }
      /* 点滅アニメーションをリセット */
      .reset {
          animation: none;
      }
-     @keyframes blink {
+     @keyframes blink-chip {
          from { opacity: 1; }
-         to { opacity: 0; }
+         to { opacity: 0.3; }
      }
      /* 情報 */
      .L30302-info {
@@ -290,23 +290,23 @@
                       style="display: flex; width: 70%;">
                     <!-- 特記事項 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
-                        class="L30302-info-icon-img" draggable="false"/>
+                      <img if="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
+                      class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
-                        class="L30302-info-icon-img" draggable="false"/>
+                      <img if="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
+                      class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
-                        class="L30302-info-icon-img" draggable="false"/>
+                      <img if="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
+                      class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
                     <div class="L30302-info-icon">
-                        <img if="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
-                        class="L30302-info-icon-img" draggable="false"/>
+                      <img if="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
+                      class="L30302-info-icon-img" draggable="false"/>
                     </div>
                 </div>
             </div>
@@ -409,7 +409,7 @@
             L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
 
         // 退店予定時間
-        if (!L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
+        if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30') {
         
             var cnvDate = L3Common.toDateFromCSStr(self.visitor.outsideDate);
             var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));

@@ -217,7 +217,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             L310T.CD_KAISYA = :kaisyaCd
                         AND L310T.CD_TENPO  = :tenpoCd
                         AND L310T.KB_DELETE = :undelete
-                        AND L310T.DD_TAITEN IS NULL";
+                        AND L310T.DD_TAITEN IS NULL
+                        AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                        AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')";
+
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":undelete", L3Constant.DB.KB_DELETE.NO_DELETE));
@@ -260,6 +263,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string CD_TODOID = "CD_TODOID";        // TODO ID
         public const string CD_OUTAISC = "CD_OUTAISC";      // 応対SCスタッフ社員コード
         public const string KJ_SYAINMEI = "KJ_SYAINMEI";    // 応対SCスタッフ社員名
+        public const string UKETUKE_ST = "UKETUKE_ST";      // 受付ステータス
 
         /// <summary>
         /// DBNullをチェックして返す関数を生成する
@@ -668,6 +672,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                            AND CD_RTT = :rttId
                            AND KB_DELETE = :noDelete
                            AND DD_TAITEN  IS NOT NULL -- 退店日に変更して
+                           --AND DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                           --AND DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
                          GROUP BY CD_CSTMR
                         ) TAI
                       ON L227T.CD_CSTMR = TAI.CD_CSTMR
@@ -766,6 +772,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     cmd.CommandText +=
                     @"  AND L310T.DD_TAITEN IS NULL
                         AND L310T.KB_DELETE = :noDel";
+                    // AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                    // AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
                     cmd.Parameters.Add(new OracleParameter(":noDel", L3Constant.DB.KB_DELETE.NO_DELETE));
                 }
 
@@ -833,6 +841,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             L310T.CD_KAISYA = :kaisyaCd
                         AND L310T.CD_TENPO  = :tenpoCd
                         AND L310T.DD_TAITEN IS NULL
+                        AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                        AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
                         AND L310T.KB_DELETE = :noDel";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
@@ -918,6 +928,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                             L310T.CD_KAISYA  = :kaisyaCd
                         AND L310T.CD_TENPO   = :tenpoCd
                         AND L310T.DD_TAITEN  IS NULL
+                        AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')
+                        AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')
                         AND L310T.KB_DELETE  = :notDel
                         AND L225T.CD_OUTAISC = :syainCd";
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));

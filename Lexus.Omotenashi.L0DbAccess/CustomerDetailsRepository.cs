@@ -871,7 +871,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "AND t101.CD_VCL = upt.CD_VCL "
               + "AND t101.CD_CSTMR = upt.CD_CSTMR "
               + ") "
-              + "WHERE upt.DT_YOYAKU = :DT_YOYAKU "
+              + "WHERE upt.DT_YOYAKU >= :DT_YOYAKU "
               + "AND upt.CD_VCL = :CD_VCL "
               + "AND upt.CD_CSTMR = :CD_CSTMR ";
 
@@ -916,7 +916,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "WHERE t011.CD_VCL = upt.CD_VCL "
               + "AND t011.CD_CSTMR = upt.CD_CSTMR "
               + ") "
-              + "WHERE upt.DT_YOYAKU = :DT_YOYAKU "
+              + "WHERE upt.DT_YOYAKU >= :DT_YOYAKU "
               + "AND upt.CD_VCL = :CD_VCL "
               + "AND upt.CD_CSTMR = :CD_CSTMR ";
 
@@ -1201,6 +1201,7 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "      , CD_HANTENPO "
               + "      , MJ_FRAMEKAT "
               + "      , NO_FRAME "
+              + "      , KB_SYUTOKU "
               + "   FROM TVWL011T "
               + "  WHERE CD_VCL = :CD_VCL "
               + "    AND CD_CSTMR = :CD_CSTMR ";

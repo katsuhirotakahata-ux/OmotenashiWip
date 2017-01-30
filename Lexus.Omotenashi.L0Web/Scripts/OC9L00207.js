@@ -79,6 +79,18 @@ OC9L00207.frameKatasiki = '';
 OC9L00207.frameNo = '';
 
 /**
+ * データ取得先区分
+ */
+OC9L00207.syutokuKb = '';
+
+/**
+ * 基幹のデータ取得先区分
+ * @const {string}
+ */
+OC9L00207.SYUTOKU_KB_KIKAN = '1';
+
+
+/**
  * 予約日
  */
 OC9L00207.yoyakuDate = new Date();
@@ -202,6 +214,7 @@ OC9L00207.setCar = function(data) {
     OC9L00207.hanbaitenpoCd = data.hanbaitenpoCd;
     OC9L00207.frameKatasiki = data.frameKatasiki;
     OC9L00207.frameNo = data.frameNo;
+    OC9L00207.syutokuKb = data.syutokuKb;
     OC9L00207.riyousyaCd = data.riyousyaCd;
 
     readOnly = OC9L00207.isOtherSystemData(data);
@@ -235,7 +248,7 @@ OC9L00207.setCar = function(data) {
  * @return {boolean} 他システムからの車両情報なら true
  */
 OC9L00207.isOtherSystemData = function(data) {
-  if (data.frameKatasiki || data.frameNo || data.tourokuYMD) {
+  if (data.syutokuKb == OC9L00207.SYUTOKU_KB_KIKAN) {
     return true;
   } else {
     return false;
@@ -292,7 +305,9 @@ OC9L00207.setReadOnly = function(readOnly) {
  * @param {string} yoyaku - 予約日
  */
 OC9L00207.setYoyakuDate = function(yoyaku) {
-  OC9L00207.yoyakuDate = new Date(yoyaku);
+  if (yoyaku) {
+    OC9L00207.yoyakuDate = new Date(yoyaku);
+  }
 };
 
 /**
@@ -321,6 +336,7 @@ OC9L00207.getCar = function() {
   data.hanbaitenpoCd = OC9L00207.hanbaitenpoCd;
   data.frameKatasiki = OC9L00207.frameKatasiki;
   data.frameNo = OC9L00207.frameNo;
+  data.syutokuKb = OC9L00207.syutokuKb;
 
   return data;
 };

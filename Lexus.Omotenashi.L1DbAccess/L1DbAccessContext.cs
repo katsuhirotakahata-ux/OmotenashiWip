@@ -13,6 +13,7 @@ namespace Lexus.Omotenashi.L1DbAccess
     {
         #region 変数定義
         private IGetReservationBatchRepository _GetReservationBatch;
+        private IReservationRefreshBatchRepository _ReservationRefreshBatch;
         private IUpdReservationRepository _UpdReservation;
         private IGetLastestUpdateRepository _GetLastestUpdate;
         private IUpdLastestUpdateRepository _UpdLastestUpdate;
@@ -30,6 +31,10 @@ namespace Lexus.Omotenashi.L1DbAccess
         public IGetReservationBatchRepository GetReservationBatch
         {
             get { return _GetReservationBatch ?? (_GetReservationBatch = new GetReservationBatchRepository(this)); }
+        }
+        public IReservationRefreshBatchRepository ReservationRefreshBatch
+        {
+            get { return _ReservationRefreshBatch ?? (_ReservationRefreshBatch = new ReservationRefreshBatchRepository(this)); }
         }
         public IUpdReservationRepository Updreservation
         {

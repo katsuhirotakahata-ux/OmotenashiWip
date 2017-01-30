@@ -182,6 +182,7 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <param name="cdKaisya"></param>
         /// <param name="cdTenpo"></param>
         /// <param name="rttId"></param>
+        /// <param name="chipNo"></param>
         /// <param name="cdTare"></param>
         /// <returns></returns>
         public int GetSameTenpoAreaChipCnt(string cdKaisya, string cdTenpo, decimal rttId, decimal chipNo, string cdTare)

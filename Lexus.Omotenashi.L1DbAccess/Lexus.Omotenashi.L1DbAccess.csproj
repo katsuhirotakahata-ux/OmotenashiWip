@@ -41,6 +41,9 @@
   <ItemGroup>
     <Compile Include="DTO\CodeKubunDTO.cs" />
     <Compile Include="DTO\FilterDTO.cs" />
+    <Compile Include="DTO\ReservationCheckMekaDTO.cs" />
+    <Compile Include="DTO\ReservationDeleteCheckDTO.cs" />
+    <Compile Include="DTO\ReservationCheckTantoDTO.cs" />
     <Compile Include="DTO\GetReservationBatchDTO.cs" />
     <Compile Include="DTO\LastestUpdateDTO.cs" />
     <Compile Include="DTO\RaitenMokutekiConversionDTO.cs" />
@@ -48,9 +51,11 @@
     <Compile Include="GetLastestUpdateRepository.cs" />
     <Compile Include="GetRaitenMokutekiConversionRepository.cs" />
     <Compile Include="DTO\SC9L10101DTO.cs" />
+    <Compile Include="ReservationRefreshBatchRepository.cs" />
     <Compile Include="GetReservationBatchRepository.cs" />
     <Compile Include="Interface\IGetLastestUpdateRepository.cs" />
     <Compile Include="Interface\IGetRaitenMokutekiConversionRepository.cs" />
+    <Compile Include="Interface\IReservationRefreshBatchRepository.cs" />
     <Compile Include="Interface\IGetReservationBatchRepository.cs" />
     <Compile Include="Interface\IUpdLastestUpdateRepository.cs" />
     <Compile Include="Interface\IUpdReservation.cs" />
