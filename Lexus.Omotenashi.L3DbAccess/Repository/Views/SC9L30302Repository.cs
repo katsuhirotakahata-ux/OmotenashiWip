@@ -264,6 +264,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string CD_TODOID = "CD_TODOID";        // TODO ID
         public const string CD_OUTAISC = "CD_OUTAISC";      // 応対SCスタッフ社員コード
         public const string KJ_SYAINMEI = "KJ_SYAINMEI";    // 応対SCスタッフ社員名
+        public const string UKETUKE_ST = "UKETUKE_ST";      // 受付ステータス
 
         /// <summary>
         /// DBNullをチェックして返す関数を生成する
