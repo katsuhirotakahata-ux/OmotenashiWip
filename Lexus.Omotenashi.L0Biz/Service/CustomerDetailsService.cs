@@ -288,6 +288,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 data.CdHantenpo = car.CdHantenpo;
                 data.MjFrameKat = car.MjFrameKat;
                 data.NoFrame = car.NoFrame;
+                data.KbSyutoku = car.KbSyutoku;
             }
 
             // 利用者情報取得
@@ -339,6 +340,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Syaryo.CdHantenpo = car.CdHantenpo ?? string.Empty;
             Syaryo.MjFramekat = car.MjFrameKat ?? string.Empty;
             Syaryo.NoFrame = car.NoFrame ?? string.Empty;
+            Syaryo.KbSyutoku = car.KbSyutoku ?? string.Empty;
 
             // おもてなし_車両基本
             this.ServiceContext.OmotenashiSyaryoService.CreateUpdate(Syaryo);
