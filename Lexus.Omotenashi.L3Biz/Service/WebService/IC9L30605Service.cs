@@ -1,4 +1,5 @@
 ﻿using System;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz;
@@ -24,6 +25,19 @@ namespace Lexus.Omotenashi.L3Biz.Service
     #endregion
 
     /// <summary>
+    /// 排他チェックエラー用プライベート例外処理
+    /// </summary>
+    public class ExclusiveException : Exception
+    {
+        /// <summary>
+        /// 終了コード
+        /// </summary>
+        public string ResultCode { get; private set; }
+
+        public ExclusiveException(string resultCode, string message) : base(message) { ResultCode = resultCode; }
+    }
+
+    /// <summary>
     /// 回送応対受信IF
     /// </summary>
     public class IC9L30605Service : BaseService<L3ServiceContext, L3DbAccessContext>, IIC9L30605Service
@@ -33,11 +47,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// 機能ID
         /// </summary>
         private readonly string FUNC_ID = "IC9L30605";
-
-        /// <summary>
-        /// 排他チェックエラー
-        /// </summary>
-        private readonly int EXCLUSIVE_ERROR = 5001;
 
         /// <summary>
         /// 入力XML共通の属性項目ごとのエラーコード
@@ -80,6 +89,48 @@ namespace Lexus.Omotenashi.L3Biz.Service
             public static readonly string WelcomeStaffCode = "007";
         }
 
+        /// <summary>
+        /// 回送指示区分
+        /// </summary>
+        public class OperationKb
+        {
+
+            /// <summary>
+            /// 回送指示
+            /// </summary>
+            public const string SIJI = "0";
+
+            /// <summary>
+            /// 回送指示取消
+            /// </summary>
+            public const string SIJI_CANCEL = "1";
+
+            /// <summary>
+            /// 回送指示応対
+            /// </summary>
+            public const string SIJI_ANSWER = "2";
+
+            /// <summary>
+            /// 回送指示応対取消
+            /// </summary>
+            public const string SIJI_ANSWER_CANCEL = "3";
+        }
+
+        /// <summary>
+        /// 排他チェックエラー
+        /// </summary>
+        public static class ExclusiveError
+        {
+            /// <summary>
+            /// エラーコード
+            /// </summary>
+            public const string ErrorCode = "5001";
+
+            /// <summary>
+            /// 排他チェックエラー
+            /// </summary>
+            public const string ErrorMessage = "排他チェックエラー";
+        }
         #endregion
 
         #region コンストラクタ
@@ -173,13 +224,21 @@ namespace Lexus.Omotenashi.L3Biz.Service
             int ret = ServiceContext.kaiso.SetKaisoAnswer(ck, arg);
             if (ret == ReturnCode.SUCCESS)
             {
-                // Push通知
-                ServiceContext.L3PushNotify.SendNotifyKaisoAnswerWatch(FUNC_ID, ck, vcl, syainCd);
+                // 回送応対区分が「応対登録」の場合
+                if (opeKb == OperationKb.SIJI_ANSWER)
+                {
+                    // Push通知
+                    ServiceContext.L3PushNotify.SendNotifyKaisoAnswerWatch(FUNC_ID, ck, vcl, syainCd);
+                }
+                // 回送応対区分が「応対取消」の場合
+                else if (opeKb == OperationKb.SIJI_ANSWER_CANCEL)
+                {
+                    // Push通知
+                    ServiceContext.L3PushNotify.SendNotifyKaisoCancelWatch(FUNC_ID, ck, vcl);
+                }
+                
             }
-            else
-            {
-                // TODO: 失敗時のエラー処理
-            }
+            
             return ret;
         }
 
@@ -194,15 +253,15 @@ namespace Lexus.Omotenashi.L3Biz.Service
         {
             var vcl = decimal.Parse(vclId);
 
-            // 車両の回送情報取得
+            // 車両の回送情報取得(回送社員コード、移動先駐車エリアコード)
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetKaisoVehicleInfo"));
             VehicleStatusT_DTO dto = DbContext.IC9L30605.GetKaisoVehicleInfo(kaisyaCd, vcl);
 
-            // 既に回送済みの場合
-            if (dto.CdKaSyain != null)
+            // 既に回送済み(社員コードがNullでない)の場合
+            if (dto.CdKaSyain == null)
             {
                 // 排他チェックエラー
-                return EXCLUSIVE_ERROR;
+                throw new ExclusiveException(ExclusiveError.ErrorCode, ExclusiveError.ErrorMessage);
             }
             
             // 共通キークラス
@@ -218,16 +277,14 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 NextParkingArea = dto.CdDstPArea
             };
 
+            // 駐車エリア登録API実行
             int ret = ServiceContext.parkingArea.SetParkingArea(ck, arg);
             if (ret == ReturnCode.SUCCESS)
             {
                 // Push通知
-                // まだ決まっていない
+                ServiceContext.L3PushNotify.SendNotifyKaisoCompleteWatch(FUNC_ID, ck, vcl);
             }
-            else
-            {
-                // TODO: 失敗時のエラー処理
-            }
+            
             return ret;
         }
 

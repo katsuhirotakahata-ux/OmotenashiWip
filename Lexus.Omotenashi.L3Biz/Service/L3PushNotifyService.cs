@@ -199,6 +199,12 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// 通知ID:3070　回送応対通知（対Watch）
             /// </summary>
             VEHICLE_KAISO_ORDER_WATCH = 3070,
+            /// 通知ID:3080　回送応対キャンセル通知（対Watch）
+            /// </summary>
+            VEHICLE_KAISO_ORDER_CANCEL_WATCH = 3080,
+            /// 通知ID:3090　回送完了通知（対Watch）
+            /// </summary>
+            VEHICLE_KAISO_ORDER_COMPLETE_WATCH = 3090,
             /// <summary>
             /// 通知ID:3140  駐車不可台数設定
             /// </summary>
@@ -705,6 +711,56 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             // 回送応対通知(対Watch)
             pushId = PushNotify.ID.VEHICLE_KAISO_ORDER_WATCH;
             param[PushNotify.SYAIN_CD] = syainCd;
+            return SendNotify(pushId, funcId, ck, param);
+        }
+
+        /// <summary>
+        /// 回送応対取消通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyKaisoCancelWatch(string funcId, CommonKey ck, decimal vclId)
+        {
+            var ret = new PushResult();
+
+            // 回送応対通知
+            var pushId = PushNotify.ID.VEHICLE_KAISO_ORDER;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.VCL_ID] = vclId.ToString();
+            PushResult wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 回送応対キャンセル通知(対Watch)
+            pushId = PushNotify.ID.VEHICLE_KAISO_ORDER_CANCEL_WATCH;
+            return SendNotify(pushId, funcId, ck, param);
+        }
+
+        /// <summary>
+        /// 回送応対完了通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public PushResult SendNotifyKaisoCompleteWatch(string funcId, CommonKey ck, decimal vclId)
+        {
+            var ret = new PushResult();
+
+            // 回送応対通知
+            var pushId = PushNotify.ID.VEHICLE_KAISO_ORDER;
+            var param = new Dictionary<string, string>();
+            param[PushNotify.VCL_ID] = vclId.ToString();
+            PushResult wPush = SendNotify(pushId, funcId, ck, param);
+            if (wPush.Result == PushNotify.ERR)
+                ret.SetErrId(pushId);
+
+            // 回送完了通知(対Watch)
+            pushId = PushNotify.ID.VEHICLE_KAISO_ORDER_COMPLETE_WATCH;
             return SendNotify(pushId, funcId, ck, param);
         }
 
