@@ -1,29 +1,37 @@
 ﻿@model Lexus.Omotenashi.L3Biz.Models.SC9L30303.SC9L30303Model
 @{
+    String rootPath = Request.PhysicalApplicationPath;
+    var revisionize = new Func<string, string>(s =>
+    {
+        var c = Url.Content(s);
+        var p = Path.Combine(rootPath, System.Web.Hosting.HostingEnvironment.MapPath(c));
+        var date = System.IO.File.GetLastWriteTime(p);
+        return c + "?date=" + date.ToString("yyyyMMddHHmmss");
+    });
 }
 
 @section header{
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/Common.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00206.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00207.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00210.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00211.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00213.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00214.css")" />
-  <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00215.css")" />
-  <link rel="stylesheet" href="@Url.Content("~/Content/SC9L30303.css")" />
+  <link rel="stylesheet" href="@revisionize(WebUtil.PathPrefix + "/Content/Common.css")" />
+  <link rel="stylesheet" href="@revisionize(WebUtil.PathPrefix + "/Content/OC9L00203.css")" />
+  <link rel="stylesheet" href="@revisionize(WebUtil.PathPrefix + "/Content/OC9L00206.css")" />
+  <link rel="stylesheet" href="@revisionize(WebUtil.PathPrefix + "/Content/OC9L00207.css")" />
+  <link rel="stylesheet" href="@revisionize(WebUtil.PathPrefix + "/Content/OC9L00210.css")" />
+  <link rel="stylesheet" href="@revisionize(WebUtil.PathPrefix + "/Content/OC9L00211.css")" />
+  <link rel="stylesheet" href="@revisionize(WebUtil.PathPrefix + "/Content/OC9L00213.css")" />
+  <link rel="stylesheet" href="@revisionize(WebUtil.PathPrefix + "/Content/OC9L00214.css")" />
+  <link rel="stylesheet" href="@revisionize(WebUtil.PathPrefix + "/Content/OC9L00215.css")" />
+  <link rel="stylesheet" href="@revisionize("~/Content/SC9L30303.css")" />
     
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
-  <script type="text/javascript" charset="SJIS" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00206.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00207.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00210.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00211.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00213.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00214.js")"></script>
-  <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00215.js")"></script>
-  <script type="text/javascript" src="@Url.Content("~/Scripts/SC9L30303.js")"></script>
+  <script type="text/javascript" src="@revisionize(WebUtil.PathPrefix + "/Scripts/Common.js")"></script>
+  <script type="text/javascript" charset="SJIS" src="@revisionize(WebUtil.PathPrefix + "/Scripts/OC9L00203.js")"></script>
+  <script type="text/javascript" src="@revisionize(WebUtil.PathPrefix + "/Scripts/OC9L00206.js")"></script>
+  <script type="text/javascript" src="@revisionize(WebUtil.PathPrefix + "/Scripts/OC9L00207.js")"></script>
+  <script type="text/javascript" src="@revisionize(WebUtil.PathPrefix + "/Scripts/OC9L00210.js")"></script>
+  <script type="text/javascript" src="@revisionize(WebUtil.PathPrefix + "/Scripts/OC9L00211.js")"></script>
+  <script type="text/javascript" src="@revisionize(WebUtil.PathPrefix + "/Scripts/OC9L00213.js")"></script>
+  <script type="text/javascript" src="@revisionize(WebUtil.PathPrefix + "/Scripts/OC9L00214.js")"></script>
+  <script type="text/javascript" src="@revisionize(WebUtil.PathPrefix + "/Scripts/OC9L00215.js")"></script>
+  <script type="text/javascript" src="@revisionize("~/Scripts/SC9L30303.js")"></script>
 
 }
 

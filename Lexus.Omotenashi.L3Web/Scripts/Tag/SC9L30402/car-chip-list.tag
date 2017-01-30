@@ -102,9 +102,9 @@
                 var m = Math.min(pos, rest);
                 scrollPanel.scrollTop(m);
 
-                setTimeout(function() {
-                    elm.removeClass('L30402-focus');
-                }, 4000);
+                //setTimeout(function() {
+                //    elm.removeClass('L30402-focus');
+                //}, 4000);
             });
             self.update();
         };
@@ -121,7 +121,11 @@
             self.update();
         }
         else if (self.area == arg.parea) {
+            $(self.tags['chip-list'].root).find("car-chip div.L30402-car-chip").removeClass('L30402-focus');
             upd(arg.carId);
+        }
+        else {
+            $(self.tags['chip-list'].root).find("car-chip div.L30402-car-chip").removeClass('L30402-focus');
         }
     };
     self.app.ev.on('FocusCar', self.onFocusCar);

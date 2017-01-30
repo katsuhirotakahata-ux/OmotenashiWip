@@ -708,6 +708,10 @@ $(function () {
         ///////////////////
         riot.mixin(L30402.MIXIN, app);
         riot.mount('*');
+
+        if (!L3Common.isNullOrEmpty(L30402Model.Setting.VclId)) {
+            app.ev.trigger('FocusCar', L30402Model.Setting.VclId);
+        }
     });
 
     /**

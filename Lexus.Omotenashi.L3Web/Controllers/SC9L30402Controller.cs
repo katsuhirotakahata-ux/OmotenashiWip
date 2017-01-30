@@ -43,6 +43,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ViewBag.Detail = "inherit";
                 ViewBag.RttId = Request.Params["RttId"];
                 ViewBag.ChipNo = Request.Params["ChipNo"];
+                ViewBag.VclId = Request.Params["VclId"];
             }
             else
             {
