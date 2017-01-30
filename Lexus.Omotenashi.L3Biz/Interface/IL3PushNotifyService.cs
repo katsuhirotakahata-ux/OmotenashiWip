@@ -145,5 +145,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="vclId"></param>
         /// <returns></returns>
         PushResult SendNotifyVehicleDelivery(string funcId, CommonKey ck, decimal vclId);
+        /// <summary>
+        /// 回送応対取消通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoCancelWatch(string funcId, CommonKey ck, decimal vclId);
+        /// <summary>
+        /// 回送完了通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoCompleteWatch(string funcId, CommonKey ck, decimal vclId);
     }
 }

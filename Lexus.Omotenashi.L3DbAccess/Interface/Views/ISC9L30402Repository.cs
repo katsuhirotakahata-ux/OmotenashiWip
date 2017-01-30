@@ -21,5 +21,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         decimal GetCustomerId(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo);
 
         int GetVisitorPosition(string kaisyaCd, string tenpoCd, decimal rttId);
+
+        string GetOutsideAreaCode(string kaisyaCd, string tenpoCd);
     }
 }

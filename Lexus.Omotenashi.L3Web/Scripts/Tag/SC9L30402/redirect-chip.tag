@@ -39,8 +39,8 @@
             <span class="L30402-atom L30402-font-normal">{carNo}</span>
             <span class="L30402-atom L30402-font-large">{lastName + ' ' + firstName}</span>
             <span class="L30402-atom L30402-font-normal">様</span>
-            <div style="flex: 1 0 auto; text-align: right; height: 100%;" if="{status == '2'}">
-                <img src="Image/Check1.png" style="height: 100%; width: auto;" />
+            <div style="flex: 1 0 auto; text-align: right; height: 100%;">
+                <img src="Image/Check1.png" style="height: 100%; width: auto;" if="{status == '2'}"/>
             </div>
         </div>
         <div class="L30402-row">

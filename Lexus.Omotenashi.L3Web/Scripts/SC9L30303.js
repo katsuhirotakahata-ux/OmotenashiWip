@@ -121,6 +121,9 @@ var L30303Const;
                     // コピーチップダイアログを表示するかのコールバック関数
                     OC9L00215.SetCallbackIsMargeChip(L30303.ConfirmCopyChip);
 
+                    // 車両管理画面への遷移コールバック関数
+                    OC9L00214.SetCallbackGotoVehicle(L30303.moveVehicle);
+
                 },
                 error: function (XMLHttpRequest, textStatus, errorThrown) {
                     // エラーが発生
@@ -296,6 +299,21 @@ var L30303Const;
                 }
             });
             return dfd.promise();
+        },
+
+        moveVehicle: function () {
+            var rttId = L30303Model.Setting.idRtt;
+            var chipNo = L30303Model.Setting.chipNo;
+            var vclId = L30303Model.Setting.idVehicle;
+            var path = location.pathname.split('/');
+            path.splice(-1, 1, 'SC9L30402');
+            var str = path.reduce(function (n, elm, index) {
+                return n + '/' + elm;
+            }, '');
+            var url = str + '?Detail=true&RttId=' + encodeURIComponent(rttId) + '&ChipNo=' + encodeURIComponent(chipNo)
+                + '&VclId=' + encodeURIComponent(vclId);
+            history.replaceState('', '', url.replace('//', '/'));
+            window.location = url.replace('//', '/');
         }
     }
 

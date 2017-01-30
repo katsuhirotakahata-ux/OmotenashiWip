@@ -67,9 +67,9 @@
     }
 
     .L30402-focus {
-        animation: focus 0.8s ease-in-out 4 alternate;
-        -moz-animation: focus 0.8s ease-in-out 4 alternate;
-        -webkit-animation: focus 0.8s ease-in-out 4 alternate;
+        animation: focus 0.8s ease-in-out infinite alternate;
+        -moz-animation: focus 0.8s ease-in-out infinite alternate;
+        -webkit-animation: focus 0.8s ease-in-out infinite alternate;
     }
 
     .L30402-column {

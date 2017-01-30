@@ -300,24 +300,25 @@
 
      /// 内部処理
 
-     /**
-      * 再描画
-      */
-     self.refresh = function() {
-         self.visitor = self.app.getVisitorInfo(self.id, self.no);
+    /**
+     * 背景色
+     */
+    self.getChipColor = function() {
+        self.visitor = self.app.getVisitorInfo(self.id, self.no);
 
-         if (self.visitor.chipType == '1') {
-             self.chipColor = 'L3-Chip-Color-Normal';
-         }
-         else if (self.visitor.chipType == '2') {
-             self.chipColor = 'L3-Chip-Color-Child';
-         }
-         else {
-             self.chipColor = 'L3-Chip-Color-Normal';
-         }
-
-         self.update();
-     };
+        if (L3Common.isNullOrEmpty(self.visitor)) {
+            self.chipColor = 'L3-Chip-Color-Normal';
+        }
+        else if (self.visitor.chipType == '1') {
+            self.chipColor = 'L3-Chip-Color-Normal';
+        }
+        else if (self.visitor.chipType == '2') {
+            self.chipColor = 'L3-Chip-Color-Child';
+        }
+        else {
+            self.chipColor = 'L3-Chip-Color-Normal';
+        }
+    };
 
      ///
 
@@ -325,7 +326,7 @@
      self.id = opts.rttid;       // 来店通知ID
      self.no = opts.chipno;      // チップNo
      self.areaCd = opts.areacd;  // エリアコード
-     self.refresh();
+     self.chipColor = self.getChipColor();
 
      /**
       * ドラッグ開始イベントハンドラ
@@ -445,11 +446,7 @@
         delete self._onDragEnter;
         delete self._onDragEnd;
         delete self._onDrop;
-        delete self._onclick; 
-        delete self.onLoadImg;
-
-        delete self.refresh;
-        delete self.app;
+        delete self._onclick;
     });
     </script>
 </large-chip>

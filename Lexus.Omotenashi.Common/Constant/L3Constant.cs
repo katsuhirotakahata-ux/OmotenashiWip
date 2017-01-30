@@ -125,6 +125,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 洗車待ち時間表示有無
             /// </summary>
             public const string VIEWED_WAITTIME_WATCH = "0011";
+
+            /// <summary>
+            /// 固定駐車エリアコード
+            /// </summary>
+            public const string FIXED_PARKING_AREA_CODE = "0012";
         }
 
 
@@ -336,9 +341,9 @@ namespace Lexus.Omotenashi.Common.Constant
             }
             #endregion
 
-            #region 表示区分
+            #region 呈茶の表示有無区分
             /// <summary>
-            /// 表示区分
+            /// 呈茶の表示有無区分
             /// </summary>
             public static class KB_DISP
             {
@@ -706,6 +711,24 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// チップ区分 2:別行動
                 /// </summary>
                 public const string CHILD = "2";
+            }
+            #endregion
+
+            #region 駐車可能台数表示区分
+            /// <summary>
+            /// 駐車可能台数表示区分
+            /// </summary>
+            public static class KB_DISPCAPA_VEHICLE
+            {
+                /// <summary>
+                /// ０：残数
+                /// </summary>
+                public const string COUNTABLE = "0";
+
+                /// <summary>
+                /// １：∞
+                /// </summary>
+                public const string INFINITY = "1";
             }
             #endregion
         }

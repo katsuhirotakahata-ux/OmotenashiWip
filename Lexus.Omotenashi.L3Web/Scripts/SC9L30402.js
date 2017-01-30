@@ -84,6 +84,10 @@ var L30402Model;
              * 固定表示用の駐車場エリアコード
              */
             FixedAreaCode: '',
+            /**
+             * 外出エリアの店内エリアコード
+             */
+            OutsideAreaCode: '',
 
             Screen: {
                 /**
@@ -680,6 +684,12 @@ $(function () {
                     // 駐車場エリアリスト更新
                     var p = biz.updateAreaList();
                     break;
+                case 4030:  // 人エリア移動
+                    if (e.param.prev == L30402Model.Setting.OutsideAreaCode ||
+                        e.param.next == L30402Model.Setting.OutsideAreaCode) {
+                        var p = biz.updateAreaList();
+                    }
+                    break;
                 default:
                     // 全体更新
                     var p = biz.updateAll();
@@ -708,6 +718,10 @@ $(function () {
         ///////////////////
         riot.mixin(L30402.MIXIN, app);
         riot.mount('*');
+
+        if (!L3Common.isNullOrEmpty(L30402Model.Setting.VclId)) {
+            app.ev.trigger('FocusCar', L30402Model.Setting.VclId);
+        }
     });
 
     /**

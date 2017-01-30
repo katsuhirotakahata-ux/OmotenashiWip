@@ -407,5 +407,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
             return DbContext.SC9L30402.GetVisitorPosition(ck.KaisyaCd, ck.TenpoCd, rttId);
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        public string GetOutsideAreaCode(CommonKey ck)
+        {
+            return DbContext.SC9L30402.GetOutsideAreaCode(ck.KaisyaCd, ck.TenpoCd);
+        }
     }
 }

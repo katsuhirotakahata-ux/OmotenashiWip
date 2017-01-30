@@ -64,6 +64,9 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                       CD_KAISYA = :CD_KAISYA
                   AND CD_VCL    = :CD_VCL";
 
+            cmd.Add(":CD_KAISYA", kaisyaCd);
+            cmd.Add(":CD_VCL", vclId);
+
             var dt = new DataTable();
             Fill(dt, cmd);
             var dto = new VehicleStatusT_DTO(FUNC_ID, UserId);

@@ -81,17 +81,8 @@ OC9L00214.SetText = function (tTag, str) {
 /**
  * 駐車場管理画面に遷移
  */
-OC9L00214._gotoVehicleInfoPage = function () {
-    var rttId = location.search.match(/cdRtt=([0-9]+)(&|$)/)[1];
-    var chipNo = location.search.match(/chipNo=([0-9]+)(&|$)/)[1];
-    var path = location.pathname.split('/');
-    path.splice(-1, 1, 'SC9L30402');
-    var str = path.reduce(function (n, elm, index) {
-        return n + '/' + elm;
-    }, '');
-    var url = str + '?Detail=true&RttId=' + encodeURIComponent(rttId) + '&ChipNo=' + encodeURIComponent(chipNo);
-    //history.replaceState('', '', url);
-    window.location = url.replace('//', '/');
+OC9L00214.SetCallbackGotoVehicle = function (cb) {
+    OC9L00214._vehicleCallback = cb;
 }
 
 /**
@@ -222,7 +213,7 @@ $(function () {
     else {
         /* 回送ボタン */
         $('#OC9L00214_Kaiso').on('click', function () {
-            OC9L00214._gotoVehicleInfoPage();
+            OC9L00214._vehicleCallback();
         })
     }
 });

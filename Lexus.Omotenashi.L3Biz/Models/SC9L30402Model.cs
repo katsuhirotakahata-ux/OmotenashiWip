@@ -207,5 +207,17 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// </summary>
             public string staffName { get; set; }
         };
+
+        /// <summary>
+        /// 外出エリアの店内エリアコード
+        /// </summary>
+        public string OutSideAreaCd { get; set; }
+
+        /// <summary>
+        /// コンストラクタ
+        /// </summary>
+        public SC9L30402Model()
+        {
+        }
     }
 }
