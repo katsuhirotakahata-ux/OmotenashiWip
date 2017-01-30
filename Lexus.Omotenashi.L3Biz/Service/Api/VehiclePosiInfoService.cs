@@ -86,8 +86,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="ck">共通キークラス</param>
         /// <param name="vehicleId">車両ID</param>
         /// <returns>車両位置情報クラス</returns>
-        //public List<VehiclePosiInfo> GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleId)
-        public Dictionary<decimal, string> GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleId)
+        //public Dictionary<decimal, string> GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleId)
+        public Dictionary<string, string> GetVehiclePosiInfo(CommonKey ck, decimal[] vehicleId)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
@@ -104,16 +104,17 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
                 Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetVehiclePosiInfo"));
 
                 //dictonary
-                Dictionary<decimal, string> resultList = new Dictionary<decimal, string>();
+                //Dictionary<decimal, string> resultList = new Dictionary<decimal, string>();
+                Dictionary<string, string> resultList = new Dictionary<string, string>();
                 foreach (decimal tmp in vehicleId)
                 {
-                    resultList.Add(tmp, string.Empty);
+                    resultList.Add(tmp.ToString(), string.Empty);
                 }
 
 
                 foreach (VehiclePosiInfoT_DTO tmp_DTO in dtoList)
                 {
-                    resultList[tmp_DTO.CdVcl] = tmp_DTO.CdPArea;
+                    resultList[tmp_DTO.CdVcl.ToString()] = tmp_DTO.CdPArea;
                 }
                 
                 //List<VehiclePosiInfo> list = new List<VehiclePosiInfo>();

@@ -378,8 +378,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             vehicleId[1] = vcl2;
             vehicleId[2] = vcl3;
 
-            //List<VehiclePosiInfo> ret = new List<VehiclePosiInfo>();
-            Dictionary<decimal, string> ret = new Dictionary<decimal, string>();
+            //Dictionary<decimal, string> ret = new Dictionary<decimal, string>();
+            Dictionary<string, string> ret = new Dictionary<string, string>();
 
             try
             {
@@ -388,19 +388,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (ArgumentException ex)
             {
-                Context.Abort();
+                //Context.Abort();
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
             catch (ApplicationException ex)
             {
-                Context.Abort();
+                //Context.Abort();
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
             catch (Exception ex)
             {
-                Context.Abort();
+                //Context.Abort();
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
