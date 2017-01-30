@@ -3,7 +3,7 @@
     <style>
     :scope {
         display: flex;
-        height: 766px;
+        height: 753px;
     }
     .L30302-sc-area {
       border-style: solid;

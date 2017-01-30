@@ -416,7 +416,7 @@
             L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
 
         // 退店予定時間
-        if (!L3Common.isNullOrEmpty(self.visitor.outsideDate)) {
+        if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30') {
         
             var cnvDate = L3Common.toDateFromCSStr(self.visitor.outsideDate);
             var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
