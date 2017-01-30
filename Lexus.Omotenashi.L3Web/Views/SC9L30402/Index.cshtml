@@ -2,27 +2,35 @@
 @{
     ViewBag.Title = "Vehicle Info Board";
     Layout = "~/Views/Shared/_MainLayout.cshtml";
+    String rootPath = Request.PhysicalApplicationPath;
+    var revisionize = new Func<string, string>(s =>
+    {
+        var c = Url.Content(s);
+        var p = Path.Combine(rootPath, System.Web.Hosting.HostingEnvironment.MapPath(c));
+        var date = System.IO.File.GetLastWriteTime(p);
+        return c + "?date=" + date.ToString("yyyyMMddHHmmss");
+    });
 }
 
 @section css {
     @Styles.Render("~/Content/themes/base/css")
-    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30402.css")" />
+    <link rel="stylesheet" type="text/css" href="@revisionize("~/Content/SC9L30402.css")" />
 }
 
 @section scripts {
     @Scripts.Render("~/bundles/jqueryui")
     @Scripts.Render("~/bundles/riot")
     <script>var PUSH_SERVER_IP = "@WebUtil.PushServer";</script>
-    <script src="@Url.Content("~/Scripts/icrop.push.lexus.js")"></script>
-    <script src="@Url.Content("~/Scripts/L3PushNotification.js")"></script>
-    <script src="@Url.Content("~/Scripts/SC9L30402.js")"></script>
-    <script src="@Url.Content("~/Scripts/tag/SC9L30402/chip-list.tag")" type="riot/tag"></script>
-    <script src="@Url.Content("~/Scripts/tag/SC9L30402/car-chip-list.tag")" type="riot/tag"></script>
-    <script src="@Url.Content("~/Scripts/tag/SC9L30402/car-chip.tag")" type="riot/tag"></script>
-    <script src="@Url.Content("~/Scripts/tag/SC9L30402/area-chip-list.tag")" type="riot/tag"></script>
-    <script src="@Url.Content("~/Scripts/tag/SC9L30402/area-chip.tag")" type="riot/tag"></script>
-    <script src="@Url.Content("~/Scripts/tag/SC9L30402/redirect-chip-list.tag")" type="riot/tag"></script>
-    <script src="@Url.Content("~/Scripts/tag/SC9L30402/redirect-chip.tag")" type="riot/tag"></script>
+    <script src="@revisionize("~/Scripts/icrop.push.lexus.js")"></script>
+    <script src="@revisionize("~/Scripts/L3PushNotification.js")"></script>
+    <script src="@revisionize("~/Scripts/SC9L30402.js")"></script>
+    <script src="@revisionize("~/Scripts/tag/SC9L30402/chip-list.tag")" type="riot/tag"></script>
+    <script src="@revisionize("~/Scripts/tag/SC9L30402/car-chip-list.tag")" type="riot/tag"></script>
+    <script src="@revisionize("~/Scripts/tag/SC9L30402/car-chip.tag")" type="riot/tag"></script>
+    <script src="@revisionize("~/Scripts/tag/SC9L30402/area-chip-list.tag")" type="riot/tag"></script>
+    <script src="@revisionize("~/Scripts/tag/SC9L30402/area-chip.tag")" type="riot/tag"></script>
+    <script src="@revisionize("~/Scripts/tag/SC9L30402/redirect-chip-list.tag")" type="riot/tag"></script>
+    <script src="@revisionize("~/Scripts/tag/SC9L30402/redirect-chip.tag")" type="riot/tag"></script>
 
     <script>
         L30402Model.Setting.CdKaisya = '@ViewBag.CdKaisya';

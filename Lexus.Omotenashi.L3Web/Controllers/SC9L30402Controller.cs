@@ -134,37 +134,55 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="vclId"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult CancelDelivery(string vclId)
+        public ActionResult CancelDelivery(string vclId, string parea)
         {
             var ck = CreateCommonKey();
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Wrapper(() =>
             {
-                var res = Context.SC9L30402.CancelDelivery(ck, decimal.Parse(vclId));
+                var res = Context.SC9L30402.CancelDelivery(ck, decimal.Parse(vclId), parea);
 
                 return Json(res);
             });
         }
 
+        /// <summary>
+        /// 入店
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
         [HttpPost]
-        public ActionResult Enter(string rttId)
+        public ActionResult Enter(string rttId, string vclId, string parea)
         {
             var ck = CreateCommonKey();
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Wrapper(() =>
             {
-                return Json(Context.SC9L30402.EnterExit(ck, decimal.Parse(rttId), "0"));
+                var res = Context.SC9L30402.CancelDelivery(ck, decimal.Parse(vclId), parea);
+                if (res == 0)
+                    return Json(Context.SC9L30402.EnterExit(ck, decimal.Parse(rttId), "0"));
+                else
+                    return Json(res);
             });
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
         [HttpPost]
-        public ActionResult Exit(string rttId)
+        public ActionResult Exit(string rttId, string vclId)
         {
             var ck = CreateCommonKey();
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
             return Wrapper(() =>
             {
-                return Json(Context.SC9L30402.EnterExit(ck, decimal.Parse(rttId), "1"));
+                var res = Context.SC9L30402.Delivery(ck, decimal.Parse(vclId));
+                if (res == 0)
+                    return Json(Context.SC9L30402.EnterExit(ck, decimal.Parse(rttId), "1"));
+                else
+                    return Json(res);
             });
         }
 
@@ -236,12 +254,17 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             });
         }
 
+        private ActionResult Wrapper(Func<ActionResult> action)
+        {
+            return Wrapper(action, null);
+        }
+        
         /// <summary>
         /// トランザクション処理ラッパー
         /// </summary>
         /// <param name="action"></param>
         /// <returns></returns>
-        private ActionResult Wrapper(Func<ActionResult> action)
+        private ActionResult Wrapper(Func<ActionResult> action, Action notify)
         {
             var ck = CreateCommonKey();
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, action.Method.Name));
@@ -255,6 +278,10 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Success();
 
                 Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd, action.Method.Name));
+
+                if (notify != null)
+                    notify();
+
                 return ret;
             }
             catch (ArgumentException ex)

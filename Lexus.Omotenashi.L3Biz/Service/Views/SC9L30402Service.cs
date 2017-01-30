@@ -354,11 +354,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="ck"></param>
         /// <param name="vclId"></param>
         /// <returns></returns>
-        public int CancelDelivery(CommonKey ck, decimal vclId)
+        public int CancelDelivery(CommonKey ck, decimal vclId, string parea)
         {
             var rd = new RegistDeliveredCar();
             rd.VclCd = vclId;
             rd.ZaitenKbn = "1";
+            rd.PAreaCd = parea;
             var res = ServiceContext.vehicleDelivery.Set(ck, rd);
 
             ServiceContext.L3PushNotify.SendNotifyVehicleDelivery(FUNC_ID, ck, vclId);

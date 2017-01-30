@@ -41,6 +41,7 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("               ELSE L225T.MJ_RTMOKUTEKI");
             sb.AppendLine("               END  AS MJ_UMOKUTEKI -- 来店目的 ");
             sb.AppendLine("        , L105M.MJ_NYUSYUKKO    -- 入出庫区分        ");
+            sb.AppendLine("        , L101T.MJ_DAISYAME     -- 代車車名 ");
             sb.AppendLine("        , L224V.KJ_SYAINMEI     -- 応対SC - 社員名   ");
             sb.AppendLine("        , CASE WHEN L225T.CD_UKEST = :RECEPTION_COMPLETE AND L225T.DD_UMODORI IS NOT NULL AND L225T.TM_UMODORI IS NOT NULL THEN L225T.DD_UMODORI  ");
             sb.AppendLine("          ELSE L101T.DD_HKYOTEI  ");

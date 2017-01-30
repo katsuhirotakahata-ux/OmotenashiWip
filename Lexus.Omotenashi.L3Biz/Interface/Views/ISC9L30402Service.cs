@@ -67,7 +67,7 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="ck"></param>
         /// <param name="vclId"></param>
         /// <returns></returns>
-        int CancelDelivery(CommonKey ck, decimal vclId);
+        int CancelDelivery(CommonKey ck, decimal vclId, string parea);
 
         /// <summary>
         /// 

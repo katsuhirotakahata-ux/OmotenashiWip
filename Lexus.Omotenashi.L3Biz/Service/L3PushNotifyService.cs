@@ -173,10 +173,6 @@ namespace Lexus.Omotenashi.L3Biz.Common
             /// </summary>
             VISTOR_INFO_CHANGE_VISITOR_DETAL = 4250,
             /// <summary>
-            /// 通知ID:4030  人エリア移動通知
-            /// </summary>
-            VISTOR_AREA_VISITOR_DETAL = 4030,
-            /// <summary>
             /// 通知ID:2150  来店表示通知
             /// </summary>
             RAITEN_VISITOR_DETAL = 2150,
@@ -650,7 +646,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             if (befTArea != aftTArea)
             {
 
-                pushId = PushNotify.ID.VISTOR_AREA_VISITOR_DETAL;
+                pushId = PushNotify.ID.VISITOR_TENPO_POSITION;
 
                 // 送信パラメータ追加
                 Dictionary<string, string> para = GetCommonParameter(cmnKey);

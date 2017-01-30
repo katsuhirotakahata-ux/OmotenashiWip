@@ -434,14 +434,10 @@ var L30402Model;
                         'お客様退店選択',
                         '車両に紐づくお客様が在店中です。<br>お客様の退店も行いますか？',
                         function () {
-                            // 退店
+                            // 納車&退店
                             var p = L3Common.post(L30402Model.API.Exit, {
+                                vclId: arg.carId,
                                 rttId: arg.rttId
-                            });
-
-                            // 納車
-                            var q = L3Common.post(L30402Model.API.Delivery, {
-                                vclId: arg.carId
                             });
                         },
                         function () {
@@ -469,29 +465,25 @@ var L30402Model;
                         'お客様退店取消選択',
                         '車両に紐づくお客様が退店中です。<br>お客様の退店取り消しも行いますか？',
                         function () {
-                            // 退店キャンセル
+                            // 納車&退店キャンセル
                             var p = L3Common.post(L30402Model.API.Enter, {
-                                rttId: arg.rttId
-                            });
-
-                            // 納車キャンセル
-                            var q = L3Common.post(L30402Model.API.CancelDelivery, {
                                 vclId: arg.carId,
-                                pareaCd: arg.toAreaCd
+                                rttId: arg.rttId,
+                                parea: arg.toAreaCd
                             });
                         },
                         function () {
                             // 納車キャンセルのみ
                             var p = L3Common.post(L30402Model.API.CancelDelivery, {
                                 vclId: arg.carId,
-                                pareaCd: arg.toAreaCd
+                                parea: arg.toAreaCd
                             });
                         });
                 }
                 else {
                     var p = L3Common.post(L30402Model.API.CancelDelivery, {
                         vclId: arg.carId,
-                        pareaCd: arg.toAreaCd
+                        parea: arg.toAreaCd
                     });
                 }
             });
