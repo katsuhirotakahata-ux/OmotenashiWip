@@ -125,6 +125,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// 洗車待ち時間表示有無
             /// </summary>
             public const string VIEWED_WAITTIME_WATCH = "0011";
+
+            /// <summary>
+            /// 固定駐車エリアコード
+            /// </summary>
+            public const string FIXED_PARKING_AREA_CODE = "0012";
         }
 
 

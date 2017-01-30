@@ -372,5 +372,41 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                 }
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <returns></returns>
+        public string GetOutsideAreaCode(string kaisyaCd, string tenpoCd)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"-- 外出エリアの店内エリアコード取得
+                      SELECT
+                        L301M.CD_TAREA
+                      FROM
+                        TVWL301M L301M
+                      WHERE
+                            L301M.CD_KAISYA = :kaisya
+                        AND L301M.CD_TENPO  = :tenpo
+                        AND L301M.KB_TAREA  = :out";
+                cmd.Parameters.Add(new OracleParameter(":kaisya", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpo", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":out", L3Constant.DB.KB_TAREA.TENPO_OUT));
+
+                using (var dt = new DataTable())
+                {
+                    Fill(dt, cmd);
+
+                    if (dt.Rows.Count > 0)
+                        return dt.Rows[0][0].ToString();
+                    else
+                        return string.Empty;
+                }
+            }
+        }
     }
 }

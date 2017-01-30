@@ -76,5 +76,12 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="rttId"></param>
         /// <returns></returns>
         int GetVisitorPosition(CommonKey ck, decimal rttId);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        string GetOutsideAreaCode(CommonKey ck);
     }
 }

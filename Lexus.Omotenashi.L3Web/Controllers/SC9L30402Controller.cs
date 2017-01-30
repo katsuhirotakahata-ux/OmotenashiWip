@@ -4,7 +4,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service;
@@ -32,9 +34,16 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Index()
         {
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' ')));
-            ViewBag.CdKaisya = UserInfo.CdKaisya;
-            ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
-            ViewBag.FixedAreaCode = "02";   // TODO: 固定エリアの表示対象駐車場エリアコード取得
+            var ck = CreateCommonKey();
+            ViewBag.CdKaisya = ck.KaisyaCd;
+            ViewBag.CdTenpo = ck.TenpoCd;
+            var l0context = new L0ServiceContext(FUNC_ID, Context);
+            ViewBag.FixedAreaCode =
+                l0context.SettingMaster.GetSettingMaster(
+                ck.KaisyaCd,
+                ck.TenpoCd,
+                PgConst.L03, L3Constant.CD_SETTING.FIXED_PARKING_AREA_CODE).SettingValue;   // 固定エリアの表示対象駐車場エリアコード取得
+            Model.OutSideAreaCd = Context.SC9L30402.GetOutsideAreaCode(ck);   // 「外出」の店内エリアコード
 
             // クエリパラメータ
             if (Request.Params.HasKeys() && Request.Params.AllKeys.Contains("Detail"))
@@ -50,7 +59,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ViewBag.Detail = "none";
             }
 
-            return View();
+            return View(Model);
         }
 
         /// <summary>
@@ -228,6 +237,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 addId(PushNotify.ID.VEHICLE_KAISO_ORDER);
                 // 通知ID:3140 駐車不可台数設定
                 addId(PushNotify.ID.VEHICLE_DISABLE_AMOUNT_SET);
+                // 通知ID:4030 店内エリア移動
+                addId(PushNotify.ID.VISITOR_TENPO_POSITION);
                 // 通知ID:4040 作業状況
                 addId(PushNotify.ID.VEHICLE_WORK_STATUS);
                 // 通知ID:4090 納車
