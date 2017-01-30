@@ -45,6 +45,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             {
                 var ci = new SC9L30402Model.CarInfo();
                 ci.carId = row.VehicleId;
+                ci.parea = row.PAreaCd;
                 ci.carNo = row.CarNumber;
                 ci.carModel = row.CarModel;
                 ci.carColor = row.CarColor;

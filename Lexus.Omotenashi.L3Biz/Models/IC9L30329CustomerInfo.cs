@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.DbUtil.Attribute;
+using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
@@ -94,6 +95,23 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 呈茶実績
         /// </summary>
         public List<IC9L30329DrinkInfoData> DrinkInfoDataList { get; set; }
+
+        /// <summary>
+        /// 予約情報
+        /// </summary>
+        public List<ReservationModel> Reservation { get; set; }
+
+        /// <summary>
+        /// 入出庫区分名称リスト
+        /// </summary>
+        public List<IC9L30329NyusyukkoData> Nyusyukko { get; set; }
+
+        public IC9L30329CustomerInfoData() 
+        {
+            this.Reservation = new List<ReservationModel>();
+            this.Nyusyukko = new List<IC9L30329NyusyukkoData>();
+        }
+
     }
 
     /// <summary>
@@ -113,4 +131,24 @@ namespace Lexus.Omotenashi.L3Biz.Models
         [Column("MJ_DNAMEA")]
         public string DrinkName { get; set; }
     }
+
+    /// <summary>
+    /// 入出庫区分のリストを保持するデータクラス
+    /// </summary>
+    public class IC9L30329NyusyukkoData
+    {
+        /// <summary>
+        /// 入出庫区分
+        /// </summary>
+        [Column("CD_NYUSYUKKO")]
+        public string cdNyusyukko { get; set; }
+
+        /// <summary>
+        /// 入出庫区分名称
+        /// </summary>
+        [Column("MJ_NYUSYUKKO")]
+        public string mjNyusyukko { get; set; }
+    }
+
+
 }

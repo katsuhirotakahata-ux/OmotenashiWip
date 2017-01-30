@@ -51,7 +51,7 @@
          flex: 0 0 auto;
          height: 100%;
          width: auto;
-         max-width: 96px;
+         width: 80px;
      }
      /* 呈茶指示アイコン */
      .L30302-tea-serving {
@@ -60,6 +60,7 @@
          position: absolute;
          top: 0px;
          z-index: 99;
+         backface-visibility: hidden;
      }
      /* 紐づけスタッフ名 */
      .L30302-staff-name {
@@ -82,7 +83,7 @@
      }
      .L30302-company-name {
          flex: 0 0 auto;
-         font-size: 28px;
+         font-size: 26px;
      }
      .L30302-blinking {
          animation: blink 1.0s ease-in-out infinite alternate;
@@ -96,7 +97,6 @@
      /* 氏名 */
      .L30302-name {
          align-self: center;
-         display: flex;
          flex: 0 0 auto;
          flex-wrap: nowrap;
          height: auto;
@@ -106,10 +106,10 @@
          width: 100%;
      }
      .L30302-name-normal {
-         font-size: 28px;
+         font-size: 26px;
      }
      .L30302-name-large {
-         font-size: 36px;
+         font-size: 34px;
      }
      /* 情報表示内行 */
      .L30302-row {
@@ -133,6 +133,7 @@
      .L30302-memo {
          display: inline;
          vertical-align: top;
+         width:250px;
      }
      .L30302-vip {
      }
@@ -142,6 +143,7 @@
      }
      .L30302-memo-body {
          display: inline-block;
+         width:250px;
      }
      .L30302-check {
          background: transparent;
@@ -165,14 +167,32 @@
     .L30302-main-info {
         display: flex;
         flex-direction: column;
-        flex: 1 0 auto;
+        flex: 1 1 auto;
         height: 100%;
         justify-content: space-between;
+        width: 100%;
     }
     .L30302-name-area {
-        height: 100%;
+        flex: 1 1 auto;
         overflow: hidden;
+    }
+    .L30302-name-area-inner {
+        align-content: center; display: flex; flex-direction: row; justify-content: space-between;
+    }
+    .L30302-post-name {
+        align-self: flex-end;
+        display: flex;
+        flex: 0 0 auto;
+        height: auto;
+        justify-content: center;
+    }
+    .L30302-omit-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
         width: 100%;
+        margin-top:-5px;
+        padding-left:5px;
     }
     </style>
 
@@ -186,12 +206,12 @@
                 <!-- 写真 -->
                 <div class="L30302-face L30302-face-size">
                     <img class="L30302-face-size" draggable="false"
-                         src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
+                         src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/common/FaceNoImage.jpg' : app.faceCameraImagePrefix + visitor.facePix}"
                          onload="{onLoadImg}"/>
                 </div>
                 <div class="{app._isDragging ? '' : 'L30302-blinking'} L30302-tea-serving L30302-face-size"
                      show="{visitor.teaServing == 1}">
-                    <img class="L30302-face-size" src="image/sc9l30302/Drink1.png" draggable="false"/>
+                    <img class="L30302-face-size" src="image/sc9l30302/Teicya1.png" draggable="false"/>
                 </div>
                 <div show="{visitor.scId != null && visitor.scId != ''}" class="L30302-staff-name">
                     <p style="margin: 5px;">{visitor.scName}</p>
@@ -200,25 +220,20 @@
             <div class="L30302-main-info">
                 <div class="L30302-name-area">
                     <!-- 名前 -->
-                    <div if="{visitor.newFlag == '1'}">
-                        <span class="L30302-name L30302-name-large">
-                            新規お客様
-                        </span>
-                    </div>
-                    <div if="{visitor.newFlag != '1'}">
-                        <div style="align-content: center; display: flex; flex-direction: row; justify-content: space-between;">
-                            <div style="flex: 0 0 auto; display: flex; flex-direction: column;">
-                                <div class="L30302-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
-                                    {visitor.kanaSei}
-                                </div>
-                                <div if="{visitor.same != '1'}" class="L30302-company-name">
-                                    {visitor.userSei}
-                                </div>
+                    <span if="{visitor.newFlag == '1'}" class="L30302-name L30302-name-large">
+                        新規お客様
+                    </span>
+                    <div if="{visitor.newFlag != '1'}" class="L30302-name-area-inner">
+                        <div style="flex: 1 1 auto; display: flex; flex-direction: column; overflow: hidden;">
+                            <div class="L30302-name L30302-omit-text {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
+                                {visitor.kanaSei}
                             </div>
-                            <div class="L30302-name-large"
-                                 style="align-self: center; display: flex; flex: 0 0 auto; height: auto; justify-content: center;">
-                                様
+                            <div show="{visitor.same != '1'}" class="L30302-company-name L30302-omit-text">
+                                {visitor.userSei}
                             </div>
+                        </div>
+                        <div class="L30302-post-name {visitor.same == '1' ? 'L30302-name-large' : 'L30302-name-normal'}">
+                            様
                         </div>
                     </div>
                 </div>
@@ -232,19 +247,19 @@
         </div>
         <!-- 特記事項 -->
         <div class="L30302-row" show="{visitor.reportsFlag == '1'}">
-            <img src="{app.pathPrefix}/image/toku.png" draggable="false"
+            <img src="{app.pathPrefix}/image/infoIconToku.png" draggable="false"
                  class="L30302-icon L30302-warning" />
             <span class="L30302-memo">{visitor.reports}</span>
         </div>
         <!-- 注意事項 -->
-        <div class="L30302-row" show="{visitor.notesFlag == '1' && visitor.notes != ''}">
-            <img src="image/sc9l30302/Warning1.png" draggable="false"
+        <div class="L30302-row" show="{visitor.notesFlag == '1' && visitor.notes != null}">
+            <img src="{app.pathPrefix}/image/infoicon.png" draggable="false"
                  class="L30302-icon L30302-vip" />
             <span class="L30302-memo">{visitor.notes}</span>
         </div>
         <!-- メモ -->
         <div class="L30302-row" show="{visitor.memo != ''}">
-            <img src="image/Memo1.png" draggable="false" class="L30302-icon" />
+            <img src="image/Memo2.png" draggable="false" class="L30302-icon" style="width: 20px; height: 21px; margin-left: 5px;" />
             <div class="L30302-memo-body">
                 <span class="L30302-memo" each="{str in visitor.memo.split('\n')}">{str}<br>
                 </span>
@@ -318,6 +333,8 @@
      self._onDragStart = function(e) {
          e.preventUpdate = true;
 
+         e.currentTarget.style.opacity = '0.5';
+
          self.app.setDragging(true);
          // 有効とする操作を指定
          e.dataTransfer.effectAllowed = 'move'
@@ -343,6 +360,8 @@
       */
      self._onDragEnd = function(e) {
          e.preventUpdate = true;
+
+         e.currentTarget.style.opacity = '1';
 
          self.app.setDragging(false);
      }
@@ -408,16 +427,27 @@
          self.refresh();
      }
 
-     /**
-      * チップ更新
-      */
-     self.app.ev.on('UpdateChip', function(arg) {
-         if (self.id == arg.rttId && self.no == arg.chipNo)
-             self.refresh();
-     })
+    /**
+     * チップ更新
+     */
+    self.onUpdateChip = function(arg) {
+        if (self.id == arg.rttId && self.no == arg.chipNo)
+            self.refresh();
+    };
+    self.app.ev.on('UpdateChip', self.onUpdateChip);
 
-     self._dummy = function(e) {
-         e.stopPropagation();
-     }
+    self.on('unmount', function() {
+        self.app.ev.off('UpdateChip', self.onUpdateChip);
+
+        delete self._onDragStart;
+        delete self._onDragEnter;
+        delete self._onDragEnd;
+        delete self._onDrop;
+        delete self._onclick; 
+        delete self.onLoadImg;
+
+        delete self.refresh;
+        delete self.app;
+    });
     </script>
 </large-chip>

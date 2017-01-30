@@ -49,7 +49,7 @@ OC9L00216.errMsg = [];　 　　         　/* エラーメッセージ     */
 OC9L00216.Load = function (CdTarea, CdTableNo, initTableNo, KbTsiji) {
 
     /* 処理中パネル */
-    OC9L00216._Loading();
+    //OC9L00216._Loading();
 
     /* パラメータ登録 */
     var query = getUrlVars();
@@ -79,8 +79,7 @@ OC9L00216.Load = function (CdTarea, CdTableNo, initTableNo, KbTsiji) {
         OC9L00216._SetTableNo();
 
         /* 処理中パネル非表示 */
-        OC9L00216._LoadComplete();
-
+        //OC9L00216._LoadComplete();
     }, 10);
 
     return false;
@@ -318,9 +317,9 @@ OC9L00216.CommitTeicyaActual = function () {
                 OC9L00216._ClosePopup(true);
             } else {
                 alert(OC9L00216.errMsg[1]);
+                OC9L00216._LoadComplete();
             }
             /* 処理中パネル非表示 */
-            OC9L00216._LoadComplete();
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
             alert(OC9L00216.errMsg[1] + ':' + getAjaxErrorMessage(XMLHttpRequest, textStatus, errorThrown));

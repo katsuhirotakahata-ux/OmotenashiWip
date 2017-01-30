@@ -390,6 +390,7 @@ relationClick = function (e) {
         if ($(this).index() == 0) {
             $('.inputRowBoxArea li:last', '.original').click();
             $('input', '.original').attr('readonly', false);
+            $('input', '.original').attr('disabled', false);
             $('#kanasei', '.original').val("");
             $('#kanamei', '.original').val("");
             $('#kanzime', '.original').val("");
@@ -397,6 +398,7 @@ relationClick = function (e) {
             $('.original').removeClass('original');
             $(this).closest('.visitorInfo').addClass('original');
             $('input', '.original').attr('readonly', true);
+            $('input', '.original').attr('disabled', true);
 
             $('#kanasei', '.original').val($("#vmodel_SihosyaKanaSei").val());
             $('#kanamei', '.original').val($("#vmodel_SihosyaKanaMei").val());
@@ -411,6 +413,7 @@ relationClick = function (e) {
 
             $(this).closest('.visitorInfo').removeClass('original');
             $(this).closest('.visitorInfo').find("input").attr('readonly', false);
+            $(this).closest('.visitorInfo').find("input").attr('disabled', false);
         }
         $(this).addClass('activebtn');
         $(this).siblings('.inputRowBox1').removeClass('activebtn');
@@ -482,7 +485,7 @@ OC9L00213.FaceDragRelationChip = function (dragId, dropVal, addHtml) {
  */
 OC9L00213.getModel = function () {
     var actionFlg = 0;
-    var data = { visitorList: new Array(0) };
+    var data = { visitorList: new Array(0), BefRaitenCastIdList: $("#vmodel_BefRaitenCastIdList").val(), RaitenTutiId: $("#vmodel_RaitenTutiId").val() };
     $('.visitorInfo').each(function (index, element) {
         var zokugaraKb = $('.inputRowBoxArea .activebtn', element).index();
         if (zokugaraKb > 4) { zokugaraKb = 9 };

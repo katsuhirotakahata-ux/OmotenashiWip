@@ -30,7 +30,18 @@ var L30402Model;
         /**
          * 車両検索結果一覧から呼び出される
          */
-        sendSelectedViechleInfo: function (vehicleId) {
+        sendSelectedViechleInfo: function (cdParea, vehicleId) {
+            if (L3Common.isNullOrEmpty(cdParea)) {
+                cdParea = biz.getDeliveredArea();
+            }
+            var p = biz.updateAreaData([cdParea]);
+            p.done(function () {
+                biz.app.ev.trigger('FocusCar', {
+                    parea: cdParea,
+                    carId: vehicleId
+                });
+            });
+            this.closePopup();
         },
 
         /**
@@ -53,6 +64,14 @@ var L30402Model;
              * 店舗コード
              */
             CdTenpo: '',
+            /**
+             * 遷移元来店通知ID
+             */
+            RttId: 0,
+            /**
+             * 遷移元チップNo
+             */
+            ChipNo: 1,
             /**
              * PUSH通知ログインユーザー名
              */
@@ -121,6 +140,25 @@ var L30402Model;
         // アプリケーションデータ設定
         self.app = app;
 
+        /**
+         * Ajax[GET]通信をします
+         * @param {string} url - 取得URL
+         * @param {function} successCallback - 成功時コールバック
+         * @param {function} errorcallback - 失敗時コールバック
+         */
+        self._get = function (url) {
+            var promise = $.ajax({
+                url: url + '?_=' + (new Date()).getTime(),
+                contentType: 'application/json; charset=utf-8',
+                type: 'GET',
+                async: true
+            });
+            promise.always(function () {
+                self.log.info('0000', 'GET:' + url);
+            });
+            return promise;
+        };
+
         /*
          * 全データ更新
          */
@@ -146,6 +184,40 @@ var L30402Model;
         };
 
         /**
+         * 配列の内容を同期
+         * @param {Array.<Object>} src - 同期元配列
+         * @param {Array.<Object>} dst - 同期先配列
+         * @param {string} pk - 配列内の要素を一意に特定するプロパティ名
+         */
+        self._syncList = function(src, dst, pk) {
+            for (var i = 0; i < src.length; i++) {
+                var c = dst.find(function(elm, index, array) {
+                    return elm[pk] == src[i][pk];
+                });
+                if (c == null) {
+                    // 存在しないものを追加
+                    dst.push(src[i]);
+                }
+                else {
+                    // 存在するものは上書き
+                    for (var key in src[i]) {
+                        c[key] = src[i][key];
+                    }
+                }
+            }
+
+            for (var i = 0; i < dst.length; i++) {
+                var c = src.find(function(elm, index, array) {
+                    return elm[pk] == dst[i][pk];
+                });
+                // 削除を反映
+                if (c == null) {
+                    dst.splice(i, 1);
+                }
+            }
+        };
+
+        /**
          * エリアデータ更新
          * @param {Array.<string>} areaCd - エリアコード配列
          */
@@ -153,12 +225,27 @@ var L30402Model;
             var p = L3Common.post(L30402Model.API.GetAreaData, areas);
             p.done(function (res) {
                 for(var key in res) {
-                    app.areas[key].carList = res[key];
+                    var resList = res[key];
+                    var dstList = self.app.areas[key].carList;
+                    self._syncList(resList, dstList, 'carId');
                 }
                 $.each(areas, function (index, item) {
                     self.app.ev.trigger('UpdateCarList', item);
                 });
             });
+
+            var dl = biz.getDeliveredArea();
+            for (var i = 0; i < areas.length; i++) {
+                if (dl == areas[i]) {
+                    var q = L3Common.post(L30402Model.API.GetDeliveredData);
+                    q.done(function (res) {
+                        self._syncList(res, app.areas[dl].carList, 'carId');
+                        self.app.ev.trigger('UpdateCarList', dl);
+                    });
+                    return $.when(p, q);
+                }
+            }
+            
             return p;
         };
 
@@ -173,8 +260,24 @@ var L30402Model;
                     selArea.attr('area', res[0].areaCd);
                 }
                 $.each(res, function (index, item) {
-                    self.app.areas[item.areaCd] = item;
+                    if (item.areaCd in self.app.areas) {
+                        for (var key in item) {
+                            self.app.areas[item.areaCd][key] = item[key];
+                        }
+                    }
+                    else {
+                        self.app.areas[item.areaCd] = item;
+                    }
                 });
+                // 削除されたエリアをローカルデータから削除
+                for (var key in self.app.areas) {
+                    var a = res.find(function(elm, index, array) {
+                        return elm.areaCd == key;
+                    });
+                    if (a == null) {
+                        delete self.app.areas[key];
+                    }
+                }
                 self.app.ev.trigger('UpdateAreaList');
             });
             return p;
@@ -186,7 +289,7 @@ var L30402Model;
         self.updateKaisoList = function() {
             var p = L3Common.post(L30402Model.API.GetKaisoList);
             p.done(function (res) {
-                self.app.redirects = res;
+                self._syncList(res, self.app.redirects, 'carId');
                 self.app.ev.trigger('UpdateRedirectList');
             });
             return p;
@@ -210,17 +313,18 @@ var L30402Model;
         /**
          * 車両検索ポップアップ
          */
-        self.popupSearch = function () {
+        self.popupSearch = function (seiriNo) {
             gPushQueue.StopMonitor();
-            // TODO: 車両検索
-            var url = L30402Model.Setting.Screen.Search;
+            var url = L30402Model.Setting.Screen.Search +
+                '?NoNoseiri=' + seiriNo;
             L3Common.openPopup({
                 id: L30402.POPUP,
-                size: [917, 630],
-                posi: ['10', '33'],
+                size: [490, 1400],
+                posi: ['27', '13'],
                 src: url,
                 zidx: 999
             });
+            $('#L30402-search-input').blur();
         };
 
         /**
@@ -267,14 +371,141 @@ var L30402Model;
             });
         };
 
+        /**
+         * 回送車情報ダイアログ表示
+         * @param {string} vclId - 車両ID
+         */
+        self.popupDeliveryInfo = function(cdKaisya, cdTenpo, vclId) {
+            gPushQueue.StopMonitor();
+            var url = L30402Model.Setting.Screen.Order +
+                '?cdKaisya=' + encodeURIComponent(cdKaisya) +
+                '&cdTenpo=' + encodeURIComponent(cdTenpo) +
+                '&vclId=' + encodeURIComponent(vclId);
+            L3Common.openPopup({
+                id: L30402.POPUP,
+                size: [404, 506],
+                posi: ['27', '35'],
+                src: url,
+                zidx: 999
+            });
+        };
+
+        /**
+         * 車両検索
+         * @param {string} noSeiri - 車両No
+         */
         self.searchVehicle = function (noSeiri) {
+            if (typeof(noSeiri) === 'undefined' || noSeiri === null || noSeiri === '')
+                return;
+
             var p = L3Common.post(L30402Model.API.SearchVehicle, 
                 {
                     noSeiri: noSeiri
                 });
-            p.done(function(response) {
-                console.log(response);
+            p.done(function (response) {
+                if (response != null) {
+                    var deliveryArea = biz.getDeliveredArea();
+                    if (response.length == 1) {
+                        if (L3Common.isNullOrEmpty(response[0].parea)) {
+                            response[0].parea = deliveryArea;
+                        }
+                        var p = biz.updateAreaData([response[0].parea]);
+                        p.done(function () {
+                            self.app.ev.trigger('FocusCar', response[0]);
+                        });
+                    }
+                    else if (response.length > 1) {
+                        biz.popupSearch(noSeiri);
+                    }
+                    else {
+                        alert('該当車両が見つかりませんでした。');
+                    }
+                }
             });
+        };
+
+        self.delivery = function(arg) {
+            var a = L3Common.post(L30402Model.API.GetVisitorPosition, {
+                rttId: arg.rttId
+            });
+            a.done(function (res) {
+                if (res == 1) {
+                    L3Common.openDialog(
+                        'お客様退店選択',
+                        '車両に紐づくお客様が在店中です。<br>お客様の退店も行いますか？',
+                        function () {
+                            // 退店
+                            var p = L3Common.post(L30402Model.API.Exit, {
+                                rttId: arg.rttId
+                            });
+
+                            // 納車
+                            var q = L3Common.post(L30402Model.API.Delivery, {
+                                vclId: arg.carId
+                            });
+                        },
+                        function () {
+                            // 納車のみ
+                            var p = L3Common.post(L30402Model.API.Delivery, {
+                                vclId: arg.carId
+                            });
+                        });
+                }
+                else {
+                    var p = L3Common.post(L30402Model.API.Delivery, {
+                        vclId: arg.carId
+                    });
+                }
+            });
+        };
+
+        self.cancelDelivery = function (arg) {
+            var a = L3Common.post(L30402Model.API.GetVisitorPosition, {
+                rttId: arg.rttId
+            });
+            a.done(function (res) {
+                if (res == 0) {
+                    L3Common.openDialog(
+                        'お客様退店取消選択',
+                        '車両に紐づくお客様が退店中です。<br>お客様の退店取り消しも行いますか？',
+                        function () {
+                            // 退店キャンセル
+                            var p = L3Common.post(L30402Model.API.Enter, {
+                                rttId: arg.rttId
+                            });
+
+                            // 納車キャンセル
+                            var q = L3Common.post(L30402Model.API.CancelDelivery, {
+                                vclId: arg.carId,
+                                pareaCd: arg.toAreaCd
+                            });
+                        },
+                        function () {
+                            // 納車キャンセルのみ
+                            var p = L3Common.post(L30402Model.API.CancelDelivery, {
+                                vclId: arg.carId,
+                                pareaCd: arg.toAreaCd
+                            });
+                        });
+                }
+                else {
+                    var p = L3Common.post(L30402Model.API.CancelDelivery, {
+                        vclId: arg.carId,
+                        pareaCd: arg.toAreaCd
+                    });
+                }
+            });
+        };
+
+        /**
+         * 納車エリアコード取得
+         */
+        self.getDeliveredArea = function () {
+            for (var k in app.areas) {
+                if (app.areas[k].areaKb == '03') {
+                    return k;
+                }
+            }
         };
     };
 })();
@@ -389,14 +620,19 @@ var RedirectInfo = function() {
  * アプリケーションデータ格納オブジェクト
  */
 var app = {
-    areas: { },
-    redirects: []
+    /**
+     * 駐車場
+     */
+    areas: {},
+    /**
+     * 回送車
+     */
+    redirects: [],
+    /**
+     * 回送指示警告時間(分)
+     */
+    warningTime: 1
 };
-
-/**
- * ステータス文字
- */
-var statuses = [ '待', '預', '外', '納' ];
 
 /**
  * ページ読み込み完了時処理
@@ -421,6 +657,58 @@ $(function () {
         };
     }
 
+    // キュー監視間隔
+    gPushQueue.pushIntervalTimer = 100;
+    // メッセージキューコールバックを設定
+    gPushQueue.SetPopCallBack(function (pushData) {
+        pushData.forEach(function (elm) {
+            biz.log.info('0000', 'PUSH通知受信 ID:' + elm.id, elm.para);
+            switch (elm.id) {
+                case L30402.NOTIFY_ID.ids.VISITOR_RECEPTION:            // 来店受付通知
+                case L30402.NOTIFY_ID.ids.VEHICLE_AREA_UPDATE:          // 車両エリア更新
+                case L30402.NOTIFY_ID.ids.VEHICLE_DELIVERY:             // 納車
+                case L30402.NOTIFY_ID.ids.VISITOR_CANCEL_NOT_NOTIFY:    // 非通知設定
+                    // 全体更新
+                    var p = biz.updateAll();
+                    break;
+                case L30402.NOTIFY_ID.ids.VEHICLE_WORK_STATUS:          // 作業状況更新
+                case L30402.NOTIFY_ID.ids.VISITOR_MODIFY_USER:          // 使用者変更通知
+                    // 駐車場エリア更新
+                    var areas = [L30402Model.Setting.FixedAreaCode];
+                    areas.push($('#L30402-select-area-tag').attr('area'));
+                    biz.updateAreaData(areas);
+                    // 回送車リスト更新
+                    var p = biz.updateKaisoList();
+                    break;
+                case L30402.NOTIFY_ID.ids.VEHICLE_KAISO_ORDER:          // 回送指示
+                    // 回送車リスト更新
+                    var p = biz.updateKaisoList();
+                    break;
+                case L30402.NOTIFY_ID.ids.VEHICLE_DISABLE_AMOUNT_SET:   // 駐車不可台数設定
+                    // 駐車場エリアリスト更新
+                    var p = biz.updateAreaList();
+                    break;
+                default:
+                    // 全体更新
+                    var p = biz.updateAll();
+                    break;
+            }
+        });
+    });
+    var d = biz._get(L30402Model.API.GetPushNotificationInfo);
+    d.done(function (data, status, xhr) {
+        L30402.NOTIFY_ID = data;
+
+        // 監視対象IDを設定
+        var pushIds = [];   // IDリスト
+        for (var notify in L30402.NOTIFY_ID.ids) {
+            pushIds.push(L30402.NOTIFY_ID.ids[notify]);
+        }
+        gPushQueue.SetPushAbleId(pushIds);
+        // PUSH通知キュー監視開始
+        gPushQueue.StartMonitor();
+    });
+
     var p = biz.updateAll();
     p.done(function () {
         ///////////////////
@@ -440,7 +728,10 @@ $(function () {
 
     app.ev.on('ClickArea', function (e) {
         $('#L30402-select-area-tag').attr('area', e.parea);
-        biz.updateAreaData([e.parea]);
+        var p = biz.updateAreaData([e.parea]);
+        p.done(function(resp) {
+            app.ev.trigger('ChangeCarList', e.parea);
+        });
     });
 
     app.ev.on('DetailPopup', function (arg) {
@@ -458,19 +749,46 @@ $(function () {
      * 車両検索
      */
     app.ev.on('SearchVehicle', function () {
-        biz.searchVehicle($('L30402-search-input').val());
+        biz.searchVehicle($('#L30402-search-input').val());
     });
 
     /**
      * 戻る
      */
     app.ev.on('BackToDetail', function () {
+        location.href = L30402Model.Setting.Screen.Visitor +
+            '?Detail=true' +
+            '&RttId=' + encodeURIComponent(L30402Model.Setting.RttId) +
+            '&ChipNo=' + encodeURIComponent(L30402Model.Setting.ChipNo);
     });
 
     /**
      * 動作選択
      */
     app.ev.on('SelectAction', function (arg) {
-        biz.popupOperationSelect(arg.carId, arg.fromAreaCd, arg.toAreaCd);
+        if ('carId' in arg && 'fromAreaCd' in arg && 'toAreaCd' in arg &&
+            !L3Common.isNullOrEmpty(arg.carId) &&
+            !L3Common.isNullOrEmpty(arg.fromAreaCd) &&
+            !L3Common.isNullOrEmpty(arg.toAreaCd)) {
+            biz.popupOperationSelect(arg.carId, arg.fromAreaCd, arg.toAreaCd);
+        }
+    });
+
+    /**
+     * 納車
+     */
+    app.ev.on('Delivery', function (arg) {
+        biz.delivery(arg);
+    });
+
+    /**
+     * 納車キャンセル
+     */
+    app.ev.on('CancelDelivery', function (arg) {
+        biz.cancelDelivery(arg);
+    });
+
+    app.ev.on('PopupDeliveryInfo', function (arg) {
+        biz.popupDeliveryInfo(L30402Model.Setting.CdKaisya, L30402Model.Setting.CdTenpo, arg.vclId);
     });
 });

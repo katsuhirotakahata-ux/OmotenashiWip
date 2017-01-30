@@ -232,12 +232,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string MJSNTAGYME { get; set; }
 
         /// <summary>
-        /// 重要メモ
-        /// </summary>
-        [Column("MJ_ZYUYOMEM")]
-        public string MJZYUYOMEM { get; set; }
-
-        /// <summary>
         /// 走行キロ
         /// </summary>
         [Column("NU_SOUKOUKM")]
@@ -290,12 +284,6 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         /// </summary>
         [Column("CD_OKYAKU")]
         public string CDOKYAKU { get; set; }
-
-        /// <summary>
-        /// 予約時メモ
-        /// </summary>
-        [Column("MJ_YOYKMEMO")]
-        public string MJYOYKMEMO { get; set; }
 
         /// <summary>
         /// 予約明細コード

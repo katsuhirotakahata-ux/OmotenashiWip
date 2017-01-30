@@ -1,6 +1,7 @@
 ﻿@*車両検索結果一覧画面(SC9L30405)*@
 
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30405Model
+@using Lexus.Omotenashi.L3Biz.Common
 @{
     ViewBag.Title = "車 両 検 索 結 果 一 覧";
     ViewBag.PopupSize = 2;
@@ -33,9 +34,9 @@
                 {
                     if (Model.VichleSearch[i] != null)
                     {
-                        <tr id="L30405-tr-@i" cdvcl="@Model.VichleSearch[i].CdVcl">
+                        <tr id="L30405-tr-@i" cdparea="@Model.VichleSearch[i].CdPArea" cdvcl="@Model.VichleSearch[i].CdVcl">
                             <td class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even")" id="L30405-NumberColumn">@Model.VichleSearch[i].KjRikusim @Model.VichleSearch[i].KbNosyasyu @Model.VichleSearch[i].CdNogyotai @Model.VichleSearch[i].NoNoseiri</td>
-                            <td class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even")" id="L30405-SyasyuColumn" color="@Model.VichleSearch[i].MjColor">@Model.VichleSearch[i].MjSyasyu</td>
+                            <td class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even")" id="L30405-SyasyuColumn" color="@Model.VichleSearch[i].MjColor">@Util.GetShortenVehicleModelName(Model.VichleSearch[i].MjSyasyu)</td>
                             <td class="L3-tblRow-@(i % 2 != 0 ? "Odd" : "Even")" id="L30405-NameColumn">@Model.VichleSearch[i].KjOkyakum</td>
                         </tr>
                     }

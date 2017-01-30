@@ -88,8 +88,8 @@
      var self = this;
      self.app = riot.mixin('App');
      self.width = 320;
-     self.height = 331;
-     self.leftHeight = 495;
+     self.height = 335.5;
+     self.leftHeight = 501;
 
      self.setData = function() {
          self.recept = {};      // 来店
@@ -129,6 +129,15 @@
          self.third.sort(comp);
          self.storeCategory = opts.category;
      }
+
+     self.on('unmount', function() {
+         delete self.setData;
+         delete self.recept;
+         delete self.outgoing;
+         delete self.first;
+         delete self.second;
+         delete self.third;
+     });
 
      self.setData();
     </script>

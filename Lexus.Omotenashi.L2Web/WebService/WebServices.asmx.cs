@@ -101,6 +101,11 @@ namespace Lexus.Omotenashi.L2Web.WebService
         private const string ResultCodeCheckError_Exclusive = "5001";
 
         /// <summary>
+        /// 終了コード：排他エラー(別の来店を応対中)
+        /// </summary>
+        private const string ResultCodeCheckError_ExclusiveOther = "5002";
+
+        /// <summary>
         /// 終了コード：データ必須チェック：来店通知テーブル
         /// </summary>
         private const string ResultCode_DataRequired = "1101";
@@ -369,12 +374,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                 NoRikush,
                                 NoSyasyu,
                                 keyNoGyotaiCd,
-                                keyNoSeiriNo);
+                                keyNoSeiriNo,
+                                0                   // PC用
+                                );
                         reservationEntityList = new List<TVWL101TDTO>();
 
                         Log.Info("来店予定情報取得 終了　Count：" + resInfoListAll.Count);
 
-                        var resInfoList = resInfoListAll.Where(model => model.CdStatus == "01" || model.CdStatus == null);
+                        // 来店予定ステータスが未来店のみに絞る
+                        var resInfoList = resInfoListAll.Where(model => (model.CdStatus == "01" || model.CdStatus == null));
 
                         if (resInfoList.Count() > 0)
                         {
@@ -428,7 +436,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                                     KjMeka = item.KjMeka,
                                     DdSyknmanr = item.DdSyknmanr,
                                     DdSyodotor = item.DdSyodotor,
-                                    MjZyuyomem = item.MjZyuyomem,
+                                    MjMem = item.MjMem,
                                     MjSiyosya = item.MjSiyosya,
                                     CdStatus = item.CdStatus,
                                     CdVcl = string.IsNullOrWhiteSpace(item.CdVcl) ? 0 : decimal.Parse(item.CdVcl),
@@ -1176,8 +1184,15 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     {
                         if (dto.CdUkest != CONST_UKETSUKECODE_00)
                         {
-                            //終了コード「5001」を設定し処理を終了する
+                            // 受付ｽﾃｰﾀｽが「00：未処理」以外の場合
+                            // 終了コード「5001」を設定し処理を終了する
                             resultCode = ResultCodeCheckError_Exclusive;
+                        }
+                        else if (l2ServiceContext.IC9L20134Service.IsWelcoming(xmlData.WelcomeStaffCode))
+                        {
+                            // リクエストの応対スタッフが別の来店の応対中の場合
+                            // 終了コード「5002」を設定し処理を終了する
+                            resultCode = ResultCodeCheckError_ExclusiveOther;
                         }
                         else
                         {
@@ -1187,6 +1202,7 @@ namespace Lexus.Omotenashi.L2Web.WebService
                     }
                     else
                     {
+                        //リクエストXML.キャンセルフラグ＝1の場合
                         if (dto.CdUkest != CONST_UKETSUKECODE_10 || xmlData.WelcomeStaffCode != dto.CdWelst)
                         {
                             //終了コード「5001」を設定し処理を終了する
@@ -1194,7 +1210,6 @@ namespace Lexus.Omotenashi.L2Web.WebService
                         }
                         else
                         {
-                            //リクエストXML.キャンセルフラグ＝1の場合
                             resultCode = l2ServiceContext.IC9L20134Service.UpdateWelcomeStaffInfo(xmlData.NotifyVisitId);
                         }
                     }

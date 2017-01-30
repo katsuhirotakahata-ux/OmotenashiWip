@@ -5,6 +5,7 @@
          box-sizing: border-box;
          display: block;
          overflow: hidden;
+         backface-visibility: hidden;
      }
      .L30302-avatar {
          display: flex;
@@ -49,7 +50,7 @@
          height: 100%;
          width: auto;
          overflow: hidden;
-         max-width: 89px;
+         width: 80px;
      }
      .L30302-staff-name {
          background: rgba(0, 64, 128, 0.5);
@@ -63,25 +64,17 @@
          z-index: 98;
      }
      .L30302-blinking {
-         animation: blink 1.0s ease-in-out infinite alternate;
-         -moz-animation: blink 1.0s ease-in-out infinite alternate;
+         animation: blink-chip 1.0s ease-in-out infinite alternate;
+         -moz-animation: blink-chip 1.0s ease-in-out infinite alternate;
          -webkit-animation: blink 1.0s ease-in-out infinite alternate;
      }
-     @keyframes blink{
-         0% {
-             opacity: 1;
-             }
-         100% {
-             opacity: 0;
-             }
+     /* 点滅アニメーションをリセット */
+     .reset {
+         animation: none;
      }
-     .L30302-cancel-blinking {
-         animation: cancel 0s ;
-         -moz-animation: cancel 0s ;
-         -webkit-animation: cancel 0s ;
-     }
-     @keyframes cancel {
-         0% {opacity:1;}
+     @keyframes blink-chip {
+         from { opacity: 1; }
+         to { opacity: 0.3; }
      }
      /* 情報 */
      .L30302-info {
@@ -97,10 +90,6 @@
          position: relative;
          width: 100%;
      }
-     /* 氏名 */
-     .L30302-name {
-         margin: 4px;
-     }
      /* ステータス表示 */
      .L30302-status {
          align-items: center;
@@ -110,12 +99,13 @@
          float:left;
          justify-content: center;
          margin: 0 5px 0 5px;
+         overflow: hidden;
          padding: 4px;
          width: 85%;
      }
      /* ステータス表示ラベル */
      .L30302-status-label {
-         display: flex;
+         flex: 0 0 100%;
          margin: 0;
          text-align: center;
          vertical-align: middle;
@@ -125,36 +115,41 @@
          background: -ms-linear-gradient(right, #3a5a24, #548135, #3a5a24);
          background: -webkit-linear-gradient(right, #3a5a24, #548135, #3a5a24);
          background: linear-gradient(right, #3a5a24, #548135, #3a5a24);
+      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* ステータス遅延 */
      .L30302-status-delay {
          background: -ms-linear-gradient(right, #c20000, #fe0000, #c20000);
          background: -webkit-linear-gradient(right, #c20000, #fe0000, #c20000);
          background: linear-gradient(right, #c20000, #fe0000, #c20000);
+     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* ステータス警告 */
      .L30302-status-warning {
          background: -ms-linear-gradient(right, #876600, #c29405, #876600);
          background: -webkit-linear-gradient(right, #876600, #c29405, #876600);
          background: linear-gradient(right, #876600, #c29405, #876600);
+      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* ステータス待ち */
      .L30302-status-wait {
          background: -ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
          background: -webkit-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
          background: linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
+      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* ステータス完了 */
      .L30302-status-complete {
          background: -ms-linear-gradient(right, #808080, #a0a0a0, #808080);
          background: -webkit-linear-gradient(right, #808080, #a0a0a0, #808080);
          background: linear-gradient(right, #808080, #a0a0a0, #808080);
+      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* 情報表示内行 */
      .L30302-row {
          align-items: center;
          display: flex;
-         flex: 1 0 auto;
+         flex: 1 1 auto;
          flex-direction: row;
          height: auto;
          justify-content: space-between;
@@ -165,6 +160,7 @@
          font-size: 14px;
          padding: 0;
          /*height: 33%;*/
+         padding-left:2px;
      }
      .L30302-name-display-small {
          font-size: 12px;
@@ -192,25 +188,47 @@
          padding: 0;
          width: 100%;
      }
+    .L30302-info-name {
+        align-items: center;
+        display: flex;
+        flex: 1 1 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        overflow: hidden;
+        width: 100%;
+    }
+    .L30302-info-name-str {
+        display: flex;
+        flex: 1 1 100%;
+        flex-direction: column;
+        overflow: hidden;
+        width: 100%;
+    }
+    .L30302-info-name-post {
+        flex: 0 0 auto;
+        align-self: flex-end;
+        justify-content: center;
+    }
+    .L30302-omit-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        width: 100%;
+        padding-left:2px;
+    }
     </style>
 
     <div class="L3-Drop-Shadow L3-Visitor L3-Chip-Size-Normal {chipColor} {visitor.isAlert ? 'L30302-blinking' : ''}"
          draggable="true"
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}" ondragover="{_onDragEnter}"
-         ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}"
-         onmousedown="{onMouseDown}"
-         style="position: relative;">
-        <!-- Loading -->
-        <div class="L30302-divLoadingIcon" show="{isLoading}">
-            <img class="L30302-imgLoadingIcon" src="Image/LoadingIcon.png">
-        </div>
+         ondragend="{_onDragEnd}" ondrop="{_onDrop}" onclick="{_onclick}">
         <!-- 左 -->
         <div class="L30302-avatar">
             <!-- 写真 -->
             <div class="L30302-face L30302-face-size">
-                    <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/no_image.png' : app.faceCameraImagePrefix + visitor.facePix}"
-                        style="width: auto; height: 100%;" draggable="false"
+                    <img src="{L3Common.isNullOrEmpty(visitor.facePix) ? app.pathPrefix + '/image/common/FaceNoImage.jpg' : app.faceCameraImagePrefix + visitor.facePix}"
+                        style="width: 100%; height: 100%;" draggable="false"
                         onload="{onLoadImg}"/>
             </div>
             <div show="{visitor.scId != ''}" class="L30302-staff-name">
@@ -230,18 +248,18 @@
                 <!-- 顧客情報 -->
                 <div class="L30302-info">
                     <div class="L30302-row">
-                        <div style="align-content: center; display: flex; flex: 1 0 auto; flex-direction: row; justify-content: space-between;" if="{visitor.newFlag != '1'}">
-                            <div style="display: flex; flex-direction: column;">
+                        <div class="L30302-info-name" if="{visitor.newFlag != '1'}">
+                            <div class="L30302-info-name-str">
                                 <!-- 氏名 -->
-                                <div class="L30302-row {rowFontSize}">
+                                <div class="L30302-omit-text {rowFontSize}">
                                     {visitor.kanaSei} {visitor.kanaMei}
                                 </div>
                                 <!-- 使用者名 -->
-                                <div class="L30302-row {rowFontSize}" show="{visitor.same != '1'}">
+                                <div class="L30302-omit-text {rowFontSize}" if="{visitor.same != '1'}">
                                     {visitor.userSei} {visitor.userMei}
                                 </div>
                             </div>
-                            <div style="flex: 0 0 auto; align-self: center;"> 様</div>
+                            <div class="L30302-info-name-post"> 様</div>
                         </div>
                         <div if="{visitor.newFlag == '1'}" class="L30302-row {rowFontSize}"
                              style="width: 100%;">
@@ -256,7 +274,9 @@
                             {visitor.number}
                         </span>
                         <span style="overflow: hidden; width: 48%; text-align: right;">
-                            テーブル：{visitor.tableNo}
+                            <div if="{showTable}">
+                                テーブル：{visitor.tableNo}
+                            </div>
                         </span>
                     </div>
                     <div class="L30302-row {rowFontSize}">
@@ -270,29 +290,29 @@
                 <!-- ステータス -->
                 <div class="L3-Drop-Shadow L30302-status {statusColor}"
                       onclick="{_onStatusClick}">
-                    <p class="L30302-status-label">{visitor.purpose}</p>
+                    <p class="L30302-status-label L30302-omit-text">{visitor.purpose}</p>
                 </div>
                 <!-- 情報アイコンエリア -->
                 <div class="L30302-info-icon-area"
                       style="display: flex; width: 70%;">
                     <!-- 特記事項 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
+                        <img if="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/infoIconToku.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
+                        <img if="{visitor.notesFlag == '1'}" src="{app.pathPrefix}/image/infoicon.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
+                        <img if="{visitor.todo != '0'}" src="{app.pathPrefix}/image/infoIconTodo.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
                     <div class="L30302-info-icon">
-                        <img show="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
+                        <img if="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/infoIconBirthday.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                 </div>
@@ -380,12 +400,14 @@
             self.isIncomplete = false;
             self.visitor.isAlert = false;
         }
+        deadline = null;
     };
 
     /**
      * 更新
      */
     self.refresh = function() {
+        self.showTable = self.app.areas[self.areaCd].seatAvailableCategory != '0';
         self.visitor = self.app.getVisitorInfo(self.id, self.no);
         self.isLoading = self.visitor.isLoading;
 
@@ -401,10 +423,13 @@
             var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
             
             if (dispTime > today){
-              self.outTime = L3Common.formatDate( cnvDate, 'MM/dd');
+              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
             } else {
-              self.outTime = L3Common.formatDate( cnvDate, 'hh:mm');
+              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
             }
+            cnvData = null;
+            dispTime = null;
+            today = null;
         } else if (!L3Common.isNullOrEmpty(self.visitor.hkDate)) {
         
             var cnvDate = L3Common.toDateFromCSStr(self.visitor.hkDate);
@@ -412,10 +437,13 @@
             var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
             
             if (dispTime > today){
-              self.outTime = L3Common.formatDate( cnvDate, 'MM/dd');
+              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
             } else {
-              self.outTime = L3Common.formatDate( cnvDate, 'hh:mm');
+              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
             }
+            cnvData = null;
+            dispTime = null;
+            today = null;
         } else {
             self.outTime = '--:--';
         }
@@ -438,12 +466,16 @@
         // 作業ステータス設定
         if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
             self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-            if (self.statusColorTimer != undefined) {
+            if (self.statusColorTimer != undefined || self.statusColorTimer != null) {
                 window.clearInterval(self.statusColorTimer);
             }
             self.statusColorTimer = window.setInterval(function() {
-                self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-                self.update();
+                var newStatus = self.getStatusColor(self.visitor.purposeCode);
+                if (newStatus != self.statusColor) {
+                    self.statusColor = newStatus;
+                    self.update();
+                }
+                newStatus = null;
             }, 1000);
         }
         else {
@@ -533,25 +565,15 @@
     /// イベントハンドラ
 
     /**
-     */
-    self.onMouseDown = function(e) {
-        e.preventUpdate = true;
-
-        if (self.visitor.isAlert &&
-            (e.buttons == 1 || e.buttons == 2)) {
-            e.currentTarget.classList.add('L30302-cancel-blinking')
-            self.update();
-
-            e.currentTarget.classList.remove('L30302-cancel-blinking')
-            self.update();
-        }
-    };
-
-    /**
      * ドラッグ開始イベントハンドラ
      */
     self._onDragStart = function(e) {
-        e.preventUpdate = true;
+        //e.preventUpdate = true;
+
+        if (self.visitor.isAlert) {
+            e.currentTarget.classList.add('reset');
+        }
+        e.currentTarget.style.opacity = '0.5';
 
         self.app.setDragging(true);
         // 有効とする操作を指定
@@ -569,6 +591,7 @@
         e.dataTransfer.setData('text', JSON.stringify(data));
         e.stopPropagation();
         //e.preventDefault();
+        data = null;
 
         return true;
     }
@@ -577,7 +600,12 @@
      * ドラッグ終了イベントハンドラ
      */
     self._onDragEnd = function(e) {
-        e.preventUpdate = true;
+        //e.preventUpdate = true;
+
+        e.currentTarget.style.opacity = '1';
+        if (self.visitor.isAlert) {
+            e.currentTarget.classList.remove('reset');
+        }
 
         self.app.setDragging(false);
     }
@@ -619,7 +647,10 @@
                 scName: data.scName
             };
             self.app.ev.trigger('BindStaff', arg);
+            arg = null;
         }
+        text = null;
+        data = null;
 
         // イベント処理を終了し親の要素に処理を渡さない
         return false;
@@ -637,6 +668,7 @@
         }
         // お客様詳細ポップアップ
         self.app.ev.trigger('PopupVisitorDetail', arg);
+        arg = null;
     }
 
     /**
@@ -668,14 +700,50 @@
     /**
      * チップ更新
      */
-    self.app.ev.on('UpdateChip', function(arg) {
+    self.onUpdateChip = function(arg) {
         if (self.id == arg.rttId && self.no == arg.chipNo) {
             self.refresh();
        }
-    })
+    };
+    self.app.ev.on('UpdateChip', self.onUpdateChip);
+
+    self.on('unmount', function() {
+        self.app.ev.off('UpdateChip', self.onUpdateChip);
+        if (self.statusColorTimer != null)
+            window.clearInterval(self.statusColorTimer);
+
+        self.id = null;
+        self.no = null;
+        self.areaCd = null;
+        self.statusColor = null;
+        self.visitor = null;
+        self.statusColorTimer = null;
+        self.teaServingTimer = null;
+        self.isDelayWarning = null;
+        self.isIncomplete = null;
+        self.chipColor = null;
+        self.inTime = null;
+        self.outTime = null;
+
+        delete self.getStatusColor;
+        delete self.updateAlertStatus;
+        delete self.refresh;
+
+        delete self._onDragStart;
+        delete self._onDragEnter
+        delete self._onDragEnd
+        delete self._onDrop;
+        delete self._onclick;
+        delete self._onStatusClick;
+        delete self.onLoadImg;
+
+        delete self.statusColorTimer;
+        delete self.app;
+    });
 
     ///
 
     self.updateAlertStatus();
+    self.refresh();
     </script>
 </chip>

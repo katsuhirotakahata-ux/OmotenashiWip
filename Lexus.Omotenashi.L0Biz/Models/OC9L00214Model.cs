@@ -1,10 +1,11 @@
-﻿using Lexus.Omotenashi.L0DbAccess.DTO;
-using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Lexus.Omotenashi.L0DbAccess.DTO;
+using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0Biz.Models
 {
@@ -39,6 +40,7 @@ namespace Lexus.Omotenashi.L0Biz.Models
             this.answerSC = para.kjSyainmei;
             this.DaisyaName = para.MjDaisyaName;
             this.DaisyaAddNumber = para.kjDaisyaRikuun + " " + para.kbDaisyaSyasyu + " " + para.cdDaisyaGyotai + " " + para.noDaisyaNo;
+            this.workStatus = GetWorkStatusName(para.cdWorkStatus);   // 作業ステータス
         }
 
         /// <summary>
@@ -101,6 +103,29 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         public string answerSC { get; set; }
 
-
+        /// <summary>
+        /// 作業ステータスを名称変換
+        /// </summary>
+        /// <param name="cdWorkStatus"></param>
+        /// <returns></returns>
+        public static string GetWorkStatusName(string cdWorkStatus)
+        {
+            string name = "";
+            switch (cdWorkStatus)
+            {
+                case L3Constant.DB.CD_STTSWORK.WAIT:
+                    name = "待ち";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WASH:
+                case L3Constant.DB.CD_STTSWORK.WIPE:
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE:
+                    name = "作業中";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.COMPLETE:
+                    name = "完了";
+                    break;
+            }
+            return name;
+        }
     }
 }

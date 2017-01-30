@@ -1,6 +1,7 @@
 ﻿@*動作選択画面(SC9L30406)*@
 
 @model Lexus.Omotenashi.L3Biz.Models.SC9L30406Model
+@using Lexus.Omotenashi.L3Biz.Common
 @{
     ViewBag.Title = "動作選択";
     ViewBag.PopupSize = 2;
@@ -16,6 +17,10 @@
     <script type="text/javascript">
         L30406Model.Setting.Action.RegisterKaisoSiji = '@Url.Action("RegisterKaisoSiji")';
         L30406Model.Setting.Action.RegisterMovingParea = '@Url.Action("RegisterMovingParea")';
+
+        // エラーメッセージ
+        L30406Model.Setting.ErrMessage[0] = '@ViewBag.errMsg1'; // 車両移動
+        L30406Model.Setting.ErrMessage[1] = '@ViewBag.errMsg2'; // 回送指示
     </script>
 }
 
@@ -28,7 +33,7 @@
 
     <div class="L30406-FieldFrame">
         <div id="L30406-Vehicle" rttCd="@Model.CdRtt">
-            <div class="L30406-VehicleInfo">@Model.MjSyasyu @Model.MjColor</div>
+            <div class="L30406-VehicleInfo">@Util.GetShortenVehicleModelName(Model.MjSyasyu) @Model.MjColor</div>
             <div class="L30406-VehicleInfo">@Model.KjRikusim @Model.KbNosyasyu @Model.CdNogyotai @Model.NoNoseiri</div>
             <div class="L30406-VehicleInfo">@Model.KnOkyakuse　@Model.KnOkyakume @(!Model.KbOnaji.Equals(Model.KbOnajiNotSame) ? " 様" : "")</div>
             @if (Model.KbOnaji.Equals(Model.KbOnajiNotSame))

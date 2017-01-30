@@ -222,6 +222,18 @@ var closePopUpTeicyaJisseki;
              * @type {bool}
              */
             IsTakaoka: false,
+            /**
+             * 詳細表示フラグ
+             */
+            Detail: false,
+            /**
+             * 詳細表示対象来店通知ID
+             */
+            RttId: '',
+            /**
+             * 詳細表示対象チップNo
+             */
+            ChipNo: 1,
 
             /**
              * エラーメッセージ
@@ -592,7 +604,7 @@ var closePopUpTeicyaJisseki;
                 '&chipNo=' + encodeURIComponent(chipNo);
             L3Common.openPopup({
                 id: L30302.POPUP,
-                size: [760, 650],
+                size: [780, 650],
                 posi: ['16', '32'],
                 src: url,
                 zidx: 999
@@ -741,6 +753,7 @@ var closePopUpTeicyaJisseki;
                                         chipNo: chipNo
                                     });
                             }
+                            chip = null;
                         }
                     });
                 });
@@ -778,9 +791,11 @@ var closePopUpTeicyaJisseki;
                                                 chipNo: chipNo
                                             });
                                     }
+                                    chip = null;
                                 }
                             });
                         });
+                        area = null;
                     });
                 }
             });
@@ -1228,7 +1243,7 @@ $(function () {
         });
     };
 
-    gPushQueue.pushIntervalTimer = 10;
+    gPushQueue.pushIntervalTimer = 100;
     // メッセージキューコールバックを設定
     gPushQueue.SetPopCallBack(function (pushData) {
         pushData.forEach(function (elm) {
@@ -1321,6 +1336,16 @@ $(function () {
         // PUSH通知キュー監視開始
         gPushQueue.StartMonitor();
     });
+
+    /**
+     * 詳細表示フラグが有効な場合はポップアップを表示
+     */
+    if (L30302Model.Setting.Detail == 'True') {
+        biz.popupVisitorDetail(L30302Model.Setting.CdKaisya,
+            L30302Model.Setting.CdTenpo,
+            L30302Model.Setting.RttId,
+            L30302Model.Setting.ChipNo);
+    }
 
 
     // 初回全エリア更新処理実行
@@ -1530,6 +1555,27 @@ $(function () {
             width: 400,
             modal: true,
             buttons: {
+                'いいえ': function () {
+                    // 同一エリアへの移動はしない
+                    if (data.next == data.prev) {
+                        $(this).dialog('close');
+                        return;
+                    }
+
+                    // お客様位置登録API実行
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+                    m.done(function (returnCode) {
+                        if (returnCode == 0) {
+                        }
+                        else {
+                            biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1], data);
+                        }
+                    });
+                    m.fail(function (jqXHR, textStatus, errorThrown) {
+                        biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
+                    });
+                    $(this).dialog('close');
+                },
                 'はい': function () {
                     gPushQueue.StopMonitor();
 
@@ -1550,27 +1596,6 @@ $(function () {
                         biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
                     });
 
-                    $(this).dialog('close');
-                },
-                'いいえ': function () {
-                    // 同一エリアへの移動はしない
-                    if (data.next == data.prev) {
-                        $(this).dialog('close');
-                        return;
-                    }
-
-                    // お客様位置登録API実行
-                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
-                    m.done(function (returnCode) {
-                        if (returnCode == 0) {
-                        }
-                        else {
-                            biz.log.error(returnCode, L30302Model.Setting.ErrMsg[1], data);
-                        }
-                    });
-                    m.fail(function (jqXHR, textStatus, errorThrown) {
-                        biz.log.error(textStatus, L30302Model.Setting.ErrMsg[1] + ':' + L3Common.getAjaxErrorMessage(jqXHR, textStatus, errorThrown), data);
-                    });
                     $(this).dialog('close');
                 }
             }
@@ -1598,9 +1623,4 @@ $(function () {
     app.ev.on('AreaDetailPopup', function(data) {
         biz.popupAreaDetail(data.areaCd);
     });
-
-
-    window.onerror = function (msg, url, line) {
-        biz.log.error('OTHER', 'URL:' + url + ', MSG:' + msg);
-    };
 });

@@ -97,6 +97,53 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="aftTArea"></param>
         /// <returns></returns>
         PushResult SendNotifyVisitorDetailUpDate(string funcId, CommonKey cmnKey, decimal rtt, string befTArea, string aftTArea);
-
+        /// <summary>
+        /// 車両エリア更新
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId">車両ID</param>
+        /// <returns></returns>
+        PushResult SendNotifyVehiclePos(string funcId, CommonKey ck, decimal vclId);
+        /// <summary>
+        /// 回送応対通知(対Watch)込
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoAnswerWatch(string funcId, CommonKey ck, decimal vclId, string syainCd);
+        /// <summary>
+        /// 駐車不可台数設定通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        PushResult SendNotifyParkingDisable(string funcId, CommonKey ck);
+        /// <summary>
+        /// 回送指示通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoOrder(string funcId, CommonKey ck, decimal vclId);
+        /// <summary>
+        /// 回送指示キャンセル通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        PushResult SendNotifyKaisoOrderCancel(string funcId, CommonKey ck, decimal vclId);
+        /// <summary>
+        /// 納車通知
+        /// </summary>
+        /// <param name="funcId"></param>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        PushResult SendNotifyVehicleDelivery(string funcId, CommonKey ck, decimal vclId);
     }
 }

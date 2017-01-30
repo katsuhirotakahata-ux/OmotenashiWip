@@ -43,8 +43,16 @@ SC9L00402.Show = function (displayMode, callBackLoadComplete, callBackSelectCust
     SC9L00402.CallBackSelectCustomer = callBackSelectCustomer;
     SC9L00402.CallBackCancel = callBackCancel;
 
+    // 表示除外カメラコードリストを取得する
+    var camera = null;
+
+    if (displayMode == "1")
+    {
+        camera = $.cookie("EXCLUDED_GATE_CAMERA_LIST");
+    }
+
     // iFrame生成
-    frame = $('<iframe id="POPUP_SC9L00402" class="popup" src="' + SC9L00402.controllerPath + '/Index?displayMode=' + displayMode + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
+    frame = $('<iframe id="POPUP_SC9L00402" class="popup" src="' + SC9L00402.controllerPath + '/Index?displayMode=' + displayMode + '&CameraList=' + camera + '" scrolling="no" marginwidth="0" marginheight="0" frameborder="0" wmode=transparent></iframe>');
 
     // Css設定
     SetCss();
@@ -88,7 +96,7 @@ SC9L00402.Hide = function () {
     frame.hide();
 
     // 削除する前にフォーカスをセットする
-    var dummyText = $('<input type="text" />');
+    var dummyText = $('<input type="text" style="position:absolute; left:0px; top:0px;"/>');
     $('body').append(dummyText);
     dummyText.focus();
     dummyText.remove();

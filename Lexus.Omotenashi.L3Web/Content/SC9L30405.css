@@ -61,13 +61,6 @@
     filter: chroma(color=#414141);
 }
 
-/* マウスオーバー関係 */
-.L30405-TableFocus {
-    background: rgba(237, 125, 49, 1);
-    border: rgba(237, 125, 49, 1) solid 1px;
-    color: #000;
-}
-
 /* 閉じるボタン */
 .L30405-Button {
     margin-top: 2%;
@@ -77,4 +70,11 @@
 #L30405-Close {
     font-size: 20px;
     padding: 15px 150px;
+}
+
+/* マウスオーバー関係 */
+.L30405-Table tbody tr:hover td {
+    background: rgba(237, 125, 49, 1);
+    border: rgba(237, 125, 49, 1) solid 1px;
+    color: #000;
 }

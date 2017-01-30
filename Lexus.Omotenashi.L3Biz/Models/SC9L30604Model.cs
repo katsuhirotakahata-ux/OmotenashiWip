@@ -94,6 +94,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public string flgAnsSyain { get; set; }
 
+        /// <summary>
+        /// 回送応対ステータス
+        /// </summary>
+        public string kaisoStatus { get; set; }
+
         public void setParameter(SC9L30604_DTO dto){
 
             // 車両・顧客
@@ -119,6 +124,7 @@ namespace Lexus.Omotenashi.L3Biz.Models
             this.dtInstraction = dto.dtKaisoSiji;          // 回送指示時間
             this.cdAnsSyain = dto.cdKSyain;                // 回送応対社員コード
             this.ansSyainName = dto.kjSyainMei;            // 回送応対社員名
+            this.kaisoStatus = dto.kbKaisoSt;              // 回送ステータス区分
             this.flgAnsSyain = "0";                        // チェックアイコン非表示表示
             if (string.IsNullOrEmpty(this.cdAnsSyain) == false)
                 this.flgAnsSyain = "1";                    // チェックアイコン表示

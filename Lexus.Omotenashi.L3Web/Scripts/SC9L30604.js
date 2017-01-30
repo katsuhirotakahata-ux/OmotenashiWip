@@ -130,7 +130,7 @@ $(function () {
     })
 
     /* ×ボタン */
-    $("#common-details-close-img").on("click", function () {
+    $("#L3_btnPopUpClose").on("click", function () {
         L30604.OnClickClose(false);
         return false;
     })

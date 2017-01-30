@@ -65,8 +65,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("  T1.KB_TAREA, ");
                 sql.AppendLine("  T1.MJ_TANAME, ");
                 sql.AppendLine("  ROW_NUMBER() OVER (ORDER BY T1.CD_TAREA ASC) NO_DISPODR, ");
-                sql.AppendLine("  COUNT(T1.CD_TAREA) CAPACITY_TABLE, ");
-                sql.AppendLine("  SUM(CASE WHEN T2.CD_KAISYA IS NULL THEN '1' ELSE '0' END) EMPTY_TABLE, ");
+                sql.AppendLine("  CASE WHEN T1.KB_DISPCAPA = '0' THEN '' ELSE TO_CHAR(COUNT(T1.CD_TAREA)) END CAPACITY_TABLE, ");
+                sql.AppendLine("  CASE WHEN T1.KB_DISPCAPA = '0' THEN '' ELSE TO_CHAR(SUM(CASE WHEN T2.CD_KAISYA IS NULL THEN '1' ELSE '0' END)) END EMPTY_TABLE, ");
                 sql.AppendLine("  T1.KB_MANSEKI ");
                 sql.AppendLine("FROM ");
                 sql.AppendLine("  ( ");
@@ -76,6 +76,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("      L301M.CD_TAREA, ");
                 sql.AppendLine("      L301M.KB_TAREA, ");
                 sql.AppendLine("      L301M.MJ_TANAME, ");
+                sql.AppendLine("      L301M.KB_DISPCAPA,  ");
                 sql.AppendLine("      L301M.KB_MANSEKI, ");
                 sql.AppendLine("      L302M.CD_TABLENO ");
                 sql.AppendLine("    FROM ");
@@ -100,6 +101,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("              AND L310T.CD_TENPO    = :CD_TENPO ");
                 sql.AppendLine("              AND L310T.KB_DELETE   = :KB_DELETE ");
                 sql.AppendLine("              AND L310T.DD_TAITEN IS NULL ");
+                sql.AppendLine("              AND L310T.DT_SAKUSEI >= TO_DATE(TO_CHAR(SYSDATE,   'YYYY-MM-DD'), 'YYYY-MM-DD')");
+                sql.AppendLine("              AND L310T.DT_SAKUSEI <  TO_DATE(TO_CHAR(SYSDATE +1,'YYYY-MM-DD'), 'YYYY-MM-DD')");
                 sql.AppendLine("              GROUP BY L310T.CD_KAISYA, L310T.CD_TENPO, L310T.CD_TAREA, L310T.CD_TABLENO");
                 sql.AppendLine("  ) T2 ");
                 sql.AppendLine("  ON ");
@@ -108,7 +111,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("  AND T1.CD_TAREA   = T2.CD_TAREA ");
                 sql.AppendLine("  AND T1.CD_TABLENO = T2.CD_TABLENO ");
                 sql.AppendLine("GROUP BY ");
-                sql.AppendLine("  T1.CD_TAREA, T1.KB_TAREA, T1.MJ_TANAME, T1.KB_MANSEKI ");
+                sql.AppendLine("  T1.CD_TAREA, T1.KB_TAREA, T1.MJ_TANAME, T1.KB_DISPCAPA, T1.KB_MANSEKI  ");
                 sql.AppendLine("ORDER BY ");
                 sql.AppendLine("    NO_DISPODR ");
                 

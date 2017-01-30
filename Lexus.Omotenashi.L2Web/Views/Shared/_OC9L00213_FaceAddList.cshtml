@@ -21,18 +21,18 @@
                     {
                         if (i < 8)
                         {
-                            <span class="faceChip pac"><img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
+                            <span class="faceChip pac"><img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/></span>
                         }
                         else
                         {
-                            <span class="faceChip pac hidden"><img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content("~/Image/Common/FaceNoImage.jpg")"'/></span>
+                            <span class="faceChip pac hidden"><img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/></span>
                         }
                     }
                 }
             </div>
             <div id="faceListRightArrow" class="faceListRightArrow"></div>
         </div>
-        <div class="closeButton">閉じる</div>
+        <input type="button" class="closeButton" value="閉じる"/>
     </div>
 </div>
 

@@ -117,6 +117,23 @@ namespace Lexus.Omotenashi.L2Biz.Service
 
             return dto;
         }
+        
+        /// <summary>
+        /// 応対中かどうか判定する
+        /// </summary>
+        /// <param name="welcomeStaffCode">お出迎えスタッフコード</param>
+        /// <returns>応対中かどうか</returns>
+        public bool IsWelcoming(string welcomeStaffCode)
+        {
+            DataTable dt = this.DbContext.IC9L20134Repository.GetOutaichuRaitenTutiData(welcomeStaffCode);
+
+            // 来店通知情報該当無の場合
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                return false;
+            }
+            return true;
+        }
 
         /// <summary>
         /// ResponseXMLの生成

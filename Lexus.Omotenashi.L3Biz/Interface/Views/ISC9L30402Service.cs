@@ -24,6 +24,13 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         IDictionary<string, IList<SC9L30402Model.CarInfo>> GetAreaData(CommonKey ck, IList<string> areaCds);
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        IEnumerable<SC9L30402Model.CarInfo> GetDeliveredData(CommonKey ck);
+
+        /// <summary>
         /// 回送車リスト取得
         /// </summary>
         /// <returns></returns>
@@ -36,5 +43,38 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="noSeiri"></param>
         /// <returns></returns>
         IEnumerable<SC9L30402Model.CarInfo> SearchVehicle(CommonKey ck, string noSeiri);
+
+        /// <summary>
+        /// 退店/退店キャンセル
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <param name="kbn"></param>
+        /// <returns></returns>
+        int EnterExit(CommonKey ck, decimal rttId, string kbn);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        int Delivery(CommonKey ck, decimal vclId);
+
+        /// <summary>
+        /// 納車キャンセル
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        int CancelDelivery(CommonKey ck, decimal vclId);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rttId"></param>
+        /// <returns></returns>
+        int GetVisitorPosition(CommonKey ck, decimal rttId);
     }
 }

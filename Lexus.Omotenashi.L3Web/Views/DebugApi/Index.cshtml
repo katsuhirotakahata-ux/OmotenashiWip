@@ -34,10 +34,45 @@
                 var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl: $('#AC9L30401_vcl').val(), nextPArea: $('#AC9L30401_parea').val() }
                 post('DebugApi/AC9L30401', obj);
             });
+            $("#AC9L30503-1").on('click', function () {  // 洗車待ち時間取得
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val() }
+                post('DebugApi/AC9L30503_1', obj);
+            });
+            $("#AC9L30503-2").on('click', function () {  // 外出中リスト取得
+                var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val() }
+                post('DebugApi/AC9L30503_2', obj);
+            });
+            $("#IC9L30414").on('click', function () { // 洗車待ち時間取得IF
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()]
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30414', obj);
+            });
+            $('#IC9L30605').on('click', function () { // 回送応対登録IF
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()],
+                    operation: ["KbnOperation", $('#IC9L30605_ans').val()],
+                    vehicle: ["CdVehicle", $('#IC9L30605_vcl').val()],
+                    rtt: ["CdNotifyVisit", $('#IC9L30605_rtt').val()],
+                    staff: ["CdStaff", $("#IC9L30605_syain").val()]
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30605', obj);
+            });
+
             $("#AC9L30409").on('click', function () {  // 車両位置情報
                 var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl1: $('#AC9L30409_vcl1').val(), vcl2: $('#AC9L30409_vcl2').val(), vcl3: $('#AC9L30409_vcl3').val() }
                 post('DebugApi/AC9L30409', obj);
             });
+
+
+
+
 
             function post(controller, data) {
 
@@ -66,6 +101,17 @@
                 if (XMLHttpRequest.statusText) {
                     return XMLHttpRequest.statusText;
                 }
+            }
+            function generateXmlRequest(detail) {
+                var xml = '<?xml version="1.0" encoding="utf-16"?><Request xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"><Head><TransmissionDate>';
+                var now = new Date();
+                xml += now.getFullYear() + '/' + Number(now.getMonth())+1 + '/' + now.getDate() + ' ' + now.getHours() + ':' + now.getMinutes() + ':' + now.getSeconds();
+                xml += '</TransmissionDate></Head><Detail>';
+                $.each(detail, function (index, elem) {
+                    xml += "<" + elem[0] + ">" + elem[1] + "</" + elem[0] + ">";
+                });
+                xml += "</Detail></Request>";
+                return xml;
             }
         });
 
@@ -149,6 +195,35 @@
             <div class="mItemTitle" style="width:180px">駐車エリアコード</div><div><input type="text" class="mItemValue" id="AC9L30401_parea" value="" /></div>
             <div style="width:1000px"></div>
 
+        </div>
+
+        <div class="tr"> <!-- 洗車待ち時間取得 -->
+            <div class="mTitle">洗車待ち時間取得   </div><div id="AC9L30503-1" class="mbtn"><div></div>送信</div>
+            <div style="width:1510px"></div>
+        </div>
+
+        <div class="tr"> <!-- 外出中リスト取得 -->
+            <div class="mTitle">外出中リスト取得   </div><div id="AC9L30503-2" class="mbtn"><div></div>送信</div>
+            <div style="width:1510px"></div>
+        </div>
+
+        <div class="tr"><!-- 洗車待ち時間取得IF -->
+            <div class="mTitle">洗車待ち時間取得IF　</div><div id="IC9L30414" class="mbtn"><div></div>送信</div>
+            <div style="width:1510px"></div>
+        </div>
+
+        <div class="tr"><!-- 回送応対登録IF -->
+            <div class="mTitle">回送応対登録IF</div><div id="IC9L30605" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">車両ＩＤ    </div><div><input type="text" class="mItemValue" id="IC9L30605_vcl" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">来店通知ＩＤ</div><div><input type="text" class="mItemValue" id="IC9L30605_rtt" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">指示区分</div>
+            <div><select class="ddp" id="IC9L30605_ans" >
+                    <option value="2">2:回送応対 登録</option>
+                    <option value="3">3:回送応対 取消</option>
+                    <option value="5">5:回送応対 完了</option>
+                </select></div>
+            <div class="mItemTitle">応対社員    </div><div><input type="text" class="mItemValue" id="IC9L30605_syain" value="" /></div>
+            <div style="width:525px"></div>
         </div>
 
         <div class="tr"> <!-- 車両位置情報 -->

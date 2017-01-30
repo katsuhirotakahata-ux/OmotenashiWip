@@ -60,6 +60,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                        , L011T.CD_NOGYOTAID
                        , L011T.NO_NOSEIRI
                        , L306T.CD_ORGPAREA
+                       , L306T.KB_KAISOST
                        , L306M_ORG.MJ_PANAMEP AS ORG_PA_NAME
                        , L306T.CD_DSTPAREA
                        , L306M_DST.MJ_PANAMEP AS DST_PA_NAME

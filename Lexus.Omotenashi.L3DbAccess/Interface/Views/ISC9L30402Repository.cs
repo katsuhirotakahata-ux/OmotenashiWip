@@ -13,7 +13,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         IEnumerable<SC9L30402_DTO.AreaInfo> GetAreaInfo(string kaisyaCd, string tenpoCd);
 
         IEnumerable<SC9L30402_DTO.VehicleData> GetAreaData(string kaisyaCd, IEnumerable<string> pareas);
+
+        IEnumerable<SC9L30402_DTO.VehicleData> GetDeliveredData(string kaisyaCd);
         
         IEnumerable<SC9L30402_DTO.KaisoData> GetKaisoList(string kaisyaCd);
+
+        decimal GetCustomerId(string kaisyaCd, string tenpoCd, decimal rttId, decimal chipNo);
+
+        int GetVisitorPosition(string kaisyaCd, string tenpoCd, decimal rttId);
     }
 }

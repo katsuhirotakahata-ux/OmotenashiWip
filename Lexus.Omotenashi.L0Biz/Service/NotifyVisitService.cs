@@ -204,18 +204,23 @@ namespace Lexus.Omotenashi.L0Biz.Service
             var vehicleEntity = info.VehicleInfo;
 
             //3)	各種端末に通知
-            //予定リストテーブルEntity.活動コードが「１１、１３」のみである場合は処理をしない
+            //※予定リストが存在する場合は、
+            //  予定リストテーブルEntity.入出庫区分が「１１、１３」のみである場合は処理をしない
             if (info.TutiIds == null || info.TutiIds.Contains("2090"))
             {
                 List<TVWL101TDTO> planInfoListTarget = new List<TVWL101TDTO>();
 
+                // 入出庫区分「11,13」以外に絞る
                 if (info.PlanInfoList != null && info.PlanInfoList.Count != 0)
                 {
-                    planInfoListTarget = info.PlanInfoList.FindAll(t => t.CdNyusyukko != "11" && t.CdNyusyukko != "13");
+                    planInfoListTarget = info.PlanInfoList.FindAll(t =>
+                           t.CdNyusyukko != "11"
+                        && t.CdNyusyukko != "13"
+                    );
                 }
 
                 if (info.PlanInfoList == null || info.PlanInfoList.Count == 0      //予約無し
-                   || planInfoListTarget.Count != 0)                               //予約ありかつ活動コード[11,13]以外が存在
+                   || planInfoListTarget.Count != 0)                               //予約ありかつ入出庫区分[11,13]以外が存在
                 {
                     // パラメータ配列
                     Dictionary<string, string> Parameter = new Dictionary<string, string>();
@@ -237,6 +242,8 @@ namespace Lexus.Omotenashi.L0Biz.Service
                     Parameter["SYABAN"] = notifyEntity.NoNoseiri;
                     // 0埋め
                     Parameter["SYABAN"] = Parameter["SYABAN"].PadLeft(4, '0');
+                    //再来店フラグ
+                    Parameter["FGSAI"] = notifyEntity.FgSraiten;
 
                     if (vehicleEntity != null)
                     {
@@ -247,7 +254,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                         // 留意事項 ※お出迎え時のみ取得
                         Parameter["RYUI"] = this.DbContext.NotifyVisitRepository.GetFgRyuui(
                             notifyEntity.CdKaisya, notifyEntity.CdTenpo,
-                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr , new string[]{"1"});
+                            (decimal)vehicleEntity.CdVcl, (decimal)vehicleEntity.CdCstmr, new string[] { "1", "5" });
                     }
                     //購入店舗名
                     if (!string.IsNullOrEmpty(notifyEntity.MjKonyutenpo) && notifyEntity.CdTenpo != vehicleEntity.CdHantenpo)
@@ -286,9 +293,9 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
                             Parameter[pName[0]] = planInfo.KjTutimoku;
                             Parameter[pName[1]] = this.DbContext.NotifyVisitRepository.GetCdNyusyukko(notifyEntity.CdKaisya, notifyEntity.CdTenpo, planInfo.CdNyusyukko);
-                            Parameter[pName[2]] = planInfo.TmYotei;
-                            Parameter[pName[3]] = planInfo.TmHkyotei;
-                            Parameter[pName[4]] = planInfo.MjSntagyme;
+                            Parameter[pName[2]] = (string.IsNullOrWhiteSpace(planInfo.TmYotei) || planInfo.TmYotei.Equals("0000")) ? "----" : planInfo.TmYotei;
+                            Parameter[pName[3]] = (string.IsNullOrWhiteSpace(planInfo.TmHkyotei) || planInfo.TmHkyotei.Equals("0000")) ? "----" : planInfo.TmHkyotei;
+                            Parameter[pName[4]] = planInfo.MjMem + planInfo.MjSntagyme; // 商談メモまたはSMBその他ご用命を渡す（入力は排他なので単純に結合）
                             Parameter[pName[5]] = planInfo.MjDaisyame;
 
                             i++;
@@ -389,7 +396,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
                             {
                                 StringFormatKey2Value(ref body, "KJ_SIYOM", string.Empty);
                             }
-                            StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+
+                            if (string.IsNullOrWhiteSpace(notifyEntity.MjRtmokuteki))
+                            {
+                                StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", "予約無し");
+                            }
+                            else
+                            {
+                                StringFormatKey2Value(ref body, "MJ_RTMOKUTEKI", notifyEntity.MjRtmokuteki);
+                            }
                             StringFormatKey2Value(ref body, "MJ_KATUDO", mjKatudo);
                             StringFormatKey2Value(ref body, "MJ_SYASYU", notifyEntity.MjSyasyu);
                             StringFormatKey2Value(ref body, "MJ_COLOR", notifyEntity.MjColor);
@@ -1016,6 +1031,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 req.Proxy = new WebProxy(CdMailSetting.Rows[0]["MJ_SETTING6"].ToString());
             }
+            req.Method = "POST";
             req.ContentType = "application/json; charset=UTF-8";
             req.Headers.Set("Authorization", "Bearer " + accessToken);
             req.ContentLength = jsonBytes.Length;

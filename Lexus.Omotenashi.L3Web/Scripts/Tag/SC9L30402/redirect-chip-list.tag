@@ -2,58 +2,39 @@
     <style>
     :scope {
         height: 100%;
-        display: flex;
-        flex-direction: column;
-    }
-    .L30402-redirect-chip-list {
-        height: 100%;
-        overflow: hidden; 
-    }
-
-    .L30402-redirect-chip-list-scroll {
-        flex: 1 0 auto;
-        flex-direction: column;
-        height: 100%;
-        overflow-y: scroll;
-        width: 392px;
     }
     </style>
 
-    <!-- 上スクロール -->
-    <div class="L30402-scroll-btn-parent">
-        <div class="L30402-scroll-btn" show="{cars.length > max}"></div>
-    </div>
-    <div class="L30402-redirect-chip-list">
-        <div class="L30402-redirect-chip-list-scroll">
-            <redirect-chip each="{car in cars}" carid="{car.carId}"></redirect-chip>
-        </div>
-    </div>
-    <!-- 下スクロール -->
-    <div class="L30402-scroll-btn-parent">
-        <div class="L30402-scroll-btn" show="{cars.length > max}"></div>
-    </div>
+    <chip-list width="{width}">
+        <yield to="title">
+            回送車
+        </yield>
+        <yield to="chip">
+            <redirect-chip each="{car in parent.cars}" carid="{car.carId}" />
+        </yield>
+    </chip-list>
 
     <script>
-      var self = this;
-      self.app = riot.mixin('App');
-      self.max = 8;
-      self.cars = [];
+    var self = this;
+    self.app = riot.mixin('App');
+    self.width = opts.width;
+    self.cars = self.app.redirects;
 
-      self.refresh = function() {
-          self.cars = self.app.redirects;
-          self.cars.sort(function (a, b) {
+    self.refresh = function() {
+        self.cars = self.app.redirects;
+        self.cars.sort(function (a, b) {
             var aDate = Date.parse(a.date + ' ' + a.time);
             var bDate = Date.parse(b.date + ' ' + b.time);
             return aDate - bDate;
-          });
-      }
+        });
 
-      self.app.ev.on('UpdateRedirectList', function(arg) {
-          self.refresh();
-          self.update();
-      });
+        self.update();
+    }
 
-      self.refresh();
-      self.update();
+    self.app.ev.on('UpdateRedirectList', function(arg) {
+        self.refresh();
+    });
+
+    self.refresh();
     </script>
 </redirect-chip-list>

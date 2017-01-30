@@ -2,39 +2,22 @@
     <style>
     :scope {
         height: 100%;
-        display: flex;
-        flex-direction: column;
-    }
-    .L30402-area-list {
-        height: 100%;
-        overflow: hidden;
-    }
-    .L30402-area-list-scroll {
-        flex: 1 0 auto;
-        flex-direction: column;
-        height: 100%;
-        overflow-y: scroll;
-        width: 392px;
     }
     </style>
 
-    <!-- 上スクロール -->
-    <div class="L30402-scroll-btn-parent">
-        <div class="L30402-scroll-btn" show="{areas.length > max}"></div>
-    </div>
-    <div class="L30402-area-list">
-        <div class="L30402-area-list-scroll">
-            <area-chip each="{cd in areas}" area="{cd}"></area-chip>
-        </div>
-    </div>
-    <!-- 下スクロール -->
-    <div class="L30402-scroll-btn-parent">
-        <div class="L30402-scroll-btn" show="{areas.length > max}"></div>
-    </div>
+    <chip-list width="{width}">
+        <yield to="title">
+            駐車エリア
+        </yield>
+        <yield to="chip">
+            <area-chip each="{cd in parent.areas}" area="{cd}"></area-chip>
+        </yield>
+    </chip-list>
 
     <script>
     var self = this;
     self.app = riot.mixin('App');
+    self.width = parseInt(opts.width);
     self.max = 11;
 
     // 表示用リストを生成
@@ -47,6 +30,9 @@
         return self.app.areas[a].order - self.app.areas[b].order;
     });
 
+    /**
+     * 駐車エリア一覧更新
+     */
     self.app.ev.on('UpdateAreaList', function(arg) {
         self.update();
     });

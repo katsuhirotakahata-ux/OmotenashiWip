@@ -1,9 +1,11 @@
-﻿@{
+﻿@* 車両位置管理画面(SC9L30402) *@ 
+@{
     ViewBag.Title = "Vehicle Info Board";
     Layout = "~/Views/Shared/_MainLayout.cshtml";
 }
 
 @section css {
+    @Styles.Render("~/Content/themes/base/css")
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30402.css")" />
 }
 
@@ -14,6 +16,7 @@
     <script src="@Url.Content("~/Scripts/icrop.push.lexus.js")"></script>
     <script src="@Url.Content("~/Scripts/L3PushNotification.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30402.js")"></script>
+    <script src="@Url.Content("~/Scripts/tag/SC9L30402/chip-list.tag")" type="riot/tag"></script>
     <script src="@Url.Content("~/Scripts/tag/SC9L30402/car-chip-list.tag")" type="riot/tag"></script>
     <script src="@Url.Content("~/Scripts/tag/SC9L30402/car-chip.tag")" type="riot/tag"></script>
     <script src="@Url.Content("~/Scripts/tag/SC9L30402/area-chip-list.tag")" type="riot/tag"></script>
@@ -25,15 +28,27 @@
         L30402Model.Setting.CdKaisya = '@ViewBag.CdKaisya';
         L30402Model.Setting.CdTenpo = '@ViewBag.CdTenpo';
         L30402Model.Setting.FixedAreaCode = '@ViewBag.FixedAreaCode';
+        L30402Model.Setting.RttId = '@ViewBag.RttID';
+        L30402Model.Setting.ChipNo = '@ViewBag.ChipNo';
 
         L30402Model.API.GetAreaInfo = '@Url.Action("GetAreaInfo")';
         L30402Model.API.GetAreaData = '@Url.Action("GetAreaData")';
+        L30402Model.API.GetDeliveredData = '@Url.Action("GetDeliveredData")';
         L30402Model.API.GetKaisoList = '@Url.Action("GetKaisoList")';
         L30402Model.API.SearchVehicle = '@Url.Action("SearchVehicle")';
+        L30402Model.API.GetPushNotificationInfo = '@Url.Action("GetPushNotificationInfo")';
+        L30402Model.API.Delivery = '@Url.Action("Delivery")';
+        L30402Model.API.CancelDelivery = '@Url.Action("CancelDelivery")';
+        L30402Model.API.Enter = '@Url.Action("Enter")';
+        L30402Model.API.Exit = '@Url.Action("Exit")';
+        L30402Model.API.GetVisitorPosition = '@Url.Action("GetVisitorPosition")';
 
+        L30402Model.Setting.Screen.Visitor = '@Url.Action("Index", "SC9L30302")';     // お客様行先管理
         L30402Model.Setting.Screen.Detail = '@Url.Action("Index", "SC9L30303")';    // お客様詳細画面
-        L30402Model.Setting.Screen.Setting = '@Url.Action("Index", "SC9L30403")';    // 駐車不可台数設定画面
+        L30402Model.Setting.Screen.Setting = '@Url.Action("Index", "SC9L30403")';   // 駐車不可台数設定画面
+        L30402Model.Setting.Screen.Search = '@Url.Action("Index", "SC9L30405")';    // 車両検索結果
         L30402Model.Setting.Screen.Select = '@Url.Action("Index", "SC9L30406")';    // 動作選択
+        L30402Model.Setting.Screen.Order = '@Url.Action("Index", "SC9L30604")';     // 回送指示情報
     </script>
 }
 
@@ -42,53 +57,39 @@
         <div class="L30402-head-left">
             <!-- 検索 -->
             <div class="L30402-row">
-                <input id="L30402-search-input" style="height: 48px; width: 300px; font-size: 28px;" type="text">
+                <input id="L30402-search-input" style="height: 48px; width: 300px; font-size: 28px;" type="search" maxlength="4" title="整理番号" pattern="^[0-9]*$">
                 <div class="L30402-search-btn" onclick="app.ev.trigger('SearchVehicle')">&#128269;</div>
             </div>
         </div>
         <div class="L30402-head-right">
             <!-- 戻る -->
-            <div class="L30402-head-btn" onclick="app.ev.trigger('BackToDetail')">
-                <span class="L30402-font-small">戻る</span>
-                <span class="L30402-font-large" style="align-self: center; font-size: 36px;">↩</span>
+            <div class="L30402-head-btn" onclick="app.ev.trigger('BackToDetail')" style="display: @ViewBag.Detail;">
+                <span class="L30402-head-btn-lbl">戻る</span>
+                <span class="L30402-head-btn-img">↩</span>
             </div>
             <!-- 設定 -->
             <div class="L30402-head-btn" onclick="app.ev.trigger('SettingPopup')">
-                <span class="L30402-font-small" style="align-self: flex-start;">設定</span>
-                <span class="L30402-font-large" style="align-self: center; font-size: 36px;">&#x26ed;</span>
+                <span class="L30402-head-btn-lbl">設定</span>
+                <span class="L30402-head-btn-img">&#x26ed;</span>
             </div>
         </div>
     </div>
     <div class="L30402-main">
         <!-- エリアリスト -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 15%;">
-            <!-- タイトル -->
-            <div class="L3-Drop-Shadow L30402-area-title">
-                <span>駐車エリア</span>
-            </div>
-            <!-- -->
-            <div class="L30402-list-container">
-                <area-chip-list></area-chip-list>
-            </div>
+            <area-chip-list width="373"></area-chip-list>
         </div>
         <!-- 選択エリア -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 29.5%;">
-            <car-chip-list id="L30402-select-area-tag" area="" width="652"></car-chip-list>
+            <car-chip-list id="L30402-select-area-tag" area="" width="652" fix="false"/>
         </div>
         <!-- 固定エリア -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 18.5%;">
-            <car-chip-list area="@ViewBag.FixedAreaCode" width="440"></car-chip-list>
+            <car-chip-list area="@ViewBag.FixedAreaCode" width="440" fix="true"/>
         </div>
         <!-- 回送車 -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 15%;">
-            <!-- タイトル -->
-            <div class="L3-Drop-Shadow L30402-area-title">
-                <span>回送車</span>
-            </div>
-            <!-- -->
-            <div class="L30402-list-container">
-                <redirect-chip-list></redirect-chip-list>
-            </div>
+            <redirect-chip-list width="373" />
         </div>
     </div>
 </div>

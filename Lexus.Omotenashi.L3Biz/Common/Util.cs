@@ -1,9 +1,16 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
+using System.IO;
+using System.Text.RegularExpressions;
+using System.Xml.Serialization;
+using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.L0Biz.Util;
 
 namespace Lexus.Omotenashi.L3Biz.Common
 {
     public static class Util
     {
+
+        #region "共通"
         /// <summary>
         /// Null、空文字チェック
         /// </summary>
@@ -32,6 +39,83 @@ namespace Lexus.Omotenashi.L3Biz.Common
         {
             return (str == null ? "null" : str);
         }
+        #endregion
+
+        /// <summary>
+        /// 0000(時間)を----に変換する
+        /// </summary>
+        /// <param name="str">対象文字列</param>
+        /// <param name="isTrim">対象文字列をトリムしてからチェックするかどうか</param>
+        /// <returns>Null、空文字の場合：true／それ以外：false</returns>
+        public static string cnvTime0000(string strTime, bool Delimiter = false)
+        {
+            if (strTime == null)
+                return string.Empty;
+
+            if (strTime.Length != 4)
+                return strTime;
+
+            string val = strTime.Replace("0000", "----");
+
+            if (Delimiter == true)
+                val = strTime.Substring(0, 2) + ":" + strTime.Substring(2, 2);
+
+            return val;
+        }
+
+        /// <summary>
+        /// DBの時間(string)で登録している項目を表示用に変換する
+        /// </summary>
+        /// <param name="time"></param>
+        /// <returns></returns>
+        public static string CnvDBTimeToString(string strTime)
+        {
+            string cnvStr = strTime;
+
+            if (strTime == null)
+                return cnvStr;
+
+            if (strTime.Length != 4)
+                return cnvStr;
+
+            int work = 0;
+            if (int.TryParse(strTime, out work) == false)
+                return cnvStr;
+
+            // hh:ss
+            return strTime.Substring(0, 2) + ":" + strTime.Substring(2, 2);
+        }
+
+        /// <summary>
+        /// DBの日付(string)で登録している項目を表示用に変換する
+        /// </summary>
+        /// <param name="time"></param>
+        /// <returns></returns>
+        public static string CnvDBDateToString(string strDate, string Delimiter = "/", bool isZero = true)
+        {
+            string cnvStr = strDate;
+
+            if (strDate == null)
+                return cnvStr;
+
+            int work = 0;
+            if (int.TryParse(strDate, out work) == false)
+                return cnvStr;
+
+            switch (strDate.Length)
+            {
+                case 4:
+                    // MM/dd
+                    cnvStr = strDate.Substring(0, 2) + Delimiter + strDate.Substring(2, 2);
+                    break;
+                case 8:
+                    // yyyy/MM/dd
+                    cnvStr = strDate.Substring(0, 4) + Delimiter + strDate.Substring(4, 2) + Delimiter + strDate.Substring(6, 2);
+                    break;
+            }
+
+            return cnvStr;
+        }
 
         /// <summary>
         /// 短縮形車名の正規表現
@@ -58,5 +142,71 @@ namespace Lexus.Omotenashi.L3Biz.Common
                 return longName;
             }
         }
+
+        #region 作業ステータス取得api
+        public enum WorkStatus 
+        {
+            Error = -1,
+            Wait = 11,
+            Washing = 21,
+            Wiping = 22,
+            Maintenance = 23,
+            Complete = 31
+        }
+
+        /// <summary>
+        /// 各画面に表示する作業ステータスを名称変換
+        /// </summary>
+        /// <param name="cdWorkStatus"></param>
+        /// <returns></returns>
+        public static string GetWorkStatusName(string cdWorkStatus) 
+        {
+            string name = "";
+            switch(cdWorkStatus)
+            {
+                case L3Constant.DB.CD_STTSWORK.WAIT:
+                    name = "待ち";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WASH:
+                case L3Constant.DB.CD_STTSWORK.WIPE:
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE:
+                    name = "作業中";
+                    break;
+                case L3Constant.DB.CD_STTSWORK.COMPLETE:
+                    name = "完了";
+                    break;
+            }
+            return name;
+        }
+
+        /// <summary>
+        /// 各画面に表示する作業ステータスをプログラムIdxにする
+        /// </summary>
+        /// <param name="cdWorkStatus"></param>
+        /// <returns></returns>
+        public static WorkStatus GetWorkStatusIdx(string cdWorkStatus)
+        {
+            WorkStatus idx = WorkStatus.Error;
+            switch (cdWorkStatus)
+            {
+                case L3Constant.DB.CD_STTSWORK.WAIT:
+                    idx = WorkStatus.Wait;
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WASH:
+                    idx = WorkStatus.Washing;
+                    break;
+                case L3Constant.DB.CD_STTSWORK.WIPE:
+                    idx = WorkStatus.Wiping;
+                    break;
+                case L3Constant.DB.CD_STTSWORK.MAINTENANCE:
+                    idx = WorkStatus.Maintenance;
+                    break;
+                case L3Constant.DB.CD_STTSWORK.COMPLETE:
+                    idx =  WorkStatus.Complete;
+                    break;
+            }
+            return idx;
+        }
+        #endregion
     }
 }

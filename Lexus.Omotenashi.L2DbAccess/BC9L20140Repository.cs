@@ -65,13 +65,14 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("     ) ");
             }
             else {
+                sql.AppendLine(" AND (T226.KB_SAKUJYO <> '1' OR T226.KB_SAKUJYO IS NULL) ");
                 sql.AppendLine(" AND NOT EXISTS ( SELECT 1 FROM TVWL229T T229 ");
                 sql.AppendLine("                  WHERE T226.CD_KAISYA  = T229.CD_KAISYA ");
                 sql.AppendLine("                    AND T226.CD_TENPO   = T229.CD_TENPO ");
                 sql.AppendLine("                    AND T226.CD_KAOTUTI = T229.CD_KAOTUTI) ");
                 sql.AppendLine(" AND T226.DT_KAOTUTI < SYSDATE - " + jyogaiJikan / 24);
             }
-            
+            sql.AppendLine(" ORDER BY T226.CD_KAOTUTI");
             command.CommandText = sql.ToString();
 
             // パラメータ構築

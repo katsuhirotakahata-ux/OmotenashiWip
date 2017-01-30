@@ -69,6 +69,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         [Column("KJ_OKYAKUM")]
         public string KjOkyakum { get; set; }
 
+        /// <summary>
+        /// 駐車場エリアコード
+        /// </summary>
+        [Column("CD_PAREA")]
+        public string CdPArea { get; set; }
     }
     #endregion
 }

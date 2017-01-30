@@ -42,13 +42,13 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30326
         /// 容量
         /// </summary>
         [Column("CAPACITY_TABLE")]
-        public decimal CapacityTable { get; set; }
+        public string CapacityTable { get; set; }
 
         /// <summary>
         /// 空き数
         /// </summary>
         [Column("EMPTY_TABLE")]
-        public decimal EmptyTable { get; set; }
+        public string EmptyTable { get; set; }
 
         /// <summary>
         /// 満席フラグ

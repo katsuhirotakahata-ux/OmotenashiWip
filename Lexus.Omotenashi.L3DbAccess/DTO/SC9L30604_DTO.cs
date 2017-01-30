@@ -98,5 +98,10 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO
         [Column("KJ_SYAINMEI")]
         public string kjSyainMei { get; set; }
 
+        /// <summary>
+        /// 回送ステータス区分
+        /// </summary>
+        [Column("KB_KAISOST")]
+        public string kbKaisoSt { get; set; }
     }
 }

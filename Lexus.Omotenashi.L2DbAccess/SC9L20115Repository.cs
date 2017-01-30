@@ -215,9 +215,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("   LEFT JOIN TVWL228T T6 ");
                 sql.AppendLine("     ON T6.CD_KAISYA = T1.CD_KAISYA ");
                 sql.AppendLine("    AND T6.CD_TENPO = T1.CD_TENPO ");
-                sql.AppendLine("    AND T6.KJ_RIKUSIM = T1.KJ_RIKUSIM ");
-                sql.AppendLine("    AND T6.KB_NOSYASYU = T1.KB_NOSYASYU ");
-                sql.AppendLine("    AND T6.CD_NOGYOTAI = T1.CD_NOGYOTAI ");
+                sql.AppendLine("    AND NVL(T6.KJ_RIKUSIM, 'N') = NVL(T1.KJ_RIKUSIM, 'N') ");
+                sql.AppendLine("    AND NVL(T6.KB_NOSYASYU, 'N') = NVL(T1.KB_NOSYASYU, 'N') ");
+                sql.AppendLine("    AND NVL(T6.CD_NOGYOTAI, 'N') = NVL(T1.CD_NOGYOTAI, 'N') ");
                 sql.AppendLine("    AND T6.NO_NOSEIRI = T1.NO_NOSEIRI ");
                 sql.AppendLine("   LEFT JOIN TVWL202M T7 ");
                 sql.AppendLine("     ON T6.CD_KAISYA = T7.CD_KAISYA ");
@@ -331,6 +331,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_1 ");
                 sql.AppendLine("    AND T1.DT_KAOTUTI BETWEEN :DT_KAOTUTI_ST AND :DT_KAOTUTI_ED ");
+                sql.AppendLine("    AND T1.KB_SAKUJYO = :KB_SAKUJYO ");
                 sql.AppendLine(" UNION ALL ");
                 sql.AppendLine(" SELECT T1.CD_KAOTUTI ");
                 sql.AppendLine("      , T1.CD_KAOTOROKU ");
@@ -362,6 +363,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
                 sql.AppendLine("    AND T1.KB_ZYOUTAI = :KB_ZYOUTAI_4 ");
                 sql.AppendLine("    AND T1.DT_KAOTUTI BETWEEN :DT_KAOTUTI_ST AND :DT_KAOTUTI_ED ");
+                sql.AppendLine("    AND T1.KB_SAKUJYO = :KB_SAKUJYO ");
                 sql.AppendLine(" ) T5 ");
                 sql.AppendLine("  WHERE NOT EXISTS (  ");
                 sql.AppendLine("        SELECT *  ");
@@ -380,6 +382,7 @@ namespace Lexus.Omotenashi.L2DbAccess
                 command.Add(":KB_ZYOUTAI_4", L2Constant.TVWL226TConst.KB_ZYOUTAI.Registered);
                 command.Add(":DT_KAOTUTI_ST", stData);
                 command.Add(":DT_KAOTUTI_ED", edDate);
+                command.Add(":KB_SAKUJYO", L2Constant.TVWL226TConst.KB_SAKUJYO.UnDelete);
 
                 // 実行
                 this.Fill(dt, command);
