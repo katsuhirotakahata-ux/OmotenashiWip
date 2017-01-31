@@ -175,7 +175,12 @@ var closePopUpTeicyaJisseki;
                 /**
                  * TODOステータス設定
                  */
-                SetTodoStatus: ''
+                SetTodoStatus: '',
+
+                /**
+                 * 納車ポップアップ表示チェック
+                 */
+                GetVehicleNousyaStatus: ''
             },
             /**
              * 他画面のURL
@@ -888,16 +893,20 @@ var closePopUpTeicyaJisseki;
          * @param {number} aChipNo - チップNo
          * @param {number} cstmr - 顧客ID
          */
-        self.registOutside = function (rttId, aChipNo, cstmr, vehicle, isNousya) {
+        self.registOutside = function (rttId, aChipNo, cstmr, vehicle, aKbRchip, isNousya) {
+
             var p = self.post(L30302Model.Setting.Action.RegistOutside,
                 {
                     id: rttId,
                     chipNo: aChipNo,
+                    kbRChip: aKbRchip,
                     cstmrId: cstmr,
-                    idVehicle : vehicle, 
+                    idVehicle: vehicle,
                     nousya: isNousya
                 });
             return p;
+
+
         };
 
         /**
@@ -1398,7 +1407,50 @@ $(function () {
      * @event {RegistOutside}
      */
     app.ev.on(L30302.API.REGIST_OUTSIDE, function (data) {
-        var p = biz.registOutside(data.rttId, data.chipNo, data.cstmr, data.idVehicle, data.nousya);
+
+        // メインチップ以外は退店処理のみ
+        if (data.kbRchip != "1") {
+            registOutside(data);
+        }
+        // メインチップは納車確認をする
+        else {
+
+            L3Common.post(
+                L30302Model.Setting.Action.GetVehicleNousyaStatus,
+                {
+                    rtt: data.rttId,
+                    vcl: data.idVehicle
+                },
+                function (rdata, textStatus, xhr) {
+                
+                    if (rdata == true)
+                    {
+                        L3Common.openDialog(
+                            "車両退店選択",
+                            "お客様に紐づく車両が在店中です。<br>車両の退店も行いますか？",
+                            function () { // はい
+                                data.nousya = true;
+                                registOutside(data);
+                            },
+                            function () { // いいえ
+                                registOutside(data);
+                            }
+                        )
+                    }
+                    else
+                    {
+                        registOutside(data);
+                    }
+                });
+        }
+    });
+
+    /**
+     * 退店登録API実行要求処理
+     * @event {RegistOutside}
+     */
+    function registOutside(data) {
+        var p = biz.registOutside(data.rttId, data.chipNo, data.cstmr, data.idVehicle, data.kbRchip, data.nousya);
         p.done(function (returnCode) {
             if (returnCode == 0) {
             }
@@ -1415,7 +1467,7 @@ $(function () {
         if (chip.chipType == '1') {
             var promise = biz.unbindStaff(data.rttId, chip.scId);
         }
-    });
+    }
 
     /**
      * お客様エリア移動要求イベントハンドラ

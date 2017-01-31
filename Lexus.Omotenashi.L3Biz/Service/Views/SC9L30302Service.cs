@@ -18,6 +18,7 @@ using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30302;
 using Lexus.Omotenashi.L3DbAccess.DTO.Transaction;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
@@ -357,6 +358,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 紐付け解除
         /// </summary>
         public const string SC_CANCEL = "1";
+
+        /// <summary>
+        /// 退店時の車両の処理
+        /// </summary>
+        public enum TaitenNousya 
+        { 
+            Popup = 1,             // ポップアップ選択
+            Auto = 2,              // 自動納車
+            None = 3               // 何も処理しない
+        }
 
         /// <summary>
         /// コンストラクタ
@@ -1039,6 +1050,49 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 return "0";
             else
                 return layoutId;
+        }
+
+        /// <summary>
+        /// 納車ポップアップを表示するか判定する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public int GetVehicleNousyaStatus(CommonKey ck, decimal rtt, decimal? vcl)
+        {
+            // 車両IDがnullであればポップアップを表示しない
+            if (vcl == null){
+                return (int)TaitenNousya.None;
+            }
+
+            // 車両ステータスを取得する
+            SC9L30302_vehicleDeliveryInfo_DTO dto = this.DbContext.SC9L30302.GetVehicleNousyaStatus(ck.KaisyaCd, rtt, (decimal)vcl);
+
+            // 対象車両がなし、納車済
+            if (dto.cdVcl == null || dto.dtDelivery != null){
+                return (int)TaitenNousya.None;
+            }
+
+            // 引渡し予定時間が空の時
+            if ((dto.ddUModori == null && dto.tmUModori == null) ||
+                (dto.ddUModori != null && dto.tmUModori == null))
+            {
+                return (int)TaitenNousya.Popup; 
+            }
+
+            DateTime nTime = DateTime.Now;
+
+            int iNowTime = int.Parse(nTime.ToString("yyyyMMdd"));
+            int hkTime = int.Parse(dto.ddUModori);
+
+            if (iNowTime >= hkTime)
+            {
+                return (int)TaitenNousya.Auto;
+            }
+            else 
+            {
+                return (int)TaitenNousya.None;
+            }
         }
 
         #region 内部処理

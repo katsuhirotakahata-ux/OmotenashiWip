@@ -123,5 +123,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="ck"></param>
         /// <param name="syainCd"></param>
         string GetLayoutId(CommonKey ck, string syainCd);
+
+        /// <summary>
+        /// 車両のステータス
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rtt"></param>
+        /// <param name="vcl"></param>
+        /// <returns></returns>
+        int GetVehicleNousyaStatus(CommonKey ck, decimal rtt, decimal? vcl);
     }
 }

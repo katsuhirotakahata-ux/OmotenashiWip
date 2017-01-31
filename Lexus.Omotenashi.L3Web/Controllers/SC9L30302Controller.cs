@@ -377,7 +377,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="delivery"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult RegistOutside(string id, string chipNo, string cstmrId, string idVehicle, bool nousya)
+        public ActionResult RegistOutside(string id, string chipNo, string kbRChip, string cstmrId, string idVehicle, bool nousya)
         {
             string param = string.Format("rtt:{0}, chipNo:{1}, cstmrId:{2}, idVehicle:{3}, delivery:{4}", id, chipNo, cstmrId, idVehicle, nousya);
 
@@ -399,6 +399,28 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 decimal.TryParse(idVehicle, out idvehicle);
                 veDelivery.VclCd = idvehicle;
                 veDelivery.ZaitenKbn = L3Constant.DB.KB_VCZAITEN.DELIVERY;
+
+                // 車両のステータスを取得する
+                if (kbRChip == "1")
+                {
+                    var veStatus = Context.SC9L30302.GetVehicleNousyaStatus(ck, outsideInfo.RttCd, idvehicle);
+                    switch (veStatus)
+                    {
+                        case 1:   // ポップアップ表示 - 変更しない
+                            break;
+                        case 2:   // 自動納車する
+                            nousya = true;
+                            break;
+                        case 3:   // 自動納車しない
+                            nousya = false;
+                            break;
+                    }
+                }
+                else 
+                {
+                    // メインチップ以外を納車処理をしない
+                    nousya = false;
+                }
 
                 var ret = Context.SC9L30302.RegistOutside(ck, outsideInfo, veDelivery, nousya);
                 
@@ -711,6 +733,35 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 }
                 else
                     return Json(new string[] {});
+            });
+            return await Task.Run(() =>
+            {
+                return Wrapper(func);
+            });
+        }
+
+        /// <summary>
+        /// 車両のステータスを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="rttId"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public async Task<ActionResult> GetVehicleNousyaStatus(decimal rtt, decimal? vcl)
+        {
+            var func = new Func<ActionResult>(() =>
+            {
+                var ck = CreateCommonKey();
+                var ret = Context.SC9L30302.GetVehicleNousyaStatus(ck,rtt,vcl);
+                if (ret == 1)             // ポップアップ表示
+                {
+                    return Json(true);
+                }
+                else 
+                {
+                    return Json(false);
+                }
             });
             return await Task.Run(() =>
             {

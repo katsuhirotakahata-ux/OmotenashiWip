@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30302;
 using Lexus.Omotenashi.L3DbAccess.Repository.Views;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
@@ -165,5 +166,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="rttId"></param>
         /// <returns></returns>
         string GetOutaiSyainCode(string kaisyaCd, string tenpoCd, decimal rttId);
+
+        /// <summary>
+        /// 車両の納車ステータス
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        SC9L30302_vehicleDeliveryInfo_DTO GetVehicleNousyaStatus(string kaisyaCd, decimal rttId, decimal vclId);
     }
 }

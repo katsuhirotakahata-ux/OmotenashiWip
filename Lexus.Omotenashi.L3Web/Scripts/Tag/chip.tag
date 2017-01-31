@@ -387,7 +387,7 @@
         
         // 外出がない時は、予約時間
         if (L3Common.isNullOrEmpty(targetDate)){
-            targetDate = sself.visitor.hkDate;
+            targetDate = self.visitor.hkDate;
         }
 
         if (app.isTakaoka && self.visitor.purposeCode == '20' && self.app.areas[self.areaCd].category == '03') {
@@ -528,7 +528,8 @@
             chipType: self.visitor.chipType,
             cstmr: self.visitor.cstmrId,
             idVehicle: self.visitor.idVehicle,
-            nousya: false
+            nousya: false,
+            kbRchip: self.visitor.chipType
         }
         // IEだと"text/plain"を指定すると例外が発生する
         //e.dataTransfer.setData("text/plain", JSON.stringify(data));
