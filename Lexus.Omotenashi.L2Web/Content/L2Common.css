@@ -138,10 +138,13 @@ common */
     line-height: 70px;
     float: left;
     text-align: center;
-    color: rgb(0, 0, 0);
+    color: #ffffffff;
     font-size: 25px;
     text-shadow: 0px 1px 1px rgba(200, 200, 200, 0.004);
     cursor:pointer;
+    background: url("../Image/SC9L20115/tabHeader.png") no-repeat center;
+    background-size:100% 100%;
+    opacity: 0.5;
 }
 
     .tabHeader.seach {
@@ -160,8 +163,6 @@ common */
     
     .tabHeader.active {
         color: #ffffff;
-        background: url("../Image/SC9L20115/tabHeader.png") no-repeat center;
-        background-size:100% 100%;
         /*background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
         background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
         background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);*/

@@ -11,7 +11,7 @@ input[type='button']:not(.faceChipNonNotifyBtn),.MngChip,.btn-waitoutsite {
 /*=======================================================
 base */
 body {
-    background: url('../Image/SC9L20115/background.png') no-repeat center;
+    background: url('../Image/background1.png') no-repeat center;
 }
 
 #ContentsArea{
@@ -176,7 +176,7 @@ andon */
     border:none;
     position: fixed;
     left: 789px;
-    top: 135px;
+    top: 122px;
     width: 240px;
     height: 44px;
     background: url("../Image/SC9L20115/dropdown2.png") no-repeat;
@@ -197,7 +197,7 @@ andon */
     height: 41px;
     position: fixed;
     left: 1045px;
-    top: 135px;
+    top: 122px;
 }
 
 .seachBtn {
@@ -209,7 +209,7 @@ andon */
     color: rgb(255, 255, 255);
     position: fixed;
     left: 1285px;
-    top: 134px;
+    top: 122px;
     width: 67px;
     height: 42px;
     font-size: 22px;
@@ -224,7 +224,7 @@ andon */
     color: rgb(255, 255, 255);
     position: fixed;
     left: 1360px;
-    top: 134px;
+    top: 122px;
     width: 67px;
     height: 42px;
     font-size: 22px;
@@ -234,10 +234,10 @@ andon */
   background-image: url("../Image/SC9L20115/add.png");
   background-size:100% 100%;
   position: fixed;
-  left: 1465px;
+  left: 1438px;
   top: 102px;
-  width: 180px;
-  height: 106px;
+  width: 150px;
+  height: 88px;
 }
 
 #MngBtnCarWash{
@@ -253,25 +253,25 @@ andon */
   background-image: url("../Image/SC9L20115/noNotifySetting.png");
   background-size:100% 100%;
   position: fixed;
-  left: 1680px;
+  left: 1600px;
   top: 102px;
-  width: 180px;
-  height: 106px;
+  width: 150px;
+  height: 88px;
 }
 
     #MngBtnNofSet .MngChipTitle {
         word-break:break-all;
-        line-height:42px;
+        line-height:32px;
         margin-top:12px;
     }
 
 .MngChipTitle{
     color: rgb(255, 255, 255);
-    line-height:108px;
+    line-height:88px;
     text-align: center;
     text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.004);
-    font-size: 32px;
-    width: 125px;
+    font-size: 27px;
+    width: 105px;
     height: inherit;
 }
 
@@ -522,10 +522,10 @@ visitNotifyList */
 
 #answering, #hurryUp, #complete {
     position: absolute;
-    top : 125px;
+    top : 121px;
     width: 231px;
-    height: 60px;
-    line-height: 60px;
+    height: 49px;
+    line-height: 53px;
     text-indent: 2px;
 }
 
@@ -534,7 +534,6 @@ visitNotifyList */
     padding-right: 32px;
     background: url("../Image/SC9L20115/answering.png") no-repeat center;
     background-size:100% 100%;
-    height: 49px;
 }
 
 #hurryUp {
@@ -544,6 +543,7 @@ visitNotifyList */
     line-height: 75px;
     padding-left:70px;
     top:106px;
+    line-height: 85px;
 }
 
 #complete {
@@ -551,7 +551,6 @@ visitNotifyList */
     padding-right: 32px;
     background: url("../Image/SC9L20115/Complete.png") no-repeat center;
     background-size:100% 100%;
-    height: 49px;
 }
 
 .visCstInfoArea{
@@ -1115,7 +1114,7 @@ andon */
     position: fixed;
     left: 22px;
     top: 975px;
-    width: 195px;
+    width: 200px;
     height: 50px;
     border-style: solid;
     border-width: 1px;
@@ -1130,7 +1129,7 @@ andon */
     background-image: url("../Image/SC9L20115/noNotifySettingS.png");
     background-size:102% 102%;
     position: fixed;
-    left: 220px;
+    left: 225px;
     top: 975px;
     width: 60px;
     height: 50px;
@@ -1363,7 +1362,7 @@ settingpopup */
     background-image: -webkit-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     background-image: -ms-linear-gradient( -98.13deg, rgb(100,100,100) 0%, rgb(75,75,75) 49%, rgb(50,50,50) 100%);
     box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
-    left: 1600px;
+    left: 1677px;
     top: 301px;
     width: 217px;
     /*height: 205px;*/
