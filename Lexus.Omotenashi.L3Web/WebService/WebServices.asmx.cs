@@ -429,6 +429,9 @@ namespace Lexus.Omotenashi.L3Web.WebService
             try
             {
 
+                // トランザクション処理の開始
+                l3ServiceContext.Start();
+
                 // エビデンス出力
                 WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
 
@@ -437,9 +440,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
 
                 // リクエストデータの項目チェックを実施
                 l3ServiceContext.IC9L30605Service.CheckXmlData(xmlData);
-
-                // トランザクション処理の開始
-                l3ServiceContext.Start();
 
                 // 回送応対区分が4:回送完了の場合
                 if (xmlData.Detail.KbnOperation == KAISO_COMPLETE)

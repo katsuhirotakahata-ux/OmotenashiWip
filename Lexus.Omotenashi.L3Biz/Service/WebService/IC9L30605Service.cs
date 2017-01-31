@@ -149,7 +149,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
                 WebServiceUtil.ItemType.MANDATORY, PgConst.XmlItemSize.OperationKbn, WebServiceUtil.ValueType.OTHER);
 
             // 車両ID
-            WebServiceUtil.CheckItemValue(xmlData.Detail.KbnOperation, ItemID.VehicleCode,
+            WebServiceUtil.CheckItemValue(xmlData.Detail.CdVehicle, ItemID.VehicleCode,
                 WebServiceUtil.ItemType.MANDATORY, PgConst.XmlItemSize.VehicleCode, WebServiceUtil.ValueType.OTHER);
 
             // 来店通知ID
