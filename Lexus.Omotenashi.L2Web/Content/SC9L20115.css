@@ -176,7 +176,7 @@ andon */
     border:none;
     position: fixed;
     left: 789px;
-    top: 122px;
+    top: 130px;
     width: 240px;
     height: 44px;
     background: url("../Image/SC9L20115/dropdown2.png") no-repeat;
@@ -197,7 +197,7 @@ andon */
     height: 41px;
     position: fixed;
     left: 1045px;
-    top: 122px;
+    top: 130px;
 }
 
 .seachBtn {
@@ -209,7 +209,7 @@ andon */
     color: rgb(255, 255, 255);
     position: fixed;
     left: 1285px;
-    top: 122px;
+    top: 130px;
     width: 67px;
     height: 42px;
     font-size: 22px;
@@ -224,7 +224,7 @@ andon */
     color: rgb(255, 255, 255);
     position: fixed;
     left: 1360px;
-    top: 122px;
+    top: 130px;
     width: 67px;
     height: 42px;
     font-size: 22px;
@@ -235,7 +235,7 @@ andon */
   background-size:100% 100%;
   position: fixed;
   left: 1438px;
-  top: 102px;
+  top: 110px;
   width: 150px;
   height: 88px;
 }
@@ -254,7 +254,7 @@ andon */
   background-size:100% 100%;
   position: fixed;
   left: 1600px;
-  top: 102px;
+  top: 110px;
   width: 150px;
   height: 88px;
 }
