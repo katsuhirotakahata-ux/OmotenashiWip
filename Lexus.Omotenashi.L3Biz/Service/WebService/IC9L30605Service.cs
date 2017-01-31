@@ -25,19 +25,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
     #endregion
 
     /// <summary>
-    /// 排他チェックエラー用プライベート例外処理
-    /// </summary>
-    public class ExclusiveException : Exception
-    {
-        /// <summary>
-        /// 終了コード
-        /// </summary>
-        public string ResultCode { get; private set; }
-
-        public ExclusiveException(string resultCode, string message) : base(message) { ResultCode = resultCode; }
-    }
-
-    /// <summary>
     /// 回送応対受信IF
     /// </summary>
     public class IC9L30605Service : BaseService<L3ServiceContext, L3DbAccessContext>, IIC9L30605Service
@@ -116,21 +103,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
             public const string SIJI_ANSWER_CANCEL = "3";
         }
 
-        /// <summary>
-        /// 排他チェックエラー
-        /// </summary>
-        public static class ExclusiveError
-        {
-            /// <summary>
-            /// エラーコード
-            /// </summary>
-            public const string ErrorCode = "5001";
-
-            /// <summary>
-            /// 排他チェックエラー
-            /// </summary>
-            public const string ErrorMessage = "排他チェックエラー";
-        }
         #endregion
 
         #region コンストラクタ
@@ -257,13 +229,6 @@ namespace Lexus.Omotenashi.L3Biz.Service
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetKaisoVehicleInfo"));
             VehicleStatusT_DTO dto = DbContext.IC9L30605.GetKaisoVehicleInfo(kaisyaCd, vcl);
 
-            // 既に回送済み(社員コードがNullでない)の場合
-            if (dto.CdKaSyain == null)
-            {
-                // 排他チェックエラー
-                throw new ExclusiveException(ExclusiveError.ErrorCode, ExclusiveError.ErrorMessage);
-            }
-            
             // 共通キークラス
             var ck = new CommonKey
             {
@@ -282,7 +247,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
             if (ret == ReturnCode.SUCCESS)
             {
                 // Push通知
-                ServiceContext.L3PushNotify.SendNotifyKaisoCompleteWatch(FUNC_ID, ck, vcl);
+                ServiceContext.L3PushNotify.SendNotifyKaisoCompleteWatch(FUNC_ID, ck, vcl, dto.CdDstPArea);
             }
             
             return ret;

@@ -416,6 +416,7 @@ namespace Lexus.Omotenashi.L3Web.WebService
             Log.Trace("回送応対受信 開始");
 
             const string FUNC_ID = "IC9L30605";
+            const string KAISO_COMPLETE = "4";              // 回送応対区分: 回送完了
             DateTime rcvTime = DateTime.Now;                // 受信時間
             IC9L30605RequestXmlData xmlData = null;         // RequestXML
             IC9L30605ResponseXmlData resData = null;        // ResponseXML
@@ -440,8 +441,8 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 // トランザクション処理の開始
                 l3ServiceContext.Start();
 
-                // 回送応対区分が5:回送完了の場合
-                if (xmlData.Detail.KbnOperation == L3Constant.DB.KB_KSSIJI.COMPLETE)
+                // 回送応対区分が4:回送完了の場合
+                if (xmlData.Detail.KbnOperation == KAISO_COMPLETE)
                 {
                     // 駐車エリア登録API実行、結果を終了コードへ格納
                     resultCode = l3ServiceContext.IC9L30605Service.SetParkingArea(xmlData.Detail.CdKaisya,
@@ -470,14 +471,6 @@ namespace Lexus.Omotenashi.L3Web.WebService
                 Log.Error(xmlEx.Message);
                 resultCode = WebServiceUtil.XmlError;
                 message = xmlEx.Message;
-                // トランザクション処理の中断
-                l3ServiceContext.Abort();
-            }
-            catch (ExclusiveException ex)       // 排他チェックエラー
-            {
-                Log.Error(ex.Message);
-                message = ex.Message;
-                resultCode = ex.ResultCode;
                 // トランザクション処理の中断
                 l3ServiceContext.Abort();
             }

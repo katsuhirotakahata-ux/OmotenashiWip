@@ -746,9 +746,9 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <param name="funcId"></param>
         /// <param name="ck"></param>
         /// <param name="vclId"></param>
-        /// <param name="syainCd"></param>
+        /// <param name="pAreaCd"></param>
         /// <returns></returns>
-        public PushResult SendNotifyKaisoCompleteWatch(string funcId, CommonKey ck, decimal vclId)
+        public PushResult SendNotifyKaisoCompleteWatch(string funcId, CommonKey ck, decimal vclId, string pAreaCd)
         {
             var ret = new PushResult();
 
@@ -756,6 +756,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
             var pushId = PushNotify.ID.VEHICLE_KAISO_ORDER;
             var param = new Dictionary<string, string>();
             param[PushNotify.VCL_ID] = vclId.ToString();
+            param[PushNotify.PAREA_CD] = pAreaCd;
             PushResult wPush = SendNotify(pushId, funcId, ck, param);
             if (wPush.Result == PushNotify.ERR)
                 ret.SetErrId(pushId);

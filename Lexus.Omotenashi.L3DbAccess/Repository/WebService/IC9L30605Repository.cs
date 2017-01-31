@@ -56,8 +56,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
             cmd.CommandText =
                 @"-- 回送応対受信IF(車両回送情報取得:IC9L30605)
                 SELECT
-                    CD_DSTPAREA,
-                    CD_KASYAIN
+                    CD_DSTPAREA
                 FROM
                     TVWL306T
                 WHERE

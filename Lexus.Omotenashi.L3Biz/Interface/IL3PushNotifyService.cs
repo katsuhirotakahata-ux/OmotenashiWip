@@ -159,8 +159,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <param name="funcId"></param>
         /// <param name="ck"></param>
         /// <param name="vclId"></param>
-        /// <param name="syainCd"></param>
+        /// <param name="pAreaCd"></param>
         /// <returns></returns>
-        PushResult SendNotifyKaisoCompleteWatch(string funcId, CommonKey ck, decimal vclId);
+        PushResult SendNotifyKaisoCompleteWatch(string funcId, CommonKey ck, decimal vclId, string pAreaCd);
     }
 }
