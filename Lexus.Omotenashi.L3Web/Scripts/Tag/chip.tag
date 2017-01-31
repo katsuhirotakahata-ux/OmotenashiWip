@@ -503,6 +503,16 @@
     self.no = opts.chipno;      // チップNo
     self.areaCd = opts.areacd;  // エリアコード
     self.visitor = self.app.getVisitorInfo(self.id, self.no);
+    // チップ背景色
+    if (self.visitor.chipType == '1') {
+        self.chipColor = 'L3-Chip-Color-Normal';
+    }
+    else if (self.visitor.chipType == '2') {
+        self.chipColor = 'L3-Chip-Color-Child';
+    }
+    else {
+        self.chipColor = 'L3-Chip-Color-Normal';
+    }
 
     /// イベントハンドラ
 
@@ -628,17 +638,13 @@
         }
         self.app.ev.trigger('SetTodoStatus',
         {
-                rttId: self.id,
-                category: todo
+            rttId: self.id,
+            category: todo
         });
         e.preventDefault();
         e.stopPropagation();
         return false;
     }
-
-    self.on('mount', function() {
-        self.visitor = self.app.getVisitorInfo(self.id, self.no);
-    });
 
     /**
      * 更新イベント
@@ -694,14 +700,6 @@
         }
         else {
            self.rowFontSize = 'L30302-name-display-small'
-        }
-
-        // チップ背景色
-        if (self.visitor.chipType == '1') {
-            self.chipColor = 'L3-Chip-Color-Normal';
-        }
-        else if (self.visitor.chipType == '2') {
-            self.chipColor = 'L3-Chip-Color-Child';
         }
 
         // 作業ステータス設定
