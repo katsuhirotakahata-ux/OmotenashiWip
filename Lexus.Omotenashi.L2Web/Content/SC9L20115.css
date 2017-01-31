@@ -467,7 +467,7 @@ visitNotifyList */
 
 .picArea {
     position: absolute;
-    width: 230px; 
+    width: 216px; 
     height: 130px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
@@ -481,7 +481,7 @@ visitNotifyList */
 }
 
 .feceSub {
-    width:115px; 
+    width:108px; 
     height:130px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
@@ -504,7 +504,7 @@ visitNotifyList */
 
 .comebackAgain {
     position: absolute;
-    width: 231px;
+    width: 216px;
     height: 30px;
     line-height: 30px;
     display: -webkit-flex; /* Safari */
@@ -522,9 +522,9 @@ visitNotifyList */
 
 #answering, #hurryUp, #complete {
     position: absolute;
-    top : 121px;
-    width: 231px;
-    height: 49px;
+    top : 125px;
+    width: 216px;
+    height: 45px;
     line-height: 53px;
     text-indent: 2px;
 }
