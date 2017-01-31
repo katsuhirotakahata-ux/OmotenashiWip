@@ -1,4 +1,4 @@
-﻿@* 車両位置管理画面(SC9L30402) *@ 
+﻿@* 車両位置管理画面(SC9L30402) *@
 @{
     ViewBag.Title = "Vehicle Info Board";
     Layout = "~/Views/Shared/_MainLayout.cshtml";
@@ -68,34 +68,31 @@
             <!-- 検索 -->
             <div class="L30402-row">
                 <input id="L30402-search-input" style="height: 48px; width: 300px; font-size: 28px;" type="search" maxlength="4" title="整理番号" pattern="^[0-9]*$">
-                <div class="L30402-search-btn" onclick="app.ev.trigger('SearchVehicle')">&#128269;</div>
+                <img class="L30402-search-btn" src="@Url.Content("/Image/SC9L30402/search.png")" onclick="app.ev.trigger('SearchVehicle')"></img>
             </div>
         </div>
         <div class="L30402-head-right">
             <!-- 戻る -->
-            <div class="L30402-head-btn" onclick="app.ev.trigger('BackToDetail')" style="display: @ViewBag.Detail;">
-                <span class="L30402-head-btn-lbl">戻る</span>
-                <span class="L30402-head-btn-img">↩</span>
+            <div class="L30402-head-btn L30402-head-btn-back" onclick="app.ev.trigger('BackToDetail')" style="display: @ViewBag.Detail;">
+                <img height="30" width="30" src="@Url.Content("/Image/SC9L30402/back.png")"/>
             </div>
             <!-- 設定 -->
-            <div class="L30402-head-btn" onclick="app.ev.trigger('SettingPopup')">
-                <span class="L30402-head-btn-lbl">設定</span>
-                <span class="L30402-head-btn-img">&#x26ed;</span>
-            </div>
+            <img class="L30402-head-btn" onclick="app.ev.trigger('SettingPopup')" src="@Url.Content("/Image/SC9L30402/setting.png")">
+            </img>
         </div>
     </div>
     <div class="L30402-main">
         <!-- エリアリスト -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 15%;">
-            <area-chip-list width="373"></area-chip-list>
+            <area-chip-list width="372"></area-chip-list>
         </div>
         <!-- 選択エリア -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 29.5%;">
-            <car-chip-list id="L30402-select-area-tag" area="" width="652" fix="false"/>
+            <car-chip-list id="L30402-select-area-tag" area="" width="650" fix="false" />
         </div>
         <!-- 固定エリア -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 18.5%;">
-            <car-chip-list area="@ViewBag.FixedAreaCode" width="440" fix="true"/>
+            <car-chip-list area="@ViewBag.FixedAreaCode" width="432" fix="true"/>
         </div>
         <!-- 回送車 -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 15%;">

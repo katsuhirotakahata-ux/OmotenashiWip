@@ -146,6 +146,10 @@
         self.app.ev.on('ChangeCarList', self.onChangeCarList);
     }
 
+    self.one('mount', function() {
+        self.isComplete = true;
+    });
+
     self.on('unmount', function(e) {
         self.app.ev.off('UpdateCarList', self.onUpdateCarList);
         self.app.ev.off('FocusCar', self.onFocusCar);

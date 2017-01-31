@@ -419,6 +419,9 @@
       <Link>Views\Shared\_OC9L00213_FaceAddList.cshtml</Link>
     </Content>
     <Content Include="Image\check1.png" />
+    <Content Include="Image\SC9L30402\back.png" />
+    <Content Include="Image\SC9L30402\search.png" />
+    <Content Include="Image\SC9L30402\setting.png" />
     <Content Include="Scripts\SC9L30405.js" />
     <Content Include="Scripts\SC9L30406.js" />
     <Content Include="Scripts\SC9L30604.js" />

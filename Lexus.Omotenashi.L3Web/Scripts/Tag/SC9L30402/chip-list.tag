@@ -6,6 +6,7 @@
         flex: 1;
         height: 100%;
         background: rgba(255, 255, 255, 0.1);
+        position: relative;
     }
 
     :scope .L30402-area-title {
@@ -20,7 +21,7 @@
     }
 
     :scope .L30402-chip-list {
-        flex: 1 1 100%;
+        flex: 1 1 auto;
         overflow-x: hidden;
     }
 
@@ -42,6 +43,7 @@
         width: 100%;
     }
     :scope .L30402-list-main {
+        align-items: center;
         display: flex;
         flex-direction: column;
         flex: 1 1 100%;
@@ -56,8 +58,6 @@
         -ms-transform: rotate(180deg);
         -webkit-transform: rotate(180deg);
         transform: rotate(180deg);
-    }
-    #news {
     }
     </style>
 
@@ -100,6 +100,7 @@
     self.width = parseInt(opts.width);
     self.isScrollUp = false;
     self.isScrollDown = false;
+    self.isComplete = false;
 
     /**
      * スクロールボタン表示更新
@@ -214,7 +215,7 @@
             self.update();
     };
     self.on('update', self.onUpdate);
-
+    
     /**
      * タグ更新
      */

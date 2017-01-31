@@ -307,16 +307,16 @@
         self.visitor = self.app.getVisitorInfo(self.id, self.no);
 
         if (L3Common.isNullOrEmpty(self.visitor)) {
-            self.chipColor = 'L3-Chip-Color-Normal';
+            return 'L3-Chip-Color-Normal';
         }
         else if (self.visitor.chipType == '1') {
-            self.chipColor = 'L3-Chip-Color-Normal';
+            return 'L3-Chip-Color-Normal';
         }
         else if (self.visitor.chipType == '2') {
-            self.chipColor = 'L3-Chip-Color-Child';
+            return 'L3-Chip-Color-Child';
         }
         else {
-            self.chipColor = 'L3-Chip-Color-Normal';
+            return 'L3-Chip-Color-Normal';
         }
     };
 
@@ -426,19 +426,19 @@
          self.app.ev.trigger('TeicyaPopup', arg);
      }
 
-     self.onLoadImg = function(e) {
-         self.refresh();
-     }
-
     /**
      * チップ更新
      */
     self.onUpdateChip = function(arg) {
         if (self.id == arg.rttId && self.no == arg.chipNo)
-            self.refresh();
+            self.update();
     };
     self.app.ev.on('UpdateChip', self.onUpdateChip);
-
+    
+    self.one('mount', function() {
+        self.chipColor = self.getChipColor();
+    });
+    
     self.on('unmount', function() {
         self.app.ev.off('UpdateChip', self.onUpdateChip);
 

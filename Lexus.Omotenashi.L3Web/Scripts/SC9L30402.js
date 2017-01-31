@@ -687,7 +687,10 @@ $(function () {
                 case 4030:  // 人エリア移動
                     if (e.param.prev == L30402Model.Setting.OutsideAreaCode ||
                         e.param.next == L30402Model.Setting.OutsideAreaCode) {
-                        var p = biz.updateAreaList();
+                        // 駐車場エリア更新
+                        var areas = [L30402Model.Setting.FixedAreaCode];
+                        areas.push($('#L30402-select-area-tag').attr('area'));
+                        biz.updateAreaData(areas);
                     }
                     break;
                 default:

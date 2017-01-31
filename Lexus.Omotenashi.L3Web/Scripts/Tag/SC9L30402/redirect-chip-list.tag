@@ -35,6 +35,10 @@
         self.refresh();
     });
 
+    self.one('mount', function() {
+        self.isComplete = true;
+    });
+
     self.refresh();
     </script>
 </redirect-chip-list>

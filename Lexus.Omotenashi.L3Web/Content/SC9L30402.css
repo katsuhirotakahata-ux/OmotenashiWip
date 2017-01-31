@@ -22,8 +22,7 @@
     flex: 0 0 auto;
     flex-direction: row;
     justify-content: space-between;
-    padding: 10px;
-    height: 100px;
+    height: auto;
 }
 
 .L30402-head-left {
@@ -34,21 +33,31 @@
 
 .L30402-head-right {
     display: flex;
+    align-items: center;
 }
 
 .L30402-head-btn {
     align-items: center;
-    background-color: silver;
-    border-radius: 5px;
-    color: gold;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin: 5px;
-    height: 80px;
-    width: 80px;
+    margin: 2px;
     position: relative;
+    height: 47px;
+    width: 47px;
+}
+
+.L30402-head-btn-back {
+    background: -ms-linear-gradient(
+        top,
+        #6D6D6D 0%,
+        #1E1E1E 35%,
+        #040404);
+    border-style: groove ridge groove groove;
+    border-radius: 4px;
+    border-color: #0F0F0F;
+    border-width: 2px;
 }
 
 .L30402-head-btn-lbl {
@@ -65,17 +74,13 @@
 
 .L30402-search-btn {
     align-items: center;
-    background-color: royalblue;
-    border-top-right-radius: 5px;
-    border-bottom-right-radius: 5px;
+    background: image("/image/SC9L30402/search.png");
     color: white;
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    height: 48px;
     justify-content: center;
     padding: 5px;
-    width: 48px;
 }
 
 .L30402-main {
@@ -158,4 +163,34 @@
 
 #L30402-search-input:invalid {
     border-color: red;
+}
+
+/* 画面ローディング */
+.L30402-divLoadingIcon {
+    display: flex;
+    flex-direction: row;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 100;
+    opacity: 0.6;
+    background-color: black;
+    -webkit-tap-highlight-color: #000000;
+    border-radius: 5px;
+    justify-content: center;
+    align-items: center;
+}
+
+.L30402-imgLoadingIcon {
+    animation: LoadingAnimation 2s linear infinite;
+    flex: 0 0 auto;
+    width: 75px;
+    height: 75px;
+}
+
+@keyframes LoadingAnimation {
+    0%{	transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
 }

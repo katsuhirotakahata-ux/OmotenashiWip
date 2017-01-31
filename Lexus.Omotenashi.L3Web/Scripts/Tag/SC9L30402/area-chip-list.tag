@@ -2,6 +2,7 @@
     <style>
     :scope {
         height: 100%;
+        position: relative;
     }
     </style>
 
@@ -30,10 +31,15 @@
         return self.app.areas[a].order - self.app.areas[b].order;
     });
 
+    self.one('mount', function() {
+        self.isComplete = true;
+    });
+
     /**
      * 駐車エリア一覧更新
      */
     self.app.ev.on('UpdateAreaList', function(arg) {
+        self.isComplete = true;
         self.update();
     });
     </script>
