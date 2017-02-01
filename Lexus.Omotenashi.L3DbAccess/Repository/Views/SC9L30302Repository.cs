@@ -1026,7 +1026,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             using (var cmd = Connection.CreateCommand())
             {
                 cmd.CommandText =
-                    @"-- SC9L30302 応対SCの社員コードを取得
+                    @"-- SC9L30302 車両のステータスを取得する
                       SELECT L225T.CD_VCL
                            , L225T.DD_UMODORI
                            , L225T.TM_UMODORI

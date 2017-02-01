@@ -1408,6 +1408,9 @@ $(function () {
      */
     app.ev.on(L30302.API.REGIST_OUTSIDE, function (data) {
 
+        // 納車初期化
+        data.nousya = false;
+
         // メインチップ以外は退店処理のみ
         if (data.kbRchip != "1") {
             registOutside(data);

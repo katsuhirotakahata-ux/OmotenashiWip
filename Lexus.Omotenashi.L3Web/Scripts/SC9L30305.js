@@ -158,6 +158,7 @@ var app = {
                 PushVisitor: "",
                 NofityNo: "",
                 Detail: "",
+                GetVehicleNousyaStatus: "", // 車両ステータス取得
             },
             /**
              * 他画面
@@ -468,12 +469,57 @@ var app = {
             var text = e.dataTransfer.getData('text');
             var data = JSON.parse(text);
 
+            // 納車キャンセルを初期化
+            data.nousya = false;
+
+            // メインチップ以外は退店処理のみ
+            if (data.kbRchip != "1") {
+                L30305Biz._TaitenCancel(data);
+            }
+            // メインチップは納車キャンセル確認をする
+            else {
+
+                L3Common.post(
+                    L30305Model.Setting.Action.GetVehicleNousyaStatus,
+                    {
+                        rtt: data.rttId,
+                        vcl: data.idVehicle
+                    },
+                    function (rdata, textStatus, xhr) {
+
+                        if (rdata == true) {
+                            L3Common.openDialog(
+                                "車両退店選択",
+                                "お客様に紐づく車両が退店中です。<br>車両の退店取消も行いますか？",
+                                function () { // はい
+                                    data.nousya = true;
+                                    L30305Biz._TaitenCancel(data);
+                                },
+                                function () { // いいえ
+                                    L30305Biz._TaitenCancel(data);
+                                }
+                            )
+                        }
+                        else {
+                            L30305Biz._TaitenCancel(data);
+                        }
+                    });
+            }
+        },
+
+        //------------------------------
+        // 退店キャンセル
+        //------------------------------
+        _TaitenCancel: function (data) {
+
             //退店キャンセル処理のAPI実行
             var p = L3Common.post(L30305Model.Setting.Action.RegistInside,
                     {
                         id: data.rttId,
                         chipNo: data.chipNo,
-                        cstmrId: data.cstmr
+                        cstmrId: data.cstmr,
+                        vehicleId: data.idVehicle,
+                        nousyaCancel: data.nousya,
                     });
 
             //API実行成功の場合
@@ -490,8 +536,6 @@ var app = {
                 alert(L30305Model.Setting.ErrMsg + response);
             });
             p.always(function (response) {
-                /* 処理中パネル非表示 */
-                //L30305._LoadComplete();
             });
         },
 

@@ -9,6 +9,7 @@ using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess;
 using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 
 
 
@@ -48,6 +49,15 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 機能ID
         /// </summary>
         private readonly string FUNC_ID = "SC9L30305";
+
+        /// <summary>
+        /// 退店時の車両の処理
+        /// </summary>
+        public enum TaitenNousya
+        {
+            None = 0,           // 何も処理しない
+            Do = 1              // 自動納車
+        }
 
         #endregion
 
@@ -125,6 +135,40 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             return ret;
         }
 
+        /// <summary>
+        /// 納車ポップアップを表示するか判定する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        public int GetVehicleNousyaStatus(CommonKey ck, decimal rtt, decimal? vcl)
+        {
+            // 車両IDがnullであればポップアップを表示しない
+            if (vcl == null)
+            {
+                return (int)TaitenNousya.None;
+            }
+
+            // 車両ステータスを取得する
+            SC9L30305_vehicleDeliveryInfo_DTO dto = this.DbContext.ISC9L30305.GetVehicleNousyaStatus(ck.KaisyaCd, rtt, (decimal)vcl);
+
+            // 対象車両がなし、未納車
+            if (dto.cdVcl == null || dto.dtDelivery == null)
+            {
+                return (int)TaitenNousya.None;
+            }
+
+            // 当日納車
+            DateTime delivry = (DateTime)dto.dtDelivery;
+            if (DateTime.Now.ToString("yyyyMMdd") == delivry.ToString("yyyyMMdd"))
+            {
+                return (int)TaitenNousya.Do;
+            }
+            else
+            {
+                return (int)TaitenNousya.None;
+            }
+        }
 
         #endregion
     }

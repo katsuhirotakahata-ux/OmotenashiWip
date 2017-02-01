@@ -28,7 +28,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <returns></returns>
         Dictionary<string, string> GetPushNofityNo();
 
-
-
+        /// <summary>
+        /// 納車キャンセルポップアップを表示するか判定する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="syainCd"></param>
+        /// <returns></returns>
+        int GetVehicleNousyaStatus(CommonKey ck, decimal rtt, decimal? vcl);
     }
 }
