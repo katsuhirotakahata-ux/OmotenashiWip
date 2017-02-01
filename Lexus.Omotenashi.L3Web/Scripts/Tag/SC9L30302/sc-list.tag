@@ -84,32 +84,6 @@
     self.list = [];
     self.isLoading = true;
 
-    self.refresh = function() {
-        self.list = [];
-        for(var key in self.app.staffs) {
-            self.list.push(self.app.staffs[key]);
-        }
-        self.list = [].concat(
-            self.list.filter(function (item) {
-                return item.category == '1';
-            }),
-            self.list.filter(function (item) {
-                return item.category == '5';
-            }),
-            self.list.filter(function (item) {
-                return item.category == '2';
-            }),
-            self.list.filter(function (item) {
-                return item.category == '3';
-            }),
-            self.list.filter(function (item) {
-                return item.category == '4';
-            }));
-        self.update();
-    }
-
-     self.refresh();
-
     /**
      * ドラッグエンターイベント
      */
@@ -135,16 +109,37 @@
         }
     };
 
+    self.on('update', function() {
+        for(var key in self.app.staffs) {
+            var index = -1;
+            var n = self.list.find(function (elm, idx, array) {
+                if (elm.id == key) {
+                    index = idx;
+                    return true;
+                }
+                else {
+                    return false;
+                }
+            });
+            if (n == null) {
+                self.list.push(self.app.staffs[key]);
+            }
+            else {
+                self.list[index] = self.app.staffs[key];
+            }
+        }
+    });
+
     /**
      * スタッフスケジュール更新
      */
     self.onUpdateSchedule = function (loading) {
         self.isLoading = loading;
-        self.refresh();
+        self.update();
     };
     self.app.ev.on('UpdateSchedule', self.onUpdateSchedule);
 
-    self.on('unmount', function() {
+    self.one('unmount', function() {
         self.app.ev.off('UpdateSchedule', self.onUpdateSchedule);
 
         delete self._onDragEnter;

@@ -413,6 +413,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string SERVING = "5";
 
+                /// <summary>
+                /// スケジュール区分 6：店頭当番
+                /// </summary>
+                public const string STOREDUTY = "6";
+
             }
             #endregion
 

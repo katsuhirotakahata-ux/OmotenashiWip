@@ -281,7 +281,7 @@
                     </div>
                     <div class="L30302-row {rowFontSize}">
                         <span>IN) {inTime}</span>
-                        <span>OUT) {outTime}</span>
+                        <span>{areaKb != '03' ? 'OUT' : 'BACK'}) {outTime}</span>
                     </div>
                 </div>
             </div>
@@ -560,6 +560,7 @@
     self.id = opts.rttid;       // 来店通知ID
     self.no = opts.chipno;      // チップNo
     self.areaCd = opts.areacd;  // エリアコード
+    self.areaKb = self.app.areas[opts.areacd].category // エリア区分
     self.visitor = self.app.getVisitorInfo(self.id, self.no);
 
     /// イベントハンドラ

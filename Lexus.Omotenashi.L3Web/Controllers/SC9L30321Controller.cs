@@ -55,6 +55,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("退勤", L3Constant.DB.KB_SCHEDULE.OFFICE_OUT));
                 Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("休暇", L3Constant.DB.KB_SCHEDULE.HOLIDAY));
                 Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("応対", L3Constant.DB.KB_SCHEDULE.SERVING));
+                Model.WorkCategoryList.Add(new SC9L30321Model.WorkCategory("店頭当番", L3Constant.DB.KB_SCHEDULE.STOREDUTY));
 
                 Model.StaffId = staffId;
                 Model.StaffName = HttpContext.Request.Params["staffName"];
