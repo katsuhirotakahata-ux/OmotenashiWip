@@ -367,126 +367,133 @@
     self.updateAlertStatus = function() {
         var targetDate = self.visitor.hkDate;
         if (app.isTakaoka && self.visitor.statusCode == '20' && self.area.category == '03') {
-            // 高岳での洗車・外出の場合は戻り時間を納期として利用する
-            targetDate = self.visitor.outsideDate;
-        }
+      // 高岳での洗車・外出の場合は戻り時間を納期として利用する
+      targetDate = self.visitor.outsideDate;
+      }
 
-        if (L3Common.isNullOrEmpty(targetDate)) {
-            // 引き渡し予定時間が空の場合は通常表示
-            self.isDelayWarning = false;
-            self.isIncomplete = false;
-            self.visitor.isAlert = false;
-            return;
-        }
+      if (L3Common.isNullOrEmpty(targetDate)) {
+      // 引き渡し予定時間が空の場合は通常表示
+      self.isDelayWarning = false;
+      self.isIncomplete = false;
+      self.visitor.isAlert = false;
+      return;
+      }
 
-        var now = new Date();
-        var deadline = L3Common.toDateFromCSStr(targetDate);
+      var now = new Date();
+      var deadline = L3Common.toDateFromCSStr(targetDate);
 
-        if (now.getTime() >= deadline.getTime()) {
-            // 遅延
-            self.isDelayWarning = false;
-            self.isIncomplete = true;
-            self.visitor.isAlert = self.visitor.isConfirmComplete == '0';
-        }
-        else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
-            // 警告
-            self.isDelayWarning = true;
-            self.isIncomplete = false;
-            self.visitor.isAlert = self.visitor.isConfirmDelay == '0';
-        }
-        else {
-            // 正常
-            self.isDelayWarning = false;
-            self.isIncomplete = false;
-            self.visitor.isAlert = false;
-        }
-        deadline = null;
-    };
+      if (now.getTime() >= deadline.getTime()) {
+      // 遅延
+      self.isDelayWarning = false;
+      self.isIncomplete = true;
+      self.visitor.isAlert = self.visitor.isConfirmComplete == '0';
+      }
+      else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
+      // 警告
+      self.isDelayWarning = true;
+      self.isIncomplete = false;
+      self.visitor.isAlert = self.visitor.isConfirmDelay == '0';
+      }
+      else {
+      // 正常
+      self.isDelayWarning = false;
+      self.isIncomplete = false;
+      self.visitor.isAlert = false;
+      }
+      deadline = null;
+      };
 
-    /**
-     * 更新
-     */
-    self.refresh = function() {
-        self.showTable = self.app.areas[self.areaCd].seatAvailableCategory != '0';
-        self.visitor = self.app.getVisitorInfo(self.id, self.no);
-        self.isLoading = self.visitor.isLoading;
+      /**
+      * OUTの表示時間を変換する
+      */
+      self.cnvOutDispTime = function(tDate){
+      var cnvDate = L3Common.toDateFromCSStr(tDate);
+      var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
+      var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
 
-        // 受付時間
-        self.inTime = L3Common.formatDate(
-            L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
+      cnvData = null;
+      if (dispTime != today ){
+      dispTime = null;
+      today = null;
+      return L3Common.formatDate(cnvDate, 'MM/dd');
+      } else {
+      dispTime = null;
+      today = null;
+      return L3Common.formatDate(cnvDate, 'hh:mm');
+      }
+      };
+      /**
+      * 更新
+      */
+      self.refresh = function() {
+      self.showTable = self.app.areas[self.areaCd].seatAvailableCategory != '0';
+      self.visitor = self.app.getVisitorInfo(self.id, self.no);
+      self.isLoading = self.visitor.isLoading;
 
-        // 退店予定時間
-        if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30') {
-        
-            var cnvDate = L3Common.toDateFromCSStr(self.visitor.outsideDate);
-            var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
-            var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
-            
-            if (dispTime > today){
-              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
-            } else {
-              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
-            }
-            cnvData = null;
-            dispTime = null;
-            today = null;
-        } else if (!L3Common.isNullOrEmpty(self.visitor.hkDate)) {
-        
-            var cnvDate = L3Common.toDateFromCSStr(self.visitor.hkDate);
-            var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
-            var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
-            
-            if (dispTime > today){
-              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
-            } else {
-              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
-            }
-            cnvData = null;
-            dispTime = null;
-            today = null;
-        } else {
-            self.outTime = '--:--';
-        }
+      // 受付時間
+      self.inTime = L3Common.formatDate(
+      L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
 
-        if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
-           self.rowFontSize = 'L30302-name-display-normal'
+      // 退店予定時間
+      self.outTime = '--:--';
+      // 外出エリアは戻り時間
+      if (self.areaKb == '03') {
+          if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30' && self.visitor.kbOutsideDate == '2') {
+             self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
+          }
+      }
+      else {
+        // 外出エリア以外は引渡し時間
+        if (self.visitor.uketukeStatus == '30') {
+          if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.kbOutsideDate == '1'){
+            self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
+          }else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+            self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
+          }
+        } else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+          self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
         }
-        else {
-           self.rowFontSize = 'L30302-name-display-small'
-        }
+      }
 
-        // チップ背景色
-        if (self.visitor.chipType == '1') {
-            self.chipColor = 'L3-Chip-Color-Normal';
-        }
-        else if (self.visitor.chipType == '2') {
-            self.chipColor = 'L3-Chip-Color-Child';
-        }
+      if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
+         self.rowFontSize = 'L30302-name-display-normal'
+      }
+      else {
+         self.rowFontSize = 'L30302-name-display-small'
+      }
 
-        // 作業ステータス設定
-        if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
-            self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-            if (self.statusColorTimer != undefined || self.statusColorTimer != null) {
-                window.clearInterval(self.statusColorTimer);
-            }
-            self.statusColorTimer = window.setInterval(function() {
-                var newStatus = self.getStatusColor(self.visitor.purposeCode);
-                if (newStatus != self.statusColor) {
-                    self.statusColor = newStatus;
-                    self.update();
-                }
-                newStatus = null;
-            }, 1000);
-        }
-        else {
-            self.statusColor = 'L30302-status-complete';
-        }
+      // チップ背景色
+      if (self.visitor.chipType == '1') {
+          self.chipColor = 'L3-Chip-Color-Normal';
+      }
+      else if (self.visitor.chipType == '2') {
+          self.chipColor = 'L3-Chip-Color-Child';
+      }
 
-        if (L3Common.isNullOrEmpty(self.visitor.purpose)) {
-           self.visitor.purpose = ' ';
-        }
+      // 作業ステータス設定
+      if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
+          self.statusColor = self.getStatusColor(self.visitor.purposeCode);
+          if (self.statusColorTimer != undefined || self.statusColorTimer != null) {
+              window.clearInterval(self.statusColorTimer);
+          }
+          self.statusColorTimer = window.setInterval(function() {
+              var newStatus = self.getStatusColor(self.visitor.purposeCode);
+              if (newStatus != self.statusColor) {
+                  self.statusColor = newStatus;
+                  self.update();
+              }
+              newStatus = null;
+          }, 1000);
+      }
+      else {
+          self.statusColor = 'L30302-status-complete';
+      }
 
-        self.update();
+      if (L3Common.isNullOrEmpty(self.visitor.purpose)) {
+         self.visitor.purpose = ' ';
+      }
+
+      self.update();
     };
 
     ///
