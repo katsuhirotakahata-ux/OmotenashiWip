@@ -523,11 +523,12 @@ visitNotifyList */
 
 #answering, #hurryUp, #complete {
     position: absolute;
-    top : 125px;
+    top : 129px;
     width: 216px;
-    height: 45px;
+    height: 38px;
     line-height: 53px;
     text-indent: 2px;
+    font-size:smaller;
 }
 
 #answering{
@@ -540,7 +541,7 @@ visitNotifyList */
 #hurryUp {
     background: url("../Image/SC9L20115/HurryUp.png") no-repeat center;
     background-size:100% 100%;
-    padding-left:70px;
+    padding-left:60px;
 }
 
 #complete {
