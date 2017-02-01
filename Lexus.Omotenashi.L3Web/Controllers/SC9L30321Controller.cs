@@ -78,7 +78,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// マスタテーブル登録処理
+        /// スケジュール登録処理
         /// </summary>
         /// <param name="aData">登録データ</param>
         /// <returns>View</returns>

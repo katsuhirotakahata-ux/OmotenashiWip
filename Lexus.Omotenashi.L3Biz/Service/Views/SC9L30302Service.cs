@@ -766,11 +766,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             dto.NoSeq = DbContext.Visitor.GetMaxSeqNoStaffSchedule(FUNC_ID, ck.KaisyaCd, ck.TenpoCd, cdSyain.PadRight(6), now.Date, DbContext.TransactionHolder.Transaction) + 1;
             Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, dto.TableName + "-GetMaxSeqNoStaffSchedule"));
             dto.DtScheduleStart = now;
-            dto.DtScheduleEnd = now;
+            dto.DtScheduleEnd = null;
             dto.DtSakusei = now;
             dto.DtKosin = now;
 
-            DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+            DbContext.Visitor.InsertStaffSchedule(ck.KaisyaCd, ck.TenpoCd, dto);
+            //DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
 
             return ReturnCode.SUCCESS;
         }

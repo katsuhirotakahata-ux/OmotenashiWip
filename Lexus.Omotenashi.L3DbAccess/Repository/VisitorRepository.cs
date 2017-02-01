@@ -187,5 +187,76 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                 return result;
             }
         }
+
+        public int InsertStaffSchedule(string kaisyaCd, string tenpoCd, StaffScheduleT_DTO dto)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            {
+                cmd.CommandText =
+                    @"--
+                      INSERT INTO TVWL311T (
+                            CD_KAISYA,
+                            CD_TENPO,
+                            CD_SYAIN,
+                            DT_SCHEDULE,
+                            NO_SEQ,
+                            KB_SCHEDULE,
+                            MJ_SCHEDULE,
+                            DT_SCHESTAT,
+                            DT_SCHEEND,
+                            DT_SAKUSEI,
+                            DT_KOSIN,
+                            CD_SKSISYA,
+                            CD_KSNSYA,
+                            CD_SKSIKINO,
+                            CD_KSNKINO)
+                    VALUES (
+                        :kaisya,
+                        :tenpo,
+                        :syain,
+                        :sche,
+                        :seqNo,
+                        :scheKb,
+                        :scheStr,
+                        :scheStart,
+                        :scheEnd,
+                        :now,
+                        :now,
+                        :userId,
+                        :userId,
+                        :app,
+                        :app)";
+                var now = DateTime.Now;
+                cmd.Parameters.Add(new OracleParameter(":kaisya", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpo", tenpoCd));
+                cmd.Parameters.Add(new OracleParameter(":syain", dto.CdSyain));
+                cmd.Parameters.Add(new OracleParameter(":seqNo", dto.NoSeq));
+                cmd.Parameters.Add(new OracleParameter(":sche", dto.DtSchedule));
+                cmd.Parameters.Add(new OracleParameter(":scheKb", dto.KbSchedule));
+                if (string.IsNullOrEmpty(dto.MjSchedule))
+                {
+                    cmd.Parameters.Add(new OracleParameter(":scheStr", DBNull.Value));
+                }
+                else
+                {
+                    cmd.Parameters.Add(new OracleParameter(":scheStr", dto.MjSchedule));
+                }
+                cmd.Parameters.Add(new OracleParameter(":scheStart", dto.DtScheduleStart));
+                if (dto.DtScheduleEnd.HasValue)
+                {
+                    cmd.Parameters.Add(new OracleParameter(":scheEnd", dto.DtScheduleEnd));
+                }
+                else
+                {
+                    cmd.Parameters.Add(new OracleParameter(":scheEnd", DBNull.Value));
+                }
+
+                cmd.Parameters.Add(new OracleParameter(":now", now));
+                cmd.Parameters.Add(new OracleParameter(":userId", UserId));
+                cmd.Parameters.Add(new OracleParameter(":app", ProgramId));
+
+                return ExecuteNonQuery(cmd);
+            }
+        }
     }
 }

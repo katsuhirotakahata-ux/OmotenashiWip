@@ -65,5 +65,15 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
         /// <param name="cdTenpo"></param>
         /// <returns></returns>
         IEnumerable<StaffActionM_DTO> GetStaffActions(string funcId, string cdKaisya, string cdTenpo);
+
+        /// <summary>
+        /// スケジュール登録
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="seqNo"></param>
+        /// <param name="dto"></param>
+        /// <returns></returns>
+        int InsertStaffSchedule(string kaisyaCd, string tenpoCd, StaffScheduleT_DTO dto);
     }
 }
