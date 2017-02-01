@@ -194,7 +194,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
-                    this.Model.isDispKCSetting = set.SettingValue.Trim();
+                    this.Model.isDispKCSetting = setFace.SettingValue.Trim();
                 }
 
                 // 設定値マスタ取得APIを使用して「洗車待ち時間取得間隔」を取得する
