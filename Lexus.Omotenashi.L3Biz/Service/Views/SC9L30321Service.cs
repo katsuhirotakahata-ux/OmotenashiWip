@@ -43,6 +43,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cdSyain"></param>
+        /// <returns></returns>
         public SC9L30321Model GetStaffSchedule(CommonKey ck, string cdSyain)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));

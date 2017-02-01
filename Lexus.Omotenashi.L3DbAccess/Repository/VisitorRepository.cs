@@ -1,7 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Data;
 using System.Data.Common;
 using System.Data.OracleClient;
 using Lexus.Omotenashi.Common.DbUtil;
+using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 using Lexus.Omotenashi.L3DbAccess.Interface.Common;
 using Lexus.Omotenashi.L3DbAccess.Repository.Common;
 
@@ -147,5 +151,41 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             return Decimal.ToInt32(ret);
         }
         #endregion
+
+        /// <summary>
+        /// スタッフ行動マスタ取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        public IEnumerable<StaffActionM_DTO> GetStaffActions(string funcId, string cdKaisya, string cdTenpo)
+        {
+            using (var cmd = this.Connection.CreateCommand())
+            using (var dt = new DataTable())
+            {
+                cmd.CommandText =
+                    @"--
+                      SELECT
+                        L313M.KB_ACTION,
+                        L313M.MJ_ACTION,
+                        L313M.KB_COLOR,
+                        L313M.KB_DETAIL1,
+                        L313M.KB_DETAIL2
+                      FROM
+                        TVWL313M L313M
+                      WHERE
+                        L313M.CD_KAISYA = :kaisya
+                        AND L313M.CD_TENPO = :tenpo";
+                cmd.Parameters.Add(new OracleParameter(":kaisya", cdKaisya));
+                cmd.Parameters.Add(new OracleParameter(":tenpo", cdTenpo));
+                Fill(dt, cmd);
+
+                var result = new List<StaffActionM_DTO>();
+
+                CommonUtil.SetDTOListValueFromDataTable(result, dt);
+
+                return result;
+            }
+        }
     }
 }

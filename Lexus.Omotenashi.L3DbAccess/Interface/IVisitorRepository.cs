@@ -4,12 +4,14 @@ using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Lexus.Omotenashi.L3DbAccess.DTO;
+using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
 
 namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
 {
-    #region シーケンス情報取得
     public interface IVisitorRepository
     {
+        #region シーケンス情報取得
         /// <summary>
         /// 車両移動履歴テーブルの移動SEQ_NOの最大値を取得
         /// </summary>
@@ -54,6 +56,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Common
                                      string syainCd,
                                      DateTime date,
                                      DbTransaction txn);
+        #endregion
+
+        /// <summary>
+        /// スタッフ行動マスタ取得
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="cdTenpo"></param>
+        /// <returns></returns>
+        IEnumerable<StaffActionM_DTO> GetStaffActions(string funcId, string cdKaisya, string cdTenpo);
     }
-    #endregion
 }

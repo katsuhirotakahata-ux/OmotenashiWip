@@ -204,6 +204,13 @@ var closePopUpTeicyaJisseki;
                 Staff: ''
             },
 
+            Master: {
+                /**
+                 * スタッフ行動マスタ
+                 */
+                StaffAction: []
+            },
+
             /**
              * 会社コード
              */
@@ -227,6 +234,12 @@ var closePopUpTeicyaJisseki;
              * エラーメッセージ
              */
             ErrMsg: []
+        },
+
+        StaffAction: function (name, code, color) {
+            this.name = name;
+            this.code = code;
+            this.color = color;
         },
 
         /**
@@ -1132,7 +1145,7 @@ var app = {
     /**
      * 作業完了直前通知時間(分)
      */
-    delayAlertTime: 5
+    delayAlertTime: 5,
 };
 
 // ページ初期化時処理

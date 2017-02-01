@@ -92,6 +92,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.ErrMsg5 = Message[Msg.MSG30302006] ?? "自動リロードに失敗しました。ページを再読み込みします。"; // 自動再読み込み失敗時のエラーメッセージ
 
             Model = new SC9L30302Model();
+            Model.StaffActions = Context.L3Visitor.GetStaffActions(FUNC_ID, ck);
 
             ViewBag.CdKaisya = UserInfo.CdKaisya;
             ViewBag.CdTenpo = UserInfo.CdSyozoTen.PadRight(3, ' ');
