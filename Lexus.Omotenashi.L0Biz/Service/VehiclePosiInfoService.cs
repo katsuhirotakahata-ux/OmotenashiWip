@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using Lexus.Omotenashi.Common.Constant;
+using Lexus.Omotenashi.Common.DbUtil.Attribute;
 using Lexus.Omotenashi.Common.MVCUtil;
 using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
@@ -67,40 +68,41 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <returns>車両位置情報クラス</returns>
         public Dictionary<string, string> GetVehiclePosiInfo(string kaisyaCd, string tenpoCd, decimal[] vehicleId)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            //Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
 
-            //入力チェック
-            IsParameter(kaisyaCd, tenpoCd, vehicleId);
+            ////入力チェック
+            //IsParameter(kaisyaCd, tenpoCd, vehicleId);
 
-            //データ取得
-            try
-            {
-                List<VehiclePosiInfoT_DTO> dtoList = new List<VehiclePosiInfoT_DTO>();
+            ////データ取得
+            //try
+            //{
+            //    List<VehiclePosiInfoT_DTO> dtoList = new List<VehiclePosiInfoT_DTO>();
 
-                Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetVehiclePosiInfo"));
-                dtoList = this.DbContext.vehiclePosiInfo.GetVehicleArea(kaisyaCd, tenpoCd, vehicleId);
-                Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetVehiclePosiInfo"));
+            //    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetVehiclePosiInfo"));
+            //    dtoList = this.DbContext.vehiclePosiInfo.GetVehicleArea(kaisyaCd, tenpoCd, vehicleId);
+            //    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetVehiclePosiInfo"));
 
-                //dictonary
-                Dictionary<string, string> resultList = new Dictionary<string, string>();
-                foreach (decimal tmp in vehicleId)
-                {
-                    resultList.Add(tmp.ToString(), string.Empty);
-                }
+            //    //dictonary
+            //    Dictionary<string, string> resultList = new Dictionary<string, string>();
+            //    foreach (decimal tmp in vehicleId)
+            //    {
+            //        resultList.Add(tmp.ToString(), string.Empty);
+            //    }
 
-                foreach (VehiclePosiInfoT_DTO tmp_DTO in dtoList)
-                {
-                    resultList[tmp_DTO.CdVcl.ToString()] = tmp_DTO.CdPArea;
-                }
+            //    foreach (VehiclePosiInfoT_DTO tmp_DTO in dtoList)
+            //    {
+            //        resultList[tmp_DTO.CdVcl.ToString()] = tmp_DTO.CdPArea;
+            //    }
 
-                return resultList;
+            //    return resultList;
 
-            }
-            catch (Exception ex)
-            {
-                Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, UserId, ReturnCode.ERR_SEQUENCE, ex));
-                throw new ArgumentException("Argment Err (" + FUNC_ID + ":GetVehiclePosiInfo)");
-            }
+            //}
+            //catch (Exception ex)
+            //{
+            //    Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, UserId, ReturnCode.ERR_SEQUENCE, ex));
+            //    throw new ArgumentException("Argment Err (" + FUNC_ID + ":GetVehiclePosiInfo)");
+            //}
+            return null;
         }
 
 

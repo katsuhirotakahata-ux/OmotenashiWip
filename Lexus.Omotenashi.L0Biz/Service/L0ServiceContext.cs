@@ -37,6 +37,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private INotifyVisitService _NotifyVisitService;
         private IParkingAreaService _parkingAreaService;
         private IVehicleWashWaitTimeService _vehicleWashWaitTimeService;
+        private IVehiclePosiInfoService _vehiclePosiInfoService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -223,12 +224,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _parkingAreaService ?? (_parkingAreaService = new ParkingAreaService(this)); }
         }
 
-
+        /// <summary>
+        /// 洗車待ち時間取得サービスを取得する
+        /// </summary>
         public IVehicleWashWaitTimeService VehicleWashWaitTimeService
         {
             get { return _vehicleWashWaitTimeService ?? (_vehicleWashWaitTimeService = new VehicleWashWaitTimeService(this)); }
         }
 
+        /// <summary>
+        /// 車両位置情報取得サービスを取得する
+        /// </summary>
+        public IVehiclePosiInfoService VehiclePosiInfoService
+        {
+            get { return _vehiclePosiInfoService ?? (_vehiclePosiInfoService = new VehiclePosiInfoService(this)); }
+        }
         #endregion
     }
 }

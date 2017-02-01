@@ -381,10 +381,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             //Dictionary<decimal, string> ret = new Dictionary<decimal, string>();
             Dictionary<string, string> ret = new Dictionary<string, string>();
 
+            var l0Context = new L0ServiceContext("TEST", Context);
+
             try
             {
                 // データ抽出
-                ret = Context.vehiclePosiInfo.GetVehiclePosiInfo(ck, vehicleId);
+                //ret = Context.vehiclePosiInfo.GetVehiclePosiInfo(ck, vehicleId);
+                ret = l0Context.VehiclePosiInfoService.GetVehiclePosiInfo(kaisya, tenpo, vehicleId);
             }
             catch (ArgumentException ex)
             {
