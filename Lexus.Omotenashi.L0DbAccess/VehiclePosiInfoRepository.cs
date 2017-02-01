@@ -2,7 +2,6 @@
 using System.Data;
 using System.Data.Common;
 using System.Text;
-using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L0DbAccess.DTO;
 using Lexus.Omotenashi.L0DbAccess.Interface;
@@ -10,7 +9,7 @@ using Lexus.Omotenashi.L0DbAccess.Interface;
 namespace Lexus.Omotenashi.L0DbAccess
 {
     /// <summary>
-    /// 車両位置情報取得
+    /// 車両位置情報取得API
     /// </summary>
     public class VehiclePosiInfoRepository : BaseRepository, IVehiclePosiInfoRepository
     {
