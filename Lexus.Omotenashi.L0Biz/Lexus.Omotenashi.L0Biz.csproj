@@ -114,6 +114,7 @@
     <Compile Include="Service\Interface\ISC9L00402Service.cs" />
     <Compile Include="Service\Interface\ITeicyaService.cs" />
     <Compile Include="Service\Interface\ITenpoAreaService.cs" />
+    <Compile Include="Service\Interface\IVehiclePosiInfoService.cs" />
     <Compile Include="Service\Interface\IVehicleWashWaitTimeService.cs" />
     <Compile Include="Service\Interface\IVisitorChipService.cs" />
     <Compile Include="Service\Interface\IVisitorService.cs" />
@@ -133,6 +134,7 @@
     <Compile Include="Service\SC9L00402Service.cs" />
     <Compile Include="Service\TeicyaService.cs" />
     <Compile Include="Service\TenpoAreaService.cs" />
+    <Compile Include="Service\VehiclePosiInfoService.cs" />
     <Compile Include="Service\VehicleWashWaitTimeService.cs" />
     <Compile Include="Service\VisitorChipService.cs" />
     <Compile Include="Service\VisitorService.cs" />
