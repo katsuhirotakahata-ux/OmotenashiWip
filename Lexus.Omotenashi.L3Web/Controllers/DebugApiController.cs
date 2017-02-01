@@ -365,6 +365,52 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
         #endregion
 
+        #region 車両位置情報 [AC9L30409]
+        public ActionResult AC9L30409(string kaisya, string tenpo, decimal vcl1, decimal vcl2, decimal vcl3)
+        {
+            var ck = new CommonKey()
+            {
+                KaisyaCd = kaisya,
+                TenpoCd = tenpo
+            };
+            decimal[] vehicleId = new decimal[3];
+            vehicleId[0] = vcl1;
+            vehicleId[1] = vcl2;
+            vehicleId[2] = vcl3;
+
+            //Dictionary<decimal, string> ret = new Dictionary<decimal, string>();
+            Dictionary<string, string> ret = new Dictionary<string, string>();
+
+            try
+            {
+                // データ抽出
+                ret = Context.vehiclePosiInfo.GetVehiclePosiInfo(ck, vehicleId);
+            }
+            catch (ArgumentException ex)
+            {
+                //Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (ApplicationException ex)
+            {
+                //Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+            catch (Exception ex)
+            {
+                //Context.Abort();
+                Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
+                    , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+            }
+
+            Log.Trace(LogUtil.CreateCommonEndMsg(Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            return Json(ret, JsonRequestBehavior.AllowGet);
+        }
+
+        #endregion
+
 
 
 
