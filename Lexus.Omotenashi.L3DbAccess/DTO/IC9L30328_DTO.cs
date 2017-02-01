@@ -105,6 +105,42 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.IC9L30329
         public decimal vclCustomr { get; set; }
 
         /// <summary>
+        /// 車種
+        /// </summary>
+        [Column("MJ_SYASYU")]
+        public string mjSyasyu { get; set; }
+
+        /// <summary>
+        /// 車両カラー名称
+        /// </summary>
+        [Column("MJ_COLOR")]
+        public string mjColor { get; set; }
+
+        /// <summary>
+        /// 車両ステータス
+        /// </summary>
+        [Column("CD_STTSWORK")]
+        public string cdSttswork { get; set; }
+
+        /// <summary>
+        /// 駐車エリアコード
+        /// </summary>
+        [Column("CD_PAREA")]
+        public string cdPArea { get; set; }
+
+        /// <summary>
+        /// 引渡日
+        /// </summary>
+        [Column("RECV_DATE")]
+        public string recvDate { get; set; }
+
+        /// <summary>
+        /// 引渡時間
+        /// </summary>
+        [Column("RECV_TIME")]
+        public string recvTime { get; set; }
+
+        /// <summary>
         /// 呈茶実績
         /// </summary>
         public List<IC9L30329DrinkInfoDataDTO> DrinkInfoDataList { get; set; }

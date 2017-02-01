@@ -83,7 +83,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("        ELSE L012T2.MJ_RYUUI");
                 sql.AppendLine("        END MJ_RYUUI, ");
                 sql.AppendLine("	    L225T.CD_CSTMR AS VCL_CUSTOMR,");
-                sql.AppendLine("	    L225T.CD_VCL   AS CD_VCL");
+                sql.AppendLine("	    L225T.CD_VCL   AS CD_VCL,");
+                sql.AppendLine("        L225T.MJ_SYASYU,");
+                sql.AppendLine("        L225T.MJ_COLOR,");
+                sql.AppendLine("        L306T.CD_STTSWORK,");
+                sql.AppendLine("        L306T.CD_PAREA,");
+                sql.AppendLine("        CASE L225T.CD_UMOKUTEKI WHEN '10' THEN L101T.DD_HKYOTEI ELSE L225T.DD_UMODORI END RECV_DATE,");
+                sql.AppendLine("        CASE L225T.CD_UMOKUTEKI WHEN '10' THEN L101T.TM_HKYOTEI ELSE L225T.TM_UMODORI END RECV_TIME");
                 sql.AppendLine("  FROM TVWL310T L310T                            ");
                 sql.AppendLine("  INNER JOIN TVWL301T L301T                -- 来店者/同伴者ステータス ");
                 sql.AppendLine("     ON L310T.CD_KAISYA   = L301T.CD_KAISYA ");
@@ -116,6 +122,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("    AND L225T.CD_TENPO    = L012T2.CD_TENPO ");
                 sql.AppendLine("    AND L225T.CD_CSTMR    = L012T2.CD_CSTMR ");
                 sql.AppendLine("    AND L012T2.CD_KOTEI   = :KYOTSU ");
+
+                sql.AppendLine("   LEFT JOIN TVWL306T L306T                -- 車両ステータス ");
+                sql.AppendLine("          ON L225T.CD_KAISYA = L306T.CD_KAISYA");
+                sql.AppendLine("         AND L225T.CD_VCL    = L306T.CD_VCL");
+
+                sql.AppendLine("   LEFT JOIN TVWL101T L101T                -- 来店予定リストDB");
+                sql.AppendLine("          ON L225T.CD_YOYAKU = L101T.CD_YOYAKU");
 
                 sql.AppendLine("  WHERE L310T.CD_KAISYA   = :CD_KAISYA   ");
                 sql.AppendLine("    AND L310T.CD_TENPO    = :CD_TENPO    ");
@@ -182,7 +195,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("        ELSE L012T2.MJ_RYUUI");
                 sql.AppendLine("        END MJ_RYUUI, ");
                 sql.AppendLine("	  L225T.CD_CSTMR AS VCL_CUSTOMR,");
-                sql.AppendLine("	  L225T.CD_VCL   AS CD_VCL");
+                sql.AppendLine("	  L225T.CD_VCL   AS CD_VCL,");
+                sql.AppendLine("      L225T.MJ_SYASYU,");
+                sql.AppendLine("      L225T.MJ_COLOR,");
+                sql.AppendLine("      L306T.CD_STTSWORK,");
+                sql.AppendLine("      L306T.CD_PAREA,");
+                sql.AppendLine("      CASE L225T.CD_UMOKUTEKI WHEN '10' THEN L101T.DD_HKYOTEI ELSE L225T.DD_UMODORI END RECV_DATE,");
+                sql.AppendLine("      CASE L225T.CD_UMOKUTEKI WHEN '10' THEN L101T.TM_HKYOTEI ELSE L225T.TM_UMODORI END RECV_TIME");
                 sql.AppendLine(" FROM TVWL310T L310T ");
                 sql.AppendLine(" INNER JOIN TVWL301T L301T                -- 来店者/同伴者ステータス  ");
                 sql.AppendLine("    ON L310T.CD_KAISYA   = L301T.CD_KAISYA  ");
@@ -207,6 +226,13 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.WebService
                 sql.AppendLine("   AND L225T.CD_TENPO    = L012T2.CD_TENPO  ");
                 sql.AppendLine("   AND L225T.CD_CSTMR    = L012T2.CD_CSTMR  ");
                 sql.AppendLine("   AND L012T2.CD_KOTEI   = :KYOTSU ");
+
+                sql.AppendLine("   LEFT JOIN TVWL306T L306T                -- 車両ステータス ");
+                sql.AppendLine("          ON L225T.CD_KAISYA = L306T.CD_KAISYA");
+                sql.AppendLine("         AND L225T.CD_VCL    = L306T.CD_VCL");
+
+                sql.AppendLine("   LEFT JOIN TVWL101T L101T                -- 来店予定リストDB");
+                sql.AppendLine("          ON L225T.CD_YOYAKU = L101T.CD_YOYAKU");
 
                 sql.AppendLine("  WHERE L310T.CD_KAISYA   = :CD_KAISYA   ");
                 sql.AppendLine("    AND L310T.CD_TENPO    = :CD_TENPO    ");

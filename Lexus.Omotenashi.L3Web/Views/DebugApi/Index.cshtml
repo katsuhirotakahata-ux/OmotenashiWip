@@ -78,10 +78,17 @@
                 var obj = { kaisya: $('#kaisya').val(), tenpo: $('#tenpo').val(), vcl1: $('#AC9L30409_vcl1').val(), vcl2: $('#AC9L30409_vcl2').val(), vcl3: $('#AC9L30409_vcl3').val() }
                 post('DebugApi/AC9L30409', obj);
             });
-
-
-
-
+            $("#IC9L30329").on('click', function () { // 顧客詳細情報取得
+                var detail = {
+                    kaisya: ["CdKaisya", $('#kaisya').val()],
+                    tenpo: ["CdTenpo", $('#tenpo').val()],
+                    rtt: ["CdNotifyVisit", $('#IC9L30329_rtt').val()],
+                    cstmr: ["CustomerId", $('#IC9L30329_cstmr').val()]
+                };
+                var xmlData = generateXmlRequest(detail);
+                var obj = { paraXml: xmlData };
+                post('webService/WebServices.asmx/IC9L30329', obj);
+            });
 
             function post(controller, data) {
 
@@ -248,7 +255,12 @@
             <div style="width:750px"></div>
         </div>
 
-
+        <div class="tr"><!-- 顧客詳細情報取得 -->
+            <div class="mTitle">顧客詳細情報取得</div><div id="IC9L30329" class="mbtn"><div></div>送信</div>
+            <div class="mItemTitle">来店通知ID</div><div><input type="text" class="mItemValue" id="IC9L30329_rtt" style="width:120px;" value="" /></div>
+            <div class="mItemTitle">顧客ID</div><div><input type="text" class="mItemValue" id="IC9L30329_cstmr" style="width:120px;" value="" /></div>
+            <div style="width:1000px"></div>
+        </div>
     </div>
 
   <style type="text/css">

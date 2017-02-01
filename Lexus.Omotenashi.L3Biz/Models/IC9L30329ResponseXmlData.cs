@@ -1235,6 +1235,19 @@ namespace Lexus.Omotenashi.L3Biz.Models
             }
 
             /// <summary>
+            /// CarInfoタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CarInfo", IsNullable = false)]
+            private CarInfo outCarInfo;
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CarInfo", IsNullable = false)]
+            public CarInfo CarInfo
+            {
+                get { return outCarInfo; }
+                set { outCarInfo = value; }
+            }
+
+            /// <summary>
             /// BusinessInfoタグの定義
             /// </summary>
             /// <remarks></remarks>
@@ -1319,6 +1332,133 @@ namespace Lexus.Omotenashi.L3Biz.Models
             {
                 get { return outResults; }
                 set { outResults = value; }
+            }
+        }
+
+        /// <summary>
+        /// CarInfoタグ用クラス
+        /// </summary>
+        /// <remarks></remarks>
+        public class CarInfo
+        {
+            /// <summary>
+            /// CarIdタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CarId", IsNullable = true)]
+            private string outCarId;
+
+            /// <summary>
+            /// CarIdタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CarId", IsNullable = true)]
+            public string CarId
+            {
+                get { return outCarId; }
+                set { outCarId = value; }
+            }
+
+            /// <summary>
+            /// CarNameタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CarName", IsNullable = false)]
+            private string outCarName;
+
+            /// <summary>
+            /// CarNameタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CarName", IsNullable = false)]
+            public string CarName
+            {
+                get { return outCarName; }
+                set { outCarName = value; }
+            }
+
+            /// <summary>
+            /// CarColorタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CarColor", IsNullable = false)]
+            private string outCarColor;
+
+            /// <summary>
+            /// CarColorタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "CarColor", IsNullable = false)]
+            public string CarColor
+            {
+                get { return outCarColor; }
+                set { outCarColor = value; }
+            }
+
+            /// <summary>
+            /// CarColorタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "WorkSituation", IsNullable = false)]
+            private string outWorkSituation;
+
+            /// <summary>
+            /// CarColorタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "WorkSituation", IsNullable = false)]
+            public string WorkSituation
+            {
+                get { return outWorkSituation; }
+                set { outWorkSituation = value; }
+            }
+
+            /// <summary>
+            /// DeliveryDateタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DeliveryDate", IsNullable = false)]
+            private string outDeliveryDate;
+
+            /// <summary>
+            /// DeliveryDateタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "DeliveryDate", IsNullable = false)]
+            public string DeliveryDate
+            {
+                get { return outDeliveryDate; }
+                set { outDeliveryDate = value; }
+            }
+
+            /// <summary>
+            /// ParkingAreaタグの定義
+            /// </summary>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ParkingArea", IsNullable = false)]
+            private string outParkingArea;
+
+            /// <summary>
+            /// ParkingAreaタグ用のプロパティ
+            /// </summary>
+            /// <value></value>
+            /// <returns></returns>
+            /// <remarks></remarks>
+            [System.Xml.Serialization.XmlElementAttribute(ElementName = "ParkingArea", IsNullable = false)]
+            public string ParkingArea
+            {
+                get { return outParkingArea; }
+                set { outParkingArea = value; }
             }
         }
 
