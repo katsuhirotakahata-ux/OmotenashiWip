@@ -9,6 +9,9 @@ using Lexus.Omotenashi.L0DbAccess.Interface;
 
 namespace Lexus.Omotenashi.L0DbAccess
 {
+    /// <summary>
+    /// 車両位置情報取得
+    /// </summary>
     public class VehiclePosiInfoRepository : BaseRepository, IVehiclePosiInfoRepository
     {
         /// <summary>
@@ -37,34 +40,28 @@ namespace Lexus.Omotenashi.L0DbAccess
 
             using (DbCommand command = this.Connection.CreateCommand())
             {
-                command.CommandText = @"
-                -- 車両位置情報取得(AC9L30409)
-                SELECT
-                  L306M.CD_PAREA,
-                  L306T.CD_VCL
-                FROM 
-                  TVWL306T L306T 
-                  LEFT JOIN TVWL306M L306M
-                    ON  L306M.CD_KAISYA = L306T.CD_KAISYA
-                    AND L306M.CD_TENPO  = L306T.CD_TENPO
-                    AND L306M.CD_PAREA  = L306T.CD_PAREA
-                WHERE 
-                      L306T.CD_KAISYA = :CD_KAISYA 
-                  AND L306T.CD_TENPO  = :CD_TENPO 
-                  AND ( L306T.CD_VCL IN ( ";
+                var sb = new StringBuilder();
+                sb.AppendLine("-- 車両位置情報取得(AC9L30409)        ");
+                sb.AppendLine("SELECT                               ");
+                sb.AppendLine("  L306T.CD_PAREA,                    ");
+                sb.AppendLine("  L306T.CD_VCL                       ");
+                sb.AppendLine("FROM                                 ");
+                sb.AppendLine("  TVWL306T L306T                     ");
+                sb.AppendLine("WHERE                                ");
+                sb.AppendLine("      L306T.CD_KAISYA = :CD_KAISYA   ");
+                sb.AppendLine("  AND L306T.CD_TENPO  = :CD_TENPO    ");
+                sb.AppendLine("  AND ( L306T.CD_VCL IN (            ");
+                command.CommandText = sb.ToString();
 
                 // 車両分条件を設定する
                 for (int i = 0; i < vehicleId.Length; i++)
                 {
                     if (i != 0) command.CommandText = command.CommandText + ",";
                     command.CommandText = command.CommandText + ":CD_VCL" + i;
-                    //command.Parameters.Add(new OracleParameter(":CD_VCL" + i, vehicleId[i]));
                     command.Add(":CD_VCL" + i, vehicleId[i]);
                 }
                 command.CommandText = command.CommandText + ") )";
 
-                //command.Parameters.Add(new OracleParameter(":CD_KAISYA", cdKaisya));
-                //command.Parameters.Add(new OracleParameter(":CD_TENPO", cdTempo));
                 command.Add(":CD_KAISYA", cdKaisya);
                 command.Add(":CD_TENPO", cdTempo);
 

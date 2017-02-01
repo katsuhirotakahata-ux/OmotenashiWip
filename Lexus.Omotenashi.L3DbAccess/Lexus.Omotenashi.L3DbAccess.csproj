@@ -80,7 +80,6 @@
     <Compile Include="DTO\SC9L30302_DTO.cs" />
     <Compile Include="Interface\Api\IParkingAreaRepository.cs" />
     <Compile Include="Interface\Api\IVehicleDeliveryRepository.cs" />
-    <Compile Include="Interface\Api\IVehiclePosiInfoRepository.cs" />
     <Compile Include="Interface\Api\IVisitorAreaSetPosiRepository.cs" />
     <Compile Include="Interface\Api\IVisitorTenpoOutRepository.cs" />
     <Compile Include="Interface\Api\IKaisoRepository.cs" />
@@ -108,7 +107,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repository\Api\ParkingAreaRepository.cs" />
     <Compile Include="Repository\Api\VehicleDeliveryRepository.cs" />
-    <Compile Include="Repository\Api\VehiclePosiInfoRepository.cs" />
     <Compile Include="Repository\Api\VisitorAreaSetPosiRepository.cs" />
     <Compile Include="Repository\Api\VisitorTenpoOutRepository.cs" />
     <Compile Include="Repository\Api\KaisoRepository.cs" />

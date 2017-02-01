@@ -17,7 +17,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="vehicleId">車両情報の配列</param>
         /// <returns>車両位置情報クラス</returns>
-        Dictionary<string, string> GetVehiclePosiInfo(string kaisyaCd, string tenpoCd, decimal[] vehicleId);
+        List<VehiclePosiInfo> GetVehiclePosiInfo(string kaisyaCd, string tenpoCd, decimal[] vehicleId);
 
     }
 }

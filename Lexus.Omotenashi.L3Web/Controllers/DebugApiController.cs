@@ -378,32 +378,27 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             vehicleId[1] = vcl2;
             vehicleId[2] = vcl3;
 
-            //Dictionary<decimal, string> ret = new Dictionary<decimal, string>();
-            Dictionary<string, string> ret = new Dictionary<string, string>();
+            var ret = new List<VehiclePosiInfo>();
 
             var l0Context = new L0ServiceContext("TEST", Context);
 
             try
             {
                 // データ抽出
-                //ret = Context.vehiclePosiInfo.GetVehiclePosiInfo(ck, vehicleId);
                 ret = l0Context.VehiclePosiInfoService.GetVehiclePosiInfo(kaisya, tenpo, vehicleId);
             }
             catch (ArgumentException ex)
             {
-                //Context.Abort();
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
             catch (ApplicationException ex)
             {
-                //Context.Abort();
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
             catch (Exception ex)
             {
-                //Context.Abort();
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
@@ -413,26 +408,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         #endregion
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
         /// <summary>

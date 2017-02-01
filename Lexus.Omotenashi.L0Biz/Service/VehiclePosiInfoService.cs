@@ -13,29 +13,6 @@ using Lexus.Omotenashi.L0DbAccess.DTO;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
-    #region 戻り値クラス
-
-    /// <summary>
-    /// 位置情報クラス
-    /// </summary>
-    public class VehiclePosiInfo
-    {
-        /// <summary>
-        /// 車両ID
-        /// </summary>
-        [Column("CD_VCL")]
-        public decimal VehicleId { get; set; }
-
-        /// <summary>
-        /// 駐車エリアCD
-        /// </summary>
-        [Column("CD_PAREA")]
-        public string CdParea { get; set; }
-    }
-
-    #endregion
-
-
     /// <summary>
     /// 車両位置情報取得API
     /// </summary>
@@ -47,13 +24,21 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// </summary>
         private readonly string FUNC_ID = "AC9L30409";
 
+        /// <summary>
+        /// SQL開始終了定数
+        /// </summary>
+        public enum LogDiv
+        {
+            SQL_START = 0,
+            SQL_END
+        }
+
         #endregion
 
         #region コンストラクタ
         public VehiclePosiInfoService(L0ServiceContext serviceContext)
             : base(serviceContext)
         {
-
         }
         #endregion
 
@@ -66,46 +51,34 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="vehicleId">車両ID配列</param>
         /// <returns>車両位置情報クラス</returns>
-        public Dictionary<string, string> GetVehiclePosiInfo(string kaisyaCd, string tenpoCd, decimal[] vehicleId)
+        public List<VehiclePosiInfo> GetVehiclePosiInfo(string kaisyaCd, string tenpoCd, decimal[] vehicleId)
         {
-            //Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            var watch = Stopwatch.StartNew();
+            Log.Trace(string.Format("GetVehiclePosiInfo Begin. kaisyaCd:{0}, tenpoCd:{1}", kaisyaCd, tenpoCd));
 
-            ////入力チェック
-            //IsParameter(kaisyaCd, tenpoCd, vehicleId);
+            // 入力チェック
+            IsParameter(kaisyaCd, tenpoCd, vehicleId);
 
-            ////データ取得
-            //try
-            //{
-            //    List<VehiclePosiInfoT_DTO> dtoList = new List<VehiclePosiInfoT_DTO>();
+            // データ取得
+            var dtoList = new List<VehiclePosiInfoT_DTO>();
+            SqlTraceLog(LogDiv.SQL_START, "-GetVehiclePosiInfo");
+            dtoList = this.DbContext.VehiclePosiInfoRepository.GetVehicleArea(kaisyaCd, tenpoCd, vehicleId);
 
-            //    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetVehiclePosiInfo"));
-            //    dtoList = this.DbContext.vehiclePosiInfo.GetVehicleArea(kaisyaCd, tenpoCd, vehicleId);
-            //    Log.Trace(LogUtil.SqlTraceTimeEnd(FUNC_ID, UserId, FUNC_ID + "-GetVehiclePosiInfo"));
+            // 取得結果を戻り値クラスに詰め込む
+            var list = new List<VehiclePosiInfo>();
+            foreach (var dto in dtoList)
+            {
+                var info = new VehiclePosiInfo()
+                {
+                    PAreaCd = dto.CdPArea,
+                    VehicleId = dto.CdVcl
+                };
+                list.Add(info);
+            }
 
-            //    //dictonary
-            //    Dictionary<string, string> resultList = new Dictionary<string, string>();
-            //    foreach (decimal tmp in vehicleId)
-            //    {
-            //        resultList.Add(tmp.ToString(), string.Empty);
-            //    }
-
-            //    foreach (VehiclePosiInfoT_DTO tmp_DTO in dtoList)
-            //    {
-            //        resultList[tmp_DTO.CdVcl.ToString()] = tmp_DTO.CdPArea;
-            //    }
-
-            //    return resultList;
-
-            //}
-            //catch (Exception ex)
-            //{
-            //    Log.Error(LogUtil.CreateSequenceErrMsg(FUNC_ID, UserId, ReturnCode.ERR_SEQUENCE, ex));
-            //    throw new ArgumentException("Argment Err (" + FUNC_ID + ":GetVehiclePosiInfo)");
-            //}
-            return null;
+            Log.Trace(string.Format("GetVehiclePosiInfo End. elapsed:{0}", watch.Elapsed.ToString("s'.'ffff")));
+            return list;
         }
-
-
 
         /// <summary>
         /// 入力チェック
@@ -129,14 +102,36 @@ namespace Lexus.Omotenashi.L0Biz.Service
             // 車両ID配列
             if (vehicleId == null)
             {
-                throw new ArgumentException("Argment Err (" + FUNC_ID + ":GetVehiclePosiInfo vehicleId)");
+                throw new ArgumentException("Argment Null Check Err (" + FUNC_ID + ":GetVehiclePosiInfo vehicleId)");
             }
             // 車両ID配列 数量チェック
             if (vehicleId.Length == 0)
             {
-                throw new ArgumentException("Argment Err (" + FUNC_ID + ":GetVehiclePosiInfo vehicleId)");
+                throw new ArgumentException("Argment Count Err (" + FUNC_ID + ":GetVehiclePosiInfo vehicleId)");
             }
         }
+
+        #region "ログ出力"
+        /// <summary>
+        /// Sqlログ出力
+        /// </summary>
+        /// <param name="logdiv"></param>
+        /// <param name="SqlName"></param>
+        private void SqlTraceLog(LogDiv logdiv, string SqlName)
+        {
+            // 共通メッセージ
+            string msg = (this.ProgramId == null ? "機能ID:<null>" : this.ProgramId) + ", ユーザID:" + UserId;
+            switch (logdiv)
+            {
+                case LogDiv.SQL_START:
+                    Log.Trace(msg + ",Sql Start [" + SqlName + "]");
+                    break;
+                case LogDiv.SQL_END:
+                    Log.Trace(msg + ",Sql End   [" + SqlName + "]");
+                    break;
+            }
+        }
+        #endregion
 
         #endregion
 
