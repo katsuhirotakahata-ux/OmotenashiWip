@@ -1040,7 +1040,23 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 }
                 foreach (var kv in dict)
                 {
-                    dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderByDescending(v => v.teaServing));
+                    switch (dict[kv.Key].category) 
+                    {
+                        case L3Constant.DB.KB_TAREA.RAITEN:
+                            // 来店時は受け付け順
+                            dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderBy(v => v.entryDate));
+                            break;
+                        case L3Constant.DB.KB_TAREA.TENPO_OUT:
+                            // 外出時は外出順かつ引渡し予定時間 (表示順で並び替える nullは後ろ)
+                            dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderBy(v => ((v.outsideDate == null && v.uketukeStatus == "30") ? v.hkDate : v.outsideDate))
+                                                                                       .OrderBy(v => ((v.outsideDate == null && v.uketukeStatus == "30" )? v.hkDate : v.outsideDate) == null));
+                            break;
+                        default:
+                            dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderByDescending(v => v.teaServing));
+                            break;
+                    }
+
+
                 }
             }
             return dict.Values;

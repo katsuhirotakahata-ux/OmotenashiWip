@@ -623,7 +623,10 @@ self.refresh = function() {
         }
     });
 
-    self.visitors.sort(self._comp);
+    // 来店と外出エリアはサーバーの並び替えを正とする
+    if ((self.area.category != '02') && (self.area.category != '03')){
+       self.visitors.sort(self._comp);
+    }
     // 行単位にデータを整理(呈茶指示フラグが変更される可能性がある為毎回実行する)
     self.rows = self.initScrollIndex(self.visitors);
     // エリア内の警告数
