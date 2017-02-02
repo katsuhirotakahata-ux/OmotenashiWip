@@ -105,6 +105,12 @@
         }
     };
 
+    self.createFind = function(c) {
+        return function(elm, idx, array) {
+            return elm.code == c;
+        };
+    };
+
     self.on('update', function() {
         for(var key in self.app.staffs) {
             var index = -1;
@@ -123,6 +129,12 @@
             else {
                 self.list[index] = self.app.staffs[key];
             }
+
+            self.list = self.list.sort(function (a, b) {
+                var i = L30302Model.Setting.Master.StaffAction.find(self.createFind(a.category));
+                var j = L30302Model.Setting.Master.StaffAction.find(self.createFind(b.category));
+                return i.order - j.order;
+            });
         }
     });
 

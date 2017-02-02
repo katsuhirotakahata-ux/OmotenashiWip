@@ -236,10 +236,11 @@ var closePopUpTeicyaJisseki;
             ErrMsg: []
         },
 
-        StaffAction: function (name, code, color) {
+        StaffAction: function (name, code, color, order) {
             this.name = name;
             this.code = code;
             this.color = color;
+            this.order = parseInt(order);
         },
 
         /**

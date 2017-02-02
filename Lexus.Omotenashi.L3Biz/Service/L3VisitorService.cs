@@ -50,7 +50,7 @@ namespace Lexus.Omotenashi.L3Biz.Service
 
             foreach (StaffActionM_DTO row in DbContext.Visitor.GetStaffActions(funcId, ck.KaisyaCd, ck.TenpoCd))
             {
-                var item = new SC9L30321Model.WorkCategory(row.MjAction, row.KbAction, row.KbColor, row.KbDetail1, row.KbDetail2);
+                var item = new SC9L30321Model.WorkCategory(row.MjAction, row.KbAction, row.KbColor, row.KbDetail1, row.KbDetail2, row.NoOrder);
                 yield return item;
             }
         }

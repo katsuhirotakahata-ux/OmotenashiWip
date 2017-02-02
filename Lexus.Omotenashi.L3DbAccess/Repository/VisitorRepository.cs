@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Data.OracleClient;
+using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.DbUtil;
 using Lexus.Omotenashi.L3DbAccess.DTO;
 using Lexus.Omotenashi.L3DbAccess.DTO.Matser;
@@ -170,16 +171,19 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                         L313M.MJ_ACTION,
                         L313M.KB_COLOR,
                         L313M.KB_DETAIL1,
-                        L313M.KB_DETAIL2
+                        L313M.KB_DETAIL2,
+                        L313M.NO_ORDER
                       FROM
                         TVWL313M L313M
                       WHERE
                             L313M.CD_KAISYA = :kaisya
                         AND L313M.CD_TENPO  = :tenpo
+                        AND L313M.KB_USED   = :used
                       ORDER BY
                         L313M.NO_ORDER";
                 cmd.Parameters.Add(new OracleParameter(":kaisya", cdKaisya));
                 cmd.Parameters.Add(new OracleParameter(":tenpo", cdTenpo));
+                cmd.Parameters.Add(new OracleParameter(":used", L3Constant.DB.KB_USED.USED));
                 Fill(dt, cmd);
 
                 var result = new List<StaffActionM_DTO>();

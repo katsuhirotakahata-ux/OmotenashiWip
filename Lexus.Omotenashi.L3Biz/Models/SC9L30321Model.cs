@@ -34,6 +34,10 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// 詳細項目2有効フラグ
             /// </summary>
             public string Detail2 { get; set; }
+            /// <summary>
+            /// 並び順
+            /// </summary>
+            public int Order { get; set; }
 
             /// <summary>
             /// コンストラクタ
@@ -41,13 +45,14 @@ namespace Lexus.Omotenashi.L3Biz.Models
             /// <param name="display"></param>
             /// <param name="code"></param>
             /// <param name="color"></param>
-            public WorkCategory(string display, string code, string color, string detail1, string detail2)
+            public WorkCategory(string display, string code, string color, string detail1, string detail2, int order)
             {
                 Display = display.Trim();
                 Code = code.Trim();
                 Color = color.Trim();
                 Detail1 = detail1;
                 Detail2 = detail2;
+                Order = order;
             }
         }
 

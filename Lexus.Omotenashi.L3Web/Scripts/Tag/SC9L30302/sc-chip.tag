@@ -47,31 +47,31 @@
 
      }
      .L30302-sc-name {
-      align-items: center;
-      display: flex;
-      flex-direction: row;
-      height: 100%;
-      margin: 0 0 0 15px;
-      text-align: left;
-      vertical-align: middle;
-      width: 35%;
+        align-items: center;
+        display: flex;
+        flex-direction: row;
+        height: 100%;
+        margin: 0 0 0 15px;
+        text-align: left;
+        vertical-align: middle;
+        width: 35%;
      }
      .L30302-sc-status {
-      align-items: center;
-      border-left: rgba(255, 255, 255, 0.4) solid 1px;
-      display: flex;
-      flex-direction: row;
-      height: 100%;
-      margin: 0 5px 0 5px;
-      padding-left: 10%;
-      text-align: center;
-      vertical-align: middle;
-      width: 50%;
-      text-argin:center;
+        align-items: center;
+        border-left: rgba(255, 255, 255, 0.4) solid 1px;
+        display: flex;
+        flex-direction: row;
+        height: 100%;
+        margin: 0 5px 0 5px;
+        padding-left: 10%;
+        text-align: center;
+        vertical-align: middle;
+        width: 50%;
+        text-argin:center;
      }
     </style>
 
-    <div class="L3-Visitor-SC L3-Drop-Shadow {backColor}" draggable="true"
+    <div class="L3-Visitor-SC L3-Drop-Shadow L30302-sc-color-common {backColor}" draggable="true"
          onclick="{_onClick}"
          ondragstart="{_onDragStart}"
          ondragenter="{_onDragEnter}"
