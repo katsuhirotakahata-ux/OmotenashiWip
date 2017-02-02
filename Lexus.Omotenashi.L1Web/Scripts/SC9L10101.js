@@ -95,7 +95,9 @@ SC9L10101.setReservationList = function(data) {
     if (item.MeigiKnOkyakume) {
       meigiName += item.MeigiKnOkyakume;
     }
-    if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum) {
+    if (item.MeigiKjOkyakum  != item.SiyosyaKjOkyakum  ||
+        item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
+        item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
       var siyosyaName = '';
       if (item.SiyosyaKnOkyakuse) {
         siyosyaName += item.SiyosyaKnOkyakuse + ' ';
