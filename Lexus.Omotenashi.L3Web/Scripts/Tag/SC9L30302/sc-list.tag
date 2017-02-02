@@ -45,7 +45,7 @@
        margin: 0;
     }
     .L30302-staffs-outer {
-        height: 698px;
+        height: 682px;
         overflow: hidden;
         width: 300px;
     }
