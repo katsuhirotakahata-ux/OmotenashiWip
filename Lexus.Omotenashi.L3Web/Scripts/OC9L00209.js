@@ -863,7 +863,7 @@ $(function() {
   /**
    * 時刻入力の制御
    */
-  Common.setTimebox($('#OC9L00209-yoyaku-time-input'));
+  OC9L00221.setTimebox($('#OC9L00209-yoyaku-time-input'), 15, false);
 });
 
 /**
