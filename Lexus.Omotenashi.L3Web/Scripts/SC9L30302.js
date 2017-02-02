@@ -776,6 +776,7 @@ var closePopUpTeicyaJisseki;
 
                 app.areas[areaCd].count = response.count;
                 app.areas[areaCd].max = response.max;
+                app.areas[areaCd].kbManseki = response.kbManseki;
 
                 self._syncList(
                     response.visitors,

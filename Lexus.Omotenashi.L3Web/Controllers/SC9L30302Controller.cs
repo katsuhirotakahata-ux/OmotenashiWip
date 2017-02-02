@@ -114,34 +114,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             return View(Model);
         }
 
-        [HttpGet]
-        public ActionResult GetInitialData()
-        {
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
-            try
-            {
-                var ret = GetAreaLayoutRaw();
-
-                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
-                return Json(ret, JsonRequestBehavior.AllowGet);
-            }
-            catch (ArgumentException ex)
-            {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                return Json(ReturnCode.ERR_ARG);
-            }
-            catch (ApplicationException ex)
-            {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                return Json(ReturnCode.ERR_SEQUENCE);
-            }
-            catch (Exception ex)
-            {
-                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
-                return Json(ReturnCode.ERR_SEQUENCE);
-            }
-        }
-
         /// <summary>
         /// 基本データ取得
         /// </summary>
