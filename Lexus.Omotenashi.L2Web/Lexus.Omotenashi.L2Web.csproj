@@ -364,6 +364,7 @@
     <Content Include="Image\SC9L20115\button_black.png" />
     <Content Include="Image\SC9L20115\button_blue.png" />
     <Content Include="Image\SC9L20115\button_gray.png" />
+    <Content Include="Image\SC9L20115\button_yellow.png" />
     <Content Include="Image\SC9L20115\Car000.png" />
     <Content Include="Image\SC9L20115\closebtn.png" />
     <Content Include="Image\SC9L20115\comebackAgain.png" />
