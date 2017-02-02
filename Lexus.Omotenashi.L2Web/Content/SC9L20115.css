@@ -793,7 +793,7 @@ visitNotifyList */
     margin-bottom:5px;
     background: url("../Image/SC9L20115/dropdown2.png") no-repeat;
     background-size:100% 100%;
-    /*padding:2px 48px 2px 2px;*/
+    padding:3px 62px 3px 2px;
 }
 
 .visitPurposeSel:disabled {
