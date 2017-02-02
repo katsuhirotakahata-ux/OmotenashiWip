@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.Common.MVCUtil;
+using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Interface;
 using Lexus.Omotenashi.L3Biz.Models;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
@@ -44,6 +46,8 @@ namespace Lexus.Omotenashi.L3Biz.Service
         /// <returns></returns>
         public IEnumerable<SC9L30321Model.WorkCategory> GetStaffActions(string funcId, CommonKey ck)
         {
+            Log.Trace(LogUtil.FuncTraceTimeStart("L3Visitor", UserId));
+
             foreach (StaffActionM_DTO row in DbContext.Visitor.GetStaffActions(funcId, ck.KaisyaCd, ck.TenpoCd))
             {
                 var item = new SC9L30321Model.WorkCategory(row.MjAction, row.KbAction, row.KbColor, row.KbDetail1, row.KbDetail2);

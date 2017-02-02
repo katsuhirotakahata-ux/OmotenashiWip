@@ -164,7 +164,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             using (var dt = new DataTable())
             {
                 cmd.CommandText =
-                    @"--
+                    @"-- スタッフ行動マスタ取得
                       SELECT
                         L313M.KB_ACTION,
                         L313M.MJ_ACTION,
@@ -174,8 +174,10 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
                       FROM
                         TVWL313M L313M
                       WHERE
-                        L313M.CD_KAISYA = :kaisya
-                        AND L313M.CD_TENPO = :tenpo";
+                            L313M.CD_KAISYA = :kaisya
+                        AND L313M.CD_TENPO  = :tenpo
+                      ORDER BY
+                        L313M.NO_ORDER";
                 cmd.Parameters.Add(new OracleParameter(":kaisya", cdKaisya));
                 cmd.Parameters.Add(new OracleParameter(":tenpo", cdTenpo));
                 Fill(dt, cmd);
@@ -188,29 +190,36 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
             }
         }
 
+        /// <summary>
+        /// スケジュール登録
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="dto"></param>
+        /// <returns></returns>
         public int InsertStaffSchedule(string kaisyaCd, string tenpoCd, StaffScheduleT_DTO dto)
         {
             using (var cmd = this.Connection.CreateCommand())
             {
                 cmd.CommandText =
-                    @"--
+                    @"-- スケジュール登録
                       INSERT INTO TVWL311T (
-                            CD_KAISYA,
-                            CD_TENPO,
-                            CD_SYAIN,
-                            DT_SCHEDULE,
-                            NO_SEQ,
-                            KB_SCHEDULE,
-                            MJ_SCHEDULE,
-                            DT_SCHESTAT,
-                            DT_SCHEEND,
-                            DT_SAKUSEI,
-                            DT_KOSIN,
-                            CD_SKSISYA,
-                            CD_KSNSYA,
-                            CD_SKSIKINO,
-                            CD_KSNKINO)
-                    VALUES (
+                        CD_KAISYA,
+                        CD_TENPO,
+                        CD_SYAIN,
+                        DT_SCHEDULE,
+                        NO_SEQ,
+                        KB_SCHEDULE,
+                        MJ_SCHEDULE,
+                        DT_SCHESTAT,
+                        DT_SCHEEND,
+                        DT_SAKUSEI,
+                        DT_KOSIN,
+                        CD_SKSISYA,
+                        CD_KSNSYA,
+                        CD_SKSIKINO,
+                        CD_KSNKINO)
+                      VALUES (
                         :kaisya,
                         :tenpo,
                         :syain,

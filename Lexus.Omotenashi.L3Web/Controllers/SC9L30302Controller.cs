@@ -25,11 +25,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         private readonly string FUNC_ID = "SC9L30302";
 
         /// <summary>
-        /// レイアウトIDのクッキー名
-        /// </summary>
-        protected readonly string LAYOUT_ID = "LOmotenashiLayoutId";
-
-        /// <summary>
         /// コンストラクタ
         /// </summary>
         public SC9L30302Controller()
@@ -54,17 +49,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         private string GetLayoutId()
         {
-            var cookie = Request.Cookies.Get(LAYOUT_ID);
-            if (cookie != null)
-            {
-                return cookie.Value;
-            }
-            else
-            {
-                var layoutId = Context.SC9L30302.GetLayoutId(CreateCommonKey(), UserInfo.CdSyain); // レイアウトIDをDBから取得
-                Response.Cookies.Add(new System.Web.HttpCookie(LAYOUT_ID, layoutId));
-                return layoutId;
-            }
+            var layoutId = Context.SC9L30302.GetLayoutId(CreateCommonKey(), UserInfo.CdSyain); // レイアウトIDをDBから取得
+            return layoutId;
         }
 
         //
