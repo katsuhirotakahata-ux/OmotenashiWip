@@ -90,7 +90,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Common
 　　　　　　　　　　　      CASE L225T.FG_NEW WHEN '1'  THEN NULL
 　　　　　　　　　　　           ELSE L225T.KN_SIYOMEI 
 　　　　　　　　　　　           END KN_SIYOMEI,
-　　　　　　　　　　　      L226T.MJ_LKAOIMG,
+　　　　　　　　　　　      L226T.MJ_SSKAOIMG MJ_LKAOIMG,
 　　　　　　　　　　　      L103M.MJ_MOKUA,
 　　　　　　　　　　　      L225T.MJ_SYASYU,
 　　　　　　　　　　　      L225T.MJ_COLOR,
