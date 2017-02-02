@@ -1,95 +1,97 @@
 <common-area>
     <!-- 汎用エリア -->
     <style>
-    :scope {
-        box-sizing: border-box;
-        display: block;
-    }
-    /* 汎用エリア */
-    .L30302-area {
-        align-items: center;
-        border-radius: 5px;
-        display: flex;
-        flex-direction: column;
-        float: none;
-        height: 100%;
-        margin: 5px;
-        position: relative;
-        width: auto;
-    }
-    /* タイトルバー */
-    .L30302-title-area {
-        background: -ms-linear-gradient(top, #000, #303030, #000);
-        border-radius: 5px;
-        color: white;
-        flex-shrink: 0;
-        float: none;
-        height: 42px;
-        margin: 0 auto;
-        padding: 5px;
-        position: relative;
-        text-align: center;
-        vertical-align: middle;
-        width: 100%;
-        z-index: 0;
-    }
-    .L30302-title-color-green {
-        background: linear-gradient(top, #339933, #000);
-        background: -ms-linear-gradient(top, #339933, #000);
-        background: -webkit-linear-gradient(top, #339933, #000);
-    }
-    .L30302-title-color-black {
-        background: linear-gradient(top, #000, #303030, #000);
-        background: -ms-linear-gradient(top, #000, #303030, #000);
-        background: -webkit-linear-gradient(top, #000, #303030, #000);
-    }
-    .L30302-back-gray {
-        background: #b3b3b3;
-    }
-    .L30302-back-black {
-        background: linear-gradient(top, #646464, #7b7b7b, #363636);
-        background: -ms-linear-gradient(top, #646464, #7b7b7b, #363636);
-        background: -webkit-linear-gradient(top, #646464, #7b7b7b, #363636);
-    }
-    /* カメラアイコン */
-    .L30302-camera {
-        background: #235081;
-        border-radius: 5px;
-        color: white;
-        display: inline-block;
-        float: left;
-        font-size: 18px;
-        height: 100%;
-        left: 0;
-        margin: 0;
-        padding: 4px;
-        position: relative;
-        text-align: center;
-        z-index: 2;
-    }
-    .L30302-camera-img {
-        height: 100%;
-        width: 100%;
-    }
-    /* 情報アイコン */
-    .L30302-icons {
-        border-color: white;
+      :scope {
+          box-sizing: border-box;
+          display: block;
+      }
+      /* 汎用エリア */
+      .L30302-area {
+          align-items: center;
+          border-radius: 5px;
+          display: flex;
+          flex-direction: column;
+          float: none;
+          height: 100%;
+          margin: 5px;
+          position: relative;
+          width: auto;
+      }
+      /* タイトルバー */
+      .L30302-title-area {
+          background: -ms-linear-gradient(top, #000, #303030, #000);
+          border-radius: 5px;
+          color: white;
+          flex-shrink: 0;
+          float: none;
+          height: 42px;
+          margin: 0 auto;
+          padding: 5px;
+          position: relative;
+          text-align: center;
+          vertical-align: middle;
+          width: 100%;
+          z-index: 0;
+      }
+      .L30302-title-color-green {
+          background: linear-gradient(top, #339933, #000);
+          background: -ms-linear-gradient(top, #339933, #000);
+          background: -webkit-linear-gradient(top, #339933, #000);
+      }
+      .L30302-title-color-black {
+          background: linear-gradient(top, #000, #303030, #000);
+          background: -ms-linear-gradient(top, #000, #303030, #000);
+          background: -webkit-linear-gradient(top, #000, #303030, #000);
+      }
+      .L30302-back-gray {
+          background: #b3b3b3;
+      }
+      .L30302-back-black {
+          background: linear-gradient(top, #646464, #7b7b7b, #363636);
+          background: -ms-linear-gradient(top, #646464, #7b7b7b, #363636);
+          background: -webkit-linear-gradient(top, #646464, #7b7b7b, #363636);
+      }
+      /* カメラアイコン */
+      .L30302-camera {
+          background: #235081;
+          border-radius: 5px;
+          color: white;
+          display: inline-block;
+          float: left;
+          font-size: 18px;
+          height: 100%;
+          left: 0;
+          margin: 0;
+          padding: 4px;
+          position: relative;
+          text-align: center;
+          z-index: 2;
+      }
+      .L30302-camera-img {
+          height: 100%;
+          width: 100%;
+      }
+      /* 情報アイコン */
+      .L30302-icons {
+      <!--border-color: white;-->
         border-radius: 50%;
-        border-style: solid;
-        border-width: 2px;
-        background-color: red;
-        color: white;
-        display: inline-block;
-        font-size: 8px;
-        height: 14px;
+      <!--border-style: solid;
+      border-width: 2px;-->
+      <!--background:url("/Image/SC9L30302/RedCircle1.png");-->
+      <!--color: white;
+      display: inline-block;-->
+      font-size: 12px;
+        height: 19px;
         margin: 0 5px 0 5px;
-        padding: 0;
+        padding: 1px;
         top: -5px;
-        right: 0;
+        right: -6px;
         position: absolute;
         vertical-align: middle;
-        width: 14px;
+        width: 20px;
         z-index: 2;
+        background-color:#bf1512;
+        cursor:default;
     }
     /* エリア名称 */
     .L30302-title {
@@ -197,12 +199,12 @@
             <!-- カメラアイコン -->
             <div class="L30302-camera L3-Drop-Shadow" show="{area.cameraCd != ''}"
                 onclick="{_onClickCamera}">
-                <img class="L30302-camera-img L3-Size-Max" src="{app.pathPrefix}/image/Camera1.png" />
+              <img class="L30302-camera-img L3-Size-Max" src="{app.pathPrefix}/image/Camera1.png" />
             </div>
             <!-- バッジ -->
             <div show="{alertCount > 0}" style="float: left; height: auto; width:48px; position: relative;">
-                <img style="height: 32px; width: 32px;" src="image/sc9l30302/Info1.png"/>
-                <div class="L3-Drop-Shadow L30302-icons">
+              <img style="height: 32px; width: 32px;" src="image/sc9l30302/Info1.png"/>
+              <div class="L3-Drop-Shadow L30302-icons">
                     <span>{alertCount}</span>
                 </div>
             </div>
@@ -397,7 +399,8 @@ self.getDisplayChip = function(start, col, height) {
  */
 self.countAlert = function() {
     return self.area.visitors.reduce(function(p, c, index, array) {
-        if (c.teaServing == 1) {
+        // 来店,外出中は呈茶はカウントしない
+        if (c.teaServing == 1 && ( self.category != '02' && self.category !='03')) {
             return p + 1;
         }
         else if (!L3Common.isNullOrEmpty(c.hkDate)) {
@@ -582,7 +585,10 @@ self.refresh = function() {
         }
     });
 
-    self.visitors.sort(self._comp);
+    // 来店と外出エリアはサーバーの並び替えを正とする
+    if ((self.area.category != '02') && (self.area.category != '03')){
+       self.visitors.sort(self._comp);
+    }
     // 行単位にデータを整理(呈茶指示フラグが変更される可能性がある為毎回実行する)
     self.rows = self.initScrollIndex(self.visitors);
     // エリア内の警告数
