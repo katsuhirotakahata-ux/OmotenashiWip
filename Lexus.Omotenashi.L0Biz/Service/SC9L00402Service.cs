@@ -197,7 +197,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KjRikusim = rikusimKj,
                 KbNosyasyu = noSyasyuKb,
                 CdNogyotai = noGyotaiCd,
-                NoNoseiri = noSeiriNo,
+                NoNoseiri = keyNoSeiriNo,
                 CdGcamera = visitPurposeSel,
                 KbSyasyu = null,
                 MjVclpicnm = null,
