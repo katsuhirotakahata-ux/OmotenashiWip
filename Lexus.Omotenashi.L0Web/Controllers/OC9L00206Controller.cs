@@ -180,7 +180,7 @@ namespace Lexus.Omotenashi.L0Web.Controllers
             Parallel.Invoke(
                 () => { model.OC9L00206 = OC9L00206.GetModel(kaisyaCd, tenpoCd, vclCd, cstmrCd, rttCd, Url); },
                 () => { model.OC9L00207 = OC9L00207.GetModel(vclCd, cstmrCd); },
-                () => { model.OC9L00208 = OC9L00208.GetModel(kaisyaCd, vclCd, cstmrCd); },
+                () => { model.OC9L00208 = OC9L00208.GetModel(kaisyaCd, tenpoCd, vclCd, cstmrCd); },
                 () => { model.OC9L00209 = OC9L00209.GetModel(kaisyaCd, tenpoCd, yoyakuId, rttCd); },
                 () => { model.OC9L00210 = OC9L00210.GetModel(kaisyaCd, tenpoCd, todoId); },
                 () => { model.OC9L00211 = OC9L00211.GetModel(kaisyaCd, tenpoCd, vclCd, cstmrCd, yoyakuDate); }

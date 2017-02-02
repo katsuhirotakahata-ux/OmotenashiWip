@@ -158,6 +158,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// </summary>
         public DateTime entryDate { get; set; }
         /// <summary>
+        /// 待ち外出区分
+        /// </summary>
+        public string kbOutsideDate { get; set; }
+        /// <summary>
         /// 退場予定日時
         /// </summary>
         public DateTime? outsideDate { get; set; }
@@ -177,6 +181,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// 整理番号(4桁)
         /// </summary>
         public string number { get; set; }
+        /// <summary>
+        /// 来店目的コード
+        /// </summary>
+        public string uketukeStatus { get; set; }
         /// <summary>
         /// 来店目的コード
         /// </summary>
@@ -451,7 +459,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.number = wrapper(row, SC9L30302Repository.NO_NOSEIRI, string.Empty).ToString();                         // 整理番号
                 visitor.statusCode = string.Empty;                                                                              // TODO: ステータスコード
                 visitor.purposeCode = wrapper(row, SC9L30302Repository.CD_MOKUTEKI, "10").ToString();                           // 来店目的コード
-                if (row["MJ_UMOKUTEKI"] == DBNull.Value || wrapper(row, "UKETUKE_ST", string.Empty).ToString() != L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
+                visitor.uketukeStatus = wrapper(row, SC9L30302Repository.UKETUKE_ST, string.Empty).ToString();                  // 受付ステータス
+                if (row["MJ_UMOKUTEKI"] == DBNull.Value ||  wrapper(row, "UKETUKE_ST", string.Empty).ToString() != L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE)
                 {
                     visitor.purpose = row["MJ_RTMOKUTEKI"].ToString().Split('/')[0];
                 }
@@ -485,6 +494,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 visitor.isConfirmDelay = wrapper(row, "KB_YOTEI", "0").ToString();
                 visitor.isConfirmComplete = wrapper(row, "KB_KANRYO", "0").ToString();
                 visitor.isTaiten = false;
+                visitor.kbOutsideDate = wrapper(row, SC9L30302Repository.KB_UMATIGAISYUTU, string.Empty).ToString();            // 待ち外出区分
                 
                 // 引渡予定日時
                 if (row["DD_HKYOTEI"] != DBNull.Value && row["TM_HKYOTEI"] != DBNull.Value)
@@ -494,7 +504,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 }
                 else
                 {
-                    visitor.hkDate = visitor.outsideDate;
+                    visitor.hkDate = null;
                 }
 
                 // 留意事項取得
@@ -761,6 +771,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             dto.DtKosin = now;
 
             DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
+
 
             return ReturnCode.SUCCESS;
         }
@@ -1035,7 +1046,24 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 }
                 foreach (var kv in dict)
                 {
-                    dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderByDescending(v => v.teaServing));
+                    switch (dict[kv.Key].category) 
+                    {
+                        case L3Constant.DB.KB_TAREA.RAITEN:
+                            // 来店時は受け付け順
+                            dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderByDescending(v => v.entryDate));
+                            break;
+                        case L3Constant.DB.KB_TAREA.TENPO_OUT:
+                            // 外出時は外出順かつ引渡し予定時間 (表示順で並び替える nullは後ろ)
+                            dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderBy(v => v.entryDate).OrderBy(v => ((v.uketukeStatus == "30" && v.kbOutsideDate == "2") ? v.outsideDate : null))
+                                                                                       .OrderBy(v => ((v.uketukeStatus == "30" && v.kbOutsideDate == "2") ? v.outsideDate : null) == null)
+                                                                                       );
+                            break;
+                        default:
+                            dict[kv.Key].visitors = new List<Visitor>(kv.Value.visitors.OrderByDescending(v => v.teaServing));
+                            break;
+                    }
+
+
                 }
             }
             return dict.Values;
