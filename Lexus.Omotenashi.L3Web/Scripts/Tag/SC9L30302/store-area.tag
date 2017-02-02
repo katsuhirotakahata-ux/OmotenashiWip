@@ -88,7 +88,7 @@
      var self = this;
      self.app = riot.mixin('App');
      self.width = 320;
-     self.height = 331;
+     self.height = 332;
      self.leftHeight = 495;
 
      self.setData = function() {
