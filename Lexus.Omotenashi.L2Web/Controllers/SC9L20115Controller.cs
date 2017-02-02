@@ -207,7 +207,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                 }
                 else
                 {
-                    this.Model.DelayTime = set.SettingValue.Trim();
+                    this.Model.DelayTime = setDelay.SettingValue.Trim();
                 }
                 this.Model.MSG20115009 = Message[Msg.MSG20115009];
                 this.Model.MSG20115010 = Message[Msg.MSG20115010];
