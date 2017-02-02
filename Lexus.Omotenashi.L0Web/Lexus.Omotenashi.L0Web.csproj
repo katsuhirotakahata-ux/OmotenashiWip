@@ -248,6 +248,11 @@
     <Content Include="Image\Common\FaceNoImage.jpg" />
     <Content Include="Image\e_care.png" />
     <Content Include="Image\lexus_e-crb_logo.png" />
+    <Content Include="Image\infoicon.png" />
+    <Content Include="Image\infoIconBirthday.png" />
+    <Content Include="Image\infoIconEcare.png" />
+    <Content Include="Image\infoIconTodo.png" />
+    <Content Include="Image\infoIconToku.png" />
     <Content Include="Image\lexus_logo.png" />
     <Content Include="Image\LoadingIcon.png" />
     <Content Include="Image\log.png" />
