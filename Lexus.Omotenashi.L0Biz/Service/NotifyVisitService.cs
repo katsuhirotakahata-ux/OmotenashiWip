@@ -818,15 +818,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 notifyEntity.FgTanjyobi = this.DbContext.NotifyVisitRepository.GetFgTanjyobi(notifyEntity.CdKaisya, customerEntity.CdDcstmr);
 
                 //eケア有無フラグ
-                List<CustomerDetailsECareModel> eCareList = this.ServiceContext.ECareService.GetECareList(notifyEntity.CdKaisya, notifyEntity.CdTenpo, carVclCd, carCstmr);
-                if (eCareList == null || !eCareList.Any())
-                {
-                    notifyEntity.FgEkea = L2Constant.TVWL225TConst.FG_EKEA.Off;
-                }
-                else
-                {
-                    notifyEntity.FgEkea = L2Constant.TVWL225TConst.FG_EKEA.On;
-                }
+                notifyEntity.FgEkea = this.DbContext.NotifyVisitRepository.GetFgEkea(notifyEntity.CdKaisya, carVclCd, carCstmr);
 
                 notifyEntity.KjKyayobi1 = customerEntity.KjKyayobi1;
                 notifyEntity.KjKyyobit1 = customerEntity.KjKyyobit1;

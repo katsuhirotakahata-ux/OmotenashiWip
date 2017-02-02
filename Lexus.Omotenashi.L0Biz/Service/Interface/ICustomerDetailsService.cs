@@ -13,7 +13,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
 
         void CommitCustomerDetailsCar(CustomerDetailsCarModel car);
 
-        CustomerDetailsECareListModel LoadCustomerDetailsECare(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr);
+        CustomerDetailsECareListModel LoadCustomerDetailsECare(string cdKaisya, decimal cdVcl, decimal cdCstmr);
 
         void CommitCustomerDetailsECare(CustomerDetailsECareListModel ecar);
 

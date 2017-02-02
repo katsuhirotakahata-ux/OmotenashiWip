@@ -75,7 +75,7 @@
     <Compile Include="FaceAuthenticationRepository.cs" />
     <Compile Include="GeneralNotificationRepository.cs" />
     <Compile Include="GetMessageRepository.cs" />
-    <Compile Include="GetReservationListRepository.cs" />
+    <Compile Include="GetReservationRepository.cs" />
     <Compile Include="GetSettingMasterRepository.cs" />
     <Compile Include="Interface\IAtscLoginRepository.cs" />
     <Compile Include="Interface\ICustomerDetailsRepository.cs" />

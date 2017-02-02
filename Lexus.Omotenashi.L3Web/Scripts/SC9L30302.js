@@ -288,11 +288,6 @@ var closePopUpTeicyaJisseki;
              */
             this.entryDate = null;
             /**
-             * 受付時待ち外出区分
-             * @type {string}
-             */
-            this.kbOutsideDate = '';
-            /**
              * 退店・戻り予定時間
              * @type {Date}
              */
@@ -1132,7 +1127,7 @@ var app = {
     /**
      * 作業完了直前通知時間(分)
      */
-    delayAlertTime: 5,
+    delayAlertTime: 5
 };
 
 // ページ初期化時処理

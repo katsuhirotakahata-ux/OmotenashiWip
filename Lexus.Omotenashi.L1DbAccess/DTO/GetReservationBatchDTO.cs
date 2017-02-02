@@ -495,10 +495,17 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string NOFRAME { get; set; }
 
         /// <summary>
+        /// WNG発生日時
+        /// </summary>
+        [Column("DT_WNGHASEI")]
+        public string DTWNGHASEI { get; set; }
+
+        /// <summary>
         /// 顧客予備区分１
         /// </summary>
         [Column("KB_KYAYOBI1")]
         public string KBKYAYOBI1 { get; set; }
+
 
         /// <summary>
         /// 顧客予備区分２

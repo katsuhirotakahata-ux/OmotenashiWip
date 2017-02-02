@@ -96,6 +96,14 @@ namespace Lexus.Omotenashi.L0DbAccess.Interface
         string GetFgTanjyobi(string kaisyaCd, string CdDcstmr);
 
         /// <summary>
+        /// eケア有無フラグ
+        /// </summary>
+        /// <param name="CdVcl">車両ID</param>
+        /// <param name="CdCstmr">顧客ID</param>
+        /// <returns></returns>
+        string GetFgEkea(string kaisyaCd, decimal CdVcl, decimal CdCstmr);
+
+        /// <summary>
         /// 入出庫区分名称
         /// </summary>
         /// <param name="CdNyusyukko">入出庫区分</param>

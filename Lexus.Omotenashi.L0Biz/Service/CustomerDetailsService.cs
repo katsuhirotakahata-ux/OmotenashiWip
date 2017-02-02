@@ -288,7 +288,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 data.CdHantenpo = car.CdHantenpo;
                 data.MjFrameKat = car.MjFrameKat;
                 data.NoFrame = car.NoFrame;
-                data.KbSyutoku = car.KbSyutoku;
             }
 
             // 利用者情報取得
@@ -340,7 +339,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
             Syaryo.CdHantenpo = car.CdHantenpo ?? string.Empty;
             Syaryo.MjFramekat = car.MjFrameKat ?? string.Empty;
             Syaryo.NoFrame = car.NoFrame ?? string.Empty;
-            Syaryo.KbSyutoku = car.KbSyutoku ?? string.Empty;
 
             // おもてなし_車両基本
             this.ServiceContext.OmotenashiSyaryoService.CreateUpdate(Syaryo);
@@ -388,14 +386,25 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// eケア情報を読み込みます。
         /// </summary>
         /// <param name="cdKaisya">会社コード</param>
-        /// <param name="cdTenpo">店舗コード</param>
         /// <param name="cdVcl">車両ID</param>
         /// <param name="cdCstmr">顧客ID</param>
         /// <returns></returns>
-        public CustomerDetailsECareListModel LoadCustomerDetailsECare(string cdKaisya, string cdTenpo, decimal cdVcl, decimal cdCstmr)
+        public CustomerDetailsECareListModel LoadCustomerDetailsECare(string cdKaisya, decimal cdVcl, decimal cdCstmr)
         {
             var data = new CustomerDetailsECareListModel();
-            data.ECareList = ServiceContext.ECareService.GetECareList(cdKaisya, cdTenpo, cdVcl, cdCstmr);
+
+            // 半年前まはた最新入庫日のどちらか新しい日付を取得
+            DateTime date = DateTime.Now.AddMonths(-6);
+            DateTime lastDate = DbContext.CustomerDetails.GetLastEnterTheShedDate(cdVcl, cdCstmr);
+            if (date < lastDate)
+            {
+                date = lastDate;
+            }
+            var eCareList = DbContext.CustomerDetails.GetECareList(cdKaisya, cdVcl, cdCstmr, date);
+            foreach (var eCareDto in eCareList)
+            {
+                data.ECareList.Add(new CustomerDetailsECareModel(eCareDto));
+            }
             return data;
         }
 
@@ -612,7 +621,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
             {
                 date = lastDate;
             }
-            var eCareList = ServiceContext.ECareService.GetECareList(reserve.CdKaisya, reserve.CdTenpo, reserve.CdVcl, reserve.CdCstmr);
+            var eCareList = DbContext.CustomerDetails.GetECareList(reserve.CdKaisya, reserve.CdVcl, reserve.CdCstmr, date);
             if (eCareList.Count == 0)
             {
                 dto.KbExtecare = "0";

@@ -128,11 +128,5 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// </summary>
         [JsonProperty(PropertyName = "frameNo")]
         public string NoFrame { get; set; }
-
-        /// <summary>
-        /// データ取得先区分
-        /// </summary>
-        [JsonProperty(PropertyName = "syutokuKb")]
-        public string KbSyutoku { get; set; }
     }
 }

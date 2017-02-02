@@ -8,7 +8,6 @@ using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L0DbAccess;
 using Lexus.Omotenashi.L0DbAccess.DTO;
-using Lexus.Omotenashi.Common.Constant;
 
 namespace Lexus.Omotenashi.L0Biz.Service
 {
@@ -153,7 +152,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 CdNogyotai = keyNoGyotaiCd,
                 CdNogyotaid = noGyotaiCd,
                 NoNoseiri = keyNoSeiriNo,
-                KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns,
                 DtSakusei = DateTime.Now,
                 DtKosin = DateTime.Now,
                 CdSksisya = userId,
@@ -197,7 +195,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 KjRikusim = rikusimKj,
                 KbNosyasyu = noSyasyuKb,
                 CdNogyotai = noGyotaiCd,
-                NoNoseiri = noSeiriNo,
+                NoNoseiri = keyNoSeiriNo,
                 CdGcamera = visitPurposeSel,
                 KbSyasyu = null,
                 MjVclpicnm = null,
@@ -346,7 +344,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 carEntity.KjRikusim = rikusimKj;
                 carEntity.CdNogyotaid = noGyotaiCd;
                 carEntity.MjColor = ChangeUtility.ChangeColorName(carEntity.MjColor);
-                carEntity.KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Kikan;
                 //車両情報を保持
                 carEntity.DtSakusei = DateTime.Now;
                 carEntity.DtKosin = DateTime.Now;
@@ -393,7 +390,6 @@ namespace Lexus.Omotenashi.L0Biz.Service
                 // 登録NO整理番号(左0埋め)
                 string keyNoSeiriNo = noSeiriNo.PadLeft(4, '0');
                 carEntity.NoNoseiri = keyNoSeiriNo;
-                carEntity.KbSyutoku = L0Constant.TVWL011TConst.KB_SYUTOKU.Omtns;
 
                 carEntity.DtSakusei = DateTime.Now;
                 carEntity.DtKosin = DateTime.Now;

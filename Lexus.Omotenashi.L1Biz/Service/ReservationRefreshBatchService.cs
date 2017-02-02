@@ -21,8 +21,44 @@ namespace Lexus.Omotenashi.L1Biz.Service
         // プログラムID定数
         const string strProgramId = "BC9L10104";
 
+        // 納車区分定数定義
+        const string strMati = "0";
+        const string strNobiki = "1";
+        const string strNousya = "2";
+        const string strHikitori = "3";
+        const string strAzukari = "4";
+
+        // 入庫、引渡定数定義
+        const string strNyuko = "1";
+        const string strHikiwatasi = "2";
+
+        // 来店目的コード編集用定数（10:サービス、20:洗車、99:その他）
+        const string strCarwash = "洗車";
+        const string strRaitenService = "10";
+        const string strRaitenCarwash = "20";
+        const string strRaitenOther = "99";
+
         // 店舗コードの項目長定義
         const int tenpoItemLength = 3;
+
+        // SMB予約IDの項目長定義
+        const int raitenIdItemLength = 10;
+
+        // 顧客分類編集用定義
+        const string strKubunSinsya = "1";
+        const string strKubunCPO = "2";
+        const string strSinsya = "新";
+        const string strCPO = "ＣＰＯ";
+
+        // 通知用来店目的編集用定義
+        const int svkategrLength = 2;
+
+        // 予約新規作成用予約ID定義
+        const string strNewRaitenId = "9";
+        const int newraitenIdItemLength = 9;
+
+        // ステータス編集用定義
+        const string strStatusRaitenyotei = "01";
 
         #endregion
 
@@ -58,12 +94,18 @@ namespace Lexus.Omotenashi.L1Biz.Service
             // 抽出件数をログ出力
             Log.Info(string.Format("ReservationRefresh. count:{0} ", yoyakuList.Count));
 
+            // 設定値マスタから顧客予備区分情報を取得
+            var yobiList = GetYobiKubunList(strKaisya, strTenpo);
+
+            // コード区分DBからコード区分情報を取得
+            var codeKubunList = GetCodeKubunList(strKaisya, yobiList);
+
             Console.WriteLine("{0:yyyy/MM/dd HH:mm:ss}:Writing data started...", DateTime.Now);
 
             // 項目編集してDBに書き込む
             foreach (GetReservationBatchDTO dto in yoyakuList)
             {
-                EditDetails(dto);
+                EditDetails(strCurrentDate, dto, yobiList, codeKubunList);
             }
 
             Console.WriteLine("GetReservationBatch. count:{0} ", yoyakuList.Count);
@@ -73,12 +115,24 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// <summary>
         /// 項目の編集・移送
         /// </summary>
+        /// <param name="strCurrentDate">処理日時</param>
         /// <param name="dto">GetReservationBatchDTO</param>
-        private void EditDetails(GetReservationBatchDTO dto)
+        /// <param name="yobiList">顧客予備区分リスト</param>
+        /// <param name="codeKubunList">コード区分リスト</param>
+        private void EditDetails(string strCurrentDate, GetReservationBatchDTO dto, List<YobiKubun> yobiList, List<CodeKubunDTO> codeKubunList)
         {
             ReservationDTO update = new ReservationDTO();
 
-            // おもてなし予約ID
+            //// 会社、店舗
+            update.CdKaisya = dto.CdKaisya;
+            update.CdTenpo = dto.CDTENPO.PadRight(tenpoItemLength);
+
+            //// お客様コード
+            update.CdOkyaku = dto.CDOKYAKU ?? string.Empty;
+
+            //// SMB予約ID
+            //update.CdSmbyoyaku = dto.CDRAITENID.PadLeft(raitenIdItemLength, '0');
+
             update.CdYoyaku = dto.NOYOYAKUID;
 
             // 本人と家族の生年月日から誕生日フラグを設定する
@@ -92,7 +146,7 @@ namespace Lexus.Omotenashi.L1Biz.Service
             }
 
             // eケアフラグ
-            if (IsApplyEcare(dto))
+            if (IsApplyEcare(dto, strCurrentDate))
             {
                 update.KbExtecare = "1";
             }
@@ -101,14 +155,21 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 update.KbExtecare = "0";
             }
 
-            if (string.IsNullOrWhiteSpace(dto.KBKYAYOBI1) &&
-                string.IsNullOrWhiteSpace(dto.KBKYAYOBI2))
+            // 顧客予備区分10件のDictionaryを取得する
+            var dicYobi = dto.GetDicKbkyayobiVal();
+
+            // 顧客予備区分から○特フラグを設定する
+            update.KbExtvip = "0";
+            foreach (var item in yobiList)
             {
-                update.KbExtvip = "0";
-            }
-            else
-            {
-                update.KbExtvip = "1";
+                var key = item.Column;
+                if (!string.IsNullOrEmpty(key) &&
+                    dicYobi.ContainsKey(key) &&
+                    !string.IsNullOrEmpty(dicYobi[key]))
+                {
+                    update.KbExtvip = "1";
+                    break;
+                }
             }
 
             // おもてなし「来店予定リストＤＢ」更新呼び出し
@@ -209,18 +270,198 @@ namespace Lexus.Omotenashi.L1Biz.Service
         /// </summary>
         /// <param name="dto"></param>
         /// <returns></returns>
-        private bool IsApplyEcare(GetReservationBatchDTO dto)
+        private bool IsApplyEcare(GetReservationBatchDTO dto, string strToday)
         {
-            if (dto.CDVCL.HasValue && dto.CDCSTMR.HasValue)
+            DateTime today = DateTime.Parse(string.Format("{0}/{1}/{2}", strToday.Substring(0, 4), strToday.Substring(4, 2), strToday.Substring(6, 2)));
+
+            //ワーニング日時が設定されていなかったらfalse
+            DateTime warningbi;
+            if (string.IsNullOrWhiteSpace(dto.DTWNGHASEI))
             {
-                L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
-                var list = l0Context.ECareService.GetECareList(dto.CdKaisya, dto.CDTENPO, dto.CDVCL.Value, dto.CDCSTMR.Value);
-                if (list.Count > 0)
+                return false;
+            }
+            else
+            {
+                DateTime tempDt;
+                if (DateTime.TryParseExact(dto.DTWNGHASEI, "yyyy/M/d H:m:s",
+                    DateTimeFormatInfo.InvariantInfo, System.Globalization.DateTimeStyles.None, out tempDt))
                 {
-                    return true;
+                    warningbi = tempDt;
+                }
+                else
+                {
+                    //ワーニング日時を日付変換できなかったらfalse
+                    return false;
                 }
             }
-            return false;
+
+            //最新入庫日と6ヶ月前の日時で新しい方を取得
+            DateTime saisinbi;
+            if (string.IsNullOrWhiteSpace(dto.DDSAISINNK))
+            {
+                //最新入庫日が無かったら6ヶ月前
+                saisinbi = DateTime.Today.AddMonths(-6);
+            }
+            else
+            {
+                DateTime tempDt;
+                if (DateTime.TryParse(dto.DDSAISINNK, out tempDt))
+                {
+                    if (tempDt >= today.AddMonths(-6))
+                    {
+                        //最新入庫日が6ヶ月前より新しかったら、最新日は入庫日
+                        saisinbi = tempDt;
+                    }
+                    else
+                    {
+                        saisinbi = today.AddMonths(-6);
+                    }
+                }
+                else
+                {
+                    saisinbi = today.AddMonths(-6);
+                }
+            }
+
+            //最新日よりワーニング日付が新しかったらtrue
+            if (saisinbi < warningbi)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 登録ＮＯ業態コードを表示用に変換する。
+        /// </summary>
+        /// <param name="gyoutaiCd"></param>
+        /// <returns></returns>
+        private string ConvertGyotaiCd(string gyoutaiCd)
+        {
+            return Strings.StrConv(gyoutaiCd, VbStrConv.Wide | VbStrConv.Hiragana, 0x411);
+        }
+
+        /// <summary>
+        /// フレームＮＯを先頭2文字空白+前方0埋め7桁に変換する。
+        /// </summary>
+        /// <param name="frameNo"></param>
+        /// <returns></returns>
+        private string ConvertFrameNo(string frameNo)
+        {
+            if (frameNo == null)
+            {
+                return string.Empty;
+            }
+            return "  " + frameNo.Trim().PadLeft(7, '0');
+        }
+
+        /// <summary>
+        /// OmotenashiSyaryoServiceでおもてなし_車両基本を作成してもらい、設定された車両IDをdto.CDVCLへ格納する
+        /// </summary>
+        /// <param name="dto"></param>
+        private void CreateSyaryo(GetReservationBatchDTO dto)
+        {
+            if (!dto.CDCSTMR.HasValue)
+            {
+                return;
+            }
+
+            L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
+            OmotenashiSyaryoModel syaryoModel = new OmotenashiSyaryoModel()
+            {
+                CdVcl = 0,
+                CdCstmr = dto.CDCSTMR.Value,
+                CdKaisya = dto.CdKaisya ?? string.Empty,
+                CdNorikusi = dto.CDNORIKUSI ?? string.Empty,
+                KjRikusim = dto.KJRIKUSIM ?? string.Empty,
+                KbNosyasyu = dto.KBNOSYASYU ?? string.Empty,
+                CdNogyotai = dto.CDNOGYOTAI ?? string.Empty,
+                CdNogyotaid = ConvertGyotaiCd(dto.CDNOGYOTAI ?? string.Empty),
+                NoNoseiri = dto.NONOSEIRI ?? string.Empty,
+                MjSyamei = dto.MJSYAMEI ?? string.Empty,
+                MjColor = dto.CDCOLOR != null ? ChangeUtility.ChangeColorName(dto.CDCOLOR) : string.Empty,
+                DdSyotoro = dto.DDSYODOTOR != null ? (DateTime?)DateTime.Parse(dto.DDSYODOTOR): null,
+                CdHankaisy = dto.CDHANKAISY ?? string.Empty,
+                CdHantenpo = dto.CDHANTENPO ?? string.Empty,
+                MjFramekat = dto.MJFRAMEKAT ?? string.Empty,
+                NoFrame = ConvertFrameNo(dto.NOFRAME),
+            };
+            l0Context.OmotenashiSyaryoService.CreateUpdate(syaryoModel);
+            dto.CDVCL = syaryoModel.CdVcl;
+        }
+
+        /// <summary>
+        /// 顧客予備区分設定情報
+        /// </summary>
+        private class YobiKubun
+        {
+            /// <summary>
+            /// カラム名
+            /// </summary>
+            public string Column { get; set; }
+
+            /// <summary>
+            /// 区分ID
+            /// </summary>
+            public string KubunId { get; set; }
+        }
+
+        /// <summary>
+        /// 設定値マスタから顧客予備区分2件取得
+        /// </summary>
+        /// <param name="strKaisya">会社コード</param>
+        /// <param name="strTenpo">店舗コード</param>
+        /// <returns>顧客予備区分設定情報リスト</returns>
+        private List<YobiKubun> GetYobiKubunList(string strKaisya, string strTenpo)
+        {
+            var l0Context = new L0ServiceContext(strProgramId);
+            var settingManager = new L0Biz.Service.GetSettingMasterService(l0Context);
+            var list = new List<YobiKubun>();
+
+            var column1 = settingManager.GetSettingMaster(strKaisya, strTenpo, "L00", "0001");
+            var kbnId1 = settingManager.GetSettingMaster(strKaisya, strTenpo, "L00", "0002");
+            if (column1 != null && kbnId1 != null)
+            {
+                list.Add(new YobiKubun()
+                {
+                    Column = column1.SettingValue,
+                    KubunId = kbnId1.SettingValue
+                });
+            }
+
+            var column2 = settingManager.GetSettingMaster(strKaisya, strTenpo, "L00", "0003");
+            var kbnId2 = settingManager.GetSettingMaster(strKaisya, strTenpo, "L00", "0004");
+            if (column2 != null && kbnId2 != null)
+            {
+                list.Add(new YobiKubun()
+                {
+                    Column = column2.SettingValue,
+                    KubunId = kbnId2.SettingValue
+                });
+            }
+
+            return list;
+        }
+
+        /// <summary>
+        /// コード区分DB（TBV0231M)から取得
+        /// </summary>
+        /// <param name="strKaisya">会社コード</param>
+        private List<CodeKubunDTO> GetCodeKubunList(string strKaisya, List<YobiKubun> yobiList)
+        {
+            string idList = string.Join(",", yobiList
+                .Where(a => !string.IsNullOrEmpty(a.KubunId))
+                .Select(a => string.Format("'{0}'", a.KubunId)));
+
+            if (string.IsNullOrEmpty(idList))
+            {
+                return new List<CodeKubunDTO>();
+            }
+
+            return this.DbContext.GetReservationBatch.GetCodeKubunListDB(strKaisya, idList);
         }
     }
 }

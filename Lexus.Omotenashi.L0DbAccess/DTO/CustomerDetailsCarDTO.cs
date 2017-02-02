@@ -102,11 +102,5 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("NO_FRAME")]
         public string NoFrame { get; set; }
-
-        /// <summary>
-        /// データ取得先区分
-        /// </summary>
-        [Column("KB_SYUTOKU")]
-        public string KbSyutoku { get; set; }
     }
 }

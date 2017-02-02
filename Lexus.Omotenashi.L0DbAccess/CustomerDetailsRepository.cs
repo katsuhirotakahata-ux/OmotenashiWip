@@ -1201,7 +1201,6 @@ namespace Lexus.Omotenashi.L0DbAccess
               + "      , CD_HANTENPO "
               + "      , MJ_FRAMEKAT "
               + "      , NO_FRAME "
-              + "      , KB_SYUTOKU "
               + "   FROM TVWL011T "
               + "  WHERE CD_VCL = :CD_VCL "
               + "    AND CD_CSTMR = :CD_CSTMR ";

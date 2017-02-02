@@ -41,9 +41,6 @@
   <ItemGroup>
     <Compile Include="DTO\CodeKubunDTO.cs" />
     <Compile Include="DTO\FilterDTO.cs" />
-    <Compile Include="DTO\ReservationCheckMekaDTO.cs" />
-    <Compile Include="DTO\ReservationDeleteCheckDTO.cs" />
-    <Compile Include="DTO\ReservationCheckTantoDTO.cs" />
     <Compile Include="DTO\GetReservationBatchDTO.cs" />
     <Compile Include="DTO\LastestUpdateDTO.cs" />
     <Compile Include="DTO\RaitenMokutekiConversionDTO.cs" />
