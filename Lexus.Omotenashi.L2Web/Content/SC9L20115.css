@@ -101,7 +101,7 @@ andon */
     position: absolute;
     left: 10px;
     top: 10px;
-    width: 750px;
+    width: 760px;
     height: 150px;
 }
 
@@ -303,9 +303,9 @@ andon */
 visitNotifyList */
 
 .visitNotifyList{
-    position: fixed;
-    left: 320px;
-    top: 253px;
+    position: absolute;
+    left: 10px;
+    top: 14px;
     height: 71px;
 }
 
@@ -523,12 +523,11 @@ visitNotifyList */
 
 #answering, #hurryUp, #complete {
     position: absolute;
-    top : 129px;
+    top : 134px;
     width: 216px;
-    height: 38px;
-    line-height: 53px;
+    height: 36px;
+    line-height: 45px;
     text-indent: 2px;
-    font-size:smaller;
 }
 
 #answering{
@@ -744,7 +743,7 @@ visitNotifyList */
 
 .visInfoIconArea{
     width: 40px;
-    height: 170px;
+    height: 190px;
     display: -webkit-flex; /* Safari */
     display: -ms-flexbox;
     -webkit-flex-direction: column; /* Safari */
@@ -752,16 +751,12 @@ visitNotifyList */
     -webkit-flex-wrap: wrap; /* Safari */
     flex-wrap:         wrap;
     padding-left: 10px;
-    padding-top: 10px;
+    padding-top: 2px;
 }
 
 .visInfoIcon{
-    width: 30px;
-    height: 30px;
-    line-height: 30px;
-    text-align: center;
-    margin-bottom:2px;
-    border-radius: 5px;
+    width: 34px;
+    height: 34px;
 }
 
 .visPurposeArea{
@@ -967,31 +962,38 @@ InformationIcon */
 }
 
 .infoIconInformation{
-    background: url("../Image/SC9L20115/infoicon.png") no-repeat center;
+    background: url("../Image/SC9L20115/infoicon.png");
+    background-size: cover;
 }
 
 .infoIconVip{
-    background: url("../Image/SC9L20115/infoIconToku.png") no-repeat center;
+    background: url("../Image/SC9L20115/infoIconToku.png");
+    background-size: cover;
 }
 
 .infoIconEcare{
-    background: url("../Image/SC9L20115/infoIconEcare.png") no-repeat center;
+    background: url("../Image/SC9L20115/infoIconEcare.png");
+    background-size: cover;
 }
 
 .infoIconTodo{
-    background: url("../Images/Common/InfoIconTodo.png") no-repeat center;
+    background: url("../Images/SC9L20115/InfoIconTodo.png");
+    background-size: cover;
 }
 
 .infoIconTodoLarge{
-    background: url("../Image/SC9L20115/infoIconTodo.png") no-repeat center;
+    background: url("../Image/SC9L20115/infoIconTodo.png");
+    background-size: cover;
 }
 
 .infoIconBirthday{
-    background: url("../Images/Common/InfoIconBirthday.png") no-repeat center;
+    background: url("../Images/SC9L20115/InfoIconBirthday.png");
+    background-size: cover;
 }
 
 .infoIconBirthdayLarge{
-    background: url("../Image/SC9L20115/infoIconBirthday.png") no-repeat center;
+    background: url("../Image/SC9L20115/infoIconBirthday.png");
+    background-size: cover;
 }
 
 
@@ -1007,9 +1009,9 @@ andon */
 }
 
 .raitenSel {
-    position: fixed;
-    left: 20px;
-    top: 258px;
+    position: absolute;
+    left: -1px;
+    top: -59px;
     width: 272px;
     height: 44px;
     font-size: 30px;
@@ -1105,16 +1107,16 @@ andon */
 .faceChipNonNotifyBtn{
     background-image: url("../Image/SC9L20115/noNotifyBtn.png");
     background-size:102% 102%;
-    position: fixed;
-    left: 22px;
-    top: 975px;
+    position: absolute;
+    left: 3px;
+    top: 662px;
     width: 200px;
     height: 50px;
-    border-style: solid;
+    border-style: none;
     border-width: 1px;
     border-color: rgb(15, 15, 15);
     font-size: 25px;
-    border-radius: 5px;
+    border-radius: 6px;
     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
     margin:0 1px 1px 1px;
 }
@@ -1122,16 +1124,16 @@ andon */
 .faceChipNonNotifyListBtn{
     background-image: url("../Image/SC9L20115/noNotifySettingS.png");
     background-size:102% 102%;
-    position: fixed;
-    left: 225px;
-    top: 975px;
+    position: absolute;
+    left: 206px;
+    top: 662px;
     width: 60px;
     height: 50px;
-    border-style: solid;
+    border-style: none;
     border-width: 1px;
     border-color: rgb(15, 15, 15);
     font-size: 25px;
-    border-radius: 5px;
+    border-radius: 6px;
     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
     margin:0 1px 1px 1px;
 }
