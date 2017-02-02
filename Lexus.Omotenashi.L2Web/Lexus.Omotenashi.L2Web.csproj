@@ -209,6 +209,33 @@
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\cake.png">
       <Link>Image\cake.png</Link>
     </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarButton.png">
+      <Link>Image\calendarButton.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarButton2.png">
+      <Link>Image\calendarButton2.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarDayButton.png">
+      <Link>Image\calendarDayButton.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarDayButton2.png">
+      <Link>Image\calendarDayButton2.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarDayButton3.png">
+      <Link>Image\calendarDayButton3.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarHeader.png">
+      <Link>Image\calendarHeader.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarNext.png">
+      <Link>Image\calendarNext.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarNextButton.png">
+      <Link>Image\calendarNextButton.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\calendarNextButton2.png">
+      <Link>Image\calendarNextButton2.png</Link>
+    </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\caution.png">
       <Link>Image\caution.png</Link>
     </Content>
@@ -217,6 +244,9 @@
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\e_care.png">
       <Link>Image\e_care.png</Link>
+    </Content>
+    <Content Include="..\Lexus.Omotenashi.L0Web\Image\lexus_e-crb_logo.png">
+      <Link>Image\lexus_e-crb_logo.png</Link>
     </Content>
     <Content Include="..\Lexus.Omotenashi.L0Web\Image\lexus_logo.png">
       <Link>Image\lexus_logo.png</Link>
@@ -358,12 +388,48 @@
     <Content Include="Image\Common\walkIn.png" />
     <Content Include="Image\log.png" />
     <Content Include="Image\log2.png" />
+    <Content Include="Image\SC9L20115\add.png" />
+    <Content Include="Image\SC9L20115\answering.png" />
+    <Content Include="Image\SC9L20115\background.png" />
+    <Content Include="Image\SC9L20115\button_black.png" />
+    <Content Include="Image\SC9L20115\button_blue.png" />
+    <Content Include="Image\SC9L20115\button_gray.png" />
+    <Content Include="Image\SC9L20115\button_yellow.png" />
     <Content Include="Image\SC9L20115\Car000.png" />
+    <Content Include="Image\SC9L20115\closebtn.png" />
+    <Content Include="Image\SC9L20115\comebackAgain.png" />
+    <Content Include="Image\SC9L20115\complete.png" />
+    <Content Include="Image\SC9L20115\delete.png" />
     <Content Include="Image\SC9L20115\DeleteIcon.png" />
+    <Content Include="Image\SC9L20115\dropdown.png" />
+    <Content Include="Image\SC9L20115\dropdown2.png" />
+    <Content Include="Image\SC9L20115\dropdown3.png" />
+    <Content Include="Image\SC9L20115\faceDel.png" />
     <Content Include="Image\SC9L20115\FaceMore.png" />
+    <Content Include="Image\SC9L20115\hituchi.png" />
+    <Content Include="Image\SC9L20115\hituchiDisable.png" />
+    <Content Include="Image\SC9L20115\hurryup.png" />
+    <Content Include="Image\SC9L20115\infoicon.png" />
+    <Content Include="Image\SC9L20115\infoIconBirthday.png" />
+    <Content Include="Image\SC9L20115\infoIconEcare.png" />
+    <Content Include="Image\SC9L20115\infoIconTodo.png" />
+    <Content Include="Image\SC9L20115\infoIconToku.png" />
+    <Content Include="Image\SC9L20115\newNotified.png" />
     <Content Include="Image\SC9L20115\NonNotifyList.png" />
+    <Content Include="Image\SC9L20115\noNotifyBtn.png" />
+    <Content Include="Image\SC9L20115\noNotifySetting.png" />
+    <Content Include="Image\SC9L20115\noNotifySettingS.png" />
     <Content Include="Image\SC9L20115\NotificationSetting.png" />
+    <Content Include="Image\SC9L20115\printer.png" />
     <Content Include="Image\SC9L20115\PrinterSetting.png" />
+    <Content Include="Image\SC9L20115\PrintIcon.png" />
+    <Content Include="Image\SC9L20115\raitenCountBox.png" />
+    <Content Include="Image\SC9L20115\seach.png" />
+    <Content Include="Image\SC9L20115\search.png" />
+    <Content Include="Image\SC9L20115\setting.png" />
+    <Content Include="Image\SC9L20115\tabHeader.png" />
+    <Content Include="Image\SC9L20115\Update.png" />
+    <Content Include="Image\SC9L20115\waitTime.png" />
     <Content Include="Image\SC9L20121\BtnBefore01.png" />
     <Content Include="Image\SC9L20121\BtnBefore02.png" />
     <Content Include="Image\SC9L20121\BtnNext01.png" />

@@ -1,187 +1,193 @@
 <chip>
     <!-- お客様チップ -->
     <style>
-    :scope {
-        box-sizing: border-box;
-        display: block;
-        overflow: hidden;
-        backface-visibility: hidden;
-    }
-    .L30302-avatar {
-        display: flex;
-        flex: 0 0 auto;
-        height: 100%;
-        margin:0;
-        padding: 0;
-        position: relative;
-        width: auto;
-    }
-    .L30302-right {
-        display: flex;
-        flex-direction: column;
-        flex-grow: 1;
-        justify-content: space-between;
-        margin: 0;
-        padding: 0;
-        width: 100%;
-    }
-    /* 顔写真 */
-    .L30302-face {
-        height: 100%;
-        margin: 0;
-        position: relative;
-    }
-    /* 同伴者顔写真 */
-    .L30302-companion-face {
-        display: block;
-        height: 24px;
-        margin: 1px;
-        padding: 0;
-    }
-    /* 呈茶指示アイコン */
-    .L30302-tea-serving {
-        left: 0px;
-        margin: 0;
-        position: absolute;
-        top: 0px;
-    }
-    .L30302-face-size {
-        flex: 0 1 auto;
-        height: 100%;
-        width: auto;
-        overflow: hidden;
-         max-width: 89px;
-    }
-    .L30302-staff-name {
-        background: rgba(0, 64, 128, 0.5);
-        bottom: 0;
-        color: white;
-        height: auto;
-        position: absolute;
-        right: 0;
-        text-align: center;
-        width: 100%;
-        z-index: 98;
-    }
-    .L30302-blinking {
-        animation: blink-chip 1.0s ease-in-out infinite alternate;
-        -moz-animation: blink-chip 1.0s ease-in-out infinite alternate;
+     :scope {
+         box-sizing: border-box;
+         display: block;
+         overflow: hidden;
+         backface-visibility: hidden;
+     }
+     .L30302-avatar {
+         display: flex;
+         flex: 0 0 auto;
+         height: 100%;
+         margin:0;
+         padding: 0;
+         position: relative;
+         width: auto;
+     }
+     .L30302-right {
+         display: flex;
+         flex-direction: column;
+         flex-grow: 1;
+         justify-content: space-between;
+         margin:0;
+         padding: 0;
+         width: 100%;
+     }
+     /* 顔写真 */
+     .L30302-face {
+         height: 100%;
+         margin: 0;
+         position: relative;
+     }
+     /* 同伴者顔写真 */
+     .L30302-companion-face {
+         display: block;
+         height: 24px;
+         margin: 1px;
+         padding: 0;
+     }
+     /* 呈茶指示アイコン */
+     .L30302-tea-serving {
+         left: 0px;
+         margin: 0;
+         position: absolute;
+         top: 0px;
+     }
+     .L30302-face-size {
+         flex: 0 1 auto;
+         height: 100%;
+         width: auto;
+         overflow: hidden;
+         width: 89px;
+     }
+     .L30302-staff-name {
+         background: rgba(0, 64, 128, 0.5);
+         bottom: 0;
+         color: white;
+         height: auto;
+         position: absolute;
+         right: 0;
+         text-align: center;
+         width: 100%;
+         z-index: 98;
+     }
+     .L30302-blinking {
+         animation: blink-chip 1.0s ease-in-out infinite alternate;
+         -moz-animation: blink-chip 1.0s ease-in-out infinite alternate;
         -webkit-animation: blink-chip 1.0s ease-in-out infinite alternate;
-    }
-    /* 点滅アニメーションをリセット */
-    .reset {
-        animation: none;
-    }
-    @keyframes blink-chip {
-        from { opacity: 1; }
-        to { opacity: 0.3; }
-    }
-    /* 情報 */
-    .L30302-info {
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
-        flex: 0 1 auto;
-        float: none;
-        font-size: 14px;
-        height: 100%;
-        justify-content: space-around;
-        overflow: hidden;
-        position: relative;
-        width: 100%;
-    }
-    /* ステータス表示 */
-    .L30302-status {
-        align-items: center;
-        border-radius: 2px;
-        display: flex;
-        flex-direction: row;
-        float:left;
-        justify-content: center;
-        margin: 0 5px 0 5px;
-        overflow: hidden;
-        padding: 4px;
-        width: 85%;
-    }
-    /* ステータス表示ラベル */
-    .L30302-status-label {
-        flex: 0 0 100%;
-        margin: 0;
-        text-align: center;
-        vertical-align: middle;
-    }
-    /* ステータス正常 */
-    .L30302-status-normal {
-        background: -ms-linear-gradient(right, #3a5a24, #548135, #3a5a24);
-        background: -webkit-linear-gradient(right, #3a5a24, #548135, #3a5a24);
-        background: linear-gradient(right, #3a5a24, #548135, #3a5a24);
-    }
-    /* ステータス遅延 */
-    .L30302-status-delay {
-        background: -ms-linear-gradient(right, #c20000, #fe0000, #c20000);
-        background: -webkit-linear-gradient(right, #c20000, #fe0000, #c20000);
-        background: linear-gradient(right, #c20000, #fe0000, #c20000);
-    }
-    /* ステータス警告 */
-    .L30302-status-warning {
-        background: -ms-linear-gradient(right, #876600, #c29405, #876600);
-        background: -webkit-linear-gradient(right, #876600, #c29405, #876600);
-        background: linear-gradient(right, #876600, #c29405, #876600);
-    }
-    /* ステータス待ち */
-    .L30302-status-wait {
-        background: -ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
-        background: -webkit-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
-        background: linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
-    }
-    /* ステータス完了 */
-    .L30302-status-complete {
-        background: -ms-linear-gradient(right, #808080, #a0a0a0, #808080);
-        background: -webkit-linear-gradient(right, #808080, #a0a0a0, #808080);
-        background: linear-gradient(right, #808080, #a0a0a0, #808080);
-    }
-    /* 情報表示内行 */
-    .L30302-row {
-        align-items: center;
-        display: flex;
-        flex: 1 1 auto;
-        flex-direction: row;
-        height: auto;
-        justify-content: space-between;
-        margin: 1px;
-        padding: 0;
-    }
-    .L30302-name-display-normal {
-        font-size: 14px;
-        padding: 0;
-        /*height: 33%;*/
-    }
-    .L30302-name-display-small {
-        font-size: 12px;
-        padding: 0;
-        /*height: 25%;*/
-    }
-    .L30302-info-icon-area {
-        align-content: center;
-        display: flex;
-        height: 100%;
-        width: 30%;
-    }
-    .L30302-info-icon {
-        align-items: center;
-        display: flex;
-        height: 100%;
-        justify-content: center;
-        margin: 0;
-        padding: 0;
-        width: 25%;
-    }
-    .L30302-info-icon-img {
-        display: flex;
-        margin: 0;
-        padding: 0;
-        width: 100%;
-    }
+     }
+     /* 点滅アニメーションをリセット */
+     .reset {
+         animation: none;
+     }
+     @keyframes blink-chip {
+         from { opacity: 1; }
+         to { opacity: 0.3; }
+     }
+     /* 情報 */
+     .L30302-info {
+         box-sizing: border-box;
+         display: flex;
+         flex-direction: column;
+         flex: 0 1 auto;
+         float: none;
+         font-size: 14px;
+         height: 100%;
+         justify-content: space-around;
+         overflow: hidden;
+         position: relative;
+         width: 100%;
+     }
+     /* ステータス表示 */
+     .L30302-status {
+         align-items: center;
+         border-radius: 2px;
+         display: flex;
+         flex-direction: row;
+         float:left;
+         justify-content: center;
+         margin: 0 5px 0 5px;
+         overflow: hidden;
+         padding: 4px;
+         width: 85%;
+     }
+     /* ステータス表示ラベル */
+     .L30302-status-label {
+         flex: 0 0 100%;
+         margin: 0;
+         text-align: center;
+         vertical-align: middle;
+     }
+     /* ステータス正常 */
+     .L30302-status-normal {
+         background: -ms-linear-gradient(right, #3a5a24, #548135, #3a5a24);
+         background: -webkit-linear-gradient(right, #3a5a24, #548135, #3a5a24);
+         background: linear-gradient(right, #3a5a24, #548135, #3a5a24);
+      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+     }
+     /* ステータス遅延 */
+     .L30302-status-delay {
+         background: -ms-linear-gradient(right, #c20000, #fe0000, #c20000);
+         background: -webkit-linear-gradient(right, #c20000, #fe0000, #c20000);
+         background: linear-gradient(right, #c20000, #fe0000, #c20000);
+         box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+     }
+     /* ステータス警告 */
+     .L30302-status-warning {
+         background: -ms-linear-gradient(right, #876600, #c29405, #876600);
+         background: -webkit-linear-gradient(right, #876600, #c29405, #876600);
+         background: linear-gradient(right, #876600, #c29405, #876600);
+         box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+     }
+     /* ステータス待ち */
+     .L30302-status-wait {
+         background: -ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
+         background: -webkit-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
+         background: linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
+         box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+     }
+     /* ステータス完了 */
+     .L30302-status-complete {
+         background: -ms-linear-gradient(right, #808080, #a0a0a0, #808080);
+         background: -webkit-linear-gradient(right, #808080, #a0a0a0, #808080);
+         background: linear-gradient(right, #808080, #a0a0a0, #808080);
+         box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+     }
+     /* 情報表示内行 */
+     .L30302-row {
+         align-items: center;
+         display: flex;
+         flex: 1 1 auto;
+         flex-direction: row;
+         height: auto;
+         justify-content: space-between;
+         margin: 1px;
+         padding: 0;
+     }
+     .L30302-name-display-normal {
+         font-size: 14px;
+         padding: 0;
+         /*height: 33%;*/
+         padding-left:2px;
+     }
+     .L30302-name-display-small {
+         font-size: 12px;
+         padding: 0;
+         /*height: 25%;*/
+     }
+     .L30302-info-icon-area {
+         align-content: center;
+         display: flex;
+         height: 100%;
+         width: 30%;
+     }
+     .L30302-info-icon {
+         align-items: center;
+         display: flex;
+         height: 100%;
+         justify-content: center;
+         margin: 0;
+         padding: 0;
+         width: 25%;
+     }
+     .L30302-info-icon-img {
+         display: flex;
+         margin: 0;
+         padding: 0;
+         width: 100%;
+     }
     .L30302-info-name {
         align-items: center;
         display: flex;
@@ -208,6 +214,7 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         width: 100%;
+        padding-left:2px;
     }
     </style>
 
@@ -290,22 +297,22 @@
                       style="display: flex; width: 70%;">
                     <!-- 特記事項 -->
                     <div class="L30302-info-icon">
-                       <img if="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/toku.png"
+                        <img if="{visitor.reportsFlag == '1'}" src="{app.pathPrefix}/image/infoIconToku.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 通常警戒 -->
                     <div class="L30302-info-icon">
-                       <img if="{visitor.notesFlag == '1'}" src="image/sc9l30302/Warning1.png"
+                        <img if="{visitor.notesFlag == '1'}" src="{app.pathPrefix}/image/infoicon.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- TODO有無 -->
                     <div class="L30302-info-icon">
-                       <img if="{visitor.todo != '0'}" src="{app.pathPrefix}/image/todo.png"
+                        <img if="{visitor.todo != '0'}" src="{app.pathPrefix}/image/infoIconTodo.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                     <!-- 誕生日 -->
                     <div class="L30302-info-icon">
-                      <img if="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/cake.png"
+                        <img if="{visitor.birthdayFlag == '1'}" src="{app.pathPrefix}/image/infoIconBirthday.png"
                         class="L30302-info-icon-img" draggable="false"/>
                     </div>
                 </div>
@@ -360,43 +367,43 @@
     self.updateAlertStatus = function() {
         var targetDate = self.visitor.hkDate;
         if (app.isTakaoka && self.visitor.statusCode == '20' && self.area.category == '03') {
-      // 高岳での洗車・外出の場合は戻り時間を納期として利用する
-      targetDate = self.visitor.outsideDate;
-      }
+            // 高岳での洗車・外出の場合は戻り時間を納期として利用する
+            targetDate = self.visitor.outsideDate;
+        }
 
-      if (L3Common.isNullOrEmpty(targetDate)) {
-      // 引き渡し予定時間が空の場合は通常表示
-      self.isDelayWarning = false;
-      self.isIncomplete = false;
-      self.visitor.isAlert = false;
-      return;
-      }
+        if (L3Common.isNullOrEmpty(targetDate)) {
+            // 引き渡し予定時間が空の場合は通常表示
+            self.isDelayWarning = false;
+            self.isIncomplete = false;
+            self.visitor.isAlert = false;
+            return;
+        }
 
-      var now = new Date();
-      var deadline = L3Common.toDateFromCSStr(targetDate);
+        var now = new Date();
+        var deadline = L3Common.toDateFromCSStr(targetDate);
 
-      if (now.getTime() >= deadline.getTime()) {
-      // 遅延
-      self.isDelayWarning = false;
-      self.isIncomplete = true;
-      self.visitor.isAlert = self.visitor.isConfirmComplete == '0';
-      }
-      else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
-      // 警告
-      self.isDelayWarning = true;
-      self.isIncomplete = false;
-      self.visitor.isAlert = self.visitor.isConfirmDelay == '0';
-      }
-      else {
-      // 正常
-      self.isDelayWarning = false;
-      self.isIncomplete = false;
-      self.visitor.isAlert = false;
-      }
-      deadline = null;
-      };
+        if (now.getTime() >= deadline.getTime()) {
+            // 遅延
+            self.isDelayWarning = false;
+            self.isIncomplete = true;
+            self.visitor.isAlert = self.visitor.isConfirmComplete == '0';
+        }
+        else if (now.getTime() >= deadline.getTime() - 1000 * 60 * app.delayAlertTime) {
+            // 警告
+            self.isDelayWarning = true;
+            self.isIncomplete = false;
+            self.visitor.isAlert = self.visitor.isConfirmDelay == '0';
+        }
+        else {
+            // 正常
+            self.isDelayWarning = false;
+            self.isIncomplete = false;
+            self.visitor.isAlert = false;
+        }
+        deadline = null;
+    };
 
-      /**
+    /**
       * OUTの表示時間を変換する
       */
       self.cnvOutDispTime = function(tDate){
@@ -416,25 +423,25 @@
           }
       };
       /**
-      * 更新
-      */
-      self.refresh = function() {
-      self.showTable = self.app.areas[self.areaCd].seatAvailableCategory != '0';
-      self.visitor = self.app.getVisitorInfo(self.id, self.no);
-      self.isLoading = self.visitor.isLoading;
+     * 更新
+     */
+    self.refresh = function() {
+        self.showTable = self.app.areas[self.areaCd].seatAvailableCategory != '0';
+        self.visitor = self.app.getVisitorInfo(self.id, self.no);
+        self.isLoading = self.visitor.isLoading;
 
-      // 受付時間
-      self.inTime = L3Common.formatDate(
-      L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
+        // 受付時間
+        self.inTime = L3Common.formatDate(
+            L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
 
-      // 退店予定時間
-      self.outTime = '--:--';
-      // 外出エリアは戻り時間
-      if (self.areaKb == '03') {
-          if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30' && self.visitor.kbOutsideDate == '2') {
-             self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
-          }
-      }
+        // 退店予定時間
+        self.outTime = '--:--';
+        // 外出エリアは戻り時間
+        if (self.areaKb == '03') {
+            if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30' && self.visitor.kbOutsideDate == '2') {
+               self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
+            }
+        }
       else {
         // 外出エリア以外は引渡し時間
         if (self.visitor.uketukeStatus == '30') {
@@ -448,45 +455,45 @@
         }
       }
 
-      if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
-         self.rowFontSize = 'L30302-name-display-normal'
-      }
-      else {
-         self.rowFontSize = 'L30302-name-display-small'
-      }
+        if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
+           self.rowFontSize = 'L30302-name-display-normal'
+        }
+        else {
+           self.rowFontSize = 'L30302-name-display-small'
+        }
 
-      // チップ背景色
-      if (self.visitor.chipType == '1') {
-          self.chipColor = 'L3-Chip-Color-Normal';
-      }
-      else if (self.visitor.chipType == '2') {
-          self.chipColor = 'L3-Chip-Color-Child';
-      }
+        // チップ背景色
+        if (self.visitor.chipType == '1') {
+            self.chipColor = 'L3-Chip-Color-Normal';
+        }
+        else if (self.visitor.chipType == '2') {
+            self.chipColor = 'L3-Chip-Color-Child';
+        }
 
-      // 作業ステータス設定
-      if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
-          self.statusColor = self.getStatusColor(self.visitor.purposeCode);
-          if (self.statusColorTimer != undefined || self.statusColorTimer != null) {
-              window.clearInterval(self.statusColorTimer);
-          }
-          self.statusColorTimer = window.setInterval(function() {
-              var newStatus = self.getStatusColor(self.visitor.purposeCode);
-              if (newStatus != self.statusColor) {
-                  self.statusColor = newStatus;
-                  self.update();
-              }
-              newStatus = null;
-          }, 1000);
-      }
-      else {
-          self.statusColor = 'L30302-status-complete';
-      }
+        // 作業ステータス設定
+        if (!L3Common.isNullOrEmpty(self.visitor.purposeCode)) {
+            self.statusColor = self.getStatusColor(self.visitor.purposeCode);
+            if (self.statusColorTimer != undefined || self.statusColorTimer != null) {
+                window.clearInterval(self.statusColorTimer);
+            }
+            self.statusColorTimer = window.setInterval(function() {
+                var newStatus = self.getStatusColor(self.visitor.purposeCode);
+                if (newStatus != self.statusColor) {
+                    self.statusColor = newStatus;
+                    self.update();
+                }
+                newStatus = null;
+            }, 1000);
+        }
+        else {
+            self.statusColor = 'L30302-status-complete';
+        }
 
-      if (L3Common.isNullOrEmpty(self.visitor.purpose)) {
-         self.visitor.purpose = ' ';
-      }
+        if (L3Common.isNullOrEmpty(self.visitor.purpose)) {
+           self.visitor.purpose = ' ';
+        }
 
-      self.update();
+        self.update();
     };
 
     ///
