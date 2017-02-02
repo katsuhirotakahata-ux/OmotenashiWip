@@ -1,11 +1,29 @@
 ﻿
 /* 画面遷移メニュー固有スタイル */
 
+.header {
+  position: relative;
+  width: 1920px;
+  height: 71px;
+  background: #000000;
+  box-shadow:  0px 5px 5px 0px rgba(35, 28, 26, 0.3);
+  cursor: default;
+}
+.title {
+  font-family: Nobel;
+  color: rgb(255, 255, 255);
+  font-size: 50px;
+  font-weight: 400;
+  text-align: center;
+  text-shadow: none;
+  padding-top: 8px;
+}
 #header-logo {
-  height: 37px;
+  height: 45px;
   margin: 0;
   padding: 0;
-  width: 209px;
+  width:  312px;
+  cursor: pointer;
 }
 
 #header-menu {
@@ -16,50 +34,51 @@
   #header-menu li {
     border: none;
     float: left;
-    height: 38px;
+    height: 45px;
     margin: 0;
     padding: 0;
     position: relative;
-    width: 210px;
+    width: 312px;
+    text-align:left;
   }
 
   #header-menu li ul {
     background-color: none;
     border: none;
     display: none;
-    left: -1px;
     list-style: none;
-    padding: 5px;
     position: absolute;
-    top: 36px;
+    top: 59px;
     width: 500px;
     z-index: 9000;
   }
 
   #header-menu li ul li {
-    border: solid 1px #999;
-    height: 60px;
-    margin: 2px;
+    height: 80px;
     padding: 0;
     width: 500px;
   }
 
   #header-menu li ul li a {
-    background-color: #00f;
-    color: #fff;
+    background-color: #f5f5f5;
+    color:  #000000;
+    font-size:  35px;
+    text-align:  left;
+    transform:  scaleX(1.0061);
     display: inline-block;
-    font-size: 1.3em;
     height: 100%;
     margin: 0;
-    padding: 5px;
+    padding: 17.5px;
     text-decoration: none;
     width: 100%;
   }
+  #header-menu li ul li:nth-child(2n) a {
+    background-color: #ebebeb;
+  }
 
   #header-menu li ul li a:hover {
-    background-color: #66f;
-    color: #333;
-    text-decoration: underline;
+    background-color:  rgb(189, 220, 248);
+    text-decoration: none;
   }
 
 #header-setting-icon {
@@ -78,12 +97,14 @@
   #header-setting li {
     border: none;
     float: right;
-    height: 38px;
+    height: 34px;
     margin: 0;
-    padding: 10px 10px 0 0;
+    padding: 0;
     position: relative;
     text-align: right;
-    width: 400px;
+    font-size: 30px;
+    top: 12px;
+    right: 10px;
   }
 
   #header-setting li ul {
@@ -92,9 +113,8 @@
     display: none;
     left: -100px;
     list-style: none;
-    padding: 5px;
     position: absolute;
-    top: 36px;
+    top: 31px;
     width: 500px;
     z-index: 9000;
   }
