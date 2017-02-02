@@ -186,8 +186,24 @@ namespace Lexus.Omotenashi.L1Biz.Service
                 {
                     LastestUpdateDTO sysLatest = lstUpdateLatest.Where(s => s.CdSrcsys == i).First();
 
-                    // SMB予約の更新日時を採取
-                    sysLatest.DtLastUpdatefrom = sysList.Max(a => a.DTKOSIN) ?? DateTime.Now.ToString();
+                    // 各システムの最終更新日時を採取
+
+                    var sysMaxDt = sysList.Max(a => a.DTKOSIN);
+                    if (string.IsNullOrEmpty(sysMaxDt))
+                    {
+                        sysMaxDt = DateTime.Now.ToString();
+                    }
+                    DateTime? prev = ParseAsDateTime(sysLatest.DtLastUpdatefrom);
+                    DateTime? thisTime = ParseAsDateTime(sysMaxDt);
+
+                    //前回更新日時が今回更新日時と同じ場合
+                    if (prev.HasValue && thisTime.HasValue && prev.Value >= thisTime.Value)
+                    {
+                        //今回更新日時を1秒インクリメントする
+                        thisTime = thisTime.Value.AddSeconds(1);
+                        sysMaxDt = thisTime.Value.ToString("yyyy/MM/dd HH:mm:ss");
+                    }
+                    sysLatest.DtLastUpdatefrom = sysMaxDt;
 
                     // 最新更新日マスタを更新
                     this.DbContext.UpdLastestUpdate.UpdLastestUpdate(sysLatest);
@@ -972,6 +988,21 @@ namespace Lexus.Omotenashi.L1Biz.Service
 
             L0ServiceContext l0Context = new L0ServiceContext(strProgramId);
             l0Context.OmotenashiKokyakuService.CreateUpdate(kokyakuModel, null);
+        }
+
+        /// <summary>
+        /// 引数dtを日時として解釈し変換する
+        /// </summary>
+        /// <param name="dt"></param>
+        /// <returns>変換成功:DateTime,変換不可:null</returns>
+        private DateTime? ParseAsDateTime(string dt)
+        {
+            DateTime result;
+            if (DateTime.TryParse(dt, out result) == false)
+            {
+                return null;
+            }
+            return result;
         }
     }
 }
