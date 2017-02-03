@@ -1,16 +1,21 @@
 ﻿body {
   background-color: #000;
-}
-
-.header {
-  position: relative;
-  width: 1920px;
+  background-repeat: no-repeat;
+  color: white;
+	scrollbar-base-color:#000;
+	scrollbar-face-color:#4a4a4a;
+	scrollbar-track-color:#303030;
+	scrollbar-arrow-color:#c2c2c2;
+	scrollbar-highlight-color:#767676;
+	scrollbar-shadow-color:#767676;
+	scrollbar-3dlight-color:#767676;
+	scrollbar-darkshadow-color:#1c1c1c;
 }
 
 .main {
-  background-color: #595959;
   height: 1020px;
   position: absolute;
-  top: 60px;
+  top: 71px;
   width: 1920px;
+  cursor: default;
 }

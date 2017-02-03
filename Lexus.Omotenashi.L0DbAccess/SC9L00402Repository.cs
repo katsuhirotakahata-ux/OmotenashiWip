@@ -118,6 +118,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("      LEFT JOIN TBAZ018M@AI21J M018 /* 車両付加DB */");
             sql.AppendLine("        ON T05.CD_KAISYA = M018.CD_KAISYA");
             sql.AppendLine("        AND T05.CD_OKYAKU = M018.CD_OKYAKU");
+            sql.AppendLine("        AND T05.CD_NORIKUSI = M018.CD_NORIKUSI");
+            sql.AppendLine("        AND T05.KB_NOSYASYU = M018.KB_NOSYASYU");
+            sql.AppendLine("        AND T05.CD_NOGYOTAI = M018.CD_NOGYOTAI");
             sql.AppendLine("        AND T05.NO_NOSEIRI = M018.NO_NOSEIRI");
             sql.AppendLine("      LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
             sql.AppendLine("        ON P008.CD_KAISYA = M201.CD_KAISYA");
@@ -217,6 +220,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   LEFT JOIN TBAZ018M@AI21J M018 /* 車両付加DB */ ");
             sql.AppendLine("     ON T05.CD_KAISYA = M018.CD_KAISYA ");
             sql.AppendLine("     AND T05.CD_OKYAKU = M018.CD_OKYAKU ");
+            sql.AppendLine("     AND T05.CD_NORIKUSI = M018.CD_NORIKUSI");
+            sql.AppendLine("     AND T05.KB_NOSYASYU = M018.KB_NOSYASYU");
+            sql.AppendLine("     AND T05.CD_NOGYOTAI = M018.CD_NOGYOTAI");
             sql.AppendLine("     AND T05.NO_NOSEIRI = M018.NO_NOSEIRI ");
             sql.AppendLine("   LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */ ");
             sql.AppendLine("     ON P008.CD_KAISYA = M201.CD_KAISYA ");
@@ -450,6 +456,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("  LEFT JOIN TBAZ018M@AI21J M018 /* 車両付加DB */");
             sql.AppendLine("    ON T05.CD_KAISYA = M018.CD_KAISYA");
             sql.AppendLine("    AND T05.CD_OKYAKU = M018.CD_OKYAKU");
+            sql.AppendLine("    AND T05.CD_NORIKUSI = M018.CD_NORIKUSI");
+            sql.AppendLine("    AND T05.KB_NOSYASYU = M018.KB_NOSYASYU");
+            sql.AppendLine("    AND T05.CD_NOGYOTAI = M018.CD_NOGYOTAI");
             sql.AppendLine("    AND T05.NO_NOSEIRI = M018.NO_NOSEIRI");
             sql.AppendLine("  LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */");
             sql.AppendLine("    ON P008.CD_KAISYA = M201.CD_KAISYA");
@@ -614,6 +623,9 @@ namespace Lexus.Omotenashi.L0DbAccess
             sql.AppendLine("   LEFT JOIN TBAZ018M@AI21J M018 /* 車両付加DB */ ");
             sql.AppendLine("     ON T05.CD_KAISYA = M018.CD_KAISYA ");
             sql.AppendLine("     AND T05.CD_OKYAKU = M018.CD_OKYAKU ");
+            sql.AppendLine("     AND T05.CD_NORIKUSI = M018.CD_NORIKUSI");
+            sql.AppendLine("     AND T05.KB_NOSYASYU = M018.KB_NOSYASYU");
+            sql.AppendLine("     AND T05.CD_NOGYOTAI = M018.CD_NOGYOTAI");
             sql.AppendLine("     AND T05.NO_NOSEIRI = M018.NO_NOSEIRI ");
             sql.AppendLine("   LEFT JOIN TBV0201M@AI21J M201 /* 共通店舗DB */ ");
             sql.AppendLine("     ON P008.CD_KAISYA = M201.CD_KAISYA ");

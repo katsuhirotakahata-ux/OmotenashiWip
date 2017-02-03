@@ -66,8 +66,6 @@
                 @for (int i = 20; i > 0; i--)
                 {
                   <tr>
-                    <td class="graph-left-space"></td>
-                    <td class="graph-y-axis"></td>
                     @for (int t = 0; t < @Model.Items.Count - 1; t++)
                     {
                       <td class="graph-cell @Model.GetItemClass(t, i)"></td>
