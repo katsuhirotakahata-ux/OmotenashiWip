@@ -212,7 +212,6 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("    AND T1.CD_GCAMERA = T2.CD_GCAMERA ");
                 sql.AppendLine("   LEFT JOIN TVWL224V T3 ");
                 sql.AppendLine("     ON T3.CD_KAISYA = T1.CD_KAISYA ");
-                sql.AppendLine("    AND T3.CD_TENPO = T1.CD_TENPO ");
                 sql.AppendLine("    AND T3.CD_SYAIN = T1.CD_UKESYA ");
                 sql.AppendLine("   LEFT JOIN TVWL101T T4 ");
                 sql.AppendLine("     ON T1.CD_YOYAKU = T4.CD_YOYAKU  ");
