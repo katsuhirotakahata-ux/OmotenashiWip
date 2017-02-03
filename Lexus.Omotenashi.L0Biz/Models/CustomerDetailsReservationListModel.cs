@@ -46,6 +46,12 @@ namespace Lexus.Omotenashi.L0Biz.Models
         public decimal CdRtt { get; set; }
 
         /// <summary>
+        /// 予約時間入力表示間隔
+        /// </summary>
+        [JsonProperty(PropertyName = "timeInterval")]
+        public int TimeInterval { get; set; }
+
+        /// <summary>
         /// 来店目的リスト
         /// </summary>
         [JsonProperty(PropertyName = "mokutekiList")]
