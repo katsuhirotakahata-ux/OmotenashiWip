@@ -726,6 +726,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             DbContext.Visitor.InsertStaffSchedule(ck.KaisyaCd, ck.TenpoCd, dto);
             //DbContext.Insert<StaffScheduleT_DTO>(dto, false, DbContext.TransactionHolder.Transaction);
 
+
             return ReturnCode.SUCCESS;
         }
 

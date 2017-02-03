@@ -9,7 +9,7 @@
          align-items: center;
          display: flex;
          flex-direction: row;
-         height: 52px;
+         height: 50.6px;
          justify-content: flex-start;
          overflow: hidden;
          width: auto;

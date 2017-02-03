@@ -21,6 +21,9 @@
         width: 100%;
     }
     .L30302-sc-title-area {
+        background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+        background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+        background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
         background-image: -moz-linear-gradient( -90deg, rgb(3,66,114) 0%, rgb(4,56,95) 12%, rgb(4,45,76) 100%);
         background-image: -webkit-linear-gradient( -90deg, rgb(3,66,114) 0%, rgb(4,56,95) 12%, rgb(4,45,76) 100%);
         background-image: -ms-linear-gradient( -90deg, rgb(3,66,114) 0%, rgb(4,56,95) 12%, rgb(4,45,76) 100%);
@@ -41,7 +44,7 @@
        margin: 0;
     }
     .L30302-staffs-outer {
-        height: 698px;
+        height: 682px;
         overflow: hidden;
         width: 300px;
     }

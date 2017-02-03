@@ -2116,7 +2116,7 @@ var selectId = '';
                         (/all|right/.test(cornerClass) && row === 0 ? (isRTL ? prev : next) : '') +
                         this._generateMonthYearHeader(inst, drawMonth, drawYear, minDate, maxDate,
                         row > 0 || col > 0, monthNames, monthNamesShort) + // draw month headers
-                        '</div><table class="ui-datepicker-calendar"><thead>' +
+                        '</div><div class="ui-datepicker-calendar-box"><table class="ui-datepicker-calendar"><thead>' +
                         '<tr>';
                     thead =
                         (showWeek ? '<th class="">' + this._get(inst, 'weekHeader') + '</th>' : '');
@@ -2200,7 +2200,7 @@ var selectId = '';
                         drawMonth = 0;
                         drawYear++;
                     }
-                    calender += '</tbody></table>' + (isMultiMonth ? '</div>' +
+                    calender += '</tbody></table></div>' + (isMultiMonth ? '</div>' +
                                 ((numMonths[0] > 0 && col === numMonths[1] - 1) ?
                                 '<div class="ui-datepicker-row-break"></div>' : '') : '');
                     group += calender;
