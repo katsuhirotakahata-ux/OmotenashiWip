@@ -1,13 +1,14 @@
 <area-chip>
     <style>
     :scope {
-        margin: 8px;
+        margin: 8px 8px 0 8px;
         width: 356px;
     }
     .L30402-area-chip {
         align-items: center;
         border-radius: 5px;
-        background-color: rgba(0, 0, 0, 0.7);
+        /*background-color: rgba(0, 0, 0, 0.7);*/
+        background-image: -ms-linear-gradient(top, rgba(50,50,50,1) 0%, rgba(0,0,0,1) 100%);
         color: white;
         display: flex;
         flex: 0 0 auto;
@@ -26,15 +27,15 @@
     }
 
     .L30402-capacity-normal {
-        background-color: gray;
+        background-image: -ms-linear-gradient(top, rgba(100,100,100,1) 0%, rgba(50,50,50,1) 100%);
     }
 
     .L30402-capacity-warning {
-        background-color: gold;
+        background-color: #928D00;
     }
 
     .L30402-capacity-over {
-        background-color: red;
+        background-color: #9F2424;
     }
 
     .L30402-redirect-list {

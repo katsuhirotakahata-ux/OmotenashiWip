@@ -191,12 +191,12 @@ var L30402Model;
          * 配列の内容を同期
          * @param {Array.<Object>} src - 同期元配列
          * @param {Array.<Object>} dst - 同期先配列
-         * @param {string} pk - 配列内の要素を一意に特定するプロパティ名
+         * @param {function} eql - 同一ID判定処理
          */
-        self._syncList = function(src, dst, pk) {
+        self._syncList = function(src, dst, eql) {
             for (var i = 0; i < src.length; i++) {
                 var c = dst.find(function(elm, index, array) {
-                    return elm[pk] == src[i][pk];
+                    return eql(elm, src[i]);
                 });
                 if (c == null) {
                     // 存在しないものを追加
@@ -212,13 +212,20 @@ var L30402Model;
 
             for (var i = 0; i < dst.length; i++) {
                 var c = src.find(function(elm, index, array) {
-                    return elm[pk] == dst[i][pk];
+                    return eql(elm, dst[i]);
                 });
                 // 削除を反映
                 if (c == null) {
                     dst.splice(i, 1);
                 }
             }
+        };
+
+        /**
+         * 車両チップのキー一致判定処理
+         */
+        self._isEqlCar = function(a, b) {
+            return a.carId == b.carId;
         };
 
         /**
@@ -231,7 +238,7 @@ var L30402Model;
                 for(var key in res) {
                     var resList = res[key];
                     var dstList = self.app.areas[key].carList;
-                    self._syncList(resList, dstList, 'carId');
+                    self._syncList(resList, dstList, self._isEqlCar);
                 }
                 $.each(areas, function (index, item) {
                     self.app.ev.trigger('UpdateCarList', item);
@@ -243,7 +250,7 @@ var L30402Model;
                 if (dl == areas[i]) {
                     var q = L3Common.post(L30402Model.API.GetDeliveredData);
                     q.done(function (res) {
-                        self._syncList(res, app.areas[dl].carList, 'carId');
+                        self._syncList(res, app.areas[dl].carList, self._isEqlCar);
                         self.app.ev.trigger('UpdateCarList', dl);
                     });
                     return $.when(p, q);
@@ -293,7 +300,7 @@ var L30402Model;
         self.updateKaisoList = function() {
             var p = L3Common.post(L30402Model.API.GetKaisoList);
             p.done(function (res) {
-                self._syncList(res, self.app.redirects, 'carId');
+                self._syncList(res, self.app.redirects, self._isEqlCar);
                 self.app.ev.trigger('UpdateRedirectList');
             });
             return p;

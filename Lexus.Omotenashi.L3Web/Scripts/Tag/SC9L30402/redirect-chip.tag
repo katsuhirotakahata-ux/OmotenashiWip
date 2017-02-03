@@ -2,7 +2,8 @@
     <style>
     :scope .L30402-redirect-chip {
         border-radius: 5px;
-        background-color: rgba(0, 0, 0, 0.7);
+        /*background-color: rgba(0, 0, 0, 0.7);*/
+        background-image: -ms-linear-gradient(top, rgba(50,50,50,1), rgba(0,0,0,1));
         color: white;
         display: flex;
         flex-direction: column;

@@ -45,10 +45,22 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// </summary>
         private string funcName { get; set; }
 
+        private Stopwatch _swTime = null;
         /// <summary>
         /// 処理時間計測用
         /// </summary>
-        private Stopwatch swTime { get; set; }
+        private Stopwatch swTime
+        {
+            get
+            {
+                if (_swTime == null)
+                {
+                    // ストップウォッチの初期化
+                    _swTime = Stopwatch.StartNew();
+                }
+                return _swTime;
+            }
+        }
 
         /// <summary>
         /// コンストラクタ
@@ -61,12 +73,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
             this.SettingMaster = new List<SettingMasterModel>();
 
             // 処理キーを生成する
-            Random cRandom = new System.Random();
+            Random cRandom = new System.Random((int)DateTime.Now.Ticks);
             uKey = cRandom.Next(99999999);
-
-            // ストップウォッチの初期化
-            swTime = Stopwatch.StartNew();
-            swTime.Reset();
         }
 
         #region "ストップウォッチ処理"
@@ -74,7 +82,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// ストップウォッチの計測開始
         /// </summary>
         public string StopWatchStart(string refrection, string arg = "") {
-            swTime = Stopwatch.StartNew();
+            swTime.Reset();
             funcName = refrection;
             return string.Format("{0},{1}, Begin. {2}", uKey, funcName, arg == "" ? "" : "arg:" + arg);
         }

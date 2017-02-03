@@ -209,6 +209,21 @@ namespace Lexus.Omotenashi.L3Biz.Models
         };
 
         /// <summary>
+        /// 会社コード
+        /// </summary>
+        public string CdKaisya { get; set; }
+
+        /// <summary>
+        /// 店舗コード
+        /// </summary>
+        public string CdTenpo { get; set; }
+
+        /// <summary>
+        /// 固定エリア駐車場エリアコード
+        /// </summary>
+        public string FixedAreaCode { get; set; }
+
+        /// <summary>
         /// 外出エリアの店内エリアコード
         /// </summary>
         public string OutSideAreaCd { get; set; }

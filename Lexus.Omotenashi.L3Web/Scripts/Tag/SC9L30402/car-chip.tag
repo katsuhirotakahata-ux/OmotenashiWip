@@ -4,6 +4,10 @@
     }
 
     .L30402-car-chip {
+        border-color: gray;
+        border-width: 2px;
+        border-style: solid;
+        background-image: -ms-linear-gradient(top, rgba(97,97,97,1) 0%, rgba(51,51,51,1) 100%);
         background-color: rgba(0, 0, 0, 0.7);
         border-radius: 5px;
         color: white;
@@ -17,47 +21,50 @@
     }
 
     .L30402-status {
+        border-style: ridge;
+        border-width: 4px;
+        border-color: gray;
+        color: black;
         align-items: center;
         border-radius: 5px;
         display: flex;
         flex: 1 0 auto;
-        height: 100%;
         justify-content: center;
-        margin: 4px;
         width: 75%;
         overflow: hidden;
-        padding: 4px;
+        margin: 4px;
     }
 
     .L30402-car-chip-status-wait {
-        background-color: royalblue;
+        background-color: #77B0F2;
     }
 
     .L30402-car-chip-status-normal {
-        background-color: green;
+        background-color: #71DF57;
     }
 
     .L30402-car-chip-status-complete {
-        background-color: dimgray;
+        background-color: #696969;
     }
 
     .L30402-car-chip-status-warning {
-        background-color: gold;
+        background-color: #DCD74E;
     }
 
     .L30402-car-chip-status-alert {
-        background-color: red;
+        background-color: #F96B6B;
     }
 
-    .L30402-circle {
-        border-radius: 50%;
-        border-color: white;
+    .L30402-delivery {
+        align-items: center;
+        background-image: -ms-linear-gradient(rgba(100, 100, 100, 1) 0%, rgba(0, 0, 0, 1) 100%);
+        border-radius: 3px;
+        border-color: gray;
         border-width: 1px;
         border-style: solid;
-        height: 32px;
+        display: flex;
+        justify-content: center;
         margin: 4px;
-        padding: 4px;
-        width: 32px;
     }
 
     .L30402-text-omit {
@@ -93,7 +100,11 @@
     }
 
     .L30402-font-very-large {
-        font-size: 39px;
+        font-size: 28px;
+    }
+
+    .L30402-delivery-lbl {
+        flex: 1 0 auto;
     }
 
     @keyframes focus {
@@ -109,9 +120,9 @@
         ondragleave="{onDragLeave}"
         onclick="{onClick}"
         style="width: {opts.width};">
-        <div class="L30402-row" style="align-items: flex-end;">
-            <span class="L30402-font-small L30402-atom">{carModel}</span>
-            <span class="L30402-font-small L30402-atom">{carColor}</span>
+        <div class="L30402-row" style="align-items: flex-end; justify-content: space-between;">
+            <span class="L30402-font-normal L30402-atom">{carModel}</span>
+            <span class="L30402-font-normal L30402-atom">{carColor}</span>
             <span class="L30402-font-large L30402-atom">{carNo}</span>
         </div>
         <!-- 名義人同一 -->
@@ -130,15 +141,15 @@
             </div>
         </div>
         <div class="L30402-row">
-            <span class="L30402-font-small L30402-atom">{date}</span>
-            <span class="L30402-font-small L30402-atom">{time}</span>
+            <span class="L30402-font-normal L30402-atom">{date}</span>
+            <span class="L30402-font-normal L30402-atom">{time}</span>
         </div>
         <div class="L30402-row">
             <div class="L30402-status {getStatusColorClass(workStatusCode)}">
-                <span class="L30402-font-normal L30402-text-omit">{purpose}</span>
+                <span class="L30402-font-large L30402-text-omit">{purpose}</span>
             </div>
-            <div class="L30402-flex-center L30402-circle">
-                <div show="{!L3Common.isNullOrEmpty(status)}" class="L30402-font-large">{status}</div>
+            <div class="L30402-delivery">
+                <div show="{!L3Common.isNullOrEmpty(status)}" class="L30402-delivery-lbl L30402-font-large">{status}</div>
             </div>
         </div>
     </div>

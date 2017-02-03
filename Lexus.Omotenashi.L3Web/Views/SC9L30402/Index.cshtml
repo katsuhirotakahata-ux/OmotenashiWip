@@ -33,9 +33,9 @@
     <script src="@revisionize("~/Scripts/tag/SC9L30402/redirect-chip.tag")" type="riot/tag"></script>
 
     <script>
-        L30402Model.Setting.CdKaisya = '@ViewBag.CdKaisya';
-        L30402Model.Setting.CdTenpo = '@ViewBag.CdTenpo';
-        L30402Model.Setting.FixedAreaCode = '@ViewBag.FixedAreaCode';
+        L30402Model.Setting.CdKaisya = '@Model.CdKaisya';
+        L30402Model.Setting.CdTenpo = '@Model.CdTenpo';
+        L30402Model.Setting.FixedAreaCode = '@Model.FixedAreaCode';
         L30402Model.Setting.OutsideAreaCode = '@Model.OutSideAreaCd';
         L30402Model.Setting.RttId = '@ViewBag.RttID';
         L30402Model.Setting.ChipNo = '@ViewBag.ChipNo';
@@ -92,7 +92,7 @@
         </div>
         <!-- 固定エリア -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 18.5%;">
-            <car-chip-list area="@ViewBag.FixedAreaCode" width="432" fix="true"/>
+            <car-chip-list area="@Model.FixedAreaCode" width="432" fix="true"/>
         </div>
         <!-- 回送車 -->
         <div class="L3-Drop-Shadow L30402-area-panel" style="width: 15%;">
