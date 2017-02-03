@@ -22,6 +22,12 @@ namespace Lexus.Omotenashi.L1DbAccess.DTO
         public string CdTenpo { get; set; }
 
         /// <summary>
+        /// 他シスコード
+        /// </summary>
+        [Column("CD_SRCSYS")]
+        public int CdSrcsys { get; set; }
+
+        /// <summary>
         /// 予約最新更新日自
         /// </summary>
         [Column("DT_LASTUPDATE_FROM")]

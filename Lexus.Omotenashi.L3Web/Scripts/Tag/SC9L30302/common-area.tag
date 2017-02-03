@@ -34,61 +34,61 @@
       z-index: 0;
       }
       .L30302-title-color-green {
-      background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -moz-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
-      background-image: -webkit-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
-      background-image: -ms-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
+          background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+          background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+          background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+          background-image: -moz-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
+          background-image: -webkit-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
+          background-image: -ms-linear-gradient( -90deg, rgb(4,88,4) 0%, rgb(2,70,2) 12%, rgb(0,51,0) 100%);
       }
       .L30302-title-color-black {
-      background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-      background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-      background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
-      background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+          background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+          background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+          background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+          background-image: -moz-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+          background-image: -webkit-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
+          background-image: -ms-linear-gradient( -90deg, rgb(95,95,95) 0%, rgb(63,63,63) 12%, rgb(30,30,30) 100%);
       }
       .L30302-back-gray {
-      border-style: solid;
-      border-width: 2px;
-      border-color: rgba(255, 255, 255, 0.3);
-      background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
-      background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+          border-style: solid;
+          border-width: 2px;
+          border-color: rgba(255, 255, 255, 0.3);
+          background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+          background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
+          background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.3) 0%, rgba(152,152,152,0.3) 45%, rgba(208,208,208,0.3) 70%);
       }
       .L30302-back-black {
-      border-style: solid;
-      border-width: 2px;
-      border-color: rgba(255, 255, 255, 0.3);
-      background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
-      background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
+          border-style: solid;
+          border-width: 2px;
+          border-color: rgba(255, 255, 255, 0.3);
+          background-image: -moz-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
+          background-image: -webkit-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
+          background-image: -ms-linear-gradient( 90deg, rgba(95,95,95,0.1) 0%, rgba(152,152,152,0.1) 45%, rgba(208,208,208,0.1) 70%);
       }
       /* カメラアイコン */
       .L30302-camera {
-      <!--青のビデオアイコン-->
-      border-style: solid;
-      border-width: 1px;
-      border-color: rgb(0, 59, 79);
-      background-image: -moz-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
-      background-image: -webkit-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
-      background-image: -ms-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
-      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 1),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.81);
-      <!--黒のビデオアイコン-->
-      <!--background: #235081;-->
-        border-radius: 5px;
-        color: white;
-        display: inline-block;
-        float: left;
-        font-size: 18px;
-        height: 30px;
-        left: 0;
-        margin: 0;
-        padding: 6px;
-        position: relative;
-        text-align: center;
-        z-index: 2;
+          <!--青のビデオアイコン-->
+          border-style: solid;
+          border-width: 1px;
+          border-color: rgb(0, 59, 79);
+          background-image: -moz-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
+          background-image: -webkit-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
+          background-image: -ms-linear-gradient( 90deg, rgba(75,116,185, 0.75) 0%, rgba(0,79,162, 0.75) 11%, rgba(0,91,170, 0.75) 36%, rgba(0,104,179, 0.75) 91%);
+          box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 1),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.81);
+          <!--黒のビデオアイコン-->
+          <!--background: #235081;-->
+          border-radius: 5px;
+          color: white;
+          display: inline-block;
+          float: left;
+          font-size: 18px;
+          height: 30px;
+          left: 0;
+          margin: 0;
+          padding: 6px;
+          position: relative;
+          text-align: center;
+          z-index: 2;
     }
     .L30302-camera-img {
         height: 100%;
@@ -623,7 +623,10 @@ self.refresh = function() {
         }
     });
 
-    self.visitors.sort(self._comp);
+    // 来店と外出エリアはサーバーの並び替えを正とする
+    if ((self.area.category != '02') && (self.area.category != '03')){
+       self.visitors.sort(self._comp);
+    }
     // 行単位にデータを整理(呈茶指示フラグが変更される可能性がある為毎回実行する)
     self.rows = self.initScrollIndex(self.visitors);
     // エリア内の警告数

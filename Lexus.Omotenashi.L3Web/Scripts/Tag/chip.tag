@@ -50,7 +50,7 @@
          height: 100%;
          width: auto;
          overflow: hidden;
-         width: 80px;
+         width: 89px;
      }
      .L30302-staff-name {
          background: rgba(0, 64, 128, 0.5);
@@ -66,7 +66,7 @@
      .L30302-blinking {
          animation: blink-chip 1.0s ease-in-out infinite alternate;
          -moz-animation: blink-chip 1.0s ease-in-out infinite alternate;
-         -webkit-animation: blink 1.0s ease-in-out infinite alternate;
+        -webkit-animation: blink-chip 1.0s ease-in-out infinite alternate;
      }
      /* 点滅アニメーションをリセット */
      .reset {
@@ -122,28 +122,28 @@
          background: -ms-linear-gradient(right, #c20000, #fe0000, #c20000);
          background: -webkit-linear-gradient(right, #c20000, #fe0000, #c20000);
          background: linear-gradient(right, #c20000, #fe0000, #c20000);
-     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+         box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* ステータス警告 */
      .L30302-status-warning {
          background: -ms-linear-gradient(right, #876600, #c29405, #876600);
          background: -webkit-linear-gradient(right, #876600, #c29405, #876600);
          background: linear-gradient(right, #876600, #c29405, #876600);
-      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+         box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* ステータス待ち */
      .L30302-status-wait {
          background: -ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
          background: -webkit-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
          background: linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);
-      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+         box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* ステータス完了 */
      .L30302-status-complete {
          background: -ms-linear-gradient(right, #808080, #a0a0a0, #808080);
          background: -webkit-linear-gradient(right, #808080, #a0a0a0, #808080);
          background: linear-gradient(right, #808080, #a0a0a0, #808080);
-      box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
+         box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35),inset 0px 1px 0px 0px rgba(255, 255, 255, 0.06);
      }
      /* 情報表示内行 */
      .L30302-row {
@@ -281,7 +281,7 @@
                     </div>
                     <div class="L30302-row {rowFontSize}">
                         <span>IN) {inTime}</span>
-                        <span>OUT) {outTime}</span>
+                        <span>{areaKb != '03' ? 'OUT' : 'BACK'}) {outTime}</span>
                     </div>
                 </div>
             </div>
@@ -404,6 +404,25 @@
     };
 
     /**
+      * OUTの表示時間を変換する
+      */
+      self.cnvOutDispTime = function(tDate){
+          var cnvDate = L3Common.toDateFromCSStr(tDate);
+          var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
+          var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
+
+          cnvData = null;
+          if (dispTime != today ){
+              dispTime = null;
+              today = null;
+              return L3Common.formatDate(cnvDate, 'MM/dd');
+          } else {
+              dispTime = null;
+              today = null;
+              return L3Common.formatDate(cnvDate, 'hh:mm');
+          }
+      };
+      /**
      * 更新
      */
     self.refresh = function() {
@@ -416,37 +435,25 @@
             L3Common.toDateFromCSStr(self.visitor.entryDate), 'hh:mm');
 
         // 退店予定時間
-        if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30') {
-        
-            var cnvDate = L3Common.toDateFromCSStr(self.visitor.outsideDate);
-            var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
-            var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
-            
-            if (dispTime > today){
-              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
-            } else {
-              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
+        self.outTime = '--:--';
+        // 外出エリアは戻り時間
+        if (self.areaKb == '03') {
+            if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.uketukeStatus == '30' && self.visitor.kbOutsideDate == '2') {
+               self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
             }
-            cnvData = null;
-            dispTime = null;
-            today = null;
-        } else if (!L3Common.isNullOrEmpty(self.visitor.hkDate)) {
-        
-            var cnvDate = L3Common.toDateFromCSStr(self.visitor.hkDate);
-            var dispTime = parseInt(L3Common.formatDate(cnvDate, 'yyyyMMdd'));
-            var today = parseInt(L3Common.formatDate(new Date(), 'yyyyMMdd'));
-            
-            if (dispTime > today){
-              self.outTime = L3Common.formatDate(cnvDate, 'MM/dd');
-            } else {
-              self.outTime = L3Common.formatDate(cnvDate, 'hh:mm');
-            }
-            cnvData = null;
-            dispTime = null;
-            today = null;
-        } else {
-            self.outTime = '--:--';
         }
+      else {
+        // 外出エリア以外は引渡し時間
+        if (self.visitor.uketukeStatus == '30') {
+          if (!L3Common.isNullOrEmpty(self.visitor.outsideDate) && self.visitor.kbOutsideDate == '1'){
+            self.outTime =self.cnvOutDispTime(self.visitor.outsideDate);
+          }else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+            self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
+          }
+        } else if(!L3Common.isNullOrEmpty(self.visitor.hkDate)){
+          self.outTime =self.cnvOutDispTime(self.visitor.hkDate);
+        }
+      }
 
         if (self.visitor.same == '1' || self.visitor.newFlag == '1') {
            self.rowFontSize = 'L30302-name-display-normal'
@@ -560,6 +567,7 @@
     self.id = opts.rttid;       // 来店通知ID
     self.no = opts.chipno;      // チップNo
     self.areaCd = opts.areacd;  // エリアコード
+    self.areaKb = self.app.areas[opts.areacd].category // エリア区分
     self.visitor = self.app.getVisitorInfo(self.id, self.no);
 
     /// イベントハンドラ
