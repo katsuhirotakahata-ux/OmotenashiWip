@@ -681,7 +681,7 @@
             arg = null;
             result = null;
         }
-    });
+    };
 
     // 来店と外出エリアはサーバーの並び替えを正とする
     if ((self.area.category != '02') && (self.area.category != '03')){
@@ -697,87 +697,13 @@
     self.updateScroll();
     // 再描画
     self.update();
-};
 
-///
+    ///
 
-// optsからメンバー変数に値を格納
-if (L3Common.isNullOrEmpty(opts.tarea) || opts.tarea == '')
-    return;
-self.areaCd = opts.tarea;
-self.category = opts.category;   // 店内エリア区分:店内エリアのコード値
-self.area = self.app.areas[self.areaCd];
-self.name = self.area.name;
-self.maxHeight = 490 * self.area.rowSpan + (self.area.rowSpan - 1) * 10;
-self.isLoading = self.area.isLoading;
+    self.on('updated', function(e) {
+        self.updateScroll();
+    });
 
-// タイトル背景色設定
-switch(self.area.category) {
-    case '01':
-        // 汎用エリア
-        self.backColor = 'L30302-back-gray';
-        self.titleColor = 'L30302-title-color-black';
-        break;
-    case '02':
-        // 受付済
-        self.backColor = 'L30302-back-black';
-        self.titleColor = 'L30302-title-color-green';
-        break;
-    case '03':
-        // 外出中
-        self.backColor = 'L30302-back-gray';
-        self.titleColor = 'L30302-title-color-black';
-        break;
-    default:
-        // その他
-        self.backColor = 'L30302-back-gray';
-        self.titleColor = 'L30302-title-color-black';
-    break;
-}
-
-// エリア内に表示する行数
-if (self.area.category != '02' &&
-    self.area.category != '03') {
-    self.rowNums = self.area.rowSpan * 2 + Math.max(0, (self.area.rowSpan - 2));
-}
-else {
-    self.rowNums = 3;
-    self.columnSpan = 1;
-}
-
-// 各チップのサイズ(%)
-self.visitorWidth = 310 * self.area.columnSpan;
-// スクロールボタン表示
-self.isScrollUp = self.getScrollUp();
-self.isScrollDown = self.getScrollDown();
-
-// 再描画
-self.refresh();
-
-/**
- * イベントハンドラ
- */
-
-self.onScroll = function(e) {
-    self.updateScroll();
-};
-
-self.on('updated', function(e) {
-    self.updateScroll();
-});
-
-/**
- * ドロップイベント
- */
-self._onDrop = function(eventArg) {
-    eventArg.preventUpdate = true;
-
-    if (self.isLoading) {
-        eventArg.dataTransfer.dropEffect = 'none';
-        return;
-    }
-}
-    
     /**
      * ドラッグへの対応
      */

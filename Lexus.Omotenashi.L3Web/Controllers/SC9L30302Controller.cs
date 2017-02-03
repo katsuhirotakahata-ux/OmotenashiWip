@@ -353,7 +353,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 outsideInfo.ChipNo = Decimal.Parse(chipNo);
                 outsideInfo.CstmrCd = Decimal.Parse(cstmrId);
                 outsideInfo.ExistKbn = "1";
-                var ret = Context.SC9L30302.RegistOutside(CommonKey, outsideInfo);
 
                 // 納車
                 RegistDeliveredCar veDelivery = new RegistDeliveredCar();
@@ -365,7 +364,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // 車両のステータスを取得する
                 if (kbRChip == "1")
                 {
-                    var veStatus = Context.SC9L30302.GetVehicleNousyaStatus(ck, outsideInfo.RttCd, idvehicle);
+                    var veStatus = Context.SC9L30302.GetVehicleNousyaStatus(CommonKey, outsideInfo.RttCd, idvehicle);
                     switch (veStatus)
                     {
                         case 1:   // ポップアップ表示 - 変更しない
@@ -384,7 +383,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     nousya = false;
                 }
 
-                var ret = Context.SC9L30302.RegistOutside(ck, outsideInfo, veDelivery, nousya);
+                var ret = Context.SC9L30302.RegistOutside(CommonKey, outsideInfo, veDelivery, nousya);
                 
                 return Json(ret);
             });
@@ -700,8 +699,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         {
             var func = new Func<ActionResult>(() =>
             {
-                var ck = CreateCommonKey();
-                var ret = Context.SC9L30302.GetVehicleNousyaStatus(ck,rtt,vcl);
+                var ret = Context.SC9L30302.GetVehicleNousyaStatus(CommonKey,rtt,vcl);
                 if (ret == 1)             // ポップアップ表示
                 {
                     return Json(true);
