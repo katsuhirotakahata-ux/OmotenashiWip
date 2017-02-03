@@ -37,6 +37,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private INotifyVisitService _NotifyVisitService;
         private ISendNotifyUpdateCustomerInfoService _sendNotifyUpdateCustomerInfo;
         private IECareService _ECareService;
+        private IIC9L00303Service _IC9L00303Service;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -231,6 +232,13 @@ namespace Lexus.Omotenashi.L0Biz.Service
             get { return _ECareService ?? (_ECareService = new ECareService(this)); }
         }
 
+        /// <summary>
+        /// iBeacon設定取得サービスを取得する
+        /// </summary>
+        public IIC9L00303Service IC9L00303Service
+        {
+            get { return _IC9L00303Service ?? (_IC9L00303Service = new IC9L00303Service((L0ServiceContext)this)); }
+        }
         #endregion
     }
 }
