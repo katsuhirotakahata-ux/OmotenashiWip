@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Index(string NoNoseiri)
         {
             CommonKey ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchStart(System.Reflection.MethodBase.GetCurrentMethod().Name, "NoNoseiri:" + NoNoseiri));
 
             try
             {
@@ -75,7 +75,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchEnd());
             return View(Model);
         }
 

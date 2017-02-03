@@ -61,8 +61,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns>車両検索結果一覧モデル</returns>
         public SC9L30405Model GetViechleInfo(CommonKey ck, string NoNoseiri)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
             /* 入力チェック */
             // 会社コード
             if (string.IsNullOrEmpty(ck.KaisyaCd))
@@ -81,7 +79,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
 
             // 車輌検索一覧情報の取得
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetViechleInfo"));
+            Log.Trace(ck.StopWatchProgress("SearchVehicle"));
             IEnumerable<SC9L30402_DTO.VehicleData> dtoList = DbContext.L3VehicleRepository.SearchVehicle(ck.KaisyaCd, ck.TenpoCd, NoNoseiri);
 
             SC9L30405Model model = new SC9L30405Model();
@@ -89,7 +87,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             DbUtil.SetDTOListValueFromDTOList<L30405_ViechleSerach, SC9L30402_DTO.VehicleData>(list, dtoList.ToList());
             model.VichleSearch = list.ToArray();
 
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return model;
         }
         #endregion

@@ -73,26 +73,28 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="prevPArea">移動元駐車エリアコード</param>
         /// <param name="nextPArea">移動先駐車エリアコード</param>
         /// <returns></returns>
-        public SC9L30406Model GetViewInfo(string kaisyaCd, string tenpoCd, decimal vclCd, string prevPArea, string nextPArea)
+        public SC9L30406Model GetViewInfo(CommonKey commonKey, decimal vclCd, string prevPArea, string nextPArea)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+
+            string kaisyaCd = commonKey.KaisyaCd;
+            string tenpoCd = commonKey.TenpoCd;
 
             // 入力チェック
             IsParameter(kaisyaCd, tenpoCd, prevPArea, nextPArea);
 
             // 車両情報取得
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetVehicleInfo"));
-            SC9L30406_DTO dto =  DbContext.SC9L30406.GetVehicleInfo(kaisyaCd, vclCd);
+            Log.Trace(commonKey.StopWatchProgress("GetVehicleInfo"));
+            SC9L30406_DTO dto = DbContext.SC9L30406.GetVehicleInfo(kaisyaCd, vclCd);
 
             var model = new SC9L30406Model();
 
             // 移動元駐車場名称取得
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetPanamep-prevPArea"));
+            Log.Trace(commonKey.StopWatchProgress("GetPanamep-prevPArea"));
             string prevPAName = DbContext.SC9L30406.GetPanamep(kaisyaCd, tenpoCd, prevPArea);
             model.PrevPAName = prevPAName;
 
             // 移動先駐車場名称取得
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetPanamep-nextPArea"));
+            Log.Trace(commonKey.StopWatchProgress("GetPanamep-nextPArea"));
             string nextPAName = DbContext.SC9L30406.GetPanamep(kaisyaCd, tenpoCd, nextPArea);
             model.NextPAName = nextPAName;
 
@@ -105,7 +107,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             // お客様同一フラグ：同じ
             model.KbOnajiNotSame = L2Constant.TVWL225TConst.KB_ONAJI.NotSame;
 
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return model;
         }
 
@@ -147,14 +148,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int RegisterKaisoSiji(CommonKey ck, KaisoSijiInfo arg)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            Log.Trace(ck.StopWatchProgress("SetKaisoSiji"));
             var ret = ServiceContext.kaiso.SetKaisoSiji(ck, arg);
             if (ret == ReturnCode.SUCCESS)
             {
                 // PUSH通知
                 ServiceContext.L3PushNotify.SendNotifyVehiclePos(FUNC_ID, ck, arg.vclId);
             }
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
 
@@ -170,14 +170,13 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns></returns>
         public int RegisterPArea(CommonKey ck, ParkingAreaInfo arg)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            Log.Trace(ck.StopWatchProgress("SetParkingArea"));
             var ret = ServiceContext.parkingArea.SetParkingArea(ck, arg);
             if (ret == ReturnCode.SUCCESS)
             {
                 // PUSH通知
                 ServiceContext.L3PushNotify.SendNotifyVehiclePos(FUNC_ID, ck, arg.VclCd);
             }
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return ret;
         }
         #endregion

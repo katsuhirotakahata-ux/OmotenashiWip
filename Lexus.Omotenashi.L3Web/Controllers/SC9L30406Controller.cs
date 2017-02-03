@@ -64,11 +64,13 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Index(decimal vclCd, string prevPArea, string nextPArea)
         {
             CommonKey ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchStart(System.Reflection.MethodBase.GetCurrentMethod().Name)
+                                      , string.Format("vclCd:{0}, prevPArea:{1}, prevPArea:{2}", vclCd, prevPArea, nextPArea));
 
             try
             {
-                Model = this.Context.SC9L30406.GetViewInfo(ck.KaisyaCd, ck.TenpoCd, vclCd, prevPArea, nextPArea);
+                // 初期描画データ取得
+                Model = this.Context.SC9L30406.GetViewInfo(ck, vclCd, prevPArea, nextPArea);
 
                 // エラーメッセージを表示
                 SetErrMsg();
@@ -89,7 +91,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchEnd());
             return View(Model);
         }
         #endregion
@@ -105,7 +107,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult RegisterMovingParea(decimal vclCd, string nextPareaCd)
         {
             CommonKey ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchStart(System.Reflection.MethodBase.GetCurrentMethod().Name)
+                                      , string.Format("vclCd:{0}, nextPareaCd:{1}", vclCd, nextPareaCd));
 
             var ret = 0;
             try
@@ -119,6 +122,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     VclCd = vclCd,
                     NextParkingArea = nextPareaCd
                 };
+
                 // 駐車場エリア登録APIの実行
                 ret = Context.SC9L30406.RegisterPArea(ck, pAreaInfo);
 
@@ -147,7 +151,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchEnd());
             return Json(ret);
         }
         #endregion
@@ -165,7 +169,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult RegisterKaisoSiji(decimal vclCd, decimal rttCd, string prevPareaCd, string nextPareaCd)
         {
             CommonKey ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchStart(System.Reflection.MethodBase.GetCurrentMethod().Name)
+                                      , string.Format("vclCd:{0}, prevPareaCd:{1}, nextPareaCd:{2}", vclCd, prevPareaCd, nextPareaCd));
 
             var ret = 0;
             try
@@ -192,27 +197,27 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             }
             catch (ArgumentException ex)
             {
-                Context.Abort();
                 ret = ReturnCode.ERR_ARG;
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                Context.Abort();
             }
             catch (ApplicationException ex)
             {
-                Context.Abort();
                 ret = ReturnCode.ERR_DB_UPDATE_L306T;
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                Context.Abort();
             }
             catch (Exception ex)
             {
-                Context.Abort();
                 ret = ReturnCode.ERR_SEQUENCE;
                 Log.Error(String.Format("FuncId:{0}, UserID:{1}, ErrMsg:{2}, StackTrace:{3}"
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
+                Context.Abort();
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchEnd());
             return Json(ret);
         }
         #endregion

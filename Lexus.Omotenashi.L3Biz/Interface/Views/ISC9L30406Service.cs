@@ -16,7 +16,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="prevPArea">移動元駐車エリアコード</param>
         /// <param name="nextPArea">移動先駐車エリアコード</param>
         /// <returns></returns>
-        SC9L30406Model GetViewInfo(string kaisyaCd, string tenpoCd, decimal vclCd, string prevPArea, string nextPArea);
+        SC9L30406Model GetViewInfo(CommonKey commonKey, decimal vclCd, string prevPArea, string nextPArea);
 
         /// <summary>
         /// 回送指示登録APIの呼び出し
