@@ -267,7 +267,8 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         public const string CD_OUTAISC = "CD_OUTAISC";      // 応対SCスタッフ社員コード
         public const string KJ_SYAINMEI = "KJ_SYAINMEI";    // 応対SCスタッフ社員名
         public const string UKETUKE_ST = "UKETUKE_ST";      // 受付ステータス
-
+        public const string KB_UMATIGAISYUTU = "KB_UMATIGAISYUTU";      // 受付時待ち外出区分
+        
         /// <summary>
         /// DBNullをチェックして返す関数を生成する
         /// </summary>
@@ -384,6 +385,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                         L225T.MJ_COLOR,
                         L225T.CD_UKEST AS UKETUKE_ST,         -- 受付ステータス
                         L225T.MJ_RTMOKUTEKI,                  -- 来店通知来店目的名称
+                        L225T.KB_UMATIGAISYUTU AS KB_UMATIGAISYUTU,
                         L225T.CD_UMOKUTEKI,
                         L225T.MJ_UMOKUTEKI,
                         L225T.CD_TODOID,

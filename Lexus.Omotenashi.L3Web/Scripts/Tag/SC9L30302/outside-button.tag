@@ -11,16 +11,16 @@
          width: auto;
      }
      .L30302-outside-btn {
-    border-style: solid;
-    border-width: 1px;
-    border-color: rgb(0, 59, 79);
+         border-style: solid;
+         border-width: 1px;
+         border-color: rgb(0, 59, 79);
          border-radius: 5px;
-    background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-    background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-    background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
-    background-image: -moz-linear-gradient( 90deg, rgb(77,126,192) 0%, rgb(0,88,169) 11%, rgb(0,103,181) 36%, rgb(64,131,197) 91%);
-    background-image: -webkit-linear-gradient( 90deg, rgb(77,126,192) 0%, rgb(0,88,169) 11%, rgb(0,103,181) 36%, rgb(64,131,197) 91%);
-    background-image: -ms-linear-gradient( 90deg, rgb(77,126,192) 0%, rgb(0,88,169) 11%, rgb(0,103,181) 36%, rgb(64,131,197) 91%);
+         background-image: -moz-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -webkit-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -ms-linear-gradient( 90deg, rgba(255,255,255,0) 0%, rgb(255,255,255) 100%);
+         background-image: -moz-linear-gradient( 90deg, rgb(77,126,192) 0%, rgb(0,88,169) 11%, rgb(0,103,181) 36%, rgb(64,131,197) 91%);
+         background-image: -webkit-linear-gradient( 90deg, rgb(77,126,192) 0%, rgb(0,88,169) 11%, rgb(0,103,181) 36%, rgb(64,131,197) 91%);
+         background-image: -ms-linear-gradient( 90deg, rgb(77,126,192) 0%, rgb(0,88,169) 11%, rgb(0,103,181) 36%, rgb(64,131,197) 91%);
          box-sizing: border-box;
          color: white;
          display: block;
@@ -36,10 +36,10 @@
          margin: 5px;
          position: absolute;
          text-align: left;
-    bottom:13%;
-    left:37%;
-    width:30%;
-    top:75%;
+         bottom:13%;
+         left:37%;
+         width:30%;
+         top:75%;
      }
      .L30302-btn-icon {
          float: none;

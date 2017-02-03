@@ -38,6 +38,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         private IParkingAreaService _parkingAreaService;
         private IVehicleWashWaitTimeService _vehicleWashWaitTimeService;
         private IVehiclePosiInfoService _vehiclePosiInfoService;
+        private IECareService _ECareService;
         #endregion
 
         public L0ServiceContext(string programId)
@@ -239,6 +240,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
         {
             get { return _vehiclePosiInfoService ?? (_vehiclePosiInfoService = new VehiclePosiInfoService(this)); }
         }
+
+        /// <summary>
+        /// eケア情報サービスを取得する
+        /// </summary>
+        public IECareService ECareService
+        {
+            get { return _ECareService ?? (_ECareService = new ECareService(this)); }
+        }
+
         #endregion
     }
 }

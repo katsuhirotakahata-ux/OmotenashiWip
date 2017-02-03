@@ -209,6 +209,13 @@ var closePopUpTeicyaJisseki;
                 Staff: ''
             },
 
+            Master: {
+                /**
+                 * スタッフ行動マスタ
+                 */
+                StaffAction: []
+            },
+
             /**
              * 会社コード
              */
@@ -244,6 +251,13 @@ var closePopUpTeicyaJisseki;
              * エラーメッセージ
              */
             ErrMsg: []
+        },
+
+        StaffAction: function (name, code, color, order) {
+            this.name = name;
+            this.code = code;
+            this.color = color;
+            this.order = parseInt(order);
         },
 
         /**
@@ -304,6 +318,11 @@ var closePopUpTeicyaJisseki;
              * @type {Date}
              */
             this.entryDate = null;
+            /**
+             * 受付時待ち外出区分
+             * @type {string}
+             */
+            this.kbOutsideDate = '';
             /**
              * 退店・戻り予定時間
              * @type {Date}
@@ -710,6 +729,40 @@ var closePopUpTeicyaJisseki;
             return p;
         };
 
+        /**
+         * 配列の内容を同期
+         * @param {Array.<Object>} src - 同期元配列
+         * @param {Array.<Object>} dst - 同期先配列
+         * @param {string} eql - 要素の引き当てを行なう関数
+         */
+        self._syncList = function (src, dst, eql) {
+            for (var i = 0; i < src.length; i++) {
+                var c = dst.find(function (elm, index, array) {
+                    return eql(elm, src[i]);
+                });
+                if (c == null) {
+                    // 存在しないものを追加
+                    dst.push(src[i]);
+                }
+                else {
+                    // 存在するものは上書き
+                    for (var key in src[i]) {
+                        c[key] = src[i][key];
+                    }
+                }
+            }
+
+            for (var i = 0; i < dst.length; i++) {
+                var c = src.find(function (elm, index, array) {
+                    return eql(elm, dst[i]);
+                });
+                // 削除を反映
+                if (c == null) {
+                    dst.splice(i, 1);
+                }
+            }
+        };
+
         /** お客様チップ更新
          * @param {number} rttId - 来店通知ID
          * @return {Deferred}
@@ -750,7 +803,17 @@ var closePopUpTeicyaJisseki;
                 if (response === '9300')
                     return;
 
-                app.areas[areaCd] = response;
+                app.areas[areaCd].count = response.count;
+                app.areas[areaCd].max = response.max;
+                app.areas[areaCd].kbManseki = response.kbManseki;
+
+                self._syncList(
+                    response.visitors,
+                    app.areas[areaCd].visitors,
+                    function(a, b) {
+                        return a.id == b.id && a.chipNo == b.chipNo
+                    });
+
                 $.each(app.areas[areaCd].visitors, function (i, v) {
                     var rttId = v.id;
                     var chipNo = v.chipNo;
@@ -786,8 +849,15 @@ var closePopUpTeicyaJisseki;
             p.done(function (response) {
                 if (response instanceof Array) {
                     $.each(response, function (i, elm) {
-                        app.areas[elm.areaCd].visitors = elm.visitors;
                         var area = app.areas[elm.areaCd];
+
+                        self._syncList(
+                            elm.visitors,
+                            area.visitors,
+                            function (a, b) {
+                                return a.id == b.id && a.chipNo == b.chipNo
+                            });
+
                         area.isLoading = false;
                         $.each(area.visitors, function (i, v) {
                             var rttId = v.id;
@@ -808,11 +878,9 @@ var closePopUpTeicyaJisseki;
                                                 chipNo: chipNo
                                             });
                                     }
-                                    chip = null;
                                 }
                             });
                         });
-                        area = null;
                     });
                 }
             });
@@ -1162,7 +1230,7 @@ var app = {
     /**
      * 作業完了直前通知時間(分)
      */
-    delayAlertTime: 5
+    delayAlertTime: 5,
 };
 
 // ページ初期化時処理

@@ -43,10 +43,16 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("        , L105M.MJ_NYUSYUKKO    -- 入出庫区分        ");
             sb.AppendLine("        , L101T.MJ_DAISYAME     -- 代車車名 ");
             sb.AppendLine("        , L224V.KJ_SYAINMEI     -- 応対SC - 社員名   ");
-            sb.AppendLine("        , CASE WHEN L225T.CD_UKEST = :RECEPTION_COMPLETE AND L225T.DD_UMODORI IS NOT NULL AND L225T.TM_UMODORI IS NOT NULL THEN L225T.DD_UMODORI  ");
+            sb.AppendLine("        , CASE WHEN L225T.CD_UKEST = :RECEPTION_COMPLETE ");
+            sb.AppendLine("                AND L225T.KB_UMATIGAISYUTU = '1'         ");
+            sb.AppendLine("                AND L225T.DD_UMODORI IS NOT NULL         ");
+            sb.AppendLine("                AND L225T.TM_UMODORI IS NOT NULL THEN L225T.DD_UMODORI  ");
             sb.AppendLine("          ELSE L101T.DD_HKYOTEI  ");
             sb.AppendLine("          END AS DD_UMODORI  ");
-            sb.AppendLine("        , CASE WHEN L225T.CD_UKEST = :RECEPTION_COMPLETE AND L225T.DD_UMODORI IS NOT NULL AND L225T.TM_UMODORI IS NOT NULL THEN L225T.TM_UMODORI  ");
+            sb.AppendLine("        , CASE WHEN L225T.CD_UKEST = :RECEPTION_COMPLETE  ");
+            sb.AppendLine("                AND L225T.KB_UMATIGAISYUTU = '1'         ");
+            sb.AppendLine("                AND L225T.DD_UMODORI IS NOT NULL ");
+            sb.AppendLine("                AND L225T.TM_UMODORI IS NOT NULL THEN L225T.TM_UMODORI  ");
             sb.AppendLine("          ELSE L101T.TM_HKYOTEI  ");
             sb.AppendLine("          END AS TM_UMODORI         -- 引渡予定日時      ");
             sb.AppendLine("        , L306T.CD_STTSWORK         -- 作業状況          ");

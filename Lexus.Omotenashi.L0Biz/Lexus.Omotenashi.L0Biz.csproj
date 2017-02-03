@@ -91,12 +91,14 @@
     <Compile Include="Models\VehicleWashWaitTimeModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\CustomerDetailsService.cs" />
+    <Compile Include="Service\ECareService.cs" />
     <Compile Include="Service\FaceAuthenticationService.cs" />
     <Compile Include="Service\GeneralNotificationService.cs" />
     <Compile Include="Service\GetMessageService.cs" />
     <Compile Include="Service\GetReservationListService.cs" />
     <Compile Include="Service\GetSettingMasterService.cs" />
     <Compile Include="Service\Interface\ICustomerDetailsService.cs" />
+    <Compile Include="Service\Interface\IECareService.cs" />
     <Compile Include="Service\Interface\IFaceAuthenticationService.cs" />
     <Compile Include="Service\Interface\IGeneralNotificationService.cs" />
     <Compile Include="Service\Interface\IGetMessageService.cs" />

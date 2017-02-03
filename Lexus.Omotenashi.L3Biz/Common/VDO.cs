@@ -38,7 +38,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <summary>
         /// 設定値マスタのデータ
         /// </summary>
-        public List<SettingMasterModel> mSetting { get; set; }
+        public List<SettingMasterModel> SettingMaster { get; set; }
 
         /// <summary>
         /// 関数名
@@ -58,7 +58,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
             this.KaisyaCd = "";
             this.TenpoCd = "";
             this.TanmatuID = "";
-            this.mSetting = new List<SettingMasterModel>();
+            this.SettingMaster = new List<SettingMasterModel>();
 
             // 処理キーを生成する
             Random cRandom = new System.Random();

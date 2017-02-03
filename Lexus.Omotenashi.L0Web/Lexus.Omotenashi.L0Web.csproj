@@ -160,6 +160,10 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Image\calendarDayButton.png" />
+    <Content Include="Image\calendarDayButton2.png" />
+    <Content Include="Image\calendarDayButton3.png" />
+    <Content Include="Image\calendarNext.png" />
     <Content Include="Content\Common.css" />
     <Content Include="Content\OC9L00203.css" />
     <Content Include="Content\OC9L00204.css" />
@@ -173,6 +177,7 @@
     <Content Include="Content\OC9L00214.css" />
     <Content Include="Content\OC9L00215.css" />
     <Content Include="Content\OC9L00216.css" />
+    <Content Include="Content\OC9L00221.css" />
     <Content Include="Content\SC9L00401.css" />
     <Content Include="Content\SC9L00402.css" />
     <Content Include="Content\themes\base\accordion.css" />
@@ -229,6 +234,11 @@
     <Content Include="HeaderMenu.html" />
     <Content Include="Image\background1.png" />
     <Content Include="Image\cake.png" />
+    <Content Include="Image\calendarButton.png" />
+    <Content Include="Image\calendarButton2.png" />
+    <Content Include="Image\calendarHeader.png" />
+    <Content Include="Image\calendarNextButton.png" />
+    <Content Include="Image\calendarNextButton2.png" />
     <Content Include="Image\caution.png" />
     <Content Include="Image\close.png" />
     <Content Include="Image\Common\arrow_left.png" />
@@ -238,6 +248,12 @@
     <Content Include="Image\Common\ChipIcon01.png" />
     <Content Include="Image\Common\FaceNoImage.jpg" />
     <Content Include="Image\e_care.png" />
+    <Content Include="Image\lexus_e-crb_logo.png" />
+    <Content Include="Image\infoicon.png" />
+    <Content Include="Image\infoIconBirthday.png" />
+    <Content Include="Image\infoIconEcare.png" />
+    <Content Include="Image\infoIconTodo.png" />
+    <Content Include="Image\infoIconToku.png" />
     <Content Include="Image\lexus_logo.png" />
     <Content Include="Image\LoadingIcon.png" />
     <Content Include="Image\log.png" />
@@ -262,6 +278,7 @@
     <Content Include="Scripts\OC9L00215.js" />
     <Content Include="Scripts\OC9L00216.js" />
     <Content Include="Scripts\OC9L00217.js" />
+    <Content Include="Scripts\OC9L00221.js" />
     <Content Include="Scripts\SC9L00401.js" />
     <None Include="Properties\PublishProfiles\lOmotenashi.pubxml" />
     <None Include="Scripts\jquery-2.2.4.intellisense.js" />

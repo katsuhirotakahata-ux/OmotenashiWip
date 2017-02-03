@@ -66,6 +66,12 @@
         L30302Model.Setting.ErrMsg[3] = '@ViewBag.ErrMsg3'; // SC社員紐づけ解除API失敗時のエラーメッセージ
         L30302Model.Setting.ErrMsg[4] = '@ViewBag.ErrMsg4'; // 満席状態登録API失敗時のエラーメッセージ
         L30302Model.Setting.ErrMsg[5] = '@ViewBag.ErrMsg5'; // 自動再読み込みエラー時のエラーメッセージ
+
+        @foreach(var a in Model.StaffActions) {
+            <text>
+        L30302Model.Setting.Master.StaffAction.push(new L30302Model.StaffAction('@a.Display', '@a.Code', '@a.Color', '@a.Order'));
+            </text>
+        }
     </script>
 }
 

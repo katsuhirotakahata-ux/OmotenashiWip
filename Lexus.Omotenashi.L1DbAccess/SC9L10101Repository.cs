@@ -77,7 +77,12 @@ namespace Lexus.Omotenashi.L1DbAccess
                 sql.AppendLine("   AND TVWL012T.CD_VCL = TVWL101T.CD_VCL");
                 sql.AppendLine("   AND TVWL012T.CD_CSTMR = TVWL101T.CD_CSTMR)");
                 sql.AppendLine("    AS KB_RYUI");
-                sql.AppendLine("     , TVWL101T.KB_EXTVIP");
+                sql.AppendLine("     , CASE");
+                sql.AppendLine("  WHEN TRIM(MEIGI.KJ_KYAYOBI1) IS NULL");
+                sql.AppendLine("   AND TRIM(MEIGI.KJ_KYAYOBI2) IS NULL");
+                sql.AppendLine("  THEN '0'");
+                sql.AppendLine("  ELSE '1'");
+                sql.AppendLine("   END KB_EXTVIP");
                 sql.AppendLine("     , TVWL101T.KB_EXTECARE");
                 sql.AppendLine("     , TVWL101T.CD_VCL");
                 sql.AppendLine("     , TVWL101T.CD_CSTMR");

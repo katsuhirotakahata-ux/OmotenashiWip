@@ -6,11 +6,11 @@ SC9L10101 = function() {
  * 来店予定リストのパス
  */
 SC9L10101.controllerPath = '/SC9L10101';
-SC9L10101.cautionImg = '/Image/caution.png';
-SC9L10101.tokuImg = '/Image/toku.png';
-SC9L10101.eCareImg = '/Image/e_care.png';
-SC9L10101.todoImg = '/Image/todo.png';
-SC9L10101.cakeImg = '/Image/cake.png';
+SC9L10101.cautionImg = '/Image/infoicon.png';
+SC9L10101.tokuImg = '/Image/infoIconToku.png';
+SC9L10101.eCareImg = '/Image/infoIconEcare.png';
+SC9L10101.todoImg = '/Image/infoIconTodo.png';
+SC9L10101.cakeImg = '/Image/infoIconBirthday.png';
 
 SC9L10101.kaisyaCd = '';
 SC9L10101.tenpoCd = '';
@@ -25,6 +25,7 @@ SC9L10101.tantoFilter = new Array();
 SC9L10101.serviceFilter = new Array();
 
 SC9L10101.kensakuFlag = 0;
+SC9L10101.Flag = 0;
 
 SC9L10101.load = function(date) {
   $('#divLoadingIcon').show();
@@ -66,9 +67,29 @@ SC9L10101.setReservationList = function(data) {
   $('#chip-list').find('div').remove();
   $('#yotei-num').text(data.totalReservation);
   $('#sensya-num').text(data.totalSensya);
+  if (data.totalSensya >= 100) {
+    $('#sensya-num').addClass('schedule-threeDigit-numbar');
+  } else {
+    $('#sensya-num').removeClass('schedule-threeDigit-numbar');
+  }
   $('#sabis-num').text(data.totalService);
+  if (data.totalService >= 100) {
+    $('#sabis-num').addClass('schedule-threeDigit-numbar');
+  } else {
+    $('#sabis-num').removeClass('schedule-threeDigit-numbar');
+  }
   $('#syodan-num').text(data.totalSyoudan);
+  if (data.totalSyoudan >= 100) {
+    $('#syodan-num').addClass('schedule-threeDigit-numbar');
+  } else {
+    $('#syodan-num').removeClass('schedule-threeDigit-numbar');
+  }
   $('#sonota-num').text(data.totalSonota);
+  if (data.totalSonota >= 100) {
+    $('#sonota-num').addClass('schedule-threeDigit-numbar');
+  } else {
+    $('#sonota-num').removeClass('schedule-threeDigit-numbar');
+  }
   var rearArray = new Array();
   for (var i = 0; i < data.reservationList.length; i++) {
     var item = data.reservationList[i];
@@ -95,7 +116,9 @@ SC9L10101.setReservationList = function(data) {
     if (item.MeigiKnOkyakume) {
       meigiName += item.MeigiKnOkyakume;
     }
-    if (item.MeigiKjOkyakum != item.SiyosyaKjOkyakum) {
+    if (item.MeigiKjOkyakum  != item.SiyosyaKjOkyakum  ||
+        item.MeigiKnOkyakuse != item.SiyosyaKnOkyakuse ||
+        item.MeigiKnOkyakume != item.SiyosyaKnOkyakume) {
       var siyosyaName = '';
       if (item.SiyosyaKnOkyakuse) {
         siyosyaName += item.SiyosyaKnOkyakuse + ' ';
@@ -104,54 +127,64 @@ SC9L10101.setReservationList = function(data) {
         siyosyaName += item.SiyosyaKnOkyakume;
       }
       if (siyosyaName) {
-        meigiName += '</div><div style="font-size:30px">(使用者：' + siyosyaName + ')';
+        meigiName += '</div><div class="chip-siyosya-name">(使用者：' + siyosyaName + ')';
       }
     }
     if (meigiName) {
-      meigiName += '<div class="chip-sama">様</div>';
+      meigiName += '　様';
     }
-    chip.append('<div class="chip-okyakusama"><div class="chip-okyakusama-name"><div>' + meigiName + '</div></div><div class="chip-car-syamei">' + (item.MjSyamei || '') + '</div><div class="chip-car-color">' + (item.KjColor || '') + '</div><div class="chip-okyakusama-numberPlate"><div style="float:left;width:217px;margin-top:15px;">' + (item.KjRikusim || '') + ' ' + (item.KbNosyasyu || '') + ' ' + (item.CdNogyotaid || '') + '</div><samp class="car-number">' + (item.NoNoseiri || '') + '</samp></div></div>');
+    chip.append('<div class="chip-okyakusama"><div class="chip-okyakusama-name"><div class="chip-meiginin-name">' + meigiName + '</div></div><div class="chip-okyakusama-numberPlate"><div class="chip-car-syamei">' + (item.MjSyamei || '') + '　' + (item.KjColor || '') + '</div><div class="chip-car-number">' + (item.KjRikusim || '') + ' ' + (item.KbNosyasyu || '') + ' ' + (item.CdNogyotaid || '') + '</div><div style="float:left;" class="car-number">' + (item.NoNoseiri || '') + '</div></div></div>');
     var daisyaName = '';
     if (item.MjDaisyame) {
-      daisyaName = '<div class="chip-title">代車</div><div class="chip-daisya">　　' + item.MjDaisyame + '</div>';
+      daisyaName = '代車　<samp class="car-number">' + item.MjDaisyame + '</samp>';
     }
-    chip.append('<div class="chip-content"><div class="chip-work"><div style="width:50%;">' + (item.MjMokup || '') + '</div><div>' + (item.MjNyusyukko || '') + '</div></div><div class="chip-loaner">' + daisyaName + '</div></div>');
+    chip.append('<div class="chip-content"><div class="chip-work"><div style="width:242px;">' + (item.MjMokup || '') + '</div><div>' + (item.MjNyusyukko || '') + '</div></div><div class="chip-loaner">' + daisyaName + '</div></div>');
+    var tenpoTitle = '';
+    var tenpoName = '';
+    if (item.KjHantenpo) {
+      tenpoTitle = '購入店舗';
+      tenpoName = item.KjHantenpo;
+    }
     var scName = '';
     if (item.KjTanto) {
-      scName += '<div class="chip-sc-title">SC：</div><div class="chip-sc-name">' + item.KjTanto;
+      scName += 'SC：' + item.KjTanto;
       if (item.KjSyainmei) {
         scName += '(' + item.KjSyainmei + ')';
       }
-      scName += '</div>';
     }
     var serviceName = '';
     if (data.KbService == '1' && item.KjMeka) {
-      serviceName = '<div class="chip-service-title">ｻｰﾋﾞｽ：</div><div class="chip-service-name">' + item.KjMeka + '</div>';
+      serviceName = 'ｻｰﾋﾞｽ：' + item.KjMeka;
     }
+    var tanto = '';
+    if (scName || serviceName) {
+      tanto = '担当';
+    }
+    chip.append('<div class="chip-responsible-title"><div class="chip-tenpo-name">' + tenpoTitle + '</div><div class="chip-sc">' + tanto + '</div></div>');
     chip.append('<div class="chip-responsible"><div class="chip-tenpo-name">' + (item.KjHantenpo || '') + '</div><div class="chip-sc">' + scName + '</div><div class="chip-service">' + serviceName + '</div></div>');
+    //chip.append('<div class="chip-button"><input type="button" class="tying-button" value="来　店"/></div>');
+    chip.append('<div class="chip-button"><div class="tying-button" style="">来　店</div></div>');
     var caution = '';
     if (item.KbRyui != '0') {
-      caution = '<img src="' + SC9L10101.cautionImg + '" style="height:80%"/>';
+      caution = '<div class="chip-consideration"><img src="' + SC9L10101.cautionImg + '" style="height:100%"/></div>';
     }
     var toku = '';
     if (item.KbExvip != null && item.KbExvip == 1) {
-      toku = '<img src="' + SC9L10101.tokuImg + '" style="height:80%"/>';
+      toku = '<div class="chip-vip"><img src="' + SC9L10101.tokuImg + '" style="height:100%"/></div>';
     }
     var eCare = '';
     if (item.KbExtecare != null && item.KbExtecare == 1) {
-      eCare = '<img src="' + SC9L10101.eCareImg + '" style="height:80%"/>';
+      eCare = '<div class="chip-eCare"><img src="' + SC9L10101.eCareImg + '" style="height:100%"/></div>';
     }
-    chip.append('<div class="chip-notice"><div class="chip-consideration">' + caution + '</div><div class="chip-vip">' + toku + '</div><div class="chip-eCare">' + eCare + '</div></div>');
     var todo = '';
     if (item.KbTodo != '0') {
-      todo = '<img src="' + SC9L10101.todoImg + '" style="height:80%"/>';
+      todo = '<div class="chip-todo"><img src="' + SC9L10101.todoImg + '" style="height:100%"/></div>';
     }
     var cake = '';
     if (item.KbExtbirth != null && item.KbExtbirth == 1) {
-      cake = '<img src="' + SC9L10101.cakeImg + '" style="height:80%"/>';
+      cake = '<div class="chip-anniversary"><img src="' + SC9L10101.cakeImg + '" style="height:100%"/></div>';
     }
-
-    chip.append('<div class="chip-other"><div class="chip-todo">' + todo + '</div><div class="chip-anniversary">' + cake + '</div></div>');
+    chip.append('<div class="chip-icons">' + caution + toku + eCare + todo + cake + '</div>');
 
     // 詳細画面を開く処理
     var parameter =
@@ -168,6 +201,11 @@ SC9L10101.setReservationList = function(data) {
   }
   $('#chip-list').append(rearArray);
   $('#divLoadingIcon').hide();
+  //
+  $('.tying-button').click(function () {
+
+    return false;
+  });
 }
 
 /**
@@ -289,6 +327,7 @@ SC9L10101.smbCheck = function () {
 function dateSubmit() {
     SC9L10101.kensakuFlag = 0;
     SC9L10101.kosinDt = '';
+    SC9L10101.LatestUpdateDate = '';
     $('#yotei-num').text('0');
     $('#sensya-num').text('0');
     $('#sabis-num').text('0');
@@ -489,17 +528,6 @@ $(function() {
       }
     });
 });
-
-// 新規予約画面呼び出し
-function openShinkiYoyaku() {
-    alert('新規予約画面表示');
-}
-
-// 試乗予約画面呼び出し
-function openShijouYoyaku() {
-    alert('試乗予約画面表示');
-}
-
 // ひらがなをカタカナに変換
 function changeKatakana(str) {
     return str.replace(/[\u3041-\u3096]/g, function(match) {
