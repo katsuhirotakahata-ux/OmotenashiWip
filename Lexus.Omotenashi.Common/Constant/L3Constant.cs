@@ -152,6 +152,21 @@ namespace Lexus.Omotenashi.Common.Constant
                 public static readonly string RECEPTION_COMPLETE = "30";
             }
 
+            /// <summary>
+            /// 受付時待ち外出区分
+            /// </summary>
+            public static class KB_UMATIGAISYUTU
+            {
+                /// <summary>
+                /// 待ち
+                /// </summary>
+                public static readonly string WAIT = "1";
+
+                /// <summary>
+                /// 外出
+                /// </summary>
+                public static readonly string OUT = "2";
+            }
         }
 
         public static class DB {
