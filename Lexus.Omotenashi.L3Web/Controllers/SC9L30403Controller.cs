@@ -57,7 +57,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Index()
         {
             CommonKey ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchStart(System.Reflection.MethodBase.GetCurrentMethod().Name));
 
             // エラーメッセージ
             ViewBag.ErrMsg = Message[Msg.MSG30403001];
@@ -82,7 +82,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchEnd());
+
             return View(Model);
         }
 
@@ -95,7 +96,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult RegisterMasterTable(L30403_PareaM[] aData)
         {
             CommonKey ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchStart(System.Reflection.MethodBase.GetCurrentMethod().Name));
 
             var ret = ReturnCode.SUCCESS;
 
@@ -138,7 +139,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 Context.Abort();
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchEnd());
             return Json(ret);
         }
 

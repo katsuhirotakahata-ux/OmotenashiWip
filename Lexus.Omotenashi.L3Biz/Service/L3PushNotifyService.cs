@@ -780,16 +780,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
         /// <returns></returns>
         public PushResult SendNotifyParkingDisable(string funcId, CommonKey ck)
         {
-            var ret = new PushResult();
-
             // 駐車不可台数設定
-            var pushId = PushNotify.ID.VEHICLE_DISABLE_AMOUNT_SET;
-            var param = new Dictionary<string, string>();
-            PushResult wPush = SendNotify(pushId, funcId, ck, param);
-            if (wPush.Result == PushNotify.ERR)
-                ret.SetErrId(pushId);
-
-            return SendNotify(pushId, funcId, ck, param);
+            return SendNotifyCommon(PushNotify.ID.VEHICLE_DISABLE_AMOUNT_SET, funcId, ck);
         }
 
         /// <summary>
@@ -952,14 +944,21 @@ namespace Lexus.Omotenashi.L3Biz.Service.Api
 
             try
             {
-                // 通知送信
-                var context = new L0ServiceContext(funcId);
-                context.GeneralPurposeNotification.Notify(cmnKey.KaisyaCd, cmnKey.TenpoCd, ((int)pushId).ToString(), param);
-
-                string strparam = "";
+                string strparam = string.Format("[Kaisya:{0}][Tenpo:{1}]", cmnKey.KaisyaCd, cmnKey.TenpoCd);
                 foreach (var key in param.Keys)
                     strparam += string.Format("[{0}:{1}]", key, param[key]);
-                Log.Info(LogUtil.CreateCommonMsg(funcId, UserId, " Push Notify Send Complete (ID:" + ((int)pushId).ToString() + " param:" + strparam + ")"));
+
+
+                // 通知送信
+                var context = new L0ServiceContext(funcId);
+                Log.Info(cmnKey.StopWatchProgress(System.Reflection.MethodBase.GetCurrentMethod().Name,
+                                                  string.Format(" Push Notify Send Start (ID:{0} param:{1})", ((int)pushId).ToString(), strparam)));
+
+                context.GeneralPurposeNotification.Notify(cmnKey.KaisyaCd, cmnKey.TenpoCd, ((int)pushId).ToString(), param);
+
+                Log.Info(cmnKey.StopWatchProgress(System.Reflection.MethodBase.GetCurrentMethod().Name,
+                                                  string.Format(" Push Notify Send Complete (ID:{0} param:{1})", ((int)pushId).ToString(), strparam)));
+
             }
             catch (ArgumentException ex)
             {

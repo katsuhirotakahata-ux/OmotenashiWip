@@ -82,12 +82,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <summary>
         /// ストップウォッチの途中計測
         /// </summary>
-        public string StopWatchProgress(string refrection = "")
+        public string StopWatchProgress(string refrection = "", string msg = "")
         {
             if (string.IsNullOrEmpty(refrection) == true) 
                 refrection = funcName;
 
-            return string.Format("{0},{1}, Progress. elapsed:{2}", uKey, refrection, swTime.Elapsed.ToString("s'.'ffff"));
+            return string.Format("{0},{1}, Progress. elapsed:{2} ({3})", uKey, refrection, swTime.Elapsed.ToString("s'.'ffff"), msg);
         }
 
         /// <summary>

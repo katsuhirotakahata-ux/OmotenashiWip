@@ -61,8 +61,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <returns>駐車不可台数設定モデルリスト</returns>
         public SC9L30403Model GetPareaInfo(CommonKey ck)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
             /* 入力チェック */
             // 会社コード
             if (string.IsNullOrEmpty(ck.KaisyaCd))
@@ -76,7 +74,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
 
             // 駐車不可台数情報の取得
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetNuDisableInfo"));
+            Log.Trace(ck.StopWatchProgress("GetNuDisableInfo"));
             List<SC9L30403_DTO> dtoList = DbContext.SC9L30403.GetNuDisableInfo(ck.KaisyaCd, ck.TenpoCd);
 
             SC9L30403Model model = new SC9L30403Model();
@@ -84,7 +82,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             DbUtil.SetDTOListValueFromDTOList<L30403_PareaDisable, SC9L30403_DTO>(list, dtoList);
             model.PareaDisable = list.ToArray();
 
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return model;
         }
 
@@ -95,8 +92,6 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="aData">更新する駐車エリアマスタのリスト</param>
         public void UpdatePareaM(CommonKey ck, L30403_PareaM[] aData)
         {
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
-
             /* 入力チェック */
             // 会社コード
             if (string.IsNullOrEmpty(ck.KaisyaCd))
@@ -110,12 +105,11 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             }
 
             // 駐車エリアマスタの更新
+            Log.Trace(ck.StopWatchProgress("UpdatePAreaM"));
             foreach (var item in aData)
             {
                 DbContext.SC9L30403.UpdatePAreaM(ck.KaisyaCd, ck.TenpoCd, item.PAreaCd, item.DisableNu);
             }
-
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
         }
         #endregion
     }
