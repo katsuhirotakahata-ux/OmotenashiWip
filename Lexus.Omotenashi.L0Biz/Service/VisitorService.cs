@@ -66,19 +66,33 @@ namespace Lexus.Omotenashi.L0Biz.Service
 
             //初期店内エリアCDを取得
             string tareaCd = null;
-            string mokutekiCode = GetMokutekiCode(kaisyaCd, tenpoCd, rttCd);
-            switch (mokutekiCode)
+            VisitorRaitenInfoDTO raitenInfo = GetRaitenInfo(kaisyaCd, tenpoCd, rttCd);
+
+            // 受付完了時のみエリア移動を実施する
+            if (raitenInfo.cdUketukeStatus == L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE) 
             {
-                case L3Constant.DB_L2.CD_MOKUTEKI.SERVICE:
-                    tareaCd = GetTAreaCode(kaisyaCd, tenpoCd, rttCd);
-                    break;
-                case L3Constant.DB_L2.CD_MOKUTEKI.NEGOTIATION:
-                    var dto = DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.INIT_POS_NEGO);
-                    if (dto != null)
-                        tareaCd = dto.SettingValue;
-                    break;
-                default:
-                    break;
+                // 外出優先
+                if (raitenInfo.kbMatiGaisyutu == L3Constant.DB_L2.KB_UMATIGAISYUTU.OUT)
+                {
+                    tareaCd = GetOutTAreaCode(kaisyaCd, tenpoCd);
+                }
+                // 外出以外は目的毎
+                else 
+                {
+                    switch (raitenInfo.cdUmokuteki)
+                    {
+                        case L3Constant.DB_L2.CD_MOKUTEKI.SERVICE:
+                            tareaCd = GetTAreaCode(kaisyaCd, tenpoCd, rttCd);
+                            break;
+                        case L3Constant.DB_L2.CD_MOKUTEKI.NEGOTIATION:
+                            var dto = DbContext.GetSettingMaster.GetSettingMaster(kaisyaCd, tenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.INIT_POS_NEGO);
+                            if (dto != null)
+                                tareaCd = dto.SettingValue;
+                            break;
+                        default:
+                            break;
+                    }
+                }
             }
 
             if (!GetMainChipStatus(kaisyaCd, tenpoCd, rttCd))
@@ -272,16 +286,31 @@ namespace Lexus.Omotenashi.L0Biz.Service
         }
 
         /// <summary>
+        /// 外出のエリアコードを取得(null有)
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="rttCd"></param>
+        /// <returns></returns>
+        public string GetOutTAreaCode(string kaisyaCd, string tenpoCd)
+        {
+            SqlTraceLog(LogDiv.SQL_START, "GetTAreaCode");
+            var ret = this.DbContext.VisitorRepository.GetOutTAreaCode(kaisyaCd, tenpoCd);
+
+            return ret;
+        }
+
+        /// <summary>
         /// 来店目的コードを取得
         /// </summary>
         /// <param name="kaisyaCd"></param>
         /// <param name="tenpoCd"></param>
         /// <param name="rttCd"></param>
         /// <returns></returns>
-        public string GetMokutekiCode(string kaisyaCd, string tenpoCd, decimal rttCd)
+        public VisitorRaitenInfoDTO GetRaitenInfo(string kaisyaCd, string tenpoCd, decimal rttCd)
         {
             SqlTraceLog(LogDiv.SQL_START, "GetMokutekiCode");
-            var ret = this.DbContext.VisitorRepository.GetMokutekiCode(kaisyaCd, tenpoCd, rttCd);
+            VisitorRaitenInfoDTO ret = this.DbContext.VisitorRepository.GetRaitenInfo(kaisyaCd, tenpoCd, rttCd);
 
             return ret;
         }
