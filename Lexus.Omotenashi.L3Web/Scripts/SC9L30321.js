@@ -30,14 +30,6 @@ var L30321Const;
      * 画面内定数.
      */
     L30321Model = {
-        StaffAction: function (name, code, color, detail1, detail2) {
-            this.name = name;
-            this.code = code;
-            this.color = color;
-            this.detail1 = detail1;
-            this.detail2 = detail2;
-        },
-
         /**
          * スタッフスケジュール登録アクションURL
          * @type {string}
@@ -56,11 +48,6 @@ var L30321Const;
             startDate: {},
             endDate: {}
         },
-
-        /**
-         * スタッフ行動リスト
-         */
-        StaffActions: [],
         
         errMsg: []
     },
@@ -171,27 +158,13 @@ var L30321Const;
  * 画面イベント処理.
  */
 $(function () {
-    /**
-     * 設定値に応じて入力項目を有効化する
-     */
     var setControlActivate = function () {
-        var a = L30321Model.StaffActions.find(function(elm, idx, array) {
-            return elm.code == L30321Model.ScheduleData.category;
-        });
-
-        // 行先
-        if (!L3Common.isNullOrEmpty(a) && a.detail1 == '1') {
+        if (L30321Model.ScheduleData.category == '2') {
             $('#L30321-destination').removeAttr('disabled');
-        }
-        else {
-            $('#L30321-destination').attr('disabled', true);
-        }
-
-        // 戻り時間
-        if (!L3Common.isNullOrEmpty(a) && a.detail2 == '1') {
             $('#L30321-back-time').removeAttr('disabled');
         }
         else {
+            $('#L30321-destination').attr('disabled', true);
             $('#L30321-back-time').attr('disabled', true);
         }
     };

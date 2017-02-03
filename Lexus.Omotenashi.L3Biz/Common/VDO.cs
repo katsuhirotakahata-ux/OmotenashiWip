@@ -31,7 +31,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// <summary>
         /// 設定値マスタのデータ
         /// </summary>
-        public List<SettingMasterModel> SettingMaster { get; set; }
+        public List<SettingMasterModel> mSetting { get; set; }
 
         /// <summary>
         /// コンストラクタ
@@ -41,7 +41,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
             this.KaisyaCd = "";
             this.TenpoCd = "";
             this.TanmatuID = "";
-            this.SettingMaster = new List<SettingMasterModel>();
+            this.mSetting = new List<SettingMasterModel>();
         }
     }
 }

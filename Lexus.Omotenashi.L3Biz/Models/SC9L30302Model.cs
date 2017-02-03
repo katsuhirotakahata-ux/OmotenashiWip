@@ -17,10 +17,5 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// 店内エリア情報
         /// </summary>
         public IDictionary<string, Area> Areas { get; set; }
-
-        /// <summary>
-        /// スタッフ行動リスト
-        /// </summary>
-        public IEnumerable<SC9L30321Model.WorkCategory> StaffActions { get; set; }
     }
 }

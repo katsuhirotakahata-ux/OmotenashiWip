@@ -35,6 +35,18 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <returns></returns>
         IEnumerable<Area> GetAllAreaData(CommonKey ck, string layoutId);
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        int GetDelayAlertTime(CommonKey ck);
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <returns></returns>
+        int GetAutoRefreshInterval(CommonKey ck);
+        /// <summary>
         /// 退店登録
         /// </summary>
         /// <param name="ck"></param>

@@ -46,7 +46,6 @@
     <Compile Include="DTO\IC9L30327_DTO.cs" />
     <Compile Include="DTO\IC9L30326_DTO.cs" />
     <Compile Include="DTO\IC9L30328_DTO.cs" />
-    <Compile Include="DTO\Matser\StaffActionM_DTO.cs" />
     <Compile Include="DTO\Matser\TenpoAreaM_DTO.cs" />
     <Compile Include="DTO\Matser\TenpoAreaTableM_DTO.cs" />
     <Compile Include="DTO\Matser\DrinkM_DTO.cs" />
@@ -57,7 +56,6 @@
     <Compile Include="DTO\SC9L30303_DTO.cs" />
     <Compile Include="DTO\SC9L30304_DTO.cs" />
     <Compile Include="DTO\SC9L30305_DTO.cs" />
-    <Compile Include="DTO\SC9L30321_DTO.cs" />
     <Compile Include="DTO\SC9L30313_DTO.cs" />
     <Compile Include="DTO\SC9L30328_DTO.cs" />
     <Compile Include="DTO\Transaction\PrinterQueueT_DTO.cs" />
