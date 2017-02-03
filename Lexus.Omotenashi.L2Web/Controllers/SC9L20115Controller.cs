@@ -163,7 +163,20 @@ namespace Lexus.Omotenashi.L2Web.Controllers
                     this.Model.isDispGKSetting = set.SettingValue.Trim();
                 }
 
+                SettingMasterModel setModoriTime = l0SvcCon.SettingMaster.GetSettingMaster(UserInfo.CdKaisya, UserInfo.CdSyozoTen, "L02", "0007");
+
+                if (setModoriTime == null || string.IsNullOrWhiteSpace(setModoriTime.SettingValue))
+                {
+                    Log.Info(string.Format("{0} TVWL003M does not exist Parameters is [CD_GMBLOCK=L02,CD_SETTING=0007]", MethodBase.GetCurrentMethod().Name));
+                    this.Model.ModoriTimeInterval = "5";
+                }
+                else
+                {
+                    this.Model.ModoriTimeInterval = setModoriTime.SettingValue.Trim();
+                }
+
                 this.Model.MSG20115009 = Message[Msg.MSG20115009];
+
                 Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
 
                 return View(this.Model);
