@@ -413,6 +413,11 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// </summary>
                 public const string SERVING = "5";
 
+                /// <summary>
+                /// スケジュール区分 6：店頭当番
+                /// </summary>
+                public const string STOREDUTY = "6";
+
             }
             #endregion
 
@@ -621,6 +626,20 @@ namespace Lexus.Omotenashi.Common.Constant
                 /// チップ区分 2:別行動
                 /// </summary>
                 public const string CHILD = "2";
+            }
+            #endregion
+
+            #region 使用区分
+            public static class KB_USED
+            {
+                /// <summary>
+                /// 使用しない
+                /// </summary>
+                public const string NOT_USE = "0";
+                /// <summary>
+                /// 使用する
+                /// </summary>
+                public const string USED = "1";
             }
             #endregion
         }
