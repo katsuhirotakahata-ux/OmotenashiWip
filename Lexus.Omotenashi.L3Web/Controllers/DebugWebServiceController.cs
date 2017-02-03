@@ -301,11 +301,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 L0ServiceContext a = new L0ServiceContext("AC9L30312", this.Context);
 
                 CommonKey ck = new CommonKey();
-                ck.KaisyaCd = "L3";
-                ck.TenpoCd = "301";
+                ck.KaisyaCd = "01";
+                ck.TenpoCd = "77 ";
 
-                var rttCd = 13031201;
-                var cstmrCd = 13031201;
+                var rttCd = 750;
+                var cstmrCd = 5081;
 
                 // ステータス初期登録
                 var ret = a.VisitorService.SetInitStatus(ck.KaisyaCd, ck.TenpoCd, rttCd, cstmrCd);
