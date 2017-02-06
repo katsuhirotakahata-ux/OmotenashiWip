@@ -69,6 +69,8 @@
     <Compile Include="Models\CustomerDetailsTodoStaffModel.cs" />
     <Compile Include="Models\DetailPartsModel.cs" />
     <Compile Include="Models\IC9L00303Model.cs" />
+    <Compile Include="Models\IC9L00303RequestXmlData.cs" />
+    <Compile Include="Models\IC9L00303ResponseXmlData.cs" />
     <Compile Include="Models\LoginModel.cs" />
     <Compile Include="Models\NotifyVisitInfo.cs" />
     <Compile Include="Models\NotifyVisitModel.cs" />
