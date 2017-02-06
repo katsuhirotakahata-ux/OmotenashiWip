@@ -69,6 +69,27 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
             swTime.Reset();
         }
 
+        #region "設定値マスタ取得"
+        /// <summary>
+        /// 指定の設定値マスタの値を取得する
+        /// </summary>
+        /// <param name="code"></param>
+        /// <returns></returns>
+        public string GetSettingMasterValue(string code) 
+        {
+            string ret = null;
+
+            for (int i = 0; i < this.SettingMaster.Count; i++) {
+                if (SettingMaster[i].SettingCode == code) {
+                    ret = SettingMaster[i].SettingValue;
+                    break;
+                }
+            }
+
+            return ret;
+        }
+        #endregion
+
         #region "ストップウォッチ処理"
         /// <summary>
         /// ストップウォッチの計測開始

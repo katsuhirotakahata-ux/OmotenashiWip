@@ -84,6 +84,11 @@ namespace Lexus.Omotenashi.Common.Constant
             /// SCスタッフの役職区分コード
             /// </summary>
             public const string SC_STAFF_KB = "0007";
+
+            /// <summary>
+            /// SCスタッフ在店設定画面戻り時間間隔
+            /// </summary>
+            public const string SC_STAFF_RETURN_SET_INTERVAL = "0013";
         }
 
 
