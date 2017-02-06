@@ -214,16 +214,11 @@ OC9L00212.setModel = function (data) {
         var nowDate = ('00' + (date.getMonth() + 1)).slice(-2) + "/" + ('00' + (date.getDate())).slice(-2);
         if (inputData == nowDate) {
             // 選択されて日付が本日の場合、戻り時間の表示を現在時刻以降にする
-            var minTime = '00:00';
-            var current = new Date;
-            var interval = $("#ModoriTimeInterval").val();
-            var t = Math.ceil((current.getHours() * 60.0 + current.getMinutes()) / interval) * interval;
-            minTime = ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + (t % 60)).slice(-2);
-            $("#modoriTime").timepicker('option', 'minTime', minTime);
+            OC9L00221.setTimebox($("#modoriTime"), $("#ModoriTimeInterval").val(), true);
         }
         else {
             // 選択されて日付が本日以外の場合、戻り時間の表示を全部にする
-            $("#modoriTime").timepicker('option', 'minTime', '00:00');
+            OC9L00221.setTimebox($("#modoriTime"), $("#ModoriTimeInterval").val(), false);
         }
     });
 }
