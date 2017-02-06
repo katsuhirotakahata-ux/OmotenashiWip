@@ -169,54 +169,56 @@ namespace Lexus.Omotenashi.L3Biz.Service
             // AreaListクラス生成
             createRespDetail.AreaList = new List<IC9L30330ResponseXmlData.AreaList>();
 
-            foreach (IC9L30330Model item in list)
+            if (list != null)
             {
-                if (item == null)
+                foreach (IC9L30330Model item in list)
                 {
-                    break;
-                }
-
-                // 要素数を取得
-                int count = createRespDetail.AreaList.Count;
-
-                // 顧客情報
-                var customerInfo = new List<IC9L30330ResponseXmlData.CustomerInfo>();
-                customerInfo.Add(new IC9L30330ResponseXmlData.CustomerInfo()
-                {
-                    CdNotifyVisit = item.cdRtt,
-                    CustomerId = item.cdCstmr,
-                    Okyakusei = item.knOkyakuse,
-                    Okyakumei = item.knOkyakume,
-                    ImageUrl = item.mjSskaoimg,
-                    RyuuiFlag = item.fgRyuui
-                });
-
-                // テーブル情報
-                var tableList = new List<IC9L30330ResponseXmlData.TableList>();
-                tableList.Add(new IC9L30330ResponseXmlData.TableList()
-                {
-                    TableNo = item.cdTableNo,
-                    CustomerInfo = customerInfo
-                });
-
-                // 最初のデータとデータ重複が無い場合、エリア情報を新規追加する
-                if (count == 0 ||
-                    createRespDetail.AreaList[count - 1].AreaCode != item.cdPArea)
-                {
-                    // エリア情報
-                    createRespDetail.AreaList.Add(new IC9L30330ResponseXmlData.AreaList()
+                    if (item == null)
                     {
-                        AreaCode = item.cdPArea,
-                        AreaName = item.mjTanamea,
-                        TableList = tableList
-                    });
-                }
-                // エリア情報が既に存在する場合、テーブル情報を追加する
-                else
-                {
-                    createRespDetail.AreaList[count - 1].TableList.Add(tableList[0]);
-                }
+                        break;
+                    }
 
+                    // 要素数を取得
+                    int count = createRespDetail.AreaList.Count;
+
+                    // 顧客情報
+                    var customerInfo = new List<IC9L30330ResponseXmlData.CustomerInfo>();
+                    customerInfo.Add(new IC9L30330ResponseXmlData.CustomerInfo()
+                    {
+                        CdNotifyVisit = item.cdRtt,
+                        CustomerId = item.cdCstmr,
+                        Okyakusei = item.knOkyakuse,
+                        Okyakumei = item.knOkyakume,
+                        ImageUrl = item.mjSskaoimg,
+                        RyuuiFlag = item.fgRyuui
+                    });
+
+                    // テーブル情報
+                    var tableList = new List<IC9L30330ResponseXmlData.TableList>();
+                    tableList.Add(new IC9L30330ResponseXmlData.TableList()
+                    {
+                        TableNo = item.cdTableNo,
+                        CustomerInfo = customerInfo
+                    });
+
+                    // 最初のデータとデータ重複が無い場合、エリア情報を新規追加する
+                    if (count == 0 ||
+                        createRespDetail.AreaList[count - 1].AreaCode != item.cdPArea)
+                    {
+                        // エリア情報
+                        createRespDetail.AreaList.Add(new IC9L30330ResponseXmlData.AreaList()
+                        {
+                            AreaCode = item.cdPArea,
+                            AreaName = item.mjTanamea,
+                            TableList = tableList
+                        });
+                    }
+                    // エリア情報が既に存在する場合、テーブル情報を追加する
+                    else
+                    {
+                        createRespDetail.AreaList[count - 1].TableList.Add(tableList[0]);
+                    }
+                }
             }
 
             // Header,Detailにセットした値をResponseに反映
