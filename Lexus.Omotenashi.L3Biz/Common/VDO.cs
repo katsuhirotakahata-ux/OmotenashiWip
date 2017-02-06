@@ -103,7 +103,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface
         /// ストップウォッチの計測開始
         /// </summary>
         public string StopWatchStart(string refrection, string arg = "") {
-            swTime.Reset();
+            swTime.Restart();
             funcName = refrection;
             return string.Format("{0},{1}, Begin. {2}", uKey, funcName, arg == "" ? "" : "arg:" + arg);
         }

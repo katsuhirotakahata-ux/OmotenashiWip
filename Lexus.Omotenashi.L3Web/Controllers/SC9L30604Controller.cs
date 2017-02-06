@@ -57,7 +57,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult Index(string cdKaisya, string cdTenpo, decimal vclId)
         {
             CommonKey ck = CreateCommonKey();
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchStart(System.Reflection.MethodBase.GetCurrentMethod().Name), string.Format("vclCd:{0}", vclId));
 
             try
             {
@@ -66,7 +66,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 ViewBag.idVehicle = vclId;
                 ViewBag.ErrMsg0 = Message[Msg.MSG30602001]; // 回送キャンセル時のエラー処理
 
-                Model = this.Context.SC9L30604.GetKaisoVehicleInfo(cdKaisya, cdTenpo, vclId);
+                Model = this.Context.SC9L30604.GetKaisoVehicleInfo(ck, vclId);
             }
             catch (Exception ex)
             {
@@ -74,10 +74,9 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                         , FUNC_ID, UserInfo.CdSyain, ex.Message, ex.StackTrace));
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, ck.KaisyaCd, ck.TenpoCd));
+            Log.Trace(ck.StopWatchEnd());
             return View(Model);
         }
-
 
         /// <summary>
         /// 回送指示キャンセル実行
@@ -86,13 +85,19 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         public ActionResult KaisoCancel(string kaisyaCd, string TenpoCd, string vclId, string orgAreaCd, string dstAreaCd, string syainCd)
         {
             string ret = "OK";
-            Log.Trace(LogUtil.CreateCommonStartMsg("Commit (user:" + this.Context.UserId, 
-                                                          " kaisya:" + kaisyaCd, " Tenpo:" + TenpoCd, 
-                                                          " vclId:" + vclId, " orgArea:" + orgAreaCd, " dstArea:" + dstAreaCd, " syain:" + syainCd));
-            try {
+            var ck = CreateCommonKey();
+            Log.Trace(ck.StopWatchStart(System.Reflection.MethodBase.GetCurrentMethod().Name), "Commit (user:" + this.Context.UserId,
+                                                          " kaisya:" + kaisyaCd, " Tenpo:" + TenpoCd,
+                                                          " vclId:" + vclId, " orgArea:" + orgAreaCd, " dstArea:" + dstAreaCd, " syain:" + syainCd);
+
+
+            try
+            {
                 Context.Start();
-                var ck = CreateCommonKey();
-                Context.kaiso.SetKaisoSiji(ck, new KaisoSijiInfo(){
+
+                Log.Trace(ck.StopWatchProgress("SetKaisoSiji"), string.Format("kaiso Cancel vcl:{0}", vclId.ToString()));
+                Context.kaiso.SetKaisoSiji(ck, new KaisoSijiInfo()
+                {
                     vclId = decimal.Parse(vclId),
                     operationKb = KaisoService.OperationKb.SIJI_CANCEL
                 });
@@ -121,7 +126,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 return Json(ReturnCode.ERR_SEQUENCE);
             }
 
-            Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, kaisyaCd, vclId));
+            Log.Trace(ck.StopWatchEnd());
             return Json(ret);
         }
 

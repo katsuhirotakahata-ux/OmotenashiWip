@@ -12,6 +12,6 @@ namespace Lexus.Omotenashi.L3Biz.Interface.Views
         /// <param name="CdTenpo"></param>
         /// <param name="vclId"></param>
         /// <returns></returns>
-        SC9L30604Model GetKaisoVehicleInfo(string CdKaisya, string CdTenpo, decimal vclId);
+        SC9L30604Model GetKaisoVehicleInfo(CommonKey ck, decimal vclId);
     }
 }

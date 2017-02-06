@@ -60,11 +60,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         /// <param name="rttId"></param>
         /// <param name="noChip"></param>
         /// <returns></returns>
-        public SC9L30604Model GetKaisoVehicleInfo(string CdKaisya, string CdTenpo, decimal vclId)
+        public SC9L30604Model GetKaisoVehicleInfo(CommonKey ck, decimal vclId)
         {
             SC9L30604Model ret = new SC9L30604Model();
 
-            Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
+            string CdKaisya = ck.KaisyaCd;
+            string CdTenpo = ck.TenpoCd;
 
             // 会社コード
             if (string.IsNullOrEmpty(CdKaisya))
@@ -76,10 +77,10 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
 
             // 詳細画面で必要なパラメータをDBから取得
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetParameter"));
+
+            Log.Trace(ck.StopWatchProgress("GetKaisoViechleInfo", string.Format("vclId:{0}", vclId.ToString())));
             SC9L30604_DTO rData = this.DbContext.SC9L30604.GetKaisoViechleInfo(CdKaisya, CdTenpo, vclId);
             ret.setParameter(rData);
-
-            Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
 
             return ret;
         }
