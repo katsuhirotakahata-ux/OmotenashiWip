@@ -88,8 +88,7 @@ function ReceiveXML(aXmlDocument) {
         _Pop: function () {
             if (gPushQueue.que.length > 0) {
                 // 先頭要素を取得/削除
-                var obj = gPushQueue.que[0];
-                gPushQueue.que.shift();
+                var obj = gPushQueue.que.shift();
                 return obj;
             } else {
                 return null;

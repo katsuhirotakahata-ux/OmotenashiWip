@@ -46,8 +46,31 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     _ck = new CommonKey();
                     _ck.KaisyaCd = UserInfo.CdKaisya;
                     _ck.TenpoCd = UserInfo.CdSyozoTen.PadRight(3, ' ');
+                    _ck.SettingMaster = SettingMaster.ToList();
                 }
                 return _ck;
+            }
+        }
+
+        private const string SETTING_MASTER_KEY = "L3SettingMaster";
+        /// <summary>
+        /// 設定値マスタキャッシュ
+        /// </summary>
+        private IEnumerable<SettingMasterModel> SettingMaster
+        {
+            get
+            {
+                if (Session[SETTING_MASTER_KEY] == null)
+                {
+                    var l0Context = new L0ServiceContext(FUNC_ID, Context);
+                    Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserInfo.CdSyain, FUNC_ID + "-GetSettingMaster"));
+                    var settingMaster = l0Context.SettingMaster.GetSettingMaster(_ck.KaisyaCd, _ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03).ToList();
+                    // SCスタッフ区分はL0にあるため別に取得し登録
+                    settingMaster.Add(
+                         l0Context.SettingMaster.GetSettingMaster(_ck.KaisyaCd, _ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L00, "0007"));
+                    Session.Add(SETTING_MASTER_KEY, settingMaster);
+                }
+                return (IEnumerable<SettingMasterModel>)Session[SETTING_MASTER_KEY];
             }
         }
 
@@ -90,13 +113,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             ViewBag.CdKaisya = CommonKey.KaisyaCd;
             ViewBag.CdTenpo = CommonKey.TenpoCd;
 
-            var l0Context = new L0ServiceContext(FUNC_ID, Context);
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserInfo.CdSyain, FUNC_ID + "-GetSettingMaster"));
-            CommonKey.SettingMaster = l0Context.SettingMaster.GetSettingMaster(_ck.KaisyaCd, _ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03);
-            Session.Add(FUNC_ID + "-SettingMaster", CommonKey.SettingMaster);
-
-            ViewBag.DelayAlertTime = CommonKey.SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.DELAY_ALERT_TIME).SettingValue;
-            ViewBag.AutoRefreshInterval = CommonKey.SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL).SettingValue;
+            ViewBag.DelayAlertTime = SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.DELAY_ALERT_TIME).SettingValue;
+            ViewBag.AutoRefreshInterval = SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.AUTO_REFRESH_INTERVAL).SettingValue;
             try
             {
                 ViewBag.FaceCameraImagePathBase =

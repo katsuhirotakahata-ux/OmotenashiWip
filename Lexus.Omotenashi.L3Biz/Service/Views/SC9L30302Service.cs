@@ -568,12 +568,16 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var dict = CreateDict(areaData);
             var l0context = new L0ServiceContext(FUNC_ID, ServiceContext);
 
-            Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
-            SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.ENABLE_CAMERA);
-
+            //Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetSettingMaster"));
+            //SettingMasterModel smm = l0context.SettingMaster.GetSettingMaster(ck.KaisyaCd, ck.TenpoCd, L3Constant.DB.CD_GMBLOCK.L03, L3Constant.CD_SETTING.ENABLE_CAMERA);
+            
             // カメラ使用区分が存在しない、もしくは無効な場合は対応カメラIDを空に変更
-            if ((smm == null || smm.SettingValue.Trim() != "1") && dict.ContainsKey(areaCd))
+            var query = ck.SettingMaster.Where(row => row.SettingCode == L3Constant.CD_SETTING.ENABLE_CAMERA);
+            if (!query.Any() ||
+                query.First().SettingValue.Trim() != "1")
+            {
                 dict[areaCd].cameraCd = string.Empty;
+            }
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));
             return JoinVisitorInfo(ck, dict).First();
@@ -633,7 +637,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             });
 
             Log.Trace(LogUtil.SqlTraceTimeStart(FUNC_ID, UserId, FUNC_ID + "-GetStaffData"));
-            var staffs = this.DbContext.SC9L30302.GetStaffData(ck.KaisyaCd, ck.TenpoCd);
+            var staffs = DbContext.SC9L30302.GetStaffData(ck.KaisyaCd, ck.TenpoCd, ck.SettingMaster.Single(row => row.SettingCode == L3Constant.CD_SETTING.SC_STAFF_KB).SettingValue);
 
             foreach (DataRow s in staffs.Rows)
             {
