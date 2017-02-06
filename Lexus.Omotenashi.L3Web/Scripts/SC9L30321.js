@@ -37,6 +37,12 @@ var L30321Const;
         RegistStaff: '',
 
         /**
+         * 戻り時間の入力インターバル
+         * @type {string}
+         */
+        ReturnTimeInterval: 15,
+
+        /**
          * 内部スケジュールデータ
          */
         ScheduleData: {
@@ -187,7 +193,16 @@ $(function () {
     /* 出退勤状況 */
     $('#L30321-work-situation').on('change', function (e) {
         L30321Model.ScheduleData.category = $('#L30321-work-situation').val();
+        $('#L30321-back-time').val("");
+        $('#L30321-destination').val("");
         setControlActivate();
+    });
+
+    /* 戻り時間の初期化 */
+    OC9L00221.setTimebox($("#L30321-back-time"), L30321Model.ReturnTimeInterval, true);
+
+    /* 戻り時間選択 */
+    $('#L30321-work-situation').on('change', function (e) {
     });
 
     /* 戻り時間選択 */

@@ -43,6 +43,12 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
         {
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="cdSyain"></param>
+        /// <returns></returns>
         public SC9L30321Model GetStaffSchedule(CommonKey ck, string cdSyain)
         {
             Log.Trace(LogUtil.FuncTraceTimeStart(FUNC_ID, UserId));
@@ -56,7 +62,8 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             var dto = DbContext.SC9L30321.GetStaffSchedule(ck.KaisyaCd, ck.TenpoCd, cdSyain, seqNo);
 
             result.Destination = dto.Destination.Trim();
-            result.ReturnTime = dto.ReturnTime;
+            DateTime retTime = new DateTime();
+            result.ReturnTime = ( DateTime.TryParse( dto.ReturnTime, out retTime) == true ? retTime.ToString("hh:mm"): "") ;
             result.Status = dto.Status;
 
             Log.Trace(LogUtil.FuncTraceTimeEnd(FUNC_ID, UserId));

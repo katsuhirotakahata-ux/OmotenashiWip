@@ -616,8 +616,8 @@ var closePopUpTeicyaJisseki;
                 + '&staffName=' + name;
             L3Common.openPopup({
                 id: L30302.POPUP,
-                size: [275, 960],
-                posi: [37.5, 25],
+                size: [415, 960],
+                posi: [34.5, 25],
                 src: url,
                 zidx: 999
             });

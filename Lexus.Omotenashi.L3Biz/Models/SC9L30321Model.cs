@@ -50,6 +50,11 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string ReturnTime { get; set; }
 
         /// <summary>
+        /// 戻り時間の入力間隔
+        /// </summary>
+        public int ReturnTimeInterval { get; set; }
+
+        /// <summary>
         /// 出退勤状況リスト
         /// </summary>
         public IList<WorkCategory> WorkCategoryList { get; set; }

@@ -10,15 +10,21 @@
 @using Lexus.Omotenashi.L3Biz.Models;
 
 @section css {
+    <link rel="stylesheet" href="@Url.Content(WebUtil.PathPrefix + "/Content/OC9L00221.css?201702021636")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/L3Common.css")" />
     <link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SC9L30321.css")" />
+
 }
 
 @section scripts {
     <script src="@Url.Content("~/Scripts/L3Common.js")"></script>
     <script src="@Url.Content("~/Scripts/SC9L30321.js")"></script>
+    <script type="text/javascript" src="@Url.Content(WebUtil.PathPrefix + "/Scripts/OC9L00221.js?201702021636")"></script>
     <script>
+
         L30321Model.RegistStaff = '@Url.Action("RegistStaffSchedule")';
+
+        L30321Model.ReturnTimeInterval = @ViewBag.ReturnTimeInterval   
 
         // エラーメッセージ
         L30321Model.errMsg[0] = '@ViewBag.errMsg0';
@@ -31,9 +37,9 @@
     <img id="L30321-imgLoadingIcon" src="@Url.Content(WebUtil.PathPrefix + "/Image/LoadingIcon.png")">
 </div>
 
-<div style="width: 100%; height: 60%;">
+<div style="width: 100%; height: 228px;">
     <table id="set-option">
-        <tr id="txt-area">
+        <tr id="txt-area" style="height:80px;">
             <td colspan="1" class="txt-style">
                 <p>日付</p>
             </td>
@@ -47,9 +53,9 @@
                 <div id="scName" class="disp-style">@Model.StaffName</div>
             </td>
         </tr>
-        <tr id="L30321-drop-area">
+        <tr id="L30321-drop-area" style="height:80px;">
             <td colspan="1" class="txt-style">
-                <p>出退勤状況</p>
+                <p>出退勤<br />状況</p>
             </td>
             <td class="disp-style">
                 <select id="L30321-work-situation" class="select-drop">
@@ -72,14 +78,14 @@
                 <input disabled type="text" class="select-drop" id="L30321-destination" value="@Model.Destination"/>
             </td>
         </tr>
-        <tr id="back-area">
+        <tr id="back-area" style="height:60px;">
             <td colspan="2"></td>
             <td colspan="1" class="txt-style">
                 <p>戻時間</p>
             </td>
             <td class="disp-style">
-                <select id="L30321-back-time" class="select-drop" size="1">
-                    @{
+                <input id="L30321-back-time" class="select-drop" type="text" style="width:140px; text-align:center; " value="@Model.ReturnTime">
+@*                    @{
                         // TODO: 戻り時間の候補表示数確認
                         var now = DateTime.Now;
                         var round = 15;
@@ -99,8 +105,8 @@
                         else {
                             <option value="@date.ToString("yyyy/MM/dd HH:mm:00")">@date.ToString("HH:mm")</option>
                         }
-                    }
-                </select>
+                    }*@
+                </input>
             </td>
         </tr>
     </table>
