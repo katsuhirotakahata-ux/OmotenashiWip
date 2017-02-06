@@ -127,7 +127,7 @@ namespace Lexus.Omotenashi.L0Biz.Service
         /// <param name="tenpoCd">店舗コード</param>
         /// <param name="JogaiKaoTutiId">取得除外顔通知IDリスト</param>
         /// <returns></returns>
-        public OC9L00213Model GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId)
+        public OC9L00213Model GetNotPeggingFaceInfoList(string kaisyaCd, string tenpoCd, string[] JogaiKaoTutiId, string groupCd = null)
         {
             OC9L00213Model model = new OC9L00213Model();
 
@@ -137,10 +137,15 @@ namespace Lexus.Omotenashi.L0Biz.Service
             List<OC9L00213DTO> nplist = this.DbContext.OC9L00213.GetNotPeggingFaceInfoList(kaisyaCd, tenpoCd, JogaiKaoTutiId);
             model.nopeggingList = new List<OC9L00213VisitorModel>();
 
+            if (groupCd!=null)
+            {
+                nplist = nplist.Where(t => t.GroupCd == groupCd).ToList();
+            }
             foreach (OC9L00213DTO dto in nplist)
             {
                 OC9L00213VisitorModel nopegging = new OC9L00213VisitorModel();
                 nopegging.kaotutiCd = dto.kaotutiCd;
+                nopegging.GroupCd = dto.GroupCd;
                 nopegging.skaoimgMj = FacePicPath + dto.skaoimgMj;
                 nopegging.lkaoimgMj = FacePicPath + dto.lkaoimgMj;
                 model.nopeggingList.Add(nopegging);

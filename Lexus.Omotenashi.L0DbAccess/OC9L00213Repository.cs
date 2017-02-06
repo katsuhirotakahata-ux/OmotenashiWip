@@ -152,6 +152,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.MJ_SKAOIMG ");
                 sql.AppendLine("      , T1.MJ_LKAOIMG ");
                 sql.AppendLine("      , T1.DT_KAOTUTI ");
+                sql.AppendLine("      , T1.CD_GROUP ");
                 sql.AppendLine("   FROM TVWL226T T1 ");
                 sql.AppendLine("  WHERE T1.CD_KAISYA = :CD_KAISYA ");
                 sql.AppendLine("    AND T1.CD_TENPO = :CD_TENPO ");
@@ -163,6 +164,7 @@ namespace Lexus.Omotenashi.L0DbAccess
                 sql.AppendLine("      , T1.MJ_SKAOIMG ");
                 sql.AppendLine("      , T1.MJ_LKAOIMG ");
                 sql.AppendLine("      , T1.DT_KAOTUTI ");
+                sql.AppendLine("      , T1.CD_GROUP ");
                 sql.AppendLine("   FROM TVWL226T T1 ");
                 sql.AppendLine("   LEFT JOIN TVWL010T T2 ");
                 sql.AppendLine("     ON T1.CD_KAOTOROKU = T2.CD_KAOTOROKU ");

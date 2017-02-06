@@ -1,0 +1,14 @@
+﻿@model  Lexus.Omotenashi.L0Biz.Models.OC9L00213Model
+<div id="FacePopup" class="FacePopup">
+            <div class="faceChipResetImg"></div>
+
+@if (Model.nopeggingList != null)
+{
+    for (var i = 0; i < Model.nopeggingList.Count; i++)
+    {
+    <div class="faceChip pac">
+        <img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/>
+    </div>
+    }
+}
+</div>

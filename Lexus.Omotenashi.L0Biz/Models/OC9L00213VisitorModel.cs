@@ -85,5 +85,11 @@ namespace Lexus.Omotenashi.L0Biz.Models
         /// 顧客メモ
         /// </summary>
         public string kokyakuMemo { get; set; }
+
+        /// <summary>
+        /// グループID
+        /// </summary>
+        public string GroupCd { get; set; }
+
     }
 }

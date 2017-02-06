@@ -17,15 +17,38 @@
             <div class="faceList pac">
                 @if (Model.nopeggingList != null)
                 {
+                    var groupCdList = new List<string>();
+                    var index = 0;
                     for (var i = 0; i < Model.nopeggingList.Count; i++)
                     {
-                        if (i < 8)
+                        if (!string.IsNullOrEmpty(Model.nopeggingList[i].GroupCd) && groupCdList.Contains(Model.nopeggingList[i].GroupCd))
                         {
-                            <span class="faceChip pac"><img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/></span>
+                            continue;
+                        }
+
+                        index++;
+                        if (index < 8)
+                        {
+                            <div class="faceChip pac">
+                                @if (!string.IsNullOrEmpty(Model.nopeggingList[i].GroupCd) && Model.nopeggingList.Count(t => t.GroupCd == Model.nopeggingList[i].GroupCd) > 1)
+                                {
+                                    groupCdList.Add(Model.nopeggingList[i].GroupCd);
+                                <input type="hidden" id="GroupCd" value="@Model.nopeggingList[i].GroupCd" />
+                                <div class="faceChipBookImg"></div>
+                                                }
+                                <img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/>
+                            </div>
                         }
                         else
                         {
-                            <span class="faceChip pac hidden"><img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/></span>
+                            <div class="faceChip pac hidden">
+                                @if (!string.IsNullOrEmpty(Model.nopeggingList[i].GroupCd) && Model.nopeggingList.Count(t => t.GroupCd == Model.nopeggingList[i].GroupCd) > 1)
+                                {
+                                    groupCdList.Add(Model.nopeggingList[i].GroupCd);
+                                    <div class="faceChipBookImg"></div>
+                                                        }
+                                <img id="@Model.nopeggingList[i].kaotutiCd" class="faceImg" src="@Url.Content(Model.nopeggingList[i].skaoimgMj)" data-Limg="@Url.Content(Model.nopeggingList[i].lkaoimgMj)" onerror='this.src = "@Url.Content(WebUtil.PathPrefix + "/Image/Common/FaceNoImage.jpg")"'/>
+                            </div>
                         }
                     }
                 }
@@ -44,10 +67,11 @@
             //OC9L00213.load(OC9L00213.KaisyaCode, OC9L00213.TenpoCode, OC9L00213.RaitenTutiId);
             $('.popupAddCompanion').hide();
             $('#overlay').hide();
+            $(".FacePopup").remove();
         });
 
         //drag&drop
-        $('.popupAddCompanion .faceList span').draggable({
+        $('.popupAddCompanion .faceList .faceChip').draggable({
             helper: "clone",
             containment: "document",
             start: function (event, ui) {
@@ -84,6 +108,66 @@
                 $('.faceList span:not(.hidden):first', this.parentNode).addClass('hidden');
                 $('.faceList span:not(.hidden):last', this.parentNode).next().removeClass('hidden');
             }
+        });
+
+        /////////////////////////////////////////////////////////////////////////
+        // 顔画像が複数枚ある場合、複数展開ボタン操作イベント
+        /////////////////////////////////////////////////////////////////////////
+        $(".faceChipBookImg").on("click", function () {
+            var chip = $(this).closest(".faceChip");
+            var faceList = $('.faceChip:not(.pac)');
+            var kaoTutiIdList = [];
+
+            for (var i = 0; i < faceList.length; i++) {
+                kaoTutiIdList.push($(faceList[i]).find('img').attr('id'));
+            }
+
+            var data = {
+                KaisyaCode: OC9L00213.KaisyaCode,
+                TenpoCode: OC9L00213.TenpoCode,
+                JogaiKaoTutiId: kaoTutiIdList,
+                groupCd: chip.find("#GroupCd").val()
+            };
+
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: OC9L00213.controllerPath + '/GroupFaceArea',
+                data: data,
+                traditional: true
+            }).done(function (data) {
+                var chipClone = $(data);
+                var offset = chip.offset();
+                chipClone.css({ "position": "absolute", "margin": 0, "top": offset.top, "left": offset.left });
+                chipClone.find(".faceChipResetImg").show().click(function () {
+                    chipClone.animate({ width: chip.outerWidth(true) + "px" }, "fast", function () {
+                        $(this).closest("#FacePopup").remove();
+                    });
+                });
+                chipClone.appendTo("body");
+
+                var imgs = chipClone.find("img");
+                var innerWidth = (imgs.outerWidth(true) + 8) * imgs.length;
+                chipClone.animate({ width: "auto" }, "fast");
+                imgs.show();
+                //顧客チップdraggableイベント
+                $('.faceChip', chipClone).draggable({
+                    helper: "clone",
+                    containment: "document",
+                    start: function (event, ui) {
+                        // ﾄﾞﾗｯｸﾞ対象を半透明へ
+                        $(this).css({ opacity: 0.3 });
+                    },
+                    stop: function (event, ui) {
+                        // ﾄﾞﾗｯｸﾞ対象を半透明から解除
+                        $(this).css({ opacity: 1 });
+                    }
+                });
+            }).fail(function (data) {
+
+            }).always(function (data) {
+
+            });
         });
     });
 </script>

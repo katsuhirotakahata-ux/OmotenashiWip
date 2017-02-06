@@ -256,6 +256,42 @@ namespace Lexus.Omotenashi.L2Web.Controllers
         }
 
         /// <summary>
+        /// 未紐づけ顔画像情報取得
+        /// </summary>
+        /// <param name="KaisyaCode">会社コード</param>
+        /// <param name="TenpoCode">店舗コード</param>
+        /// <returns></returns>
+        public ActionResult GroupFaceArea(string KaisyaCode, string TenpoCode, string[] JogaiKaoTutiId, string groupCd)
+        {
+            if (!Request.IsAjaxRequest())
+            {
+                Log.Info(string.Format("{0} Not Ajax.", MethodBase.GetCurrentMethod().Name));
+                return new EmptyResult();
+            }
+
+            OC9L00213Model model = new OC9L00213Model();
+
+            var watch = Stopwatch.StartNew();
+            string param = string.Format("(param:KaisyaCode=[{0}], TenpoCode=[{1}], JogaiKaoTutiId=[{2}])"
+                , KaisyaCode, TenpoCode, JogaiKaoTutiId == null ? "" : string.Join(",", JogaiKaoTutiId));
+            Log.Info(string.Format("{0} Begin. {1}", MethodBase.GetCurrentMethod().Name, param));
+            try
+            {
+                L0ServiceContext l0Context = new L0ServiceContext("OC9L00213", this.Context);
+                this.Model = l0Context.OC9L00213.GetNotPeggingFaceInfoList(KaisyaCode, TenpoCode, JogaiKaoTutiId, groupCd);
+            }
+            catch (Exception e)
+            {
+                Log.Error(e);
+                Log.Error(e.StackTrace);
+                throw;
+            }
+
+            Log.Info(string.Format("{0} End. elapsed:{1}", MethodBase.GetCurrentMethod().Name, watch.Elapsed.ToString("s'.'ffff")));
+            return PartialView("_OC9L00213_FacePopup", this.Model);
+        }
+
+        /// <summary>
         /// 来店客リスト削除
         /// </summary>
         /// <param name="FaceNotifyId">顔通知ID</param>

@@ -80,5 +80,12 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// </summary>
         [Column("MJ_RTMEMO")]
         public string kokyakuMemo { get; set; }
+
+        /// <summary>
+        /// グループID
+        /// </summary>
+        [Column("CD_GROUP")]
+        public string GroupCd { get; set; }
+
     }
 }
