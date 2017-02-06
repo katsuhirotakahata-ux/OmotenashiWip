@@ -15,8 +15,9 @@ OC9L00221 = function() {
  * @param {object} element 対象のjQueryのオブジェクト。例 $("#id1")。
  * @param {number} interval 一覧に表示する分単位（既定は15分）
  * @param {boolean} after 現在時刻以降のみをリストに表示する場合は true を指定
+ * @param {string} appendTo リスト要素の追加先。例 '#id2'。未指定時は 'body'
  */
-OC9L00221.setTimebox = function(element, interval, after) {
+OC9L00221.setTimebox = function(element, interval, after, appendTo) {
   if (!interval || interval < 1) {
     interval = 15;
   }
@@ -26,6 +27,10 @@ OC9L00221.setTimebox = function(element, interval, after) {
     var current = new Date;
     var t = Math.ceil((current.getHours() * 60.0 + current.getMinutes()) / interval) * interval;
     minTime = ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + (t % 60)).slice(-2);
+  }
+
+  if (!appendTo) {
+    appendTo = 'body';
   }
 
   if (element.hasClass('ui-timepicker-input')) {
@@ -38,7 +43,8 @@ OC9L00221.setTimebox = function(element, interval, after) {
       'step': interval,
       'minTime': minTime,
       'maxTime': '23:59',
-      'timeFormat': 'H:i'
+      'timeFormat': 'H:i',
+      'appendTo': appendTo
     });
 
     // 日本語入力中は制御しない
