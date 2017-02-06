@@ -35,16 +35,23 @@ namespace Lexus.Omotenashi.L0DbAccess
         /// <returns>Beacon設定</returns>
         public List<IC9L00303DTO> GetBeaconSettingList(string kaisyaCd, string tenpoCd)
         {
-            string sql = "SELECT CD_UUID "
-                       + "     , CD_MAJOR "
-                       + "     , CD_MINOR "
-                       + "     , MJ_RSSI "
+            string sql = "SELECT TVWL018M.CD_UUID "
+                       + "     , TVWL018M.CD_MAJOR "
+                       + "     , TVWL018M.CD_MINOR "
+                       + "     , TVWL018M.MJ_RSSI "
+                       + "     , TVWL315M.CD_TAREA "
+                       + "     , TVWL315M.CD_TABLENO "
                        + "  FROM TVWL018M "
-                       + " WHERE CD_KAISYA = :CD_KAISYA "
-                       + "   AND CD_TENPO = :CD_TENPO "
-                       + " ORDER BY CD_UUID "
-                       + "     , CD_MAJOR "
-                       + "     , CD_MINOR ";
+                       + "  LEFT JOIN TVWL315M "
+                       + "    ON TVWL018M.CD_KAISYA = TVWL315M.CD_KAISYA "
+                       + "   AND TVWL018M.CD_TENPO = TVWL315M.CD_TENPO "
+                       + "   AND TVWL018M.CD_UUID = TVWL315M.CD_UUID "
+                       + "   AND TVWL018M.CD_MAJOR = TVWL315M.NU_BEACOMA "
+                       + "   AND TVWL018M.CD_MINOR = TVWL315M.NU_BEACOMI "
+                       + " WHERE TVWL018M.CD_KAISYA = :CD_KAISYA "
+                       + "   AND TVWL018M.CD_TENPO = :CD_TENPO "
+                       + " ORDER BY TVWL315M.CD_TAREA "
+                       + "     , TVWL315M.CD_TABLENO ";
 
             DbCommand command = this.Connection.CreateCommand();
             command.CommandText = sql;
