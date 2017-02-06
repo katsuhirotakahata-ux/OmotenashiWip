@@ -1,4 +1,8 @@
-﻿using Lexus.Omotenashi.L0Biz.Service;
+﻿using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz;
+using Lexus.Omotenashi.L0Biz.Util;
+using Lexus.Omotenashi.L0Biz.Service;
+using Lexus.Omotenashi.L0Biz.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,7 +10,9 @@ using System.Text;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Services;
+using System.IO;
 using System.Xml;
+using System.Xml.Serialization;
 
 namespace Lexus.Omotenashi.L0Web.WebService
 {
@@ -187,6 +193,76 @@ namespace Lexus.Omotenashi.L0Web.WebService
             return xml;
         }
 
+        /// <summary>
+        /// iBeacon設定取得
+        /// </summary>
+        /// <param name="paraXml"></param>
+        /// <returns></returns>
+        [WebMethod]
+        [ValidateInput(false)]
+        public IC9L00303ResponseXmlData IC9L00303(string paraXml)
+        {
+            Log.Trace("iBeacon設定取得 開始");
+
+            const string FUNC_ID = "IC9L00303";
+            L0ServiceContext l0ServiceContext = new L0ServiceContext(FUNC_ID);
+            DateTime rcvTime = DateTime.Now;
+            IC9L00303RequestXmlData xmlData = null;
+            IC9L00303ResponseXmlData resData = null;
+            IC9L00303Model beaconSettingModel = null;
+            string resultCode = WebServiceUtil.Succeed;
+            string message = string.Empty;
+
+            try
+            {
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime.AddSeconds(-1), true, paraXml.ToString());
+
+                using (StringReader reader = new StringReader(paraXml))
+                {
+                    XmlSerializer inXml = new XmlSerializer(typeof(IC9L00303RequestXmlData));
+                    xmlData = (IC9L00303RequestXmlData)inXml.Deserialize(reader);
+                }
+
+                // リクエストデータの項目チェックを実施
+                l0ServiceContext.IC9L00303Service.CheckXmlData(xmlData);
+            }
+            catch (WebServiceException wex)         // 引数エラー
+            {
+                resultCode = wex.ResultCode;
+                message = wex.Message;
+                Log.Error(wex.Message);
+            }
+            catch (InvalidOperationException xmlEx) // XMLエラー
+            {
+                Log.Error(xmlEx.Message);
+                resultCode = WebServiceUtil.XmlError;
+                message = xmlEx.Message;
+            }
+            catch (Exception e)                     // DB例外エラー
+            {
+                resultCode = WebServiceUtil.SystemError;
+                message = e.Message;
+                Log.Error(e.Message);
+            }
+
+            // Beacon設定の取得
+            beaconSettingModel = l0ServiceContext.IC9L00303Service.GetBeaconSetting(xmlData.Detail.CdKaisya, xmlData.Detail.CdTenpo);
+
+            // ResponseXML生成
+            resData = l0ServiceContext.IC9L00303Service.CreateResponseXml(resultCode, message, beaconSettingModel, rcvTime);
+
+            using (StringWriter writer = new StringWriter())
+            {
+                XmlSerializer outXml = new XmlSerializer(typeof(IC9L00303ResponseXmlData));
+                outXml.Serialize(writer, resData);
+                // エビデンス出力
+                WebServiceUtil.OutputEvidencdLog(FUNC_ID, rcvTime, false, writer.ToString());
+            }
+
+            Log.Trace("iBeacon設定取得 終了");
+            return resData;
+        }
         #endregion
     }
 }

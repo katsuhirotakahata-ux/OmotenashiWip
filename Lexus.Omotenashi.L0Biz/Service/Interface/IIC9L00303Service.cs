@@ -12,5 +12,7 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
     public interface IIC9L00303Service
     {
         IC9L00303Model GetBeaconSetting(string kaisyaCd, string tenpoCd);
+        IC9L00303ResponseXmlData CreateResponseXml(string retCode, string msg, IC9L00303Model beaconSettingModel, DateTime rcvDate);
+        void CheckXmlData(IC9L00303RequestXmlData xmlData);
     }
 }
