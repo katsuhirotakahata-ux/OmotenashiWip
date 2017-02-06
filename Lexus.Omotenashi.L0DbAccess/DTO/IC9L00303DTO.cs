@@ -19,18 +19,30 @@ namespace Lexus.Omotenashi.L0DbAccess.DTO
         /// Beacon信号メジャーID
         /// </summary>
         [Column("CD_MAJOR")]
-        public string CdMajor { get; set; }
+        public int CdMajor { get; set; }
 
         /// <summary>
         /// Beacon信号マイナーID
         /// </summary>
         [Column("CD_MINOR")]
-        public string CdMinor { get; set; }
+        public int CdMinor { get; set; }
 
         /// <summary>
         /// RSSI閾値
         /// </summary>
         [Column("MJ_RSSI")]
-        public string MjRssi { get; set; }
+        public int MjRssi { get; set; }
+
+        /// <summary>
+        /// 店内エリアコード
+        /// </summary>
+        [Column("CD_TAREA")]
+        public string CdTarea { get; set; }
+
+        /// <summary>
+        /// テーブルNO
+        /// </summary>
+        [Column("CD_TABLENO")]
+        public string CdTableno { get; set; }
     }
 }
