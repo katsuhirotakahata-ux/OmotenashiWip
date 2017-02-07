@@ -55,7 +55,10 @@ namespace Lexus.Omotenashi.L0DbAccess
             sb.AppendLine("                AND L225T.TM_UMODORI IS NOT NULL THEN L225T.TM_UMODORI  ");
             sb.AppendLine("          ELSE L101T.TM_HKYOTEI  ");
             sb.AppendLine("          END AS TM_UMODORI         -- 引渡予定日時      ");
-            sb.AppendLine("        , L306T.CD_STTSWORK         -- 作業状況          ");
+            sb.AppendLine("        , CASE WHEN  L225T.CD_UKEST     = :RECEPTION_COMPLETE ");
+            sb.AppendLine("                AND (L225T.CD_UMOKUTEKI = :MOKUTEKI_SERVICE OR L225T.CD_UMOKUTEKI = :MOKUTEKI_WASH) THEN L306T.CD_STTSWORK ");
+            sb.AppendLine("          ELSE NULL           ");
+            sb.AppendLine("          END AS CD_STTSWORK         -- 作業状況      ");
             sb.AppendLine("        , L224V.KJ_SYAINMEI         -- 応対SC - 社員名   ");
             sb.AppendLine("     FROM TVWL225T L225T ");
             sb.AppendLine("LEFT JOIN TVWL101T L101T ");
@@ -82,6 +85,8 @@ namespace Lexus.Omotenashi.L0DbAccess
             command.Add(":CD_TENPO", cdTenpo);
             command.Add(":CD_RTT", cdRtt);
             command.Add(":RECEPTION_COMPLETE", L3Constant.DB_L2.CD_UKEST.RECEPTION_COMPLETE);
+            command.Add(":MOKUTEKI_SERVICE", L3Constant.DB_L2.CD_MOKUTEKI.SERVICE);
+            command.Add(":MOKUTEKI_WASH", L3Constant.DB_L2.CD_MOKUTEKI.WASH);
 
             DataTable dt = new DataTable();
             this.Fill(dt, command);

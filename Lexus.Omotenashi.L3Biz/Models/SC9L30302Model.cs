@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Lexus.Omotenashi.L3Biz.Service.Views;
+using Lexus.Omotenashi.L3DbAccess.DTO.SC9L30302;
 
 namespace Lexus.Omotenashi.L3Biz.Models
 {
@@ -23,4 +24,56 @@ namespace Lexus.Omotenashi.L3Biz.Models
         /// </summary>
         public IEnumerable<SC9L30321Model.WorkCategory> StaffActions { get; set; }
     }
+}
+
+namespace Lexus.Omotenashi.L3Biz.Models.SC9L30302
+{
+    /// <summary>
+    /// 車両情報を取得するためのパラメータ
+    /// </summary>
+    public class SC9L30302_VehicleInfo
+    {
+        /// <summary>
+        /// 来店通知ＩＤ
+        /// </summary>
+        public decimal rttid { get; set; }
+
+        /// <summary>
+        /// 車両ＩＤ
+        /// </summary>
+        public decimal idVehicle { get; set; }
+    }
+
+
+    /// <summary>
+    /// 車両ステータスを判断するパラメータ
+    /// </summary>
+    public class SC9L30302_VehicleStatus
+    {
+        /// <summary>
+        /// 来店通知ＩＤ
+        /// </summary>
+        public decimal rttid { get; set; }
+
+        /// <summary>
+        /// 車両ＩＤ
+        /// </summary>
+        public decimal idVehicle { get; set; }
+
+        /// <summary>
+        /// 車両の作業ステータス
+        /// </summary>
+        public string stVehicle { get; set; }
+
+        /// <summary>
+        /// パラメータを設定する
+        /// </summary>
+        public void SetDtoParameter(SC9L30302_VehicleStatus_DTO　dto)
+        {
+            this.rttid = dto.rttid;
+            this.idVehicle = dto.idVehicle;
+            this.stVehicle = dto.stVehicle;
+        }
+    }
+
 }

@@ -11,6 +11,7 @@ using Lexus.Omotenashi.Common.Util;
 using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L3Biz.Common;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30302;
 using Lexus.Omotenashi.L3Biz.DTO;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Interface.Views;
@@ -1054,6 +1055,40 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
             {
                 return (int)TaitenNousya.None;
             }
+        }
+
+        /// <summary>
+        /// 車両のステータスを取得する
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="veInfo"></param>
+        /// <returns></returns>
+        public List<SC9L30302_VehicleStatus> GetVehicleStatus(CommonKey ck, List<SC9L30302_VehicleInfo> veInfo) 
+        {
+            // Repository用に詰替
+            List<SC9L30302_VehicleInfo_DTO> List = new List<SC9L30302_VehicleInfo_DTO>();
+            for (int i = 0; i < veInfo.Count; i++) {
+                SC9L30302_VehicleInfo_DTO dto = new SC9L30302_VehicleInfo_DTO();
+                dto.rttid = veInfo[i].rttid;
+                dto.idVehicle = veInfo[i].idVehicle;
+                List.Add(dto);
+            }
+
+            List<SC9L30302_VehicleStatus> ret = new List<SC9L30302_VehicleStatus>();
+            if (List.Count > 0) 
+            {
+                // 車両ステータス取得
+                Log.Trace(ck.StopWatchProgress("GetVehicleStatus"));
+                List<SC9L30302_VehicleStatus_DTO> result = this.DbContext.SC9L30302.GetVehicleStatus(ck.KaisyaCd, ck.TenpoCd, List);
+                for (int i = 0; i < result.Count; i++)
+                {
+                    SC9L30302_VehicleStatus data = new SC9L30302_VehicleStatus();
+                    data.SetDtoParameter(result[i]);
+                    ret.Add(data);
+                }
+            }
+
+            return ret;
         }
 
         #region 内部処理

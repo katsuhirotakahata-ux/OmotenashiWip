@@ -340,10 +340,15 @@
            return 'L30302-status-complete';
         }
         
-        // サービス、商談、洗車以外は通常とする
-        if ((self.visitor.purposeCode != '10' && 
+        // 受付未完了は待ちとする
+        if ( self.visitor.uketukeStatus != '30'){
+             return 'L30302-status-wait';
+        }
+        
+        // サービス、商談、洗車以外は通常とする 未登録
+        if ( self.visitor.purposeCode != '10' && 
              self.visitor.purposeCode != '20' && 
-             self.visitor.purposeCode != '30' )){
+             self.visitor.purposeCode != '30' ){
              return 'L30302-status-wait';
         }
 
@@ -397,7 +402,7 @@
 
         // 空以外 or サービスと洗車以外は通常表示
         if ( L3Common.isNullOrEmpty(targetDate) || 
-            (self.visitor.purposeCode != '10' && self.visitor.purposeCode != '20' ) ||
+            (self.visitor.purposeCode != '10' && self.visitor.purposeCode != '20' ) || 
             (!L3Common.isNullOrEmpty(self.visitor.isTaiten) && self.visitor.isTaiten)) {
             
             // 引き渡し予定時間が空の場合は通常表示

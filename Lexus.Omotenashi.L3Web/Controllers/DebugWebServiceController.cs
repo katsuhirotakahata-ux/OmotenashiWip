@@ -53,7 +53,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <summary>
         /// ステータス初期登録
         /// </summary>
-        public ActionResult SendPush(string tutiId, string kaisya, string tenpo, string rtt, string scset, string befArea ,string aftrArea , string chip)
+        public ActionResult SendPush(string tutiId, string kaisya, string tenpo, string rtt, string scset, string befArea, string aftrArea, string chip, string multiRtt, string multiVcl)
         {
             string ret = "OK";
             try 
@@ -78,6 +78,21 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                     param[PushNotify.MOVE_NEXT_TENPO_AREA] = aftrArea;
                 if (chip != null)
                     param[PushNotify.CHIP_NO] = chip;
+                if (multiRtt != null  && multiVcl != null)  
+                {
+                    string[] mRtt = multiRtt.Split(',');
+                    string[] mVcl = multiVcl.Split(',');
+
+                    param[PushNotify.COUNT] = (mRtt.Length >= mVcl.Length ? mRtt.Length.ToString() : mVcl.Length.ToString());
+
+                    for (int i = 0; i < mRtt.Length; i++) {
+                        param[PushNotify.RTT_CD + (i + 1).ToString()] = mRtt[i];
+                    }
+                    for (int i = 0; i < mVcl.Length; i++)
+                    {
+                        param[PushNotify.ID_VEHICLE + (i + 1).ToString()] = mVcl[i];
+                    }
+                }
 
                 var context = new L0ServiceContext("Debug", this.Context);
                 context.GeneralPurposeNotification.Notify(kaisya, tenpo, tutiId, param);

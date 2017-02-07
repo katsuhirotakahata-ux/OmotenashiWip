@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30302;
 using Lexus.Omotenashi.L3Biz.Service.Views;
 using Lexus.Omotenashi.L3DbAccess.Interface.Views;
 
@@ -120,5 +121,14 @@ namespace Lexus.Omotenashi.L3Biz.Service.Interface.Views
         /// <param name="vcl"></param>
         /// <returns></returns>
         int GetVehicleNousyaStatus(CommonKey ck, decimal rtt, decimal? vcl);
+
+        /// <summary>
+        /// 車両のステータス
+        /// </summary>
+        /// <param name="ck"></param>
+        /// <param name="rtt"></param>
+        /// <param name="vcl"></param>
+        /// <returns></returns>
+        List<SC9L30302_VehicleStatus> GetVehicleStatus(CommonKey ck, List<SC9L30302_VehicleInfo> veInfo);
     }
 }

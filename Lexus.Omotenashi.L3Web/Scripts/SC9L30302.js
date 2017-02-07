@@ -350,6 +350,11 @@ var closePopUpTeicyaJisseki;
              */
             this.number = '0000';
             /**
+             * 整理番号
+             * @type {string}
+             */
+            this.uketukeStatus = '';
+            /**
              * 来店目的コード
              * @type {string}
              */
@@ -1304,6 +1309,47 @@ $(function () {
         });
     };
 
+    /**
+     * チップの作業ステータスを更新する
+     * @param {Array.<string>} areas - 更新対象エリアコードリスト
+     */
+    var updateChipsWorkStatus = function (data) {
+
+        var cnt = data[L30302.NOTIFY_ID.props.count];
+
+        var sData = [];
+
+        for (var i = 0 ; i < cnt ; i++) {
+            var obj = {
+                rttid: L3Common.getObjectValue(data, "rttCd" + (i + 1) ),
+                idVehicle: L3Common.getObjectValue(data, "idVehicle" + (i + 1))
+            }
+            sData.push(obj);
+        }
+
+        var p = L3Common.post(L30302Model.Setting.Action.GetVehicleStatus,
+        {
+            VehicleInfo: sData
+        });
+        p.done(function (vehicleStatus) {
+
+            // チップの作業状況を更新する
+            for (var j = 0 ; j < vehicleStatus.length ; j++) {
+                for (var areaCd in app.areas) {
+                    var area = app.areas[areaCd];
+                    for (var k = 0; k < area.visitors.length; k++) {
+                        if (vehicleStatus[j].rttid == area.visitors[k].id) {
+
+                            area.visitors[k].vehicleStatus = vehicleStatus[j].stVehicle; 
+                            app.ev.trigger(L30302.EVENT.UPDATE_CHIP, { rttId: area.visitors[k].id, chipNo: area.visitors[k].chipNo });
+                        }
+                    }
+                }
+            }
+        });
+        return p;
+    };
+
     /*
      * 来店通知IDに紐づく店内エリアを更新する
      * @param {number} rttCd - 更新対象来店通知ID
@@ -1400,6 +1446,9 @@ $(function () {
                     if (next in elm.para) {
                         updateArea(elm.para[next]);
                     }
+                    break;
+                case 4040:                                                   // 作業完了通知：VISITOR_TENPO_POSITION
+                    updateChipsWorkStatus(elm.para);
                     break;
                 default:
                     // 全体更新

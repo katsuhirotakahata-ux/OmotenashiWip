@@ -7,14 +7,15 @@ using System.Diagnostics;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Constant;
 using Lexus.Omotenashi.Common.Util;
+using Lexus.Omotenashi.L0Biz.Models;
 using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
+using Lexus.Omotenashi.L3Biz.Models.SC9L30302;
 using Lexus.Omotenashi.L3Biz.Service;
 using Lexus.Omotenashi.L3Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Service.Views;
-using Lexus.Omotenashi.L0Biz.Models;
 
 namespace Lexus.Omotenashi.L3Web.Controllers
 {
@@ -574,6 +575,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 addId(PushNotify.ID.FACE_PHOTO_BIND);
                 // 顧客詳細変更通知
                 addId(PushNotify.ID.VISTOR_INFO_CHANGE_VISITOR_DETAL);
+                // 作業状況通知
+                addId(PushNotify.ID.VEHICLE_WORK_STATUS);
 
                 var addProp = new Action<string>(name =>
                 {
@@ -593,6 +596,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 addProp(PushNotify.WORK_DELAY_STATUS);
                 addProp(PushNotify.VISITOR_ZAITEN_KB);
                 addProp(PushNotify.TENPO_OUT_AREA);
+                addProp(PushNotify.COUNT);
 
                 Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd));
                 return Json(new { ids = idDict, props = propDict }, JsonRequestBehavior.AllowGet);
@@ -688,7 +692,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 車両のステータスを取得する
+        /// 車両の納車ステータスを取得する
         /// </summary>
         /// <param name="cdKaisya"></param>
         /// <param name="rttId"></param>
@@ -713,6 +717,46 @@ namespace Lexus.Omotenashi.L3Web.Controllers
             {
                 return Wrapper(func);
             });
+        }
+
+        /// <summary>
+        /// 車両のステータスを取得する
+        /// </summary>
+        /// <param name="cdKaisya"></param>
+        /// <param name="rttId"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult GetVehicleStatus(List<SC9L30302_VehicleInfo> VehicleInfo)
+        {
+
+            List<SC9L30302_VehicleStatus> ret = new List<SC9L30302_VehicleStatus>();
+
+            try
+            {
+                Log.Trace(CommonKey.StopWatchStart(string.Format("user:{0}", this.Context.UserId) + VehicleInfo.Select(o => string.Format(" rtt:{0} vcl:{1}", o.rttid, o.idVehicle))));
+
+                // 車両のステータスを取得
+                ret = Context.SC9L30302.GetVehicleStatus(CommonKey, VehicleInfo);
+
+                Log.Trace(CommonKey.StopWatchEnd());
+                return Json(ret);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_ARG);
+            }
+            catch (ApplicationException ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(LogUtil.CreateCommonErrMsg(FUNC_ID, this.Context.UserId, ex));
+                return Json(ReturnCode.ERR_SEQUENCE);
+            }
         }
 
         #region private method
@@ -763,13 +807,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <returns></returns>
         private ActionResult Wrapper(Func<ActionResult> action, string param = "")
         {
-            Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, action.Method.Name));
 
             try
             {
-                var watch = Stopwatch.StartNew();
-                Log.Trace("Set Begin. " + string.Format("kaisya:{0}, tenpo{1}, user:{2}, {3}"
-                                                       , UserInfo.CdKaisya, UserInfo.CdSyozoTen.PadRight(3, ' '), this.Context.UserId, param));
+                CommonKey ck = new CommonKey();
+                Log.Trace(ck.StopWatchStart(string.Format("user:{0}, {1}", this.Context.UserId, param)));
 
                 Context.Start();
 
@@ -777,7 +819,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 Context.Success();
 
-                Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, action.Method.Name));
+                Log.Trace(ck.StopWatchEnd());
                 return ret;
             }
             catch (ArgumentException ex)

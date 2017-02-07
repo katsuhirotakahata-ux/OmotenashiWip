@@ -175,5 +175,14 @@ namespace Lexus.Omotenashi.L3DbAccess.Interface.Views
         /// <param name="vclId"></param>
         /// <returns></returns>
         SC9L30302_vehicleDeliveryInfo_DTO GetVehicleNousyaStatus(string kaisyaCd, decimal rttId, decimal vclId);
+
+        /// <summary>
+        /// 車両の作業ステータスを取得
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="tenpoCd"></param>
+        /// <param name="vehicleInfo"></param>
+        /// <returns></returns>
+        List<SC9L30302_VehicleStatus_DTO> GetVehicleStatus(string kaisyaCd, string tenpoCd, List<SC9L30302_VehicleInfo_DTO> vehicleInfo);
     }
 }

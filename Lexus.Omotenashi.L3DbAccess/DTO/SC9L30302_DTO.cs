@@ -39,4 +39,46 @@ namespace Lexus.Omotenashi.L3DbAccess.DTO.SC9L30302
         public string tmUModori { get; set; }
         
     }
+
+    /// <summary>
+    /// 車両情報を取得するためのパラメータ
+    /// </summary>
+    public class SC9L30302_VehicleInfo_DTO
+    {
+        /// <summary>
+        /// 来店通知ＩＤ
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal rttid { get; set; }
+
+        /// <summary>
+        /// 車両ＩＤ
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal idVehicle { get; set; }
+    }
+
+    /// <summary>
+    /// 車両ステータスを判断するパラメータ
+    /// </summary>
+    public class SC9L30302_VehicleStatus_DTO
+    {
+        /// <summary>
+        /// 来店通知ＩＤ
+        /// </summary>
+        [Column("CD_RTT")]
+        public decimal rttid { get; set; }
+
+        /// <summary>
+        /// 車両ＩＤ
+        /// </summary>
+        [Column("CD_VCL")]
+        public decimal idVehicle { get; set; }
+
+        /// <summary>
+        /// 車両の作業ステータス
+        /// </summary>
+        [Column("CD_STTSWORK")]
+        public string stVehicle { get; set; }
+    }
 }

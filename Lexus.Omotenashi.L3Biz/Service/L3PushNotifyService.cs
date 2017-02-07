@@ -362,6 +362,11 @@ namespace Lexus.Omotenashi.L3Biz.Common
         /// 車両ID
         /// </summary>
         public const string VCL_ID = "vclId";
+
+        /// <summary>
+        /// 件数
+        /// </summary>
+        public const string COUNT = "count";
         #endregion
     }
 }

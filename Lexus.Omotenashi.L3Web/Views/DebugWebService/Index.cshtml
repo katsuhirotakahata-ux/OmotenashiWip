@@ -302,6 +302,9 @@
                 switch (val) {
                     case "":
                         break;
+                    case "4040":
+                        list = ["1", "2", "8", "9"];
+                        break;
                     case "4030":
                         list = ["1", "2", "3", "5", "6"];
                         break;
@@ -324,6 +327,8 @@
 
             $("#PushSend").on("click", function () {
 
+                $("#errMsg").val("");
+
                 var obj = {
                     tutiId: $("#PushId").val(),
                     kaisya: getPushVal("Push1"),
@@ -333,6 +338,8 @@
                     befArea: getPushVal("Push5"),
                     aftrArea: getPushVal("Push6"),
                     chip: getPushVal("Push7"),
+                    multiRtt: getPushVal("Push8"),
+                    multiVcl: getPushVal("Push9"),
                 }
 
                 var ajaxDo = $.ajax({
@@ -343,13 +350,13 @@
                 })
                 .done(function (data, textStatus, xhr) {
                     if (data == "OK") {
-                        alert("送信しました");
+                        $("#errMsg").val("送信しました");
                     } else {
-                        alert("送信に失敗しました");
+                        $("#errMsg").val("送信に失敗しました");
                     }
                 })
                 .fail(function (XMLHttpRequest, textStatus, errorThrown) {
-                    alert("送信に失敗しました");
+                    $("#errMsg").val("送信に失敗しました");
                 })
                 .always(function (XMLHttpRequest, textStatus) {
                 });
@@ -516,6 +523,7 @@
                               <option value="4090">4090:納車取消操作</option>
                               <option value="4120">4120:退店登録操作</option>
                               <option value="4190">4190:退店取消操作</option>
+                              <option value="4040">4040:作業状況通知</option>
 
                           </select>
                           <div id="PushSend" style="display: inline-block;height:35px;width:250px;border-radius:5px;background:-ms-linear-gradient(right, #2c4c84, #4d79c7, #2c4c84);font-size:16pt;text-align:center;color:white;padding-top:12px;cursor:pointer;">
@@ -526,6 +534,8 @@
                           <div style="font-size:18pt;margin-top:10px;">
                               <div style="display:inline-block;">会社コード</div>
                               <div style="display:inline-block;margin-left:65px;"><input type="text" style="font-size:18pt;height:28px; width:80px;" id="Push1" value=""/></div>
+                              <div style="display:inline-block;margin-left:125px;font-size:12pt;">エラーメッセージ</div>
+                              <div style="display:inline-block;"><input type="text" disabled="disabled" style="font-size:12pt;height:28px; width:120%;color:red;" id="errMsg" value=""/></div>
                           </div>
                           <div style="font-size:18pt;margin-top:10px;">
                               <div style="display:inline-block;">店舗コード</div>
@@ -557,39 +567,14 @@
                               <div style="display:inline-block;">チップID</div>
                               <div style="display:inline-block;margin-left:85px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:80px;" id="Push7" value=""/></div>
                           </div>
-                          <!--
                           <div style="font-size:18pt;margin-top:10px;">
-                              <div style="display:inline-block;">汎用エリア</div>
-                              <div style="display:inline-block;margin-left:58px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn1"/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName1" value=""/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue1" value=""/></div>
+                              <div style="display:inline-block;">来店通知ＩＤ(複数)</div>
+                              <div style="display:inline-block;margin-left:37px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:580px;" id="Push8" value=""/></div>
                           </div>
                           <div style="font-size:18pt;margin-top:10px;">
-                              <div style="display:inline-block;margin-left:173px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn2"/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName2" value=""/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue2" value=""/></div>
+                              <div style="display:inline-block;">車両ＩＤ(複数)</div>
+                              <div style="display:inline-block;margin-left:85px;"><input type="text" disabled="disabled" style="font-size:18pt;height:28px; width:580px;" id="Push9" value=""/></div>
                           </div>
-                          <div style="font-size:18pt;margin-top:10px;">
-                              <div style="display:inline-block;margin-left:173px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn3"/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName3" value=""/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue3" value=""/></div>
-                          </div>
-                          <div style="font-size:18pt;margin-top:10px;">
-                              <div style="display:inline-block;margin-left:173px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn4"/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName4" value=""/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue4" value=""/></div>
-                          </div>
-                          <div style="font-size:18pt;margin-top:10px;">
-                              <div style="display:inline-block;margin-left:173px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn5"/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName5" value=""/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue5" value=""/></div>
-                          </div>
-                          <div style="font-size:18pt;margin-top:10px;">
-                              <div style="display:inline-block;margin-left:173px;"><input type="checkbox" style="height:22px;width:22px;" id="PushCmn6"/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:300px;" id="PushCmnName6" value=""/></div>
-                              <div style="display:inline-block;"><input type="text" style="font-size:18pt;height:28px; width:180px;" id="PushCmnValue6" value=""/></div>
-                          </div>
-                          -->
                       </div>
                       <div style="height:75%;">
                       </div>

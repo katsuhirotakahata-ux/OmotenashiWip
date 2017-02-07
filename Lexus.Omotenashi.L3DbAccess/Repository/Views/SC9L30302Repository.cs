@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Data;
@@ -1056,5 +1057,55 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
             }
         }
 
+        /// <summary>
+        /// 車両のステータスを取得する
+        /// </summary>
+        /// <param name="kaisyaCd"></param>
+        /// <param name="rttId"></param>
+        /// <param name="vclId"></param>
+        /// <returns></returns>
+        public List<SC9L30302_VehicleStatus_DTO> GetVehicleStatus(string kaisyaCd, string tenpoCd, List<SC9L30302_VehicleInfo_DTO> vehicleInfo)
+        {
+            using (var cmd = Connection.CreateCommand())
+            {
+                StringBuilder sql = new StringBuilder();
+
+                sql.AppendLine("-- SC9L30302 車両の作業ステータス取得");
+                sql.AppendLine(" SELECT CD_RTT");
+                sql.AppendLine("      , CD_VCL");
+                sql.AppendLine("      , CD_STTSWORK");
+                sql.AppendLine("   FROM TVWL306T");
+                sql.AppendLine("  WHERE CD_KAISYA = :kaisyaCd ");
+                sql.AppendLine("    AND CD_TENPO  = :tenpoCd ");
+                for (int i = 0; i < vehicleInfo.Count; i++) 
+                {
+                    if (i == 0) 
+                    {
+                        sql.AppendLine("  AND (");
+                    }
+                    if (i == 0)
+                        sql.AppendFormat("     (CD_VCL = {0} AND CD_RTT = {1})", vehicleInfo[i].idVehicle, vehicleInfo[i].rttid);
+                    else 
+                        sql.AppendFormat("  OR (CD_VCL = {0} AND CD_RTT = {1})", vehicleInfo[i].idVehicle, vehicleInfo[i].rttid);
+
+                    if (i == vehicleInfo.Count -1) 
+                    {
+                        sql.AppendLine("      )");
+                    }
+                    
+                }
+                cmd.CommandText = sql.ToString();
+                cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
+                cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
+
+                DataTable dt = new DataTable();
+                this.Fill(dt, cmd);
+
+                List<SC9L30302_VehicleStatus_DTO> para = new List<SC9L30302_VehicleStatus_DTO>();
+                CommonUtil.SetDTOListValueFromDataTable<SC9L30302_VehicleStatus_DTO>(para, dt);
+
+                return para;
+            }
+        }
     }
 }
