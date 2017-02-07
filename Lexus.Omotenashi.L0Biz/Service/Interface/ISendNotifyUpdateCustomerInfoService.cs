@@ -27,8 +27,9 @@ namespace Lexus.Omotenashi.L0Biz.Service.Interface
         /// <param name="cstmrId"></param>
         /// <param name="from"></param>
         /// <param name="to"></param>
+        /// <param name="tableNo"></param>
         /// <returns></returns>
-        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId, string from, string to);
+        int SendNotifyUpdateCustomerInfo(string kaisyaCd, string tenpoCd, decimal rttId, decimal cstmrId, string from, string to, string tableNo);
 
         /// <summary>
         /// 顧客ID取得
