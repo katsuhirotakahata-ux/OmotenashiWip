@@ -1023,6 +1023,7 @@ namespace Lexus.Omotenashi.L3Biz.Service.Views
                 return layoutId;
         }
 
+
         #region 内部処理
         /// <summary>
         /// エリア情報に来店者情報を紐づけ
