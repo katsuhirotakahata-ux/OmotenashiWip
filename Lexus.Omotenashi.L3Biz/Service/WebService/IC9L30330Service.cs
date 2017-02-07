@@ -186,16 +186,16 @@ namespace Lexus.Omotenashi.L3Biz.Service
                     {
                         CdNotifyVisit = item.cdRtt,
                         CustomerId = item.cdCstmr,
-                        Okyakusei = item.knOkyakuse,
-                        Okyakumei = item.knOkyakume,
-                        ImageUrl = item.mjSskaoimg,
-                        RyuuiFlag = item.fgRyuui
+                        Okyakusei = item.knOkyakuse != null ? item.knOkyakuse : "",
+                        Okyakumei = item.knOkyakume != null ? item.knOkyakume : "",
+                        ImageUrl = item.mjSskaoimg != null ? item.mjSskaoimg : "",
+                        RyuuiFlag = item.fgRyuui != null ? item.fgRyuui : ""
                     });
 
                     // テーブル情報
                     var tableInfo = new IC9L30330ResponseXmlData.TableList()
                     {
-                        TableNo = item.cdTableNo,
+                        TableNo = item.cdTableNo!=null ? item.cdTableNo : "",
                         CustomerInfo = customerInfo
                     };
 
