@@ -38,15 +38,15 @@ namespace Lexus.Omotenashi.L3Biz.Models
         public string cdCstmr { get; set; }
 
         /// <summary>
-        /// お客様カナ姓
+        /// カナ姓
         /// </summary>
-        [Column("KN_OKYAKUSE")]
+        [Column("SEI")]
         public string knOkyakuse { get; set; }
 
         /// <summary>
-        /// お客様カナ名
+        /// カナ名
         /// </summary>
-        [Column("KN_OKYAKUME")]
+        [Column("MEI")]
         public string knOkyakume { get; set; }
 
         /// <summary>
