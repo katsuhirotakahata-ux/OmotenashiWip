@@ -358,7 +358,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         /// <param name="tsiji"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult MoveVisitor(string id, string chipNo, string prev, string next, string tsiji)
+        public ActionResult MoveVisitor(string id, string chipNo, string prev, string next, string tableNo, string tsiji)
         {
             var func = new Func<ActionResult>(() =>
             {
@@ -372,7 +372,7 @@ namespace Lexus.Omotenashi.L3Web.Controllers
 
                 var l0context = new L0ServiceContext(FUNC_ID, Context);
                 var cstmrId = l0context.SendNotifyUpdateCustomerInfoService.GetCustomerId(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo));
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), cstmrId, prev, next);
+                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), cstmrId, prev, next, tableNo);
 
                 return Json(ret);
             });

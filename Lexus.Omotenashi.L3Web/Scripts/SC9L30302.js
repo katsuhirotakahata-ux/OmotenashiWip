@@ -645,7 +645,7 @@ var closePopUpTeicyaJisseki;
          * @param {string} area - 移動先店内エリアCD
          * @return {Deferred}
          */
-        self.moveVisitor = function (aId, aChipNo, aPrev, aNext, aTsiji) {
+        self.moveVisitor = function (aId, aChipNo, aPrev, aNext, aTsiji, aTableNo) {
             // お客様位置登録API実行
             var p = self.post(L30302Model.Setting.Action.MoveVisitor,
                 {
@@ -653,7 +653,8 @@ var closePopUpTeicyaJisseki;
                     prev: aPrev,
                     next: aNext,
                     chipNo: aChipNo,
-                    tsiji: aTsiji
+                    tsiji: aTsiji,
+                    tableNo: aTableNo
                 });
             return p;
         };
@@ -1399,7 +1400,7 @@ $(function () {
             return;
 
         // お客様位置登録API実行
-        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+        var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo);
         m.done(function (returnCode) {
             if (returnCode == 0) {
             }
@@ -1548,7 +1549,7 @@ $(function () {
                     }
 
                     // お客様位置登録API実行
-                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo);
                     m.done(function (returnCode) {
                         if (returnCode == 0) {
                         }
@@ -1565,7 +1566,7 @@ $(function () {
                     gPushQueue.StopMonitor();
 
                     // お客様位置登録API実行
-                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji);
+                    var m = biz.moveVisitor(data.id, data.chipNo, data.prev, data.next, data.tsiji, data.tableNo);
                     m.done(function (returnCode) {
                         if (returnCode == 0) {
                             var mp = biz.mergeChip(data.id, data.chipNo, data.next);
