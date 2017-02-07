@@ -2,7 +2,6 @@
 using System.Configuration;
 using System.Web.Mvc;
 using Lexus.Omotenashi.Common.Util;
-using Lexus.Omotenashi.L0Biz.Service;
 using Lexus.Omotenashi.L0Biz.Service.Interface;
 using Lexus.Omotenashi.L3Biz.Common;
 using Lexus.Omotenashi.L3Biz.Models;
@@ -147,10 +146,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // 退店取消
                 ret = this.Context.SC9L30305.RegistOutside(ck, outsideInfo);
                 Log.Info(LogUtil.CreateCommonMsg(FUNC_ID, Context.UserId, "TenpoOut Cancel parms[rtt:" + id + " chipNo:" + chipNo + " cstmr:" + cstmrId + "]"));
-
-                // 顧客情報更新通知
-                var l0context = new L0ServiceContext(FUNC_ID, Context);
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(ck.KaisyaCd, ck.TenpoCd, decimal.Parse(id), decimal.Parse(cstmrId));
 
                 // コミット
                 this.Context.Success();

@@ -329,10 +329,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 va.TSijiFlag = Boolean.Parse(tsiji);
                 var ret = Context.SC9L30302.MoveVisitor(CommonKey, va, prev);
 
-                var l0context = new L0ServiceContext(FUNC_ID, Context);
-                var cstmrId = l0context.SendNotifyUpdateCustomerInfoService.GetCustomerId(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(chipNo));
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), cstmrId, prev, next);
-
                 return Json(ret);
             });
 
@@ -357,12 +353,8 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 outsideInfo.ExistKbn = "1";
                 var ret = Context.SC9L30302.RegistOutside(CommonKey, outsideInfo);
 
-                var l0context = new L0ServiceContext(FUNC_ID, Context);
-                l0context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(CommonKey.KaisyaCd, CommonKey.TenpoCd, decimal.Parse(id), decimal.Parse(cstmrId));
-
                 return Json(ret);
             });
-
             return Wrapper(func);
         }
 
@@ -705,23 +697,11 @@ namespace Lexus.Omotenashi.L3Web.Controllers
         }
 
         /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="action"></param>
-        /// <param name="notify"></param>
-        /// <returns></returns>
-        private ActionResult Wrapper(Func<ActionResult> action)
-        {
-            return Wrapper(action, null);
-        }
-        
-        /// <summary>
         /// トランザクション処理ラッパー
         /// </summary>
         /// <param name="action"></param>
-        /// <param name="notify"></param>
         /// <returns></returns>
-        private ActionResult Wrapper(Func<ActionResult> action, Action notify)
+        private ActionResult Wrapper(Func<ActionResult> action)
         {
             Log.Trace(LogUtil.CreateCommonStartMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, action.Method.Name));
 
@@ -732,11 +712,6 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 var ret = action();
 
                 Context.Success();
-
-                if (notify != null)
-                {
-                    notify();
-                }
 
                 Log.Trace(LogUtil.CreateCommonEndMsg(this.Context.UserId, CommonKey.KaisyaCd, CommonKey.TenpoCd, action.Method.Name));
                 return ret;
