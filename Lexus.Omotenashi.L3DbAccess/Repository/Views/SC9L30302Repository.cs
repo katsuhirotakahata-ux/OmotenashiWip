@@ -495,7 +495,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
         /// スタッフ情報取得
         /// </summary>
         /// <returns></returns>
-        public DataTable GetStaffData(string kaisyaCd, string tenpoCd)
+        public DataTable GetStaffData(string kaisyaCd, string tenpoCd, string scCode)
         {
             var dt = new DataTable();
             DateTime today = DateTime.Now.Date;
@@ -552,14 +552,7 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                       WHERE
                             TVWL224V.CD_KAISYA             = :kaisyaCd
                         AND TVWL224V.CD_TENPO              = :tenpoCd
-                        AND TVWL224V.CD_YAKUSYOKU          = 
-                            (SELECT
-                                MJ_SETVALUE
-                              FROM
-                                TVWL003M
-                              WHERE
-                                    TVWL003M.CD_GMBLOCK = :block
-                                AND TVWL003M.CD_SETTING = :scKbn)
+                        AND TVWL224V.CD_YAKUSYOKU          = :scCode
                         AND L311T.NO_SEQ                   = T1.MAX_SEQ_NO
                         AND TRUNC(L311T.DT_SCHEDULE, 'DD') >= TRUNC(:today, 'DD')
                         AND TRUNC(L311T.DT_SCHEDULE, 'DD') < TRUNC(:today +1, 'DD')) T2
@@ -568,20 +561,12 @@ namespace Lexus.Omotenashi.L3DbAccess.Repository.Views
                     WHERE
                           L224V.CD_KAISYA    = :kaisyaCd
                       AND L224V.CD_TENPO     = :tenpoCd
-                      AND L224V.CD_YAKUSYOKU =
-                        (SELECT
-                           MJ_SETVALUE
-                         FROM
-                           TVWL003M
-                         WHERE
-                               TVWL003M.CD_GMBLOCK = :block
-                           AND TVWL003M.CD_SETTING = :scKbn)";
+                      AND L224V.CD_YAKUSYOKU = :scCode";
 
                 cmd.Parameters.Add(new OracleParameter(":kaisyaCd", kaisyaCd));
                 cmd.Parameters.Add(new OracleParameter(":tenpoCd", tenpoCd));
                 cmd.Parameters.Add(new OracleParameter(":today", today));
-                cmd.Parameters.Add(new OracleParameter(":block", L3Constant.DB.CD_GMBLOCK.L00));
-                cmd.Parameters.Add(new OracleParameter(":scKbn", L3Constant.CD_SETTING.SC_STAFF_KB));
+                cmd.Parameters.Add(new OracleParameter(":scCode", scCode));
 
                 Fill(dt, cmd);
             }

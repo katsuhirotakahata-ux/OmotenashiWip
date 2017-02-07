@@ -207,7 +207,6 @@ $(function () {
 
     /* 戻り時間選択 */
     $('#L30321-back-time').on('change', function (e) {
-
     });
 
     L30321Model.ScheduleData.category = $('#L30321-work-situation').val();

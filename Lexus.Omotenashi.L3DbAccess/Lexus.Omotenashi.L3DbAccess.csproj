@@ -46,6 +46,8 @@
     <Compile Include="DTO\IC9L30327_DTO.cs" />
     <Compile Include="DTO\IC9L30326_DTO.cs" />
     <Compile Include="DTO\IC9L30328_DTO.cs" />
+    <Compile Include="DTO\IC9L30330_DTO.cs" />
+    <Compile Include="DTO\Matser\StaffActionM_DTO.cs" />
     <Compile Include="DTO\Matser\TenpoAreaM_DTO.cs" />
     <Compile Include="DTO\Matser\TenpoAreaTableM_DTO.cs" />
     <Compile Include="DTO\Matser\DrinkM_DTO.cs" />
@@ -80,6 +82,7 @@
     <Compile Include="Interface\WebService\IIC9L30326Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30327Repository.cs" />
     <Compile Include="Interface\WebService\IIC9L30329Repository.cs" />
+    <Compile Include="Interface\WebService\IIC9L30330Repository.cs" />
     <Compile Include="L3BaseRepository.cs" />
     <Compile Include="L3DbAccessContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -96,6 +99,7 @@
     <Compile Include="Repository\VisitorRepository.cs" />
     <Compile Include="Repository\WebService\IC9L30327Repository.cs" />
     <Compile Include="Repository\WebService\IC9L30329Repository.cs" />
+    <Compile Include="Repository\WebService\IC9L30330Repository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lexus.Omotenashi.Common\Lexus.Omotenashi.Common.csproj">
