@@ -193,6 +193,12 @@ namespace Lexus.Omotenashi.L3Web.Controllers
                 // コミット
                 this.Context.Success();
 
+                if (wrtData.IsAreaChange)
+                {
+                    l0Context.SendNotifyUpdateCustomerInfoService.SendNotifyUpdateCustomerInfo(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId,
+                        l0Context.SendNotifyUpdateCustomerInfoService.GetCustomerId(wrtData.cdKaisya, wrtData.cdTenpo, wrtData.rttId, wrtData.chipNo));
+                }
+
             }
             catch (Exception ex)
             {
