@@ -1554,7 +1554,8 @@ $(function () {
                             },
                             function () { // いいえ
                                 registOutside(data);
-                            }
+                            },
+                            false
                         )
                     }
                     else

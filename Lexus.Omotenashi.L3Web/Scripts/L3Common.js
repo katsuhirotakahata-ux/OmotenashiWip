@@ -391,7 +391,7 @@ L3Common = {
      * @param {function} yes - 「はい」ボタンの処理
      * @param {function} no - 「いいえ」ボタンの処理
      */
-    openDialog: function (title, msg, yesCallback, noCallback) {
+    openDialog: function (title, msg, yesCallback, noCallback, closeDisp) {
         var dlgId = 'L3-confirm-dialog'
         $('html body').append("<div id='" + dlgId + "'><p>" + msg + "</p></div>");
         var wrap = function(f) {
@@ -411,6 +411,12 @@ L3Common = {
             buttons: {
                 'いいえ': wrap(noCallback),
                 'はい': wrap(yesCallback)
+            },
+            open: function (event, ui) {
+
+                if (closeDisp != undefined && closeDisp == false) {
+                    $(".ui-dialog-titlebar-close").hide();
+                }
             }
         });
     }
