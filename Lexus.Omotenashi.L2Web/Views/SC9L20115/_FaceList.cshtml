@@ -116,6 +116,7 @@
                     helper: "clone",
                     containment: "document",
                     delay: 100,
+                    zIndex:502,
                     start: function (event, ui) {
                         isOperation = true;
                         // ﾄﾞﾗｯｸﾞ対象を半透明へ
@@ -132,6 +133,10 @@
             }).always(function (data) {
 
             });
+        });
+
+        $("#FaceListArea").scroll(function () {
+            $(".FacePopup").remove();
         });
 
     });

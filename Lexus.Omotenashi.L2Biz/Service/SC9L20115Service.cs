@@ -171,7 +171,7 @@ namespace Lexus.Omotenashi.L2Biz.Service
                 CommonUtil.SetDTOListValueFromDataTable(list, dt);
                 if (groupCd != null)
                 {
-                    list = list.Where(t => t.GroupCd == groupCd).ToList();
+                    list = list.Where(t => t.GroupCd == groupCd).Take(5).ToList();
                 }
             }
 

@@ -1046,6 +1046,8 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , CD_KSNSYA = :CD_KSNSYA ");
                 sql.AppendLine("      , CD_KSNKINO = :CD_KSNKINO ");
                 sql.AppendLine("  WHERE CD_KAOTUTI = :CD_KAOTUTI ");
+                sql.AppendLine("  OR ( CD_GROUP IS NOT NULL ");
+                sql.AppendLine("  AND CD_GROUP = (SELECT CD_GROUP FROM TVWL226T WHERE CD_KAOTUTI = :CD_KAOTUTI )) ");
 
                 command.CommandText = sql.ToString();
 
@@ -1100,7 +1102,9 @@ namespace Lexus.Omotenashi.L2DbAccess
                 sql.AppendLine("      , :CD_SKSIKINO ");
                 sql.AppendLine("      , :CD_KSNKINO ");
                 sql.AppendLine("   FROM TVWL226T T1 ");
-                sql.AppendLine("  WHERE T1.CD_KAOTUTI = :CD_KAOTUTI "); 
+                sql.AppendLine("  WHERE T1.CD_KAOTUTI = :CD_KAOTUTI ");
+                sql.AppendLine("  OR ( CD_GROUP IS NOT NULL ");
+                sql.AppendLine("  AND CD_GROUP = (SELECT CD_GROUP FROM TVWL226T WHERE CD_KAOTUTI = :CD_KAOTUTI )) ");
 
                 command.CommandText = sql.ToString();
 

@@ -342,7 +342,7 @@ namespace Lexus.Omotenashi.L2Web.Controllers
             Log.Info(string.Format("{0} Begin.", MethodBase.GetCurrentMethod().Name));
             try
             {
-                this.Model.FaceAreaData = this.Context.SC9L20115Service.GetFaceAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, timeType, cameraList, groupCd);
+                this.Model.FaceAreaData = this.Context.SC9L20115Service.GetFaceAreaData(UserInfo.CdKaisya, UserInfo.CdSyozoTen, timeType, null, groupCd);
             }
             catch (Exception e)
             {
